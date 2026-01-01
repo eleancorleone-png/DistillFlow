@@ -1,0 +1,153 @@
+{
+  "base": "3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf",
+  "commit": "89c7d8d2ce2a03cf25cc7d99567d6a46cc37e532",
+  "dispatch": [
+    ".github/workflows/private-v3-once.yml",
+    "tools/v3-build.py",
+    "tools/v3-ordinary.ps1",
+    "tools/v3-pins.json"
+  ],
+  "outputs": {
+    "adapter.py": {
+      "bytes": 14866,
+      "sha256": "f066552227e1bd6d229ea42d155d58c025fc406c7ff0e70b81e3524d8166f6ac"
+    },
+    "df-v3-assets.zip": {
+      "bytes": 42592865,
+      "sha256": "a79c06a9521eac6c42f51d94543abd2852174776594e523ffa958454af3ace2f"
+    },
+    "product.zip": {
+      "bytes": 1256676,
+      "sha256": "88d66d3f189e000353dd945d9c72a1e3af9580778f2b5861817d6a50f0b07afa"
+    },
+    "stage/local_preview_mcp_protocol.py": {
+      "bytes": 8124,
+      "sha256": "5436eab210b53cb3110cfafdf84dbb6ea0f1e4068e7263d71543d895e6050c24"
+    },
+    "stage/private_read_companion_141.py": {
+      "bytes": 23286,
+      "sha256": "2f42b4f66273af6cf9dca9fe7e56b9a9cf5488dad1eb281f995d706c317d4bb9"
+    }
+  },
+  "schema": {
+    "bytes": 7920,
+    "sha256": "068557824c651d6d49b86ad132adeafe62ca788d918b3e1e2b224bf0f91320fd"
+  },
+  "source_files": {
+    ".github/workflows/w09-packaged-private-read-companion-141.yml": {
+      "bytes": 6104,
+      "sha256": "2636addb85b9ce228763d54386e60fb0e9c0a2e770c2b2897651893836c7fd16"
+    },
+    "distillflow/local_verify_result.py": {
+      "bytes": 18970,
+      "sha256": "860e5c9ed2aff5c59f2701a729dacc518bab2cc690078b2fa79fbfd8ff2e98f5"
+    },
+    "preview/launch.py": {
+      "bytes": 102562,
+      "sha256": "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e"
+    },
+    "tests/job_test.py": {
+      "bytes": 1197,
+      "sha256": "48396a82a721fbbf5dfcb4d32afc1f759227edd3ca5598fd45098d030586c35d"
+    },
+    "tests/test_candidate_v3.py": {
+      "bytes": 3458,
+      "sha256": "acfc96db92998eb9cb4202ef935b36d2b18cf962179038d4cc786d9f0724a8d7"
+    },
+    "tools/build_personal_cloud_bundle.py": {
+      "bytes": 9850,
+      "sha256": "d62d4e475967f7b275ce8cf2d3c65a5b48c484120899ab2934b415104886fae0"
+    },
+    "tools/build_private_read_companion_141.py": {
+      "bytes": 4505,
+      "sha256": "10665f769ff9ab5c79a1467618f2fce17422664bce1a817cb4d60050b8ecaf43"
+    },
+    "tools/bundle_installer.py": {
+      "bytes": 24820,
+      "sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
+    },
+    "tools/check_hosted_v3.py": {
+      "bytes": 12626,
+      "sha256": "9bcc6a903a4825b187a4d646543d33840d91ffc21aecd219ddba3c9722d859ff"
+    },
+    "tools/check_installed_local_confirmed_intent_preview_120.ps1": {
+      "bytes": 22154,
+      "sha256": "28e2b4d19ab264ced85b644b6c1641d1ef8cfb986bd61e08c413fefca5f1c1df"
+    },
+    "tools/check_installed_local_confirmed_intent_preview_120.py": {
+      "bytes": 49318,
+      "sha256": "85b216e69273122aed302594a1ca2cec3e99771d1bcfffd19a171b269b231b9c"
+    },
+    "tools/check_installed_local_result_registration_140.py": {
+      "bytes": 17093,
+      "sha256": "112bf9379b22968837bccb0c1406c3af5ad6d5022225e6001f94b131105af9ac"
+    },
+    "tools/freeze_local_registration_host_140.py": {
+      "bytes": 1575,
+      "sha256": "0f74b3023c16a6a0df196e24e54a81f1f96c48fd7186039345c4856a91480788"
+    },
+    "tools/local_mcp_preview_126_windows.lock": {
+      "bytes": 7672,
+      "sha256": "f81a5f57f51ded6b311356d19bf23496910fcbbdfa38c90ed3b7b38992bf098d"
+    },
+    "tools/local_mcpb_host_preview_128.py": {
+      "bytes": 14866,
+      "sha256": "b1d1a3d2fabe1c38b6ba5f42e0f684e667529b556531219284e2513a15801e4d"
+    },
+    "tools/local_preview_mcp_protocol.py": {
+      "bytes": 6052,
+      "sha256": "730b677dbded9b70d7722d5308b19495feceeab79fdcf0b20e2fb525fc600f92"
+    },
+    "tools/mcpb_manifest_128.json": {
+      "bytes": 1277,
+      "sha256": "b685358d67c49a4c8de29e39e84ef29cc76fae6da052d42b3e61f4a4442a9ad4"
+    },
+    "tools/private_entry_v3.py": {
+      "bytes": 23286,
+      "sha256": "9201e845c9ab48d9cf60c40da96e2323c1846f28fa98617d37b56b628ccc3926"
+    },
+    "tools/private_job.py": {
+      "bytes": 3537,
+      "sha256": "e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d"
+    },
+    "tools/private_protocol_v3.py": {
+      "bytes": 8124,
+      "sha256": "5436eab210b53cb3110cfafdf84dbb6ea0f1e4068e7263d71543d895e6050c24"
+    },
+    "tools/private_read_companion_141.py": {
+      "bytes": 19389,
+      "sha256": "be928dd033637f1d00b9bd1604ca55af842d88cf85f0ffae0dc334c3a64b003a"
+    },
+    "tools/rotate_private_v3.py": {
+      "bytes": 2292,
+      "sha256": "c9ac7e8667c3f290295e3aa8659bdee38662aa86bbd36dc32a61bcb2287a327c"
+    }
+  },
+  "tree": "b4e95ff644dfc9459a832bc2e2547da053bbed08",
+  "witness": {
+    "bundle_installer.py": {
+      "bytes": 24820,
+      "sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
+    },
+    "check_hosted_v3.py": {
+      "bytes": 12626,
+      "sha256": "9bcc6a903a4825b187a4d646543d33840d91ffc21aecd219ddba3c9722d859ff"
+    },
+    "check_installed_local_confirmed_intent_preview_120.py": {
+      "bytes": 49318,
+      "sha256": "85b216e69273122aed302594a1ca2cec3e99771d1bcfffd19a171b269b231b9c"
+    },
+    "check_installed_local_result_registration_140.py": {
+      "bytes": 17093,
+      "sha256": "112bf9379b22968837bccb0c1406c3af5ad6d5022225e6001f94b131105af9ac"
+    },
+    "freeze_local_registration_host_140.py": {
+      "bytes": 1575,
+      "sha256": "0f74b3023c16a6a0df196e24e54a81f1f96c48fd7186039345c4856a91480788"
+    },
+    "private_job.py": {
+      "bytes": 3537,
+      "sha256": "e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d"
+    }
+  }
+}
