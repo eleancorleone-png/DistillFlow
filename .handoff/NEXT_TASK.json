@@ -1,61 +1,75 @@
 {
   "schema_version": "1.0",
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6_W04_R2_001",
-  "status": "candidate_ready_for_independent_rereview",
-  "operation": "bounded_W04_R2_independent_rereview",
-  "handoff_id": "DF6-W04-IR-R2-HO-001-2026-12-04",
+  "task_id": "DF6_W05_001",
+  "status": "handoff_prepared_not_authorized",
+  "operation": "isolated_W05_synthetic_adapter_implementation",
+  "handoff_id": "DF6-W05-HO-001-2026-12-04",
   "model": "GPT-6.2",
   "reasoning": "High",
   "mode": "Chat",
-  "workspace": "DistillFlow / new independent rereview conversation",
+  "workspace": "DistillFlow project; W05 handoff and owner-authorization review only; no implementation",
   "required_inputs": [
+    {
+      "file": ".handoff/evidence/DF6_W04_R2_001_Independent_Rereview_Receipt.json",
+      "sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386"
+    },
     {
       "file": "DF6_W04_R2_001_Review_Package.zip",
       "sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8"
+    },
+    {
+      "file": "DF6_PLAN_001_013-P1.json",
+      "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345"
+    },
+    {
+      "file": "DistillFlow_Stage4_Review_Handoff_011-D2.zip",
+      "sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179"
+    },
+    {
+      "file": "DistillFlow_Stage4_Review_Handoff_011-D2.zip!MANIFEST.sha256",
+      "sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d"
     }
   ],
-  "scope": "bounded_W04_R2_residual_only",
+  "scope": "isolated_W05_synthetic_only",
   "focus": [
     "DF6-W04-IR-01-R1"
   ],
   "authorization": {
-    "bootstrap_authorized": true,
-    "review_execution_included_in_bootstrap": false,
-    "review_execution_status": "not_started",
-    "owner_execution_command_required_before_review": true,
-    "W04_implementation_authorized": false,
-    "automatic_remediation_authorized": false,
-    "automatic_W05_transition_authorized": false
+    "W04_owner_accepted_bounded_synthetic": true,
+    "W05_handoff_prepared": true,
+    "W05_implementation_authorized": false,
+    "W05_transition_authorized": false,
+    "automatic_W05_transition_authorized": false,
+    "runtime_authorized": false,
+    "formal_experiments": false,
+    "dependency_installation": false,
+    "paid_calls": false
   },
   "executable_instruction": {
-    "execute": "DF6_W04_R2_001_Independent_Rereview_Handoff.json",
+    "execute": ".handoff/DF6_W05_001_Implementation_Handoff.json#/proposed_execution",
     "verify_bindings": true,
     "retrieval": "progressive",
-    "focus": [
-      "DF6-W04-IR-01-R1"
-    ],
-    "synthetic_validation": true,
-    "regression": "affected_W02_W03_only",
     "on_missing_or_mismatch": "stop_and_report",
-    "repeat_phase5_review": false,
-    "dependency_installation": false,
-    "paid_calls": false,
-    "formal_experiments": false,
-    "automatic_remediation": false,
+    "scope": "isolated_W05_synthetic_only",
+    "implementation": false,
     "automatic_W05_transition": false,
+    "runtime_authorized": false,
+    "formal_experiments": false,
     "preserve_pending_github_archive": true,
-    "output": "machine_readable_review_receipt",
-    "stop_after": "phase6_W04_owner_decision_pending"
+    "do_not_execute_until": "separate explicit owner approval of DF6-W05-HO-001-2026-12-04",
+    "stop_after": "phase6_W05_owner_authorization_pending"
   },
   "source_bindings": {
-    "package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
-    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368d407dc30ab1f8",
-    "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
+    "review_receipt_sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
+    "review_package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
     "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
-    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
     "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
-    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520"
+    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+    "plan_sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+    "plan_revision": "013-P1",
+    "D2_archive_sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179",
+    "D2_manifest_sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d"
   },
-  "stop_after": "phase6_W04_owner_decision_pending"
+  "stop_after": "phase6_W05_owner_authorization_pending"
 }

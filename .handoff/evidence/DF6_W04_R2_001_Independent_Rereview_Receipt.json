@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "independent_rereview_receipt",
+  "receipt_id": "DF6-W04-IR-R2-001-2026-12-04",
+  "task_id": "DF6-W04",
+  "operation": "bounded_W04_R2_independent_rereview",
+  "status": "owner_decision_pending",
+  "verdict": "passed_bounded_synthetic",
+  "authority": {
+    "current_instruction": "execute DF6_W04_R2_001_Independent_Rereview_Handoff.json",
+    "independent_review_only": true,
+    "owner_acceptance_required": true,
+    "automatic_remediation_authorized": false,
+    "automatic_W05_transition_authorized": false
+  },
+  "bindings": {
+    "package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368d407dc30ab1f8",
+    "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
+    "parent_rereview_receipt_sha256": "37dfb0c3b8576c16038b0c514bdbf83d08c90e9672323417213770e059a8eb06",
+    "parent_rereview_evidence_package_sha256": "114c0da7e4bd3a63e5b7c4f48a456fce8f468e80bb04f426c1c1301ad209b471",
+    "parent_review_package_sha256": "bdc1ff9f40ea732e0e0ca9f8830471c461ef78fe34c4fa3a37fba09bb1ec901b",
+    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+    "candidate_manifest_entries": 39,
+    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+    "changed_patch_sha256": "a4760d225b9d5017e5bd7ddd66f100ad6fb3ae6748709f5ffd182cb4ec767bdb",
+    "validation_sha256": {
+      "after_r1_probes.json": "d67a807239a7eda70342662b5235e7fb348739698e2331dba040652a1e564441",
+      "baseline_r1_probes.json": "d26619855e33bd65fe3b532ea71e601b5d1b2430268de10f68d11a8c8ecd1be4",
+      "independent_r1_probes.py": "c81e04342d9f078f408fa721adcdc5d3a7fa07ebe903772db6faa528b64e3d0c",
+      "original_probes.json": "33ef91d96ac1469104c5f6fbdc12c671107bb4b80628ae0e1605889a9fd6ee18",
+      "original_review_probes.py": "a25055c061b70efb0d713fe4307024f086b59e95c1115d14ff8f322a84c5b057",
+      "regression.txt": "84be6c689506c8ccac0684ad5929da2b38a37daf9d427d89f5c56840e5fb5da2",
+      "w04_tests.txt": "7ae71cacc565e20a77a37ebc7b8e0c2c56515a296c145054a4815fc5178abbf7"
+    }
+  },
+  "checks": {
+    "outer_package": "verified",
+    "direct_artifact_bindings": "verified",
+    "parent_rereview_receipt_and_evidence_package": "verified",
+    "parent_review_package": "verified",
+    "candidate_manifest_39_entries_and_file_hashes": "verified",
+    "candidate_file_set": {
+      "added": [
+        "tests/test_W04_R2.py"
+      ],
+      "changed": [
+        "distillflow/meter.py"
+      ],
+      "removed": [],
+      "all_other_38_parent_files_unchanged": true
+    },
+    "dependency_inventory_byte_unchanged": true,
+    "all_contracts_byte_unchanged": true,
+    "all_prior_test_files_byte_unchanged": true,
+    "validation_evidence_hashes": "7_of_7_verified",
+    "remote_repository": {
+      "repository_full_name": "eleancorleone-png/DistillFlow",
+      "repository_id": 1483442645,
+      "visibility": "public",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "pull": true,
+        "triage": true
+      },
+      "branch": "dev-handoff",
+      "branch_head": "6a52aa51dd9633666633a3edf01d0f91e055eb30",
+      "branch_tree": "3e25b94ce684b92d1680cdaea88de7f17668ecd9",
+      "control_files_present": [
+        ".handoff/AGENTS.md",
+        ".handoff/STATE.json",
+        ".handoff/NEXT_TASK.json",
+        ".handoff/BOOTSTRAP_RECEIPT.json"
+      ],
+      "current_task_matches": "DF6_W04_R2_001",
+      "package_sha256_matches": true,
+      "candidate_revision_matches": true,
+      "candidate_commit_archived": false,
+      "candidate_archive_pending_as_required": true
+    },
+    "candidate_git_bundle": {
+      "sha256_match": true,
+      "ref": "refs/heads/w04-r2",
+      "head": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+      "verification_provenance": "Previously verified by the remote bootstrap receipt; bundle hash independently rechecked in this review"
+    },
+    "candidate_unmodified_after_review": true,
+    "remote_mutation": false
+  },
+  "findings": [
+    {
+      "id": "DF6-W04-IR-01-R1",
+      "parent_finding": "DF6-W04-IR-01",
+      "severity": "P1",
+      "status": "passed_bounded_synthetic",
+      "location": "distillflow/meter.py::Meter._reject_batch and Meter.settle_batch",
+      "root_cause_closed": "All qualified rows from a rejected atomic batch now receive immutable rejected history independently of effective allocation publication; exact and alternate same-revision replay cannot promote rejected rows.",
+      "evidence": [
+        "R2 identity-conflict, batch-order, exact/individual replay, alternate non-trigger member, and reopen tests passed",
+        "R2 coverage-conflict and dependency-conflict non-trigger-member tests passed",
+        "Invalid evidence and permission-denial rollback test passed",
+        "Independent mixed stale/effective/rejected history probe passed after database reopen",
+        "Original W04, R1, R2, W02/W03 regression, and prior independent probes passed"
+      ]
+    }
+  ],
+  "blocking_findings_in_bounded_W04_scope": [],
+  "validation": {
+    "original_W04_tests": {
+      "passed": 20,
+      "total": 20,
+      "fresh_execution": true
+    },
+    "R1_targeted_tests": {
+      "passed": 11,
+      "total": 11,
+      "fresh_execution": true
+    },
+    "R2_targeted_tests": {
+      "passed": 8,
+      "total": 8,
+      "fresh_execution": true
+    },
+    "affected_W02_W03_regression": {
+      "passed": 44,
+      "total": 44,
+      "fresh_execution": true,
+      "groups": [
+        10,
+        17,
+        4,
+        13
+      ]
+    },
+    "original_independent_probes": {
+      "passed": 6,
+      "total": 6,
+      "fresh_execution": true
+    },
+    "R1_independent_probes": {
+      "passed": 4,
+      "total": 4,
+      "fresh_execution": true
+    },
+    "independent_mixed_stale_effective_rejected_probe": {
+      "passed": 1,
+      "total": 1,
+      "fresh_execution": true
+    },
+    "formal_experiments": 0,
+    "environment": {
+      "python": "3.13.5",
+      "platform": "Linux",
+      "offline_fixture_only": true
+    }
+  },
+  "limitations": [
+    "Bounded offline synthetic verification only; no real billing, dispatch, deployment, or production effect.",
+    "No Windows target-runtime verification.",
+    "No formal experiments; all 68 formal experiments remain not_run.",
+    "No Phase 5 review was repeated.",
+    "Candidate Git bundle remains pending separate archive; no remote repository mutation was performed.",
+    "Independent synthetic pass does not itself issue owner acceptance or authorize W05."
+  ],
+  "preserve": {
+    "PRD": "V1.0",
+    "architecture": "011-D2",
+    "requirement_count": 29,
+    "assertion_count": 54,
+    "experiment_count": 68,
+    "experiment_status": "not_run",
+    "executed_experiments": 0,
+    "runtime_gates": {
+      "U01": "open",
+      "U02": "open",
+      "U03": "open",
+      "U04": "open",
+      "U05": "open",
+      "U06": "open",
+      "U07": "open",
+      "U08": "open"
+    },
+    "findings": {
+      "DF12-AUD-01": "closed_static",
+      "DF12-AUD-02": "closed_static",
+      "DF12-AUD-03": "changes_required",
+      "DF12-AUD-04": "changes_required",
+      "DF12-AUD-05": "closed_static",
+      "DF12-AUD-06": "closed_static",
+      "DF12-AUD-07": "insufficient_evidence",
+      "DF12-AUD-08": "closed_static"
+    },
+    "IMPL-L05": {
+      "status": "partial_targeted_qualification_no_corpus_replacement",
+      "mode": "regression_only",
+      "byte_equality_verified_against_R1_001": [
+        "HISTORICAL_QUALIFICATION_MAP.json",
+        "M5_STATIC_CONTRACT.json",
+        "registry.py"
+      ],
+      "reported_mapping_entries": 65,
+      "reported_mapping_split": {
+        "counterexamples": 37,
+        "controls": 28
+      },
+      "historical_execution_count": 19,
+      "retired_cases": 0,
+      "count_scope": "offline synthetic source projections, not formal experiments; 6 matched base-only material translations, 13 unqualified projections"
+    },
+    "runtime_authorized": false,
+    "acceptance_issued": false,
+    "stage6_authorized": false,
+    "authority_state_source": "inputs/DF5_IMPL_R1_002_Independent_Implementation_Rereview_Receipt.json#/preserve",
+    "historical_qualification": {
+      "targeted_cases": 33,
+      "base_only_material_matches": 6,
+      "source_projections_executed": 19,
+      "projected_matches_not_qualified": 12,
+      "projection_oracle_mismatch_due_to_unestablished_translation": 1,
+      "not_executed": 14,
+      "unresolved": 27,
+      "retired_cases": 0,
+      "legacy_M5_08_cases_unchanged": 32
+    }
+  },
+  "state_overlay": {
+    "phase5_formal_pass": false,
+    "phase6_planning_exception_approved": true,
+    "ordinary_phase6_release": false,
+    "runtime_authorized": false,
+    "acceptance_issued": false,
+    "stage6_authorized": false,
+    "phase7_authorized": false,
+    "formal_experiments_authorized": false,
+    "formal_experiments_executed": 0,
+    "historical_equivalence_established": false,
+    "legacy_corpus_replacement_authorized": false,
+    "W01_local_skeleton_accepted": true,
+    "W02_accepted": true,
+    "W02_independent_review": "accepted_bounded_synthetic",
+    "W03_accepted": true,
+    "W03_independent_review": "accepted_bounded_synthetic",
+    "W04_candidate_ready_for_independent_review": true,
+    "W04_independent_review": "passed_bounded_synthetic_owner_decision_pending",
+    "W04_accepted": false,
+    "W04_implementation_authorized": false,
+    "W04_remediation_authorized": false,
+    "W05_authorized": false
+  },
+  "blocking_evidence_tasks": {
+    "DF6-E03": {
+      "finding": "DF12-AUD-03",
+      "status": "open",
+      "depends_on": [
+        "DF6-W07",
+        "DF6-W11"
+      ]
+    },
+    "DF6-E04": {
+      "finding": "DF12-AUD-04",
+      "status": "open",
+      "depends_on": [
+        "DF6-W08",
+        "DF6-W09",
+        "DF6-W11"
+      ]
+    },
+    "release_task": "DF6-W14",
+    "release_dependencies": [
+      "DF6-W10",
+      "DF6-W12",
+      "DF6-W13",
+      "DF6-E03",
+      "DF6-E04"
+    ],
+    "R3": "Mandatory independent differential qualification before routine historical corpus replacement; no blanket legacy product format requirement."
+  },
+  "runtime_gate_plan": {
+    "U01": {
+      "status": "open",
+      "required_fields": {
+        "host_identity_os_cpu_memory_disk": null,
+        "security_configuration": null,
+        "sqlite_vfs_durability_layout": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U01",
+      "no_binding_claimed": true
+    },
+    "U02": {
+      "status": "open",
+      "required_fields": {
+        "authorized_location_purpose_accounts": null,
+        "channels_and_endpoints": null,
+        "models_revisions_b0_and_handoff": null,
+        "usage_and_stop_contracts": null,
+        "locked_reference_path_per_stratum": null,
+        "paired_provider_fallback_scope": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U02",
+      "no_binding_claimed": true
+    },
+    "U03": {
+      "status": "open",
+      "required_fields": {
+        "currency_rates_and_allocation_rule": null,
+        "budget_profile_and_owner_receipt": null,
+        "period_bounds_final_close_timestamp": null,
+        "verification_reserve": null,
+        "preallocated_symmetric_pair_budgets_and_verified_capacity": null,
+        "fixed_pool_eligibility_amount_driver_and_support_caps": null,
+        "published_cost_snapshot_scope_withdrawal_contract": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U03",
+      "no_binding_claimed": true
+    },
+    "U04": {
+      "status": "open",
+      "required_fields": {
+        "data_and_permissions_for_catalog": null,
+        "egress_retention_restore_policy": null,
+        "common_initial_evidence_hash_and_equal_read_rights": null,
+        "cross_arm_contamination_controls": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U04",
+      "no_binding_claimed": true
+    },
+    "U05": {
+      "status": "open",
+      "required_fields": {
+        "concurrency_task_and_stage_deadlines": null,
+        "tail_latency_thresholds": null,
+        "recovery_timing_and_data_loss_evidence_contract": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U05",
+      "no_binding_claimed": true
+    },
+    "U06": {
+      "status": "open",
+      "required_fields": {
+        "component_artifact_digests_license_sbom": null,
+        "installation_upgrade_recovery_receipts": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U06",
+      "no_binding_claimed": true
+    },
+    "U07": {
+      "status": "open",
+      "required_fields": {
+        "actual_execution_boundary_and_stop_receipts": null,
+        "budget_and_retry_paths": null,
+        "inflight_reconciliation_scope": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U07",
+      "no_binding_claimed": true
+    },
+    "U08": {
+      "status": "open",
+      "required_fields": {
+        "acceptance_custodian_and_independent_judges": null,
+        "sealed_fixture_development_and_holdout_digests": null,
+        "eligible_pair_map": null,
+        "stats_engine_and_token_measurement_artifacts": null,
+        "execution_release_ref": null,
+        "approved_inference_scope_and_target_frame": null,
+        "independent_group_sampling_and_finite_support": null,
+        "restricted_holdout_manifest_hash": null,
+        "family_lineage_and_exposure_check": null,
+        "candidate_and_reference_lock_and_prior_selection_receipts": null,
+        "custodian_access_log_and_non_use_attestation": null,
+        "separate_judge_calibration_manifest_hash": null
+      },
+      "source": "P9/03_Runtime_Profile.json#/requires_binding_before_execution/U08",
+      "no_binding_claimed": true
+    }
+  },
+  "archive": {
+    "mode": "manual_file_transfer_fallback",
+    "github_archive_status": "pending",
+    "repo": "eleancorleone-png/DistillFlow",
+    "branch": "dev-handoff",
+    "remote_branch_head": "6a52aa51dd9633666633a3edf01d0f91e055eb30",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "candidate_commit_archived": false,
+    "preserve_pending_github_archive": true,
+    "remote_mutation": false
+  },
+  "execution_boundaries": {
+    "repeat_phase5_review": false,
+    "dependency_installation": false,
+    "paid_calls": false,
+    "formal_experiments": false,
+    "automatic_remediation": false,
+    "automatic_W05_transition": false,
+    "on_missing_or_mismatch": "stop_and_report",
+    "remote_mutation": false,
+    "network_or_external_effects": false,
+    "preserve_pending_github_archive": true,
+    "real_dispatch": false,
+    "real_billing": false,
+    "target_deployment_claims": false
+  },
+  "owner_decision_required": true,
+  "phase6_W04_owner_decision_pending_reached": true,
+  "stop_after": "phase6_W04_owner_decision_pending"
+}

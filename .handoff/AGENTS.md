@@ -44,7 +44,7 @@ Generated for the intentionally empty replacement repository on 2026-12-04 from 
 - After two non-convergent attempts, stop repeated remediation and perform bounded diagnosis; obtain an owner decision for further work.
 - Preserve PRD V1.0 and formal acceptance criteria. Never weaken requirements to obtain a pass.
 - Formal experiments remain `not_run` unless separately authorized. Runtime gates remain open until their required bindings are actually supplied and verified.
-- W04 R2 is a candidate ready for independent rereview, not an accepted result. This bootstrap does not execute W04 review or implementation and does not authorize W05.
+- W04 R2 independent rereview passed bounded offline synthetic validation and the owner accepted only `bounded_W04_synthetic_only`; this is not product/runtime acceptance. W04 implementation remains unauthorized, the candidate Git bundle remains pending separate archive, and W05 implementation remains unauthorized until a separate owner approval.
 
 ## Handoff and reporting
 

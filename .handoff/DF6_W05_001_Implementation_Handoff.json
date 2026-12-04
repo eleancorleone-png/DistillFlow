@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "owner_decision_and_conditional_W05_execution_handoff",
+  "task_id": "DF6_W05_001",
+  "plan_task_id": "DF6-W05",
+  "decision_id": "DF6-W04-OD-R2-001-2026-12-04",
+  "handoff_id": "DF6-W05-HO-001-2026-12-04",
+  "status": "phase6_W05_handoff_prepared_not_authorized",
+  "owner_decision": {
+    "decision_id": "DF6-W04-OD-R2-001-2026-12-04",
+    "approved_instruction": "approve: DF6-W04-IR-R2-001-2026-12-04",
+    "recorded_at": "2026-12-04",
+    "scope": "bounded_W04_synthetic_only",
+    "disposition": "accepted_bounded_W04_synthetic_only",
+    "preserve_pending_github_archive": true,
+    "prepare_W05_handoff": true,
+    "implementation": false,
+    "automatic_W05_transition": false,
+    "runtime_authorized": false,
+    "formal_experiments": false,
+    "boundaries": {
+      "W04_bounded_synthetic_acceptance": true,
+      "W04_implementation_authorized": false,
+      "W04_remediation_authorized": false,
+      "W05_handoff_prepared": true,
+      "W05_implementation_authorized": false,
+      "W05_authorized": false,
+      "phase6_ordinary_release": false,
+      "phase7_authorized": false
+    }
+  },
+  "bindings": {
+    "review_receipt_file": ".handoff/evidence/DF6_W04_R2_001_Independent_Rereview_Receipt.json",
+    "review_receipt_sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
+    "review_package_file": "DF6_W04_R2_001_Review_Package.zip",
+    "review_package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+    "review_handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368d407dc30ab1f8",
+    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+    "candidate_manifest_entries": 39,
+    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+    "git_bundle_ref": "refs/heads/w04-r2",
+    "git_bundle_head": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "plan_file": "DF6_PLAN_001_013-P1.json",
+    "plan_id": "DF6-PLAN-001-2026-12-04",
+    "plan_revision": "013-P1",
+    "plan_sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+    "D2_archive_file": "DistillFlow_Stage4_Review_Handoff_011-D2.zip",
+    "D2_archive_sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179",
+    "D2_manifest_sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d",
+    "D2_source_hashes_previously_verified": {
+      "D2/01_Architecture.md": "82f5817777f60f114acce5414f95a3883f83bb7fae696006f33f9143481fa392",
+      "D2/02_Contracts.md": "3db6c7dd13a5785ad3796a845e2d4341c163053e83ca1677f0aea7724662c598",
+      "D2/07_Recovery_Dispatch_and_Accounting.md": "c369997514491654fefe5dfd22ab8cd6ced30916657f9dc21e29b875bf6e0bc4",
+      "P9/16_Targeted_Acceptance_Contract.md": "eb21a5b551d052e0c0b451b452c6406641134382e29382df1f5574487dc7b8d4"
+    },
+    "D2_W05_source_hashes": "Resolve D2/03_Selection_and_Evidence.md and D2/04_Conditions_and_Verification.md from the bound D2 MANIFEST.sha256 before implementation; never infer digests.",
+    "repository": {
+      "full_name": "eleancorleone-png/DistillFlow",
+      "id": 1483442645,
+      "branch": "dev-handoff",
+      "pre_mutation_head": "6a52aa51dd9633666633a3edf01d0f91e055eb30"
+    }
+  },
+  "workstream": {
+    "id": "DF6-W05",
+    "title": "Model channels, qualification and constrained routing",
+    "depends_on": [
+      "DF6-W04"
+    ],
+    "primary_requirements": [
+      "FR-01",
+      "FR-07"
+    ],
+    "supporting_requirements": [],
+    "scope": "Synthetic adapter initially; direct official/local adapters only under separately verified scope. No hidden retry or credential proxy; conditional advanced route after evidence.",
+    "deliverables": [
+      "adapter capability contract",
+      "synthetic adapter and route/fallback records",
+      "qualification and retry mapping"
+    ],
+    "entry_conditions": [
+      "U02/U03/U04/U06/U07 before live calls"
+    ],
+    "source_refs": [
+      "D2/01_Architecture.md",
+      "D2/02_Contracts.md",
+      "D2/03_Selection_and_Evidence.md",
+      "D2/04_Conditions_and_Verification.md"
+    ],
+    "tier": "MVP",
+    "status_in_plan": "planned_not_authorized",
+    "assertion_refs": [
+      "FR-01-MAIN",
+      "FR-07-MAIN"
+    ],
+    "experiment_refs": [
+      "A11",
+      "I1",
+      "POC-06",
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ]
+  },
+  "preserve": {
+    "PRD": "V1.0",
+    "architecture": "011-D2",
+    "requirement_count": 29,
+    "assertion_count": 54,
+    "formal_experiment_count": 68,
+    "formal_experiments_status": "not_run",
+    "formal_experiments_executed": 0,
+    "runtime_gates": {
+      "U01": "open",
+      "U02": "open",
+      "U03": "open",
+      "U04": "open",
+      "U05": "open",
+      "U06": "open",
+      "U07": "open",
+      "U08": "open"
+    },
+    "findings": {
+      "DF12-AUD-01": "closed_static",
+      "DF12-AUD-02": "closed_static",
+      "DF12-AUD-03": "changes_required",
+      "DF12-AUD-04": "changes_required",
+      "DF12-AUD-05": "closed_static",
+      "DF12-AUD-06": "closed_static",
+      "DF12-AUD-07": "insufficient_evidence",
+      "DF12-AUD-08": "closed_static"
+    }
+  },
+  "proposed_execution": {
+    "approval_target": "DF6-W05-HO-001-2026-12-04",
+    "requires_explicit_owner_approval": true,
+    "implementation_currently_authorized": false,
+    "scope": "isolated_W05_synthetic_only",
+    "entry_conditions": [
+      "Separate explicit owner authorization is required before W05 implementation; this prepared handoff does not grant execution authority.",
+      "Verify the exact W04 R2 receipt and review package, including candidate manifest and Git bundle hashes; restore candidate revision 92c6742a2e8b78908295e38196f53feaf2cc8a87 only in an isolated clean worktree after authorization.",
+      "Verify plan 013-P1 and the exact 011-D2 archive and manifest hashes; resolve D2/03 and D2/04 source digests from that manifest. Stop on any missing or mismatched binding.",
+      "W04 is accepted only for bounded offline synthetic behavior. No production, runtime, or live-provider capability is inherited.",
+      "U02/U03/U04/U06/U07 remain open and must be bound and separately authorized before any live calls."
+    ],
+    "deliverables": [
+      "adapter capability contract",
+      "deterministic synthetic adapter",
+      "synthetic provider-route and fallback records",
+      "qualification and retry mapping",
+      "machine-readable implementation receipt, changed manifest, candidate revision, and independent review handoff"
+    ],
+    "validation": [
+      "Use deterministic synthetic fixtures only; derive detailed behavior from exact bound D2 sources and frozen FR-01/FR-07 acceptance contracts.",
+      "FR-01-MAIN: exercise qualified and unavailable endpoints; select only a qualified endpoint; apply only defined fallback; retain endpoint/model version, price, and qualification provenance.",
+      "FR-07-MAIN: present multiple synthetic candidates with differing capability and cost; select only a qualified candidate with explicit approved basis; record route decision, fallback reason, and complete synthetic successful cost.",
+      "Verify qualification and retry mapping against D2; no hidden retry, credential proxy, or unapproved fallback.",
+      "No real provider calls, network egress, credentials, billing, dispatch, or deployment.",
+      "Do not execute A11, I1, POC-06, or R0-R4 as formal experiments; all 68 formal experiments remain not_run."
+    ],
+    "constraints": {
+      "dependency_installation": false,
+      "paid_calls": false,
+      "formal_experiments": false,
+      "runtime_authorized": false,
+      "network_or_external_effects": false,
+      "real_provider_calls": false,
+      "real_credentials": false,
+      "real_billing": false,
+      "real_dispatch": false,
+      "deployment": false,
+      "automatic_remediation": false,
+      "automatic_W06_transition": false,
+      "remote_candidate_archive": false,
+      "preserve_pending_github_archive": true,
+      "on_missing_or_mismatch": "stop_and_report"
+    },
+    "stop_after": "phase6_W05_independent_review_pending"
+  },
+  "next_execution_handoff": {
+    "model": "GPT-6.2",
+    "reasoning": "High",
+    "mode": "Chat",
+    "workspace": "DistillFlow project; W05 handoff and owner-authorization review only; no implementation",
+    "required_attachments": [
+      ".handoff/DF6_W05_001_Implementation_Handoff.json",
+      ".handoff/evidence/DF6_W04_R2_001_Independent_Rereview_Receipt.json",
+      "DF6_W04_R2_001_Review_Package.zip",
+      "DF6_PLAN_001_013-P1.json",
+      "DistillFlow_Stage4_Review_Handoff_011-D2.zip"
+    ],
+    "executable_instruction": {
+      "execute": ".handoff/DF6_W05_001_Implementation_Handoff.json#/proposed_execution",
+      "verify_bindings": true,
+      "retrieval": "progressive",
+      "on_missing_or_mismatch": "stop_and_report",
+      "scope": "isolated_W05_synthetic_only",
+      "implementation": false,
+      "automatic_W05_transition": false,
+      "runtime_authorized": false,
+      "formal_experiments": false,
+      "preserve_pending_github_archive": true,
+      "do_not_execute_until": "separate explicit owner approval of DF6-W05-HO-001-2026-12-04",
+      "stop_after": "phase6_W05_owner_authorization_pending"
+    }
+  },
+  "archive": {
+    "review_receipt_archive": "committed_to_dev-handoff",
+    "candidate_git_bundle_archive": "pending_separate_authorized_archive",
+    "candidate_commit_archived": false,
+    "candidate_source_imported_to_new_repository": false,
+    "remote_mutation_scope": "receipt_and_handoff_metadata_only"
+  },
+  "stop_after": "phase6_W05_handoff_prepared_not_authorized"
+}

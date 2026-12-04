@@ -46,7 +46,9 @@
     "runtime_authorized": false,
     "acceptance_issued": false,
     "stage6_authorized": false,
-    "phase7_authorized": false
+    "phase7_authorized": false,
+    "W04_bounded_synthetic_acceptance": true,
+    "W05_authorized": false
   },
   "workstreams": {
     "W01_local_skeleton_accepted": true,
@@ -58,24 +60,24 @@
     "W03_accepted": true,
     "W03_authorized": false,
     "W04_candidate_ready_for_independent_review": true,
-    "W04_independent_review": "R2_pending",
-    "W04_accepted": false,
+    "W04_independent_review": "accepted_bounded_synthetic",
+    "W04_accepted": true,
     "W04_implementation_authorized": false,
     "W04_remediation_authorized": false,
-    "W05_authorized": false
+    "W05_authorized": false,
+    "W04_acceptance_scope": "bounded_W04_synthetic_only",
+    "W05_handoff_prepared": true,
+    "W05_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6_W04_R2_001",
-    "status": "candidate_ready_for_independent_rereview",
-    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
-    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
-    "review_handoff_id": "DF6-W04-IR-R2-HO-001-2026-12-04",
-    "review_scope": "bounded_W04_R2_residual_only",
-    "review_focus": [
-      "DF6-W04-IR-01-R1"
-    ],
-    "review_execution_started_by_bootstrap": false,
-    "review_acceptance": "pending_independent_rereview_and_owner_decision"
+    "task_id": "DF6_W05_001",
+    "plan_task_id": "DF6-W05",
+    "status": "handoff_prepared_not_authorized",
+    "operation": "isolated_W05_synthetic_adapter_implementation",
+    "handoff_id": "DF6-W05-HO-001-2026-12-04",
+    "predecessor_task": "DF6_W04_R2_001",
+    "implementation_authorized": false,
+    "automatic_W05_transition": false
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -86,7 +88,33 @@
     "W04_R2_remediation_scope": "isolated_W04_R1_residual_only",
     "current_bootstrap_does_not_authorize_review_execution": true,
     "automatic_remediation": false,
-    "automatic_W05_transition": false
+    "automatic_W05_transition": false,
+    "owner_decision": {
+      "decision_id": "DF6-W04-OD-R2-001-2026-12-04",
+      "approved_instruction": "approve: DF6-W04-IR-R2-001-2026-12-04",
+      "recorded_at": "2026-12-04",
+      "scope": "bounded_W04_synthetic_only",
+      "disposition": "accepted_bounded_W04_synthetic_only",
+      "preserve_pending_github_archive": true,
+      "prepare_W05_handoff": true,
+      "implementation": false,
+      "automatic_W05_transition": false,
+      "runtime_authorized": false,
+      "formal_experiments": false,
+      "boundaries": {
+        "W04_bounded_synthetic_acceptance": true,
+        "W04_implementation_authorized": false,
+        "W04_remediation_authorized": false,
+        "W05_handoff_prepared": true,
+        "W05_implementation_authorized": false,
+        "W05_authorized": false,
+        "phase6_ordinary_release": false,
+        "phase7_authorized": false
+      }
+    },
+    "W04_owner_acceptance_scope": "bounded_W04_synthetic_only",
+    "W05_handoff_prepared": true,
+    "W05_execution_authorized": false
   },
   "runtime_gates": {
     "U01": "open",
@@ -163,7 +191,10 @@
     "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
     "parent_rereview_receipt_sha256": "37dfb0c3b8576c16038b0c514bdbf83d08c90e9672323417213770e059a8eb06",
     "parent_rereview_evidence_package_sha256": "114c0da7e4bd3a63e5b7c4f48a456fce8f468e80bb04f426c1c1301ad209b471",
-    "parent_review_package_sha256": "bdc1ff9f40ea732e0e0ca9f8830471c461ef78fe34c4fa3a37fba09bb1ec901b"
+    "parent_review_package_sha256": "bdc1ff9f40ea732e0e0ca9f8830471c461ef78fe34c4fa3a37fba09bb1ec901b",
+    "independent_rereview_receipt": ".handoff/evidence/DF6_W04_R2_001_Independent_Rereview_Receipt.json",
+    "independent_rereview_receipt_sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
+    "W05_plan_sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345"
   },
   "reported_validation": {
     "evidence_source": "DF6_W04_R2_001_Remediation_Receipt.json",
@@ -196,10 +227,32 @@
     "independent_acceptance": false
   },
   "archive": {
-    "handoff_files_archive": "committed_on_dev-handoff; verification_receipt=.handoff/BOOTSTRAP_RECEIPT.json",
+    "handoff_files_archive": "updated_on_dev-handoff; remote_readback_required",
     "candidate_git_bundle_archive": "pending_separate_authorized_archive",
     "candidate_source_code_imported_to_new_repository": false,
     "W04_review_execution": false,
-    "W05_transition": false
+    "W05_transition": false,
+    "W04_owner_decision": "accepted_bounded_W04_synthetic_only",
+    "W05_handoff": "prepared_not_authorized"
+  },
+  "last_completed_task": {
+    "task_id": "DF6_W04_R2_001",
+    "status": "owner_accepted_bounded_synthetic",
+    "receipt_id": "DF6-W04-IR-R2-001-2026-12-04",
+    "receipt_sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+  },
+  "independent_validation": {
+    "verdict": "passed_bounded_synthetic",
+    "blocking_findings_in_bounded_W04_scope": 0,
+    "original_W04_tests": "20/20",
+    "R1_targeted_tests": "11/11",
+    "R2_targeted_tests": "8/8",
+    "affected_W02_W03_regression": "44/44",
+    "original_independent_probes": "6/6",
+    "R1_independent_probes": "4/4",
+    "independent_mixed_history_probe": "1/1",
+    "environment": "Python 3.13.5 / Linux / offline fixtures",
+    "formal_experiments_executed": 0
   }
 }
