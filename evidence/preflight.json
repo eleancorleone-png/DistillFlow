@@ -1,0 +1,12 @@
+{
+  "workspace": "/mnt/data/DF6_W01_001_workspace",
+  "scope": "new local isolated repository; no existing target worktree found in inspected local paths",
+  "starting_revision": null,
+  "starting_state": "unborn_empty_main",
+  "remote": null,
+  "host": "Linux",
+  "target": "Windows-native L-direct",
+  "target_host_verified": false,
+  "existing_product_repository_verified": false,
+  "decision": "new isolated candidate only; no remote or legacy mutation"
+}

@@ -1,0 +1,10 @@
+test_command_shape_only (test_synthetic.Tests.test_command_shape_only) ... ok
+test_echo (test_synthetic.Tests.test_echo) ... ok
+test_explicit_synthetic (test_synthetic.Tests.test_explicit_synthetic) ... ok
+test_invalid (test_synthetic.Tests.test_invalid) ... ok
+test_replacement (test_synthetic.Tests.test_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

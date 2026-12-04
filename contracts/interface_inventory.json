@@ -1,0 +1,69 @@
+{
+  "revision": "W01-provisional",
+  "source": "D2/01_Architecture.md#系统、数据流与信任边界; D2/02_Contracts.md",
+  "modules": {
+    "workspace": "Command envelope and read projection boundary",
+    "state": "sole future authoritative write boundary",
+    "intent": "protected IR boundary",
+    "context": "source and context selection boundary",
+    "control": "future task and authorization coordination",
+    "channels": "adapter contract; no real channel",
+    "execution": "future file/tool/egress boundary",
+    "research": "future L0/L1/L2 evidence boundary",
+    "verify": "future independent acceptance boundary",
+    "meter": "future usage and reconciliation boundary"
+  },
+  "envelopes": {
+    "Command": {
+      "schema_version": "1",
+      "fields": [
+        "schema_version",
+        "command_id",
+        "principal_id",
+        "project_id",
+        "expected_revision",
+        "kind",
+        "payload"
+      ],
+      "status": "shape_only"
+    },
+    "ErrorEnvelope": {
+      "fields": [
+        "code",
+        "retry_class",
+        "certainty",
+        "next_action",
+        "evidence_ref"
+      ],
+      "status": "shape_only"
+    },
+    "SyntheticRequest": {
+      "fields": [
+        "schema_version",
+        "fixture_id",
+        "text"
+      ],
+      "status": "local_test_only"
+    },
+    "SyntheticResult": {
+      "fields": [
+        "fixture_id",
+        "text",
+        "evidence_kind"
+      ],
+      "status": "local_test_only"
+    }
+  },
+  "deferred": [
+    "Intent IR",
+    "Context plan",
+    "Handoff",
+    "EvidenceItem",
+    "CountReceipt",
+    "OutputContract",
+    "ResearchEvidence",
+    "AcceptanceContract",
+    "ExportManifest"
+  ],
+  "authorization_or_runtime_implemented": false
+}
