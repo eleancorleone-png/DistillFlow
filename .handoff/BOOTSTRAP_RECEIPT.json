@@ -102,6 +102,8 @@
           "match": true
         }
       }
-    }
+    },
+    "main_ref_fast_forwarded_to": "bf3b1c4eabadf09fc91274cfc01b52603e5a37d3",
+    "main_ref_fast_forward_required_after_receipt_finalization": true
   }
 }
