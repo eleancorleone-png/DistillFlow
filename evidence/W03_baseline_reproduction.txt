@@ -1,0 +1,3 @@
+Bound W02 R1 revision 0c1a549a4c913b4b76a2ce76243b42b1bb3e963f, isolated Python stdlib SQLite fixture.
+Interpose State._transaction after create_project precheck: set_grant(session, read=True), then call original transaction.
+DF6-W03-PRE-01 reproduced: unauthorized_project_created; revision=0; write_seq=1

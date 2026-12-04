@@ -45,6 +45,18 @@ def _locked(method):
     return call
 
 
+def _state_locked(method):
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        with self.authority._lock:
+            return method(self, *args, **kwargs)
+    return call
+
+
+def valid_session(session):
+    return isinstance(session, Session) and all(isinstance(v,str) and v.strip() for v in (session.principal_id,session.project_id))
+
+
 class FixtureAuthority:
     """Independent in-memory synthetic oracle; NOT an OS/identity/fencing service.
 
@@ -61,9 +73,11 @@ class FixtureAuthority:
         self._bootstrapped = False
         self._lease = None
         self._fenced = None
+        self._fence_epoch = 0
         self._checkpoints = {}
         self._restricted = {}
         self._takeover_grant = None
+        self._audit = []
 
     @_locked
     def _register_checkpoint(self, state, package):
@@ -118,13 +132,36 @@ class FixtureAuthority:
         return token, receipt
 
     @_locked
-    def set_grant(self, session, *, read=False, write=False, export=False, backup=False):
-        self._grants[session] = frozenset(k for k, v in dict(read=read, write=write, export=export, backup=backup).items() if v)
+    def set_grant(self, session, *, read=False, write=False, export=False, backup=False, execute=False, egress=False):
+        flags = dict(read=read, write=write, export=export, backup=backup, execute=execute, egress=egress)
+        if not valid_session(session) or any(type(v) is not bool for v in flags.values()):
+            raise StateError('invalid_grant')
+        self._grants[session] = frozenset(k for k,v in flags.items() if v)
         self._acl_revision += 1
+        self._record(session, 'acl_change', 'updated', grants=sorted(self._grants[session]))
+
+    @_locked
+    def _record(self, session, action, outcome, **details):
+        self._audit.append(dict(sequence=len(self._audit)+1, acl_epoch=self._acl_revision,
+            principal=session.principal_id if valid_session(session) else None,
+            project=session.project_id if valid_session(session) else None,
+            action=action, outcome=outcome, **details))
+        return json.loads(canonical(self._audit[-1]))
+
+    @_locked
+    def fixture_audit(self):
+        # Trusted fixture observer only; not a user-facing log projection.
+        return json.loads(canonical(self._audit))
+
+    @_locked
+    def require(self, session, action):
+        if not self.permits(session, action):
+            self._record(session, action, 'denied', reason='acl_denied')
+            raise StateError('denied')
 
     @_locked
     def permits(self, session, action):
-        return action in self._grants.get(session, ())
+        return valid_session(session) and action in self._grants.get(session, ())
 
     @_locked
     def bootstrap(self, path, lineage):
@@ -162,6 +199,7 @@ class FixtureAuthority:
 
     @_locked
     def fence(self):
+        self._fence_epoch += 1
         if self._active is not None:
             self._fenced = self._active
         self._active = None
@@ -228,6 +266,7 @@ class State:
             self._db.close()
             raise
 
+    @_state_locked
     def close(self):
         self._db.close()
         self.authority.release(self._lease)
@@ -238,39 +277,46 @@ class State:
             raise StateError('writer_fenced_or_restricted')
 
     def _check(self, session, action):
-        if (not isinstance(session, Session) or not all(isinstance(v,str) and v.strip() for v in (session.principal_id,session.project_id))
-                or not self.authority.permits(session, action)):
-            raise StateError('denied')
+        self.authority.require(session, action)
         if self.restricted:
             e = self.authority.restricted_entry(self.path)
             source = Session(session.principal_id,e['source_project'])
             if (action != 'read' or session != e['session']
                     or not self.authority.permits(source,'read')
                     or not self.authority.permits(source,'export' if e['mode']=='ordinary_import' else 'backup')):
+                self.authority._record(session, action, 'denied', reason='restricted_scope')
                 raise StateError('denied')
 
     def _water(self):
         return self._db.execute("SELECT write_seq FROM instance").fetchone()[0]
 
     @contextmanager
-    def _transaction(self):
+    def _transaction(self, session, epoch):
         with self.authority._lock:
-            with self._transaction_locked():
+            with self._transaction_locked(session, epoch):
                 yield
 
     @contextmanager
-    def _transaction_locked(self):
+    def _transaction_locked(self, session, epoch):
         self._assert_writer()
         self._db.execute('BEGIN IMMEDIATE')
         try:
+            self._check(session,'write')
+            if self.authority.acl_revision != epoch:
+                self.authority._record(session,'write','denied',reason='stale_acl_epoch')
+                raise StateError('denied')
             prior = self._water()
             self.authority.check_water(prior)
             before = self._db.total_changes
             yield
-            self._assert_writer()
             changed = self._db.total_changes != before
             if changed:
                 self._db.execute('UPDATE instance SET write_seq=write_seq+1')
+            self._assert_writer()
+            self._check(session,'write')
+            if self.authority.acl_revision != epoch:
+                self.authority._record(session,'write','denied',reason='stale_acl_epoch')
+                raise StateError('denied')
             self._db.execute('COMMIT')
             if changed:
                 self.authority.advance(prior, prior+1)
@@ -280,15 +326,20 @@ class State:
             raise
 
     def create_project(self, session):
-        self._check(session,'write')
-        with self._transaction():
+        with self.authority._lock:
+            self._check(session,'write')
+            epoch = self.authority.acl_revision
+        with self._transaction(session, epoch):
+            self._check(session,'write')
             self._db.execute('INSERT INTO project VALUES(?,0)', (session.project_id,))
 
+    @_state_locked
     def revision(self, session):
         self._check(session,'read')
         row = self._db.execute('SELECT revision FROM project WHERE id=?',(session.project_id,)).fetchone()
         if row is None:
             raise StateError('denied')
+        self._check(session,'read')
         return row[0]
 
     def submit(self, session, command, *, fault=None):
@@ -297,7 +348,9 @@ class State:
         Only explicit local data commands; no generic SQL, task dispatch, approval,
         fee settlement or acceptance issuance. Fault hook is test-only.
         """
-        self._check(session,'write')
+        with self.authority._lock:
+            self._check(session,'write')
+            epoch = self.authority.acl_revision
         if (command.schema_version != '1' or command.project_id != session.project_id
                 or command.principal_id != session.principal_id):
             raise StateError('denied_or_schema_mismatch')
@@ -306,7 +359,7 @@ class State:
             raise StateError('invalid_command_id')
         payload = dict(command.payload)
         request_hash = digest(canonical({'kind':command.kind,'payload':payload,'expected_revision':command.expected_revision}))
-        with self._transaction():
+        with self._transaction(session, epoch):
             self._check(session,'write')
             prior = self._db.execute('SELECT request_hash,result FROM command WHERE project=? AND principal=? AND id=?',(p,session.principal_id,command.command_id)).fetchone()
             if prior:
@@ -355,6 +408,7 @@ class State:
             fault('after_commit')
         return result
 
+    @_state_locked
     def read_artifact(self, session, artifact_id):
         self._check(session,'read')
         row=self._db.execute('SELECT digest,bytes FROM artifact WHERE project=? AND id=?',(session.project_id,artifact_id)).fetchone()
@@ -382,6 +436,7 @@ class State:
             data['history'].append({'type':'ledger','kind':kind,'seq':seq,'correlation_id':correlation,'event':event,'body':json.loads(body),'execution_eligible':False})
         return revision,data
 
+    @_state_locked
     def read_category(self, session, category):
         if category not in CATEGORIES:
             raise StateError('denied')
@@ -389,6 +444,7 @@ class State:
         self._check(session,'read')
         return data[category]
 
+    @_state_locked
     def read_command_history(self, session):
         self._check(session,'read')
         rows=[{'principal':pr,'id':cid,'request_hash':rh,'result':json.loads(result),
@@ -397,6 +453,7 @@ class State:
         self._check(session,'read')
         return rows
 
+    @_state_locked
     def export_project(self, session):
         """Fixture scope grants are whole-project only; no cross-project export."""
         self._check(session,'export')

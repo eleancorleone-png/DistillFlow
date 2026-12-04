@@ -132,12 +132,16 @@ class RestrictedView:
         if (session!=self._session or not self._authority.permits(session,'read')
                 or not self._authority.permits(source,'read')
                 or not self._authority.permits(source,'export' if self.decision.mode=='ordinary_import' else 'backup')):
+            self._authority._record(session,'preview','denied',reason='restricted_scope')
             raise StateError('denied')
 
     def preview(self, session, category):
-        self._check(session)
-        _require(category in CATEGORIES,'denied')
-        return json.loads(self._data)[category]
+        with self._authority._lock:
+            self._check(session)
+            _require(category in CATEGORIES,'denied')
+            result=json.loads(self._data)[category]
+            self._check(session)
+            return result
 
 
 def preview_backup(package, authority, session, *, expected_digest, mode='fault_recovery'):
@@ -169,9 +173,10 @@ def _materialize(package, view, path, session, expected_digest, *, fault=None):
     authority=view._authority; path=Path(path).resolve(); mode=view.decision.mode
     _require(not path.exists() and str(path) not in authority._restricted,'target_exists')
     view._check(session)
+    epoch=authority.acl_revision
     importing=mode=='ordinary_import'
     if importing:
-        _require(authority.permits(session,'write'),'denied')
+        authority.require(session,'write')
     m=package['manifest']; data=json.loads(view._data)
     # Only docs/source/history copies; configuration and memory remain preview-only.
     if importing:
@@ -204,13 +209,19 @@ def _materialize(package, view, path, session, expected_digest, *, fault=None):
                     db.execute('INSERT INTO command VALUES(?,?,?,?,?)',(p,c['principal'],c['id'],c['request_hash'],canonical(c['result'])))
             if fault: fault('before_publish')
             view._check(session)
-            _require(not importing or authority.permits(session,'write'),'denied')
+            if importing: authority.require(session,'write')
             db.execute('COMMIT')
             _require(db.execute('PRAGMA integrity_check').fetchone()==('ok',),'materialization_corrupt')
         finally:
             db.close()
         entry={'file_hash':digest(Path(tmp).read_bytes()),'session':session,'mode':mode,
                'source_project':view._source_project,'snapshot_ref':expected_digest}
+        # Final publication under the shared authority lock, not the earlier temp DB commit.
+        view._check(session)
+        if importing: authority.require(session,'write')
+        if epoch!=authority.acl_revision:
+            authority._record(session,'materialize','denied',reason='stale_acl_epoch')
+            raise StateError('denied')
         # No overwrite even if a competing file appeared after validation.
         os.link(tmp,path); published=True
         authority._restricted[str(path)]=entry
@@ -224,14 +235,16 @@ def _materialize(package, view, path, session, expected_digest, *, fault=None):
 
 
 def restore_backup(package, authority, session, path, *, expected_digest, mode='fault_recovery', fault=None):
-    view=preview_backup(package,authority,session,expected_digest=expected_digest,mode=mode)
     with authority._lock:
+        package=json.loads(canonical(package))
+        view=preview_backup(package,authority,session,expected_digest=expected_digest,mode=mode)
         return _materialize(package,view,path,session,expected_digest,fault=fault)
 
 
 def import_project(package, authority, session, path, *, expected_digest, fault=None):
-    view=preview_import(package,authority,session,expected_digest=expected_digest)
     with authority._lock:
+        package=json.loads(canonical(package))
+        view=preview_import(package,authority,session,expected_digest=expected_digest)
         return _materialize(package,view,path,session,expected_digest,fault=fault)
 
 
@@ -246,13 +259,18 @@ def _takeover_locked(path, authority, session, *, token):
     _require(grant is not None and grant[0] is token and grant[1:3]==(str(path),session),'takeover_not_authorized')
     # Re-check the full gate at consumption, including ACL, fence and coverage.
     _,receipt=authority.authorize_takeover(path,session,snapshot_ref=grant[3],owner_scope_ref=grant[4])
+    # Consume the grant before attempting promotion; no successor on failure.
     authority._takeover_grant=None
+    epoch=authority.acl_revision
     cp=authority._checkpoints[grant[3]]
     db=sqlite3.connect(path,isolation_level=None)
     try:
         db.execute('BEGIN IMMEDIATE')
         _require(db.execute('SELECT lineage,generation,write_seq FROM instance').fetchone()==(cp[0][1],cp[0][2],cp[1]),'continuity_unconfirmed')
-        db.execute('UPDATE instance SET generation=?',(receipt['new_generation'],)); db.execute('COMMIT')
+        db.execute('UPDATE instance SET generation=?',(receipt['new_generation'],))
+        for action in ('read','backup','write'): authority.require(session,action)
+        _require(epoch==authority.acl_revision and authority._active is None and authority._fenced==cp[0] and authority._lease is None,'takeover_continuity_unconfirmed')
+        db.execute('COMMIT')
     finally:
         db.close()
     authority._restricted.pop(str(path))

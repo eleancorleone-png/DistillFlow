@@ -1,0 +1,13 @@
+{
+  "revision": "W03-001-candidate",
+  "parent_revision": "0c1a549a4c913b4b76a2ce76243b42b1bb3e963f",
+  "plan": "013-P1/DF6-W03",
+  "primary_requirements": ["FR-13", "DEV-02"],
+  "source_refs": ["D2/01_Architecture.md", "D2/02_Contracts.md#权限执行点", "D2/07_Recovery_Dispatch_and_Accounting.md#DF4-01", "P9/16_Targeted_Acceptance_Contract.md#DF12-AUD-04"],
+  "implemented": ["default-deny project fixture ACL", "ACL chronology and redacted fixture decision receipts", "explicit trusted fixture approval bound to immutable exact operation, task revision, current global ACL epoch and short expiry", "single-use broker-local token and project-wide task stop", "virtual read/write/echo/egress receipt boundary", "exact prior version and digest, before/after content digest and size; rollback by new explicitly approved CAS write", "shared serialized ACL and SQLite commit/publish check for W02 state writes and materialization", "mandatory DF6-W03-PRE-01 regression"],
+  "limitations": ["One in-memory synthetic broker per trusted authority; virtual file names only, no actual filesystem broker, process, network, provider, dispatch or fee side effects", "Global ACL epoch invalidates all outstanding tickets conservatively even on unrelated grant changes; state transactions abort on epoch drift", "Trusted in-process setup, audit observer and test fault hooks; not an untrusted Python process sandbox or authenticated owner interface", "Task state, ACL history, tickets and virtual files not durable across authority restart; no real OS, Windows, object-level/publication ACL, cache/index or external revocation qualification", "Diff contract is exact before/after content hash, size and revision, not a rendered textual patch; rollback requires fresh approved bytes and CAS", "No real in-flight cancellation, persistent dispatch, actual approval budget or corpus qualification; later work remains gated"],
+  "runtime_gates": {"U04":"open","U07":"open"},
+  "formal_experiments": false,
+  "external_effects": false,
+  "W02_bounded_acceptance_preserved": true
+}

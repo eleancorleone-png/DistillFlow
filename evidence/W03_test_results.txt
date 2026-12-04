@@ -1,0 +1,50 @@
+test_acl_change_and_conflicting_grant (test_W02_remediation.RecoveryR1.test_acl_change_and_conflicting_grant) ... ok
+test_import_atomic_fault_and_target_collision (test_W02_remediation.RecoveryR1.test_import_atomic_fault_and_target_collision) ... ok
+test_import_separate_persistent_inert (test_W02_remediation.RecoveryR1.test_import_separate_persistent_inert) ... ok
+test_incomplete_project_coverage_denied (test_W02_remediation.RecoveryR1.test_incomplete_project_coverage_denied) ... ok
+test_materialized_restore_reopen_exact (test_W02_remediation.RecoveryR1.test_materialized_restore_reopen_exact) ... ok
+test_restore_atomic_fault_revocation (test_W02_remediation.RecoveryR1.test_restore_atomic_fault_revocation) ... ok
+test_stale_unknown_and_missing_evidence (test_W02_remediation.RecoveryR1.test_stale_unknown_and_missing_evidence) ... ok
+test_structure_five_probes_and_more (test_W02_remediation.RecoveryR1.test_structure_five_probes_and_more) ... ok
+test_takeover_once_exact_history_and_replay (test_W02_remediation.RecoveryR1.test_takeover_once_exact_history_and_replay) ... ok
+test_tampered_materialized_and_unregistered_clone (test_W02_remediation.RecoveryR1.test_tampered_materialized_and_unregistered_clone) ... ok
+test_actual_boundary_revoke_each_action (test_W03_authorization.BrokerBoundary.test_actual_boundary_revoke_each_action) ... ok
+test_audit_chronology_and_no_payload (test_W03_authorization.BrokerBoundary.test_audit_chronology_and_no_payload) ... ok
+test_controlled_write_read_rollback_and_replay (test_W03_authorization.BrokerBoundary.test_controlled_write_read_rollback_and_replay) ... ok
+test_default_denial_and_missing_approval (test_W03_authorization.BrokerBoundary.test_default_denial_and_missing_approval) ... ok
+test_egress_classification_destination_and_scope (test_W03_authorization.BrokerBoundary.test_egress_classification_destination_and_scope) ... ok
+test_execute_egress_positive_only_synthetic (test_W03_authorization.BrokerBoundary.test_execute_egress_positive_only_synthetic) ... ok
+test_project_task_stop_all_principals (test_W03_authorization.BrokerBoundary.test_project_task_stop_all_principals) ... ok
+test_stop_revision_expiry_and_fence (test_W03_authorization.BrokerBoundary.test_stop_revision_expiry_and_fence) ... ok
+test_ticket_scope_and_payload_tamper (test_W03_authorization.BrokerBoundary.test_ticket_scope_and_payload_tamper) ... ok
+test_unsafe_paths_and_tool (test_W03_authorization.BrokerBoundary.test_unsafe_paths_and_tool) ... ok
+test_all_submit_paths_revocation_at_commit (test_W03_authorization.StateBoundary.test_all_submit_paths_revocation_at_commit) ... ok
+test_create_revoked_during_insert_rolls_back (test_W03_authorization.StateBoundary.test_create_revoked_during_insert_rolls_back) ... ok
+test_materialization_revocation_regrant (test_W03_authorization.StateBoundary.test_materialization_revocation_regrant) ... ok
+test_pre01_revoke_before_transaction (test_W03_authorization.StateBoundary.test_pre01_revoke_before_transaction) ... ok
+test_regrant_before_transaction_stale_epoch (test_W03_authorization.StateBoundary.test_regrant_before_transaction_stale_epoch) ... ok
+test_replay_denied_before_transaction (test_W03_authorization.StateBoundary.test_replay_denied_before_transaction) ... ok
+test_takeover_revocation_denies_no_generation_change (test_W03_authorization.StateBoundary.test_takeover_revocation_denies_no_generation_change) ... ok
+test_backup_current_permission_rechecked (test_state_recovery.TestW02.test_backup_current_permission_rechecked) ... ok
+test_cas_idempotence_conflict (test_state_recovery.TestW02.test_cas_idempotence_conflict) ... ok
+test_crash_after_commit_no_duplicate (test_state_recovery.TestW02.test_crash_after_commit_no_duplicate) ... ok
+test_crash_before_commit (test_state_recovery.TestW02.test_crash_before_commit) ... ok
+test_current_revocation_and_scope (test_state_recovery.TestW02.test_current_revocation_and_scope) ... ok
+test_fence_clone_and_stale_physical_copy (test_state_recovery.TestW02.test_fence_clone_and_stale_physical_copy) ... ok
+test_import_isolation_and_revocation (test_state_recovery.TestW02.test_import_isolation_and_revocation) ... ok
+test_no_real_dispatch_or_acceptance (test_state_recovery.TestW02.test_no_real_dispatch_or_acceptance) ... ok
+test_project_isolation_and_immutable (test_state_recovery.TestW02.test_project_isolation_and_immutable) ... ok
+test_revocation_before_commit_rollback (test_state_recovery.TestW02.test_revocation_before_commit_rollback) ... ok
+test_stale_backup_unknown_effect_never_replayed (test_state_recovery.TestW02.test_stale_backup_unknown_effect_never_replayed) ... ok
+test_tampered_backup_and_watermark (test_state_recovery.TestW02.test_tampered_backup_and_watermark) ... ok
+test_three_ledgers_and_four_categories (test_state_recovery.TestW02.test_three_ledgers_and_four_categories) ... ok
+test_command_shape_only (test_synthetic.Tests.test_command_shape_only) ... ok
+test_echo (test_synthetic.Tests.test_echo) ... ok
+test_explicit_synthetic (test_synthetic.Tests.test_explicit_synthetic) ... ok
+test_invalid (test_synthetic.Tests.test_invalid) ... ok
+test_replacement (test_synthetic.Tests.test_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.913s
+
+OK

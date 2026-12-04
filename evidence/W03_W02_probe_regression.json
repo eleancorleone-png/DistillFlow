@@ -1,0 +1,225 @@
+{
+  "source_sha256": "bfae0e18513d78be483da0c1b852ba9f4d84375a443481177ef5e93a86f4f6d0",
+  "prior_declared_count": 45,
+  "prior_record_count": 45,
+  "actual_count": 45,
+  "actual_passed": 45,
+  "exact_prior_results_match": true,
+  "results": [
+    {
+      "case": "restore_exact_all_categories_and_revision",
+      "pass": true
+    },
+    {
+      "case": "restore_exact_private_and_binary_bytes",
+      "pass": true
+    },
+    {
+      "case": "command_evidence_inert_and_exact",
+      "pass": true
+    },
+    {
+      "case": "restricted_no_write",
+      "pass": true,
+      "reason": "denied"
+    },
+    {
+      "case": "ordinary_import_exact_allowed_categories",
+      "pass": true
+    },
+    {
+      "case": "ordinary_import_local_only_omitted",
+      "pass": true,
+      "reason": "denied"
+    },
+    {
+      "case": "ordinary_import_wrong_project",
+      "pass": true,
+      "reason": "denied"
+    },
+    {
+      "case": "ordinary_import_no_command_authority",
+      "pass": true
+    },
+    {
+      "case": "no_promotion_before_fence",
+      "pass": true,
+      "reason": "takeover_continuity_unconfirmed"
+    },
+    {
+      "case": "wrong_external_digest",
+      "pass": true,
+      "reason": "package_binding_mismatch"
+    },
+    {
+      "case": "corrupt_preview_negative_acl",
+      "pass": true,
+      "reason": "watermark_mismatch"
+    },
+    {
+      "case": "corrupt_restore_negative_acl",
+      "pass": true,
+      "reason": "watermark_mismatch"
+    },
+    {
+      "case": "corrupt_preview_negative_project_revision",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "case": "corrupt_restore_negative_project_revision",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "case": "corrupt_preview_duplicate_artifact",
+      "pass": true,
+      "reason": "duplicate_identity"
+    },
+    {
+      "case": "corrupt_restore_duplicate_artifact",
+      "pass": true,
+      "reason": "duplicate_identity"
+    },
+    {
+      "case": "corrupt_preview_negative_command_revision",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "corrupt_restore_negative_command_revision",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "corrupt_preview_invalid_ledger_event",
+      "pass": true,
+      "reason": "ledger_mismatch"
+    },
+    {
+      "case": "corrupt_restore_invalid_ledger_event",
+      "pass": true,
+      "reason": "ledger_mismatch"
+    },
+    {
+      "case": "corrupt_preview_acl_above_watermark",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "case": "corrupt_restore_acl_above_watermark",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "case": "corrupt_preview_duplicate_command_revision",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "corrupt_restore_duplicate_command_revision",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "corrupt_preview_ledger_sequence_gap",
+      "pass": true,
+      "reason": "watermark_mismatch"
+    },
+    {
+      "case": "corrupt_restore_ledger_sequence_gap",
+      "pass": true,
+      "reason": "watermark_mismatch"
+    },
+    {
+      "case": "corrupt_preview_wrong_command_evidence_ref",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "corrupt_restore_wrong_command_evidence_ref",
+      "pass": true,
+      "reason": "command_result_mismatch"
+    },
+    {
+      "case": "ordinary_import_duplicate_rejected",
+      "pass": true,
+      "reason": "duplicate_identity"
+    },
+    {
+      "case": "failed_publish_no_target_or_temp",
+      "pass": true
+    },
+    {
+      "case": "live_unchanged_after_restore_import_fault",
+      "pass": true
+    },
+    {
+      "case": "old_writer_fenced_even_for_replay",
+      "pass": true,
+      "reason": "writer_fenced_or_restricted"
+    },
+    {
+      "case": "old_lease_not_drained",
+      "pass": true,
+      "reason": "takeover_continuity_unconfirmed"
+    },
+    {
+      "case": "stale_checkpoint_not_promotable",
+      "pass": true,
+      "reason": "takeover_continuity_unconfirmed"
+    },
+    {
+      "case": "blank_owner_scope",
+      "pass": true,
+      "reason": "takeover_continuity_unconfirmed"
+    },
+    {
+      "case": "invalid_token",
+      "pass": true,
+      "reason": "takeover_not_authorized"
+    },
+    {
+      "case": "superseded_grant",
+      "pass": true,
+      "reason": "takeover_not_authorized"
+    },
+    {
+      "case": "unique_next_generation",
+      "pass": true
+    },
+    {
+      "case": "consumed_token",
+      "pass": true,
+      "reason": "takeover_not_authorized"
+    },
+    {
+      "case": "other_restored_copy_not_writer",
+      "pass": true,
+      "reason": "writer_fenced_or_restricted"
+    },
+    {
+      "case": "old_source_not_writer",
+      "pass": true,
+      "reason": "writer_fenced_or_restricted"
+    },
+    {
+      "case": "exact_replay_all_commands_after_takeover",
+      "pass": true
+    },
+    {
+      "case": "second_recovery_unique_generation_3",
+      "pass": true
+    },
+    {
+      "case": "unresolved_unknown_cost_quarantines_takeover",
+      "pass": true,
+      "reason": "takeover_continuity_unconfirmed"
+    },
+    {
+      "case": "unknown_cost_no_replay",
+      "pass": true,
+      "reason": "denied"
+    }
+  ]
+}

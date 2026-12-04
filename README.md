@@ -7,3 +7,12 @@ Recovery publishes a separate restricted SQLite file without overwrite, with cur
 FixtureAuthority is trusted in-process test infrastructure, not production authentication, durable external fencing, independent real-effect evidence or cross-process security. Persistence refers to the isolated SQLite data file, not external authority restart. Crash and publication tests use exception injection, not actual process/power failure. Hard-link publication and SQLite behavior observed on Linux only. Real export classification, object-level ACL, external stores, partial/gapped continuity reconstruction, real budget and runtime qualification remain unestablished. All U gates remain open. Original W01 inventory remains parent evidence.
 
 Validation: `python -S -B -m unittest discover -s tests -p 'test_W02_remediation.py' -v`; existing affected W02 `test_state_recovery.py` and W01 `test_synthetic.py` suites only. No formal experiments or automatic W03 transition.
+
+### W03 isolated authorization candidate
+
+`control.FixturePolicy` and `execution.SyntheticBroker` implement only trusted,
+in-process virtual operations. The same authority serializes grant changes with
+SQLite State writes, recovery publication and the virtual broker effect. See
+`contracts/W03_scope.json` for exact scope and limits. No OS tool, actual file
+broker, real egress, production approval, runtime gate or formal acceptance is
+activated. Run `python -S -B -m unittest discover -s tests -v` offline.

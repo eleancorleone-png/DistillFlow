@@ -1,0 +1,53 @@
+{
+  "status": "passed_bounded_synthetic_candidate_tests",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "dependency_installation": false
+  },
+  "bindings_verified": {
+    "direct_hashes": 13,
+    "D2_source_hashes": 3,
+    "source_hashes": 4,
+    "plan_record_exact": true,
+    "W02_candidate_manifest_count": 27,
+    "W02_parent_manifest_count": 24,
+    "W02_original_delta_exact": true,
+    "W02_bundle_tree_exact": true,
+    "W02_receipt_preserve_exact": true,
+    "remote_checked": false
+  },
+  "test_run": {
+    "command": "python -S -B -m unittest discover -s tests -v",
+    "passed": 45,
+    "failed": 0,
+    "W01_W02_existing": 28,
+    "W03_new": 17,
+    "exit_code": 0
+  },
+  "prior_W02_probe_regression": {
+    "count": 45,
+    "passed": 45,
+    "exact_prior_results_match": true,
+    "independence_claim": false
+  },
+  "DF6-W03-PRE-01": {
+    "original_reproduced": true,
+    "candidate_status": "corrected_pending_independent_review",
+    "cases": [
+      "test_pre01_revoke_before_transaction",
+      "test_create_revoked_during_insert_rolls_back",
+      "test_regrant_before_transaction_stale_epoch",
+      "test_all_submit_paths_revocation_at_commit",
+      "test_replay_denied_before_transaction",
+      "test_materialization_revocation_regrant",
+      "test_takeover_revocation_denies_no_generation_change"
+    ],
+    "denial_no_business_mutation": true,
+    "audit_receipt_expected": true
+  },
+  "formal_experiments_executed": 0,
+  "paid_calls": false,
+  "runtime_gate_changes": false
+}
