@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "artifact_type": "distillflow_current_project_state",
+  "generated_at": "2026-12-04",
+  "generation_basis": "new_repository_initialization_from_verified_owner_instructions_and_bound_W04_R2_handoff",
+  "historical_recovery_claim": false,
+  "project": "DistillFlow",
+  "repository": {
+    "full_name": "eleancorleone-png/DistillFlow",
+    "id": 1483442645,
+    "visibility": "public",
+    "permissions_verified": {
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "pull": true,
+      "triage": true
+    },
+    "initial_remote_state": "verified_empty",
+    "initial_default_branch": "main",
+    "working_branch": "dev-handoff",
+    "working_branch_created_by": "HANDOFF-BOOTSTRAP-002"
+  },
+  "repository_lifecycle": {
+    "old_repository": "deleted",
+    "new_repository": "intentionally_empty_before_initialization",
+    "restore_old_repository": false,
+    "require_old_head": false,
+    "historical_old_head": "bde61f2adfa578d73f6dd8b9f5ae4ea1f25a2fae",
+    "historical_old_head_is_current_baseline": false,
+    "legacy_prototype_as_baseline": false
+  },
+  "formal_baseline": {
+    "prd": "V1.0",
+    "architecture": "011-D2",
+    "requirement_count": 29,
+    "assertion_count": 54,
+    "formal_experiment_count": 68,
+    "formal_experiments_status": "not_run",
+    "formal_experiments_executed": 0
+  },
+  "phase_status": {
+    "phase5_formal_pass": false,
+    "phase6_planning_exception_approved": true,
+    "ordinary_phase6_release": false,
+    "runtime_authorized": false,
+    "acceptance_issued": false,
+    "stage6_authorized": false,
+    "phase7_authorized": false
+  },
+  "workstreams": {
+    "W01_local_skeleton_accepted": true,
+    "W02_candidate_ready_for_independent_review": true,
+    "W02_accepted": true,
+    "W02_implementation_authorized": false,
+    "W03_candidate_ready_for_independent_review": true,
+    "W03_independent_review": "accepted_bounded_synthetic",
+    "W03_accepted": true,
+    "W03_authorized": false,
+    "W04_candidate_ready_for_independent_review": true,
+    "W04_independent_review": "R2_pending",
+    "W04_accepted": false,
+    "W04_implementation_authorized": false,
+    "W04_remediation_authorized": false,
+    "W05_authorized": false
+  },
+  "current_task": {
+    "task_id": "DF6_W04_R2_001",
+    "status": "candidate_ready_for_independent_rereview",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
+    "review_handoff_id": "DF6-W04-IR-R2-HO-001-2026-12-04",
+    "review_scope": "bounded_W04_R2_residual_only",
+    "review_focus": [
+      "DF6-W04-IR-01-R1"
+    ],
+    "review_execution_started_by_bootstrap": false,
+    "review_acceptance": "pending_independent_rereview_and_owner_decision"
+  },
+  "authority_record": {
+    "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
+    "bootstrap_authorized_scope": "initialize_new_empty_repository_handoff_files_and_archive_initialization_evidence_only",
+    "W04_R2_remediation_receipt": "DF6-W04-R2-001-2026-12-04",
+    "W04_R2_remediation_approval_target": "DF6-W04-IR-R1-001-2026-12-04#/bounded_remediation_proposal",
+    "W04_R2_remediation_owner_approved": true,
+    "W04_R2_remediation_scope": "isolated_W04_R1_residual_only",
+    "current_bootstrap_does_not_authorize_review_execution": true,
+    "automatic_remediation": false,
+    "automatic_W05_transition": false
+  },
+  "runtime_gates": {
+    "U01": "open",
+    "U02": "open",
+    "U03": "open",
+    "U04": "open",
+    "U05": "open",
+    "U06": "open",
+    "U07": "open",
+    "U08": "open"
+  },
+  "findings": {
+    "DF12-AUD-01": "closed_static",
+    "DF12-AUD-02": "closed_static",
+    "DF12-AUD-03": "changes_required",
+    "DF12-AUD-04": "changes_required",
+    "DF12-AUD-05": "closed_static",
+    "DF12-AUD-06": "closed_static",
+    "DF12-AUD-07": "insufficient_evidence",
+    "DF12-AUD-08": "closed_static"
+  },
+  "blocking_evidence_tasks": {
+    "DF6-E03": {
+      "finding": "DF12-AUD-03",
+      "status": "open",
+      "depends_on": [
+        "DF6-W07",
+        "DF6-W11"
+      ]
+    },
+    "DF6-E04": {
+      "finding": "DF12-AUD-04",
+      "status": "open",
+      "depends_on": [
+        "DF6-W08",
+        "DF6-W09",
+        "DF6-W11"
+      ]
+    },
+    "release_task": "DF6-W14",
+    "release_dependencies": [
+      "DF6-W10",
+      "DF6-W12",
+      "DF6-W13",
+      "DF6-E03",
+      "DF6-E04"
+    ],
+    "R3": "Mandatory independent differential qualification before routine historical corpus replacement; no blanket legacy product format requirement."
+  },
+  "IMPL_L05": {
+    "status": "partial_targeted_qualification_no_corpus_replacement",
+    "mode": "regression_only",
+    "reported_mapping_entries": 65,
+    "reported_mapping_split": {
+      "counterexamples": 37,
+      "controls": 28
+    },
+    "historical_execution_count": 19,
+    "retired_cases": 0,
+    "count_scope": "offline synthetic source projections, not formal experiments"
+  },
+  "candidate_evidence": {
+    "review_package": "DF6_W04_R2_001_Review_Package.zip",
+    "review_package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+    "review_package_entries": 54,
+    "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+    "candidate_manifest_entries": 39,
+    "candidate_manifest_entries_verified": 39,
+    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+    "git_bundle_verified": true,
+    "git_bundle_ref": "refs/heads/w04-r2",
+    "git_bundle_head": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368d407dc30ab1f8",
+    "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
+    "parent_rereview_receipt_sha256": "37dfb0c3b8576c16038b0c514bdbf83d08c90e9672323417213770e059a8eb06",
+    "parent_rereview_evidence_package_sha256": "114c0da7e4bd3a63e5b7c4f48a456fce8f468e80bb04f426c1c1301ad209b471",
+    "parent_review_package_sha256": "bdc1ff9f40ea732e0e0ca9f8830471c461ef78fe34c4fa3a37fba09bb1ec901b"
+  },
+  "reported_validation": {
+    "evidence_source": "DF6_W04_R2_001_Remediation_Receipt.json",
+    "classification": "implementation_reported_not_independently_reexecuted_during_bootstrap",
+    "original_W04_tests": {
+      "passed": 20,
+      "total": 20
+    },
+    "R1_targeted_tests": {
+      "passed": 11,
+      "total": 11
+    },
+    "R2_targeted_tests": {
+      "passed": 8,
+      "total": 8
+    },
+    "affected_W02_W03_regression": {
+      "passed": 44,
+      "total": 44
+    },
+    "original_independent_probes_rerun_by_implementer": {
+      "passed": 6,
+      "total": 6
+    },
+    "R1_independent_probes_rerun_by_implementer": {
+      "passed": 4,
+      "total": 4
+    },
+    "formal_experiments": 0,
+    "independent_acceptance": false
+  },
+  "archive": {
+    "handoff_files_archive": "to_be_verified_by_HANDOFF-BOOTSTRAP-002",
+    "candidate_git_bundle_archive": "pending_separate_authorized_archive",
+    "candidate_source_code_imported_to_new_repository": false,
+    "W04_review_execution": false,
+    "W05_transition": false
+  }
+}

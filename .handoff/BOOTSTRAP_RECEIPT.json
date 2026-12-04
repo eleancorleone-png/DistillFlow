@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "repository_bootstrap_receipt",
+  "task_id": "HANDOFF-BOOTSTRAP-002",
+  "status": "prepared_remote_write_pending",
+  "generated_at": "2026-12-04",
+  "repository": {
+    "full_name": "eleancorleone-png/DistillFlow",
+    "id": 1483442645,
+    "visibility": "public",
+    "permissions": {
+      "admin": true,
+      "push": true
+    },
+    "preflight_state": "verified_empty",
+    "preflight_default_branch": "main",
+    "preflight_existing_branches": [],
+    "target_branch": "dev-handoff"
+  },
+  "input_verification": {
+    "review_package": {
+      "file": "DF6_W04_R2_001_Review_Package.zip",
+      "expected_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+      "actual_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+      "match": true,
+      "archive_entries": 54
+    },
+    "candidate_manifest": {
+      "expected_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+      "actual_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+      "entries": 39,
+      "verified_entries": 39,
+      "failed_entries": 0
+    },
+    "git_bundle": {
+      "expected_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+      "actual_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+      "match": true,
+      "bundle_verified": true,
+      "ref": "refs/heads/w04-r2",
+      "head": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+      "parent": "f84008947938fa1423bd882e1c38d840aa10884a"
+    },
+    "parent_evidence_hashes_verified": {
+      "parent_rereview_receipt": "37dfb0c3b8576c16038b0c514bdbf83d08c90e9672323417213770e059a8eb06",
+      "parent_rereview_evidence_package": "114c0da7e4bd3a63e5b7c4f48a456fce8f468e80bb04f426c1c1301ad209b471",
+      "parent_review_package": "bdc1ff9f40ea732e0e0ca9f8830471c461ef78fe34c4fa3a37fba09bb1ec901b"
+    },
+    "validation_evidence_files_verified": 7
+  },
+  "derived_target_artifacts": {
+    ".handoff/AGENTS.md": {
+      "role": "target_derived_from_owner_instructions",
+      "sha256": "fc4133408cc9aafba68a441d2bae741a2ac8fe2f54ca3d61127545f4ba81a41d"
+    },
+    ".handoff/STATE.json": {
+      "role": "target_derived_from_verified_phase6_handoff",
+      "sha256": "64bb8f63da90751a9885fccfe8dd5f3a288ef12d4dcc98416a81424939fe9a0a"
+    },
+    ".handoff/NEXT_TASK.json": {
+      "role": "target_derived_from_bound_W04_R2_handoff",
+      "sha256": "85982c73168a9e71efc3b6d0365586a9721476c40000c1839fcd43ea15da28ab"
+    }
+  },
+  "authorization": {
+    "bootstrap_scope": "initialize_new_repository_handoff_files_and_archive_initialization_evidence_only",
+    "W04_review_execution": false,
+    "W04_implementation": false,
+    "W05_transition": false,
+    "dependency_installation": false,
+    "paid_calls": false,
+    "formal_experiments": false
+  },
+  "remote_mutation": {
+    "status": "not_started",
+    "commit_sha": null,
+    "branch_created": false,
+    "remote_readback": "pending"
+  }
+}

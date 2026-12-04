@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "next_execution_handoff",
+  "task_id": "DF6_W04_R2_001",
+  "status": "candidate_ready_for_independent_rereview",
+  "operation": "bounded_W04_R2_independent_rereview",
+  "handoff_id": "DF6-W04-IR-R2-HO-001-2026-12-04",
+  "model": "GPT-6.2",
+  "reasoning": "High",
+  "mode": "Chat",
+  "workspace": "DistillFlow / new independent review conversation",
+  "required_inputs": [
+    {
+      "file": "DF6_W04_R2_001_Review_Package.zip",
+      "sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8"
+    }
+  ],
+  "scope": "bounded_W04_R2_residual_only",
+  "focus": [
+    "DF6-W04-IR-01-R1"
+  ],
+  "authorization": {
+    "bootstrap_authorized": true,
+    "review_execution_included_in_bootstrap": false,
+    "review_execution_status": "not_started",
+    "owner_execution_command_required_before_review": true,
+    "W04_implementation_authorized": false,
+    "automatic_remediation_authorized": false,
+    "automatic_W05_transition_authorized": false
+  },
+  "executable_instruction": {
+    "execute": "DF6_W04_R2_001_Independent_Rereview_Handoff.json",
+    "verify_bindings": true,
+    "retrieval": "progressive",
+    "focus": [
+      "DF6-W04-IR-01-R1"
+    ],
+    "synthetic_validation": true,
+    "regression": "affected_W02_W03_only",
+    "on_missing_or_mismatch": "stop_and_report",
+    "repeat_phase5_review": false,
+    "dependency_installation": false,
+    "paid_calls": false,
+    "formal_experiments": false,
+    "automatic_remediation": false,
+    "automatic_W05_transition": false,
+    "preserve_pending_github_archive": true,
+    "output": "machine_readable_review_receipt",
+    "stop_after": "phase6_W04_owner_decision_pending"
+  },
+  "source_bindings": {
+    "package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368dd407dc30ab1f8",
+    "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
+    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
+    "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
+    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520"
+  },
+  "stop_after": "phase6_W04_owner_decision_pending"
+}
