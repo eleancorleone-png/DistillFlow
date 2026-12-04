@@ -41,19 +41,20 @@ class SyntheticBroker:
             p._check_ticket(op,token)
             if fault: fault('before_effect')
             p._check_ticket(op,token)
-            if not safe_resource(op.resource): p._deny(op,'unsafe_resource')
+            context=p._ticket_context(token)
+            if not safe_resource(op.resource): p._deny(op,'unsafe_resource',ticket_context=context)
             key=(op.session.project_id,op.resource)
             old=self._files.get(key)
             rev=old.revision if old else 0
             raw=old.content if old else b''
-            if op.expected_revision!=rev or op.expected_digest!=digest(raw): p._deny(op,'baseline_mismatch')
-            if old and old.classification!=op.classification: p._deny(op,'classification_mismatch')
-            if op.action!='egress' and op.destination: p._deny(op,'unexpected_destination')
-            if op.action in ('read','egress') and (old is None or op.payload): p._deny(op,'invalid_source')
+            if op.expected_revision!=rev or op.expected_digest!=digest(raw): p._deny(op,'baseline_mismatch',ticket_context=context)
+            if old and old.classification!=op.classification: p._deny(op,'classification_mismatch',ticket_context=context)
+            if op.action!='egress' and op.destination: p._deny(op,'unexpected_destination',ticket_context=context)
+            if op.action in ('read','egress') and (old is None or op.payload): p._deny(op,'invalid_source',ticket_context=context)
             if op.action=='egress' and (op.classification!='synthetic_exportable' or op.destination!='fixture:sink'):
-                p._deny(op,'egress_scope_denied')
+                p._deny(op,'egress_scope_denied',ticket_context=context)
             if op.action=='execute' and (op.resource!='tools/echo' or old is not None or op.classification!='synthetic_local_only'):
-                p._deny(op,'unsupported_tool')
+                p._deny(op,'unsupported_tool',ticket_context=context)
             # Prepare all values before claim. No untrusted callback between claim and effect.
             content=op.payload if op.action in ('write','execute') else raw
             effect=dict(action=op.action, project=op.session.project_id, operation_digest=op.binding(),
@@ -62,7 +63,7 @@ class SyntheticBroker:
                         after_revision=rev+1 if op.action=='write' else rev,
                         before_digest=digest(raw), before_size=len(raw), after_size=len(content), classification=op.classification,
                         destination=op.destination, external_effect=False)
-            p._consume(op,token)
+            effect['approval_ref']=p._consume(op,token)
             if op.action=='write': self._files[key]=FixtureFile(content,rev+1,op.classification)
             self._effects.append(effect)
             receipt=p.authority._record(op.session,op.action,'allowed_synthetic',**{k:v for k,v in effect.items() if k not in ('action','project')})
