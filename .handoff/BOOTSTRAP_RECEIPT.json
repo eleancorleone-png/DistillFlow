@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "artifact_type": "repository_bootstrap_receipt",
   "task_id": "HANDOFF-BOOTSTRAP-002",
-  "status": "prepared_remote_write_pending",
+  "status": "verified",
   "generated_at": "2026-12-04",
   "repository": {
     "full_name": "eleancorleone-png/DistillFlow",
@@ -55,7 +55,7 @@
     },
     ".handoff/STATE.json": {
       "role": "target_derived_from_verified_phase6_handoff",
-      "sha256": "64bb8f63da90751a9885fccfe8dd5f3a288ef12d4dcc98416a81424939fe9a0a"
+      "sha256": "57ed54f1633b42ed76bd9dce826562c30797f87db4c0634aa1b0dfdd6ecf49f7"
     },
     ".handoff/NEXT_TASK.json": {
       "role": "target_derived_from_bound_W04_R2_handoff",
@@ -72,9 +72,36 @@
     "formal_experiments": false
   },
   "remote_mutation": {
-    "status": "not_started",
-    "commit_sha": null,
-    "branch_created": false,
-    "remote_readback": "pending"
+    "status": "committed_and_remote_readback_verified",
+    "seed_commit_sha": "5c88a12333f9ae8b617eb04069ae0b169dd543eb",
+    "handoff_files_commit_sha": "7d1adf48b37a433f84769097765e3f5b9f3cb04d",
+    "next_task_correction_commit_sha": "0c5040f25498c0f6a3a8965a806a283426329bc4",
+    "state_archive_status_commit_sha": "55bafa04f7bc458ab5c869b88028ff91ab72abee",
+    "branch": "dev-handoff",
+    "branch_created": true,
+    "branch_head_at_readback": "55bafa04f7bc458ab5c869b88028ff91ab72abee",
+    "main_ref_pre_finalization_sha": "7d1adf48b37a433f84769097765e3f5b9f3cb04d",
+    "main_ref_fast_forward_required": true,
+    "remote_readback": {
+      "status": "verified",
+      "verified_commit_sha": "55bafa04f7bc458ab5c869b88028ff91ab72abee",
+      "files": {
+        ".handoff/AGENTS.md": {
+          "git_blob_sha": "39aad062d4f8530e3961c38ce653e072a942b3a2",
+          "sha256": "fc4133408cc9aafba68a441d2bae741a2ac8fe2f54ca3d61127545f4ba81a41d",
+          "match": true
+        },
+        ".handoff/STATE.json": {
+          "git_blob_sha": "9c7971e1ad6092053028804664b211796557ff38",
+          "sha256": "57ed54f1633b42ed76bd9dce826562c30797f87db4c0634aa1b0dfdd6ecf49f7",
+          "match": true
+        },
+        ".handoff/NEXT_TASK.json": {
+          "git_blob_sha": "6b9501bdf39c273907dc23fc0f3aacc1a984090e",
+          "sha256": "85982c73168a9e71efc3b6d0365586a9721476c40000c1839fcd43ea15da28ab",
+          "match": true
+        }
+      }
+    }
   }
 }
