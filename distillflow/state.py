@@ -221,6 +221,8 @@ CREATE TABLE record(project TEXT NOT NULL REFERENCES project(id), category TEXT 
 CREATE TABLE ledger(project TEXT NOT NULL REFERENCES project(id), kind TEXT NOT NULL,
  seq INTEGER NOT NULL, correlation_id TEXT NOT NULL, event TEXT NOT NULL, body BLOB NOT NULL,
  PRIMARY KEY(project,kind,seq));
+CREATE TABLE w04_state(id INTEGER PRIMARY KEY CHECK(id=1), body BLOB NOT NULL);
+CREATE TABLE w04_journal(seq INTEGER NOT NULL, project TEXT NOT NULL REFERENCES project(id), kind TEXT NOT NULL, event TEXT NOT NULL, acl_revision INTEGER NOT NULL, body BLOB NOT NULL, PRIMARY KEY(seq,kind));
 CREATE TABLE command(project TEXT NOT NULL REFERENCES project(id), principal TEXT NOT NULL,
  id TEXT NOT NULL, request_hash TEXT NOT NULL, result BLOB NOT NULL, PRIMARY KEY(project,principal,id));
 '''
@@ -237,7 +239,7 @@ class State:
                 raise StateError('invalid_new_store')
             lineage = uuid.uuid4().hex
             generation = authority.bootstrap(self.path, lineage)
-            self._db = sqlite3.connect(self.path, isolation_level=None)
+            self._db = sqlite3.connect(self.path, isolation_level=None, check_same_thread=False)
             self._db.executescript(DDL)
             self._db.execute('INSERT INTO instance VALUES(?,?,?,0)', (lineage, generation, SCHEMA))
         else:
@@ -246,12 +248,14 @@ class State:
             if not self.path.is_file():
                 raise StateError('store_missing')
             mode = 'ro&immutable=1' if restricted else 'rw'
-            self._db = sqlite3.connect(self.path.as_uri()+'?mode='+mode, uri=True, isolation_level=None)
+            self._db = sqlite3.connect(self.path.as_uri()+'?mode='+mode, uri=True, isolation_level=None, check_same_thread=False)
         try:
             self._db.execute('PRAGMA foreign_keys=ON')
             self.lineage, self.generation, schema, _ = self._db.execute('SELECT * FROM instance').fetchone()
             if schema != SCHEMA:
                 raise StateError('schema_mismatch')
+            if self._db.execute("SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('w04_state','w04_journal')").fetchone()[0]!=2:
+                raise StateError('w04_schema_missing_no_migration_authorized')
             if not restricted:
                 self._assert_writer()
                 authority.acquire(self._lease)
@@ -457,6 +461,8 @@ class State:
     def export_project(self, session):
         """Fixture scope grants are whole-project only; no cross-project export."""
         self._check(session,'export')
+        if self._db.execute('SELECT 1 FROM w04_state').fetchone():
+            raise StateError('w04_export_requires_qualified_projection')
         self._db.execute('BEGIN')
         try:
             revision,data=self._project_data(session,exporting=True)
@@ -476,6 +482,8 @@ class State:
         Deliberately not a physical DB backup or production RestoreManifest.
         """
         self._check(session,'backup'); self._assert_writer(); self.authority.check_water(self._water())
+        if self._db.execute('SELECT 1 FROM w04_state').fetchone():
+            raise StateError('w04_backup_requires_qualified_continuity')
         self._db.execute('BEGIN')
         try:
             revision,data=self._project_data(session)

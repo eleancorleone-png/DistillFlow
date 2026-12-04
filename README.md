@@ -16,3 +16,7 @@ SQLite State writes, recovery publication and the virtual broker effect. See
 `contracts/W03_scope.json` for exact scope and limits. No OS tool, actual file
 broker, real egress, production approval, runtime gate or formal acceptance is
 activated. Run `python -S -B -m unittest discover -s tests -v` offline.
+
+### W04 isolated lifecycle and metering candidate
+
+`Lifecycle` and `Meter` use the existing State transaction and fixture authority lock. `FixtureEvidence` is a separate trusted synthetic observer registry; `IndependentCollector` seals per-arm physical event directories and reconciles candidate logs. See `contracts/W04_scope.json` for the exact bounded interface and deferred limitations. W04 logical export/backup is deliberately blocked after profile configuration, because the W02 format cannot represent shared accounting or qualify W04 recovery. No W03 broker integration, actual dispatch, provider billing, deployment qualification or acceptance issuance. Run `python -S -B -m unittest discover -s tests -p 'test_W04.py' -v` for the W04 fixture suite.

@@ -1,0 +1,13 @@
+{
+  "revision": "W04-001-candidate",
+  "plan": "013-P1/DF6-W04",
+  "parent_revision": "cc3473815253806abd3007454861872d737443a6",
+  "primary_requirements": ["FR-10", "NFR-02", "NFR-03", "NFR-09"],
+  "scope": "isolated_W04_synthetic_only",
+  "interfaces": ["lifecycle.Lifecycle", "lifecycle.Dispatch", "lifecycle.FixtureEvidence", "meter.Meter", "meter.IndependentCollector"],
+  "implementation_choices": ["Single State-owned SQLite snapshot and append-only revision journal with operation, cost and diagnostic acceptance-invalidation entries; not integrated into W02 export format", "Synthetic named disjoint coverage segments, fixed integer accounting units, immutable lifetime multi-level budget profile with verification reserve", "Conservative project-wide stable effect slot; no same-attempt provider idempotent replay or cross-account retry", "One physical claim record per attempt, no real send capability, qualified synthetic terminal evidence required to retry an ambiguous claim", "Independent in-memory fixture observation registration and per-arm sealed physical event directory; candidate logs cannot reduce independently observed totals"],
+  "limitations": ["W04 lifecycle is a separate synthetic control boundary; W03 virtual broker remains unchanged and is not a real dispatch adapter", "W04-configured stores reject W02 logical export/backup instead of silently dropping shared accounting or claiming takeover continuity; W02-only stores remain supported, older on-disk schema not migrated", "No production identity, trusted persistent evidence service, cross-process/Windows fencing, actual billing or process fault/resource qualification", "Conservative global freeze on unresolved conflicts; no automatic conflict resolution or budget profile reauthorization; bounded unknown exposures are charged conservatively", "Synthetic coverage segments and lifetime budgets only; no real currency/FX, fixed shared pool allocation, period close/renewal policy, provider revision semantics or formal successful-task cost calculation", "Measurement interface is collection and physical directory reconciliation only; full fragment allocation, necessity, ACL timeline and independent dependency-domain qualification remain W07/W11 and DF6-E03", "Journal stores full fixture snapshots; resource scaling and retention are not qualified"],
+  "formal_experiments": false,
+  "external_effects": false,
+  "independent_acceptance": false
+}
