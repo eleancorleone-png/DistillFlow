@@ -75,6 +75,31 @@ class Meter:
                 if any(key(e['project'],e['attempt'],e['segment']) not in coverage for e in row['edges']): return False
         return True
 
+    def _reject_batch(self,d,qualified,conflicts):
+        # Qualification and effect publication are separate: keep every new
+        # verified observation even when the staged allocation is rejected.
+        # Previously observed effective/stale/rejected records are immutable.
+        history=d.get('settlement_history',[])
+        known={canonical(h['record']) for h in history}
+        known.update(canonical(row) for row in d['settlements'].values())
+        known.update(canonical(c['record']) for c in d['conflicts']
+                     if c.get('kind') in ('settlement_conflict','coverage_conflict','dependency_conflict'))
+        added=False
+        for k,row in sorted(qualified,key=lambda item:item[0]):
+            raw=canonical(row)
+            if raw not in known:
+                d.setdefault('settlement_history',[]).append(dict(disposition='rejected',record=row)); known.add(raw); added=True
+        new_conflict=False
+        for record in sorted(conflicts,key=canonical):
+            if record not in d['conflicts']:
+                new_conflict=True
+                self.core._record_conflict(d,record)
+        # A batch rejected by an already retained conflict can still introduce
+        # new evidence. Keep diagnostic revisions fail-closed for that change.
+        if added and not new_conflict:
+            self._invalidate_all(d)
+        return ['conflict']*len(qualified)
+
     def settle_batch(self,s,rows):
         """Atomic fixture-only requalification of distinct full line revisions.
         No partial effect: invalid final dependency graph or conflicting
@@ -92,12 +117,14 @@ class Meter:
             index={}
             for row in [h['record'] for h in history]+list(lines.values()):
                 index.setdefault((key(row['account'],row['statement'],row['line']),row['revision']),[]).append(row)
+            rejected={canonical(h['record']) for h in history if h['disposition']=='rejected'}
             results=[]; affected=set(); changed=[]; conflict_records=[]
             for k,row in qualified:
                 old=lines.get(k); revision=row['revision']; period=row['period']
                 known=index.get((k,revision),[])
                 retained=[c for c in d['conflicts'] if c.get('identity')==k and c.get('kind') in ('settlement_conflict','coverage_conflict','dependency_conflict') and c.get('record',{}).get('revision')==revision]
                 if old==row: results.append('duplicate'); continue
+                if canonical(row) in rejected: results.append('conflict'); continue
                 if row in known: results.append('duplicate_historical'); continue
                 if any(c['record']==row for c in retained):
                     conflict_records.extend(c for c in retained if c['record']==row); results.append('conflict'); continue
@@ -113,21 +140,20 @@ class Meter:
                 affected.update((e['project'],period) for e in row['edges'])
                 if old: affected.update((e['project'],old['period']) for e in old['edges'])
                 if row['unallocated'] or (old and old['unallocated']): affected.update((json.loads(p)[0],period) for p in staged['period_revisions'])
-            if conflict_records:
-                for record in conflict_records: self.core._record_conflict(d,record)
-                return ['conflict']*len(rows)
+            if 'conflict' in results:
+                return self._reject_batch(d,qualified,conflict_records)
             # Check coverage on the final staged graph, not transient order.
             for k,old,row in changed:
                 other_finals={x for sk,st in lines.items() if sk!=k for x in st['final_segments']}
                 seen={key(e['project'],e['attempt'],e['segment']) for e in row['edges']}
                 if other_finals.intersection(row['final_segments']) or (not row['parent'] and not old and other_finals.intersection(seen)):
-                    self.core._record_conflict(d,dict(kind='coverage_conflict',identity=k,record=row)); return ['conflict']*len(rows)
+                    conflict_records.append(dict(kind='coverage_conflict',identity=k,record=row))
+            if conflict_records:
+                return self._reject_batch(d,qualified,conflict_records)
             if not self._graph_valid(lines):
                 # Retain the qualified but incompatible revision evidence.
                 # Effective allocations and reservations remain unchanged.
-                for k,old,row in changed:
-                    self.core._record_conflict(d,dict(kind='dependency_conflict',identity=k,record=row))
-                return ['conflict']*len(rows)
+                return self._reject_batch(d,qualified,[dict(kind='dependency_conflict',identity=k,record=row) for k,old,row in changed])
             if changed:
                 all_finals={x for row in lines.values() for x in row['final_segments']}
                 for a in staged['attempts'].values():
