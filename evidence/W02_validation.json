@@ -1,0 +1,75 @@
+{
+  "scope": "bounded offline synthetic self-validation, not independent review",
+  "commands": [
+    {
+      "command": "python -S -B -m unittest discover -s tests -p 'test_state_recovery.py' -v",
+      "exit_code": 0,
+      "tests": 13,
+      "passed": 13,
+      "test_ids": [
+        "test_backup_current_permission_rechecked",
+        "test_cas_idempotence_conflict",
+        "test_crash_after_commit_no_duplicate",
+        "test_crash_before_commit",
+        "test_current_revocation_and_scope",
+        "test_fence_clone_and_stale_physical_copy",
+        "test_import_isolation_and_revocation",
+        "test_no_real_dispatch_or_acceptance",
+        "test_project_isolation_and_immutable",
+        "test_revocation_before_commit_rollback",
+        "test_stale_backup_unknown_effect_never_replayed",
+        "test_tampered_backup_and_watermark",
+        "test_three_ledgers_and_four_categories"
+      ]
+    },
+    {
+      "command": "python -S -B -m unittest discover -s tests -p test_synthetic.py -v",
+      "exit_code": 0,
+      "tests": 5,
+      "passed": 5,
+      "test_ids": [
+        "test_command_shape_only",
+        "test_echo",
+        "test_explicit_synthetic",
+        "test_invalid",
+        "test_replacement"
+      ]
+    }
+  ],
+  "host": "Linux",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "formal_experiments": 0,
+  "actual_process_crash": false,
+  "windows_qualified": false,
+  "automatic_remediation": false,
+  "binding_checks": {
+    "handoff_sha256": true,
+    "implementation_receipt_sha256": true,
+    "parent_receipt_sha256": true,
+    "plan_sha256": true,
+    "manifest_sha256": true,
+    "git_bundle_sha256": true,
+    "source/D2/01_Architecture.md": true,
+    "source/D2/02_Contracts.md": true,
+    "source/D2/03_Selection_and_Evidence.md": true,
+    "source/P9/16_Targeted_Acceptance_Contract.md": true,
+    "package": true,
+    "receipt": true,
+    "preserve": true,
+    "blocking": true,
+    "plan_W02": true,
+    "D2_archive": true,
+    "D2_manifest": true,
+    "D2/01_Architecture.md": true,
+    "D2_cross/01_Architecture.md": true,
+    "D2/02_Contracts.md": true,
+    "D2_cross/02_Contracts.md": true,
+    "D2/07_Recovery_Dispatch_and_Accounting.md": true,
+    "candidate_exact": true,
+    "candidate_hashes": true
+  },
+  "parent_bundle_verify": true,
+  "parent_git_fsck": true,
+  "parent_git_blob_equality": 20
+}

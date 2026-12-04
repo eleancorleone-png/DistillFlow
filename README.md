@@ -1,3 +1,7 @@
-# DistillFlow W01
+# DistillFlow W02 isolated candidate
 
-Isolated greenfield interface skeleton, D2 L-direct target. No production runtime, persistence, dispatch, authorization enforcement, dependency installation or gateway. Run only `python -m unittest discover -s tests -v` from root. Current host is not Windows qualification. All proposed components remain unqualified.
+Parent: accepted isolated W01 skeleton. D2 L-direct comparison target, not Windows-qualified. W02 adds a bounded standard-library SQLite implementation, project-scoped immutable BLOBs, CAS/command replay, three synthetic observation ledgers, four-category logical export/backup and isolated recovery/import previews. No actual provider, dispatch, acceptance issuance, credential handling, fee settlement, deployment or productive recovery takeover.
+
+FixtureAuthority and Session represent synthetic trusted inputs, not production authentication, object-level ACL enforcement, durable external fencing or cross-process security. All fixtures are synthetic only. The current generation guard is in-memory, and no new generation can be activated after fencing. The backup is a consistent logical per-project snapshot, not a production physical backup; recovered/imported data remains in a restricted in-memory preview and is not materialized into a target project. Arbitrary fixture record bodies are not safe for real data or real exports. Crash tests use exception injection, not process/power failure. A physical stale-copy rollback is tested with an independent in-memory high-water value. External effect continuity and independently verified takeover, actual SQLite/VFS/Windows behavior, and fine-grained permissions are unqualified and fail closed at the scope boundary.
+
+Run only `python -S -B -m unittest discover -s tests -v`. All proposed components remain unqualified. Original W01 inventory is retained as parent evidence, not an updated claim about W02.
