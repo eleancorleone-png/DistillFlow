@@ -1,0 +1,39 @@
+{
+  "revision": "W05-001-candidate",
+  "plan": "013-P1/DF6-W05",
+  "parent_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+  "scope": "isolated_W05_synthetic_only",
+  "evidence_kind": "synthetic_only",
+  "primary_requirements": ["FR-01", "FR-07"],
+  "assertions_in_scope": ["FR-01-MAIN", "FR-07-MAIN"],
+  "interfaces": {
+    "adapter_capability_record": "channels.AdapterCapability",
+    "qualification_record": "channels.Qualification",
+    "synthetic_adapter": "channels.SyntheticEndpoint with synthetic.EchoFixture",
+    "scoped_route_approval": "channels.RouteApproval",
+    "route_decision": "channels.RouteDecision",
+    "provider_route_receipt": "channels.ProviderRouteReceipt",
+    "fallback_reason_and_cost": "channels.FallbackRecord",
+    "retry_mapping": "channels.map_retry"
+  },
+  "fixture_policy": {
+    "channel_kind": "synthetic",
+    "protocol_version": "1",
+    "capabilities": ["text_echo", "multiline_text"],
+    "qualification": "Current supported_and_authorized fixture record bound to the exact versioned capability, including price and limits.",
+    "approval": "Current fixture approval bound to the request digest, project and task revision, capability digests, fixture policy and cost limit.",
+    "selection": "Exact named channel or lowest fixed fixture attempt cost among eligible channels, then channel ID for ties.",
+    "fallback": "One explicit named alternate with fresh scoped approval, after an unavailable named channel or evidenced retryable no-effect fixture result. Re-evaluate capability, availability, qualification and remaining fixture budget.",
+    "cost": "Fixed integer fixture units. Full fixture success cost includes any prior known fixture attempt cost. Ambiguous effects and their costs remain unknown.",
+    "retry": "Map normalized fixture errors to control hints only. A hint cannot execute a retry or confer authorization."
+  },
+  "limitations": [
+    "Trusted in-process fixture records, with scenario-local immutable receipts and a fixture clock supplied by the caller.",
+    "Fixture input limit counts characters. The fixture models no tokenizer, parameter negotiation, runtime eligibility, real performance, real pricing or billing.",
+    "Fixture success is an echo result only. Independent requirement acceptance and formal successful-task cost comparison remain pending.",
+    "W05 uses no State, Lifecycle, Meter, transport, credential or dispatch interface. W04 remains authoritative for lifecycle, dispatch and accounting."
+  ],
+  "formal_experiments": false,
+  "external_effects": false,
+  "independent_acceptance": false
+}
