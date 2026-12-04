@@ -1,0 +1,67 @@
+{
+  "type": "implementer_validation_not_independent_acceptance",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "sqlite": "3.46.1"
+  },
+  "runs": [
+    {
+      "command": "python -S -B -m unittest discover -s tests -p test_W02_remediation.py -v",
+      "exit_code": 0,
+      "passed": 10,
+      "total": 10,
+      "test_ids": [
+        "test_acl_change_and_conflicting_grant",
+        "test_import_atomic_fault_and_target_collision",
+        "test_import_separate_persistent_inert",
+        "test_incomplete_project_coverage_denied",
+        "test_materialized_restore_reopen_exact",
+        "test_restore_atomic_fault_revocation",
+        "test_stale_unknown_and_missing_evidence",
+        "test_structure_five_probes_and_more",
+        "test_takeover_once_exact_history_and_replay",
+        "test_tampered_materialized_and_unregistered_clone"
+      ]
+    },
+    {
+      "command": "python -S -B -m unittest discover -s tests -p test_state_recovery.py -v",
+      "exit_code": 0,
+      "passed": 13,
+      "total": 13,
+      "test_ids": [
+        "test_backup_current_permission_rechecked",
+        "test_cas_idempotence_conflict",
+        "test_crash_after_commit_no_duplicate",
+        "test_crash_before_commit",
+        "test_current_revocation_and_scope",
+        "test_fence_clone_and_stale_physical_copy",
+        "test_import_isolation_and_revocation",
+        "test_no_real_dispatch_or_acceptance",
+        "test_project_isolation_and_immutable",
+        "test_revocation_before_commit_rollback",
+        "test_stale_backup_unknown_effect_never_replayed",
+        "test_tampered_backup_and_watermark",
+        "test_three_ledgers_and_four_categories"
+      ]
+    },
+    {
+      "command": "python -S -B -m unittest discover -s tests -p test_synthetic.py -v",
+      "exit_code": 0,
+      "passed": 5,
+      "total": 5,
+      "test_ids": [
+        "test_command_shape_only",
+        "test_echo",
+        "test_explicit_synthetic",
+        "test_invalid",
+        "test_replacement"
+      ]
+    }
+  ],
+  "formal_experiments": 0,
+  "paid_calls": false,
+  "dependency_installation": false,
+  "scope": "W02 remediation and affected W01 regression only",
+  "original_five_probes": "reproduced in test_structure_five_probes_and_more; all rejected"
+}

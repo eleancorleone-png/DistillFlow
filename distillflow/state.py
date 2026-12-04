@@ -9,11 +9,15 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+from threading import RLock
+from functools import wraps
 import uuid
 
 SCHEMA = 1
 CATEGORIES = ('user_data', 'configuration', 'memory', 'history')
 LEDGERS = ('operation', 'cost', 'acceptance')
+EVENTS = ('synthetic_observation', 'unknown_effect', 'unknown_cost', 'not_run')
+RETENTION = ('synthetic_exportable', 'synthetic_local_only')
 
 class StateError(Exception):
     pass
@@ -33,27 +37,96 @@ class Session:
     project_id: str
 
 
+def _locked(method):
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return call
+
+
 class FixtureAuthority:
     """Independent in-memory synthetic oracle; NOT an OS/identity/fencing service.
 
     Test setup explicitly supplies current ACLs and a single active writer path.
-    No public API promotes imported/restored state, and no real effects exist.
+    Only explicit externally bound synthetic recovery can promote a complete store.
+    No real effects exist.
     """
     def __init__(self):
+        self._lock = RLock()
         self._active = None
         self._grants = {}
         self._acl_revision = 0
         self._high_water = None
         self._bootstrapped = False
         self._lease = None
+        self._fenced = None
+        self._checkpoints = {}
+        self._restricted = {}
+        self._takeover_grant = None
 
+    @_locked
+    def _register_checkpoint(self, state, package):
+        # Called at a trusted live State's consistent read boundary, not by restore.
+        state._assert_writer()
+        self.check_water(state._water())
+        m = package['manifest']
+        projects = tuple(r[0] for r in state._db.execute('SELECT id FROM project ORDER BY id'))
+        unknown = tuple((r['kind'], r['seq'], r['correlation_id'], r['event'])
+                        for r in package['categories']['history']
+                        if r.get('event') in ('unknown_effect', 'unknown_cost'))
+        self._checkpoints[digest(canonical(package))] = (
+            self._active, state._water(), projects, self.acl_revision,
+            canonical(m['high_watermarks_by_ledger_and_acl']), unknown)
+
+    @_locked
+    def restricted_entry(self, path):
+        key = str(Path(path).resolve())
+        entry = self._restricted.get(key)
+        if (entry is None or not Path(key).is_file()
+                or any(Path(key+suffix).exists() for suffix in ('-wal','-shm','-journal'))
+                or digest(Path(key).read_bytes()) != entry['file_hash']):
+            raise StateError('restricted_binding_mismatch')
+        return entry
+
+    @_locked
+    def authorize_takeover(self, path, session, *, snapshot_ref, owner_scope_ref):
+        # Explicit synthetic owner fixture action. Never derived from snapshot ACL.
+        entry = self.restricted_entry(path)
+        cp = self._checkpoints.get(snapshot_ref)
+        if (not isinstance(owner_scope_ref, str) or not owner_scope_ref.strip()
+                or entry['mode'] == 'ordinary_import' or entry['snapshot_ref'] != snapshot_ref
+                or entry['session'] != session or cp is None or self._active is not None
+                or self._fenced != cp[0] or self._lease is not None
+                or cp[1] != self._high_water or cp[2] != (session.project_id,)
+                or cp[3] != self.acl_revision or cp[5]
+                or not all(self.permits(session, action) for action in ('read','backup','write'))):
+            raise StateError('takeover_continuity_unconfirmed')
+        # Coverage is exactly one complete synthetic project, all three ledgers,
+        # ACL and global write barrier; no external accounts/effects in W02.
+        receipt = {'snapshot_ref':snapshot_ref, 'prior_generation':cp[0][2],
+                   'old_instance_fence_refs':[cp[0][0]], 'new_generation':cp[0][2]+1,
+                   'owner_scope_ref':owner_scope_ref,
+                   'authoritative_current_acl_and_approval_refs':[self.acl_revision,owner_scope_ref],
+                   'coverage':[{'project':session.project_id,'capability':'synthetic_local_data_only',
+                                'source':'live_fixture_checkpoint_and_fence','start_write_seq':cp[1],
+                                'end_write_seq':self._high_water,'ledger_and_acl':json.loads(cp[4]),
+                                'gaps':[],'external_resources':[]}],
+                   'residual_quarantine':[], 'budget_reconciliation_ref':'fixture_no_external_cost_or_unknown_exposure'}
+        token = object()
+        self._takeover_grant = (token,str(Path(path).resolve()),session,snapshot_ref,owner_scope_ref)
+        return token, receipt
+
+    @_locked
     def set_grant(self, session, *, read=False, write=False, export=False, backup=False):
         self._grants[session] = frozenset(k for k, v in dict(read=read, write=write, export=export, backup=backup).items() if v)
         self._acl_revision += 1
 
+    @_locked
     def permits(self, session, action):
         return action in self._grants.get(session, ())
 
+    @_locked
     def bootstrap(self, path, lineage):
         if self._bootstrapped:
             raise StateError('active_writer_exists_or_fenced')
@@ -62,29 +135,37 @@ class FixtureAuthority:
         self._active = (str(Path(path).resolve()), lineage, 1)
         return 1
 
+    @_locked
     def is_active(self, path, lineage, generation):
         return self._active == (str(Path(path).resolve()), lineage, generation)
 
+    @_locked
     def acquire(self, token):
         if self._lease is not None:
             raise StateError("writer_already_open")
         self._lease = token
 
+    @_locked
     def release(self, token):
         if self._lease is token:
             self._lease = None
 
+    @_locked
     def check_water(self, value):
         if self._high_water != value:
             raise StateError("continuity_unconfirmed")
 
+    @_locked
     def advance(self, prior, current):
         self.check_water(prior)
         self._high_water = current
 
+    @_locked
     def fence(self):
+        if self._active is not None:
+            self._fenced = self._active
         self._active = None
-        # This fixture cannot prove old external effects or continuity; no promotion.
+        self._takeover_grant = None
 
     @property
     def acl_revision(self):
@@ -123,10 +204,10 @@ class State:
             self._db.execute('INSERT INTO instance VALUES(?,?,?,0)', (lineage, generation, SCHEMA))
         else:
             if restricted:
-                raise StateError("use_validated_recovery_preview")
+                authority.restricted_entry(self.path)
             if not self.path.is_file():
                 raise StateError('store_missing')
-            mode = 'ro' if restricted else 'rw'
+            mode = 'ro&immutable=1' if restricted else 'rw'
             self._db = sqlite3.connect(self.path.as_uri()+'?mode='+mode, uri=True, isolation_level=None)
         try:
             self._db.execute('PRAGMA foreign_keys=ON')
@@ -157,14 +238,28 @@ class State:
             raise StateError('writer_fenced_or_restricted')
 
     def _check(self, session, action):
-        if not isinstance(session, Session) or not self.authority.permits(session, action):
+        if (not isinstance(session, Session) or not all(isinstance(v,str) and v.strip() for v in (session.principal_id,session.project_id))
+                or not self.authority.permits(session, action)):
             raise StateError('denied')
+        if self.restricted:
+            e = self.authority.restricted_entry(self.path)
+            source = Session(session.principal_id,e['source_project'])
+            if (action != 'read' or session != e['session']
+                    or not self.authority.permits(source,'read')
+                    or not self.authority.permits(source,'export' if e['mode']=='ordinary_import' else 'backup')):
+                raise StateError('denied')
 
     def _water(self):
         return self._db.execute("SELECT write_seq FROM instance").fetchone()[0]
 
     @contextmanager
     def _transaction(self):
+        with self.authority._lock:
+            with self._transaction_locked():
+                yield
+
+    @contextmanager
+    def _transaction_locked(self):
         self._assert_writer()
         self._db.execute('BEGIN IMMEDIATE')
         try:
@@ -207,6 +302,8 @@ class State:
                 or command.principal_id != session.principal_id):
             raise StateError('denied_or_schema_mismatch')
         p = session.project_id
+        if not isinstance(command.command_id,str) or not command.command_id.strip():
+            raise StateError('invalid_command_id')
         payload = dict(command.payload)
         request_hash = digest(canonical({'kind':command.kind,'payload':payload,'expected_revision':command.expected_revision}))
         with self._transaction():
@@ -222,7 +319,9 @@ class State:
             if command.kind == 'put_artifact':
                 if set(payload) != {'id','bytes_hex','content_type','source','retention_class'}:
                     raise StateError('invalid_artifact')
-                if payload['retention_class'] not in ('synthetic_exportable', 'synthetic_local_only'):
+                if not all(isinstance(payload[k],str) and payload[k].strip() for k in ('id','content_type','source')):
+                    raise StateError('invalid_artifact')
+                if payload['retention_class'] not in RETENTION:
                     raise StateError('unknown_classification')
                 data = bytes.fromhex(payload['bytes_hex'])
                 if len(data)>1024*1024:
@@ -231,10 +330,14 @@ class State:
             elif command.kind == 'put_record':
                 if set(payload) != {'category','id','body'} or payload['category'] not in CATEGORIES:
                     raise StateError('invalid_record')
+                if not isinstance(payload['id'],str) or not payload['id'].strip():
+                    raise StateError('invalid_record')
                 # Only fixture data; no credentials, raw approval or executable record API.
                 self._db.execute('INSERT INTO record VALUES(?,?,?,?)',(p,payload['category'],payload['id'],canonical(payload['body'])))
             elif command.kind == 'append_observation':
-                if set(payload) != {'ledger','correlation_id','event','body'} or payload['ledger'] not in LEDGERS or payload['event'] not in ('synthetic_observation','unknown_effect','unknown_cost','not_run'):
+                if set(payload) != {'ledger','correlation_id','event','body'} or payload['ledger'] not in LEDGERS or payload['event'] not in EVENTS:
+                    raise StateError('invalid_observation')
+                if not isinstance(payload['correlation_id'],str) or not payload['correlation_id'].strip():
                     raise StateError('invalid_observation')
                 kind=payload['ledger']
                 seq=self._db.execute('SELECT COALESCE(MAX(seq),0)+1 FROM ledger WHERE project=? AND kind=?',(p,kind)).fetchone()[0]
@@ -279,6 +382,21 @@ class State:
             data['history'].append({'type':'ledger','kind':kind,'seq':seq,'correlation_id':correlation,'event':event,'body':json.loads(body),'execution_eligible':False})
         return revision,data
 
+    def read_category(self, session, category):
+        if category not in CATEGORIES:
+            raise StateError('denied')
+        _, data = self._project_data(session)
+        self._check(session,'read')
+        return data[category]
+
+    def read_command_history(self, session):
+        self._check(session,'read')
+        rows=[{'principal':pr,'id':cid,'request_hash':rh,'result':json.loads(result),
+               'execution_eligible':False} for pr,cid,rh,result in self._db.execute(
+                   'SELECT principal,id,request_hash,result FROM command WHERE project=? ORDER BY principal,id',(session.project_id,))]
+        self._check(session,'read')
+        return rows
+
     def export_project(self, session):
         """Fixture scope grants are whole-project only; no cross-project export."""
         self._check(session,'export')
@@ -292,6 +410,10 @@ class State:
             self._db.execute('ROLLBACK')
 
     def backup_project(self, session):
+        with self.authority._lock:
+            return self._backup_project(session)
+
+    def _backup_project(self, session):
         """Project-scoped consistent logical snapshot (all fixture data in SQLite).
 
         Deliberately not a physical DB backup or production RestoreManifest.
@@ -306,6 +428,8 @@ class State:
             self._check(session,'backup'); self._check(session,'read'); self._assert_writer()
             from datetime import datetime, timezone
             manifest={'project_id':session.project_id,'lineage_id':self.lineage,'backup_id':uuid.uuid4().hex,'snapshot_generation':self.generation,'snapshot_time':datetime.now(timezone.utc).isoformat(),'high_watermarks_by_ledger_and_acl':water,'state_schema':SCHEMA,'project_revision':revision,'data_and_ledger_hashes':{**{k:digest(canonical(v)) for k,v in data.items()},'commands':digest(canonical(commands))}}
-            return {'manifest':manifest,'categories':data,'commands':commands}
+            package={'manifest':manifest,'categories':data,'commands':commands}
+            self.authority._register_checkpoint(self, package)
+            return package
         finally:
             self._db.execute('ROLLBACK')

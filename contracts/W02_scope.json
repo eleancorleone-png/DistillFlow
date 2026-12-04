@@ -1,10 +1,39 @@
 {
-  "revision": "W02-001-candidate",
-  "parent": "ba65698d7a4a17d29e9300653142cfcc92020bf5",
-  "source_refs": ["D2/01_Architecture.md#核心状态所有权", "D2/02_Contracts.md#生命周期责任、失败恢复和费用归属", "D2/02_Contracts.md#工作空间和导出", "D2/07_Recovery_Dispatch_and_Accounting.md#DF4-01 恢复接管与耐久凭据"],
-  "implemented": ["SQLite local synthetic state", "project partition", "immutable BLOB with digest", "revision CAS and exact replay", "three append-only synthetic observation ledgers", "four-category logical snapshot", "independent fixture high-water and one-writer guard", "read-only backup/import preview"],
-  "not_implemented": ["production auth and object-level ACL", "persistent ordinary import and complete backup restoration", "positive new-generation takeover", "durable external fencing", "real dispatch or retry", "real cost and acceptance authority", "large-object external store", "real credentials or real-data export qualification"],
+  "revision": "W02-001-R1-candidate",
+  "parent": "2aae970c88aa43d1df653789144b64d5cc2125ca",
+  "source_refs": [
+    "D2/01_Architecture.md#\u6838\u5fc3\u72b6\u6001\u6240\u6709\u6743",
+    "D2/02_Contracts.md#\u751f\u547d\u5468\u671f\u8d23\u4efb\u3001\u5931\u8d25\u6062\u590d\u548c\u8d39\u7528\u5f52\u5c5e",
+    "D2/02_Contracts.md#\u5de5\u4f5c\u7a7a\u95f4\u548c\u5bfc\u51fa",
+    "D2/07_Recovery_Dispatch_and_Accounting.md#DF4-01 \u6062\u590d\u63a5\u7ba1\u4e0e\u8010\u4e45\u51ed\u636e"
+  ],
+  "implemented": [
+    "SQLite local synthetic state",
+    "project partition",
+    "immutable BLOB with digest",
+    "revision CAS and exact replay",
+    "three append-only synthetic observation ledgers",
+    "four-category logical snapshot",
+    "independent fixture high-water and one-writer guard",
+    "read-only backup/import preview",
+    "strict synthetic schema/identity/domain/ledger and revision validation",
+    "isolated persistent restricted restore and explicit document/source/history import",
+    "single-project zero-gap synthetic takeover with externally bound checkpoint, owner scope, old writer fence and ACL; unknown exposure denied"
+  ],
+  "not_implemented": [
+    "production auth and object-level ACL",
+    "durable external fencing",
+    "real dispatch or retry",
+    "real cost and acceptance authority",
+    "large-object external store",
+    "real credentials or real-data export qualification"
+  ],
   "dependencies": "Python stdlib only; bundled SQLite observed in local Linux, not selected component qualification",
   "production_runtime": false,
-  "formal_experiments": false
+  "formal_experiments": false,
+  "limitations": [
+    "Single complete project, zero-gap current checkpoint, no unknown effect or cost: only these cases can promote. Multi-project, stale/gapped or unresolved exposure stay restricted.",
+    "Restricted state is persisted but external fixture authorization and registration are in-memory; no restart of authority service or OS adversarial security qualification.",
+    "Ordinary import persists user_data and history only; configuration/memory are preview-only; all imported history inert."
+  ]
 }

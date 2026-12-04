@@ -1,99 +1,260 @@
-"""Bounded synthetic recovery: validate, quarantine, preview. No takeover/effects.
-
-Ordinary imports and failure recovery never gain execution eligibility; external
-continuity evidence and actual fencing are deferred, not inferred from snapshots.
-"""
+"""W02 synthetic logical recovery. No real effects or production qualification."""
 from dataclasses import dataclass
-from .state import CATEGORIES, LEDGERS, SCHEMA, StateError, canonical, digest
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+from .state import (CATEGORIES, LEDGERS, SCHEMA, EVENTS, RETENTION, DDL,
+                    Session, State, StateError, canonical, digest)
 
 
-def _validated_categories(data, hashes):
-    if set(data)!=set(CATEGORIES):
-        raise StateError('category_mismatch')
+def _require(condition, reason='schema_mismatch'):
+    if not condition:
+        raise StateError(reason)
+
+
+def _keys(value, expected):
+    _require(isinstance(value, dict) and set(value)==set(expected))
+
+
+def _text(v):
+    return isinstance(v,str) and bool(v.strip())
+
+
+def _integer(v, minimum=0):
+    return type(v) is int and v>=minimum
+
+
+def _hash(v):
+    return isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v)
+
+
+def _bind(package, expected):
+    try:
+        _require(digest(canonical(package))==expected,'package_binding_mismatch')
+    except (TypeError, ValueError, OverflowError) as e:
+        raise StateError('schema_mismatch') from e
+
+
+def _validated_categories(data, hashes, *, exporting=False, acl=None):
+    _keys(data,CATEGORIES)
+    seen=set()
     for category, rows in data.items():
-        if not isinstance(rows,list) or digest(canonical(rows))!=hashes.get(category):
-            raise StateError('hash_mismatch')
+        _require(isinstance(rows,list) and digest(canonical(rows))==hashes.get(category),'hash_mismatch')
         for row in rows:
-            if row.get('type')=='artifact':
-                if category!='user_data' or digest(bytes.fromhex(row['bytes_hex']))!=row['digest']:
-                    raise StateError('artifact_corrupt')
-            elif row.get('type')=='ledger':
-                if category!='history' or row.get('kind') not in LEDGERS or row.get('execution_eligible') is not False:
-                    raise StateError('ledger_mismatch')
-            elif row.get('type')!='record':
+            _require(isinstance(row,dict))
+            kind=row.get('type')
+            if kind=='artifact':
+                _keys(row,('type','id','digest','bytes_hex','content_type','source','retention_class','acl_revision'))
+                _require(category=='user_data' and all(_text(row[k]) for k in ('id','content_type','source')))
+                _require(row['retention_class'] in RETENTION and (not exporting or row['retention_class']=='synthetic_exportable'))
+                _require(_integer(row['acl_revision']) and (acl is None or row['acl_revision']<=acl))
+                try:
+                    raw=bytes.fromhex(row['bytes_hex'])
+                except (TypeError,ValueError) as e:
+                    raise StateError('artifact_corrupt') from e
+                _require(len(raw)<=1024*1024 and _hash(row['digest']) and digest(raw)==row['digest'],'artifact_corrupt')
+                identity=('artifact',row['id'])
+            elif kind=='ledger':
+                _keys(row,('type','kind','seq','correlation_id','event','body','execution_eligible'))
+                _require(category=='history' and row['kind'] in LEDGERS and _integer(row['seq'],1)
+                         and _text(row['correlation_id']) and row['event'] in EVENTS and row['execution_eligible'] is False,'ledger_mismatch')
+                identity=('ledger',row['kind'],row['seq'])
+            elif kind=='record':
+                _keys(row,('type','id','body'))
+                _require(_text(row['id']))
+                identity=('record',category,row['id'])
+            else:
                 raise StateError('unknown_record')
+            _require(identity not in seen,'duplicate_identity'); seen.add(identity)
+    for kind in LEDGERS:
+        seq=sorted(r['seq'] for r in data['history'] if r.get('type')=='ledger' and r['kind']==kind)
+        _require(seq==list(range(1,len(seq)+1)),'watermark_mismatch')
     return data
+
+
+def _validated_backup(package):
+    _keys(package,('manifest','categories','commands'))
+    m=package['manifest']
+    _keys(m,('project_id','lineage_id','backup_id','snapshot_generation','snapshot_time','high_watermarks_by_ledger_and_acl','state_schema','project_revision','data_and_ledger_hashes'))
+    _require(all(_text(m[k]) for k in ('project_id','lineage_id','backup_id','snapshot_time'))
+             and type(m['state_schema']) is int and m['state_schema']==SCHEMA
+             and _integer(m['snapshot_generation'],1) and _integer(m['project_revision']))
+    try:
+        _require(datetime.fromisoformat(m['snapshot_time']).utcoffset() is not None)
+    except ValueError as e:
+        raise StateError('schema_mismatch') from e
+    hashes=m['data_and_ledger_hashes']; _keys(hashes,(*CATEGORIES,'commands'))
+    commands=package['commands']
+    _require(isinstance(commands,list) and digest(canonical(commands))==hashes['commands'],'hash_mismatch')
+    water=m['high_watermarks_by_ledger_and_acl']; _keys(water,(*LEDGERS,'acl'))
+    _require(all(_integer(v) for v in water.values()),'watermark_mismatch')
+    data=_validated_categories(package['categories'],hashes,acl=water['acl'])
+    for kind in LEDGERS:
+        _require(water[kind]==sum(r.get('type')=='ledger' and r['kind']==kind for r in data['history']),'watermark_mismatch')
+    ids=set(); revisions=set()
+    for c in commands:
+        _keys(c,('principal','id','request_hash','result'))
+        _require(_text(c['principal']) and _text(c['id']) and _hash(c['request_hash']))
+        identity=(c['principal'],c['id']); _require(identity not in ids,'duplicate_identity'); ids.add(identity)
+        result=c['result']; _keys(result,('revision','authorization','evidence_ref'))
+        rev=result['revision']
+        _require(_integer(rev,1) and rev not in revisions and result['authorization']=='synthetic_fixture_only'
+                 and result['evidence_ref']==c['id'],'command_result_mismatch')
+        revisions.add(rev)
+    n=m['project_revision']
+    _require(n==len(commands)==sum(map(len,data.values())) and revisions==set(range(1,n+1)),'revision_mismatch')
+    return m,data
+
 
 @dataclass(frozen=True)
 class RecoveryDecision:
     mode: str
     state: str
     prior_generation: int | None
-    new_generation: None = None
+    new_generation: int | None = None
     productive_write: bool = False
     dispatch: bool = False
     unknown_replay: bool = False
     reason: str = 'independent_continuity_and_fencing_not_qualified'
+    unresolved_exposure: bool = True
+
 
 class RestrictedView:
-    """Immutable in-memory snapshot; current target ACL checked at every read.
-
-    No command/approval/credential rehydration. No automatic import into State.
-    """
     def __init__(self, *, authority, session, data, decision, source_project):
-        self._authority=authority; self._session=session
-        self._source_project=source_project
+        self._authority=authority; self._session=session; self._source_project=source_project
         self._data=canonical(data); self.decision=decision
 
-    def preview(self, session, category):
-        from .state import Session
+    def _check(self, session):
+        source=Session(session.principal_id,self._source_project)
         if (session!=self._session or not self._authority.permits(session,'read')
-                or not self._authority.permits(Session(session.principal_id,self._source_project),'read')
-                or (self.decision.mode=='ordinary_import' and not self._authority.permits(Session(session.principal_id,self._source_project),'export'))
-                or (self.decision.mode!='ordinary_import' and not self._authority.permits(session,'backup'))):
+                or not self._authority.permits(source,'read')
+                or not self._authority.permits(source,'export' if self.decision.mode=='ordinary_import' else 'backup')):
             raise StateError('denied')
-        if category not in CATEGORIES:
-            raise StateError('denied')
-        import json
-        # History may contain stale authority references, never active capabilities.
+
+    def preview(self, session, category):
+        self._check(session)
+        _require(category in CATEGORIES,'denied')
         return json.loads(self._data)[category]
 
 
 def preview_backup(package, authority, session, *, expected_digest, mode='fault_recovery'):
-    if mode not in ('fault_recovery','planned_migration'):
-        raise StateError('invalid_mode')
-    if digest(canonical(package))!=expected_digest:
-        raise StateError('package_binding_mismatch')
-    m=package['manifest']
-    if not authority.permits(session,'read') or not authority.permits(session,'backup') or session.project_id!=m.get('project_id'):
-        raise StateError('denied')
-    required={'project_id','lineage_id','backup_id','snapshot_generation','snapshot_time','high_watermarks_by_ledger_and_acl','state_schema','project_revision','data_and_ledger_hashes'}
-    if set(m)!=required or m['state_schema']!=SCHEMA or type(m['snapshot_generation']) is not int or m['snapshot_generation']<1:
-        raise StateError('schema_mismatch')
-    hashes=m['data_and_ledger_hashes']
-    if set(hashes)!=set(CATEGORIES)|{'commands'} or digest(canonical(package['commands']))!=hashes['commands']:
-        raise StateError('hash_mismatch')
-    data=_validated_categories(package['categories'],hashes)
-    water=m['high_watermarks_by_ledger_and_acl']
-    if set(water)!=set(LEDGERS)|{'acl'}:
-        raise StateError('watermark_mismatch')
-    for kind in LEDGERS:
-        seq=sorted(r['seq'] for r in data['history'] if r.get('kind')==kind)
-        if type(water[kind]) is not int or water[kind]!=len(seq) or any(v!=i for i,v in enumerate(seq,1)):
-            raise StateError('watermark_mismatch')
-    decision=RecoveryDecision(mode,'read_only_pending_reconciliation',m['snapshot_generation'])
-    return RestrictedView(authority=authority,session=session,data=data,decision=decision,source_project=m['project_id'])
+    _require(mode in ('fault_recovery','planned_migration'),'invalid_mode')
+    _bind(package,expected_digest)
+    m,data=_validated_backup(package)
+    _require(session.project_id==m['project_id'] and authority.permits(session,'read') and authority.permits(session,'backup'),'denied')
+    return RestrictedView(authority=authority,session=session,data=data,decision=RecoveryDecision(mode,'read_only_pending_reconciliation',m['snapshot_generation']),source_project=m['project_id'])
 
 
 def preview_import(package, authority, session, *, expected_digest):
-    from .state import Session
-    if digest(canonical(package))!=expected_digest:
-        raise StateError('package_binding_mismatch')
-    m=package['manifest']
-    source=m.get('project_id')
-    if not authority.permits(session,'read') or not authority.permits(Session(session.principal_id,source),'read') or not authority.permits(Session(session.principal_id,source),'export') or source==session.project_id:
-        raise StateError('denied')
-    if m.get('schema_version')!=SCHEMA or m.get('execution_eligible') is not False:
-        raise StateError('schema_mismatch')
-    data=_validated_categories(package['categories'],m['category_hashes'])
+    _bind(package,expected_digest)
+    _keys(package,('manifest','categories'))
+    m=package['manifest']; _keys(m,('schema_version','project_id','project_revision','audit_scope','category_hashes','contract_refs','missing_dependencies','execution_eligible'))
+    source=m['project_id']
+    _require(_text(source) and _integer(m['project_revision']) and type(m['schema_version']) is int and m['schema_version']==SCHEMA
+             and m['audit_scope']=='synthetic_project' and m['execution_eligible'] is False
+             and m['contract_refs']==[] and isinstance(m['missing_dependencies'],list)
+             and all(_text(v) for v in m['missing_dependencies']))
+    _require(source!=session.project_id and authority.permits(session,'read') and authority.permits(Session(session.principal_id,source),'read') and authority.permits(Session(session.principal_id,source),'export'),'denied')
+    _keys(m['category_hashes'],CATEGORIES)
+    data=_validated_categories(package['categories'],m['category_hashes'],exporting=True)
+    _require(sum(map(len,data.values()))<=m['project_revision'],'revision_mismatch')
     return RestrictedView(authority=authority,session=session,data=data,decision=RecoveryDecision('ordinary_import','isolated_preview',None),source_project=source)
+
+
+def _materialize(package, view, path, session, expected_digest, *, fault=None):
+    """Atomic no-overwrite publication of a separate SQLite file; fixture only."""
+    authority=view._authority; path=Path(path).resolve(); mode=view.decision.mode
+    _require(not path.exists() and str(path) not in authority._restricted,'target_exists')
+    view._check(session)
+    importing=mode=='ordinary_import'
+    if importing:
+        _require(authority.permits(session,'write'),'denied')
+    m=package['manifest']; data=json.loads(view._data)
+    # Only docs/source/history copies; configuration and memory remain preview-only.
+    if importing:
+        data['configuration']=[]; data['memory']=[]
+    import uuid
+    lineage=uuid.uuid4().hex if importing else m['lineage_id']
+    generation=0 if importing else m['snapshot_generation']
+    fd,tmp=tempfile.mkstemp(prefix='.w02-',dir=path.parent); os.close(fd)
+    published=False
+    try:
+        db=sqlite3.connect(tmp,isolation_level=None)
+        try:
+            db.execute('PRAGMA foreign_keys=ON'); db.executescript(DDL); db.execute('BEGIN IMMEDIATE')
+            p=session.project_id
+            # Restricted generation has no active writer and no self-issued authority.
+            cp=authority._checkpoints.get(expected_digest)
+            write_seq=0 if importing or cp is None else cp[1]
+            db.execute('INSERT INTO instance VALUES(?,?,?,?)',(lineage,generation,SCHEMA,write_seq))
+            db.execute('INSERT INTO project VALUES(?,?)',(p,m['project_revision']))
+            for cat,rows in data.items():
+                for r in rows:
+                    if r['type']=='artifact':
+                        db.execute('INSERT INTO artifact VALUES(?,?,?,?,?,?,?,?)',(p,r['id'],r['digest'],bytes.fromhex(r['bytes_hex']),r['content_type'],r['source'],r['retention_class'],r['acl_revision']))
+                    elif r['type']=='record':
+                        db.execute('INSERT INTO record VALUES(?,?,?,?)',(p,cat,r['id'],canonical(r['body'])))
+                    else:
+                        db.execute('INSERT INTO ledger VALUES(?,?,?,?,?,?)',(p,r['kind'],r['seq'],r['correlation_id'],r['event'],canonical(r['body'])))
+            if not importing:
+                for c in package['commands']:
+                    db.execute('INSERT INTO command VALUES(?,?,?,?,?)',(p,c['principal'],c['id'],c['request_hash'],canonical(c['result'])))
+            if fault: fault('before_publish')
+            view._check(session)
+            _require(not importing or authority.permits(session,'write'),'denied')
+            db.execute('COMMIT')
+            _require(db.execute('PRAGMA integrity_check').fetchone()==('ok',),'materialization_corrupt')
+        finally:
+            db.close()
+        entry={'file_hash':digest(Path(tmp).read_bytes()),'session':session,'mode':mode,
+               'source_project':view._source_project,'snapshot_ref':expected_digest}
+        # No overwrite even if a competing file appeared after validation.
+        os.link(tmp,path); published=True
+        authority._restricted[str(path)]=entry
+        return RecoveryDecision(mode,'isolated_materialized' if importing else 'read_only_pending_reconciliation',view.decision.prior_generation)
+    except BaseException:
+        if published:
+            authority._restricted.pop(str(path),None); path.unlink()
+        raise
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def restore_backup(package, authority, session, path, *, expected_digest, mode='fault_recovery', fault=None):
+    view=preview_backup(package,authority,session,expected_digest=expected_digest,mode=mode)
+    with authority._lock:
+        return _materialize(package,view,path,session,expected_digest,fault=fault)
+
+
+def import_project(package, authority, session, path, *, expected_digest, fault=None):
+    view=preview_import(package,authority,session,expected_digest=expected_digest)
+    with authority._lock:
+        return _materialize(package,view,path,session,expected_digest,fault=fault)
+
+
+def takeover(path, authority, session, *, token):
+    """Consume one externally issued fixture grant; no real dispatch authority."""
+    with authority._lock:
+        return _takeover_locked(path,authority,session,token=token)
+
+
+def _takeover_locked(path, authority, session, *, token):
+    path=Path(path).resolve(); grant=authority._takeover_grant
+    _require(grant is not None and grant[0] is token and grant[1:3]==(str(path),session),'takeover_not_authorized')
+    # Re-check the full gate at consumption, including ACL, fence and coverage.
+    _,receipt=authority.authorize_takeover(path,session,snapshot_ref=grant[3],owner_scope_ref=grant[4])
+    authority._takeover_grant=None
+    cp=authority._checkpoints[grant[3]]
+    db=sqlite3.connect(path,isolation_level=None)
+    try:
+        db.execute('BEGIN IMMEDIATE')
+        _require(db.execute('SELECT lineage,generation,write_seq FROM instance').fetchone()==(cp[0][1],cp[0][2],cp[1]),'continuity_unconfirmed')
+        db.execute('UPDATE instance SET generation=?',(receipt['new_generation'],)); db.execute('COMMIT')
+    finally:
+        db.close()
+    authority._restricted.pop(str(path))
+    authority._active=(str(path),cp[0][1],receipt['new_generation'])
+    return receipt
