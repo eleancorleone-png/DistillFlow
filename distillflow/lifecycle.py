@@ -247,18 +247,27 @@ class Lifecycle:
             history=d.setdefault('receipt_history',{})
             if history.get(receipt_id)==dict(attempt=key(s.project_id,attempt_id),record=r): return
             if receipt_id in history:
-                d['conflicts'].append(dict(kind='receipt_identity_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); self._invalidate(d,s.project_id,a['request']['period']); return
+                self._record_conflict(d,dict(kind='receipt_identity_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); return
             if a['receipt']==r: return
             if a['receipt'] and a['receipt']['id']==receipt_id:
-                d['conflicts'].append(dict(kind='receipt_identity_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); self._invalidate(d,s.project_id,a['request']['period']); return
+                self._record_conflict(d,dict(kind='receipt_identity_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); return
             if a['receipt'] and a['receipt']['terminal']:
-                d['conflicts'].append(dict(kind='terminal_receipt_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); self._invalidate(d,s.project_id,a['request']['period']); return
+                self._record_conflict(d,dict(kind='terminal_receipt_conflict',project=s.project_id,attempt=attempt_id,receipt=r)); return
             need(a['status'] in ('claimed','unknown'),'receipt_scope'); a['receipt']=r; history[receipt_id]=dict(attempt=key(s.project_id,attempt_id),record=r)
             if terminal:
                 a['status']='effect_confirmed' if outcome=='effect' else 'no_effect_confirmed'
                 op=d['operations'][a['operation']]; op['active']=None; op['retry_allowed']=outcome=='no_effect' and not self._task(d,s,a['request']['task'])['stopped']
             else: a['status']='unknown'
             self._invalidate(d,s.project_id,a['request']['period'])
+
+    def _record_conflict(self,d,record):
+        # Budget and interval eligibility share the global conflict scope.
+        # Replaying identical conflicting evidence is not a new revision.
+        if record in d['conflicts']:
+            return
+        d['conflicts'].append(record)
+        for k in sorted(set(d['period_revisions']) | set(d['derived'])):
+            self._invalidate(d,*json.loads(k))
 
     def _invalidate(self,d,project,period):
         k=key(project,period); d['period_revisions'][k]=d['period_revisions'].get(k,0)+1

@@ -2,8 +2,9 @@
 No provider billing, historical corpus qualification, or acceptance issuance.
 """
 from .lifecycle import Lifecycle, need, text, amount, key
-from .state import canonical, digest
+from .state import canonical, digest, StateError
 from threading import RLock
+from copy import deepcopy
 import json
 
 class Meter:
@@ -25,7 +26,7 @@ class Meter:
             prior=d['observations'].get(k)
             if prior==row: return 'duplicate'
             if prior:
-                d['conflicts'].append(dict(kind='observation_conflict',identity=k,record=row)); self._invalidate_all(d); return 'conflict'
+                self.core._record_conflict(d,dict(kind='observation_conflict',identity=k,record=row)); return 'conflict'
             d['observations'][k]=row
             return 'recorded_not_settlement'
 
@@ -33,63 +34,118 @@ class Meter:
         for k in list(d['period_revisions']): self.core._invalidate(d,*json.loads(k))
 
     def settle(self,s,*,account,statement,line,revision,period,received_period,total,edges,unallocated,source_ref,final_segments=(),parent=None):
+        row=dict(account=account,statement=statement,line=line,revision=revision,period=period,received_period=received_period,total=total,edges=edges,unallocated=unallocated,source_ref=source_ref,final_segments=final_segments,parent=parent)
+        return self.settle_batch(s,[row])[0]
+
+    def _qualified_row(self,s,d,*,account,statement,line,revision,period,received_period,total,edges,unallocated,source_ref,final_segments=(),parent=None):
         need(all(text(v) for v in (account,statement,line,period,received_period,source_ref)) and type(revision) is int and revision>0 and amount(total,True) and amount(unallocated,True) and type(edges) is list and len(edges)<=128 and type(final_segments) in (list,tuple),'invalid_settlement')
         need(parent is None or (type(parent) in (tuple,list) and len(parent)==3 and all(text(v) for v in parent)),'invalid_parent')
+        need(d['profile'] and account in d['profile']['account_limits'],'account_unbound')
+        k=key(account,statement,line); clean=[]; seen=set()
+        for e in edges:
+            need(type(e) is dict and set(e)=={'project','attempt','segment','amount'} and all(text(e[v]) for v in ('project','attempt','segment')) and amount(e['amount'],True),'invalid_edge')
+            ek=key(e['project'],e['attempt'],e['segment']); need(ek not in seen,'overlapping_edge'); seen.add(ek)
+            a=d['attempts'].get(key(e['project'],e['attempt']))
+            need(a and a['reserved'] and a['request']['account']==account and a['request']['period']==period and e['segment'] in a['segments'],'allocation_scope')
+            # Cross-project allocation needs current write/read scope for each project.
+            target=type(s)(s.principal_id,e['project']); self.core.state._check(target,'read'); self.core.state._check(target,'write')
+            clean.append(dict(e))
+        need(sum(e['amount'] for e in clean)+unallocated==total,'allocation_not_conserved')
+        # Coverage claims name exact reserved segments; no inferred release from amount.
+        finals=[]
+        for f in final_segments:
+            need(type(f) in (list,tuple) and len(f)==3 and all(text(v) for v in f),'invalid_coverage')
+            fk=key(*f); need(fk in seen and fk not in finals,'coverage_without_edge'); finals.append(fk)
+        row=dict(account=account,statement=statement,line=line,revision=revision,period=period,received_period=received_period,total=total,edges=sorted(clean,key=lambda e:key(e['project'],e['attempt'],e['segment'])),unallocated=unallocated,source_ref=source_ref,final_segments=sorted(finals),parent=list(parent) if parent else None)
+        evidence={k:v for k,v in row.items() if k!='source_ref'}
+        self.core._verify('settlement',evidence,source_ref)
+        need(parent is not None or (total>=0 and unallocated>=0 and all(e['amount']>=0 for e in clean)),'signed_adjustment_requires_parent')
+        return k,row
+
+    @staticmethod
+    def _graph_valid(lines):
+        finals=set()
+        for k,row in lines.items():
+            if finals.intersection(row['final_segments']): return False
+            finals.update(row['final_segments'])
+            if row['parent']:
+                pk=key(*row['parent']); base=lines.get(pk)
+                if (pk==k or not base or base['parent'] or base['account']!=row['account'] or base['period']!=row['period'] or row['final_segments']): return False
+                coverage={key(e['project'],e['attempt'],e['segment']) for e in base['edges']}
+                if any(key(e['project'],e['attempt'],e['segment']) not in coverage for e in row['edges']): return False
+        return True
+
+    def settle_batch(self,s,rows):
+        """Atomic fixture-only requalification of distinct full line revisions.
+        No partial effect: invalid final dependency graph or conflicting
+        immutable revision evidence freezes prior effective state.
+        Single-line settlement uses the same path. Result is one disposition
+        per input row, or a uniform conflict result for the batch.
+        """
+        need(type(rows) is list and 0<len(rows)<=128 and all(type(r) is dict for r in rows),'invalid_settlement_batch')
         with self.core._mutate(s,'cost','settlement_allocation') as d:
-            need(d['profile'] and account in d['profile']['account_limits'],'account_unbound')
-            k=key(account,statement,line); old=d['settlements'].get(k); clean=[]; seen=set()
-            for e in edges:
-                need(type(e) is dict and set(e)=={'project','attempt','segment','amount'} and all(text(e[v]) for v in ('project','attempt','segment')) and amount(e['amount'],True),'invalid_edge')
-                ek=key(e['project'],e['attempt'],e['segment']); need(ek not in seen,'overlapping_edge'); seen.add(ek)
-                a=d['attempts'].get(key(e['project'],e['attempt']))
-                need(a and a['reserved'] and a['request']['account']==account and a['request']['period']==period and e['segment'] in a['segments'],'allocation_scope')
-                # Cross-project allocation needs current write/read scope for each project.
-                target=type(s)(s.principal_id,e['project']); self.core.state._check(target,'read'); self.core.state._check(target,'write')
-                clean.append(dict(e))
-            need(sum(e['amount'] for e in clean)+unallocated==total,'allocation_not_conserved')
-            # Coverage claims name exact reserved segments; no inferred release from amount.
-            finals=[]
-            for f in final_segments:
-                need(type(f) in (list,tuple) and len(f)==3 and all(text(v) for v in f),'invalid_coverage')
-                fk=key(*f); need(fk in seen and fk not in finals,'coverage_without_edge'); finals.append(fk)
-            row=dict(account=account,statement=statement,line=line,revision=revision,period=period,received_period=received_period,total=total,edges=sorted(clean,key=lambda e:key(e['project'],e['attempt'],e['segment'])),unallocated=unallocated,source_ref=source_ref,final_segments=sorted(finals),parent=list(parent) if parent else None)
-            evidence={k:v for k,v in row.items() if k!='source_ref'}
-            self.core._verify('settlement',evidence,source_ref)
-            if old==row: return 'duplicate'
-            if any(h['record']==row for h in d.get('settlement_history',[])): return 'duplicate_historical'
-            # Signed adjustment must reference a live line in same account/period;
-            # distinct revision replaces same line rather than adding it again.
-            need(parent is not None or (total>=0 and unallocated>=0 and all(e['amount']>=0 for e in clean)),'signed_adjustment_requires_parent')
-            if parent:
-                pk=key(*parent); base=d['settlements'].get(pk)
-                need(pk!=k and base and not base['parent'] and base['account']==account and base['period']==period and set(seen)<=set(key(e['project'],e['attempt'],e['segment']) for e in base['edges']) and not finals,'unqualified_correction')
-            if old and revision<old['revision']:
-                d.setdefault('settlement_history',[]).append(dict(disposition='stale',record=row)); return 'stale'
-            if (old and (revision==old['revision'] or revision!=old['revision']+1 or old['period']!=period or old['parent']!=row['parent'])) or (not old and revision!=1):
-                d['conflicts'].append(dict(kind='settlement_conflict',identity=k,record=row)); self._invalidate_all(d); return 'conflict'
-            # A segment can have multiple contributing lines, but only one line
-            # can assert final coverage. Later signed corrections are allowed.
-            other_finals={x for sk,st in d['settlements'].items() if sk!=k for x in st['final_segments']}
-            if other_finals.intersection(finals) or (not parent and not old and other_finals.intersection(seen)):
-                d['conflicts'].append(dict(kind='coverage_conflict',identity=k,record=row)); self._invalidate_all(d); return 'conflict'
-            d.setdefault('settlement_history',[]).append(dict(disposition='effective',record=row)); d['settlements'][k]=row
-            all_finals=other_finals|set(finals)
-            for a in d['attempts'].values():
-                a['final_segments']=[seg for seg in a['segments'] if key(a['project'],a['attempt'],seg) in all_finals]
-            affected={(e['project'],period) for e in clean}
-            if old: affected.update((e['project'],old['period']) for e in old['edges'])
-            if unallocated or (old and old['unallocated']): affected.update((json.loads(p)[0],period) for p in d['period_revisions'])
-            for proj,per in affected: self.core._invalidate(d,proj,per)
-            return 'effective'
+            qualified=[self._qualified_row(s,d,**r) for r in rows]
+            need(len({k for k,_ in qualified})==len(rows),'duplicate_batch_identity')
+            staged=deepcopy(d); lines=staged['settlements']; history=staged.setdefault('settlement_history',[])
+            # Key history by immutable line identity + revision, not whole-row
+            # equality alone. Include the current row and retained conflicts.
+            index={}
+            for row in [h['record'] for h in history]+list(lines.values()):
+                index.setdefault((key(row['account'],row['statement'],row['line']),row['revision']),[]).append(row)
+            results=[]; affected=set(); changed=[]; conflict_records=[]
+            for k,row in qualified:
+                old=lines.get(k); revision=row['revision']; period=row['period']
+                known=index.get((k,revision),[])
+                retained=[c for c in d['conflicts'] if c.get('identity')==k and c.get('kind') in ('settlement_conflict','coverage_conflict','dependency_conflict') and c.get('record',{}).get('revision')==revision]
+                if old==row: results.append('duplicate'); continue
+                if row in known: results.append('duplicate_historical'); continue
+                if any(c['record']==row for c in retained):
+                    conflict_records.extend(c for c in retained if c['record']==row); results.append('conflict'); continue
+                if known or retained or (old and (old['period']!=period or old['parent']!=row['parent'] or revision>old['revision']+1)) or (not old and revision!=1):
+                    conflict_records.append(dict(kind='settlement_conflict',identity=k,record=row)); results.append('conflict'); continue
+                if old and revision<old['revision']:
+                    history.append(dict(disposition='stale',record=row)); results.append('stale'); continue
+                # Removing prior allocations is also a project-scoped effect.
+                if old:
+                    for e in old['edges']:
+                        target=type(s)(s.principal_id,e['project']); self.core.state._check(target,'read'); self.core.state._check(target,'write')
+                lines[k]=row; history.append(dict(disposition='effective',record=row)); changed.append((k,old,row)); results.append('effective')
+                affected.update((e['project'],period) for e in row['edges'])
+                if old: affected.update((e['project'],old['period']) for e in old['edges'])
+                if row['unallocated'] or (old and old['unallocated']): affected.update((json.loads(p)[0],period) for p in staged['period_revisions'])
+            if conflict_records:
+                for record in conflict_records: self.core._record_conflict(d,record)
+                return ['conflict']*len(rows)
+            # Check coverage on the final staged graph, not transient order.
+            for k,old,row in changed:
+                other_finals={x for sk,st in lines.items() if sk!=k for x in st['final_segments']}
+                seen={key(e['project'],e['attempt'],e['segment']) for e in row['edges']}
+                if other_finals.intersection(row['final_segments']) or (not row['parent'] and not old and other_finals.intersection(seen)):
+                    self.core._record_conflict(d,dict(kind='coverage_conflict',identity=k,record=row)); return ['conflict']*len(rows)
+            if not self._graph_valid(lines):
+                # Retain the qualified but incompatible revision evidence.
+                # Effective allocations and reservations remain unchanged.
+                for k,old,row in changed:
+                    self.core._record_conflict(d,dict(kind='dependency_conflict',identity=k,record=row))
+                return ['conflict']*len(rows)
+            if changed:
+                all_finals={x for row in lines.values() for x in row['final_segments']}
+                for a in staged['attempts'].values():
+                    a['final_segments']=[seg for seg in a['segments'] if key(a['project'],a['attempt'],seg) in all_finals]
+                for proj,per in sorted(affected): self.core._invalidate(staged,proj,per)
+            if changed or 'stale' in results:
+                d.clear(); d.update(staged)
+            return results
 
     def unknown(self,s,*,account,period,exposure_id,upper_bound=None):
         need(all(text(v) for v in (account,period,exposure_id)) and (upper_bound is None or amount(upper_bound)),'invalid_exposure')
         with self.core._mutate(s,'cost','unknown_exposure') as d:
             need(d['profile'] and account in d['profile']['account_limits'],'account_unbound')
             k=key(account,period,exposure_id); row=dict(project=s.project_id,account=account,period=period,upper_bound=upper_bound)
-            if k in d['unknown'] and d['unknown'][k]!=row: d['conflicts'].append(dict(kind='unknown_conflict',identity=k,record=row))
-            else: d['unknown'][k]=row
-            self._invalidate_all(d)
+            if k in d['unknown'] and d['unknown'][k]!=row: self.core._record_conflict(d,dict(kind='unknown_conflict',identity=k,record=row))
+            elif d['unknown'].get(k)!=row:
+                d['unknown'][k]=row
+                self._invalidate_all(d)
 
     def resolve_unknown(self,s,*,account,period,exposure_id,source_ref):
         # Independent synthetic observation must bind the exact unresolved row
@@ -136,26 +192,30 @@ class IndependentCollector:
     """
     def __init__(self,task,pair,arm,contract):
         need(all(text(v) for v in (task,pair,arm,contract)),'invalid_measurement_scope')
-        self.scope=(task,pair,arm,contract); self._events={}; self._sealed=None; self._lock=RLock()
+        self.scope=(task,pair,arm,contract); self._events={}; self._conflicts={}; self._sealed=None; self._lock=RLock()
 
     def observe(self,*,event_id,step,action,source,revision,span,tokens,acl_epoch):
         need(all(text(v) for v in (event_id,step,source,revision)) and action in ('read','send','dereference') and type(span) in (tuple,list) and len(span)==2 and all(type(x) is int for x in span) and 0<=span[0]<span[1] and (tokens is None or amount(tokens)) and type(acl_epoch) is int and acl_epoch>=0,'invalid_measurement')
         row=dict(task=self.scope[0],pair=self.scope[1],arm=self.scope[2],contract=self.scope[3],event_id=event_id,step=step,action=action,source=source,revision=revision,span=list(span),tokens=tokens,acl_epoch=acl_epoch)
         with self._lock:
             need(self._sealed is None,'sealed_directory')
-            need(event_id not in self._events or self._events[event_id]==row,'physical_observation_conflict')
+            if event_id in self._events and self._events[event_id]!=row:
+                # Retain immutable conflicting observation, even if caller
+                # catches the error. Do not replace first observed totals.
+                self._conflicts[digest(canonical(row))]=row
+                raise StateError('physical_observation_conflict')
             self._events[event_id]=row
             return digest(canonical(row))
 
     def seal(self):
         with self._lock:
-            if self._sealed is None: self._sealed=canonical(dict(scope=list(self.scope),events=self._events))
+            if self._sealed is None: self._sealed=canonical(dict(scope=list(self.scope),events=self._events,conflicts=self._conflicts))
             return dict(directory_sha256=digest(self._sealed),directory=json.loads(self._sealed))
 
     def reconcile(self,candidate_events):
         with self._lock:
             need(self._sealed is not None,'unsealed_directory')
-            independent=json.loads(self._sealed)['events']; seen={}; issues=[]
+            directory=json.loads(self._sealed); independent=directory['events']; seen={}; issues=['physical_observation_conflict:'+row['event_id'] for row in directory['conflicts'].values()]
             for row in candidate_events:
                 if type(row) is not dict or not text(row.get('event_id')): issues.append('missing_event_id'); continue
                 eid=row['event_id']
