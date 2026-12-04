@@ -10,6 +10,11 @@ from distillflow.channels import (
 from distillflow.contracts import SyntheticRequest, SyntheticResult
 
 
+LINE_BOUNDARIES = (
+    "\n", "\r", "\r\n", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029",
+)
+
+
 def endpoint(channel, units=2, *, status="supported_and_authorized", available=True,
              outcome="echo", **capability_fields):
     fields = dict(
@@ -154,6 +159,77 @@ class W05ChannelsTests(unittest.TestCase):
         empty = SyntheticRoute(req, ()).evaluate(grant, 9)
         self.assertEqual(empty.decision.reason, "no_eligible_channel")
         self.assertIsNone(empty.receipt)
+
+    def test_automatic_selection_requires_multiline_capability_for_line_boundaries(self):
+        single = endpoint("single", 1, capabilities=("text_echo",))
+        multi = endpoint("multi", 3)
+        for boundary in LINE_BOUNDARIES:
+            with self.subTest(boundary=boundary):
+                text = "north" + boundary + "south"
+                req = request(text)
+                result = SyntheticRoute(req, (single, multi)).evaluate(approval(req, single, multi), 9)
+                self.assertEqual(result.decision.selected_channel, "multi")
+                dispositions = {row.capability.channel_id: row.disposition for row in result.decision.candidates}
+                self.assertEqual(dispositions["single"], "capability_mismatch")
+                self.assertEqual(result.receipt.result.text, text)
+                self.assertEqual(result.receipt.full_fixture_success_cost_units, 3)
+
+        req = request("north south")
+        result = SyntheticRoute(req, (single, multi)).evaluate(approval(req, single, multi), 9)
+        self.assertEqual(result.decision.selected_channel, "single")
+        self.assertEqual(result.receipt.full_fixture_success_cost_units, 1)
+
+    def test_line_boundary_denies_incapable_explicit_and_automatic_routes_without_invocation(self):
+        single = endpoint("single", 1, capabilities=("text_echo",))
+        multi = endpoint("multi", 3)
+        for text in ("north\u2028south", "\u2028north", "north\u2028", "\u2028"):
+            with self.subTest(text=text):
+                req = request(text)
+                grant = approval(req, single, multi)
+                with patch.object(SyntheticEndpoint, "_evaluate",
+                                  side_effect=AssertionError("ineligible endpoint invoked")) as invoke:
+                    named = SyntheticRoute(req, (single, multi)).evaluate(grant, 9, channel_id="single")
+                    automatic = SyntheticRoute(req, (single,)).evaluate(grant, 9)
+                    invoke.assert_not_called()
+                self.assertEqual(named.decision.reason, "capability_mismatch")
+                self.assertEqual(automatic.decision.reason, "no_eligible_channel")
+                self.assertEqual(automatic.decision.candidates[0].disposition, "capability_mismatch")
+                self.assertIsNone(named.receipt)
+                self.assertIsNone(automatic.receipt)
+
+        text = "north\u2028south"
+        req = request(text)
+        named = SyntheticRoute(req, (single, multi)).evaluate(approval(req, multi), 9, channel_id="multi")
+        self.assertEqual(named.receipt.result.text, text)
+        self.assertEqual(named.receipt.full_fixture_success_cost_units, 3)
+
+    def test_fallback_filters_line_boundaries_before_invoking_alternate(self):
+        first = endpoint("first", 2, outcome="unavailable_before_effect")
+        single = endpoint("single", 1, capabilities=("text_echo",))
+        multi = endpoint("multi", 3)
+        for boundary in ("\n", "\u2028", "\u2029", "\x85"):
+            with self.subTest(boundary=boundary):
+                req = request("north" + boundary + "south", budget_units=5)
+                initial_grant = approval(req, first)
+                alternate_grant = approval(req, single, multi, ref="fixture:alternate", limit=5)
+                denied = SyntheticRoute(req, (first, single, multi))
+                denied.evaluate(initial_grant, 9, channel_id="first")
+                with patch.object(SyntheticEndpoint, "_evaluate",
+                                  side_effect=AssertionError("ineligible endpoint invoked")) as invoke:
+                    result = denied.fallback(alternate_grant, 10, channel_id="single")
+                    invoke.assert_not_called()
+                self.assertEqual(result.fallback.disposition, "capability_mismatch")
+                self.assertIsNone(result.receipt)
+                self.assertIsNone(result.fallback.added_cost_units)
+
+                eligible = SyntheticRoute(req, (first, single, multi))
+                eligible.evaluate(initial_grant, 9, channel_id="first")
+                result = eligible.fallback(alternate_grant, 10, channel_id="multi")
+                self.assertEqual(result.decision.selected_channel, "multi")
+                self.assertEqual(result.receipt.result.text, req.fixture.text)
+                self.assertEqual(result.fallback.prior_cost_units, 2)
+                self.assertEqual(result.fallback.added_cost_units, 3)
+                self.assertEqual(result.fallback.full_fixture_success_cost_units, 5)
 
     def test_explicit_fallback_rechecks_and_records_full_cost(self):
         req = request(budget_units=9)

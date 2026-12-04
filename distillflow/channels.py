@@ -11,6 +11,8 @@ from .synthetic import EchoFixture
 
 EVIDENCE_KIND = "synthetic_only"
 _SUPPORTED_CAPABILITIES = frozenset({"text_echo", "multiline_text"})
+# Match str.splitlines() boundaries, including one at the end of the input.
+_LINE_BOUNDARY_CHARS = "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
 
 
 def _binding(record):
@@ -243,7 +245,7 @@ def _disposition(endpoint, request, approval, now, remaining):
     if cap.binding() not in approval.adapter_bindings:
         return "approval_scope_denied"
     required = {"text_echo", *request.required_capabilities}
-    if any(separator in request.fixture.text for separator in ("\n", "\r")):
+    if any(boundary in request.fixture.text for boundary in _LINE_BOUNDARY_CHARS):
         required.add("multiline_text")
     if not required <= set(cap.capabilities) or len(request.fixture.text) > cap.max_input_chars:
         return "capability_mismatch"
