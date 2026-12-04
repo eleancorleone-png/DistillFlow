@@ -196,7 +196,7 @@
     "independent_acceptance": false
   },
   "archive": {
-    "handoff_files_archive": "to_be_verified_by_HANDOFF-BOOTSTRAP-002",
+    "handoff_files_archive": "committed_on_dev-handoff; verification_receipt=.handoff/BOOTSTRAP_RECEIPT.json",
     "candidate_git_bundle_archive": "pending_separate_authorized_archive",
     "candidate_source_code_imported_to_new_repository": false,
     "W04_review_execution": false,
