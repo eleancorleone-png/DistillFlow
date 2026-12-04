@@ -8,7 +8,7 @@
   "model": "GPT-6.2",
   "reasoning": "High",
   "mode": "Chat",
-  "workspace": "DistillFlow / new independent review conversation",
+  "workspace": "DistillFlow / new independent rereview conversation",
   "required_inputs": [
     {
       "file": "DF6_W04_R2_001_Review_Package.zip",
@@ -50,7 +50,7 @@
   },
   "source_bindings": {
     "package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
-    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368dd407dc30ab1f8",
+    "handoff_sha256": "75e7c45d086048f2790c388edd15137bc493e6542f2a3fea368d407dc30ab1f8",
     "remediation_receipt_sha256": "c67182abcef85c64a844dde274e35263f151acb1148e08f0880729f5d25a85e5",
     "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
     "parent_revision": "f84008947938fa1423bd882e1c38d840aa10884a",
