@@ -140,7 +140,11 @@ def render_output(source, *, max_bytes, language=None, approval=None, endpoints=
                for key, label in zip(_FIELDS, _LABELS[language])) + len(_FIELDS) - 1
     if size > max_bytes:
         return view("explanation_byte_limit")
-    request = explanation_request(source, language, max_bytes, budget_units, prior_units)
+    try:
+        request = explanation_request(source, language, max_bytes, budget_units, prior_units)
+    except ValueError:
+        # A retained result can have scope labels outside the W05 request contract.
+        return view("route_request_ineligible")
     route = SyntheticRoute(request, endpoints).evaluate(approval, now)
     receipt = route.receipt
     if receipt is None:

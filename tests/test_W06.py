@@ -31,8 +31,10 @@ class IntentTests(unittest.TestCase):
                 self.assertEqual(result.source_sha256, hashlib.sha256(raw).hexdigest())
 
     def test_cleaning_keeps_occurrences_roles_and_exact_source_bytes(self):
-        result = render_intent(self.source)
-        self.assertEqual(result, render_intent(self.source))
+        direct = render_intent(self.source, limit=len(self.raw))
+        self.assertEqual((direct.mode, direct.payload), ("direct", self.raw))
+        result = render_intent(self.source, representation="json")
+        self.assertEqual(result, render_intent(self.source, representation="json"))
         ir = json.loads(result.payload)
         self.assertEqual(["goal", "confirmed", "inferred", "suggested"], [r["role"] for r in ir["records"]])
         req = ir["records"][1]
@@ -73,6 +75,24 @@ class IntentTests(unittest.TestCase):
                 Source.capture("a", b"abc", (span,))
         with self.assertRaises(ValueError):
             replace(self.source, raw=b"other")
+
+    def test_protected_prefix_uses_half_open_byte_offsets(self):
+        raw = "Goal: 雪\r\nConflict: example".encode()
+        prefix = raw.index(b"Conflict")
+        value = raw.index(b"example")
+        for start in range(prefix - 1, value + 1):
+            with self.subTest(start=start):
+                src = Source.capture("a", raw, (Span("literal", start, start + 1),))
+                result = render_intent(src)
+                if prefix <= start < value:
+                    self.assertEqual((result.mode, result.payload, result.clarification_ranges),
+                                     ("direct", raw, ()))
+                    self.assertEqual(analyze_intent(src)["records"], [
+                        {"role": "verbatim", "text": raw.decode(), "ranges": [[0, len(raw)]]}
+                    ])
+                else:
+                    self.assertEqual((result.mode, result.clarification_ranges),
+                                     ("clarify", ((value, len(raw)),)))
 
     def test_equivalent_json_and_count_basis(self):
         data = analyze_intent(self.source)
@@ -189,6 +209,27 @@ class OutputTests(unittest.TestCase):
             self.assertIsNotNone(view.route.receipt.error)
             self.assertEqual(view.explanation_units, charge)
             self.assertEqual(view.total_units, None if charge is None else 7)
+
+    def test_route_scope_boundary_retains_result_and_usage(self):
+        for field in ("project", "task", "revision"):
+            boundary = replace(self.source, **{field: "s" * 256})
+            request = explanation_request(boundary, "en", self.limit, 7, 4)
+            approval = replace(self.approval, request_binding=request.binding())
+            self.assertEqual(self.show(boundary, approval=approval).explanation_status, "fixture_complete")
+            changed = replace(boundary, **{field: "s" * 257})
+            with patch.object(SyntheticRoute, "evaluate", side_effect=AssertionError("unexpected route")):
+                for limit, mode in ((self.limit, "compact"), (128, "reference"), (0, "empty")):
+                    with self.subTest(field=field, limit=limit):
+                        default = self.show(changed, language=None, max_bytes=limit)
+                        denied = self.show(changed, approval=approval, max_bytes=limit)
+                        self.assertIs(denied.source, changed)
+                        self.assertEqual(denied.resolve(changed.reference), changed.compact())
+                        self.assertEqual((denied.visible, denied.status, denied.representation),
+                                         (default.visible, default.status, mode))
+                        self.assertEqual((denied.explanation_status, denied.explanation_units,
+                                          denied.total_units, denied.route), ("blocked", 0, 4, None))
+                        if mode == "compact":
+                            self.assertEqual(denied.reason, "route_request_ineligible")
 
     def test_complete_blocked_and_failed_status(self):
         for status in ("complete", "blocked", "failed"):

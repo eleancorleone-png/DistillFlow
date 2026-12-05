@@ -54,7 +54,7 @@ _LITERALS = re.compile(
 )
 
 
-def _fields(raw):
+def _fields(raw, protected):
     fields = []
     for match in re.finditer(rb"([^\r\n]*)(?:\r\n|\n|\r|$)", raw):
         line = match[1]
@@ -63,7 +63,11 @@ def _fields(raw):
         label, separator, value = line.partition(b": ")
         if not separator or label not in _LABELS or not value.strip():
             return []
-        start = match.start() + len(label) + len(separator)
+        prefix_start = match.start()
+        start = prefix_start + len(label) + len(separator)
+        # A protected byte anywhere in the prefix makes this grammar opaque.
+        if any(span.start < start and prefix_start < span.end for span in protected):
+            return []
         fields.append((_LABELS[label], value.decode("utf-8"), start, start + len(value)))
     if not fields or fields[0][0] != "goal" or any(f[0] == "goal" for f in fields[1:]):
         return []
@@ -84,12 +88,7 @@ def analyze_intent(source):
     if type(source) is not Source or digest(source.raw) != source.sha256:
         raise ValueError("unverified source")
     text = source.raw.decode("utf-8", errors="strict")
-    fields = _fields(source.raw)
-    # A caller-declared literal spanning structural labels is opaque.
-    if fields and any(span.start < end and start < span.end
-                      for span in source.protected
-                      for start, end in ((offset - 2, offset) for _, _, offset, _ in fields)):
-        fields = []
+    fields = _fields(source.raw, source.protected)
     if not fields and text:
         fields = [("verbatim", text, 0, len(source.raw))]
     records = []
@@ -178,8 +177,7 @@ def render_intent(source: Source, *, representation="auto", limit=65536,
         locations = tuple(tuple(pair) for issue in expected["ambiguities"] for pair in issue["ranges"])
         return Rendering("clarify", b"", "conflicting_or_unspecified_intent", source.sha256,
                          clarification_ranges=locations)
-    duplicates = any(len(record["ranges"]) > 1 for record in expected["records"])
-    if representation == "raw" or (representation == "auto" and not duplicates):
+    if representation in ("raw", "auto"):
         return result("direct", source.raw, "clear_input")
     encoded = canonical(expected)
     if proposed_json is not None and type(proposed_json) is not bytes:
