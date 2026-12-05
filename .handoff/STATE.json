@@ -67,17 +67,29 @@
     "W05_authorized": false,
     "W04_acceptance_scope": "bounded_W04_synthetic_only",
     "W05_handoff_prepared": true,
-    "W05_implementation_authorized": false
+    "W05_implementation_authorized": false,
+    "W06_R1_remediation_completed": true,
+    "W06_R1_candidate_ready_for_independent_rereview": true,
+    "W06_R1_independent_rereview": "pending",
+    "W06_R1_formal_acceptance": "pending"
   },
   "current_task": {
-    "task_id": "DF6_W05_001",
-    "plan_task_id": "DF6-W05",
-    "status": "handoff_prepared_not_authorized",
-    "operation": "isolated_W05_synthetic_adapter_implementation",
-    "handoff_id": "DF6-W05-HO-001-2026-12-04",
-    "predecessor_task": "DF6_W04_R2_001",
-    "implementation_authorized": false,
-    "automatic_W05_transition": false
+    "task_id": "DF6_W06_R1_ARCHIVE_001",
+    "plan_task_id": "DF6-W06-R1",
+    "status": "receipt_archived_candidate_bundle_push_pending",
+    "operation": "archive_verified_W06_R1_git_bundle",
+    "handoff_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
+    "predecessor_task": "DF6-W06-R1-001",
+    "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "candidate_branch": "w06-r1",
+    "base_branch": "w06-001",
+    "implementation_receipt_archive": "committed_on_dev-handoff_remote_readback_verified",
+    "candidate_branch_archive": "pending_owner_windows_push",
+    "independent_rereview": "pending",
+    "formal_acceptance": "pending",
+    "automatic_W07_transition": false
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -235,7 +247,11 @@
     "W04_owner_decision": "accepted_bounded_W04_synthetic_only",
     "W05_handoff": "prepared_not_authorized",
     "review_receipt_archive": "committed_on_dev-handoff; remote_readback_verified",
-    "handoff_metadata_commit_sha": "3fc44dc2e329f569a806ae940799ad9b0c3de2c0"
+    "handoff_metadata_commit_sha": "3fc44dc2e329f569a806ae940799ad9b0c3de2c0",
+    "W06_R1_implementation_receipt_archive": "committed_on_dev-handoff; remote_readback_verified",
+    "W06_R1_candidate_git_bundle_archive": "pending_owner_windows_push",
+    "W06_R1_review_package_archive": "preserved_in_project_library; not_uploaded_to_public_repository",
+    "W06_R1_independent_rereview": "pending"
   },
   "last_completed_task": {
     "task_id": "DF6_W04_R2_001",
@@ -256,5 +272,15 @@
     "independent_mixed_history_probe": "1/1",
     "environment": "Python 3.13.5 / Linux / offline fixtures",
     "formal_experiments_executed": 0
+  },
+  "previous_current_task": {
+    "task_id": "DF6_W05_001",
+    "plan_task_id": "DF6-W05",
+    "status": "handoff_prepared_not_authorized",
+    "operation": "isolated_W05_synthetic_adapter_implementation",
+    "handoff_id": "DF6-W05-HO-001-2026-12-04",
+    "predecessor_task": "DF6_W04_R2_001",
+    "implementation_authorized": false,
+    "automatic_W05_transition": false
   }
 }

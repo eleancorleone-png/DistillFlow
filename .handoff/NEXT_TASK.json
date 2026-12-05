@@ -1,75 +1,55 @@
 {
   "schema_version": "1.0",
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6_W05_001",
-  "status": "handoff_prepared_not_authorized",
-  "operation": "isolated_W05_synthetic_adapter_implementation",
-  "handoff_id": "DF6-W05-HO-001-2026-12-04",
+  "task_id": "DF6_W06_R1_ARCHIVE_001",
+  "status": "owner_windows_push_required",
+  "operation": "push_verified_W06_R1_bundle_refs_to_GitHub",
+  "handoff_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
   "model": "GPT-6.2",
   "reasoning": "High",
   "mode": "Chat",
-  "workspace": "DistillFlow project; W05 handoff and owner-authorization review only; no implementation",
+  "workspace": "Owner Windows PowerShell session; GitHub credential manager; no Work or Codex",
   "required_inputs": [
     {
-      "file": ".handoff/evidence/DF6_W04_R2_001_Independent_Rereview_Receipt.json",
-      "sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386"
+      "file": "Project Library:/DistillFlow/DF6_W06_R1_001_Review_Package.zip",
+      "size_bytes": 2767898,
+      "use": "Extract the bound candidate Git bundle"
     },
     {
-      "file": "DF6_W04_R2_001_Review_Package.zip",
-      "sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8"
-    },
-    {
-      "file": "DF6_PLAN_001_013-P1.json",
-      "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345"
-    },
-    {
-      "file": "DistillFlow_Stage4_Review_Handoff_011-D2.zip",
-      "sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179"
-    },
-    {
-      "file": "DistillFlow_Stage4_Review_Handoff_011-D2.zip!MANIFEST.sha256",
-      "sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d"
+      "file": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
+      "github_blob_sha": "2740a7799d132d1e002af0dcf91eefff1346f71b",
+      "archive_commit": "466e232f90d7eb357a6a700848afdb83f384c9ea"
     }
   ],
-  "scope": "isolated_W05_synthetic_only",
-  "focus": [
-    "DF6-W04-IR-01-R1"
-  ],
+  "scope": "archive_only",
   "authorization": {
-    "W04_owner_accepted_bounded_synthetic": true,
-    "W05_handoff_prepared": true,
-    "W05_implementation_authorized": false,
-    "W05_transition_authorized": false,
-    "automatic_W05_transition_authorized": false,
-    "runtime_authorized": false,
+    "owner_approval": "current instruction: begin the previously proposed mixed archive route",
+    "candidate_git_branch_push": true,
+    "create_only_missing_refs": true,
+    "force_push": false,
+    "package_zip_publication": false,
+    "implementation": false,
+    "independent_rereview": false,
     "formal_experiments": false,
-    "dependency_installation": false,
-    "paid_calls": false
+    "runtime": false,
+    "automatic_W07_transition": false
   },
   "executable_instruction": {
-    "execute": ".handoff/DF6_W05_001_Implementation_Handoff.json#/proposed_execution",
-    "verify_bindings": true,
-    "retrieval": "progressive",
-    "on_missing_or_mismatch": "stop_and_report",
-    "scope": "isolated_W05_synthetic_only",
-    "implementation": false,
-    "automatic_W05_transition": false,
-    "runtime_authorized": false,
-    "formal_experiments": false,
-    "preserve_pending_github_archive": true,
-    "do_not_execute_until": "separate explicit owner approval of DF6-W05-HO-001-2026-12-04",
-    "stop_after": "phase6_W05_owner_authorization_pending"
+    "execute": "Download the specified ZIP from Project Library, run powershell_script in Windows PowerShell, then provide its JSON output for connector-side readback and state finalization.",
+    "powershell_script": "$ErrorActionPreference = 'Stop'\n$repoUrl = 'https://github.com/eleancorleone-png/DistillFlow.git'\n$expectedBundleHash = 'ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7'\n$expectedCandidate = '963685eecf5599109d6c8837c550fdc153bff5fc'\n$expectedCandidateTree = '3e1853c615883903cfbd83a430e933c801635596'\n$expectedBase = 'e02f2829ebc28c2272f65e8ab3419f8b8320505e'\n\n$zipPath = (Read-Host 'Full path to downloaded DF6_W06_R1_001_Review_Package.zip').Trim('\"')\nif (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) { throw \"ZIP not found: $zipPath\" }\n\n$work = Join-Path $env:TEMP ('df6-w06-r1-' + [guid]::NewGuid().ToString('N'))\n$extract = Join-Path $work 'package'\nNew-Item -ItemType Directory -Path $extract -Force | Out-Null\nExpand-Archive -LiteralPath $zipPath -DestinationPath $extract\n\n$bundles = @(Get-ChildItem -LiteralPath $extract -Recurse -File -Filter 'DF6_W06_R1_001.git.bundle')\nif ($bundles.Count -ne 1) { throw \"Expected exactly one DF6_W06_R1_001.git.bundle; found $($bundles.Count).\" }\n$bundlePath = $bundles[0].FullName\n$actualBundleHash = (Get-FileHash -LiteralPath $bundlePath -Algorithm SHA256).Hash.ToLowerInvariant()\nif ($actualBundleHash -ne $expectedBundleHash) { throw \"Bundle SHA-256 mismatch: $actualBundleHash\" }\n\n$gitDir = Join-Path $work 'candidate.git'\n& git init --bare $gitDir | Out-Null\nif ($LASTEXITCODE -ne 0) { throw 'git init --bare failed.' }\n\n& git --git-dir=$gitDir bundle verify $bundlePath\nif ($LASTEXITCODE -ne 0) { throw 'git bundle verify failed; no remote push attempted.' }\n\n& git --git-dir=$gitDir fetch $bundlePath 'refs/heads/w06-r1:refs/heads/w06-r1' 'refs/heads/w06-001:refs/heads/w06-001'\nif ($LASTEXITCODE -ne 0) { throw 'Fetching the two bound refs from the bundle failed.' }\n\n$actualCandidate = (& git --git-dir=$gitDir rev-parse refs/heads/w06-r1).Trim()\n$actualCandidateTree = (& git --git-dir=$gitDir rev-parse 'refs/heads/w06-r1^{tree}').Trim()\n$actualParent = (& git --git-dir=$gitDir rev-parse 'refs/heads/w06-r1^').Trim()\n$actualBase = (& git --git-dir=$gitDir rev-parse refs/heads/w06-001).Trim()\nif ($actualCandidate -ne $expectedCandidate) { throw \"Candidate commit mismatch: $actualCandidate\" }\nif ($actualCandidateTree -ne $expectedCandidateTree) { throw \"Candidate tree mismatch: $actualCandidateTree\" }\nif ($actualParent -ne $expectedBase) { throw \"Candidate parent mismatch: $actualParent\" }\nif ($actualBase -ne $expectedBase) { throw \"Base ref mismatch: $actualBase\" }\n\n& git --git-dir=$gitDir fsck --strict\nif ($LASTEXITCODE -ne 0) { throw 'git fsck --strict failed; no remote push attempted.' }\n\n$existing = @(& git ls-remote --heads $repoUrl 'refs/heads/w06-r1' 'refs/heads/w06-001')\nif ($LASTEXITCODE -ne 0) { throw 'Could not inspect remote refs; no push attempted.' }\nif ($existing.Count -gt 0) { throw \"One or more target refs already exist. No overwrite attempted. Inspect remote state first: $($existing -join '; ')\" }\n\n& git --git-dir=$gitDir push --atomic $repoUrl 'refs/heads/w06-001:refs/heads/w06-001' 'refs/heads/w06-r1:refs/heads/w06-r1'\nif ($LASTEXITCODE -ne 0) { throw 'Atomic push failed. Inspect remote refs before any retry.' }\n\n$readback = @(& git ls-remote --heads $repoUrl 'refs/heads/w06-r1' 'refs/heads/w06-001')\nif ($LASTEXITCODE -ne 0) { throw 'Remote readback failed after push.' }\n$refs = @{}\nforeach ($line in $readback) {\n  $parts = $line -split '\\s+'\n  if ($parts.Count -ge 2) { $refs[$parts[1]] = $parts[0] }\n}\nif ($refs['refs/heads/w06-r1'] -ne $expectedCandidate) { throw 'Remote w06-r1 SHA does not match expected candidate.' }\nif ($refs['refs/heads/w06-001'] -ne $expectedBase) { throw 'Remote w06-001 SHA does not match expected base.' }\n\n[pscustomobject]@{\n  status = 'pushed_and_remote_readback_verified'\n  bundle_sha256 = $actualBundleHash\n  w06_001 = $refs['refs/heads/w06-001']\n  w06_r1 = $refs['refs/heads/w06-r1']\n  candidate_tree = $actualCandidateTree\n} | ConvertTo-Json -Compress",
+    "expected": {
+      "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+      "refs": {
+        "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+        "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
+      },
+      "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596"
+    },
+    "on_mismatch": "stop_without_push",
+    "on_existing_remote_ref": "stop_without_overwrite",
+    "on_ambiguous_push": "inspect_remote_refs_before_retry",
+    "preserve_pending_independent_rereview": true,
+    "stop_after": "phase6_W06_independent_rereview_pending"
   },
-  "source_bindings": {
-    "review_receipt_sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
-    "review_package_sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
-    "candidate_revision": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
-    "candidate_manifest_sha256": "7b8b0153db163674924b446cadeb4f1f9691c5376b8553d26cb7db1b07f97008",
-    "git_bundle_sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
-    "plan_sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
-    "plan_revision": "013-P1",
-    "D2_archive_sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179",
-    "D2_manifest_sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d"
-  },
-  "stop_after": "phase6_W05_owner_authorization_pending"
+  "stop_after": "phase6_W06_independent_rereview_pending"
 }
