@@ -266,7 +266,7 @@
     "W06_R1_implementation_receipt_archive": "committed_on_dev-handoff; exact remote readback verified",
     "W06_R1_candidate_git_bundle_archive": "w06-001_and_w06-r1_refs_pushed; exact remote commit/tree readback verified",
     "W06_R1_review_package_archive": "retained_in_project_library; ZIP publication to public repository not authorized",
-    "W06_R1_independent_rereview": "pending",
+    "W06_R1_independent_rereview": "passed_bounded_offline_synthetic_rereview; exact original receipt archived",
     "W06_R1_state_handoff_archive": "committed_on_dev-handoff; remote readback verified",
     "W06_R1_archive_receipt": "committed_on_dev-handoff; exact remote readback verified",
     "W06_R1_independent_rereview_receipt_archive": {
