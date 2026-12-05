@@ -3,7 +3,7 @@
   "artifact_type": "W06_R1_archive_receipt",
   "archive_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
   "recorded_at": "2026-12-05",
-  "status": "candidate_git_archive_verified_with_review_receipt_artifact_pending",
+  "status": "W06_candidate_and_original_independent_rereview_receipt_archived",
   "authority": {
     "owner_approved_bounded_offline_independent_rereview": true,
     "owner_approved_archive": true,
@@ -45,19 +45,25 @@
     "remote_readback": "pending_until_commit_created"
   },
   "review": {
-    "owner_reported_verdict": "passed_bounded_offline_independent_rereview",
+    "owner_reported_verdict": "pass_bounded_offline_synthetic_rereview",
     "owner_reported_task_id": "DF6-W06-IR-R1-001",
     "owner_decision": "approved_bounded_offline_independent_rereview",
     "exact_original_receipt": {
       "expected_filename": "DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-      "owner_reported_local_path": "D:/Backup/Documents/ChatGPT/DistillFlow/DF6_W06_R1_001_Independent_Rereview/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-      "project_library_search": "not_found",
-      "current_conversation_attachment": "not_available",
-      "sha256": "unavailable",
-      "archive_status": "pending_exact_original_artifact",
-      "reconstruction": "prohibited"
+      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "source": "exact owner-uploaded original file",
+      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+      "size_bytes": 15279,
+      "encoding": "UTF-8 with original CRLF line endings",
+      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+      "archive_status": "archived_exact_original_bytes",
+      "byte_preservation": "verified by source SHA-256, source size, CRLF restoration, and exact GitHub raw readback",
+      "reconstruction": "not_performed"
     },
-    "note": "The owner supplied a detailed review summary and local path. This archive receipt records that report as owner-reported evidence; it is not a substitute for or reconstruction of the original independent review receipt."
+    "note": "The owner supplied a detailed review summary and local path. This archive receipt records that report as owner-reported evidence; it is not a substitute for or reconstruction of the original independent review receipt.",
+    "exact_original_receipt_sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+    "exact_original_receipt_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+    "archive_status": "archived_exact_original_receipt"
   },
   "preserved_gates": {
     "formal_acceptance": "pending",

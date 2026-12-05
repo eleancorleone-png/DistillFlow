@@ -1,0 +1,336 @@
+{
+  "task": "DF6-W06-IR-R1-001",
+  "status": "phase6_W06_owner_decision_pending",
+  "completed_at": "2026-12-05T17:54:29.451015+08:00",
+  "verdict": "pass_bounded_offline_synthetic_rereview",
+  "formal_acceptance": "pending_owner_decision",
+  "github_archive": "pending",
+  "W07": "not_started",
+  "inputs": "Actual uploaded attachments materialized by the referenced conversation on the Windows review host.",
+  "package": {
+    "zip_sha256": "0b5ab47214b0e257c6a523ca27f8836f8deb9c541a297fa40d0cd3a579109035",
+    "receipt_sha256": "043cbe8be20fdf4deb06d3e50c3da248df534b632d6d6662e263551f2051c6e3",
+    "zip_members": 38,
+    "manifest_verified": 37,
+    "implementation_evidence_verified": 35,
+    "original_review_evidence_verified": 15,
+    "parent_package_sha256": "f7217bc193b3757483ac5f80864d2fe12fb5b201551a09b76f2d938434a8ef07",
+    "original_review_receipt_sha256": "9ff2b00c8ab8555dccdfb6d2e17a125c555b7d0011cf709a47936ed82d7bf989",
+    "parent_manifest_verified": 29,
+    "w05_manifest_verified": 25,
+    "w05_evidence_verified": 7,
+    "authority_digests": {
+      "architecture_archive": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179",
+      "architecture_manifest": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d",
+      "D2/01_Architecture.md": "82f5817777f60f114acce5414f95a3883f83bb7fae696006f33f9143481fa392",
+      "D2/02_Contracts.md": "3db6c7dd13a5785ad3796a845e2d4341c163053e83ca1677f0aea7724662c598",
+      "D2/05_Requirements.md": "cdb75ddbf646a780b2d244000a8bafa499fb4e3f8ff4275cdc9f31b9d4f36c46",
+      "D2/inputs/DistillFlow_PRD_V1.0.md": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+      "targeted_contract": "eb21a5b551d052e0c0b451b452c6406641134382e29382df1f5574487dc7b8d4"
+    },
+    "plan": "DF6-W06",
+    "assertion_ids": [
+      "FR-02-MAIN",
+      "FR-03-MAIN",
+      "FR-08-MAIN",
+      "FR-08-EXPLAIN",
+      "FR-03-DSL-SCOPE"
+    ],
+    "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "patch_sha256": "df72ddee4764a0e8afa1146e14ac1176bf5f57c457a9cc662c67377c9250c685",
+    "source_manifest_sha256": "10e1fac6ffecaab552f1af2bc72e668cc531a525cfeae8095dc1c527d2b40772"
+  },
+  "git": {
+    "commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "parent": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+    "parent_tree": "b0468ad5c91b415e9495384f652435ab77faae3a",
+    "w05_commit": "12780ade69c35728a7419067c01987a3270175ee",
+    "bundle_ref_heads": {
+      "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e"
+    },
+    "detached_clean_checkouts": {
+      "963685eecf5599109d6c8837c550fdc153bff5fc": 44,
+      "e02f2829ebc28c2272f65e8ab3419f8b8320505e": 44,
+      "12780ade69c35728a7419067c01987a3270175ee": 41
+    },
+    "git_fsck": "pass",
+    "patch_rebuilt_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "changes": [
+      "M\tdistillflow/intent.py",
+      "M\tdistillflow/output.py",
+      "M\ttests/test_W06.py"
+    ],
+    "dependency_inventory_sha256": "5e07b48fea058bea780ca4202906b162bdb10ce7b3a2a075729c92413b7df58b",
+    "dependency_source_sha256": "491d2956b6a846bf4701c67fad8831c190c7edd41f77bdd77659a8cd1f40db1e",
+    "remotes": [],
+    "python": "3.11.9",
+    "sqlite": "3.45.1",
+    "git": "git version 2.56.1.windows.1"
+  },
+  "post_replay_checkout": "detached, remote-free, clean, all 44 working files rehashed",
+  "criteria": {
+    "FR-02-MAIN": {
+      "bounded_verdict": "pass",
+      "formal_acceptance": "pending",
+      "original_methods": [
+        "test_W06.IntentTests.test_clarification_and_literal_near_misses",
+        "test_W06.IntentTests.test_cleaning_keeps_occurrences_roles_and_exact_source_bytes",
+        "test_W06.IntentTests.test_clear_bytes_bypass",
+        "test_W06.IntentTests.test_direct_ir_and_overlapping_byte_ranges",
+        "test_W06.IntentTests.test_invalid_spans_and_digest"
+      ],
+      "original_probe_count": 36
+    },
+    "FR-03-MAIN": {
+      "bounded_verdict": "pass",
+      "formal_acceptance": "pending",
+      "original_methods": [
+        "test_W06.IntentTests.test_bad_encoding_size_and_dsl",
+        "test_W06.IntentTests.test_equivalent_json_and_count_basis",
+        "test_W06.IntentTests.test_validation_and_fallback_bind_all_fields"
+      ],
+      "original_probe_count": 48
+    },
+    "FR-08-MAIN": {
+      "bounded_verdict": "pass",
+      "formal_acceptance": "pending",
+      "original_methods": [
+        "test_W06.OutputTests.test_all_byte_limits_and_resolvable_failure",
+        "test_W06.OutputTests.test_complete_blocked_and_failed_status",
+        "test_W06.OutputTests.test_interrupted_conversion_preserves_failure_and_unknown_charge"
+      ],
+      "original_probe_count": 36
+    },
+    "FR-08-EXPLAIN": {
+      "bounded_verdict": "pass",
+      "formal_acceptance": "pending",
+      "original_methods": [
+        "test_W06.OutputTests.test_changed_scope_permission_qualification_and_budget_deny_before_invocation",
+        "test_W06.OutputTests.test_default_and_missing_authority_never_evaluate",
+        "test_W06.OutputTests.test_explanation_keeps_values_and_separate_usage",
+        "test_W06.OutputTests.test_interrupted_conversion_preserves_failure_and_unknown_charge"
+      ],
+      "original_probe_count": 48
+    },
+    "FR-03-DSL-SCOPE": {
+      "bounded_verdict": "pass",
+      "formal_acceptance": "pending",
+      "original_methods": [
+        "test_W06.IntentTests.test_bad_encoding_size_and_dsl"
+      ],
+      "original_probe_count": 6
+    }
+  },
+  "findings": [
+    {
+      "id": "W06-IR-01",
+      "disposition": "resolved_within_bounded_scope",
+      "original_counterexamples": [
+        "protected-label-436f6e666c696374",
+        "protected-label-666c69"
+      ],
+      "parent": "failed",
+      "R1": "passed",
+      "supplemental_evidence": "replay/additional-boundaries.json"
+    },
+    {
+      "id": "W06-IR-02",
+      "disposition": "resolved_within_bounded_scope",
+      "original_counterexamples": [
+        "clear-repeated-bypass-59",
+        "clear-repeated-bypass-725"
+      ],
+      "parent": "failed",
+      "R1": "passed",
+      "supplemental_evidence": "replay/additional-boundaries.json"
+    },
+    {
+      "id": "W06-IR-03",
+      "disposition": "resolved_within_bounded_scope",
+      "original_counterexamples": [
+        "explain-out-of-route-scope-project",
+        "explain-out-of-route-scope-task",
+        "explain-out-of-route-scope-revision"
+      ],
+      "parent": "failed",
+      "R1": "passed",
+      "supplemental_evidence": "replay/additional-boundaries.json"
+    }
+  ],
+  "new_W06_findings": [],
+  "validation": {
+    "parent_full": {
+      "run": 138,
+      "passed": 136,
+      "errors": 2
+    },
+    "R1_full": {
+      "run": 140,
+      "passed": 138,
+      "errors": 2,
+      "failures": 0,
+      "skipped": 0
+    },
+    "W06_targeted": {
+      "run": 16,
+      "passed": 16
+    },
+    "affected_regression": {
+      "run": 74,
+      "passed": 74,
+      "historical_methods": 60,
+      "original_W06_methods": 14
+    },
+    "original_probes": {
+      "total": 174,
+      "parent_passed": 167,
+      "R1_passed": 174,
+      "prior_passing_ids_retained": 167,
+      "original_counterexamples_repaired": 7
+    },
+    "additional_probes": {
+      "total": 151,
+      "passed": 151,
+      "groups": {
+        "prefix": 99,
+        "auto": 5,
+        "explicit-json-occurrences": 1,
+        "genuine-conflict": 1,
+        "invalid-proposal": 6,
+        "project": 13,
+        "task": 13,
+        "revision": 13
+      }
+    },
+    "full_discovery_count_basis": {
+      "executions": 140,
+      "unique_ids": 120,
+      "unique_passing_ids": 118,
+      "duplicated_passing_ids": {
+        "test_W04.W04.test_attempt_binding_and_retry_ticket": 2,
+        "test_W04.W04.test_budget_denial_atomic": 2,
+        "test_W04.W04.test_claim_then_cancel_late_receipt": 2,
+        "test_W04.W04.test_collector_unknown_and_distinct_physical_ids": 2,
+        "test_W04.W04.test_concurrent_physical_claim": 2,
+        "test_W04.W04.test_conservation_and_overlap": 2,
+        "test_W04.W04.test_cross_project_allocation_and_projection": 2,
+        "test_W04.W04.test_durability_configuration_failure": 2,
+        "test_W04.W04.test_global_concurrent_budget": 2,
+        "test_W04.W04.test_nonterminal_and_fabricated_evidence_denied": 2,
+        "test_W04.W04.test_observation_not_bill_and_conflict": 2,
+        "test_W04.W04.test_partial_final_late_correction_original_period": 2,
+        "test_W04.W04.test_restart_and_stale_ticket": 2,
+        "test_W04.W04.test_revision_replacement_stale_and_conflict": 2,
+        "test_W04.W04.test_revoke_before_claim_and_regrant": 2,
+        "test_W04.W04.test_same_effect_different_task_account_and_attempt_denied": 2,
+        "test_W04.W04.test_sealed_measurement_missing_conflict_and_arm_isolation": 2,
+        "test_W04.W04.test_timeout_and_task_revision": 2,
+        "test_W04.W04.test_unallocated_and_unknown_exposure": 2,
+        "test_W04.W04.test_w02_lossy_backup_and_export_blocked": 2
+      },
+      "also_present_in_parent": true
+    },
+    "new_passing_methods": [
+      "test_W06.IntentTests.test_protected_prefix_uses_half_open_byte_offsets",
+      "test_W06.OutputTests.test_route_scope_boundary_retains_result_and_usage"
+    ],
+    "W02_signatures": {
+      "test_W02_remediation.RecoveryR1.test_tampered_materialized_and_unregistered_clone": {
+        "frames": [
+          "shutil.py:632:_rmtree_unsafe",
+          "test_W02_remediation.py:23:tearDown",
+          "tempfile.py:947:cleanup",
+          "tempfile.py:929:_rmtree",
+          "shutil.py:787:rmtree",
+          "shutil.py:634:_rmtree_unsafe",
+          "tempfile.py:893:onerror"
+        ],
+        "errors": [
+          "WinError 32",
+          "WinError 32"
+        ],
+        "locked_file": "recovered"
+      },
+      "test_state_recovery.TestW02.test_fence_clone_and_stale_physical_copy": {
+        "frames": [
+          "shutil.py:632:_rmtree_unsafe",
+          "test_state_recovery.py:23:tearDown",
+          "tempfile.py:947:cleanup",
+          "tempfile.py:929:_rmtree",
+          "shutil.py:787:rmtree",
+          "shutil.py:634:_rmtree_unsafe",
+          "tempfile.py:893:onerror"
+        ],
+        "errors": [
+          "WinError 32",
+          "WinError 32"
+        ],
+        "locked_file": "clone.db"
+      }
+    },
+    "normalized_trace_evidence": "w02-trace-comparison.json",
+    "direct_full_cli_exit": 1,
+    "direct_targeted_cli_exit": 0
+  },
+  "commands": {
+    "parent": [
+      "python -S -B independent_probes.py",
+      "python -S -B ../run_offline_suite.py before-full checkout test*.py"
+    ],
+    "candidate": [
+      "python -S -B -m unittest discover -s tests -p test_W06.py -v",
+      "python -S -B ../run_offline_suite.py w06-targeted checkout test_W06.py",
+      "python -S -B ../run_affected.py",
+      "python -S -B independent_probes.py",
+      "python -S -B -m unittest discover -s tests -v",
+      "python -S -B ../run_offline_suite.py candidate-full checkout test*.py",
+      "python -S -B additional_boundaries.py"
+    ]
+  },
+  "test_adjustment_review": "Original role, fragment, byte-range and digest assertions remain in the explicit JSON path. The historical method also exercises automatic direct bytes.",
+  "limitations": [
+    "The intent grammar is conservative. Untagged prose remains verbatim; arbitrary-language intent inference and semantic equivalence are unqualified.",
+    "The local raw fallback is a returned byte buffer. No channel transmission is authorized or exercised.",
+    "W05 echo and a local deterministic renderer simulate the requested explanation path. Actual model conversion, provider usage and charges, independent fidelity judgment and full FR-08-EXPLAIN acceptance are pending.",
+    "Counts use exact bytes and synthetic fixture units. Formal token calibration and the 50% unnecessary-output target were not evaluated.",
+    "The compact reference resolves against the in-memory result retained by the same view; no production evidence store was exercised.",
+    "The two W02 Windows teardown errors remain open.",
+    "An approval bound to a 257-character scope cannot be constructed. The fresh request rejection and retained output with earlier approvals were exercised independently."
+  ],
+  "blocked_checks": [],
+  "boundaries": {
+    "network": false,
+    "live_api": false,
+    "paid_model_calls": false,
+    "dependency_installation": false,
+    "formal_experiments": false,
+    "github_changes": false,
+    "phase_transition": false
+  },
+  "evidence_sha256": {
+    "git-verification.json": "10c5f41676d9558373cd6ac163e3aa595e1058d36719a106437c5c5fc7e38799",
+    "package-verification.json": "87e949feafe179fe5817c62edc2be6623239adcf7094901c5f7ea266d0486d6c",
+    "replay/additional-boundaries.json": "7744589aaa321571bef4fd1fbfc50598695fc2d84644ec00d2e9045837fbf092",
+    "replay/additional_boundaries.py": "4b6e5ee6a964a1f3ef2cbb1bb53cf1b3f77ec84e33c4c3af2686c8f23050d3d9",
+    "replay/affected-regression.json": "0d98302c3c21475e48a5f6c5742c7c87aeb5c89662f50cd04f17a87347c23d72",
+    "replay/affected-regression.log": "fec7b036d87286b37df776a3c1f081446627af6f8a9774eb12cb913aa0402629",
+    "replay/before-full.json": "af8d284b5435fa5a2f2cf0112baf71f8a8af0a4573ea3976de4fff23d9654c58",
+    "replay/before-full.log": "46324e1f42d8b57a61350c59dd52c8822fd16e862c445226a87f43df89d0660b",
+    "replay/before-probes.json": "22422dc36e62179046664d51024fe5791817aef91218e0e1a09238e950cec378",
+    "replay/candidate-full-cli.log": "8ded589681c80622f756e2251a300e95ba6ded068385ab7a4939805526b3a972",
+    "replay/candidate-full.json": "309b9dde73088ce418809d1f97542da9f733707f37bfec66b8ae86e16c42f893",
+    "replay/candidate-full.log": "30677021acc913f4ff4a1db336a1b44ae998d78899591961474d606d2fa90b48",
+    "replay/independent-probes.json": "3d40d1155af7e5cf743738556e7bfb9088b3483ed612a46f3fca05a62806cf88",
+    "replay/independent_probes.py": "c6b2cde78945fe967092d842a0527d6f5f144a083bcc25ea91c49b47f4ed4e0a",
+    "replay/parent-affected-regression.json": "e4b8cf35751561adf30b5993b756c19bf4ba7a5af54cf0f06fb267ca2139aca5",
+    "replay/run_affected.py": "a42529a9bbb6b84f18b1abba5db231a055d634b8494f6f25e4deafc9ba42f172",
+    "replay/run_offline_suite.py": "348749f9b57fdc7f38041018a105ac4c7a4c41f161bdc1d2f3dc8d929e739d2c",
+    "replay/verify_bindings.py": "8b3903d458bcf9b5712ec4ec2fdfa9a1b23e488337f275ca2dc7514a128b0f73",
+    "replay/w06-targeted-cli.log": "ce298dc5a101a2646d0bb4c1f77a8791f978f1aa7fa4e468485872c700df01dc",
+    "replay/w06-targeted.json": "b6703889f616ddcc7de50bdca3d5a73fc45dcc816228a2f44b52a8aa8f5a875d",
+    "replay/w06-targeted.log": "d74ce8bc9a3b1c928bf6771d142302da6cfa769c9b5fa4df842c0ce0745b5cd6",
+    "w02-trace-comparison.json": "52bd76e8692ad8ffa91559b911c5fc161e75aa05d116964887b19d062365b9f0"
+  }
+}

@@ -70,23 +70,29 @@
     "W05_implementation_authorized": false,
     "W06_R1_remediation_completed": true,
     "W06_R1_candidate_ready_for_independent_rereview": true,
-    "W06_R1_independent_rereview": "passed_bounded_offline_independent_rereview_owner_reported",
+    "W06_R1_independent_rereview": "passed_bounded_offline_independent_rereview",
     "W06_R1_formal_acceptance": "pending",
     "W06_R1_owner_decision": "approved_bounded_offline_independent_rereview"
   },
   "current_task": {
     "task_id": "DF6_W06_R1_ARCHIVE_001",
     "plan_task_id": "DF6-W06-R1",
-    "status": "candidate_git_archive_verified_review_receipt_artifact_pending",
-    "operation": "archive_W06_R1_candidate_and_evidence",
+    "status": "completed_candidate_and_exact_review_receipt_archived",
+    "operation": "archive_W06_R1_candidate_and_exact_original_review_receipt",
     "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
     "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
     "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
     "candidate_refs_remote_verified": true,
     "implementation_receipt_remote_verified": true,
-    "independent_rereview": "passed_bounded_offline_independent_rereview_owner_reported",
+    "independent_rereview": "passed_bounded_offline_synthetic_rereview",
     "owner_decision": "approved_bounded_offline_independent_rereview",
-    "exact_independent_rereview_receipt_archive": "pending_exact_original_artifact",
+    "exact_independent_rereview_receipt_archive": {
+      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+      "size_bytes": 15279,
+      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+      "status": "archived_exact_original_bytes"
+    },
     "formal_acceptance": "pending",
     "automatic_W07_transition": false,
     "W07": "not_started"
@@ -132,7 +138,7 @@
       "decision": "approved",
       "scope": "bounded_offline_independent_rereview_only",
       "formal_acceptance": "pending",
-      "GitHub_archive": "approved_and_candidate_refs_archived",
+      "GitHub_archive": "approved_and_completed",
       "W07_authorized": false,
       "automatic_transition": false
     }
@@ -262,8 +268,14 @@
     "W06_R1_review_package_archive": "retained_in_project_library; ZIP publication to public repository not authorized",
     "W06_R1_independent_rereview": "pending",
     "W06_R1_state_handoff_archive": "committed_on_dev-handoff; remote readback verified",
-    "W06_R1_archive_receipt": "included_in_current_dev-handoff_commit",
-    "W06_R1_independent_rereview_receipt_archive": "pending_exact_original_artifact_not_found_in_project_library_or_current_conversation",
+    "W06_R1_archive_receipt": "committed_on_dev-handoff; exact remote readback verified",
+    "W06_R1_independent_rereview_receipt_archive": {
+      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+      "size_bytes": 15279,
+      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+      "status": "archived_exact_original_bytes"
+    },
     "W06_R1_W07": "not_started"
   },
   "last_completed_task": {

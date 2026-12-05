@@ -2,17 +2,12 @@
   "schema_version": "1.0",
   "artifact_type": "next_execution_handoff",
   "task_id": "DF6_W06_R1_ARCHIVE_001",
-  "status": "owner_input_required_for_exact_review_receipt_archive",
-  "operation": "archive_exact_original_W06_R1_independent_rereview_receipt",
+  "status": "completed_owner_decision_pending_formal_acceptance",
+  "operation": "W06_R1_archive_complete",
   "model": "GPT-6.2",
   "reasoning": "Medium",
   "mode": "Chat",
   "workspace": "Current Chat conversation; GitHub connector",
-  "required_input": {
-    "file": "DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-    "owner_reported_original_path": "D:/Backup/Documents/ChatGPT/DistillFlow/DF6_W06_R1_001_Independent_Rereview/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-    "requirement": "Upload the exact original receipt file; do not reconstruct or substitute the review summary."
-  },
   "completed_archive": {
     "candidate_refs": {
       "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
@@ -21,7 +16,14 @@
     "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
     "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
     "implementation_receipt": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
-    "archive_receipt": ".handoff/evidence/DF6_W06_R1_Archive_Receipt.json"
+    "archive_receipt": ".handoff/evidence/DF6_W06_R1_Archive_Receipt.json",
+    "independent_rereview_receipt": {
+      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+      "size_bytes": 15279,
+      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+      "status": "archived_exact_original_bytes"
+    }
   },
   "scope": "archive_only",
   "constraints": {
@@ -32,5 +34,7 @@
     "no_force_push": true,
     "preserve_all_formal_acceptance_gates": true
   },
-  "stop_after": "phase6_W06_owner_decision_pending"
+  "stop_after": "phase6_W06_owner_decision_pending",
+  "formal_acceptance": "pending",
+  "W07": "not_started"
 }
