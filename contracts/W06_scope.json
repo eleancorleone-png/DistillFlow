@@ -1,0 +1,48 @@
+{
+  "revision": "W06-001-candidate",
+  "plan": "013-P1/DF6-W06",
+  "base_commit": "12780ade69c35728a7419067c01987a3270175ee",
+  "scope": "isolated_W06_synthetic_only",
+  "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-08"
+  ],
+  "assertions": [
+    "FR-02-MAIN",
+    "FR-03-MAIN",
+    "FR-08-MAIN",
+    "FR-08-EXPLAIN",
+    "FR-03-DSL-SCOPE"
+  ],
+  "entry_points": {
+    "distillflow.intent.Source.capture": "Retain immutable local bytes, a task ID, a SHA-256 digest and caller-provided protected byte ranges.",
+    "distillflow.intent.analyze_intent": "Derive a UTF-8 v1 record with source-linked roles and byte-exact protected fragments. The caller may declare overlapping spans for names, domain-specific formulas or other literals.",
+    "distillflow.intent.render_intent": "Return clear or opaque input directly. Recognized repeated requirements share one entry plus all original ranges. Explicit ambiguous or conflicting fixture fields return byte ranges for clarification. A JSON proposal must round-trip to the complete source-derived record. A validation failure may return verified raw bytes only under explicit fallback permission within the byte limit.",
+    "distillflow.output.render_output": "Return compact UTF-8 JSON, a resolvable reference, or an empty visible payload with a blocked control receipt. Only the visible byte buffer is the display output. The trusted caller retains the immutable result and separate control receipt in memory.",
+    "distillflow.output.explanation_request": "Bind source, project, task revision, language, byte limit, prior fixture units and budget to a W05 route approval. Each call to render_output models one isolated scenario. The caller supplies trusted fixture policy, consumed units, qualification and clock."
+  },
+  "intent_scope": "UTF-8 source records beginning with Goal and explicit labeled lines support role extraction and bounded contradiction detection. Other prose is preserved verbatim. Invalid UTF-8 is retained as opaque bytes. Per-record spans preserve the entire value in addition to recognized literals and supplied atoms.",
+  "representation_claim_scope": {
+    "base": [
+      "raw",
+      "json/v1"
+    ],
+    "dsl": "not_enabled",
+    "approval_ref": null,
+    "reason": "No separately evidenced and approved target DSL is registered.",
+    "deferred": [
+      "versioned grammar and parser",
+      "target and authorization",
+      "atom and token comparisons",
+      "authorized rollback evidence"
+    ]
+  },
+  "explanation_scope": "Trusted W05 echo authorizes and observes only a local synthetic request. A deterministic bilingual fixture then realizes the fields. The caller supplies no conversion callback. Actual model conversion, independent semantic judgment, real usage, billing and full FR-08-EXPLAIN acceptance require separate evidence.",
+  "metering": "Exact serialized byte counts and W05 fixed fixture units. Tokenizer calibration, real tokens, real charges, savings and the 50% output criterion remain unmeasured.",
+  "output_contract": "The result retains scope, status, facts, constraints, permission, errors, evidence locators, acceptance and next action. A reference resolves within this view. No external evidence availability or durability is asserted.",
+  "formal_experiments": "not_run",
+  "independent_review": "pending",
+  "github_archive": "pending",
+  "automatic_next_phase": false
+}
