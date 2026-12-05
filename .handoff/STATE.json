@@ -70,36 +70,25 @@
     "W05_implementation_authorized": false,
     "W06_R1_remediation_completed": true,
     "W06_R1_candidate_ready_for_independent_rereview": true,
-    "W06_R1_independent_rereview": "pending",
-    "W06_R1_formal_acceptance": "pending"
+    "W06_R1_independent_rereview": "passed_bounded_offline_independent_rereview_owner_reported",
+    "W06_R1_formal_acceptance": "pending",
+    "W06_R1_owner_decision": "approved_bounded_offline_independent_rereview"
   },
   "current_task": {
     "task_id": "DF6_W06_R1_ARCHIVE_001",
     "plan_task_id": "DF6-W06-R1",
-    "status": "blocked_owner_github_write_authentication",
-    "operation": "archive_verified_W06_R1_git_bundle",
-    "handoff_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
-    "predecessor_task": "DF6-W06-R1-001",
+    "status": "candidate_git_archive_verified_review_receipt_artifact_pending",
+    "operation": "archive_W06_R1_candidate_and_evidence",
     "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
     "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
     "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
-    "candidate_branch": "w06-r1",
-    "base_branch": "w06-001",
-    "implementation_receipt_archive": "committed_on_dev-handoff_remote_readback_verified",
-    "candidate_branch_archive": "pending_owner_windows_push",
-    "independent_rereview": "passed",
+    "candidate_refs_remote_verified": true,
+    "implementation_receipt_remote_verified": true,
+    "independent_rereview": "passed_bounded_offline_independent_rereview_owner_reported",
+    "owner_decision": "approved_bounded_offline_independent_rereview",
+    "exact_independent_rereview_receipt_archive": "pending_exact_original_artifact",
     "formal_acceptance": "pending",
     "automatic_W07_transition": false,
-    "local_bundle_validation": "passed",
-    "local_atomic_push": "rejected_http_403",
-    "denied_github_login": "gio2014688560-blip",
-    "remote_refs_after_failure": {
-      "refs/heads/w06-r1": "not_found_verified",
-      "refs/heads/w06-001": "not_found_verified"
-    },
-    "partial_push": "none; atomic push rejected and neither ref exists",
-    "next_required": "owner must authenticate Git Credential Manager as an account with Write access to eleancorleone-png/DistillFlow, then rerun existing script",
-    "no_force_push": true,
     "W07": "not_started"
   },
   "authority_record": {
@@ -137,7 +126,16 @@
     },
     "W04_owner_acceptance_scope": "bounded_W04_synthetic_only",
     "W05_handoff_prepared": true,
-    "W05_execution_authorized": false
+    "W05_execution_authorized": false,
+    "W06_R1_owner_decision": {
+      "task_id": "DF6-W06-IR-R1-001",
+      "decision": "approved",
+      "scope": "bounded_offline_independent_rereview_only",
+      "formal_acceptance": "pending",
+      "GitHub_archive": "approved_and_candidate_refs_archived",
+      "W07_authorized": false,
+      "automatic_transition": false
+    }
   },
   "runtime_gates": {
     "U01": "open",
@@ -259,11 +257,14 @@
     "W05_handoff": "prepared_not_authorized",
     "review_receipt_archive": "committed_on_dev-handoff; remote_readback_verified",
     "handoff_metadata_commit_sha": "3fc44dc2e329f569a806ae940799ad9b0c3de2c0",
-    "W06_R1_implementation_receipt_archive": "committed_on_dev-handoff; remote readback verified",
-    "W06_R1_candidate_git_bundle_archive": "blocked_by_Windows_GitHub_credential_permission; remote refs confirmed absent",
-    "W06_R1_review_package_archive": "preserved_in_project_library; not_uploaded_to_public_repository",
+    "W06_R1_implementation_receipt_archive": "committed_on_dev-handoff; exact remote readback verified",
+    "W06_R1_candidate_git_bundle_archive": "w06-001_and_w06-r1_refs_pushed; exact remote commit/tree readback verified",
+    "W06_R1_review_package_archive": "retained_in_project_library; ZIP publication to public repository not authorized",
     "W06_R1_independent_rereview": "pending",
-    "W06_R1_state_handoff_archive": "committed_on_dev-handoff; remote readback verified"
+    "W06_R1_state_handoff_archive": "committed_on_dev-handoff; remote readback verified",
+    "W06_R1_archive_receipt": "included_in_current_dev-handoff_commit",
+    "W06_R1_independent_rereview_receipt_archive": "pending_exact_original_artifact_not_found_in_project_library_or_current_conversation",
+    "W06_R1_W07": "not_started"
   },
   "last_completed_task": {
     "task_id": "DF6_W04_R2_001",
@@ -286,13 +287,32 @@
     "formal_experiments_executed": 0
   },
   "previous_current_task": {
-    "task_id": "DF6_W05_001",
-    "plan_task_id": "DF6-W05",
-    "status": "handoff_prepared_not_authorized",
-    "operation": "isolated_W05_synthetic_adapter_implementation",
-    "handoff_id": "DF6-W05-HO-001-2026-12-04",
-    "predecessor_task": "DF6_W04_R2_001",
-    "implementation_authorized": false,
-    "automatic_W05_transition": false
+    "task_id": "DF6_W06_R1_ARCHIVE_001",
+    "plan_task_id": "DF6-W06-R1",
+    "status": "blocked_owner_github_write_authentication",
+    "operation": "archive_verified_W06_R1_git_bundle",
+    "handoff_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
+    "predecessor_task": "DF6-W06-R1-001",
+    "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "candidate_branch": "w06-r1",
+    "base_branch": "w06-001",
+    "implementation_receipt_archive": "committed_on_dev-handoff_remote_readback_verified",
+    "candidate_branch_archive": "pending_owner_windows_push",
+    "independent_rereview": "passed",
+    "formal_acceptance": "pending",
+    "automatic_W07_transition": false,
+    "local_bundle_validation": "passed",
+    "local_atomic_push": "rejected_http_403",
+    "denied_github_login": "gio2014688560-blip",
+    "remote_refs_after_failure": {
+      "refs/heads/w06-r1": "not_found_verified",
+      "refs/heads/w06-001": "not_found_verified"
+    },
+    "partial_push": "none; atomic push rejected and neither ref exists",
+    "next_required": "owner must authenticate Git Credential Manager as an account with Write access to eleancorleone-png/DistillFlow, then rerun existing script",
+    "no_force_push": true,
+    "W07": "not_started"
   }
 }

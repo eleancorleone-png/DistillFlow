@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "W06_R1_archive_receipt",
+  "archive_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
+  "recorded_at": "2026-12-05",
+  "status": "candidate_git_archive_verified_with_review_receipt_artifact_pending",
+  "authority": {
+    "owner_approved_bounded_offline_independent_rereview": true,
+    "owner_approved_archive": true,
+    "archive_scope": "candidate_git_refs_and_bound_implementation_receipt_and_handoff_state",
+    "formal_acceptance_authorized": false,
+    "W07_transition_authorized": false
+  },
+  "candidate": {
+    "repository": "eleancorleone-png/DistillFlow",
+    "refs": {
+      "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
+    },
+    "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "candidate_parent": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "bundle_sha256_verification": "matched expected digest in owner Windows PowerShell output",
+    "remote_ref_verification": {
+      "method": "GitHub connector readback after owner atomic push",
+      "w06_001": "matched",
+      "w06_r1": "matched",
+      "commit_parent": "matched",
+      "candidate_tree": "matched",
+      "force_push": false,
+      "partial_push": false
+    }
+  },
+  "implementation_receipt": {
+    "path": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
+    "blob_sha": "2740a7799d132d1e002af0dcf91eefff1346f71b",
+    "commit": "466e232f90d7eb357a6a700848afdb83f384c9ea",
+    "exact_content_remote_readback": "verified"
+  },
+  "control_files": {
+    "branch": "dev-handoff",
+    "latest_pre_archive_commit": "44d35795889b69abda98a2dbb78a497ece6db682",
+    "state_and_next_task_update": "included_in_this_archive_receipt_commit",
+    "remote_readback": "pending_until_commit_created"
+  },
+  "review": {
+    "owner_reported_verdict": "passed_bounded_offline_independent_rereview",
+    "owner_reported_task_id": "DF6-W06-IR-R1-001",
+    "owner_decision": "approved_bounded_offline_independent_rereview",
+    "exact_original_receipt": {
+      "expected_filename": "DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "owner_reported_local_path": "D:/Backup/Documents/ChatGPT/DistillFlow/DF6_W06_R1_001_Independent_Rereview/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "project_library_search": "not_found",
+      "current_conversation_attachment": "not_available",
+      "sha256": "unavailable",
+      "archive_status": "pending_exact_original_artifact",
+      "reconstruction": "prohibited"
+    },
+    "note": "The owner supplied a detailed review summary and local path. This archive receipt records that report as owner-reported evidence; it is not a substitute for or reconstruction of the original independent review receipt."
+  },
+  "preserved_gates": {
+    "formal_acceptance": "pending",
+    "real_model_quality": "pending",
+    "vendor_billing": "pending",
+    "token_calibration": "pending",
+    "redundant_output_reduction_target_50_percent": "pending",
+    "production_evidence_storage": "pending",
+    "W02_baseline_errors": "preserved",
+    "W07": "not_started"
+  }
+}

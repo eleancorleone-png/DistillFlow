@@ -2,73 +2,35 @@
   "schema_version": "1.0",
   "artifact_type": "next_execution_handoff",
   "task_id": "DF6_W06_R1_ARCHIVE_001",
-  "status": "owner_github_write_authentication_required",
-  "operation": "authenticate_authorized_GitHub_account_then_push_existing_verified_bundle",
-  "handoff_id": "DF6-W06-R1-ARCHIVE-001-2026-12-05",
+  "status": "owner_input_required_for_exact_review_receipt_archive",
+  "operation": "archive_exact_original_W06_R1_independent_rereview_receipt",
   "model": "GPT-6.2",
-  "reasoning": "High",
+  "reasoning": "Medium",
   "mode": "Chat",
-  "workspace": "Owner Windows PowerShell session; GitHub credential manager; no Work or Codex",
-  "required_inputs": [
-    {
-      "file": "Project Library:/DistillFlow/DF6_W06_R1_001_Review_Package.zip",
-      "size_bytes": 2767898,
-      "use": "Extract the bound candidate Git bundle"
+  "workspace": "Current Chat conversation; GitHub connector",
+  "required_input": {
+    "file": "DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+    "owner_reported_original_path": "D:/Backup/Documents/ChatGPT/DistillFlow/DF6_W06_R1_001_Independent_Rereview/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+    "requirement": "Upload the exact original receipt file; do not reconstruct or substitute the review summary."
+  },
+  "completed_archive": {
+    "candidate_refs": {
+      "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
     },
-    {
-      "file": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
-      "github_blob_sha": "2740a7799d132d1e002af0dcf91eefff1346f71b",
-      "archive_commit": "466e232f90d7eb357a6a700848afdb83f384c9ea"
-    }
-  ],
+    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "implementation_receipt": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
+    "archive_receipt": ".handoff/evidence/DF6_W06_R1_Archive_Receipt.json"
+  },
   "scope": "archive_only",
-  "authorization": {
-    "owner_approval": "current instruction: begin the previously proposed mixed archive route",
-    "candidate_git_branch_push": true,
-    "create_only_missing_refs": true,
-    "force_push": false,
-    "package_zip_publication": false,
-    "implementation": false,
-    "independent_rereview": false,
-    "formal_experiments": false,
-    "runtime": false,
-    "automatic_W07_transition": false
+  "constraints": {
+    "no_review_rerun": true,
+    "no_receipt_reconstruction": true,
+    "no_formal_acceptance": true,
+    "no_W07_transition": true,
+    "no_force_push": true,
+    "preserve_all_formal_acceptance_gates": true
   },
-  "executable_instruction": {
-    "execute": "Download the specified ZIP from Project Library, run powershell_script in Windows PowerShell, then provide its JSON output for connector-side readback and state finalization.",
-    "powershell_script": "$ErrorActionPreference = 'Stop'\n$repoUrl = 'https://github.com/eleancorleone-png/DistillFlow.git'\n$expectedBundleHash = 'ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7'\n$expectedCandidate = '963685eecf5599109d6c8837c550fdc153bff5fc'\n$expectedCandidateTree = '3e1853c615883903cfbd83a430e933c801635596'\n$expectedBase = 'e02f2829ebc28c2272f65e8ab3419f8b8320505e'\n\n$zipPath = (Read-Host 'Full path to downloaded DF6_W06_R1_001_Review_Package.zip').Trim('\"')\nif (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) { throw \"ZIP not found: $zipPath\" }\n\n$work = Join-Path $env:TEMP ('df6-w06-r1-' + [guid]::NewGuid().ToString('N'))\n$extract = Join-Path $work 'package'\nNew-Item -ItemType Directory -Path $extract -Force | Out-Null\nExpand-Archive -LiteralPath $zipPath -DestinationPath $extract\n\n$bundles = @(Get-ChildItem -LiteralPath $extract -Recurse -File -Filter 'DF6_W06_R1_001.git.bundle')\nif ($bundles.Count -ne 1) { throw \"Expected exactly one DF6_W06_R1_001.git.bundle; found $($bundles.Count).\" }\n$bundlePath = $bundles[0].FullName\n$actualBundleHash = (Get-FileHash -LiteralPath $bundlePath -Algorithm SHA256).Hash.ToLowerInvariant()\nif ($actualBundleHash -ne $expectedBundleHash) { throw \"Bundle SHA-256 mismatch: $actualBundleHash\" }\n\n$gitDir = Join-Path $work 'candidate.git'\n& git init --bare $gitDir | Out-Null\nif ($LASTEXITCODE -ne 0) { throw 'git init --bare failed.' }\n\n& git --git-dir=$gitDir bundle verify $bundlePath\nif ($LASTEXITCODE -ne 0) { throw 'git bundle verify failed; no remote push attempted.' }\n\n& git --git-dir=$gitDir fetch $bundlePath 'refs/heads/w06-r1:refs/heads/w06-r1' 'refs/heads/w06-001:refs/heads/w06-001'\nif ($LASTEXITCODE -ne 0) { throw 'Fetching the two bound refs from the bundle failed.' }\n\n$actualCandidate = (& git --git-dir=$gitDir rev-parse refs/heads/w06-r1).Trim()\n$actualCandidateTree = (& git --git-dir=$gitDir rev-parse 'refs/heads/w06-r1^{tree}').Trim()\n$actualParent = (& git --git-dir=$gitDir rev-parse 'refs/heads/w06-r1^').Trim()\n$actualBase = (& git --git-dir=$gitDir rev-parse refs/heads/w06-001).Trim()\nif ($actualCandidate -ne $expectedCandidate) { throw \"Candidate commit mismatch: $actualCandidate\" }\nif ($actualCandidateTree -ne $expectedCandidateTree) { throw \"Candidate tree mismatch: $actualCandidateTree\" }\nif ($actualParent -ne $expectedBase) { throw \"Candidate parent mismatch: $actualParent\" }\nif ($actualBase -ne $expectedBase) { throw \"Base ref mismatch: $actualBase\" }\n\n& git --git-dir=$gitDir fsck --strict\nif ($LASTEXITCODE -ne 0) { throw 'git fsck --strict failed; no remote push attempted.' }\n\n$existing = @(& git ls-remote --heads $repoUrl 'refs/heads/w06-r1' 'refs/heads/w06-001')\nif ($LASTEXITCODE -ne 0) { throw 'Could not inspect remote refs; no push attempted.' }\nif ($existing.Count -gt 0) { throw \"One or more target refs already exist. No overwrite attempted. Inspect remote state first: $($existing -join '; ')\" }\n\n& git --git-dir=$gitDir push --atomic $repoUrl 'refs/heads/w06-001:refs/heads/w06-001' 'refs/heads/w06-r1:refs/heads/w06-r1'\nif ($LASTEXITCODE -ne 0) { throw 'Atomic push failed. Inspect remote refs before any retry.' }\n\n$readback = @(& git ls-remote --heads $repoUrl 'refs/heads/w06-r1' 'refs/heads/w06-001')\nif ($LASTEXITCODE -ne 0) { throw 'Remote readback failed after push.' }\n$refs = @{}\nforeach ($line in $readback) {\n  $parts = $line -split '\\s+'\n  if ($parts.Count -ge 2) { $refs[$parts[1]] = $parts[0] }\n}\nif ($refs['refs/heads/w06-r1'] -ne $expectedCandidate) { throw 'Remote w06-r1 SHA does not match expected candidate.' }\nif ($refs['refs/heads/w06-001'] -ne $expectedBase) { throw 'Remote w06-001 SHA does not match expected base.' }\n\n[pscustomobject]@{\n  status = 'pushed_and_remote_readback_verified'\n  bundle_sha256 = $actualBundleHash\n  w06_001 = $refs['refs/heads/w06-001']\n  w06_r1 = $refs['refs/heads/w06-r1']\n  candidate_tree = $actualCandidateTree\n} | ConvertTo-Json -Compress",
-    "expected": {
-      "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
-      "refs": {
-        "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
-        "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
-      },
-      "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596"
-    },
-    "on_mismatch": "stop_without_push",
-    "on_existing_remote_ref": "stop_without_overwrite",
-    "on_ambiguous_push": "inspect_remote_refs_before_retry",
-    "preserve_pending_independent_rereview": true,
-    "stop_after": "phase6_W06_independent_rereview_pending"
-  },
-  "stop_after": "phase6_W06_independent_rereview_pending",
-  "blocker": {
-    "code": "GITHUB_HTTP_403_INSUFFICIENT_WRITE_PERMISSION",
-    "observed_login": "gio2014688560-blip",
-    "target_repository": "eleancorleone-png/DistillFlow",
-    "verified_remote_state": {
-      "refs/heads/w06-r1": "404_not_found",
-      "refs/heads/w06-001": "404_not_found",
-      "dev_handoff_head": "bc7158d761f531be295e1586e4764bd3ffd47578"
-    },
-    "atomic_push": "rejected; no partial ref updates",
-    "required_condition": "Git Credential Manager must authenticate an account with Write access to the target repository",
-    "recovery": "Check GitHub browser avatar account. If wrong, remove only the github.com Git credential in Windows Credential Manager, then rerun the existing PowerShell script and complete browser sign-in with an authorized account. If gio2014688560-blip is the intended account, repository owner must grant it Write access first.",
-    "retry_constraints": [
-      "do not force push",
-      "do not modify bundle",
-      "do not recreate commits",
-      "rerun only after correcting repository write permission"
-    ]
-  }
+  "stop_after": "phase6_W06_owner_decision_pending"
 }
