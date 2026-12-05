@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "machine_readable_implementation_receipt",
+  "operation_id": "DF6-W06-R1-001",
+  "operation": "bounded_W06_R1_remediation",
+  "authority": "explicit_owner_approval_in_current_request",
+  "status": "phase6_W06_independent_rereview_pending",
+  "stop_after": "phase6_W06_independent_rereview_pending",
+  "completed_at": "2026-12-05T13:43:45+08:00",
+  "scope": "bounded_offline_synthetic_only",
+  "source_receipt_sha256": "9ff2b00c8ab8555dccdfb6d2e17a125c555b7d0011cf709a47936ed82d7bf989",
+  "parent_package_sha256": "f7217bc193b3757483ac5f80864d2fe12fb5b201551a09b76f2d938434a8ef07",
+  "preflight": {
+    "repository_identity": "locally bundled DistillFlow W06 tree and ancestry",
+    "parent_integrity": {
+      "operation": "DF6-W06-001",
+      "package_sha256": "f7217bc193b3757483ac5f80864d2fe12fb5b201551a09b76f2d938434a8ef07",
+      "package_bound_members": 29,
+      "handoff_sha256": "a9722196fcc41e232fc58993a89c2e0d35fc4d3fe65a9c35aab685129eb8a968",
+      "receipt_sha256": "dd01c9efce067333c47ffd3cbdbbc93089af9426352e17e05b24f703b277f79b",
+      "input_sha256": {
+        "DF6_W05_R1_001_Review_Package.zip": "bea44768302e0351134b1ff26ddae021c544944fba8e8cd0683f537b582e087b",
+        "DF6_W05_R1_001_Independent_Rereview_Receipt.json": "cb61328f5b4d352fe592aa208359ddf6a0d049b780f9e688bdc5c09b61e0a070",
+        "DF6_PLAN_001_013-P1.json": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345"
+      },
+      "w05_r1_bound_members": 25,
+      "w05_independent_evidence_files": 7,
+      "plan_top_level_keys": [
+        "schema_version",
+        "artifact_type",
+        "plan_id",
+        "revision",
+        "status",
+        "authority",
+        "bindings",
+        "source_files",
+        "preserve",
+        "state_overlay",
+        "planning_decisions",
+        "work_packages",
+        "requirement_trace",
+        "assertion_trace",
+        "experiment_trace",
+        "frozen_experiment_relations",
+        "runtime_gate_plan",
+        "historical_evidence",
+        "plan_validation",
+        "next_execution_handoff",
+        "stop_after"
+      ],
+      "git": {
+        "candidate_commit": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+        "candidate_tree": "b0468ad5c91b415e9495384f652435ab77faae3a",
+        "candidate_files": 44,
+        "base_commit": "12780ade69c35728a7419067c01987a3270175ee",
+        "base_tree": "7296f3af62e614bb8ec9ed576d24e25b05017257",
+        "base_files": 41,
+        "w06_refs": {
+          "refs/heads/w05-r1": "12780ade69c35728a7419067c01987a3270175ee",
+          "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e"
+        },
+        "w05_refs": {
+          "refs/heads/w05-r1": "12780ade69c35728a7419067c01987a3270175ee",
+          "refs/heads/w05-001": "97edf77feb326cf633d011ebd73a242104849632",
+          "refs/heads/w04-r2": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+        },
+        "changes": [
+          "A\tcontracts/W06_scope.json",
+          "M\tdistillflow/intent.py",
+          "A\tdistillflow/output.py",
+          "A\ttests/test_W06.py"
+        ],
+        "dependency_inventory_sha256": "5e07b48fea058bea780ca4202906b162bdb10ce7b3a2a075729c92413b7df58b",
+        "patch_reconstructed_tree": "b0468ad5c91b415e9495384f652435ab77faae3a",
+        "strict_fsck": "pass",
+        "fresh_detached_checkouts": [
+          "checkout",
+          "base-checkout"
+        ],
+        "remotes": []
+      }
+    },
+    "verified_receipt_evidence": 15,
+    "source_receipt_integrity": "Cross-checked all receipt evidence hashes, original observed failures, candidate and dependency bindings against the pinned W06 archive and local review evidence.",
+    "verified_authority_bindings": {
+      "plan_revision": "013-P1",
+      "plan_copy_matches_w05_parent_evidence": true,
+      "verified_source_sha256": {
+        "architecture_archive": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179",
+        "architecture_manifest": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d",
+        "D2/01_Architecture.md": "82f5817777f60f114acce5414f95a3883f83bb7fae696006f33f9143481fa392",
+        "D2/02_Contracts.md": "3db6c7dd13a5785ad3796a845e2d4341c163053e83ca1677f0aea7724662c598",
+        "D2/05_Requirements.md": "cdb75ddbf646a780b2d244000a8bafa499fb4e3f8ff4275cdc9f31b9d4f36c46",
+        "D2/inputs/DistillFlow_PRD_V1.0.md": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+        "targeted_contract": "eb21a5b551d052e0c0b451b452c6406641134382e29382df1f5574487dc7b8d4"
+      },
+      "assertions": [
+        "FR-02-MAIN",
+        "FR-03-MAIN",
+        "FR-08-MAIN",
+        "FR-08-EXPLAIN",
+        "FR-03-DSL-SCOPE"
+      ],
+      "plan_dependencies": [
+        "DF6-W02",
+        "DF6-W03",
+        "DF6-W04"
+      ],
+      "dependency_source_sha256": "491d2956b6a846bf4701c67fad8831c190c7edd41f77bdd77659a8cd1f40db1e"
+    },
+    "runtime": {
+      "python": "3.11.9",
+      "sqlite": "3.45.1",
+      "git": "git version 2.56.1.windows.1"
+    }
+  },
+  "candidate": {
+    "commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "base_commit": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+    "base_tree": "b0468ad5c91b415e9495384f652435ab77faae3a",
+    "bundle_heads": {
+      "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e"
+    },
+    "patch_reconstructed_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "changed_files": [
+      "M\tdistillflow/intent.py",
+      "M\tdistillflow/output.py",
+      "M\ttests/test_W06.py"
+    ],
+    "file_count": 44,
+    "manifest_sha256": "10e1fac6ffecaab552f1af2bc72e668cc531a525cfeae8095dc1c527d2b40772",
+    "git_fsck": "pass",
+    "fresh_checkout": "clean",
+    "remotes": []
+  },
+  "findings": [
+    {
+      "id": "W06-IR-01",
+      "change": "Check the entire field prefix as a half-open source byte range. Overlap yields a verbatim record.",
+      "replayed_case_ids": [
+        "protected-label-436f6e666c696374",
+        "protected-label-666c69"
+      ]
+    },
+    {
+      "id": "W06-IR-02",
+      "change": "Return clear automatic input directly, preserving repeated requirements and their ranges in explicitly requested JSON.",
+      "replayed_case_ids": [
+        "clear-repeated-bypass-59",
+        "clear-repeated-bypass-725"
+      ]
+    },
+    {
+      "id": "W06-IR-03",
+      "change": "Convert request-construction rejection into a blocked OutputView. Retain the bounded display, frozen source and prior usage.",
+      "replayed_case_ids": [
+        "explain-out-of-route-scope-project",
+        "explain-out-of-route-scope-task",
+        "explain-out-of-route-scope-revision"
+      ]
+    }
+  ],
+  "affected_test_adjustment": {
+    "id": "test_W06.IntentTests.test_cleaning_keeps_occurrences_roles_and_exact_source_bytes",
+    "reason": "The historical method implicitly selected automatic mode to obtain JSON. It now asserts exact direct bytes in automatic mode, requests JSON explicitly, and retains the original determinism, roles, ranges, fragments and digest assertions."
+  },
+  "validation": {
+    "before_full": {
+      "run": 138,
+      "passed": 136,
+      "errors": 2
+    },
+    "candidate_full": {
+      "run": 140,
+      "passed": 138,
+      "errors": 2
+    },
+    "new_passing_methods": [
+      "test_W06.IntentTests.test_protected_prefix_uses_half_open_byte_offsets",
+      "test_W06.OutputTests.test_route_scope_boundary_retains_result_and_usage"
+    ],
+    "baseline_probe_cases": 174,
+    "baseline_probe_passed": 167,
+    "reproduced_failures": {
+      "W06-IR-01": [
+        "protected-label-436f6e666c696374",
+        "protected-label-666c69"
+      ],
+      "W06-IR-02": [
+        "clear-repeated-bypass-59",
+        "clear-repeated-bypass-725"
+      ],
+      "W06-IR-03": [
+        "explain-out-of-route-scope-project",
+        "explain-out-of-route-scope-task",
+        "explain-out-of-route-scope-revision"
+      ]
+    },
+    "candidate_probe_passed": 174,
+    "previously_passing_probe_controls_preserved": 167,
+    "affected_regression": {
+      "requested": 74,
+      "run": 74,
+      "passed": 74
+    },
+    "w02_matching_normalized_errors": {
+      "test_W02_remediation.RecoveryR1.test_tampered_materialized_and_unregistered_clone": {
+        "frames": [
+          "shutil.py:632:_rmtree_unsafe",
+          "test_W02_remediation.py:23:tearDown",
+          "tempfile.py:947:cleanup",
+          "tempfile.py:929:_rmtree",
+          "shutil.py:787:rmtree",
+          "shutil.py:634:_rmtree_unsafe",
+          "tempfile.py:893:onerror"
+        ],
+        "errors": [
+          "WinError 32",
+          "WinError 32"
+        ],
+        "locked_file": "recovered"
+      },
+      "test_state_recovery.TestW02.test_fence_clone_and_stale_physical_copy": {
+        "frames": [
+          "shutil.py:632:_rmtree_unsafe",
+          "test_state_recovery.py:23:tearDown",
+          "tempfile.py:947:cleanup",
+          "tempfile.py:929:_rmtree",
+          "shutil.py:787:rmtree",
+          "shutil.py:634:_rmtree_unsafe",
+          "tempfile.py:893:onerror"
+        ],
+        "errors": [
+          "WinError 32",
+          "WinError 32"
+        ],
+        "locked_file": "clone.db"
+      }
+    },
+    "w02_test_files_sha256": {
+      "tests/test_W02_remediation.py": "cd8957620543c45949b0d557ea612906fd88d2237aa218263e908e6d80c18810",
+      "tests/test_state_recovery.py": "789d8a9daceb88b36d40bc69cd8b88334371c4181e197685a995d49c958df02c"
+    },
+    "new_failures_or_errors": [],
+    "skipped": [],
+    "denied_external_effect_attempts": []
+  },
+  "execution_boundaries": {
+    "network": false,
+    "live_api": false,
+    "paid_model_calls": false,
+    "formal_experiments": false,
+    "remote_mutation": false,
+    "dependency_installation": false,
+    "automatic_W07_transition": false
+  },
+  "github_archive": "pending_preserved",
+  "independent_rereview": "pending",
+  "formal_acceptance": "pending",
+  "evidence_sha256": {
+    "CANDIDATE_MANIFEST.sha256": "10e1fac6ffecaab552f1af2bc72e668cc531a525cfeae8095dc1c527d2b40772",
+    "DF6_W06_R1_001.git.bundle": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "before-full.json": "e207bcbd5862a987f385e4a8181cabb015940eb9eb251b87a8d485fdc64e8097",
+    "before-full.log": "ab40e77ecff0d7d5b6f225fe6fa13f791258010cea3d4be34f1a5356be8e5ed9",
+    "before-probes.json": "22422dc36e62179046664d51024fe5791817aef91218e0e1a09238e950cec378",
+    "bindings.json": "efd3f3c8605c40efaa01e7e0f487968d261c892920675d918188c802e84525ae",
+    "candidate/affected-regression.json": "0d98302c3c21475e48a5f6c5742c7c87aeb5c89662f50cd04f17a87347c23d72",
+    "candidate/affected-regression.log": "1de92d28b3fe254eb3b5d72f5b19a8905b0860d18eb16bb9495e125f26f4bbc1",
+    "candidate/candidate-full.json": "8e9d26735bd510d3118f5b06ad4767338282079523488f9370981ffe147cbb5a",
+    "candidate/candidate-full.log": "5bd291eeb16f11160cd6db0c9660cc643882dd407ff78e11b01f1c358b142ac3",
+    "candidate/independent-probes.json": "3d40d1155af7e5cf743738556e7bfb9088b3483ed612a46f3fca05a62806cf88",
+    "changed.patch": "df72ddee4764a0e8afa1146e14ac1176bf5f57c457a9cc662c67377c9250c685",
+    "inputs/DF6_W06_001_Independent_Review_Receipt.json": "9ff2b00c8ab8555dccdfb6d2e17a125c555b7d0011cf709a47936ed82d7bf989",
+    "inputs/DF6_W06_001_Review_Package.zip": "f7217bc193b3757483ac5f80864d2fe12fb5b201551a09b76f2d938434a8ef07",
+    "inputs/independent-review/base-full.json": "ba7a95b79381a864ae99f23afd8b2866d0aeed035689e0d4ec317172a4ea2a65",
+    "inputs/independent-review/base-full.log": "e101aeeef8e88e14ee9b2019e83848caab4f55ff6abca535fa6d676e3e3ebc49",
+    "inputs/independent-review/bindings.json": "efd3f3c8605c40efaa01e7e0f487968d261c892920675d918188c802e84525ae",
+    "inputs/independent-review/candidate-full.json": "e9cef6b4a80476f4caa06028bc5aa9732a7fec7b564c4b0feb47084f3012991c",
+    "inputs/independent-review/candidate-full.log": "cfde9510993535173be5c1cbb0484ebbb0466cab2423fb58b65d21db91215cf6",
+    "inputs/independent-review/independent-probes.json": "22422dc36e62179046664d51024fe5791817aef91218e0e1a09238e950cec378",
+    "inputs/independent-review/independent_probes.py": "c6b2cde78945fe967092d842a0527d6f5f144a083bcc25ea91c49b47f4ed4e0a",
+    "inputs/independent-review/reconcile_evidence.py": "a3341877ba79ab973b2a6fcf9f61732173eed774ffb2fad1813058031cdbbf26",
+    "inputs/independent-review/reconciled-evidence.json": "2b93d130626e47ea7aacb5cc3786ad41265a2b8ba40428909f0acd9886907b0d",
+    "inputs/independent-review/run_offline_suite.py": "348749f9b57fdc7f38041018a105ac4c7a4c41f161bdc1d2f3dc8d929e739d2c",
+    "inputs/independent-review/verify_bindings.py": "8b3903d458bcf9b5712ec4ec2fdfa9a1b23e488337f275ca2dc7514a128b0f73",
+    "inputs/independent-review/w02-diagnosis-base-checkout.json": "dc9fd40f037dce3597ec3089d7f11b85ec962255553ef1bb6470a0b583e6203d",
+    "inputs/independent-review/w02-diagnosis-checkout.json": "dc9fd40f037dce3597ec3089d7f11b85ec962255553ef1bb6470a0b583e6203d",
+    "inputs/independent-review/w06-targeted.json": "f226407522faaf22d462b8d35131798cfc67d908cc3db2156503ea10b607845b",
+    "inputs/independent-review/w06-targeted.log": "e6cad7bb9cff8ec56536df1c37e6e8ebb656df065a6985f70f61e7a3455b2086",
+    "replay/independent_probes.py": "c6b2cde78945fe967092d842a0527d6f5f144a083bcc25ea91c49b47f4ed4e0a",
+    "replay/parent-affected-regression.json": "e4b8cf35751561adf30b5993b756c19bf4ba7a5af54cf0f06fb267ca2139aca5",
+    "replay/run_affected.py": "a42529a9bbb6b84f18b1abba5db231a055d634b8494f6f25e4deafc9ba42f172",
+    "replay/run_offline_suite.py": "348749f9b57fdc7f38041018a105ac4c7a4c41f161bdc1d2f3dc8d929e739d2c",
+    "replay/verify_bindings.py": "8b3903d458bcf9b5712ec4ec2fdfa9a1b23e488337f275ca2dc7514a128b0f73",
+    "validation.json": "bde3bbe3c52d12bb4b3b01ff60be34ef21b16258c8b251e255e44ef3127c176d"
+  }
+}
