@@ -1,0 +1,238 @@
+task_id: DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001
+operation: bounded_final_integration_verification
+
+review:
+  model: GPT-6.2
+  mode: Chat
+  status: completed
+  scope: R3_R4_static_design_integration
+
+overall_verdict: pass_with_preserved_evidence_limitations
+
+candidate:
+  id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001
+  revision: 4
+  composition:
+    base: complete_R3_candidate
+    overlay: approved_R4_patch
+  static_integration: verified
+
+evidence:
+  R3:
+    source: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.zip
+    archive_read: successful
+    yaml_parse: successful
+    complete_candidate_available: true
+    artifact_identity: verified
+    revision: 3
+
+  R4:
+    source: existing_conversation
+    complete_patch_available: true
+    duplicate_submission: excluded
+
+  IR004:
+    owner_approved: true
+    previous_results_reused: true
+    repeated_review: false
+
+  original_contracts:
+    previously_verified_evidence_reused: true
+
+patch_target_resolution:
+  operations_checked: 9
+  resolved: 9
+  unresolved: 0
+
+  targets:
+    /MR02/fragment_attribution_contract:
+      operation: add_contract
+      result: pass
+
+    /MR02/physical_partition/rules:
+      operation: append
+      result: pass
+
+    /classification:
+      operation: add_field
+      result: pass
+
+    /verdict/rules/priority_3:
+      operation: append_conditions_any
+      result: pass
+
+    /MR02/repeat_delta:
+      operation: replace_contract
+      result: pass
+
+    /verdict/rules/priority_4:
+      operations:
+        - append_conditions_all
+        - bind_existing_delta_conditions
+      result: pass
+
+    /MR02/preserved_oracles:
+      operation: add_alias
+      result: pass
+
+    /observer_architecture/Independent_Physical_Ledger/responsibilities:
+      operation: append
+      result: pass
+
+contract_compatibility:
+  physical_event_identity: pass
+  source_revision_binding: pass
+  source_range_closure: pass
+  physical_token_closure: pass
+  prior_effective_coverage: pass
+  lifecycle_and_ordering: pass
+  reference_wrapper_accounting: pass
+  independent_measurement_authority: pass
+  unknown_propagation: pass
+  classification_first_match: pass
+  qualified_repeat_delta: pass
+  backward_compatible_output_alias: pass
+  verdict_precedence: pass
+
+  scope_resolution:
+    fragment_attribution_gate:
+      applies_to: actual_physical_fragment_attribution
+      does_not_require:
+        - fabricated_event_for_nontransmitted_cached_payload
+        - physical_tokens_for_pure_logical_reuse
+      basis:
+        - R3.logical_reuse
+        - R4.fragment_attribution_contract
+      original_logical_reuse_semantics_preserved: true
+
+    independently_proven_hard_failure:
+      cannot_be_masked_by_attribution_failure: true
+
+    independently_proven_full_repeat:
+      cannot_be_masked_by_incomplete_unrelated_proof: true
+
+historical_regression_preservation:
+  original_mappings:
+    P7: 1
+    P8: 3
+    P9_counterexamples: 3
+    P9_controls: 3
+    W02_expanded_cases: 10
+    total: 20
+
+  affected_expanded_cases: 16
+  unaffected_cases: 4
+  removed_cases: 0
+  weakened_original_oracles: 0
+  W02_e_variants_preserved: 4_of_4
+  result: pass
+  runtime_execution: not_run
+
+numeric_oracle_preservation:
+  reference_physical_tokens: 300
+  candidate_physical_tokens: 78
+  candidate_initial_tokens: 40
+  candidate_e2_tokens: 38
+
+  candidate_e2_partition:
+    avoidable_repeat: 7
+    necessary_followup: 31
+
+  qualified_repeat_delta:
+    count: 1
+    tokens: 193
+
+  avoidable_repeat_delta:
+    count: 1
+    tokens: 193
+
+  complete_eligible_zero_delta:
+    count: 0
+    tokens: 0
+
+  unresolved_e2_meter:
+    candidate_physical_tokens: null
+    candidate_known_physical_subtotal: 40
+
+  result: pass
+
+approved_review_preservation:
+  IR003_01: closed
+  IR003_02: closed
+  MR07: static_pass_retained
+  R4_targeted_witnesses:
+    approved_static_results: 15_of_15_pass
+    repeated_review: false
+    runtime_execution: not_run
+
+acceptance_preservation:
+  PRD_baseline_change: false
+  comparator_fairness: retained
+  independent_quality_gates: retained
+  historical_regression_requirements: retained
+  formal_experiment_requirements: retained
+  historical_differential_qualification: retained
+  input_token_reduction_target: 40_percent
+  handoff_token_reduction_target: 60_percent
+  acceptance_weakening_detected: false
+
+  verdict_order:
+    - fail_evidence_or_permission
+    - reject_full_repeat_as_improvement
+    - insufficient_evidence
+    - improvement_supported_in_fixture
+    - no_improvement_shown
+
+  result: pass
+
+residual_material_defects: []
+
+nonblocking_observations:
+  - id: INT-OBS-01
+    origin: preexisting_R3
+    description: noncanonical_FR04_traceability_label
+    existing_label: MR07.effective_coverage
+    actual_contract_path: MR07.source_revision.effective_coverage
+    R4_binding: correct
+    material_integration_impact: none
+    automatic_remediation: false
+
+evidence_limitations:
+  complete_R3_content_retrieval: resolved
+  R3_R4_semantic_integration: verified
+  standalone_merged_R4_file_generated: false
+  exact_R2_textual_preservation: unverified
+  IR003_complete_verbatim_receipt: unverified
+  byte_identity_certification: not_claimed
+  new_material_blockers: []
+
+runtime_qualification:
+  Q01_plaintext_send_capture: pending
+  Q02_actual_ETW_event_correlation: pending
+  Q03_event_loss_accounting: pending
+  Q04_operational_observer_independence: pending
+  M6: not_run
+
+convergence:
+  static_design_remediation: converged
+  integrated_static_design_review: pass
+  R5_required: false
+  additional_static_review_required: false
+  repeat_completed_review: prohibited
+
+execution:
+  implementation: false
+  work: false
+  codex: false
+  live_api: false
+  github_mutation: false
+  formal_experiments: 0
+  phase_transition: false
+
+owner_decision:
+  recommended: approve_integrated_R4_static_design
+  subsequent_task: prepare_W07_bounded_runtime_qualification
+  runtime_execution_automatically_authorized: false
+  implementation_automatically_authorized: false
+
+stop_after: owner_decision_pending

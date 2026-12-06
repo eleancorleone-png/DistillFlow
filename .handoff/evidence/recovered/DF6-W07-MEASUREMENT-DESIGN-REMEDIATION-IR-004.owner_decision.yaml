@@ -1,0 +1,14 @@
+owner_decision:
+  task_id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004
+  decision: approved
+  scope: bounded_R4_static_contract_review
+
+state:
+  IR003_01: closed_at_targeted_contract_level
+  IR003_02: closed_at_targeted_contract_level
+  static_witnesses: 15_of_15_pass
+  MR07: static_pass_retained
+  remediation_converged: true
+  R5_required: false
+  integrated_candidate_acceptance: pending
+  runtime_qualification: pending

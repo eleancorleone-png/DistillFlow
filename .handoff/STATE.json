@@ -72,30 +72,30 @@
     "W06_R1_candidate_ready_for_independent_rereview": true,
     "W06_R1_independent_rereview": "passed_bounded_offline_independent_rereview",
     "W06_R1_formal_acceptance": "pending",
-    "W06_R1_owner_decision": "approved_bounded_offline_independent_rereview"
+    "W06_R1_owner_decision": "approved_bounded_offline_independent_rereview",
+    "W05_R1_candidate_remote_verified": true,
+    "W05_R1_independent_rereview": "pass_bounded_offline_synthetic_review",
+    "W05_formal_acceptance": "pending",
+    "W07_static_design": "owner_approved_integrated_R4_static_design_historical_execution_limitations_preserved",
+    "W07_runtime_qualification": "partial_all_Q01_Q04",
+    "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6_W06_R1_ARCHIVE_001",
-    "plan_task_id": "DF6-W06-R1",
-    "status": "completed_candidate_and_exact_review_receipt_archived",
-    "operation": "archive_W06_R1_candidate_and_exact_original_review_receipt",
-    "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
-    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
-    "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
-    "candidate_refs_remote_verified": true,
-    "implementation_receipt_remote_verified": true,
-    "independent_rereview": "passed_bounded_offline_synthetic_rereview",
-    "owner_decision": "approved_bounded_offline_independent_rereview",
-    "exact_independent_rereview_receipt_archive": {
-      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
-      "size_bytes": 15279,
-      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
-      "status": "archived_exact_original_bytes"
+    "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+    "status": "completed_with_residual_blockers_owner_decision_pending",
+    "operation": "bounded_runtime_capability_qualification",
+    "receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+    "overall_qualified": false,
+    "verdicts": {
+      "Q01": "partially_qualified",
+      "Q02": "partially_qualified",
+      "Q03": "partially_qualified",
+      "Q04": "partially_qualified"
     },
+    "implementation_authorized": false,
     "formal_acceptance": "pending",
-    "automatic_W07_transition": false,
-    "W07": "not_started"
+    "archive_status": "partial_exact_receipts_archived_remaining_evidence_members_pending",
+    "no_automatic_transition": true
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -336,8 +336,8 @@
     "archive_failure": "archive_pending",
     "recovery_id": "DF-ARCHIVE-RECOVERY-001",
     "recovery_manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
-    "recovery_status": "archive_pending_owner_retrieval",
-    "state_freshness": "W06_verified_snapshot_preserved_W07_later_progress_reported_not_yet_source_bound",
+    "recovery_status": "archive_pending_remaining_members_and_historical_receipts",
+    "state_freshness": "updated_from_current_uploaded_original_receipts_and_owner_decision",
     "do_not_treat_W07_not_started_as_current_fact": true,
     "W05_independent_rereview_recovered": {
       "path": ".handoff/evidence/recovered/DF6_W05_R1_001_Independent_Rereview_Receipt.extracted.json",
@@ -359,20 +359,54 @@
     },
     "latest_recovery_update": "2026-12-06",
     "wpr_etw_inventory": "redacted_capability_extract_archived_actual_capture_not_proven",
-    "runtime_qualification": "partial_context_index_archived_full_original_pending",
+    "runtime_qualification": {
+      "receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+      "overall_qualified": false,
+      "package_manifest_verified": 35,
+      "remaining_raw_members": "pending_transfer"
+    },
     "owner_retrieval_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
     "capability_binding_standalone_file_required": false,
     "W07_IR004": {
       "verdict": "approved",
+      "scope": "bounded_R4_static_contract_review",
       "witnesses": "15/15",
       "IR003_01_02": "closed_at_targeted_contract_level",
+      "MR07": "static_pass_retained",
       "R5": "not_required",
-      "full_receipt": "pending_retrieval"
+      "owner_decision_path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+      "full_review_receipt": "missing"
     },
     "W07_integration": {
-      "verdict": "approved",
+      "verdict": "pass_with_preserved_evidence_limitations",
       "owner_approval": true,
-      "full_output": "pending_retrieval"
-    }
+      "receipt": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+      "export_metadata": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml",
+      "historical_execution_certification": "unverified_per_export_metadata"
+    },
+    "latest_intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json"
+  },
+  "historical_W06_archive_snapshot": {
+    "task_id": "DF6_W06_R1_ARCHIVE_001",
+    "plan_task_id": "DF6-W06-R1",
+    "status": "completed_candidate_and_exact_review_receipt_archived",
+    "operation": "archive_W06_R1_candidate_and_exact_original_review_receipt",
+    "candidate_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "candidate_bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+    "candidate_refs_remote_verified": true,
+    "implementation_receipt_remote_verified": true,
+    "independent_rereview": "passed_bounded_offline_synthetic_rereview",
+    "owner_decision": "approved_bounded_offline_independent_rereview",
+    "exact_independent_rereview_receipt_archive": {
+      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+      "size_bytes": 15279,
+      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+      "status": "archived_exact_original_bytes"
+    },
+    "formal_acceptance": "pending",
+    "automatic_W07_transition": false,
+    "W07": "not_started"
   }
 }

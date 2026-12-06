@@ -1,0 +1,118 @@
+{
+  "id": "DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06",
+  "date": "2026-12-06",
+  "scope": "archive_only",
+  "source": "four current Owner-supplied attachments and Owner decision text",
+  "package_checks": [
+    {
+      "name": "DF6_W05_R1_001_Review_Package.zip",
+      "sha256": "bea44768302e0351134b1ff26ddae021c544944fba8e8cd0683f537b582e087b",
+      "size_bytes": 2389885,
+      "zip_integrity": "pass",
+      "manifest_members_verified": 25,
+      "previous_review_digest_match": true,
+      "whole_package_publication": "not_performed_contains_local_path_logs_and_nested_authority_archives"
+    },
+    {
+      "name": "minimal_R3_to_R4_patch.zip",
+      "sha256": "4de4c33e088cd3c033ae7e9818646f3dc79fbcfc41fbe4477973816cadfd71a9",
+      "size_bytes": 6482,
+      "zip_integrity": "pass",
+      "manifest_members_verified": null,
+      "member_identity": "computed_exact_blob_and_SHA256"
+    },
+    {
+      "name": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.zip",
+      "sha256": "1624c461b13ac815134ae3a4ae8a2c81c42e33b7adec1170529091d7ee46365e",
+      "size_bytes": 3320,
+      "zip_integrity": "pass",
+      "manifest_members_verified": 2
+    },
+    {
+      "name": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "sha256": "20a25119ce5536b233c61feaa107b39c2a1d6d81133b6cde653f3bd3f03490ad",
+      "size_bytes": 29364,
+      "zip_integrity": "pass",
+      "manifest_members_verified": 35,
+      "whole_package_publication": "not_performed_all_remaining_raw_members_pending_public_safe_transfer"
+    }
+  ],
+  "exact_member_blobs": [
+    {
+      "id": "W05_R1_remediation_receipt",
+      "path": ".handoff/evidence/recovered/DF6_W05_R1_001_Remediation_Receipt.json",
+      "sha": "81754f1cb7eea46f755badcd87912fbda543081c",
+      "sha256": "07d6becec23cdcc6c1a2e5e9ac9b5e0620bb330d31972303d6766426fc0d60f8",
+      "bytes": 7167,
+      "source": "DF6_W05_R1_001_Review_Package.zip"
+    },
+    {
+      "id": "W07_R4_patch",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "sha": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "sha256": "bfdcc91380d90c3c8bfad545b956b15e92f65d7109e57397a257b0b7cd81196d",
+      "bytes": 29097,
+      "source": "minimal_R3_to_R4_patch.zip"
+    },
+    {
+      "id": "W07_integration_receipt",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+      "sha": "3b817f296596eddc2c6c0e683edb50196006a664",
+      "sha256": "b46c18e9b49bedea1250d12068f28627c00492c64c7272e0ccac962e1387e300",
+      "bytes": 5977,
+      "source": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.zip"
+    },
+    {
+      "id": "W07_integration_export_metadata",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml",
+      "sha": "2905556d886c271fa34c09d959705a1245deb3ec",
+      "sha256": "ff783d2c387e8a00fa5745693602cb930cbbcd03b714cb2eea227448c3e03f3f",
+      "bytes": 1061,
+      "source": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.zip"
+    },
+    {
+      "id": "W07_runtime_qualification_receipt",
+      "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+      "sha": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+      "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65",
+      "bytes": 7256,
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip"
+    }
+  ],
+  "owner_decision": {
+    "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+    "classification": "direct_user_supplied_decision_not_full_independent_review_receipt"
+  },
+  "W05_remote_source": {
+    "candidate_commit": "12780ade69c35728a7419067c01987a3270175ee",
+    "tree": "7296f3af62e614bb8ec9ed576d24e25b05017257",
+    "parent": "97edf77feb326cf633d011ebd73a242104849632",
+    "remote_w06_r1_contains_candidate": true,
+    "ahead_by": 2,
+    "behind_by": 0
+  },
+  "integration": {
+    "historical_verdict": "pass_with_preserved_evidence_limitations",
+    "owner_approved": true,
+    "source": "exact receipt and export_metadata.yaml",
+    "historical_execution_independently_certified": false,
+    "limitation": "export metadata records historical ZIP-read claim premature and later execution uncorroborated; this archive validates bytes, not the historical review execution"
+  },
+  "runtime": {
+    "overall_qualified": false,
+    "Q01": "partially_qualified",
+    "Q02": "partially_qualified",
+    "Q03": "partially_qualified",
+    "Q04": "partially_qualified",
+    "WPR_FileIO": "access_denied_0x80070005",
+    "formal_acceptance": false
+  },
+  "no_review_or_experiment_rerun": true,
+  "no_product_code_modified": true,
+  "remaining": [
+    "W05 initial implementation/review receipt and other public-safe evidence members extracted/verified locally but not all transferred",
+    "W07 runtime raw/derived/source evidence members verified locally but not all transferred",
+    "verbatim IR003/IR004 independent reviewer outputs and earlier W07 history not supplied",
+    "DF-RL-01 byte-level historical binding and current state pending"
+  ]
+}

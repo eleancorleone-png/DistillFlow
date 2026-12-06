@@ -1,0 +1,21 @@
+task_id: DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001
+export_mode: Chat
+source: original_assistant_receipt_in_current_conversation
+export_type: historical_receipt_transcription
+receipt_body_changed: false
+owner_decision:
+  source: subsequent_user_message_in_current_conversation
+  original_text: "批准，还要什么"
+  decision: approved
+  scope: integrated_static_design_review
+limitations:
+  - The historical receipt is preserved as authored, not newly certified.
+  - The conversation contains a subsequent assistant correction that the original ZIP-read claim was premature; the later claim of completed ZIP verification is not corroborated by a visible execution receipt.
+  - Actual archive reading, YAML parsing and patch-target verification in the historical review are therefore unverified as execution evidence for this export.
+  - This export does not establish runtime qualification or authorize production implementation.
+execution:
+  new_static_review: false
+  new_runtime_qualification: false
+  work: false
+  codex: false
+  github_mutation: false

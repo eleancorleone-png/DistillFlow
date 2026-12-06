@@ -100,92 +100,64 @@
       "id": "DF6-W07-RUNTIME-QUALIFICATION-001",
       "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.context-index.json",
       "classification": "partial_context_index_not_original_receipt"
+    },
+    {
+      "id": "W05_R1_remediation_receipt",
+      "path": ".handoff/evidence/recovered/DF6_W05_R1_001_Remediation_Receipt.json",
+      "sha": "81754f1cb7eea46f755badcd87912fbda543081c",
+      "sha256": "07d6becec23cdcc6c1a2e5e9ac9b5e0620bb330d31972303d6766426fc0d60f8",
+      "bytes": 7167,
+      "source": "DF6_W05_R1_001_Review_Package.zip",
+      "classification": "exact_original_uploaded_package_member",
+      "git_blob_sha": "81754f1cb7eea46f755badcd87912fbda543081c"
+    },
+    {
+      "id": "W07_R4_patch",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "sha": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "sha256": "bfdcc91380d90c3c8bfad545b956b15e92f65d7109e57397a257b0b7cd81196d",
+      "bytes": 29097,
+      "source": "minimal_R3_to_R4_patch.zip",
+      "classification": "exact_original_uploaded_package_member",
+      "git_blob_sha": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0"
+    },
+    {
+      "id": "W07_integration_receipt",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+      "sha": "3b817f296596eddc2c6c0e683edb50196006a664",
+      "sha256": "b46c18e9b49bedea1250d12068f28627c00492c64c7272e0ccac962e1387e300",
+      "bytes": 5977,
+      "source": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.zip",
+      "classification": "exact_original_uploaded_package_member",
+      "git_blob_sha": "3b817f296596eddc2c6c0e683edb50196006a664"
+    },
+    {
+      "id": "W07_integration_export_metadata",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml",
+      "sha": "2905556d886c271fa34c09d959705a1245deb3ec",
+      "sha256": "ff783d2c387e8a00fa5745693602cb930cbbcd03b714cb2eea227448c3e03f3f",
+      "bytes": 1061,
+      "source": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.zip",
+      "classification": "exact_original_uploaded_package_member",
+      "git_blob_sha": "2905556d886c271fa34c09d959705a1245deb3ec"
+    },
+    {
+      "id": "W07_runtime_qualification_receipt",
+      "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+      "sha": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+      "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65",
+      "bytes": 7256,
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_original_uploaded_package_member",
+      "git_blob_sha": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce"
+    },
+    {
+      "id": "W07_IR004_owner_decision",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+      "classification": "direct_current_user_text"
     }
   ],
   "remaining": [
-    {
-      "id": "W05",
-      "status": "owner_download_required",
-      "file": "/DistillFlow/DF6_W05_R1_001_Review_Package.zip",
-      "blocker": "Project file raw-byte materialization denied; text materialization also denied",
-      "needed": [
-        "original ZIP attachment to this chat"
-      ],
-      "already_archived": [
-        "complete extracted W05 independent rereview receipt"
-      ],
-      "candidate_commit": "12780ade69c35728a7419067c01987a3270175ee"
-    },
-    {
-      "id": "W07_R4",
-      "status": "chat_only_exact_body_not_recovered",
-      "where": "ChatGPT history conversation 生成R3修订",
-      "search": [
-        "minimal_R3_to_R4_patch",
-        "revision: 4"
-      ],
-      "needed": [
-        "complete R4 patch text"
-      ]
-    },
-    {
-      "id": "W07_IR003_IR004",
-      "status": "IR004_approved_15_of_15_exact_receipt_pending",
-      "where": "ChatGPT history",
-      "search": [
-        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
-        "IR004",
-        "approved_IR004_verdict"
-      ],
-      "needed": [
-        "complete IR-003 and IR-004 outputs/receipts"
-      ],
-      "known": {
-        "IR003": "changes_required",
-        "IR004": "approved",
-        "IR003_01_02": "closed_at_targeted_contract_level",
-        "witnesses": "15/15",
-        "R5": "not_required"
-      }
-    },
-    {
-      "id": "W07_INTEGRATION_001",
-      "status": "approved_chat_result_exact_receipt_pending",
-      "where": "ChatGPT history conversation Review Evidence Retrieval",
-      "search": [
-        "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
-        "bounded_final_integration_verification"
-      ],
-      "needed": [
-        "complete integration output and Owner approval record"
-      ],
-      "known": {
-        "owner_approval": true,
-        "next_authorized_task": "DF6-W07-RUNTIME-QUALIFICATION-001"
-      }
-    },
-    {
-      "id": "W07_RUNTIME_QUALIFICATION",
-      "status": "partial_context_only",
-      "where": "ChatGPT history conversation New chat around 2026-12-06 22:07 +08:00",
-      "search": [
-        "DF6-W07-RUNTIME-QUALIFICATION-001"
-      ],
-      "needed": [
-        "full original JSON and complete residual_material_blockers"
-      ]
-    },
-    {
-      "id": "W07_ETL_TRACE",
-      "status": "not_located_no_prior_filename_or_path",
-      "needed": [
-        "only if an actual .etl/WPR trace was separately created and saved; no such file is evidenced in retrieved history"
-      ],
-      "not_to_confuse": [
-        "WPR profile/provider inventory",
-        "event schema"
-      ]
-    },
     {
       "id": "DF-RL-01",
       "status": "library_text_recovered_original_byte_binding_pending",
@@ -204,6 +176,23 @@
         "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001"
       ],
       "note": "Exact search keys and source timestamps are in DF6-W07-CHAT-ONLY-RECOVERY-INDEX-001.json"
+    },
+    {
+      "id": "W05",
+      "status": "package_read_verified_owner_retrieval_resolved",
+      "source_code": "remote_ancestry_verified",
+      "remediation_receipt": "exact_member_linked",
+      "remaining": "initial implementation/review receipt and remaining safe evidence members transfer pending; original review ZIP contains local path logs and nested archives; retain original privately"
+    },
+    {
+      "id": "W07_IR003_IR004",
+      "status": "owner_decision_archived_full_review_receipts_missing",
+      "note": "IR004 15/15 approved direct Owner decision; no full IR003 or IR004 reviewer output supplied"
+    },
+    {
+      "id": "W07_RUNTIME",
+      "status": "full_receipt_recovered_other_members_pending",
+      "note": "35 package member digests verified; raw ETL binary files not included, XML and JSON private-provider event records included; Q01-Q04 only partially qualified"
     }
   ],
   "preserved": [
@@ -211,13 +200,13 @@
     "W06 R1 existing archived refs and receipts",
     "all formal acceptance and experiment gates"
   ],
-  "closure": "archive_pending_owner_retrieval_items_listed",
+  "closure": "archive_pending_remaining_evidence_members_and_historical_receipts",
   "no_product_code_changes": true,
   "no_phase_transition": true,
   "second_recovery_batch_parent": "ae35ca3687aa34a08e2138c3cfd14f27cabe2fb7",
   "latest_recovery_update": "2026-12-06",
   "owner_action_required": [
-    "download and attach /DistillFlow/DF6_W05_R1_001_Review_Package.zip",
-    "recover exact chat-only W07 outputs using .handoff/ARCHIVE_RECOVERY_REQUIRED.md"
-  ]
+    "No repeat upload of four supplied ZIPs required. Remaining historical receipts only if accessible; exact source extraction already resolved."
+  ],
+  "latest_intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json"
 }

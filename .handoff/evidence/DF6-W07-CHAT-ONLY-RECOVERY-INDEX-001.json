@@ -110,25 +110,32 @@
         "approved_IR004_verdict"
       ],
       "storage": "chat-only; standalone receipt filename not identified"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R4",
+      "status": "exact_patch_recovered",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+      "status": "exact_historical_receipt_and_export_metadata_recovered",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+      "execution_certification": "unverified_per_export_metadata"
+    },
+    {
+      "artifact": "DF6-W07-RUNTIME-QUALIFICATION-001",
+      "status": "full_original_qualification_receipt_recovered",
+      "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+      "overall_qualified": false
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004",
+      "status": "direct_owner_decision_recovered",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+      "full_independent_review_receipt": "missing"
     }
   ],
   "owner_retrieval_needed": [
-    {
-      "where": "ChatGPT Library > DistillFlow folder",
-      "file": "DF6_W05_R1_001_Review_Package.zip",
-      "path": "/DistillFlow/DF6_W05_R1_001_Review_Package.zip",
-      "reason": "raw-byte materialization denied for this Project file; download and attach original ZIP"
-    },
-    {
-      "where": "ChatGPT chat history",
-      "search": "生成R3修订",
-      "tokens": [
-        "minimal_R3_to_R4_patch",
-        "revision: 4",
-        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001"
-      ],
-      "needed": "complete R4 patch text"
-    },
     {
       "where": "ChatGPT chat history",
       "search": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004",
@@ -139,24 +146,6 @@
         "R5 not required"
       ],
       "needed": "complete approved IR-004 review output/receipt; the verdict is known but full receipt is not"
-    },
-    {
-      "where": "ChatGPT chat history",
-      "search": "Review Evidence Retrieval",
-      "tokens": [
-        "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
-        "bounded_final_integration_verification",
-        "approved_IR004_verdict"
-      ],
-      "needed": "complete integration output and Owner approval record"
-    },
-    {
-      "where": "ChatGPT chat history",
-      "search": "New chat — 2026-12-06 22:07 +08:00",
-      "tokens": [
-        "DF6-W07-RUNTIME-QUALIFICATION-001"
-      ],
-      "needed": "full original runtime JSON, including complete residual_material_blockers"
     },
     {
       "where": "ChatGPT chat history",
@@ -187,5 +176,6 @@
   "not_required": [
     "A separate DF6-W07-CAPABILITY-BINDING-001 file; prior Owner decision explicitly said standalone file was not required.",
     "An .etl trace that was never evidenced as created or supplied; no filename/path exists in recovered records."
-  ]
+  ],
+  "superseding_intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json"
 }

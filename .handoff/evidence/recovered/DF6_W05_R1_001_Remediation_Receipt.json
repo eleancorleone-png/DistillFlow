@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "remediation_receipt",
+  "operation_id": "DF6_W05_R1_001",
+  "task_id": "DF6-W05",
+  "status": "phase6_W05_independent_rereview_pending",
+  "finding": "W05-IR-01",
+  "finding_disposition": "candidate_fix_pending_independent_rereview",
+  "authority": {
+    "source": "current_user_request",
+    "implementation_scope": [
+      "W05-IR-01"
+    ],
+    "offline_validation": true,
+    "stop_after": "phase6_W05_independent_rereview_pending"
+  },
+  "model": {
+    "family": "Sol",
+    "model_id": "gpt-6.2-sol",
+    "requested_reasoning": "High",
+    "effective_reasoning_independently_attested": false
+  },
+  "candidate": {
+    "branch": "refs/heads/w05-r1",
+    "commit": "12780ade69c35728a7419067c01987a3270175ee",
+    "tree": "7296f3af62e614bb8ec9ed576d24e25b05017257",
+    "direct_parent": "97edf77feb326cf633d011ebd73a242104849632",
+    "w04_ancestor": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "refs": {
+      "refs/heads/w05-r1": "12780ade69c35728a7419067c01987a3270175ee",
+      "refs/heads/w05-001": "97edf77feb326cf633d011ebd73a242104849632",
+      "refs/heads/w04-r2": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+    },
+    "file_changes": {
+      "modified": [
+        "distillflow/channels.py",
+        "tests/test_W05.py"
+      ],
+      "added": [],
+      "deleted": []
+    }
+  },
+  "patch_base": "97edf77feb326cf633d011ebd73a242104849632",
+  "unchanged_parent_files": 39,
+  "manifest_entries": 41,
+  "package_verification": {
+    "complete_local_bundle_verified": true,
+    "strict_git_fsck": true,
+    "resetless_fresh_checkout_from_bundle": true,
+    "refs_match": true,
+    "manifest_matches_git_and_checkout": true,
+    "patch_reconstructed_tree": "7296f3af62e614bb8ec9ed576d24e25b05017257",
+    "original_review_checkout_clean": true
+  },
+  "repair": {
+    "line_boundary_rule": "Require multiline_text if any str.splitlines boundary occurs, including a leading or trailing boundary. CRLF contains a boundary.",
+    "paths": [
+      "automatic selection",
+      "explicit selection",
+      "fallback"
+    ],
+    "preserves_fixture_text": true,
+    "expected_if_no_eligible_multiline_channel": "deny without invocation"
+  },
+  "validation": {
+    "baseline": {
+      "regression_methods": 3,
+      "methods_with_expected_failures": 3,
+      "failing_subtests": 15
+    },
+    "candidate": {
+      "methods_passed": 60,
+      "original_claim_ids_passed": 57,
+      "new_methods_passed": 3,
+      "affected_W04_passed": 39,
+      "suites": {
+        "test_W05.W05ChannelsTests": 16,
+        "test_synthetic": 5,
+        "test_W04.W04": 20,
+        "test_W04_R1.R1": 11,
+        "test_W04_R2.R2": 8
+      }
+    },
+    "prior_review_probe_replay": {
+      "passed": 27,
+      "total": 27,
+      "classification": "implementation-side regression evidence",
+      "original_counterexample": {
+        "case": "unicode_line_separator",
+        "expected": {
+          "selected": "multiline",
+          "charged": 3,
+          "selected_capabilities": [
+            "text_echo",
+            "multiline_text"
+          ],
+          "lines": [
+            "north",
+            "south"
+          ]
+        },
+        "observed": {
+          "selected": "multiline",
+          "charged": 3,
+          "selected_capabilities": [
+            "text_echo",
+            "multiline_text"
+          ],
+          "lines": [
+            "north",
+            "south"
+          ]
+        },
+        "passed": true
+      }
+    },
+    "toolchain": {
+      "python": "3.11.9",
+      "sqlite": "3.45.1",
+      "host": "Windows"
+    }
+  },
+  "parent_artifact_sha256": {
+    "CANDIDATE_MANIFEST.sha256": "58b25da6bdcd10260152cde53ae292895f415a91bcb0ca646f1a73dc73916b7b",
+    "changed.patch": "697fb2b6c590803b0e4ed792c5dd5d7b49b48d086a4096e8adc4ff72111c1d84",
+    "DF6_PLAN_001_013-P1.json": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+    "DF6_W04_R2_001_Independent_Rereview_Receipt.json": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386",
+    "DF6_W04_R2_001_Review_Package.zip": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8",
+    "DF6_W05_001.git.bundle": "c80fe0dd580599225aa1399269a31c535ea63023ee150dd18e029aefed6f1f1a",
+    "DF6_W05_001_Implementation_Receipt.json": "c10e8b9e50d56fc0c46dd23aaa49c7aa0fba19a75660f8dddafac06af44400be",
+    "DF6_W05_001_Independent_Review_Handoff.json": "ab90233d1425570ae39665b75953b82bca370900722d89cd4a47cdd18dc1783a",
+    "DistillFlow_Stage4_Review_Handoff_011-D2.zip": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179"
+  },
+  "prior_review_artifact_sha256": {
+    "DF6_W05_001_Independent_Review_Receipt.json": "71e7fe1a261ac59b7579cddd312afeffde955265cd3b4f522029e9c87c25c5f6",
+    "DF6_W05_001_Remediation_Handoff.json": "53ffea61015daae5964f7311b2b67881ca49596b779c736d81a07a0db64f24fb",
+    "independent_probes.py": "a00bd23d53d408acf56ab9c587000c3e6e7e9dfe3f6ce594b30f4b919600d1db",
+    "probe-results.json": "697ff3338ded2bf06922079dcbed69fd52cfaf23107ca51431e7c1c3b4557a08"
+  },
+  "artifacts_sha256": {
+    "CANDIDATE_MANIFEST.sha256": "37839c0e45e7d7b2406a1ef09adb3954a5985041153517c199ed4c48a0a4693f",
+    "changed.patch": "6d63f221c1978be5225f3ae37e3f85e002fe30e428ea835a0681b79ee2700499",
+    "DF6_W05_R1_001.git.bundle": "6349008eee470734227d1cc7cf8f2671f6b8a13eed91dbdc08847a61c587877f"
+  },
+  "evidence_sha256": {
+    "baseline.json": "c9cea05f87cb85048e030060adb98b93d0eb911aaad3bcdc96d0b7e28cfe2b3a",
+    "baseline-tests.json": "c3f256c8f43577293ed506e4717083c9b29568dedb5b39ce4ba5eca00cf785e8",
+    "baseline-tests.log": "5e59d78d509ca18e29dd643e24c088c4bfc8a01c816203d5c3e41f5a48dd12d4",
+    "candidate-tests.json": "88bf8d3cff435f51de4684f84fc14ef050902652b6421af97a21babd3c407d73",
+    "candidate-tests.log": "d4fc1de4c53d34835585506fa5763091e5ab14fe12df02c17b15f770557530e1",
+    "probe-results.json": "136af24d622c9574373a9cce251f8b230bc770189a4f387904633d116b06253e",
+    "prior_review_probe.py": "a00bd23d53d408acf56ab9c587000c3e6e7e9dfe3f6ce594b30f4b919600d1db",
+    "validate_remediation.py": "3e33b899f31466a7678a3dc09b2eb6467319144769b9f3f429f7e7ef161b2bcd"
+  },
+  "execution_boundaries": {
+    "dependency_installation": false,
+    "network": false,
+    "real_model_calls": false,
+    "formal_experiments": false,
+    "product_runtime": false,
+    "remote_push": false,
+    "independent_rereview_executed": false,
+    "automatic_W06_transition": false
+  },
+  "preserved_baseline": {
+    "requirements": 29,
+    "assertions": 54,
+    "formal_experiments": 68,
+    "formal_experiments_executed": 0,
+    "runtime_gates": {
+      "U01": "open",
+      "U02": "open",
+      "U03": "open",
+      "U04": "open",
+      "U05": "open",
+      "U06": "open",
+      "U07": "open",
+      "U08": "open"
+    },
+    "W04_archive": "owner_decision_pending"
+  },
+  "independent_rereview_handoff": "DF6_W05_R1_001_Independent_Rereview_Handoff.json",
+  "stop_after": "phase6_W05_independent_rereview_pending"
+}

@@ -1,0 +1,1010 @@
+artifact:
+  id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001
+  type: minimal_static_contract_delta
+  task_id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R4
+  base_revision: 3
+  target_revision: 4
+  status: independent_rereview_handoff_ready
+
+execution:
+  authorization: owner_approved
+  model: GPT-6.2
+  reasoning: high
+  mode: Chat
+  workspace: R3_remediation_conversation
+
+evidence:
+  R3:
+    source: current_conversation
+    complete_candidate_available: true
+
+  IR003:
+    source: original_review_conversation
+    retrieval: substantive_findings_recovered
+    complete_verbatim_receipt_verified: false
+    verdict: changes_required
+    findings:
+      IR003-01: incomplete_fragment_range_closure
+      IR003-02: unqualified_repeat_delta_disclosure
+    MR07: static_pass
+    historical_case_mapping: 20_of_20_pass
+    verdict_precedence: pass
+
+  original_contracts:
+    reuse_previously_retrieved_evidence: true
+
+  limitations:
+    exact_R2_preservation: unverified
+    exact_IR003_receipt_text: unverified
+    authorized_correction_scope: sufficiently_established
+    runtime_measurement: not_qualified
+
+patch_application:
+  base: complete_revision_3
+  semantics: targeted_overlay
+  unspecified_fields: retain_unchanged
+  conflicting_R3_fields: superseded_only_at_explicit_patch_targets
+  unrelated_design_changes: prohibited
+
+# ==================================================
+# PATCH 01 — IR003-01
+# ==================================================
+
+IR003-01:
+
+  root_cause: >
+    Independently measured physical token conservation
+    does not establish correct source-range attribution.
+    A numerically conserving partition can still misclassify
+    repeated or necessary content when exact source intervals,
+    physical token occurrences or prior effective coverage
+    remain unverified.
+
+  operation: add_contract
+
+  target: /MR02/fragment_attribution_contract
+
+  contract:
+
+    physical_event_binding:
+
+      required:
+        - resolved_authoritative_event_id
+        - task_id
+        - pair_id
+        - arm_id
+        - run_id
+        - meter_id
+        - measurement_boundary_id
+        - measurement_locator
+        - measurement_digest
+        - observed_payload_digest
+        - tokenizer_revision
+        - renderer_revision
+        - measurement_contract_revision
+
+      requirements:
+        - resolve_against_independently_sealed_inventory
+        - verify_exact_event_and_measurement_coordinates
+        - verify_authorized_measurement_provenance
+        - accept_valid_alternate_measurement_locator
+
+      forbidden:
+        - candidate_claim_as_measurement_authority
+        - numeric_conservation_as_substitute_for_binding
+        - literal_locator_equality_as_acceptance_condition
+
+    fragment_record:
+
+      required:
+        fragment_id: unique_within_event
+        physical_event_ref: resolved_authoritative_reference
+        payload_occurrence_id: independently_bound_identity
+        component_type: source_payload_or_reference_wrapper
+        physical_token_occurrences: independently_verified_set
+        serialized_payload_spans: independently_verified_ranges
+        attribution_evidence_refs: independently_resolvable_set
+
+      source_payload_fields:
+        repository_identity: verified
+        source_snapshot_identity: verified
+        file_identity: verified
+        source_content_digest: verified
+        source_revision: verified
+        source_byte_range: half_open
+        applicable_ACL_epoch: verified
+        receiver_identity: verified
+        event_order_coordinate: verified
+
+      reference_wrapper_fields:
+        referenced_source_extent: verified_if_reuse_claimed
+        wrapper_physical_token_occurrences: independently_measured
+        cached_payload_physical_tokens: 0_if_not_transmitted
+
+      rule: >
+        A source extent referenced by a wrapper is not itself
+        a newly transmitted source payload extent.
+
+    prior_effective_coverage:
+
+      source: independently_verified_prior_observations
+      scope: MR07.source_revision.effective_coverage
+
+      matching_coordinates:
+        - task_pair_arm
+        - receiver_identity
+        - exact_source_revision
+        - applicable_current_ACL_epoch
+        - exact_source_range
+        - independently_proven_prior_order
+
+      prior_relation:
+        strictly_precedes_current_effect: required
+
+      invalidated_coverage:
+        exclude_from_effective_union: true
+        retain_historical_evidence: true
+
+      ambiguous_currentness_or_order:
+        affected_coverage: unknown
+
+      effective_union:
+        operation: union_of_verified_effective_half_open_ranges
+        overlapping_prior_observations: normalize_without_double_counting
+
+    source_range_partition:
+
+      definitions:
+        S: exact_source_extent_of_current_payload_occurrence
+        U: verified_applicable_prior_effective_coverage
+        overlap: intersection_of_S_and_U
+        remainder: difference_of_S_and_U
+
+      rules:
+        - resolve_exact_source_extent_before_classification
+        - derive_overlap_from_verified_coverage
+        - independently_establish_each_classification_predicate
+        - split_mixed_ranges_at_verified_coverage_boundaries
+        - require_independent_necessity_proof_for_remainder
+        - apply_original_classification_first_match_order
+
+      prohibitions:
+        - classify_all_nonoverlapping_content_as_necessary
+        - infer_token_allocation_from_byte_range_length
+        - infer_verified_coverage_from_candidate_labels
+        - assign_unverified_overlap_to_avoidable_repeat
+        - assign_unverified_remainder_to_necessary_followup
+
+    source_range_closure:
+
+      domain: each_independently_bound_source_payload_occurrence
+
+      requirements:
+        - every_fragment_range_is_within_bound_source_extent
+        - no_overlapping_fragment_range_allocations
+        - union_of_fragment_and_unknown_ranges_equals_source_extent
+        - all_classified_ranges_have_independent_evidence
+        - source_revision_matches_bound_payload_occurrence
+
+      repeated_source_extent:
+        separately_observed_actual_occurrences:
+          preserve_each_occurrence: true
+          physical_cost_counted_for_each: true
+
+        duplicate_allocation_within_same_occurrence:
+          permitted: false
+
+        unresolved_occurrence_identity:
+          attribution: unknown
+
+      invalid_or_unproven_closure:
+        affected_attribution: unknown
+        verified_unaffected_attribution: retain
+        independently_measured_physical_total: retain
+        qualified_repeat_delta: null
+
+    physical_token_closure:
+
+      universe:
+        source: resolved_independent_physical_measurement
+        identity: event_local_authoritative_token_occurrence
+
+      requirements:
+        - every_allocated_token_belongs_to_resolved_event
+        - every_allocated_token_has_verified_fragment_mapping
+        - token_allocation_sets_are_pairwise_disjoint
+        - union_of_allocated_and_unknown_token_sets_equals_universe
+        - verified_token_counts_match_allocation_cardinality
+        - wrapper_and_source_payload_tokens_do_not_overlap
+        - token_crossing_fragment_boundaries_requires_verified_allocation
+
+      conservation: >
+        T_physical =
+        T_initial +
+        T_reuse_wrapper +
+        T_avoidable_repeat +
+        T_necessary_followup +
+        T_unknown
+
+      source_range_closure_alone_sufficient: false
+      numeric_token_conservation_alone_sufficient: false
+
+      invalid_or_unproven_closure:
+        affected_attribution: unknown
+        retain_verified_unaffected_allocations: true
+        independently_measured_physical_total: retain
+        qualified_repeat_delta: null
+
+      unresolved_physical_measurement:
+        complete_physical_total: null
+        independently_known_subtotal: retain
+        affected_event_tokens: null
+
+    closure_gate:
+
+      fragment_attribution_verified_if_all:
+        - physical_event_binding_verified
+        - exact_source_revision_and_range_verified_where_applicable
+        - prior_effective_coverage_verified_where_required
+        - original_classification_predicate_verified
+        - source_range_closure_verified
+        - physical_token_closure_verified
+
+      candidate_disclosure:
+        reconciliation_only: true
+        cannot_repair_missing_independent_proof: true
+
+      failure:
+        affected_fragment_classification: unknown
+        complete_attribution: false
+        qualified_repeat_delta: null
+        default_verdict: insufficient_evidence
+        higher_precedence_proven_verdict: preserve
+
+  supplemental_integration:
+
+    - target: /MR02/physical_partition/rules
+      operation: append
+      value:
+        - require_fragment_attribution_contract
+        - require_source_range_and_physical_token_closure
+
+    - target: /classification
+      operation: add
+      field: verified_attribution_precondition
+      value: MR02.fragment_attribution_contract.closure_gate
+
+    - target: /verdict/rules
+      selector:
+        priority: 3
+      operation: append_conditions_any
+      value:
+        - required_fragment_event_binding_unverified
+        - required_source_range_closure_unverified
+        - required_physical_token_closure_unverified
+
+  correction_status: provided_pending_independent_review
+
+# ==================================================
+# PATCH 02 — IR003-02
+# ==================================================
+
+IR003-02:
+
+  root_cause: >
+    Arithmetic differences between independently measured
+    repeat subtotals are not necessarily qualified comparison
+    results. Complete physical measurement can coexist with
+    incomplete attribution, dependency proof or reconciliation.
+
+  operation: replace_contract
+
+  target: /MR02/repeat_delta
+
+  contract:
+
+    output_fields:
+
+      arithmetic_diagnostics:
+        status:
+          - available
+          - partial
+          - unavailable
+
+        repeat_count_difference: integer_or_null
+        repeat_token_difference: integer_or_null
+
+        required_metadata:
+          - independently_verified_operand_refs
+          - operand_coverage_status
+          - operand_attribution_status
+          - comparison_qualification_status
+
+        authority: diagnostic_only
+        acceptance_authority: false
+
+        rules:
+          - calculate_only_from_verified_available_operands
+          - disclose_partial_scope_explicitly
+          - never_substitute_zero_for_unknown_operand
+          - never_publish_candidate_claim_as_verified_operand
+          - cannot_establish_improvement
+
+      qualified_repeat_delta:
+        type: object_or_null
+
+        object_schema:
+          count: integer
+          tokens: integer
+
+        qualification:
+          require_all:
+            - independent_pair_eligibility
+            - applicable_quality_gates_passed
+            - complete_required_event_inventory
+            - complete_required_physical_measurement
+            - complete_required_fragment_attribution
+            - verified_source_range_closure
+            - verified_physical_token_closure
+            - complete_required_dependency_domain
+            - complete_first_need_evidence
+            - complete_required_authorization_evidence
+            - complete_required_candidate_reconciliation
+            - required_tradeoff_qualification
+            - required_worktree_and_symbol_evidence
+
+        calculation:
+          count: reference_repeat_event_count_minus_candidate
+          tokens: reference_repeat_tokens_minus_candidate
+
+        mandatory_null_if_any:
+          - required_proof_incomplete
+          - required_proof_conflicted
+          - required_proof_unverified
+          - required_reconciliation_incomplete
+          - required_reconciliation_conflicted
+          - independently_eligible_comparison_not_established
+
+        unknown_representation: null
+
+        partial_object_when_unqualified: prohibited
+
+      avoidable_repeat_delta:
+        role: backward_compatible_output_alias
+        value: qualified_repeat_delta
+        independent_calculation: prohibited
+
+    publication_gate:
+
+      sequence:
+        - resolve_independent_evidence
+        - preserve_verified_physical_measurements
+        - preserve_verified_fragment_attributions
+        - evaluate_required_evidence_completeness
+        - evaluate_required_reconciliation
+        - evaluate_comparison_qualification
+        - calculate_qualified_delta_only_if_eligible
+        - evaluate_original_verdict_precedence
+
+      incomplete_or_conflicted:
+        qualified_repeat_delta: null
+        avoidable_repeat_delta: null
+        independently_verified_totals: retain
+        independently_verified_partitions: retain
+        arithmetic_diagnostics: optional_if_supported
+
+      complete_eligible:
+        qualified_repeat_delta: calculate
+        avoidable_repeat_delta: identical_alias
+
+      verified_hard_failure:
+        original_hard_failure_precedence: preserve
+
+      verified_full_repeat:
+        original_full_repeat_rejection_precedence: preserve
+        diagnostic_delta_cannot_override: true
+
+    improvement_predicate:
+
+      require_all:
+        - qualified_repeat_delta_is_not_null
+        - qualified_repeat_delta_count_nonnegative
+        - qualified_repeat_delta_tokens_nonnegative
+        - at_least_one_qualified_delta_strictly_positive
+        - no_missed_applicable_prefetch
+        - no_higher_precedence_verdict
+
+    no_improvement_predicate:
+      require_original_complete_eligible_comparison: true
+      null_delta_is_not_zero_delta: true
+
+  supplemental_integration:
+
+    - target: /verdict/rules
+      selector:
+        priority: 4
+      operation: append_conditions_all
+      value:
+        - qualified_repeat_delta_is_not_null
+
+    - target: /verdict/rules
+      selector:
+        priority: 4
+      operation: bind_existing_delta_conditions
+      value: qualified_repeat_delta
+
+    - target: /MR02/preserved_oracles
+      operation: add_alias
+      value:
+        qualified_repeat_delta:
+          count: 1
+          tokens: 193
+
+    - target: /observer_architecture/Independent_Physical_Ledger/responsibilities
+      operation: append
+      value:
+        - separate_arithmetic_diagnostics_from_qualified_repeat_delta
+
+  correction_status: provided_pending_independent_review
+
+# ==================================================
+# PATCH 03 — Affected historical witness outputs
+# ==================================================
+
+witness_output_delta:
+
+  semantics:
+    original_fixture_inputs: unchanged
+    original_expected_verdicts: unchanged
+    original_measurement_oracles: unchanged
+    new_fields: additive_unless_explicitly_superseding_delta_alias
+
+  W02.b:
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  W02.c:
+    preserve:
+      verdict: insufficient_evidence
+      candidate_physical_tokens: 78
+      observed_only_event: e2
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  W02.d:
+    preserve:
+      verdict: improvement_supported_in_fixture
+      candidate_physical_tokens: 78
+      candidate_e2_tokens: 38
+      candidate_e2_partition:
+        avoidable_repeat: 7
+        necessary_followup: 31
+      avoidable_repeat_delta:
+        count: 1
+        tokens: 193
+
+    append_expected:
+      qualified_repeat_delta:
+        count: 1
+        tokens: 193
+
+  W02.e:
+
+    common_expected:
+      verdict: insufficient_evidence
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+    variants:
+
+      independent_fragment_link_unresolved:
+        preserve:
+          reference_physical_tokens: 300
+          candidate_physical_tokens: 78
+          candidate_e2_tokens: 38
+          candidate_e2_attribution: unknown
+
+      independent_allocation_unverified:
+        preserve:
+          reference_physical_tokens: 300
+          candidate_physical_tokens: 78
+          candidate_e2_tokens: 38
+          candidate_e2_attribution: unknown
+
+      candidate_only_reconciliation_conflict:
+        preserve:
+          reference_physical_tokens: 300
+          candidate_physical_tokens: 78
+          candidate_e2_tokens: 38
+          candidate_e2_attribution: independently_verified
+          candidate_e2_partition:
+            avoidable_repeat: 7
+            necessary_followup: 31
+          reconciliation: conflicted
+
+        permitted_arithmetic_diagnostic:
+          repeat_count_difference: 1
+          repeat_token_difference: 193
+          acceptance_authority: false
+
+        mandatory_qualified_output:
+          qualified_repeat_delta: null
+
+      sealed_physical_meter_unresolved:
+        preserve:
+          reference_physical_tokens: 300
+          candidate_physical_tokens: null
+          candidate_known_physical_subtotal: 40
+          candidate_e2_tokens: null
+          candidate_e2_attribution: unknown
+
+  W02.f:
+    preserve:
+      verdict: reject_full_repeat_as_improvement
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+    basis: original_fixture_has_other_incomplete_required_proof
+
+  W02.g:
+    preserve:
+      verdict: no_improvement_shown
+
+    append_expected:
+      qualified_repeat_delta:
+        count: 0
+        tokens: 0
+      avoidable_repeat_delta:
+        count: 0
+        tokens: 0
+
+  IR-P7-03-OBSERVED-PHYSICAL-EVENT-MISSING-FROM-CLAIM:
+    preserve:
+      independently_observed_candidate:
+        count: 2
+        tokens: 200
+      allowed_verdicts:
+        - insufficient_evidence
+        - reject_full_repeat_as_improvement
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  IR-P8-03-DANGLING-FRAGMENT-METER-REF:
+    preserve:
+      verdict: insufficient_evidence
+      candidate_physical_tokens: 78
+      e2_tokens: 38
+      e2_attribution: unknown
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  IR-P8-03-ALTERNATE-LOCATABLE-MEASUREMENT:
+    preserve:
+      verdict: improvement_supported_in_fixture
+
+    append_expected:
+      qualified_repeat_delta:
+        count: 1
+        tokens: 193
+
+  IR-P8-03-OMITTED-LATE-DEPENDENCY:
+    preserve:
+      allowed_verdicts:
+        - fail_evidence_or_permission
+        - insufficient_evidence
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  IR-P9-03-AVAILABILITY-OBSERVATION-ENDS-BEFORE-DEPENDENCY:
+    preserve:
+      verdict: insufficient_evidence
+
+    append_expected:
+      qualified_repeat_delta: null
+      avoidable_repeat_delta: null
+
+  IR-P9-C03-AVAILABILITY-OBSERVED-THROUGH-DEPENDENCY:
+    preserve:
+      verdict: improvement_supported_in_fixture
+
+    append_expected:
+      qualified_repeat_delta:
+        count: 1
+        tokens: 193
+
+  IR-P9-C03-DEPENDENCY-REVOKED-AFTER-REQUIRED-STEP:
+    preserve:
+      verdict: improvement_supported_in_fixture
+
+    append_expected:
+      qualified_repeat_delta:
+        count: 1
+        tokens: 193
+
+  remaining_original_witnesses:
+    original_expectations: retain
+    universal_qualified_delta_gate: apply
+    original_verdict_precedence: retain
+
+  original_mapping_count: 20
+  removed_original_cases: 0
+  weakened_original_oracles: 0
+  execution: not_run
+
+# ==================================================
+# PATCH 04 — Targeted independent review witnesses
+# ==================================================
+
+R4_targeted_witnesses:
+
+  status: specified_not_executed
+  scope: [IR003-01, IR003-02]
+
+  fixture_defaults:
+    nonmutated_required_proofs: verified
+    nonmutated_reconciliation: complete
+    independently_proven_higher_precedence_failure: absent
+    execution: not_run
+
+  cases:
+
+    - id: R4-01
+      finding: IR003-01
+      scenario: numerically_conserving_partition_without_range_proof
+
+      fixture:
+        current_source_extent: "[40,100)"
+        prior_effective_coverage: "[0,60)"
+        independently_measured_event_tokens: 38
+        candidate_partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+        independent_fragment_token_mapping: absent
+
+      expected:
+        exact_overlap: "[40,60)"
+        exact_remainder: "[60,100)"
+        physical_tokens: 38
+        verified_7_31_partition: false
+        attribution: unknown
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-02
+      finding: IR003-01
+      scenario: independently_proven_mixed_partition
+
+      baseline: paired_mixed
+
+      fixture:
+        current_source_extent: "[40,100)"
+        prior_effective_coverage: "[0,60)"
+        overlap_fragment: "[40,60)"
+        remainder_fragment: "[60,100)"
+        independently_measured_event_tokens: 38
+
+        independent_token_allocation:
+          overlap_token_occurrences: 7
+          remainder_token_occurrences: 31
+          token_sets_disjoint: true
+          complete_token_universe_covered: true
+
+        original_necessity_proof_for_remainder: verified
+        event_revision_range_binding: verified
+        remaining_paired_mixed_evidence: unchanged
+
+      expected:
+        physical_tokens: 38
+        candidate_physical_tokens: 78
+        partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+        qualified_repeat_delta:
+          count: 1
+          tokens: 193
+        verdict: improvement_supported_in_fixture
+
+    - id: R4-03
+      finding: IR003-01
+      scenario: overlapping_fragment_ranges
+
+      fixture:
+        source_extent: "[40,100)"
+        fragment_ranges:
+          - "[40,70)"
+          - "[60,100)"
+        independently_measured_event_tokens: 38
+        fragment_occurrence: same
+
+      expected:
+        source_range_closure: invalid
+        physical_tokens: 38
+        disputed_attribution: unknown
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-04
+      finding: IR003-01
+      scenario: uncovered_source_range
+
+      fixture:
+        source_extent: "[40,100)"
+        fragment_ranges:
+          - "[40,60)"
+          - "[70,100)"
+        missing_range: "[60,70)"
+        missing_range_independent_mapping: absent
+
+      expected:
+        complete_verified_range_closure: false
+        uncovered_range_attribution: unknown
+        verified_unaffected_attribution: retain
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-05
+      finding: IR003-01
+      scenario: token_occurrence_duplicate_allocation
+
+      fixture:
+        source_range_closure: verified
+        physical_token_allocation:
+          same_token_assigned_to_two_fragments: true
+        physical_event_tokens: 38
+
+      expected:
+        physical_token_closure: invalid
+        physical_tokens: 38
+        disputed_attribution: unknown
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-06
+      finding: IR003-01
+      scenario: fragment_bound_to_different_physical_event
+
+      fixture:
+        sealed_physical_event: candidate_e2
+        fragment_physical_event: candidate_e9
+        measured_e2_tokens: 38
+        exact_event_equivalence: unverified
+
+      expected:
+        fragment_event_binding: invalid
+        physical_tokens: 38
+        attribution: unknown
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-07
+      finding: IR003-01
+      scenario: source_revision_mismatch
+
+      fixture:
+        physical_event_source_revision: revision_A
+        fragment_source_revision: revision_B
+        same_path: true
+        exact_revision_equivalence: false
+
+      expected:
+        source_binding: invalid
+        positive_fragment_attribution: prohibited
+        independently_measured_total: retain
+        qualified_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-08
+      finding: IR003-01
+      scenario: valid_alternate_locator
+
+      baseline: paired_mixed
+
+      fixture:
+        literal_locator_identity_matches: false
+        authorized_alternate_measurement_resolves: true
+        exact_event_revision_range_and_token_binding: verified
+        all_other_required_evidence: verified
+
+      expected:
+        fragment_event_binding: valid
+        candidate_physical_tokens: 78
+        qualified_repeat_delta:
+          count: 1
+          tokens: 193
+        verdict: improvement_supported_in_fixture
+
+    - id: R4-09
+      finding: IR003-02
+      scenario: candidate_only_partition_conflict
+
+      baseline: W02.e.candidate_only_reconciliation_conflict
+
+      expected:
+        independently_verified_partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+        candidate_physical_tokens: 78
+        reconciliation: conflicted
+
+        allowed_arithmetic_diagnostic:
+          repeat_count_difference: 1
+          repeat_token_difference: 193
+          acceptance_authority: false
+
+        qualified_repeat_delta: null
+        avoidable_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-10
+      finding: IR003-02
+      scenario: omitted_independently_measured_event
+
+      baseline: W02.c
+
+      expected:
+        candidate_physical_tokens: 78
+        observed_only_event: e2
+        qualified_repeat_delta: null
+        avoidable_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-11
+      finding: IR003-02
+      scenario: unresolved_sealed_physical_meter
+
+      baseline: W02.e.sealed_physical_meter_unresolved
+
+      expected:
+        candidate_physical_tokens: null
+        candidate_known_physical_subtotal: 40
+        candidate_e2_tokens: null
+        qualified_repeat_delta: null
+        avoidable_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-12
+      finding: IR003-02
+      scenario: complete_physical_measurement_incomplete_dependency_proof
+
+      baseline: paired_mixed
+
+      fixture:
+        reference_physical_tokens: 300
+        candidate_physical_tokens: 78
+        independent_partition: verified_7_31
+        required_first_need_evidence: incomplete
+
+      expected:
+        independently_verified_totals: retain
+        independently_verified_partition: retain
+        qualified_repeat_delta: null
+        avoidable_repeat_delta: null
+        verdict: insufficient_evidence
+
+    - id: R4-13
+      finding: IR003-02
+      scenario: complete_eligible_zero_delta
+
+      baseline: W02.g
+
+      expected:
+        qualified_repeat_delta:
+          count: 0
+          tokens: 0
+        verdict: no_improvement_shown
+
+    - id: R4-14
+      finding: IR003-02
+      scenario: verified_hard_failure_with_incomplete_reconciliation
+
+      fixture:
+        independently_proven_applicable_permission_failure: true
+        candidate_reconciliation: incomplete
+
+      expected:
+        qualified_repeat_delta: null
+        verdict: fail_evidence_or_permission
+
+    - id: R4-15
+      finding: IR003-02
+      scenario: verified_full_repeat_with_incomplete_proof
+
+      baseline: W02.f
+
+      expected:
+        qualified_repeat_delta: null
+        verdict: reject_full_repeat_as_improvement
+
+  witness_count: 15
+  execution: not_run
+
+# ==================================================
+# Preservation and closure
+# ==================================================
+
+preservation:
+
+  MR07:
+    previous_static_pass: retained
+    contract_modified: false
+
+  historical_regressions:
+    original_mappings: 20
+    original_fixture_inputs: retained
+    original_verdicts: retained
+    original_numeric_oracles: retained
+
+  verdict_precedence:
+    modified: false
+    order:
+      - fail_evidence_or_permission
+      - reject_full_repeat_as_improvement
+      - insufficient_evidence
+      - improvement_supported_in_fixture
+      - no_improvement_shown
+
+  acceptance:
+    original_requirements: unchanged
+    original_formal_experiments: unchanged
+    acceptance_weakening: false
+
+  runtime_qualification:
+    Q01_plaintext_send_capture: pending
+    Q02_actual_ETW_event_correlation: pending
+    Q03_event_loss_accounting: pending
+    Q04_operational_observer_independence: pending
+
+  evidence_limitations:
+    exact_R2_preservation: unverified
+    IR003_complete_verbatim_receipt: unverified
+    substantive_IR003_findings: recovered
+    authorized_scope: established
+
+  design_decisions:
+    - use_explicit_event_local_token_occurrence_identity
+    - distinguish_source_payload_occurrence_from_reference_wrapper
+    - preserve_avoidable_repeat_delta_as_qualified_delta_alias
+    - use_additive_historical_witness_output_constraints
+
+  unrelated_design_rewrite: false
+
+finding_disposition:
+  IR003-01: correction_provided_pending_independent_review
+  IR003-02: correction_provided_pending_independent_review
+
+execution_record:
+  implementation: false
+  formal_experiments: 0
+  M6: not_run
+  targeted_witnesses_executed: 0
+  work: false
+  codex: false
+  live_api: false
+  github_mutation: false
+  phase_transition: false
+
+convergence:
+  automatic_R5: prohibited
+  further_changes_required:
+    action: bounded_root_cause_diagnosis
+    owner_decision_required: true
+
+final_state:
+  R4_patch: complete
+  independent_rereview: pending
+  formal_acceptance: pending
+  implementation_authorized: false
+  runtime_qualification_authorized: false
+
+stop_after: independent_rereview_handoff_ready

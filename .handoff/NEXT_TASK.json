@@ -1,62 +1,99 @@
 {
-  "schema_version": "1.0",
+  "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6_W06_R1_ARCHIVE_001",
-  "status": "completed_owner_decision_pending_formal_acceptance",
-  "operation": "W06_R1_archive_complete",
+  "task_id": "DF-ARCHIVE-RECOVERY-001",
+  "status": "archive_pending_remaining_members_and_historical_receipts",
+  "operation": "complete_public_safe_archive_and_reconcile_remaining_historical_receipts",
   "model": "GPT-6.2",
-  "reasoning": "Medium",
+  "reasoning": "high",
   "mode": "Chat",
-  "workspace": "Current Chat conversation; GitHub connector",
-  "completed_archive": {
-    "candidate_refs": {
-      "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
-      "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
-    },
-    "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
-    "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
-    "implementation_receipt": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
-    "archive_receipt": ".handoff/evidence/DF6_W06_R1_Archive_Receipt.json",
-    "independent_rereview_receipt": {
-      "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
-      "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
-      "size_bytes": 15279,
-      "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
-      "status": "archived_exact_original_bytes"
-    }
-  },
-  "scope": "archive_only",
-  "constraints": {
-    "no_review_rerun": true,
-    "no_receipt_reconstruction": true,
-    "no_formal_acceptance": true,
-    "no_W07_transition": true,
-    "no_force_push": true,
-    "preserve_all_formal_acceptance_gates": true
-  },
-  "stop_after": "phase6_W06_owner_decision_pending",
-  "formal_acceptance": "pending",
-  "W07": "not_started",
-  "archive_reconciliation": {
-    "status": "archive_pending_owner_retrieval",
-    "task_id": "DF-ARCHIVE-RECOVERY-001",
+  "workspace": "current conversation; GitHub connector",
+  "inputs": {
+    "intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json",
     "manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
-    "prior_entrypoint_retained_as_historical_verified_snapshot": true,
-    "prior_W07_not_started_stale": true,
-    "next_action": "Owner retrieves one blocked W05 ZIP from Library and the exact chat-only W07 outputs listed in the recovery guide; continue archiving without re-running tasks",
-    "mode": "Chat",
-    "model": "GPT-6.2",
-    "reasoning": "high",
-    "workspace": "current or independent Chat with GitHub connector",
-    "stop_after": "reconciled_archive_verified_or_specific_source_blocker",
-    "no_automatic_runtime_execution": true,
-    "recovery_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
-    "owner_action_required": [
-      "attach original /DistillFlow/DF6_W05_R1_001_Review_Package.zip",
-      "retrieve R4 patch, IR004 approved receipt, INTEGRATION_001, runtime JSON, preflight and source/design review outputs from exact Chat History search keys"
-    ],
+    "current_task_receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+    "IR004_owner_decision": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml"
+  },
+  "authorized_scope": "standing_archive_only",
+  "next_action": "transfer remaining already supplied public-safe W05 and W07 package members; no repeat file retrieval or review execution",
+  "follow_on_decision": {
+    "task": "DF6-W07-RUNTIME-QUALIFICATION-001",
+    "status": "owner_decision_pending",
+    "Q01_Q04": "partially_qualified",
+    "implementation_authorized": false,
+    "formal_experiments_authorized": false,
+    "phase_transition": false
+  },
+  "stop_after": "archive_verified_or_specific_remaining_blocker",
+  "constraints": {
     "work": false,
     "codex": false,
-    "no_automatic_phase_transition": true
+    "live_api": false,
+    "repeat_reviews": false,
+    "formal_experiments": false,
+    "product_implementation": false,
+    "force_push": false
+  },
+  "historical_previous_entrypoint": {
+    "schema_version": "1.0",
+    "artifact_type": "next_execution_handoff",
+    "task_id": "DF6_W06_R1_ARCHIVE_001",
+    "status": "completed_owner_decision_pending_formal_acceptance",
+    "operation": "W06_R1_archive_complete",
+    "model": "GPT-6.2",
+    "reasoning": "Medium",
+    "mode": "Chat",
+    "workspace": "Current Chat conversation; GitHub connector",
+    "completed_archive": {
+      "candidate_refs": {
+        "refs/heads/w06-001": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+        "refs/heads/w06-r1": "963685eecf5599109d6c8837c550fdc153bff5fc"
+      },
+      "candidate_tree": "3e1853c615883903cfbd83a430e933c801635596",
+      "bundle_sha256": "ee2492a271b42d4df8da5803c90eb74e88aa1e41dab983e25dda9d349bce84c7",
+      "implementation_receipt": ".handoff/evidence/DF6_W06_R1_001_Implementation_Receipt.json",
+      "archive_receipt": ".handoff/evidence/DF6_W06_R1_Archive_Receipt.json",
+      "independent_rereview_receipt": {
+        "path": ".handoff/evidence/DF6_W06_R1_001_Independent_Rereview_Receipt.json",
+        "sha256": "59c94588c8f89bc687a8b57f7c350304eb330514b44225c09a088553f2e7484f",
+        "size_bytes": 15279,
+        "github_blob_sha": "8965f7b28913120cb639b40af70990a683f1ab75",
+        "status": "archived_exact_original_bytes"
+      }
+    },
+    "scope": "archive_only",
+    "constraints": {
+      "no_review_rerun": true,
+      "no_receipt_reconstruction": true,
+      "no_formal_acceptance": true,
+      "no_W07_transition": true,
+      "no_force_push": true,
+      "preserve_all_formal_acceptance_gates": true
+    },
+    "stop_after": "phase6_W06_owner_decision_pending",
+    "formal_acceptance": "pending",
+    "W07": "not_started",
+    "archive_reconciliation": {
+      "status": "archive_pending_owner_retrieval",
+      "task_id": "DF-ARCHIVE-RECOVERY-001",
+      "manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
+      "prior_entrypoint_retained_as_historical_verified_snapshot": true,
+      "prior_W07_not_started_stale": true,
+      "next_action": "Owner retrieves one blocked W05 ZIP from Library and the exact chat-only W07 outputs listed in the recovery guide; continue archiving without re-running tasks",
+      "mode": "Chat",
+      "model": "GPT-6.2",
+      "reasoning": "high",
+      "workspace": "current or independent Chat with GitHub connector",
+      "stop_after": "reconciled_archive_verified_or_specific_source_blocker",
+      "no_automatic_runtime_execution": true,
+      "recovery_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
+      "owner_action_required": [
+        "attach original /DistillFlow/DF6_W05_R1_001_Review_Package.zip",
+        "retrieve R4 patch, IR004 approved receipt, INTEGRATION_001, runtime JSON, preflight and source/design review outputs from exact Chat History search keys"
+      ],
+      "work": false,
+      "codex": false,
+      "no_automatic_phase_transition": true
+    }
   }
 }
