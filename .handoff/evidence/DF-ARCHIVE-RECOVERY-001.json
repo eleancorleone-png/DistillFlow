@@ -61,6 +61,18 @@
       "classification": "complete_library_text_extraction_not_raw_bytes",
       "source_size_bytes": 7242,
       "source_lines": 179
+    },
+    {
+      "id": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "classification": "exact_original_member_bytes_from_materialized_library_zip",
+      "source_package": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.zip",
+      "package_sha256": "bec6375745bd8e2c1d5cf05cb4540f7f020f1858060be752848b2cf44e4adcda",
+      "sha256": "05f7c4ce4268dc1811c74b2d3495af488f2eca47338a73ac9685818af2b77f27",
+      "git_blob_sha": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "source_size_bytes": 46590,
+      "source_lines": 1654,
+      "original_prior_message_byte_identity": "unverified"
     }
   ],
   "remaining": [
@@ -72,20 +84,22 @@
         "original byte-level binding of recovered independent rereview receipt"
       ],
       "status": "independent_rereview_text_recovered",
-      "note": "receipt binds W05 candidate commit 12780ade69c35728a7419067c01987a3270175ee; production acceptance remains pending"
+      "note": "receipt binds W05 candidate commit 12780ade69c35728a7419067c01987a3270175ee; production acceptance remains pending",
+      "package": "DF6_W05_R1_001_Review_Package.zip",
+      "package_retrieval": "located_in_library_raw_byte_materialization_not_authorized_by_platform"
     },
     {
       "id": "W07",
       "missing": [
         "preflight",
-        "R1/R2/R3 complete candidates",
+        "R1/R2 complete candidates",
         "R4 patch",
         "IR-001/003/004 originals",
         "INTEGRATION-001 original and approval",
-        "runtime qualification authority and output"
+        "runtime qualification original authority and output"
       ],
-      "status": "partial_recovery_only",
-      "note": "Current remote W07 not_started is stale relative to reported W07 static work; exact latest baseline not verified"
+      "status": "R3_exact_member_archived_other_originals_pending",
+      "note": "conversation retrieval reports IR004 targeted pass and integration pass; original receipts not yet bound"
     },
     {
       "id": "DF-RL-01",

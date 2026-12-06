@@ -347,6 +347,15 @@
       "formal_acceptance": "pending",
       "owner_decision_in_receipt": null,
       "independent_cases": "310/310"
+    },
+    "W07_R3_recovered": {
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "sha256": "05f7c4ce4268dc1811c74b2d3495af488f2eca47338a73ac9685818af2b77f27",
+      "source": "exact_library_package_member",
+      "revision": 3,
+      "formal_acceptance": "pending",
+      "runtime_qualification": "not_verified",
+      "reported_subsequent_static_progress": "IR004 targeted pass; integration pass; original receipts not bound"
     }
   }
 }

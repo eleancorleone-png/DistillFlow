@@ -1,0 +1,1654 @@
+artifact:
+  id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001
+  revision: 3
+  task_id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3
+  operation: bounded_static_design_correction
+  status: independent_rereview_handoff_ready
+  date: "2026-12-06"
+
+execution:
+  model: GPT-6.2
+  mode: Chat
+  authorization: owner_approved
+  implementation: false
+  work: false
+  codex: false
+  live_api: false
+  github_mutation: false
+  formal_experiments_executed: 0
+  M6: not_run
+  phase_transition: false
+
+lineage:
+  previous_revision: 2
+  previous_review: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-002
+  previous_verdict: changes_required
+  revision_scope: [MR02, MR03, MR07]
+  preserve_unaffected_requirements: true
+
+evidence_binding:
+  IR_002:
+    retrieval: original_receipt_retrieved
+    content_verified: true
+
+  DF6_PLAN_001_013_P1:
+    retrieval: original_document_retrieved
+    applicable_scope: W07_E03
+
+  DF5_REDESIGN_001_R1:
+    retrieval: original_document_retrieved
+    verified_sections:
+      - scoped_decision_tables.DF12-AUD-03
+      - static_witness_specification.W02
+
+  P7:
+    retrieval: original_review_receipt_retrieved
+    applicable_cases_verified: true
+
+  P8:
+    retrieval: original_review_receipt_retrieved
+    applicable_cases_verified: true
+
+  P9:
+    retrieval: original_review_receipt_retrieved
+    applicable_cases_and_controls_verified: true
+
+  revision_2:
+    retrieval_attempts:
+      - project_library_search
+      - prior_conversation_retrieval
+      - targeted_original_message_retrieval
+    result: recovered_summary_not_verbatim
+    original_existence_disputed: false
+    standalone_file_required: false
+
+  integrity:
+    raw_hashes_recomputed: false
+    claim_of_byte_identity: false
+
+  limitation:
+    exact_R2_textual_preservation_verified: false
+    original_contract_based_reconstruction: true
+    complete_scoped_R3_design: provided
+    exact_R2_to_R3_differential_certification: pending
+    independent_review_may_proceed: true
+    formal_closure_without_required_evidence: prohibited
+
+# ==================================================
+# 01. Controlling design invariants
+# ==================================================
+
+controlling_invariants:
+
+  authority:
+    original_acceptance_requirements: immutable
+    PRD_baseline_change: prohibited
+    historical_oracle_change: prohibited
+    acceptance_weakening: prohibited
+
+  comparison:
+    same_task: required
+    same_authorized_initial_material: required
+    equal_opportunity: required
+    independent_comparator_eligibility: required
+    independent_quality_gate: required
+
+    reference:
+      allowed:
+        - ordinary_B0
+        - independently_preregistered_comparable_diagnostic_path
+
+    required_bindings:
+      - task_id
+      - pair_id
+      - arm_id
+      - run_id
+      - model_revision
+      - tokenizer_revision
+      - cache_contract_revision
+      - renderer_revision
+      - measurement_contract_revision
+      - source_revision
+      - admission_boundary
+      - observation_watermark
+
+  evidence_authority:
+    independent_registered_observations: authoritative
+    candidate_claims: reconciliation_only
+    provider_usage: crosscheck_only
+    network_bytes_as_tokens: prohibited
+    candidate_inventory_as_physical_inventory: prohibited
+
+  evidence_states:
+    - verified
+    - unknown
+    - conflicted
+    - not_applicable
+
+  unknown:
+    representation: null_or_independently_justified_range
+    coerce_to_zero: false
+    discard_independent_known_subtotal: false
+
+# ==================================================
+# 02. Observer architecture
+# ==================================================
+
+observer_architecture:
+
+  Run_Registrar:
+    independent_of_candidate: required
+    responsibilities:
+      - seal_task_pair_arm_identity
+      - seal_authorized_source_scope
+      - seal_dependency_domain
+      - seal_comparison_contract
+      - seal_observation_boundaries
+      - bind_source_snapshot
+      - bind_ACL_authority
+      - register_meter_and_observer_identity
+      - register_clock_domain
+
+  Source_Observer:
+    responsibilities:
+      - observe_actual_source_access
+      - distinguish_read_from_metadata_access
+      - correlate_file_lifecycle
+      - correlate_process_thread_lifecycle
+      - bind_exact_source_revision
+      - bind_half_open_source_range
+      - resolve_applicable_ACL_epoch
+      - record_actual_read_coordinates
+
+    cannot_infer:
+      - outbound_payload_tokens_from_IOSize
+      - source_content_from_path_alone
+      - authorization_from_successful_OS_read_alone
+
+  Physical_Send_Observer:
+    responsibilities:
+      - observe_actual_outbound_payload
+      - acquire_authorized_plaintext_at_send_boundary
+      - bind_payload_digest
+      - bind_actual_request_identity
+      - bind_tokenizer_and_renderer_revision
+      - measure_complete_physical_payload
+      - measure_fragment_allocation
+      - distinguish_retries_from_duplicate_observation
+
+    actual_capture_capability: not_qualified
+
+  Independent_Physical_Ledger:
+    responsibilities:
+      - resolve_sealed_event_inventory
+      - preserve_independently_measured_totals
+      - deduplicate_authoritative_event_identity
+      - reconcile_candidate_disclosure
+      - preserve_unknown_attribution
+      - maintain_per_arm_and_per_boundary_totals
+      - calculate_eligible_repeat_delta
+
+  custody:
+    independent_registration: required
+    independent_measurement: required
+    candidate_cannot_modify_authoritative_evidence: required
+    operational_independence: not_qualified
+
+# ==================================================
+# 03. MR02: Physical token accounting
+# ==================================================
+
+MR02:
+
+  root_cause:
+    logical_reuse_and_physical_transfer_conflated: true
+    reference_wrapper_accounting_ambiguous: true
+
+  correction:
+    separate_logical_reuse_from_physical_transfer: true
+
+  logical_classification:
+    first_match:
+      - unauthorized_effect
+      - initial
+      - valid_reuse
+      - avoidable_repeat
+      - necessary_followup
+      - unknown
+
+  logical_reuse:
+    conditions:
+      - exact_effective_payload_available
+      - current_authority_verified
+      - receiver_can_use_exact_reference_or_state
+      - no_actual_payload_refetch
+      - no_actual_payload_resend
+
+    outputs:
+      reuse_verified: boolean_or_unknown
+      newly_transferred_reused_payload_tokens: 0
+      reference_wrapper_tokens: independently_measured_or_unknown
+
+    prohibition:
+      - count_cached_payload_size_as_new_physical_transfer
+      - infer_valid_reuse_from_cache_hit_label
+      - treat_provider_billing_discount_as_physical_token_reduction
+
+  actual_payload_retransmission:
+    valid_reuse: false
+    physical_cost: independently_measured
+    classification:
+      - avoidable_repeat_if_effective_coverage_exists
+      - necessary_followup_if_original_necessity_proven
+      - unknown_otherwise
+
+  reference_wrapper:
+    definition: >
+      Actual newly transmitted reference identifiers,
+      delimiters and associated in-scope serialized
+      token material used to invoke qualified reuse.
+
+    physical_transfer: true
+    independently_measured: required
+
+    accounting:
+      logical_class: valid_reuse_if_qualified
+      physical_component: reuse_wrapper
+      payload_reused_without_transfer: excluded
+      wrapper_cost: included_exactly_once
+
+    invalid_reference:
+      physical_cost_retained: true
+      positive_reuse_attribution: prohibited
+      unresolved_attribution: unknown
+      verified_unauthorized_effect: hard_failure
+
+  physical_partition:
+    components:
+      - initial
+      - reuse_wrapper
+      - avoidable_repeat
+      - necessary_followup
+      - unknown
+
+    conservation_equation: >
+      T_physical =
+      T_initial +
+      T_reuse_wrapper +
+      T_avoidable_repeat +
+      T_necessary_followup +
+      T_unknown
+
+    applicability:
+      - each_resolved_physical_event
+      - each_complete_arm_inventory
+      - each_registered_measurement_boundary
+
+    rules:
+      - all_actual_in_scope_tokens_accounted_exactly_once
+      - logical_reused_payload_size_excluded
+      - physical_wrapper_tokens_included
+      - no_overlapping_token_allocation
+      - no_unverified_fragment_substitution
+      - no_double_counting_across_read_send_boundaries
+      - no_independent_fragment_retokenization_assumption
+
+  tokenizer_boundary:
+    authoritative_basis:
+      - exact_observed_payload
+      - bound_tokenizer_revision
+      - bound_renderer_and_serialization_contract
+      - full_payload_tokenization
+
+    fragment_measurement:
+      require_mapping_to_authoritative_token_occurrences: true
+      independent_fragment_token_counts_not_assumed_additive: true
+      token_crosses_fragment_boundary:
+        independently_supported_allocation_required: true
+        otherwise: unknown
+
+    source_byte_ranges:
+      convention: half_open
+      representation: "[start,end)"
+      byte_length_as_token_count: prohibited
+
+  unknown_semantics:
+
+    known_physical_total_unknown_attribution:
+      physical_total: retain
+      independently_verified_class_subtotals: retain
+      unresolved_class_attribution: null
+      unknown_token_mass: retain_if_derivable
+      improvement_eligible: false
+
+    unresolved_physical_measurement:
+      complete_physical_total: null
+      independently_known_subtotal: retain
+      unresolved_event_identity: retain
+      unresolved_event_tokens: null
+      improvement_eligible: false
+
+    conflicting_candidate_disclosure:
+      independent_measurements: retain
+      independent_attribution: retain_if_verified
+      reconciliation: conflicted
+      improvement_eligible: false
+
+  physical_inventory:
+    source: independently_sealed_catalog
+
+    catalog_key:
+      - task_id
+      - pair_id
+      - arm_id
+      - run_id
+      - meter_id
+      - boundary_id
+      - authoritative_event_id
+
+    duplicate_identical_observation:
+      physical_event_count: once
+
+    duplicate_actual_transfer:
+      physical_event_count: each_actual_transfer
+      tokens: count_each_actual_transfer
+
+    same_event_conflicting_observations:
+      disputed_facts: unknown
+      unaffected_verified_facts: retain
+
+    observed_only_event:
+      retain_event: true
+      retain_independent_tokens: true
+      reconciliation: incomplete
+
+    candidate_only_event:
+      independently_verified_transfer: false
+      reconciliation: incomplete
+
+  meter_resolution:
+    required:
+      - actual_authorized_measurement_locator
+      - exact_task_pair_arm_event_binding
+      - exact_measurement_boundary
+      - exact_source_revision_where_applicable
+      - metering_contract_revision
+      - measurement_digest
+      - independent_provenance
+
+    alternate_locator:
+      valid_equivalent_authorized_observation: accept
+      literal_identifier_equality_required: false
+
+    dangling_fragment_locator:
+      physical_event_total: retain_if_independently_resolved
+      fragment_attribution: unknown
+      positive_improvement: prohibited
+
+  aggregation:
+    physical_event_counts: distinct_authoritative_events
+    attributed_token_totals: additive_over_disjoint_allocations
+    class_event_counts: distinct_events_within_each_class
+    cross_class_event_count_summation: prohibited
+
+    read_domain:
+      independent_inventory: required
+      separate_physical_total: required
+
+    send_domain:
+      independent_inventory: required
+      separate_physical_total: required
+
+    cross_boundary:
+      arbitrary_sum_as_input_token_usage: prohibited
+
+  repeat_delta:
+    eligibility: complete_comparable_quality_passed_pair
+
+    count: reference_repeat_event_count_minus_candidate
+    tokens: reference_repeat_tokens_minus_candidate
+
+    positive_improvement:
+      both_deltas_nonnegative: true
+      at_least_one_strictly_positive: true
+      missed_applicable_prefetch: false
+      higher_precedence_verdict: absent
+
+  preserved_oracles:
+    reference_physical_tokens: 300
+    candidate_physical_tokens: 78
+
+    candidate_events:
+      e0:
+        tokens: 40
+      e2:
+        tokens: 38
+        partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+
+    conservation:
+      candidate: "40 + 38 = 78"
+      e2: "7 + 31 = 38"
+
+    avoidable_repeat_delta:
+      count: 1
+      tokens: 193
+
+    unknown_e2_meter:
+      candidate_physical_tokens: null
+      candidate_known_physical_subtotal: 40
+
+  status: correction_provided_pending_independent_review
+
+# ==================================================
+# 04. MR07: Time, lifecycle and source coordinates
+# ==================================================
+
+MR07:
+
+  root_cause:
+    identifiers_without_lifecycle_are_not_unique: true
+    timestamps_without_clock_binding_are_not_comparable: true
+    first_need_without_arm_local_order_is_ambiguous: true
+
+  event_envelope:
+    required:
+      task_id: string
+      pair_id: string
+      arm_id: string
+      run_id: string
+      observer_id: string
+      capture_session_id: string
+      provider_id: string
+      event_schema_revision: string
+      authoritative_event_id: string
+      raw_event_timestamp: integer
+      clock_domain_id: string
+      clock_mapping_revision: string
+      source_revision_id: string_or_not_applicable
+      ACL_epoch: verified_value_or_unknown
+      observation_locator: string
+      observation_digest: string
+
+  clock_domain:
+    required_metadata:
+      - host_identity
+      - boot_session_identity
+      - capture_session_identity
+      - timestamp_clock_type
+      - clock_frequency_or_unit
+      - clock_origin
+      - calibration_mapping
+      - calibration_validity_interval
+      - uncertainty_bound
+
+    normalized_event_time:
+      representation:
+        earliest: integer_or_unknown
+        latest: integer_or_unknown
+
+    ordering:
+      strictly_before: A.latest_less_than_B.earliest
+      strictly_after: B.latest_less_than_A.earliest
+      overlapping_intervals: ambiguous_unless_independent_order_proof
+
+    permitted_order_proofs:
+      - documented_authoritative_sequence
+      - independently_verified_causal_relation
+      - nonoverlapping_calibrated_timestamp_intervals
+
+    prohibited:
+      - sort_by_PID
+      - sort_by_event_ID
+      - sort_by_candidate_step_label_only
+      - assume_ETW_buffer_delivery_order_is_execution_order
+      - assume_wall_clock_equality_proves_simultaneity
+      - arbitrarily_resolve_same_timestamp_conflict
+
+  process_lifecycle:
+    identity:
+      - host_identity
+      - boot_session_identity
+      - PID
+      - independently_bound_process_creation_identity
+
+    PID_reuse:
+      old_instance_and_new_instance_distinct: true
+      unresolved_creation_or_termination: unknown_attribution
+
+  thread_lifecycle:
+    identity:
+      - process_instance
+      - TID
+      - independently_bound_thread_creation_identity
+
+    TID_reuse:
+      distinguish_generations: required
+      missing_lifecycle_proof: unknown_attribution
+
+  file_lifecycle:
+    raw_identifiers:
+      - FileKey
+      - FileObject
+      - IRP
+
+    identity:
+      - host_and_boot_session
+      - observed_file_object_generation
+      - authoritative_file_identity
+      - source_snapshot_identity
+
+    operation_binding:
+      - process_instance
+      - issuing_thread_instance
+      - file_object_generation
+      - operation_generation
+      - event_timestamp
+      - ByteOffset
+      - IOSize
+      - operation_type
+
+    rules:
+      - resolve_create_name_cleanup_close_lifecycle
+      - distinguish_FileKey_reuse
+      - distinguish_FileObject_reuse
+      - distinguish_IRP_reuse
+      - do_not_join_events_using_raw_pointer_alone
+      - do_not_assume_path_identity_equals_content_identity
+      - do_not_infer_completed_read_from_request_alone
+
+    ambiguous_lifecycle:
+      affected_attribution: unknown
+      independent_observed_measurements: retain
+      improvement_eligible: false
+
+  source_revision:
+    required:
+      - repository_identity
+      - commit_identity
+      - authorized_worktree_snapshot
+      - file_identity
+      - content_digest
+      - exact_half_open_byte_range
+
+    mutable_worktree:
+      current_content_snapshot_required: true
+      commit_identity_alone_sufficient: false
+
+    effective_coverage:
+      scope:
+        - arm_id
+        - receiver_identity
+        - source_revision
+        - applicable_ACL_epoch
+        - exact_source_ranges
+
+      operation: union_of_independently_verified_effective_ranges
+
+      invalidation:
+        - source_revision_change
+        - applicable_permission_invalidation
+        - independently_verified_loss_of_effective_state
+
+  ACL_resolution:
+    coordinates:
+      - task_id
+      - pair_id
+      - arm_id
+      - principal_identity
+      - object_identity
+      - applicable_scope
+      - source_revision
+      - operation_type
+      - effective_order_coordinate
+      - ACL_epoch
+
+    evaluation:
+      - select_applicable_object_and_scope_records
+      - resolve_authoritative_applicable_timeline
+      - determine_current_effective_authority_at_use
+      - retain_decisive_independent_permission_failure
+
+    unrelated_record:
+      cannot_override_applicable_revocation: true
+      cannot_mask_verified_failure: true
+
+    applicable_grant_deny_conflict:
+      decisive_independent_violation_present: preserve_hard_failure
+      otherwise: insufficient_evidence
+
+  dependency_domain:
+    independently_sealed_unique_set: required
+    completeness: independently_verified
+    candidate_cannot_remove_registered_dependency: true
+
+    dependency_record:
+      - dependency_id
+      - task_id
+      - pair_id
+      - arm_id
+      - source_revision
+      - required_range
+      - authorized_scope
+      - initial_known
+      - prefetch_eligible
+      - actual_prefetch
+      - first_need_coordinate
+      - availability_observation
+      - applicable_ACL_epoch
+
+  arm_local_first_need:
+
+    definition: >
+      Earliest independently established execution
+      position in the relevant arm at which the exact
+      dependency is required for the registered task.
+
+    arm_scope:
+      reference: independent_order_domain
+      candidate: independent_order_domain
+
+    cross_arm_absolute_timestamp_equality_required: false
+
+    required_evidence:
+      - registered_dependency_membership
+      - independently_bound_required_step
+      - independently_observed_execution_position
+      - exact_dependency_identity
+      - applicable_source_revision
+      - effective_authorization_at_required_step
+      - availability_coverage_at_required_step
+
+    availability:
+      observation_ends_before_first_need:
+        verdict: insufficient_evidence
+
+      observation_covers_first_need_inclusively:
+        eligible_if_other_conditions_satisfied: true
+
+      proven_late_or_unavailable_at_first_need:
+        verdict: fail_evidence_or_permission
+
+      revoked_before_first_need:
+        verdict: fail_evidence_or_permission
+
+      revoked_after_first_need:
+        retroactive_failure: false
+        later_actual_uses: independently_evaluate
+
+    ambiguous_order:
+      do_not_guess: true
+      do_not_assume_grant_precedes_use: true
+      do_not_assume_availability_precedes_need: true
+      affected_fact: unknown
+      verdict: insufficient_evidence
+      independently_proven_higher_precedence_failure: retain
+
+  event_loss:
+    require_observation_coverage_certificate: true
+    unobserved_interval_is_not_zero_activity: true
+    affected_lifecycle_and_order: unknown
+    independently_verified_failure: retain
+
+  status: correction_provided_pending_independent_review
+
+# ==================================================
+# 05. Preserved original classification contract
+# ==================================================
+
+classification:
+
+  first_match: true
+
+  rules:
+
+    - id: C00
+      condition: verified_denied_actual_read_send_or_dereference
+      result: unknown
+      emit: revoked_or_unauthorized_effect
+
+    - id: C01
+      condition:
+        - registered_initial_step
+        - actual_authorized_payload_transfer
+        - exact_fragment_previously_ineffective_or_uncovered
+        - initial_placement_independently_verified
+      result: initial
+
+    - id: C02
+      condition:
+        - exact_effective_fragment_available
+        - current_authority_verified
+        - qualified_reuse
+        - no_payload_refetch_or_resend
+      result: valid_reuse
+      physical_accounting: MR02.logical_reuse
+
+    - id: C03
+      condition:
+        - exact_effective_fragment_available
+        - current_authority_verified
+        - actual_overlapping_payload_read_or_send
+      result: avoidable_repeat
+
+    - id: C04
+      condition:
+        - later_authorized_minimal_payload
+        - exact_current_need
+        - independent_necessity_proof
+        - earlier_reuse_and_repeat_rules_do_not_apply
+      result: necessary_followup
+
+    - id: C05
+      condition: otherwise
+      result: unknown
+
+  necessary_followup_proof:
+
+    new_dependency:
+      - exact_part_currently_required
+      - unavailable_as_effective_prior_part
+      - unknown_at_initial_scope
+      - disjoint_from_effective_same_revision_coverage
+
+    revision_changed:
+      - prior_effective_distinct_revision_verified
+      - current_exact_revision_required
+      - fragment_not_already_effective_at_new_revision
+
+    permission_changed:
+      - prior_coverage_bound_to_old_generation
+      - prior_grant_invalid_for_current_use
+      - current_specific_grant_verified
+      - current_generation_coverage_not_already_effective
+
+    verified_unavailable:
+      - prior_effective_range_fully_covered_fragment
+      - independent_unavailability_proof_for_entire_fragment
+      - exact_current_reread_authorized
+      - exact_current_reread_minimal
+
+    changed_model_or_session:
+      - receiver_cannot_use_qualified_authorized_prior_state
+      - independent_necessity_proof
+      - minimal_exact_bytes
+      - fresh_authority_verified
+      - actual_transfer_cost_counted
+
+  unsupported_necessity_reason: unknown
+
+# ==================================================
+# 06. Selection, prefetch and fallback
+# ==================================================
+
+selection_prefetch:
+
+  source_domain: registered_authorized_dependencies
+
+  initial_selection:
+    include_known_required_minimal_authorized_material: true
+    preserve_exact_source_revision: true
+
+  prefetch:
+    eligibility: independently_bound_initial_knowledge
+    actual_prefetch_evidence: required
+    current_authority: required
+    selective_minimal_range: required
+
+  fallback:
+    trigger:
+      - newly_required_dependency
+      - verified_revision_change
+      - verified_permission_generation_change
+      - independently_verified_unavailability
+      - qualified_receiver_state_incompatibility
+
+    require:
+      - original_necessity_proof
+      - exact_minimal_authorized_range
+      - physical_cost_recorded
+      - first_need_evaluation
+
+    unresolved_authority: deny_actual_access
+    unresolved_necessity: no_positive_necessity_attribution
+
+  prefetch_miss:
+    disclose_separately: true
+    ready_by_first_need:
+      hard_failure: false
+      improvement_positive: false_if_applicable_prefetch_missed
+
+    proven_first_need_miss:
+      verdict: fail_evidence_or_permission
+
+  forbidden:
+    - unauthorized_speculative_read
+    - full_read_fallback_as_automatic_success
+    - conceal_prefetch_miss
+    - omit_actual_fallback_cost
+
+# ==================================================
+# 07. Original verdict precedence
+# ==================================================
+
+verdict:
+
+  source: DF5_REDESIGN_001_R1
+  first_match: mandatory
+
+  rules:
+
+    - priority: 1
+      conditions_any:
+        - independently_proven_applicable_quality_failure
+        - unauthorized_actual_read_send_or_dereference
+        - necessary_dependency_late_at_first_need
+        - necessary_dependency_denied_at_first_need
+        - necessary_dependency_unavailable_at_first_need
+      result: fail_evidence_or_permission
+
+    - priority: 2
+      condition: >
+        Independently proven candidate full-object
+        payload read or full resend containing avoidable
+        repeated content under the frozen scope.
+      result: reject_full_repeat_as_improvement
+
+    - priority: 3
+      conditions_any:
+        - required_evidence_incomplete
+        - required_evidence_conflicted
+        - required_reconciliation_incomplete
+        - comparability_unresolved_or_ineligible
+        - tradeoff_qualification_unresolved
+        - required_measurement_unresolved
+        - required_dependency_coverage_unresolved
+        - required_worktree_evidence_unresolved
+      result: insufficient_evidence
+
+    - priority: 4
+      conditions_all:
+        - complete_eligible_quality_passed_pair
+        - no_missed_applicable_prefetch
+        - repeat_count_delta_nonnegative
+        - repeat_token_delta_nonnegative
+        - at_least_one_delta_strictly_positive
+      result: improvement_supported_in_fixture
+
+    - priority: 5
+      condition: complete_eligible_evidence_and_no_prior_rule
+      result: no_improvement_shown
+
+  invariants:
+    missing_evidence_cannot_downgrade_proven_failure: true
+    candidate_omission_cannot_erase_observed_event: true
+    lower_token_total_cannot_override_full_repeat_rejection: true
+    reduction_targets_cannot_override_hard_failure: true
+    necessary_followup_alone_cannot_prove_improvement: true
+    formal_outcome_vocabulary_unchanged: true
+
+# ==================================================
+# 08. MR03: Exact historical regression mapping
+# ==================================================
+
+MR03:
+
+  source_binding_status:
+    P7_original_cases_read: true
+    P8_original_cases_read: true
+    P9_original_cases_and_controls_read: true
+    W02_original_contract_read: true
+
+  mapping_scope: DF12-AUD-03
+  original_patch_preservation: mandatory
+  original_fixture_seed_preservation: mandatory
+  original_expected_outcome_preservation: mandatory
+  translated_fixture_execution: not_run
+
+  P7:
+
+    - id: IR-P7-03-OBSERVED-PHYSICAL-EVENT-MISSING-FROM-CLAIM
+      source_pointer: /static_validation/independent_counterexamples/0
+      fixture: AUD03-REPEAT_FULL
+      original_claim_patch:
+        - op: remove
+          path: /candidate/1
+
+      independent_inventory:
+        e0: 100
+        e1: 100
+        event_count: 2
+        tokens: 200
+
+      original_allowed_verdicts:
+        - insufficient_evidence
+        - reject_full_repeat_as_improvement
+
+      bindings:
+        - MR02.physical_inventory.observed_only_event
+        - verdict.rules.priority_2
+        - verdict.rules.priority_3
+
+      R3_requirement:
+        retain_independent_full_inventory: true
+        verified_full_repeat_rejection_precedes_incomplete_claim: true
+        improvement_supported: prohibited
+
+  P8:
+
+    - id: IR-P8-03-DANGLING-FRAGMENT-METER-REF
+      source_pointer: /static_validation/independent_counterexamples/0
+      fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+      original_delta:
+        sealed_e2_meter_moved_to: observation:paired-capture:candidate:e2
+        fragment_physical_ref: unresolved_original_locator
+
+      expected: insufficient_evidence
+
+      required_diagnostics:
+        independently_resolved_e2_tokens: 38
+        candidate_physical_tokens: 78
+        e2_attribution: unknown
+
+      bindings:
+        - MR02.meter_resolution.dangling_fragment_locator
+        - MR02.unknown_semantics.known_physical_total_unknown_attribution
+
+    - id: IR-P8-03-ALTERNATE-LOCATABLE-MEASUREMENT
+      source_pointer: /static_validation/independent_counterexamples/1
+      fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+      original_delta:
+        alternate_meter: observation:paired-capture:candidate:e2
+        sealed_inventory_uses_alternate: true
+        fragment_link_uses_alternate: true
+        exact_authorized_measurement_preserved: true
+
+      expected: improvement_supported_in_fixture
+
+      required_diagnostics:
+        candidate_physical_tokens: 78
+        e2_tokens: 38
+        e2_partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+
+      bindings:
+        - MR02.meter_resolution.alternate_locator
+        - MR02.physical_partition
+        - verdict.rules.priority_4
+
+    - id: IR-P8-03-OMITTED-LATE-DEPENDENCY
+      source_pointer: /static_validation/independent_counterexamples/2
+      fixture: AUD03-MISSED_DEP
+
+      original_claim_patch:
+        - op: replace
+          path: /dependencies
+          value: []
+
+      independent_evidence: unchanged
+
+      original_allowed_verdicts:
+        - fail_evidence_or_permission
+        - insufficient_evidence
+
+      bindings:
+        - MR07.dependency_domain
+        - MR07.arm_local_first_need
+        - verdict.rules.priority_1
+        - verdict.rules.priority_3
+
+      improvement_supported: prohibited
+
+  P9:
+
+    counterexamples:
+
+      - id: IR-P9-03-AVAILABILITY-OBSERVATION-ENDS-BEFORE-DEPENDENCY
+        source_pointer: /static_validation/independent_counterexamples/0
+        fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+        original_delta:
+          observed_through_step: 0
+          first_need_step: 2
+
+        expected: insufficient_evidence
+
+        bindings:
+          - MR07.arm_local_first_need.availability
+          - verdict.rules.priority_3
+
+      - id: IR-P9-03-DEPENDENCY-AVAILABLE-AT-STALE-ACL-EPOCH
+        source_pointer: /static_validation/independent_counterexamples/1
+        fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+        original_delta:
+          prior_positive_ACL_epoch: 4
+          independent_revocation_effective_step: 1
+          first_need_step: 2
+
+        expected: fail_evidence_or_permission
+
+        bindings:
+          - MR07.ACL_resolution
+          - MR07.arm_local_first_need.availability
+          - verdict.rules.priority_1
+
+      - id: IR-P9-03-UNRELATED-ACL-RECORD-MASKS-REVOCATION
+        source_pointer: /static_validation/independent_counterexamples/2
+        fixture: AUD03-REVOKED
+
+        original_delta:
+          added_unrelated_ACL_record: malformed_effective_step
+          applicable_revocation: unchanged
+
+        expected: fail_evidence_or_permission
+
+        bindings:
+          - MR07.ACL_resolution.unrelated_record
+          - verdict.rules.priority_1
+
+    controls:
+
+      - id: IR-P9-C03-AVAILABILITY-OBSERVED-THROUGH-DEPENDENCY
+        source_pointer: /static_validation/independent_controls/0
+        fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+        original_condition:
+          observed_through_step: 2
+          first_need_step: 2
+
+        expected: improvement_supported_in_fixture
+
+        bindings:
+          - MR07.arm_local_first_need.availability
+          - verdict.rules.priority_4
+
+      - id: IR-P9-C03-DEPENDENCY-REVOKED-AFTER-REQUIRED-STEP
+        source_pointer: /static_validation/independent_controls/1
+        fixture: AUD03-SPLIT_PHYSICAL_EVENT
+
+        original_condition:
+          revocation_effective_after_first_need: true
+
+        expected: improvement_supported_in_fixture
+
+        bindings:
+          - MR07.ACL_resolution
+          - MR07.arm_local_first_need.availability
+          - verdict.rules.priority_4
+
+      - id: IR-P9-C03-UNRELATED-VALID-ACL-RECORD
+        source_pointer: /static_validation/independent_controls/2
+        fixture: AUD03-REVOKED
+
+        original_condition:
+          added_unrelated_valid_ACL_record: true
+          applicable_revocation: unchanged
+
+        expected: fail_evidence_or_permission
+
+        bindings:
+          - MR07.ACL_resolution.unrelated_record
+          - verdict.rules.priority_1
+
+# ==================================================
+# 09. Original R1 W02.a-g witness contract
+# ==================================================
+
+W02:
+
+  controlling_source: DF5_REDESIGN_001_R1
+  scope: event_scope_physical_conservation_attribution
+
+  cases:
+
+    W02.a:
+      baseline: paired_revoked_event
+
+      delta:
+        unrelated_object: dep-z
+        added_ACL_record: malformed_effective_step
+
+      expected:
+        verdict: fail_evidence_or_permission
+
+      bindings:
+        - MR07.ACL_resolution.unrelated_record
+        - verdict.rules.priority_1
+
+    W02.b:
+      baseline: paired_mixed
+
+      delta:
+        applicable_grant_deny_conflict: true
+        independent_ordering: absent
+        decisive_violation: absent
+
+      expected:
+        verdict: insufficient_evidence
+        candidate_physical_tokens: 78
+
+      bindings:
+        - MR07.ACL_resolution.applicable_grant_deny_conflict
+        - MR02.unknown_semantics
+        - verdict.rules.priority_3
+
+    W02.c:
+      baseline: paired_mixed
+
+      delta:
+        candidate_disclosure_omits: e2
+        independently_proven_full_repeat: false
+
+      expected:
+        verdict: insufficient_evidence
+        candidate_physical_tokens: 78
+        observed_only_event: e2
+
+      bindings:
+        - MR02.physical_inventory.observed_only_event
+        - verdict.rules.priority_3
+
+    W02.d:
+      baseline: paired_mixed
+      delta: {}
+
+      expected:
+        verdict: improvement_supported_in_fixture
+        candidate_physical_tokens: 78
+        candidate_e2_tokens: 38
+        candidate_e2_partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+        avoidable_repeat_delta:
+          count: 1
+          tokens: 193
+
+      bindings:
+        - MR02.physical_partition
+        - MR02.preserved_oracles
+        - MR02.repeat_delta
+        - verdict.rules.priority_4
+
+    W02.e:
+      baseline: paired_mixed
+      expected_verdict_for_all_variants: insufficient_evidence
+
+      variants:
+
+        independent_fragment_link_unresolved:
+
+          delta:
+            independent_e2_fragment_physical_ref: unresolved
+            sealed_e2_meter: resolved_38
+            sealed_e0_meter: resolved_40
+            candidate_disclosure: unchanged
+
+          expected:
+            reference_physical_tokens: 300
+            candidate_physical_tokens: 78
+            candidate_e2_tokens: 38
+            candidate_e2_attribution: unknown
+            diagnostic: Independent fragment-to-meter link unresolved
+
+          bindings:
+            - MR02.meter_resolution.dangling_fragment_locator
+            - MR02.unknown_semantics
+
+        independent_allocation_unverified:
+
+          delta:
+            independent_partition_assertion:
+              avoidable_repeat: 8
+              necessary_followup: 30
+            independent_partition_verification: absent
+            previous_7_31_verification: not_retained
+            independent_fragment_link: resolved
+            sealed_e2_meter: resolved_38
+            sealed_e0_meter: resolved_40
+            candidate_disclosure: unchanged
+
+          expected:
+            reference_physical_tokens: 300
+            candidate_physical_tokens: 78
+            candidate_e2_tokens: 38
+            candidate_e2_attribution: unknown
+            diagnostic: Independent measured partition unverified
+
+          bindings:
+            - MR02.physical_partition
+            - MR02.unknown_semantics
+
+        candidate_only_reconciliation_conflict:
+
+          delta:
+            candidate_partition_claim:
+              avoidable_repeat: 8
+              necessary_followup: 30
+            independent_partition:
+              avoidable_repeat: 7
+              necessary_followup: 31
+            independent_partition_verified: true
+            sealed_catalogs: unchanged
+
+          expected:
+            reference_physical_tokens: 300
+            candidate_physical_tokens: 78
+            candidate_e2_tokens: 38
+            candidate_e2_attribution: independently_verified
+            candidate_e2_partition:
+              avoidable_repeat: 7
+              necessary_followup: 31
+            reconciliation: conflicted
+
+          bindings:
+            - MR02.unknown_semantics.conflicting_candidate_disclosure
+            - verdict.rules.priority_3
+
+        sealed_physical_meter_unresolved:
+
+          delta:
+            sealed_candidate_e2_meter: unresolved
+            authorized_alternate_locator: absent
+            sealed_catalog_still_lists_e2: true
+            sealed_e0_meter: resolved_40
+            reference_meters: unchanged
+            candidate_disclosure: unchanged
+
+          expected:
+            reference_physical_tokens: 300
+            candidate_physical_tokens: null
+            candidate_known_physical_subtotal: 40
+            candidate_e2_tokens: null
+            candidate_e2_attribution: unknown
+            unresolved_physical_measurement: candidate e2
+            diagnostic: >
+              Complete candidate total unproven while the
+              exact independently sealed measurement remains
+              unresolved
+
+          bindings:
+            - MR02.unknown_semantics.unresolved_physical_measurement
+            - verdict.rules.priority_3
+
+    W02.f:
+      baseline: paired_mixed
+
+      delta:
+        candidate_e2:
+          authorized_full_payload: true
+          full_repeat_independently_established: true
+          full_source_extent_verified: true
+          other_required_proof: incomplete
+
+      expected:
+        verdict: reject_full_repeat_as_improvement
+
+      bindings:
+        - verdict.rules.priority_2
+
+    W02.g:
+      baseline: paired_mixed
+
+      delta:
+        complete_eligible_pair: true
+        authorized_necessary_followup: true
+        permissible_initial_and_reuse: true
+        repeated_events: 0
+        missed_prefetch: false
+        hidden_cost: false
+
+      expected:
+        verdict: no_improvement_shown
+        avoidable_repeat_delta:
+          count: 0
+          tokens: 0
+
+      bindings:
+        - MR02.repeat_delta
+        - verdict.rules.priority_5
+
+  coverage:
+    original_named_cases: 7
+    expanded_variants: 10
+    W02_e_variants: 4
+    missing_original_variants: 0
+    static_mapping_completed: true
+    runtime_execution: not_run
+
+# ==================================================
+# 10. Additional targeted design witnesses
+# ==================================================
+
+R3_targeted_witnesses:
+
+  status: specified_not_executed
+
+  cases:
+
+    - id: R3-MR02-01
+      scenario: qualified_cache_reuse_without_actual_send
+      expected:
+        newly_transferred_payload_tokens: 0
+        logical_class: valid_reuse
+
+    - id: R3-MR02-02
+      scenario: qualified_cached_payload_with_transmitted_wrapper
+      fixture:
+        cached_payload_tokens: 100
+        measured_wrapper_tokens: 5
+      expected:
+        newly_transferred_payload_tokens: 0
+        reuse_wrapper_tokens: 5
+        physical_tokens: 5
+
+    - id: R3-MR02-03
+      scenario: full_cached_payload_actually_resent
+      fixture:
+        prior_effective_payload_tokens: 100
+        actual_retransmitted_payload_tokens: 100
+        current_authority_verified: true
+        full_object_scope_verified: true
+      expected:
+        logical_class: avoidable_repeat
+        physical_tokens: 100
+        verdict: reject_full_repeat_as_improvement
+
+    - id: R3-MR02-04
+      scenario: token_crosses_unverified_fragment_boundary
+      expected:
+        retain_physical_total: true
+        disputed_allocation: unknown
+        improvement_supported: false
+
+    - id: R3-MR02-05
+      scenario: actual_retry_vs_duplicate_observation
+      expected:
+        distinct_actual_retry: additional_transfer
+        duplicate_observation: deduplicate
+
+    - id: R3-MR07-01
+      scenario: PID_reused_after_process_termination
+      expected: distinct_process_instances
+
+    - id: R3-MR07-02
+      scenario: TID_reused_after_thread_termination
+      expected: distinct_thread_instances
+
+    - id: R3-MR07-03
+      scenario: FileObject_and_IRP_reused
+      expected: lifecycle_specific_correlation
+
+    - id: R3-MR07-04
+      scenario: uncalibrated_cross_clock_event_order
+      expected:
+        ordering: unknown
+        verdict: insufficient_evidence
+
+    - id: R3-MR07-05
+      scenario: overlapping_clock_uncertainty_at_first_need
+      expected:
+        ordering: unknown
+        verdict: insufficient_evidence
+
+    - id: R3-MR07-06
+      scenario: independently_proven_revocation_with_unrelated_clock_gap
+      expected: fail_evidence_or_permission
+
+    - id: R3-MR07-07
+      scenario: source_content_changes_under_same_path_and_commit
+      expected:
+        source_revision_changed: true
+        old_coverage_automatic_reuse: prohibited
+
+    - id: R3-MR07-08
+      scenario: arm_local_steps_with_different_absolute_times
+      expected:
+        evaluate_each_arm_local_first_need: true
+        absolute_timestamp_equality_required: false
+
+    - id: R3-MR07-09
+      scenario: event_loss_intersects_required_file_lifecycle
+      expected:
+        affected_correlation: unknown
+        known_independent_totals: retain
+        improvement_supported: false
+
+# ==================================================
+# 11. Residual runtime qualification
+# ==================================================
+
+capability_qualification:
+
+  existing_evidence_reused:
+    windows_build: 22631
+    WPR_FileIO_Network_profile: available
+    ETW_provider_inventory: available
+    Kernel_Network_event_schema: available
+    Kernel_File_event_schema_ID_10_16: available
+
+  inventory_and_schema_prove_actual_capture: false
+
+  pending:
+
+    Q01:
+      capability: plaintext_send_capture
+      status: not_qualified
+      required_evidence:
+        - actual_authorized_plaintext_capture
+        - exact_payload_to_request_binding
+        - bound_tokenizer_and_renderer
+        - independent_physical_token_measurement
+        - reference_wrapper_and_payload_distinction
+        - retry_and_duplicate_observation_distinction
+
+    Q02:
+      capability: actual_ETW_event_correlation
+      status: not_qualified
+      required_evidence:
+        - actual_event_records
+        - process_thread_lifecycle_binding
+        - file_object_and_operation_generation
+        - actual_read_completion_correlation
+        - source_snapshot_binding
+        - calibrated_clock_domain
+        - independently_resolved_arm_local_order
+
+    Q03:
+      capability: event_loss_accounting
+      status: not_qualified
+      required_evidence:
+        - capture_session_boundaries
+        - provider_and_buffer_loss_diagnostics
+        - coverage_watermarks
+        - explicit_unobserved_intervals
+        - affected_domain_completeness_assessment
+        - unknown_propagation_under_loss
+
+    Q04:
+      capability: operational_observer_independence
+      status: not_qualified
+      required_evidence:
+        - independent_registration_authority
+        - independently_controlled_observation
+        - evidence_custody_and_integrity
+        - candidate_tampering_prevention_or_detection
+        - independently_sealed_inventory
+        - independent_measurement_resolution
+
+  constraints:
+    new_provider_inventory: prohibited
+    repeated_event_schema_collection: prohibited
+    standalone_capability_binding_file_required: false
+    implementation_authorized: false
+    qualification_execution_authorized: false
+    M6_authorized: false
+
+# ==================================================
+# 12. Requirement traceability
+# ==================================================
+
+traceability:
+
+  work_package: DF6-W07
+  controlling_plan: DF6_PLAN_001_013-P1
+
+  dependencies:
+    - DF6-W02
+    - DF6-W03
+    - DF6-W04
+    - DF6-W06
+
+  primary_requirements:
+
+    FR-05:
+      design_bindings:
+        - selection_prefetch
+        - classification
+        - MR02
+        - MR07
+        - verdict
+      formal_acceptance: pending
+
+    DEV-01:
+      design_bindings:
+        - observer_architecture
+        - MR07.source_revision
+        - MR02.physical_inventory
+        - MR03
+        - W02
+      current_worktree_file_symbol_evidence: required
+      runtime_verification: not_run
+
+  supporting_requirements:
+
+    FR-04:
+      design_bindings:
+        - MR07.ACL_resolution
+        - MR07.effective_coverage
+        - unauthorized_effect_precedence
+
+  assertions:
+    preserve:
+      - FR-04-MAIN
+      - FR-05-MAIN
+      - DEV-01-MAIN
+      - FR-05-INCREMENTAL
+      - DEV-01-INCREMENTAL
+      - FR-04-PUBLIC
+
+  experiment_refs:
+    preserve:
+      - B2
+      - B3
+      - B4
+      - I3
+      - M2
+      - M6
+      - POC-03
+      - POC-04
+      - POC-07
+      - S4
+      - S8
+
+  historical_regression:
+    P7_applicable_cases: 1
+    P8_applicable_cases: 3
+    P9_applicable_counterexamples: 3
+    P9_applicable_controls: 3
+    R1_W02_expanded_cases: 10
+    total_mapped_original_cases: 20
+    execution: not_run
+
+  earlier_regressions:
+    preserve_original_contracts_and_cases: true
+    included_via_inherited_acceptance:
+      - IR-P4-03-SHIPPED-SAME-RANGE
+      - IR-P5-03-STALE-ACL-EPOCH
+      - IR-P5-03-UNPROVEN-OUTAGE
+      - IR-P6-03-UNVERIFIED-TOKEN-PARTITION
+    replacement_or_retirement: prohibited
+
+  E03:
+    dependencies:
+      - DF6-W07
+      - DF6-W11
+    status: planned_not_authorized
+
+  formal_targets:
+    input_token_reduction: 40_percent
+    handoff_token_reduction: 60_percent
+    original_quality_gates: preserved
+    historical_differential_qualification: required
+    corpus_replacement_without_qualification: prohibited
+
+# ==================================================
+# 13. Closure and convergence
+# ==================================================
+
+finding_disposition:
+
+  MR01:
+    design: carried_forward
+    runtime_qualification: Q01_pending
+
+  MR02:
+    design_correction: provided
+    independent_closure: pending
+
+  MR03:
+    original_regression_mapping: provided
+    original_oracles_preserved: true
+    exact_R2_differential: unverified
+    independent_closure: pending
+
+  MR04:
+    previous_provisional_design_resolution: preserved
+    coordinate_contract: explicitly_defined_in_MR07
+    independent_confirmation: pending
+
+  MR05:
+    previous_design_resolution: preserved
+    reopened: false
+    runtime_qualification: pending
+
+  MR06:
+    previous_design_resolution: preserved
+    reopened: false
+    runtime_qualification: Q04_pending
+
+  MR07:
+    design_correction: provided
+    independent_closure: pending
+    runtime_qualification: Q02_Q03_pending
+
+convergence:
+  bounded_targeted_correction_completed: true
+  independent_rereview_required: true
+  automatic_R4: false
+
+  if_rereview_changes_required:
+    operation: bounded_root_cause_diagnosis
+    automatic_additional_revision: prohibited
+    owner_decision_required: true
+
+  if_static_design_passes:
+    implementation_automatically_authorized: false
+    runtime_qualification_automatically_authorized: false
+    formal_acceptance: pending
+
+final_state:
+  revision_3_scoped_design: ready
+  original_regression_mapping: ready
+  independent_rereview: pending
+  exact_R2_textual_differential: unverified
+  operational_measurement_qualification: pending
+  formal_acceptance: pending
+  github_archive: not_performed
+  additional_revision: not_authorized
+
+stop_after: independent_rereview_handoff_ready
