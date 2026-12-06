@@ -361,6 +361,18 @@
     "wpr_etw_inventory": "redacted_capability_extract_archived_actual_capture_not_proven",
     "runtime_qualification": "partial_context_index_archived_full_original_pending",
     "owner_retrieval_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
-    "capability_binding_standalone_file_required": false
+    "capability_binding_standalone_file_required": false,
+    "W07_IR004": {
+      "verdict": "approved",
+      "witnesses": "15/15",
+      "IR003_01_02": "closed_at_targeted_contract_level",
+      "R5": "not_required",
+      "full_receipt": "pending_retrieval"
+    },
+    "W07_integration": {
+      "verdict": "approved",
+      "owner_approval": true,
+      "full_output": "pending_retrieval"
+    }
   }
 }

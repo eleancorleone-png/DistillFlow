@@ -32,18 +32,6 @@
       "storage": "receipt filename not identified; chat result only"
     },
     {
-      "artifact": "DF6-W07-MEASUREMENT-DESIGN-IR-001",
-      "verdict": "conditional design-level acceptance",
-      "source_conversation": "search Chat History by exact task ID",
-      "storage": "chat result only"
-    },
-    {
-      "artifact": "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001",
-      "result": "W07 implementation not authorized",
-      "source_conversation": "search Chat History by exact task ID",
-      "storage": "chat result only"
-    },
-    {
       "artifact": "DF6-W07-CAPABILITY-BINDING-001",
       "origin": "DF6-W07-POST-ACCEPTANCE-001",
       "standalone_file_required": false,
@@ -54,6 +42,74 @@
       "result": "completed_with_residual_blockers; overall_qualified=false",
       "source_conversation": "New chat, 2026-12-06 22:07 +08:00",
       "storage": "user-posted JSON; complete original not retrievable from current Library search"
+    },
+    {
+      "artifact": "DF6-W07-PREFLIGHT-001",
+      "result": "completed_with_material_implementation_blockers",
+      "owner_decision": "user later accepted the two listed items; formal experiments remain pending",
+      "source_time_local": "2026-12-05 around 19:03 +08:00",
+      "search": [
+        "DF6-W07-PREFLIGHT-001",
+        "都接受，后续再补正式实验"
+      ],
+      "storage": "chat-only; no standalone upload evidenced"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-IR-001",
+      "result": "conditional_design_level_acceptance",
+      "source_time_local": "2026-12-05 21:29 +08:00",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-IR-001"
+      ],
+      "storage": "chat-only; no standalone upload evidenced"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-001",
+      "result": "changes_required",
+      "source_time_local": "2026-12-05 21:51 +08:00",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-001",
+        "independent_static_design_review"
+      ],
+      "storage": "chat-only handoff/review output; no standalone upload evidenced"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001",
+      "result": "W07 implementation not authorized",
+      "owner_action": "user approved starting source qualification in Chat",
+      "source_time_local": "2026-12-05 20:48 +08:00",
+      "search": [
+        "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001"
+      ],
+      "storage": "chat-only; no standalone upload evidenced"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004",
+      "result": "approved",
+      "owner_approval": true,
+      "verified_witnesses": "15/15",
+      "closure": "IR003-01/02 closed at targeted-contract level",
+      "R5": "not_required",
+      "source_time_local": "2026-12-06 around 11:55 +08:00",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004",
+        "15/15",
+        "R5 not required"
+      ],
+      "storage": "approved verdict reported in conversation; exact full receipt not recovered"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+      "verdict": "approved",
+      "owner_approval": true,
+      "next_authorized_task": "DF6-W07-RUNTIME-QUALIFICATION-001",
+      "source_conversation": "Review Evidence Retrieval",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+        "bounded_final_integration_verification",
+        "approved_IR004_verdict"
+      ],
+      "storage": "chat-only; standalone receipt filename not identified"
     }
   ],
   "owner_retrieval_needed": [
@@ -61,7 +117,7 @@
       "where": "ChatGPT Library > DistillFlow folder",
       "file": "DF6_W05_R1_001_Review_Package.zip",
       "path": "/DistillFlow/DF6_W05_R1_001_Review_Package.zip",
-      "reason": "raw-byte materialization is denied for this Project file; download and attach original ZIP"
+      "reason": "raw-byte materialization denied for this Project file; download and attach original ZIP"
     },
     {
       "where": "ChatGPT chat history",
@@ -75,13 +131,14 @@
     },
     {
       "where": "ChatGPT chat history",
-      "search": "IR-003 and IR004",
+      "search": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004",
       "tokens": [
-        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
-        "IR004",
-        "approved_IR004_verdict"
+        "15/15",
+        "IR003-01",
+        "IR003-02",
+        "R5 not required"
       ],
-      "needed": "complete independent review outputs/receipts"
+      "needed": "complete approved IR-004 review output/receipt; the verdict is known but full receipt is not"
     },
     {
       "where": "ChatGPT chat history",
@@ -89,9 +146,9 @@
       "tokens": [
         "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
         "bounded_final_integration_verification",
-        "owner approval"
+        "approved_IR004_verdict"
       ],
-      "needed": "complete integration result and approval record"
+      "needed": "complete integration output and Owner approval record"
     },
     {
       "where": "ChatGPT chat history",
@@ -99,7 +156,32 @@
       "tokens": [
         "DF6-W07-RUNTIME-QUALIFICATION-001"
       ],
-      "needed": "full original runtime qualification JSON, including complete residual_material_blockers"
+      "needed": "full original runtime JSON, including complete residual_material_blockers"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "DF6-W07-PREFLIGHT-001",
+      "tokens": [
+        "DF6-W07-PREFLIGHT-001",
+        "都接受，后续再补正式实验"
+      ],
+      "needed": "complete preflight result and Owner decision"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "DF6-W07-MEASUREMENT-DESIGN-IR-001",
+      "tokens": [
+        "DF6-W07-MEASUREMENT-DESIGN-IR-001"
+      ],
+      "needed": "complete initial design review output"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001",
+      "tokens": [
+        "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001"
+      ],
+      "needed": "complete source qualification result"
     }
   ],
   "not_required": [

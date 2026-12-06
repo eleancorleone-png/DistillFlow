@@ -43,7 +43,7 @@
     "manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
     "prior_entrypoint_retained_as_historical_verified_snapshot": true,
     "prior_W07_not_started_stale": true,
-    "next_action": "Owner supplies the exact W05 R1 ZIP from Library and the exact chat-only W07 outputs listed in the recovery guide; continue archiving without re-running tasks",
+    "next_action": "Owner retrieves one blocked W05 ZIP from Library and the exact chat-only W07 outputs listed in the recovery guide; continue archiving without re-running tasks",
     "mode": "Chat",
     "model": "GPT-6.2",
     "reasoning": "high",
@@ -52,8 +52,8 @@
     "no_automatic_runtime_execution": true,
     "recovery_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
     "owner_action_required": [
-      "attach original DF6_W05_R1_001_Review_Package.zip from Library > DistillFlow",
-      "retrieve complete R4 patch, IR003/IR004, INTEGRATION_001 and runtime JSON from the named ChatGPT history conversations"
+      "attach original /DistillFlow/DF6_W05_R1_001_Review_Package.zip",
+      "retrieve R4 patch, IR004 approved receipt, INTEGRATION_001, runtime JSON, preflight and source/design review outputs from exact Chat History search keys"
     ],
     "work": false,
     "codex": false,

@@ -130,7 +130,7 @@
     },
     {
       "id": "W07_IR003_IR004",
-      "status": "chat_only_receipts_not_recovered",
+      "status": "IR004_approved_15_of_15_exact_receipt_pending",
       "where": "ChatGPT history",
       "search": [
         "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
@@ -139,11 +139,18 @@
       ],
       "needed": [
         "complete IR-003 and IR-004 outputs/receipts"
-      ]
+      ],
+      "known": {
+        "IR003": "changes_required",
+        "IR004": "approved",
+        "IR003_01_02": "closed_at_targeted_contract_level",
+        "witnesses": "15/15",
+        "R5": "not_required"
+      }
     },
     {
       "id": "W07_INTEGRATION_001",
-      "status": "chat_only_result_not_recovered",
+      "status": "approved_chat_result_exact_receipt_pending",
       "where": "ChatGPT history conversation Review Evidence Retrieval",
       "search": [
         "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
@@ -151,7 +158,11 @@
       ],
       "needed": [
         "complete integration output and Owner approval record"
-      ]
+      ],
+      "known": {
+        "owner_approval": true,
+        "next_authorized_task": "DF6-W07-RUNTIME-QUALIFICATION-001"
+      }
     },
     {
       "id": "W07_RUNTIME_QUALIFICATION",
@@ -182,6 +193,17 @@
         "historical original byte-level verification",
         "remaining Owner decisions and current remediation state"
       ]
+    },
+    {
+      "id": "W07_PRELIGHT_AND_INITIAL_DESIGN_LINEAGE",
+      "status": "chat_only_outputs_not_archived_verbatim",
+      "needed": [
+        "DF6-W07-PREFLIGHT-001",
+        "DF6-W07-MEASUREMENT-DESIGN-IR-001",
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-001",
+        "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001"
+      ],
+      "note": "Exact search keys and source timestamps are in DF6-W07-CHAT-ONLY-RECOVERY-INDEX-001.json"
     }
   ],
   "preserved": [
