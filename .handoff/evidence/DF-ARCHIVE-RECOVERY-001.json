@@ -155,6 +155,15 @@
       "id": "W07_IR004_owner_decision",
       "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
       "classification": "direct_current_user_text"
+    },
+    {
+      "id": "W05_initial_implementation_receipt",
+      "path": ".handoff/evidence/recovered/DF6_W05_001_Implementation_Receipt.json",
+      "git_blob_sha": "815075eaa26893feb67a6c32489e39f668e24ac3",
+      "sha256": "c10e8b9e50d56fc0c46dd23aaa49c7aa0fba19a75660f8dddafac06af44400be",
+      "source": "DF6_W05_R1_001_Review_Package.zip!/inputs/DF6_W05_001_Implementation_Receipt.json",
+      "source_size_bytes": 18123,
+      "classification": "exact_original_uploaded_package_member"
     }
   ],
   "remaining": [
@@ -182,7 +191,8 @@
       "status": "package_read_verified_owner_retrieval_resolved",
       "source_code": "remote_ancestry_verified",
       "remediation_receipt": "exact_member_linked",
-      "remaining": "initial implementation/review receipt and remaining safe evidence members transfer pending; original review ZIP contains local path logs and nested archives; retain original privately"
+      "remaining": "initial independent review receipt (contains local path) and remaining public-safe evidence members not yet transferred",
+      "implementation_receipt": ".handoff/evidence/recovered/DF6_W05_001_Implementation_Receipt.json"
     },
     {
       "id": "W07_IR003_IR004",

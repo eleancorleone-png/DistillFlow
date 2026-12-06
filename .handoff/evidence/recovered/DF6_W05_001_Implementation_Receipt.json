@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "implementation_receipt",
+  "operation_id": "DF6_W05_001",
+  "task_id": "DF6-W05",
+  "status": "phase6_W05_independent_review_pending",
+  "authorization": {
+    "source": "current_user_request",
+    "owner_instruction": "START_W05",
+    "scope": "isolated_W05_synthetic_only",
+    "implementation": true,
+    "bounded_offline_validation": true,
+    "attached_authorities": "verified reference inputs; historical instructions and review state retained"
+  },
+  "requested_execution_metadata": {
+    "model": "GPT-6.2",
+    "reasoning": "HIGH",
+    "mode": "CODEX",
+    "model_and_reasoning_settings_independently_verified": false
+  },
+  "bindings": {
+    "W04_package_sha256": {
+      "filename": "DF6_W04_R2_001_Review_Package.zip",
+      "sha256": "15184fcae53a240966a0cea993e8c327234d503b79120ca0292141246c6256e8"
+    },
+    "W04_receipt_sha256": {
+      "filename": "DF6_W04_R2_001_Independent_Rereview_Receipt.json",
+      "sha256": "b4175fe6bd55f8e15c74633b4abb583df80a51b245de1a11b4b9783bc2606386"
+    },
+    "architecture_011_D2_sha256": {
+      "filename": "DistillFlow_Stage4_Review_Handoff_011-D2.zip",
+      "sha256": "4d00188a207b1125617fb46f0d8a346f564c8c3c56cd20b6c6e1efc79b572179"
+    },
+    "plan_sha256": {
+      "filename": "DF6_PLAN_001_013-P1.json",
+      "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345"
+    },
+    "W04_bundle_sha256": {
+      "container": "DF6_W04_R2_001_Review_Package.zip",
+      "filename": "DF6_W04_R2_001.git.bundle",
+      "sha256": "666cc0fe98ed1c42b2b739c2fe32d778b7b36a457e6eda087d4e9910d7c79520",
+      "ref": "refs/heads/w04-r2",
+      "commit": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+    }
+  },
+  "candidate": {
+    "branch": "refs/heads/w05-001",
+    "commit": "97edf77feb326cf633d011ebd73a242104849632",
+    "tree": "0bbe4fe343c93769bf0734f834e120b6b9b7d817",
+    "parent_branch": "refs/heads/w04-r2",
+    "parent_commit": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "checkout": "w05-001",
+    "file_changes": {
+      "modified": [
+        "distillflow/channels.py"
+      ],
+      "added": [
+        "contracts/W05_scope.json",
+        "tests/test_W05.py"
+      ],
+      "deleted": []
+    }
+  },
+  "verification": {
+    "local_repository": "empty workspace restored into isolated checkout from the bound bundle",
+    "local_git_write_verified": true,
+    "local_remote_configured": false,
+    "W04_parent_bundle": "verified_complete_history_with_39_manifest_entries_matching_git",
+    "W04_receipt_bound_internal_artifacts": "verified",
+    "parent_ref_preserved": true,
+    "other_parent_files_byte_identical": 38,
+    "dependency_inventory_sha256": "5e07b48fea058bea780ca4202906b162bdb10ce7b3a2a075729c92413b7df58b",
+    "dependency_inventory_source_sha256": "491d2956b6a846bf4701c67fad8831c190c7edd41f77bdd77659a8cd1f40db1e",
+    "dependency_installation": false,
+    "dependency_scope": "stdlib fixture checks on existing toolchain; frozen version proposals were not adopted",
+    "manifest_verified_in_fresh_bundle_import": true,
+    "bundle_verified_in_fresh_local_repository": true,
+    "patch_reconstructs_candidate_tree": true
+  },
+  "implementation": {
+    "evidence_kind": "synthetic_only",
+    "contract_file": "contracts/W05_scope.json",
+    "interfaces": {
+      "adapter_capability_record": "channels.AdapterCapability",
+      "qualification_record": "channels.Qualification",
+      "synthetic_adapter": "channels.SyntheticEndpoint with synthetic.EchoFixture",
+      "scoped_route_approval": "channels.RouteApproval",
+      "route_decision": "channels.RouteDecision",
+      "provider_route_receipt": "channels.ProviderRouteReceipt",
+      "fallback_reason_and_cost": "channels.FallbackRecord",
+      "retry_mapping": "channels.map_retry"
+    },
+    "assertions": {
+      "FR-01-MAIN": "bounded_synthetic_implementation_evidence_review_pending",
+      "FR-07-MAIN": "bounded_synthetic_implementation_evidence_review_pending"
+    },
+    "selection_policy": {
+      "channel_kind": "synthetic",
+      "protocol_version": "1",
+      "capabilities": [
+        "text_echo",
+        "multiline_text"
+      ],
+      "qualification": "Current supported_and_authorized fixture record bound to the exact versioned capability, including price and limits.",
+      "approval": "Current fixture approval bound to the request digest, project and task revision, capability digests, fixture policy and cost limit.",
+      "selection": "Exact named channel or lowest fixed fixture attempt cost among eligible channels, then channel ID for ties.",
+      "fallback": "One explicit named alternate with fresh scoped approval, after an unavailable named channel or evidenced retryable no-effect fixture result. Re-evaluate capability, availability, qualification and remaining fixture budget.",
+      "cost": "Fixed integer fixture units. Full fixture success cost includes any prior known fixture attempt cost. Ambiguous effects and their costs remain unknown.",
+      "retry": "Map normalized fixture errors to control hints only. A hint cannot execute a retry or confer authorization."
+    },
+    "limitations": [
+      "Trusted in-process fixture records, with scenario-local immutable receipts and a fixture clock supplied by the caller.",
+      "Fixture input limit counts characters. The fixture models no tokenizer, parameter negotiation, runtime eligibility, real performance, real pricing or billing.",
+      "Fixture success is an echo result only. Independent requirement acceptance and formal successful-task cost comparison remain pending.",
+      "W05 uses no State, Lifecycle, Meter, transport, credential or dispatch interface. W04 remains authoritative for lifecycle, dispatch and accounting."
+    ]
+  },
+  "validation": {
+    "host": "Windows",
+    "python": "3.11.9",
+    "sqlite": "3.45.1",
+    "suites": {
+      "test_W05.W05ChannelsTests": {
+        "run": 13,
+        "passed": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_synthetic": {
+        "run": 5,
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_W04.W04": {
+        "run": 20,
+        "passed": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_W04_R1.R1": {
+        "run": 11,
+        "passed": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_W04_R2.R2": {
+        "run": 8,
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "passed": 57,
+    "run": 57,
+    "scope": "affected_tests_only_offline_synthetic",
+    "launcher": [
+      "python",
+      "-E",
+      "-S",
+      "-B",
+      "-"
+    ],
+    "runner_source": "import json\nfrom pathlib import Path\nimport platform\nimport sqlite3\nimport sys\nimport unittest\n\nsys.path.insert(0, str(Path(\"tests\").resolve()))\nnames = (\n    \"test_W05.W05ChannelsTests\", \"test_synthetic\", \"test_W04.W04\",\n    \"test_W04_R1.R1\", \"test_W04_R2.R2\",\n)\noutput = Path(sys.argv[1])\nresults = {\"host\": platform.system(), \"python\": platform.python_version(),\n           \"sqlite\": sqlite3.sqlite_version, \"suites\": {}}\nwith (output / \"affected_validation.log\").open(\"w\", encoding=\"utf-8\") as log:\n    for name in names:\n        suite = unittest.defaultTestLoader.loadTestsFromName(name)\n        log.write(f\"\\n[{name}]\\n\")\n        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)\n        results[\"suites\"][name] = {\n            \"run\": result.testsRun,\n            \"passed\": result.testsRun - len(result.errors) - len(result.failures) - len(result.skipped),\n            \"failures\": len(result.failures),\n            \"errors\": len(result.errors),\n            \"skipped\": len(result.skipped),\n        }\nresults[\"passed\"] = sum(suite[\"passed\"] for suite in results[\"suites\"].values())\nresults[\"run\"] = sum(suite[\"run\"] for suite in results[\"suites\"].values())\n(output / \"affected_validation.json\").write_text(json.dumps(results, indent=2) + \"\\n\", encoding=\"utf-8\")\nprint(json.dumps(results))\nassert results[\"passed\"] == results[\"run\"] == 57\n",
+    "test_log": "\n[test_W05.W05ChannelsTests]\ntest_ambiguous_effect_and_cost_stay_unknown_without_another_invocation (test_W05.W05ChannelsTests.test_ambiguous_effect_and_cost_stay_unknown_without_another_invocation) ... ok\ntest_approval_binds_actual_request_policy_and_channel_version (test_W05.W05ChannelsTests.test_approval_binds_actual_request_policy_and_channel_version) ... ok\ntest_auto_selection_filters_before_price_and_receipt_roundtrips (test_W05.W05ChannelsTests.test_auto_selection_filters_before_price_and_receipt_roundtrips) ... ok\ntest_explicit_fallback_rechecks_and_records_full_cost (test_W05.W05ChannelsTests.test_explicit_fallback_rechecks_and_records_full_cost) ... ok\ntest_fallback_rechecks_alternate_qualification_and_capability (test_W05.W05ChannelsTests.test_fallback_rechecks_alternate_qualification_and_capability) ... ok\ntest_fallback_rejects_missing_fresh_approval_repeat_route_and_budget_exhaustion (test_W05.W05ChannelsTests.test_fallback_rejects_missing_fresh_approval_repeat_route_and_budget_exhaustion) ... ok\ntest_fallback_to_fresh_named_route_after_known_preselection_unavailability (test_W05.W05ChannelsTests.test_fallback_to_fresh_named_route_after_known_preselection_unavailability) ... ok\ntest_injected_adapters_duplicate_ids_and_invalid_envelopes_are_rejected (test_W05.W05ChannelsTests.test_injected_adapters_duplicate_ids_and_invalid_envelopes_are_rejected) ... ok\ntest_input_and_budget_gates_and_deterministic_ties (test_W05.W05ChannelsTests.test_input_and_budget_gates_and_deterministic_ties) ... ok\ntest_manual_preference_is_exact_and_no_eligible_route_blocks (test_W05.W05ChannelsTests.test_manual_preference_is_exact_and_no_eligible_route_blocks) ... ok\ntest_qualification_expiry_scope_and_version_changes_fail_closed (test_W05.W05ChannelsTests.test_qualification_expiry_scope_and_version_changes_fail_closed) ... ok\ntest_rejected_attempt_and_success_are_ineligible_for_fallback (test_W05.W05ChannelsTests.test_rejected_attempt_and_success_are_ineligible_for_fallback) ... ok\ntest_retry_mapping_conservative_for_unrecognized_and_unproven_errors (test_W05.W05ChannelsTests.test_retry_mapping_conservative_for_unrecognized_and_unproven_errors) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.013s\n\nOK\n\n[test_synthetic]\ntest_command_shape_only (test_synthetic.Tests.test_command_shape_only) ... ok\ntest_echo (test_synthetic.Tests.test_echo) ... ok\ntest_explicit_synthetic (test_synthetic.Tests.test_explicit_synthetic) ... ok\ntest_invalid (test_synthetic.Tests.test_invalid) ... ok\ntest_replacement (test_synthetic.Tests.test_replacement) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n\n[test_W04.W04]\ntest_attempt_binding_and_retry_ticket (test_W04.W04.test_attempt_binding_and_retry_ticket) ... ok\ntest_budget_denial_atomic (test_W04.W04.test_budget_denial_atomic) ... ok\ntest_claim_then_cancel_late_receipt (test_W04.W04.test_claim_then_cancel_late_receipt) ... ok\ntest_collector_unknown_and_distinct_physical_ids (test_W04.W04.test_collector_unknown_and_distinct_physical_ids) ... ok\ntest_concurrent_physical_claim (test_W04.W04.test_concurrent_physical_claim) ... ok\ntest_conservation_and_overlap (test_W04.W04.test_conservation_and_overlap) ... ok\ntest_cross_project_allocation_and_projection (test_W04.W04.test_cross_project_allocation_and_projection) ... ok\ntest_durability_configuration_failure (test_W04.W04.test_durability_configuration_failure) ... ok\ntest_global_concurrent_budget (test_W04.W04.test_global_concurrent_budget) ... ok\ntest_nonterminal_and_fabricated_evidence_denied (test_W04.W04.test_nonterminal_and_fabricated_evidence_denied) ... ok\ntest_observation_not_bill_and_conflict (test_W04.W04.test_observation_not_bill_and_conflict) ... ok\ntest_partial_final_late_correction_original_period (test_W04.W04.test_partial_final_late_correction_original_period) ... ok\ntest_restart_and_stale_ticket (test_W04.W04.test_restart_and_stale_ticket) ... ok\ntest_revision_replacement_stale_and_conflict (test_W04.W04.test_revision_replacement_stale_and_conflict) ... ok\ntest_revoke_before_claim_and_regrant (test_W04.W04.test_revoke_before_claim_and_regrant) ... ok\ntest_same_effect_different_task_account_and_attempt_denied (test_W04.W04.test_same_effect_different_task_account_and_attempt_denied) ... ok\ntest_sealed_measurement_missing_conflict_and_arm_isolation (test_W04.W04.test_sealed_measurement_missing_conflict_and_arm_isolation) ... ok\ntest_timeout_and_task_revision (test_W04.W04.test_timeout_and_task_revision) ... ok\ntest_unallocated_and_unknown_exposure (test_W04.W04.test_unallocated_and_unknown_exposure) ... ok\ntest_w02_lossy_backup_and_export_blocked (test_W04.W04.test_w02_lossy_backup_and_export_blocked) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.855s\n\nOK\n\n[test_W04_R1.R1]\ntest_IR01_known_historical_conflict_persists_and_exact_replays_are_noop (test_W04_R1.R1.test_IR01_known_historical_conflict_persists_and_exact_replays_are_noop) ... ok\ntest_IR01_sparse_history_stale_is_not_effective (test_W04_R1.R1.test_IR01_sparse_history_stale_is_not_effective) ... ok\ntest_IR02_atomic_simultaneous_requalification_order_independent (test_W04_R1.R1.test_IR02_atomic_simultaneous_requalification_order_independent) ... ok\ntest_IR02_base_revision_orphan_freezes_without_replacing_prior_effect (test_W04_R1.R1.test_IR02_base_revision_orphan_freezes_without_replacing_prior_effect) ... ok\ntest_IR02_batch_invalid_evidence_denies_without_any_mutation (test_W04_R1.R1.test_IR02_batch_invalid_evidence_denies_without_any_mutation) ... ok\ntest_IR02_correction_revision_invalid_scope_and_batch_rejects_partial_effect (test_W04_R1.R1.test_IR02_correction_revision_invalid_scope_and_batch_rejects_partial_effect) ... ok\ntest_IR02_removed_project_allocation_requires_current_authority (test_W04_R1.R1.test_IR02_removed_project_allocation_requires_current_authority) ... ok\ntest_IR03_global_conflict_invalidates_all_periods_and_replay_noop (test_W04_R1.R1.test_IR03_global_conflict_invalidates_all_periods_and_replay_noop) ... ok\ntest_IR03_unaffected_scope_for_nonconflicting_settlement (test_W04_R1.R1.test_IR03_unaffected_scope_for_nonconflicting_settlement) ... ok\ntest_IR04_conflicting_observer_evidence_sealed_and_arm_isolated (test_W04_R1.R1.test_IR04_conflicting_observer_evidence_sealed_and_arm_isolated) ... ok\ntest_IR04_unknown_independent_tokens_not_eligible (test_W04_R1.R1.test_IR04_unknown_independent_tokens_not_eligible) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.509s\n\nOK\n\n[test_W04_R2.R2]\ntest_coverage_rejection_keeps_nontrigger (test_W04_R2.R2.test_coverage_rejection_keeps_nontrigger) ... ok\ntest_dependency_rejection_keeps_nontrigger (test_W04_R2.R2.test_dependency_rejection_keeps_nontrigger) ... ok\ntest_duplicate_effective_mixed_with_rejected_preserves_disposition (test_W04_R2.R2.test_duplicate_effective_mixed_with_rejected_preserves_disposition) ... ok\ntest_exact_preexisting_conflict_without_history_noop (test_W04_R2.R2.test_exact_preexisting_conflict_without_history_noop) ... ok\ntest_identity_conflict_and_nontrigger_reopen (test_W04_R2.R2.test_identity_conflict_and_nontrigger_reopen) ... ok\ntest_invalid_evidence_and_permissions_rollback_entire_batch (test_W04_R2.R2.test_invalid_evidence_and_permissions_rollback_entire_batch) ... ok\ntest_rejected_replay_with_new_member_preserves_new_evidence (test_W04_R2.R2.test_rejected_replay_with_new_member_preserves_new_evidence) ... ok\ntest_reversed_initial_batch (test_W04_R2.R2.test_reversed_initial_batch) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.427s\n\nOK\n",
+    "qualification": false
+  },
+  "preserve": {
+    "prd": {
+      "revision": "V1.0",
+      "sha256": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472"
+    },
+    "architecture": {
+      "revision": "011-D2",
+      "manifest_sha256": "a26d0a280b0e95d471674bbf8a53dac5023b92aa9769796480eead7b6240b43d"
+    },
+    "requirements": 29,
+    "assertions": 54,
+    "experiments": {
+      "count": 68,
+      "status": "not_run",
+      "executed": 0
+    },
+    "runtime_gates": {
+      "U01": "open",
+      "U02": "open",
+      "U03": "open",
+      "U04": "open",
+      "U05": "open",
+      "U06": "open",
+      "U07": "open",
+      "U08": "open"
+    },
+    "W04_archive": "owner_decision_pending"
+  },
+  "independent_review": "pending_separate_task",
+  "external_activity": {
+    "network": false,
+    "real_api_calls": false,
+    "real_model_calls": false,
+    "credentials": false,
+    "real_billing": false,
+    "real_dispatch": false,
+    "runtime_qualification": false,
+    "deployment_claims": false,
+    "remote_mutation": false,
+    "remote_push": false
+  },
+  "artifacts": {
+    "candidate_manifest": {
+      "filename": "CANDIDATE_MANIFEST.sha256",
+      "sha256": "58b25da6bdcd10260152cde53ae292895f415a91bcb0ca646f1a73dc73916b7b",
+      "entries": 41,
+      "path_root": "candidate Git tree"
+    },
+    "changed_patch": {
+      "filename": "changed.patch",
+      "sha256": "697fb2b6c590803b0e4ed792c5dd5d7b49b48d086a4096e8adc4ff72111c1d84",
+      "base": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+    },
+    "candidate_git_bundle": {
+      "filename": "DF6_W05_001.git.bundle",
+      "sha256": "c80fe0dd580599225aa1399269a31c535ea63023ee150dd18e029aefed6f1f1a",
+      "refs": {
+        "refs/heads/w05-001": "97edf77feb326cf633d011ebd73a242104849632",
+        "refs/heads/w04-r2": "92c6742a2e8b78908295e38196f53feaf2cc8a87"
+      },
+      "complete_history": true
+    }
+  },
+  "independent_review_handoff": {
+    "filename": "DF6_W05_001_Independent_Review_Handoff.json"
+  },
+  "automatic_W06_transition": false
+}

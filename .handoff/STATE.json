@@ -384,7 +384,16 @@
       "export_metadata": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml",
       "historical_execution_certification": "unverified_per_export_metadata"
     },
-    "latest_intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json"
+    "latest_intake": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001-INTAKE-2026-12-06.json",
+    "W05_implementation_receipt": {
+      "id": "W05_initial_implementation_receipt",
+      "path": ".handoff/evidence/recovered/DF6_W05_001_Implementation_Receipt.json",
+      "git_blob_sha": "815075eaa26893feb67a6c32489e39f668e24ac3",
+      "sha256": "c10e8b9e50d56fc0c46dd23aaa49c7aa0fba19a75660f8dddafac06af44400be",
+      "source": "DF6_W05_R1_001_Review_Package.zip!/inputs/DF6_W05_001_Implementation_Receipt.json",
+      "source_size_bytes": 18123,
+      "classification": "exact_original_uploaded_package_member"
+    }
   },
   "historical_W06_archive_snapshot": {
     "task_id": "DF6_W06_R1_ARCHIVE_001",
