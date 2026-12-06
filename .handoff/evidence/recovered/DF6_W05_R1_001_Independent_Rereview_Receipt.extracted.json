@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "machine_readable_independent_review_receipt",
+  "operation_id": "DF6_W05_001_Independent_Review",
+  "reviewed_operation": "DF6_W05_R1_001",
+  "task_id": "DF6-W05",
+  "completed_at": "2026-12-05T12:36:06+08:00",
+  "status": "phase6_W05_owner_decision_pending",
+  "verdict": "pass_bounded_offline_synthetic_review",
+  "owner_decision_required": true,
+  "owner_decision": null,
+  "reviewer": {
+    "mode": "Codex",
+    "model": "gpt-6.2-astra",
+    "reasoning": "high",
+    "configuration_source": "Current local Codex turn_context record",
+    "independence": "Fresh detached checkout of the supplied R1 bundle. Reviewer-authored probes and independent test execution. Prior evidence used for claims, historical inputs and ID reconciliation."
+  },
+  "authority": "Current user request",
+  "input_sha256": {
+    "DF6_W05_R1_001_Independent_Rereview_Handoff.json": "fd57c11af50dfa1b56243d09081366e080d856eb3dba7d980b7d3c737751c512",
+    "DF6_W05_R1_001_Remediation_Receipt.json": "07d6becec23cdcc6c1a2e5e9ac9b5e0620bb330d31972303d6766426fc0d60f8",
+    "DF6_W05_R1_001_Review_Package.zip": "bea44768302e0351134b1ff26ddae021c544944fba8e8cd0683f537b582e087b",
+    "REVIEW_PACKAGE.sha256": "f7e22393007f471b2714b927be79f743f3eb2960f29aca773197a381d347313b"
+  },
+  "integrity": {
+    "package_sha256_match": true,
+    "manifest_bound_members": 25,
+    "verified_digest_comparisons_in_bindings_file": 162,
+    "external_handoff_and_remediation_receipt_byte_identical_to_package": true,
+    "fresh_checkout": true,
+    "historical_bundle_refs_verified": true,
+    "dependency_inventory_and_source_verified": true,
+    "post_review_git_status_porcelain": "",
+    "remotes": [],
+    "refs": {
+      "refs/heads/w04-r2": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+      "refs/heads/w05-001": "97edf77feb326cf633d011ebd73a242104849632",
+      "refs/heads/w05-r1": "12780ade69c35728a7419067c01987a3270175ee"
+    },
+    "commit": "12780ade69c35728a7419067c01987a3270175ee",
+    "tree": "7296f3af62e614bb8ec9ed576d24e25b05017257",
+    "parent": "97edf77feb326cf633d011ebd73a242104849632",
+    "w04_ancestor": "92c6742a2e8b78908295e38196f53feaf2cc8a87",
+    "manifest_entries": {
+      "W04": 39,
+      "W05": 41,
+      "R1": 41
+    },
+    "changed": [
+      "M\tdistillflow/channels.py",
+      "M\ttests/test_W05.py"
+    ],
+    "reconstructed_trees": [
+      "0bbe4fe343c93769bf0734f834e120b6b9b7d817",
+      "7296f3af62e614bb8ec9ed576d24e25b05017257"
+    ],
+    "strict_fsck": "pass",
+    "checkout_status": ""
+  },
+  "validation": {
+    "toolchain": {
+      "platform": "win32",
+      "python": "3.11.9",
+      "sqlite": "3.45.1"
+    },
+    "passed": 60,
+    "run": 60,
+    "original_evidence_ids_verified": 57,
+    "original_evidence_ids_expected": 57,
+    "additional_R1_methods_passed": 3,
+    "additional_R1_methods": [
+      "test_W05.W05ChannelsTests.test_automatic_selection_requires_multiline_capability_for_line_boundaries",
+      "test_W05.W05ChannelsTests.test_fallback_filters_line_boundaries_before_invoking_alternate",
+      "test_W05.W05ChannelsTests.test_line_boundary_denies_incapable_explicit_and_automatic_routes_without_invocation"
+    ],
+    "W05_methods": 16,
+    "affected_regression_methods": 44,
+    "affected_regressions": {
+      "test_synthetic": 5,
+      "W04_W04_R1_W04_R2": 39
+    },
+    "suite_counts": {
+      "test_W05.W05ChannelsTests": 16,
+      "test_synthetic": 5,
+      "test_W04.W04": 20,
+      "test_W04_R1.R1": 11,
+      "test_W04_R2.R2": 8
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "independent_cases_run": 310,
+    "independent_cases_passed": 310,
+    "evidence_reconciliation": "Original implementation log and prior independent success IDs matched. Each of those 57 IDs passed on R1. All 60 fresh success IDs matched the R1 evidence."
+  },
+  "review_scope_results": {
+    "FR-01": {
+      "assertion": "FR-01-MAIN",
+      "result": "pass_offline",
+      "basis": "Qualified endpoints selected, explicit fallback rechecked, and receipts bound the selected capability, tariff, qualification and decision."
+    },
+    "FR-07": {
+      "assertion": "FR-07-MAIN",
+      "result": "pass_offline",
+      "basis": "Ineligible cheaper endpoints were excluded. Approval, deterministic price ranking and full fixture success cost checked across initial and alternate selections."
+    },
+    "synthetic_adapter": {
+      "result": "pass_offline",
+      "basis": "Exact text echo, fixture replacement, invalid envelopes and single-call observations."
+    },
+    "capability_contract": {
+      "result": "pass_offline",
+      "basis": "Eleven line-boundary sequences at four positions and six single-line controls across six routing scenarios. Also checked protocol, limits and version bindings in bounded methods."
+    },
+    "routing_and_fallback": {
+      "result": "pass_offline",
+      "basis": "Automatic and exact named selection and alternate evaluation, no invocation on denial, explicit fresh approval, total known cost, and ambiguous outcome handling."
+    },
+    "qualification": {
+      "result": "pass_offline",
+      "basis": "Exact expiry, absent qualification, price version change, scope and unavailability checks."
+    },
+    "retry_mapping": {
+      "result": "pass_offline",
+      "basis": "Evidenced no-effect outcomes, unsupported and unproven errors, and fallback denial after unknown or rejected effects."
+    }
+  },
+  "prior_finding": {
+    "id": "W05-IR-01",
+    "disposition": "verified_fixed_in_reviewed_candidate",
+    "historical_observation": {
+      "selected": "single-line",
+      "charged": 1,
+      "selected_capabilities": [
+        "text_echo"
+      ],
+      "lines": [
+        "north",
+        "south"
+      ]
+    },
+    "candidate_observation": {
+      "selected": "multiline",
+      "charged": 3,
+      "selected_capabilities": [
+        "text_echo",
+        "multiline_text"
+      ],
+      "lines": [
+        "north",
+        "south"
+      ]
+    }
+  },
+  "open_findings": [],
+  "evidence_sha256": {
+    "bindings.json": "ef0c35581c79216a75e3bcdba5e5a1935c72ed17b8e6cb88cd25dbdae3932f68",
+    "git-integrity.json": "bbe1e52f892469e71ef8b13f8aed90cfec5df6b7c33190c969c44abc3f20e135",
+    "offline-tests.json": "4d86df29cd9e8caa6004dffe4c4703a66b0c46929412a7550363a2836a6aacfd",
+    "offline-tests.log": "9ec7ec1802657c7d0f9455a19ce6f218198df56d398404a7744433c81fa6931c",
+    "independent_probes.py": "33f645ea9cb8850f5d6d8dfb4a06131e17dd72817aefee739e59559b4d10ab76",
+    "independent-probes.json": "d839fc61de80417766d3b28248499e5b8f42a6e1302aa37f2fec437dccc7a4cd",
+    "W05-IR-01.json": "f925f6f8be370e251faba697436a23a86b570f4af1b152d5e2d4a75e90c77f2c"
+  },
+  "limits": "Verdict covers only the bounded synthetic W05 contract and affected regression evidence. Production eligibility, live pricing and formal FR-01/FR-07 acceptance remain pending.",
+  "execution_boundaries": {
+    "network": false,
+    "live_api": false,
+    "credentials": false,
+    "hidden_retry": false,
+    "dependency_installation": false,
+    "formal_experiments": false,
+    "remote_mutation": false,
+    "automatic_remediation": false,
+    "automatic_W06_transition": false
+  },
+  "stop_after": "phase6_W05_owner_decision_pending"
+}

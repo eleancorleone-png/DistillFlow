@@ -338,6 +338,15 @@
     "recovery_manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
     "recovery_status": "archive_pending",
     "state_freshness": "W06_verified_snapshot_preserved_W07_later_progress_reported_not_yet_source_bound",
-    "do_not_treat_W07_not_started_as_current_fact": true
+    "do_not_treat_W07_not_started_as_current_fact": true,
+    "W05_independent_rereview_recovered": {
+      "path": ".handoff/evidence/recovered/DF6_W05_R1_001_Independent_Rereview_Receipt.extracted.json",
+      "verdict": "pass_bounded_offline_synthetic_review",
+      "source_binding": "library_text_extraction",
+      "candidate_commit": "12780ade69c35728a7419067c01987a3270175ee",
+      "formal_acceptance": "pending",
+      "owner_decision_in_receipt": null,
+      "independent_cases": "310/310"
+    }
   }
 }

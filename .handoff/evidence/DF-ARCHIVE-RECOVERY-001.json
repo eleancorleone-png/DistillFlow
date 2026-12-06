@@ -54,6 +54,13 @@
       "source_size_bytes": 77398,
       "source_lines": 2923,
       "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF6_W05_R1_001_Independent_Rereview_Receipt",
+      "path": ".handoff/evidence/recovered/DF6_W05_R1_001_Independent_Rereview_Receipt.extracted.json",
+      "classification": "complete_library_text_extraction_not_raw_bytes",
+      "source_size_bytes": 7242,
+      "source_lines": 179
     }
   ],
   "remaining": [
@@ -61,11 +68,11 @@
       "id": "W05",
       "missing": [
         "implementation receipt",
-        "R1 independent rereview original",
-        "candidate/source archive if separately authorized"
+        "R1 remediation receipt",
+        "original byte-level binding of recovered independent rereview receipt"
       ],
-      "status": "originals_not_retrieved",
-      "note": "W05 R1 review completion reported in prior context; not promoted to verified source"
+      "status": "independent_rereview_text_recovered",
+      "note": "receipt binds W05 candidate commit 12780ade69c35728a7419067c01987a3270175ee; production acceptance remains pending"
     },
     {
       "id": "W07",
