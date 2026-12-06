@@ -1,0 +1,688 @@
+review_receipt:
+  id: DF-RL-01-IR-001
+  input: DF-RL-01-D1
+  input_version: "1.0"
+  review_type: independent_static_review
+  date: "2026-12-05"
+
+  verdict: changes_required
+  review_status: completed
+  acceptance: denied
+  current_state: DF_RL_01_owner_decision_pending
+
+  execution:
+    mode: Chat
+    independent_conversation: true
+    repository_access: false
+    external_execution: false
+    work: false
+    codex: false
+    paid_model_calls: false
+    implementation: false
+    github_mutation: false
+    formal_baseline_modified: false
+
+  evidence_boundary:
+    inspected_input: DF-RL-01-D1
+    review_scope: static_document_only
+    primary_historical_evidence_independently_verified: false
+    authoritative_PRD_independently_inspected: false
+    input_digest_verified: false
+    runtime_validation: not_run
+    confirmed_systemic_root_causes: []
+    limitations:
+      - Historical incident summaries cannot establish actual causation.
+      - Independent static review does not establish runtime reliability.
+      - Baseline compatibility cannot be verified without authoritative PRD mapping.
+
+  review_coverage:
+    evidence_classification: failed
+    incident_evidence_bindings: failed
+    causal_inference_validity: partially_satisfied
+    hypothesis_ranking: failed
+    missing_evidence_completeness: failed
+    bidirectional_requirement_traceability: failed
+    acceptance_criteria_testability: failed
+    authorization_consistency: failed
+    dependency_order_consistency: failed
+    scope_and_baseline_preservation: partially_satisfied
+    adversarial_counterexamples: insufficient
+    independent_judgment: completed
+
+  findings_summary:
+    total: 14
+    critical: 6
+    high: 7
+    medium: 1
+    blocking: 14
+
+  findings:
+
+    - id: DF-RL-01-IR-01
+      severity: critical
+      category: evidence_classification
+      status: open
+
+      finding: >
+        Evidence classification conflates the existence of a
+        supplied report with independent verification of the
+        events described inside that report.
+
+      evidence_references:
+        - E-05
+        - E-08
+        - E-09
+        - IR-06
+        - IR-08
+        - "D1:L39-L44"
+        - "D1:L845-L895"
+
+      defects:
+        - E-05 is an owner observation but is classified as F.
+        - E-08 combines reported backend identification with owner authorization.
+        - E-09 classifies unreproduced execution outcomes as F.
+        - Incident confidence does not identify which individual claims it applies to.
+
+      required_corrections:
+        - Separate record existence from underlying event verification.
+        - Reclassify E-05 event claims as O.
+        - Split E-08 into independently classified atomic claims.
+        - Classify E-09 execution outcomes as reported results.
+        - Attach evidence classification to individual claims.
+        - Separate occurrence confidence from causal confidence.
+
+      acceptance:
+        zero_reported_outcomes_promoted_to_verified_facts: true
+
+    - id: DF-RL-01-IR-02
+      severity: high
+      category: incident_evidence_binding
+      status: open
+
+      finding: >
+        Several incident claims exceed the information contained
+        in their referenced evidence records.
+
+      evidence_references:
+        - IR-02
+        - IR-03
+        - IR-04
+        - IR-09
+        - E-03
+        - E-04
+        - E-10
+        - E-12
+        - "D1:L73-L150"
+        - "D1:L242-L267"
+        - "D1:L898-L929"
+
+      defects:
+        - IR-02 states stale state overrode current state without establishing the decision mechanism.
+        - E-04 does not establish the stale-state mechanism attributed to IR-02.
+        - IR-04 wrong-commit-SHA claim lacks an explicit supporting atomic evidence record.
+        - E-12 does not establish unsupported hash-verification claims.
+        - E-10 does not establish duplicate execution.
+        - Historical evidence references lack precise original-source locators.
+
+      required_corrections:
+        - Introduce atomic claim-to-evidence bindings.
+        - Remove irrelevant supporting references.
+        - Downgrade unsupported claims to hypotheses or unknowns.
+        - Record original artifact identity and exact source location where available.
+        - Explicitly mark unavailable source locators.
+
+    - id: DF-RL-01-IR-03
+      severity: high
+      category: causal_inference
+      status: open
+
+      finding: >
+        Candidate causal paths are documented as hypothetical,
+        but alternative explanations and discriminating tests
+        are insufficient.
+
+      evidence_references:
+        - CP-01
+        - CP-02
+        - CP-03
+        - CP-04
+        - CP-05
+        - CP-06
+        - "D1:L575-L622"
+
+      adversarial_counterexamples:
+        - >
+          A correct state resolver may receive incomplete or
+          inaccessible authoritative inputs.
+        - >
+          An environment dispatcher may operate correctly while
+          the user-facing interface selects a different backend.
+        - >
+          A valid execution lock may exist while a separate
+          reporting layer incorrectly displays duplicate work.
+        - >
+          A transport limitation may cause repeated transfer
+          even when artifact identity is correctly resolved.
+
+      required_corrections:
+        - Record competing explanations for every causal path.
+        - Define evidence capable of supporting or falsifying each explanation.
+        - Distinguish control failure from capability limitation.
+        - Distinguish historical incident causation from prospective risk prevention.
+        - Preserve confirmed_root_causes as empty.
+
+    - id: DF-RL-01-IR-04
+      severity: high
+      category: hypothesis_ranking
+      status: open
+
+      finding: >
+        Hypothesis ranking is not reproducible from the stated
+        ranking method and available evidence.
+
+      evidence_references:
+        - H-01
+        - H-02
+        - H-03
+        - H-04
+        - H-05
+        - H-06
+        - H-07
+        - "D1:L628-L793"
+
+      defects:
+        - Ranking dimensions lack operational definitions.
+        - No per-hypothesis ranking rationale is recorded.
+        - Incident recurrence may be double-counted across overlapping incidents.
+        - Investigation priority and remediation priority are conflated.
+        - Later successful behavior is not necessarily counter-evidence against an earlier failure.
+
+      required_corrections:
+        - Define reproducible ranking rules.
+        - Separate causal confidence, investigation priority and control priority.
+        - Record supporting, contradictory and nondiscriminating evidence separately.
+        - Prevent overlapping incidents from inflating recurrence.
+        - Permit tied or provisional rankings when evidence is insufficient.
+
+    - id: DF-RL-01-IR-05
+      severity: critical
+      category: missing_evidence_completeness
+      status: open
+
+      finding: >
+        The missing-evidence register omits material evidence
+        required to establish authorization enforcement,
+        external effects and evidence-admission correctness.
+
+      evidence_references:
+        - ME-01
+        - ME-03
+        - ME-06
+        - ME-10
+        - ME-11
+        - IR-11
+        - "D1:L944-L1072"
+
+      missing_evidence_categories:
+        - original_source_provenance
+        - authorization_revocation_and_effect_boundary_timing
+        - external_effect_receipts
+        - execution_admission_and_lock_ownership_history
+        - crash_recovery_and_retry_history
+        - evidence_admission_decisions_for_IR11
+        - reviewer_independence_and_review_validity_records
+        - trusted_capability_and_backend_identification
+        - evidence_collection_availability_and_access_constraints
+
+      required_corrections:
+        - Extend the missing-evidence register.
+        - Map each missing-evidence item to incidents and hypotheses.
+        - Identify acquisition method and authorization requirements.
+        - Distinguish unavailable evidence from evidence not yet requested.
+        - Define which unresolved evidence gaps block specific conclusions.
+        - Remove unconditional missing_evidence_register_complete status.
+
+    - id: DF-RL-01-IR-06
+      severity: critical
+      category: bidirectional_traceability
+      status: open
+
+      finding: >
+        D1 does not provide complete bidirectional traceability
+        from evidence through requirements to acceptance tests.
+
+      evidence_references:
+        - IR-01_to_IR-12
+        - FT-01_to_FT-10
+        - H-01_to_H-07
+        - SR-01_to_SR-12
+        - AC-01_to_AC-14
+        - "D1:L1078-L1494"
+
+      defects:
+        - No explicit incident-to-taxonomy mapping.
+        - No explicit hypothesis-to-requirement mapping.
+        - No explicit acceptance-test-to-requirement-ID mapping.
+        - AC-13 lacks a dedicated corresponding systemic requirement.
+        - Individual mandatory requirement clauses lack test bindings.
+        - SR-12 uses an unenumerated related_incidents value of all.
+        - Formal PRD requirement identifiers remain unbound.
+
+      required_corrections:
+        - Assign stable identifiers to mandatory requirement clauses.
+        - Establish forward and reverse traceability.
+        - Explicitly identify prospective risk controls without confirmed incidents.
+        - Resolve orphan requirements and orphan acceptance criteria.
+        - Separate provisional traceability from verified PRD traceability.
+
+      acceptance:
+        unexplained_orphan_requirements: 0
+        unexplained_orphan_acceptance_tests: 0
+        unbound_mandatory_requirement_clauses: 0
+
+    - id: DF-RL-01-IR-07
+      severity: critical
+      category: acceptance_criteria_testability
+      status: open
+
+      finding: >
+        Acceptance criteria specify desirable outcomes but lack
+        sufficiently deterministic test oracles and coverage
+        requirements.
+
+      evidence_references:
+        - AC-01_to_AC-14
+        - "D1:L1302-L1514"
+
+      defects:
+        - Minimum necessary retrieval is undefined.
+        - Reproducible archive chain is not formally specified.
+        - Valid review reuse conditions are incomplete.
+        - Zero-failure criteria lack a defined test population.
+        - Expected states and prohibited side effects are not consistently specified.
+        - Mandatory positive controls are insufficient.
+
+      adversarial_counterexample:
+        implementation: reject_every_operation
+        possible_result:
+          unauthorized_executions: 0
+          duplicate_executions: 0
+          false_completion_transitions: 0
+        assessment: >
+          Several negative-only acceptance predicates could
+          pass despite the system being functionally unusable.
+
+      required_corrections:
+        - Define initial states and exact input fixtures.
+        - Define authorized positive execution cases.
+        - Define expected transitions and terminal states.
+        - Define observable permitted and prohibited side effects.
+        - Specify coverage boundaries and deterministic pass predicates.
+        - Require negative controls and fault-injection cases.
+        - Prevent vacuous acceptance.
+        - Distinguish finite-test success from universal reliability guarantees.
+
+    - id: DF-RL-01-IR-08
+      severity: critical
+      category: authorization_effect_boundary
+      status: open
+
+      finding: >
+        Pre-execution authorization validation does not establish
+        authorization validity at the actual resource-consumption
+        or external-effect boundary.
+
+      evidence_references:
+        - SR-02
+        - SR-03
+        - N06
+        - N07
+        - N10
+        - N11
+        - N13
+        - AC-02
+        - AC-03
+
+      adversarial_counterexamples:
+        - Authorization revoked after preflight but before dispatch.
+        - Authorization revoked after dispatch but before external mutation.
+        - Workspace identity changes after capability validation.
+        - Authorized local execution attempts unauthorized remote archival.
+        - Repository state requests an action prohibited by owner authorization.
+
+      required_corrections:
+        - Define authorization linearization points.
+        - Revalidate authorization at each protected effect boundary.
+        - Bind execution admission to authorization revision and workspace identity.
+        - Separate read, execution, resource-consumption and mutation permissions.
+        - Define revocation behavior for in-flight operations.
+        - Require denial without unauthorized side effects.
+        - Prevent repository instructions from expanding granted authority.
+
+    - id: DF-RL-01-IR-09
+      severity: critical
+      category: dependency_order_consistency
+      status: open
+
+      finding: >
+        The proposed remediation order conflicts with several
+        control dependencies described in D1.
+
+      evidence_references:
+        - N03
+        - N08
+        - N09
+        - N10
+        - N12
+        - N13
+        - N14
+        - SR-04
+        - SR-05
+        - SR-06
+        - SR-08
+        - SR-10
+        - SR-12
+        - "D1:L538-L573"
+        - "D1:L1560-L1579"
+
+      conflicts:
+        - SR-05 precedes the artifact identity foundation in SR-04.
+        - SR-08 precedes validated input revision binding in SR-04 and SR-06.
+        - SR-10 precedes some evidence and artifact prerequisites.
+        - SR-12 is last despite observability being necessary to validate earlier controls.
+        - N14 appears to require N13 even for operations where remote archival is prohibited.
+
+      required_corrections:
+        - Separate implementation dependencies from execution dependencies.
+        - Establish a machine-readable prerequisite graph.
+        - Model canonical identity and observability as foundational controls.
+        - Define conditional archival dependencies.
+        - Detect dependency cycles.
+        - Derive remediation order from verified prerequisite relationships.
+        - Avoid prescribing a final architecture during this audit phase.
+
+    - id: DF-RL-01-IR-10
+      severity: high
+      category: idempotency_and_concurrency
+      status: open
+
+      finding: >
+        Duplicate-dispatch prevention does not cover uncertain
+        completion, interrupted execution or partially applied
+        external effects.
+
+      evidence_references:
+        - SR-08
+        - SR-09
+        - AC-08
+        - AC-09
+        - CP-05
+
+      adversarial_counterexamples:
+        - Execution succeeds but acknowledgement is lost.
+        - Worker crashes after an external mutation.
+        - Ownership lease expires while the original worker remains active.
+        - Two different operations attempt the same protected effect.
+        - Existing review becomes invalid after dependency or baseline changes.
+
+      required_corrections:
+        - Separate operation identity from execution-attempt identity.
+        - Define atomic admission and ownership semantics.
+        - Define stale-worker exclusion.
+        - Introduce uncertain_completion and reconciliation states.
+        - Prohibit blind retries following ambiguous external outcomes.
+        - Bind review reuse to all material input and validity dependencies.
+        - Test concurrent dispatch, recovery and delayed acknowledgement.
+
+    - id: DF-RL-01-IR-11
+      severity: high
+      category: evidence_integrity_and_public_safe_transport
+      status: open
+
+      finding: >
+        The sanitized-evidence identity requirements do not
+        distinguish original evidence bytes from derived
+        public-safe representations.
+
+      evidence_references:
+        - SR-05
+        - SR-11
+        - AC-07
+        - AC-12
+        - IR-05
+
+      defects:
+        - Redaction necessarily changes content identity at the byte level.
+        - Original and sanitized content hashes are not separately specified.
+        - Publication safety of original-source hashes is not addressed.
+        - Trust and verification of the derivation relationship are undefined.
+
+      required_corrections:
+        - Preserve immutable original evidence identity.
+        - Assign sanitized representations distinct identities and digests.
+        - Maintain an auditable derivation relationship.
+        - Restrict sensitive provenance mappings to authorized storage.
+        - Prohibit public disclosure of sensitive evidence-derived metadata.
+        - Define rejection conditions when sanitization invalidates verification.
+
+    - id: DF-RL-01-IR-12
+      severity: high
+      category: system_control_boundary
+      status: open
+
+      finding: >
+        D1 does not distinguish controls that DistillFlow can
+        technically enforce from platform behaviors it can
+        only observe or detect.
+
+      evidence_references:
+        - SR-03
+        - SR-07
+        - SR-08
+        - SR-12
+        - AC-03
+        - AC-10
+        - IR-06
+
+      adversarial_counterexamples:
+        - Hosted Chat platform dispatches a backend outside DistillFlow control.
+        - Conversation content becomes unavailable without diagnostic access.
+        - Independent agents execute without using the shared admission mechanism.
+        - Connector capability is unavailable despite correct authorization.
+
+      required_corrections:
+        - Define the enforceable system boundary.
+        - Classify each control as enforceable, detectable, advisory or unavailable.
+        - Identify required platform integrations and trust assumptions.
+        - Define behavior when authoritative capabilities cannot be verified.
+        - Avoid claiming global guarantees outside controlled execution paths.
+        - Preserve legitimate fail-closed behavior as a positive control.
+
+    - id: DF-RL-01-IR-13
+      severity: high
+      category: formal_baseline_preservation
+      status: open
+
+      finding: >
+        D1 prohibits modification of PRD V1.0 but does not establish
+        whether the proposed mandatory controls are compatible
+        with the existing formal requirements.
+
+      evidence_references:
+        - ME-11
+        - SR-01_to_SR-12
+        - DF_RL_02_acceptance_criteria
+        - "D1:L1496-L1505"
+
+      defects:
+        - PRD requirement mapping is unavailable.
+        - Supplementary controls may introduce new mandatory behavior.
+        - All P0 and P1 requirements are declared mandatory without baseline reconciliation.
+        - Priority classifications lack defined release-gating semantics.
+
+      required_corrections:
+        - Mark systemic requirements as provisional proposals.
+        - Distinguish existing obligations, clarifications and proposed additions.
+        - Define P0 and P1 acceptance semantics.
+        - Identify potential conflicts with existing requirements.
+        - Require separate owner authorization for formal baseline changes.
+        - Prevent implementation authorization until applicable baseline dependencies are resolved.
+
+    - id: DF-RL-01-IR-14
+      severity: medium
+      category: status_semantics
+      status: open
+
+      finding: >
+        Several artifact and conclusion statuses overstate
+        completeness relative to documented evidence gaps.
+
+      evidence_references:
+        - audit_conclusions.primary_findings
+        - audit_conclusions.artifact_status
+        - IR-08
+        - IR-12
+        - "D1:L1520-L1600"
+
+      defects:
+        - Incident classification is not complete.
+        - Missing-evidence completeness is not established.
+        - Some conclusion language implies established recurrence or causal necessity.
+        - Correct authorization rejection is grouped with failure incidents.
+
+      required_corrections:
+        - Distinguish failure, suspected failure, risk and positive control.
+        - Mark incident classification as provisional.
+        - Mark missing-evidence coverage as incomplete.
+        - Qualify recurring-pattern claims according to evidence strength.
+        - Preserve the differentiated W06 completion status.
+        - Preserve pending GitHub archive and independent review states.
+
+  retained_correct_elements:
+    - No confirmed historical root cause is asserted.
+    - Historical assistant claims are explicitly limited as evidence.
+    - Different incidents are not presumed to share one root cause.
+    - Content removed is not attributed to an unverified platform cause.
+    - Actual duplicate implementation is not asserted as established.
+    - Legitimate re-review after candidate modification is recognized.
+    - W06 implementation, archival and acceptance states remain separate.
+    - Legacy restoration remains prohibited.
+    - PRD V1.0 remains unchanged.
+    - Implementation remains unauthorized.
+    - Automatic DF-RL-02 transition remains prohibited.
+
+  unresolved_unknowns:
+    - id: U-01
+      subject: actual_historical_environment_dispatch_mechanism
+      status: unknown
+
+    - id: U-02
+      subject: authoritative_task_state_and_authorization_revision_history
+      status: unknown
+
+    - id: U-03
+      subject: historical_remote_repository_and_archive_integrity
+      status: independently_unverified
+
+    - id: U-04
+      subject: actual_duplicate_execution_occurrence
+      status: not_established
+
+    - id: U-05
+      subject: platform_content_unavailability_root_cause
+      status: unknown
+
+    - id: U-06
+      subject: availability_of_primary_historical_evidence
+      status: unknown
+
+    - id: U-07
+      subject: formal_PRD_compatibility
+      status: not_verified
+
+    - id: U-08
+      subject: cross_backend_enforcement_feasibility
+      status: not_established
+
+    - id: U-09
+      subject: systemic_remediation_runtime_effectiveness
+      status: not_tested
+
+    - id: U-10
+      subject: existing_control_coverage_and_residual_control_gaps
+      status: not_established
+
+  required_correction_scope:
+    target_artifact: DF-RL-01-D2
+    resolve_findings:
+      - DF-RL-01-IR-01
+      - DF-RL-01-IR-02
+      - DF-RL-01-IR-03
+      - DF-RL-01-IR-04
+      - DF-RL-01-IR-05
+      - DF-RL-01-IR-06
+      - DF-RL-01-IR-07
+      - DF-RL-01-IR-08
+      - DF-RL-01-IR-09
+      - DF-RL-01-IR-10
+      - DF-RL-01-IR-11
+      - DF-RL-01-IR-12
+      - DF-RL-01-IR-13
+      - DF-RL-01-IR-14
+
+    correction_policy:
+      preserve_D1_as_historical_artifact: true
+      affected_scope_only: true
+      preserve_original_evidence: true
+      fabricate_missing_evidence: false
+      force_resolution_of_unavailable_evidence: false
+      claim_verified_root_causes_without_evidence: false
+      introduce_formal_baseline_changes: false
+      require_finding_disposition_matrix: true
+      require_updated_bidirectional_traceability: true
+      require_independent_rereview: true
+
+  next_permitted_action:
+    operation: bounded_static_document_remediation
+    proposed_task_id: DF-RL-01-R1
+    input:
+      - DF-RL-01-D1
+      - DF-RL-01-IR-001
+    output: DF-RL-01-D2
+
+    recommended_execution:
+      model: GPT-6.2
+      reasoning: high
+      mode: Chat
+      workspace: independent_conversation
+
+    authorization: owner_approval_required
+    repository_access: false
+    external_execution: false
+    work: false
+    codex: false
+    paid_model_calls: false
+    implementation: false
+    github_mutation: false
+    PRD_modification: false
+    automatic_execution: false
+    automatic_DF_RL_02_transition: false
+
+    stop_after: DF_RL_01_independent_rereview_pending
+
+  final_disposition:
+    D1_accepted: false
+    static_remediation_recommended: true
+    static_remediation_authorized: false
+    missing_evidence_collection_authorized: false
+    DF_RL_02_entry_authorized: false
+    implementation_authorized: false
+    github_archive_status: unchanged
+    formal_baseline: PRD_V1.0
+    formal_baseline_status: unchanged
+
+    review_completed: true
+    automatic_remediation_started: false
+    owner_decision_required: true
+
+    stop_at: DF_RL_01_owner_decision_pending

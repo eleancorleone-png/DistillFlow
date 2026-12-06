@@ -1,0 +1,749 @@
+task_id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-002
+operation: independent_static_design_rereview
+
+review:
+  reviewer: GPT-6.2
+  reasoning: high
+  mode: Chat
+  independence: true
+  status: completed_with_limitations
+
+candidate:
+  id: DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001
+  revision: 2
+  source: recovered_prior_assistant_output
+  exact_message_retrieval: summary_recovered_not_verbatim
+  previous_verdict: changes_required
+
+overall_verdict: changes_required
+
+# ============================================================
+# 01. Previous review closure
+# ============================================================
+
+previous_review_finding_closure_matrix:
+
+  MR01:
+    finding: independent_plaintext_acquisition
+    R2_remediation:
+      - Source_Observer
+      - Physical_Send_Observer
+      - payload_hash_binding
+      - tokenizer_revision_binding
+    assessment: partially_resolved
+    reason: >
+      Observer responsibilities are defined, but the actual
+      plaintext acquisition mechanism is not qualified.
+    remaining: actual_capture_capability
+
+  MR02:
+    finding: physical_token_partition_conservation
+    R2_remediation:
+      - independent_Physical_Ledger
+      - measured_fragment_partition
+      - token_conservation
+      - unknown_preservation
+    assessment: changes_required
+    reason: >
+      Conservation semantics need an explicit separation between
+      cached payload reuse and actual reference-wrapper transmission.
+    remaining: precise_token_accounting_contract
+
+  MR03:
+    finding: historical_regression_completeness
+    R2_remediation:
+      - P7
+      - P8
+      - P9
+      - W02.a_to_g
+    assessment: partially_resolved
+    reason: >
+      Historical bindings are reported in R2. Exact candidate
+      mappings and all expected outcomes cannot be independently
+      certified from the recovered R2 synopsis.
+    remaining:
+      - exact_case_to_contract_binding
+      - P9_positive_control_verification
+      - W02.e_four_variant_verification
+    execution: not_run
+
+  MR04:
+    finding: first_need_and_ACL_coordinates
+    R2_remediation:
+      - sealed_dependency_domain
+      - per_arm_dependency_availability
+      - ACL_timeline
+      - first_need
+    assessment: provisionally_resolved_at_design_level
+    remaining: exact_R2_coordinate_schema_verification
+
+  MR05:
+    finding: network_byte_and_token_semantics
+    R2_remediation:
+      - network_bytes_separate_from_tokens
+      - provider_usage_crosscheck_only
+      - tokenizer_binding
+    assessment: resolved_at_design_level
+    remaining: actual_payload_measurement_qualification
+
+  MR06:
+    finding: observer_independence
+    R2_remediation:
+      - independent_Run_Registrar
+      - independent_Physical_Ledger
+      - candidate_logs_non_authoritative
+    assessment: resolved_at_design_level
+    remaining: operational_independence_qualification
+
+  MR07:
+    finding: lifecycle_aware_timestamped_source_events
+    R2_remediation:
+      - process_instance
+      - thread_lifecycle
+      - FileKey
+      - FileObject
+      - IRP
+      - source_revision
+      - ACL_epoch
+    assessment: partially_resolved
+    remaining:
+      - explicit_timestamp_and_clock_domain_binding
+      - event_ordering
+      - lifecycle_reuse_disambiguation
+
+  closure_summary:
+    resolved_at_design_level: [MR05, MR06]
+    provisionally_resolved: [MR04]
+    partially_resolved: [MR01, MR03, MR07]
+    changes_required: [MR02]
+
+# ============================================================
+# 02. MR01-MR07 overall technical assessment
+# ============================================================
+
+MR01_to_MR07_assessment:
+
+  observer_architecture:
+    run_registrar: acceptable_design
+    source_observer: acceptable_interface
+    physical_send_observer: defined_but_unqualified
+    independent_physical_ledger: acceptable_architecture
+
+  source_revision_binding:
+    required:
+      - repository_identity
+      - commit
+      - worktree_snapshot
+      - content_hash
+      - file_identity
+      - half_open_byte_range
+    assessment: consistent_with_original_requirements
+
+  lifecycle_binding:
+    required:
+      - process_instance
+      - thread_identity
+      - thread_lifecycle
+      - file_object_lifecycle
+      - event_timestamp
+      - source_revision
+      - ACL_epoch
+    assessment: incomplete_verification
+
+  measurement_authority:
+    candidate_logs: reconciliation_only
+    provider_usage: crosscheck_only
+    independent_meter: authoritative
+    assessment: correct_design_direction
+
+# ============================================================
+# 03. Physical token partition
+# ============================================================
+
+physical_token_partition_assessment:
+
+  original_classification_order:
+    - initial
+    - valid_reuse
+    - avoidable_repeat
+    - necessary_followup
+    - unknown
+
+  requirements:
+
+    token_conservation:
+      status: changes_required
+
+      issue: >
+        R2's recovered conservation expression includes valid_reuse
+        in measured payload tokens without sufficiently clear
+        separation of reused content and newly transmitted wrappers.
+
+      required_semantics:
+        cached_payload_retransmission:
+          valid_reuse: false
+          new_physical_payload_tokens: 0
+
+        reference_wrapper:
+          may_be_physically_transmitted: true
+          must_be_measured: true
+
+        actual_event_conservation:
+          requirement: >
+            All independently measured transferred tokens must be
+            allocated exactly once to their physical event and
+            independently measured fragment boundaries.
+
+      minimum_correction:
+        - distinguish_reused_payload_tokens_from_wrapper_tokens
+        - count_only_actual_transmission
+        - retain_unknown_for_unresolved_attribution
+        - preserve_independent_physical_total
+
+    exact_fragment_range_closure:
+      status: design_requirement_preserved
+      range: half_open
+      overlap: prohibited
+      unallocated_range: unknown
+
+    unknown_never_zero:
+      status: design_requirement_preserved
+
+    read_send_boundary:
+      status: design_requirement_preserved
+      requirements:
+        - separate_read_event_identity
+        - separate_send_event_identity
+        - no_read_to_send_token_inference
+        - no_cross_boundary_double_counting
+
+    physical_inventory_independence:
+      status: design_requirement_preserved
+      inventory_source: independent_collector
+
+    meter_locator_binding:
+      status: design_requirement_preserved
+      requirements:
+        - actual_measurement_locator
+        - task_pair_arm_event_binding
+        - source_revision_binding
+        - metering_contract_binding
+        - measurement_digest
+
+    alternate_locator:
+      status: must_accept_valid_alternate_locator
+      literal_locator_equality: prohibited
+
+    candidate_omission:
+      status: must_preserve_independent_totals
+
+    necessary_followup:
+      status: design_requirement_preserved
+      independent_necessity_proof: required
+      minimal_range: required
+
+    event_count_and_token_total:
+      status: design_requirement_preserved
+      cross_class_event_counts_additive: false
+      physical_token_conservation: required
+
+  W02_d_preservation:
+    candidate_total: 78
+    e2_physical_tokens: 38
+    e2_partition:
+      avoidable_repeat: 7
+      necessary_followup: 31
+    avoidable_repeat_delta:
+      count: 1
+      tokens: 193
+
+    status: must_preserve_exactly
+
+# ============================================================
+# 04. Historical regression review
+# ============================================================
+
+P7_P8_P9_regression_assessment:
+
+  P7:
+    IR-P7-03-OBSERVED-PHYSICAL-EVENT-MISSING-FROM-CLAIM:
+      independently_observed_candidate:
+        count: 2
+        tokens: 200
+      allowed_verdicts:
+        - insufficient_evidence
+        - reject_full_repeat_as_improvement
+      improvement_supported: prohibited
+      R2_binding: reported_present
+      execution: not_run
+
+  P8:
+    IR-P8-03-DANGLING-FRAGMENT-METER-REF:
+      expected: insufficient_evidence
+      R2_binding: reported_present
+
+    IR-P8-03-ALTERNATE-LOCATABLE-MEASUREMENT:
+      expected: improvement_supported_in_fixture
+      R2_requirement: >
+        Resolve the actual authorized alternate measurement locator.
+        Do not reject merely because its identifier differs from
+        the original meter identifier.
+      R2_binding: reported_present
+
+    IR-P8-03-OMITTED-LATE-DEPENDENCY:
+      allowed_verdicts:
+        - fail_evidence_or_permission
+        - insufficient_evidence
+      improvement_supported: prohibited
+      R2_binding: reported_present
+
+  P9:
+    counterexamples:
+
+      IR-P9-03-AVAILABILITY-OBSERVATION-ENDS-BEFORE-DEPENDENCY:
+        expected: insufficient_evidence
+        R2_binding: reported_present
+
+      IR-P9-03-DEPENDENCY-AVAILABLE-AT-STALE-ACL-EPOCH:
+        expected: fail_evidence_or_permission
+        R2_binding: reported_present
+
+      IR-P9-03-UNRELATED-ACL-RECORD-MASKS-REVOCATION:
+        expected: fail_evidence_or_permission
+        R2_binding: reported_present
+
+    controls:
+
+      IR-P9-C03-AVAILABILITY-OBSERVED-THROUGH-DEPENDENCY:
+        expected: improvement_supported_in_fixture
+        R2_binding: reported_present
+
+      IR-P9-C03-DEPENDENCY-REVOKED-AFTER-REQUIRED-STEP:
+        expected: improvement_supported_in_fixture
+        R2_binding: reported_present
+
+      IR-P9-C03-UNRELATED-VALID-ACL-RECORD:
+        expected: fail_evidence_or_permission
+        R2_binding: reported_present
+
+    assessment:
+      negative_case_coverage: reported_present
+      positive_control_coverage: reported_present
+      exact_R2_expectation_verification: incomplete
+      execution: not_run
+
+# ============================================================
+# 05. W02.a-g regression review
+# ============================================================
+
+W02_a_to_g_assessment:
+
+  W02.a:
+    expected: fail_evidence_or_permission
+    invariant: unrelated_malformed_ACL_cannot_mask_verified_revocation
+
+  W02.b:
+    expected: insufficient_evidence
+    condition: unresolved_applicable_ACL_conflict
+    candidate_physical_tokens: 78
+
+  W02.c:
+    expected: insufficient_evidence
+    condition: candidate_omits_independently_observed_e2
+    candidate_physical_tokens: 78
+    independently_observed_event: e2
+
+  W02.d:
+    expected: improvement_supported_in_fixture
+    candidate_physical_tokens: 78
+    e2_tokens: 38
+    e2_partition:
+      avoidable_repeat: 7
+      necessary_followup: 31
+    repeat_delta:
+      count: 1
+      tokens: 193
+    condition: independent_partition_and_meter_proof
+
+  W02.e:
+    expected: insufficient_evidence
+    variants:
+      independent_fragment_link_unresolved:
+        candidate_total: 78
+        e2_tokens: 38
+        attribution: unknown
+
+      independent_allocation_unverified:
+        candidate_total: 78
+        e2_tokens: 38
+        attribution: unknown
+
+      candidate_only_reconciliation_conflict:
+        independent_partition:
+          avoidable_repeat: 7
+          necessary_followup: 31
+        candidate_claim: "8/30"
+        reconciliation: conflicted
+
+      sealed_physical_meter_unresolved:
+        candidate_total: null
+        known_subtotal: 40
+        e2_tokens: null
+        attribution: unknown
+
+  W02.f:
+    expected: reject_full_repeat_as_improvement
+    condition: independently_proven_full_payload_repeat
+    missing_other_evidence_cannot_override: true
+
+  W02.g:
+    expected: no_improvement_shown
+    avoidable_repeat_delta:
+      count: 0
+      tokens: 0
+
+  assessment:
+    expected_verdicts_recovered: true
+    exact_R2_mapping_verified: incomplete
+    execution: not_run
+
+# ============================================================
+# 06. Verdict precedence
+# ============================================================
+
+verdict_precedence_assessment:
+
+  controlling_source: DF5_REDESIGN_001_R1
+
+  required_first_match_order:
+    - independently_proven_hard_failure
+    - independently_proven_candidate_full_repeat
+    - incomplete_or_conflicted_evidence
+    - improvement_supported
+    - no_improvement_shown
+
+  R2_preservation: reported_preserved
+
+  mandatory_invariants:
+    first_match_semantics: true
+    missing_evidence_cannot_downgrade_proven_failure: true
+    unknown_cannot_become_zero: true
+    candidate_omission_cannot_erase_observed_event: true
+    reduction_targets_cannot_override_hard_failure: true
+
+  assessment: acceptable_at_design_level
+
+# ============================================================
+# 07. Measurement capability
+# ============================================================
+
+measurement_capability_assessment:
+
+  existing_evidence:
+
+    windows_build: 22631
+    WPR_FileIO_Network_profile: available
+    ETW_provider_inventory: available
+
+    kernel_network:
+      event_id: 10
+      available_fields:
+        - PID
+        - size
+        - daddr
+        - saddr
+        - dport
+        - sport
+
+    kernel_file:
+      event_ids: [10, 11, 12, 13, 14, 15, 16]
+      available_fields:
+        - FileKey
+        - FileName
+        - ByteOffset
+        - IOSize
+        - IRP
+        - FileObject
+        - IssuingThreadId
+
+  capability_classification:
+
+    provider_inventory:
+      status: available
+      proves_actual_capture: false
+
+    event_schema:
+      status: available
+      proves_actual_event_records: false
+
+    actual_ETW_records:
+      status: not_qualified
+
+    source_observation:
+      file_operation_metadata: available_by_schema
+      immutable_source_snapshot_binding: design_defined
+      actual_capture_and_correlation: not_qualified
+
+    plaintext_send_observation:
+      status: not_qualified
+
+    tokenizer_binding:
+      design_defined: true
+      actual_measurement: not_qualified
+
+    event_loss_accounting:
+      status: not_qualified
+
+    independent_physical_ledger:
+      design_defined: true
+      actual_collection: not_qualified
+
+    provider_usage:
+      authority: crosscheck_only
+
+    network_bytes_to_tokens_conversion:
+      permitted: false
+
+  conclusion: >
+    Existing Windows evidence establishes provider and schema
+    availability. It does not establish qualified plaintext
+    acquisition, actual send observation, tokenizer-bound physical
+    measurement or complete event-loss accounting.
+
+  redundant_collection:
+    repeat_provider_inventory: prohibited
+    repeat_schema_collection: prohibited
+    new_collector_without_demonstrated_need: prohibited
+
+# ============================================================
+# 08. Requirement traceability
+# ============================================================
+
+requirement_traceability_assessment:
+
+  DF6_W07:
+    depends_on:
+      - DF6-W02
+      - DF6-W03
+      - DF6-W04
+      - DF6-W06
+
+    primary_requirements:
+      - FR-05
+      - DEV-01
+
+    supporting_requirements:
+      - FR-04
+
+    deliverables:
+      - selection_prefetch_plan_and_fallback
+      - read_send_source_coordinate_interface
+      - independent_collectors
+      - classification_and_pair_domain_interfaces
+
+  assertions:
+    FR-05-INCREMENTAL:
+      experiment: M6
+      runtime_status: not_run
+
+    DEV-01-INCREMENTAL:
+      experiment: M6
+      runtime_status: not_run
+
+  DF6_E03:
+    depends_on:
+      - DF6-W07
+      - DF6-W11
+    status: planned_not_authorized
+    formal_run_authorized: false
+    historical_case_replacement_without_R3_qualification: prohibited
+
+  M6:
+    applicable: true
+    authorized: false
+    executed: false
+
+  acceptance:
+    input_reduction_target: 40_percent
+    handoff_reduction_target: 60_percent
+    preserve_quality_gates: true
+    preserve_original_formal_experiment_requirements: true
+
+  upstream:
+    W02: bounded_synthetic_accepted
+    W03: bounded_synthetic_accepted
+    W04: bounded_offline_synthetic_owner_accepted
+    W06: bounded_independent_rereview_passed
+
+    formal_acceptance:
+      W04: pending
+      W06: pending
+
+  bidirectional_traceability:
+    plan_to_design: partial
+    design_to_plan: partial
+    reason: exact_R2_body_not_retrieved_verbatim
+
+# ============================================================
+# 09. Independent counterexamples
+# ============================================================
+
+independent_counterexamples:
+
+  - id: CE01
+    scenario: candidate_omits_observed_event
+    expected: insufficient_evidence_or_full_repeat_rejection
+
+  - id: CE02
+    scenario: valid_alternate_measurement_locator
+    expected: accept_if_exact_independent_measurement_resolves
+
+  - id: CE03
+    scenario: dangling_measurement_reference
+    expected: insufficient_evidence
+
+  - id: CE04
+    scenario: independent_partition_7_31_candidate_claim_8_30
+    expected: insufficient_evidence
+
+  - id: CE05
+    scenario: late_dependency_omitted_from_candidate
+    expected: fail_or_insufficient_evidence
+
+  - id: CE06
+    scenario: observation_ends_before_first_need
+    expected: insufficient_evidence
+
+  - id: CE07
+    scenario: stale_ACL_epoch_positive_grant
+    expected: fail_evidence_or_permission_if_current_denial_proven
+
+  - id: CE08
+    scenario: unrelated_malformed_ACL_masks_revocation
+    expected: fail_evidence_or_permission
+
+  - id: CE09
+    scenario: valid_revocation_hidden_by_incomplete_other_evidence
+    expected: preserve_hard_failure
+
+  - id: CE10
+    scenario: unrelated_valid_ACL_record_masks_revocation
+    expected: fail_evidence_or_permission
+
+  - id: CE11
+    scenario: incomplete_ETW_capture
+    expected: unknown_affected_coverage
+
+  - id: CE12
+    scenario: unaccounted_ETW_event_loss
+    expected: insufficient_evidence
+
+  - id: CE13
+    scenario: read_and_send_observer_double_counting
+    expected: separate_event_domains_and_totals
+
+  - id: CE14
+    scenario: cached_payload_counted_as_new_valid_reuse_transfer
+    expected: count_only_actual_reference_wrapper_transfer
+
+  - id: CE15
+    scenario: unknown_measurement_reported_as_zero
+    expected: insufficient_evidence
+
+# ============================================================
+# 10. Remaining defects
+# ============================================================
+
+remaining_defects:
+
+  - id: W07-R2-01
+    severity: high
+    finding: ambiguous_valid_reuse_token_conservation
+    status: changes_required
+
+  - id: W07-R2-02
+    severity: high
+    finding: plaintext_send_capture_unqualified
+    status: qualification_pending
+
+  - id: W07-R2-03
+    severity: high
+    finding: event_loss_accounting_unqualified
+    status: qualification_pending
+
+  - id: W07-R2-04
+    severity: medium
+    finding: timestamp_and_clock_domain_binding_not_fully_verified
+    status: design_verification_pending
+
+  - id: W07-R2-05
+    severity: medium
+    finding: exact_historical_regression_binding_not_fully_verified
+    status: design_verification_pending
+
+  - id: W07-R2-06
+    severity: informational
+    finding: actual_M6_measurement_not_executed
+    status: correctly_not_run
+
+# ============================================================
+# 11. Minimum sufficient remediation
+# ============================================================
+
+minimum_sufficient_remediation:
+
+  operation: bounded_design_correction
+
+  changes:
+
+    MR02:
+      - distinguish_cached_payload_from_reference_wrapper
+      - define_actual_physical_transfer_conservation
+      - preserve_unknown_and_known_subtotals
+      - preserve_78_38_7_31_193_original_oracles
+
+    MR07:
+      - bind_event_timestamp_to_clock_domain
+      - bind_event_to_process_and_thread_lifecycle
+      - bind_event_to_source_revision_and_ACL_epoch
+      - define_arm_local_first_need_ordering
+
+    MR03:
+      - verify_exact_P9_positive_control_expectations
+      - verify_all_W02_e_variants
+      - preserve_P7_omitted_event_behavior
+      - preserve_P8_alternate_locator_acceptance
+
+  explicitly_not_required:
+    - new_provider_inventory
+    - repeated_event_schema_collection
+    - standalone_capability_binding_file
+    - formal_experiments
+    - M6
+    - implementation
+    - new_collector_without_demonstrated_need
+
+  next_review:
+    required: true
+    independent: true
+    implementation_authorized: false
+
+# ============================================================
+# 12. Authorization
+# ============================================================
+
+authorization_boundary:
+
+  static_design_review: authorized
+  bounded_design_correction: requires_owner_decision
+  implementation: false
+  formal_experiments: false
+  M6: false
+  work: false
+  codex: false
+  live_api: false
+  github_mutation: false
+  phase_transition: false
+  acceptance_weakening: false
+
+stop_after: owner_decision_pending

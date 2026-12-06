@@ -326,5 +326,18 @@
     "next_required": "owner must authenticate Git Credential Manager as an account with Write access to eleancorleone-png/DistillFlow, then rerun existing script",
     "no_force_push": true,
     "W07": "not_started"
+  },
+  "archive_governance": {
+    "policy_id": "DF-ARCHIVE-PROTOCOL-001",
+    "owner_approved_on": "2026-12-06",
+    "standing_archive_authorization": "public_safe_handoff_metadata_and_evidence_dev-handoff_only",
+    "execution_vs_archive_separate": true,
+    "archive_verified_required_for_task_closure": true,
+    "archive_failure": "archive_pending",
+    "recovery_id": "DF-ARCHIVE-RECOVERY-001",
+    "recovery_manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
+    "recovery_status": "archive_pending",
+    "state_freshness": "W06_verified_snapshot_preserved_W07_later_progress_reported_not_yet_source_bound",
+    "do_not_treat_W07_not_started_as_current_fact": true
   }
 }

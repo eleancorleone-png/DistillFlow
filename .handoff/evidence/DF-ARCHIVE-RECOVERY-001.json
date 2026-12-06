@@ -1,0 +1,73 @@
+{
+  "id": "DF-ARCHIVE-RECOVERY-001",
+  "date": "2026-12-06",
+  "authorization": "owner_approved",
+  "scope": "public_safe_archive_only",
+  "previous_verified_remote_head": "055600af83dc4bb75ce91654cc0fd8df335cda98",
+  "policy": "DF-ARCHIVE-PROTOCOL-001",
+  "recovered": [
+    {
+      "id": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-002",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-002.extracted.txt",
+      "source_size_bytes": 20490,
+      "source_lines": 749,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-IR-D3-001",
+      "path": ".handoff/evidence/recovered/DF-RL-01-IR-D3-001.extracted.txt",
+      "source_size_bytes": 19519,
+      "source_lines": 548,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-IR-001",
+      "path": ".handoff/evidence/recovered/DF-RL-01-IR-001.extracted.txt",
+      "source_size_bytes": 23943,
+      "source_lines": 688,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "W05",
+      "missing": [
+        "implementation receipt",
+        "R1 independent rereview original",
+        "candidate/source archive if separately authorized"
+      ],
+      "status": "originals_not_retrieved",
+      "note": "W05 R1 review completion reported in prior context; not promoted to verified source"
+    },
+    {
+      "id": "W07",
+      "missing": [
+        "preflight",
+        "R1/R2/R3 complete candidates",
+        "R4 patch",
+        "IR-001/003/004 originals",
+        "INTEGRATION-001 original and approval",
+        "runtime qualification authority and output"
+      ],
+      "status": "partial_recovery_only",
+      "note": "Current remote W07 not_started is stale relative to reported W07 static work; exact latest baseline not verified"
+    },
+    {
+      "id": "DF-RL-01",
+      "missing": [
+        "D1/D2/D3 exact originals",
+        "IR-R1-001 original",
+        "remaining decisions and current remediation state"
+      ],
+      "status": "partial_recovery_only"
+    }
+  ],
+  "preserved": [
+    "W04 R2 existing archive",
+    "W06 R1 existing archived refs and receipts",
+    "all formal acceptance and experiment gates"
+  ],
+  "closure": "archive_pending",
+  "no_product_code_changes": true,
+  "no_phase_transition": true
+}

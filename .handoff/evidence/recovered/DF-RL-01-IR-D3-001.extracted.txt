@@ -1,0 +1,548 @@
+
+review_receipt:
+  id: DF-RL-01-IR-D3-001
+  task_id: DF-RL-01-IR-D3-001
+  operation: independent_static_rereview
+  candidate: DF-RL-01-D3
+  candidate_version: "3.0"
+  review_date: "2026-12-05"
+
+  reviewer:
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: independent_review_conversation
+
+  authorization:
+    previously_granted: true
+    PRD_V1_0_formal_baseline: authorized
+    additional_approval_required: false
+
+  workspace_confirmation:
+    conversation_separation: confirmed
+    work_used: false
+    codex_used: false
+    repository_access: false
+
+  # --------------------------------
+  # INPUT BINDINGS
+  # --------------------------------
+
+  input_bindings:
+
+    D1:
+      version: "1.0"
+      retrieved: true
+      duplicate_copies: 2
+      raw_sha256:
+        expected: b28dbac8eff8dff7630c662e45505a2f7fa86bd941310a67d5a0affea97ebf8d
+        computed: b28dbac8eff8dff7630c662e45505a2f7fa86bd941310a67d5a0affea97ebf8d
+        status: verified
+      duplicate_raw_byte_equivalence: verified
+
+    IR_001:
+      version: "1.0"
+      retrieved: true
+      extracted_text_sha256:
+        expected: 1756e3e96f0494d65167cfe5e40c1f24503a45198ab64baf0705ed190f9dc8a9
+        status: verified_by_existing_receipt
+      raw_sha256: unavailable
+      historical_integrity: unverified
+
+    D2:
+      version: "2.0"
+      retrieved: true
+      raw_sha256:
+        expected: b0b099e1a00f7e014a39f1aaedc25a9f70ff041747f42968c2ee20a17c86c2a1
+        computed: b0b099e1a00f7e014a39f1aaedc25a9f70ff041747f42968c2ee20a17c86c2a1
+        status: verified
+
+    IR_R1_001:
+      retrieved: true
+      previous_verdict: changes_required
+      previous_formal_review: completed
+      current_library_copy_sha256: 6589e68dae6cd338f5a97069d58fceb5d01f824c61690b26f6309aa4a160f417
+      historical_source_file_digest: unavailable
+      historical_integrity: unverified
+
+    D3:
+      version: "3.0"
+      retrieved: true
+      current_raw_sha256: 8343a9126b283123679f3f13939a789259033f1015d8144782f0865bac6078f8
+      hash_binding: prospective_current_file_binding
+
+    PRD_V1_0:
+      retrieved: true
+      version: "1.0"
+      current_raw_sha256: d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472
+      formal_baseline_authority: owner_authorized
+      historical_chat_source: unavailable
+      historical_integrity: unverified
+
+  binding_conclusion:
+    all_six_inputs_retrieved: true
+    D1_raw_binding_verified: true
+    D2_raw_binding_verified: true
+    IR001_extracted_binding_verified: true
+    IR_R1_historical_binding_verified: false
+    D3_current_binding_established: true
+    PRD_current_binding_established: true
+    historical_integrity_globally_verified: false
+
+  # --------------------------------
+  # INDEPENDENT STRUCTURAL VALIDATION
+  # --------------------------------
+
+  structural_validation:
+
+    requirements:
+      proposed_SR_clauses: 67
+      clauses_with_explicit_predicates: 67
+      clauses_without_bindings: 0
+
+    acceptance_population:
+      declared_cases: 161
+      independently_counted_cases: 161
+      duplicate_case_ids: 0
+      inherited_cases: 146
+      new_cases: 15
+
+    clause_case_relation:
+      unique_forward_edges: 340
+      duplicate_edges: 0
+      dangling_case_references: 0
+      mapped_cases: 153
+      orphan_cases: 8
+      inverse_projection_materialized: false
+      inverse_projection_validation: failed
+
+    orphan_case_ids:
+      - AC01-N1
+      - AC07-N1.wrong_source
+      - AC07-N1.wrong_commit
+      - AC08-N6
+      - AC10-N1.missing_authority
+      - AC10-N1.integrity
+      - AC11-P2
+      - AC15-P1
+
+    result: failed
+
+  # --------------------------------
+  # FOUR TARGET FINDINGS
+  # --------------------------------
+
+  four_target_findings:
+
+    DF-RL-01-IR-06:
+      severity: critical
+      D3_disposition: partially_addressed
+      independent_disposition: partially_addressed
+      confirmed:
+        - 67_SR_clauses_have_predicates
+        - 161_case_population_enumerated
+      failures:
+        - eight_orphan_acceptance_cases
+        - formal_PRD_mapping_missing
+        - inverse_projection_not_materialized
+      independent_closure: false
+
+    DF-RL-01-IR-07:
+      severity: critical
+      D3_disposition: addressed_pending_independent_rereview
+      independent_disposition: partially_addressed
+
+      adapter:
+        declared_opcode_schemas: 27
+        unique_action_like_symbols: 204
+        exact_schema_matches: 16
+        unmatched_symbols: 188
+        typed_field_definitions: incomplete
+        per_opcode_success_transitions: incomplete
+        per_opcode_denial_transitions: incomplete
+
+      fixture:
+        schema_declared: true
+        inherited_case_schema_compatibility: unverified
+        new_AC18_fixture_records: missing
+        intermediate_observations: incomplete
+        fault_schedules: incomplete
+
+      independent_closure: false
+
+    DF-RL-01-IR-08:
+      severity: critical
+      D3_disposition: addressed_pending_independent_rereview
+      independent_disposition: partially_addressed
+
+      protected_read:
+        R0_R4_linearization: specified
+        exact_resource_binding: specified
+        authority_revision_binding: specified
+        workspace_backend_binding: specified
+        read_permission_separation: specified
+        revocation_semantics: specified
+
+      residual:
+        general_authorization_contract_replacement: incomplete
+        actual_read_gateway: unverified
+        actual_platform_enforcement: unverified
+        RL_D2_03: unresolved_external_dependency
+
+      independent_closure: false
+
+    DF-RL-01-IR-R1-01:
+      severity: critical
+      D3_disposition: addressed_pending_independent_rereview
+      independent_disposition: partially_addressed
+
+      read_observability:
+        artifact_read_attempt_counter: specified
+        artifact_read_counter: specified
+        external_request_counter: specified
+        independent_observers: specified
+        positive_cases: listed
+        negative_cases: listed
+        revocation_cases: listed
+
+      residual:
+        AC18_fixture_materialization: missing
+        action_adapter_semantics: incomplete
+        read_token_schema: incomplete
+        egress_resource_binding: insufficiently specified
+        runtime_observation: not_run
+
+      independent_closure: false
+
+  # --------------------------------
+  # ORIGINAL 14 FINDINGS
+  # --------------------------------
+
+  all_14_finding_dispositions:
+
+    - id: DF-RL-01-IR-01
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: historical_event_verification
+
+    - id: DF-RL-01-IR-02
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: partially_addressed
+      unresolved: NORM_01_preservation_and_historical_source_binding
+
+    - id: DF-RL-01-IR-03
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: historical_root_cause_evidence
+
+    - id: DF-RL-01-IR-04
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: independent_reproduction_of_historical_ranking
+
+    - id: DF-RL-01-IR-05
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved:
+        - RL_D2_03
+        - RL_D2_04
+        - PRD_mapping
+
+    - id: DF-RL-01-IR-06
+      previous_independent_disposition: partially_addressed
+      D3_matrix_entry: present
+      current_review: partially_addressed
+      unresolved:
+        - eight_orphan_cases
+        - PRD_traceability
+
+    - id: DF-RL-01-IR-07
+      previous_independent_disposition: partially_addressed
+      D3_matrix_entry: present_as_addressed_pending
+      current_review: partially_addressed
+      unresolved:
+        - undefined_action_symbols
+        - incomplete_fixture_schema
+        - incomplete_transition_semantics
+
+    - id: DF-RL-01-IR-08
+      previous_independent_disposition: partially_addressed
+      D3_matrix_entry: present_as_addressed_pending
+      current_review: partially_addressed
+      unresolved:
+        - general_authorization_contract_loss
+        - actual_enforcement_unverified
+
+    - id: DF-RL-01-IR-09
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: automated_cycle_validation_not_run
+
+    - id: DF-RL-01-IR-10
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: partially_addressed
+      unresolved:
+        - NORM_02_NORM_03_NORM_08_missing
+        - incomplete_operation_action_semantics
+
+    - id: DF-RL-01-IR-11
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: partially_addressed
+      unresolved:
+        - NORM_04_NORM_05_missing
+        - publication_fixture_authorization_incomplete
+
+    - id: DF-RL-01-IR-12
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: RL_D2_03
+
+    - id: DF-RL-01-IR-13
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: partially_addressed
+      unresolved:
+        - formal_PRD_mapping_missing
+        - NORM_06_missing
+
+    - id: DF-RL-01-IR-14
+      previous_independent_disposition: addressed_pending_rereview
+      D3_matrix_entry: missing
+      current_review: addressed_pending_rereview
+      unresolved: historical_W06_archive_verification
+
+    summary:
+      expected: 14
+      independently_reviewed: 14
+      addressed_pending_rereview: 7
+      partially_addressed: 7
+      independently_closed: 0
+      D3_preserved_all_14_dispositions: false
+
+  # --------------------------------
+  # NEWLY IDENTIFIED DEFECTS
+  # --------------------------------
+
+  new_findings:
+
+    - id: DF-RL-01-IR-D3-N01
+      severity: critical
+      title: general_authorization_contract_replacement_incomplete
+      defect:
+        D3_replaces_the_general_authorization_contract_with_a_read_specific_contract
+      lost_or_unpreserved:
+        - authority_order
+        - general_authorization_record
+        - default_deny_contract
+        - L0_L3_general_linearization
+        - general_revocation_semantics
+        - denial_side_effect_rules
+      affected:
+        - IR_08
+        - original_general_effect_authorization
+      status: confirmed
+
+    - id: DF-RL-01-IR-D3-N02
+      severity: critical
+      title: action_adapter_contract_not_executable
+      defect:
+        - 188_action_symbols_have_no_exact_opcode_schema
+        - no_composite_action_registry
+        - no_alias_resolution
+        - field_types_and_constraints_incomplete
+        - exact_success_and_denial_transitions_missing
+      additional:
+        read_token_schema_missing: true
+        egress_resource_binding_not_fully_formalized: true
+      affected:
+        - IR_07
+        - IR_R1_01
+        - IR_10
+      status: confirmed
+
+    - id: DF-RL-01-IR-D3-N03
+      severity: critical
+      title: fixture_contract_incompatible_and_AC18_uninstantiated
+      defect:
+        - D2_cases_use_overrides_actions_expect
+        - D3_fixture_schema_requires_override_patch_and_typed_fixture_fields
+        - no_conversion_mapping
+        - AC18_has_no_materialized_fixture_records
+        - expected_observation_ids_not_bound_per_case
+        - fault_schedules_not_materialized
+      affected:
+        - IR_07
+        - IR_R1_01
+      status: confirmed
+
+    - id: DF-RL-01-IR-D3-N04
+      severity: high
+      title: declared_static_normalization_replacement_missing
+      defect:
+        replacement_declared: static_contract_normalization
+        replacement_section_present: false
+        lost_rules:
+          - NORM_01
+          - NORM_02
+          - NORM_03
+          - NORM_04
+          - NORM_05
+          - NORM_06
+          - NORM_07
+          - NORM_08
+          - NORM_09
+      impacts:
+        - AC08_positive_permission_setup
+        - AC08_uncertain_completion_oracle
+        - AC08_stale_worker_fencing_oracle
+        - AC09_negative_control_isolation
+        - AC12_publication_authorization
+        - AC17_negative_control_isolation
+        - AC05_archive_readback_variants
+      status: confirmed
+
+    - id: DF-RL-01-IR-D3-N05
+      severity: high
+      title: original_finding_disposition_matrix_incomplete
+      defect:
+        expected_original_findings: 14
+        original_findings_listed: 3
+        new_findings_listed: 1
+        omitted_original_findings: 11
+      consequence:
+        original_review_dispositions_and_acceptance_oracles_not_fully_preserved
+      status: confirmed
+
+  # --------------------------------
+  # PRD V1.0 TRACEABILITY
+  # --------------------------------
+
+  PRD_traceability:
+
+    formal_baseline: PRD_V1_0
+    owner_authorized: true
+
+    formal_candidate_mapping:
+      product_decisions: 0
+      functional_requirements: 0
+      developer_requirements: 0
+      nonfunctional_requirements: 0
+      total_formal_bindings: 0
+      status: unresolved
+
+    reviewer_inferred_mapping:
+      explicitly_not_a_candidate_binding: true
+
+      PD-01: {coverage: partial, related_SR: [SR-02, SR-03, SR-08, SR-14, SR-16], gap: "半自主授权与审批只有控制边界，没有完整工作流"}
+      PD-02: {coverage: partial, related_SR: [SR-03, SR-14, SR-16], gap: "没有完整渠道合规、供应商接入和订阅管理"}
+      PD-03: {coverage: partial, related_SR: [SR-01, SR-04, SR-07, SR-12], gap: "缺少项目私有记忆与公共记忆隔离共享模型"}
+      PD-04: {coverage: partial, related_SR: [SR-04, SR-06, SR-09], gap: "没有分级研究及PoC工作流"}
+      PD-05: {coverage: partial, related_SR: [SR-05, SR-09, SR-10, SR-13], gap: "缺少压缩及模型策略的质量对照和回退"}
+      PD-06: {coverage: partial, related_SR: [SR-04, SR-06, SR-07, SR-08, SR-09, SR-13], gap: "缺少完整多模型编程工作流"}
+      PD-07: {coverage: partial, related_SR: [SR-01, SR-02, SR-03, SR-04, SR-12, SR-14], gap: "缺少多用户及商业化扩展数据模型"}
+
+      FR-01: {coverage: partial, related_SR: [SR-03], gap: "缺少模型注册、费率、窗口、路由和故障切换"}
+      FR-02: {coverage: none, related_SR: [], gap: "没有语义清洗和原文保护契约"}
+      FR-03: {coverage: none, related_SR: [], gap: "没有指令编译及语义等价验证"}
+      FR-04: {coverage: partial, related_SR: [SR-01, SR-07, SR-12], gap: "没有全局共享记忆和项目隔离数据模型"}
+      FR-05: {coverage: partial, related_SR: [SR-04, SR-06, SR-07], gap: "没有语义压缩、增量上下文和恢复验证"}
+      FR-06: {coverage: partial, related_SR: [SR-04, SR-07, SR-08, SR-09, SR-12], gap: "没有跨模型工作流和完整任务交接"}
+      FR-07: {coverage: none, related_SR: [], gap: "没有智能模型路由"}
+      FR-08: {coverage: none, related_SR: [], gap: "没有输出最小化协议"}
+      FR-09: {coverage: partial, related_SR: [SR-04, SR-06], gap: "检索不等于分级可行性研究"}
+      FR-10: {coverage: partial, related_SR: [SR-02, SR-08, SR-12], gap: "没有净成本优化和成功任务综合成本模型"}
+      FR-11: {coverage: partial, related_SR: [SR-05, SR-09, SR-10, SR-13], gap: "没有语义保真、自动降级及熔断完整契约"}
+      FR-12: {coverage: partial, related_SR: [SR-01, SR-03, SR-12], gap: "没有统一用户工作空间"}
+      FR-13: {coverage: partial, related_SR: [SR-02, SR-03, SR-05, SR-11, SR-14, SR-16], gap: "缺少密钥安全、提示注入防护、备份恢复等"}
+      FR-14: {coverage: partial, related_SR: [SR-09, SR-13], gap: "没有基于真实任务数据的自我优化"}
+
+      DEV-01: {coverage: partial, related_SR: [SR-04, SR-06], gap: "缺少代码符号索引和版本差异定位"}
+      DEV-02: {coverage: partial, related_SR: [SR-08, SR-10, SR-13], gap: "缺少变更差异审查和回滚契约"}
+      DEV-03: {coverage: partial, related_SR: [SR-07, SR-12], gap: "缺少完整交接字段定义"}
+      DEV-04: {coverage: partial, related_SR: [SR-05, SR-10, SR-13], gap: "本次没有真实文件变化及运行验收证据"}
+      DEV-05: {coverage: partial, related_SR: [SR-04, SR-06], gap: "缺少新功能前的研究和组件复用流程"}
+      DEV-06: {coverage: partial, related_SR: [SR-07, SR-08], gap: "恢复机制未完整覆盖重启及模型切换"}
+
+      NFR-01: {coverage: none, related_SR: [], gap: "没有模块独立替换和升级约束"}
+      NFR-02: {coverage: partial, related_SR: [SR-12, SR-16], gap: "缺少性能及延迟观测"}
+      NFR-03: {coverage: none, related_SR: [], gap: "没有组件故障隔离"}
+      NFR-04: {coverage: none, related_SR: [], gap: "没有供应商无关核心数据模型"}
+      NFR-05: {coverage: none, related_SR: [], gap: "没有成熟组件和依赖复杂度治理"}
+      NFR-06: {coverage: none, related_SR: [], gap: "没有多模态、多用户扩展约束"}
+      NFR-07: {coverage: none, related_SR: [], gap: "没有用户数据导出能力"}
+      NFR-08: {coverage: partial, related_SR: [SR-01, SR-05, SR-09, SR-12], gap: "缺少正式PRD需求到决策的追踪"}
+      NFR-09: {coverage: partial, related_SR: [SR-02, SR-08, SR-12], gap: "缺少完整资源、并发和超时管理"}
+
+    full_requirement_coverage: false
+    formal_PRD_traceability: failed
+    implementation_admission: blocked
+    formal_release: blocked
+
+  # --------------------------------
+  # EXTERNAL DEPENDENCIES
+  # --------------------------------
+
+  residual_dependencies:
+
+    RL-D2-01:
+      status: unresolved
+      reason: executable_action_and_fixture_semantics_incomplete
+
+    RL-D2-02:
+      status: partially_resolved
+      reason: eight_orphan_cases_and_incomplete_inverse_validation
+
+    RL-D2-03:
+      status: unresolved_external_dependency
+      reason: actual_backend_authorization_idempotency_and_fencing_unverified
+
+    RL-D2-04:
+      status: unresolved_external_dependency
+      reason: historical_primary_evidence_and_original_locators_unverified
+
+    RL-D2-05:
+      input_availability: resolved
+      mapping: unresolved
+      reason: PRD_is_now_available_but_D3_contains_no_formal_mapping
+
+  # --------------------------------
+  # ACCEPTANCE AND NEXT HANDOFF
+  # --------------------------------
+
+  acceptance_decision:
+    candidate_accepted: false
+    acceptance: denied
+    all_critical_findings_resolved: false
+    all_original_acceptance_conditions_preserved: false
+    independent_closure_count: 0
+    implementation_ready: false
+    formal_release_ready: false
+
+  verdict: changes_required
+
+  limitations:
+    review_type: static_document_review
+    runtime_execution: not_run
+    formal_experiments: not_run
+    repository_state: not_inspected
+    actual_platform_enforcement: unverified
+    historical_primary_evidence: unverified
+    merged_D2_D3_artifact: not_materialized
+    PRD_modification: false
+
+  next_handoff:
+    state: DF_RL_01_owner_decision_pending
+    automatic_D4_creation: false
+    automatic_phase_transition: false
+    automatic_remediation: false
+    third_remediation_attempt: requires_new_explicit_authorization
+    stop_after: DF_RL_01_owner_decision_pending

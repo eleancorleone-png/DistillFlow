@@ -36,5 +36,19 @@
   },
   "stop_after": "phase6_W06_owner_decision_pending",
   "formal_acceptance": "pending",
-  "W07": "not_started"
+  "W07": "not_started",
+  "archive_reconciliation": {
+    "status": "archive_pending",
+    "task_id": "DF-ARCHIVE-RECOVERY-001",
+    "manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
+    "prior_entrypoint_retained_as_historical_verified_snapshot": true,
+    "prior_W07_not_started_stale": true,
+    "next_action": "retrieve and verify remaining exact originals, reconcile current owner-authorized W07 handoff without inferred authorization",
+    "mode": "Chat",
+    "model": "GPT-6.2",
+    "reasoning": "high",
+    "workspace": "current or independent Chat with GitHub connector",
+    "stop_after": "reconciled_archive_verified_or_specific_source_blocker",
+    "no_automatic_runtime_execution": true
+  }
 }
