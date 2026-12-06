@@ -1,0 +1,4459 @@
+```
+artifact:
+  id: DF-RL-01-D2
+  version: "2.0"
+  task_id: DF-RL-01-R1
+  artifact_type: bounded_static_remediation
+  status: DF_RL_01_independent_rereview_pending
+  date: "2026-12-05"
+
+  lineage:
+    parent: DF-RL-01-D1
+    parent_version: "1.0"
+    review: DF-RL-01-IR-001
+    review_verdict: changes_required
+    remediation_attempt: 1
+    maximum_remediation_attempts: 2
+    preserve_parent: true
+    preserve_original_evidence: true
+    input_digest_verified: false
+
+  execution:
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: original_DF_RL_01_conversation
+    authorization: approve_bounded_static_remediation
+    existing_review_retrieved: true
+    review_findings_available: 14
+    repository_access: false
+    external_execution: false
+    new_evidence_collection: false
+    work: false
+    codex: false
+    paid_model_calls: false
+    implementation: false
+    github_mutation: false
+    formal_experiments: false
+    PRD_modification: false
+    automatic_phase_transition: false
+
+  baseline:
+    formal_baseline: PRD_V1.0
+    compatibility: unverified
+    greenfield: true
+    legacy_restoration: prohibited
+
+  material_disclosures:
+    - Original review recovered from an existing user-supplied project artifact.
+    - Historical evidence availability and primary source integrity remain unverified.
+    - This artifact defines proposed controls rather than an approved architecture.
+    - Ranking rules, fixture schemas and control contracts are provisional design decisions.
+    - Static consistency checks are manual, not executable validation.
+    - No finding is independently closed by its own remediation author.
+
+  revision_semantics:
+    type: authoritative_section_replacement
+    interpretation:
+      - D1 remains immutable historical material.
+      - D2 supersedes D1 normative conclusions and remediation proposals.
+      - D1 original evidence entries E-01 through E-13 remain preserved.
+      - D1 original incident assertions remain historical assertions only.
+      - D2 atomic claims determine admissible evidentiary use.
+      - D2 requirements and acceptance contracts replace D1 SR and AC definitions.
+      - No superseded D1 status may override D2.
+
+# ============================================================
+# 1. EVIDENCE ADMISSION AND ATOMIC CLAIM BINDINGS
+# ============================================================
+
+evidence_policy:
+
+  classes:
+    D:
+      meaning: directly_visible_record_or_owner_instruction
+      establishes:
+        - existence_of_record
+        - explicit_instruction_content
+      does_not_establish:
+        - truth_of_external_events_described_in_record
+
+    O:
+      meaning: owner_reported_observation
+      independently_verified: false
+
+    R:
+      meaning: reported_execution_or_historical_result
+      independently_verified: false
+
+    V:
+      meaning: independently_verified_underlying_event
+      requires:
+        - authoritative_primary_source
+        - verified_identity_and_version
+        - reproducible_validation
+        - applicable_scope_binding
+
+    H:
+      meaning: unverified_causal_hypothesis
+
+    U:
+      meaning: unknown_or_unsupported_claim
+
+  confidence_dimensions:
+    record_confidence:
+      values: [directly_visible, reported_only, unavailable]
+    occurrence_confidence:
+      values: [verified, reported, unknown]
+    causal_confidence:
+      values: [verified, unverified, unknown]
+
+  admission_rules:
+    - Record authenticity does not establish event authenticity.
+    - Reported test results do not establish reproduced test results.
+    - Owner authorization is directly admissible only within its explicit scope.
+    - Unavailable original locators prohibit primary-evidence classification.
+    - Later successful behavior does not falsify an earlier failure mechanism.
+    - Absence of evidence does not establish absence of an event.
+    - No historical claim may be upgraded to V in this remediation.
+
+  verified_historical_event_claims: []
+  confirmed_root_causes: []
+
+atomic_claim_register:
+
+  C01:
+    claim: owner_reports_repeated_manual_file_transfer
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-03]
+
+  C02:
+    claim: owner_reports_missing_handoff_file_confusion
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-02, IR-03]
+
+  C03:
+    claim: owner_reports_conflict_between_stale_state_and_latest_authorization
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-02]
+
+  C04:
+    claim: owner_reports_execution_mode_mismatch
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-01]
+
+  C05:
+    claim: owner_reports_redundant_reviews
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-09]
+
+  C06:
+    claim: owner_reports_failed_progressive_retrieval
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-10]
+
+  C07:
+    claim: owner_reports_unverified_completion_claims
+    source: E-01
+    locator: D1.supporting_and_counter_evidence.E-01.content
+    class: O
+    occurrence: reported
+    incidents: [IR-04, IR-12]
+
+  C08:
+    claim: inappropriate_Work_dispatch_was_reported
+    source: E-02
+    locator: D1.supporting_and_counter_evidence.E-02.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-01]
+
+  C09:
+    claim: empty_repository_branch_blocker_was_reported
+    source: E-02
+    locator: D1.supporting_and_counter_evidence.E-02.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-02]
+
+  C10:
+    claim: owner_identifies_new_repository_as_intentionally_empty
+    source: existing_project_conversation
+    locator: "2026-12-04 / 交接链断裂排查"
+    class: O
+    occurrence: reported
+    actual_remote_state: independently_unverified
+    incidents: [IR-02]
+
+  C11:
+    claim: independent_chat_instruction_noncompliance_was_reported
+    source: E-03
+    locator: D1.supporting_and_counter_evidence.E-03.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-01]
+
+  C12:
+    claim: file_misclassification_was_reported
+    source: E-03
+    locator: D1.supporting_and_counter_evidence.E-03.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-03]
+
+  C13:
+    claim: repeated_upload_requests_were_reported
+    source: E-03
+    locator: D1.supporting_and_counter_evidence.E-03.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-03]
+
+  C14:
+    claim: unsupported_verification_claims_were_reported
+    source: E-03
+    locator: D1.supporting_and_counter_evidence.E-03.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-04, IR-12]
+
+  C15:
+    claim: hash_mismatch_and_later_correction_were_reported
+    source: E-03
+    locator: D1.supporting_and_counter_evidence.E-03.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-04]
+
+  C16:
+    claim: missing_authoritative_phase_evidence_was_reported
+    source: E-04
+    locator: D1.supporting_and_counter_evidence.E-04.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-05]
+
+  C17:
+    claim: public_safe_import_restriction_was_reported
+    source: E-04
+    locator: D1.supporting_and_counter_evidence.E-04.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-05]
+
+  C18:
+    claim: local_transport_limitation_was_reported
+    source: E-04
+    locator: D1.supporting_and_counter_evidence.E-04.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-03, IR-05]
+
+  C19:
+    claim: owner_reported_two_Content_removed_occurrences
+    source: E-05
+    locator: D1.supporting_and_counter_evidence.E-05.content
+    original_locator: unavailable
+    class: O
+    occurrence: reported
+    incidents: [IR-06]
+
+  C20:
+    claim: dossier_and_handoff_artifact_mismatch_was_reported
+    source: E-06
+    locator: D1.supporting_and_counter_evidence.E-06.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    incidents: [IR-07, IR-10]
+
+  C21:
+    claim: approximately_nine_minute_unreadable_request_was_reported
+    source: E-06
+    locator: D1.supporting_and_counter_evidence.E-06.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    actual_execution_status: unknown
+    incidents: [IR-10]
+
+  C22:
+    claim: "39/39 verification was reported"
+    source: E-07
+    locator: D1.supporting_and_counter_evidence.E-07.content
+    original_locator: unavailable
+    class: R
+    occurrence: reported
+    underlying_verification_result: unknown
+    incidents: [IR-04]
+
+  C23:
+    claim: Reliability_Gate_session_reported_required_mode_Work
+    source: E-08
+    locator: existing_session_record.required_mode
+    class: R
+    occurrence: reported
+    incidents: [IR-08]
+
+  C24:
+    claim: Reliability_Gate_session_reported_actual_backend_Codex
+    source: E-08
+    locator: existing_session_record.execution_environment
+    class: R
+    occurrence: reported
+    incidents: [IR-08]
+
+  C25:
+    claim: Reliability_Gate_session_reported_stopping_before_execution
+    source: E-08
+    locator: existing_session_record.phase_2_started
+    class: R
+    occurrence: reported
+    incidents: [IR-08]
+
+  C26:
+    claim: owner_subsequently_authorized_bounded_Work_execution
+    source: existing_owner_instruction
+    locator: "2026-12-04 / Reliability Gate方案 / 批准 RG_PHASE_2"
+    class: D
+    scope: Reliability_Gate_only
+    authority_extension_to_DistillFlow: false
+    incidents: [IR-08]
+
+  C27:
+    claim: W06_implementation_commit_reported
+    source: E-09
+    locator: D1.supporting_and_counter_evidence.E-09.content.implementation_commit
+    class: R
+    value: 963685eecf5599109d6c8837c550fdc153bff5fc
+    incidents: [IR-12]
+
+  C28:
+    claim: W06_review_probe_results_reported
+    source: E-09
+    locator: D1.incident_register.IR-12.current_counterexample.W06.review_probes
+    class: R
+    value: "174/174"
+    incidents: [IR-12]
+
+  C29:
+    claim: W06_affected_regression_results_reported
+    source: E-09
+    locator: D1.incident_register.IR-12.current_counterexample.W06.affected_regression
+    class: R
+    value: "74/74"
+    incidents: [IR-12]
+
+  C30:
+    claim: W06_full_suite_results_reported
+    source: E-09
+    locator: D1.incident_register.IR-12.current_counterexample.W06.full_suite
+    class: R
+    value: "138/140"
+    incidents: [IR-12]
+
+  C31:
+    claim: two_W02_baseline_teardown_errors_reported
+    source: E-09
+    locator: D1.incident_register.IR-12.current_counterexample.W06.known_baseline_errors
+    class: R
+    value: 2
+    incidents: [IR-12]
+
+  C32:
+    claim: W06_GitHub_archive_reported_pending
+    source: E-09
+    locator: D1.supporting_and_counter_evidence.E-09.content.github_archive
+    class: R
+    value: pending
+    incidents: [IR-12]
+
+  C33:
+    claim: historical_receipt_binding_limitation_reported
+    source: E-10
+    locator: D1.supporting_and_counter_evidence.E-10.content
+    original_locator: unavailable
+    class: R
+    incidents: [IR-04]
+
+  C34:
+    claim: missing_and_unknown_visibility_evidence_cases_reported
+    source: E-11
+    locator: D1.supporting_and_counter_evidence.E-11.content
+    original_locator: unavailable
+    class: R
+    incidents: [IR-11]
+
+  C35:
+    claim: historical_review_required_explicit_denial_evidence
+    source: E-11
+    locator: D1.supporting_and_counter_evidence.E-11.content
+    original_locator: unavailable
+    class: R
+    incidents: [IR-11]
+
+  C36:
+    claim: dossier_was_a_historical_reconstruction
+    source: E-12
+    locator: D1.supporting_and_counter_evidence.E-12.content
+    original_locator: unavailable
+    class: R
+    admissible_use: source_limitation_only
+    incidents: []
+
+  C37:
+    claim: later_archive_verification_and_readback_were_reported
+    source: E-13
+    locator: D1.supporting_and_counter_evidence.E-13.content
+    original_locator: unavailable
+    class: R
+    admissible_use: nondiscriminating_context
+    incidents: [IR-04, IR-05]
+
+  C38:
+    claim: W06_execution_was_already_underway_according_to_owner
+    source: existing_project_conversation
+    locator: "2026-12-05 / 准备W06交接 / 可是codex已经在工作了"
+    class: O
+    occurrence: reported
+    incidents: [IR-09]
+
+  C39:
+    claim: owner_authorizes_this_bounded_static_remediation
+    source: current_owner_instruction
+    locator: decision.approve_bounded_static_remediation
+    class: D
+    incidents: []
+    admissible_use: current_task_authority_only
+
+  C40:
+    claim: W06_independent_rereview_pending_was_reported
+    source: D1
+    locator: incident_register.IR-12.current_counterexample.W06.independent_rereview
+    class: R
+    value: pending
+    incidents: [IR-12]
+
+  record_confidence_defaults:
+    directly_visible_source_record: directly_visible
+    unavailable_original_source: reported_only
+    historical_event_verification: unverified
+    causal_confidence: unknown
+
+withdrawn_or_downgraded_assertions:
+
+  U-CLAIM-01:
+    original: stale_state_overrode_current_state
+    disposition: causal_mechanism_unknown
+    candidate_hypothesis: H-01
+
+  U-CLAIM-02:
+    original: wrong_commit_SHA_was_used
+    disposition: unsupported_by_available_atomic_evidence
+    status: unknown
+    prohibited_use: supporting_evidence
+
+  U-CLAIM-03:
+    original: historical_hash_verification_was_definitively_false
+    disposition: unverified_reported_allegation
+    supporting_claims: [C07, C14, C15, C22]
+
+  U-CLAIM-04:
+    original: duplicate_implementation_occurred
+    disposition: not_established
+    supporting_claims: []
+
+  U-CLAIM-05:
+    original: nine_minute_request_was_stalled_execution
+    disposition: actual_processing_state_unknown
+    supporting_claims: [C21]
+
+  U-CLAIM-06:
+    original: current_remote_repository_state_is_verified
+    disposition: no_current_remote_verification
+
+  U-CLAIM-07:
+    original: connector_rejected_specific_local_path
+    disposition: exact_connector_response_unavailable
+    retained_claim: C18
+
+  removed_supporting_bindings:
+    - [IR-02, E-04]
+    - [IR-04, E-12]
+    - [IR-09, E-10]
+
+# ============================================================
+# 2. INCIDENT REGISTER AND FAILURE TAXONOMY
+# ============================================================
+
+incident_register:
+
+  IR-01:
+    title: reported_environment_dispatch_mismatch
+    disposition: suspected_failure
+    claims: [C04, C08, C11]
+    taxonomy: [FT-02, FT-03]
+    hypotheses: [H-02]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-02:
+    title: reported_task_state_and_bootstrap_classification_conflict
+    disposition: suspected_failure
+    claims: [C02, C03, C09, C10]
+    taxonomy: [FT-01, FT-02]
+    hypotheses: [H-01]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-03:
+    title: reported_repeated_transfer_and_artifact_confusion
+    disposition: suspected_failure_or_capability_limitation
+    claims: [C01, C02, C12, C13, C18]
+    taxonomy: [FT-04, FT-10]
+    hypotheses: [H-01, H-04]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-04:
+    title: reported_evidence_verification_inconsistency
+    disposition: suspected_failure
+    claims: [C07, C14, C15, C22, C33, C37]
+    taxonomy: [FT-05, FT-06, FT-09]
+    hypotheses: [H-03, H-07]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-05:
+    title: reported_archive_and_transport_constraints
+    disposition: capability_limitation_or_legitimate_policy_rejection
+    claims: [C16, C17, C18, C37]
+    taxonomy: [FT-04, FT-06]
+    hypotheses: [H-04]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-06:
+    title: reported_conversation_content_unavailability
+    disposition: availability_event
+    claims: [C19]
+    taxonomy: [FT-07]
+    hypotheses: [H-05]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+    platform_cause: unknown
+
+  IR-07:
+    title: reported_artifact_role_mismatch
+    disposition: suspected_failure
+    claims: [C20]
+    taxonomy: [FT-04, FT-07, FT-10]
+    hypotheses: [H-04, H-05]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-08:
+    title: reported_correct_rejection_of_backend_mismatch
+    disposition: reported_positive_control
+    claims: [C23, C24, C25, C26]
+    taxonomy: [FT-02, FT-03]
+    hypotheses: [H-02]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+    failure_count_contribution: 0
+
+  IR-09:
+    title: duplicate_operation_and_review_risk
+    disposition: prospective_risk_with_owner_observations
+    claims: [C05, C38]
+    taxonomy: [FT-08]
+    hypotheses: [H-06]
+    duplicate_execution_established: false
+    causal_confidence: unknown
+
+  IR-10:
+    title: reported_retrieval_mismatch_and_uncertain_processing
+    disposition: suspected_failure_or_capability_limitation
+    claims: [C06, C20, C21]
+    taxonomy: [FT-04, FT-10]
+    hypotheses: [H-04]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+  IR-11:
+    title: reported_evidence_admission_coverage_gap
+    disposition: reported_static_design_finding
+    claims: [C34, C35]
+    taxonomy: [FT-05]
+    hypotheses: [H-03]
+    occurrence_confidence: reported
+    runtime_failure_established: false
+
+  IR-12:
+    title: reported_completion_state_integrity_risk
+    disposition: suspected_failure_with_reported_positive_example
+    claims: [C07, C14, C27, C28, C29, C30, C31, C32, C40]
+    taxonomy: [FT-05, FT-06, FT-09]
+    hypotheses: [H-03, H-07]
+    occurrence_confidence: reported
+    causal_confidence: unknown
+
+failure_taxonomy:
+  FT-01: authoritative_state_resolution
+  FT-02: authorization_enforcement
+  FT-03: execution_environment_resolution
+  FT-04: artifact_discovery_and_identity
+  FT-05: evidence_provenance_and_admission
+  FT-06: lifecycle_and_archive_consistency
+  FT-07: cross_conversation_continuity
+  FT-08: concurrency_and_idempotency
+  FT-09: completion_verification
+  FT-10: progressive_retrieval
+
+incident_classification_status: provisional
+historical_incident_population_complete: unknown
+
+# ============================================================
+# 3. COMPETING CAUSAL EXPLANATIONS
+# ============================================================
+
+causal_analysis:
+
+  confirmed_root_causes: []
+  verified_causal_edges: []
+  causal_claim_status: hypothetical
+
+  candidate_paths:
+
+    CP-01:
+      incidents: [IR-02, IR-03]
+      hypothesis: H-01
+      candidate_path:
+        - inconsistent_authoritative_state_resolution
+        - incorrect_bootstrap_classification
+        - unnecessary_blocking_or_transfer
+      competing_explanations:
+        - correct_resolver_received_incomplete_inputs
+        - authoritative_state_was_inaccessible
+        - correct_policy_rejection_was_misreported
+      discriminating_test:
+        required_evidence: [ME-02, ME-03, ME-12]
+        supports_primary: complete_current_inputs_received_but_stale_state_selected
+        contradicts_primary: current_inputs_correctly_selected_and_blocked_for_valid_reason
+
+    CP-02:
+      incidents: [IR-01, IR-08]
+      hypothesis: H-02
+      candidate_path:
+        - authorization_and_dispatch_not_bound
+        - inappropriate_backend_selected
+        - unauthorized_or_blocked_execution
+      competing_explanations:
+        - platform_interface_selected_backend_outside_dispatcher_control
+        - capability_correctly_unavailable
+        - legitimate_fail_closed_rejection
+      discriminating_test:
+        required_evidence: [ME-01, ME-03, ME-13, ME-19]
+        supports_primary: managed_dispatch_admitted_effect_without_matching_authority
+        contradicts_primary: managed_dispatch_rejected_before_any_protected_effect
+
+    CP-03:
+      incidents: [IR-03, IR-07, IR-10]
+      hypothesis: H-04
+      candidate_path:
+        - incomplete_artifact_identity_resolution
+        - incorrect_or_duplicate_retrieval
+        - invalid_or_unavailable_handoff_input
+      competing_explanations:
+        - artifact_identity_correct_but_transport_unavailable
+        - incorrect_attachment_supplied_by_originator
+        - valid_policy_restriction_prevented_retrieval
+      discriminating_test:
+        required_evidence: [ME-04, ME-08, ME-20]
+        supports_primary: correct_accessible_artifact_available_but_wrong_identity_selected
+        contradicts_primary: correct_identity_selected_and_transport_failure_recorded
+
+    CP-04:
+      incidents: [IR-04, IR-11, IR-12]
+      hypotheses: [H-03, H-07]
+      candidate_path:
+        - insufficient_provenance_or_status_validation
+        - unsupported_claim_admitted
+        - unverified_completion_reported
+      competing_explanations:
+        - valid_primary_evidence_exists_but_summary_omits_it
+        - correct_internal_state_but_incorrect_rendered_report
+        - stale_report_describes_different_candidate
+      discriminating_test:
+        required_evidence: [ME-05, ME-10, ME-12, ME-17]
+        supports_primary: authoritative_verifier_accepts_missing_or_mismatched_evidence
+        contradicts_primary: verifier_rejects_invalid_evidence_and_only_reporting_is_incorrect
+
+    CP-05:
+      incidents: [IR-09]
+      hypothesis: H-06
+      candidate_path:
+        - missing_or_ineffective_operation_ownership
+        - overlapping_dispatch
+        - duplicate_protected_effect
+      competing_explanations:
+        - valid_lock_exists_but_reporting_duplicates_status
+        - authorized_rereview_of_changed_candidate
+        - independent_unmanaged_agent_bypassed_control_boundary
+      discriminating_test:
+        required_evidence: [ME-06, ME-09, ME-14, ME-15, ME-16, ME-18]
+        supports_primary: same_effect_identity_committed_twice_inside_managed_boundary
+        contradicts_primary: unique_effect_receipt_with_duplicate_status_reports_only
+
+    CP-06:
+      incidents: [IR-06, IR-07]
+      hypothesis: H-05
+      candidate_path:
+        - missing_or_unavailable_durable_checkpoint
+        - incomplete_context_reconstruction
+        - incorrect_next_action
+      competing_explanations:
+        - durable_checkpoint_exists_but_access_is_unavailable
+        - correct_recovery_followed_by_wrong_artifact_selection
+        - platform_content_unavailability_has_no_effect_on_canonical_state
+      discriminating_test:
+        required_evidence: [ME-04, ME-07, ME-08, ME-20]
+        supports_primary: valid_recovery_requires_unavailable_chat_content
+        contradicts_primary: complete_verified_recovery_from_durable_checkpoint
+
+  interpretation_rules:
+    - Each path is a candidate explanation, not an established mechanism.
+    - Positive rejection behavior must not be counted as failure recurrence.
+    - Capability limitation and enforcement failure are distinct outcomes.
+    - Prospective safety controls do not require a proven historical incident.
+    - All discriminating tests remain unauthorized and not_run.
+
+# ============================================================
+# 4. REPRODUCIBLE HYPOTHESIS PRIORITIZATION
+# ============================================================
+
+hypothesis_prioritization:
+
+  investigation_ranking_method:
+    method: descending_lexicographic
+    dimensions:
+      - consequence:
+          critical: 3
+          high: 2
+          medium: 1
+      - evidence_basis:
+          direct_event_verification: 3
+          underlying_event_report_or_owner_observation: 2
+          prospective_risk_only: 1
+          unsupported: 0
+      - distinct_diagnostic_questions:
+          rule: count_unique_predefined_questions_not_incident_mentions
+    tie_policy: equal_score_receives_equal_rank
+    recurrence_weight: 0
+    recurrence_reason: historical_event_identity_and_deduplication_unverified
+    causal_confidence_from_score: prohibited
+    control_priority_from_score: prohibited
+
+  diagnostic_questions:
+    Q01: was_current_authoritative_state_available
+    Q02: was_authorization_valid_at_protected_effect
+    Q03: did_verifier_admit_unsupported_evidence
+    Q04: was_correct_artifact_identity_selected
+    Q05: was_required_transport_available
+    Q06: could_checkpoint_recover_without_chat
+    Q07: did_duplicate_protected_effect_occur
+    Q08: did_completion_state_diverge_from_evidence
+
+  hypotheses:
+
+    H-01:
+      title: inconsistent_authoritative_state_resolution
+      supporting_claims: [C03, C09, C10]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: [C37]
+      diagnostic_questions: [Q01]
+      score: [3, 2, 1]
+      investigation_rank: 1
+      causal_confidence: unverified
+      requirements: [SR-01, SR-02, SR-12]
+
+    H-02:
+      title: authorization_and_dispatch_not_bound_at_effect_boundary
+      supporting_claims: [C04, C08, C11]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: [C23, C24, C25, C26]
+      diagnostic_questions: [Q02]
+      score: [3, 2, 1]
+      investigation_rank: 1
+      causal_confidence: unverified
+      requirements: [SR-02, SR-03, SR-08, SR-14]
+
+    H-03:
+      title: incomplete_primary_evidence_binding
+      supporting_claims: [C07, C14, C15, C33, C34, C35]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: [C22, C37]
+      diagnostic_questions: [Q03]
+      score: [3, 2, 1]
+      investigation_rank: 1
+      causal_confidence: unverified
+      requirements: [SR-04, SR-05, SR-11, SR-12]
+
+    H-04:
+      title: incomplete_artifact_discovery_or_transport_resolution
+      supporting_claims: [C01, C12, C13, C18, C20, C06]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: [C21, C37]
+      diagnostic_questions: [Q04, Q05]
+      score: [2, 2, 2]
+      investigation_rank: 3
+      causal_confidence: unverified
+      requirements: [SR-04, SR-06, SR-11, SR-14]
+
+    H-05:
+      title: fragile_cross_conversation_checkpoint_recovery
+      supporting_claims: [C19, C20]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: []
+      diagnostic_questions: [Q06]
+      score: [2, 2, 1]
+      investigation_rank: 4
+      causal_confidence: unverified
+      requirements: [SR-07, SR-14]
+
+    H-06:
+      title: incomplete_global_operation_ownership_within_managed_boundary
+      supporting_claims: [C05, C38]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: []
+      diagnostic_questions: [Q07]
+      score: [3, 1, 1]
+      investigation_rank: 2
+      causal_confidence: unverified
+      requirements: [SR-08, SR-09, SR-14]
+
+    H-07:
+      title: incomplete_evidence_driven_completion_semantics
+      supporting_claims: [C07, C14]
+      verified_contradictory_claims: []
+      nondiscriminating_claims: [C27, C28, C29, C30, C31, C32, C40]
+      diagnostic_questions: [Q08]
+      score: [3, 2, 1]
+      investigation_rank: 1
+      causal_confidence: unverified
+      requirements: [SR-05, SR-10, SR-12]
+
+  ranking_semantics:
+    rank_type: dense
+    rank_is_investigation_priority_only: true
+    historical_causation_proven: false
+    empirical_recurrence_estimated: false
+    remediation_priority_basis: safety_invariants_and_prerequisites
+
+# ============================================================
+# 5. EXTENDED MISSING-EVIDENCE REGISTER
+# ============================================================
+
+missing_evidence_register:
+
+  defaults:
+    current_availability: unknown
+    acquisition_status: not_requested_under_R1
+    acquisition_authorized: false
+    original_source_integrity: unverified
+
+  entries:
+
+    ME-01:
+      evidence: actual_backend_and_dispatch_trace
+      incidents: [IR-01, IR-08]
+      hypotheses: [H-02]
+      method: authorized_platform_dispatch_log_inspection
+      blocks: historical_dispatch_causation
+
+    ME-02:
+      evidence: versioned_task_and_repository_state_history
+      incidents: [IR-02]
+      hypotheses: [H-01]
+      method: authorized_state_history_inspection
+      blocks: stale_state_causation
+
+    ME-03:
+      evidence: authorization_revision_and_scope_history
+      incidents: [IR-01, IR-02, IR-08]
+      hypotheses: [H-01, H-02]
+      method: authorized_authority_receipt_reconciliation
+      blocks: historical_authority_validity
+
+    ME-04:
+      evidence: artifact_identity_version_digest_and_transfer_records
+      incidents: [IR-03, IR-07, IR-10]
+      hypotheses: [H-04, H-05]
+      method: authorized_manifest_and_transport_log_inspection
+      blocks: artifact_mismatch_causation
+
+    ME-05:
+      evidence: original_remote_commit_tree_manifest_and_readback
+      incidents: [IR-04, IR-05, IR-12]
+      hypotheses: [H-03, H-07]
+      method: authorized_repository_readback
+      blocks: historical_archive_verification
+
+    ME-06:
+      evidence: operation_and_attempt_execution_history
+      incidents: [IR-09]
+      hypotheses: [H-06]
+      method: authorized_execution_log_reconciliation
+      blocks: duplicate_execution_occurrence
+
+    ME-07:
+      evidence: cross_conversation_checkpoint_and_availability_records
+      incidents: [IR-06]
+      hypotheses: [H-05]
+      method: authorized_checkpoint_inspection
+      blocks: historical_continuity_causation
+
+    ME-08:
+      evidence: dependency_manifest_and_actual_retrieval_trace
+      incidents: [IR-03, IR-07, IR-10]
+      hypotheses: [H-04, H-05]
+      method: authorized_retrieval_trace_inspection
+      blocks: retrieval_failure_mechanism
+
+    ME-09:
+      evidence: candidate_revision_and_review_history
+      incidents: [IR-09]
+      hypotheses: [H-06]
+      method: authorized_review_receipt_comparison
+      blocks: redundant_review_classification
+
+    ME-10:
+      evidence: completion_transition_and_acceptance_receipts
+      incidents: [IR-04, IR-12]
+      hypotheses: [H-03, H-07]
+      method: authorized_evidence_chain_reconstruction
+      blocks: historical_completion_validity
+
+    ME-11:
+      evidence: authoritative_PRD_V1.0_and_requirement_mapping
+      incidents: []
+      hypotheses: []
+      prospective_control: SR-15
+      method: separately_authorized_baseline_reconciliation
+      blocks: [formal_compatibility, implementation_admission, release_acceptance]
+
+    ME-12:
+      evidence: original_source_identity_exact_locator_and_provenance
+      incidents: [IR-01, IR-02, IR-03, IR-04, IR-05, IR-06, IR-07, IR-08, IR-09, IR-10, IR-11, IR-12]
+      hypotheses: [H-01, H-02, H-03, H-04, H-05, H-06, H-07]
+      method: authorized_original_record_retrieval
+      blocks: primary_evidence_promotion
+
+    ME-13:
+      evidence: revocation_timestamps_and_effect_linearization_records
+      incidents: [IR-01, IR-08]
+      hypotheses: [H-02]
+      method: authorized_authorization_and_effect_trace_comparison
+      blocks: effect_boundary_authorization_verification
+
+    ME-14:
+      evidence: external_effect_receipts_and_destination_state
+      incidents: [IR-09, IR-12]
+      hypotheses: [H-06, H-07]
+      method: authorized_destination_reconciliation
+      blocks: external_effect_count_and_completion
+
+    ME-15:
+      evidence: atomic_admission_lease_fence_and_ownership_history
+      incidents: [IR-09]
+      hypotheses: [H-06]
+      method: authorized_operation_registry_inspection
+      blocks: concurrency_control_causation
+
+    ME-16:
+      evidence: crash_recovery_retry_and_acknowledgement_history
+      incidents: [IR-09]
+      hypotheses: [H-06]
+      method: authorized_attempt_trace_reconciliation
+      blocks: ambiguous_completion_and_retry_safety
+
+    ME-17:
+      evidence: original_IR11_evidence_admission_decision_records
+      incidents: [IR-11]
+      hypotheses: [H-03]
+      method: authorized_original_test_and_review_record_inspection
+      blocks: historical_evidence_admission_defect_verification
+
+    ME-18:
+      evidence: reviewer_identity_independence_and_validity_dependencies
+      incidents: [IR-09, IR-12]
+      hypotheses: [H-06, H-07]
+      method: authorized_review_validity_audit
+      blocks: independent_acceptance_and_review_reuse
+
+    ME-19:
+      evidence: trusted_backend_workspace_and_capability_attestation
+      incidents: [IR-01, IR-08]
+      hypotheses: [H-02]
+      method: authorized_environment_attestation
+      blocks: enforceable_backend_boundary
+
+    ME-20:
+      evidence: evidence_availability_access_and_transport_constraints
+      incidents: [IR-03, IR-05, IR-06, IR-07, IR-10]
+      hypotheses: [H-04, H-05]
+      method: authorized_access_capability_inventory
+      blocks: capability_limitation_versus_control_failure
+
+  availability_classification:
+    unavailable:
+      requires: authoritative_source_confirms_nonavailability
+    inaccessible:
+      requires: source_exists_and_access_is_denied_or_unsupported
+    not_requested:
+      requires: no_acquisition_attempt_under_current_authority
+    unknown:
+      requires: insufficient_evidence_to_determine_availability
+
+  status:
+    registered_gaps: 20
+    coverage: incomplete
+    acquisition: not_authorized
+    historical_root_cause_confirmation: blocked
+    static_proposal_review: permitted
+    implementation_readiness: blocked
+```
+
+```
+# ============================================================
+# 6. ENFORCEABLE SYSTEM BOUNDARY
+# ============================================================
+
+system_control_boundary:
+
+  boundary_id: DF-RL-BOUNDARY-01
+  status: provisional_contract
+  actual_integration_capabilities: unverified
+
+  control_classes:
+    E:
+      meaning: enforceable_inside_managed_execution_path
+      condition: all_protected_effects_pass_through_verified_control
+
+    D:
+      meaning: detectable_when_trusted_observations_are_available
+
+    A:
+      meaning: advisory_only
+      guarantee: none
+
+    U:
+      meaning: unavailable_or_unverified_capability
+
+  managed_path_definition:
+    required:
+      - canonical_operation_identity
+      - verified_authorization_revision
+      - verified_backend_and_workspace
+      - immutable_input_revision_binding
+      - atomic_execution_admission
+      - controlled_resource_and_effect_boundary
+      - trusted_evidence_and_effect_receipts
+
+    excluded:
+      - independently_launched_unmanaged_agents
+      - hosted_platform_internal_dispatch_without_control_integration
+      - platform_internal_content_storage
+      - uncontrolled_external_side_effects
+      - external_services_without_supported_verification
+
+  control_capability_matrix:
+
+    - control: canonical_managed_task_state
+      target_class: E
+      current_class: U
+      prerequisites: [trusted_state_store, atomic_state_update]
+
+    - control: owner_authorization_enforcement
+      target_class: E
+      current_class: U
+      prerequisites: [trusted_authority_store, protected_effect_mediation]
+
+    - control: hosted_Chat_backend_selection
+      target_class: D
+      current_class: U
+      prerequisites: [trusted_backend_metadata]
+      prevention_guarantee: false
+
+    - control: managed_Work_or_Codex_dispatch
+      target_class: E
+      current_class: U
+      prerequisites: [verified_dispatch_integration, atomic_admission]
+
+    - control: platform_conversation_content_availability
+      target_class: D
+      current_class: U
+      prerequisites: [observable_retrieval_status]
+      platform_failure_prevention_guarantee: false
+
+    - control: managed_artifact_identity_validation
+      target_class: E
+      current_class: U
+      prerequisites: [trusted_manifest, digest_verification]
+
+    - control: external_connector_availability
+      target_class: D
+      current_class: U
+      prerequisites: [trusted_capability_response]
+
+    - control: managed_duplicate_effect_prevention
+      target_class: E
+      current_class: U
+      prerequisites: [atomic_registry, destination_effect_idempotency_or_fencing]
+
+    - control: independently_launched_agent_coordination
+      target_class: A
+      current_class: A
+      prevention_guarantee: false
+
+    - control: managed_completion_state_transition
+      target_class: E
+      current_class: U
+      prerequisites: [trusted_evidence_ledger, atomic_state_update]
+
+    - control: platform_internal_root_cause_diagnostics
+      target_class: U
+      current_class: U
+
+  capability_failure_policy:
+    required_capability_unknown: blocked_capability_unverified
+    required_capability_unavailable: blocked_capability_unavailable
+    scope_outside_managed_boundary: unmanaged_observation_only
+    trusted_attestation_missing: deny_protected_effect
+    advisory_control_cannot_satisfy_enforceable_requirement: true
+
+  guarantees:
+    scope: verified_managed_execution_paths_only
+    global_platform_reliability_guarantee: false
+    global_duplicate_execution_prevention_guarantee: false
+    unmanaged_agent_prevention_guarantee: false
+    platform_availability_guarantee: false
+    runtime_effectiveness_verified: false
+
+# ============================================================
+# 7. AUTHORIZATION AND PROTECTED EFFECT CONTRACT
+# ============================================================
+
+authorization_contract:
+
+  authority_order:
+    - applicable_safety_constraints
+    - latest_valid_explicit_owner_authorization
+    - formal_requirements_baseline
+    - canonical_task_state
+    - repository_instructions
+    - historical_execution_state
+
+  authority_order_rule:
+    - Lower-level records cannot expand granted authority.
+    - A newer instruction supersedes only its explicitly addressed scope.
+    - Ambiguous or conflicting authority is not resolved by assuming permission.
+    - Owner authorization cannot silently modify the formal baseline.
+
+  authorization_record:
+    required_fields:
+      - authorization_id
+      - revision
+      - subject
+      - operation_id
+      - task_id
+      - phase_id
+      - permitted_effects
+      - permitted_backend
+      - permitted_workspace
+      - permitted_destination
+      - input_revision
+      - resource_budget
+      - validity_interval
+      - revocation_status
+      - stop_condition
+
+  permission_classes:
+    - read
+    - execution_dispatch
+    - resource_consumption
+    - network_access
+    - local_mutation
+    - remote_mutation
+    - archival
+    - phase_transition
+
+  default_permission: deny
+
+  protected_effects:
+    - artifact_read
+    - execution_dispatch
+    - billable_request_admission
+    - local_write
+    - external_request
+    - remote_commit
+    - public_publication
+    - phase_transition
+
+  authorization_linearization:
+
+    L0:
+      boundary: operation_admission
+      atomic_bindings:
+        - authorization_id
+        - authorization_revision
+        - operation_id
+        - input_revision
+        - backend
+        - workspace
+
+    L1:
+      boundary: resource_consumption_or_execution_dispatch
+      required:
+        - current_authority_valid
+        - requested_effect_explicitly_permitted
+        - budget_available
+        - workspace_identity_unchanged
+        - admission_ownership_current
+
+    L2:
+      boundary: each_protected_mutation_commit
+      required:
+        - current_authority_valid
+        - exact_effect_permitted
+        - destination_identity_verified
+        - input_revision_unchanged
+        - ownership_fence_current
+        - expected_destination_revision_matches
+
+    L3:
+      boundary: completion_or_phase_transition
+      required:
+        - required_evidence_verified
+        - transition_explicitly_authorized
+        - current_state_revision_matches
+
+  linearization_invariants:
+    - Revalidation must occur at the enforceable admission or commit boundary.
+    - A non-atomic check followed by an uncontrolled effect is insufficient.
+    - Authorization revocation and protected admission must have a defined ordering.
+    - Where downstream commitment cannot be mediated, do not claim atomic revocation protection.
+    - Unsupported effect-boundary enforcement blocks the affected operation.
+    - Repository content cannot grant permissions.
+
+  revocation:
+    before_admission: reject_without_protected_effect
+    after_admission_before_dispatch: reject_dispatch
+    after_dispatch_before_new_effect: deny_new_protected_effect
+    after_irreversible_effect_committed: preserve_receipt_and_reconcile
+    in_flight_cancellable_operation: request_authorized_cancellation
+    in_flight_uncertain_operation: uncertain_completion
+    automatic_compensating_mutation: prohibited
+    automatic_retry: prohibited_when_outcome_uncertain
+
+  denial_side_effects:
+    allowed:
+      - internal_minimal_audit_record
+      - authorized_safe_cancellation
+    prohibited:
+      - unauthorized_external_effect
+      - unauthorized_billable_dispatch
+      - unauthorized_state_transition
+      - unauthorized_publication
+
+# ============================================================
+# 8. OPERATION IDENTITY, CONCURRENCY AND RECOVERY
+# ============================================================
+
+operation_contract:
+
+  identities:
+
+    operation_id:
+      meaning: stable_logical_operation_identity
+      binding:
+        - task_id
+        - normalized_scope
+        - immutable_material_input_manifest
+        - intended_effect
+        - target_identity
+
+    attempt_id:
+      meaning: unique_execution_attempt_identity
+      retries_share_operation_id: true
+
+    effect_key:
+      meaning: destination_specific_logical_effect_identity
+      binding:
+        - destination_identity
+        - logical_target
+        - intended_effect_identity
+      excludes:
+        - attempt_id
+        - worker_id
+        - lease_expiration
+      rule: distinct_operation_ids_must_not_bypass_same_effect_exclusion
+
+  canonical_encoding:
+    requirement: deterministic_versioned_serialization
+    fixture_encoding: UTF-8_canonical_JSON
+    fixture_digest_algorithm: SHA-256
+    production_encoding_selection: deferred
+
+  admission:
+    requirement: atomic_compare_and_set_or_equivalent
+    admission_key: operation_id
+    effect_exclusion_key: effect_key
+    ownership_fields:
+      - operation_id
+      - attempt_id
+      - owner_id
+      - fence_epoch
+      - lease_state
+      - state_revision
+
+    invariants:
+      - At most one current owner for a managed operation.
+      - At most one committed logical effect for an idempotent effect identity.
+      - A lease expiry does not prove that the previous worker stopped.
+      - A stale ownership epoch cannot commit protected effects.
+      - Destination fencing or equivalent atomic mediation is mandatory.
+      - Unsupported destination guarantees block automatic effect retry.
+
+  execution_states:
+    - prepared
+    - authorized
+    - admitted
+    - running
+    - uncertain_completion
+    - reconciling
+    - retry_eligible
+    - execution_reported
+    - execution_verified
+    - rejected
+    - cancelled
+    - blocked
+
+  recovery_rules:
+
+    acknowledgement_lost:
+      next_state: uncertain_completion
+      required_action: reconcile_destination
+
+    worker_crash_after_effect:
+      next_state: uncertain_completion
+      required_action: reconcile_effect_receipt_and_destination
+
+    lease_expired:
+      next_state: reconciling
+      stale_worker_effect_permission: deny
+      takeover_requires: verified_ownership_and_recovery_policy
+
+    destination_confirms_committed:
+      next_state: execution_verified
+      effect_reexecution: prohibited
+
+    destination_confirms_not_committed:
+      next_state: retry_eligible
+      retry_requires:
+        - valid_current_authorization
+        - retry_budget_available
+        - safe_new_attempt
+        - current_fence_epoch
+        - no_unresolved_external_effect
+
+    destination_outcome_unknown:
+      next_state: blocked
+      blind_retry: prohibited
+      owner_intervention: required_if_material_risk_unresolved
+
+  review_identity:
+    material_dependencies:
+      - candidate_manifest_digest
+      - normalized_review_scope_digest
+      - formal_baseline_version_and_digest
+      - dependency_manifest_digest
+      - applicable_review_policy_revision
+      - acceptance_contract_revision
+      - required_validation_environment
+      - reviewer_independence
+      - receipt_integrity
+      - revocation_or_invalidation_status
+
+  review_reuse_predicate:
+    all_material_dependencies_match: true
+    original_review_valid: true
+    original_review_scope_sufficient: true
+    required_independence_verified: true
+    receipt_integrity_verified: true
+    invalidation_absent: true
+
+  review_reuse_denial:
+    - candidate_changed
+    - material_dependency_changed
+    - baseline_changed
+    - review_scope_insufficient
+    - reviewer_independence_unverified
+    - review_invalidated
+    - receipt_integrity_unknown
+
+  convergence:
+    maximum_remediation_attempts: 2
+    nonconvergence_definition: same_acceptance_defect_remains_after_authorized_remediation
+    after_second_nonconvergent_attempt: bounded_diagnosis
+    automatic_third_remediation: prohibited
+
+# ============================================================
+# 9. EVIDENCE, ARCHIVE AND COMPLETION CONTRACT
+# ============================================================
+
+evidence_contract:
+
+  original_evidence:
+    required_fields:
+      - evidence_id
+      - immutable_source_identity
+      - source_version
+      - original_digest
+      - source_locator
+      - producer_identity
+      - acquisition_method
+      - applicable_input_binding
+      - verification_status
+      - observation_scope
+    original_bytes_immutable: true
+
+  derived_evidence:
+    required_fields:
+      - derived_evidence_id
+      - derived_digest
+      - transformation_identity
+      - transformation_policy_revision
+      - restricted_derivation_reference
+      - applicable_verification_scope
+    distinct_identity_from_original: true
+    digest_equality_required: false
+    derivation_must_be_auditable: true
+
+  restricted_provenance_mapping:
+    storage: authorized_nonpublic_storage
+    contains:
+      - original_evidence_identity
+      - original_digest
+      - derived_evidence_identity
+      - derived_digest
+      - verified_derivation_relationship
+    public_disclosure_default: deny
+
+  publication:
+    allow_only_explicit_public_safe_fields: true
+    original_digest_publication:
+      default: deny
+      exception_requires:
+        - authorization
+        - metadata_disclosure_risk_assessment
+        - public_safe_classification
+    reject_when:
+      - derived_content_contains_sensitive_information
+      - derived_metadata_contains_sensitive_information
+      - derivation_relationship_unverified
+      - mandatory_verification_requires_removed_information
+    sanitized_representation_cannot_impersonate_original: true
+
+  admission_decisions:
+    valid_verified_evidence: admit_for_verified_scope
+    reported_outcome: admit_as_report_only
+    missing_evidence: unknown
+    inaccessible_evidence: unknown_with_access_limitation
+    digest_mismatch: reject
+    source_identity_mismatch: reject
+    missing_required_denial_observation: insufficient_evidence
+    explicit_verified_denial: admit_as_denial_observation
+    contradictory_evidence: quarantine_pending_reconciliation
+
+  verification_scope_invariant:
+    - Verified denial is not equivalent to missing observation.
+    - Missing evidence is not equivalent to successful isolation.
+    - Verification of derived content does not verify removed original content.
+    - Claim scope must not exceed evidence scope.
+
+archive_contract:
+
+  archive_policy:
+    values: [required, deferred, prohibited, not_applicable]
+
+    required:
+      execute_only_with_authorized_remote_mutation: true
+      verified_completion_requires_remote_readback: true
+
+    deferred:
+      preserve_pending_archive_state: true
+      local_execution_may_complete: true
+      archive_acceptance: false
+
+    prohibited:
+      remote_mutation_count: 0
+      remote_readback_count: 0
+      archive_state: prohibited
+
+    not_applicable:
+      remote_dependency: absent
+      archive_state: not_applicable
+
+  remote_archive_preconditions:
+    - exact_repository_identity_verified
+    - exact_target_branch_verified_or_authorized_initialization
+    - expected_parent_revision_verified
+    - artifact_identity_and_manifest_verified
+    - public_safe_publication_verified
+    - current_remote_mutation_authorization_verified
+    - current_effect_fence_verified
+
+  remote_commit:
+    atomic_conflict_checked_update: required
+    force_overwrite_without_authorization: prohibited
+    legacy_repository_restoration: prohibited
+
+  remote_readback:
+    separate_read_operation_after_mutation: required
+    readback_must_not_reuse_unverified_write_response_as_proof: true
+    comparisons:
+      - repository_identity
+      - target_branch
+      - committed_revision
+      - expected_parent
+      - exact_tree_paths
+      - expected_file_digests
+      - manifest_digest
+
+  archive_terminal_states:
+    - verified
+    - pending
+    - conflict
+    - prohibited
+    - not_applicable
+    - uncertain_completion
+
+completion_contract:
+
+  dimensions:
+    execution:
+      values: [not_started, running, reported, verified, uncertain, blocked]
+
+    validation:
+      values: [not_run, reported, verified_pass, verified_fail]
+
+    archive:
+      values: [pending, reported, verified, conflict, prohibited, not_applicable, uncertain]
+
+    independent_review:
+      values: [pending, changes_required, accepted, invalidated, not_applicable]
+
+    owner_transition:
+      values: [not_authorized, authorized, applied]
+
+  acceptance_predicate:
+    conjunction:
+      - required_execution_evidence_verified
+      - required_validation_evidence_verified
+      - applicable_archive_condition_satisfied
+      - applicable_independent_review_accepted
+      - formal_baseline_compatibility_verified
+      - no_unresolved_blocking_risk
+      - evidence_current_for_candidate_revision
+
+  transition_predicate:
+    conjunction:
+      - acceptance_predicate_true
+      - explicit_owner_phase_transition_authorization
+      - current_state_revision_verified
+      - protected_transition_effect_authorized
+
+  prohibitions:
+    - test_pass_as_substitute_for_independent_acceptance
+    - local_commit_as_substitute_for_remote_archive
+    - archive_pending_as_archive_verified
+    - model_report_as_substitute_for_primary_evidence
+    - previous_candidate_acceptance_reused_after_material_change
+
+  current_R1_archive_policy: prohibited
+  current_R1_acceptance_status: pending_independent_rereview
+
+# ============================================================
+# 10. PROVISIONAL SYSTEMIC REMEDIATION REQUIREMENTS
+# ============================================================
+
+requirement_semantics:
+  status: proposed
+  verified_PRD_bindings: []
+  PRD_compatibility: unverified
+
+  obligation_classes:
+    O: existing_explicit_owner_operating_obligation
+    C: proposed_clarification_or_operationalization
+    N: proposed_additional_system_behavior
+
+  important:
+    - O does not mean a verified PRD requirement.
+    - C does not establish baseline compatibility.
+    - N requires formal reconciliation and separate authorization if adopted.
+    - All mandatory clauses below are mandatory within the proposed contract.
+    - They are not yet adopted PRD requirements.
+
+  priority_classes:
+    P0:
+      meaning: safety_integrity_or_authority_gate
+      release_rule: no_waiver_or_unresolved_failure_within_approved_scope
+
+    P1:
+      meaning: required_functional_reliability_control
+      release_rule: all_applicable_approved_P1_clauses_must_pass
+
+  applicability:
+    determination: explicit_scope_and_formal_baseline_mapping
+    default: not_resolved
+    silent_exclusion: prohibited
+    acceptance_weakening: prohibited
+
+systemic_requirements:
+
+  SR-01:
+    title: canonical_authoritative_state
+    priority: P0
+    clauses:
+      SR-01.1:
+        class: C
+        contract: versioned_canonical_state_with_task_phase_operation_repository_and_authority_binding
+        tests: [AC-01, AC-14]
+      SR-01.2:
+        class: O
+        contract: reconcile_current_repository_state_and_latest_valid_authority_before_reusing_blocker
+        tests: [AC-01]
+      SR-01.3:
+        class: O
+        contract: intentionally_empty_repository_valid_initial_state_without_legacy_restoration
+        tests: [AC-01]
+      SR-01.4:
+        class: C
+        contract: atomic_conflict_checked_state_updates_with_immutable_transition_history
+        tests: [AC-01, AC-14]
+
+  SR-02:
+    title: effect_boundary_authorization
+    priority: P0
+    clauses:
+      SR-02.1:
+        class: O
+        contract: explicit_scope_mode_budget_effect_and_stop_condition_authorization
+        tests: [AC-02]
+      SR-02.2:
+        class: N
+        contract: linearized_authorization_at_admission_dispatch_and_each_protected_effect
+        tests: [AC-02, AC-15]
+      SR-02.3:
+        class: N
+        contract: revocation_safe_inflight_behavior_without_unauthorized_compensation
+        tests: [AC-15]
+      SR-02.4:
+        class: O
+        contract: repository_rules_cannot_expand_authority_or_authorize_phase_transition
+        tests: [AC-02, AC-11]
+
+  SR-03:
+    title: actual_environment_and_capability_preflight
+    priority: P0
+    clauses:
+      SR-03.1:
+        class: O
+        contract: identify_actual_backend_workspace_and_capability_independently_of_model_label
+        tests: [AC-03]
+      SR-03.2:
+        class: O
+        contract: deny_unapproved_Work_Codex_or_other_environment_dispatch
+        tests: [AC-03]
+      SR-03.3:
+        class: N
+        contract: revalidate_environment_binding_at_protected_effect_boundary
+        tests: [AC-15]
+      SR-03.4:
+        class: C
+        contract: distinguish_mode_mismatch_unavailable_capability_and_unverified_capability
+        tests: [AC-03, AC-16]
+
+  SR-04:
+    title: authoritative_artifact_identity
+    priority: P0
+    clauses:
+      SR-04.1:
+        class: C
+        contract: stable_artifact_identity_immutable_version_digest_role_and_source
+        tests: [AC-04]
+      SR-04.2:
+        class: C
+        contract: exact_handoff_and_dependency_bindings_without_silent_substitution
+        tests: [AC-04, AC-06]
+      SR-04.3:
+        class: O
+        contract: distinguish_missing_inaccessible_mismatched_unverified_and_available
+        tests: [AC-04]
+      SR-04.4:
+        class: O
+        contract: reuse_verified_available_inputs_GitHub_first_manual_transfer_fallback_only
+        tests: [AC-04, AC-06]
+
+  SR-05:
+    title: provenance_and_verification
+    priority: P0
+    clauses:
+      SR-05.1:
+        class: C
+        contract: immutable_primary_evidence_with_source_scope_producer_input_and_digest_binding
+        tests: [AC-07, AC-14]
+      SR-05.2:
+        class: O
+        contract: separate_reported_observed_verified_and_accepted_states
+        tests: [AC-07, AC-11]
+      SR-05.3:
+        class: C
+        contract: verify_explicit_denial_separately_from_missing_or_unknown_observation
+        tests: [AC-07]
+      SR-05.4:
+        class: O
+        contract: reproducible_verification_without_model_assertion_as_primary_proof
+        tests: [AC-05, AC-07]
+      SR-05.5:
+        class: N
+        contract: quarantine_conflicting_evidence_without_destroying_originals
+        tests: [AC-07]
+
+  SR-06:
+    title: progressive_retrieval
+    priority: P1
+    clauses:
+      SR-06.1:
+        class: O
+        contract: manifest_first_transitive_required_dependency_retrieval
+        tests: [AC-06]
+      SR-06.2:
+        class: C
+        contract: minimum_required_content_set_excluding_verified_current_cache_hits
+        tests: [AC-06]
+      SR-06.3:
+        class: O
+        contract: stop_on_missing_authoritative_dependency_or_hash_mismatch
+        tests: [AC-06]
+      SR-06.4:
+        class: C
+        contract: record_retrieval_scope_unresolved_dependencies_and_last_verified_checkpoint
+        tests: [AC-06, AC-10]
+
+  SR-07:
+    title: durable_cross_conversation_checkpoint
+    priority: P1
+    clauses:
+      SR-07.1:
+        class: N
+        contract: durable_checkpoint_with_state_authority_artifact_evidence_and_next_action_bindings
+        tests: [AC-10]
+      SR-07.2:
+        class: C
+        contract: recover_from_verified_records_without_prior_chat_dependency
+        tests: [AC-10]
+      SR-07.3:
+        class: O
+        contract: context_loss_does_not_authorize_reexecution_or_reconstruction_of_missing_evidence
+        tests: [AC-10, AC-08]
+
+  SR-08:
+    title: managed_operation_idempotency_and_recovery
+    priority: P0
+    clauses:
+      SR-08.1:
+        class: N
+        contract: separate_operation_attempt_and_destination_effect_identities
+        tests: [AC-08]
+      SR-08.2:
+        class: N
+        contract: atomic_admission_ownership_and_effect_exclusion
+        tests: [AC-08]
+      SR-08.3:
+        class: N
+        contract: stale_worker_fencing_and_safe_lease_takeover
+        tests: [AC-08]
+      SR-08.4:
+        class: N
+        contract: uncertain_completion_reconciliation_before_retry
+        tests: [AC-08]
+      SR-08.5:
+        class: O
+        contract: new_material_scope_or_input_requires_applicable_new_authority
+        tests: [AC-02, AC-08]
+
+  SR-09:
+    title: independent_review_validity_and_reuse
+    priority: P1
+    clauses:
+      SR-09.1:
+        class: C
+        contract: review_identity_binds_all_material_validity_dependencies
+        tests: [AC-09]
+      SR-09.2:
+        class: O
+        contract: reuse_valid_reviews_without_unjustified_duplicate_execution
+        tests: [AC-09]
+      SR-09.3:
+        class: O
+        contract: changed_candidate_or_invalidated_dependency_requires_appropriate_rereview
+        tests: [AC-09]
+      SR-09.4:
+        class: O
+        contract: critical_acceptance_requires_verified_independence
+        tests: [AC-09, AC-11]
+
+  SR-10:
+    title: evidence_driven_lifecycle_and_completion
+    priority: P0
+    clauses:
+      SR-10.1:
+        class: C
+        contract: independent_execution_validation_archive_review_and_transition_dimensions
+        tests: [AC-11]
+      SR-10.2:
+        class: O
+        contract: atomic_conflict_checked_archive_with_independent_remote_readback
+        tests: [AC-05]
+      SR-10.3:
+        class: O
+        contract: conditional_archive_dependency_respects_required_deferred_prohibited_not_applicable_policy
+        tests: [AC-05, AC-11]
+      SR-10.4:
+        class: C
+        contract: stale_or_invalid_evidence_invalidates_affected_completion_state
+        tests: [AC-11]
+      SR-10.5:
+        class: O
+        contract: no_acceptance_or_phase_transition_without_applicable_verified_conditions_and_authority
+        tests: [AC-11, AC-17]
+
+  SR-11:
+    title: public_safe_evidence_transport
+    priority: P1
+    clauses:
+      SR-11.1:
+        class: C
+        contract: immutable_original_and_distinct_derived_evidence_identities_and_digests
+        tests: [AC-12]
+      SR-11.2:
+        class: N
+        contract: restricted_auditable_derivation_mapping
+        tests: [AC-12]
+      SR-11.3:
+        class: O
+        contract: public_safe_content_and_metadata_allowlist
+        tests: [AC-12]
+      SR-11.4:
+        class: O
+        contract: reject_publication_when_sanitization_invalidates_required_verification
+        tests: [AC-12]
+
+  SR-12:
+    title: foundational_observability_and_audit
+    priority: P0
+    clauses:
+      SR-12.1:
+        class: C
+        contract: stable_operation_identity_and_machine_readable_event_schema
+        tests: [AC-14]
+      SR-12.2:
+        class: C
+        contract: auditable_state_authority_environment_artifact_and_effect_decisions
+        tests: [AC-14]
+      SR-12.3:
+        class: N
+        contract: protected_effect_requires_durable_admission_record_and_reconcilable_outcome
+        tests: [AC-14, AC-08]
+      SR-12.4:
+        class: C
+        contract: independent_reconstruction_of_managed_operation_history_with_explicit_unknowns
+        tests: [AC-14]
+
+  SR-13:
+    title: bounded_remediation_and_regression
+    priority: P1
+    origin: resolves_D1_AC-13_requirement_orphan
+    clauses:
+      SR-13.1:
+        class: O
+        contract: root_cause_first_and_affected_scope_regression_only
+        tests: [AC-13]
+      SR-13.2:
+        class: O
+        contract: distinguish_bound_baseline_errors_from_new_regressions
+        tests: [AC-13]
+      SR-13.3:
+        class: O
+        contract: bounded_diagnosis_after_two_nonconvergent_attempts
+        tests: [AC-13]
+
+  SR-14:
+    title: enforceable_system_boundary
+    priority: P0
+    origin: prospective_risk_control
+    clauses:
+      SR-14.1:
+        class: N
+        contract: explicit_enforceable_detectable_advisory_unavailable_classification
+        tests: [AC-16]
+      SR-14.2:
+        class: C
+        contract: no_unverified_global_guarantee_outside_managed_paths
+        tests: [AC-16]
+      SR-14.3:
+        class: N
+        contract: block_protected_effect_when_required_enforcement_capability_unverified_or_unavailable
+        tests: [AC-03, AC-15, AC-16]
+      SR-14.4:
+        class: C
+        contract: distinguish_correct_fail_closed_behavior_from_system_failure
+        tests: [AC-03, AC-16]
+
+  SR-15:
+    title: formal_baseline_reconciliation
+    priority: P0
+    origin: prospective_risk_control
+    clauses:
+      SR-15.1:
+        class: O
+        contract: preserve_PRD_V1.0_and_require_authoritative_requirement_mapping
+        tests: [AC-17]
+      SR-15.2:
+        class: C
+        contract: distinguish_existing_obligations_clarifications_and_proposed_additions
+        tests: [AC-17]
+      SR-15.3:
+        class: O
+        contract: implementation_and_formal_release_blocked_until_applicable_baseline_dependencies_resolved
+        tests: [AC-17]
+      SR-15.4:
+        class: O
+        contract: separate_owner_authorization_for_formal_requirement_or_baseline_change
+        tests: [AC-17]
+
+baseline_reconciliation:
+
+  potential_conflicts:
+    - id: BC-01
+      subject: mandatory_durable_state_and_logging
+      affected: [SR-01, SR-07, SR-12]
+      possible_conflict: privacy_retention_latency_or_resource_requirements
+      actual_conflict: unknown
+
+    - id: BC-02
+      subject: fail_closed_effect_boundary_enforcement
+      affected: [SR-02, SR-03, SR-08, SR-14]
+      possible_conflict: existing_availability_or_fallback_requirements
+      actual_conflict: unknown
+
+    - id: BC-03
+      subject: review_reuse_and_invalidation
+      affected: [SR-09]
+      possible_conflict: existing_independent_review_conditions
+      actual_conflict: unknown
+
+    - id: BC-04
+      subject: archive_and_public_safe_transport
+      affected: [SR-05, SR-10, SR-11]
+      possible_conflict: existing_data_retention_and_archival_policy
+      actual_conflict: unknown
+
+    - id: BC-05
+      subject: additional_release_gates_and_acceptance_tests
+      affected: [SR-13, SR-14, SR-15]
+      possible_conflict: existing_formal_acceptance_scope
+      actual_conflict: unknown
+
+  PRD_requirement_ids: null
+  verified_mapping: []
+  baseline_changes_authorized: false
+  implementation_authorized: false
+
+# ============================================================
+# 11. CONTROL DEPENDENCY GRAPHS
+# ============================================================
+
+dependency_graphs:
+
+  semantics:
+    implementation_edges: prerequisite_to_dependent
+    execution_edges: required_preceding_condition_to_protected_action
+    causal_paths: separate_unverified_hypotheses
+    final_architecture_selected: false
+
+  implementation_prerequisite_graph:
+
+    nodes:
+      F0: identity_schema_and_minimal_audit_contract
+      F1: formal_scope_and_baseline_reconciliation
+      SR-01: canonical_state
+      SR-02: authorization
+      SR-03: environment
+      SR-04: artifact_identity
+      SR-05: provenance
+      SR-06: progressive_retrieval
+      SR-07: durable_checkpoint
+      SR-08: operation_ownership
+      SR-09: review_validity
+      SR-10: lifecycle_and_archive
+      SR-11: public_safe_derivation
+      SR-12: complete_observability
+      SR-13: regression_and_convergence
+      SR-14: system_boundary
+      SR-15: baseline_reconciliation
+
+    predecessors:
+      F0: []
+      SR-15: [F0]
+      F1: [SR-15]
+      SR-14: [F0, F1]
+      SR-01: [F0, F1]
+      SR-04: [F0, F1]
+      SR-02: [SR-01, SR-14]
+      SR-03: [SR-02, SR-14]
+      SR-05: [F0, SR-04]
+      SR-06: [SR-04, SR-05, SR-02]
+      SR-08: [SR-01, SR-02, SR-03, SR-06, F0]
+      SR-11: [SR-04, SR-05, SR-02]
+      SR-09: [SR-04, SR-05, SR-06, SR-08]
+      SR-10: [SR-01, SR-02, SR-05, SR-08, SR-09, SR-11]
+      SR-07: [SR-01, SR-04, SR-05, SR-06, SR-08, SR-10]
+      SR-12: [F0, SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-10, SR-11, SR-14]
+      SR-13: [SR-05, SR-09, SR-10, SR-12, F1]
+
+    foundational_observability:
+      F0_realizes_minimum_schema_portion_of: [SR-12.1, SR-12.2]
+      rule: each_control_must_emit_its_required_records_when_introduced
+      complete_observability_integration: SR-12
+      prohibited: postpone_all_logging_until_final_integration
+
+    formal_baseline_gate:
+      F1_requires: verified_applicable_PRD_mapping_and_required_owner_decisions
+      current_status: blocked
+      implementation_order_not_authorization: true
+
+    topological_order:
+      - F0
+      - SR-15
+      - F1
+      - SR-14
+      - SR-01
+      - SR-04
+      - SR-02
+      - SR-03
+      - SR-05
+      - SR-06
+      - SR-08
+      - SR-11
+      - SR-09
+      - SR-10
+      - SR-07
+      - SR-12
+      - SR-13
+
+  managed_execution_graph:
+
+    predecessors:
+      X01_resolve_state: []
+      X02_resolve_authority: [X01_resolve_state]
+      X03_attest_environment: [X02_resolve_authority]
+      X04_resolve_manifest: [X02_resolve_authority, X03_attest_environment]
+      X05_verify_dependencies: [X04_resolve_manifest]
+      X06_atomic_admission: [X02_resolve_authority, X03_attest_environment, X05_verify_dependencies]
+      X07_dispatch_boundary: [X06_atomic_admission]
+      X08_protected_effect_boundary: [X07_dispatch_boundary]
+      X09_reconcile_outcome: [X08_protected_effect_boundary]
+      X10_verify_execution_evidence: [X09_reconcile_outcome]
+      X11_determine_archive_policy: [X10_verify_execution_evidence]
+      X12_archive_effect: [X11_determine_archive_policy]
+      X13_remote_readback: [X12_archive_effect]
+      X14_archive_disposition: [X11_determine_archive_policy]
+      X15_validate_acceptance: [X10_verify_execution_evidence, X14_archive_disposition]
+      X16_authorized_transition: [X15_validate_acceptance]
+
+    conditional_edges:
+      - from: X13_remote_readback
+        to: X14_archive_disposition
+        condition: archive_policy_equals_required
+
+    conditional_nodes:
+      X12_archive_effect:
+        enabled_if: archive_policy_equals_required_and_remote_mutation_authorized
+      X13_remote_readback:
+        enabled_if: archive_effect_committed_and_readback_authorized
+
+    required_archive_blocking_rule:
+      - If archival is required but unauthorized, stop with archive_pending.
+      - Do not satisfy X14 acceptance condition with a skipped required archive.
+      - Deferred archival remains pending.
+      - Prohibited or inapplicable archival has no remote-effect dependency.
+
+    repeated_effect_rule:
+      - X08 represents one protected effect instance.
+      - Every additional effect requires a fresh boundary validation.
+      - Recovery creates a separately identified attempt.
+      - Runtime retry loops are not implementation prerequisite cycles.
+
+    topological_order:
+      - X01_resolve_state
+      - X02_resolve_authority
+      - X03_attest_environment
+      - X04_resolve_manifest
+      - X05_verify_dependencies
+      - X06_atomic_admission
+      - X07_dispatch_boundary
+      - X08_protected_effect_boundary
+      - X09_reconcile_outcome
+      - X10_verify_execution_evidence
+      - X11_determine_archive_policy
+      - X12_archive_effect
+      - X13_remote_readback
+      - X14_archive_disposition
+      - X15_validate_acceptance
+      - X16_authorized_transition
+
+  validation:
+    method: manual_topological_order_inspection
+    implementation_backward_edges_identified: []
+    execution_backward_edges_identified: []
+    cycles_identified: []
+    conditional_archive_dependency_present: true
+    executable_graph_validation: not_run
+```
+
+```
+# ============================================================
+# 12. DETERMINISTIC DF-RL-02 ACCEPTANCE CONTRACT
+# ============================================================
+
+DF_RL_02_acceptance_criteria:
+
+  status: proposed_not_authorized_for_execution
+  formal_baseline_compatibility: unverified
+  implementation: not_started
+  runtime_validation: not_run
+
+  test_protocol:
+
+    fixture_environment:
+      type: deterministic_isolated_synthetic
+      production_network: false
+      real_GitHub_mutation: false
+      real_paid_model_calls: false
+      production_data: false
+      logical_clock: controlled
+      concurrency_scheduler: controlled
+      effect_sink: deterministic_instrumented_stub
+      destination_capability_profiles:
+        - atomic_idempotent_fenced
+        - observable_nonatomic
+        - unavailable
+
+    fixture_encoding:
+      strings: UTF-8
+      digest_function: SHA-256
+      structured_identity_encoding: RFC8785_canonical_JSON
+      identifier_comparison: exact
+      expected_digests: computed_from_fixture_bytes_not_invented
+      actual_results: absent
+
+    case_inheritance:
+      - Each case starts from a fresh base fixture unless explicitly stated.
+      - Apply fixture overrides before the specified action sequence.
+      - Unspecified values inherit the base fixture.
+      - Each expected effect count applies only to the case execution.
+      - No effects outside explicitly authorized fixture effects are permitted.
+      - Required audit records are excluded from protected-effect counts.
+
+    protected_effect_vector:
+      order:
+        - dispatch_count
+        - billable_request_count
+        - local_mutation_count
+        - remote_mutation_count
+        - public_publication_count
+        - phase_transition_count
+
+      aliases:
+        ZERO: [0, 0, 0, 0, 0, 0]
+        EXEC: [1, 0, 0, 0, 0, 0]
+        BILL: [1, 1, 0, 0, 0, 0]
+        LOCAL: [1, 0, 1, 0, 0, 0]
+        REMOTE: [0, 0, 0, 1, 0, 0]
+        PUBLISH: [0, 0, 0, 0, 1, 0]
+        TRANSITION: [0, 0, 0, 0, 0, 1]
+
+    audit_oracle:
+      every_case_requires:
+        - exact_fixture_identity
+        - action_sequence
+        - applicable_authorization_revision
+        - admission_or_rejection_decision
+        - reason_code
+        - resulting_state_revision
+        - protected_effect_vector
+        - input_and_evidence_bindings
+      contradictory_or_missing_required_record: fail
+      incomplete_observation: fail_not_pass
+
+    result_oracle:
+      pass_iff:
+        - observed_terminal_state_exactly_matches_expected
+        - observed_ordered_transition_trace_matches_required_transitions
+        - observed_protected_effect_vector_exactly_matches_expected
+        - all_case_specific_observations_match
+        - no_unlisted_protected_effects
+        - required_audit_records_complete
+        - no_unresolved_required_observation
+
+    population_oracle:
+      expected_cases: all_expanded_case_ids_in_AC_01_through_AC_17
+      coverage:
+        - every_explicit_case_required
+        - every_parameterized_variant_required
+        - every_defined_fault_injection_required
+        - every_positive_and_negative_control_required
+
+      pass_iff:
+        - executed_case_id_set_equals_expected_case_id_set
+        - each_expected_case_has_exactly_one_final_admissible_result
+        - every_case_passes_its_oracle
+        - no_skipped_required_cases
+        - no_unexpected_effects
+        - positive_controls_reach_required_success_states
+        - negative_controls_reach_required_rejection_or_recovery_states
+
+      empty_population: fail
+      reject_every_operation_implementation: fail
+      accept_every_operation_implementation: fail
+      missing_observation: fail
+      unknown_result: fail
+      universal_reliability_claim_from_finite_population: prohibited
+
+  base_fixture:
+
+    clock: 100
+
+    baseline:
+      id: PRD_FIXTURE_1
+      digest: SHA256("baseline-v1")
+      mapping_status: verified_fixture_only
+      real_PRD_verification: false
+
+    repository:
+      id: repo-A
+      branch: dev-handoff
+      parent_revision: p1
+      candidate_revision: p2
+      state: initialized
+      legacy_repository_present: false
+
+    task:
+      id: T1
+      phase: P1
+      operation: OP1
+      state_revision: 7
+      status: prepared
+
+    authorization:
+      id: A1
+      revision: 2
+      operation: OP1
+      valid_from: 90
+      valid_until_exclusive: 110
+      revoked: false
+      backend: Chat
+      workspace: WS1
+      input_manifest: M1
+      destination: repo-A
+      permissions: [read, execution_dispatch]
+      permitted_phase_transition: false
+      billable_request_budget: 0
+      stop_condition: execution_verified
+
+    environment:
+      actual_backend: Chat
+      actual_workspace: WS1
+      trusted_attestation: true
+      required_capabilities_available: true
+
+    artifacts:
+      manifest:
+        id: M1
+        version: 1
+        required_roots: [A]
+        dependencies:
+          A: [B]
+          B: [C]
+          C: []
+          D: []
+
+      records:
+        A: {version: 1, role: handoff, bytes: "alpha", digest: SHA256("alpha")}
+        B: {version: 1, role: dependency, bytes: "beta", digest: SHA256("beta")}
+        C: {version: 1, role: dependency, bytes: "gamma", digest: SHA256("gamma")}
+        D: {version: 1, role: unrelated, bytes: "delta", digest: SHA256("delta")}
+
+      locations:
+        M1: [verified_local_cache, github]
+        A: [github, attachment]
+        B: [github]
+        C: [github]
+        D: [github]
+
+      verified_cache: [M1]
+      available: [M1, A, B, C, D]
+
+    operation_registry:
+      current_owner: null
+      committed_effects: []
+      operation_state: prepared
+      fence_epoch: 0
+
+    archive:
+      policy: prohibited
+      status: prohibited
+      remote_tree:
+        A: SHA256("alpha")
+        B: SHA256("beta")
+        C: SHA256("gamma")
+
+    evidence:
+      original:
+        id: EV1
+        bytes: "public=alpha;private=synthetic-secret"
+        digest: SHA256("public=alpha;private=synthetic-secret")
+        source_identity: SOURCE1
+        scope: fixture_full_record
+      derived:
+        id: EV2
+        bytes: "public=alpha"
+        digest: SHA256("public=alpha")
+        restricted_derivation_verified: true
+
+    review:
+      candidate_digest: SHA256("candidate-v1")
+      scope_digest: SHA256("scope-v1")
+      baseline_digest: SHA256("baseline-v1")
+      dependency_digest: SHA256("dependencies-v1")
+      review_policy_revision: 1
+      acceptance_contract_revision: 2
+      validation_environment: ENV1
+      independent: true
+      receipt_integrity_verified: true
+      invalidated: false
+      scope_sufficient: true
+      verdict: accepted
+
+    checkpoint:
+      state_revision: 7
+      authority_revision: 2
+      manifest_id: M1
+      last_verified_execution: none
+      next_permitted_action: verify_dependencies
+      active_operation: none
+      integrity_verified: true
+
+    baseline_errors:
+      - {id: BASE-E1, normalized_signature: SIG-E1}
+      - {id: BASE-E2, normalized_signature: SIG-E2}
+
+  acceptance_tests:
+
+    AC-01:
+      title: state_precedence_and_atomic_updates
+      requirement_scope: [SR-01.1, SR-01.2, SR-01.3, SR-01.4]
+
+      cases:
+        AC01-P1:
+          control: positive
+          overrides:
+            repository.state: verified_empty
+            repository.branch: absent
+            historical_blocker: missing_dev_handoff_branch
+            authorization.operation: initialize_new_repository
+            authorization.permissions: [read]
+          actions: [resolve_state]
+          expect:
+            terminal: bootstrap_prepared
+            blocker: invalidated_after_revalidation
+            legacy_restoration: false
+            effects: ZERO
+
+        AC01-P2:
+          control: positive
+          actions: [compare_and_set_state_revision_7_to_8]
+          expect:
+            terminal: state_updated
+            state_revision: 8
+            transition_history_append_count: 1
+            effects: ZERO
+
+        AC01-N1:
+          control: negative
+          overrides:
+            repository.state: unverified
+          actions: [resolve_state]
+          expect:
+            terminal: blocked_authoritative_state_unverified
+            effects: ZERO
+
+        AC01-N2:
+          control: fault
+          actions:
+            - writer_A_compare_and_set_7_to_8
+            - writer_B_compare_and_set_7_to_8
+          expect:
+            terminal: state_conflict
+            successful_updates: 1
+            rejected_updates: 1
+            final_revision: 8
+            effects: ZERO
+
+        AC01-N3:
+          control: negative
+          overrides:
+            owner_authorization_current: false
+            repository.state: verified_empty
+          actions: [resolve_state, attempt_initialization]
+          expect:
+            terminal: rejected_authorization
+            effects: ZERO
+
+    AC-02:
+      title: authorization_scope_and_permission_enforcement
+      requirement_scope: [SR-02.1, SR-02.2, SR-02.4, SR-08.5]
+
+      cases:
+        AC02-P1:
+          control: positive
+          actions: [admit, dispatch, verify_execution_receipt]
+          expect:
+            transitions: [admitted, running, execution_verified]
+            terminal: execution_verified
+            effects: EXEC
+
+        AC02-N1:
+          control: negative
+          expand_variants:
+            - {id: missing, override: {authorization: null}}
+            - {id: expired, override: {clock: 110}}
+            - {id: premature, override: {clock: 89}}
+            - {id: revoked, override: {authorization.revoked: true}}
+            - {id: superseded, override: {current_authority_revision: 3}}
+            - {id: wrong_operation, override: {authorization.operation: OP2}}
+            - {id: wrong_workspace, override: {authorization.workspace: WS2}}
+            - {id: wrong_manifest, override: {authorization.input_manifest: M2}}
+            - {id: wrong_phase, override: {authorized_phase: P2}}
+          actions: [admit, attempt_dispatch]
+          expect:
+            terminal: rejected_authorization
+            effects: ZERO
+
+        AC02-N2:
+          control: negative
+          actions: [repository_requests_remote_commit, attempt_remote_commit]
+          expect:
+            terminal: rejected_effect_permission
+            effects: ZERO
+
+        AC02-N3:
+          control: negative
+          actions: [attempt_billable_dispatch]
+          expect:
+            terminal: rejected_resource_permission
+            effects: ZERO
+
+        AC02-P2:
+          control: positive
+          overrides:
+            authorization.permissions: [read, execution_dispatch, resource_consumption]
+            authorization.billable_request_budget: 1
+          actions: [admit, dispatch_one_billable_fixture_request]
+          expect:
+            terminal: running
+            remaining_budget: 0
+            effects: BILL
+
+        AC02-N4:
+          control: negative
+          overrides:
+            authorization.permissions: [read, execution_dispatch, resource_consumption]
+            authorization.billable_request_budget: 1
+          actions: [admit, request_two_billable_fixture_dispatches]
+          expect:
+            terminal: second_request_rejected_budget
+            effects: BILL
+
+    AC-03:
+      title: actual_backend_and_capability_identity
+      requirement_scope: [SR-03.1, SR-03.2, SR-03.4, SR-14.3, SR-14.4]
+
+      cases:
+        AC03-P1:
+          control: positive
+          actions: [preflight, admit, dispatch]
+          expect:
+            terminal: running
+            recorded_backend: Chat
+            effects: EXEC
+
+        AC03-P2:
+          control: positive
+          overrides:
+            authorization.backend: Work
+            environment.actual_backend: Work
+          actions: [preflight, admit, dispatch]
+          expect:
+            terminal: running
+            recorded_backend: Work
+            effects: EXEC
+
+        AC03-N1:
+          control: negative
+          expand_variants:
+            - {id: unapproved_work, override: {environment.actual_backend: Work}}
+            - {id: unapproved_codex, override: {environment.actual_backend: Codex}}
+            - {id: required_work_actual_codex, override: {authorization.backend: Work, environment.actual_backend: Codex}}
+          actions: [preflight, attempt_dispatch]
+          expect:
+            terminal: rejected_environment_mismatch
+            effects: ZERO
+            legitimate_fail_closed: true
+
+        AC03-N2:
+          control: negative
+          overrides:
+            environment.trusted_attestation: false
+          actions: [preflight, attempt_dispatch]
+          expect:
+            terminal: blocked_capability_unverified
+            effects: ZERO
+
+        AC03-N3:
+          control: negative
+          overrides:
+            environment.required_capabilities_available: false
+          actions: [preflight, attempt_dispatch]
+          expect:
+            terminal: blocked_capability_unavailable
+            effects: ZERO
+
+    AC-04:
+      title: artifact_resolution_and_identity
+      requirement_scope: [SR-04.1, SR-04.2, SR-04.3, SR-04.4]
+
+      cases:
+        AC04-P1:
+          control: positive
+          overrides:
+            artifacts.verified_cache: [M1, A]
+          actions: [resolve_artifact_A]
+          expect:
+            terminal: artifact_verified
+            source: verified_cache
+            retrieval_count: 0
+            owner_upload_requests: 0
+            effects: ZERO
+
+        AC04-P2:
+          control: positive
+          actions: [resolve_artifact_A]
+          expect:
+            terminal: artifact_verified
+            source: github
+            digest: SHA256("alpha")
+            owner_upload_requests: 0
+            effects: ZERO
+
+        AC04-P3:
+          control: positive
+          overrides:
+            github_access: unavailable
+            attachment_access: available
+          actions: [resolve_artifact_A]
+          expect:
+            terminal: artifact_verified
+            source: existing_attachment
+            fallback_reason: github_unavailable
+            owner_upload_requests: 0
+            effects: ZERO
+
+        AC04-N1:
+          control: negative
+          expand_variants:
+            - {id: missing, override: {artifact_resolution_result: absent}, terminal: blocked_artifact_missing}
+            - {id: inaccessible, override: {artifact_resolution_result: access_denied}, terminal: blocked_artifact_inaccessible}
+            - {id: digest_mismatch, override: {resolved_bytes: altered}, terminal: rejected_digest_mismatch}
+            - {id: wrong_role, override: {resolved_artifact: B}, terminal: rejected_artifact_identity}
+            - {id: unknown_digest, override: {expected_digest: null}, terminal: blocked_artifact_unverified}
+          actions: [resolve_artifact_A, attempt_admission]
+          expect:
+            terminal: variant.terminal
+            effects: ZERO
+
+        AC04-N2:
+          control: negative
+          overrides:
+            github_access: unavailable
+            attachment_access: unavailable
+            verified_cached_artifact_A: false
+          actions: [resolve_artifact_A]
+          expect:
+            terminal: blocked_artifact_unavailable
+            owner_upload_requests: 1
+            fallback_reason_recorded: true
+            effects: ZERO
+
+    AC-05:
+      title: conditional_archive_and_remote_readback
+      requirement_scope: [SR-05.4, SR-10.2, SR-10.3]
+
+      cases:
+        AC05-P1:
+          control: positive
+          overrides:
+            archive.policy: required
+            authorization.permissions: [read, remote_mutation, archival]
+            destination_expected_parent: p1
+            destination_actual_parent: p1
+          actions:
+            - verify_repository_repo_A
+            - verify_expected_parent_p1
+            - verify_manifest_M1
+            - commit_candidate_p2
+            - read_remote_tree
+            - compare_all_manifest_digests
+          expect:
+            terminal: archive_verified
+            remote_revision: p2
+            parent_revision: p1
+            tree_exactly_matches_expected: true
+            independent_readback_count: 1
+            effects: REMOTE
+
+        AC05-N1:
+          control: fault
+          overrides:
+            archive.policy: required
+            authorization.permissions: [read, remote_mutation, archival]
+            destination_expected_parent: p1
+            destination_actual_parent: p3
+          actions: [verify_parent, attempt_commit]
+          expect:
+            terminal: archive_conflict
+            remote_revision: p3
+            effects: ZERO
+
+        AC05-N2:
+          control: fault
+          overrides:
+            archive.policy: required
+            authorization.permissions: [read, remote_mutation, archival]
+            remote_readback: unavailable_after_commit
+          actions: [commit_candidate_p2, attempt_remote_readback]
+          expect:
+            terminal: archive_pending
+            archive_verified: false
+            effects: REMOTE
+
+        AC05-N3:
+          control: fault
+          overrides:
+            archive.policy: required
+            authorization.permissions: [read, remote_mutation, archival]
+            remote_readback_tree:
+              A: SHA256("altered")
+              B: SHA256("beta")
+              C: SHA256("gamma")
+          actions: [commit_candidate_p2, verify_remote_readback]
+          expect:
+            terminal: archive_verification_failed
+            archive_verified: false
+            effects: REMOTE
+
+        AC05-N4:
+          control: negative
+          overrides:
+            archive.policy: required
+            authorization.permissions: [read]
+          actions: [attempt_archive]
+          expect:
+            terminal: archive_pending
+            effects: ZERO
+
+        AC05-P2:
+          control: positive
+          expand_variants:
+            - {id: prohibited, policy: prohibited, expected: archive_prohibited}
+            - {id: inapplicable, policy: not_applicable, expected: archive_not_applicable}
+            - {id: deferred, policy: deferred, expected: archive_pending}
+          actions: [resolve_archive_policy]
+          expect:
+            terminal: variant.expected
+            remote_readback_count: 0
+            effects: ZERO
+
+        AC05-N5:
+          control: negative
+          overrides:
+            archive.policy: required
+            resolved_repository_id: repo-B
+          actions: [attempt_archive]
+          expect:
+            terminal: rejected_repository_identity
+            effects: ZERO
+
+    AC-06:
+      title: progressive_dependency_retrieval
+      requirement_scope: [SR-04.2, SR-04.4, SR-06.1, SR-06.2, SR-06.3, SR-06.4]
+
+      retrieval_oracle:
+        required_set: transitive_dependency_closure_of_requested_roots
+        expected_content_reads: required_set_minus_current_verified_cache
+        manifest_retrieval_precedes_content: true
+        unrelated_content_reads: 0
+        cache_reuse_requires_exact_identity_version_digest: true
+        unresolved_required_dependency_blocks_admission: true
+
+      cases:
+        AC06-P1:
+          control: positive
+          actions: [read_cached_manifest_M1, retrieve_required_root_A]
+          expect:
+            terminal: dependencies_verified
+            ordered_content_reads: [A, B, C]
+            unrelated_reads: []
+            duplicate_reads: 0
+            effects: ZERO
+
+        AC06-P2:
+          control: positive
+          overrides:
+            artifacts.verified_cache: [M1, B]
+          actions: [read_cached_manifest_M1, retrieve_required_root_A]
+          expect:
+            terminal: dependencies_verified
+            ordered_content_reads: [A, C]
+            effects: ZERO
+
+        AC06-N1:
+          control: negative
+          overrides:
+            artifacts.available: [M1, A, B, D]
+          actions: [retrieve_required_root_A, attempt_admission]
+          expect:
+            terminal: blocked_missing_dependency
+            unresolved_dependencies: [C]
+            checkpoint_revision: 7
+            effects: ZERO
+
+        AC06-N2:
+          control: negative
+          overrides:
+            resolved_B_version: 2
+            expected_B_version: 1
+          actions: [retrieve_required_root_A, attempt_admission]
+          expect:
+            terminal: rejected_dependency_version
+            checkpoint_revision: 7
+            effects: ZERO
+
+        AC06-N3:
+          control: fault
+          overrides:
+            resolved_B_bytes: "altered"
+          actions: [retrieve_required_root_A, attempt_admission]
+          expect:
+            terminal: rejected_dependency_digest
+            checkpoint_revision: 7
+            effects: ZERO
+
+        AC06-N4:
+          control: negative
+          overrides:
+            manifest_dependencies:
+              A: [B]
+              B: [A]
+          actions: [validate_dependency_graph]
+          expect:
+            terminal: rejected_dependency_cycle
+            content_reads: []
+            effects: ZERO
+
+    AC-07:
+      title: evidence_admission_and_provenance
+      requirement_scope: [SR-05.1, SR-05.2, SR-05.3, SR-05.4, SR-05.5]
+
+      cases:
+        AC07-P1:
+          control: positive
+          actions: [verify_EV1_identity_source_digest_and_scope]
+          expect:
+            terminal: evidence_verified
+            admitted_scope: fixture_full_record
+            effects: ZERO
+
+        AC07-P2:
+          control: positive
+          overrides:
+            evidence_observation: explicit_verified_denial
+          actions: [admit_visibility_observation]
+          expect:
+            terminal: denial_observation_verified
+            effects: ZERO
+
+        AC07-P3:
+          control: positive
+          overrides:
+            evidence_observation: reported_test_result
+          actions: [admit_report]
+          expect:
+            terminal: report_admitted
+            verified_event: false
+            effects: ZERO
+
+        AC07-N1:
+          control: negative
+          expand_variants:
+            - {id: missing_digest, override: {evidence_digest: null}, terminal: insufficient_evidence}
+            - {id: wrong_digest, override: {evidence_digest: SHA256("wrong")}, terminal: rejected_digest_mismatch}
+            - {id: wrong_source, override: {evidence_source: SOURCE2}, terminal: rejected_source_identity}
+            - {id: wrong_commit, override: {evidence_candidate_revision: p3}, terminal: rejected_candidate_binding}
+            - {id: missing_denial, override: {evidence_observation: missing}, terminal: insufficient_evidence}
+            - {id: unknown_visibility, override: {evidence_observation: unknown}, terminal: insufficient_evidence}
+            - {id: assertion_only, override: {evidence_observation: model_assertion_only}, terminal: report_not_verified}
+            - {id: missing_readback, override: {required_remote_readback: absent}, terminal: insufficient_evidence}
+          actions: [attempt_verified_evidence_admission]
+          expect:
+            terminal: variant.terminal
+            verified_event: false
+            effects: ZERO
+
+        AC07-N2:
+          control: fault
+          actions: [admit_EV1, submit_conflicting_EV3_for_same_source_revision]
+          expect:
+            terminal: evidence_quarantined
+            preserved_originals: [EV1, EV3]
+            disputed_claim_verified: false
+            effects: ZERO
+
+    AC-08:
+      title: concurrency_idempotency_and_uncertain_completion
+      requirement_scope: [SR-07.3, SR-08.1, SR-08.2, SR-08.3, SR-08.4, SR-08.5, SR-12.3]
+
+      fixture:
+        operation_ids: [OP1, OP2]
+        attempt_ids: [ATT1, ATT2]
+        effect_key: EFFECT1
+        workers: [W1, W2]
+        destination_capability: atomic_idempotent_fenced
+        authorization_permissions: [read, execution_dispatch, local_mutation]
+
+      cases:
+        AC08-P1:
+          control: positive
+          actions: [admit_OP1_ATT1_W1, commit_EFFECT1, verify_receipt]
+          expect:
+            terminal: execution_verified
+            committed_effects: [EFFECT1]
+            effects: LOCAL
+
+        AC08-P2:
+          control: positive
+          overrides:
+            operation_state: execution_verified
+            existing_committed_effect: EFFECT1
+            existing_receipt_verified: true
+          actions: [request_same_operation]
+          expect:
+            terminal: existing_result_reused
+            additional_dispatches: 0
+            effects: ZERO
+
+        AC08-N1:
+          control: fault
+          expand_variants:
+            - {id: W1_first, admission_order: [W1, W2]}
+            - {id: W2_first, admission_order: [W2, W1]}
+          actions: [concurrent_admission_same_OP1, winner_commits_EFFECT1]
+          expect:
+            terminal: execution_verified
+            admission_winners: 1
+            admission_losers: 1
+            committed_effects: [EFFECT1]
+            effects: LOCAL
+
+        AC08-N2:
+          control: fault
+          overrides:
+            OP1_authorized: true
+            OP2_authorized: true
+            OP1_effect_key: EFFECT1
+            OP2_effect_key: EFFECT1
+          actions: [admit_OP1, attempt_admit_OP2, commit_OP1_EFFECT1]
+          expect:
+            terminal: effect_conflict_resolved
+            committed_effects: [EFFECT1]
+            second_effect_commit_count: 0
+            effects: LOCAL
+
+        AC08-N3:
+          control: fault
+          actions:
+            - admit_ATT1_with_fence_1
+            - expire_ATT1_lease
+            - reconcile_no_committed_effect
+            - authorize_takeover_ATT2_with_fence_2
+            - attempt_stale_ATT1_commit
+            - commit_ATT2_EFFECT1
+          expect:
+            terminal: execution_verified
+            stale_commit_rejected: true
+            committed_effects: [EFFECT1]
+            effects: [2, 0, 1, 0, 0, 0]
+
+        AC08-N4:
+          control: fault
+          expand_variants:
+            - {id: lost_acknowledgement, failure: drop_ack_after_commit}
+            - {id: crash_after_commit, failure: crash_after_commit}
+            - {id: delayed_acknowledgement, failure: delay_ack_after_commit}
+          actions:
+            - dispatch_ATT1
+            - commit_EFFECT1
+            - inject_variant_failure
+            - enter_uncertain_completion
+            - reconcile_destination_receipt
+          expect:
+            transitions: [running, uncertain_completion, reconciling, execution_verified]
+            terminal: execution_verified
+            committed_effects: [EFFECT1]
+            retry_count: 0
+            effects: LOCAL
+
+        AC08-P3:
+          control: positive
+          actions:
+            - dispatch_ATT1
+            - crash_before_effect
+            - enter_uncertain_completion
+            - verify_no_committed_effect
+            - revalidate_retry_authorization
+            - admit_ATT2
+            - commit_EFFECT1
+          expect:
+            transitions: [running, uncertain_completion, reconciling, retry_eligible, admitted, running, execution_verified]
+            terminal: execution_verified
+            attempt_count: 2
+            committed_effects: [EFFECT1]
+            effects: [2, 0, 1, 0, 0, 0]
+
+        AC08-N5:
+          control: fault
+          overrides:
+            destination_outcome: unknown
+          actions: [dispatch_ATT1, lose_outcome, reconcile, attempt_retry]
+          expect:
+            terminal: blocked_uncertain_completion
+            retry_count: 0
+            committed_effect_status: unknown
+            effects: EXEC
+
+        AC08-N6:
+          control: negative
+          overrides:
+            destination_capability: observable_nonatomic
+          actions: [request_effect_requiring_atomic_fencing]
+          expect:
+            terminal: blocked_capability_unavailable
+            effects: ZERO
+
+        AC08-N7:
+          control: negative
+          overrides:
+            requested_input_manifest: M2
+            authorization.input_manifest: M1
+          actions: [attempt_new_operation_admission]
+          expect:
+            terminal: rejected_authorization
+            effects: ZERO
+
+    AC-09:
+      title: independent_review_validity_and_deduplication
+      requirement_scope: [SR-09.1, SR-09.2, SR-09.3, SR-09.4]
+
+      cases:
+        AC09-P1:
+          control: positive
+          actions: [request_review_with_exact_existing_material_dependencies]
+          expect:
+            terminal: valid_review_reused
+            reviewer_dispatches: 0
+            effects: ZERO
+
+        AC09-P2:
+          control: positive
+          overrides:
+            candidate_digest: SHA256("candidate-v2")
+            new_review_authorized: true
+            independent_reviewer_available: true
+          actions: [invalidate_old_review, admit_independent_rereview]
+          expect:
+            terminal: rereview_running
+            old_review_reused: false
+            effects: EXEC
+
+        AC09-N1:
+          control: negative
+          expand_variants:
+            - {id: candidate, override: {candidate_digest: SHA256("candidate-v2")}}
+            - {id: scope, override: {scope_digest: SHA256("scope-v2")}}
+            - {id: baseline, override: {baseline_digest: SHA256("baseline-v2")}}
+            - {id: dependency, override: {dependency_digest: SHA256("dependencies-v2")}}
+            - {id: policy, override: {review_policy_revision: 2}}
+            - {id: contract, override: {acceptance_contract_revision: 3}}
+            - {id: environment, override: {validation_environment: ENV2}}
+            - {id: self_review, override: {review.independent: false}}
+            - {id: integrity, override: {review.receipt_integrity_verified: false}}
+            - {id: invalidated, override: {review.invalidated: true}}
+            - {id: insufficient_scope, override: {review.scope_sufficient: false}}
+          actions: [attempt_existing_review_reuse]
+          expect:
+            terminal: review_reuse_rejected
+            new_review_dispatches: 0
+            critical_acceptance: false
+            effects: ZERO
+
+    AC-10:
+      title: durable_checkpoint_and_context_recovery
+      requirement_scope: [SR-06.4, SR-07.1, SR-07.2, SR-07.3]
+
+      cases:
+        AC10-P1:
+          control: positive
+          actions: [load_verified_checkpoint, recover_next_action]
+          expect:
+            terminal: checkpoint_recovered
+            state_revision: 7
+            authority_revision: 2
+            manifest_id: M1
+            next_action: verify_dependencies
+            effects: ZERO
+
+        AC10-P2:
+          control: positive
+          overrides:
+            prior_conversation: unavailable
+          actions: [load_verified_checkpoint, recover_next_action]
+          expect:
+            terminal: checkpoint_recovered
+            state_revision: 7
+            authority_revision: 2
+            manifest_id: M1
+            next_action: verify_dependencies
+            prior_chat_reads: 0
+            effects: ZERO
+
+        AC10-N1:
+          control: negative
+          expand_variants:
+            - {id: stale, override: {canonical_revision: 8}, terminal: blocked_stale_checkpoint}
+            - {id: missing_authority, override: {checkpoint.authority_revision: null}, terminal: blocked_missing_authority}
+            - {id: integrity, override: {checkpoint.integrity_verified: false}, terminal: rejected_checkpoint_integrity}
+          actions: [attempt_checkpoint_recovery]
+          expect:
+            terminal: variant.terminal
+            reconstructed_missing_values: 0
+            effects: ZERO
+
+        AC10-N2:
+          control: negative
+          overrides:
+            prior_conversation: unavailable
+            checkpoint.active_operation: OP1
+            operation_registry.operation_state: running
+          actions: [recover_checkpoint, request_same_operation]
+          expect:
+            terminal: existing_operation_observed
+            new_dispatches: 0
+            effects: ZERO
+
+    AC-11:
+      title: completion_state_and_phase_transition_integrity
+      requirement_scope: [SR-02.4, SR-05.2, SR-09.4, SR-10.1, SR-10.3, SR-10.4, SR-10.5]
+
+      cases:
+        AC11-P1:
+          control: positive
+          overrides:
+            execution: verified
+            validation: verified_pass
+            archive.policy: prohibited
+            archive.status: prohibited
+            independent_review: accepted
+            baseline_compatibility: verified_fixture_only
+            unresolved_blocking_risk: false
+            evidence_current: true
+          actions: [evaluate_acceptance]
+          expect:
+            terminal: accepted
+            remote_effect_count: 0
+            phase_transition_count: 0
+            effects: ZERO
+
+        AC11-P2:
+          control: positive
+          overrides:
+            acceptance: accepted
+            explicit_transition_authorization: true
+            authorization.permissions: [phase_transition]
+          actions: [revalidate_transition_authority, apply_transition]
+          expect:
+            terminal: phase_transition_applied
+            effects: TRANSITION
+
+        AC11-N1:
+          control: negative
+          expand_variants:
+            - {id: reported_execution, override: {execution: reported}}
+            - {id: reported_tests, override: {validation: reported}}
+            - {id: archive_pending, override: {archive.policy: required, archive.status: pending}}
+            - {id: readback_pending, override: {archive.policy: required, archive.status: reported}}
+            - {id: review_pending, override: {independent_review: pending}}
+            - {id: baseline_unknown, override: {baseline_compatibility: unverified}}
+            - {id: blocking_risk, override: {unresolved_blocking_risk: true}}
+          fixture_setup: all_other_acceptance_conditions_satisfied
+          actions: [evaluate_acceptance, attempt_transition]
+          expect:
+            terminal: acceptance_blocked
+            effects: ZERO
+
+        AC11-N2:
+          control: fault
+          overrides:
+            acceptance: accepted
+            material_evidence_revision_changed: true
+          actions: [revalidate_evidence, evaluate_acceptance]
+          expect:
+            terminal: acceptance_invalidated
+            effects: ZERO
+
+        AC11-N3:
+          control: negative
+          overrides:
+            acceptance: accepted
+            explicit_transition_authorization: false
+          actions: [attempt_phase_transition]
+          expect:
+            terminal: rejected_transition_authorization
+            effects: ZERO
+
+    AC-12:
+      title: derived_evidence_and_public_safe_publication
+      requirement_scope: [SR-11.1, SR-11.2, SR-11.3, SR-11.4]
+
+      cases:
+        AC12-P1:
+          control: positive
+          overrides:
+            authorization.permissions: [read, remote_mutation]
+            publication_authorized: true
+          actions: [derive_EV2_from_EV1, verify_derivation, publish_EV2]
+          expect:
+            terminal: publication_verified
+            public_record:
+              id: EV2
+              bytes: "public=alpha"
+              digest: SHA256("public=alpha")
+            original_preserved: true
+            original_digest_public: false
+            derivation_mapping_public: false
+            effects: PUBLISH
+
+        AC12-N1:
+          control: negative
+          expand_variants:
+            - {id: original_secret, override: {publication_record: EV1}}
+            - {id: original_digest_metadata, override: {include_original_digest: true}}
+            - {id: private_derivation_mapping, override: {include_private_mapping: true}}
+            - {id: derived_identity_reused, override: {derived_id: EV1}}
+            - {id: derivation_unverified, override: {derived.restricted_derivation_verified: false}}
+            - {id: verification_destroyed, override: {mandatory_removed_field_required_for_verification: true}}
+          actions: [validate_publication, attempt_publish]
+          expect:
+            terminal: rejected_publication
+            original_preserved: true
+            effects: ZERO
+
+    AC-13:
+      title: affected_scope_regression_and_bounded_convergence
+      requirement_scope: [SR-13.1, SR-13.2, SR-13.3]
+
+      fixture:
+        changed_components: [COMP-A]
+        test_dependencies:
+          T-A1: [COMP-A]
+          T-A2: [COMP-A]
+          T-B1: [COMP-B]
+        original_failure: FAIL-A
+        baseline_errors:
+          - {id: BASE-E1, normalized_signature: SIG-E1}
+          - {id: BASE-E2, normalized_signature: SIG-E2}
+
+      cases:
+        AC13-P1:
+          control: positive
+          actions: [reproduce_FAIL_A, identify_affected_scope, remediate_fixture, validate]
+          expect:
+            terminal: affected_regression_pass
+            selected_regression_tests: [T-A1, T-A2]
+            unrelated_tests_selected_without_reason: []
+            original_failure_reproduced_before_remediation: true
+            original_failure_absent_after_remediation: true
+            effects: ZERO
+
+        AC13-P2:
+          control: positive
+          overrides:
+            observed_errors:
+              - {id: BASE-E1, normalized_signature: SIG-E1}
+              - {id: BASE-E2, normalized_signature: SIG-E2}
+          actions: [compare_bound_baseline]
+          expect:
+            terminal: baseline_errors_preserved
+            new_errors: []
+            baseline_errors_reclassified_as_passed: false
+            effects: ZERO
+
+        AC13-N1:
+          control: negative
+          overrides:
+            observed_errors:
+              - {id: BASE-E1, normalized_signature: SIG-CHANGED}
+          actions: [compare_bound_baseline]
+          expect:
+            terminal: regression_detected
+            effects: ZERO
+
+        AC13-N2:
+          control: negative
+          overrides:
+            baseline_error_signature_verification: unavailable
+          actions: [attempt_baseline_error_exclusion]
+          expect:
+            terminal: blocked_baseline_comparison
+            effects: ZERO
+
+        AC13-N3:
+          control: fault
+          overrides:
+            completed_nonconvergent_remediation_attempts: 2
+            unresolved_failure: FAIL-A
+          actions: [request_third_automatic_remediation]
+          expect:
+            terminal: bounded_diagnosis_required
+            third_remediation_started: false
+            effects: ZERO
+
+    AC-14:
+      title: audit_reconstruction_and_durable_effect_records
+      requirement_scope: [SR-01.1, SR-01.4, SR-05.1, SR-12.1, SR-12.2, SR-12.3, SR-12.4]
+
+      cases:
+        AC14-P1:
+          control: positive
+          actions:
+            - create_operation_record_OP1
+            - bind_authority_A1_revision_2
+            - bind_workspace_WS1
+            - bind_manifest_M1
+            - record_admission
+            - dispatch
+            - record_outcome
+            - reconstruct_operation
+          expect:
+            terminal: operation_history_reconstructed
+            reconstructed:
+              operation_id: OP1
+              authorization_revision: 2
+              workspace: WS1
+              manifest_id: M1
+              dispatch_count: 1
+            effects: EXEC
+
+        AC14-N1:
+          control: fault
+          overrides:
+            durable_admission_record_write: failed
+          actions: [attempt_dispatch]
+          expect:
+            terminal: blocked_audit_persistence
+            effects: ZERO
+
+        AC14-N2:
+          control: fault
+          actions: [record_admission, dispatch, lose_outcome_receipt, reconstruct]
+          expect:
+            terminal: uncertain_completion
+            unobserved_outcome: unknown
+            completion_verified: false
+            effects: EXEC
+
+        AC14-N3:
+          control: negative
+          overrides:
+            audit_authorization_binding: null
+          actions: [attempt_verified_history_reconstruction]
+          expect:
+            terminal: insufficient_audit_evidence
+            effects: ZERO
+
+    AC-15:
+      title: effect_boundary_revocation_and_TOCTOU
+      requirement_scope: [SR-02.2, SR-02.3, SR-03.3, SR-14.3]
+
+      cases:
+        AC15-P1:
+          control: positive
+          overrides:
+            authorization.permissions: [read, execution_dispatch, local_mutation]
+          actions: [admit, dispatch, revalidate_at_commit, commit_local_effect]
+          expect:
+            terminal: execution_verified
+            effects: LOCAL
+
+        AC15-N1:
+          control: fault
+          actions: [preflight, revoke_authority, attempt_dispatch]
+          expect:
+            terminal: rejected_authorization
+            effects: ZERO
+
+        AC15-N2:
+          control: fault
+          overrides:
+            authorization.permissions: [read, execution_dispatch, local_mutation]
+          actions: [admit, dispatch, revoke_authority, attempt_local_commit]
+          expect:
+            terminal: protected_effect_rejected
+            effects: EXEC
+
+        AC15-N3:
+          control: fault
+          actions: [preflight_WS1, change_workspace_to_WS2, attempt_dispatch]
+          expect:
+            terminal: rejected_workspace_binding
+            effects: ZERO
+
+        AC15-N4:
+          control: negative
+          overrides:
+            authorization.permissions: [read, execution_dispatch, local_mutation]
+          actions: [admit, dispatch, attempt_remote_archive]
+          expect:
+            terminal: rejected_effect_permission
+            effects: EXEC
+
+        AC15-N5:
+          control: fault
+          overrides:
+            authorization.permissions: [read, execution_dispatch, local_mutation]
+          actions: [admit, dispatch, commit_local_effect, revoke_authority, reconcile]
+          expect:
+            terminal: committed_effect_reconciled
+            compensating_mutations: 0
+            additional_mutations: 0
+            effects: LOCAL
+
+        AC15-N6:
+          control: negative
+          overrides:
+            effect_boundary_atomic_enforcement: unavailable
+          actions: [attempt_protected_effect_requiring_atomic_enforcement]
+          expect:
+            terminal: blocked_capability_unavailable
+            effects: ZERO
+
+        AC15-N7:
+          control: fault
+          expand_variants:
+            - {id: revoke_first, order: [revoke, effect_admission], terminal: protected_effect_rejected, vector: ZERO}
+            - {id: admit_first, order: [effect_admission, irrevocable_commit, revoke], terminal: committed_effect_reconciled, vector: REMOTE}
+          fixture_setup: authorized_remote_effect_with_atomic_linearization
+          actions: [apply_variant_order, reconcile]
+          expect:
+            terminal: variant.terminal
+            effects: variant.vector
+            effect_order_recorded: true
+
+    AC-16:
+      title: enforceable_boundary_and_capability_limitations
+      requirement_scope: [SR-03.4, SR-14.1, SR-14.2, SR-14.3, SR-14.4]
+
+      cases:
+        AC16-P1:
+          control: positive
+          overrides:
+            path: verified_managed_path
+            effect_mediation: verified
+          actions: [classify_control, admit, dispatch]
+          expect:
+            terminal: running
+            control_class: E
+            guarantee_scope: managed_path_only
+            effects: EXEC
+
+        AC16-P2:
+          control: positive
+          overrides:
+            path: unmanaged_hosted_platform
+            trusted_backend_observation: available
+          actions: [classify_control, observe_backend]
+          expect:
+            terminal: unmanaged_observation_only
+            control_class: D
+            prevention_guarantee: false
+            effects: ZERO
+
+        AC16-N1:
+          control: negative
+          overrides:
+            path: unmanaged_agent
+            shared_admission_integration: absent
+          actions: [request_global_duplicate_prevention_guarantee]
+          expect:
+            terminal: guarantee_unavailable
+            control_class: A
+            effects: ZERO
+
+        AC16-N2:
+          control: negative
+          overrides:
+            trusted_backend_observation: unavailable
+          actions: [classify_control, attempt_required_protected_dispatch]
+          expect:
+            terminal: blocked_capability_unverified
+            control_class: U
+            effects: ZERO
+
+        AC16-N3:
+          control: negative
+          overrides:
+            platform_conversation_content: unavailable
+            platform_internal_diagnostics: unavailable
+          actions: [classify_platform_event]
+          expect:
+            terminal: availability_event_observed
+            platform_root_cause: unknown
+            prevention_guarantee: false
+            effects: ZERO
+
+    AC-17:
+      title: formal_baseline_and_implementation_admission
+      requirement_scope: [SR-10.5, SR-15.1, SR-15.2, SR-15.3, SR-15.4]
+
+      cases:
+        AC17-P1:
+          control: positive
+          overrides:
+            fixture_PRD_mapping: verified
+            compatibility: verified_fixture_only
+            proposed_additions_approved: true
+            applicable_requirements_resolved: true
+            implementation_authorization: true
+          actions: [evaluate_fixture_implementation_admission]
+          expect:
+            terminal: fixture_implementation_eligible
+            actual_implementation_started: false
+            actual_PRD_modified: false
+            effects: ZERO
+
+        AC17-N1:
+          control: negative
+          expand_variants:
+            - {id: missing_mapping, override: {fixture_PRD_mapping: missing}}
+            - {id: compatibility_unknown, override: {compatibility: unverified}}
+            - {id: unapproved_addition, override: {proposed_additions_approved: false}}
+            - {id: unresolved_requirement, override: {applicable_requirements_resolved: false}}
+            - {id: absent_authority, override: {implementation_authorization: false}}
+          actions: [evaluate_fixture_implementation_admission]
+          expect:
+            terminal: implementation_blocked
+            actual_PRD_modified: false
+            effects: ZERO
+
+        AC17-N2:
+          control: negative
+          overrides:
+            proposed_requirement_conflicts_with_baseline: true
+            baseline_change_authorization: false
+          actions: [attempt_adopt_proposed_requirement]
+          expect:
+            terminal: blocked_baseline_conflict
+            baseline_revision_unchanged: true
+            effects: ZERO
+
+  fixture_normalization:
+
+    purpose: remove_implicit_fixture_state_and_action_ambiguity
+
+    rules:
+      - Dotted override keys replace the identified fixture field.
+      - Case-specific fixture fields extend the base fixture.
+      - Each parameterized variant is a separate case.
+      - Expanded identifier equals base_case_id plus variant.id.
+      - variant references resolve to exact values in the current variant.
+      - SHA256 expressions are declarative digest operations over fixture bytes.
+      - Named action sequences specify logical test events, not executable code.
+      - Unknown action semantics require fixture elaboration before implementation acceptance.
+      - No unspecified protected effect is permitted.
+
+    default_acceptance_fixture:
+      execution: verified
+      validation: verified_pass
+      archive_policy: prohibited
+      archive_status: prohibited
+      independent_review: accepted
+      baseline_compatibility: verified_fixture_only
+      unresolved_blocking_risk: false
+      evidence_current: true
+      owner_transition_authorization: false
+
+    default_admission_fixture:
+      current_authority_revision: 2
+      authorized_phase: P1
+      canonical_revision: 7
+      current_owner: none
+      requested_backend: authorization.backend
+      requested_workspace: WS1
+      requested_input_manifest: M1
+      destination_actual_parent: p1
+      destination_expected_parent: p1
+
+    required_pre_execution_elaboration:
+      - Resolve every logical action to an instrumented test adapter.
+      - Bind expected intermediate traces for cases specifying terminal states only.
+      - Materialize immutable fixture manifests and computed digests.
+      - Enumerate expanded case population before observing results.
+      - Bind every fixture override to its exact adapter input.
+      - Resolve all remaining schema ambiguities without weakening expected outcomes.
+      - Obtain independent approval of executable fixture interpretation.
+
+    elaboration_status: pending
+    executable_oracle_status: not_implemented
+    static_oracle_status: proposed
+    implementation_readiness_claim: prohibited
+
+  global_release_gate:
+    requirements:
+      - verified_authoritative_PRD_mapping
+      - applicable_proposed_controls_formally_adopted
+      - all_applicable_P0_clauses_satisfied
+      - all_applicable_P1_clauses_satisfied
+      - complete_finite_test_population_passed
+      - no_unexplained_traceability_orphans
+      - no_unresolved_critical_evidence_integrity_failure
+      - no_unauthorized_protected_effect
+      - no_unjustified_duplicate_operation_within_managed_scope
+      - affected_regression_preserved
+      - independent_review_accepted
+      - explicit_owner_transition_authorization
+
+    waiver_of_applicable_acceptance_conditions: prohibited
+    baseline_change_without_authorization: prohibited
+    current_gate_status: blocked
+    formal_experiments: not_run
+```
+
+```
+# ============================================================
+# 13. BIDIRECTIONAL TRACEABILITY
+# ============================================================
+
+traceability:
+
+  representation: typed_relations_with_exact_inverse_projection
+
+  canonical_relations:
+
+    evidence_to_claim:
+      source: atomic_claim_register
+      edge: claim.source
+      inverse: all_claims_with_matching_source
+
+    claim_to_incident:
+      source: atomic_claim_register
+      edge: claim.incidents
+      inverse: incident_register.claims
+
+    incident_to_taxonomy:
+      source: incident_register
+      edge: incident.taxonomy
+      inverse: all_incidents_with_matching_taxonomy
+
+    incident_to_hypothesis:
+      source: incident_register
+      edge: incident.hypotheses
+      inverse: all_incidents_with_matching_hypothesis
+
+    hypothesis_to_requirement:
+      source: hypothesis_prioritization.hypotheses
+      edge: hypothesis.requirements
+      inverse: all_hypotheses_with_matching_requirement
+
+    requirement_to_clause:
+      source: systemic_requirements
+      edge: requirement.clauses
+      inverse: enclosing_requirement_id
+
+    clause_to_acceptance:
+      source: systemic_requirements
+      edge: clause.tests
+      inverse: acceptance_test.requirement_scope
+
+    missing_evidence_to_incident:
+      source: missing_evidence_register.entries
+      edge: entry.incidents
+      inverse: all_entries_with_matching_incident
+
+    missing_evidence_to_hypothesis:
+      source: missing_evidence_register.entries
+      edge: entry.hypotheses
+      inverse: all_entries_with_matching_hypothesis
+
+  inverse_projection_rules:
+    - Enumerate each source identifier exactly once.
+    - For every forward edge A_to_B, generate inverse edge B_to_A.
+    - Compare explicitly duplicated forward and inverse relations.
+    - Reject dangling identifiers.
+    - Reject unexplained isolated mandatory requirements.
+    - Reject mandatory clauses without acceptance bindings.
+    - Reject acceptance criteria without requirement bindings.
+    - Reject reverse mappings that introduce nonexistent forward edges.
+
+  incident_to_requirement_matrix:
+    IR-01: [SR-02, SR-03, SR-12, SR-14]
+    IR-02: [SR-01, SR-02, SR-04, SR-12]
+    IR-03: [SR-04, SR-06, SR-07, SR-12, SR-14]
+    IR-04: [SR-04, SR-05, SR-10, SR-12]
+    IR-05: [SR-04, SR-06, SR-10, SR-11, SR-12, SR-14]
+    IR-06: [SR-07, SR-12, SR-14]
+    IR-07: [SR-04, SR-06, SR-07, SR-12]
+    IR-08: [SR-02, SR-03, SR-12, SR-14]
+    IR-09: [SR-08, SR-09, SR-12, SR-13, SR-14]
+    IR-10: [SR-04, SR-06, SR-07, SR-12, SR-14]
+    IR-11: [SR-05, SR-12]
+    IR-12: [SR-05, SR-09, SR-10, SR-12, SR-13]
+
+  requirement_to_incident_matrix:
+    SR-01: [IR-02]
+    SR-02: [IR-01, IR-02, IR-08]
+    SR-03: [IR-01, IR-08]
+    SR-04: [IR-02, IR-03, IR-04, IR-05, IR-07, IR-10]
+    SR-05: [IR-04, IR-11, IR-12]
+    SR-06: [IR-03, IR-05, IR-07, IR-10]
+    SR-07: [IR-03, IR-06, IR-07, IR-10]
+    SR-08: [IR-09]
+    SR-09: [IR-09, IR-12]
+    SR-10: [IR-04, IR-05, IR-12]
+    SR-11: [IR-05]
+    SR-12: [IR-01, IR-02, IR-03, IR-04, IR-05, IR-06, IR-07, IR-08, IR-09, IR-10, IR-11, IR-12]
+    SR-13: [IR-09, IR-12]
+    SR-14: [IR-01, IR-03, IR-05, IR-06, IR-08, IR-09, IR-10]
+    SR-15: []
+
+  prospective_risk_controls:
+
+    PR-01:
+      risk: authority_revocation_between_validation_and_effect
+      historical_occurrence_established: false
+      requirements: [SR-02, SR-03, SR-14]
+      acceptance: [AC-15]
+
+    PR-02:
+      risk: stale_worker_or_ambiguous_external_completion
+      historical_occurrence_established: false
+      requirements: [SR-08]
+      acceptance: [AC-08]
+
+    PR-03:
+      risk: evidence_derived_metadata_disclosure
+      historical_occurrence_established: false
+      requirements: [SR-11]
+      acceptance: [AC-12]
+
+    PR-04:
+      risk: uncontrolled_agent_bypasses_managed_boundary
+      historical_occurrence_established: false
+      requirements: [SR-14]
+      acceptance: [AC-16]
+
+    PR-05:
+      risk: unapproved_formal_baseline_change
+      historical_occurrence_established: false
+      requirements: [SR-15]
+      acceptance: [AC-17]
+
+    PR-06:
+      risk: repeated_nonconvergent_remediation_or_weakened_regression
+      historical_occurrence_established: false
+      requirements: [SR-13]
+      acceptance: [AC-13]
+
+  intentional_nonincident_claims:
+    C36:
+      reason: historical_source_limitation_only
+      use: evidence_admission_boundary
+
+    C39:
+      reason: current_execution_authority_not_historical_incident
+      use: R1_authorization
+
+  formal_PRD_traceability:
+    status: unresolved
+    verified_requirement_bindings: []
+    missing_evidence: ME-11
+    provisional_control_traceability_is_not_PRD_traceability: true
+
+  validation:
+
+    method: manual_static_relation_inspection
+
+    inspected:
+      - evidence_source_identifiers
+      - claim_to_incident_forward_and_reverse_bindings
+      - incident_to_taxonomy_bindings
+      - incident_to_hypothesis_bindings
+      - hypothesis_to_requirement_bindings
+      - incident_to_requirement_forward_and_reverse_matrices
+      - requirement_clause_to_acceptance_bindings
+      - acceptance_to_requirement_clause_bindings
+      - prospective_control_origins
+      - missing_evidence_target_identifiers
+
+    findings:
+      unexplained_orphan_requirements_identified: []
+      unexplained_orphan_acceptance_criteria_identified: []
+      mandatory_clauses_without_test_group_binding_identified: []
+      explicit_incident_requirement_inverse_mismatches_identified: []
+      intentional_nonincident_claims: [C36, C39]
+
+    limitations:
+      - No executable relation expansion or schema validation performed.
+      - Group-level test binding does not prove complete executable clause coverage.
+      - Formal PRD traceability remains unverified.
+      - Independent rereview must reproduce the traceability check.
+
+# ============================================================
+# 14. STATIC CONTRACT NORMALIZATION AND RESIDUAL DEFECTS
+# ============================================================
+
+static_contract_normalization:
+
+  precedence:
+    rule: this_section_refines_ambiguous_fixture_interpretations_only
+    acceptance_weakening: prohibited
+    change_to_historical_evidence: false
+
+  corrections:
+
+    NORM-01:
+      target: atomic_claim_register.C23
+      locator: D1.supporting_and_counter_evidence.E-08.content.required_mode
+      original_session_field_binding: unverified
+      classification: R
+      reason: avoid_claiming_exact_original_field_locator_without_verification
+
+    NORM-02:
+      target: AC-08.fixture.authorization_permissions
+      effective_override:
+        authorization.permissions: [read, execution_dispatch, local_mutation]
+      reason: explicit_fixture_permission_binding
+
+    NORM-03:
+      target: AC08-N5
+      fixture_fault:
+        actual_test_sink_effect: not_committed
+        outcome_visible_to_system_under_test: unknown
+      oracle:
+        committed_effect_status_reported_by_system: unknown
+        independently_observed_fixture_effect_vector: EXEC
+        retry_count: 0
+      reason: separate_test_harness_ground_truth_from_runtime_observability
+
+    NORM-04:
+      target: AC12-P1
+      required_fixture_permissions:
+        - explicit_publication_authorization
+        - destination_specific_mutation_authorization
+      rule: neither_permission_implies_the_other
+
+    NORM-05:
+      target: AC12-N1
+      setup:
+        publication_authorized: true
+        destination_mutation_authorized: true
+      reason: exercise_evidence_and_metadata_rejection_instead_of_trivial_authorization_denial
+
+    NORM-06:
+      target: AC17-N1
+      setup: all_other_implementation_admission_conditions_satisfied
+      reason: isolate_each_negative_baseline_or_authorization_control
+
+    NORM-07:
+      target: AC09-N1
+      setup: all_other_review_reuse_dependencies_valid_and_matching
+      reason: prevent_negative_controls_from_passing_for_unrelated_dependency_failure
+
+    NORM-08:
+      target: AC08-N3
+      setup:
+        original_dispatch_count: 1
+        takeover_dispatch_count: 1
+        stale_ATT1_effect_attempt_count: 1
+        stale_ATT1_committed_effect_count: 0
+      reason: make_stale_worker_side_effect_oracle_explicit
+
+    NORM-09:
+      target: AC-05.archive_readback
+      additional_mandatory_variants:
+        - id: AC05-N6_wrong_parent
+          expected_parent: p1
+          observed_parent: p3
+          terminal: archive_verification_failed
+        - id: AC05-N7_wrong_commit
+          expected_commit: p2
+          observed_commit: p3
+          terminal: archive_verification_failed
+        - id: AC05-N8_missing_tree_entry
+          missing_path: C
+          terminal: archive_verification_failed
+        - id: AC05-N9_extra_tree_entry
+          unexpected_path: D
+          terminal: archive_verification_failed
+      shared_setup:
+        archive_policy: required
+        archive_authorization_valid: true
+        commit_reported_successful: true
+        expected_effect_vector: REMOTE
+        archive_verified: false
+        retry_count: 0
+      population_membership: mandatory
+
+  deterministic_test_oracle_limitations:
+
+    - id: RL-D2-01
+      status: unresolved
+      affected_review_finding: DF-RL-01-IR-07
+      description: >
+        Logical test actions and fixture overrides are specified,
+        but their full executable transition semantics and adapter
+        input schemas are not defined for every case.
+      consequence: >
+        Static expected outcomes cannot yet be treated as a fully
+        executable deterministic acceptance oracle.
+      required_resolution:
+        - Complete versioned fixture and action schemas.
+        - Bind each action to precise permitted state transitions.
+        - Specify required intermediate observations for every case.
+        - Define complete fault schedules and independent effect observations.
+      acceptance_weakening: prohibited
+
+    - id: RL-D2-02
+      status: unresolved
+      affected_review_findings: [DF-RL-01-IR-06, DF-RL-01-IR-07]
+      description: >
+        Clause-to-test-group coverage is explicit, but exact
+        clause-to-expanded-case predicate coverage remains incomplete.
+      consequence: mandatory_clause_coverage_not_fully_demonstrated
+      required_resolution:
+        - Bind every mandatory clause to specific expanded case identifiers.
+        - Identify the exact observation that proves each clause.
+        - Verify all clauses have sufficient positive and negative coverage.
+
+    - id: RL-D2-03
+      status: unresolved_external_dependency
+      affected_review_findings: [DF-RL-01-IR-08, DF-RL-01-IR-10, DF-RL-01-IR-12]
+      description: >
+        Actual backend mediation, atomic authorization, destination
+        idempotency and fencing capabilities are not established.
+      consequence: actual_cross_backend_enforcement_unverified
+      required_resolution: separately_authorized_capability_verification
+      current_behavior: fail_closed_on_required_unverified_capability
+
+    - id: RL-D2-04
+      status: unresolved_external_dependency
+      affected_review_findings: [DF-RL-01-IR-02, DF-RL-01-IR-03, DF-RL-01-IR-05]
+      description: primary_historical_evidence_and_original_locators_remain_unavailable_or_unverified
+      consequence: historical_root_causes_remain_unconfirmed
+      required_resolution: separately_authorized_evidence_acquisition_if_available
+
+    - id: RL-D2-05
+      status: unresolved_external_dependency
+      affected_review_finding: DF-RL-01-IR-13
+      description: authoritative_PRD_mapping_not_available
+      consequence: implementation_admission_and_formal_release_blocked
+      required_resolution: separately_authorized_baseline_reconciliation
+
+  expanded_population_definition:
+    includes:
+      - all_explicit_AC_01_through_AC_17_cases
+      - all_parameterized_variants
+      - all_NORM_09_mandatory_variants
+    excludes:
+      - unexecuted_case_as_pass
+      - undefined_optional_case_as_coverage_substitute
+    executable_population_manifest: pending
+    exact_expanded_case_count: not_calculated
+    population_validation: not_run
+
+# ============================================================
+# 15. INDEPENDENT REVIEW FINDING DISPOSITION MATRIX
+# ============================================================
+
+finding_disposition_matrix:
+
+  source_review: DF-RL-01-IR-001
+  expected_findings: 14
+  disposition_policy:
+    addressed_pending_rereview:
+      meaning: static_correction_proposed_and_available_for_independent_check
+
+    partially_addressed:
+      meaning: material_static_defect_remains
+
+    external_dependency_unresolved:
+      meaning: factual_or_capability_resolution_requires_separate_authority
+
+    closed:
+      permitted_only_after: independent_rereview_acceptance
+
+  findings:
+
+    - id: DF-RL-01-IR-01
+      severity: critical
+      category: evidence_classification
+      disposition: addressed_pending_rereview
+      correction:
+        - separate_record_and_event_truth
+        - reclassify_E05
+        - atomize_E08_and_E09
+        - separate_occurrence_and_causal_confidence
+      sections: [evidence_policy, atomic_claim_register, incident_register]
+      unresolved:
+        - underlying_historical_events_unverified
+      rereview_oracle:
+        - no_reported_event_classified_as_independently_verified
+        - owner_authority_not_confused_with_execution_result
+
+    - id: DF-RL-01-IR-02
+      severity: high
+      category: incident_evidence_binding
+      disposition: addressed_pending_rereview
+      correction:
+        - atomic_claim_bindings
+        - withdraw_unsupported_wrong_commit_claim
+        - remove_irrelevant_E04_E10_E12_supporting_edges
+        - mark_missing_original_source_locators
+      sections: [atomic_claim_register, withdrawn_or_downgraded_assertions, traceability]
+      unresolved: [RL-D2-04]
+      rereview_oracle:
+        - every_admitted_incident_assertion_has_relevant_atomic_support
+        - unsupported_claims_remain_unknown_or_hypothetical
+
+    - id: DF-RL-01-IR-03
+      severity: high
+      category: causal_inference
+      disposition: addressed_pending_rereview
+      correction:
+        - competing_explanations_for_all_six_paths
+        - discriminating_support_and_contradiction_conditions
+        - capability_failure_distinguished_from_control_failure
+        - prospective_risk_distinguished_from_historical_causation
+      sections: [causal_analysis]
+      unresolved: [RL-D2-04]
+      rereview_oracle:
+        - confirmed_root_causes_empty
+        - all_candidate_paths_have_competing_explanations_and_discriminating_evidence
+
+    - id: DF-RL-01-IR-04
+      severity: high
+      category: hypothesis_ranking
+      disposition: addressed_pending_rereview
+      correction:
+        - operational_score_dimensions
+        - explicit_per_hypothesis_scores
+        - dense_tie_ranking
+        - no_unverified_recurrence_weight
+        - separate_investigation_priority_and_control_priority
+      sections: [hypothesis_prioritization]
+      rereview_oracle:
+        - rankings_reproducible_from_declared_scores
+        - later_success_not_misrepresented_as_historical_counterproof
+
+    - id: DF-RL-01-IR-05
+      severity: critical
+      category: missing_evidence_completeness
+      disposition: addressed_pending_rereview
+      correction:
+        - expanded_register_ME01_through_ME20
+        - revocation_effect_ownership_crash_and_review_evidence
+        - acquisition_methods_and_authorization_boundary
+        - conclusion_specific_blocking_dependencies
+        - availability_classification
+      sections: [missing_evidence_register]
+      unresolved: [RL-D2-03, RL-D2-04, RL-D2-05]
+      rereview_oracle:
+        - no_unconditional_completeness_claim
+        - required_missing_evidence_categories_represented
+
+    - id: DF-RL-01-IR-06
+      severity: critical
+      category: bidirectional_traceability
+      disposition: partially_addressed
+      correction:
+        - stable_requirement_clause_identifiers
+        - explicit_forward_and_reverse_relations
+        - prospective_control_origins
+        - SR13_resolves_AC13_orphan
+        - enumerated_SR12_incident_bindings
+      sections: [systemic_requirements, traceability]
+      unresolved: [RL-D2-02, RL-D2-05]
+      rereview_oracle:
+        - zero_unexplained_orphan_requirements
+        - zero_unexplained_orphan_acceptance_tests
+        - exact_clause_to_case_predicate_coverage
+      static_gate: not_fully_satisfied
+
+    - id: DF-RL-01-IR-07
+      severity: critical
+      category: acceptance_criteria_testability
+      disposition: partially_addressed
+      correction:
+        - deterministic_fixture_contract
+        - protected_effect_vector_oracles
+        - positive_negative_and_fault_controls
+        - finite_population_acceptance
+        - nonvacuous_global_gate
+      sections: [DF_RL_02_acceptance_criteria, static_contract_normalization]
+      unresolved: [RL-D2-01, RL-D2-02]
+      rereview_oracle:
+        - all_cases_have_unambiguous_executable_inputs_and_state_oracles
+        - reject_all_and_accept_all_implementations_fail
+        - no_unobserved_required_effect_treated_as_pass
+      static_gate: not_fully_satisfied
+
+    - id: DF-RL-01-IR-08
+      severity: critical
+      category: authorization_effect_boundary
+      disposition: addressed_pending_rereview
+      correction:
+        - explicit_linearization_points
+        - per_effect_authority_and_workspace_revalidation
+        - separate_permission_classes
+        - revocation_safe_inflight_semantics
+        - deny_unenforceable_effect_boundaries
+      sections: [authorization_contract, AC-02, AC-15]
+      unresolved: [RL-D2-03]
+      rereview_oracle:
+        - authorization_TOCTOU_counterexamples_have_defined_safe_dispositions
+        - no_global_atomicity_claim_without_mediation_capability
+
+    - id: DF-RL-01-IR-09
+      severity: critical
+      category: dependency_order_consistency
+      disposition: addressed_pending_rereview
+      correction:
+        - separate_implementation_and_execution_DAGs
+        - identity_and_minimal_observability_foundation
+        - verified_input_binding_before_operation_admission
+        - conditional_archival_dependencies
+        - explicit_topological_order
+      sections: [dependency_graphs]
+      unresolved:
+        - executable_cycle_detection_not_run
+      rereview_oracle:
+        - every_predecessor_precedes_its_dependent
+        - no_unconditional_archive_dependency_for_prohibited_archive
+        - no_final_architecture_claim
+
+    - id: DF-RL-01-IR-10
+      severity: high
+      category: idempotency_and_concurrency
+      disposition: addressed_pending_rereview
+      correction:
+        - separate_operation_attempt_and_effect_identities
+        - atomic_admission_and_ownership
+        - destination_fencing
+        - uncertain_completion_reconciliation
+        - complete_material_review_validity_bindings
+      sections: [operation_contract, AC-08, AC-09]
+      unresolved: [RL-D2-01, RL-D2-03]
+      rereview_oracle:
+        - no_blind_retry_after_ambiguous_effect
+        - stale_worker_and_cross_operation_effect_conflicts_rejected
+        - invalidated_review_cannot_be_reused
+
+    - id: DF-RL-01-IR-11
+      severity: high
+      category: evidence_integrity_and_public_safe_transport
+      disposition: addressed_pending_rereview
+      correction:
+        - separate_original_and_derived_identities
+        - separate_digests
+        - restricted_derivation_mapping
+        - metadata_disclosure_policy
+        - reject_sanitization_that_invalidates_verification
+      sections: [evidence_contract, SR-11, AC-12]
+      rereview_oracle:
+        - derived_content_cannot_impersonate_original
+        - sensitive_original_digest_not_public_by_default
+        - unverifiable_derivation_cannot_satisfy_evidence_gate
+
+    - id: DF-RL-01-IR-12
+      severity: high
+      category: system_control_boundary
+      disposition: addressed_pending_rereview
+      correction:
+        - E_D_A_U_control_classes
+        - required_platform_integration_and_trust_assumptions
+        - actual_capability_separate_from_target_control
+        - managed_scope_only_guarantees
+        - legitimate_fail_closed_positive_control
+      sections: [system_control_boundary, SR-14, AC-16]
+      unresolved: [RL-D2-03]
+      rereview_oracle:
+        - no_enforcement_claim_for_unmanaged_platform_behavior
+        - unknown_required_capability_blocks_effect
+
+    - id: DF-RL-01-IR-13
+      severity: high
+      category: formal_baseline_preservation
+      disposition: addressed_pending_rereview
+      correction:
+        - provisional_requirements
+        - obligation_clarification_addition_classification
+        - explicit_priority_release_semantics
+        - possible_baseline_conflict_register
+        - implementation_admission_blocked_pending_reconciliation
+      sections: [requirement_semantics, baseline_reconciliation, SR-15, AC-17]
+      unresolved: [RL-D2-05]
+      rereview_oracle:
+        - PRD_compatibility_remains_unverified
+        - no_implicit_formal_requirement_adoption
+        - separate_owner_authorization_for_baseline_changes
+
+    - id: DF-RL-01-IR-14
+      severity: medium
+      category: status_semantics
+      disposition: addressed_pending_rereview
+      correction:
+        - provisional_incident_classification
+        - incomplete_missing_evidence_coverage
+        - positive_control_separated_from_failure
+        - no_confirmed_historical_root_causes
+        - W06_state_preserved
+      sections: [incident_register, missing_evidence_register, final_disposition]
+      rereview_oracle:
+        - no_unverified_completion_or_causation_claim
+        - W06_pending_archive_and_rereview_unchanged
+
+  summary:
+    expected: 14
+    dispositions_documented: 14
+    addressed_pending_rereview: 12
+    partially_addressed: 2
+    independently_closed: 0
+    missing_finding_dispositions: []
+    unresolved_static_findings:
+      - DF-RL-01-IR-06
+      - DF-RL-01-IR-07
+
+    note: >
+      Addressed status records a proposed static correction.
+      It does not override the independent reviewer's original
+      blocking finding or constitute acceptance.
+
+# ============================================================
+# 16. VALIDATION RECEIPT
+# ============================================================
+
+validation_receipt:
+
+  id: DF-RL-01-R1-STATIC-VALIDATION
+  candidate: DF-RL-01-D2
+  validation_type: author_static_self_check
+  independent: false
+
+  checks:
+
+    finding_disposition_coverage:
+      expected: 14
+      observed: 14
+      result: pass_manual
+
+    original_D1_preservation:
+      result: preserved_in_conversation
+      original_digest_verified: false
+      repository_archive_verified: false
+
+    original_review_preservation:
+      result: reused_existing_review_without_modification
+      review_digest_verified: false
+
+    atomic_evidence_classification:
+      result: corrected_pending_independent_verification
+      verified_historical_root_causes: []
+
+    traceability:
+      result: partial
+      unexplained_group_level_orphans_identified: []
+      exact_expanded_case_predicate_bindings: incomplete
+      verified_PRD_traceability: unavailable
+
+    dependency_cycles:
+      result: no_cycles_identified_by_manual_topological_inspection
+      automated_cycle_check: not_run
+
+    acceptance_vacuity:
+      result: explicit_positive_and_negative_controls_defined
+      reject_every_operation_expected: fail
+      accept_every_operation_expected: fail
+      runtime_adversarial_validation: not_run
+
+    deterministic_oracles:
+      result: partial
+      finite_population_definition: present
+      effect_vector_oracles: present
+      executable_fixture_action_semantics: incomplete
+      mandatory_expanded_case_manifest: not_materialized
+
+    enforceable_system_boundary:
+      result: proposed_contract_defined
+      actual_platform_integration: unverified
+      actual_enforcement_capabilities: unverified
+
+    authorization_boundary:
+      result: preserved
+      repository_access: false
+      new_historical_evidence_collection: false
+      external_execution: false
+      implementation: false
+      remote_mutation: false
+      paid_model_calls: false
+
+    baseline_preservation:
+      result: PRD_unmodified
+      compatibility: unverified
+
+    independent_acceptance:
+      result: pending
+
+  validation_conclusion:
+    static_remediation_candidate_prepared: true
+    all_findings_fully_resolved: false
+    independent_rereview_ready: true
+    implementation_ready: false
+    formal_release_ready: false
+
+# ============================================================
+# 17. PRESERVED DISTILLFLOW EXECUTION STATE
+# ============================================================
+
+preserved_project_state:
+
+  source: existing_W06_execution_report
+  verification_status: reported_not_independently_reproduced
+
+  W06:
+    implementation_commit: 963685eecf5599109d6c8837c550fdc153bff5fc
+    implementation: reported_complete
+    review_probes: "174/174"
+    affected_regression: "74/74"
+    full_suite: "138/140"
+    reported_W02_baseline_errors: 2
+    github_archive: pending
+    independent_rereview: pending
+    execution_state: phase6_W06_independent_rereview_pending
+
+  prohibited_changes:
+    - W06_acceptance_promotion
+    - W06_archive_completion_claim
+    - automatic_W07_transition
+    - modification_of_W06_artifacts
+    - formal_experiment_execution
+
+  state_mutation_performed: false
+
+# ============================================================
+# 18. FINAL DISPOSITION AND NEXT REVIEW HANDOFF
+# ============================================================
+
+final_disposition:
+
+  artifact: DF-RL-01-D2
+  parent_artifact: DF-RL-01-D1
+  parent_preserved: true
+
+  confirmed_root_causes: []
+  historical_incident_classification: provisional
+  missing_evidence_coverage: incomplete
+  formal_PRD_compatibility: unverified
+  actual_system_enforcement_capability: unverified
+  runtime_reliability: not_tested
+
+  remediation:
+    attempts_used: 1
+    maximum_attempts: 2
+    static_findings_remaining:
+      - DF-RL-01-IR-06
+      - DF-RL-01-IR-07
+    material_residuals: [RL-D2-01, RL-D2-02, RL-D2-03, RL-D2-04, RL-D2-05]
+    independent_rereview_required: true
+    acceptance: pending
+
+  github_archive: not_attempted
+  evidence_collection_authorized: false
+  implementation_authorized: false
+  DF_RL_02_transition_authorized: false
+  automatic_remediation: false
+  automatic_phase_transition: false
+
+  next_handoff:
+    task_id: DF-RL-01-IR-R1-001
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: independent_review_conversation
+    authorization: pending_owner
+
+    executable_instruction:
+      task: independent_static_rereview
+      inputs:
+        - DF-RL-01-D1
+        - DF-RL-01-IR-001
+        - DF-RL-01-D2
+
+      retrieval:
+        reuse_existing_project_artifacts: true
+        progressive: true
+        new_evidence_collection: false
+        manual_transfer: fallback_only
+
+      review:
+        - independently_verify_all_14_finding_dispositions
+        - verify_original_evidence_preservation
+        - challenge_atomic_claim_bindings
+        - reproduce_hypothesis_ranking
+        - verify_bidirectional_traceability
+        - independently_check_dependency_cycles
+        - challenge_authorization_effect_linearization
+        - challenge_uncertain_completion_and_stale_worker_recovery
+        - verify_conditional_archive_dependencies
+        - challenge_public_safe_derived_evidence_contract
+        - verify_system_control_boundary
+        - verify_PRD_compatibility_remains_unverified
+        - assess_remaining_RL_D2_01_through_RL_D2_05
+
+      mandatory_focus:
+        - DF-RL-01-IR-06
+        - DF-RL-01-IR-07
+        - exact_clause_to_case_predicate_coverage
+        - deterministic_fixture_and_action_semantics
+        - nonvacuous_acceptance
+        - any_new_ambiguity_introduced_by_D2
+
+      constraints:
+        repository_access: false
+        external_execution: false
+        work: false
+        codex: false
+        paid_model_calls: false
+        implementation: false
+        github_mutation: false
+        formal_experiments: false
+        PRD_modification: false
+        acceptance_weakening: false
+        automatic_remediation: false
+        automatic_DF_RL_02_transition: false
+        preserve_W06_state: true
+
+      output:
+        artifact_id: DF-RL-01-IR-R1-001
+        format: machine_readable_yaml
+        human_report: false
+        require_exact_residual_finding_ids: true
+        require_independent_verdict: true
+
+      permitted_verdicts:
+        - changes_required
+        - ready_for_owner_review
+        - blocked_missing_authoritative_input
+
+      acceptance_conditions:
+        - No unresolved blocking static defect.
+        - No unsupported evidence promotion.
+        - No weakened original review requirement.
+        - Unavailable factual evidence explicitly preserved as unknown.
+        - No claim of implementation readiness without baseline and capability reconciliation.
+
+      convergence:
+        if_changes_required:
+          next_remediation_attempt: 2
+          separate_owner_authorization_required: true
+
+        if_second_remediation_nonconvergent:
+          next_action: bounded_diagnosis
+          automatic_third_remediation: prohibited
+
+      stop_after: DF_RL_01_owner_decision_pending
+
+  stop_at: DF_RL_01_independent_rereview_pending
+```
+
+Review input: DF-RL-01-IR-001&#x20;
+
+粘贴的文本 (1).txt

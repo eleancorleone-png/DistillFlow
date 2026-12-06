@@ -1,0 +1,555 @@
+```
+review_receipt:
+  id: DF-RL-01-IR-R1-001
+  operation: independent_static_rereview
+  execution_mode: Chat
+  status: in_progress
+  authorization: granted
+  workspace: independent_review_conversation
+
+  preflight:
+    D1:
+      source_retrieved: true
+      declared_version: "1.0"
+      raw_sha256: supplied_not_recomputed
+
+    IR_001:
+      source_retrieved: true
+      declared_version: "1.0"
+      extracted_text_sha256: supplied_not_recomputed
+      raw_sha256: unavailable
+
+    D2:
+      source_retrieved: true
+      declared_version: "2.0"
+      raw_sha256: supplied_not_recomputed
+
+    historical_integrity: unverified
+    evidence_binding_tiers_preserved: true
+    previous_review:
+      preliminary_verdict: changes_required
+      formal_verdict: null
+      workspace_mismatch: historical_blocker
+      current_review_workspace: independent_review_conversation
+```
+
+```
+review_receipt:
+  id: DF-RL-01-IR-R1-001
+  operation: independent_static_rereview
+  status: completed
+  current_state: DF_RL_01_owner_decision_pending
+
+  execution:
+    model: GPT-6.2
+    reasoning: medium
+    mode: Chat
+    workspace: independent_review_conversation
+    workspace_match: true
+    independent_judgment: completed
+    repository_access: false
+    external_execution: false
+    work: false
+    codex: false
+    implementation: false
+    remediation: false
+    new_evidence_collection: false
+    github_mutation: false
+    paid_model_calls: false
+    formal_experiments: false
+    PRD_modification: false
+    automatic_phase_transition: false
+
+  evidence_binding_verification:
+
+    binding_receipt:
+      id: DF-RL-01-EVIDENCE-BINDING-R1
+      status: completed_with_tiered_bindings
+      prospective_baseline: established
+      historical_integrity: unverified
+
+    D1:
+      version: "1.0"
+      source_retrieved: true
+      duplicate_records: 2
+      extracted_text_characters: 47533
+      duplicate_extracted_text_equality: verified
+      raw_sha256:
+        expected: b28dbac8eff8dff7630c662e45505a2f7fa86bd941310a67d5a0affea97ebf8d
+        status: not_independently_verified
+      raw_byte_equivalence:
+        previous_receipt: reported_verified
+        current_review: not_independently_reproduced
+
+    IR_001:
+      version: "1.0"
+      source_retrieved: true
+      extracted_text_characters: 23943
+      extracted_text_sha256:
+        expected: 1756e3e96f0494d65167cfe5e40c1f24503a45198ab64baf0705ed190f9dc8a9
+        computed: 1756e3e96f0494d65167cfe5e40c1f24503a45198ab64baf0705ed190f9dc8a9
+        status: verified
+      raw_sha256: unavailable
+
+    D2:
+      version: "2.0"
+      source_retrieved: true
+      extracted_line_count: 4459
+      raw_sha256:
+        expected: b0b099e1a00f7e014a39f1aaedc25a9f70ff041747f42968c2ee20a17c86c2a1
+        status: not_independently_verified
+
+    previous_review_receipt:
+      id: DF-RL-01-IR-R1-001
+      binding: owner_supplied_conversation_content
+      independent_source_file_hash: unavailable
+      previous_status: blocked_by_workspace_mismatch
+      previous_preliminary_verdict: changes_required
+      previous_formal_verdict: null
+      current_workspace_mismatch: false
+
+    evidence_mismatch_detected: false
+    historical_integrity: unverified
+    unsupported_hash_verification_claims: prohibited
+
+  review_coverage:
+
+    evidence_classification: pass_static
+    incident_evidence_bindings: pass_static_with_unknowns
+    causal_inference_validity: pass_static
+    hypothesis_ranking: pass_static
+    missing_evidence_completeness: correctly_marked_incomplete
+    bidirectional_requirement_traceability: partial
+    acceptance_criteria_testability: partial
+    authorization_consistency: fail_static
+    dependency_order_consistency: pass_manual
+    scope_and_baseline_preservation: pass_static
+    residual_risk_completeness: incomplete
+    adversarial_counterexamples: completed
+    independent_judgment: completed
+
+  all_14_finding_dispositions:
+
+    - id: DF-RL-01-IR-01
+      severity: critical
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - D/O/R/V/H/U evidence distinctions are explicit.
+        - E-05 correctly downgraded to owner observation.
+        - E-08 separated into atomic claims.
+        - E-09 execution results remain reported.
+      unresolved: historical_event_verification
+      independently_closed: false
+
+    - id: DF-RL-01-IR-02
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Atomic claim-to-evidence bindings introduced.
+        - Unsupported wrong-commit assertion withdrawn.
+        - Irrelevant evidence edges removed.
+        - Unavailable original locators explicitly identified.
+      unresolved: RL-D2-04
+      independently_closed: false
+
+    - id: DF-RL-01-IR-03
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Six competing causal paths documented.
+        - Supporting and contradictory conditions specified.
+        - Capability limitations distinguished from control failures.
+        - Historical causation remains hypothetical.
+      confirmed_root_causes: []
+      independently_closed: false
+
+    - id: DF-RL-01-IR-04
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Operational scoring dimensions defined.
+        - All seven hypothesis scores independently reproducible.
+        - Dense ranking and tie handling consistent.
+        - Recurrence double-counting excluded.
+        - Investigation and control priorities separated.
+      ranking_status: provisionally_reproducible
+      independently_closed: false
+
+    - id: DF-RL-01-IR-05
+      severity: critical
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - ME-01 through ME-20 introduced.
+        - Acquisition methods and authorization boundaries specified.
+        - Conclusion-specific evidence dependencies represented.
+        - Missing evidence correctly remains incomplete.
+      unresolved:
+        - RL-D2-03
+        - RL-D2-04
+        - RL-D2-05
+      independently_closed: false
+
+    - id: DF-RL-01-IR-06
+      severity: critical
+      D2_disposition: partially_addressed
+      independent_disposition: partially_addressed
+      assessment:
+        - Stable requirement-clause identifiers introduced.
+        - Forward and reverse group-level mappings present.
+        - SR-13 resolves the AC-13 orphan.
+        - SR-12 incident mappings explicitly enumerated.
+        - No unexplained group-level orphan identified.
+      unresolved:
+        - RL-D2-02
+        - RL-D2-05
+      blocker: exact_clause_to_expanded_case_predicate_coverage
+      independently_closed: false
+
+    - id: DF-RL-01-IR-07
+      severity: critical
+      D2_disposition: partially_addressed
+      independent_disposition: partially_addressed
+      assessment:
+        - Deterministic fixture framework introduced.
+        - Positive, negative and fault controls present.
+        - Protected-effect vector framework introduced.
+        - Finite population and nonvacuity conditions defined.
+        - Fixture normalization rules introduced.
+      unresolved:
+        - RL-D2-01
+        - RL-D2-02
+      blockers:
+        - incomplete_action_transition_semantics
+        - incomplete_adapter_input_schemas
+        - incomplete_intermediate_observation_bindings
+        - expanded_population_manifest_not_materialized
+        - exact_expanded_case_count_not_calculated
+      independently_closed: false
+
+    - id: DF-RL-01-IR-08
+      severity: critical
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: partially_addressed
+      assessment:
+        - L0-L3 authorization linearization points introduced.
+        - Revocation and in-flight operation semantics specified.
+        - Permission classes separated.
+        - Dispatch and mutation boundaries addressed.
+        - Protected artifact-read authorization remains insufficiently specified.
+      unresolved:
+        - RL-D2-03
+        - DF-RL-01-IR-R1-01
+      independently_closed: false
+
+    - id: DF-RL-01-IR-09
+      severity: critical
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Separate implementation and execution DAGs introduced.
+        - Manual topological ordering independently checked.
+        - No cycle identified in either declared graph.
+        - Conditional archive dependencies preserved.
+        - No unconditional archive prerequisite for prohibited archival.
+      automated_cycle_validation: not_run
+      independently_closed: false
+
+    - id: DF-RL-01-IR-10
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Operation, attempt and effect identities separated.
+        - Atomic admission and ownership specified.
+        - Stale-worker fencing specified.
+        - Uncertain completion and reconciliation states defined.
+        - Review invalidation dependencies specified.
+      unresolved:
+        - RL-D2-01
+        - RL-D2-03
+      independently_closed: false
+
+    - id: DF-RL-01-IR-11
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Original and derived evidence identities separated.
+        - Independent digests specified.
+        - Restricted derivation mapping introduced.
+        - Public metadata disclosure restrictions defined.
+        - Unverifiable derivation rejected.
+      independently_closed: false
+
+    - id: DF-RL-01-IR-12
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Enforceable, detectable, advisory and unavailable classes introduced.
+        - Managed-path guarantee boundaries specified.
+        - Unknown capabilities fail closed.
+        - Unmanaged platform behavior excluded from enforcement guarantees.
+      unresolved: RL-D2-03
+      independently_closed: false
+
+    - id: DF-RL-01-IR-13
+      severity: high
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Requirements classified as obligations, clarifications and additions.
+        - P0/P1 semantics defined.
+        - Potential baseline conflicts documented.
+        - Implementation blocked pending authoritative PRD reconciliation.
+      unresolved: RL-D2-05
+      independently_closed: false
+
+    - id: DF-RL-01-IR-14
+      severity: medium
+      D2_disposition: addressed_pending_rereview
+      independent_disposition: addressed_pending_rereview
+      assessment:
+        - Incident classification correctly provisional.
+        - Missing evidence coverage correctly incomplete.
+        - Positive controls separated from failures.
+        - W06 state preserved without acceptance promotion.
+      independently_closed: false
+
+  independent_disposition_summary:
+    expected_findings: 14
+    addressed_pending_rereview: 11
+    partially_addressed: 3
+    independently_closed: 0
+    missing_dispositions: 0
+
+    deviation_from_D2_declared_summary:
+      D2_addressed_pending_rereview: 12
+      D2_partially_addressed: 2
+      independent_addressed_pending_rereview: 11
+      independent_partially_addressed: 3
+      reason: IR08_protected_read_residual
+
+  newly_identified_defects:
+
+    - id: DF-RL-01-IR-R1-01
+      severity: critical
+      status: residual_confirmed
+      category: protected_read_authorization_and_effect_observability
+      origin: previous_preliminary_review_independently_confirmed
+
+      defects:
+
+        - id: READ-01
+          description: >
+            artifact_read is explicitly classified as a protected
+            effect, but no explicit read-specific authorization
+            linearization boundary is defined.
+
+        - id: READ-02
+          description: >
+            L0-L3 define admission, dispatch/resource consumption,
+            mutation commit and phase transition. They do not
+            unambiguously define authorization at each protected
+            artifact-read boundary.
+
+        - id: READ-03
+          description: >
+            X04_resolve_manifest and X05_verify_dependencies precede
+            X06_atomic_admission. Their associated retrieval actions
+            are not explicitly bound to a read-specific authorization
+            admission decision.
+
+        - id: READ-04
+          description: >
+            The protected-effect vector contains dispatch, billable
+            request, local mutation, remote mutation, publication
+            and phase-transition counters, but no artifact-read
+            or external-request counter.
+
+        - id: READ-05
+          description: >
+            AC04 and AC06 contain actual artifact retrieval/read
+            operations while expecting effects ZERO. AC06 records
+            content-read order but does not establish a general
+            read-authorization and protected-effect oracle.
+
+        - id: READ-06
+          description: >
+            No explicit negative control establishes that an
+            otherwise available artifact read is rejected when
+            read permission is missing, revoked, expired or bound
+            to the wrong resource.
+
+      consequences:
+        - protected_read_authorization_not_deterministically_testable
+        - unauthorized_read_absence_not_provable
+        - external_request_effect_observability_incomplete
+        - global_acceptance_oracle_incomplete
+
+      required_resolution:
+        - Define an explicit linearization point for every protected read.
+        - Bind read authorization to authority revision and exact resource identity.
+        - Define the mapping between permission classes and protected effects.
+        - Ensure reads cannot bypass required authorization admission.
+        - Add artifact_read_count and external_request_count.
+        - Add positive, negative and revocation fault fixtures.
+        - Bind read observations to exact requirement clauses and expanded cases.
+        - Preserve all existing acceptance predicates.
+
+      historical_occurrence_established: false
+      runtime_failure_claimed: false
+      implementation_readiness: false
+
+  residual_defects:
+
+    RL-D2-01:
+      status: unresolved_static
+      affected: DF-RL-01-IR-07
+      issue: executable_fixture_and_action_semantics_incomplete
+
+    RL-D2-02:
+      status: unresolved_static
+      affected:
+        - DF-RL-01-IR-06
+        - DF-RL-01-IR-07
+      issue: exact_clause_to_expanded_case_predicate_mapping_incomplete
+
+    RL-D2-03:
+      status: unresolved_external_dependency
+      affected:
+        - DF-RL-01-IR-08
+        - DF-RL-01-IR-10
+        - DF-RL-01-IR-12
+      issue: actual_backend_authorization_idempotency_and_fencing_capabilities_unverified
+      required_resolution: separately_authorized_capability_verification
+      current_policy: fail_closed
+
+    RL-D2-04:
+      status: unresolved_external_dependency
+      affected:
+        - DF-RL-01-IR-02
+        - DF-RL-01-IR-03
+        - DF-RL-01-IR-05
+      issue: historical_primary_evidence_and_original_locators_unverified
+      historical_root_cause_confirmation: prohibited_without_evidence
+
+    RL-D2-05:
+      status: unresolved_external_dependency
+      affected: DF-RL-01-IR-13
+      issue: authoritative_PRD_mapping_unavailable
+      implementation_admission: blocked
+      formal_release: blocked
+
+  independent_verdict: changes_required
+
+  acceptance_decision:
+    status: denied
+    reasons:
+      - IR06_exact_clause_case_traceability_incomplete
+      - IR07_executable_acceptance_semantics_incomplete
+      - IR08_protected_read_authorization_incomplete
+      - IR_R1_01_protected_read_effect_observability_defect
+    all_14_findings_resolved: false
+    implementation_ready: false
+    formal_release_ready: false
+
+  preserved_boundaries:
+    D1_immutable: true
+    original_evidence_preserved: true
+    confirmed_historical_root_causes: []
+    historical_integrity: unverified
+    PRD_V1_0_modified: false
+    PRD_compatibility: unverified
+    runtime_validation: not_run
+    github_archive: not_attempted
+    W06_state_modified: false
+    automatic_DF_RL_02_transition: false
+    automatic_remediation: false
+    state_mutation_performed: false
+
+  next_handoff:
+    operation: bounded_static_remediation_attempt_2
+    authorization: separate_owner_approval_required
+    automatic_start: false
+
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: original_DF_RL_01_conversation
+
+    inputs:
+      - DF-RL-01-D1
+      - DF-RL-01-IR-001
+      - DF-RL-01-D2
+      - DF-RL-01-IR-R1-001
+
+    retrieval:
+      progressive: true
+      reuse_existing_library_artifacts: true
+      manual_transfer: fallback_only
+      new_historical_evidence_collection: false
+
+    scope:
+      - resolve_DF_RL_01_IR_06
+      - resolve_DF_RL_01_IR_07
+      - resolve_DF_RL_01_IR_08
+      - resolve_DF_RL_01_IR_R1_01
+      - preserve_all_original_acceptance_conditions
+
+    constraints:
+      preserve_D1: true
+      preserve_original_evidence: true
+      preserve_PRD_V1_0: true
+      preserve_W06_state: true
+      repository_access: false
+      external_execution: false
+      work: false
+      codex: false
+      github_mutation: false
+      paid_model_calls: false
+      formal_experiments: false
+      implementation: false
+      PRD_modification: false
+      acceptance_weakening: false
+      automatic_DF_RL_02_transition: false
+
+    convergence:
+      remediation_attempt: 2
+      maximum_attempts: 2
+      nonconvergence_action: bounded_diagnosis
+      automatic_third_remediation: prohibited
+
+    stop_after: DF_RL_01_owner_decision_pending
+
+  stop_at: DF_RL_01_owner_decision_pending
+```
+
+**Source verification:**
+
+粘贴的文本 (1).txt
+
+粘贴的文本 (1).txt
+
+粘贴的文本 (1)(1).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt
+
+粘贴的文本 (1)(2).txt

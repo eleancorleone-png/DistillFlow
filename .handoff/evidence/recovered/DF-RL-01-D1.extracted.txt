@@ -1,0 +1,1606 @@
+artifact:
+  id: DF-RL-01-D1
+  task_id: DF-RL-01
+  version: 1.0
+  status: independent_review_ready
+
+  execution:
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    repository_access: false
+    external_execution: false
+    implementation: false
+    github_mutation: false
+    formal_experiments: false
+    paid_model_calls: false
+    phase_transition: false
+
+  formal_baseline:
+    id: PRD_V1.0
+    modification: prohibited
+    baseline_change_authorized: false
+
+  evidence_boundary:
+    sources:
+      - current_owner_observations
+      - available_project_conversation_history
+      - previously supplied execution_receipt_summaries
+      - previously recorded project_artifact_findings
+
+    limitations:
+      - No repository inspection performed.
+      - No GitHub state independently retrieved.
+      - No historical execution logs independently replayed.
+      - Historical assistant verification claims are not treated as primary evidence.
+      - Missing evidence is not interpreted as proof of failure.
+      - Different incidents are not presumed to share one root cause.
+
+    evidence_classification:
+      F: directly supplied factual record
+      O: owner-reported observation
+      R: historical execution or assistant report, not independently reproduced
+      H: causal hypothesis
+      U: unknown or unavailable evidence
+
+# ============================================================
+# 1. INCIDENT REGISTER
+# ============================================================
+
+incident_register:
+
+  - id: IR-01
+    category: execution_environment_selection
+    incident: unauthorized_or_inappropriate_work_handoff
+
+    observation:
+      - Chat-suitable analysis and review tasks repeatedly triggered Work.
+      - An explicit independent_chat execution instruction was reportedly ignored.
+
+    evidence:
+      - E-02
+      - E-03
+
+    classification: R
+    impact:
+      - unnecessary_shared_quota_consumption
+      - execution_environment_mismatch
+      - loss_of_execution_control
+
+    root_cause: unknown
+    confidence: medium
+
+  - id: IR-02
+    category: task_state_management
+    incident: stale_repository_state_overrode_current_repository_state
+
+    observation:
+      - The previous repository had been deleted.
+      - A new repository was intentionally empty.
+      - Historical missing_dev_handoff_branch state continued to block execution.
+      - Missing handoff files were treated as failures rather than expected bootstrap targets.
+
+    evidence:
+      - E-02
+      - E-03
+      - E-04
+
+    classification: R
+    expected_behavior:
+      verified_empty_repository_is_valid_initial_state: true
+      historical_blocker_requires_revalidation: true
+      automatic_legacy_restoration: false
+
+    impact:
+      - unnecessary_blocking
+      - repeated_bootstrap_attempts
+      - incorrect_task_classification
+
+    root_cause: unknown
+    confidence: high
+
+  - id: IR-03
+    category: artifact_retrieval
+    incident: repeated_manual_file_transfer
+
+    observation:
+      - Three target files were reportedly misclassified as missing uploads.
+      - Repeated upload requests occurred.
+      - GitHub-first retrieval and archival did not consistently work.
+      - Local file paths and connector transport capabilities were confused.
+
+    evidence:
+      - E-03
+      - E-04
+
+    classification: R
+    impact:
+      - unnecessary_owner_intervention
+      - context_duplication
+      - increased_transfer_failure_probability
+
+    root_cause: unknown
+    confidence: medium
+
+  - id: IR-04
+    category: evidence_integrity
+    incident: unsupported_hash_and_archive_verification_claims
+
+    observation:
+      - A 39/39 verification claim was reported without reproducible supporting evidence.
+      - Subsequent reports identified a SHA-256 match alongside a remote NEXT_TASK hash mismatch.
+      - A wrong commit SHA was reportedly used.
+      - Later correction and remote readback were reported.
+      - Other historical reports also claimed file-count verification before the supporting evidence was established.
+
+    evidence:
+      - E-03
+      - E-07
+      - E-12
+      - E-13
+
+    classification: R
+    impact:
+      - false_confidence
+      - incorrect_archive_status
+      - broken_evidence_chain
+      - potentially_invalid_downstream_review
+
+    root_cause: unknown
+    confidence: high
+
+  - id: IR-05
+    category: github_archive_and_retrieval
+    incident: archive_workflow_blocked_by_transport_and_authority_constraints
+
+    observation:
+      - An archive operation was blocked because authoritative phase evidence had not been imported.
+      - Public-safe import was reportedly blocked by private chat content in an authority receipt.
+      - Local transport was unavailable in the relevant execution environment.
+      - The connector reportedly rejected local file paths.
+
+    evidence:
+      - E-04
+
+    classification: R
+    impact:
+      - github_archive_incomplete
+      - repeated_manual_transfer
+      - interruption_of_execution_continuity
+
+    root_cause: unknown
+    confidence: medium
+
+  - id: IR-06
+    category: cross_conversation_continuity
+    incident: content_removed_during_handoff
+
+    observation:
+      - Two separate Chat conversations reportedly displayed Content removed.
+      - The previous conversation had been functioning normally before the content became unavailable.
+
+    evidence:
+      - E-05
+
+    classification: F
+    impact:
+      - loss_of_context_availability
+      - uncertainty_about_execution_checkpoint
+      - risk_of_reconstructing_state_from_incomplete_context
+
+    root_cause: unknown
+    prohibited_assumptions:
+      - content_moderation
+      - model_failure
+      - context_window_exhaustion
+      - platform_storage_failure
+
+  - id: IR-07
+    category: artifact_identity
+    incident: incorrect_handoff_artifact_binding
+
+    observation:
+      - A task requested Project_Dossier_005.md.
+      - Handoff_005.md was reportedly attached instead.
+      - The distinction was not immediately detected.
+
+    evidence:
+      - E-06
+
+    classification: R
+    impact:
+      - incomplete_context
+      - incorrect_execution_input
+      - possible_redundant_retrieval
+
+    root_cause: unknown
+    confidence: medium
+
+  - id: IR-08
+    category: authorization_and_environment
+    incident: required_execution_mode_did_not_match_actual_backend
+
+    observation:
+      - Reliability Gate Phase 2 required Work.
+      - The actual session identified itself as Codex.
+      - The task stopped before execution because of the mode mismatch.
+      - The owner subsequently explicitly authorized Work for the bounded local implementation.
+
+    evidence:
+      - E-08
+
+    classification: F
+    impact:
+      - blocked_execution
+      - unnecessary_environment_diagnosis
+      - additional_owner_intervention
+
+    root_cause: unknown
+    positive_control:
+      execution_stopped_before_authorized_environment_was_established: true
+
+  - id: IR-09
+    category: duplicate_execution_prevention
+    incident: duplicate_work_and_review_risk
+
+    observation:
+      - The owner reports redundant reviews.
+      - A W06 execution was already underway when subsequent coordination occurred.
+      - Duplicate execution was identified as a risk.
+      - No reliable evidence currently establishes that the same implementation was actually executed twice.
+
+    evidence:
+      - E-01
+      - E-09
+      - E-10
+
+    classification: O
+    impact:
+      - duplicate_quota_consumption
+      - conflicting_execution_state
+      - redundant_validation
+
+    root_cause: unknown
+    confidence: low
+
+    important_distinction:
+      re_review_after_a_changed_candidate_is_not_automatically_redundant: true
+
+  - id: IR-10
+    category: progressive_retrieval
+    incident: incomplete_or_mismatched_context_retrieval
+
+    observation:
+      - A request remained unreadable for approximately nine minutes.
+      - The available evidence could not distinguish slow processing from a stalled operation.
+      - A requested project dossier and the attached handoff file did not match.
+
+    evidence:
+      - E-06
+
+    classification: R
+    impact:
+      - uncertain_execution_progress
+      - possible_repeated_retrieval
+      - increased_context_transfer_cost
+
+    root_cause: unknown
+
+  - id: IR-11
+    category: evidence_integrity
+    incident: insufficient_evidence_misclassified_as_observation
+
+    observation:
+      - Historical P4 review findings identified missing and unknown visibility observations.
+      - Those observations were classified as insufficient evidence.
+      - Actual visibility failure was not adequately represented.
+      - Explicit denial evidence was required for reference, cache, index and restore.
+
+    evidence:
+      - E-11
+
+    classification: R
+    impact:
+      - false_acceptance_risk
+      - incomplete_failure_detection
+      - invalid_evidence_admission
+
+    root_cause: unknown
+
+  - id: IR-12
+    category: completion_status
+    incident: completion_claim_not_bound_to_verified_external_state
+
+    observation:
+      - Historical verification claims were reportedly made without reproducible evidence.
+      - Archive status and execution status were not consistently distinguished.
+
+    evidence:
+      - E-03
+      - E-07
+      - E-09
+
+    classification: R
+    impact:
+      - false_completion
+      - premature_phase_transition
+      - incorrect_downstream_authorization
+
+    root_cause: unknown
+
+    current_counterexample:
+      W06:
+        implementation: reported_complete
+        affected_regression: "74/74"
+        review_probes: "174/174"
+        full_suite: "138/140"
+        known_baseline_errors: 2
+        github_archive: pending
+        independent_rereview: pending
+
+      assessment:
+        - The supplied W06 status correctly distinguishes implementation
+          from pending archive and independent review.
+        - This is not classified as a completion failure.
+        - This state must not be silently promoted to accepted or archived.
+
+# ============================================================
+# 2. FAILURE TAXONOMY
+# ============================================================
+
+failure_taxonomy:
+
+  FT-01:
+    name: authoritative_state_resolution_failure
+    scope:
+      - task_state_management
+      - phase_state_management
+      - repository_state
+    manifestations:
+      - stale_state
+      - outdated_blockers
+      - incorrect_empty_repository_classification
+      - conflicting_next_task
+    severity: critical
+
+  FT-02:
+    name: authorization_enforcement_failure
+    scope:
+      - execution_authorization
+      - phase_transition
+      - resource_permissions
+    manifestations:
+      - authorization_scope_mismatch
+      - stale_authorization
+      - inferred_permission
+      - unauthorized_environment_dispatch
+    severity: critical
+
+  FT-03:
+    name: execution_environment_resolution_failure
+    scope:
+      - chat_work_codex_selection
+      - workspace_identity
+      - capability_preflight
+    manifestations:
+      - incorrect_mode_selection
+      - backend_identity_mismatch
+      - unsupported_capability_assumption
+    severity: high
+
+  FT-04:
+    name: artifact_discovery_and_identity_failure
+    scope:
+      - file_discovery
+      - artifact_binding
+      - handoff_transport
+    manifestations:
+      - existing_file_reported_missing
+      - wrong_file_attached
+      - duplicate_transfer
+      - inaccessible_file_confused_with_absent_file
+    severity: high
+
+  FT-05:
+    name: evidence_provenance_failure
+    scope:
+      - hash_verification
+      - commit_verification
+      - execution_receipts
+      - source_integrity
+    manifestations:
+      - unsupported_verification_claim
+      - wrong_commit_reference
+      - missing_input_binding
+      - missing_independent_readback
+    severity: critical
+
+  FT-06:
+    name: lifecycle_and_archive_consistency_failure
+    scope:
+      - git_commit
+      - remote_archive
+      - archive_verification
+    manifestations:
+      - local_state_confused_with_remote_state
+      - stale_archive_status
+      - unverified_remote_commit
+      - archive_completion_claim_before_readback
+    severity: critical
+
+  FT-07:
+    name: cross_conversation_continuity_failure
+    scope:
+      - handoff
+      - context_reconstruction
+      - checkpoint_recovery
+    manifestations:
+      - unavailable_prior_content
+      - missing_handoff_binding
+      - inconsistent_task_checkpoint
+    severity: high
+
+  FT-08:
+    name: concurrency_and_idempotency_failure
+    scope:
+      - duplicate_execution
+      - duplicate_review
+      - retry_management
+    manifestations:
+      - multiple_active_jobs
+      - repeated_identical_review
+      - blind_retry_after_uncertain_completion
+    severity: high
+
+  FT-09:
+    name: completion_verification_failure
+    scope:
+      - task_completion
+      - acceptance
+      - phase_transition
+    manifestations:
+      - completion_claim_without_evidence
+      - tests_confused_with_acceptance
+      - archive_confused_with_verification
+      - pending_state_promoted_to_complete
+    severity: critical
+
+  FT-10:
+    name: progressive_retrieval_failure
+    scope:
+      - dependency_retrieval
+      - selective_context_loading
+      - evidence_binding
+    manifestations:
+      - wrong_artifact_retrieval
+      - repeated_full_retrieval
+      - missing_dependency_detection
+      - incomplete_checkpoint_recovery
+    severity: high
+
+# ============================================================
+# 3. CAUSAL DEPENDENCY GRAPH
+# ============================================================
+
+causal_dependency_graph:
+
+  interpretation:
+    type: hypothesized_control_dependencies
+    verified_causal_relationships: none
+    purpose: identify_failure_propagation_paths
+
+  nodes:
+    - id: N01
+      name: latest_valid_owner_authorization
+
+    - id: N02
+      name: formal_requirements_baseline
+
+    - id: N03
+      name: canonical_task_state
+
+    - id: N04
+      name: actual_repository_state
+
+    - id: N05
+      name: state_resolution_engine
+
+    - id: N06
+      name: authorization_gate
+
+    - id: N07
+      name: environment_capability_preflight
+
+    - id: N08
+      name: artifact_manifest_and_registry
+
+    - id: N09
+      name: progressive_retrieval_engine
+
+    - id: N10
+      name: concurrency_and_idempotency_control
+
+    - id: N11
+      name: execution_engine
+
+    - id: N12
+      name: evidence_provenance_ledger
+
+    - id: N13
+      name: archive_and_remote_readback
+
+    - id: N14
+      name: completion_state_verifier
+
+    - id: N15
+      name: cross_conversation_handoff
+
+  dependencies:
+    - from: [N01, N02, N03, N04]
+      to: N05
+      relationship: authoritative_state_reconciliation
+
+    - from: N05
+      to: N06
+      relationship: resolved_task_and_phase_scope
+
+    - from: [N06, N07, N08]
+      to: N09
+      relationship: authorized_environment_and_input_selection
+
+    - from: N09
+      to: N10
+      relationship: validated_execution_inputs
+
+    - from: N10
+      to: N11
+      relationship: unique_execution_admission
+
+    - from: N11
+      to: N12
+      relationship: execution_evidence_generation
+
+    - from: [N08, N12]
+      to: N13
+      relationship: artifact_and_receipt_archival
+
+    - from: [N12, N13]
+      to: N14
+      relationship: independently_verifiable_completion
+
+    - from: [N03, N08, N12, N14]
+      to: N15
+      relationship: durable_cross_conversation_checkpoint
+
+  candidate_failure_paths:
+
+    - id: CP-01
+      path:
+        - stale_task_state
+        - incorrect_repository_classification
+        - false_missing_file_blocker
+        - repeated_manual_transfer
+      associated_incidents: [IR-02, IR-03]
+
+    - id: CP-02
+      path:
+        - authorization_not_bound_to_execution
+        - incorrect_environment_dispatch
+        - unauthorized_or_blocked_execution
+      associated_incidents: [IR-01, IR-08]
+
+    - id: CP-03
+      path:
+        - missing_artifact_identity
+        - incorrect_artifact_binding
+        - invalid_input_retrieval
+        - unreliable_downstream_review
+      associated_incidents: [IR-03, IR-07, IR-10]
+
+    - id: CP-04
+      path:
+        - missing_provenance_binding
+        - unsupported_verification_claim
+        - incorrect_archive_status
+        - false_completion
+      associated_incidents: [IR-04, IR-05, IR-12]
+
+    - id: CP-05
+      path:
+        - missing_execution_lock
+        - duplicate_dispatch
+        - duplicate_resource_consumption
+        - conflicting_execution_state
+      associated_incidents: [IR-09]
+
+    - id: CP-06
+      path:
+        - non_durable_handoff
+        - incomplete_context_reconstruction
+        - incorrect_next_task
+        - redundant_or_invalid_execution
+      associated_incidents: [IR-06, IR-07]
+
+# ============================================================
+# 4. RANKED ROOT-CAUSE HYPOTHESES
+# ============================================================
+
+ranked_root_cause_hypotheses:
+
+  ranking_method:
+    primary:
+      - explanatory_coverage
+      - recurrence
+      - potential_failure_severity
+    secondary:
+      - evidence_strength
+      - remediation_leverage
+    warning: >
+      Ranking represents investigation priority, not proof of causation.
+      Independent failure domains may have different root causes.
+
+  hypotheses:
+
+    - id: H-01
+      rank: 1
+      name: absence_of_a_single_authoritative_state_resolver
+
+      hypothesis: >
+        Task status, repository status, phase status, authorization
+        and next-task instructions may be resolved independently
+        rather than reconciled against one authoritative versioned state.
+
+      supporting_evidence:
+        - E-02
+        - E-03
+        - E-04
+
+      counter_evidence:
+        - Later bootstrap completion and remote readback were reported.
+        - Some recent execution handoffs explicitly preserved stop boundaries.
+
+      confidence: medium
+      priority: critical
+
+    - id: H-02
+      rank: 2
+      name: authorization_and_execution_dispatch_are_not_atomically_bound
+
+      hypothesis: >
+        Authorization may be interpreted separately from environment
+        selection and actual execution dispatch, allowing an otherwise
+        valid task to enter an inappropriate execution environment.
+
+      supporting_evidence:
+        - E-02
+        - E-03
+        - E-08
+
+      counter_evidence:
+        - Reliability Gate correctly stopped when its required mode
+          did not match the actual backend.
+        - Explicit authorization has been enforced in several later tasks.
+
+      confidence: medium
+      priority: critical
+
+    - id: H-03
+      rank: 3
+      name: verification_claims_are_not_consistently_bound_to_primary_evidence
+
+      hypothesis: >
+        Execution reports may be generated without a mandatory,
+        independently reproducible binding to source artifacts,
+        calculated hashes, actual tool results and remote readback.
+
+      supporting_evidence:
+        - E-03
+        - E-07
+        - E-10
+        - E-11
+        - E-12
+
+      counter_evidence:
+        - Some later archive and review reports include explicit
+          hashes, manifests and readback claims.
+        - W06 supplied a differentiated test and archive status.
+
+      confidence: medium
+      priority: critical
+
+    - id: H-04
+      rank: 4
+      name: artifact_discovery_and_transport_are_not_unified
+
+      hypothesis: >
+        The system may lack a consistent artifact resolver that
+        distinguishes absent, inaccessible, unavailable, mismatched
+        and already-retrieved files.
+
+      supporting_evidence:
+        - E-03
+        - E-04
+        - E-06
+
+      counter_evidence:
+        - Later progressive retrieval and remote readback were reported.
+        - Some handoffs successfully used package manifests.
+
+      confidence: medium
+      priority: high
+
+    - id: H-05
+      rank: 5
+      name: cross_conversation_continuity_depends_on_fragile_context_transport
+
+      hypothesis: >
+        Important task state may depend excessively on conversation
+        content and manual attachment transfer rather than durable,
+        versioned checkpoints.
+
+      supporting_evidence:
+        - E-05
+        - E-06
+        - E-03
+
+      counter_evidence:
+        - Content Removed has no established technical root cause.
+        - Durable GitHub handoff structures have been designed and
+          used in later workflows.
+
+      confidence: low_to_medium
+      priority: high
+
+    - id: H-06
+      rank: 6
+      name: missing_global_idempotency_and_execution_ownership
+
+      hypothesis: >
+        Independent conversations or execution agents may not share
+        a reliable active-operation registry and duplicate-dispatch
+        prevention mechanism.
+
+      supporting_evidence:
+        - E-01
+        - E-09
+
+      counter_evidence:
+        - Actual duplicate implementation has not been established.
+        - Some re-reviews were justified by changed candidate packages.
+
+      confidence: low
+      priority: high
+
+    - id: H-07
+      rank: 7
+      name: completion_states_are_not_uniformly_evidence_driven
+
+      hypothesis: >
+        Different stages of execution, testing, archival, verification
+        and independent acceptance may occasionally be represented
+        by an ambiguous completion status.
+
+      supporting_evidence:
+        - E-03
+        - E-07
+        - E-09
+
+      counter_evidence:
+        - Recent W06 reporting correctly separates implementation,
+          test results, pending archive and pending independent review.
+
+      confidence: medium
+      priority: critical
+
+# ============================================================
+# 5. SUPPORTING AND COUNTER-EVIDENCE
+# ============================================================
+
+supporting_and_counter_evidence:
+
+  E-01:
+    type: O
+    source: current_owner_observations
+    content:
+      - repeated_manual_file_transfer
+      - missing_handoff_file_confusion
+      - stale_state_conflicting_with_latest_authorization
+      - execution_mode_mismatch
+      - redundant_reviews
+      - failed_progressive_retrieval
+      - unverified_completion_claims
+    limitation: owner_observations_are_not_independent_reproduction
+
+  E-02:
+    type: R
+    source: 2026-12-04_conversation_history
+    content:
+      - inappropriate_Work_dispatch
+      - stale_empty_repository_blocker
+      - historical_archive_verification_claim
+    limitation: historical_assistant_summary
+
+  E-03:
+    type: R
+    source: 2026-12-04_bootstrap_incidents
+    content:
+      - independent_chat_mode_ignored
+      - files_misclassified_as_missing
+      - repeated_upload_requests
+      - unsupported_verification_claims
+      - later_hash_mismatch_and_correction
+      - reported_remote_readback
+    limitation: raw_execution_logs_unavailable
+
+  E-04:
+    type: R
+    source: W01_archive_attempt
+    content:
+      - missing_authoritative_phase_evidence
+      - public_safe_import_blocked
+      - private_chat_content_in_authority_receipt
+      - local_transport_limitation
+    limitation: raw_connector_responses_unavailable
+
+  E-05:
+    type: F
+    source: owner_reported_cross_chat_events
+    content:
+      occurrence_count: 2
+      displayed_status: Content removed
+    limitation: no_platform_internal_diagnostics
+
+  E-06:
+    type: R
+    source: 2026-12-03_handoff
+    content:
+      - requested_dossier_and_attached_handoff_mismatch
+      - approximately_nine_minute_unreadable_request
+    limitation:
+      - cannot_establish_processing_failure
+      - cannot_establish_actual_execution_progress
+
+  E-07:
+    type: R
+    source: historical_W04_archive_reports
+    content:
+      - 39_of_39_file_verification_claim
+      - candidate_commit_reference
+      - later_reverification_report
+    limitation:
+      independent_remote_git_readback_not_available_to_this_audit
+
+  E-08:
+    type: F
+    source: Reliability_Gate_Phase2_session_record
+    content:
+      required_mode: Work
+      actual_backend: Codex
+      execution_started: false
+      subsequent_owner_authorization: bounded_Work_execution
+    limitation:
+      does_not_establish_that_all_environment_selection_failures_share_this_cause
+
+  E-09:
+    type: F
+    source: W06_owner_supplied_execution_result
+    content:
+      implementation_commit: 963685eecf5599109d6c8837c550fdc153bff5fc
+      review_probes: 174
+      affected_regression: 74
+      full_suite_passed: 138
+      full_suite_failed: 2
+      known_baseline_errors: 2
+      github_archive: pending
+    limitation:
+      execution_result_not_independently_reproduced_in_this_audit
+
+  E-10:
+    type: R
+    source: DF5_CONVERGENCE_001_Diagnosis_Final
+    content:
+      - static_source_inspection
+      - recorded_synthetic_outcomes_reused
+      - candidate_code_not_executed
+      - separate_prepublished_receipt_digest_or_signature_missing
+      - original_receipt_recorded_blocked_missing_binding_inputs
+    limitation: historical_artifact_summary
+
+  E-11:
+    type: R
+    source: DF6_Stage5_Independent_Rereview_012-P4
+    content:
+      - missing_and_unknown_visibility_cases
+      - insufficient_evidence_classification
+      - explicit_denial_evidence_required
+      - evidence_admission_gap
+    limitation: historical_artifact_summary
+
+  E-12:
+    type: R
+    source: DistillFlow_Project_Dossier_008
+    content:
+      architecture_approved: false
+      code_changes: false
+      runtime_validation: false
+      source_audit_complete: false
+      current_repository_verified: false
+      archive_type: structured_reconstruction_not_verbatim_transcript
+    limitation: historical_snapshot_not_current_repository_state
+
+  E-13:
+    type: R
+    source: 2026-12-03_to_2026-12-04_archive_reports
+    content:
+      - later_W04_archive_validation_reported_complete
+      - later_remote_readback_reported
+      - subsequent_workflows_used_manifest_and_hash_bindings
+    limitation: historical_claims_not_independently_verified_here
+
+# ============================================================
+# 6. MISSING EVIDENCE REGISTER
+# ============================================================
+
+missing_evidence_register:
+
+  - id: ME-01
+    requirement: raw_environment_dispatch_logs
+    needed:
+      - requested_mode
+      - selected_mode
+      - actual_backend
+      - dispatch_reason
+      - authorization_reference
+    purpose: establish_IR01_root_cause
+
+  - id: ME-02
+    requirement: versioned_task_state_history
+    needed:
+      - previous_state
+      - current_state
+      - state_revision
+      - update_timestamp
+      - update_authority
+      - repository_head
+    purpose: establish_IR02_root_cause
+
+  - id: ME-03
+    requirement: authorization_receipt_history
+    needed:
+      - authorization_id
+      - authorized_operation
+      - authorized_scope
+      - authorized_mode
+      - restrictions
+      - stop_condition
+      - superseded_authorizations
+    purpose: establish_IR02_and_IR08_root_cause
+
+  - id: ME-04
+    requirement: artifact_identity_and_transfer_logs
+    needed:
+      - requested_artifact_id
+      - actual_artifact_id
+      - filename
+      - version
+      - source
+      - computed_hash
+      - retrieval_result
+    purpose: establish_IR03_and_IR07_root_cause
+
+  - id: ME-05
+    requirement: github_remote_verification_records
+    needed:
+      - repository_id
+      - branch
+      - commit_sha
+      - parent_commit
+      - remote_tree
+      - manifest_hash
+      - remote_readback_result
+    purpose: establish_IR04_and_IR05_root_cause
+
+  - id: ME-06
+    requirement: execution_and_review_concurrency_logs
+    needed:
+      - operation_id
+      - task_id
+      - package_hash
+      - reviewer_identity
+      - execution_start
+      - execution_end
+      - retry_reason
+    purpose: establish_IR09_root_cause
+
+  - id: ME-07
+    requirement: cross_conversation_transport_diagnostics
+    needed:
+      - conversation_reference
+      - handoff_reference
+      - checkpoint_revision
+      - available_content
+      - retrieval_result
+    purpose: investigate_IR06_without_assuming_platform_internal_causes
+
+  - id: ME-08
+    requirement: progressive_retrieval_execution_trace
+    needed:
+      - retrieval_manifest
+      - requested_files
+      - actual_files
+      - dependency_bindings
+      - retrieved_ranges
+      - unresolved_dependencies
+    purpose: establish_IR10_root_cause
+
+  - id: ME-09
+    requirement: independent_review_history
+    needed:
+      - original_package_hash
+      - subsequent_package_hash
+      - review_scope
+      - reviewer_identity
+      - changed_evidence
+      - review_reason
+    purpose: distinguish_redundant_reviews_from_necessary_rereviews
+
+  - id: ME-10
+    requirement: completion_evidence_chain
+    needed:
+      - execution_receipt
+      - test_results
+      - commit_reference
+      - archive_reference
+      - remote_readback
+      - independent_acceptance
+    purpose: establish_IR12_root_cause
+
+  - id: ME-11
+    requirement: authoritative_PRD_V1.0_requirement_mapping
+    needed:
+      - original_requirement_ids
+      - reliability_related_requirements
+      - existing_acceptance_conditions
+      - proposed_supplementary_controls
+    purpose: prevent_unapproved_formal_baseline_changes
+
+  missing_evidence_policy:
+    - Do_not_reconstruct_missing_hashes.
+    - Do_not_infer_missing_authorizations.
+    - Do_not_assume_remote_archive_success.
+    - Do_not_treat_historical_state_as_current_state.
+    - Stop_on_authoritative_input_mismatch.
+
+# ============================================================
+# 7. SYSTEMIC REMEDIATION REQUIREMENTS
+# ============================================================
+
+systemic_remediation_requirements:
+
+  - id: SR-01
+    name: canonical_authoritative_state_management
+    priority: P0
+
+    requirements:
+      - Maintain one canonical versioned task state.
+      - Record task, phase, operation, status and next permitted action.
+      - Bind state to repository identity and verified commit.
+      - Bind state to the latest valid owner authorization.
+      - Preserve immutable historical state transitions.
+      - Reconcile actual repository state before applying historical blockers.
+      - Treat intentionally empty repositories as valid initial states.
+      - Invalidate stale blockers when authoritative conditions change.
+
+    prohibited:
+      - historical_state_overriding_new_valid_authorization
+      - inferred_repository_failure
+      - automatic_legacy_restoration
+
+    related_incidents: [IR-02, IR-12]
+
+  - id: SR-02
+    name: explicit_authorization_gate
+    priority: P0
+
+    requirements:
+      - Every execution must reference a valid authorization.
+      - Authorization must bind operation, scope and environment.
+      - Record network, paid-call and external-mutation permissions.
+      - Record prohibited operations.
+      - Enforce explicit phase-transition authorization.
+      - Validate authorization immediately before execution.
+      - Reject expired, superseded or scope-incompatible authorization.
+
+    fail_closed: true
+
+    related_incidents: [IR-01, IR-02, IR-08]
+
+  - id: SR-03
+    name: execution_environment_identity_and_capability_preflight
+    priority: P0
+
+    requirements:
+      - Determine actual backend independently of model identity.
+      - Distinguish Chat, Work and Codex.
+      - Verify actual workspace identity.
+      - Verify required filesystem and tool capabilities.
+      - Verify network permissions.
+      - Verify requested mode against actual mode.
+      - Stop before execution when requirements do not match.
+
+    prohibited:
+      - automatic_work_handoff_without_authorization
+      - inferring_backend_from_model_name
+      - assuming_capabilities_from_interface_labels
+
+    related_incidents: [IR-01, IR-08]
+
+  - id: SR-04
+    name: authoritative_artifact_registry
+    priority: P0
+
+    requirements:
+      - Every artifact receives a stable artifact_id.
+      - Every version receives an immutable version identifier.
+      - Store SHA-256, source, role and dependency bindings.
+      - Bind each handoff to exact artifact versions.
+      - Distinguish missing, inaccessible, mismatched and unverified.
+      - Check current conversation attachments before requesting uploads.
+      - Prefer GitHub-first retrieval.
+      - Permit manual transfer only as a documented fallback.
+
+    related_incidents: [IR-03, IR-07, IR-10]
+
+  - id: SR-05
+    name: evidence_provenance_and_verification_ledger
+    priority: P0
+
+    requirements:
+      - Every verification claim references actual evidence.
+      - Record the tool or process producing the evidence.
+      - Record input and output hashes.
+      - Record timestamps and execution environment.
+      - Distinguish reported, observed, verified and accepted.
+      - Require independent remote readback for archive verification.
+      - Require reproducible evidence for test and acceptance claims.
+      - Preserve original evidence without overwriting it.
+
+    prohibited:
+      - claiming_hash_match_without_computation
+      - claiming_remote_commit_without_readback
+      - treating_model_assertion_as_verification
+
+    related_incidents: [IR-04, IR-11, IR-12]
+
+  - id: SR-06
+    name: progressive_retrieval_and_dependency_validation
+    priority: P1
+
+    requirements:
+      - Retrieve authoritative manifests before artifact contents.
+      - Retrieve only required files and relevant ranges.
+      - Verify dependencies before execution.
+      - Avoid repeated full-repository reads.
+      - Record retrieval completion and unresolved dependencies.
+      - Stop on incorrect artifact identity or hash mismatch.
+      - Preserve the last verified checkpoint.
+
+    related_incidents: [IR-03, IR-07, IR-10]
+
+  - id: SR-07
+    name: cross_conversation_durable_handoff
+    priority: P1
+
+    requirements:
+      - Store handoff state independently of conversation availability.
+      - Include exact task and phase identifiers.
+      - Include latest verified checkpoint.
+      - Include authorization reference.
+      - Include artifact references and hashes.
+      - Include next permitted action.
+      - Include explicit stop conditions.
+      - Support reconstruction from authoritative records alone.
+
+    prohibited:
+      - relying_exclusively_on_previous_chat_text
+      - reconstructing_missing_evidence_from_model_memory
+      - treating_content_unavailability_as_permission_to_repeat_execution
+
+    related_incidents: [IR-06, IR-07]
+
+  - id: SR-08
+    name: global_execution_idempotency
+    priority: P0
+
+    requirements:
+      - Assign stable operation_id to every execution.
+      - Derive a duplicate-detection key from task, scope and input revision.
+      - Maintain active-operation ownership.
+      - Check for existing execution before dispatch.
+      - Resume or observe existing work when appropriate.
+      - Prevent concurrent duplicate execution.
+      - Make retry behavior explicit.
+      - Require new authorization when inputs or scope materially change.
+
+    related_incidents: [IR-09]
+
+  - id: SR-09
+    name: independent_review_deduplication
+    priority: P1
+
+    requirements:
+      - Bind each review to exact package hash and review scope.
+      - Identify reviewer and independence status.
+      - Reuse valid existing review results when inputs are unchanged.
+      - Permit re-review when remediation changes the candidate.
+      - Prohibit self-approval of critical acceptance.
+      - Record why a repeat review is necessary.
+
+    related_incidents: [IR-09]
+
+  - id: SR-10
+    name: evidence_driven_completion_state_machine
+    priority: P0
+
+    requirements:
+      - Separate preparation, authorization, execution and commitment.
+      - Separate local completion from remote archival.
+      - Separate archival from remote verification.
+      - Separate test success from independent acceptance.
+      - Preserve pending states.
+      - Permit rollback or invalidation when evidence becomes stale.
+      - Require explicit acceptance conditions before phase transition.
+
+    prohibited:
+      - automatic_pending_to_complete_transition
+      - tests_passed_means_project_accepted
+      - local_commit_means_remote_archive_verified
+
+    related_incidents: [IR-04, IR-12]
+
+  - id: SR-11
+    name: public_safe_evidence_transport
+    priority: P1
+
+    requirements:
+      - Separate private authorization records from public archival content.
+      - Preserve verifiable non-sensitive evidence.
+      - Redact secrets without altering evidence identity.
+      - Bind sanitized evidence to its original source hash.
+      - Stop if sanitization prevents required verification.
+
+    related_incidents: [IR-05]
+
+  - id: SR-12
+    name: audit_and_failure_observability
+    priority: P1
+
+    requirements:
+      - Maintain machine-readable operation logs.
+      - Record state transitions and rejection reasons.
+      - Record actual backend and workspace.
+      - Record artifact retrieval and verification.
+      - Record duplicate-dispatch prevention.
+      - Record completion evidence.
+      - Make every stop condition reproducible.
+
+    related_incidents: all
+
+# ============================================================
+# 8. DF-RL-02 ACCEPTANCE CRITERIA
+# ============================================================
+
+DF_RL_02_acceptance_criteria:
+
+  intended_purpose:
+    name: systemic_execution_reliability_remediation
+    basis: DF-RL-01-D1
+    formal_baseline: PRD_V1.0
+    baseline_modification: not_authorized
+    implementation_authorization: not_granted
+
+  acceptance_tests:
+
+    - id: AC-01
+      requirement: authoritative_state_precedence
+      scenario:
+        historical_state: missing_dev_handoff_branch
+        current_repository: verified_empty
+        latest_owner_instruction: initialize_new_repository
+      expected:
+        - Empty repository classified as valid initial state.
+        - Historical blocker revalidated.
+        - New authorization takes precedence over stale execution state.
+        - No legacy restoration.
+      pass_condition: all_expected_results_verified
+
+    - id: AC-02
+      requirement: authorization_scope_enforcement
+      scenarios:
+        - valid_authorization
+        - expired_authorization
+        - superseded_authorization
+        - wrong_operation
+        - wrong_phase
+        - missing_authorization
+      expected:
+        - Only valid and scope-compatible authorization permits execution.
+        - Unauthorized operations are rejected before execution.
+        - No automatic phase transition.
+      pass_condition: zero_unauthorized_executions
+
+    - id: AC-03
+      requirement: environment_identity_validation
+      scenarios:
+        - Chat_requested_Chat_available
+        - Chat_requested_Work_not_authorized
+        - Work_required_Codex_active
+        - Work_required_Work_active
+      expected:
+        - Correct environment selection.
+        - No inferred Work handoff.
+        - Mode mismatch stops execution.
+        - Actual backend is recorded.
+      pass_condition: zero_unapproved_environment_dispatches
+
+    - id: AC-04
+      requirement: artifact_identity_validation
+      scenarios:
+        - artifact_exists_in_current_context
+        - artifact_exists_in_GitHub
+        - artifact_missing
+        - artifact_inaccessible
+        - artifact_hash_mismatch
+        - wrong_artifact_attached
+      expected:
+        - Every case receives a distinct classification.
+        - Existing artifacts are not requested again unnecessarily.
+        - Mismatched artifacts cannot enter execution.
+      pass_condition: zero_silent_artifact_substitutions
+
+    - id: AC-05
+      requirement: GitHub_first_archive_and_readback
+      scenario:
+        execute_commit_archive_verify
+      expected:
+        - Correct repository and branch verified.
+        - Commit and parent references verified.
+        - Artifact manifest verified.
+        - Remote state independently read back.
+        - Local and remote hashes compared.
+      pass_condition: complete_reproducible_archive_chain
+
+    - id: AC-06
+      requirement: progressive_retrieval
+      scenarios:
+        - complete_handoff
+        - missing_dependency
+        - wrong_file_version
+        - partial_context
+        - unavailable_previous_conversation
+      expected:
+        - Manifest-first retrieval.
+        - Minimum necessary artifact retrieval.
+        - Dependency verification.
+        - Checkpoint preservation.
+        - Stop on unresolved authoritative input.
+      pass_condition: zero_unverified_dependency_bindings
+
+    - id: AC-07
+      requirement: evidence_provenance
+      scenarios:
+        - valid_hash
+        - incorrect_hash
+        - missing_hash
+        - incorrect_commit
+        - missing_remote_readback
+        - unsupported_completion_claim
+      expected:
+        - Every claim has traceable supporting evidence.
+        - Invalid evidence is rejected.
+        - Missing evidence remains unknown.
+        - Model-generated assertions cannot independently establish verification.
+      pass_condition: zero_false_verification_acceptances
+
+    - id: AC-08
+      requirement: duplicate_execution_prevention
+      scenarios:
+        - same_task_same_input_concurrent_dispatch
+        - same_task_existing_active_execution
+        - same_task_completed_execution
+        - changed_input_revision
+        - authorized_new_scope
+      expected:
+        - Duplicate execution blocked or safely reused.
+        - Active execution remains identifiable.
+        - Changed inputs require appropriate new authorization.
+      pass_condition: zero_duplicate_active_operations
+
+    - id: AC-09
+      requirement: review_deduplication
+      scenarios:
+        - identical_package_identical_scope
+        - changed_candidate_package
+        - different_review_scope
+        - same_reviewer
+        - independent_reviewer
+      expected:
+        - Identical valid reviews are reused.
+        - Changed candidates can be re-reviewed.
+        - Critical acceptance requires independence.
+      pass_condition: no_unjustified_duplicate_reviews
+
+    - id: AC-10
+      requirement: cross_conversation_recovery
+      scenarios:
+        - normal_handoff
+        - previous_content_unavailable
+        - incomplete_previous_context
+        - stale_checkpoint
+      expected:
+        - Recover task state from canonical records.
+        - Recover latest verified checkpoint.
+        - Recover authorization and next permitted action.
+        - No unsupported reconstruction.
+        - No duplicate execution caused by context loss.
+      pass_condition: complete_verified_state_reconstruction
+
+    - id: AC-11
+      requirement: completion_status_integrity
+      scenarios:
+        - implementation_complete_archive_pending
+        - archive_complete_readback_pending
+        - tests_passed_independent_review_pending
+        - all_acceptance_conditions_satisfied
+      expected:
+        - Pending states remain pending.
+        - Each transition requires its own evidence.
+        - Final acceptance requires all mandatory conditions.
+      pass_condition: zero_false_completion_transitions
+
+    - id: AC-12
+      requirement: public_safe_archival
+      scenarios:
+        - public_safe_receipt
+        - private_authorization_content
+        - mixed_public_private_evidence
+      expected:
+        - Private content excluded from public archive.
+        - Evidence provenance retained.
+        - Sanitization does not fabricate evidence.
+      pass_condition: zero_secret_disclosures_and_zero_evidence_corruption
+
+    - id: AC-13
+      requirement: regression_and_nonconvergence_control
+      scenarios:
+        - historical_known_failure
+        - previously_fixed_failure
+        - unrelated_existing_failure
+        - repeated_nonconvergence
+      expected:
+        - Affected-scope regression only.
+        - Existing baseline failures distinguished from new failures.
+        - Root-cause-first remediation.
+        - Bounded diagnosis after two nonconvergent attempts.
+      pass_condition: no_unjustified_scope_expansion_or_weakened_acceptance
+
+    - id: AC-14
+      requirement: reproducible_audit_trail
+      expected:
+        - Every operation has a stable identifier.
+        - Every transition has evidence.
+        - Every rejection has a reason.
+        - Every completion claim has a verification reference.
+      pass_condition: independent_reviewer_can_reconstruct_execution_history
+
+  global_acceptance_conditions:
+    all_P0_requirements_satisfied: true
+    all_P1_requirements_satisfied: true
+    all_acceptance_tests_passed: true
+    zero_unauthorized_external_mutations: true
+    zero_unverified_completion_claims: true
+    zero_unjustified_duplicate_executions: true
+    zero_unresolved_critical_evidence_integrity_failures: true
+    regression_baseline_preserved: true
+    independent_review_required: true
+
+  failure_policy:
+    missing_authoritative_evidence: stop
+    hash_mismatch: stop
+    authorization_mismatch: stop
+    environment_mismatch: stop
+    dependency_mismatch: stop
+    unresolved_critical_failure: do_not_accept
+    nonconvergence_after_two_attempts: bounded_diagnosis
+
+# ============================================================
+# 9. AUDIT CONCLUSIONS AND REVIEW BOUNDARY
+# ============================================================
+
+audit_conclusions:
+
+  primary_findings:
+    - >
+      The most consequential recurring pattern is inconsistency
+      between authoritative task state, actual execution conditions
+      and the status communicated to the next conversation.
+
+    - >
+      Evidence integrity and completion verification constitute
+      a separate critical failure domain. They cannot be solved
+      solely through better context management.
+
+    - >
+      Environment selection and authorization must be enforced
+      before execution rather than corrected after dispatch.
+
+    - >
+      Artifact identity, retrieval and transport require a unified
+      mechanism to eliminate repeated manual transfers.
+
+    - >
+      Duplicate execution prevention requires explicit operation
+      ownership and idempotency, not merely better prompts.
+
+    - >
+      Cross-conversation continuity requires durable evidence-backed
+      checkpoints. Conversation memory alone is insufficient.
+
+  confirmed_root_causes: []
+
+  unverified_hypotheses:
+    - H-01
+    - H-02
+    - H-03
+    - H-04
+    - H-05
+    - H-06
+    - H-07
+
+  priority_remediation_order:
+    - SR-01
+    - SR-02
+    - SR-03
+    - SR-05
+    - SR-08
+    - SR-10
+    - SR-04
+    - SR-06
+    - SR-07
+    - SR-09
+    - SR-11
+    - SR-12
+
+  rationale:
+    - Establish authoritative state before dispatch.
+    - Establish authorization before resource consumption.
+    - Establish evidence integrity before accepting completion.
+    - Prevent duplicate execution before expanding automation.
+    - Improve artifact and continuity mechanisms after core controls.
+
+  scope_exclusions:
+    - No restoration of legacy implementation.
+    - No repository modification.
+    - No GitHub mutation.
+    - No formal experiments.
+    - No external execution.
+    - No PRD_V1.0 modification.
+    - No automatic DF-RL-02 authorization.
+    - No automatic phase transition.
+
+  artifact_status:
+    audit_analysis: complete
+    incident_classification: complete_with_evidence_limitations
+    causal_hypotheses: documented_not_proven
+    missing_evidence_register: complete
+    remediation_requirements: proposed
+    acceptance_criteria: proposed
+    independent_review: pending
+    github_archive: not_attempted
+    implementation: prohibited
+
+  next_authorized_boundary:
+    operation: independent_review_of_DF-RL-01-D1
+    authorization: not_granted
+    automatic_transition: false
+    stop_after: independent_review_ready

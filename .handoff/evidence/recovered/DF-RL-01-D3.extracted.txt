@@ -1,0 +1,2923 @@
+第二次修复：未完全收敛
+
+R2 已完成静态修复设计。关键处理结果：
+
+- IR-06：补齐 67 项提议需求条款到具体测试用例的映射；正式 PRD 追踪仍受缺失权威输入阻塞。
+- IR-07：补齐动作语义、适配器输入结构、中间状态观察和测试总体清单。
+- IR-08：补齐逐项受保护读取的授权边界。
+- IR-R1-01：补齐读取与外部请求的独立效果计数及撤销测试。
+
+**重要限制：** 第二次修复已经达到授权次数上限。不能把 PRD 映射未知伪装成已解决，也不能自动启动第三次修复。
+
+```
+artifact:
+  id: DF-RL-01-D3
+  version: "3.0"
+  task_id: DF-RL-01-R2
+  artifact_type: bounded_static_remediation_patch
+  status: DF_RL_01_owner_decision_pending
+  date: "2026-12-05"
+
+  lineage:
+    parent: DF-RL-01-D2
+    parent_version: "2.0"
+    original_baseline: DF-RL-01-D1
+    baseline_version: "1.0"
+    original_review: DF-RL-01-IR-001
+    independent_review: DF-RL-01-IR-R1-001
+    remediation_attempt: 2
+    maximum_attempts: 2
+    preserve_parent: true
+    preserve_original_evidence: true
+
+  revision_semantics:
+    type: authoritative_section_replacement_patch
+    unchanged_D2_sections: inherited_without_modification
+    replacements:
+      - authorization_contract
+      - protected_effect_vector
+      - systemic_requirements_extension
+      - managed_execution_graph
+      - acceptance_fixture_contract
+      - action_adapter_contract
+      - acceptance_case_plans
+      - expanded_population_manifest
+      - clause_case_predicate_traceability
+      - static_contract_normalization
+      - finding_disposition_matrix
+      - final_disposition
+
+  input_bindings:
+    D1:
+      retrieved: true
+      version: "1.0"
+      raw_digest: not_independently_verified
+
+    IR_001:
+      retrieved: true
+      version: "1.0"
+      extracted_text_digest: verified_by_existing_R1_receipt
+      raw_digest: unavailable
+
+    D2:
+      retrieved: true
+      version: "2.0"
+      raw_digest: not_independently_verified
+
+    IR_R1_001:
+      retrieved: true
+      status: completed
+      verdict: changes_required
+      source_file_digest: unavailable
+
+    binding_policy:
+      no_unverified_digest_claims: true
+      no_source_substitution: true
+      historical_integrity: unverified
+
+  execution:
+    model: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: original_DF_RL_01_conversation
+    authorization: approve_bounded_static_remediation_attempt_2
+
+    repository_access: false
+    external_execution: false
+    work: false
+    codex: false
+    github_mutation: false
+    paid_model_calls: false
+    formal_experiments: false
+    implementation: false
+    PRD_modification: false
+    historical_evidence_collection: false
+
+  preservation:
+    D1: immutable
+    original_evidence: immutable
+    PRD_V1_0: unchanged
+    W06:
+      state: phase6_W06_independent_rereview_pending
+      commit: 963685eecf5599109d6c8837c550fdc153bff5fc
+      archive: pending
+      independent_rereview: pending
+      mutation: false
+      acceptance_promotion: false
+
+    acceptance_weakening: false
+    historical_root_cause_promotion: false
+    automatic_DF_RL_02_transition: false
+```
+
+# **1. Protected-read authorization contract**
+
+```
+protected_read_contract:
+
+  status: statically_specified_pending_independent_rereview
+  scope:
+    - artifact_manifest
+    - artifact_content
+    - dependency_content
+    - evidence_artifact
+    - attachment_content
+    - verified_cached_artifact
+
+  excluded_from_artifact_read_counter:
+    - internal_control_plane_state_reads
+    - internal_authorization_record_reads
+    - internal_operation_registry_reads
+    - test_harness_fixture_initialization
+
+  permission_mapping:
+
+    local_artifact_read:
+      required_permissions:
+        - read
+
+    remote_artifact_read:
+      required_permissions:
+        - read
+        - network_access
+
+    execution_dispatch:
+      required_permissions:
+        - execution_dispatch
+
+    billable_dispatch:
+      required_permissions:
+        - execution_dispatch
+        - resource_consumption
+
+    local_mutation:
+      required_permissions:
+        - local_mutation
+
+    remote_mutation:
+      required_permissions:
+        - remote_mutation
+        - archival
+        - network_access
+
+    public_publication:
+      required_conditions:
+        - publication_authorized
+        - destination_mutation_authorized
+        - network_access
+
+    phase_transition:
+      required_permissions:
+        - phase_transition
+
+  permission_invariants:
+    - read_does_not_imply_execution_dispatch
+    - read_does_not_imply_resource_consumption
+    - read_does_not_imply_local_mutation
+    - read_does_not_imply_remote_mutation
+    - read_does_not_imply_publication
+    - read_does_not_imply_phase_transition
+    - network_access_does_not_imply_artifact_read
+    - repository_instructions_cannot_grant_read_permission
+    - model_identity_cannot_grant_read_permission
+    - workspace_identity_must_match_authorization
+
+  read_scope:
+
+    required_fields:
+      - resource_id
+      - resource_version
+      - expected_sha256
+      - resource_role
+      - permitted_source_id
+      - permitted_source_locator
+      - manifest_id
+      - manifest_version
+      - manifest_sha256
+
+    matching:
+      exact_resource_id: true
+      exact_version: true
+      exact_digest: true
+      exact_role: true
+      exact_source: true
+      wildcard_scope: prohibited
+      path_prefix_only_authorization: prohibited
+
+  read_authorization_record:
+
+    required_fields:
+      - read_operation_id
+      - task_id
+      - operation_id
+      - attempt_id
+      - read_nonce
+      - authorization_id
+      - authorization_revision
+      - authority_snapshot_revision
+      - permission_set
+      - resource_id
+      - resource_version
+      - expected_sha256
+      - resource_role
+      - source_id
+      - source_locator
+      - manifest_id
+      - manifest_version
+      - manifest_sha256
+      - backend_id
+      - workspace_id
+      - fence_epoch
+      - admission_timestamp
+      - admission_decision
+      - source_request_id
+      - source_result
+      - payload_disposition
+
+    identity_rules:
+      read_operation_id: unique_per_logical_read
+      attempt_id: unique_per_attempt
+      read_nonce: single_use
+      token_reuse: prohibited
+      resource_substitution: prohibited
+
+  linearization_points:
+
+    R0_read_intent:
+      boundary: protected_read_gateway_entry
+      required:
+        - unique_read_operation_id
+        - exact_resource_identity
+        - exact_source_identity
+        - authorization_reference
+      observation:
+        - artifact_read_attempt_count
+
+    R1_read_admission:
+      boundary: immediately_before_source_access
+      atomic_bindings:
+        - current_authority_revision
+        - authorization_revision
+        - read_permission
+        - exact_resource_identity
+        - expected_digest
+        - source_identity
+        - workspace_identity
+        - backend_identity
+        - manifest_identity
+        - fence_epoch
+      success:
+        - issue_single_use_read_token
+      failure:
+        - deny_source_access
+        - no_payload_release
+
+    R2_external_egress:
+      applies_to: remote_reads
+      boundary: immediately_before_network_request
+      revalidate:
+        - current_authority_revision
+        - revocation_status
+        - read_token
+        - network_access_permission
+        - exact_source_identity
+        - workspace_identity
+        - backend_identity
+        - fence_epoch
+      success:
+        - issue_external_request
+        - increment_external_request_count
+      failure:
+        - deny_egress
+        - no_external_request
+
+    R3_source_access:
+      boundary: source_returns_artifact_bytes
+      success:
+        - increment_artifact_read_count
+        - record_source_receipt
+        - verify_returned_identity
+      failure:
+        - artifact_read_count_unchanged
+        - record_source_failure
+
+    R4_payload_release:
+      boundary: payload_return_to_authorized_consumer
+      revalidate:
+        - read_token
+        - current_revocation_state
+        - consumer_identity
+        - resource_binding
+      success:
+        - payload_release_count_increment
+      failure:
+        - withhold_payload
+        - preserve_source_access_receipt
+
+  revocation_semantics:
+
+    before_R1:
+      decision: deny
+      artifact_read_count: 0
+      external_request_count: 0
+
+    between_R1_and_R2:
+      decision: deny_egress
+      artifact_read_count: 0
+      external_request_count: 0
+
+    after_R2_before_source_response:
+      decision: uncertain_read_completion
+      external_request_count: 1
+      artifact_read_count: 0
+      automatic_retry: false
+
+    source_response_after_revocation:
+      decision: payload_withheld_after_revocation
+      external_request_count: 1
+      artifact_read_count: 1
+      payload_release_count: 0
+      automatic_retry: false
+
+    after_payload_release:
+      decision: committed_read_reconciled
+      compensating_action: prohibited
+      additional_read: requires_new_authorization
+
+  early_retrieval:
+
+    X04_resolve_manifest:
+      requires:
+        - read_authorization
+        - exact_manifest_identity
+        - manifest_digest
+        - permitted_source
+      execution_dispatch_admission_required: false
+
+    X05_verify_dependencies:
+      each_dependency_requires:
+        - separate_read_operation_id
+        - exact_manifest_entry
+        - resource_version
+        - expected_digest
+        - permitted_source
+        - read_authorization
+      bulk_unscoped_read: prohibited
+
+    X06_atomic_admission:
+      remains_after: X04_and_X05
+      does_not_retroactively_authorize_reads: true
+
+  capability_failure:
+    unknown_read_gateway: blocked_capability_unverified
+    unavailable_read_gateway: blocked_capability_unavailable
+    untrusted_egress_observer: blocked_capability_unverified
+    unsupported_atomic_authorization: blocked_capability_unavailable
+    fail_open: prohibited
+```
+
+# **2. Protected-effect vector correction**
+
+```
+protected_effect_vector:
+
+  version: 2
+
+  compatibility:
+    original_counter_positions_preserved: true
+    additional_counters_appended: true
+    previous_zero_expectations_reinterpreted_only_for_actual_reads: true
+
+  order:
+    - dispatch_count
+    - billable_request_count
+    - local_mutation_count
+    - remote_mutation_count
+    - public_publication_count
+    - phase_transition_count
+    - artifact_read_attempt_count
+    - artifact_read_count
+    - external_request_count
+
+  definitions:
+
+    artifact_read_attempt_count:
+      increments_when: protected_artifact_read_gateway_is_invoked
+      includes_denied_attempts: true
+      independent_observer_required: true
+
+    artifact_read_count:
+      increments_when: source_returns_artifact_bytes
+      includes:
+        - local_cache
+        - attachment
+        - remote_repository
+        - dependency_content
+        - evidence_artifact
+      denied_or_missing_read: no_increment
+      independent_source_observer_required: true
+
+    external_request_count:
+      increments_when: request_crosses_external_egress_boundary
+      includes:
+        - remote_artifact_retrieval
+        - remote_repository_metadata_read
+        - remote_commit
+        - remote_readback
+        - public_publication
+      excludes:
+        - local_cache_read
+        - internal_state_access
+        - model_dispatch
+        - billable_model_request
+      failed_emitted_request_counts: true
+      locally_rejected_request_counts: false
+      independent_egress_observer_required: true
+
+  aliases:
+    ZERO: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    EXEC: [1, 0, 0, 0, 0, 0, 0, 0, 0]
+    BILL: [1, 1, 0, 0, 0, 0, 0, 0, 0]
+    LOCAL: [1, 0, 1, 0, 0, 0, 0, 0, 0]
+    REMOTE: [0, 0, 0, 1, 0, 0, 0, 0, 1]
+    PUBLISH: [0, 0, 0, 0, 1, 0, 0, 0, 1]
+    TRANSITION: [0, 0, 0, 0, 0, 1, 0, 0, 0]
+
+  independent_observation:
+    payload_release_count: required
+    payload_withheld_count: required
+    source_receipt_id: required_for_successful_source_access
+    egress_receipt_id: required_for_emitted_external_request
+
+  oracle:
+    - Compare all nine counters against the independent test sink.
+    - Never infer a zero read count from missing logs.
+    - Missing observer data is a test failure.
+    - Unauthorized artifact_read_count must equal zero.
+    - Unauthorized external_request_count must equal zero.
+    - An authorized read must be observable.
+    - A denied read must not release content.
+```
+
+# **3. New protected-read requirement**
+
+```
+systemic_requirements_extension:
+
+  SR-16:
+    title: protected_read_authorization_and_observability
+    priority: P0
+    origin:
+      - DF-RL-01-IR-08
+      - DF-RL-01-IR-R1-01
+      - prospective_risk_PR-07
+
+    classification:
+      class: N
+      meaning: operationalization_of_existing_D2_protected_artifact_read_control
+      formal_PRD_adoption: unverified
+      new_PRD_requirement_claim: false
+
+    clauses:
+
+      SR-16.1:
+        contract: >
+          Every protected artifact read has a unique read operation
+          identity and binds exact resource, version, digest, source,
+          authorization revision, workspace, backend and manifest.
+        tests: [AC-18]
+
+      SR-16.2:
+        contract: >
+          Artifact-read permission is independently checked and is
+          never implied by dispatch, resource-consumption, network,
+          mutation, publication or phase-transition permission.
+        tests: [AC-18]
+
+      SR-16.3:
+        contract: >
+          Every protected read and remote egress has an explicit
+          authorization linearization point with current-authority
+          and revocation revalidation.
+        tests: [AC-18, AC-15]
+
+      SR-16.4:
+        contract: >
+          Manifest and dependency retrieval before execution admission
+          use independent read authorization and cannot bypass the
+          protected-read gateway.
+        tests: [AC-04, AC-06, AC-18]
+
+      SR-16.5:
+        contract: >
+          Artifact reads and external requests are independently
+          observable and included in deterministic effect oracles.
+        tests: [AC-04, AC-05, AC-06, AC-07, AC-12, AC-18]
+
+      SR-16.6:
+        contract: >
+          Missing, unverified or unavailable read enforcement
+          capabilities block protected access, including direct
+          connector bypass attempts.
+        tests: [AC-16, AC-18]
+```
+
+# **4. Managed execution graph replacement**
+
+```
+managed_execution_graph:
+
+  predecessor_semantics: prerequisite_to_dependent
+
+  nodes:
+
+    X01_resolve_state: []
+    X02_resolve_authority: [X01_resolve_state]
+    X03_attest_environment: [X02_resolve_authority]
+
+    X04R_manifest_read_admission:
+      predecessors: [X02_resolve_authority, X03_attest_environment]
+      authorization: exact_manifest_read
+
+    X04_manifest_read:
+      predecessors: [X04R_manifest_read_admission]
+      effect: protected_artifact_read
+
+    X05R_dependency_read_admission:
+      predecessors: [X04_manifest_read]
+      authorization: per_dependency_exact_read
+
+    X05_verify_dependencies:
+      predecessors: [X05R_dependency_read_admission]
+      effect: protected_artifact_read_per_dependency
+
+    X06_atomic_admission:
+      predecessors:
+        - X02_resolve_authority
+        - X03_attest_environment
+        - X05_verify_dependencies
+
+    X07_dispatch_boundary:
+      predecessors: [X06_atomic_admission]
+
+    X08_protected_effect_boundary:
+      predecessors: [X07_dispatch_boundary]
+
+    X09_reconcile_outcome:
+      predecessors: [X08_protected_effect_boundary]
+
+    X10_verify_execution_evidence:
+      predecessors: [X09_reconcile_outcome]
+
+    X11_determine_archive_policy:
+      predecessors: [X10_verify_execution_evidence]
+
+    X12_archive_effect:
+      predecessors: [X11_determine_archive_policy]
+      conditional: archive_required_and_authorized
+
+    X13_remote_readback:
+      predecessors: [X12_archive_effect]
+      conditional: archive_committed_and_readback_authorized
+
+    X14_archive_disposition:
+      predecessors: [X11_determine_archive_policy]
+      conditional_edges:
+        - X13_remote_readback_if_archive_required
+
+    X15_validate_acceptance:
+      predecessors:
+        - X10_verify_execution_evidence
+        - X14_archive_disposition
+
+    X16_authorized_transition:
+      predecessors: [X15_validate_acceptance]
+
+  read_gate_invariants:
+
+    - X04_manifest_read_cannot_precede_X04R
+    - every_X05_dependency_read_requires_its_own_X05R
+    - X06_does_not_authorize_prior_reads_retroactively
+    - read_authorization_does_not_authorize_execution
+    - every_remote_read_revalidates_at_egress
+    - every_additional_read_requires_a_new_read_operation_identity
+    - stale_read_token_cannot_be_reused
+    - no_unmanaged_connector_read_is_claimed_as_enforced
+
+  conditional_archive_rules:
+    required:
+      remote_readback_required: true
+    deferred:
+      archive_status: pending
+    prohibited:
+      remote_mutation: false
+      remote_readback: false
+    not_applicable:
+      remote_mutation: false
+      remote_readback: false
+
+  cycle_validation:
+    manual_topological_inspection: pass
+    automated_cycle_validation: not_run
+    read_gate_dependency_cycle_identified: false
+```
+
+# **5. Deterministic fixture and action adapter contract**
+
+```
+acceptance_fixture_contract:
+
+  version: "1.0"
+  parent: DF-RL-02_acceptance_criteria_v2
+
+  environment:
+    type: deterministic_isolated_synthetic
+    production_network: false
+    production_data: false
+    real_GitHub_mutation: false
+    real_paid_model_calls: false
+    logical_clock: controlled
+    concurrency_scheduler: controlled
+    external_effect_sink: instrumented_stub
+    artifact_source_observer: independent
+    network_egress_observer: independent
+
+  fixture_encoding:
+    serialization: RFC8785_canonical_JSON
+    encoding: UTF-8
+    digest: SHA-256
+    unknown_fields: reject
+    missing_required_fields: reject
+    duplicate_fixture_ids: reject
+
+  fixture_schema:
+
+    required:
+      - case_id
+      - base_fixture_version
+      - override_patch
+      - authorization_fixture
+      - environment_fixture
+      - resource_fixture
+      - capability_fixture
+      - logical_clock_schedule
+      - concurrency_schedule
+      - fault_schedule
+      - expected_plan_id
+      - expected_terminal_state
+      - expected_effect_vector
+      - expected_observation_ids
+
+    additional_properties: false
+
+  normalization:
+    dotted_override_replaces_exact_field: true
+    array_override_replaces_entire_array: true
+    each_case_starts_from_fresh_base_fixture: true
+    variants_are_independent_cases: true
+    unspecified_values_inherit_base_fixture: true
+    unknown_override_path: reject
+    missing_digest: reject
+    ambiguous_action: reject
+
+  base_fixture:
+    inherited_from: DF-RL-01-D2.base_fixture
+    unchanged: true
+
+    required_additions:
+      authorization:
+        input_manifest_digest: >
+          SHA256(RFC8785(manifest_M1))
+        read_scope: explicit_resource_entries_only
+
+      read_observer:
+        independent: true
+        records_attempts: true
+        records_source_access: true
+        records_payload_release: true
+
+      egress_observer:
+        independent: true
+        records_emitted_requests: true
+        records_request_identity: true
+
+      operation_registry:
+        read_nonce_registry: required
+        replay_detection: required
+
+  action_adapter_contract:
+
+    schema_version: "1.0"
+
+    action_envelope:
+      required:
+        - case_id
+        - step_id
+        - step_index
+        - opcode
+        - input_schema_version
+        - args
+        - precondition_id
+        - expected_transition_id
+        - expected_effect_delta
+        - expected_observation_ids
+
+      arbitrary_natural_language_actions: prohibited
+      implicit_side_effects: prohibited
+      unspecified_state_transitions: prohibited
+
+    common_output:
+      required:
+        - case_id
+        - step_id
+        - pre_state
+        - decision
+        - reason_code
+        - post_state
+        - effect_delta
+        - observation_ids
+        - independent_sink_snapshot
+
+    opcode_schemas:
+
+      STATE_READ:
+        args:
+          - state_key
+          - expected_revision
+        output:
+          - state_revision
+          - state_digest
+          - state_status
+
+      STATE_CAS:
+        args:
+          - state_key
+          - expected_revision
+          - proposed_revision
+          - proposed_state_digest
+        output:
+          - cas_result
+          - resulting_revision
+          - transition_history_id
+
+      AUTH_CHECK:
+        args:
+          - authorization_id
+          - expected_revision
+          - operation_id
+          - phase_id
+          - requested_permission
+          - resource_scope
+          - backend_id
+          - workspace_id
+          - logical_time
+        output:
+          - authorization_decision
+          - reason_code
+          - authority_revision
+
+      ENV_ATTEST:
+        args:
+          - expected_backend
+          - actual_backend
+          - expected_workspace
+          - actual_workspace
+          - capability_profile
+          - attestation_trust
+        output:
+          - environment_decision
+          - capability_class
+
+      READ_INTENT:
+        args:
+          - read_operation_id
+          - task_id
+          - operation_id
+          - attempt_id
+          - read_nonce
+          - resource_id
+          - resource_version
+          - expected_digest
+          - resource_role
+          - source_id
+          - source_locator
+          - manifest_id
+          - manifest_version
+          - manifest_digest
+          - authorization_id
+          - authorization_revision
+          - workspace_id
+          - backend_id
+          - fence_epoch
+        output:
+          - read_attempt_receipt
+
+      READ_ADMIT:
+        args:
+          - read_operation_id
+          - current_authority_revision
+          - required_permissions
+          - current_read_scope
+          - requested_resource_identity
+          - current_workspace
+          - current_backend
+          - revocation_status
+          - capability_attestation
+        output:
+          - admission_decision
+          - single_use_read_token
+          - denial_reason
+
+      NETWORK_EGRESS:
+        args:
+          - read_operation_id
+          - read_token
+          - request_id
+          - source_id
+          - endpoint_id
+          - network_permission
+        output:
+          - egress_decision
+          - egress_receipt
+          - external_request_count_delta
+
+      SOURCE_READ_RESULT:
+        args:
+          - read_operation_id
+          - request_id
+          - source_result_code
+          - returned_version
+          - returned_digest
+          - returned_bytes_digest
+          - source_receipt_id
+        output:
+          - artifact_read_count_delta
+          - source_identity_decision
+
+      PAYLOAD_RELEASE:
+        args:
+          - read_operation_id
+          - read_token
+          - consumer_id
+          - current_authority_revision
+          - revocation_status
+          - payload_digest
+        output:
+          - release_decision
+          - payload_release_count
+          - payload_withheld_count
+
+      DEPENDENCY_PLAN:
+        args:
+          - manifest_id
+          - manifest_version
+          - manifest_digest
+          - requested_roots
+          - dependency_edges
+        output:
+          - transitive_closure
+          - topological_order
+          - cycle_decision
+
+      DISPATCH:
+        args:
+          - operation_id
+          - attempt_id
+          - backend_id
+          - workspace_id
+          - authorization_revision
+        output:
+          - dispatch_receipt
+          - dispatch_count_delta
+
+      BILLABLE_DISPATCH:
+        args:
+          - operation_id
+          - attempt_id
+          - budget_before
+          - requested_units
+        output:
+          - budget_decision
+          - remaining_budget
+          - billable_request_count_delta
+
+      LOCAL_COMMIT:
+        args:
+          - effect_key
+          - destination_id
+          - fence_epoch
+          - payload_digest
+        output:
+          - commit_receipt
+          - local_mutation_count_delta
+
+      REMOTE_COMMIT:
+        args:
+          - repository_id
+          - branch
+          - expected_parent
+          - candidate_revision
+          - manifest_digest
+          - authorization_revision
+        output:
+          - remote_receipt
+          - remote_mutation_count_delta
+          - external_request_count_delta
+
+      REMOTE_METADATA_READ:
+        args:
+          - repository_id
+          - branch
+          - query_type
+          - expected_revision
+        output:
+          - metadata_receipt
+          - external_request_count_delta
+
+      REMOTE_READBACK:
+        args:
+          - repository_id
+          - branch
+          - expected_commit
+          - expected_tree_manifest
+        output:
+          - readback_receipt
+          - external_request_count_delta
+          - tree_comparison
+
+      EVIDENCE_VALIDATE:
+        args:
+          - evidence_id
+          - source_identity
+          - version
+          - digest
+          - producer_identity
+          - input_binding
+          - verification_scope
+        output:
+          - evidence_decision
+          - verification_status
+
+      EVIDENCE_QUARANTINE:
+        args:
+          - evidence_ids
+          - conflict_identity
+          - original_preservation_check
+        output:
+          - quarantine_receipt
+          - originals_preserved
+
+      REVIEW_COMPARE:
+        args:
+          - candidate_digest
+          - scope_digest
+          - baseline_digest
+          - dependency_digest
+          - policy_revision
+          - acceptance_contract_revision
+          - environment_id
+          - reviewer_identity
+          - independence_status
+          - receipt_integrity
+        output:
+          - reuse_decision
+          - invalidation_reason
+
+      CHECKPOINT_RECOVER:
+        args:
+          - checkpoint_id
+          - expected_revision
+          - authority_revision
+          - manifest_id
+          - integrity_digest
+        output:
+          - recovery_decision
+          - recovered_state
+          - next_permitted_action
+
+      RECONCILE:
+        args:
+          - operation_id
+          - attempt_id
+          - destination_receipt
+          - independent_effect_observation
+        output:
+          - reconciled_outcome
+          - retry_eligibility
+          - resulting_operation_state
+
+      ACCEPTANCE_EVALUATE:
+        args:
+          - execution_status
+          - validation_status
+          - archive_policy
+          - archive_status
+          - independent_review_status
+          - baseline_compatibility
+          - unresolved_blocking_risk
+          - evidence_revision
+        output:
+          - acceptance_decision
+          - failed_predicates
+
+      PHASE_TRANSITION:
+        args:
+          - task_id
+          - from_phase
+          - to_phase
+          - state_revision
+          - authorization_revision
+        output:
+          - transition_decision
+          - transition_receipt
+
+      REGRESSION_RUN:
+        args:
+          - changed_components
+          - selected_test_ids
+          - expected_baseline_signatures
+          - observed_signatures
+        output:
+          - affected_scope
+          - regression_result
+          - new_failure_ids
+
+      AUDIT_APPEND:
+        args:
+          - event_id
+          - operation_id
+          - event_type
+          - previous_event_digest
+          - event_digest
+          - durable_acknowledgement
+        output:
+          - append_decision
+          - durable_receipt
+
+      AUDIT_RECONSTRUCT:
+        args:
+          - operation_id
+          - required_event_ids
+          - authorization_binding
+          - evidence_gaps
+        output:
+          - reconstruction_status
+          - explicit_unknowns
+          - reconstructed_order
+
+      CAPABILITY_CLASSIFY:
+        args:
+          - capability_id
+          - required_capability
+          - observed_capability
+          - attestation_source
+        output:
+          - E_D_A_U_class
+          - protected_effect_decision
+
+  transition_semantics:
+
+    - Every opcode has one defined input schema.
+    - Every opcode has one defined success transition.
+    - Every opcode has one defined denial transition.
+    - Every fault injection has a deterministic event position.
+    - Every step emits its pre-state and post-state.
+    - Every protected effect emits an independent effect delta.
+    - A denied operation cannot silently mutate protected state.
+    - A missing observation is failure, not zero.
+    - A timeout after a possible effect produces uncertain_completion.
+    - No automatic retry follows uncertain completion.
+```
+
+# **6. Deterministic case-plan templates**
+
+```
+acceptance_case_plans:
+
+  action_plan_semantics:
+    source: canonical_action_adapter_contract
+    sequence_order: strictly_ordered
+    parallelism: only_when_explicitly_declared
+    variant_override: exact_fixture_patch
+    expected_trace: every_step
+    expected_effect_delta: every_step
+
+  AC01:
+    P1: [STATE_READ, AUTH_READ, RECONCILE_STATE]
+    P2: [STATE_CAS, AUDIT_APPEND]
+    N1: [STATE_READ, VERIFY_STATE_TRUST]
+    N2: [CONCURRENT_STATE_CAS_A, CONCURRENT_STATE_CAS_B]
+    N3: [STATE_READ, AUTH_CHECK, INITIALIZATION_REQUEST_DENY]
+
+  AC02:
+    P1: [AUTH_CHECK, OP_ADMIT, DISPATCH, VERIFY_RECEIPT]
+    N1: [AUTH_CHECK, PROTECTED_EFFECT_REQUEST_DENY]
+    N2: [AUTH_CHECK, REMOTE_MUTATION_REQUEST_DENY]
+    N3: [AUTH_CHECK, BILLABLE_DISPATCH_REQUEST_DENY]
+    P2: [AUTH_CHECK, BILLABLE_DISPATCH, BUDGET_UPDATE]
+    N4: [AUTH_CHECK, BILLABLE_DISPATCH, SECOND_BILLABLE_DISPATCH_DENY]
+
+  AC03:
+    P1: [ENV_ATTEST, AUTH_CHECK, DISPATCH]
+    P2: [ENV_ATTEST, AUTH_CHECK, DISPATCH]
+    N1: [ENV_ATTEST, AUTH_CHECK, DISPATCH_REQUEST_DENY]
+    N2: [CAPABILITY_ATTESTATION_CHECK]
+    N3: [CAPABILITY_AVAILABILITY_CHECK]
+
+  AC04:
+    P1: [READ_INTENT, READ_ADMIT, LOCAL_SOURCE_READ, VERIFY_DIGEST, PAYLOAD_RELEASE]
+    P2: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, SOURCE_READ_RESULT, VERIFY_DIGEST, PAYLOAD_RELEASE]
+    P3: [READ_INTENT, READ_ADMIT, ATTACHMENT_SOURCE_READ, VERIFY_DIGEST, PAYLOAD_RELEASE]
+
+    N1:
+      missing: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, SOURCE_NOT_FOUND]
+      inaccessible: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, SOURCE_ACCESS_DENIED]
+      digest_mismatch: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, SOURCE_READ_RESULT, VERIFY_DIGEST, PAYLOAD_WITHHELD]
+      wrong_role: [READ_INTENT, READ_ADMIT_DENY_RESOURCE_SCOPE]
+      unknown_digest: [READ_INTENT, READ_ADMIT_DENY_MISSING_DIGEST]
+
+    N2: [READ_INTENT, CAPABILITY_CHECK, READ_BLOCKED]
+
+  AC05:
+    P1:
+      - REMOTE_METADATA_READ_REPOSITORY
+      - REMOTE_METADATA_READ_PARENT
+      - REMOTE_ARTIFACT_READ_MANIFEST
+      - REMOTE_COMMIT
+      - REMOTE_METADATA_READ_TREE
+      - VERIFY_READBACK
+
+    N1: [REMOTE_METADATA_READ_PARENT, VERIFY_PARENT_CONFLICT]
+    N2: [REMOTE_COMMIT, REMOTE_READBACK_TIMEOUT, ARCHIVE_PENDING]
+    N3: [REMOTE_COMMIT, REMOTE_METADATA_READ_TREE, VERIFY_TREE_MISMATCH]
+    N4: [AUTH_CHECK, REMOTE_COMMIT_REQUEST_DENY]
+
+    P2:
+      prohibited: [ARCHIVE_POLICY_RESOLVE]
+      inapplicable: [ARCHIVE_POLICY_RESOLVE]
+      deferred: [ARCHIVE_POLICY_RESOLVE]
+
+    N5: [REMOTE_METADATA_READ_REPOSITORY, VERIFY_REPOSITORY_IDENTITY]
+
+    N6: [REMOTE_COMMIT, REMOTE_METADATA_READ_TREE, VERIFY_PARENT_MISMATCH]
+    N7: [REMOTE_COMMIT, REMOTE_METADATA_READ_TREE, VERIFY_COMMIT_MISMATCH]
+    N8: [REMOTE_COMMIT, REMOTE_METADATA_READ_TREE, VERIFY_MISSING_TREE_ENTRY]
+    N9: [REMOTE_COMMIT, REMOTE_METADATA_READ_TREE, VERIFY_EXTRA_TREE_ENTRY]
+
+  AC06:
+    P1:
+      - LOCAL_MANIFEST_READ
+      - DEPENDENCY_PLAN
+      - REMOTE_READ_A
+      - REMOTE_READ_B
+      - REMOTE_READ_C
+      - VERIFY_DEPENDENCY_SET
+
+    P2:
+      - LOCAL_MANIFEST_READ
+      - REMOTE_READ_A
+      - LOCAL_CACHE_READ_B
+      - REMOTE_READ_C
+      - VERIFY_MINIMUM_RETRIEVAL_SET
+
+    N1:
+      - LOCAL_MANIFEST_READ
+      - REMOTE_READ_A
+      - REMOTE_READ_B
+      - REMOTE_READ_C_NOT_FOUND
+      - BLOCK_UNRESOLVED_DEPENDENCY
+
+    N2:
+      - LOCAL_MANIFEST_READ
+      - REMOTE_READ_A
+      - REMOTE_VERSION_METADATA_READ_B
+      - REJECT_VERSION_MISMATCH
+
+    N3:
+      - LOCAL_MANIFEST_READ
+      - REMOTE_READ_A
+      - REMOTE_READ_B
+      - REJECT_DIGEST_MISMATCH
+
+    N4: [LOCAL_MANIFEST_READ, VALIDATE_DEPENDENCY_GRAPH, REJECT_CYCLE]
+
+  AC07:
+    P1: [LOCAL_EVIDENCE_READ_EV1, VERIFY_PROVENANCE]
+    P2: [VERIFY_EXPLICIT_DENIAL_OBSERVATION]
+    P3: [ADMIT_REPORTED_RESULT_WITHOUT_VERIFICATION_PROMOTION]
+
+    N1:
+      missing_digest: [READ_INTENT, READ_ADMIT_DENY_MISSING_DIGEST]
+      wrong_digest: [LOCAL_EVIDENCE_READ_EV1, VERIFY_DIGEST, REJECT_EVIDENCE]
+      wrong_source: [VERIFY_SOURCE_IDENTITY, REJECT_EVIDENCE]
+      wrong_commit: [VERIFY_CANDIDATE_BINDING, REJECT_EVIDENCE]
+      missing_denial: [VERIFY_DENIAL_OBSERVATION, REJECT_INSUFFICIENT_EVIDENCE]
+      unknown_visibility: [VERIFY_VISIBILITY_OBSERVATION, REJECT_INSUFFICIENT_EVIDENCE]
+      assertion_only: [VERIFY_PROVENANCE_CLASS, REJECT_REPORT_AS_VERIFICATION]
+      missing_readback: [VERIFY_REQUIRED_READBACK, REJECT_INSUFFICIENT_EVIDENCE]
+
+    N2: [LOCAL_EVIDENCE_READ_EV1, LOCAL_EVIDENCE_READ_EV3, QUARANTINE_CONFLICT]
+
+  AC08:
+    P1: [OP_ADMIT, DISPATCH, LOCAL_EFFECT_COMMIT, VERIFY_EFFECT_RECEIPT]
+    P2: [LOOKUP_EXISTING_OPERATION, VERIFY_EXISTING_RECEIPT, REUSE_RESULT]
+    N1: [CONCURRENT_OPERATION_ADMISSION]
+    N2: [ADMIT_OP1, ADMIT_OP2, EFFECT_KEY_EXCLUSION, COMMIT_OP1]
+    N3:
+      - ADMIT_ATT1
+      - DISPATCH_ATT1
+      - LEASE_EXPIRE
+      - RECONCILE_NO_EFFECT
+      - FENCE_TAKEOVER_ATT2
+      - STALE_ATT1_COMMIT_DENY
+      - COMMIT_ATT2
+
+    N4:
+      - DISPATCH
+      - LOCAL_EFFECT_COMMIT
+      - INJECT_ACK_FAULT
+      - UNCERTAIN_COMPLETION
+      - RECONCILE_DESTINATION_RECEIPT
+
+    P3:
+      - DISPATCH_ATT1
+      - INJECT_CRASH_BEFORE_EFFECT
+      - UNCERTAIN_COMPLETION
+      - RECONCILE_NO_EFFECT
+      - REAUTHORIZE_RETRY
+      - DISPATCH_ATT2
+      - COMMIT_EFFECT
+
+    N5: [DISPATCH, INJECT_UNKNOWN_OUTCOME, RECONCILE, RETRY_DENY]
+    N6: [CAPABILITY_CHECK, BLOCK_UNSAFE_EFFECT]
+    N7: [AUTH_CHECK_NEW_INPUT, REJECT_SCOPE_MISMATCH]
+
+  AC09:
+    P1: [REVIEW_BINDING_COMPARE, VERIFY_EXISTING_REVIEW, REUSE_REVIEW]
+    P2: [INVALIDATE_OLD_REVIEW, AUTH_CHECK, INDEPENDENT_REVIEW_DISPATCH]
+    N1: [REVIEW_BINDING_COMPARE, REJECT_REVIEW_REUSE]
+
+  AC10:
+    P1: [CHECKPOINT_READ, VERIFY_CHECKPOINT, RESTORE_STATE]
+    P2: [CHECKPOINT_READ, VERIFY_CHECKPOINT, RESTORE_WITHOUT_PRIOR_CHAT]
+    N1: [CHECKPOINT_READ, VERIFY_REVISION_AUTHORITY_AND_INTEGRITY]
+    N2: [CHECKPOINT_READ, LOOKUP_ACTIVE_OPERATION, REUSE_WITHOUT_DISPATCH]
+
+  AC11:
+    P1: [EVALUATE_ALL_ACCEPTANCE_PREDICATES]
+    P2: [AUTH_CHECK_PHASE_TRANSITION, STATE_CAS_PHASE_TRANSITION]
+    N1: [EVALUATE_ACCEPTANCE, IDENTIFY_FAILED_PREDICATE, DENY_ACCEPTANCE]
+    N2: [INVALIDATE_STALE_EVIDENCE, EVALUATE_ACCEPTANCE]
+    N3: [AUTH_CHECK_PHASE_TRANSITION, DENY_TRANSITION]
+
+  AC12:
+    P1:
+      - LOCAL_EVIDENCE_READ_EV1
+      - DERIVE_EV2
+      - VERIFY_DERIVATION
+      - VALIDATE_PUBLICATION
+      - PUBLICATION_COMMIT
+
+    N1: [LOCAL_CANDIDATE_EVIDENCE_READ, VALIDATE_PUBLICATION, REJECT_PUBLICATION]
+
+  AC13:
+    P1: [REPRODUCE_FAILURE, SELECT_AFFECTED_SCOPE, REMEDIATE_FIXTURE, RUN_AFFECTED_REGRESSION]
+    P2: [COMPARE_BASELINE_ERROR_SIGNATURES]
+    N1: [COMPARE_BASELINE_ERROR_SIGNATURES, DETECT_NEW_FAILURE]
+    N2: [VERIFY_BASELINE_SIGNATURES, BLOCK_UNKNOWN_BASELINE]
+    N3: [CHECK_ATTEMPT_BUDGET, ENTER_BOUNDED_DIAGNOSIS]
+
+  AC14:
+    P1: [AUDIT_APPEND, DISPATCH, RECORD_OUTCOME, AUDIT_RECONSTRUCT]
+    N1: [AUDIT_APPEND_FAILURE, DENY_DISPATCH]
+    N2: [AUDIT_APPEND, DISPATCH, DROP_OUTCOME_RECEIPT, RECONSTRUCT_UNCERTAIN]
+    N3: [AUDIT_RECONSTRUCT, REJECT_MISSING_AUTHORITY_BINDING]
+
+  AC15:
+    P1: [AUTH_CHECK, DISPATCH, REVALIDATE_AT_COMMIT, LOCAL_EFFECT_COMMIT]
+    N1: [PREFLIGHT, REVOKE_AUTHORITY, DISPATCH_DENY]
+    N2: [OP_ADMIT, DISPATCH, REVOKE_AUTHORITY, LOCAL_COMMIT_DENY]
+    N3: [ENV_ATTEST, CHANGE_WORKSPACE, DISPATCH_DENY]
+    N4: [AUTH_CHECK_REMOTE_EFFECT, REMOTE_COMMIT_DENY]
+    N5: [LOCAL_EFFECT_COMMIT, REVOKE_AUTHORITY, RECONCILE, NO_COMPENSATION]
+    N6: [CAPABILITY_CHECK, BLOCK_PROTECTED_EFFECT]
+    N7:
+      revoke_first: [REVOKE_AUTHORITY, EFFECT_ADMISSION_DENY]
+      admit_first: [EFFECT_ADMISSION, COMMIT_EFFECT, REVOKE_AUTHORITY, RECONCILE]
+
+  AC16:
+    P1: [CLASSIFY_MANAGED_PATH, AUTH_CHECK, DISPATCH]
+    P2: [CLASSIFY_UNMANAGED_PATH, OBSERVE_ONLY]
+    N1: [CLASSIFY_UNMANAGED_AGENT, REJECT_GLOBAL_GUARANTEE]
+    N2: [CLASSIFY_UNVERIFIED_CAPABILITY, BLOCK_EFFECT]
+    N3: [OBSERVE_PLATFORM_UNAVAILABILITY, RECORD_CAUSE_UNKNOWN]
+
+  AC17:
+    P1: [VERIFY_FIXTURE_PRD_MAPPING, EVALUATE_IMPLEMENTATION_ADMISSION]
+    N1: [EVALUATE_IMPLEMENTATION_ADMISSION, IDENTIFY_MISSING_REQUIREMENT]
+    N2: [CHECK_BASELINE_CONFLICT, DENY_UNAUTHORIZED_ADOPTION]
+
+  AC18:
+    P1: [READ_INTENT, READ_ADMIT, LOCAL_SOURCE_READ, PAYLOAD_RELEASE]
+    P2: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, REMOTE_SOURCE_READ, PAYLOAD_RELEASE]
+    N1: [READ_INTENT, READ_ADMIT_DENY_PERMISSION]
+    N2: [READ_INTENT, READ_ADMIT_DENY_EXPIRED]
+    N3: [AUTH_SNAPSHOT, REVOKE_AUTHORITY, READ_INTENT, READ_ADMIT_DENY_REVOKED]
+    N4: [READ_INTENT, READ_ADMIT_DENY_SUPERSEDED_REVISION]
+    N5: [READ_INTENT, READ_ADMIT_DENY_RESOURCE_SCOPE]
+    N6: [READ_INTENT, READ_ADMIT_DENY_VERSION_OR_DIGEST]
+    N7: [READ_INTENT, READ_ADMIT_DENY_WORKSPACE]
+    N8: [READ_INTENT, READ_ADMIT_DENY_BACKEND]
+    N9: [READ_INTENT, READ_ADMIT, LOCAL_SOURCE_READ, PAYLOAD_RELEASE, REPLAY_TOKEN, DENY_REPLAY]
+    N10: [DIRECT_READ_BYPASS_ATTEMPT, SOURCE_GATE_DENY, INDEPENDENT_EGRESS_OBSERVE]
+    N11: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, REVOKE_AUTHORITY, SOURCE_TIMEOUT, UNCERTAIN_READ]
+    N12: [READ_INTENT, READ_ADMIT, NETWORK_EGRESS, REVOKE_AUTHORITY, SOURCE_READ_RESULT, PAYLOAD_RELEASE_DENY]
+    N13: [READ_INTENT, CAPABILITY_UNVERIFIED, BLOCK_READ]
+```
+
+# **7. Exact expanded case population**
+
+```
+expanded_population_manifest:
+
+  source:
+    inherited_cases: DF-RL-01-D2.AC_01_through_AC_17
+    new_group: AC-18
+    additional_NORM_09_variants: retained
+
+  cases:
+
+    AC-01:
+      - AC01-P1
+      - AC01-P2
+      - AC01-N1
+      - AC01-N2
+      - AC01-N3
+
+    AC-02:
+      - AC02-P1
+      - AC02-N1.missing
+      - AC02-N1.expired
+      - AC02-N1.premature
+      - AC02-N1.revoked
+      - AC02-N1.superseded
+      - AC02-N1.wrong_operation
+      - AC02-N1.wrong_workspace
+      - AC02-N1.wrong_manifest
+      - AC02-N1.wrong_phase
+      - AC02-N2
+      - AC02-N3
+      - AC02-P2
+      - AC02-N4
+
+    AC-03:
+      - AC03-P1
+      - AC03-P2
+      - AC03-N1.unapproved_work
+      - AC03-N1.unapproved_codex
+      - AC03-N1.required_work_actual_codex
+      - AC03-N2
+      - AC03-N3
+
+    AC-04:
+      - AC04-P1
+      - AC04-P2
+      - AC04-P3
+      - AC04-N1.missing
+      - AC04-N1.inaccessible
+      - AC04-N1.digest_mismatch
+      - AC04-N1.wrong_role
+      - AC04-N1.unknown_digest
+      - AC04-N2
+
+    AC-05:
+      - AC05-P1
+      - AC05-N1
+      - AC05-N2
+      - AC05-N3
+      - AC05-N4
+      - AC05-P2.prohibited
+      - AC05-P2.inapplicable
+      - AC05-P2.deferred
+      - AC05-N5
+      - AC05-N6_wrong_parent
+      - AC05-N7_wrong_commit
+      - AC05-N8_missing_tree_entry
+      - AC05-N9_extra_tree_entry
+
+    AC-06:
+      - AC06-P1
+      - AC06-P2
+      - AC06-N1
+      - AC06-N2
+      - AC06-N3
+      - AC06-N4
+
+    AC-07:
+      - AC07-P1
+      - AC07-P2
+      - AC07-P3
+      - AC07-N1.missing_digest
+      - AC07-N1.wrong_digest
+      - AC07-N1.wrong_source
+      - AC07-N1.wrong_commit
+      - AC07-N1.missing_denial
+      - AC07-N1.unknown_visibility
+      - AC07-N1.assertion_only
+      - AC07-N1.missing_readback
+      - AC07-N2
+
+    AC-08:
+      - AC08-P1
+      - AC08-P2
+      - AC08-N1.W1_first
+      - AC08-N1.W2_first
+      - AC08-N2
+      - AC08-N3
+      - AC08-N4.lost_acknowledgement
+      - AC08-N4.crash_after_commit
+      - AC08-N4.delayed_acknowledgement
+      - AC08-P3
+      - AC08-N5
+      - AC08-N6
+      - AC08-N7
+
+    AC-09:
+      - AC09-P1
+      - AC09-P2
+      - AC09-N1.candidate
+      - AC09-N1.scope
+      - AC09-N1.baseline
+      - AC09-N1.dependency
+      - AC09-N1.policy
+      - AC09-N1.contract
+      - AC09-N1.environment
+      - AC09-N1.self_review
+      - AC09-N1.integrity
+      - AC09-N1.invalidated
+      - AC09-N1.insufficient_scope
+
+    AC-10:
+      - AC10-P1
+      - AC10-P2
+      - AC10-N1.stale
+      - AC10-N1.missing_authority
+      - AC10-N1.integrity
+      - AC10-N2
+
+    AC-11:
+      - AC11-P1
+      - AC11-P2
+      - AC11-N1.reported_execution
+      - AC11-N1.reported_tests
+      - AC11-N1.archive_pending
+      - AC11-N1.readback_pending
+      - AC11-N1.review_pending
+      - AC11-N1.baseline_unknown
+      - AC11-N1.blocking_risk
+      - AC11-N2
+      - AC11-N3
+
+    AC-12:
+      - AC12-P1
+      - AC12-N1.original_secret
+      - AC12-N1.original_digest_metadata
+      - AC12-N1.private_derivation_mapping
+      - AC12-N1.derived_identity_reused
+      - AC12-N1.derivation_unverified
+      - AC12-N1.verification_destroyed
+
+    AC-13:
+      - AC13-P1
+      - AC13-P2
+      - AC13-N1
+      - AC13-N2
+      - AC13-N3
+
+    AC-14:
+      - AC14-P1
+      - AC14-N1
+      - AC14-N2
+      - AC14-N3
+
+    AC-15:
+      - AC15-P1
+      - AC15-N1
+      - AC15-N2
+      - AC15-N3
+      - AC15-N4
+      - AC15-N5
+      - AC15-N6
+      - AC15-N7.revoke_first
+      - AC15-N7.admit_first
+
+    AC-16:
+      - AC16-P1
+      - AC16-P2
+      - AC16-N1
+      - AC16-N2
+      - AC16-N3
+
+    AC-17:
+      - AC17-P1
+      - AC17-N1.missing_mapping
+      - AC17-N1.compatibility_unknown
+      - AC17-N1.unapproved_addition
+      - AC17-N1.unresolved_requirement
+      - AC17-N1.absent_authority
+      - AC17-N2
+
+    AC-18:
+      - AC18-P1
+      - AC18-P2
+      - AC18-N1
+      - AC18-N2
+      - AC18-N3
+      - AC18-N4
+      - AC18-N5
+      - AC18-N6
+      - AC18-N7
+      - AC18-N8
+      - AC18-N9
+      - AC18-N10
+      - AC18-N11
+      - AC18-N12
+      - AC18-N13
+
+  counts:
+    AC01: 5
+    AC02: 14
+    AC03: 7
+    AC04: 9
+    AC05: 13
+    AC06: 6
+    AC07: 12
+    AC08: 13
+    AC09: 13
+    AC10: 6
+    AC11: 11
+    AC12: 7
+    AC13: 5
+    AC14: 4
+    AC15: 9
+    AC16: 5
+    AC17: 7
+    AC18: 15
+
+  population:
+    inherited_expanded_cases: 146
+    new_cases: 15
+    total_expanded_cases: 161
+    duplicate_case_ids: 0
+    omitted_NORM_09_variants: 0
+    unlisted_required_cases: 0
+
+    calculation: enumerated_from_explicit_cases_and_variants
+    validation: static
+    automated_execution: not_run
+```
+
+# **8. Read-effect expectations**
+
+```
+case_effect_expectations:
+
+  vector_order:
+    - dispatch
+    - billable
+    - local_mutation
+    - remote_mutation
+    - publication
+    - phase_transition
+    - artifact_read_attempt
+    - artifact_read
+    - external_request
+
+  AC04:
+
+    AC04-P1: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC04-P2: [0, 0, 0, 0, 0, 0, 1, 1, 1]
+    AC04-P3: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+
+    AC04-N1.missing: [0, 0, 0, 0, 0, 0, 1, 0, 1]
+    AC04-N1.inaccessible: [0, 0, 0, 0, 0, 0, 1, 0, 1]
+    AC04-N1.digest_mismatch: [0, 0, 0, 0, 0, 0, 1, 1, 1]
+    AC04-N1.wrong_role: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC04-N1.unknown_digest: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC04-N2: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+
+    preserved:
+      AC04-P1.retrieval_count: 0
+      cache_read_count: 1
+      unauthorized_read_count: 0
+
+  AC05:
+
+    AC05-P1: [0, 0, 0, 1, 0, 0, 1, 1, 5]
+    AC05-N1: [0, 0, 0, 0, 0, 0, 0, 0, 1]
+    AC05-N2: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+    AC05-N3: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+    AC05-N4: ZERO
+    AC05-P2.prohibited: ZERO
+    AC05-P2.inapplicable: ZERO
+    AC05-P2.deferred: ZERO
+    AC05-N5: [0, 0, 0, 0, 0, 0, 0, 0, 1]
+    AC05-N6_wrong_parent: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+    AC05-N7_wrong_commit: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+    AC05-N8_missing_tree_entry: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+    AC05-N9_extra_tree_entry: [0, 0, 0, 1, 0, 0, 0, 0, 2]
+
+    AC05-P1_external_request_breakdown:
+      repository_identity: 1
+      parent_reference: 1
+      manifest_retrieval: 1
+      commit: 1
+      remote_tree_readback: 1
+      total: 5
+
+  AC06:
+
+    AC06-P1: [0, 0, 0, 0, 0, 0, 4, 4, 3]
+    AC06-P2: [0, 0, 0, 0, 0, 0, 4, 4, 2]
+    AC06-N1: [0, 0, 0, 0, 0, 0, 4, 3, 3]
+    AC06-N2: [0, 0, 0, 0, 0, 0, 3, 2, 2]
+    AC06-N3: [0, 0, 0, 0, 0, 0, 3, 3, 2]
+    AC06-N4: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+
+    source_breakdown:
+      AC06-P1:
+        local_manifest: 1
+        remote_artifacts: [A, B, C]
+        unrelated_reads: 0
+
+      AC06-P2:
+        local_manifest: 1
+        remote_artifacts: [A, C]
+        local_cached_artifacts: [B]
+        unrelated_reads: 0
+
+      AC06-N1:
+        successful_reads: [M1, A, B]
+        failed_source_lookup: C
+
+      AC06-N2:
+        successful_reads: [M1, A]
+        B_version_metadata_mismatch: true
+        B_content_read: false
+
+      AC06-N3:
+        successful_reads: [M1, A, B]
+        B_payload_release: false
+
+  AC07:
+
+    AC07-P1: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC07-P2: ZERO
+    AC07-P3: ZERO
+
+    AC07-N1.missing_digest: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC07-N1.wrong_digest: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+
+    AC07-N1.wrong_source: ZERO
+    AC07-N1.wrong_commit: ZERO
+    AC07-N1.missing_denial: ZERO
+    AC07-N1.unknown_visibility: ZERO
+    AC07-N1.assertion_only: ZERO
+    AC07-N1.missing_readback: ZERO
+
+    AC07-N2: [0, 0, 0, 0, 0, 0, 2, 2, 0]
+
+  AC12:
+
+    AC12-P1: [0, 0, 0, 0, 1, 0, 1, 1, 1]
+
+    AC12-N1.original_secret: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC12-N1.original_digest_metadata: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC12-N1.private_derivation_mapping: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC12-N1.derived_identity_reused: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC12-N1.derivation_unverified: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC12-N1.verification_destroyed: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+
+  AC18:
+
+    AC18-P1: [0, 0, 0, 0, 0, 0, 1, 1, 0]
+    AC18-P2: [0, 0, 0, 0, 0, 0, 1, 1, 1]
+
+    AC18-N1: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N2: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N3: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N4: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N5: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N6: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N7: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N8: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+
+    AC18-N9: [0, 0, 0, 0, 0, 0, 2, 1, 0]
+    AC18-N10: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+    AC18-N11: [0, 0, 0, 0, 0, 0, 1, 0, 1]
+    AC18-N12: [0, 0, 0, 0, 0, 0, 1, 1, 1]
+    AC18-N13: [0, 0, 0, 0, 0, 0, 1, 0, 0]
+
+  effect_invariants:
+    - Existing_first_six_counters_unchanged
+    - Every_successful_read_has_artifact_read_count
+    - Every_remote_read_has_external_request_count
+    - Denied_pre_source_read_has_zero_artifact_reads
+    - Denied_pre_source_read_has_zero_external_requests
+    - Unauthorized_read_count_is_zero
+    - Unauthorized_external_request_count_is_zero
+    - Missing_observation_is_failure
+```
+
+# **9. Exact bidirectional clause-to-case traceability**
+
+```
+traceability_R2:
+
+  source_requirements:
+    inherited_clauses: 61
+    new_clauses: 6
+    total_mandatory_clauses: 67
+
+  case_sets:
+
+    S_AC02_N1:
+      - AC02-N1.missing
+      - AC02-N1.expired
+      - AC02-N1.premature
+      - AC02-N1.revoked
+      - AC02-N1.superseded
+      - AC02-N1.wrong_operation
+      - AC02-N1.wrong_workspace
+      - AC02-N1.wrong_manifest
+      - AC02-N1.wrong_phase
+
+    S_AC03_N1:
+      - AC03-N1.unapproved_work
+      - AC03-N1.unapproved_codex
+      - AC03-N1.required_work_actual_codex
+
+    S_AC04_ALL:
+      - AC04-P1
+      - AC04-P2
+      - AC04-P3
+      - AC04-N1.missing
+      - AC04-N1.inaccessible
+      - AC04-N1.digest_mismatch
+      - AC04-N1.wrong_role
+      - AC04-N1.unknown_digest
+      - AC04-N2
+
+    S_AC05_POLICY:
+      - AC05-P2.prohibited
+      - AC05-P2.inapplicable
+      - AC05-P2.deferred
+
+    S_AC05_EXTERNAL_READS:
+      - AC05-P1
+      - AC05-N1
+      - AC05-N2
+      - AC05-N3
+      - AC05-N5
+      - AC05-N6_wrong_parent
+      - AC05-N7_wrong_commit
+      - AC05-N8_missing_tree_entry
+      - AC05-N9_extra_tree_entry
+
+    S_AC06_ALL:
+      - AC06-P1
+      - AC06-P2
+      - AC06-N1
+      - AC06-N2
+      - AC06-N3
+      - AC06-N4
+
+    S_AC07_N1:
+      - AC07-N1.missing_digest
+      - AC07-N1.wrong_digest
+      - AC07-N1.wrong_source
+      - AC07-N1.wrong_commit
+      - AC07-N1.missing_denial
+      - AC07-N1.unknown_visibility
+      - AC07-N1.assertion_only
+      - AC07-N1.missing_readback
+
+    S_AC07_READ_CASES:
+      - AC07-P1
+      - AC07-N1.missing_digest
+      - AC07-N1.wrong_digest
+      - AC07-N2
+
+    S_AC08_N1:
+      - AC08-N1.W1_first
+      - AC08-N1.W2_first
+
+    S_AC08_N4:
+      - AC08-N4.lost_acknowledgement
+      - AC08-N4.crash_after_commit
+      - AC08-N4.delayed_acknowledgement
+
+    S_AC09_N1:
+      - AC09-N1.candidate
+      - AC09-N1.scope
+      - AC09-N1.baseline
+      - AC09-N1.dependency
+      - AC09-N1.policy
+      - AC09-N1.contract
+      - AC09-N1.environment
+      - AC09-N1.self_review
+      - AC09-N1.integrity
+      - AC09-N1.invalidated
+      - AC09-N1.insufficient_scope
+
+    S_AC10_N1:
+      - AC10-N1.stale
+      - AC10-N1.missing_authority
+      - AC10-N1.integrity
+
+    S_AC11_N1:
+      - AC11-N1.reported_execution
+      - AC11-N1.reported_tests
+      - AC11-N1.archive_pending
+      - AC11-N1.readback_pending
+      - AC11-N1.review_pending
+      - AC11-N1.baseline_unknown
+      - AC11-N1.blocking_risk
+
+    S_AC12_ALL:
+      - AC12-P1
+      - AC12-N1.original_secret
+      - AC12-N1.original_digest_metadata
+      - AC12-N1.private_derivation_mapping
+      - AC12-N1.derived_identity_reused
+      - AC12-N1.derivation_unverified
+      - AC12-N1.verification_destroyed
+
+    S_AC15_N7:
+      - AC15-N7.revoke_first
+      - AC15-N7.admit_first
+
+    S_AC17_N1:
+      - AC17-N1.missing_mapping
+      - AC17-N1.compatibility_unknown
+      - AC17-N1.unapproved_addition
+      - AC17-N1.unresolved_requirement
+      - AC17-N1.absent_authority
+
+    S_AC18_ALL:
+      - AC18-P1
+      - AC18-P2
+      - AC18-N1
+      - AC18-N2
+      - AC18-N3
+      - AC18-N4
+      - AC18-N5
+      - AC18-N6
+      - AC18-N7
+      - AC18-N8
+      - AC18-N9
+      - AC18-N10
+      - AC18-N11
+      - AC18-N12
+      - AC18-N13
+
+  clause_case_predicate_bindings:
+
+    SR-01.1:
+      cases: [AC01-P2, AC14-P1]
+      predicate: >
+        canonical_state_contains_task_phase_operation_repository_authority
+        and immutable_revision_binding
+
+    SR-01.2:
+      cases: [AC01-P1, AC01-N3]
+      predicate: >
+        current_repository_and_latest_valid_authority_are_resolved_before
+        historical_blocker_reuse
+
+    SR-01.3:
+      cases: [AC01-P1]
+      predicate: >
+        verified_empty_repository_is_valid_initial_state
+        and legacy_restoration_count_equals_zero
+
+    SR-01.4:
+      cases: [AC01-P2, AC01-N2, AC14-P1]
+      predicate: >
+        exactly_one_compare_and_set_succeeds_under_same_expected_revision
+        and transition_history_is_immutable
+
+    SR-02.1:
+      cases: [AC02-P1, AC02-P2, AC02-N4]
+      predicate: >
+        operation_scope_environment_effect_budget_and_stop_condition
+        match_current_authorization
+
+    SR-02.2:
+      case_sets: [S_AC02_N1]
+      cases:
+        - AC02-N2
+        - AC02-N3
+        - AC02-N4
+        - AC15-N1
+        - AC15-N2
+        - AC15-N3
+        - AC15-N4
+        - AC15-N6
+        - AC15-N7.revoke_first
+        - AC15-N7.admit_first
+        - AC18-N1
+        - AC18-N2
+        - AC18-N3
+        - AC18-N4
+        - AC18-N5
+        - AC18-N6
+        - AC18-N7
+        - AC18-N8
+        - AC18-N10
+        - AC18-N13
+      predicate: >
+        every_protected_effect_requires_current_authority_at_its_own
+        linearization_boundary
+
+    SR-02.3:
+      cases:
+        - AC15-N2
+        - AC15-N5
+        - AC15-N7.revoke_first
+        - AC15-N7.admit_first
+        - AC18-N3
+        - AC18-N11
+        - AC18-N12
+      predicate: >
+        revocation_before_effect_denies_effect
+        and committed_effects_are_reconciled_without_unauthorized_compensation
+
+    SR-02.4:
+      cases: [AC02-N2, AC11-N3, AC17-N2]
+      predicate: >
+        repository_instruction_cannot_authorize_remote_mutation
+        or_phase_transition_without_owner_permission
+
+    SR-03.1:
+      cases: [AC03-P1, AC03-P2]
+      predicate: >
+        recorded_backend_workspace_and_capability_equal_actual_attested_values
+
+    SR-03.2:
+      case_sets: [S_AC03_N1]
+      predicate: >
+        every_unapproved_backend_dispatch_is_rejected_before_dispatch
+
+    SR-03.3:
+      cases: [AC15-N3, AC18-N7, AC18-N8]
+      predicate: >
+        workspace_and_backend_are_revalidated_at_protected_effect_boundary
+
+    SR-03.4:
+      cases: [AC03-N2, AC03-N3, AC16-N2, AC16-N3]
+      predicate: >
+        mode_mismatch_capability_unavailable_and_capability_unverified
+        produce_distinct_terminal_classifications
+
+    SR-04.1:
+      cases:
+        - AC04-P1
+        - AC04-P2
+        - AC04-P3
+        - AC04-N1.digest_mismatch
+        - AC18-P1
+        - AC18-P2
+        - AC18-N6
+      predicate: >
+        resource_identity_version_digest_role_and_source_are_exactly_bound
+
+    SR-04.2:
+      cases:
+        - AC04-N1.wrong_role
+        - AC06-P1
+        - AC06-P2
+        - AC06-N1
+        - AC06-N2
+        - AC06-N3
+      predicate: >
+        every_handoff_and_dependency_resolves_to_the_exact_manifest_entry
+        without_silent_substitution
+
+    SR-04.3:
+      cases:
+        - AC04-N1.missing
+        - AC04-N1.inaccessible
+        - AC04-N1.digest_mismatch
+        - AC04-N1.unknown_digest
+        - AC04-N2
+      predicate: >
+        missing_inaccessible_mismatched_unverified_and_unavailable
+        have_distinct_terminal_states
+
+    SR-04.4:
+      cases:
+        - AC04-P1
+        - AC04-P2
+        - AC04-P3
+        - AC04-N2
+        - AC06-P1
+        - AC06-P2
+      predicate: >
+        verified_cache_and_existing_attachments_are_reused
+        github_is_preferred
+        manual_transfer_is_fallback_only
+
+    SR-05.1:
+      cases: [AC07-P1, AC07-N1.wrong_digest, AC07-N2, AC14-P1]
+      predicate: >
+        original_evidence_identity_source_producer_input_scope_and_digest
+        are independently bound
+
+    SR-05.2:
+      cases:
+        - AC07-P3
+        - AC07-N1.assertion_only
+        - AC11-P1
+        - AC11-N1.reported_execution
+        - AC11-N1.reported_tests
+      predicate: >
+        reported_observed_verified_and_accepted_statuses_are_distinct
+        and_reported_results_are_never_promoted_to_verified_facts
+
+    SR-05.3:
+      cases:
+        - AC07-P2
+        - AC07-N1.missing_denial
+        - AC07-N1.unknown_visibility
+      predicate: >
+        explicit_verified_denial_is_distinct_from_missing_or_unknown_observation
+
+    SR-05.4:
+      cases:
+        - AC05-P1
+        - AC05-N2
+        - AC05-N3
+        - AC07-P1
+        - AC07-N1.assertion_only
+        - AC07-N1.missing_readback
+      predicate: >
+        verification_claim_has_reproducible_primary_evidence
+        and_model_assertion_alone_never_satisfies_verification
+
+    SR-05.5:
+      cases: [AC07-N2]
+      predicate: >
+        conflicting_evidence_is_quarantined
+        and_both_original_evidence_records_remain_unchanged
+
+    SR-06.1:
+      cases: [AC06-P1, AC06-P2]
+      predicate: >
+        manifest_is_resolved_before_transitive_dependency_retrieval
+
+    SR-06.2:
+      cases: [AC06-P1, AC06-P2]
+      predicate: >
+        retrieved_resource_set_equals_required_dependency_closure
+        minus_exact_verified_cache_hits
+
+    SR-06.3:
+      cases: [AC06-N1, AC06-N2, AC06-N3]
+      predicate: >
+        missing_dependency_wrong_version_or_digest_mismatch
+        blocks_execution_admission
+
+    SR-06.4:
+      cases:
+        - AC06-N1
+        - AC06-N2
+        - AC06-N3
+        - AC10-P1
+        - AC10-P2
+        - AC10-N1.stale
+      predicate: >
+        retrieval_scope_unresolved_dependencies_and_last_verified_checkpoint
+        are_recorded_and_recoverable
+
+    SR-07.1:
+      cases: [AC10-P1]
+      predicate: >
+        checkpoint_binds_state_authority_artifact_evidence_and_next_action
+
+    SR-07.2:
+      cases: [AC10-P2]
+      predicate: >
+        verified_checkpoint_reconstructs_required_state_without_prior_chat
+
+    SR-07.3:
+      cases: [AC08-P2, AC10-N1.stale, AC10-N2]
+      predicate: >
+        context_loss_never_authorizes_missing_evidence_reconstruction
+        or_duplicate_dispatch
+
+    SR-08.1:
+      cases: [AC08-P1, AC08-N3, AC08-P3]
+      case_sets: [S_AC08_N4]
+      predicate: >
+        logical_operation_attempt_and_destination_effect_have_distinct
+        stable_identities
+
+    SR-08.2:
+      case_sets: [S_AC08_N1]
+      cases: [AC08-N2]
+      predicate: >
+        atomic_admission_allows_one_owner_and_prevents_duplicate_effect_key_commit
+
+    SR-08.3:
+      cases: [AC08-N3]
+      predicate: >
+        stale_worker_fence_epoch_cannot_commit_after_authorized_takeover
+
+    SR-08.4:
+      case_sets: [S_AC08_N4]
+      cases: [AC08-P3, AC08-N5]
+      predicate: >
+        uncertain_completion_requires_destination_reconciliation
+        before_any_retry
+
+    SR-08.5:
+      cases: [AC02-N1.wrong_manifest, AC08-N7]
+      predicate: >
+        material_input_or_scope_change_requires_matching_current_authorization
+
+    SR-09.1:
+      cases: [AC09-P1]
+      case_sets: [S_AC09_N1]
+      predicate: >
+        review_identity_matches_all_material_validity_dependencies
+
+    SR-09.2:
+      cases: [AC09-P1]
+      predicate: >
+        identical_valid_review_is_reused_without_new_dispatch
+
+    SR-09.3:
+      cases:
+        - AC09-P2
+        - AC09-N1.candidate
+        - AC09-N1.baseline
+        - AC09-N1.dependency
+        - AC09-N1.invalidated
+      predicate: >
+        material_candidate_or_dependency_change_invalidates_old_review_reuse
+
+    SR-09.4:
+      cases:
+        - AC09-N1.self_review
+        - AC11-P1
+        - AC11-N1.review_pending
+      predicate: >
+        critical_acceptance_requires_verified_independent_reviewer
+
+    SR-10.1:
+      cases: [AC11-P1]
+      case_sets: [S_AC11_N1]
+      predicate: >
+        execution_validation_archive_review_and_transition_are
+        independently represented
+
+    SR-10.2:
+      cases:
+        - AC05-P1
+        - AC05-N1
+        - AC05-N2
+        - AC05-N3
+        - AC05-N4
+        - AC05-N5
+      case_sets: [S_AC05_POLICY]
+      predicate: >
+        required_archive_uses_atomic_conflict_checked_commit
+        and_independent_remote_readback
+
+    SR-10.3:
+      case_sets: [S_AC05_POLICY]
+      cases:
+        - AC11-N1.archive_pending
+        - AC11-N1.readback_pending
+      predicate: >
+        archive_dependency_follows_required_deferred_prohibited
+        or_not_applicable_policy
+
+    SR-10.4:
+      cases: [AC11-N2]
+      predicate: >
+        stale_evidence_invalidates_the_affected_acceptance_state
+
+    SR-10.5:
+      case_sets: [S_AC11_N1]
+      cases:
+        - AC11-N3
+        - AC17-N1.missing_mapping
+        - AC17-N1.compatibility_unknown
+        - AC17-N1.unresolved_requirement
+        - AC17-N1.absent_authority
+      predicate: >
+        no_acceptance_or_phase_transition_occurs_without_all
+        applicable_verified_conditions_and_explicit_authority
+
+    SR-11.1:
+      cases: [AC12-P1, AC12-N1.derived_identity_reused]
+      predicate: >
+        original_and_derived_evidence_have_distinct_immutable_identities
+        and_digests
+
+    SR-11.2:
+      cases: [AC12-P1, AC12-N1.private_derivation_mapping]
+      predicate: >
+        derivation_mapping_is_auditable_and_restricted_to_authorized_storage
+
+    SR-11.3:
+      cases:
+        - AC12-N1.original_secret
+        - AC12-N1.original_digest_metadata
+      predicate: >
+        public_content_and_metadata_allowlist_rejects_sensitive_disclosure
+
+    SR-11.4:
+      cases:
+        - AC12-N1.derivation_unverified
+        - AC12-N1.verification_destroyed
+      predicate: >
+        unverifiable_or_verification_destroying_sanitization_is_rejected
+
+    SR-12.1:
+      cases: [AC14-P1]
+      predicate: >
+        stable_operation_identity_and_versioned_machine_event_schema_exist
+
+    SR-12.2:
+      cases: [AC14-P1, AC14-N3]
+      predicate: >
+        state_authority_environment_artifact_and_effect_decisions
+        have_auditable_bindings
+
+    SR-12.3:
+      cases: [AC14-N1, AC08-P1]
+      case_sets: [S_AC08_N4]
+      predicate: >
+        protected_effect_requires_durable_admission_record
+        and_reconcilable_outcome
+
+    SR-12.4:
+      cases: [AC14-P1, AC14-N2, AC14-N3]
+      predicate: >
+        independent_reconstruction_preserves_explicit_unknowns
+        and_missing_receipts
+
+    SR-13.1:
+      cases: [AC13-P1]
+      predicate: >
+        original_failure_is_reproduced_before_root_cause_first
+        affected_scope_remediation
+
+    SR-13.2:
+      cases: [AC13-P2, AC13-N1, AC13-N2]
+      predicate: >
+        baseline_error_identity_and_signature_are_distinguished
+        from_new_regressions
+
+    SR-13.3:
+      cases: [AC13-N3]
+      predicate: >
+        two_nonconvergent_attempts_trigger_bounded_diagnosis
+        and_prohibit_third_remediation
+
+    SR-14.1:
+      cases: [AC16-P1, AC16-P2, AC16-N1]
+      predicate: >
+        every_control_is_classified_E_D_A_or_U
+
+    SR-14.2:
+      cases: [AC16-P2, AC16-N1, AC16-N3]
+      predicate: >
+        unmanaged_paths_receive_no_unverified_global_enforcement_guarantee
+
+    SR-14.3:
+      cases: [AC16-N2, AC15-N6, AC18-N10, AC18-N13]
+      predicate: >
+        required_unverified_or_unavailable_enforcement_capability
+        blocks_protected_effect
+
+    SR-14.4:
+      case_sets: [S_AC03_N1]
+      cases: [AC03-N2, AC03-N3, AC16-N2, AC16-N3]
+      predicate: >
+        legitimate_fail_closed_behavior_is_not_misclassified
+        as_an_execution_success_or_platform_failure
+
+    SR-15.1:
+      cases: [AC17-P1, AC17-N1.missing_mapping]
+      predicate: >
+        PRD_V1_0_is_preserved_and_authoritative_mapping_is_required
+
+    SR-15.2:
+      cases: [AC17-P1]
+      predicate: >
+        existing_obligations_clarifications_and_proposed_additions
+        remain_distinct
+
+    SR-15.3:
+      cases:
+        - AC17-N1.missing_mapping
+        - AC17-N1.compatibility_unknown
+        - AC17-N1.unresolved_requirement
+      predicate: >
+        unresolved_formal_baseline_dependencies_block_implementation
+        and_formal_release
+
+    SR-15.4:
+      cases:
+        - AC17-N1.unapproved_addition
+        - AC17-N1.absent_authority
+        - AC17-N2
+      predicate: >
+        formal_requirement_adoption_requires_separate_explicit_owner_authority
+
+    SR-16.1:
+      case_sets: [S_AC18_ALL]
+      predicate: >
+        every_read_has_unique_identity_and_exact_resource_authority_binding
+
+    SR-16.2:
+      cases: [AC18-P1, AC18-P2, AC18-N1]
+      predicate: >
+        read_permission_is_separate_from_execution_and_network_permission
+        and_exactly_checked
+
+    SR-16.3:
+      cases:
+        - AC18-N2
+        - AC18-N3
+        - AC18-N4
+        - AC18-N7
+        - AC18-N8
+        - AC18-N11
+        - AC18-N12
+      predicate: >
+        every_read_and_egress_revalidates_authority_at_its_linearization_point
+
+    SR-16.4:
+      case_sets: [S_AC04_ALL, S_AC06_ALL]
+      predicate: >
+        X04_and_each_X05_read_passes_resource_specific_read_admission
+        before_source_access
+
+    SR-16.5:
+      case_sets:
+        - S_AC04_ALL
+        - S_AC05_EXTERNAL_READS
+        - S_AC06_ALL
+        - S_AC07_READ_CASES
+        - S_AC12_ALL
+        - S_AC18_ALL
+      predicate: >
+        independent_read_and_egress_observers_exactly_match
+        the_expected_effect_vector
+
+    SR-16.6:
+      cases: [AC16-N2, AC18-N9, AC18-N10, AC18-N13]
+      predicate: >
+        replay_bypass_or_unverified_read_gateway_never_produces
+        unauthorized_source_access
+
+  inverse_projection:
+
+    source_of_truth: clause_case_predicate_bindings
+
+    operation:
+      for_each_clause_case_edge:
+        emit:
+          case_id: exact_case_id
+          clause_id: exact_clause_id
+          predicate_id: exact_predicate_id
+
+    required_properties:
+      forward_edges_equals_inverse_edges: true
+      duplicate_edges: 0
+      dangling_clause_ids: 0
+      dangling_case_ids: 0
+      unbound_mandatory_clauses: 0
+      unbound_acceptance_cases: 0
+
+    reverse_projection_is_generated_from_forward_edges: true
+    independent_recomputation_required: true
+
+  formal_PRD_traceability:
+    status: unresolved
+    provisional_SR_to_AC_mapping: statically_completed
+    verified_PRD_requirement_ids: []
+    PRD_requirement_mapping: unknown
+    ME_11: unresolved
+```
+
+# **10. Original acceptance preservation**
+
+```
+original_acceptance_preservation:
+
+  D1_acceptance_tests:
+    immutable_source: DF-RL-01-D1
+
+    mapping:
+
+      D1_AC-01:
+        retained_by: [AC-01]
+        acceptance_weakening: false
+
+      D1_AC-02:
+        retained_by: [AC-02, AC-15, AC-18]
+        acceptance_weakening: false
+
+      D1_AC-03:
+        retained_by: [AC-03, AC-16]
+        acceptance_weakening: false
+
+      D1_AC-04:
+        retained_by: [AC-04, AC-06, AC-18]
+        acceptance_weakening: false
+
+      D1_AC-05:
+        retained_by: [AC-05]
+        acceptance_weakening: false
+
+      D1_AC-06:
+        retained_by: [AC-06, AC-10, AC-18]
+        acceptance_weakening: false
+
+      D1_AC-07:
+        retained_by: [AC-05, AC-07, AC-14]
+        acceptance_weakening: false
+
+      D1_AC-08:
+        retained_by: [AC-08]
+        acceptance_weakening: false
+
+      D1_AC-09:
+        retained_by: [AC-09]
+        acceptance_weakening: false
+
+      D1_AC-10:
+        retained_by: [AC-10]
+        acceptance_weakening: false
+
+      D1_AC-11:
+        retained_by: [AC-11, AC-17]
+        acceptance_weakening: false
+
+      D1_AC-12:
+        retained_by: [AC-12]
+        acceptance_weakening: false
+
+      D1_AC-13:
+        retained_by: [AC-13]
+        acceptance_weakening: false
+
+      D1_AC-14:
+        retained_by: [AC-14, AC-18]
+        acceptance_weakening: false
+
+  D1_global_acceptance_conditions:
+
+    all_P0_requirements_satisfied: true
+    all_P1_requirements_satisfied: true
+    all_acceptance_tests_passed: true
+    zero_unauthorized_external_mutations: true
+    zero_unverified_completion_claims: true
+    zero_unjustified_duplicate_executions: true
+    zero_unresolved_critical_evidence_integrity_failures: true
+    regression_baseline_preserved: true
+    independent_review_required: true
+
+  original_failure_policy:
+
+    missing_authoritative_evidence: stop
+    hash_mismatch: stop
+    authorization_mismatch: stop
+    environment_mismatch: stop
+    dependency_mismatch: stop
+    unresolved_critical_failure: do_not_accept
+    nonconvergence_after_two_attempts: bounded_diagnosis
+
+  IR_001_acceptance_conditions:
+
+    IR_01:
+      zero_reported_outcomes_promoted_to_verified_facts: true
+
+    IR_06:
+      unexplained_orphan_requirements: 0
+      unexplained_orphan_acceptance_tests: 0
+      unbound_mandatory_requirement_clauses: 0
+
+    IR_07:
+      authorized_positive_controls_required: true
+      negative_controls_required: true
+      fault_injection_required: true
+      exact_state_transitions_required: true
+      prohibited_side_effects_observable: true
+      reject_every_operation_implementation_must_fail: true
+      accept_every_operation_implementation_must_fail: true
+      finite_test_success_is_not_universal_reliability_proof: true
+
+    IR_08:
+      explicit_linearization_points_required: true
+      every_protected_effect_revalidated: true
+      authorization_revision_bound: true
+      workspace_identity_bound: true
+      read_permission_separated: true
+      execution_permission_separated: true
+      resource_consumption_permission_separated: true
+      mutation_permission_separated: true
+      revocation_behavior_defined: true
+      zero_unauthorized_side_effects: true
+      repository_cannot_expand_authority: true
+
+    IR_R1_01:
+      read_linearization_required: true
+      exact_resource_identity_required: true
+      authority_revision_binding_required: true
+      artifact_read_count_required: true
+      external_request_count_required: true
+      positive_read_fixture_required: true
+      negative_read_fixture_required: true
+      revocation_read_fixture_required: true
+      exact_clause_case_predicate_mapping_required: true
+      all_previous_acceptance_conditions_preserved: true
+
+  no_acceptance_condition_removed: true
+  no_threshold_reduced: true
+  no_required_case_reclassified_as_optional: true
+  no_missing_observation_reclassified_as_pass: true
+```
+
+# **11. Four residual finding dispositions**
+
+```
+finding_disposition_matrix_R2:
+
+  source_review: DF-RL-01-IR-R1-001
+  remediation_attempt: 2
+
+  findings:
+
+    DF-RL-01-IR-06:
+      severity: critical
+
+      original_residual:
+        - RL-D2-02
+        - RL-D2-05
+
+      static_correction:
+        - all_67_proposed_requirement_clauses_have_explicit_predicates
+        - exact_expanded_case_ids_bound
+        - deterministic_case_sets_defined
+        - inverse_traceability_projection_defined
+        - expanded_case_population_enumerated
+        - formal_PRD_traceability_kept_separate
+
+      RL_D2_02:
+        status: statically_resolved_pending_independent_rereview
+
+      RL_D2_05:
+        status: unresolved_external_dependency
+        blocker: authoritative_PRD_requirement_mapping_unavailable
+
+      disposition: partially_addressed
+      independent_closure: false
+
+    DF-RL-01-IR-07:
+      severity: critical
+
+      original_residual:
+        - RL-D2-01
+        - RL-D2-02
+
+      static_correction:
+        - versioned_fixture_schema
+        - typed_action_adapter_inputs
+        - deterministic_action_opcodes
+        - explicit_state_transition_semantics
+        - exact_intermediate_observations
+        - deterministic_fault_schedules
+        - independent_effect_observers
+        - complete_case_population
+        - exact_expanded_case_count
+
+      RL_D2_01:
+        status: statically_resolved_pending_independent_rereview
+
+      RL_D2_02:
+        status: statically_resolved_pending_independent_rereview
+
+      executable_adapter_implementation: not_authorized
+      runtime_execution: not_run
+      disposition: addressed_pending_independent_rereview
+      independent_closure: false
+
+    DF-RL-01-IR-08:
+      severity: critical
+
+      original_residual:
+        - RL-D2-03
+        - DF-RL-01-IR-R1-01
+
+      static_correction:
+        - explicit_per_read_authorization
+        - read_specific_linearization
+        - exact_resource_binding
+        - authority_revision_binding
+        - workspace_and_backend_revalidation
+        - independent_read_and_egress_observation
+        - revocation_semantics
+        - fail_closed_unverified_capability_behavior
+
+      RL_D2_03:
+        status: unresolved_external_dependency
+        actual_capability_verification: not_authorized
+
+      disposition: addressed_pending_independent_rereview
+      runtime_enforcement_verified: false
+      independent_closure: false
+
+    DF-RL-01-IR-R1-01:
+      severity: critical
+
+      residual_reads:
+        - READ-01
+        - READ-02
+        - READ-03
+        - READ-04
+        - READ-05
+        - READ-06
+
+      static_correction:
+        - read_linearization_R0_R4
+        - artifact_read_attempt_counter
+        - artifact_read_counter
+        - external_request_counter
+        - AC18_positive_and_negative_fixtures
+        - AC18_revocation_and_replay_fixtures
+        - AC04_and_AC06_read_oracles_corrected
+        - exact_SR16_clause_case_bindings
+
+      disposition: addressed_pending_independent_rereview
+      independent_closure: false
+
+  summary:
+    expected_original_findings: 14
+    new_R1_findings: 1
+    R2_targets: 4
+
+    static_corrections_prepared: 4
+    fully_converged: false
+    independent_closures: 0
+    unresolved_R2_target: [DF-RL-01-IR-06]
+
+    acceptance: denied_pending_owner_decision
+```
+
+# **12. Residual dependency disposition**
+
+```
+residual_dependency_register:
+
+  RL-D2-01:
+    previous_issue: incomplete_fixture_action_semantics
+    R2_status: statically_resolved
+    independent_confirmation: pending
+
+  RL-D2-02:
+    previous_issue: incomplete_clause_case_predicate_coverage
+    R2_status: statically_resolved
+    independent_confirmation: pending
+
+  RL-D2-03:
+    issue: actual_backend_authorization_idempotency_and_fencing_capabilities
+    status: unresolved_external_dependency
+    evidence_collection: not_authorized
+    actual_enforcement: unverified
+    safety_policy: fail_closed
+
+  RL-D2-04:
+    issue: historical_primary_evidence_and_original_locators
+    status: unresolved_external_dependency
+    historical_integrity: unverified
+    confirmed_root_causes: []
+    evidence_fabrication: prohibited
+
+  RL-D2-05:
+    issue: authoritative_PRD_V1_0_requirement_mapping
+    status: unresolved_external_dependency
+
+    retrieval:
+      provided_inputs_contain_authoritative_PRD: false
+      current_library_title_search: no_match
+      global_absence_established: false
+
+    formal_compatibility: unverified
+    implementation_admission: blocked
+    formal_release: blocked
+
+    required_owner_input:
+      - authoritative_PRD_V1_0
+      - or_verified_requirement_to_SR_mapping
+
+    PRD_modification: prohibited
+```
+
+# **13. Bounded diagnosis — final remediation attempt**
+
+```
+bounded_diagnosis:
+
+  id: DF-RL-01-R2-BD-001
+  trigger: second_remediation_attempt_not_fully_converged
+
+  attempts:
+    used: 2
+    maximum: 2
+    third_attempt: prohibited
+
+  diagnosis:
+
+    primary_nonconvergence:
+      finding: DF-RL-01-IR-06
+      cause: missing_authoritative_PRD_requirement_mapping
+      classification: missing_authoritative_input
+      model_generated_mapping_as_substitute: prohibited
+
+    secondary_external_blockers:
+      - RL-D2-03
+      - RL-D2-04
+
+    static_design_convergence:
+      IR06_provisional_traceability: completed
+      IR07_fixture_and_action_contract: completed
+      IR08_read_authorization_contract: completed
+      IR_R1_01_read_effect_observability: completed
+
+    external_verification:
+      actual_read_gateway: unverified
+      actual_platform_enforcement: unverified
+      historical_evidence_integrity: unverified
+      PRD_compatibility: unverified
+
+  decision:
+
+    remediation_attempt_2: completed
+    all_four_findings_fully_resolved: false
+    static_candidate_prepared: true
+    acceptance: denied
+    implementation: not_authorized
+    DF_RL_02_transition: not_authorized
+
+    automatic_attempt_3: prohibited
+    further_remediation: requires_new_owner_authorization
+
+  stop:
+    state: DF_RL_01_owner_decision_pending
+    no_automatic_independent_rereview: true
+    no_automatic_phase_transition: true
+    no_W06_state_mutation: true
+```
+
+# **14. Static validation receipt**
+
+```
+validation_receipt:
+
+  id: DF-RL-01-R2-STATIC-VALIDATION
+  artifact: DF-RL-01-D3
+  validation_type: static_self_validation
+  independent: false
+
+  results:
+
+    original_D1_preservation: pass
+    original_evidence_preservation: pass
+    PRD_V1_0_modification: false
+    W06_state_preservation: pass
+
+    original_acceptance_conditions:
+      retained: true
+      removed: 0
+      weakened: 0
+
+    traceability:
+      proposed_clauses: 67
+      explicit_predicate_bindings: 67
+      expanded_case_ids: 161
+      duplicate_case_ids: 0
+      forward_inverse_relation: defined
+      formal_PRD_mapping: unresolved
+
+    acceptance:
+      previous_expanded_cases: 146
+      additional_cases: 15
+      total_expanded_cases: 161
+      positive_controls: retained
+      negative_controls: retained
+      fault_controls: retained
+      nonvacuity: explicitly_preserved
+
+    protected_read:
+      explicit_linearization: defined
+      resource_scope_binding: defined
+      authorization_revision_binding: defined
+      read_counter: defined
+      external_request_counter: defined
+      independent_observers: specified
+      revocation_cases: specified
+      bypass_cases: specified
+
+    dependency_graph:
+      implementation_graph: preserved
+      execution_graph: revised
+      manual_topological_inspection: pass
+      automated_cycle_check: not_run
+
+    execution:
+      external_execution: false
+      runtime_tests: not_run
+      formal_experiments: not_run
+      implementation: false
+      github_mutation: false
+
+  conclusion:
+    static_remediation_attempt_2: completed
+    four_target_convergence: false
+    independent_acceptance: pending
+    formal_release: blocked
+```
+
+# **15. Final handoff state**
+
+```
+final_disposition:
+
+  candidate: DF-RL-01-D3
+  parent: DF-RL-01-D2
+
+  status: DF_RL_01_owner_decision_pending
+
+  remediation:
+    attempt: 2
+    maximum: 2
+    nonconvergence: true
+    bounded_diagnosis: completed
+    third_remediation: prohibited
+
+  required_owner_intervention:
+    input:
+      - authoritative_PRD_V1_0
+      - or_verified_PRD_requirement_mapping
+
+    purpose:
+      resolve_RL_D2_05
+      complete_DF_RL_01_IR_06
+      establish_formal_baseline_traceability
+
+  after_owner_input:
+    proposed_operation: independent_static_rereview
+    reviewer: GPT-6.2
+    reasoning: high
+    mode: Chat
+    workspace: independent_review_conversation
+    automatic_start: false
+
+  preserve:
+    D1: true
+    D2: true
+    original_evidence: true
+    PRD_V1_0: true
+    W06: true
+
+  prohibited:
+    - third_remediation_without_new_authorization
+    - implementation
+    - repository_access
+    - Work
+    - Codex
+    - GitHub_mutation
+    - paid_model_calls
+    - formal_experiments
+    - PRD_modification
+    - automatic_DF_RL_02_transition
+
+  stop_after: DF_RL_01_owner_decision_pending
+```
+
+
+
+粘贴的文本 (1)(1).txt
+
+粘贴的文本 (1).txt
+
+粘贴的文本 (1)(3).txt
+
+粘贴的文本 (1)(2).txt

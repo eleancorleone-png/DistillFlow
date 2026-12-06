@@ -26,6 +26,34 @@
       "source_size_bytes": 23943,
       "source_lines": 688,
       "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-D1",
+      "path": ".handoff/evidence/recovered/DF-RL-01-D1.extracted.txt",
+      "source_size_bytes": 47534,
+      "source_lines": 1606,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-D2",
+      "path": ".handoff/evidence/recovered/DF-RL-01-D2.extracted.txt",
+      "source_size_bytes": 146944,
+      "source_lines": 4459,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-IR-R1-001",
+      "path": ".handoff/evidence/recovered/DF-RL-01-IR-R1-001.extracted.txt",
+      "source_size_bytes": 18423,
+      "source_lines": 555,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
+    },
+    {
+      "id": "DF-RL-01-D3",
+      "path": ".handoff/evidence/recovered/DF-RL-01-D3.extracted.txt",
+      "source_size_bytes": 77398,
+      "source_lines": 2923,
+      "classification": "complete_library_text_extraction_not_raw_bytes"
     }
   ],
   "remaining": [
@@ -55,11 +83,10 @@
     {
       "id": "DF-RL-01",
       "missing": [
-        "D1/D2/D3 exact originals",
-        "IR-R1-001 original",
+        "historical original byte-level verification of recovered D1/D2/D3 and IR-R1-001",
         "remaining decisions and current remediation state"
       ],
-      "status": "partial_recovery_only"
+      "status": "library_text_recovered_original_byte_binding_pending"
     }
   ],
   "preserved": [
@@ -69,5 +96,6 @@
   ],
   "closure": "archive_pending",
   "no_product_code_changes": true,
-  "no_phase_transition": true
+  "no_phase_transition": true,
+  "second_recovery_batch_parent": "ae35ca3687aa34a08e2138c3cfd14f27cabe2fb7"
 }
