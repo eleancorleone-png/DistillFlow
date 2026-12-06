@@ -1,0 +1,67 @@
+[
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "..\\DF6_W06_R1_001\\checkout",
+      "rev-parse",
+      "HEAD"
+    ],
+    "rc": 0,
+    "output": "963685eecf5599109d6c8837c550fdc153bff5fc\n"
+  },
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "..\\DF6_W06_R1_001\\checkout",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "rc": 0,
+    "output": "3e1853c615883903cfbd83a430e933c801635596\n"
+  },
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "..\\DF6_W06_R1_001\\checkout",
+      "status",
+      "--porcelain"
+    ],
+    "rc": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "[Environment]::OSVersion.VersionString; whoami /groups | Select-String 'S-1-5-32-544|S-1-5-32-559|S-1-16-'; whoami /priv | Select-String 'Profile'; Get-Command wpr,logman,tracerpt | Select-Object Name,Version | Format-Table"
+    ],
+    "rc": 0,
+    "output": "Microsoft Windows NT 10.0.22631.0\r\n\r\nMandatory Label\\Medium Mandatory Level Label            S-1-16-8192                                                    \r\n                                 \r\n\r\n\r\n\r\nName         Version        \r\n----         -------        \r\nwpr.exe      10.0.22621.7649\r\nlogman.exe   10.0.22621.7649\r\ntracerpt.exe 10.0.22621.7649\r\n\r\n\r\n"
+  },
+  {
+    "argv": [
+      "wpr",
+      "-status"
+    ],
+    "rc": 0,
+    "output": "\r\nMicrosoft Windows Performance Recorder Version 10.0.22621 (CoreSystem)\r\nCopyright (c) 2022 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n"
+  },
+  {
+    "argv": [
+      "wpr",
+      "-start",
+      "FileIO",
+      "-instancename",
+      "DF7c6c23c1fd63f"
+    ],
+    "rc": 2147942405,
+    "output": "\r\n\tAccess is denied.\r\r\n\r\n\tProfile Id: FileIO.Verbose.Memory\r\n\t\r\n\tError code: 0x80070005\r\n\t\r\n\tAccess is denied.\r\r\n\t\r\n\t\r\n"
+  }
+]

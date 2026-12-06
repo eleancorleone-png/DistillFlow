@@ -1,0 +1,259 @@
+{
+  "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+  "operation": "bounded_runtime_capability_qualification",
+  "environment": "Windows-10-10.0.22631-SP0",
+  "workspace": "DF6_W07_RUNTIME_QUALIFICATION_001",
+  "W06_R1": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "checkout_preserved": true,
+  "verdict": {
+    "Q01": "partially_qualified",
+    "Q02": "partially_qualified",
+    "Q03": "partially_qualified",
+    "Q04": "partially_qualified"
+  },
+  "overall_qualified": false,
+  "formal_acceptance": false,
+  "details": {
+    "Q01": {
+      "expected": [
+        3,
+        6,
+        2,
+        24,
+        32
+      ],
+      "observed": [
+        3,
+        6,
+        2,
+        24,
+        32
+      ],
+      "fields": [
+        "TCP_send_calls_matched_to_EOF",
+        "source",
+        "reference_value",
+        "JSON_wrapper",
+        "serialized_occurrences"
+      ],
+      "unit": "WordPiece on received ASCII plaintext, no padding or special tokens",
+      "evidence": [
+        "raw/transport.json",
+        "raw/registration.json",
+        "raw/tokenizer.json",
+        "derived/ledger.json"
+      ]
+    },
+    "Q02": {
+      "expected": {
+        "private_markers": 11,
+        "source_reads": 2,
+        "kernel_FileIO": "available"
+      },
+      "observed": {
+        "private_markers": 11,
+        "source_reads": 2,
+        "byte_intervals": [
+          [
+            7,
+            23
+          ],
+          [
+            7,
+            23
+          ]
+        ],
+        "kernel_FileIO": "access_denied",
+        "process_thread_creation_times_bound": true,
+        "clock": "QPC",
+        "ordered": true
+      },
+      "evidence": [
+        "raw/preflight.json",
+        "raw/transport_trace.records.json",
+        "raw/transport_trace.xml",
+        "raw/end.json",
+        "derived/qpc.json"
+      ]
+    },
+    "Q03": {
+      "controls": {
+        "fields": [
+          "observed_subtotal",
+          "missing_ids",
+          "loss_counter",
+          "qualified_domain_total"
+        ],
+        "domains": {
+          "private_complete": {
+            "expected": [
+              4,
+              [],
+              0,
+              4
+            ],
+            "observed": [
+              4,
+              [],
+              0,
+              4
+            ]
+          },
+          "intentionally_withheld": {
+            "expected": [
+              3,
+              [
+                1
+              ],
+              0,
+              null
+            ],
+            "observed": [
+              3,
+              [
+                1
+              ],
+              0,
+              null
+            ]
+          },
+          "private_event_loss": {
+            "expected": [
+              3,
+              [
+                2
+              ],
+              1,
+              null
+            ],
+            "observed": [
+              3,
+              [
+                2
+              ],
+              1,
+              null
+            ]
+          },
+          "collector_queue_overflow": {
+            "expected": [
+              2,
+              [
+                2,
+                3
+              ],
+              2,
+              null
+            ],
+            "observed": [
+              2,
+              [
+                2,
+                3
+              ],
+              2,
+              null
+            ]
+          },
+          "unknown_health": {
+            "expected": [
+              4,
+              [],
+              null,
+              null
+            ],
+            "observed": [
+              4,
+              [],
+              null,
+              null
+            ]
+          }
+        },
+        "withheld_send_control": {
+          "withheld": [
+            2
+          ],
+          "affected": [
+            "source",
+            "wrapper",
+            "serialized_total",
+            "repeat_delta"
+          ],
+          "unaffected_reference": 2,
+          "expected_subtotal": 21,
+          "observed_subtotal": 21,
+          "qualified_total": null,
+          "qualified_repeat_delta": null
+        },
+        "independent_full_fixture_ledger": 32
+      },
+      "evidence": [
+        "raw/complete.json",
+        "raw/loss.json",
+        "raw/queue.json",
+        "derived/loss.json"
+      ]
+    },
+    "Q04": {
+      "controls": {
+        "expected": {
+          "omitted": [
+            2
+          ],
+          "unverified": [
+            4
+          ],
+          "partition_conflict": [
+            1
+          ],
+          "measurement_conflict": [
+            1
+          ],
+          "preserved": 32,
+          "qualified_repeat_delta": null
+        },
+        "observed": {
+          "omitted": [
+            2
+          ],
+          "unverified": [
+            4
+          ],
+          "partition_conflict": [
+            1
+          ],
+          "measurement_conflict": [
+            1
+          ],
+          "preserved": 32,
+          "qualified_repeat_delta": null
+        },
+        "before": "c304f59a4bc939e5bdf2e71992699f216357f2dae936a3ce9b307f43721aceaf",
+        "after": "c304f59a4bc939e5bdf2e71992699f216357f2dae936a3ce9b307f43721aceaf"
+      },
+      "evidence": [
+        "raw/registration.json",
+        "raw/candidate.json",
+        "derived/ledger.json",
+        "derived/reconciliation.json"
+      ]
+    }
+  },
+  "residual_material_blockers": {
+    "inputs": "Missing local target bindings and historical evidence listed in execution.json. No inference from static passes.",
+    "Q01": "Only the synthetic ASCII JSON renderer and cached MiniLM WordPiece vocabulary were bound. No verified W07 target tokenizer, renderer or complete send-path coverage.",
+    "Q02": "WPR FileIO denied (0x80070005) under medium integrity. No kernel FileKey/FileObject/IRP join, kernel thread lifecycle, ID reuse challenge or kernel send attribution. Private provider markers cover harness calls only.",
+    "Q03": "No loss visibility for inaccessible kernel domains. Queue overflow was forced during replay. Native LogBuffersLost and RealTimeBuffersLost were zero, positive native buffer loss detection untested.",
+    "Q04": "Separate post-capture claims process and independent offline ledger, shared OS principal. Registrar, source broker, sender and receiver share one harness process. No enforced isolation, arbitrary candidate I/O coverage or integrated W07 run."
+  },
+  "recovery": {
+    "WPR": "No elevated retry. Used private in-process provider for independent domains.",
+    "intentional_event_loss": "ERROR_MORE_DATA 234 and EventsLost=1 preserved."
+  },
+  "independent_review_handoff": "independent_review_handoff.json",
+  "recommended_next_action": "Owner to provide offline target bindings and prior evidence locations, then authorize or supply a scoped kernel ETW capture. Reuse verified controls and review only open gaps.",
+  "evidence_package_path": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+  "evidence_package_sha256_source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip.sha256",
+  "stop_after": "owner_decision_pending"
+}

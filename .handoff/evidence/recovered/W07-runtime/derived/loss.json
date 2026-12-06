@@ -1,0 +1,111 @@
+{
+  "fields": [
+    "observed_subtotal",
+    "missing_ids",
+    "loss_counter",
+    "qualified_domain_total"
+  ],
+  "domains": {
+    "private_complete": {
+      "expected": [
+        4,
+        [],
+        0,
+        4
+      ],
+      "observed": [
+        4,
+        [],
+        0,
+        4
+      ]
+    },
+    "intentionally_withheld": {
+      "expected": [
+        3,
+        [
+          1
+        ],
+        0,
+        null
+      ],
+      "observed": [
+        3,
+        [
+          1
+        ],
+        0,
+        null
+      ]
+    },
+    "private_event_loss": {
+      "expected": [
+        3,
+        [
+          2
+        ],
+        1,
+        null
+      ],
+      "observed": [
+        3,
+        [
+          2
+        ],
+        1,
+        null
+      ]
+    },
+    "collector_queue_overflow": {
+      "expected": [
+        2,
+        [
+          2,
+          3
+        ],
+        2,
+        null
+      ],
+      "observed": [
+        2,
+        [
+          2,
+          3
+        ],
+        2,
+        null
+      ]
+    },
+    "unknown_health": {
+      "expected": [
+        4,
+        [],
+        null,
+        null
+      ],
+      "observed": [
+        4,
+        [],
+        null,
+        null
+      ]
+    }
+  },
+  "withheld_send_control": {
+    "withheld": [
+      2
+    ],
+    "affected": [
+      "source",
+      "wrapper",
+      "serialized_total",
+      "repeat_delta"
+    ],
+    "unaffected_reference": 2,
+    "expected_subtotal": 21,
+    "observed_subtotal": 21,
+    "qualified_total": null,
+    "qualified_repeat_delta": null
+  },
+  "independent_full_fixture_ledger": 32
+}

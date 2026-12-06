@@ -1,0 +1,41 @@
+{
+  "complete": {
+    "ticks": [
+      312447418186,
+      312447418241,
+      312447418274,
+      312447418300
+    ],
+    "within_write_intervals": true,
+    "frequency": 10000000,
+    "raw_event_count": 4
+  },
+  "loss": {
+    "ticks": [
+      312451253058,
+      312451253132,
+      312451253457
+    ],
+    "within_write_intervals": true,
+    "frequency": 10000000,
+    "raw_event_count": 3
+  },
+  "transport_trace": {
+    "ticks": [
+      313018011920,
+      313018223066,
+      313018224103,
+      313018227026,
+      313018242428,
+      313018247690,
+      313018248298,
+      313018249077,
+      313018261634,
+      313018262323,
+      313018263085
+    ],
+    "within_write_intervals": true,
+    "frequency": 10000000,
+    "raw_event_count": 11
+  }
+}

@@ -363,7 +363,13 @@
       "receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
       "overall_qualified": false,
       "package_manifest_verified": 35,
-      "remaining_raw_members": "pending_transfer"
+      "remaining_raw_members": "pending_transfer",
+      "evidence_directory": ".handoff/evidence/recovered/W07-runtime/",
+      "manifest": ".handoff/evidence/recovered/W07-runtime/MANIFEST.sha256",
+      "manifest_members_archived": 7,
+      "manifest_members_total": 35,
+      "remaining_members": 28,
+      "archive_scope": "exact selected public-safe evidence"
     },
     "owner_retrieval_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
     "capability_binding_standalone_file_required": false,

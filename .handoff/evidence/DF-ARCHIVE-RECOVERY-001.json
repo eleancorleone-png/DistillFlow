@@ -164,6 +164,62 @@
       "source": "DF6_W05_R1_001_Review_Package.zip!/inputs/DF6_W05_001_Implementation_Receipt.json",
       "source_size_bytes": 18123,
       "classification": "exact_original_uploaded_package_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/execution.json",
+      "git_blob_sha": "845a813b1ef2ec936f408ac39935dc40331e5a4d",
+      "member": "execution.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/independent_review_handoff.json",
+      "git_blob_sha": "5b582b6ee68268952001a1ed0418ff722dc4e9a6",
+      "member": "independent_review_handoff.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/loss.json",
+      "git_blob_sha": "588da022c6626feec40b2d338d9ea3694bd6e59d",
+      "member": "derived/loss.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/qpc.json",
+      "git_blob_sha": "cc32575d3ca245c9af2837acf8d996148fbe10dd",
+      "member": "derived/qpc.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/reconciliation.json",
+      "git_blob_sha": "1b19d389f1c7a9f79977123a1430fc1900fb64ec",
+      "member": "derived/reconciliation.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/raw/preflight.json",
+      "git_blob_sha": "ca7cb042f14077fdb57f91b50617d38068b91d2a",
+      "member": "raw/preflight.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/MANIFEST.sha256",
+      "git_blob_sha": "31bd0461870aa8222bc0e83ecae88ce973420485",
+      "member": "MANIFEST.sha256",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
+    },
+    {
+      "path": ".handoff/evidence/recovered/W07-runtime/qualification_receipt.json",
+      "git_blob_sha": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+      "member": "qualification_receipt.json",
+      "source": "DF6-W07-RUNTIME-QUALIFICATION-001.zip",
+      "classification": "exact_uploaded_original_member"
     }
   ],
   "remaining": [
@@ -201,8 +257,9 @@
     },
     {
       "id": "W07_RUNTIME",
-      "status": "full_receipt_recovered_other_members_pending",
-      "note": "35 package member digests verified; raw ETL binary files not included, XML and JSON private-provider event records included; Q01-Q04 only partially qualified"
+      "status": "8_exact_files_linked_7_of_35_manifest_members",
+      "note": "35 package member digests verified; raw ETL binary files not included, XML and JSON private-provider event records included; Q01-Q04 only partially qualified",
+      "remaining": "28 other manifest-listed members not yet transferred; original ZIP retained in current conversation; raw volume identifiers and other environment-specific data require public-safety review before publication"
     }
   ],
   "preserved": [

@@ -1,0 +1,49 @@
+{
+  "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+  "commands_in_order": [
+    "python -I -S -B src/preflight.py",
+    "python -I -S -B src/etw.py",
+    "python -I -S -B src/observe.py",
+    "python -I -S -B src/extract.py",
+    "python -I -S -B src/derive.py --candidate",
+    "python -I -S -B src/qpc.py --extract"
+  ],
+  "prerequisites": [
+    "Windows x64, Python 3.11, WPR and tracerpt, offline tokenizer snapshot specified in raw/tokenizer.json",
+    "For a new capture use a fresh sibling directory with src copied and empty raw and derived directories. Preflight expects the prior W06 directories alongside. Do not overwrite this run.",
+    "WPR command is a named memory-session privilege check only. If granted it cancels its own session. Kernel qualification requires a separate approved collection."
+  ],
+  "nested_commands": [
+    "raw/preflight.json",
+    "raw/checkout_after.json",
+    "raw/{complete,loss,transport_trace}.json decode argv",
+    "src/derive.py launches python -I -S -B src/candidate.py after ledger seal"
+  ],
+  "prior_input_search": [
+    "project files and first-level zip member names",
+    "task-specific filenames under local Documents, Downloads and Codex attachments, temporary DF6 directories by name"
+  ],
+  "retrieval": "offline_only",
+  "owner_supplied_baseline": {
+    "W07_static_design": "owner_approved",
+    "R4_targeted_witnesses": "15/15 static",
+    "historical_case_mappings": 20,
+    "IR003_01": "closed",
+    "IR003_02": "closed",
+    "MR07": "static_pass",
+    "R5_required": false
+  },
+  "static_review_repeated": false,
+  "unlocated": [
+    "DF5_REDESIGN_001_R1",
+    "complete R3 candidate",
+    "R4 patch",
+    "approved IR004 verdict",
+    "approved INTEGRATION_001",
+    "prior Windows WPR/ETW evidence"
+  ],
+  "reuse": "Plan SHA matched W06 bindings, W06 R1 HEAD matched prior independent rereview. Prior limitations retained in raw/bindings.json. Owner baseline is context only.",
+  "dependency_note": "Preflight Python -S excludes site packages. Separate python -I -B importlib.util.find_spec check also found no tiktoken, tokenizers, transformers or sentencepiece. Used cached vocabulary only.",
+  "privacy": "Only synthetic payloads. Native provider records are verbatim ETL slices. XML contains reserialized tracerpt provider events only. Session headers with local paths excluded. Original trace digests in raw session logs.",
+  "time_basis": "QPC ticks and perf_counter_ns on one boot. tracerpt timezone offset retained verbatim, not used as UTC ground truth."
+}

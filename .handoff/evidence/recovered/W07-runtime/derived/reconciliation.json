@@ -1,0 +1,36 @@
+{
+  "expected": {
+    "omitted": [
+      2
+    ],
+    "unverified": [
+      4
+    ],
+    "partition_conflict": [
+      1
+    ],
+    "measurement_conflict": [
+      1
+    ],
+    "preserved": 32,
+    "qualified_repeat_delta": null
+  },
+  "observed": {
+    "omitted": [
+      2
+    ],
+    "unverified": [
+      4
+    ],
+    "partition_conflict": [
+      1
+    ],
+    "measurement_conflict": [
+      1
+    ],
+    "preserved": 32,
+    "qualified_repeat_delta": null
+  },
+  "before": "c304f59a4bc939e5bdf2e71992699f216357f2dae936a3ce9b307f43721aceaf",
+  "after": "c304f59a4bc939e5bdf2e71992699f216357f2dae936a3ce9b307f43721aceaf"
+}

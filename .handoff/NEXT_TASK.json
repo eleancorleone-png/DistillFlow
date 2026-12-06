@@ -15,7 +15,7 @@
     "IR004_owner_decision": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml"
   },
   "authorized_scope": "standing_archive_only",
-  "next_action": "Transfer remaining already supplied public-safe W05 and W07 package evidence; W05 initial implementation receipt now archived; no repeat retrieval or review.",
+  "next_action": "Continue remaining public-safe evidence transfer from supplied ZIPs; W07 runtime execution, review handoff, loss, timing, reconciliation, preflight, receipt and original manifest now archived.",
   "follow_on_decision": {
     "task": "DF6-W07-RUNTIME-QUALIFICATION-001",
     "status": "owner_decision_pending",

@@ -1,0 +1,12 @@
+{
+  "status": "ready_for_independent_review",
+  "entry": "qualification_receipt.json",
+  "verify": [
+    "Compare external SHA-256 with archive before extracting to a clean directory.",
+    "Check every member against MANIFEST.sha256.",
+    "Run python -I -S -B src/qpc.py and python -I -S -B src/derive.py on an extracted copy. Compare derived hashes against manifest. No live capture or model needed.",
+    "Inspect raw/preflight.json for denial and raw/*.records.json for native event bytes. Compare the lookup subset to the pinned offline tokenizer if available. Check that failed and unknown domains remain unresolved."
+  ],
+  "scope": "bounded synthetic capability only",
+  "phase_transition": false
+}
