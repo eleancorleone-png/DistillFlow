@@ -336,7 +336,7 @@
     "archive_failure": "archive_pending",
     "recovery_id": "DF-ARCHIVE-RECOVERY-001",
     "recovery_manifest": ".handoff/evidence/DF-ARCHIVE-RECOVERY-001.json",
-    "recovery_status": "archive_pending",
+    "recovery_status": "archive_pending_owner_retrieval",
     "state_freshness": "W06_verified_snapshot_preserved_W07_later_progress_reported_not_yet_source_bound",
     "do_not_treat_W07_not_started_as_current_fact": true,
     "W05_independent_rereview_recovered": {
@@ -356,6 +356,11 @@
       "formal_acceptance": "pending",
       "runtime_qualification": "not_verified",
       "reported_subsequent_static_progress": "IR004 targeted pass; integration pass; original receipts not bound"
-    }
+    },
+    "latest_recovery_update": "2026-12-06",
+    "wpr_etw_inventory": "redacted_capability_extract_archived_actual_capture_not_proven",
+    "runtime_qualification": "partial_context_index_archived_full_original_pending",
+    "owner_retrieval_guide": ".handoff/ARCHIVE_RECOVERY_REQUIRED.md",
+    "capability_binding_standalone_file_required": false
   }
 }

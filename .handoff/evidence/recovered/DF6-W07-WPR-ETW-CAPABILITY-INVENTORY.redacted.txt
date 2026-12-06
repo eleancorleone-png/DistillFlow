@@ -1,0 +1,237 @@
+# WPR / ETW capability inventory — redacted extraction
+
+source_file: /粘贴的文本 (1)(5).txt
+source_created_at: 2026-12-05T13:09:23Z
+source_size_bytes: 16708
+source_line_count: 242
+extraction: complete text extraction, selected relevant sections
+redactions: local checkout path replaced; device-specific network-adapter section excluded
+classification: WPR profile configuration and provider inventory only
+actual_etw_capture_proven: false
+actual_etl_trace_present_in_source: false
+
+The source reports a WPR FileIO+Network profile, configured collector/provider details, provider discovery, and audit subcategory inventory. It does not contain ETL event records or establish that an actual capture occurred. Do not treat this file as an ETL trace or as proof of Q02/Q03 qualification.
+
+---
+
+[REDACTED_LOCAL_PATH]> "=== WPR FILEIO + NETWORK PROFILE DETAILS ==="
+=== WPR FILEIO + NETWORK PROFILE DETAILS ===
+[REDACTED_LOCAL_PATH]> wpr -profiledetails FileIO+Network
+
+Microsoft Windows Performance Recorder Version 10.0.22621 (CoreSystem)
+Copyright (c) 2022 Microsoft Corporation. All rights reserved.
+
+Profile                 : FileIO.Verbose.Memory, Network.Verbose.Memory
+
+
+Collector Name          : WPR_initiated_WprApp_WPR System Collector
+Buffer Size (KB)        : 1024
+Number of Buffers       : 3258
+Providers
+System Keywords
+        CpuConfig
+        CSwitch
+        DiskIO
+        DPC
+        FileIO
+        FileIOInit
+        HardFaults
+        IdealProcessor
+        Interrupt
+        Loader
+        MemoryInfo
+        MemoryInfoWS
+        ProcessCounter
+        Power
+        ProcessThread
+        ReadyThread
+        SampledProfile
+        ThreadPriority
+        WDFDPC
+        WDFInterrupt
+System Stacks
+        DiskReadInit
+        DiskWriteInit
+        DiskFlushInit
+        FileCreate
+        FileCleanup
+        FileClose
+        FileRead
+        FileWrite
+        FileSetInformation
+        FileDelete
+        FileRename
+        FileDirEnum
+        FileFlush
+        FileQueryInformation
+        FileFSCTL
+        FileOpEnd
+        FileDirNotify
+        ThreadDCEnd
+        CSwitch
+        ReadyThread
+        SampledProfile
+
+Collector Name          : WPR_initiated_WprApp_WPR Event Collector
+Buffer Size (KB)        : 1024
+Number of Buffers       : 650
+Providers
+        b7a19fcd-15ba-41ba-a3d7-dc352d5f79ba: : 0xff
+        e7ef96be-969f-414f-97d7-3ddb7b558ccc: 0x2000: 0xff
+        Microsoft-Antimalware-AMFilter: : 0xff
+        Microsoft-Antimalware-Engine: : 0x05
+        Microsoft-Antimalware-Protection: : 0xff
+        Microsoft-Antimalware-RTP: : 0xff
+        Microsoft-Antimalware-Service: : 0xff
+        Microsoft-JScript: 0x1: 0xff
+        Microsoft-Quic: : 0xff
+        Microsoft-Windows-BrokerInfrastructure: 0x1: 0xff
+        Microsoft-Windows-COMRuntime: 0x3: 0xff
+        Microsoft-Windows-DotNETRuntime: 0x20098: 0x05
+        Microsoft-Windows-Kernel-EventTracing: 0x40: 0x0f
+        Microsoft-Windows-NCSI: : 0xff
+        Microsoft-Windows-Networking-Correlation: : 0xff
+        Microsoft-Windows-Performance-Recorder-Control: 0x10000: 0xff
+        Microsoft-Windows-ProcessStateManager: : 0xff
+        Microsoft-Windows-RPC: : 0x04 : Stack
+        Microsoft-Windows-RPCSS: : 0x04 : Stack
+        Microsoft-Windows-Search-Core: : 0xff
+        Microsoft-Windows-TCPIP: : 0xff
+        Microsoft-Windows-Win32k: 0x402000: 0xff : Stack
+        Microsoft-Windows-WLAN-AutoConfig: 0x200: 0xff
+CaptureState Providers on Save
+        Microsoft-JScript: 0x4: 0xff
+        Microsoft-Windows-DotNETRuntime: 0x20118: 0x05
+        Microsoft-Windows-DotNETRuntimeRundown: 0x20118: 0xff
+        Microsoft-Windows-Kernel-Processor-Power: 0xffffffffffffffff: 0xff
+        Microsoft-Windows-UserModePowerService: 0xffffffffffffffff: 0xff
+        Microsoft-Windows-Win32k: 0x80000: 0xff
+[REDACTED_LOCAL_PATH]>
+[REDACTED_LOCAL_PATH]> "=== ETW PROVIDER DETAILS ==="
+=== ETW PROVIDER DETAILS ===
+[REDACTED_LOCAL_PATH]> wpr -providers |
+>>     Select-String -Pattern `
+>>     "Microsoft-Windows-Kernel-File|Microsoft-Windows-Kernel-Network|Microsoft-Windows-TCPIP|Microsoft-Windows-Winsock-AFD" `
+>>     -Context 0,8
+
+>        2f07e2ee-15db-40f1-90ef-9d7ba282188a                              : Microsoft-Windows-TCPIP
+>        2f07e2ee-15db-40f1-90ef-9d7ba282188a                              : Microsoft-Windows-TCPIP
+         2f94e1cc-a8c5-4fe7-a1c3-53d7bda8e73e                              : Microsoft-WindowsPhone-ConfigManager2
+         2f959466-24d4-4972-8729-0d5e3539ebc3                              : Microsoft-Windows-Dism-Cli
+         2fd7a9a5-b1a1-4fc7-b95c-c32fed818f30                              : Microsoft-Windows-TabletPC-Platform-Manipu
+lations
+         2ff3e6b7-cb90-4700-9621-443f389734ed                              : Microsoft-Windows-Kernel-WDI
+         30336ed4-e327-447c-9de0-51b652c86108                              : Microsoft-Windows-Shell-Core
+         305fc87b-002a-5e26-d297-60223012ca9c                              : Microsoft-Windows-User-Diagnostic
+         306c4e0b-e148-543d-315b-c618eb93157c                              : Microsoft-Windows-Power-Meter-Polling
+         30e1d284-5d88-459c-83fd-6345b39b19ec                              : Microsoft-Windows-USB-USBXHCI
+>        7dd42a49-5329-4832-8dfd-43d979153a88                              : Microsoft-Windows-Kernel-Network
+         7e58e69a-e361-4f06-b880-ad2f4b64c944                              : Microsoft-Windows-StorageManagement
+         7e7d3382-023c-43cb-95d2-6f0ca6d70381                              : Microsoft-Windows-D3D10Level9
+         7e87506f-bace-4bf1-bc09-3a1f37045c71                              : Microsoft-Windows-DAL-Provider
+         7eafcf79-06a7-460b-8a55-bd0a0c9248aa                              : Microsoft-Windows-BranchCache
+         7f2bd991-ae93-454a-b219-0bc23f02262a                              : Microsoft-Windows-MP4SDECD
+         7f54ca8a-6c72-5cbc-b96f-d0ef905b8bce                              : Microsoft-Windows-Kernel-CPU-Starvation
+         7f812073-b28d-4afc-9ced-b8010f914ef6                              : Microsoft-Windows-PrintService-USBMon
+         7f8e35ca-68e8-41b9-86fe-d6adc5b327e7                              : Microsoft-IE-JSDumpHeap
+>        e53c6823-7bb8-44bb-90dc-3f86090d48a6                              : Microsoft-Windows-Winsock-AFD
+         e53df8ba-367a-4406-98d5-709ffb169681                              : Microsoft-Windows-WDAG-PolicyEvaluator-GP
+         e595f735-b42a-494b-afcd-b68666945cd3                              : Microsoft-Windows-Firewall
+         e5aa2a53-30be-40f5-8d84-ad3f40a404cd                              : Microsoft-Windows-TabletPC-Platform-Input-
+Wisp
+         e5ba83f6-07d0-46b1-8bc7-7e669a1d31dc                              : Microsoft-Windows-Security-Netlogon
+         e5c16d49-2464-4382-bb20-97a4b5465db9                              : Microsoft-Windows-WiFiNetworkManager
+         e5ea3ca6-5eb0-597d-504a-2fd09ccdefda                              : Microsoft.Windows.HyperV.VmIcCore
+         e5fc4a0f-7198-492f-9b0f-88fdcbfded48                              : Microsoft-Windows Networking VPN Plugin Pl
+atform
+         e6307a09-292c-497e-aad6-498f68e2b619                              : Microsoft-Windows-ReadyBoost
+>        edd08927-9cc4-4e65-b970-c2560fb5c289                              : Microsoft-Windows-Kernel-File
+         eee173ef-7ed2-45de-9877-01c70a852fbd                              : Microsoft-Windows-Serial-ClassExtension-V2
+         eef54e71-0661-422d-9a98-82fd4940b820                              : Microsoft-Windows-Application-Experience
+         ef1cc15b-46c1-414e-bb95-e76b077bd51e                              : Microsoft-Windows-Bits-Client
+         f029ac39-38f0-4a40-b7de-404d244004cb                              : Microsoft-Windows-Kernel-XDV
+         f0be35f8-237b-4814-86b5-ade51192e503                              : Microsoft-Windows-AppReadiness
+         f0db7ef8-b6f3-4005-9937-feb77b9e1b43                              : Microsoft-Windows-CertificateServicesClien
+t-AutoEnrollment
+         f1201b5a-e170-42b6-8d20-b57ac57e6416                              : Microsoft-Windows-DeviceManagement-Pushrou
+ter
+         f1394de0-32c7-4a76-a6de-b245e48f4615                              : Microsoft-Windows-RemoteDesktopServices-Se
+ssionServices
+
+
+[REDACTED_LOCAL_PATH]>
+[REDACTED_LOCAL_PATH]> "=== AUDIT SUBCATEGORY NAMES AND GUIDS ==="
+=== AUDIT SUBCATEGORY NAMES AND GUIDS ===
+[REDACTED_LOCAL_PATH]> auditpol /list /subcategory:* /v
+类别/子类别                                  GUID
+系统                                      {69979848-797A-11D9-BED3-505054503030}
+  安全状态更改                                    {0CCE9210-69AE-11D9-BED3-505054503030}
+  安全系统扩展                                    {0CCE9211-69AE-11D9-BED3-505054503030}
+  系统完整性                                     {0CCE9212-69AE-11D9-BED3-505054503030}
+  IPsec 驱动程序                                {0CCE9213-69AE-11D9-BED3-505054503030}
+  其他系统事件                                    {0CCE9214-69AE-11D9-BED3-505054503030}
+登录/注销                                   {69979849-797A-11D9-BED3-505054503030}
+  登录                                        {0CCE9215-69AE-11D9-BED3-505054503030}
+  注销                                        {0CCE9216-69AE-11D9-BED3-505054503030}
+  帐户锁定                                      {0CCE9217-69AE-11D9-BED3-505054503030}
+  IPsec 主模式                                 {0CCE9218-69AE-11D9-BED3-505054503030}
+  IPsec 快速模式                                {0CCE9219-69AE-11D9-BED3-505054503030}
+  IPsec 扩展模式                                {0CCE921A-69AE-11D9-BED3-505054503030}
+  特殊登录                                      {0CCE921B-69AE-11D9-BED3-505054503030}
+  其他登录/注销事件                                 {0CCE921C-69AE-11D9-BED3-505054503030}
+  网络策略服务器                                   {0CCE9243-69AE-11D9-BED3-505054503030}
+  用户/设备声明                                   {0CCE9247-69AE-11D9-BED3-505054503030}
+  组成员身份                                     {0CCE9249-69AE-11D9-BED3-505054503030}
+  访问权限                                      {0CCE924B-69AE-11D9-BED3-505054503030}
+对象访问                                    {6997984A-797A-11D9-BED3-505054503030}
+  文件系统                                      {0CCE921D-69AE-11D9-BED3-505054503030}
+  注册表                                       {0CCE921E-69AE-11D9-BED3-505054503030}
+  内核对象                                      {0CCE921F-69AE-11D9-BED3-505054503030}
+  SAM                                       {0CCE9220-69AE-11D9-BED3-505054503030}
+  证书服务                                      {0CCE9221-69AE-11D9-BED3-505054503030}
+  已生成应用程序                                   {0CCE9222-69AE-11D9-BED3-505054503030}
+  句柄操作                                      {0CCE9223-69AE-11D9-BED3-505054503030}
+  文件共享                                      {0CCE9224-69AE-11D9-BED3-505054503030}
+  筛选平台数据包丢弃                                 {0CCE9225-69AE-11D9-BED3-505054503030}
+  筛选平台连接                                    {0CCE9226-69AE-11D9-BED3-505054503030}
+  其他对象访问事件                                  {0CCE9227-69AE-11D9-BED3-505054503030}
+  详细的文件共享                                   {0CCE9244-69AE-11D9-BED3-505054503030}
+  可移动存储                                     {0CCE9245-69AE-11D9-BED3-505054503030}
+  中心策略暂存                                    {0CCE9246-69AE-11D9-BED3-505054503030}
+特权使用                                    {6997984B-797A-11D9-BED3-505054503030}
+  敏感权限使用                                    {0CCE9228-69AE-11D9-BED3-505054503030}
+  非敏感权限使用                                   {0CCE9229-69AE-11D9-BED3-505054503030}
+  其他权限使用事件                                  {0CCE922A-69AE-11D9-BED3-505054503030}
+详细追踪                                    {6997984C-797A-11D9-BED3-505054503030}
+  进程创建                                      {0CCE922B-69AE-11D9-BED3-505054503030}
+  进程终止                                      {0CCE922C-69AE-11D9-BED3-505054503030}
+  DPAPI 活动                                  {0CCE922D-69AE-11D9-BED3-505054503030}
+  RPC 事件                                    {0CCE922E-69AE-11D9-BED3-505054503030}
+  “即插即用”事件                                  {0CCE9248-69AE-11D9-BED3-505054503030}
+  令牌权限已调整事件                                 {0CCE924A-69AE-11D9-BED3-505054503030}
+策略改动                                    {6997984D-797A-11D9-BED3-505054503030}
+  审核策略更改                                    {0CCE922F-69AE-11D9-BED3-505054503030}
+  身份验证策略更改                                  {0CCE9230-69AE-11D9-BED3-505054503030}
+  授权策略更改                                    {0CCE9231-69AE-11D9-BED3-505054503030}
+  MPSSVC 规则级别策略更改                           {0CCE9232-69AE-11D9-BED3-505054503030}
+  筛选平台策略更改                                  {0CCE9233-69AE-11D9-BED3-505054503030}
+  其他策略更改事件                                  {0CCE9234-69AE-11D9-BED3-505054503030}
+帐户管理                                    {6997984E-797A-11D9-BED3-505054503030}
+  用户帐户管理                                    {0CCE9235-69AE-11D9-BED3-505054503030}
+  计算机帐户管理                                   {0CCE9236-69AE-11D9-BED3-505054503030}
+  安全组管理                                     {0CCE9237-69AE-11D9-BED3-505054503030}
+  分发组管理                                     {0CCE9238-69AE-11D9-BED3-505054503030}
+  应用程序组管理                                   {0CCE9239-69AE-11D9-BED3-505054503030}
+  其他帐户管理事件                                  {0CCE923A-69AE-11D9-BED3-505054503030}
+DS 访问                                   {6997984F-797A-11D9-BED3-505054503030}
+  目录服务访问                                    {0CCE923B-69AE-11D9-BED3-505054503030}
+  目录服务更改                                    {0CCE923C-69AE-11D9-BED3-505054503030}
+  目录服务复制                                    {0CCE923D-69AE-11D9-BED3-505054503030}
+  详细的目录服务复制                                 {0CCE923E-69AE-11D9-BED3-505054503030}
+帐户登录                                    {69979850-797A-11D9-BED3-505054503030}
+  凭据验证                                      {0CCE923F-69AE-11D9-BED3-505054503030}
+  Kerberos 服务票证操作                           {0CCE9240-69AE-11D9-BED3-505054503030}
+  其他帐户登录事件                                  {0CCE9241-69AE-11D9-BED3-505054503030}
+  Kerberos 身份验证服务                           {0CCE9242-69AE-11D9-BED3-505054503030}
+[REDACTED_LOCAL_PATH]>
+[REDACTED_LOCAL_PATH]> "

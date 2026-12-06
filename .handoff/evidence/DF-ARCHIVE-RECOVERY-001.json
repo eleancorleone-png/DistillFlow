@@ -73,41 +73,115 @@
       "source_size_bytes": 46590,
       "source_lines": 1654,
       "original_prior_message_byte_identity": "unverified"
+    },
+    {
+      "id": "DF6-W07-WPR-ETW-CAPABILITY-INVENTORY",
+      "path": ".handoff/evidence/recovered/DF6-W07-WPR-ETW-CAPABILITY-INVENTORY.redacted.txt",
+      "classification": "redacted_complete_relevant_text_extract",
+      "source_file": "/粘贴的文本 (1)(5).txt",
+      "source_size_bytes": 16708,
+      "source_lines": 242,
+      "source_scope": "WPR profile/provider inventory and audit subcategories; device adapter section excluded",
+      "actual_capture_proof": false
+    },
+    {
+      "id": "DF6-W07-KERNEL-ETW-EVENT-SCHEMA",
+      "path": ".handoff/evidence/recovered/DF6-W07-KERNEL-ETW-EVENT-SCHEMA.context-extract.txt",
+      "classification": "conversation_context_extract_not_original_attachment",
+      "source_conversation": "执行审计查询",
+      "actual_event_records": false
+    },
+    {
+      "id": "DF6-W07-CHAT-ONLY-RECOVERY-INDEX-001",
+      "path": ".handoff/evidence/DF6-W07-CHAT-ONLY-RECOVERY-INDEX-001.json",
+      "classification": "provenance_index_not_verbatim_artifacts"
+    },
+    {
+      "id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+      "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.context-index.json",
+      "classification": "partial_context_index_not_original_receipt"
     }
   ],
   "remaining": [
     {
       "id": "W05",
-      "missing": [
-        "implementation receipt",
-        "R1 remediation receipt",
-        "original byte-level binding of recovered independent rereview receipt"
+      "status": "owner_download_required",
+      "file": "/DistillFlow/DF6_W05_R1_001_Review_Package.zip",
+      "blocker": "Project file raw-byte materialization denied; text materialization also denied",
+      "needed": [
+        "original ZIP attachment to this chat"
       ],
-      "status": "independent_rereview_text_recovered",
-      "note": "receipt binds W05 candidate commit 12780ade69c35728a7419067c01987a3270175ee; production acceptance remains pending",
-      "package": "DF6_W05_R1_001_Review_Package.zip",
-      "package_retrieval": "located_in_library_raw_byte_materialization_not_authorized_by_platform"
+      "already_archived": [
+        "complete extracted W05 independent rereview receipt"
+      ],
+      "candidate_commit": "12780ade69c35728a7419067c01987a3270175ee"
     },
     {
-      "id": "W07",
-      "missing": [
-        "preflight",
-        "R1/R2 complete candidates",
-        "R4 patch",
-        "IR-001/003/004 originals",
-        "INTEGRATION-001 original and approval",
-        "runtime qualification original authority and output"
+      "id": "W07_R4",
+      "status": "chat_only_exact_body_not_recovered",
+      "where": "ChatGPT history conversation 生成R3修订",
+      "search": [
+        "minimal_R3_to_R4_patch",
+        "revision: 4"
       ],
-      "status": "R3_exact_member_archived_other_originals_pending",
-      "note": "conversation retrieval reports IR004 targeted pass and integration pass; original receipts not yet bound"
+      "needed": [
+        "complete R4 patch text"
+      ]
+    },
+    {
+      "id": "W07_IR003_IR004",
+      "status": "chat_only_receipts_not_recovered",
+      "where": "ChatGPT history",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
+        "IR004",
+        "approved_IR004_verdict"
+      ],
+      "needed": [
+        "complete IR-003 and IR-004 outputs/receipts"
+      ]
+    },
+    {
+      "id": "W07_INTEGRATION_001",
+      "status": "chat_only_result_not_recovered",
+      "where": "ChatGPT history conversation Review Evidence Retrieval",
+      "search": [
+        "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+        "bounded_final_integration_verification"
+      ],
+      "needed": [
+        "complete integration output and Owner approval record"
+      ]
+    },
+    {
+      "id": "W07_RUNTIME_QUALIFICATION",
+      "status": "partial_context_only",
+      "where": "ChatGPT history conversation New chat around 2026-12-06 22:07 +08:00",
+      "search": [
+        "DF6-W07-RUNTIME-QUALIFICATION-001"
+      ],
+      "needed": [
+        "full original JSON and complete residual_material_blockers"
+      ]
+    },
+    {
+      "id": "W07_ETL_TRACE",
+      "status": "not_located_no_prior_filename_or_path",
+      "needed": [
+        "only if an actual .etl/WPR trace was separately created and saved; no such file is evidenced in retrieved history"
+      ],
+      "not_to_confuse": [
+        "WPR profile/provider inventory",
+        "event schema"
+      ]
     },
     {
       "id": "DF-RL-01",
+      "status": "library_text_recovered_original_byte_binding_pending",
       "missing": [
-        "historical original byte-level verification of recovered D1/D2/D3 and IR-R1-001",
-        "remaining decisions and current remediation state"
-      ],
-      "status": "library_text_recovered_original_byte_binding_pending"
+        "historical original byte-level verification",
+        "remaining Owner decisions and current remediation state"
+      ]
     }
   ],
   "preserved": [
@@ -115,8 +189,13 @@
     "W06 R1 existing archived refs and receipts",
     "all formal acceptance and experiment gates"
   ],
-  "closure": "archive_pending",
+  "closure": "archive_pending_owner_retrieval_items_listed",
   "no_product_code_changes": true,
   "no_phase_transition": true,
-  "second_recovery_batch_parent": "ae35ca3687aa34a08e2138c3cfd14f27cabe2fb7"
+  "second_recovery_batch_parent": "ae35ca3687aa34a08e2138c3cfd14f27cabe2fb7",
+  "latest_recovery_update": "2026-12-06",
+  "owner_action_required": [
+    "download and attach /DistillFlow/DF6_W05_R1_001_Review_Package.zip",
+    "recover exact chat-only W07 outputs using .handoff/ARCHIVE_RECOVERY_REQUIRED.md"
+  ]
 }

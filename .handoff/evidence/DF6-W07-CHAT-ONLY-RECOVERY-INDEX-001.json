@@ -1,0 +1,109 @@
+{
+  "id": "DF6-W07-CHAT-ONLY-RECOVERY-INDEX-001",
+  "date": "2026-12-06",
+  "provenance": "prior conversation retrieval summaries; not verbatim transcripts",
+  "entries": [
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001",
+      "revision": 4,
+      "output": "minimal_R3_to_R4_patch",
+      "source_conversation": "生成R3修订",
+      "source_time_local": "2026-12-06 approximately 11:39–12:05 +08:00",
+      "storage": "chat-only; no standalone file/attachment evidenced",
+      "exact_body": "not recovered verbatim"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
+      "verdict": "changes_required",
+      "source_conversation": "search Chat History by exact task ID",
+      "storage": "no standalone receipt recovered"
+    },
+    {
+      "artifact": "IR004 approved verdict",
+      "verdict": "approved (reported as input to INTEGRATION_001)",
+      "source_conversation": "search Chat History for IR004 and approved_IR004_verdict",
+      "storage": "no standalone receipt recovered"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+      "verdict": "approved",
+      "owner_approval": "recorded in conversation summary",
+      "source_conversation": "Review Evidence Retrieval; search exact task ID",
+      "storage": "receipt filename not identified; chat result only"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-DESIGN-IR-001",
+      "verdict": "conditional design-level acceptance",
+      "source_conversation": "search Chat History by exact task ID",
+      "storage": "chat result only"
+    },
+    {
+      "artifact": "DF6-W07-MEASUREMENT-SOURCE-QUALIFICATION-001",
+      "result": "W07 implementation not authorized",
+      "source_conversation": "search Chat History by exact task ID",
+      "storage": "chat result only"
+    },
+    {
+      "artifact": "DF6-W07-CAPABILITY-BINDING-001",
+      "origin": "DF6-W07-POST-ACCEPTANCE-001",
+      "standalone_file_required": false,
+      "storage": "record described in conversation; no standalone file evidenced; Owner had rejected requiring a separate file"
+    },
+    {
+      "artifact": "DF6-W07-RUNTIME-QUALIFICATION-001",
+      "result": "completed_with_residual_blockers; overall_qualified=false",
+      "source_conversation": "New chat, 2026-12-06 22:07 +08:00",
+      "storage": "user-posted JSON; complete original not retrievable from current Library search"
+    }
+  ],
+  "owner_retrieval_needed": [
+    {
+      "where": "ChatGPT Library > DistillFlow folder",
+      "file": "DF6_W05_R1_001_Review_Package.zip",
+      "path": "/DistillFlow/DF6_W05_R1_001_Review_Package.zip",
+      "reason": "raw-byte materialization is denied for this Project file; download and attach original ZIP"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "生成R3修订",
+      "tokens": [
+        "minimal_R3_to_R4_patch",
+        "revision: 4",
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-001"
+      ],
+      "needed": "complete R4 patch text"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "IR-003 and IR004",
+      "tokens": [
+        "DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-003",
+        "IR004",
+        "approved_IR004_verdict"
+      ],
+      "needed": "complete independent review outputs/receipts"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "Review Evidence Retrieval",
+      "tokens": [
+        "DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001",
+        "bounded_final_integration_verification",
+        "owner approval"
+      ],
+      "needed": "complete integration result and approval record"
+    },
+    {
+      "where": "ChatGPT chat history",
+      "search": "New chat — 2026-12-06 22:07 +08:00",
+      "tokens": [
+        "DF6-W07-RUNTIME-QUALIFICATION-001"
+      ],
+      "needed": "full original runtime qualification JSON, including complete residual_material_blockers"
+    }
+  ],
+  "not_required": [
+    "A separate DF6-W07-CAPABILITY-BINDING-001 file; prior Owner decision explicitly said standalone file was not required.",
+    "An .etl trace that was never evidenced as created or supplied; no filename/path exists in recovered records."
+  ]
+}

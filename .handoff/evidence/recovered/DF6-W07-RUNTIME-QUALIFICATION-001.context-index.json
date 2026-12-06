@@ -1,0 +1,34 @@
+{
+  "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+  "record_type": "partial_context_index_not_original_receipt",
+  "source_conversation": {
+    "title": "New chat",
+    "date": "2026-12-06",
+    "time_local": "22:07 +08:00"
+  },
+  "original_message_retrieval": "partial_only_full_json_not_recovered",
+  "execution_status": "completed_with_residual_blockers",
+  "overall_qualified": false,
+  "verdicts": {
+    "Q01": "partially_qualified",
+    "Q02": "partially_qualified",
+    "Q03": "partially_qualified",
+    "Q04": "partially_qualified"
+  },
+  "verified_observations": {
+    "native_windows": true,
+    "loopback_sends": 3,
+    "synthetic_wordpiece_occurrences": 32,
+    "native_ETW_events_captured": 18,
+    "ETW_events_lost_detected": 1,
+    "collector_queue_overflow_detected": true,
+    "candidate_omission_detected": true,
+    "candidate_partition_conflict_detected": true,
+    "independent_total_preserved": true,
+    "qualified_repeat_delta": null
+  },
+  "residual_material_blockers_excerpt": "R3, R4, DF5 redesign, IR004, INTEGRATION_001 and prior WPR/ETW evidence unavailable locally",
+  "completeness": "The complete residual_material_blockers object and any following fields were not recoverable from available context. This index preserves only fields visible in the retained conversation excerpt.",
+  "raw_etl_file": "not located in retrieved Library/conversation material",
+  "do_not_treat_as": "complete original runtime qualification receipt"
+}

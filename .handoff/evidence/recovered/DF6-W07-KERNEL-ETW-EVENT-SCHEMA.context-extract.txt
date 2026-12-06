@@ -1,0 +1,25 @@
+# Kernel ETW event schema — conversation extract
+
+source_conversation: 执行审计查询
+source_date: 2026-12-05
+source_type: user-pasted provider/event schema text in conversation context
+original_attachment: none identified
+source_byte_identity: unverified
+
+## Kernel Network
+
+Microsoft-Windows-Kernel-Network|ID=10|PID,size,daddr,saddr,dport,sport
+
+## Kernel File
+
+ID=10|Task=NameCreate|Opcode=win:Info|Fields=FileKey,FileName
+ID=11|Task=NameDelete|Opcode=win:Info|Fields=FileKey,FileName
+ID=12|Task=Create|Opcode=win:Info|Fields=Irp,FileObject,IssuingThreadId,CreateOptions,CreateAttributes,ShareAccess,FileName
+ID=13|Task=Cleanup|Opcode=win:Info|Fields=Irp,FileObject,FileKey,IssuingThreadId
+ID=14|Task=Close|Opcode=win:Info|Fields=Irp,FileObject,FileKey,IssuingThreadId
+ID=15|Task=Read|Opcode=win:Info|Fields=ByteOffset,Irp,FileObject,FileKey,IssuingThreadId,IOSize,IOFlags,ExtraFlags
+ID=16|Task=Write|Opcode=win:Info|Fields=ByteOffset,Irp,FileObject,FileKey,IssuingThreadId,IOSize,IOFlags,ExtraFlags
+
+## Evidence boundary
+
+This is event-schema information, not actual ETW event records. The retrieved conversation/file history does not identify an .etl/WPR trace file, event log, or saved capture output. Provider/schema availability does not prove actual capture, event correlation, or loss accounting.
