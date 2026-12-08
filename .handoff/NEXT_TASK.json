@@ -1,4 +1,5 @@
 {
+  "archive_navigation": {"scope":"historical_archive_snapshot_at_2026-12-06","original_ref":"31fdc951d47df0d6e88c3fe0f3f3c3eccd68af84","checkpoint_directory":"https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints","dated_review":"checkpoints/W07-20261208-archive-review.json","interpretation":"Use the checkpoint directory for later public evidence. This historical entry and the dated review are not live status, execution authority, or formal acceptance."},
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": "DF-ARCHIVE-RECOVERY-001",
