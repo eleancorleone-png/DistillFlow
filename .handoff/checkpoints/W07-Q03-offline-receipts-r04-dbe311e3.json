@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "offline_receipt_binding_r04",
+  "date": "2026-12-09",
+  "scope": "independent_offline_source_review_only",
+  "reference_source_sha256": "dbe311e3be190ed0b55a0a6416f44a90d54b78228c5fafd82539d2088c140b70",
+  "review_result": "pass_bounded_offline_scope",
+  "native_trace_run": false,
+  "limits": "Separate offline arms reject cross-session receipt reuse. A selected-window delta and real receiver custody are not established. No native validation took place.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
