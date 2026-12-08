@@ -1,0 +1,35 @@
+{
+  "project": "DistillFlow",
+  "checkpoint": "W07-20261208",
+  "date": "2026-12-08",
+  "archive_scope": "public_verified_summary_only",
+  "base_source_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "formal_acceptance": false,
+  "phase_transition": false,
+  "checks": {
+    "Q01": {
+      "result": "windows_compile_and_independent_review_passed",
+      "verified": "Commissioned Broker Registrar compiled as a single x64 object with zero diagnostics after one forward declaration; no link or target execution.",
+      "source_archive_sha256": "cb2486e36142f50a4bbf9d67fb18f3f5d3f0a8dbf6b1d34f71660be6550fc9e0",
+      "pending": "Production factory provisioning and end-to-end native runtime evidence."
+    },
+    "Q02": {
+      "result": "offline_guest_marker_export_verified",
+      "verified": "The expected 53-byte synthetic marker persisted with its expected digest after the client closed; the mapped directory was attributed to a distinct guest instance.",
+      "pending": "Successful termination of the identified instance and qualified kernel FileIO capture are unverified.",
+      "etw_capture_performed": false
+    },
+    "Q03": {
+      "result": "offline_terminal_count_fix_independently_reviewed",
+      "verified": "36 additional offline probes passed. Contradictory post-join collector counts withhold normalized qualification without discarding raw diagnostics.",
+      "source_archive_sha256": "1a7b28bce1343032b9a82f7f6a81068d844c85d1fd57b493ee6be5f100f45988",
+      "pending": "Independently evidenced native consumer drain and positive log and real-time buffer loss controls."
+    },
+    "Q04": {
+      "result": "native_custody_intake_contract_independently_reviewed",
+      "verified": "Intake requirements reviewed against the controlling design and implementation; this is not a native capture result.",
+      "interface_index_sha256": "ab9042b0a0af54270f40a5cf5f79012df685e1db77f141c3ce2d44ef62b3ae51",
+      "pending": "Independent enrolled signing and observation, whole-window write exclusion and anti-rollback evidence."
+    }
+  }
+}
