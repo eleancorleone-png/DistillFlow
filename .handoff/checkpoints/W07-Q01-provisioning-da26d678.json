@@ -1,0 +1,22 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "production_provisioning_reference_review",
+  "date": "2026-12-08",
+  "scope": "public_reference_checklist_and_offline_intake_only",
+  "reference_package_sha256": "da26d678eade7da9fbb3b290e2a4f156832796aea9bfdadbdc88f7a8dc5cb3ae",
+  "review": {
+    "result": "passed_for_reference_and_offline_intake_only",
+    "resource_groups": 10,
+    "verified_source_witnesses": 36,
+    "offline_parser_probes": 14
+  },
+  "status": "blocked_on_provisioning_provenance",
+  "not_verified": [
+    "existence and independent custody of actual production materials",
+    "installed role providers",
+    "native runtime qualification"
+  ],
+  "formal_acceptance": false,
+  "phase_transition": false
+}
