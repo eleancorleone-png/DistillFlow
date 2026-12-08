@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "unsigned_preimage_source_review",
+  "date": "2026-12-08",
+  "scope": "independent_offline_unsigned_prefix_only",
+  "package_sha256": "35a78a58791d6fea40c7b186cc111023e07fd68ec682dac3af4c30b0f0ec66ad",
+  "result": "verified_wire_parity_and_raw_row_preservation",
+  "limits": "This helper does not establish eligibility to sign or close. A syntactically valid prefix late in the time window can lack time for the mandatory downstream stages.",
+  "pending": [
+    "Installed independent signer and close authority.",
+    "Run-specific one-use, writer isolation and revocation evidence."
+  ],
+  "formal_acceptance": false,
+  "phase_transition": false
+}
