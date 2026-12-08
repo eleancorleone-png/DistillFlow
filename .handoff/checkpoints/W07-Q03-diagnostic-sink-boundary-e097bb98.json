@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "diagnostic_sink_boundary_review",
+  "date": "2026-12-08",
+  "scope": "independent_scope_match_and_archive_abi_review_only",
+  "package_sha256": "e097bb988efd1446cc4e16dcafb9edaa51a62b98bff526043fb931a4189f6ac8",
+  "result": "scope_checks_verified_no_independent_sink_in_confirmed_interface",
+  "review": {
+    "negative_scope_mutations_rejected": 7
+  },
+  "limits": "Absence or an unknown marker is not zero loss. Matching diagnostic scope does not authenticate source or window. The existing Q01 phase archive is not a valid Q03 sink. A separate durable receiving capability remains required.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
