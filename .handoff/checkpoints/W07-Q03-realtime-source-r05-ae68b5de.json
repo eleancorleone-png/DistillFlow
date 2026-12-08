@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "realtime_native_source_r05",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_windows_object_review_only",
+  "reference_source_sha256": "ae68b5de385b2b18a369d8822bf382e35a432a6bf9ec675c197528e8eb6b84eb",
+  "reference_object_sha256": "6e160f47b0f1ed8840f0fa0ef00c7c54f15d8ead0cab521c420e08bb35f87f63",
+  "review_result": "pass_bounded_compile_scope_activation_no_go",
+  "limits": "The object contains native controller, callback, and worker code. It was not linked or run. Independent receiving and custody, native window attribution, and the separate file path remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
