@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "window_close_refusal_boundary_review",
+  "date": "2026-12-09",
+  "scope": "independent_offline_nonauthorizing_classifier_review_only",
+  "package_sha256": "868a02e816db6fd2abae01b13e8aa84fdb9e394c0f65994293e82f08eb9f27d7",
+  "result": "unknown_future_stale_or_uncertain_slot_never_produces_qualified_loss_counts",
+  "limits": "The local raw diagnostic writer is unchanged. Caller clock and digests are not authoritative, and no closure can be granted. Independent target obligation, clock and actual window end, durable readback and native capture remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
