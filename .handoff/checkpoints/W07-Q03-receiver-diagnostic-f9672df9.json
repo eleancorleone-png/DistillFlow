@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "receiver_terminal_diagnostic_source_review",
+  "date": "2026-12-08",
+  "scope": "independent_source_review_only",
+  "package_sha256": "f9672df925c28597703276de1a55ea1ad2ee45273d94eba13e81fdb3021db5cf",
+  "result": "owned_stop_diagnostic_source_review_pass",
+  "review": {
+    "default_or_inert_projections": 5,
+    "opt_in_projections": 3
+  },
+  "limits": "Diagnostic only: optional in-process snapshot does not affect original acknowledgment or refusal; not an exported receipt, actual runtime caller, independent asynchronous drain, file EOF, native buffer loss control, or runtime proof.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
