@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "native_acquisition_cutoff_source_review",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_portable_review_only",
+  "package_sha256": "a0f010b5702e363583c3ccf552064fa015c086fa9fa4b6318570833dbb4c70df",
+  "result": "same_original_cutoff_propagates_to_native_acquisition_checks",
+  "limits": "After a detected expiry, the reviewed path only cleans up owned resources; synchronous operating system calls are not preempted. An uncertain reservation exit is not a persisted, signed outcome. Four real factories and independent role, controller and SQLite resources still must be provided. No Windows build, model run or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
