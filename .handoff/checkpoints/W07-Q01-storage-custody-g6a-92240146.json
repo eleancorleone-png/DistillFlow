@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "g6_storage_custody_g6a_partial_handoff",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_offline_regression_review",
+  "reference_parent_sha256": "2c47a404618234a179642de9a1c6a75dfe98ed65ce534d774768ea30435d1e38",
+  "reference_corrected_package_sha256": "9224014672d62e64dc8cd2105aba1c3030d6496822486798bbdfcba5d4fd693a",
+  "review_result": "pass_bounded_source_scope",
+  "independent_parent_cases": 67,
+  "independent_correction_branch_checks": 72,
+  "limits": "Native corrected compile was not part of this review. Live provider, commissioned identities, and end-to-end execution remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
