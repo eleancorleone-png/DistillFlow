@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02+Q03",
+  "checkpoint": "combined_sandbox_preflight_route_review",
+  "date": "2026-12-09",
+  "scope": "independent_preparation_and_transport_feasibility_review_only",
+  "reference_package_sha256": "938d1c597e3ce9cb712221ce95cec5fd4697892be5bfda91a604709ad2a810eb",
+  "result": "do_not_repeat_marker_only_sandbox_run",
+  "limits": "Historical mapping attribution is insufficient for authenticated pre-release readiness or target exit. A documented transport for ordinary Hyper-V virtual machines has not been verified here for the targeted disconnected Sandbox build. The archived receiver is not enrolled. No Sandbox or host capture performed.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
