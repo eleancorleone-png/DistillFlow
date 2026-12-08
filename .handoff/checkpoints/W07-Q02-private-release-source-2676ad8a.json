@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "private_host_release_source_review",
+  "date": "2026-12-08",
+  "scope": "independent_offline_source_review_for_compile_only",
+  "package_sha256": "2676ad8ad3d1b0d84d8d95b83a02c83feb9088283100637560956db703171e60",
+  "result": "wait_after_validated_exact_release_frame_source_reviewed",
+  "review": {
+    "portable_probes": 55
+  },
+  "limits": "A structurally valid private grant does not prove independently supplied authority or target liveness. Protected launcher, deadline supervision and live receipt custody are still required. No native link, execution, virtual machine or ETW run.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
