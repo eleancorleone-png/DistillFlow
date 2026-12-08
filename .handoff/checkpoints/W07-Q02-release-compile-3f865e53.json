@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "private_release_windows_compile_review",
+  "date": "2026-12-08",
+  "scope": "independent_windows_compile_receipt_review_only",
+  "evidence_package_sha256": "3f865e53b2de032ff2a3c4bebb49ba0dc14ee1d7e11dd402cc4980cc71b21667",
+  "result": "two_translation_units_compiled_no_operational_parent_yet",
+  "review": {
+    "helper_machine_code_bytes": 3837,
+    "parent_machine_code_bytes": 0
+  },
+  "limits": "The helper emitted code. The parent compiled for syntax and type checking only, without an emitted operational grant method. No production link, guest launch, HCS activity or ETW capture. Protected host registration, independent target liveness and original handle custody remain pending.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
