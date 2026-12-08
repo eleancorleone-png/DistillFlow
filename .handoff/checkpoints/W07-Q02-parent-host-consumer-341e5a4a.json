@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "protected_parent_windows_compile_review",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_private_consumer_compile_receipt_only",
+  "package_sha256": "341e5a4ab4f96001fb9dc938c2877168bdd7c3ad95299e1a313465900d898e99",
+  "result": "private_parent_consume_and_supervise_machine_code_verified",
+  "review": {
+    "include_observations": 139,
+    "unique_canonical_includes": 113
+  },
+  "limits": "Ten protected facilities remain unresolved. Budget must cover pre-subscription work and verified final seal and teardown. No trusted live parent provisioning, linkage, real shutdown, Sandbox or ETW.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
