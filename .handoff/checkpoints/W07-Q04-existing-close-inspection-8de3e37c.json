@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "existing_signed_close_read_only_inspection",
+  "date": "2026-12-09",
+  "scope": "independent_offline_signed_chain_reconstruction_only",
+  "package_sha256": "8de3e37cb68070b771e46684210c3d68e8ac86e99128e43b2d6aa3e967856940",
+  "result": "read_only_inspection_without_any_ticket_consumption_reviewed",
+  "limits": "Reconstruction can coexist with missing physical observation or candidate evidence and does not mean operational close, an independently spent ticket, or rollback resistance. Existing consumption logic unchanged. No real issuance or target run.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
