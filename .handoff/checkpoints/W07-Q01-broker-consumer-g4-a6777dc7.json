@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "broker_consumer_g4",
+  "date": "2026-12-09",
+  "scope": "independent_source_generation_and_offline_regression",
+  "reference_package_sha256": "a6777dc78c95f0175ccbc7b209dc6c59cb22a6d478a534da33e57c369eed0d05",
+  "reference_snapshot_sha256": "c6e185bee6ee02e6c87830738e4d8205fb0b264dfdc249c342ea507ae04b5e37",
+  "review_result": "pass_bounded_source_scope",
+  "independent_offline_cases": 36,
+  "limits": "The detached consumer and cleanup source were reviewed. Actual commissioned storage, leased controller authority and role provisioning are not present in the reviewed scope. No native compile, linking or execution in this review.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
