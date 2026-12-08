@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "bounded_path_source_g3b",
+  "date": "2026-12-09",
+  "scope": "independent_source_generation_and_offline_regression",
+  "reference_package_sha256": "4ed8be4f3147502ae29b1719465ba8ce1b53745f4ee40b96105feb15edb8eb5f",
+  "reference_snapshot_sha256": "6d744b89fe8150652677ee276017c7f0719bf145323f3c5431880ef201ecea74",
+  "review_result": "pass_bounded_source_scope",
+  "independent_regression_vectors": 136763,
+  "source_replacements": 11,
+  "limits": "The strict warning configuration is unchanged. The objects were not compiled, linked or run as part of this independent source review.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
