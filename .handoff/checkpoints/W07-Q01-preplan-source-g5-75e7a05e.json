@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "g5_protected_preplan_source",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_offline_transaction_review",
+  "reference_package_sha256": "75e7a05e55c7f7af5727cc77901e086dfea4f96a27d6e835cb10901edef84174",
+  "reference_snapshot_sha256": "51c8f53e10d16f6ca486e1673384a7e73979360c3540a9c644a9d063e0dd5542",
+  "review_result": "pass_bounded_source_scope",
+  "independent_offline_cases": 52,
+  "limits": "No active deployment or native execution. The actual commissioned peer, binding of signed storage to the same reservation, and operational recovery remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
