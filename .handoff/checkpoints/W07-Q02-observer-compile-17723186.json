@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "observer_native_compile_and_time_boundary_review",
+  "date": "2026-12-08",
+  "scope": "independent_offline_boundary_and_windows_compile_receipt_only",
+  "package_sha256": "1772318683313ec953f067b7ce7cf56ec57089d33ac226c28d301e6701a9d67c",
+  "result": "uint64_boundaries_verified_and_single_x64_compile_verified",
+  "review": {
+    "targeted_boundary_probes": 30
+  },
+  "limits": "A consistent synthetic receipt is not proof of an observed guest exit. No linked executable, live compute-system handle, sandbox launch or ETW capture. The trusted host journal, run binding and causal release/wait remain pending.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
