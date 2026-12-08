@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "publisher_entry_native_compile_review",
+  "date": "2026-12-08",
+  "scope": "independent_windows_entry_compile_and_offline_reference_review_only",
+  "object_sha256": "4009ee32d6151a04c47a16b48ab244cb65cb9f8eed716aa6829bdbcbe53ba7e5",
+  "package_sha256": "f233c87c890c754fe5cda6766f339cda35eb0ce2e531e853b590aca580b1d84f",
+  "result": "single_x64_publisher_entry_object_and_canonical_reader_verified",
+  "review": {
+    "include_observations": 186,
+    "unique_include_hashes_verified": 159
+  },
+  "limits": "Unresolved installed publisher and close references remain. No native link, durable evidence consumer, ETW run, or independent queue drain proof.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
