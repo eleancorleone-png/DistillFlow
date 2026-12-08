@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "refusal_only_admission_headroom_review",
+  "date": "2026-12-08",
+  "scope": "independent_offline_refusal_only",
+  "package_sha256": "668dc23f2939779ab7704e7805f312789ace0ea23a4f7315b6aa660c211e3f54",
+  "result": "always_refuses_and_preserves_existing_unsigned_wire",
+  "review": {
+    "schedule_boundary_checks": 88,
+    "invalid_inputs": 10
+  },
+  "limits": "Insufficient suffix capacity and sufficient capacity without authoritative native evidence both refuse. No signer, ticket consumption, native close, or authorization is provided.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
