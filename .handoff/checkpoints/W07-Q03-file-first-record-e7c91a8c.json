@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "file_route_first_metadata_record",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_windows_object_review_only",
+  "reference_source_sha256": "e7c91a8cfd5c719e0e3f90451180a5f6a2dccb62d0dff25841af9af85c370fc0",
+  "reference_object_sha256": "b58d954b830464ac7f0a2281355c680c18a3de57ac654990688096ab0263ccca",
+  "review_result": "pass_bounded_source_scope_activation_no_go",
+  "limits": "Format metadata is not provenance. The protected original file identity and independent acknowledgment are unverified. No link, execution, trace, or native loss measurement.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
