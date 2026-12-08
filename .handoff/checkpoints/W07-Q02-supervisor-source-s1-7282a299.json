@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "supervisor_owned_source_s1",
+  "date": "2026-12-09",
+  "scope": "independent_nonactivating_source_review",
+  "reference_package_sha256": "7282a299b790fc298055bccf35d544b5dc4b4ca999bb0d7308ccb12883ce36a6",
+  "review_result": "source_verified_activation_no_go",
+  "limits": "Original-session control is scoped in source, but crash-safe generation recovery and an enforceable deadline are not established. No compile, execution, trace launch, or trace query in this review.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
