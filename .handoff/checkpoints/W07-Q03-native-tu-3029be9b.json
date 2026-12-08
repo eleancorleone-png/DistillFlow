@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "native_translation_unit_compile_review",
+  "date": "2026-12-08",
+  "scope": "independent_windows_compile_receipt_review_only",
+  "object_sha256": "3029be9b33a9b6a31f1653f179009132ddd8d2ca182fece2752bd78a027c0b7d",
+  "result": "single_x64_translation_unit_compiled_without_diagnostics",
+  "limits": "A terminal getter is defined in the object. This is not a complete compiler dependency hash trace; the actual runtime caller, drain and loss controls remain unverified. No link, target execution or ETW capture.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
