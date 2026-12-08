@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "g5_preplan_five_native_compiles",
+  "date": "2026-12-09",
+  "scope": "independent_native_compile_only_receipt_review",
+  "reference_package_sha256": "082df28e8daaa9b4e36f282aff836188402183020c0cfc31ae90fee33514a2a9",
+  "reference_receipt_sha256": "118cda2f792194eabf0a38a3f7a0d495727a40b968be2a8c0d691dfe766cd467",
+  "review_result": "pass_bounded_compile_scope",
+  "objects_verified": 5,
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "limits": "Objects were not linked, deployed, or run. Commissioned providers and binding of the authorized storage and lease to the same attempt remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
