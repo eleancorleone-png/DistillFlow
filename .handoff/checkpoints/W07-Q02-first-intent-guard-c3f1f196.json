@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "first_durable_intent_guard_source_review",
+  "date": "2026-12-09",
+  "scope": "independent_hard_off_source_slice_review_only",
+  "package_sha256": "c3f1f19669364ce9fadd3de00528078e554b272b4b7a8c38435f8f1036c84638",
+  "result": "first_intent_guard_source_checked_not_deployable",
+  "limits": "This detached slice is hard-off and does not supervise the complete parent. Standalone worker enrollment, authenticated owned handles, irrevocable attempt authority and real closure remain mandatory. No native build, process operation, VM or ETW execution.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
