@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "realtime_stopping_order_rt09",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_offline_result_review",
+  "reference_package_sha256": "780ec3e2657c6f1680360e8e62e0a48017ab7b7bf1c834872cd47691fb0c0170",
+  "reference_source_sha256": "71245980dcba5c0464a9de181d82833a7156e9dd9ad1bae23e9b8f3fea55882b",
+  "review_result": "pass_targeted_offline_source_scope_activation_no_go",
+  "reported_offline_cases": 31,
+  "limits": "Native independent receiving, deadline enforcement, and terminal acknowledgment are not established. The native revision was not compiled or run; no live trace or loss sample was captured.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
