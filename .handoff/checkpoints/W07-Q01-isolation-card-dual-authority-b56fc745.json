@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "isolated_target_and_dual_authority_review",
+  "date": "2026-12-09",
+  "scope": "independent_preparation_and_source_diff_review_only",
+  "package_sha256": "b56fc745637c0334eb99b25cff4fdba6dcb88c87648e929f8b4769d4b5bb7ad7",
+  "result": "isolated_route_selected_not_executable",
+  "limits": "Storage approval and original run authorization require distinct trusted signing sources. The draft consumer separates signature checks but does not yet reserve the original before dispatch. No native link, role enrollment, guest launch, model call or formal qualification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
