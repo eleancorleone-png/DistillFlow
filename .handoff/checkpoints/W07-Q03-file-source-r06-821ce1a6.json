@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "file_native_source_r06",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_windows_object_review_only",
+  "reference_source_sha256": "821ce1a645075fbc5bbb35ad50f0228626e3c1d5f847261beb212e4b40b53dc7",
+  "reference_object_sha256": "ceab85fa8e1e9681ed5b375190aac69457cdd4922beedbedd75741bfcf4763cf",
+  "review_result": "pass_bounded_compile_scope_activation_no_go",
+  "limits": "The original writer's file identity and independent held-file readback have not been established. The object was not linked or run; no native losses were measured.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
