@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "original_authorization_reservation_review",
+  "date": "2026-12-09",
+  "scope": "independent_source_and_portable_database_review_only",
+  "package_sha256": "ea786f5be7413cf251b34d47c485504e6048f0b5336ff672ecaa61a16a75da5a",
+  "result": "reserve_original_before_claim_verified_in_portable_transactions",
+  "limits": "An earlier native resource-open chain still requires the exact original cutoff before each side effect. Commit ambiguity cannot permit redispatch or prove successful closure. Native build/integration, trusted production sources, deployment and target runtime are not demonstrated. Q04 rollback resistance is outside this scope.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
