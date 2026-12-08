@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01+Q04",
+  "checkpoint": "bounded_commissioning_decision_review",
+  "date": "2026-12-08",
+  "scope": "independent_plan_review_not_deployment_authority",
+  "reference_sha256": "87d4df4772df55928af3a10a2ad4bf74d8ec56de46b32093a432890819ad9eac",
+  "result": "isolate_q01_commissioning_from_q04_nonrollback_witness",
+  "limits": "Q01 may prepare using a dedicated test target. Its own independently observed real controlled offline payload is still required. Q04 on a shared rollback domain is diagnostic only. Real target, custody, role enrollment, permissions and execution require separate authorization. Cleanup is limited to specifically approved dedicated assets.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
