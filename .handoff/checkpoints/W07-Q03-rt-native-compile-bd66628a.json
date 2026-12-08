@@ -1,0 +1,15 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "rt09_native_compile",
+  "date": "2026-12-09",
+  "scope": "independent_windows_compile_only_receipt_review",
+  "reference_package_sha256": "bd66628a79f53defc636f08221ba64fbd5b71ed578e5fb82367e36d5a8746992",
+  "reference_object_sha256": "a0da9751cfcebb27a2c8957b254b76f641f33ef3189e5fad5fb4a654ef9023ba",
+  "review_result": "pass_compile_only_activation_no_go",
+  "warnings": 0,
+  "errors": 0,
+  "limits": "The native object was not linked or run. Independent receiving, safe stopping, and terminal custody remain unverified; no live ETW evidence.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
