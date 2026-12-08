@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "private_diagnostic_slot_primitive_review",
+  "date": "2026-12-09",
+  "scope": "independent_review_of_local_cooperative_file_primitive_only",
+  "package_sha256": "fcfc5dcea60d3bfdabe06d5b2caf96414751234a41c2f6d9443ddf0c1bfb9ef1",
+  "result": "preopened_single_owner_write_and_local_readback_reviewed",
+  "limits": "Local readback is not independent or rollback resistant; a diagnostic slot can accept an observation before its planned window ends. It cannot be used as a closure receipt. Durable independent receiver and native capture remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
