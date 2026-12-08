@@ -1,0 +1,31 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07",
+  "checkpoint": "public_archive_independent_review_and_navigation",
+  "date": "2026-12-08",
+  "scope": "public_summary_only",
+  "historical_ref": "31fdc951d47df0d6e88c3fe0f3f3c3eccd68af84",
+  "audit": {
+    "original_manifest_entries": 35,
+    "verified_archived_members": 7,
+    "unarchived_members": 28,
+    "additional_sampled_members_verified": 6,
+    "public_paths_screened": 32,
+    "result": "verified_sampled_byte_matches_and_identified_stale_navigation",
+    "privacy_scope": "Bounded pattern-based screening, not a complete repository or history audit."
+  },
+  "navigation": {
+    "historical_state_files": [
+      ".handoff/STATE.json",
+      ".handoff/NEXT_TASK.json"
+    ],
+    "note": "These files describe the December 6 archive state and must not override newer verified checkpoints or owner decisions. Unarchived original members are not failed tests and are not authorized for automatic publication.",
+    "latest_verified_checkpoints": [
+      ".handoff/checkpoints/W07-20261208.json",
+      ".handoff/checkpoints/W07-Q01-provisioning-da26d678.json",
+      ".handoff/checkpoints/W07-Q03-native-prep-a1d34f6a.json"
+    ]
+  },
+  "formal_acceptance": false,
+  "phase_transition": false
+}
