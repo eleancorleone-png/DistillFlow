@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "ordered_generator_closure_review",
+  "date": "2026-12-09",
+  "scope": "independent_deterministic_source_generation_only",
+  "package_sha256": "4d216c1ecd62ec9d4083ca95831dc3e73397634bc7df7e34e03387c065e7ec72",
+  "snapshot_sha256": "6c14271403c8dab2fb1eb364768d8ea87e8a666a8e2abe87ad9155d045c8c603",
+  "result": "two_generators_preserve_reviewed_deadline_source",
+  "review": {
+    "portable_regressions": 29,
+    "regenerated_source_files": 18
+  },
+  "limits": "Snapshot is not a full native build. Matching native SQLite headers and library and remaining trusted production dependencies must be bound. No Windows compile, role deployment or runtime run.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
