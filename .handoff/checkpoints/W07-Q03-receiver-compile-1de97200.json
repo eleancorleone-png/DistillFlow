@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03",
+  "checkpoint": "receiver_diagnostic_native_compile_review",
+  "date": "2026-12-08",
+  "scope": "independent_windows_receiver_compile_receipt_review_only",
+  "object_sha256": "1de9720039e8eb4c44e89da8ed106d17335886154869aa27a294829822d49ad2",
+  "result": "opt_in_x64_receiver_diagnostic_object_verified",
+  "review": {
+    "include_observations": 184,
+    "unique_include_hashes_verified": 157
+  },
+  "limits": "The object defines the diagnostic accessor and references the terminal getter. It was not linked or run. No exported receipt, asynchronous queue proof, actual Windows buffer loss evidence or ETW run.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
