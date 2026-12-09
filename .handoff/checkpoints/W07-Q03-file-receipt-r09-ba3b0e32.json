@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "file_original_chain_r09",
+  "date": "2026-12-09",
+  "scope": "independent_offline_receipt_validation_and_transform_direction",
+  "reference_package_sha256": "ba3b0e32a1bab1439915dd81727869c165c35aab03f80c4dabf16c2edc1f12f4",
+  "review_result": "pass_bounded_offline_scope_activation_no_go",
+  "offline_original_cases": 16,
+  "independent_tamper_cases_rejected": 39,
+  "limits": "The source transform was not applied on Windows. Real file origin, observing endpoints, loss and complete native custody are unverified. No trace or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
