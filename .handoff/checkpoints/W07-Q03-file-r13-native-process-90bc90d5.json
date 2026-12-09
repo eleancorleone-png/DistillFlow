@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R13_independent_native_collector_and_storage",
+  "date": "2026-12-09",
+  "package_sha256": "90bc90d5909d311f5937ecb43292df86cf2f6758781ca85116fd6f6efdd74ba9",
+  "native_collector_sha256": "883f980d6f0e3a793f43c5e2761002637080330b0f4ee681e214b60f5f83a22c",
+  "scope": "independent_native_build_and_saved_isolated_NTFS_fixture_review",
+  "reuse_lesson": "Durably record an explicit unknown state before releasing a writer, retain native counters separately, and independently read back the retained original object. Reopening by FileID held read-only supports identity, but normal exit and a no-write-sharing check do not prove continuity through a crash or after close/reopen.",
+  "limits": "Executable lacks commissioned root and remains disabled; no live producer, protected keeper, actual counter source, abrupt crash proof, ETW or qualification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
