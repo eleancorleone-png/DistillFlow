@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "E2_same_supervisor_native_disk_rehearsal_candidate",
+  "date": "2026-12-09",
+  "package_sha256": "36ed400298fe4fe4348b0ca4e8e8915b46ab15b2b6f537fb74e7485404878c9a",
+  "scope": "independent_static_source_and_three_windows_executable_review",
+  "review": "bounded_static_scope_pass_native_admission_disabled",
+  "reuse_lesson": "Distinguish the sequential ETL file limit from a volume quota. Bind the approved volume and actual held directory instead of a drive letter. Owning the original trace in a separate supervisor allows worker-death handling; it does not guarantee recovery when that supervisor dies.",
+  "limits": "No registered restricted roles, usable admission, ETW permissions, runtime, or actual FileIO attribution.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
