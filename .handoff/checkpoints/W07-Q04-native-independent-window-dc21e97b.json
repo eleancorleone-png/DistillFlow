@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "native_cross_account_SQLite_full_window_synthetic_trial",
+  "date": "2026-12-09",
+  "private_receipt_package_sha256": "dc21e97bd02e5d2fe8215674ee31517f2df00e601819b38be2285d80e6e4de67",
+  "scope": "independent_review_of_one_native_controlled_SQLite_transaction",
+  "review": "pass_bounded_fixture_scope",
+  "verified": "Separate Windows observer identity ready before BEGIN, same original active database and rollback journal observed before commit, original journal followed through close, and original main file row/digest read back. Candidate in separate process denied write and ACL-change opens.",
+  "reuse_lesson": "Bind the observer identity, retained process object and readiness earlier than BEGIN; follow the same physical object through terminal state. Separate processes sharing one account are not independent principals.",
+  "limits": "Candidate and observer share ordinary identity. No product trusted startup, true production sender, independent signed physical meter, or formal acceptance. Private originals retained locally.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
