@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G13_positive_render_and_native_token_join_review",
+  "date": "2026-12-09",
+  "package_sha256": "b938a21ed074255fabe28d89d30ac29ae0b9932ac8def74ef6e5a0ac980cc0f3",
+  "scope": "independent_static_review_of_two_linked_native_components_and_saved_synthetic_cases",
+  "recorded_synthetic_checks": 21,
+  "reuse_lesson": "Separate prepared raw input and predicted template from observed same-request plaintext/rendered text and tokens actually accepted by the runner. Token counts or unrelated re-tokenization are not per-occurrence evidence. Preserve unknown for special or unbound spans.",
+  "limits": "No executable positive path with trusted sender, enrolled authority, protected observation/transport or live request; model not loaded, formal acceptance false.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
