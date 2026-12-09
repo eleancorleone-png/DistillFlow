@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G14_mode2_sender_and_observer_native_review",
+  "date": "2026-12-09",
+  "package_sha256": "2d23f6072c4c055b5bbdc052229776b8b226251f4c5906fca0ea52866f2d07bc",
+  "scope": "independent_scoped_source_and_linked_sender_observer_artifact_review",
+  "reuse_lesson": "A signed terminal pointer or digest is not the original ACK, and a sender exit is not remote acceptance. Authenticate original transport/channel evidence and keep single-use send grants durable without retrying an ambiguous send.",
+  "limits": "No operative pinned trust, original frame/ACK exporter, authorized runtime or actual request. Saved 24 parser checks alone are not proof of real positive credentials.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
