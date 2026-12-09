@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "original_windows_single_fixture_transaction_independent_review",
+  "date": "2026-12-09",
+  "private_receipt_package_sha256": "92e45f73184551cb5af0a4f2308a3d1d1f26455716df4568088f13baed26aed2",
+  "scope": "one_native_local_synthetic_SQLite_transaction_and_independent_read_only_evidence_review",
+  "result": "partial_with_real_commit_and_postcommit_readback",
+  "verified": "Committed and closed actual rollback-journal fixture. Restricted thread tokens denied opening write or permission-changing access. Distinct account and process later independently read the same original file and committed row without mutation.",
+  "reuse_lesson": "Do not repeat an already witnessed transaction to debug startup. Validate the independent process READY/lifetime in a no-transaction preflight first. A different thread token is not an independent process, and post-commit readback cannot establish whole-window custody.",
+  "limits": "Both restricted child starts failed before handshake, whole-window observation projection unavailable. No live model or formal acceptance. Raw evidence retained locally only.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
