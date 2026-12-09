@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R12_partial_loss_evidence_review",
+  "date": "2026-12-09",
+  "package_sha256": "d797669f66f89d004a8958f7caa001f5d23830a60847dac9f1946de447194219",
+  "native_object_sha256": "fd876c2abe86afd4620fdd1fe81b061ef9091fadb2dd5655d35427bb980ca076",
+  "scope": "independent_static_review_plus_ten_recorded_compile_time_encoding_assertions",
+  "reuse_lesson": "Keep valid zero and unknown distinct; separate queue overflow and sequence gaps, and keep END and ACK separate. Return-time reads cannot preserve exceptions or loss across process death: independent acquisition must durably record observations before the monitored process exits.",
+  "limits": "No original deployed independent producer, real crash window, native runtime or ETW; partial records do not substitute for complete acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
