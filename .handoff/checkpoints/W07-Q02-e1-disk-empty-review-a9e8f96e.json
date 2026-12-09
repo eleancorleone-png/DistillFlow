@@ -1,0 +1,21 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "E1_same_mode_disk_empty_static_review",
+  "date": "2026-12-09",
+  "package_sha256": "a9e8f96e32ca01fa86d8523d94e770b7ef38f7cef1bd1b3b50cda294ccf9759d",
+  "scope": "independent_static_build_review_zero_provider_candidate",
+  "review": "pass_bounded_static_scope_admission_disabled",
+  "reuse_lesson": {
+    "symptom": "Exact restricted STOP privilege or output identity unknown on sequential ETL capture.",
+    "check": "Check session-mode-specific permissions, original ID and returned result separately. Microsoft notes ERROR_MORE_DATA can be returned after the trace has stopped; do not blindly repeat STOP.",
+    "verification": "Secure-file postchecks cannot establish pre-creation exclusivity or a hard storage bound. Require actual same-mode least-rights and ownership evidence before admission.",
+    "official_sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntcons/nf-evntcons-eventaccesscontrol",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew"
+    ],
+    "limits": "No ETW, privileges or runtime were tested."
+  },
+  "formal_acceptance": false,
+  "phase_transition": false
+}
