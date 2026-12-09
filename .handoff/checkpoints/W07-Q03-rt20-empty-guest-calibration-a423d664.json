@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "G20_native_empty_guest_session_calibration_review",
+  "date": "2026-12-09",
+  "package_sha256": "a423d6645f6f14d2a4d7af54e4222ddca43dd2e10219b2e40293fa96e6eee7af",
+  "scope": "independent_static_review_of_unexecuted_no_application_events_isolated_guest_diagnostic",
+  "reuse_lesson": "A genuine callback observed before the control fence can be a positive readiness diagnostic; a negative bounded trace is not proof no callback could occur. Distinguish dispatch time from entry into system code; treat timeout and uncertain exit as unknown, never as a retry grant.",
+  "limits": "Guest not launched, no host ETW, no workload or markers, no startup/teardown proof of actual guest, no Q03 qualification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
