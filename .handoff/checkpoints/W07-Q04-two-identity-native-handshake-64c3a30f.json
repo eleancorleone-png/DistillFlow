@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "native_distinct_principal_ready_and_exit_review",
+  "date": "2026-12-09",
+  "private_receipt_package_sha256": "64c3a30f24eff1c7533725ac191646c4cc2d0156d882333f7d26b3a419fb22cc",
+  "scope": "independent_read_only_review_of_one_local_process_handshake_no_transaction",
+  "verified": "A distinct pre-existing ordinary account process returned a fresh challenge READY, remained alive under a retained Windows process handle during the observed interval, and exited normally upon controlled release.",
+  "reuse_lesson": "Separate process-start diagnosis from database transactions. To validate operation-window independence, bind the original observer process and READY before transaction BEGIN and carry the original object evidence through close; successful handshake alone has no ledger evidence.",
+  "limits": "No SQLite access, trusted image attestation, RT or formal acceptance. Raw evidence kept local.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
