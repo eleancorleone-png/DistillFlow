@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "original_single_host_custody_r06",
+  "date": "2026-12-09",
+  "scope": "independent_offline_source_and_regression_review",
+  "reference_package_sha256": "0f4682c7a29038c0ca5883c487e6550fe88873c350109d084cc3a22293b49151",
+  "reference_parent_sha256": "7e0f59c55a0a1c06cbb75b049e37a10efc38dcd294b0eb024de17c7e201fba07",
+  "review_result": "pass_bounded_source_scope_local_read_only_preflight_pending",
+  "independent_offline_cases": 3,
+  "limits": "Evidence persistence and deadline checks were reviewed offline. Protected native custody, actual flush and full-window evidence were not executed or verified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
