@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "historical_native_ETL_stop_counter_readback",
+  "date": "2026-12-09",
+  "package_sha256": "ef953b535e1721744e6e0413fb912f820fbaa022717255186549060c17dfdfb2",
+  "scope": "independent_original_same_historical_session_COUNTER_read_only_review",
+  "verified": {
+    "EventsLost": 1,
+    "BuffersWritten": 2,
+    "STOP_LogBuffersLost": 0
+  },
+  "reuse_lesson": "Distinguish the session-wide BuffersLost header from original STOP.LogBuffersLost. Historical agreement helps verify decoding but cannot establish a new authorized observation, lost-buffer positive, or missing QPC window.",
+  "limits": "Historic only. No new session or runtime, no capture or formal acceptance, raw data not shared.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
