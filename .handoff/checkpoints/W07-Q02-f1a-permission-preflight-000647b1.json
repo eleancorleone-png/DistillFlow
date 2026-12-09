@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "F1a_no_trace_commissioning_preflight",
+  "date": "2026-12-09",
+  "package_sha256": "000647b166d4dd79d3ddb9cd9c1825f3b7104a0722d43dc52aa26332f76fd313",
+  "scope": "independent_static_no_trace_binary_and_permission_evidence_review",
+  "reuse_lesson": "A successful EventAccessQuery may report default permissions, not proof that this setting was commissioned. Pin actual deployment records and pre/post security descriptor, confirm the real role's effective rights, and separately check who owns and may modify that descriptor.",
+  "limits": "Earlier runtime check only observed absent service registration. Final check not run, owner/modification rights verification incomplete, no trace, deployment or acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
