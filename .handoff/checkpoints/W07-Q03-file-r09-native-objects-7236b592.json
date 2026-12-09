@@ -1,0 +1,22 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R09_native_objects_independent_review",
+  "date": "2026-12-09",
+  "reference_package_sha256": "ba3b0e32a1bab1439915dd81727869c165c35aab03f80c4dabf16c2edc1f12f4",
+  "original_source_pins_matched": 6,
+  "native_amd64_coff": [
+    {
+      "role": "file_owner",
+      "sha256": "7236b5924736d76978ca4dba6233a42d1f9374afbdde328f7d5437f518a8bda2"
+    },
+    {
+      "role": "observer",
+      "sha256": "7fe416fc99cd2c9d888fe64c229e68d00443590703556b625b78965d927403b4"
+    }
+  ],
+  "scope": "independent_matching_of_source_and_native_object_artifacts_only",
+  "limits": "Compiler flags, exits and diagnostics were reported by the executor and not independently evidenced in the staging records. No link, ETW or runtime verification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
