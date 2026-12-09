@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "native_single_SCM_three_service_identity_trial",
+  "date": "2026-12-09",
+  "private_receipt_sha256": "f3ed6745a4e46edbb92c7b5c2df0a09e654ab622273e4aeb4c099c590d4e84b6",
+  "scope": "native_one_time_three_temporary_service_identity_trial_and_independent_read_only_review",
+  "result": "identity_pass_cleanup_partial",
+  "verified": "Three distinct service process identities, exact probe image, normal exits and absence of the three services plus probe file. Two directories remain; leaf empty. No timeout.",
+  "reuse_lesson": "Persist directory volume/file IDs before releasing original handles. Confirm that a service or file is absent rather than relying on cleanup return only. Similar names and empty listings do not prove retained object identity or justify deletion.",
+  "limits": "No authority or testing of ETW, FileIO or formal acceptance. Raw host evidence retained privately.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
