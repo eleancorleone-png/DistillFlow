@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "COLD04_private_custody_and_actual_OS_root_review",
+  "date": "2026-12-09",
+  "package_sha256": "96efdcccc8b37d23baa3ecaec3978d1b7e11a81f29fd408c2b5e1addf8b91abc",
+  "scope": "independent_scoped_static_review_of_detached_receipt_ancestry_delta",
+  "reuse_lesson": "A protected parent is not proof of private child receipts. Set a protected receipt DACL when creating, then verify by held original handle. Permit a verified operating-system volume-root owner only at its actual root; never relax descendant permissions or change system ACLs to make a preflight pass.",
+  "limits": "No actual administrator path ancestry verification, temporary service run, third role or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
