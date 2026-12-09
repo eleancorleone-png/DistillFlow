@@ -1,0 +1,20 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "RT16_rooted_role_identity_static_review",
+  "date": "2026-12-09",
+  "package_sha256": "da9b809b9654470d8a0d265904ec51ebc99cc250bab44ae91c7ef933e91d07c7",
+  "native_object_sha256": "3c3fa484fdc876fa20c109801cd0aab6f941da3df727093a3a80a603c57ec85a",
+  "scope": "independent_static_native_source_object_review",
+  "reuse_lesson": {
+    "symptom": "Observer has the original controller process but must identify the original ETW session.",
+    "finding": "A live controller and a name-based consumer lookup are not the same identity. Keep READY closed if native continuity is unknown; owned original-handle cleanup remains distinct.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/desktop/ETW/consuming-events",
+      "https://github.com/microsoft/perfview/blob/main/src/TraceEvent/ETWTraceEventSource.cs"
+    ]
+  },
+  "limits": "Actual installed root, protected startup and native session continuity are not demonstrated; READY intentionally unavailable, no ETW was started.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
