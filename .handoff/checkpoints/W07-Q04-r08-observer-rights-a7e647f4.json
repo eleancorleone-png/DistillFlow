@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "R08_native_observer_handle_rights",
+  "date": "2026-12-09",
+  "package_sha256": "a7e647f47bd63466bbb26b1d889edbb97ce6230ed561f706a85d83c24cd749d7",
+  "native_dll_sha256": "a6e41041ab6bd3381454aac9f92124a257960c60b310971aeff62a9f2db48777",
+  "scope": "independent_original_native_build_and_saved_fixture_evidence_review",
+  "recorded_cases": {
+    "accepted": 2,
+    "rejected": 8
+  },
+  "limits": "Fixtures verified granted-access and inheritance filter only; no independently deployed observer, full ledger transaction, close window, real send or formal qualification.",
+  "troubleshooting": "W07-Windows-troubleshooting-playbook-001.md",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
