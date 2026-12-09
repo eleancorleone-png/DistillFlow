@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R10_native_arm_create_static_review",
+  "date": "2026-12-09",
+  "native_source_sha256": "e115aeb7d10425ba5669380fa287fef7ad9b85d7178781dfe5ee77d4a48a7889",
+  "native_object_sha256": "62a0800bd3b53c9fa3374ab09dde6437316b43edf27140b6d29d176a8e6aef37",
+  "scope": "independent_source_and_native_object_review_of_ARM_and_CREATE_only",
+  "review": "pass_bounded_static_scope",
+  "limits": "No proof of independent enrollment, evidence provider, END, native loss, native cross-role signature interoperability or linked execution.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
