@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R11_native_terminal_verification",
+  "date": "2026-12-09",
+  "native_source_sha256": "94c26ebfab3d1888091e67ef3f78afef41fcbef8e141b3922dcae85eb6165b45",
+  "native_object_sha256": "1c06dbc09426ca78fab27cba9565f303db3c83f781d86388663cedce0e21730c",
+  "scope": "independent_static_native_source_object_build_and_terminal_verification_review",
+  "review": "pass_bounded_artifact_scope_loss_evidence_preservation_required",
+  "limits": "No deployed evidence supplier, linked execution or ETW. Incomplete runs need separately preserved native counters and intervals; absence of END is not evidence of zero loss.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
