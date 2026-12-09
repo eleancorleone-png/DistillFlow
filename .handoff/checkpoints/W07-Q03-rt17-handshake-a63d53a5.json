@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "RT17_optional_handshake_prototype_review",
+  "date": "2026-12-09",
+  "package_sha256": "a63d53a599c554aaaadb9136ff9193d85e72d3a4991734b83c6ccf9b8323f948",
+  "native_object_sha256": "052b600b4d926731ac438fcff1025f77e72d250b292079a4d57f86e06162a9ff",
+  "scope": "independent_static_native_review_of_disabled_candidate",
+  "reuse_lesson": "EventWriteEx exclusion masks are not positive-targeting evidence, and a single buffer callback does not prove global drain or a clean pressure baseline. An optional handshake must have a separate scope/window, preserve all measured events, and reject evidence arriving after STOP or cutoff.",
+  "limits": "No sender/enable path, no run, no proof of exclusive same-session receipt or clean baseline; original experiment unchanged.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
