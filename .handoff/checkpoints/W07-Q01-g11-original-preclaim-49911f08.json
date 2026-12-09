@@ -1,0 +1,16 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G11_original_preclaim_and_close_review",
+  "date": "2026-12-09",
+  "package_sha256": "49911f0840b58644b0edaab0284f28ffa2921d1a04ccde3ee0bf128e97ef7d45",
+  "scope": "independent_static_source_seven_original_native_objects_and_saved_fixture_review",
+  "recorded_checks": {
+    "synthetic": 51,
+    "static": 16
+  },
+  "reuse_lesson": "If a trust boundary is split, reuse the original decision sequence rather than just transplanting function names. Separate durable CLOSE/readback from remote ACK and post-run cleanup; lost acknowledgement does not authorize dispatch again.",
+  "limits": "No full dual-role link or launch, real protected roles, positive tokenizer/renderer/actual send, or formal qualification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
