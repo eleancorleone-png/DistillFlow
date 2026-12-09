@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "RT21_actual_sandbox_configuration_and_no_launch_witness_review",
+  "date": "2026-12-09",
+  "package_sha256": "06050c57cafd5cb7ad221fd209260d95572aff9ae888a5ac79fde96fd8f95454",
+  "scope": "independent_static_and_saved_read_only_host_preflight_review",
+  "reuse_lesson": "Pin the actual runnable .wsb bytes, not just a template. Verify the current interactive Windows association and separately witness creation and teardown of the exact guest. An accepted security dialog, a launch wrapper exit or empty output does not prove the workload ran.",
+  "limits": "No guest launched or ETW. Prior attempt remains unknown; empty-payload startup calibration is separate from G20/no automatic rerun and not host acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
