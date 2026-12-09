@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "G19_sandbox_no_trace_preflight_static_review",
+  "date": "2026-12-09",
+  "package_sha256": "6ea2d5d9ba04d18ff50e9207ffae4e250c328569700f81a7f7c6bee96628b699",
+  "scope": "independent_read_only_static_review_of_offline_diagnostic_template",
+  "reuse_lesson": "Use a verified small read-only input mapping and separate empty write-only-purpose export; offline diagnostic template verification does not establish actual guest mappings, production role isolation, host equivalence or tracing readiness.",
+  "limits": "No sandbox launched, no workload executed, no role/capture data or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
