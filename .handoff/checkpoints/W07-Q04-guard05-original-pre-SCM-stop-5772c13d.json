@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "Guard05_actual_attempt_stopped_before_registration",
+  "date": "2026-12-09",
+  "private_receipt_package_sha256": "5772c13d6b9017ab96c92c6c18726c4d3a241f946ca15da01618953eefd29f6b",
+  "scope": "independent_read_only_review_of_one_actual_attempt_and_residue",
+  "result": "execution_stopped_before_SCM_registration",
+  "verified": "Once consumed; access denied and cleanup refused. No registration/start evidence at source boundary; current service absent. Three empty deployment directories remain. Private receipts kept local.",
+  "reuse_lesson": "Capture exact failing API, requested access and immediate error in each durable stage; aggregate error 5 cannot identify the failing call. Separately validate and retain original created identities before cleanup; do not delete same-name residue or re-execute consumed authorization.",
+  "limits": "No independent third-identity runtime or SQLite/ETW; formal acceptance pending.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
