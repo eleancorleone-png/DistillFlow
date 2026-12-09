@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/FILE",
+  "checkpoint": "R14_independent_keeper_review",
+  "date": "2026-12-09",
+  "package_sha256": "b4e17d34ca54c4b13250f4ad29332140e4543d05a01ed99d16c0f3ffcca04345",
+  "scope": "independent_source_and_saved_native_two_process_fixture_review",
+  "review": "pass_bounded_scope",
+  "reuse_lesson": "Hold the original file across inter-process handoff and publish success only after a durable independently re-read record. Revocation can reject new I/O, but in-flight operations may complete late; retain unknown rather than retry. A normal process exit with an original file pin does not prove crash or post-lease recovery.",
+  "limits": "Production root missing, no native production Keeper launch, counters, ETW or qualification.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
