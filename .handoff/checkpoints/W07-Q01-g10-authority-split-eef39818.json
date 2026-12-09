@@ -1,0 +1,18 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G10_split_authority_storage_native_review",
+  "date": "2026-12-09",
+  "package_sha256": "eef398185c8878d354310de89f0bd81343693804589aa8abede6cd45d7da80ed",
+  "scope": "independent_new_source_and_windows_compile_artifacts_review",
+  "recorded_checks": {
+    "native_object_count": 6,
+    "fixture": 29,
+    "commit_readback_fault": 8,
+    "static_checks": 16
+  },
+  "reuse_lesson": "Keep authorization proof and resource ownership distinct. A committed claim whose readback cannot be confirmed must not mint a grant or make an attempt replayable. Treat positive send measurement as a separate profile; a no-request run proves no send.",
+  "limits": "Fixture SQLite differs from target. Original upstream preclaim and measured startup not wired, no positive sender, production link, model or end-to-end runtime.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
