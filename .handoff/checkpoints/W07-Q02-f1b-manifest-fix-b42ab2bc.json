@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q02",
+  "checkpoint": "F1b_detached_manifest_correction_review",
+  "date": "2026-12-09",
+  "package_sha256": "b42ab2bc96c60ce99a01c33584b9161134af82757cd821589c35b3393e257876",
+  "parent_package_sha256": "0c45084b85e7b123a1cc19c412d6f1c07564020730fd08d4aaef73ddf1f14036",
+  "scope": "independent_read_only_manifest_pins_and_three_saved_checks",
+  "reuse_lesson": "Validate the deployment manifest against actual PE sizes/digests and frozen build record before installation. Reject stale and tampered pins; correct the manifest without rebuilding validated binaries.",
+  "limits": "Detached review metadata only, no role execution or GUID commissioning. Deletion marking and actual absence remain distinct.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
