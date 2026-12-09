@@ -1,0 +1,13 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q03/RT",
+  "checkpoint": "RT15_durable_one_use_and_witness_native_review",
+  "date": "2026-12-09",
+  "package_sha256": "20d0f750bbd563819cb3397b32475b320f12ba808937771fff55fe4921f61e19",
+  "native_object_sha256": "32980f8bbd9ad120b315d526b8dc585a604d178df7d434d54488ee6d5c7c193a",
+  "scope": "independent_static_native_source_object_review",
+  "reuse_lesson": "Exclusive write, flush and independent readback are evidence of the observed commit, not proof against writable aliases or snapshot rollback. A watchdog noticing owner death does not prove it can stop the dead owner's original session.",
+  "limits": "No enrolled roles or key authority, deployment, real-time callback or ETW evidence. Still requires protected bootstrap, role pin and epoch continuity.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
