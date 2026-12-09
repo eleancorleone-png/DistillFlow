@@ -1,0 +1,12 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G15_original_positive_sender_and_SQLite_claim",
+  "date": "2026-12-09",
+  "package_sha256": "045f7b9e000a3d220165d5c9aaa091896a9ae5bf2b9ddd2e421e986854e11de3",
+  "scope": "original_Windows_compiled_sender_and_static_authority_library_independent_read_only_review",
+  "reuse_lesson": "Separate linked sender vs static library vs deployed Broker; fresh durable readback of the original claim gates issuance. An uncertain commit must not trigger another send. Repeating 14 assertions in two fixtures is not 28 distinct scenarios.",
+  "limits": "No actual configured authority, independent original channel receipts, loaded model or live request; no formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
