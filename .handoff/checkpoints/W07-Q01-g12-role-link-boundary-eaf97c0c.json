@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G12_two_role_native_link_boundary",
+  "date": "2026-12-09",
+  "package_sha256": "eaf97c0c0c6c55fdd62cc52edd19c22fd8fb3fa26153595e4bcbcb1df537517d",
+  "scope": "independent_review_of_saved_actual_native_link_attempts",
+  "result": {
+    "broker_unresolved": 6,
+    "host_unresolved": 27,
+    "product_executables": 0
+  },
+  "reuse_lesson": "After LNK1120, separate imports retained by mixed object-file granularity from reachable true trust-boundary dependencies. Do not copy authority across processes or add fake stubs merely to produce an EXE. A no-request link is a route choice and not the only way to prove positive real-request measurements if original independence stays intact.",
+  "limits": "No product execution, real request, raw sender evidence, token evidence, or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
