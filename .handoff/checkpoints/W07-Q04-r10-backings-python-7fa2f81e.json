@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q04",
+  "checkpoint": "R10_sample_timing_and_python_cold_verifier_delta",
+  "date": "2026-12-09",
+  "native_parent_package_sha256": "b37667a7922b8be1aec78b9c46a1955312d094211a4d9cd3b994d334c6352ffb",
+  "offline_overlay_sha256": "7fa2f81e61620e75d14b0b76e2fee775b743e915d0804da1cea8fafeeac9accb",
+  "scope": "independent_targeted_review_of_original_native_artifact_and_python_patch_with_saved_fixture",
+  "recorded_isolated_python_results": {
+    "before_name_error": 3,
+    "after_pass": 3
+  },
+  "reuse_lesson": "A stage grant must precede the observation it authorizes. Test the cold verifier's actual acceptance path using an intact signed synthetic receipt and independently retained original bytes; test malformed digest before lookup and changed bytes after lookup. A narrowly identified Python name binding fix does not require native recompilation.",
+  "limits": "Separate offline overlay only, not deployed. No authenticated live process or image-backing evidence, transaction/closure or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
