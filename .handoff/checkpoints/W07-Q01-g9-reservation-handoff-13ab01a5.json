@@ -1,0 +1,17 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G9_original_reservation_handoff",
+  "date": "2026-12-09",
+  "package_sha256": "13ab01a51d46ec277ff330480917c020136166c33ac5744a48870e4c648860f1",
+  "scope": "independent_static_source_syntax_result_review",
+  "recorded_checks": {
+    "native_syntax": 3,
+    "source_structure": 11,
+    "synthetic_digest": 8
+  },
+  "reuse_lesson": "Do not translate a durable reservation into an execution claim. If a database transaction requires a local complete plan with real native handles and the authenticated Broker identity, separating ownership into a Host requires an explicit new verified split of plan facts and original evidence, not a permission change.",
+  "limits": "No linked object or actual committed reservation seen in a product execution. Unique CLAIM, RUN, settle and real sending evidence remain unverified.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
