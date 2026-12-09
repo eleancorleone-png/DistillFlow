@@ -1,0 +1,14 @@
+{
+  "project": "DistillFlow",
+  "stage": "W07/Q01",
+  "checkpoint": "G7b_original_host_source_and_native_object",
+  "date": "2026-12-09",
+  "package_sha256": "d88702af05233e36c7a7bc21530ca0529476f868eea47cc0b820da2ea3ec292a",
+  "native_object_sha256": "044b874df3c76e9a51e462c8ad957395ef5454a02279bc8457a931cff163ef69",
+  "scope": "independent_source_compile_and_saved_offline_regression_receipt_review",
+  "review": "pass_bounded_static_scope",
+  "recorded_offline_cases": 23,
+  "limits": "No real installed authority, authenticated custody channel, cross-process runtime, send, link or formal acceptance.",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
