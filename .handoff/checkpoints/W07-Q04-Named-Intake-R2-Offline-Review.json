@@ -1,0 +1,36 @@
+{
+  "schema": "distillflow.w07.q04.offline_review_checkpoint.v1",
+  "status": "offline_named_intake_revision_2_reviewed",
+  "finding": "Q04-COLD-01",
+  "finding_disposition": "closed_offline",
+  "candidate_source_sha256": {
+    "q04_intake.py": "5f16c5c45f11a873ee55a3fff69f625c8c136fe074d98693f8de8941349a52ff",
+    "q04_named_metadata.py": "4fb1b830b0d70d91d7a39b3588eee3e58f6613caefa8e5cb2d808c0741f63da1",
+    "test_q04.py": "0c26addf02ec2620da60c082a847a1ce18e4b8f05b9ad9305fad0090afd92263"
+  },
+  "tests": {
+    "frozen": {
+      "passed": 31,
+      "total": 31,
+      "exit_code": 0
+    },
+    "independent": {
+      "passed": 87,
+      "total": 87,
+      "exit_code": 0,
+      "typed_status_pair_matrix": 81,
+      "scope_origin_shape": 4,
+      "duplicate_status_fields": 2
+    }
+  },
+  "verified_delta": {
+    "contradictory_native_and_windows_status": "UNKNOWN_CONTRADICTORY_STATUS",
+    "missing_native_status": "UNKNOWN_RAW_STATUS",
+    "exact_absence_pair": "supplied_input_only_not_live_absence"
+  },
+  "native_adapter_unchanged": true,
+  "native_execution": false,
+  "commissioning": "NOT_READY",
+  "authority_granted": false,
+  "formal_acceptance": false
+}
