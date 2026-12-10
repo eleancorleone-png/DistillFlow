@@ -1,0 +1,50 @@
+{
+  "schema": "distillflow.w07.q01.offline_intake_review_checkpoint.v1",
+  "verdict": "approve_bounded_offline_development_intake",
+  "production_gate": "HOLD_NO_GO",
+  "source_sha256": {
+    "r2_intake_sha256": "352b47f82c871c2fe6473e6a0c784876ece0ab14953d264a1a0481b44d098e45",
+    "r2_coff_sha256": "1ea8721657dc46109a2474f31414e5dafa7b6c0fe95fa73d0fefbce0456da229",
+    "r2_tests_sha256": "44f94bc8d9cf61eb395abcc2554a148da7c6b406189414490e3b66af61ec33a2",
+    "unchanged_coff_fixture_sha256": "757d028bc2c75fb715e4382cdb937069eb6ad082adc02d7815fba616f02ae7d3",
+    "observed_r2_contract_sha256": "ad154726cbd9e643a95e87fc2c84de2133b3a07735a5fcc015af84d134f5dfd6"
+  },
+  "tests": {
+    "r1": {
+      "passed": 23,
+      "total": 23
+    },
+    "r2": {
+      "passed": 29,
+      "total": 29
+    },
+    "comparison_probes": {
+      "per_revision": 6,
+      "all_expected": true
+    }
+  },
+  "findings": [
+    {
+      "id": "Q01-INTAKE-IR-01",
+      "disposition": "closed_bounded",
+      "r2": "COMDAT-only consumer holds four_direct_coff_matches_not_proven before anchor check. A mixed fixture with only one required name COMDAT-only also holds; adding COMDAT evidence does not revoke complete supported non-COMDAT direct references."
+    },
+    {
+      "id": "Q01-INTAKE-IR-02",
+      "disposition": "closed_bounded",
+      "r2": "HOLD declared_provider_not_selected_for_four_symbols. A combined confirmation reverses genuine-provider order, distributes required symbols across both, and adds a neutral selected-input digest outside provider roles; the result remains structurally consistent while holding on synthetic anchor mismatch."
+    },
+    {
+      "id": "Q01-INTAKE-IR-03",
+      "disposition": "closed_as_clarification_external_precondition_open",
+      "r2": "The collector contract requires independent current pin custody bound to immutable run/target/source, frozen-tree path validation, and raw same-build comparisons. It disclaims automated verification. R1 and R2 independently reject each other's pinned schema. The normalized build record is transitively covered by the exact pinned manifest; no claim of a second runtime pin."
+    },
+    {
+      "id": "Q01-INTAKE-IR-04",
+      "disposition": "unchanged_no_authority",
+      "r2": "All synthetic comparison outcomes kept provenance, production linkage, execution, dispatch and formal acceptance false. Historical digest-only remains HOLD in CLI suite."
+    }
+  ],
+  "native_execution": false,
+  "formal_acceptance": false
+}
