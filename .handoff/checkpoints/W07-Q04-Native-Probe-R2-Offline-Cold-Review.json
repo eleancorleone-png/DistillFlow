@@ -1,0 +1,24 @@
+{
+  "schema": "distillflow.w07.q04.bound_probe_review_checkpoint.v1",
+  "verdict": "PASS_OFFLINE_DELTA_NATIVE_HOLD",
+  "tests": {
+    "frozen_source_hashes_matched": 4,
+    "independent_linux_passed": 38
+  },
+  "closed_offline": [
+    "same-held-handle volume GUID, path and file identity checked before child lookup",
+    "rebuild executable arguments and stdin digest from frozen inputs",
+    "reject malformed collision-receipt metadata"
+  ],
+  "native_windows_commands": 0,
+  "windows_abi_verified": false,
+  "remaining": [
+    "trusted runtime dependencies",
+    "original-host and volume-generation proof",
+    "authenticated one-shot executor and output transport",
+    "fresh scoped authorization",
+    "independent custody evidence"
+  ],
+  "commissioning": "NOT_READY",
+  "formal_acceptance": false
+}
