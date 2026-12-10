@@ -1,0 +1,20 @@
+test_cancel_before_dispatch (__main__.TestManual.test_cancel_before_dispatch) ... ok
+test_cannot_reset_existing_state (__main__.TestManual.test_cannot_reset_existing_state) ... ok
+test_deny_identity_commands_and_paths (__main__.TestManual.test_deny_identity_commands_and_paths) ... ok
+test_duplicate_receipt_conflict_and_stale (__main__.TestManual.test_duplicate_receipt_conflict_and_stale) ... ok
+test_network_guard_positive_control (__main__.TestManual.test_network_guard_positive_control) ... ok
+test_operator_relay_canonical_binding_and_terminal_replay (__main__.TestManual.test_operator_relay_canonical_binding_and_terminal_replay) ... ok
+test_operator_relay_concurrent_identical_one_execution (__main__.TestManual.test_operator_relay_concurrent_identical_one_execution) ... ok
+test_operator_relay_crash_after_tool_does_not_retry (__main__.TestManual.test_operator_relay_crash_after_tool_does_not_retry) ... ok
+test_operator_relay_rejected_conflict_never_executes_old_queue (__main__.TestManual.test_operator_relay_rejected_conflict_never_executes_old_queue) ... ok
+test_operator_relay_stale_and_malformed_no_fallthrough (__main__.TestManual.test_operator_relay_stale_and_malformed_no_fallthrough) ... ok
+test_real_process_exit_after_action_and_restart (__main__.TestManual.test_real_process_exit_after_action_and_restart) ... ok
+test_real_tool_failure (__main__.TestManual.test_real_tool_failure) ... ok
+test_reject_malformed_duplicate_keys_bool_oversized_trailing (__main__.TestManual.test_reject_malformed_duplicate_keys_bool_oversized_trailing) ... ok
+test_single_outstanding_request (__main__.TestManual.test_single_outstanding_request) ... ok
+test_success_receipt_and_second_action (__main__.TestManual.test_success_receipt_and_second_action) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.661s
+
+OK

@@ -1,0 +1,42 @@
+{
+  "review": "DF-EXP-CHAT-AGENT-BRIDGE-001/manual_g1_r2 independent offline targeted re-review",
+  "verdict": "ready_to_archive_as_offline_candidate",
+  "gate_accepted": false,
+  "standalone_runtime_actual_g1_observed": false,
+  "windows_observed": false,
+  "environment": "Dot Cloud Linux Python 3.12.16, isolated temporary test directories; frozen candidate unchanged",
+  "pinned_requirements": "eleancorleone-png/DistillFlow b6471c1ae277d3db11445c9656827737a1f71cac experiments/chat-agent-bridge/README.md, prior independent blob verification 79a2aabe54ab88ce6423c4c9d286a7f34ca816bb",
+  "source_sha256": {
+    "bridge.py": "58d8c072f13901146732e893a1de84f747f46279473ff95a063862f46a7a4b7e",
+    "test_bridge.py": "cbbae0d4da54a737bc197f405a4cce03966b84af3f2aafdcf39a24ef86d73f30",
+    "README.md": "c098a392d50b21c6c86bf511c826a454a9079effd7fcc68e1485ac7d949fc21f",
+    "demo_g1.py": "0376bebd68afd3a76c7a85212a6cf8970212e7dbeb7ac2fe11850e55bed9ffd8",
+    "test-output.txt": "e1d25d2b50fa675db491a6a35b5f532804cb8ae1c45705ed693a525b7e4a3dda",
+    "demo-output.json": "6ebd51f7925313a6a808779c46a1073d304a6872154503a57767745bcd770525"
+  },
+  "tests": {
+    "command": "python3 -I -B test_bridge.py",
+    "test_count": 15,
+    "passed": 15,
+    "exit": 0,
+    "seconds": 4.687,
+    "independent_supplement": {
+      "entrypoint": "Actual frozen bridge.py CLI from fresh Python processes, called using python3 -I -B with an independent disposable-workspace driver. No test module reused.",
+      "pending_queue": "Original queued sample.json. Concurrent identical, conflicting broken.json, wrong actor, denied action and wrong version with reused identity produced exit codes [3,2,2,2,2] in submission order. Audit remained queued only. After operator cancellation, identity replay returned prior cancelled receipt, exit 3, and the audit remained queued/cancelled.",
+      "mixed_races": "Two new workspaces, each with eight concurrent relays alternating sample.json and broken.json with the same request/idempotency IDs. Both sorted exit vectors [0,2,2,2,2,3,3,3]. Each wrote just queued/dispatched/terminal. First terminal succeeded, second failed, correctly matching SHA-256 of the winner's canonical text. All four conflicts belonged to the opposite candidate. Subsequent winner replay and show matched the exact terminal receipt; exit 0 for the supplemental harness."
+    }
+  },
+  "findings": [
+    {
+      "id": "IR-G1-01",
+      "status": "closed",
+      "evidence": "The documented operator captures and inspects one immutable string value, then uses relay, not submit/run. Within one BEGIN IMMEDIATE transaction relay binds the fresh parsed canonical body, ID, idem, queued status and empty answer to claim. On conflict, replay or stale state no new claim is made; terminal stored output is labeled replay_not_executed."
+    },
+    {
+      "id": "IR-G1-02",
+      "status": "closed_for_protocol",
+      "evidence": "The README's initial request fixes first fixture and enumerates allowable actions, but no next answer is prescribed. The next prompt supplies no desired action or expected outcome. Actual adaptive choice still requires saved ordinary Chat turns and receipts."
+    }
+  ],
+  "scope": "Entry point is an explicit operator action, no model-issued control commands or new allowed actions/fixtures, external endpoints, network clients or secrets. Review does not cover hostile workspace owners, OS/network telemetry, OS identity or power-loss qualification. No real Chat, Windows, owner handoff, G2 or GitHub change performed by reviewer."
+}

@@ -1,0 +1,140 @@
+{
+  "adapter": "manual_g1",
+  "calls": [
+    {
+      "cli_args": [
+        "init"
+      ],
+      "exit": 0,
+      "output": {
+        "adapter": "manual_copy_paste",
+        "external_api_budget": 0,
+        "model_started": false,
+        "run_id": "r_85d0b70e836f4f36ad2362d78b6e9eb8",
+        "session_actor": "manual-coordinator",
+        "state": "awaiting_user_relay",
+        "state_version": 0,
+        "task_id": "t_8ca6b5ed187246d28476739b14392f33"
+      },
+      "python_audit_observed_events": [],
+      "stdin_proposal": null
+    },
+    {
+      "cli_args": [
+        "relay"
+      ],
+      "exit": 0,
+      "output": {
+        "receipt": {
+          "action": "test.run",
+          "cost_status": {
+            "external_model_api_budget": 0,
+            "external_model_api_calls": 0,
+            "subscription_usage": "unverified"
+          },
+          "error": "sum_mismatch",
+          "evidence_refs": [
+            "sha256:f66466bd84e0b316cf3d005a9ba80fb0dd1cb284a261f504f1d795e3523ab2d4"
+          ],
+          "execution_status": "tool_failed",
+          "model_backend_requested": null,
+          "model_backend_verified": null,
+          "model_started": false,
+          "outcome": "failed",
+          "proposal_sha256": "f3aee7e528d020d09a3664d8fd9939dace2198a43b10d05d0ca6cacf0b25bd43",
+          "request_id": "q1",
+          "result": {
+            "actual": 10,
+            "expected": 9
+          },
+          "run_id": "r_85d0b70e836f4f36ad2362d78b6e9eb8",
+          "schema_version": 1,
+          "state_version": 3,
+          "task_id": "t_8ca6b5ed187246d28476739b14392f33",
+          "timestamps": {
+            "recorded": "2026-12-10T18:22:24.180787+00:00",
+            "submitted": "2026-12-10T18:22:24.180482+00:00"
+          }
+        },
+        "relay_status": "executed_new",
+        "request_id": "q1"
+      },
+      "python_audit_observed_events": [],
+      "stdin_proposal": {
+        "action": "test.run",
+        "actor_id": "manual-coordinator",
+        "arguments": {
+          "fixture": "broken.json"
+        },
+        "expected_state_version": 0,
+        "idempotency_key": "k1",
+        "request_id": "q1",
+        "run_id": "r_85d0b70e836f4f36ad2362d78b6e9eb8",
+        "schema_version": 1,
+        "task_id": "t_8ca6b5ed187246d28476739b14392f33"
+      }
+    },
+    {
+      "cli_args": [
+        "relay"
+      ],
+      "exit": 0,
+      "output": {
+        "receipt": {
+          "action": "test.run",
+          "cost_status": {
+            "external_model_api_budget": 0,
+            "external_model_api_calls": 0,
+            "subscription_usage": "unverified"
+          },
+          "error": null,
+          "evidence_refs": [
+            "sha256:ee6bc8befa049f3f6716f7d544f447481757bd3a730ab02beaeb89abec72de90"
+          ],
+          "execution_status": "tool_executed",
+          "model_backend_requested": null,
+          "model_backend_verified": null,
+          "model_started": false,
+          "outcome": "succeeded",
+          "proposal_sha256": "270a8b075617cce8348784924a306df984e4bb737e6aa0d17904893f55ff1908",
+          "request_id": "q2",
+          "result": {
+            "actual": 10,
+            "expected": 10
+          },
+          "run_id": "r_85d0b70e836f4f36ad2362d78b6e9eb8",
+          "schema_version": 1,
+          "state_version": 6,
+          "task_id": "t_8ca6b5ed187246d28476739b14392f33",
+          "timestamps": {
+            "recorded": "2026-12-10T18:22:24.226063+00:00",
+            "submitted": "2026-12-10T18:22:24.225807+00:00"
+          }
+        },
+        "relay_status": "executed_new",
+        "request_id": "q2"
+      },
+      "python_audit_observed_events": [],
+      "stdin_proposal": {
+        "action": "test.run",
+        "actor_id": "manual-coordinator",
+        "arguments": {
+          "fixture": "sample.json"
+        },
+        "expected_state_version": 3,
+        "idempotency_key": "k2",
+        "request_id": "q2",
+        "run_id": "r_85d0b70e836f4f36ad2362d78b6e9eb8",
+        "schema_version": 1,
+        "task_id": "t_8ca6b5ed187246d28476739b14392f33"
+      }
+    }
+  ],
+  "model_started": false,
+  "operator_copy_paste_count": 0,
+  "ordinary_chat_used": false,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "source_sha256": "58d8c072f13901146732e893a1de84f747f46279473ff95a063862f46a7a4b7e",
+  "witness": "author_scripted_relay"
+}
