@@ -1,0 +1,75 @@
+{
+  "experiment_id": "DF-EXP-CHAT-AGENT-BRIDGE-001",
+  "gate": "G1",
+  "source_commit": "9120d0ecbb4e9e0195f5ea95c6d877f58e32e5ea",
+  "source_sha256": {
+    "bridge.py": "58d8c072f13901146732e893a1de84f747f46279473ff95a063862f46a7a4b7e",
+    "test_bridge.py": "cbbae0d4da54a737bc197f405a4cce03966b84af3f2aafdcf39a24ef86d73f30",
+    "README.md": "c098a392d50b21c6c86bf511c826a454a9079effd7fcc68e1485ac7d949fc21f",
+    "demo_g1.py": "0376bebd68afd3a76c7a85212a6cf8970212e7dbeb7ac2fe11850e55bed9ffd8",
+    "test-output.txt": "e1d25d2b50fa675db491a6a35b5f532804cb8ae1c45705ed693a525b7e4a3dda",
+    "demo-output.json": "6ebd51f7925313a6a808779c46a1073d304a6872154503a57767745bcd770525"
+  },
+  "adapter": "Dot-mediated explicit relay; ordinary Chat plus isolated Linux CLI",
+  "requested_backend": "ordinary Chat UI High; actual backend not asserted",
+  "verified_backend": "ordinary Chat surface observed; runtime model and reasoning unverified",
+  "manual_intervention_count": {
+    "end_user": 0,
+    "dot": 4,
+    "counting_basis": "initiation of ordinary Chat prompt, relay of proposal to runner, relay of runner receipt to Chat, independent retrieval of resulting answer; count excludes separate archive and review"
+  },
+  "tool_results": {
+    "live": {
+      "exec_status": "tool_failed",
+      "check": "sum_mismatch",
+      "actual": 10,
+      "expected": 9,
+      "subsequent_chat_decision": "stop",
+      "further_request_dispatched": false,
+      "runner_state": "awaiting_user_relay",
+      "runner_state_version": 3
+    },
+    "positive_control": {
+      "exec_status": "tool_executed",
+      "actual": 10,
+      "expected": 10,
+      "ordinary_chat_used": false
+    }
+  },
+  "tests": {
+    "run": "python3 -I -B test_bridge.py",
+    "demo": "python3 -I -B demo_g1.py",
+    "author_passed": 15,
+    "independent_passed": 15,
+    "covered": [
+      "success",
+      "tool failure",
+      "invalid schema",
+      "unauthorized command/path",
+      "duplicate requests",
+      "cancellation before dispatch",
+      "actual process crash and restart without redispatch"
+    ]
+  },
+  "evidence_refs": {
+    "pinned_taskbook": "b6471c1ae277d3db11445c9656827737a1f71cac",
+    "offline_review": "evidence/G1-R2-offline-independent-review.json",
+    "live_review": "evidence/G1-R2-live-loop-independent-review.json",
+    "live_review_commit": "64b8876657dd6ff75ba30c6b7bbcfefb66c70b09",
+    "scripted_demo": "manual_g1_r2/demo-output.json"
+  },
+  "cost_status": {
+    "external_model_api_budget": 0,
+    "external_model_api_calls_reported_by_runner": 0,
+    "scope": "runner configuration and source/fixture audit; no platform billing telemetry",
+    "subscription_usage": "unverified"
+  },
+  "verdict": "bounded_g1_evidence_ready_for_owner_gate_decision",
+  "formal_acceptance": false,
+  "blockers": [
+    "Unattended ordinary Chat dispatch is not verified; no alternative unauthorized access permitted.",
+    "No Windows runner proof or byte-exact original assistant export.",
+    "G2 requires explicit owner approval."
+  ],
+  "next_action": "Ask owner to approve bounded G2 design using explicit Dot relay; keep standalone dispatch claim excluded."
+}
