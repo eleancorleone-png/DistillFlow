@@ -1,0 +1,19 @@
+{
+  "scope": "W07 Q04 original same-PC governance intake v2",
+  "review": "independent_static_delta",
+  "verdict": "pass",
+  "findings_closed": [
+    "A populated draft cannot authorize operation; a separate issued record must bind the exact decision, action, subject and version.",
+    "Require contemporaneous authenticated head, active withdrawal result and half-open validity period; stale, conflicting and unknown inputs deny.",
+    "Genesis requires independently pinned authority and custody; successors require exact authenticated predecessor and sequence.",
+    "Independent read-only control is required for originals, head and withdrawal readback."
+  ],
+  "limits": {
+    "source_or_archive_bytes_reverified": false,
+    "authentic_public_original_verified": false,
+    "operational_enrollment": false,
+    "live_validation": false,
+    "formal_acceptance": false
+  },
+  "commissioning": "UNISSUED_NOT_READY"
+}
