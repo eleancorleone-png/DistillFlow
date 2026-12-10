@@ -1,0 +1,14 @@
+{
+  "scope": "W07 same-PC commissioning design D2, three independent static review corrections only",
+  "date": "2026-12-10",
+  "verdict": "pass_bounded_design",
+  "independently_closed": [
+    "Separate invalid bindings from missing evidence and require one reconciled role-conflict matrix for combined routes.",
+    "Bind distinct FILE signing roles to their own independently authenticated enrollment, not just distinct records.",
+    "Do not substitute registration, fixture readiness or static checks for original per-lane runtime acceptance."
+  ],
+  "authentic_registration_verified": false,
+  "native_qualification": "not_run",
+  "formal_acceptance": false,
+  "phase_transition": false
+}
