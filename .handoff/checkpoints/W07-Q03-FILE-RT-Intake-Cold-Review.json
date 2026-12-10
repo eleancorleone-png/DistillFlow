@@ -1,0 +1,35 @@
+{
+  "schema": "distillflow.w07.q03.acquisition_review_checkpoint.v1",
+  "verdict": "PASS_BOUNDED_OFFLINE_ACQUISITION_ONLY",
+  "source_sha256": "6d066d8db9640818d7ce0f71de33454387208fedcea5e544a67d1fcf23ddd36e",
+  "tests": {
+    "author_python_passed": 21,
+    "independent_exact_python_passed": 21,
+    "independent_new_python_passed": 16,
+    "prior_synthetic_js_exact_passed": 18,
+    "prior_synthetic_js_additional_passed": 7
+  },
+  "file": {
+    "verdict": "HOLD",
+    "missing": [
+      "original NC16 build archive and script pins",
+      "authorized reader or resource declaration",
+      "separate authentic 313 and 314 role receipts"
+    ]
+  },
+  "rt": {
+    "verdict": "HOLD",
+    "historical_checkpoint_git_blob": "d9bdd45a74f7126e4b92aa3ec1992677214c3b45",
+    "historical_checkpoint_exact_readback": true,
+    "missing": [
+      "original archive bytes matching recorded digest",
+      "authenticated role/session evidence",
+      "independent token observation"
+    ]
+  },
+  "limits": [
+    "Synthetic eligibility oracle is not a production receipt verifier",
+    "No Windows, Sandbox or ETW executed"
+  ],
+  "formal_acceptance": false
+}
