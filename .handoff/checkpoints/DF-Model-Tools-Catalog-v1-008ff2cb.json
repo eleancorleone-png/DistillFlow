@@ -1,0 +1,78 @@
+{
+  "schema": "distillflow.model-tools.catalog-checkpoint.v1",
+  "version": "1.0.0",
+  "status": "candidate_reference_only",
+  "dynamic_registry_sha256": "008ff2cb8222de3c704d9ec4056bbe5e607f268caa4ab93a8869e7871f5999d9",
+  "entries": [
+    {
+      "id": "local-evidence",
+      "version": "1.0.0",
+      "usage": "local_helper",
+      "capabilities": [
+        "artifact",
+        "hash"
+      ],
+      "package_sha256": "34c66c005032156bcb8199ecb4598a43259d04f2ac42a9bc173b6f3cc00f46bb"
+    },
+    {
+      "id": "github-evidence",
+      "version": "1.0.0",
+      "usage": "local_helper",
+      "capabilities": [
+        "artifact",
+        "github",
+        "fallback"
+      ],
+      "package_sha256": "626f4484f2f1a37419c6efd64e550a4f65ea791dbbc5751c3d1fdfcc3fea5a6f"
+    },
+    {
+      "id": "task-queue",
+      "capabilities": [
+        "progress",
+        "queue",
+        "resources"
+      ],
+      "version": "1.0.0",
+      "usage": "integration_candidate",
+      "package_sha256": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7"
+    },
+    {
+      "id": "receipt-check",
+      "capabilities": [
+        "progress",
+        "retry",
+        "receipt"
+      ],
+      "version": "1.0.0",
+      "usage": "integration_candidate",
+      "package_sha256": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7"
+    },
+    {
+      "id": "packet-preflight",
+      "capabilities": [
+        "artifact",
+        "review",
+        "hash"
+      ],
+      "version": "1.0.0",
+      "usage": "integration_candidate",
+      "package_sha256": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7"
+    }
+  ],
+  "independent_review": {
+    "verdict": "pass_for_metadata_only",
+    "registry_tests": "7/7",
+    "supplemental_checks": "3/3",
+    "nested_original_package_hashes": "3/3",
+    "individual_helper_execution": "not_rerun"
+  },
+  "limits": {
+    "production_integration": false,
+    "w07_acceptance": false,
+    "automatic_execution": false,
+    "lookup_authorizes_dispatch": false,
+    "hash_proves_provenance": false,
+    "refresh": "read_current_local_manifests_on_query"
+  },
+  "consumer_rule": "Reject incomplete, empty, ambiguous and non-package-verified lookup results as a basis for dispatch. Independently verify environment and authorization even for a selected verified package."
+}
