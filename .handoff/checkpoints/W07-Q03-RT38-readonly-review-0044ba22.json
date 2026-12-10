@@ -1,0 +1,18 @@
+{
+  "scope": "Q03 RT38 read-only preflight only",
+  "date": "2026-12-10",
+  "verdict": "pass_bounded_static",
+  "artifact_sha256": "0044ba22d795675a0101642f4d74878984d8e70aacbcc6eca31b65fc8525f9a9",
+  "independent_checks": [
+    "Matched frozen archive members and Windows x64 image format.",
+    "Read-only code and stored diagnostic outcomes agree.",
+    "PowerShell or process exit status alone does not constitute role enrollment, signed authorization, or token provenance."
+  ],
+  "not_verified": [
+    "Actual role token or issuance",
+    "ETW session or loss evidence",
+    "Real provider handoff",
+    "Formal Q03 acceptance"
+  ],
+  "rerun_by_reviewer": false
+}
