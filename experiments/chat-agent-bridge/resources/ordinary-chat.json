@@ -1,0 +1,32 @@
+{
+  "schema": "distillflow.experimental_resource.v1",
+  "resource_id": "ordinary-chat-via-dot",
+  "project_allowlist": [
+    "DF-EXP-CHAT-AGENT-BRIDGE-001"
+  ],
+  "gates": [
+    "G2"
+  ],
+  "dispatch": "explicit_dot_relay_in_signed_in_ordinary_chat_ui",
+  "availability": "verified_for_bounded_manual_relay_when_session_available",
+  "roles": [
+    "coordinator",
+    "worker",
+    "reviewer"
+  ],
+  "separate_conversations_required": true,
+  "only_frozen_verified_inputs": true,
+  "private_receipts_not_public": true,
+  "default_project_routing": "deny",
+  "w07_allowed": false,
+  "v1_allowed": false,
+  "work_codex_allowed": false,
+  "external_paid_api_allowed": false,
+  "autonomous_spawn_verified": false,
+  "runtime_model_verified": false,
+  "usage_count_verified": false,
+  "requires_prior_role_gate": true,
+  "uncertain_dispatch_retry": false,
+  "preflight": "confirm exact project, gate, role, ordinary Chat mode, current UI and no previous attempt before sending; stop if ambiguous",
+  "evidence_commit": "818e0532031df20ed2d0b1d4652afd2b92f39373"
+}
