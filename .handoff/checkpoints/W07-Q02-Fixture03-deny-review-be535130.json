@@ -1,0 +1,16 @@
+{
+  "scope": "Q02 Fixture03 default refusal and unknown-outcome handling only",
+  "date": "2026-12-10",
+  "verdict": "pass_bounded_static",
+  "artifact_sha256": "be535130473ba25661207e89d45de0d3709791ca2dfed7d482badf8ab3161823",
+  "independent_checks": [
+    "Shipped executable has a refusal-only entry and does not link the measurement object.",
+    "Uncertain file creation or owned handle disposition preserves the first fault, does not claim successful cleanup and does not authorize retry."
+  ],
+  "not_verified": [
+    "Independent dispatch authorization",
+    "Durable pre-launch single-use consumption",
+    "Native candidate runtime",
+    "ETW or formal acceptance"
+  ]
+}
