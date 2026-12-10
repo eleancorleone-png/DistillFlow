@@ -1,0 +1,203 @@
+{
+  "schema": "chat_agent_bridge_g0_evidence_v1",
+  "experiment_id": "DF-EXP-CHAT-AGENT-BRIDGE-001",
+  "gate": "G0",
+  "source_commit": "b6471c1ae277d3db11445c9656827737a1f71cac",
+  "source_blob": "79a2aabe54ab88ce6423c4c9d286a7f34ca816bb",
+  "taskbook_actual_read": "https://github.com/eleancorleone-png/DistillFlow/blob/b6471c1ae277d3db11445c9656827737a1f71cac/experiments/chat-agent-bridge/README.md",
+  "review_mode": "independent_read_only_official_documentation",
+  "adapter": "manual_chat",
+  "requested_backend": "ordinary Chat on the user's existing ChatGPT account",
+  "verified_backend": {
+    "surface": "ordinary Chat web",
+    "evidence_origin": "parent's separate direct UI observation, not reproduced by this reader",
+    "model_id": "unverified",
+    "reasoning": "unverified"
+  },
+  "manual_intervention_count": null,
+  "tool_results": [],
+  "tests": [],
+  "cost_status": {
+    "api_requests_this_reader": 0,
+    "work_or_codex_started": false,
+    "external_charges_this_reader": "none initiated",
+    "account_usage_delta": "unverified",
+    "note": "Do not imply zero ordinary Chat allowance usage from zero OpenAI API use."
+  },
+  "account_probe_by_this_reader": false,
+  "repo_mutation": false,
+  "host_touch": false,
+  "matrix": {
+    "ordinary_chat_user_prompt_and_response": {
+      "verdict": "supported",
+      "account": "verified by parent",
+      "notes": "User-facing ordinary Chat prompt and response; not a proof of tool invocation."
+    },
+    "ordinary_chat_structured_request_via_relay": {
+      "verdict": "supported",
+      "account": "verified by parent as a visible request/result path",
+      "notes": "Manual or external Dot relay only; no programmatic Chat adapter or direct local tool result has been demonstrated by this reader."
+    },
+    "ordinary_chat_mcp_tool_request": {
+      "verdict": "unverified",
+      "documentation": "supported on eligible installed ChatGPT surfaces",
+      "account": "unverified",
+      "sources": [
+        "mcp_help",
+        "plugin_test"
+      ],
+      "notes": "Model selects installed plugin tools in a user-prompted chat; write confirmations may apply. Custom full MCP entitlement cannot be inferred from Plus."
+    },
+    "connector_result_return": {
+      "verdict": "unverified",
+      "documentation": "supported on eligible installed ChatGPT surfaces",
+      "account": "unverified",
+      "sources": [
+        "plugin_test",
+        "mcp_help",
+        "plugin_quickstart"
+      ],
+      "notes": "Docs explicitly distinguish model-readable tool results and optional widget; a displayed relay is not a connector receipt."
+    },
+    "next_turn_after_result": {
+      "verdict": "unverified",
+      "documentation": "supported as user-prompted follow-up referencing existing tool results; ui/message supports host-side follow-up in eligible in-app UI",
+      "account": "unverified for custom MCP host",
+      "sources": [
+        "mcp_help",
+        "plugin_test",
+        "plugin_ui"
+      ],
+      "notes": "App re-selection may be needed for a new tool action; not proof of runtime-origin unattended continuation. For G1, separately capture a model choice consuming an actual local-runtime receipt."
+    },
+    "new_independent_worker_conversation_manual_or_external_relay": {
+      "verdict": "supported",
+      "account": "parent saw two separate ordinary Chat sessions under external Dot mediation",
+      "notes": "Separate conversation IDs do not by themselves certify isolated memory or context, nor prove native spawning."
+    },
+    "new_worker_conversation_openai_mcp_extended_ui_classic_browser": {
+      "verdict": "unsupported",
+      "documentation": "OpenAI's Web extension surface is Work browser and excludes classic ChatGPT. The docs do support new conversation ui/message on Desktop and web Work.",
+      "account": "not exercised",
+      "sources": [
+        "plugin_extensions",
+        "extension_platform",
+        "extension_message"
+      ],
+      "notes": "A host-advertised UI capability is not a headless server dispatch or an independent worker isolation guarantee."
+    },
+    "automated_classic_chat_dispatch_by_local_runtime": {
+      "verdict": "unverified",
+      "qualification": "blocked_no_documented_supported_entry_found",
+      "account": "no live test",
+      "sources": [
+        "plugin_test",
+        "extension_platform",
+        "terms"
+      ],
+      "notes": "No official eligible way to initiate an ordinary browser Chat from the runtime was identified; automatic extraction, reverse engineering and restrictions bypass are excluded."
+    },
+    "unattended_classic_chat_callback_continuation": {
+      "verdict": "unverified",
+      "qualification": "blocked_no_documented_supported_entry_found",
+      "account": "no live test",
+      "sources": [
+        "scheduled",
+        "workspace_agents",
+        "terms"
+      ],
+      "notes": "Built-in scheduled Chat is supported as a separate bounded surface; event-driven jobs are documented for Work with supported app events, and Workspace Agents use a separate published-agent channel. Neither demonstrates arbitrary local completion continuing an ordinary Chat."
+    },
+    "paid_plan_app_entitlement_and_billing": {
+      "verdict": "unverified",
+      "account": "actual custom MCP option, installed plugin operation, workspace entitlement, model options and incremental quota unknown",
+      "sources": [
+        "mcp_help",
+        "plugin_test",
+        "plus",
+        "billing",
+        "api_credits"
+      ],
+      "notes": "Business and Enterprise/Edu are listed for web custom MCP/full support; some developer docs refer to personal plugins subject to policies, not blanket Plus entitlement. Direct localhost is not a classic web integration; use remote HTTPS or eligible Secure MCP Tunnel if separately approved. API platform billing is distinct; published API credits offer excludes Plus."
+    },
+    "concurrent_ordinary_chat_model_execution": {
+      "verdict": "unverified",
+      "sources": [
+        "plus",
+        "scheduled",
+        "api_limits"
+      ],
+      "notes": "Neither multiple tools in one turn, parallel runtime queues, simultaneous tabs, Plus message caps, nor active schedule limits establish concurrent model execution; API limits are a different system."
+    }
+  },
+  "adjacent_unsupported_for_current_gate": {
+    "sign_in_with_chatgpt": {
+      "documentation": "Eligible users can separately consent for supported locally hosted open-source or participating apps to make plan-backed Responses API requests. No ordinary Chat transcript or memory access. Official preview excludes background, conversation, multi_agent and hosted MCP; HTTP resends context, not persistent Chat conversations.",
+      "qualification": "not authorized; outside ordinary Chat and G1 zero-API path; draws from applicable plan allowance",
+      "sources": [
+        "plus",
+        "siwc_overview",
+        "siwc_limits",
+        "siwc_help"
+      ]
+    },
+    "standard_api": {
+      "documentation": "Official API and Agents SDK are developer interfaces with separately governed billing, usage limits and sessions, not ordinary Chat sessions.",
+      "qualification": "out of scope; no API called or approved",
+      "sources": [
+        "billing",
+        "agents_sdk",
+        "api_limits",
+        "api_sessions"
+      ]
+    },
+    "workspace_agents": {
+      "documentation": "Programmatic trigger for published workspace agents and separate agent-token authorization.",
+      "qualification": "not classic Chat, not this account or experiment",
+      "sources": [
+        "workspace_agents"
+      ]
+    }
+  },
+  "evidence_refs": {
+    "mcp_help": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+    "plugin_quickstart": "https://developers.openai.com/plugins/build/app-quickstart",
+    "plugin_test": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+    "plugin_ui": "https://developers.openai.com/plugins/build/chatgpt-ui",
+    "plugin_extensions": "https://developers.openai.com/plugins/build/extensions",
+    "extension_platform": "https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support",
+    "extension_message": "https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#uimessage-extensions",
+    "terms": "https://openai.com/policies/terms-of-use/",
+    "plus": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "billing": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+    "api_credits": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+    "siwc_help": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+    "siwc_overview": "https://developers.openai.com/siwc/token-sharing-open-source",
+    "siwc_limits": "https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations",
+    "scheduled": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+    "workspace_agents": "https://developers.openai.com/workspace-agents/trigger-runs",
+    "agents_sdk": "https://openai.github.io/openai-agents-python/",
+    "api_sessions": "https://developers.openai.com/api/docs/guides/agents-api/sessions",
+    "api_limits": "https://developers.openai.com/api/docs/guides/rate-limits"
+  },
+  "verdict": "manual_relay_eligible_full_automation_not_qualified",
+  "blockers": [
+    "No verified custom MCP round trip or entitlement in this personal ordinary Chat account.",
+    "No demonstrated supported automatic new worker, headless dispatch, or unattended arbitrary receipt continuation for classic browser Chat.",
+    "No account-specific evidence of model concurrency, quota attribution, or usage delta."
+  ],
+  "next_action": "Run bounded G1 manual relay with a real local receipt, model selection of next action, negative controls and zero configured API budget; report any synthetic or off-host evidence separately. Do not use Work, Codex, API, private endpoints, account secrets or browser scraping.",
+  "prior_bridge_observation": {
+    "scope": "pre-existing separate bounded Dot-mediated UI workflow; not experimental G1 or G2",
+    "controller_proposal_observed": true,
+    "distinct_ordinary_chat_worker_observed": true,
+    "actual_material_attachment_consumed": true,
+    "worker_result_returned_to_controller": true,
+    "controller_next_decision_observed": true,
+    "native_ordinary_chat_spawn_verified": false,
+    "unattended_verified": false,
+    "raw_private_chat_published": false
+  },
+  "status": "proceed_to_G1_manual_only",
+  "g1_gate_accepted": false
+}
