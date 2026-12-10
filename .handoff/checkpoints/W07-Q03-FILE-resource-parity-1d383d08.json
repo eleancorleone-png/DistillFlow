@@ -1,0 +1,16 @@
+{
+  "scope": "Q03 FILE standalone offline post-link resource parity",
+  "date": "2026-12-10",
+  "verdict": "pass_bounded_offline",
+  "artifact_sha256": "1d383d08b7ae6e362dd12eb3981d52c946cd4f2ee9406d76a15d2644a51b3632",
+  "independent_checks": [
+    "Source hash verified; eight synthetic in-memory cases independently rerun.",
+    "Both typed resources must match their supplied fingerprints before the frozen image hash is emitted."
+  ],
+  "integration_limit": "Freeze input bytes and supply exactly one independently authenticated fingerprint for each resource; the standalone checker does not establish provenance or enrollment.",
+  "not_verified": [
+    "Genuine issuer registration",
+    "Native execution and ETW",
+    "Formal acceptance"
+  ]
+}
