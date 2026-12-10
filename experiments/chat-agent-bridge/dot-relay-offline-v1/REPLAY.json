@@ -1,0 +1,17 @@
+{
+  "claim_dispatch_state": "HOLD_NO_RESEND",
+  "duplicate_reason": "not_claimable_no_resend",
+  "external_sends": 0,
+  "live_chat_accessed": false,
+  "observed_attachment_sha256": "d77e25e1c4f7c23429020270f881b7b89028761a48c560d1fc36f73ec792a07a",
+  "observed_identity_scope": "caller_provided_observation_integrity_not_platform_attestation",
+  "packet_sha256": "d77e25e1c4f7c23429020270f881b7b89028761a48c560d1fc36f73ec792a07a",
+  "schema": "offline-chat-synthetic-replay-v1",
+  "states": [
+    "PREPARED",
+    "CLAIMED",
+    "HOLD",
+    "VERIFIED"
+  ],
+  "synthetic_only": true
+}

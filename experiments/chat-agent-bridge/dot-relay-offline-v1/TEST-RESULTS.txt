@@ -1,0 +1,32 @@
+test_absent_all (__main__.CLI.test_absent_all) ... ok
+test_absent_tail (__main__.CLI.test_absent_tail) ... ok
+test_capture_tampering (__main__.CLI.test_capture_tampering) ... ok
+test_concurrent_claim_one_winner (__main__.CLI.test_concurrent_claim_one_winner) ... ok
+test_cursor_cycle (__main__.CLI.test_cursor_cycle) ... ok
+test_destination_wrong_attachment_body_or_bytes_holds (__main__.CLI.test_destination_wrong_attachment_body_or_bytes_holds) ... ok
+test_deterministic_across_separate_synthetic_stores (__main__.CLI.test_deterministic_across_separate_synthetic_stores) ... ok
+test_discontinuous_cursor (__main__.CLI.test_discontinuous_cursor) ... ok
+test_discontinuous_offset (__main__.CLI.test_discontinuous_offset) ... ok
+test_duplicate_keys (__main__.CLI.test_duplicate_keys) ... ok
+test_files_only_original_opaque_roundtrip (__main__.CLI.test_files_only_original_opaque_roundtrip) ... ok
+test_happy_transcript_exact_packet_and_dedup (__main__.CLI.test_happy_transcript_exact_packet_and_dedup) ... ok
+test_material_changed_after_prepare (__main__.CLI.test_material_changed_after_prepare) ... ok
+test_message_edit_between_pages (__main__.CLI.test_message_edit_between_pages) ... ok
+test_missing_head (__main__.CLI.test_missing_head) ... ok
+test_no_commit_ack_restart_no_resend (__main__.CLI.test_no_commit_ack_restart_no_resend) ... ok
+test_omitted (__main__.CLI.test_omitted) ... ok
+test_original_file_self_hash_not_policy_pin (__main__.CLI.test_original_file_self_hash_not_policy_pin) ... ok
+test_policy_pin_immutable_after_init (__main__.CLI.test_policy_pin_immutable_after_init) ... ok
+test_rogue_or_existing_database (__main__.CLI.test_rogue_or_existing_database) ... ok
+test_source_role_or_dest_mix_rejected (__main__.CLI.test_source_role_or_dest_mix_rejected) ... ok
+test_source_wrong_message_id (__main__.CLI.test_source_wrong_message_id) ... ok
+test_symlink_capture_refused (__main__.CLI.test_symlink_capture_refused) ... ok
+test_tampered_export_never_claimed (__main__.CLI.test_tampered_export_never_claimed) ... ok
+test_truncated_with_continuation_still_fails (__main__.CLI.test_truncated_with_continuation_still_fails) ... ok
+test_unaccounted_transcript_attachment (__main__.CLI.test_unaccounted_transcript_attachment) ... ok
+test_wrong_destination_hold_then_exact_readback_reconciles_without_resend (__main__.CLI.test_wrong_destination_hold_then_exact_readback_reconciles_without_resend) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 4.868s
+
+OK
