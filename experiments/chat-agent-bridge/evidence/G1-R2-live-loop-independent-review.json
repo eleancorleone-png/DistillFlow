@@ -1,0 +1,31 @@
+{
+  "schema": "distillflow_bridge_independent_live_review_v1",
+  "experiment": "DF-EXP-CHAT-AGENT-BRIDGE-001",
+  "review_of": "e4e0395c1de45d407946de7a740f77548fbbe44f",
+  "verdict": "pass_bounded_dot_mediated_linux_loop",
+  "verified": {
+    "same_ordinary_chat": true,
+    "initial_failing_result": {
+      "actual": 10,
+      "expected": 9
+    },
+    "relayed_envelope_matches_persisted_receipt": true,
+    "receipt_matches_readonly_sqlite": true,
+    "only_request_id": "q1",
+    "state_version": 3,
+    "sample_digest_matches": true,
+    "terminal_decision": "stop",
+    "second_dispatch": false
+  },
+  "limits": {
+    "connector_assistant_content_omitted_flag": true,
+    "rendered_markdown_escape_normalized": true,
+    "original_assistant_output_byte_identity": "unverified",
+    "unattended_dispatch": false,
+    "windows_runner": false,
+    "formal_full_g1": false,
+    "api_calls_runner_reported": 0,
+    "subscription_accounting": "unverified",
+    "g2_started": false
+  }
+}
