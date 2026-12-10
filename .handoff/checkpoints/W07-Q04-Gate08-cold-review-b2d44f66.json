@@ -1,0 +1,22 @@
+{
+  "scope": "Q04 Gate08 two static fixes only",
+  "date": "2026-12-10",
+  "verdict": "pass_bounded_static",
+  "artifact_sha256": "b2d44f66548c3f2174a38c1eda11b0a79c7fbfc9341c574f4dc13d7a622cd9fc",
+  "independent_checks": [
+    "Subsequent decisions use private control snapshots; the provider cannot write to those snapshots.",
+    "Ordinary C++ exceptions restore local callback state and deny reuse, within the documented trusted synchronous callback contract.",
+    "Dual evidence checks and all seven original closure identity fields are preserved."
+  ],
+  "reviewed_existing_records": {
+    "successful_compilations": 4,
+    "passing_unsigned_memory_assertions": 30,
+    "rerun_by_reviewer": false
+  },
+  "not_verified": [
+    "Actual trust enrollment or signed custody",
+    "Independent production readback and full-window observation",
+    "Live database or service",
+    "Formal acceptance"
+  ]
+}
