@@ -1,0 +1,39 @@
+{
+  "schema": "distillflow_chat_bridge_live_observation_v1",
+  "experiment": "DF-EXP-CHAT-AGENT-BRIDGE-001",
+  "gate": "G1-R2",
+  "status": "observed_pending_independent_review",
+  "code_commit": "9120d0ecbb4e9e0195f5ea95c6d877f58e32e5ea",
+  "environment": "Dot Cloud Linux runner; ordinary Chat accessed via supported signed-in UI",
+  "relay_mode": "Dot mediated",
+  "first_check": {
+    "request_id": "q1",
+    "action": "test.run",
+    "fixture": "broken.json",
+    "runner_execution_status": "tool_failed",
+    "tool_error": "sum_mismatch",
+    "result": {
+      "actual": 10,
+      "expected": 9
+    },
+    "state_version": 3,
+    "evidence_ref_present": true
+  },
+  "ordinary_chat_response": {
+    "decision": "stop",
+    "follow_up_request": null,
+    "explanation_summary": "The runner receipt confirmed the requested failed check. A further hash or other fixture check was not necessary for the scoped objective.",
+    "preset_next_decision": false
+  },
+  "follow_up_dispatched": false,
+  "user_manual_steps_observed": 0,
+  "external_model_api_calls_reported_by_runner": 0,
+  "subscription_accounting": "unverified",
+  "runtime_model": "unverified",
+  "windows_runner_validated": false,
+  "autonomous_dispatch_validated": false,
+  "independent_live_review": "pending",
+  "formal_acceptance": false,
+  "g2_started": false,
+  "privacy": "Public summary; original conversation and raw runtime receipts retained privately."
+}
