@@ -1,0 +1,202 @@
+{
+  "schema": "car_mode_change_work_plan_v1",
+  "revision": "CAR-REQ-CHANGE-002-R1",
+  "unchanged_original_work_package_dependencies": true,
+  "work_packages": [
+    {
+      "id": "W01",
+      "scope": "任务/人工操作单、会话与回执协议",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-40"
+      ]
+    },
+    {
+      "id": "W02",
+      "scope": "CSM 权威状态、人工与自动的区分和幂等登记",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": []
+    },
+    {
+      "id": "W03",
+      "scope": "审批、逐轨费用、异常停点；不自授权限",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-39"
+      ]
+    },
+    {
+      "id": "W04",
+      "scope": "已有有界工具和只读反馈，不扩大执行权限",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": []
+    },
+    {
+      "id": "W05",
+      "scope": "按轨与客户端验证支持的入口，不混用额度",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-39"
+      ]
+    },
+    {
+      "id": "W06",
+      "scope": "L2 单会话完整闭环，实际发起与完成分开",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-39"
+      ]
+    },
+    {
+      "id": "W07",
+      "scope": "任务拆分与可发派单；L2 不依赖跨会话自动派发",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-40"
+      ]
+    },
+    {
+      "id": "W08",
+      "scope": "角色与上下文；CSM 交接包、后继和人工接入",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-39",
+        "CAR-R-40"
+      ]
+    },
+    {
+      "id": "W09",
+      "scope": "保留独立复审和整改额度；多会话闭环为 L3 候选",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-40"
+      ]
+    },
+    {
+      "id": "W10",
+      "scope": "证据、索引和受信来源，核验回执和权威状态",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-40",
+        "CAR-R-41"
+      ]
+    },
+    {
+      "id": "W11",
+      "scope": "Windows 原生非管理员及隔离硬门，不延后",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-41"
+      ]
+    },
+    {
+      "id": "W12",
+      "scope": "工程任务流的 L2 最小验证；扩工具需原资格",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": []
+    },
+    {
+      "id": "W13",
+      "scope": "Owner 结构化操作单和集中会话入口",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-40",
+        "CAR-R-41"
+      ]
+    },
+    {
+      "id": "W15",
+      "scope": "整机、逐轨、不同等级证据，正式运行及发布另批",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-39",
+        "CAR-R-40",
+        "CAR-R-41"
+      ]
+    },
+    {
+      "id": "W16",
+      "scope": "同任务人工基线、十项指标、分级正反验收",
+      "state": "planning_only",
+      "owner_code_authorization": false,
+      "new_requirements": [
+        "CAR-R-41"
+      ]
+    }
+  ],
+  "delivery_requirements_order": [
+    {
+      "id": "L2-G1",
+      "requires": [],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W11"
+      ],
+      "result": "CSM 稳定身份与注册、两个独立轨道能力清单、硬门和人工操作单契约；W11 资格按原既有技术依赖分阶段，不把它变成 W05 的循环前置。"
+    },
+    {
+      "id": "L2-G2",
+      "requires": [
+        "L2-G1"
+      ],
+      "work_packages": [
+        "W04",
+        "W06",
+        "W07",
+        "W08",
+        "W10",
+        "W13"
+      ],
+      "result": "经批准的单次启动、受限工具、验真回执、可追踪人工接力和异常 HOLD；首版无后台唤醒。"
+    },
+    {
+      "id": "L2-G3",
+      "requires": [
+        "L2-G2"
+      ],
+      "work_packages": [
+        "W09",
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "result": "冻结任务与独立验收设计、原生与分轨验证、指标和发布判据；本计划不放行执行。"
+    },
+    {
+      "id": "POST-L2",
+      "requires": [
+        "L2-G3"
+      ],
+      "target": "L3+ 能力另立候选与审批；不作为 L2 交付互锁。"
+    }
+  ],
+  "deferred": [
+    "自动唤醒、开机/定时自动启动普通 Chat、24h 无人值守",
+    "跨会话自动创建、切换、精准发送、自动回调和后继",
+    "独立子会话自动起停及端到端自动化复审/整改",
+    "自动恢复后重接实际会话、自动换供给方、真实模型高并发，无精确授权与证据不启用"
+  ],
+  "next": {
+    "id": "CAR-CHANGE-002-L2-CAPABILITY-AND-ACCEPTANCE-PREFLIGHT-001",
+    "status": "planned_only",
+    "scope": "只读预检：锁定 A 安卓/网页与 Windows 运行时的 L2 最小验收任务，编制 Owner 操作单示例、照顾 B 单独资格方案并做独立规划复审；真实试验及代码仍另批",
+    "does_not_start_p2": true
+  }
+}

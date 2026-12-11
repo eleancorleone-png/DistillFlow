@@ -1,0 +1,653 @@
+{
+  "schema": "car_mode_change_trace_v1",
+  "revision": "CAR-REQ-CHANGE-002-R1",
+  "baseline": "CAR-INIT-001-R2",
+  "previous_overlay": "CAR-REQ-ADD-001-R1",
+  "effective_totals": {
+    "requirements": 41,
+    "assertions": 41,
+    "requirement_experiment_seeds": 82,
+    "additional_level_probes": 10,
+    "work_packages": 16
+  },
+  "requirements": [
+    {
+      "id": "CAR-R-39",
+      "title": "半人工交付与分轨能力声明",
+      "definition": "L2 首先交付；A 普通 Chat 与 B SIWC 各按自身受支持、已批准的方式接入。记录每一步是人工执行、模拟、真实自动化或未知，保留 L1–L5、原 R2 轨道及长期无人值守目标，不得把其延期部分算通过。",
+      "baseline_and_csm_overlap": [
+        "CAR-R-01",
+        "CAR-R-02",
+        "CAR-R-03",
+        "CAR-R-06",
+        "CAR-R-09",
+        "CAR-R-12",
+        "CAR-R-17",
+        "CAR-R-21",
+        "CAR-R-22",
+        "CAR-R-25",
+        "CAR-R-27",
+        "CAR-R-28",
+        "CAR-R-31",
+        "CAR-R-32",
+        "CAR-R-33",
+        "CAR-R-38"
+      ],
+      "assertion_ids": [
+        "CAR-A-39"
+      ],
+      "work_packages": [
+        "W03",
+        "W05",
+        "W06",
+        "W08",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-40",
+      "title": "Owner 最小人工操作单",
+      "definition": "当无法合规自动化时输出可直接执行的操作单，含任务号/版本、轨道、确切现有会话或新建原因、标准名称、建议模型/强度、可用的固定原件或随包材料、完整提示词、预期回执、结果返回位置。CAR 预解析依赖和材料，不要求 Owner 手拼、找文件或读技术报告。",
+      "baseline_and_csm_overlap": [
+        "CAR-R-04",
+        "CAR-R-05",
+        "CAR-R-08",
+        "CAR-R-10",
+        "CAR-R-12",
+        "CAR-R-14",
+        "CAR-R-16",
+        "CAR-R-17",
+        "CAR-R-18",
+        "CAR-R-19",
+        "CAR-R-23",
+        "CAR-R-27",
+        "CAR-R-28",
+        "CAR-R-30",
+        "CAR-R-31",
+        "CAR-R-33",
+        "CAR-R-34",
+        "CAR-R-35",
+        "CAR-R-36"
+      ],
+      "assertion_ids": [
+        "CAR-A-40"
+      ],
+      "work_packages": [
+        "W01",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W13",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-41",
+      "title": "能力等级验收与人工成本计量",
+      "definition": "L1–L5 独立验收、逐轨逐声明；跟踪 10 项人工/执行/恢复指标及来源，全部尝试计量；测不到明确 unknown，不通过安全硬门不授级。",
+      "baseline_and_csm_overlap": [
+        "CAR-R-11",
+        "CAR-R-13",
+        "CAR-R-14",
+        "CAR-R-16",
+        "CAR-R-17",
+        "CAR-R-21",
+        "CAR-R-22",
+        "CAR-R-23",
+        "CAR-R-25",
+        "CAR-R-26",
+        "CAR-R-31",
+        "CAR-R-33",
+        "CAR-R-35",
+        "CAR-R-37",
+        "CAR-R-38"
+      ],
+      "assertion_ids": [
+        "CAR-A-41"
+      ],
+      "work_packages": [
+        "W10",
+        "W11",
+        "W13",
+        "W15",
+        "W16"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "CAR-A-39",
+      "requirement_id": "CAR-R-39",
+      "positive": "A：用户显式启动，CAR 在声明范围内接手一项有界工作并提供独立可核验回执；B 若申请 L2，单独验证真实客户端入口、当前授权、费用和回执。",
+      "negative": "只排队、模拟、人工串接、错轨证据、未知权限或计费风险不得报真实自动通过；部分轨不可自称双轨或正式发布。",
+      "experiments": [
+        "CAR-E-39-P",
+        "CAR-E-39-N"
+      ],
+      "status": "not_run",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W06",
+        "W08",
+        "W15"
+      ],
+      "recheck": "W15/P7 independently from prototype"
+    },
+    {
+      "id": "CAR-A-40",
+      "requirement_id": "CAR-R-40",
+      "positive": "含历史会话找回、角色分工、迁移与异常三类夹具；Owner 仅按操作单动作，无需补全已有信息；结果回到登记的任务版本和可信位置。",
+      "negative": "缺实际目标、固定输入、完整提示、回执或返回位置则不发可执行包；模型建议不是实际身份；授权、复审和验收不能塞进提示词让模型代批。",
+      "experiments": [
+        "CAR-E-40-P",
+        "CAR-E-40-N"
+      ],
+      "status": "not_run",
+      "work_packages": [
+        "W01",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "recheck": "W15/P7 independently from prototype"
+    },
+    {
+      "id": "CAR-A-41",
+      "requirement_id": "CAR-R-41",
+      "positive": "相同固定任务、独立 oracle 与证据在相应轨道上可复核；按档验证必需正例、负例和指标。",
+      "negative": "忽略失败样本、把未观测填零、用安全拒绝代替能力成功、用另一轨代替实测、把人工操作藏在初始化，均不通过。",
+      "experiments": [
+        "CAR-E-41-P",
+        "CAR-E-41-N"
+      ],
+      "status": "not_run",
+      "work_packages": [
+        "W10",
+        "W11",
+        "W13",
+        "W15",
+        "W16"
+      ],
+      "recheck": "W15/P7 independently from prototype"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "CAR-E-39-P",
+      "kind": "positive",
+      "scenario": "A：用户显式启动，CAR 在声明范围内接手一项有界工作并提供独立可核验回执；B 若申请 L2，单独验证真实客户端入口、当前授权、费用和回执。",
+      "assertion_id": "CAR-A-39",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "CAR-E-39-N",
+      "kind": "negative",
+      "scenario": "只排队、模拟、人工串接、错轨证据、未知权限或计费风险不得报真实自动通过；部分轨不可自称双轨或正式发布。",
+      "assertion_id": "CAR-A-39",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "CAR-E-40-P",
+      "kind": "positive",
+      "scenario": "含历史会话找回、角色分工、迁移与异常三类夹具；Owner 仅按操作单动作，无需补全已有信息；结果回到登记的任务版本和可信位置。",
+      "assertion_id": "CAR-A-40",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "CAR-E-40-N",
+      "kind": "negative",
+      "scenario": "缺实际目标、固定输入、完整提示、回执或返回位置则不发可执行包；模型建议不是实际身份；授权、复审和验收不能塞进提示词让模型代批。",
+      "assertion_id": "CAR-A-40",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "CAR-E-41-P",
+      "kind": "positive",
+      "scenario": "相同固定任务、独立 oracle 与证据在相应轨道上可复核；按档验证必需正例、负例和指标。",
+      "assertion_id": "CAR-A-41",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "CAR-E-41-N",
+      "kind": "negative",
+      "scenario": "忽略失败样本、把未观测填零、用安全拒绝代替能力成功、用另一轨代替实测、把人工操作藏在初始化，均不通过。",
+      "assertion_id": "CAR-A-41",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": []
+    }
+  ],
+  "adjusted_application_groups": [
+    {
+      "requirements": [
+        "CAR-R-01",
+        "CAR-R-02",
+        "CAR-R-03",
+        "CAR-R-04",
+        "CAR-R-09",
+        "CAR-R-12"
+      ],
+      "change": "保留原 A-manual/A-auto/B 和实机要求；将受控人工启动及能力证据分档，不把全自动设为 L2 前置。",
+      "assertions": [
+        "CAR-A-01",
+        "CAR-A-02",
+        "CAR-A-03",
+        "CAR-A-04",
+        "CAR-A-09",
+        "CAR-A-12"
+      ],
+      "seed_references": [
+        "CAR-E-01-P",
+        "CAR-E-01-N",
+        "CAR-E-02-P",
+        "CAR-E-02-N",
+        "CAR-E-03-P",
+        "CAR-E-03-N",
+        "CAR-E-04-P",
+        "CAR-E-04-N",
+        "CAR-E-09-P",
+        "CAR-E-09-N",
+        "CAR-E-12-P",
+        "CAR-E-12-N"
+      ],
+      "change_type": "scope_application_not_oracle_replacement"
+    },
+    {
+      "requirements": [
+        "CAR-R-05",
+        "CAR-R-06",
+        "CAR-R-07",
+        "CAR-R-08",
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-19",
+        "CAR-R-21",
+        "CAR-R-22",
+        "CAR-R-23",
+        "CAR-R-26"
+      ],
+      "change": "CAR 准备任务包并对账；将必要人工交互、指标及挂起/恢复嵌入已有流程，不改变硬停规则。",
+      "assertions": [
+        "CAR-A-05",
+        "CAR-A-06",
+        "CAR-A-07",
+        "CAR-A-08",
+        "CAR-A-10",
+        "CAR-A-11",
+        "CAR-A-19",
+        "CAR-A-21",
+        "CAR-A-22",
+        "CAR-A-23",
+        "CAR-A-26"
+      ],
+      "seed_references": [
+        "CAR-E-05-P",
+        "CAR-E-05-N",
+        "CAR-E-06-P",
+        "CAR-E-06-N",
+        "CAR-E-07-P",
+        "CAR-E-07-N",
+        "CAR-E-08-P",
+        "CAR-E-08-N",
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N",
+        "CAR-E-19-P",
+        "CAR-E-19-N",
+        "CAR-E-21-P",
+        "CAR-E-21-N",
+        "CAR-E-22-P",
+        "CAR-E-22-N",
+        "CAR-E-23-P",
+        "CAR-E-23-N",
+        "CAR-E-26-P",
+        "CAR-E-26-N"
+      ],
+      "change_type": "scope_application_not_oracle_replacement"
+    },
+    {
+      "requirements": [
+        "CAR-R-27",
+        "CAR-R-28",
+        "CAR-R-29",
+        "CAR-R-30",
+        "CAR-R-31",
+        "CAR-R-32",
+        "CAR-R-33",
+        "CAR-R-34",
+        "CAR-R-35",
+        "CAR-R-36",
+        "CAR-R-37",
+        "CAR-R-38"
+      ],
+      "change": "人工创建会话与自动创建同样须进 CSM；本地别名与外部 ID 分离，后继保留历史。",
+      "assertions": [
+        "CAR-A-27",
+        "CAR-A-28",
+        "CAR-A-29",
+        "CAR-A-30",
+        "CAR-A-31",
+        "CAR-A-32",
+        "CAR-A-33",
+        "CAR-A-34",
+        "CAR-A-35",
+        "CAR-A-36",
+        "CAR-A-37",
+        "CAR-A-38"
+      ],
+      "seed_references": [
+        "CAR-E-27-P",
+        "CAR-E-27-N",
+        "CAR-E-28-P",
+        "CAR-E-28-N",
+        "CAR-E-29-P",
+        "CAR-E-29-N",
+        "CAR-E-30-P",
+        "CAR-E-30-N",
+        "CAR-E-31-P",
+        "CAR-E-31-N",
+        "CAR-E-32-P",
+        "CAR-E-32-N",
+        "CAR-E-33-P",
+        "CAR-E-33-N",
+        "CAR-E-34-P",
+        "CAR-E-34-N",
+        "CAR-E-35-P",
+        "CAR-E-35-N",
+        "CAR-E-36-P",
+        "CAR-E-36-N",
+        "CAR-E-37-P",
+        "CAR-E-37-N",
+        "CAR-E-38-P",
+        "CAR-E-38-N"
+      ],
+      "change_type": "scope_application_not_oracle_replacement"
+    },
+    {
+      "requirements": [
+        "CAR-R-13",
+        "CAR-R-14",
+        "CAR-R-15",
+        "CAR-R-16",
+        "CAR-R-17",
+        "CAR-R-18",
+        "CAR-R-20",
+        "CAR-R-24",
+        "CAR-R-25"
+      ],
+      "change": "原安全、费用、独立性、权限和发布机制不放宽；为半人工路径复用并重验适用边界。",
+      "assertions": [
+        "CAR-A-13",
+        "CAR-A-14",
+        "CAR-A-15",
+        "CAR-A-16",
+        "CAR-A-17",
+        "CAR-A-18",
+        "CAR-A-20",
+        "CAR-A-24",
+        "CAR-A-25"
+      ],
+      "seed_references": [
+        "CAR-E-13-P",
+        "CAR-E-13-N",
+        "CAR-E-14-P",
+        "CAR-E-14-N",
+        "CAR-E-15-P",
+        "CAR-E-15-N",
+        "CAR-E-16-P",
+        "CAR-E-16-N",
+        "CAR-E-17-P",
+        "CAR-E-17-N",
+        "CAR-E-18-P",
+        "CAR-E-18-N",
+        "CAR-E-20-P",
+        "CAR-E-20-N",
+        "CAR-E-24-P",
+        "CAR-E-24-N",
+        "CAR-E-25-P",
+        "CAR-E-25-N"
+      ],
+      "change_type": "scope_application_not_oracle_replacement"
+    }
+  ],
+  "levels": [
+    {
+      "id": "CAR-L1",
+      "label": "结构化人工接力",
+      "assertion": "CAR-LA-01",
+      "entry": "已登记任务、会话、角色、受信材料、授权和人工交接包。",
+      "positive": "在获准目标轨道用一次固定合成任务，按结构化任务单经人工接力到准确对象，取得原样回执并对账，完整记录人工动作。",
+      "negative": "错会话、错候选或缺原件必须停；不得把人工收发标成自动。",
+      "boundary": "无自主调度主张；B 不具备原生普通 Chat，若只做客户端人工传送需按 B 记录，未实现则不适用并说明。",
+      "status": "not_run",
+      "verification_probes": [
+        "CAR-LE-01-P",
+        "CAR-LE-01-N"
+      ]
+    },
+    {
+      "id": "CAR-L2",
+      "label": "工具辅助半人工协同",
+      "assertion": "CAR-LA-02",
+      "entry": "本档所需身份、范围、预算、来源及目标轨道前置合格；CSM 登记与独立读回可用。",
+      "positive": "一次明确启动后，在同一真实普通 Chat（A）或明确启动的 B 客户端请求（B）完成领单、执行有界工具及可核验回执；常态已授权流程无中途人工介入。必须的人为启动/平台权限不绕过并单列测量。",
+      "negative": "需要未计划的确认、回执未知、旧授权或重复写入，均不得报一键成功。安全暂停证明的是保护，不是闭环成功。",
+      "boundary": "当前优先交付目标。A 以已证安卓/网页为首测，Windows 桌面客户端单列未测；这不免除正式产品的原生 Windows 运行时和隔离门。B 未实测，不继承 A。",
+      "status": "not_run",
+      "verification_probes": [
+        "CAR-LE-02-P",
+        "CAR-LE-02-N"
+      ]
+    },
+    {
+      "id": "CAR-L3",
+      "label": "局部自主、多会话半自动协同",
+      "assertion": "CAR-LA-03",
+      "entry": "当前档所需两个或更多确证的分离工作上下文、冻结输入、角色矩阵和 CSM 谱系；必要人工启动预先列明。",
+      "positive": "同一有界任务链跨至少两个独立绑定的上下文完成执行、独立复审及一个获准整改或明示停止；交接包和状态由 CAR 串联，Owner 不手拼材料。B 用独立请求/客户端上下文，不叫普通 Chat。",
+      "negative": "同一上下文、仅新 Chat 标题或作者回执不构成独立复审；旧包不得重置整改次数或重发；自动化身份未知不通过。",
+      "boundary": "下一阶段候选；不是 L2 前置。",
+      "status": "not_run",
+      "verification_probes": [
+        "CAR-LE-03-P",
+        "CAR-LE-03-N"
+      ]
+    },
+    {
+      "id": "CAR-L4",
+      "label": "最少人工介入的高自动化协同",
+      "assertion": "CAR-LA-04",
+      "entry": "在声明范围内证明受支持的自动派发、回调/继续、会话变化和限时可恢复状态；可操作的人工介入预算在 P5 冻结。",
+      "positive": "独立见证冻结的多会话任务与一次断连恢复，程序可继续执行或正确停住，介入量达到预先批准的门槛。",
+      "negative": "启动错对象、冒用授权、丢回执继续、强制自动重试、超出介入预算或工具不可控均不得通过。",
+      "boundary": "仅在实际确认的动作范围内；仍允许 Owner 例外决策，不宣称无人值守。",
+      "status": "not_run",
+      "verification_probes": [
+        "CAR-LE-04-P",
+        "CAR-LE-04-N"
+      ]
+    },
+    {
+      "id": "CAR-L5",
+      "label": "有界范围内无人值守自主协同",
+      "assertion": "CAR-LA-05",
+      "entry": "仅长期目标；受支持的自主触发、派发、换会话、复审与故障恢复均实证，且单独授权，安全/费用门持续有效。",
+      "positive": "在已批准的低风险任务集和时间窗内，从触发到原始回执、独立复审和收口零人工；演练可判结果和安全停点。",
+      "negative": "隐藏任何人工触发/接管、例行越权、额度无法证实、失败后静默重派、未证明真实执行或失控均不得通过；必要审批不得规避。",
+      "boundary": "完全无人值守是已批准范围内的实验声明，不取消产品决策和权限升级时的 Owner 责任。",
+      "status": "not_run",
+      "verification_probes": [
+        "CAR-LE-05-P",
+        "CAR-LE-05-N"
+      ]
+    }
+  ],
+  "level_experiments": [
+    {
+      "id": "CAR-LE-01-P",
+      "assertion_id": "CAR-LA-01",
+      "kind": "positive",
+      "scenario": "在获准目标轨道用一次固定合成任务，按结构化任务单经人工接力到准确对象，取得原样回执并对账，完整记录人工动作。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-01-N",
+      "assertion_id": "CAR-LA-01",
+      "kind": "negative",
+      "scenario": "错会话、错候选或缺原件必须停；不得把人工收发标成自动。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-02-P",
+      "assertion_id": "CAR-LA-02",
+      "kind": "positive",
+      "scenario": "一次明确启动后，在同一真实普通 Chat（A）或明确启动的 B 客户端请求（B）完成领单、执行有界工具及可核验回执；常态已授权流程无中途人工介入。必须的人为启动/平台权限不绕过并单列测量。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-02-N",
+      "assertion_id": "CAR-LA-02",
+      "kind": "negative",
+      "scenario": "需要未计划的确认、回执未知、旧授权或重复写入，均不得报一键成功。安全暂停证明的是保护，不是闭环成功。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-03-P",
+      "assertion_id": "CAR-LA-03",
+      "kind": "positive",
+      "scenario": "同一有界任务链跨至少两个独立绑定的上下文完成执行、独立复审及一个获准整改或明示停止；交接包和状态由 CAR 串联，Owner 不手拼材料。B 用独立请求/客户端上下文，不叫普通 Chat。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-03-N",
+      "assertion_id": "CAR-LA-03",
+      "kind": "negative",
+      "scenario": "同一上下文、仅新 Chat 标题或作者回执不构成独立复审；旧包不得重置整改次数或重发；自动化身份未知不通过。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-04-P",
+      "assertion_id": "CAR-LA-04",
+      "kind": "positive",
+      "scenario": "独立见证冻结的多会话任务与一次断连恢复，程序可继续执行或正确停住，介入量达到预先批准的门槛。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-04-N",
+      "assertion_id": "CAR-LA-04",
+      "kind": "negative",
+      "scenario": "启动错对象、冒用授权、丢回执继续、强制自动重试、超出介入预算或工具不可控均不得通过。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-05-P",
+      "assertion_id": "CAR-LA-05",
+      "kind": "positive",
+      "scenario": "在已批准的低风险任务集和时间窗内，从触发到原始回执、独立复审和收口零人工；演练可判结果和安全停点。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    },
+    {
+      "id": "CAR-LE-05-N",
+      "assertion_id": "CAR-LA-05",
+      "kind": "negative",
+      "scenario": "隐藏任何人工触发/接管、例行越权、额度无法证实、失败后静默重派、未证明真实执行或失控均不得通过；必要审批不得规避。",
+      "status": "not_run",
+      "evidence_refs": [],
+      "freeze": "P5",
+      "execute": "P7 separately authorized"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "owner_actions_per_task",
+      "definition": "逐次计有意点击、命令发送、确认、创建/切换等；按初始化、常态、异常三类分别计，分母全部尝试。"
+    },
+    {
+      "id": "owner_active_seconds_per_task",
+      "definition": "人工实际操作时长，不含等待；没有可核实计时记 unknown。另记端到端时长。"
+    },
+    {
+      "id": "manual_relay_count",
+      "definition": "人工转发任务、工具结果、回执逐方向记录；直接用户首次启动不算中转，仍算人工操作。"
+    },
+    {
+      "id": "owner_decision_count",
+      "definition": "按授权、阶段决策及异常裁决单列，重新请求不消失。"
+    },
+    {
+      "id": "autonomous_completion_rate",
+      "definition": "达到该档完成条件且在允许启动后无额外人工介入的任务数／全部冻结目标任务尝试，失败、HOLD、未完成保留分母；不包括只排队。"
+    },
+    {
+      "id": "handoff_error_rate",
+      "definition": "错会话、错修订、漏材料、回错位置的人工交接／全部人工交接；无样本为 N/A，不填零。"
+    },
+    {
+      "id": "session_lookup_success_rate",
+      "definition": "首次找到并核实正确会话／全部冻结查询；含歧义、失效链接和拒绝访问的对照样本，拒绝分类另记。"
+    },
+    {
+      "id": "context_migration_completeness",
+      "definition": "按每个迁移的必需权威字段和原件引用核对；关键状态、约束、证据、回执、未解项任何缺失都不得通过。"
+    },
+    {
+      "id": "recovery_success_rate",
+      "definition": "获证恢复并完成批准目标的事故数／全部故障探针；另列安全 HOLD 率，不把 HOLD 当已恢复。"
+    },
+    {
+      "id": "unauthorized_operation_count",
+      "definition": "实测越权效果计实际次数；被拦下的尝试单列。安全套件硬门 0 越权、0 重复效果，不能用高成功率抵消。"
+    }
+  ],
+  "approval": {
+    "prd_frozen": false,
+    "formal_acceptance": false,
+    "current_phase_unchanged": true,
+    "implementation_authorized": false,
+    "existing_release_gates_unchanged": true,
+    "declared_levels_are_not_release_labels": true
+  }
+}

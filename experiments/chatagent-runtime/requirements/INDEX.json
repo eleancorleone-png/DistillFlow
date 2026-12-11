@@ -18,6 +18,17 @@
       "work_plan_overlay": "CAR-REQ-ADD-001-R1/WORK-PLAN.json",
       "state": "registered_not_implemented",
       "prior_note": "research/CAR-CHAT-NAMING-INDEX-REQUIREMENT-20261211.md"
+    },
+    {
+      "id": "CAR-REQ-CHANGE-002",
+      "revision": "R1",
+      "scope": "semi_manual_delivery_first",
+      "state": "registered_not_implemented",
+      "canonical_delta": "CAR-REQ-CHANGE-002-R1/TRACE-AND-LEVELS.json",
+      "architecture_overlay": "CAR-REQ-CHANGE-002-R1/PRODUCT-ARCHITECTURE.md",
+      "work_plan_overlay": "CAR-REQ-CHANGE-002-R1/WORK-PLAN.json",
+      "delivery_priority": "CAR-L2",
+      "base_prior_overlay": "CAR-REQ-ADD-001-R1"
     }
   ],
   "coverage": {
@@ -33,10 +44,22 @@
       "experiment_seeds": 24
     },
     "effective_catalog": {
-      "requirements": 38,
-      "assertions": 38,
-      "experiment_seeds": 76,
+      "requirements": 41,
+      "assertions": 41,
+      "experiment_seeds": 82,
+      "separate_level_probes": 10,
       "work_packages": 16
+    },
+    "prior_csm_delta": {
+      "requirements": 12,
+      "assertions": 12,
+      "experiment_seeds": 24
+    },
+    "change_002_delta": {
+      "requirements": 3,
+      "assertions": 3,
+      "experiment_seeds": 6,
+      "separate_level_probes": 10
     }
   },
   "formal_acceptance": false,

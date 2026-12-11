@@ -17,5 +17,11 @@
     "status": "design_planned_no_live_execution",
     "dependency": "review CSM traceability and capability/acceptance plan; existing hard gates unchanged",
     "scope": "Read-only prepare exact per-surface capability probes and independent oracle; no deployment, paid operation or code implementation."
+  },
+  "semi_manual_follow_on": {
+    "id": "CAR-CHANGE-002-L2-CAPABILITY-AND-ACCEPTANCE-PREFLIGHT-001",
+    "status": "planned_only",
+    "scope": "只读预检：锁定 A 安卓/网页与 Windows 运行时的 L2 最小验收任务，编制 Owner 操作单示例、照顾 B 单独资格方案并做独立规划复审；真实试验及代码仍另批",
+    "does_not_start_p2": true
   }
 }

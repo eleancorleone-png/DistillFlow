@@ -1,0 +1,28 @@
+{
+  "id": "CAR-REQ-CHANGE-002-R1",
+  "owner_decision": "current_delivery_priority_l2_semi_manual",
+  "owner_message_time_utc": "2026-12-11T19:58:15Z",
+  "baseline": {
+    "id": "CAR-INIT-001-R2",
+    "archive_sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+    "verified_member_count": 23,
+    "acceptance": "accepted_bounded_static_scope",
+    "prd_freeze": "HOLD"
+  },
+  "csm_predecessor": "CAR-REQ-ADD-001-R1",
+  "pre_change_commit": "777b5b5e731ad4eb59e68065494197a32fced170",
+  "no_phase_start": true,
+  "no_implementation": true,
+  "no_platform_grants": true,
+  "no_cost": true,
+  "authorizes": "documented scope and planning only",
+  "preserved_evidence": [
+    "R2 W02 missing originals",
+    "Formal historical reviewer context unverified",
+    "Android/web preauthorized synthetic positive only",
+    "Windows desktop not_run",
+    "A-auto unqualified",
+    "B actual eligibility and fee policy unverified"
+  ],
+  "historical_release_truth_table": "untouched"
+}

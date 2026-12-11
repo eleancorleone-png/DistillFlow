@@ -71,5 +71,13 @@
     },
     "platform_qualification": "not_run",
     "implementation_authorized": false
+  },
+  "delivery_change_overlay": {
+    "id": "CAR-REQ-CHANGE-002-R1",
+    "delivery_priority": "CAR-L2",
+    "historical_labels_unchanged": true,
+    "registered_only": true,
+    "no_l5_qualification": true,
+    "next_planning_task": "CAR-CHANGE-002-L2-CAPABILITY-AND-ACCEPTANCE-PREFLIGHT-001"
   }
 }
