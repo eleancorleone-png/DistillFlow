@@ -44,17 +44,24 @@ class OneChat:
         self.max_calls, self.total, self.output = calls,total_bytes,output_bytes
         self.lock, self.last_step = Lock(), "none"
         self.stop, self.receipt = None, None
+        self.control_emitted = False
 
     def _auth(self, ctx):
         return type(ctx) is ServerContext and type(ctx.caller) is str and ctx.caller == self.plugin.store.owner
 
     def checkpoint(self, *, context):
         if not self._auth(context):
-            return {"status":"not_authorized"}
+            return None  # Suppress model frame; host may log privately.
         with self.lock:
             if not self.stop:
                 self.stop = "model_checkpoint"
-            return self._packet()
+            return self._packet_once()
+
+    def _packet_once(self):
+        if self.control_emitted:
+            return None
+        self.control_emitted = True
+        return self._packet()
 
     def _packet(self):
         # Don't trust model-supplied state. This control packet contains no challenge, grant, or proof.
@@ -77,18 +84,18 @@ class OneChat:
 
     def dispatch(self, name, args, *, context):
         if not self._auth(context):
-            return {"status":"not_authorized"}
+            return None  # Suppress model frame; host may log privately.
         with self.lock:
             if self.stop:
-                return self._packet()
+                return self._packet_once()
             if (type(name) is not str or name not in TOOLS or type(args) is not dict
                 or len(args)!=len(TOOLS[name]) or set(args)!=TOOLS[name]
                 or any(not hexd(v, HEXLEN[k]) for k,v in args.items())):
-                return {"status":"invalid_arguments"}
+                return None  # Suppress malformed-input frame.
             size = len(packed({"name":name,"args":args}))
             if self.calls >= self.max_calls or self.used+size+self.output > self.total-self.reserve:
                 self.stop = "budget_checkpoint"
-                return self._packet()
+                return self._packet_once()
             self.calls += 1
             self.used += size
             try:
@@ -113,13 +120,13 @@ class OneChat:
             except Exception:
                 self.used += self.output
                 self.stop="hold_unknown"
-                return self._packet()
+                return self._packet_once()
             self.used += n
             if kind in ALLOWED_STATUSES[name]:
                 self.last_step = kind
             if kind in STOP_STATUSES:
                 self.stop = kind
-                return self._packet()
+                return self._packet_once()
             if self.receipt:
                 self.stop = "completed"
             return result
