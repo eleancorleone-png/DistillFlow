@@ -1,0 +1,27 @@
+{
+  "candidate_commit": "d5c3b7b698900ae47408ac2af499b5d32a46b8ec",
+  "scope": "independent offline shape-only cold review",
+  "runner": "Node v24.24.0",
+  "originals_checked": 4,
+  "provided_passed": 40,
+  "provided_total": 40,
+  "ordered_results_match": true,
+  "additional_negatives_passed": 27,
+  "additional_negatives_total": 27,
+  "prior_findings_closed": [
+    "blank matched binding identifiers",
+    "control-only or blank source identifiers"
+  ],
+  "git_blobs": {
+    "gate": "399eb0be8ae369ade31becbbde75dd2713d38d5a",
+    "tests": "3808fe2c1850dc02efb1473cd48534f3c00789df"
+  },
+  "extra_notes": "Independent negative probes use real control characters. Some author fixtures for the first two findings contain literal escape sequences; this does not invalidate the independent checks.",
+  "model_requested": "gpt-6.2-astra",
+  "reasoning_requested": "high",
+  "actual_model": "unverified",
+  "actual_reasoning": "unverified",
+  "native_witness": "unverified",
+  "formal_l2": false,
+  "live_calls": 0
+}
