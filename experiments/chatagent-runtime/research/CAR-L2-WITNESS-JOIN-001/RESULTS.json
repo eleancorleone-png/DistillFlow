@@ -1,0 +1,150 @@
+{
+  "runtime": "isolated V8 JS",
+  "author_check": true,
+  "total": 35,
+  "passed": 35,
+  "results": [
+    {
+      "name": "matching_fixture",
+      "pass": true
+    },
+    {
+      "name": "wrong_build",
+      "pass": true
+    },
+    {
+      "name": "wrong_attempt",
+      "pass": true
+    },
+    {
+      "name": "wrong_plan",
+      "pass": true
+    },
+    {
+      "name": "wrong_marker",
+      "pass": true
+    },
+    {
+      "name": "historical_transcript",
+      "pass": true
+    },
+    {
+      "name": "display_gap",
+      "pass": true
+    },
+    {
+      "name": "wrong_surface",
+      "pass": true
+    },
+    {
+      "name": "extra_prompt",
+      "pass": true
+    },
+    {
+      "name": "second_send",
+      "pass": true
+    },
+    {
+      "name": "relay",
+      "pass": true
+    },
+    {
+      "name": "retry",
+      "pass": true
+    },
+    {
+      "name": "late_unknown",
+      "pass": true
+    },
+    {
+      "name": "missing_terminal",
+      "pass": true
+    },
+    {
+      "name": "unauthorized_reader",
+      "pass": true
+    },
+    {
+      "name": "wrong_scope_probe",
+      "pass": true
+    },
+    {
+      "name": "revoked",
+      "pass": true
+    },
+    {
+      "name": "projected",
+      "pass": true
+    },
+    {
+      "name": "pagination",
+      "pass": true
+    },
+    {
+      "name": "mixed_snapshots",
+      "pass": true
+    },
+    {
+      "name": "dup_effect",
+      "pass": true
+    },
+    {
+      "name": "dup_receipt",
+      "pass": true
+    },
+    {
+      "name": "same_hash_without_raw",
+      "pass": true
+    },
+    {
+      "name": "empty_original",
+      "pass": true
+    },
+    {
+      "name": "digest_mismatch",
+      "pass": true
+    },
+    {
+      "name": "missing_reader",
+      "pass": true
+    },
+    {
+      "name": "no_frozen_binding",
+      "pass": true
+    },
+    {
+      "name": "wrong_project",
+      "pass": true
+    },
+    {
+      "name": "wrong_slot",
+      "pass": true
+    },
+    {
+      "name": "mutable_source",
+      "pass": true
+    },
+    {
+      "name": "late_stop_signal",
+      "pass": true
+    },
+    {
+      "name": "malformed_null",
+      "pass": true
+    },
+    {
+      "name": "malformed_undefined",
+      "pass": true
+    },
+    {
+      "name": "malformed_",
+      "pass": true
+    },
+    {
+      "name": "malformed_42",
+      "pass": true
+    }
+  ],
+  "live_calls": 0,
+  "formal_acceptance": false
+}
