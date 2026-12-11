@@ -1,0 +1,24 @@
+{
+  "schema": "car_l2_joint_cold_review_v1",
+  "baseline_commit": "e6eb3c7f08cfd012f073ef378a16d7624d88ae31",
+  "verdict": "bounded_synthetic_join_pass",
+  "independent_replay": "15/15 byte-identical",
+  "exact_sha256": {
+    "card_bridge.cjs": "0a35fde248f78ff07d8278bf30ef9273c1582d68edec2c50ed9d836caa04fd42",
+    "joint.py": "860cee33f42cea45069b342f1cca24667b613f38e0671f7d57f399c6593f2935",
+    "results.json": "291414ca528420a16f7c0e0289ea2dddef80386e9921bae154368ceec6f67044"
+  },
+  "formal_l2": "not_run",
+  "formal_acceptance": false,
+  "phase_transition": false,
+  "prd_freeze": "HOLD",
+  "real_or_paid_calls": 0,
+  "model_actual": "unverified",
+  "limitations": [
+    "Explicit join projection across fixture schemas; no shared actual platform identity.",
+    "A witness is constructed fixture input, not observed terminal evidence.",
+    "A/CSM stop before recovery leaves ARMED; only invoked recovery may persist HOLD_UNKNOWN here.",
+    "Windows host/desktop and authenticated real grants not run."
+  ],
+  "real_effects": "none; strictly temporary SQLite fixture effects"
+}
