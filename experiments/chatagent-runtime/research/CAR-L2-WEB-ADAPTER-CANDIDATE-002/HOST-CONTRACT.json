@@ -1,0 +1,87 @@
+{
+  "schema": "car_web_adapter_host_contract_v2_draft",
+  "scope": "offline_closed_synthetic_candidate",
+  "launch_allowed": false,
+  "live_calls": 0,
+  "product_phase_transition": false,
+  "routes": [
+    {
+      "id": "prearm",
+      "trusted_caller": "owner-authorized control principal outside task Chat",
+      "exposed_to_task_chat": false,
+      "required": [
+        "fixed_build",
+        "fixed_plan_sha256",
+        "project",
+        "actor_scope",
+        "target_or_independent_same_session_witness",
+        "effect_slot",
+        "expected_safe_request",
+        "authority_epoch",
+        "deadline"
+      ],
+      "effects": "reserve unique logical slot and immutable attempt; issue unpredictable limited ticket and retain only token hash"
+    },
+    {
+      "id": "claim",
+      "trusted_caller": "verified connector subject and authenticated transport",
+      "exposed_to_task_chat": "candidate",
+      "required": [
+        "unexpired ticket",
+        "current execution grant/epoch",
+        "exact server-side target correlation where verified"
+      ],
+      "effects": "return bound existing attempt and challenge; never allocate a second slot or free task"
+    },
+    {
+      "id": "fixed",
+      "trusted_caller": "same authorized actor and bound attempt",
+      "exposed_to_task_chat": "candidate",
+      "required": [
+        "same attempt",
+        "same server challenge",
+        "fixed payload digest"
+      ],
+      "effects": "single fixture only; no external effects or user data"
+    },
+    {
+      "id": "submit",
+      "trusted_caller": "same authorized writer; new approval where platform requires",
+      "exposed_to_task_chat": "candidate",
+      "required": [
+        "authorized epoch, lease and deadline at commit",
+        "verified host+actor+exact attempt+target+body and receipt digest",
+        "eligible budget, no paid fallback"
+      ],
+      "effects": "one DB transaction sets exact original bytes plus exactly one synthetic effect per frozen logical slot; repeats never add effects"
+    },
+    {
+      "id": "observe",
+      "trusted_caller": "independent least-privilege read principal, distinct from writer",
+      "exposed_to_task_chat": false,
+      "required": [
+        "current separately granted read scope",
+        "exact frozen slot and authorized original authority",
+        "pagination/snapshot completeness and separate known observed effect count"
+      ],
+      "effects": "read only; original bytes, row ID, SHA, length, count; decline incomplete/derived/unknown; never claim/run/submit, or return ticket"
+    }
+  ],
+  "frontend": {
+    "source": "supported platform evidence or independently authorized witness",
+    "correlation_candidate": "server-side _meta openai/session is anonymized and not native Web/UI proof",
+    "required": [
+      "actual ordinary web mode and exact private same conversation",
+      "one explicit start; no new confirm/switch/relay",
+      "same exact attempt and authenticated terminal independent of storage"
+    ],
+    "status": "unverified"
+  },
+  "origin_holds": [
+    "host provider identity cannot be tested offline",
+    "do not assume Sites hosts can mint or enforce an independent observer credential",
+    "owner-role D1 projected reads are not whole-slot independently scoped original/effect authority by themselves",
+    "no redirect to another account, no widening sharing or use of unapproved endpoints"
+  ],
+  "next": "Only after precise candidate source/runtime, owner-only hosting option and enforceable separate observer role can be presented, request one explicit minimal private publication/qualification decision. Do not ask Owner to start until readiness is proven."
+}

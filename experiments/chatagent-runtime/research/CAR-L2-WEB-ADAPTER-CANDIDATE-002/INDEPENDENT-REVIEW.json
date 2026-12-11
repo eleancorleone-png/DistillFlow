@@ -1,0 +1,42 @@
+{
+  "schema": "car_web_adapter_candidate_002_review_v1",
+  "baseline_commit": "572c17f61b1e9c421eae49fa877a9a174aadcd7c",
+  "requested_models": {
+    "implementation": "gpt-6.2-sol",
+    "implementation_effort": "medium",
+    "review": "gpt-6.2-astra",
+    "review_effort": "high",
+    "actual": "unverified"
+  },
+  "evidence": {
+    "matches_exact_pins": 3,
+    "cases": "9/9 independent file-backed SQLite",
+    "runtime": "temporary local files, distinct mode=ro reader connection, synthetic labels",
+    "covered": [
+      "immutable binding",
+      "nonce digest only",
+      "before/after write revocation and separate read revocation",
+      "duplicate suppression for same slot",
+      "atomic rollback on receipt failure",
+      "raw payload exact and manipulated payload rejected"
+    ]
+  },
+  "limitations": [
+    "clock check is admission while writer lock held, not proof of physical SQLite persistence timestamp",
+    "same-library authority/observer does not certify an external principal, host, or every external effect",
+    "Sites/D1 transport and claim/fixed/submit are contract only; independent authorized whole-slot original source and same-session Web witness remain unverified"
+  ],
+  "formal_acceptance": false,
+  "live_deployed": false,
+  "launch_allowed": false,
+  "prd_freeze": "HOLD",
+  "state": "HOLD_NO_LAUNCH",
+  "user_test_requested": false,
+  "site_or_permissions_changed": false,
+  "paid_work_started": false,
+  "sha256": {
+    "HOST-CONTRACT.json": "33f26869a7d4f43978faefb42ef61d4303470153d70845d85c82429479f4eab8",
+    "README.md": "97e6cc294d8e6e48b530cb6a6ce2a5049d526f78df3f77a5ffeb39db0ad4081c",
+    "car_web_v2_core.py": "c8640c46e3a677f69307851df9df8d95282e4ec3ea336879ab2dada1a38f2705"
+  }
+}
