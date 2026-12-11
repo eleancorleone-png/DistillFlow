@@ -1,0 +1,65 @@
+{
+  "scope": "offline_spec_only",
+  "launch_allowed": false,
+  "real_requests": 0,
+  "formal_acceptance": false,
+  "passed": 14,
+  "results": [
+    {
+      "id": "synthetic positive",
+      "status": "SYNTHETIC_GATE_MATCH"
+    },
+    {
+      "id": "historic schema even if digest matches",
+      "status": "HOLD_LAUNCH_BINDING"
+    },
+    {
+      "id": "wrong plan",
+      "status": "HOLD_LAUNCH_BINDING"
+    },
+    {
+      "id": "wrong slot",
+      "status": "HOLD_LAUNCH_BINDING"
+    },
+    {
+      "id": "wrong challenge",
+      "status": "HOLD_LAUNCH_BINDING"
+    },
+    {
+      "id": "different terminal chat",
+      "status": "HOLD_SESSION"
+    },
+    {
+      "id": "owner surface only",
+      "status": "HOLD_SESSION"
+    },
+    {
+      "id": "reader has no grant",
+      "status": "HOLD_READBACK"
+    },
+    {
+      "id": "partial query",
+      "status": "HOLD_READBACK"
+    },
+    {
+      "id": "one receipt but two effects",
+      "status": "HOLD_EFFECTS"
+    },
+    {
+      "id": "endpoint retry was rejected but still occurred",
+      "status": "HOLD_EFFECTS"
+    },
+    {
+      "id": "wrong original despite one row",
+      "status": "HOLD_ORIGINAL"
+    },
+    {
+      "id": "original digest changed",
+      "status": "HOLD_ORIGINAL"
+    },
+    {
+      "id": "one extra confirmation",
+      "status": "HOLD_INTERACTION"
+    }
+  ]
+}

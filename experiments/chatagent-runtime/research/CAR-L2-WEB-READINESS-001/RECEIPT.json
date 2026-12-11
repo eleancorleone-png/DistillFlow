@@ -1,0 +1,49 @@
+{
+  "schema": "car_web_ready_receipt_v1",
+  "baseline": "d201d357cb4c68ab239178388007996eb6bf6ffd",
+  "status": "HOLD_NO_LAUNCH",
+  "current_owner_test_required": false,
+  "verified_publication": {
+    "private_single_allowlist": true,
+    "version": 1,
+    "succeeded": true
+  },
+  "historical_read": {
+    "distinct_official_database_read_operation": true,
+    "synthetic_total_rows": 3,
+    "exact_task_sha_matches": 1,
+    "projected_utf8_sha_matches": true,
+    "original_source_grant_separately_verified": false,
+    "whole_effect_slot_execution_count_known": false
+  },
+  "historical_terminal": {
+    "ordinary_conversation_match": true,
+    "task_and_digest_visible": true,
+    "partial_anchor": true,
+    "web_origin_observed_independently": false
+  },
+  "independent_offline_replay": {
+    "policy_fixture": 14,
+    "sqlite_temp_file_fixture": 6,
+    "requested_model": "gpt-6.2-astra",
+    "requested_reasoning": "high",
+    "actual_model_unverified": true
+  },
+  "live_test_run": false,
+  "site_modified": false,
+  "additional_fee_started": false,
+  "formal_acceptance": false,
+  "phase_transition": false,
+  "prerequisites": [
+    "authorized private adapter trial accepting frozen one-use ticket",
+    "independently authorized creditor-free/read-only slot witness",
+    "supported exact ordinary web same-session terminal evidence"
+  ],
+  "next": "Advance offline adapter candidate first. Once scoped, request only necessary v2 isolated deployment authorization, not old-v1 repeat. Scope depends on the authoritative reader feasibility.",
+  "sha256": {
+    "READINESS.md": "3a3e92885c3f6c905c85e961c3862d4ec1b87eeae0667dd240f0893b92ebbad4",
+    "synthetic-gate.cjs": "6f78ccf6714aa24fa5af24c37225de81ecf829e565aec515dbb01acbef928b3d",
+    "synthetic-results.json": "2c6558759e5c833ba68269d0e08b98a2815967e2b6a81a8c1a1c611b6ad01c24",
+    "car_ticket_002.py": "4cf43f052eb8b4259b29ea3ad43cc61bf44275c8d977f54b6da8d3fe4d792838"
+  }
+}
