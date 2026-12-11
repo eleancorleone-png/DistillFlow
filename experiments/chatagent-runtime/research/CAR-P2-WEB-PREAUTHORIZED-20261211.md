@@ -1,0 +1,3 @@
+# CAR P2 — ordinary web Chat after preauthorization
+
+Owner reported one launch in browser ordinary Chat, no further confirmation, and a completed synthetic receipt. Separate read-only Site database inspection found one matching task ID and SHA-256, three total rows and no further page. Result: `PASS_AFTER_PREAUTH_WEB` within the synthetic pilot. Android and web passed after setup. Windows desktop was not_run: the Desktop UI authorization did not complete during the attempted connection, so no test prompt was sent. No replay attempt, unattended launch, local Windows execution, or production tool authorization was established.
