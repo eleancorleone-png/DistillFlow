@@ -58,5 +58,18 @@
   "p1_historical_independence_unverified": true,
   "previous_archive_snapshot": "45819aaef6942c2a747e5de202627fa053d1b9df",
   "live_probes_authorized": false,
-  "owner_decision_file": "decisions/CAR-P2-OWNER-RESEARCH-RELEASE-001.json"
+  "owner_decision_file": "decisions/CAR-P2-OWNER-RESEARCH-RELEASE-001.json",
+  "requirements_overlay": {
+    "id": "CAR-REQ-ADD-001-R1",
+    "index": "requirements/INDEX.json",
+    "status": "registered_not_implemented",
+    "coverage": {
+      "requirements": 38,
+      "assertions": 38,
+      "experiment_seeds": 76,
+      "work_packages": 16
+    },
+    "platform_qualification": "not_run",
+    "implementation_authorized": false
+  }
 }

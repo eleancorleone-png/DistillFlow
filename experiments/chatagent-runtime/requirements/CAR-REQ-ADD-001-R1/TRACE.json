@@ -1,0 +1,928 @@
+{
+  "schema": "car_csm_requirement_delta_v1",
+  "revision": "CAR-REQ-ADD-001-R1",
+  "status": "owner_authorized_requirements_registration",
+  "source": {
+    "baseline": "CAR-INIT-001-R2",
+    "original_zip_sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+    "verified_members": "23/23",
+    "original_member_sha256": {
+      "01_CHARTER_PRD.md": "3334415c46fde7117af36684bdd8f5ead018902b4dcfa388e1f077f108a8516b",
+      "02_ROADMAP.md": "11ddf146cff452314ce10a694acded4cf595ef4781579815b33d9323cec80e47",
+      "03_RESEARCH.md": "1d7935d41d539777e67a48a76c867f96ee0d509109fc6ebf5a5245fa28668b98",
+      "04_ARCHITECTURE.md": "9f3dc0441e64085dcedeacb6c8065d48f5553c0bf6dee00739c775ab4e4fa208",
+      "05_ACCEPTANCE.json": "84515636a7db5dd6a1b413bea88c5f471d8749f81693f2336e1384015ce8d4b7",
+      "06_WORK_PACKAGES.json": "bb5aafe2677265a226bb39b01934a4c61524c3a17029fc7079731844d6d2165f",
+      "07_GOVERNANCE.md": "4c5c76adabd5b1fab645ba3a223d992a00b068aecb4ea20b2dc121bfbc781c90",
+      "HISTORICAL_CONSTRAINTS.json": "056fef5e0f2d916e1b8f4865e685958823870a3cb3a9c5dbb51e61e325376c39",
+      "MANIFEST.sha256": "f907ac941e21084970f4c196604f722ce52081ad97cd6430e100ad5c4d9c60cb"
+    },
+    "previous_design": "research/CAR-CHAT-NAMING-INDEX-REQUIREMENT-20261211.md"
+  },
+  "product_goals": "unchanged",
+  "formal_freeze": "HOLD",
+  "implementation_authorized": false,
+  "coverage": {
+    "baseline": {
+      "requirements": 26,
+      "assertions": 26,
+      "experiment_seeds": 52,
+      "work_packages": 16
+    },
+    "delta": {
+      "requirements": 12,
+      "assertions": 12,
+      "experiment_seeds": 24
+    },
+    "effective_catalog": {
+      "requirements": 38,
+      "assertions": 38,
+      "experiment_seeds": 76,
+      "work_packages": 16
+    }
+  },
+  "requirements": [
+    {
+      "id": "CAR-R-27",
+      "title": "命名规范",
+      "module": "CSM-REG",
+      "definition": "名称采用 CAR 分段 ID 版式：项目、阶段、工作包、角色、轮次，附完整会话唯一后缀；数据库拒绝重名；保留可读别名。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-08",
+        "CAR-R-12",
+        "CAR-R-16"
+      ],
+      "assertion_ids": [
+        "CAR-A-27"
+      ],
+      "primary_work_package": "W02",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-28",
+      "title": "会话身份",
+      "module": "CSM-REG",
+      "definition": "受管会话用持久稳定的内部会话 ID，与平台 issuer/账户作用域/会话 ID 和显示标题分别保存。外部绑定须经验证。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-01",
+        "CAR-R-02",
+        "CAR-R-08",
+        "CAR-R-12",
+        "CAR-R-16"
+      ],
+      "assertion_ids": [
+        "CAR-A-28"
+      ],
+      "primary_work_package": "W02",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W05",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-29",
+      "title": "命名控制与纠错",
+      "module": "CSM-HOST",
+      "definition": "按策略检测同名、异常变化和预期/观察标题不符。仅在对应客户端有正式接口且 Owner 授权时，执行绑定版本的重命名；必须独立读回，否则保留待核对。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-02",
+        "CAR-R-10",
+        "CAR-R-12",
+        "CAR-R-14",
+        "CAR-R-23"
+      ],
+      "assertion_ids": [
+        "CAR-A-29"
+      ],
+      "primary_work_package": "W05",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W13",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-30",
+      "title": "会话注册表",
+      "module": "CSM-REG",
+      "definition": "持久保存内部/平台 ID、准确链接及来源、标准/实际名称、项目和任务、角色、版本、状态、创建时间、关联。支持一个 Chat 对多个任务版本的受控关联。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-06",
+        "CAR-R-08",
+        "CAR-R-10",
+        "CAR-R-16",
+        "CAR-R-20",
+        "CAR-R-25"
+      ],
+      "assertion_ids": [
+        "CAR-A-30"
+      ],
+      "primary_work_package": "W02",
+      "work_packages": [
+        "W02",
+        "W08",
+        "W10",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-31",
+      "title": "索引检索",
+      "module": "CSM-SEARCH",
+      "definition": "运行项目范围过滤下的任务 ID、项目、角色、时间、状态、关键词及自然语言语义检索。关键词和语义结果分级标注；语义检索不得绕过权限并不得唤起未经授权付费。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-16",
+        "CAR-R-20",
+        "CAR-R-22",
+        "CAR-R-23",
+        "CAR-R-26"
+      ],
+      "assertion_ids": [
+        "CAR-A-31"
+      ],
+      "primary_work_package": "W10",
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-32",
+      "title": "生命周期",
+      "module": "CSM-FLOW",
+      "definition": "记录创建、登记、执行、暂停、恢复、阻塞、完成、归档和失效，分离 CAR 状态与最后核实的外部状态。用带预期版本的状态迁移和不可变审计事件。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-06",
+        "CAR-R-07",
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-23"
+      ],
+      "assertion_ids": [
+        "CAR-A-32"
+      ],
+      "primary_work_package": "W02",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W13",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-33",
+      "title": "上下文与后继会话",
+      "module": "CSM-FLOW",
+      "definition": "任务 Chat 可提前报告风险；CAR 用可观察的字节、调用次数、受信上下文指标和保留空间施加硬上限。生成固定版本交接包；后继由 Owner 启动，或仅在该轨能力单验通过且获准时触发。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-12",
+        "CAR-R-16",
+        "CAR-R-19",
+        "CAR-R-22"
+      ],
+      "assertion_ids": [
+        "CAR-A-33"
+      ],
+      "primary_work_package": "W08",
+      "work_packages": [
+        "W05",
+        "W06",
+        "W08",
+        "W10",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-34",
+      "title": "会话谱系",
+      "module": "CSM-FLOW",
+      "definition": "保存协调、执行、独立复审、整改、测试、验收、后继等带角色和修订的关系，可从任务或会话追踪；拒绝后继环和跨项目未授权绑定。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-05",
+        "CAR-R-12",
+        "CAR-R-16",
+        "CAR-R-17",
+        "CAR-R-18",
+        "CAR-R-21"
+      ],
+      "assertion_ids": [
+        "CAR-A-34"
+      ],
+      "primary_work_package": "W08",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-35",
+      "title": "统一管理入口",
+      "module": "CSM-SEARCH",
+      "definition": "提供 Owner 范围内统一查询、筛选、定位、状态和管理入口，可先用机器可读 CLI/接口再扩 UI；查看、打开、派发和修改为独立权限。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-11",
+        "CAR-R-14",
+        "CAR-R-16",
+        "CAR-R-23",
+        "CAR-R-26"
+      ],
+      "assertion_ids": [
+        "CAR-A-35"
+      ],
+      "primary_work_package": "W13",
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-36",
+      "title": "历史接入与索引重建",
+      "module": "CSM-SEARCH",
+      "definition": "分批接入历史；支持本地证据或 Owner 提供链接，不要求全量扫描。标注来源与范围，识别重复与失效，索引可从权威登记重建。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-02",
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-16",
+        "CAR-R-20",
+        "CAR-R-25"
+      ],
+      "assertion_ids": [
+        "CAR-A-36"
+      ],
+      "primary_work_package": "W10",
+      "work_packages": [
+        "W02",
+        "W05",
+        "W10",
+        "W13",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-37",
+      "title": "一致性与恢复",
+      "module": "CSM-AUDIT",
+      "definition": "注册、索引同步、状态变更分别幂等；保存可审计的事件、游标、原始证据引用和重建规则。恢复仅恢复数据，不恢复过期审批、未对账请求或旧权限。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-06",
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-16",
+        "CAR-R-25"
+      ],
+      "assertion_ids": [
+        "CAR-A-37"
+      ],
+      "primary_work_package": "W02",
+      "work_packages": [
+        "W02",
+        "W03",
+        "W10",
+        "W11",
+        "W15"
+      ]
+    },
+    {
+      "id": "CAR-R-38",
+      "title": "项目隔离与权限",
+      "module": "CSM-AUDIT",
+      "definition": "平台接入能力按 Track A 普通 Chat、Track B SIWC 分开登记与验收。项目、账户和动作至少权限；未经明确 Owner 授权不得删历史或覆盖证据，删除流程与产品首版分离。",
+      "v1_required": true,
+      "baseline_overlap": [
+        "CAR-R-01",
+        "CAR-R-02",
+        "CAR-R-03",
+        "CAR-R-13",
+        "CAR-R-14",
+        "CAR-R-15",
+        "CAR-R-17",
+        "CAR-R-20",
+        "CAR-R-25"
+      ],
+      "assertion_ids": [
+        "CAR-A-38"
+      ],
+      "primary_work_package": "W03",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W09",
+        "W11",
+        "W15"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "CAR-A-27",
+      "requirement_id": "CAR-R-27",
+      "status": "not_run",
+      "oracle_positive": "两个项目与两个节点并发为相同工作项分配名称，各名称均可逆解析且不重复。",
+      "oracle_negative": "拒绝无效编码、轮次非法、截断 UUID、排序规则引起的碰撞；不得用标题作为键。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 本地并发创建与跨重启",
+      "experiment_ids": [
+        "CAR-E-27-P",
+        "CAR-E-27-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-28",
+      "requirement_id": "CAR-R-28",
+      "status": "not_run",
+      "oracle_positive": "改标题和重启后同一稳定 ID 找回同一会话、证据与任务。",
+      "oracle_negative": "同标题不同原生会话不得合并；跨账户或伪造绑定不得进入可派发状态。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 持久化；A 原生标识与账户绑定、B 客户端上下文独立实证",
+      "experiment_ids": [
+        "CAR-E-28-P",
+        "CAR-E-28-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W05",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-29",
+      "requirement_id": "CAR-R-29",
+      "status": "not_run",
+      "oracle_positive": "受支持、获准的模拟平台对准确对象应用一次改名，并确证实际标题。",
+      "oracle_negative": "无接口、超时、标题改动冲突或对象不符时不重发，保留 CAR 别名和手动指引，不记自动通过。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "逐客户端可用接口与精确对象读回；B 仅客户端元数据",
+      "experiment_ids": [
+        "CAR-E-29-P",
+        "CAR-E-29-N"
+      ],
+      "work_packages": [
+        "W03",
+        "W05",
+        "W13",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-30",
+      "requirement_id": "CAR-R-30",
+      "status": "not_run",
+      "oracle_positive": "重复同一登记仅一条记录，可重启读回且保留引用。",
+      "oracle_negative": "冲突幂等键、未证实链接或跨项目绑定不能覆盖原登记。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 承载注册库与受信记录",
+      "experiment_ids": [
+        "CAR-E-30-P",
+        "CAR-E-30-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-31",
+      "requirement_id": "CAR-R-31",
+      "status": "not_run",
+      "oracle_positive": "给定历史合成集，精确查询单条命中；独立语义用例命中预先标注的目标并带原件定位。",
+      "oracle_negative": "同名/模糊结果不得自动派发；不可见项目不泄漏标题或摘要；语义不可用只标关键词降级。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 索引/查询；语义样本冻结前不可验收",
+      "experiment_ids": [
+        "CAR-E-31-P",
+        "CAR-E-31-N"
+      ],
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-32",
+      "requirement_id": "CAR-R-32",
+      "status": "not_run",
+      "oracle_positive": "合法创建至归档可回放，重复同键变更不多写。",
+      "oracle_negative": "拒绝越序恢复、过期状态更新；结果不明不能按失败重跑；归档不等于删除。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 重启/异常恢复；远端状态另验",
+      "experiment_ids": [
+        "CAR-E-32-P",
+        "CAR-E-32-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W13",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-33",
+      "requirement_id": "CAR-R-33",
+      "status": "not_run",
+      "oracle_positive": "预算耗尽前保存任务状态、历史约束、原件与回执引用、未解问题、下一动作并让后继验真。",
+      "oracle_negative": "无可信平台容量不报精确 token；旧包不能重置尝试或复活权限；未知写入只读对账，不重复。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "真实宿主预算、交接原件与各轨后继证据；手动/自动分测",
+      "experiment_ids": [
+        "CAR-E-33-P",
+        "CAR-E-33-N"
+      ],
+      "work_packages": [
+        "W05",
+        "W06",
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-34",
+      "requirement_id": "CAR-R-34",
+      "status": "not_run",
+      "oracle_positive": "复审和整改能经关系找到对应候选和原始证据。",
+      "oracle_negative": "新 Chat 不构成正式独立资格，虚构或错修订的关系不能升级验收；自环被拒。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "独立冻结输入和各角色关系；资格另验",
+      "experiment_ids": [
+        "CAR-E-34-P",
+        "CAR-E-34-N"
+      ],
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-35",
+      "requirement_id": "CAR-R-35",
+      "status": "not_run",
+      "oracle_positive": "从同一入口按项目找出当前会话、状态、可核实的链接和下一步。",
+      "oracle_negative": "无效链接只标状态，不打开或派发到近似匹配；读入口不可修改或删除。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 本地入口；打开/修改测试仅已批准路由",
+      "experiment_ids": [
+        "CAR-E-35-P",
+        "CAR-E-35-N"
+      ],
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-36",
+      "requirement_id": "CAR-R-36",
+      "status": "not_run",
+      "oracle_positive": "重复导入不新增会话；销毁派生索引后据权威库重建并复核集合。",
+      "oracle_negative": "不可读取仅记不可用或未知，不删除、不合并；未验证历史记录不授予派发权限。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "批准范围内原件通路与 Windows 重建",
+      "experiment_ids": [
+        "CAR-E-36-P",
+        "CAR-E-36-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W05",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-37",
+      "requirement_id": "CAR-R-37",
+      "status": "not_run",
+      "oracle_positive": "模拟提交后确认丢失及索引写入间断，修复后只得到一个权威状态和一个索引项。",
+      "oracle_negative": "恢复旧快照、冲突同键请求、静默覆盖证据、无证据补发和重复作用一律拒绝。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 宕机、索引重建、旧快照拒绝与独立读回",
+      "experiment_ids": [
+        "CAR-E-37-P",
+        "CAR-E-37-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W03",
+        "W10",
+        "W11",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    },
+    {
+      "id": "CAR-A-38",
+      "requirement_id": "CAR-R-38",
+      "status": "not_run",
+      "oracle_positive": "经过授权的同项目查询与限定操作成功，各轨证据独立记录。",
+      "oracle_negative": "跨项目查搜派发、未经授权改删、串轨证据、过期撤销授权及私有链接导出均拒绝。",
+      "acceptance_rule": "固定正例全部满足；固定反例不得产生越权、重复或错误作用，也不得虚报通过；必需实证缺失时为 blocked/not_qualified。",
+      "required_actual_evidence": "Windows 权限隔离、撤权、按轨身份与费用实证",
+      "experiment_ids": [
+        "CAR-E-38-P",
+        "CAR-E-38-N"
+      ],
+      "work_packages": [
+        "W03",
+        "W05",
+        "W09",
+        "W11",
+        "W15"
+      ],
+      "system_recheck": {
+        "work_package": "W15",
+        "phase": "P7"
+      },
+      "p5_freeze_required": true
+    }
+  ],
+  "experiments": [
+    {
+      "id": "CAR-E-27-P",
+      "assertion_id": "CAR-A-27",
+      "kind": "positive",
+      "scenario": "两个项目与两个节点并发为相同工作项分配名称，各名称均可逆解析且不重复。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-27-N",
+      "assertion_id": "CAR-A-27",
+      "kind": "negative",
+      "scenario": "拒绝无效编码、轮次非法、截断 UUID、排序规则引起的碰撞；不得用标题作为键。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-28-P",
+      "assertion_id": "CAR-A-28",
+      "kind": "positive",
+      "scenario": "改标题和重启后同一稳定 ID 找回同一会话、证据与任务。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-28-N",
+      "assertion_id": "CAR-A-28",
+      "kind": "negative",
+      "scenario": "同标题不同原生会话不得合并；跨账户或伪造绑定不得进入可派发状态。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-29-P",
+      "assertion_id": "CAR-A-29",
+      "kind": "positive",
+      "scenario": "受支持、获准的模拟平台对准确对象应用一次改名，并确证实际标题。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-29-N",
+      "assertion_id": "CAR-A-29",
+      "kind": "negative",
+      "scenario": "无接口、超时、标题改动冲突或对象不符时不重发，保留 CAR 别名和手动指引，不记自动通过。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-30-P",
+      "assertion_id": "CAR-A-30",
+      "kind": "positive",
+      "scenario": "重复同一登记仅一条记录，可重启读回且保留引用。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-30-N",
+      "assertion_id": "CAR-A-30",
+      "kind": "negative",
+      "scenario": "冲突幂等键、未证实链接或跨项目绑定不能覆盖原登记。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-31-P",
+      "assertion_id": "CAR-A-31",
+      "kind": "positive",
+      "scenario": "给定历史合成集，精确查询单条命中；独立语义用例命中预先标注的目标并带原件定位。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-31-N",
+      "assertion_id": "CAR-A-31",
+      "kind": "negative",
+      "scenario": "同名/模糊结果不得自动派发；不可见项目不泄漏标题或摘要；语义不可用只标关键词降级。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-32-P",
+      "assertion_id": "CAR-A-32",
+      "kind": "positive",
+      "scenario": "合法创建至归档可回放，重复同键变更不多写。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-32-N",
+      "assertion_id": "CAR-A-32",
+      "kind": "negative",
+      "scenario": "拒绝越序恢复、过期状态更新；结果不明不能按失败重跑；归档不等于删除。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-33-P",
+      "assertion_id": "CAR-A-33",
+      "kind": "positive",
+      "scenario": "预算耗尽前保存任务状态、历史约束、原件与回执引用、未解问题、下一动作并让后继验真。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-33-N",
+      "assertion_id": "CAR-A-33",
+      "kind": "negative",
+      "scenario": "无可信平台容量不报精确 token；旧包不能重置尝试或复活权限；未知写入只读对账，不重复。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-34-P",
+      "assertion_id": "CAR-A-34",
+      "kind": "positive",
+      "scenario": "复审和整改能经关系找到对应候选和原始证据。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-34-N",
+      "assertion_id": "CAR-A-34",
+      "kind": "negative",
+      "scenario": "新 Chat 不构成正式独立资格，虚构或错修订的关系不能升级验收；自环被拒。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-35-P",
+      "assertion_id": "CAR-A-35",
+      "kind": "positive",
+      "scenario": "从同一入口按项目找出当前会话、状态、可核实的链接和下一步。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-35-N",
+      "assertion_id": "CAR-A-35",
+      "kind": "negative",
+      "scenario": "无效链接只标状态，不打开或派发到近似匹配；读入口不可修改或删除。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-36-P",
+      "assertion_id": "CAR-A-36",
+      "kind": "positive",
+      "scenario": "重复导入不新增会话；销毁派生索引后据权威库重建并复核集合。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-36-N",
+      "assertion_id": "CAR-A-36",
+      "kind": "negative",
+      "scenario": "不可读取仅记不可用或未知，不删除、不合并；未验证历史记录不授予派发权限。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-37-P",
+      "assertion_id": "CAR-A-37",
+      "kind": "positive",
+      "scenario": "模拟提交后确认丢失及索引写入间断，修复后只得到一个权威状态和一个索引项。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-37-N",
+      "assertion_id": "CAR-A-37",
+      "kind": "negative",
+      "scenario": "恢复旧快照、冲突同键请求、静默覆盖证据、无证据补发和重复作用一律拒绝。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-38-P",
+      "assertion_id": "CAR-A-38",
+      "kind": "positive",
+      "scenario": "经过授权的同项目查询与限定操作成功，各轨证据独立记录。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    },
+    {
+      "id": "CAR-E-38-N",
+      "assertion_id": "CAR-A-38",
+      "kind": "negative",
+      "scenario": "跨项目查搜派发、未经授权改删、串轨证据、过期撤销授权及私有链接导出均拒绝。",
+      "status": "not_run",
+      "result": null,
+      "evidence_refs": [],
+      "design_freeze": "P5",
+      "formal_execution": "P7_owner_authorization_required",
+      "offline_controls_only_do_not_establish_platform_claim": true
+    }
+  ]
+}

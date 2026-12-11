@@ -1,0 +1,184 @@
+{
+  "schema": "car_csm_work_plan_overlay_v1",
+  "revision": "CAR-REQ-ADD-001-R1",
+  "base_dag": "CAR-INIT-001-R2/06_WORK_PACKAGES.json",
+  "add_new_work_package": false,
+  "modify_existing_dependencies": false,
+  "implementation_authorized": false,
+  "affected_work_packages": [
+    {
+      "id": "W01",
+      "added_requirements": [
+        "CAR-R-27",
+        "CAR-R-28"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W02",
+      "added_requirements": [
+        "CAR-R-27",
+        "CAR-R-28",
+        "CAR-R-30",
+        "CAR-R-32",
+        "CAR-R-36",
+        "CAR-R-37"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W03",
+      "added_requirements": [
+        "CAR-R-29",
+        "CAR-R-37",
+        "CAR-R-38"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W05",
+      "added_requirements": [
+        "CAR-R-28",
+        "CAR-R-29",
+        "CAR-R-33",
+        "CAR-R-36",
+        "CAR-R-38"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W06",
+      "added_requirements": [
+        "CAR-R-32",
+        "CAR-R-33"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W07",
+      "added_requirements": [
+        "CAR-R-32",
+        "CAR-R-34"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W08",
+      "added_requirements": [
+        "CAR-R-30",
+        "CAR-R-33",
+        "CAR-R-34"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W09",
+      "added_requirements": [
+        "CAR-R-34",
+        "CAR-R-38"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W10",
+      "added_requirements": [
+        "CAR-R-30",
+        "CAR-R-31",
+        "CAR-R-33",
+        "CAR-R-35",
+        "CAR-R-36",
+        "CAR-R-37"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W11",
+      "added_requirements": [
+        "CAR-R-37",
+        "CAR-R-38"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W13",
+      "added_requirements": [
+        "CAR-R-29",
+        "CAR-R-31",
+        "CAR-R-32",
+        "CAR-R-35",
+        "CAR-R-36"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W15",
+      "added_requirements": [
+        "CAR-R-27",
+        "CAR-R-28",
+        "CAR-R-29",
+        "CAR-R-30",
+        "CAR-R-31",
+        "CAR-R-32",
+        "CAR-R-33",
+        "CAR-R-34",
+        "CAR-R-35",
+        "CAR-R-36",
+        "CAR-R-37",
+        "CAR-R-38"
+      ],
+      "state": "planned_not_authorized"
+    },
+    {
+      "id": "W16",
+      "added_requirements": [
+        "CAR-R-31",
+        "CAR-R-35"
+      ],
+      "state": "planned_not_authorized"
+    }
+  ],
+  "stage_plan": [
+    {
+      "stage": "P2",
+      "milestone": "能力边界研究",
+      "scope": "R02/R03 分轨和客户端；R05/R07 索引重建与交接语义；R08 设计样本及用户操作计数；不开真实平台操作。"
+    },
+    {
+      "stage": "P3",
+      "milestone": "Windows 安全准备",
+      "scope": "会话元数据与索引 ACL、派生数据、重建与恢复威胁模型；保留 P3 放行门。"
+    },
+    {
+      "stage": "P4",
+      "milestone": "架构与接口设计",
+      "scope": "CSM 实体、幂等、事件、使用范围、角色和能力适配；先设计本地、不冻结未验证平台端口。"
+    },
+    {
+      "stage": "P5",
+      "milestone": "验收设计",
+      "scope": "冻结语义样本/阈值、正负反例、独立 oracle 和证据类别；24 个新增种子全部 not_run。"
+    },
+    {
+      "stage": "P6.1",
+      "milestone": "本地基础优先",
+      "scope": "W01/W02/W03：命名、稳定 ID、登记和事件。W08/W10：原件链接绑定、手动交接、可恢复索引。依原 DAG 和授权，不增加循环。"
+    },
+    {
+      "stage": "P6.2",
+      "milestone": "可用入口",
+      "scope": "W06/W07/W09/W13：状态、关系、查询、历史接入、语义检索；先本地且不额外付费。未验证链接不得自动派发。"
+    },
+    {
+      "stage": "P6.3",
+      "milestone": "能力适配",
+      "scope": "W05/W11：只接获准且实证合格的接口；没有接口走本地别名、人工打开/改名/启动，标注人工模式。"
+    },
+    {
+      "stage": "P7",
+      "milestone": "逐轨原生验证",
+      "scope": "W15/W16：独立 Windows、正反例、重复和权限复验；A-manual、A-auto、B-programmatic 分轨。P8/P9 原发布和集成门不变。"
+    }
+  ],
+  "next": "CAR-CSM-P2-CAPABILITY-AND-ORACLE-DRAFT-001",
+  "existing_next_task_preserved": true
+}

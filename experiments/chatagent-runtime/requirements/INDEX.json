@@ -1,0 +1,45 @@
+{
+  "schema": "car_effective_requirements_index_v1",
+  "baseline": {
+    "id": "CAR-INIT-001-R2",
+    "sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+    "immutable": true,
+    "requirement_range": "CAR-R-01–26",
+    "index_member": "05_ACCEPTANCE.json"
+  },
+  "addenda": [
+    {
+      "id": "CAR-REQ-ADD-001",
+      "revision": "R1",
+      "module": "CSM",
+      "requirement_range": "CAR-R-27–38",
+      "canonical_delta": "CAR-REQ-ADD-001-R1/TRACE.json",
+      "architecture_overlay": "CAR-REQ-ADD-001-R1/ARCHITECTURE.md",
+      "work_plan_overlay": "CAR-REQ-ADD-001-R1/WORK-PLAN.json",
+      "state": "registered_not_implemented",
+      "prior_note": "research/CAR-CHAT-NAMING-INDEX-REQUIREMENT-20261211.md"
+    }
+  ],
+  "coverage": {
+    "baseline": {
+      "requirements": 26,
+      "assertions": 26,
+      "experiment_seeds": 52,
+      "work_packages": 16
+    },
+    "delta": {
+      "requirements": 12,
+      "assertions": 12,
+      "experiment_seeds": 24
+    },
+    "effective_catalog": {
+      "requirements": 38,
+      "assertions": 38,
+      "experiment_seeds": 76,
+      "work_packages": 16
+    }
+  },
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "rule": "Effective index adds CSM to every future applicable common release gate, without replacing baseline or granting phase/implementation/publish permission."
+}

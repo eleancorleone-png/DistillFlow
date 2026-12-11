@@ -11,5 +11,11 @@
     "B actual account authorization and credit safety",
     "P3, implementation, live trials"
   ],
-  "automatic_retry": false
+  "automatic_retry": false,
+  "csm_follow_on": {
+    "id": "CAR-CSM-P2-CAPABILITY-AND-ORACLE-DRAFT-001",
+    "status": "design_planned_no_live_execution",
+    "dependency": "review CSM traceability and capability/acceptance plan; existing hard gates unchanged",
+    "scope": "Read-only prepare exact per-surface capability probes and independent oracle; no deployment, paid operation or code implementation."
+  }
 }

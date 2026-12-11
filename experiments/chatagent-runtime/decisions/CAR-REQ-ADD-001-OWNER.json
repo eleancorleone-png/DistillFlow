@@ -1,0 +1,36 @@
+{
+  "id": "CAR-REQ-ADD-001",
+  "revision": "R1",
+  "decision": "register_csm_as_core_infrastructure",
+  "approval_time_utc": "2026-12-11T19:52:07Z",
+  "source": "Owner requirement authorization",
+  "scope": [
+    "requirements",
+    "architecture_planning",
+    "traceability",
+    "work_planning",
+    "isolated_github_archive"
+  ],
+  "excludes": [
+    "implementation",
+    "platform_permission_change",
+    "live_trial",
+    "extra_cost",
+    "phase_transition",
+    "formal_acceptance",
+    "PRD_unfreeze"
+  ],
+  "lineage": {
+    "baseline": "CAR-INIT-001-R2",
+    "baseline_archive_sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+    "prior_note": "research/CAR-CHAT-NAMING-INDEX-REQUIREMENT-20261211.md",
+    "prechange_branch_head": "7f3edc45e86f9dba811f4be796120bc2dc24c6d6"
+  },
+  "gates": {
+    "historical_independence": "unverified",
+    "formal_acceptance": false,
+    "prd_freeze": "HOLD",
+    "source_gap_w02": "insufficient_evidence",
+    "automatic_retry": false
+  }
+}
