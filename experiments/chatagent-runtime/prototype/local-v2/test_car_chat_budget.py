@@ -34,8 +34,8 @@ class BudgetTest(unittest.TestCase):
         self.assertEqual((p["status"],p["receipt_sha256"],p["tool_calls_admitted"]),("completed",r["receipt_id"],3))
     def test_authority_checked_before_budget(self):
         c=self.wrap()
-        self.assertEqual(c.dispatch(C,{},context=ServerContext("other"))["status"],"not_authorized")
-        self.assertEqual(c.checkpoint(context=ServerContext("other"))["status"],"not_authorized")
+        self.assertIsNone(c.dispatch(C,{},context=ServerContext("other")))
+        self.assertIsNone(c.checkpoint(context=ServerContext("other")))
         self.assertEqual(c.calls,0)
     def test_preflight_reserve_available_for_checkpoint(self):
         c=self.wrap(total_bytes=900)
@@ -65,7 +65,7 @@ class BudgetTest(unittest.TestCase):
         c=self.wrap()
         p=c.checkpoint(context=self.owner)
         self.assertEqual(p["status"],"model_checkpoint")
-        self.assertEqual(self.claim(c),p)
+        self.assertIsNone(self.claim(c))
         self.assertEqual(self.store.observe_phase("owner",self.task),"queued")
     def test_oversized_reply_quarantines_no_retry(self):
         c=self.wrap()
@@ -73,7 +73,7 @@ class BudgetTest(unittest.TestCase):
             p=self.claim(c)
             self.assertEqual(p["status"],"hold_unknown")
             self.assertNotIn("material",p)
-            self.assertEqual(self.claim(c),p)
+            self.assertIsNone(self.claim(c))
             self.assertEqual(claim.call_count,1)
     def test_unknown_after_commit_stays_held(self):
         c=self.wrap()
@@ -85,7 +85,7 @@ class BudgetTest(unittest.TestCase):
         with patch.object(self.mock,S,side_effect=lost) as call:
             p=c.dispatch(S,a,context=self.approval(a))
             self.assertEqual(p["status"],"hold_unknown")
-            self.assertEqual(c.dispatch(S,a,context=self.approval(a)),p)
+            self.assertIsNone(c.dispatch(S,a,context=self.approval(a)))
             self.assertEqual(call.call_count,1)
         self.assertEqual(self.store.observe_phase("owner",self.task),"done")
     def test_approval_demand_stops(self):
@@ -98,7 +98,7 @@ class BudgetTest(unittest.TestCase):
         c=self.wrap()
         with patch.object(self.mock,R) as runner:
             p=c.dispatch(R,{"task_id":"a"*32,"challenge":"f"*70000,"task_proof":"a"*64},context=self.owner)
-            self.assertEqual(p["status"],"invalid_arguments")
+            self.assertIsNone(p)
             runner.assert_not_called()
     def test_mismatched_output_never_escapes(self):
         c=self.wrap()
@@ -115,3 +115,10 @@ class BudgetTest(unittest.TestCase):
         p=self.claim(restarted)
         self.assertEqual(p["status"],"refused")
         self.assertEqual(self.store.observe_phase("owner",self.task),"claimed")
+
+    def test_terminal_reserve_only_emits_once(self):
+        c=self.wrap()
+        self.assertEqual(c.checkpoint(context=self.owner)["status"],"model_checkpoint")
+        for _ in range(20):
+            self.assertIsNone(c.checkpoint(context=self.owner))
+            self.assertIsNone(c.dispatch(C,{},context=self.owner))
