@@ -1,0 +1,53 @@
+{
+  "record": "CAR-PRIVATE-PROBE-ORIGIN-002-LIVE-001",
+  "recorded_at_utc": "2026-12-11T21:37:22Z",
+  "scope": "owner-private isolated synthetic fixture",
+  "source_worker_sha256": "fe7346f2089925d341df1d0e8f0852e16f85311c33d8b294a3ee474971e3220c",
+  "deployment": {
+    "status": "succeeded",
+    "site_version": 2,
+    "owner_only_allowlist_confirmed": true,
+    "has_mcp": false,
+    "existing_car_synthetic_site_modified": false
+  },
+  "browser_evidence": {
+    "method": "fresh GET and one approved form submission in authenticated Dot cloud browser",
+    "new_submissions": 1,
+    "automatic_retries": 0,
+    "previous_attempt": "origin_required; not replayed",
+    "response": {
+      "schema": "isolated-sites-app-permissions-v1",
+      "passed": true,
+      "tests": {
+        "no_capability": true,
+        "deny_observer_reservation": true,
+        "deny_other_slot": true,
+        "reserve_exact": true,
+        "no_original_before_write": true,
+        "deny_observer_mutation": true,
+        "deny_observer_revoke": true,
+        "write_exact": true,
+        "deny_duplicate": true,
+        "deny_wrong_slot_observation": true,
+        "deny_writer_observation": true,
+        "observe_no_mutation": true,
+        "original": true,
+        "revoke": true,
+        "deny_revoked_observer": true,
+        "deny_revoked_writer": true
+      },
+      "synthetic_effects": 1,
+      "actual_platform_observer_identity_proved": false,
+      "persistent_effects": 0,
+      "formal_l2": false
+    }
+  },
+  "limits": {
+    "independent_platform_identity": "unverified",
+    "persistent_whole_slot_readback": "not_run",
+    "ordinary_chat_live_trial": "not_run",
+    "formal_l2": "not_accepted",
+    "target_car_site_untouched": true
+  },
+  "next": "Prepare a separately held, scoped read-only witness and its independent original readback; no live CAR trial under this receipt."
+}
