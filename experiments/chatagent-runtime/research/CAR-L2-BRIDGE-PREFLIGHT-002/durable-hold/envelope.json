@@ -1,0 +1,37 @@
+{
+  "a": {
+    "binding": {
+      "attempt_id": "fixture-attempt-web",
+      "challenge": "d794f93c13ea07067e18c966143b0a3b236319f373cec3444d81cea5856fd0c6",
+      "session_id": "fixture-web-session",
+      "surface": "ordinary_web",
+      "task_id": "fixture-task-web"
+    },
+    "receipt_sha256": "4e2f84b888be9566bded59bbacedbfcefacca89330d18934ea13779b494d5528"
+  },
+  "csm": {
+    "effect_slot": "syn-joint-counter",
+    "read_attempt_ref": "syn-original-attempt",
+    "read_receipt_ref": "syn-original-receipt",
+    "return_ref": "syn-original-return",
+    "session": "00000000-0000-4000-8000-000000000001",
+    "task": "syn-joint-task"
+  },
+  "recovery": {
+    "binding": {
+      "action": "synthetic.increment",
+      "attempt": "attempt-001",
+      "auth_epoch": 7,
+      "caller": "fixture-owner",
+      "destination": "synthetic-counter-001",
+      "params_sha": "2c5f28bf1e8d3e071e067f175a8b6f728081245b9b8313a9cce44a5aeff3f246",
+      "project": "CAR-fixture",
+      "runner_epoch": 11,
+      "task": "task-001",
+      "track": "A-synthetic",
+      "version": 1
+    },
+    "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c"
+  },
+  "schema": "car_offline_joint_envelope_v1"
+}

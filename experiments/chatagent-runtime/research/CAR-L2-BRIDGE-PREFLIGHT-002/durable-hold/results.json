@@ -1,0 +1,288 @@
+{
+  "baseline": "cc6c5dc174b4c46cb5b789f0d07483c263c48c08",
+  "cases": [
+    {
+      "case": "wrong-terminal",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_A_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 1,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "CLOSED_ORIGINAL",
+        "reason_history": [
+          "HOLD_A_BINDING"
+        ],
+        "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "recovery_source_open_intents": 1,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "EXACT"
+    },
+    {
+      "case": "wrong-a-receipt",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_A_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_A_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "HOLD_A_BINDING"
+    },
+    {
+      "case": "wrong-read-ref",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 1,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "CLOSED_ORIGINAL",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "recovery_source_open_intents": 1,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "EXACT"
+    },
+    {
+      "case": "self-consistent-read-splice",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "HOLD_CSM_BINDING"
+    },
+    {
+      "case": "read-revoked",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "HOLD_CSM_READ"
+    },
+    {
+      "case": "stale-read-grant",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 1,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "CLOSED_ORIGINAL",
+        "reason_history": [
+          "HOLD_CSM_READ"
+        ],
+        "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "recovery_source_open_intents": 1,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "EXACT"
+    },
+    {
+      "case": "wrong-envelope",
+      "cold_hold": {
+        "attempt_count": 1,
+        "blocked_selector_count": 0,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 0,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "HOLD_UNKNOWN",
+        "reason_history": [
+          "HOLD_CSM_BINDING"
+        ],
+        "receipt_sha256": null,
+        "recovery_source_open_intents": 0,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "HOLD_CSM_BINDING"
+    },
+    {
+      "case": "execution-revoked",
+      "cold_hold": null,
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 1,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "CLOSED_ORIGINAL",
+        "reason_history": [],
+        "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "recovery_source_open_intents": 1,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "EXACT"
+    },
+    {
+      "case": "exact",
+      "cold_hold": null,
+      "final_state": {
+        "attempt_count": 1,
+        "blocked_selector_count": 3,
+        "closure_count": 1,
+        "effect_count": 1,
+        "endpoint_intents": 1,
+        "phase": "CLOSED_ORIGINAL",
+        "reason_history": [],
+        "receipt_sha256": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "recovery_source_open_intents": 1,
+        "retry_count": 0
+      },
+      "initial_effect_exit": 77,
+      "promotion": false,
+      "result": "EXACT"
+    }
+  ],
+  "formal_acceptance": false,
+  "join_sha256": "37707e831dcfeb5d1da64bc7ebbcd0423f76e4ed47dd0479793b38df23e065e4",
+  "passed": 9,
+  "phase_transition": false,
+  "promotion": false,
+  "schema": "car_joint_durable_upstream_hold_v1",
+  "tests": 9
+}

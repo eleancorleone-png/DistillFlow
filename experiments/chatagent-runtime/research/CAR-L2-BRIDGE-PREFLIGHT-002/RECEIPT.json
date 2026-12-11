@@ -1,0 +1,50 @@
+{
+  "schema": "car_l2_bridge_preflight_002_v1",
+  "baseline": "cc6c5dc174b4c46cb5b789f0d07483c263c48c08",
+  "scope": "research prototypes and official-document capability analysis",
+  "review": "bounded_offline_pass",
+  "independent_review_model_requested": "gpt-6.2-astra",
+  "independent_review_reasoning_requested": "high",
+  "original_witness_implementation_model_requested": "gpt-6.2-sol",
+  "actual_runtime_models": "unverified",
+  "same_session_tool_correlation": "documented_candidate_not_measured_here",
+  "exact_native_android_web_binding": "HOLD",
+  "independent_actual_original_read_authority": "unverified",
+  "witness": {
+    "cases": 13,
+    "result": "independent_pass",
+    "trust": "synthetic input only"
+  },
+  "durable_hold": {
+    "cases": 9,
+    "replay": "independent_byte_identical",
+    "durable_pre_ack_hold_cases": 7,
+    "effect_count_per_case": 1,
+    "endpoint_retries": 0,
+    "no_open": "control-flow and fixture audit, not OS attestation"
+  },
+  "formal_l2": "not_run",
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false,
+  "paid_work_started": false,
+  "windows_host_accessed": false,
+  "live_test_started": false,
+  "limitations": [
+    "The durable HOLD bridge uses fixed projections, not actual A/CSM or the separate witness runtime.",
+    "Current exposed plugin operations provide no independent scoped original-reader tool; no permissions changed.",
+    "Recovery observes its fixed local target with a fixture counter, not the live whole-slot read contract."
+  ],
+  "next": "Prepare and verify a separately authorized reader for the exact allowed synthetic authority and a supported Native/UI witness enrollment; no live launch until both are scoped and verified.",
+  "sha256": {
+    "binding/BINDING-AND-WITNESS.md": "54adcaaa2a6d39854d315e8ab9a8bca80ea415a0b735f76e0c3237bff1f8ea54",
+    "witness-r2/original_witness.py": "0ca94e115237acf98488163f0a4b7bc237110be6f13edb5fb9783b8a5b0a88b7",
+    "witness-r2/test_original_witness.py": "7229e1c6eb6b61ab7bc00844cfe7f6723adf124ba4f21e450f5b0a4c0f03e8cc",
+    "durable-hold/README.md": "23c31d033e3e466ffda5a9fde00e12dd2362a5ad5ff5f3562ff0e1524c1a0c60",
+    "durable-hold/SHA256SUMS": "6946bad05712068ca57978553fa92dd7e55ead15bd8610effe4d751f2ee428a4",
+    "durable-hold/hold_bridge.py": "c4321dea1272baf191d910d4cf90cc3002d186f617bb09316e1b3ab5675ad041",
+    "durable-hold/car_recovery_oracle.py": "40e947f62798c81e79269e6cdd2b94f64e7e4af620159b2b5eeceb961b7bf3df",
+    "durable-hold/envelope.json": "9a251cc6ff22a3dab7eba72b8f624e87ded750c0c963e16051e13fac07ccdb35",
+    "durable-hold/results.json": "6af7adbf2001cf4b56ea6358138d3d68fd560f9f82608fdfb42c27198e119e4b"
+  }
+}
