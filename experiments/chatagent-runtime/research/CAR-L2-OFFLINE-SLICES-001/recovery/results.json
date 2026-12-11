@@ -1,0 +1,813 @@
+{
+  "baseline": "a6ab17a911d9baada0b4027dd1bdf304d3a9df49",
+  "cases": [
+    {
+      "effect_child_exit": 77,
+      "id": "exact",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 1,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 1,
+        "receipt_sha": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "retry_count": 0,
+        "state": "CLOSED_ORIGINAL"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "EXACT",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "unavailable",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          }
+        ],
+        "read_open_intent": 0,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "UNAVAILABLE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "UNAVAILABLE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "missing_source",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "missing",
+            "kind": "read_open_intent"
+          },
+          {
+            "detail": "missing",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 2,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "UNAVAILABLE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "UNAVAILABLE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "foreign_exact_store",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 2,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "FOREIGN_OR_DAMAGED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "FOREIGN_OR_DAMAGED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "cloned_ledger",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "clone",
+            "kind": "read_open_intent"
+          },
+          {
+            "detail": "clone",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 2,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "UNTRUSTED_SOURCE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "UNTRUSTED_SOURCE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "damaged_receipt",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 2,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "FOREIGN_OR_DAMAGED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "FOREIGN_OR_DAMAGED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "read_revoked",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 8,
+          "execute": false,
+          "read": false,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          }
+        ],
+        "read_open_intent": 0,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "READ_DENIED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "READ_DENIED",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "post_commit_revoke",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 1,
+        "current": {
+          "auth_epoch": 8,
+          "execute": false,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 1,
+        "receipt_sha": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "retry_count": 0,
+        "state": "CLOSED_ORIGINAL"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "EXACT",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "post_commit_stale_runner",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 1,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 12
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 1,
+        "receipt_sha": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "retry_count": 0,
+        "state": "CLOSED_ORIGINAL"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "EXACT",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 78,
+      "id": "pre_commit_revoke",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 8,
+          "execute": false,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 0,
+        "endpoint_denied": 1,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_denied"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          }
+        ],
+        "read_open_intent": 0,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "BLOCKED_STALE_OR_REVOKED"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "BLOCKED_STALE_OR_REVOKED"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "BLOCKED_STALE_OR_REVOKED"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 78,
+      "id": "pre_commit_stale_runner",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 0,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 12
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 0,
+        "endpoint_denied": 1,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_denied"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          }
+        ],
+        "read_open_intent": 0,
+        "receipt_sha": null,
+        "retry_count": 0,
+        "state": "BLOCKED_STALE_OR_REVOKED"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "BLOCKED_STALE_OR_REVOKED"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "BLOCKED_STALE_OR_REVOKED"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "unknown_then_exact",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 1,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 1,
+        "receipt_sha": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "retry_count": 0,
+        "state": "CLOSED_ORIGINAL"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "UNAVAILABLE",
+          "promotion": false,
+          "state": "HOLD_UNKNOWN"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "EXACT",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "effect_child_exit": 77,
+      "id": "parallel_exact",
+      "observed": {
+        "attempt_count": 1,
+        "closures": 1,
+        "current": {
+          "auth_epoch": 7,
+          "execute": true,
+          "read": true,
+          "runner_epoch": 11
+        },
+        "dispatch_blocked": 3,
+        "effect_count": 1,
+        "endpoint_denied": 0,
+        "endpoint_intent": 1,
+        "events": [
+          {
+            "detail": "attempt-001",
+            "kind": "endpoint_intent"
+          },
+          {
+            "detail": "same_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_key",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "new_runner",
+            "kind": "dispatch_blocked"
+          },
+          {
+            "detail": "target",
+            "kind": "read_open_intent"
+          }
+        ],
+        "read_open_intent": 1,
+        "receipt_sha": "d875e1d7b1b589259500fae873c583c700baf2cb2af207621bf6df9f1240686c",
+        "retry_count": 0,
+        "state": "CLOSED_ORIGINAL"
+      },
+      "passed": true,
+      "promotion": false,
+      "recovery": [
+        {
+          "execute_allowed": false,
+          "observation": "EXACT",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        },
+        {
+          "execute_allowed": false,
+          "observation": "NO_NEW_READ",
+          "promotion": false,
+          "state": "CLOSED_ORIGINAL"
+        }
+      ]
+    }
+  ],
+  "fixture_count": 13,
+  "formal_acceptance": false,
+  "passed": 13,
+  "promotion": false,
+  "python": "3.12.16",
+  "runtime": "linux",
+  "schema": "car_l2_synthetic_recovery_oracle_v1",
+  "sqlite": "3.53.1"
+}

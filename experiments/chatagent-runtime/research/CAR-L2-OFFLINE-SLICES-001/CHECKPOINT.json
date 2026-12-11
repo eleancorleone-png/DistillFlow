@@ -1,0 +1,55 @@
+{
+  "schema": "car_offline_parallel_receipt_v1",
+  "baseline": "a6ab17a911d9baada0b4027dd1bdf304d3a9df49",
+  "state": "verified_partial_wave",
+  "release": "HOLD",
+  "formal_acceptance": false,
+  "phase_transition": false,
+  "live_trial": false,
+  "windows_host_accessed": false,
+  "work_codex_paid_tasks_started": false,
+  "model_actual": "unverified",
+  "lanes": {
+    "recovery": {
+      "status": "bounded_linux_synthetic_recovery_pass",
+      "independent_cases": 13,
+      "exact_replay": true,
+      "limits": [
+        "same-UID trusted temp stores; not external exactly-once",
+        "whole-store SQLite error requires persistent hold in next revision",
+        "effect and exact receipt corroboration before closure needs next revision"
+      ]
+    },
+    "track_a": {
+      "status": "bounded_structural_fixture_pass",
+      "independent_tests": 16,
+      "extra_negative": "foreign challenge rejected",
+      "provenance_verified": false
+    },
+    "windows": {
+      "status": "offline_contract_reviewed",
+      "launch_allowed": false,
+      "native_host": "not_run",
+      "ordinary_desktop": "not_run",
+      "planned_witnesses": 7
+    },
+    "csm": {
+      "status": "targeted_changes_in_progress",
+      "initial_cases": 23,
+      "required": [
+        "bind exact receipt in read grant",
+        "bind exact frozen card in start grant"
+      ]
+    }
+  },
+  "sha256": {
+    "recovery/README.md": "8c83ebbbf80880b41669a0ceddaa8aba7934310fafae765959fefb47b8d13fbe",
+    "recovery/car_recovery_oracle.py": "810094e79700badb515f304f9d95d0d2c41f7e5154d6615edf2801679aba1f93",
+    "recovery/results.json": "4adaa16087fc8423f4e4ccc37773a4708caa9ab7a7f620d2994e5e3a47c71959",
+    "recovery/SHA256SUMS": "d3366709b29df279b803542683ec7b9fbc4fc900d4aea71bc148532f45e8c8db",
+    "track-a/intake.py": "393a4b636c40321f58b10eba0979e0f44b47f8bb0207e6cad62aea4234d2cf74",
+    "track-a/test_intake.py": "215409cbe7195e1353e9da4d9802be9f39fefb5225249b714a7c8c3957087688",
+    "windows/READINESS.md": "3aeae1873570e1e4a2b733af4bec288801bf3e0dc0abb941c57f7dd078d9916b",
+    "windows/EVIDENCE-CONTRACT.json": "dcc3bf7de1f4e552d5c96be80e581128ae915b008168b291999de1c04fc01161"
+  }
+}

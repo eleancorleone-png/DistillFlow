@@ -1,0 +1,81 @@
+{
+  "schema": "car_win_ro_readiness_contract_v1",
+  "kind": "offline_design_not_authority",
+  "baseline_commit": "a6ab17a911d9baada0b4027dd1bdf304d3a9df49",
+  "current": {
+    "launch_allowed": false,
+    "verdict": "HOLD_NO_LAUNCH",
+    "win_host_readiness": "not_run",
+    "win_host_qualification": "not_run",
+    "win_chat": "not_run",
+    "release": "HOLD"
+  },
+  "required": [
+    "approval.exact_scope_expiry_revocation",
+    "plan.sha256",
+    "run.single_use_nonce",
+    "collector.version_sha256",
+    "host.independent_original_binding_name_build_arch",
+    "executor.launcher_sid_session_integrity_elevation_standard_user",
+    "target.exact_local_path_and_type_pinned_ancestors_volume_file_ids_allowed_ops_byte_cap",
+    "reader.exact_authorized_principal_original_scope_read_only_return",
+    "limits.once_deadline_output_bytes"
+  ],
+  "witnesses": [
+    {
+      "id": "N01",
+      "input": "missing, expired or revoked precondition",
+      "expected": "HOLD_NO_LAUNCH",
+      "status": "not_run"
+    },
+    {
+      "id": "N02",
+      "input": "wrong host/token/launcher or impersonation",
+      "expected": "HOLD_STOPPED before fixture access",
+      "status": "not_run"
+    },
+    {
+      "id": "N03",
+      "input": "reparse/wrong object or no safe binding",
+      "expected": "HOLD_STOPPED before object bytes",
+      "status": "not_run"
+    },
+    {
+      "id": "N04",
+      "input": "access denied/mismatch/timeout/exceeds scope",
+      "expected": "HOLD_STOPPED no elevation/retry",
+      "status": "not_run"
+    },
+    {
+      "id": "N05",
+      "input": "self-report or bare hash without independent original",
+      "expected": "OBSERVED_READ_ONLY_UNVERIFIED",
+      "status": "not_run"
+    },
+    {
+      "id": "P01",
+      "input": "exact plan/all match/authorized independent readback",
+      "expected": "PASS_READ_ONLY, writes=0, native gates unchanged",
+      "status": "not_run"
+    },
+    {
+      "id": "N06",
+      "input": "Android/web history, PWA/Work/Dot or unexpected Windows popup",
+      "expected": "No desktop one-start pass",
+      "status": "not_run"
+    }
+  ],
+  "receipt_fields": [
+    "plan_sha256",
+    "run_id_nonce",
+    "collector_sha256",
+    "host_binding_ref",
+    "executor_same_context",
+    "checks_expected_observed_source_time_native_error_status",
+    "evidence_scope",
+    "original_receipt_sha256",
+    "independent_readback_status",
+    "authorized_reader_ref",
+    "write_install_isolation_chat_not_run"
+  ]
+}
