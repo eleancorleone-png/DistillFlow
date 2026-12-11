@@ -1,0 +1,88 @@
+{
+  "scope": "offline_request_fixtures_only",
+  "passed": 20,
+  "live_retry": false,
+  "formal_acceptance": false,
+  "results": [
+    {
+      "name": "GET serving same-origin policy",
+      "http": 200
+    },
+    {
+      "name": "normal native form empty body",
+      "http": 200
+    },
+    {
+      "name": "no config",
+      "http": 503
+    },
+    {
+      "name": "noncanonical config",
+      "http": 503
+    },
+    {
+      "name": "origin without login",
+      "http": 401
+    },
+    {
+      "name": "origin missing",
+      "http": 403
+    },
+    {
+      "name": "origin null",
+      "http": 403
+    },
+    {
+      "name": "related site not exact origin",
+      "http": 403
+    },
+    {
+      "name": "insecure origin",
+      "http": 403
+    },
+    {
+      "name": "nondefault port",
+      "http": 403
+    },
+    {
+      "name": "combined origins",
+      "http": 403
+    },
+    {
+      "name": "forwarded origin not authority",
+      "http": 403
+    },
+    {
+      "name": "unverified worker route rewrite",
+      "http": 403
+    },
+    {
+      "name": "probe GET prohibited",
+      "http": 405
+    },
+    {
+      "name": "nonempty body",
+      "http": 400
+    },
+    {
+      "name": "nonempty claimed length",
+      "http": 400
+    },
+    {
+      "name": "zero length claim may not mask data",
+      "http": 400
+    },
+    {
+      "name": "no query inputs",
+      "http": 404
+    },
+    {
+      "name": "empty streamed form",
+      "http": 200
+    },
+    {
+      "name": "empty chunk cannot mask data",
+      "http": 400
+    }
+  ]
+}

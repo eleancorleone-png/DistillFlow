@@ -1,0 +1,22 @@
+{
+  "schema": "car_origin_private_probe_r2_review_v1",
+  "baseline": "91d6744920cf75b7abc90e5e2f2312ae314718d9",
+  "observed_v1": "origin_required",
+  "observed_request_origin": "unverified",
+  "prior_request_repeated": false,
+  "new_version_deployed": false,
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false,
+  "work_codex_paid_started": false,
+  "private_access_widened": false,
+  "test": "independent_offline_node_20_of_20_byte_identical",
+  "review_requested_model": "gpt-6.2-astra",
+  "review_requested_reasoning": "high",
+  "runtime_model_unverified": true,
+  "hashes": {
+    "worker.mjs": "fe7346f2089925d341df1d0e8f0852e16f85311c33d8b294a3ee474971e3220c",
+    "regressions.mjs": "12fcbec065f554268a0064e4cc4f7ae73d352aba3cd5ae842d50c7806565ecfe",
+    "results.json": "4ff263810bb8053c67bef736423519923063794f0f64ec13464ac52c56c13bef"
+  }
+}
