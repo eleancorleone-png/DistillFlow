@@ -1,0 +1,3 @@
+# CAR P2 — Android receipt persistence readback
+
+Owner submitted a result attributed to the Android ordinary Chat pilot. A separate Dot read-only query of the private Site database returned one total row, one exact matching task identifier, an exact SHA-256 field match, and no more pages. No claim, compute, or submit operations were started by Dot. This confirms live persisted receipt readback; no explicit replay test occurred. Observed client attribution is Owner-reported, whether a second confirmation was needed is pending, and per-stage log correlation was not verified. Web and Windows remain not_run. Do not include the private endpoint, account identifiers, task identifier, challenge, proof, or receipt contents in this public record.
