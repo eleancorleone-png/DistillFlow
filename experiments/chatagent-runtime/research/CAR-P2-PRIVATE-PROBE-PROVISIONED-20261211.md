@@ -1,0 +1,3 @@
+# CAR P2 — private probe provisioned
+
+The owner used Work to create one Site. Read-only platform inspection found an active private publication, custom access with one allowed account and no group, external visitor, or editor, and a provisioned MCP plugin. Tool schemas are discoverable for `claim_synthetic_task`, `run_fixed_test`, and `submit_verifiable_receipt`. Tool effects, independent backing receipt, and Android ordinary Chat invocation are not yet verified. No tool was executed by Dot. Owner is to start one Android ordinary Chat run and stop if any further approval is required. Browser/Windows trials remain not_run. Do not publish the private site link, credentials, or evidence payloads.
