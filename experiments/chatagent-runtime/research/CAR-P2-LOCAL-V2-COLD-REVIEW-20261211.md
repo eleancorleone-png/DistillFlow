@@ -1,0 +1,5 @@
+# CAR local-v2 — cold independent source review
+
+Reviewed pinned integration `c8edbda1b4946a4d7de45a1723b211ff65c98f37`, six originals. Verdict: PASS_BOUNDED_STATIC for the reviewed local-v2 behaviors. Independent reviewer verified exact-byte receipt validation, nanosecond admission deadline, owner-only read-only phase lookup, and process-local unknown-outcome latch after submitted/failed readback. Author 24/24 file-backed tests remain author evidence, not independently rerun. No live connection, Windows run, real transport failure or restart acceptance. Old pilot untouched.
+
+Next: a separate private pilot adapter and one ordinary Chat task after setup. Before live use bind authenticated caller/owner at the server, define tool write annotations and preauthorization boundary, and split recovery from retry. Verify the recovered status via read-only route; missing/ambiguous evidence prohibits repeat effects. Preserve one-start and stop if more approval is necessary. Do not overwrite the existing pilot or widen existing grants. Windows remains deferred; no unattended scheduling or new quota use authorized by this review.
