@@ -1,0 +1,52 @@
+{
+  "fixture_scope_only": true,
+  "live_ui_observed": false,
+  "formal_acceptance": false,
+  "passed": 11,
+  "results": [
+    {
+      "id": "clean synthetic trace",
+      "status": "SYNTHETIC_ONLY_MATCH"
+    },
+    {
+      "id": "popup needs second action",
+      "status": "HOLD_INTERACTION"
+    },
+    {
+      "id": "owner gesture after start",
+      "status": "HOLD_INTERACTION"
+    },
+    {
+      "id": "switch session in capture",
+      "status": "HOLD_INTERACTION"
+    },
+    {
+      "id": "recording gap",
+      "status": "HOLD_INTERACTION"
+    },
+    {
+      "id": "invalid partial sequence",
+      "status": "HOLD_CAPTURE_CHAIN"
+    },
+    {
+      "id": "wrong tab at terminal",
+      "status": "HOLD_CAPTURE_CHAIN"
+    },
+    {
+      "id": "wrong receipt visible",
+      "status": "HOLD_TERMINAL_BINDING"
+    },
+    {
+      "id": "same clip only owner report",
+      "status": "HOLD_INDEPENDENT_READBACK"
+    },
+    {
+      "id": "receipt count insufficient",
+      "status": "HOLD_INDEPENDENT_READBACK"
+    },
+    {
+      "id": "unknown round trip instead of final",
+      "status": "HOLD_CAPTURE_CHAIN"
+    }
+  ]
+}

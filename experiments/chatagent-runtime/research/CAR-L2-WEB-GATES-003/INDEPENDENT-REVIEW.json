@@ -1,0 +1,39 @@
+{
+  "schema": "car_l2_web_gates_003_receipt_v1",
+  "baseline": "384dcb38fc4873924d621ba0726b17a519f520b3",
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false,
+  "launch_allowed": false,
+  "real_permissions_changed": false,
+  "real_test_started": false,
+  "requested_review_model": "gpt-6.2-astra",
+  "requested_effort": "high",
+  "actual_model": "unverified",
+  "independent_replay": {
+    "reader_fixture_with_file": 5,
+    "ui_constructed_trace_fixtures": 11,
+    "ui_results_byte_identical": true
+  },
+  "host_feasibility": {
+    "native_same_web_observation": "candidate_requires_consent_and_witness_continuity_probe",
+    "history_connector_origin_or_click": "not_exposed",
+    "owner_projection": "historical_bounded_readback_only",
+    "application_read_grant": "candidate_with_existing_owner_gate_unverified",
+    "sites_native_read_principal": "not_verified",
+    "bypass_or_editor_role": "excluded"
+  },
+  "limitations": [
+    "Reader HMAC and keys are fixture only; no live principal or attestation.",
+    "The snapshot pins its exact bytes, row/slot/plan hash/receipt SHA; attempt and version are outer independently supplied pins, not independently sourced native row fields.",
+    "Read operation checks expiry, re-verification checks epoch/revocation but is not proof of current post-expiry grant validity.",
+    "UI events and result tags are fabricated test samples. Replays only test logic, not live screen capture or product/tool authority."
+  ],
+  "proposed_next": "One isolated privately published synthetic observer authorization calibration, if separately owner-authorized; retain existing site, no purchased credits or live Chat run. Confirm one role reads one sealed slot and cannot write/claim/read another, and that dedicated Web witness can observe the same test tab. If role/visibility cannot be verified, no Owner run.",
+  "sha256": {
+    "GATE-DECISION.md": "96727dff963e3773b34c98056844b8a92bb1fc855cc024a138a9df5909a0c274",
+    "ui-results.json": "9ab87f2162e6b7d66e4592f0bed9cf928a175d7c4c0d5aef225ce82074df7f37",
+    "ui-witness-fixtures.cjs": "ffc3a2b56ce36b2332dc90574c3e1f8a2f39b293cf8c9a9061f61a7dab8a258d",
+    "reader_witness.py": "829f5fc82e19ac15483e8b2c0081fb8861634ae56b59915d01cf5828649e4ecc"
+  }
+}
