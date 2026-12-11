@@ -1,0 +1,3 @@
+# CAR local-v2 offline candidate
+
+Original local-v1 is unchanged. Independent review verified pinned originals and did not run file-backed probes. This delta validates stored receipt bytes before replay, rejects non-canonical or altered receipts, adds owner-scoped read-only phase lookup, and uses finer-grained time admission; disallows implicit migration of the old-format store. 17/17 author-run cloud Linux regressions. The lease deadline is checked at admission inside the transaction, not exact commit time. Time rollback, persistent adapter identity and proof custody, production deployment and independent acceptance are outside scope. No restored snapshot may be treated as authorization. Nothing has been installed or connected to the live Chat plugin.
