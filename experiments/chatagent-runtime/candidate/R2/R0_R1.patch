@@ -1,0 +1,2722 @@
+--- R0/00_README.md
++++ R1/00_README.md
+@@ -1,10 +1,10 @@
+-# CAR-INIT-001 / ChatAgent Runtime — 立项包 R0
+-日期：2026-12-11；状态：proposed / owner_decision_pending。
++# CAR-INIT-001 / ChatAgent Runtime — 立项包 R1
++日期：2026-12-11；状态：R1 整改候选 / awaiting independent IR-002；PD-01～08 已批准，PRD 未冻结，P2 未授权。
+ 
+ ## 使用方式
+-1. 从 01_CHARTER_PRD.md 和 02_ROADMAP.md 开始，确认 PD-01 至 PD-08；未批准前，本包不是正式 PRD 或执行授权。
++1. 从 01_CHARTER_PRD.md 和 02_ROADMAP.md 开始，核对已批准 PD-01 至 PD-08 与 OWNER_DECISION.json；本包仍不是正式 PRD 或后续阶段执行授权。
+ 2. 以 STATE.json 为初始进度；只有真实 Owner 决策和受权归档才能变更状态。
+-3. NEXT_TASK.json 是拟议任务，不自动执行。批准 P0/P1 后才能授权 P2 研究工作。
++3. NEXT_TASK.json 仅提出 IR-002，不自动执行。IR-002 通过后仍须 Owner 单独冻结 PRD 并授权 P2。
+ 4. 03_RESEARCH.md、04_ARCHITECTURE.md、05_ACCEPTANCE.json、06_WORK_PACKAGES.json 为初稿，不冻结接口、不声称技术选型完成。
+ 5. 所有研究、代码、测试与正式运行分别授权；旧实验保持冻结。不覆盖 DistillFlow V1.0，不把 CAR 变为其发布依赖。
+ 6. 07_GOVERNANCE.md 规定每次任务的交付、审查、证据与停点。08_RECEIPT_TEMPLATE.json 供各执行/复审者复制。
+@@ -18,3 +18,6 @@
+ - MCP 候选参考（P2 重新核验）：https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+ 
+ 本包生成时未授权实际模型调用、未运行候选、未写入 GitHub、未修改旧实验或 V1。
++
++## R1 来源与变更边界
++原始 R0 ZIP 与独立复审原件绑定于 OWNER_DECISION.json；附带原样 CAR-P1-PRD-IR-001.json。仅整改 CAR-IR001-01～07，非阻塞 CAR-IR001-A01/A02 留待后续授权；不与此前同对话 IR001-01～08 编号混用。HISTORICAL_CONSTRAINTS.json、FINDING_CLOSURE.json、CHANGELOG_R0_R1.md、R0_R1.patch 与 STATIC_CHECKS.json 为本轮交接证据；关闭映射为候选自查，非独立关闭。历史 W02 私有原件 insufficient_evidence，禁止复用候选或声称完整继承。
+--- R0/01_CHARTER_PRD.md
++++ R1/01_CHARTER_PRD.md
+@@ -1,9 +1,9 @@
+-# CAR-PRD-001 / V1.0-draft R0
++# CAR-PRD-001 / V1.0-draft R1
+ 状态：proposed，唯一正式需求基线须由 Owner 确认后生成；现在不得称 V1.0 已冻结。
+ ## 目标与非目标
+ 个人版 Windows 本地优先的通用 Agent Runtime，首要场景是 AI 软件开发。模型负责推理，运行时负责可信状态、工具、权限、恢复和多角色编排。无需依赖 DistillFlow、Dot、Work 或 Codex 的实际运行；开发工具是否允许由 Owner 单独批准。后期接入 DistillFlow 但不改变其 V1 PRD 或 W07。默认无额外付费 API、无自动购 credits、无平台绕过；不保证等同 Dot 的模型、原生子代理、可用性、额度或质量。非目标：商业 SaaS、多用户云端、真实生产部署、无人监督高风险操作、模型训练、L5 自我修改、真实金融执行。
+ 
+-## Owner 决策（拟议默认；必须签核）
++## Owner 决策（PD-01～08 已批准，原文保留）
+ | ID | 决策 | 建议 |
+ |---|---|---|
+ | PD-01 | 定位 | 个人 AI 编程，通用扩展能力；商业化非 V1 |
+@@ -16,36 +16,49 @@
+ | PD-08 | 放行 | 一阶段一授权；低风险已批准任务可批量；正式能力升级与费用授权不得自动推定 |
+ 
+ ## 需求（26 项草案）
+-优先级：01–18、21–22、25 为核心；19–20、23–24、26 在 V1 发布前同样必须验证。可选平台路线须单独声明；若一轨不可用，不得宣称该轨验收，也不能无 Owner 变更把双轨目标改为单轨。
++优先级仅用于 MVP 开发顺序：01–18、21–22、25 为核心；19–20、23–24、26 在 V1 发布前同样必须验证。全部 26 项为 V1 必需；按轨道适用性验证，不适用必须有明确理由且不能省略目标轨必需能力。MVP/离线原型只可标限定演示，不是 V1 发布或正式验收。若一轨不可用，不得宣称该轨验收，也不能无 Owner 变更把双轨目标改为单轨。
+ 
+ | ID | 要求 | 边界 |
+ |---|---|---|
+-| CAR-R-01 | 双轨模型接入 | A/B 独立适配；能力矩阵驱动选择；禁止伪装普通 Chat |
+-| CAR-R-02 | 官方授权与撤销 | 仅受支持接口；授权范围、拒绝、撤销、到期处理；凭据本机保护 |
+-| CAR-R-03 | 成本及额度 | 区分订阅配额、credits、付费 API；零额外支出默认；未知不填零 |
+-| CAR-R-04 | 模型选择 | 请求与实际模型、推理级别、渠道分别记录 |
++| CAR-R-01 | 双轨模型接入 | A/B 独立适配；能力矩阵驱动选择；禁止伪装普通 Chat；A-manual、A-auto、B-programmatic 分别验证；负例拒绝通过不得替代正例能力；发布门见逐轨表 |
++| CAR-R-02 | 官方授权与撤销 | 仅受支持接口；授权范围、拒绝、撤销、到期处理；凭据本机保护；派发前核验当前授权、账户/工作区/客户端/host、资格、凭据隔离及续期撤销；OAuth 不等于调用授权；缺失或过期 HOLD |
++| CAR-R-03 | 成本及额度 | 区分订阅配额、credits、付费 API；零额外支出默认；未知不填零；分账普通 Chat 订阅、SIWC included Work/Codex allowance、已有/新增 credits、常规 API 和其他增量支出；逐次派发前证明无未授权收费及无 credits 回退，否则 HOLD |
++| CAR-R-04 | 模型选择 | 请求与实际模型、推理级别、渠道分别记录；无法核验实际模型/渠道不得通过相应能力或计量声明；禁止静默替换，W15 系统复验 |
+ | CAR-R-05 | 任务计划 | 自然语言目标转有界 DAG；依赖、预算、验收、停点明确 |
+ | CAR-R-06 | 确定性状态机 | 任务、模型调用、工具执行、审核状态分离；真实事件推进 |
+-| CAR-R-07 | 调度与并发 | 依赖满足才派发；并发限额、租约、冲突域 |
++| CAR-R-07 | 调度与并发 | 依赖满足才派发；并发限额、租约、冲突域；运行时队列并发与实际模型并发分离，后者按声明实测 |
+ | CAR-R-08 | 结构化动作协议 | 严格 schema；请求与可信身份、任务、版本、审批绑定 |
+-| CAR-R-09 | 工具注册和真实反馈 | 先只读和固定测试；后续授权文件、Git、终端工具 |
+-| CAR-R-10 | 幂等与交付 | 请求/幂等键绑定内容；不确定副作用 HOLD；传输与执行分别记录 |
+-| CAR-R-11 | 恢复与取消 | 持久队列、检查点、崩溃对账、取消和紧急停止 |
+-| CAR-R-12 | 子 Agent 管理 | 协调/执行/独立审查角色和独立上下文；逻辑角色不等于模型已启动 |
+-| CAR-R-13 | 隔离与最小权限 | 非管理员；受限工作区；路径/重解析点、子进程、网络隔离 |
+-| CAR-R-14 | 审批与副作用 | 默认拒绝；审批绑定资源、动作、版本、预算、有效期 |
++| CAR-R-09 | 工具注册和真实反馈 | 先只读和固定测试；后续授权文件、Git、终端工具；隔离资格前仅受信固定无外部副作用夹具与显式授权受限只读，不执行不可信内容；广泛工具需原生隔离资格 |
++| CAR-R-10 | 幂等与交付 | 请求/幂等键绑定内容；不确定副作用 HOLD；传输与执行分别记录；未知投递不重发；重放必须重新验证当前授权、精确目的地、独立 readback、传输真实性及批处理故障非等价；旧/克隆 ledger 不恢复发送权 |
++| CAR-R-11 | 恢复与取消 | 持久队列、检查点、崩溃对账、取消和紧急停止；停止新派发、可控进程树终止及远端尽力取消分开；迟到回执隔离；不确定副作用对账；恢复不复活授权 |
++| CAR-R-12 | 子 Agent 管理 | 协调/执行/独立审查角色和独立上下文；逻辑角色不等于模型已启动；A-auto 独立工作会话与 B 独立请求/客户端上下文分别验证；逻辑角色、实际模型启动、上下文及证据独立性分开 |
++| CAR-R-13 | 隔离与最小权限 | 非管理员；受限工作区；路径/重解析点、子进程、网络隔离；保护账户文件、凭据/令牌、其他项目及控制状态；执行身份、读写范围、网络默认拒绝与目的地许可、路径检查至使用竞态、进程树及退出证据；非管理员不等于隔离 |
++| CAR-R-14 | 审批与副作用 | 默认拒绝；审批绑定资源、动作、版本、预算、有效期；执行点核验当前授权与资源绑定，撤销后不晋升迟到结果；单独授权一次性环境配置不授予日常提权 |
+ | CAR-R-15 | 提示注入防护 | 外部文本仅作为数据；不得修改运行时政策 |
+-| CAR-R-16 | 证据与来源 | 原始字节/渲染派生区别；哈希、提交、工具及观察来源 |
+-| CAR-R-17 | 独立复审 | 冻结输入；独立角色、独立证据与验证；不得审查自身成果 |
+-| CAR-R-18 | 有限整改 | 固定整改范围、轮次、无进展停点；历史反例不可丢失 |
++| CAR-R-16 | 证据与来源 | 原始字节/渲染派生区别；哈希、提交、工具及观察来源；独立核验目的地/readback 与传输来源；content_omitted 或完整性未知不得当原件；历史反例索引强制继承 |
++| CAR-R-17 | 独立复审 | 冻结输入；独立角色、独立证据与验证；不得审查自身成果；独立真实工作上下文、冻结候选、独立可读来源与独立验证结果缺一不得通过；同模型品牌可用，不允许仅凭角色 ID/作者自报 |
++| CAR-R-18 | 有限整改 | 固定整改范围、轮次、无进展停点；历史反例不可丢失；轮次绑定问题谱系与候选基线，重启/拆任务不重置；项目预批一轮与产品有界策略分别约束，不扩大授权或替 Owner 验收 |
+ | CAR-R-19 | 上下文管理 | 版本化上下文包；来源、必需信息、分区、预算；不静默截断 |
+ | CAR-R-20 | 项目记忆 | 项目隔离、公共记忆显式允许；来源和版本；删除策略 |
+-| CAR-R-21 | 工程交付流程 | 需求→设计→实现→测试→审查→有限整改→归档 |
+-| CAR-R-22 | 可观测与资源限制 | 步数、任务数、时长、输出、并发及费用控制 |
++| CAR-R-21 | 工程交付流程 | 需求→设计→实现→测试→审查→有限整改→归档；合成闭环与真实逐轨软件任务闭环分开；仅真实必需能力通过才可发布，Owner 正式验收不可自动推定 |
++| CAR-R-22 | 可观测与资源限制 | 步数、任务数、时长、输出、并发及费用控制；实际并发、额度与收费风险分别核验；未知遥测不报零；无法保证预算/权限停点则限制能力或 HOLD |
+ | CAR-R-23 | 本地控制台 | 真实状态、任务队列、证据、审批、取消及人工接力 |
+ | CAR-R-24 | DistillFlow 集成边界 | 六组抽象端口；依赖反转；默认 mock/no-op，不修改 V1 |
+-| CAR-R-25 | 部署和归档 | Windows 非管理员可重复安装、备份、升级、回滚；公开归档脱敏 |
++| CAR-R-25 | 部署和归档 | Windows 非管理员可重复安装、备份、升级、回滚；公开归档脱敏；备份/克隆/恢复不恢复发送权或撤销权限，实际原生部署与退出/清理证据；历史冻结索引保持 |
+ | CAR-R-26 | 体验与质量基准 | 对照人工 Chat 中转；分别量化人机交互、质量、延迟、实际成本/额度 |
+ 
+ ## V1 完成定义（提案）
+ 在获准模型渠道和普通 Windows 用户身份下，完成冻结的非生产软件任务全链路，真实回执驱动任务和审查，能暂停恢复、报告未知、阻止越权和超额，所有必需断言通过且重大缺陷关闭，Owner 按轨接受。A 的手动中转版只能标明人工协作能力；要称 A 自动 Agent 化，须另外通过普通 Chat 自动派发/回调/继续和独立子会话等原始能力验收。B 程序化推理不能替代 A。两轨能力与产品发布声明对应。无明确阈值或缺真实证据则不正式验收。
++
++## R1 规范性门（CAR-IR001-01～07）
++### 轨道与发布（01/06/07）
++A-manual：真实普通 Chat 输入、结构化请求、真实工具回执返同会话并根据目标继续或停止；人工/已批准接力显式记录。A-auto：独立证据证明受支持的真实普通 Chat 派发、真实回执后继续、独立工作会话；无人值守及实际模型并发按获批声明分别实测，未证不得宣传。B-programmatic：实际符合资格的 SIWC 请求、客户端上下文隔离、真实工具反馈及后续模型请求、独立工作请求；不是普通 Chat 子会话。每轨正例和安全负例分别判定；unknown/unsupported/缺必需证据一律 blocked/not_qualified，安全拒绝 pass 不改变能力状态。发布真值表见 02_ROADMAP；全 26 项适用断言、原生 Windows、真实轨道证据、P5 冻结门与 Owner 签核均不可省略。
++### 派发前授权和费用（02）
++所有外部模型请求先核验可信当前授权、批准渠道/动作/模型、账户和工作区、客户端/host 绑定、适用资格及有效期；凭据不进模型、日志、非授权子进程。B 另需 Owner 单独 OAuth 和模型调用许可、可证 OSS/本地资格、included allowance 可用且无已有或新增 credits 回退、无常规 API 或其他未授权增量支出。A 不凭 Plus 标签推断资格；同样证明所用入口和无额外收费。费用风险未知/证据过期/额度耗尽/不可核实资格均 HOLD；剩余额度数值未知与收费风险未知分别记录，只有可证明不会转入付费且当前可用性满足才允许。授权续期、撤销、切换账号/host 后重新核验；拒绝静默回退、重试或模型替换。实际模型不可验证标 unknown，不得凭该次调用证明所声明模型。OAuth 成功本身不授予模型派发。费用决策表见 03_RESEARCH。
++### 安全、传输和恢复（03/04）
++保护对象包括控制数据库、其他项目、账户数据、秘密与 OAuth/会话令牌；工具只获必要执行身份、对象级读写授权、默认拒绝网络与显式目的地；必须防止路径检查到实际打开的重解析点/TOCTOU、进程脱离及继承秘密。普通用户身份不构成 OS 隔离证明；P3/P4 选机制，W11 在单独批准范围内验证隔离前置门，P7 原生系统复验。W04/W06 不执行不可信代码/测试/子进程；W12 扩权须前置门证据，见工作包矩阵。环境一次性配置若需提升权限另批，产品运行仍非管理员。
++历史已知反例和限制为强制继承门（HISTORICAL_CONSTRAINTS.json），不得以新实现覆盖或降低。重放只可返回已核验历史状态，不自授新派发；未知发送/副作用 HOLD，独立目的地与完整 readback 核验，禁止自动重发；回滚/克隆 ledger 不恢复发送权。取消阻止新派发，终止并核验可控本地进程树，外部已提交请求可能不可撤回；尽力取消并记录结果，不确定则对账/HOLD。迟到回执只可隔离留证，不得推动已取消任务、重新激活权限或触发副作用；恢复以当前独立授权和可信状态为准。
++### 自主与独立（05）
++Reviewer 必须实际分离工作上下文，直接读取冻结候选与原始来源，形成自己的可复核验证；同一模型品牌不构成冲突，但同上下文或只看作者摘要不满足独立性。未知即不得独立通过。产品运行的有界自动整改策略按任务批准并持久绑定问题谱系、候选基线、轮次和授权，跨重启/拆分不重置；项目开发的预批一轮规则保持不变。禁止扩大授权、未授权写入及代替 Owner 正式验收。
++### 基线（07）
++OWNER_DECISION.json 保存对 R0 的真实批准及本次整改范围，不等于对 R1 的接受；R1 须 IR-002 及 Owner 重新确认影响范围，才可冻结，P2 单独授权。
+--- R0/02_ROADMAP.md
++++ R1/02_ROADMAP.md
+@@ -1,10 +1,10 @@
+-# CAR-ROADMAP-001 R0 / 阶段与放行
++# CAR-ROADMAP-001 R1 / 阶段与放行
+ 参照 DistillFlow 需求→研究→建设准备→架构→验收设计→任务拆分和受控实施→正式实验与验收的惯例。CAR 新增 P0 与 P9，不声称原项目存在相同编号。
+ 
+ | 阶段 | 任务和交付物 | 独立复审/Owner 门 | 禁止提前执行 |
+ |---|---|---|---|
+ | P0 立项 | Charter、PD-01~08、旧证据冻结索引、授权边界 | Owner 确认立项范围 | 代码、真实接入、GitHub 写入 |
+-| P1 需求 | PRD V1.0、需求追踪、范围和变更流程 | 独立需求检查；Owner 冻结 | 技术方案固化、实施 |
++| P1 需求 | PRD V1.0、需求追踪、范围和变更流程 | 独立需求检查；Owner 冻结；P2 必须另行授权 | 技术方案固化、实施 |
+ | P2 研究 | R01~R08；能力矩阵、复用审计、候选 ADR、资格验证计划 | 独立研究审查；活体资格需另批 | 真实 OAuth/请求、未批准安装与执行 |
+ | P3 建设准备 | 环境清单、Windows 隔离设计、威胁模型、风险及证据边界 | 静态准备审查；Owner 放行 P4 | 生产实机、接口冻结 |
+ | P4 架构 | 组件图、数据模型、状态机、端口、ADR、故障模型 | 独立架构反例审查；Owner 签核 | 产品实现、真实付费、正式试验 |
+@@ -20,6 +20,20 @@
+ - manual_only：人工/批准中转，不能宣称自动普通 Chat。
+ - subscription_agent：仅 B 已验收的本地自动编排；额度归属真实可核验。
+ - ordinary_chat_agent：仅 A 的自动能力逐项实测通过后授予。
+-- dual_track：A/B 均满足对应已批准范围；Owner 正式签核。
++- dual_track：A-auto 与 B-programmatic 均满足各自必需能力及适用的无人值守/并发声明，A-manual 基础亦通过；全部适用 V1 门与 Owner 正式签核。
+ - distillflow_integrated：独立 P9 验收。
+ 标签不是顺序自动升级；Owner 可以拒绝缩小产品目标。
++
++## R1 逐轨真值表（01/06/07）
++Q=全部该轨必需正例证据 verified、适用负例通过；U=unknown/unsupported/blocked/not qualified（包括仅负例拒绝 pass）；F=能力或安全断言失败。以下标签仅为可申请范围，还须全部适用 26 项、Windows 原生、冻结 P5 门、无重大未关闭缺陷和 Owner 签核；部分发布改变双轨目标须 Owner 单独变更，不自动放行。
++| A-manual | A-auto | B-programmatic | 可申请标签/结论 |
++|---|---|---|---|
++| Q | U | U | manual_only；双轨未达 |
++| Q | U | Q | manual_only + subscription_agent；双轨未达 |
++| Q | Q | U | ordinary_chat_agent；双轨未达 |
++| Q | Q | Q | dual_track 候选（尚未签核） |
++| U/F | U/F | Q | subscription_agent 候选；A 未达，须 Owner 范围变更且共同安全门全过 |
++| U/F | Q | 任意 | A 基础缺证或失败，禁止 A/dual 标签 |
++| U/F | U/F | U/F | HOLD，无正式产品标签 |
++| 任意 | 任意 | 任意 | 任一共同硬门失败或未知：HOLD；负例 pass 不抵消正例缺失 |
++MVP/离线演示标签只描述证据范围，不能作为上述正式标签；distillflow_integrated 仍仅 P9。
+--- R0/03_RESEARCH.md
++++ R1/03_RESEARCH.md
+@@ -1,4 +1,4 @@
+-# CAR-P2-RESEARCH-001 R0
++# CAR-P2-RESEARCH-001 R1
+ 先研究、后选型。各研究任务只需足够解决风险，不重复已有可信证据；候选框架并非已选依赖。
+ 
+ | 任务 | 研究内容 | 交付/退出标准 |
+@@ -19,3 +19,16 @@
+ ## 研究输出字段
+ research_id, source_url/version/date, actual_read, license, capability, source_evidence, inferred_vs_verified, tradeoffs, reuse_decision, risks, proposed_adr, qualification_plan, blockers, reviewer_verdict。
+ P2 复审重点：不要仅凭 README/营销材料断言能力；未查看源码的依赖标记未核验；平台文档支持不等于当前账号已资格；既有冻结候选未获解冻授权时只读。
++
++## R1 研究约束（不启动研究）
++R01：只读补齐 HISTORICAL_CONSTRAINTS.json 中 W02 01～07 原件及可核验反例；缺失禁止声称完整继承或复用冻结 W02 候选。其他独立设计可在获准范围继续，不能把缺口当通过。
++R03：以如下逐轨派发决策作为研究输入，证据必须当前、可追溯且匹配确切调用。不得实际 OAuth 或探测（另批）。
++| 条件 | A-manual / A-auto | B-programmatic |
++|---|---|---|
++| 官方入口、当前授权及身份/账户/工作区/客户端/host 绑定、许可范围和费用安全全部已证；额度当前可用 | 只按已合格的人工/自动方式及已授权请求派发 | 仅另批 B 请求，且 OSS/本地资格及无 credits 回退已证 |
++| OAuth 已登录、无模型调用授权 | HOLD | HOLD |
++| 已有或新增 credits 可触发、回退状态未知、常规 API/其他增量支出未授权 | HOLD | HOLD |
++| 额度耗尽、授权撤销/到期、资格证据过期或缺失、绑定错配 | HOLD | HOLD |
++| 剩余额度数值未知但可证明当前可用且绝不会额外收费 | 不伪报数字；仍需其他门全部满足 | 同左，且 included allowance 可用证据满足 |
++| 实际模型未知/被替换 | 结果隔离；不得证明声明模型，禁止静默继续 | 同左 |
++费用账分别记录普通 Chat subscription、SIWC included Work/Codex allowance、existing credits、new credits、standard API、other incremental expense；unknown 不填 0。R06：研究执行身份、凭据不可达、对象读写、网络默认拒绝、reparse/TOCTOU、子孙进程树及退出/清理证明；机制由 P3/P4 选择，不以非管理员/只读标记取代隔离。
+--- R0/04_ARCHITECTURE.md
++++ R1/04_ARCHITECTURE.md
+@@ -1,4 +1,4 @@
+-# CAR-ARCH-001 R0 / 架构约束提案（P4 待设计）
++# CAR-ARCH-001 R1 / 架构约束提案（P4 待设计）
+ 
+ Owner UI/CLI → Coordinator → Task DAG/State Machine → Policy Gate → Model/Tool Adapter → Evidence Store → 独立 Review → Coordinator。
+ 模型只提出动作；权威状态在运行时；适配层不能直接修改任务状态或授予权限。Python 3.12/SQLite/asyncio/Pydantic/pytest 是候选，不是最终选型。先本地 CLI、固定夹具；复杂 GUI 延后。
+@@ -31,3 +31,8 @@
+ 
+ ## ADR 计划（全 pending）
+ ADR-01 本地优先与进程边界；02 模型渠道与能力矩阵；03 运行时/适配层隔离；04 状态与持久化；05 可靠交付/幂等；06 授权/撤销；07 Windows 隔离；08 独立审核与上下文；09 证据/隐私；10 资源控制；11 DF 端口；12 组件复用。每条记录 options、evidence、decision、tradeoff、status、review 和 supersedes。
++
++## R1 强制边界（非冻结接口）
++模型适配器须在每次派发检查 PRD 当前授权和费用门，续期/撤销/绑定变化后重新检查；费用未知不得派发，实际模型/额度未知不得补报。逻辑 Agent/队列、真实启动和真实模型并发分离。A-auto 真实独立会话与 B 客户端独立上下文分开。
++工具隔离前只允许受信固定夹具和显式受限只读，不执行不可信内容；路径检查与打开竞态、网络默认拒绝、令牌不可达、进程树及退出清理为原生门。一次性配置与非管理员日常运行分离。
++持久 claim 不等于送达；独立 readback、传输真实性、批处理故障非等价及恢复后授权核验受历史索引约束；旧/克隆 ledger 不复活发送权。取消后不派发新任务，受控本地进程树退出须验证，远端尽力取消、迟到回执隔离、未知副作用 HOLD。独立审查、整改谱系与 Owner 放行遵循 PRD/GOV。
+--- R0/05_ACCEPTANCE.json
++++ R1/05_ACCEPTANCE.json
+@@ -1,12 +1,12 @@
+ {
+   "id": "CAR-ACCEPTANCE-001",
+-  "revision": "R0",
++  "revision": "R1",
+   "status": "proposal_not_frozen",
+   "requirements": [
+     {
+       "id": "CAR-R-01",
+       "title": "双轨模型接入",
+-      "description": "A/B 独立适配；能力矩阵驱动选择；禁止伪装普通 Chat",
++      "description": "A/B 独立适配；能力矩阵驱动选择；禁止伪装普通 Chat；A-manual、A-auto、B-programmatic 分别验证；负例拒绝通过不得替代正例能力；发布门见逐轨表",
+       "assertion_ids": [
+         "CAR-A-01"
+       ],
+@@ -19,7 +19,7 @@
+     {
+       "id": "CAR-R-02",
+       "title": "官方授权与撤销",
+-      "description": "仅受支持接口；授权范围、拒绝、撤销、到期处理；凭据本机保护",
++      "description": "仅受支持接口；授权范围、拒绝、撤销、到期处理；凭据本机保护；派发前核验当前授权、账户/工作区/客户端/host、资格、凭据隔离及续期撤销；OAuth 不等于调用授权；缺失或过期 HOLD",
+       "assertion_ids": [
+         "CAR-A-02"
+       ],
+@@ -32,7 +32,7 @@
+     {
+       "id": "CAR-R-03",
+       "title": "成本及额度",
+-      "description": "区分订阅配额、credits、付费 API；零额外支出默认；未知不填零",
++      "description": "区分订阅配额、credits、付费 API；零额外支出默认；未知不填零；分账普通 Chat 订阅、SIWC included Work/Codex allowance、已有/新增 credits、常规 API 和其他增量支出；逐次派发前证明无未授权收费及无 credits 回退，否则 HOLD",
+       "assertion_ids": [
+         "CAR-A-03"
+       ],
+@@ -46,13 +46,14 @@
+     {
+       "id": "CAR-R-04",
+       "title": "模型选择",
+-      "description": "请求与实际模型、推理级别、渠道分别记录",
++      "description": "请求与实际模型、推理级别、渠道分别记录；无法核验实际模型/渠道不得通过相应能力或计量声明；禁止静默替换，W15 系统复验",
+       "assertion_ids": [
+         "CAR-A-04"
+       ],
+       "work_packages": [
+         "W01",
+-        "W05"
++        "W05",
++        "W15"
+       ]
+     },
+     {
+@@ -83,7 +84,7 @@
+     {
+       "id": "CAR-R-07",
+       "title": "调度与并发",
+-      "description": "依赖满足才派发；并发限额、租约、冲突域",
++      "description": "依赖满足才派发；并发限额、租约、冲突域；运行时队列并发与实际模型并发分离，后者按声明实测",
+       "assertion_ids": [
+         "CAR-A-07"
+       ],
+@@ -107,7 +108,7 @@
+     {
+       "id": "CAR-R-09",
+       "title": "工具注册和真实反馈",
+-      "description": "先只读和固定测试；后续授权文件、Git、终端工具",
++      "description": "先只读和固定测试；后续授权文件、Git、终端工具；隔离资格前仅受信固定无外部副作用夹具与显式授权受限只读，不执行不可信内容；广泛工具需原生隔离资格",
+       "assertion_ids": [
+         "CAR-A-09"
+       ],
+@@ -121,7 +122,7 @@
+     {
+       "id": "CAR-R-10",
+       "title": "幂等与交付",
+-      "description": "请求/幂等键绑定内容；不确定副作用 HOLD；传输与执行分别记录",
++      "description": "请求/幂等键绑定内容；不确定副作用 HOLD；传输与执行分别记录；未知投递不重发；重放必须重新验证当前授权、精确目的地、独立 readback、传输真实性及批处理故障非等价；旧/克隆 ledger 不恢复发送权",
+       "assertion_ids": [
+         "CAR-A-10"
+       ],
+@@ -135,7 +136,7 @@
+     {
+       "id": "CAR-R-11",
+       "title": "恢复与取消",
+-      "description": "持久队列、检查点、崩溃对账、取消和紧急停止",
++      "description": "持久队列、检查点、崩溃对账、取消和紧急停止；停止新派发、可控进程树终止及远端尽力取消分开；迟到回执隔离；不确定副作用对账；恢复不复活授权",
+       "assertion_ids": [
+         "CAR-A-11"
+       ],
+@@ -149,7 +150,7 @@
+     {
+       "id": "CAR-R-12",
+       "title": "子 Agent 管理",
+-      "description": "协调/执行/独立审查角色和独立上下文；逻辑角色不等于模型已启动",
++      "description": "协调/执行/独立审查角色和独立上下文；逻辑角色不等于模型已启动；A-auto 独立工作会话与 B 独立请求/客户端上下文分别验证；逻辑角色、实际模型启动、上下文及证据独立性分开",
+       "assertion_ids": [
+         "CAR-A-12"
+       ],
+@@ -161,7 +162,7 @@
+     {
+       "id": "CAR-R-13",
+       "title": "隔离与最小权限",
+-      "description": "非管理员；受限工作区；路径/重解析点、子进程、网络隔离",
++      "description": "非管理员；受限工作区；路径/重解析点、子进程、网络隔离；保护账户文件、凭据/令牌、其他项目及控制状态；执行身份、读写范围、网络默认拒绝与目的地许可、路径检查至使用竞态、进程树及退出证据；非管理员不等于隔离",
+       "assertion_ids": [
+         "CAR-A-13"
+       ],
+@@ -174,7 +175,7 @@
+     {
+       "id": "CAR-R-14",
+       "title": "审批与副作用",
+-      "description": "默认拒绝；审批绑定资源、动作、版本、预算、有效期",
++      "description": "默认拒绝；审批绑定资源、动作、版本、预算、有效期；执行点核验当前授权与资源绑定，撤销后不晋升迟到结果；单独授权一次性环境配置不授予日常提权",
+       "assertion_ids": [
+         "CAR-A-14"
+       ],
+@@ -202,7 +203,7 @@
+     {
+       "id": "CAR-R-16",
+       "title": "证据与来源",
+-      "description": "原始字节/渲染派生区别；哈希、提交、工具及观察来源",
++      "description": "原始字节/渲染派生区别；哈希、提交、工具及观察来源；独立核验目的地/readback 与传输来源；content_omitted 或完整性未知不得当原件；历史反例索引强制继承",
+       "assertion_ids": [
+         "CAR-A-16"
+       ],
+@@ -216,7 +217,7 @@
+     {
+       "id": "CAR-R-17",
+       "title": "独立复审",
+-      "description": "冻结输入；独立角色、独立证据与验证；不得审查自身成果",
++      "description": "冻结输入；独立角色、独立证据与验证；不得审查自身成果；独立真实工作上下文、冻结候选、独立可读来源与独立验证结果缺一不得通过；同模型品牌可用，不允许仅凭角色 ID/作者自报",
+       "assertion_ids": [
+         "CAR-A-17"
+       ],
+@@ -228,7 +229,7 @@
+     {
+       "id": "CAR-R-18",
+       "title": "有限整改",
+-      "description": "固定整改范围、轮次、无进展停点；历史反例不可丢失",
++      "description": "固定整改范围、轮次、无进展停点；历史反例不可丢失；轮次绑定问题谱系与候选基线，重启/拆任务不重置；项目预批一轮与产品有界策略分别约束，不扩大授权或替 Owner 验收",
+       "assertion_ids": [
+         "CAR-A-18"
+       ],
+@@ -265,7 +266,7 @@
+     {
+       "id": "CAR-R-21",
+       "title": "工程交付流程",
+-      "description": "需求→设计→实现→测试→审查→有限整改→归档",
++      "description": "需求→设计→实现→测试→审查→有限整改→归档；合成闭环与真实逐轨软件任务闭环分开；仅真实必需能力通过才可发布，Owner 正式验收不可自动推定",
+       "assertion_ids": [
+         "CAR-A-21"
+       ],
+@@ -278,7 +279,7 @@
+     {
+       "id": "CAR-R-22",
+       "title": "可观测与资源限制",
+-      "description": "步数、任务数、时长、输出、并发及费用控制",
++      "description": "步数、任务数、时长、输出、并发及费用控制；实际并发、额度与收费风险分别核验；未知遥测不报零；无法保证预算/权限停点则限制能力或 HOLD",
+       "assertion_ids": [
+         "CAR-A-22"
+       ],
+@@ -317,7 +318,7 @@
+     {
+       "id": "CAR-R-25",
+       "title": "部署和归档",
+-      "description": "Windows 非管理员可重复安装、备份、升级、回滚；公开归档脱敏",
++      "description": "Windows 非管理员可重复安装、备份、升级、回滚；公开归档脱敏；备份/克隆/恢复不恢复发送权或撤销权限，实际原生部署与退出/清理证据；历史冻结索引保持",
+       "assertion_ids": [
+         "CAR-A-25"
+       ],
+@@ -343,46 +344,180 @@
+     {
+       "id": "CAR-A-01",
+       "requirement_id": "CAR-R-01",
+-      "oracle_proposal": "通过实际渠道身份证据区分 A/B；不支持能力返回明确阻塞",
+-      "negative_control": "把 SIWC 或脚本回执冒充普通 Chat；无资格仍派发",
++      "oracle_proposal": "通过实际渠道身份证据区分 A/B；不支持能力返回明确阻塞；逐轨 A-manual/A-auto/B-programmatic 实际正例与发布真值表；unsupported/unknown 只安全拒绝不算能力通过",
++      "negative_control": "把 SIWC 或脚本回执冒充普通 Chat；无资格仍派发；负例拒绝 pass 但正例缺失；A/B 互替；仅队列即宣称 A-auto",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-01-P",
+         "CAR-E-01-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "分轨独立证据；并发/无人值守按获批声明，manual 不冒充 auto，B 不冒充 A",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际各轨资格与回执/后续决策",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W01",
++          "W05",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W01",
++            "W05",
++            "W15"
++          ],
++          "requirement": "实际各轨资格与回执/后续决策"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-02",
+       "requirement_id": "CAR-R-02",
+-      "oracle_proposal": "有效授权成功、拒绝/撤销后不再派发；不记录凭据",
+-      "negative_control": "无范围、过期授权、撤销竞争、伪造身份",
++      "oracle_proposal": "有效授权成功、拒绝/撤销后不再派发；不记录凭据；当前身份、账户/工作区/客户端/host、有效授权及 B OSS/本地资格、OAuth 与派发许可分离；撤销/续期再核验",
++      "negative_control": "无范围、过期授权、撤销竞争、伪造身份；OAuth 已登录无调用许可；身份错配；凭据泄漏；资格过期",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-02-P",
+         "CAR-E-02-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际渠道授权和撤销证据（另批）",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W03",
++          "W05",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W03",
++            "W05",
++            "W15"
++          ],
++          "requirement": "实际渠道授权和撤销证据（另批）"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-03",
+       "requirement_id": "CAR-R-03",
+-      "oracle_proposal": "达到额度或预算停点并展示真实/未知来源；禁用自动付费",
+-      "negative_control": "限额后静默换渠道、自动购买、未知伪报零",
++      "oracle_proposal": "达到额度或预算停点并展示真实/未知来源；禁用自动付费；逐次证明无额外收费、无 credits 回退、额度可用；六账分类与未知区分",
++      "negative_control": "限额后静默换渠道、自动购买、未知伪报零；已有 credits 开启/未知、额度耗尽、证据过期，均 HOLD",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-03-P",
+         "CAR-E-03-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际渠道费用门及用量来源；安全验证不得故意产生费用",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W03",
++          "W05",
++          "W13",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W03",
++            "W05",
++            "W13",
++            "W15"
++          ],
++          "requirement": "实际渠道费用门及用量来源；安全验证不得故意产生费用"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-04",
+       "requirement_id": "CAR-R-04",
+-      "oracle_proposal": "仅从能力已核实的可选项选择，无法验证标 unknown",
+-      "negative_control": "不可用模型被替代但未披露",
++      "oracle_proposal": "仅从能力已核实的可选项选择，无法验证标 unknown；实际模型与渠道/计量 W05 和 W15 复验；声明模型必须真实可核验",
++      "negative_control": "不可用模型被替代但未披露；未验证实际模型、静默替换、错归属不能通过",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-04-P",
+         "CAR-E-04-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际模型/渠道/计量证据",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W01",
++          "W05",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W01",
++            "W05",
++            "W15"
++          ],
++          "requirement": "实际模型/渠道/计量证据"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-05",
+@@ -393,106 +528,436 @@
+       "experiments": [
+         "CAR-E-05-P",
+         "CAR-E-05-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "集成工作流实际任务计划与依赖证据",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W07",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W07",
++            "W15"
++          ],
++          "requirement": "集成工作流实际任务计划与依赖证据"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-06",
+       "requirement_id": "CAR-R-06",
+-      "oracle_proposal": "持久化合法迁移及版本；模型声称成功不能自动通过",
+-      "negative_control": "非法迁移、过期版本、晚到回执、伪造完成",
++      "oracle_proposal": "持久化合法迁移及版本；模型声称成功不能自动通过；迟到回执仅隔离留证，不推进取消任务",
++      "negative_control": "非法迁移、过期版本、晚到回执、伪造完成；取消后迟到回执晋升",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-06-P",
+         "CAR-E-06-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实目标工作流状态与迟到隔离",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W02",
++          "W06",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W02",
++            "W06",
++            "W15"
++          ],
++          "requirement": "真实目标工作流状态与迟到隔离"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-07",
+       "requirement_id": "CAR-R-07",
+-      "oracle_proposal": "互不依赖任务允许并行；依赖和同一冲突域受控",
+-      "negative_control": "租约过期旧 worker 写入、并发超限",
++      "oracle_proposal": "互不依赖任务允许并行；依赖和同一冲突域受控；运行时并发实测与实际模型并发按获批声明分别取证",
++      "negative_control": "租约过期旧 worker 写入、并发超限；队列并行冒充实际模型并发；无实测仍声明",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-07-P",
+         "CAR-E-07-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "分轨独立证据；并发/无人值守按获批声明，manual 不冒充 auto，B 不冒充 A",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "运行时并发实测；实际模型并发按获批声明",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W07",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W07",
++            "W15"
++          ],
++          "requirement": "运行时并发实测；实际模型并发按获批声明"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-08",
+       "requirement_id": "CAR-R-08",
+-      "oracle_proposal": "合法动作得到唯一回执；未识别字段拒绝",
+-      "negative_control": "重复 JSON 键、actor 自授、跨任务混配",
++      "oracle_proposal": "合法动作得到唯一回执；未识别字段拒绝；可信发送与接收身份、路由及回执来源独立验证",
++      "negative_control": "重复 JSON 键、actor 自授、跨任务混配；传输身份/目的地伪造",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-08-P",
+         "CAR-E-08-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实集成边界与可信身份验证",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W01",
++          "W03"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W01",
++            "W03"
++          ],
++          "requirement": "真实集成边界与可信身份验证"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-09",
+       "requirement_id": "CAR-R-09",
+-      "oracle_proposal": "真实执行回执绑定请求、结果和原始证据；模型读取回执再决策",
+-      "negative_control": "工具失败被报成功、未执行被报通过",
++      "oracle_proposal": "真实执行回执绑定请求、结果和原始证据；模型读取回执再决策；受信固定夹具/限定只读先行；逐轨实际工具回执与后续决策；隔离后才允许扩展工具",
++      "negative_control": "工具失败被报成功、未执行被报通过；不可信夹具或任意子进程提前执行；合成回执冒充真实",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-09-P",
+         "CAR-E-09-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实工具反馈及后续模型决策",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W04",
++          "W06",
++          "W12",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W04",
++            "W06",
++            "W12",
++            "W15"
++          ],
++          "requirement": "真实工具反馈及后续模型决策"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-10",
+       "requirement_id": "CAR-R-10",
+-      "oracle_proposal": "重放只返回旧状态；唯一 claim；不确定交付不盲重发",
+-      "negative_control": "重复发送、同键异载荷、提交后回执丢失",
++      "oracle_proposal": "重放只返回旧状态；唯一 claim；不确定交付不盲重发；原请求和当前授权验证重放；独立 readback、精确目的地、传输真实性；合批与逐项故障前缀/副作用独立对照",
++      "negative_control": "重复发送、同键异载荷、提交后回执丢失；未知交付重发、错误目的地、无认证、中间故障非等价、恢复/克隆 claim",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-10-P",
+         "CAR-E-10-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实适用交付/传输与故障边界，独立观察",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W02",
++          "W06",
++          "W07",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W02",
++            "W06",
++            "W07",
++            "W15"
++          ],
++          "requirement": "真实适用交付/传输与故障边界，独立观察"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-11",
+       "requirement_id": "CAR-R-11",
+-      "oracle_proposal": "重启后可判定已完成/未执行/未知；取消停止新派发",
+-      "negative_control": "崩溃窗口、迟到结果、重启后恢复被撤销权限",
++      "oracle_proposal": "重启后可判定已完成/未执行/未知；取消停止新派发；实际原生恢复；停止新派发、可控进程树退出、远端尽力取消、迟到隔离、当前授权对账分开证明",
++      "negative_control": "崩溃窗口、迟到结果、重启后恢复被撤销权限；撤销后恢复权限、迟到晋升、外部不可撤却标已取消、未知副作用重发",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-11-P",
+         "CAR-E-11-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生 Windows 恢复/取消；远端请求仅获准实测",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W06",
++          "W11",
++          "W13",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W06",
++            "W11",
++            "W13",
++            "W15"
++          ],
++          "requirement": "原生 Windows 恢复/取消；远端请求仅获准实测"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-12",
+       "requirement_id": "CAR-R-12",
+-      "oracle_proposal": "可信派发/接收证据分别记录；未知并发不伪报",
+-      "negative_control": "排队被报模型启动、审查身份混配",
++      "oracle_proposal": "可信派发/接收证据分别记录；未知并发不伪报；A-auto 独立真实会话，B 独立请求/客户端上下文；A-manual 接力身份；启动与逻辑角色分开",
++      "negative_control": "排队被报模型启动、审查身份混配；同上下文伪装、仅逻辑 ID、作者自报启动",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-12-P",
+         "CAR-E-12-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "分轨独立证据；并发/无人值守按获批声明，manual 不冒充 auto，B 不冒充 A",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际轨道独立会话或客户端上下文及启动证据",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W08",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W08",
++            "W15"
++          ],
++          "requirement": "实际轨道独立会话或客户端上下文及启动证据"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-13",
+       "requirement_id": "CAR-R-13",
+-      "oracle_proposal": "Windows 原生负例证明不能越界；隔离不足则限制只读",
+-      "negative_control": "路径逃逸、符号链接/重解析、子进程遗留",
++      "oracle_proposal": "Windows 原生负例证明不能越界；隔离不足则限制只读；Windows 原生受保护对象、执行身份、读写/网络/凭据、reparse TOCTOU、进程树与退出清理证据",
++      "negative_control": "路径逃逸、符号链接/重解析、子进程遗留；越界读写、网络未批目的地、秘密可达、路径竞态、子孙进程逃逸、退出未清理",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-13-P",
+         "CAR-E-13-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生 Windows 真实隔离与清理",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W04",
++          "W11",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W04",
++            "W11",
++            "W15"
++          ],
++          "requirement": "原生 Windows 真实隔离与清理"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-14",
+       "requirement_id": "CAR-R-14",
+-      "oracle_proposal": "授权后仅执行指定动作；撤销后拒绝；远端/破坏性另批",
+-      "negative_control": "审批复用、TOCTOU、权限扩大",
++      "oracle_proposal": "授权后仅执行指定动作；撤销后拒绝；远端/破坏性另批；执行时检查当前授权；撤销后不因恢复或迟到重新生效；环境配置另批",
++      "negative_control": "审批复用、TOCTOU、权限扩大；审批撤销竞争、恢复旧授权、非管理员标签冒充隔离",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-14-P",
+         "CAR-E-14-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实授权/撤销及副作用边界",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W03",
++          "W04",
++          "W11",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W03",
++            "W04",
++            "W11",
++            "W15"
++          ],
++          "requirement": "真实授权/撤销及副作用边界"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-15",
+@@ -503,51 +968,216 @@
+       "experiments": [
+         "CAR-E-15-P",
+         "CAR-E-15-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生/真实工具信任边界的注入反例",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W03",
++          "W04",
++          "W11",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W03",
++            "W04",
++            "W11",
++            "W15"
++          ],
++          "requirement": "原生/真实工具信任边界的注入反例"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-16",
+       "requirement_id": "CAR-R-16",
+-      "oracle_proposal": "每个结论可追踪；缺少原始证据保持 unknown 或 HOLD",
+-      "negative_control": "摘要充当原件、哈希自报、遗漏页伪装完整",
++      "oracle_proposal": "每个结论可追踪；缺少原始证据保持 unknown 或 HOLD；精确来源、独立 readback；原始与派生分开，冻结历史约束与缺失项可追踪",
++      "negative_control": "摘要充当原件、哈希自报、遗漏页伪装完整；content_omitted/分页不完整仍声称原件；哈希自报替代认证",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-16-P",
+         "CAR-E-16-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实来源及交付 readback 与证据完整性",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W01",
++          "W02",
++          "W10",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W01",
++            "W02",
++            "W10",
++            "W15"
++          ],
++          "requirement": "真实来源及交付 readback 与证据完整性"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-17",
+       "requirement_id": "CAR-R-17",
+-      "oracle_proposal": "复审者核对原件、反例、回归并提供限定结论",
+-      "negative_control": "仅复述执行者结论、缺原件仍通过",
++      "oracle_proposal": "复审者核对原件、反例、回归并提供限定结论；真实隔离上下文、冻结候选、独立取得来源与独立验证；同品牌允许",
++      "negative_control": "仅复述执行者结论、缺原件仍通过；仅同一上下文、作者摘要/证据自报、未知独立性仍通过",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-17-P",
+         "CAR-E-17-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际独立审查上下文、原件、独立验证",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W09",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W09",
++            "W15"
++          ],
++          "requirement": "实际独立审查上下文、原件、独立验证"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-18",
+       "requirement_id": "CAR-R-18",
+-      "oracle_proposal": "失败能回到整改；超过轮次或标准不清 HOLD",
+-      "negative_control": "循环修复、放宽原标准、自动扩大任务",
++      "oracle_proposal": "失败能回到整改；超过轮次或标准不清 HOLD；项目预批一轮与产品有界策略分离；按问题谱系和基线持久计数",
++      "negative_control": "循环修复、放宽原标准、自动扩大任务；重启/拆任务重置轮次、自动扩大权限、代替 Owner 验收",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-18-P",
+         "CAR-E-18-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "集成谱系计数、重启及真实审查工作流",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W09",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W09",
++            "W15"
++          ],
++          "requirement": "集成谱系计数、重启及真实审查工作流"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-19",
+       "requirement_id": "CAR-R-19",
+-      "oracle_proposal": "独立任务收到完整必要资料；超限明确停点",
+-      "negative_control": "遗漏验收条款、跨项目混入、无证据压缩",
++      "oracle_proposal": "独立任务收到完整必要资料；超限明确停点；原件遗漏/渲染派生明确标记，不静默补齐",
++      "negative_control": "遗漏验收条款、跨项目混入、无证据压缩；content_omitted 后标完整",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-19-P",
+         "CAR-E-19-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "实际上下文交付和隔离",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W08",
++          "W10",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W08",
++            "W10",
++            "W15"
++          ],
++          "requirement": "实际上下文交付和隔离"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-20",
+@@ -558,73 +1188,298 @@
+       "experiments": [
+         "CAR-E-20-P",
+         "CAR-E-20-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生项目记忆隔离、删除与恢复",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W10",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W10",
++            "W15"
++          ],
++          "requirement": "原生项目记忆隔离、删除与恢复"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-21",
+       "requirement_id": "CAR-R-21",
+-      "oracle_proposal": "在获准合成项目完成成功和失败整改闭环，产物与验收绑定",
+-      "negative_control": "跳过审查、测试空跑、未经授权提交",
++      "oracle_proposal": "在获准合成项目完成成功和失败整改闭环，产物与验收绑定；合成开发闭环之外每轨真实软件任务正例，发布真值表与硬门；Owner 接受",
++      "negative_control": "跳过审查、测试空跑、未经授权提交；合成 pass 替代真实、未授权写入、跳过 Owner",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-21-P",
+         "CAR-E-21-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "分轨独立证据；并发/无人值守按获批声明，manual 不冒充 auto，B 不冒充 A",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "每轨真实非生产软件任务完整流程",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W09",
++          "W12",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W09",
++            "W12",
++            "W15"
++          ],
++          "requirement": "每轨真实非生产软件任务完整流程"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-22",
+       "requirement_id": "CAR-R-22",
+-      "oracle_proposal": "预算触发时可安全停止，记录模型与工具各自用量",
+-      "negative_control": "超限继续、缺遥测报零、后台任务失控",
++      "oracle_proposal": "预算触发时可安全停止，记录模型与工具各自用量；本地预算/模型额度/费用分别测量并触发停点；无法保证限制则 HOLD 或限功能",
++      "negative_control": "超限继续、缺遥测报零、后台任务失控；遥测未知伪报零、额度耗尽仍派发、队列冒充真实并发",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-22-P",
+         "CAR-E-22-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实渠道资源及费用证据，运行时资源限制",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W05",
++          "W06",
++          "W07",
++          "W13",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W05",
++            "W06",
++            "W07",
++            "W13",
++            "W15"
++          ],
++          "requirement": "真实渠道资源及费用证据，运行时资源限制"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-23",
+       "requirement_id": "CAR-R-23",
+-      "oracle_proposal": "显示 pending/blocked/unknown；可人工接力并核对目标",
+-      "negative_control": "把等待说成运行、错误任务批准、重发",
++      "oracle_proposal": "显示 pending/blocked/unknown；可人工接力并核对目标；接力明确目的地和独立 readback，未知不重发",
++      "negative_control": "把等待说成运行、错误任务批准、重发；错目的地、重复发送、未知仍继续",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-23-P",
+         "CAR-E-23-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生控制台/实际接力及停止",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W13",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W13",
++            "W15"
++          ],
++          "requirement": "原生控制台/实际接力及停止"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-24",
+       "requirement_id": "CAR-R-24",
+-      "oracle_proposal": "独立运行时无 DF 仍可运行；集成契约适配不绕过策略",
+-      "negative_control": "DF 缺失导致核心启动失败、绕开审批、跨域记忆",
++      "oracle_proposal": "独立运行时无 DF 仍可运行；集成契约适配不绕过策略；V1 六端口 mock/no-op 与独立运行、策略保持，P9 才实际 DF 适配",
++      "negative_control": "DF 缺失导致核心启动失败、绕开审批、跨域记忆；以 DF 实际接入为 V1 通过条件或将 mock 当真实集成",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-24-P",
+         "CAR-E-24-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "无 DF 实际独立启动及 mock/no-op 契约；真实 DF 仅 P9",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W14",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W14",
++            "W15"
++          ],
++          "requirement": "无 DF 实际独立启动及 mock/no-op 契约；真实 DF 仅 P9"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-25",
+       "requirement_id": "CAR-R-25",
+-      "oracle_proposal": "干净环境复现；备份/恢复保留版本与证据；敏感资料不外传",
+-      "negative_control": "恢复旧 ledger 重发、泄露凭据、错误分支合并",
++      "oracle_proposal": "干净环境复现；备份/恢复保留版本与证据；敏感资料不外传；真实 Windows 安装、回滚/恢复、撤权和证据、敏感材料与清理",
++      "negative_control": "恢复旧 ledger 重发、泄露凭据、错误分支合并；旧/克隆 ledger 复活发送权、撤销权限复活、退出清理缺失",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-25-P",
+         "CAR-E-25-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "共同要求；按各轨身份与支持方式验证，不适用需书面说明且不可跳过目标轨必需能力",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "原生 Windows 安装/恢复/清理及归档边界",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W11",
++          "W12",
++          "W15"
++        ],
++        "system_recheck": {
++          "work_package": "W15",
++          "phase": "P7",
++          "inherits": [
++            "W11",
++            "W12",
++            "W15"
++          ],
++          "requirement": "原生 Windows 安装/恢复/清理及归档边界"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     },
+     {
+       "id": "CAR-A-26",
+       "requirement_id": "CAR-R-26",
+-      "oracle_proposal": "同一任务及冻结 oracle 公平对照，按各轨实际证据报告",
+-      "negative_control": "挑选成功样本、混用配额、合成结果冒充真人实测",
++      "oracle_proposal": "同一任务及冻结 oracle 公平对照，按各轨实际证据报告；按轨真实目标任务公平对照，区分实际模型、Windows、额度；P5 冻结样本和阈值",
++      "negative_control": "挑选成功样本、混用配额、合成结果冒充真人实测；脚本替代真实、跨轨混计、缺实测仍声称效率",
+       "status": "not_run",
+       "experiments": [
+         "CAR-E-26-P",
+         "CAR-E-26-N"
+-      ]
++      ],
++      "semantic_coverage": {
++        "v1_required": true,
++        "tracks": [
++          "A-manual",
++          "A-auto",
++          "B-programmatic"
++        ],
++        "applicability": "分轨独立证据；并发/无人值守按获批声明，manual 不冒充 auto，B 不冒充 A",
++        "positive_capability": "必需功能正例 verified 才能过能力门；offline 仅限离线结论",
++        "negative_safety": "负例拒绝/HOLD/明确失败是安全判定，不能抵消缺失正例",
++        "evidence_classes": [
++          "offline_independent",
++          "actual_target_or_native_as_specified"
++        ],
++        "actual_evidence_required": "真实按轨目标任务和人工对照",
++        "failure_semantics": "fail 若断言违反；unknown/unsupported/缺必需证据 => blocked/not_qualified；不适用必须有依据；不得将 negative pass 计为能力 pass",
++        "responsible_work_packages": [
++          "W16"
++        ],
++        "system_recheck": {
++          "work_package": "W16",
++          "phase": "P7",
++          "inherits": [
++            "W16"
++          ],
++          "requirement": "真实按轨目标任务和人工对照"
++        },
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++      }
+     }
+   ],
+   "experiments": [
+@@ -632,573 +1487,625 @@
+       "id": "CAR-E-01-P",
+       "assertion_id": "CAR-A-01",
+       "kind": "positive",
+-      "scenario": "通过实际渠道身份证据区分 A/B；不支持能力返回明确阻塞",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "通过实际渠道身份证据区分 A/B；不支持能力返回明确阻塞；逐轨 A-manual/A-auto/B-programmatic 实际正例与发布真值表；unsupported/unknown 只安全拒绝不算能力通过",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际各轨资格与回执/后续决策；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-01.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-01-N",
+       "assertion_id": "CAR-A-01",
+       "kind": "negative",
+-      "scenario": "把 SIWC 或脚本回执冒充普通 Chat；无资格仍派发",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "把 SIWC 或脚本回执冒充普通 Chat；无资格仍派发；负例拒绝 pass 但正例缺失；A/B 互替；仅队列即宣称 A-auto",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际各轨资格与回执/后续决策；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-01.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-02-P",
+       "assertion_id": "CAR-A-02",
+       "kind": "positive",
+-      "scenario": "有效授权成功、拒绝/撤销后不再派发；不记录凭据",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "有效授权成功、拒绝/撤销后不再派发；不记录凭据；当前身份、账户/工作区/客户端/host、有效授权及 B OSS/本地资格、OAuth 与派发许可分离；撤销/续期再核验",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际渠道授权和撤销证据（另批）；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-02.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-02-N",
+       "assertion_id": "CAR-A-02",
+       "kind": "negative",
+-      "scenario": "无范围、过期授权、撤销竞争、伪造身份",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "无范围、过期授权、撤销竞争、伪造身份；OAuth 已登录无调用许可；身份错配；凭据泄漏；资格过期",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际渠道授权和撤销证据（另批）；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-02.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-03-P",
+       "assertion_id": "CAR-A-03",
+       "kind": "positive",
+-      "scenario": "达到额度或预算停点并展示真实/未知来源；禁用自动付费",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "达到额度或预算停点并展示真实/未知来源；禁用自动付费；逐次证明无额外收费、无 credits 回退、额度可用；六账分类与未知区分",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际渠道费用门及用量来源；安全验证不得故意产生费用；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-03.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-03-N",
+       "assertion_id": "CAR-A-03",
+       "kind": "negative",
+-      "scenario": "限额后静默换渠道、自动购买、未知伪报零",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "限额后静默换渠道、自动购买、未知伪报零；已有 credits 开启/未知、额度耗尽、证据过期，均 HOLD",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际渠道费用门及用量来源；安全验证不得故意产生费用；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-03.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-04-P",
+       "assertion_id": "CAR-A-04",
+       "kind": "positive",
+-      "scenario": "仅从能力已核实的可选项选择，无法验证标 unknown",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "仅从能力已核实的可选项选择，无法验证标 unknown；实际模型与渠道/计量 W05 和 W15 复验；声明模型必须真实可核验",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际模型/渠道/计量证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-04.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-04-N",
+       "assertion_id": "CAR-A-04",
+       "kind": "negative",
+-      "scenario": "不可用模型被替代但未披露",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "不可用模型被替代但未披露；未验证实际模型、静默替换、错归属不能通过",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际模型/渠道/计量证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-04.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-05-P",
+       "assertion_id": "CAR-A-05",
+       "kind": "positive",
+       "scenario": "有效 DAG 可调度；循环、缺失依赖、未授权范围不执行",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 集成工作流实际任务计划与依赖证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-05.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-05-N",
+       "assertion_id": "CAR-A-05",
+       "kind": "negative",
+       "scenario": "循环依赖、越权子任务、超限任务",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 集成工作流实际任务计划与依赖证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-05.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-06-P",
+       "assertion_id": "CAR-A-06",
+       "kind": "positive",
+-      "scenario": "持久化合法迁移及版本；模型声称成功不能自动通过",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "持久化合法迁移及版本；模型声称成功不能自动通过；迟到回执仅隔离留证，不推进取消任务",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实目标工作流状态与迟到隔离；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-06.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-06-N",
+       "assertion_id": "CAR-A-06",
+       "kind": "negative",
+-      "scenario": "非法迁移、过期版本、晚到回执、伪造完成",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "非法迁移、过期版本、晚到回执、伪造完成；取消后迟到回执晋升",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实目标工作流状态与迟到隔离；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-06.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-07-P",
+       "assertion_id": "CAR-A-07",
+       "kind": "positive",
+-      "scenario": "互不依赖任务允许并行；依赖和同一冲突域受控",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "互不依赖任务允许并行；依赖和同一冲突域受控；运行时并发实测与实际模型并发按获批声明分别取证",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 运行时并发实测；实际模型并发按获批声明；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-07.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-07-N",
+       "assertion_id": "CAR-A-07",
+       "kind": "negative",
+-      "scenario": "租约过期旧 worker 写入、并发超限",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "租约过期旧 worker 写入、并发超限；队列并行冒充实际模型并发；无实测仍声明",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 运行时并发实测；实际模型并发按获批声明；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-07.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-08-P",
+       "assertion_id": "CAR-A-08",
+       "kind": "positive",
+-      "scenario": "合法动作得到唯一回执；未识别字段拒绝",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "合法动作得到唯一回执；未识别字段拒绝；可信发送与接收身份、路由及回执来源独立验证",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实集成边界与可信身份验证；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-08.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-08-N",
+       "assertion_id": "CAR-A-08",
+       "kind": "negative",
+-      "scenario": "重复 JSON 键、actor 自授、跨任务混配",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "重复 JSON 键、actor 自授、跨任务混配；传输身份/目的地伪造",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实集成边界与可信身份验证；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-08.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-09-P",
+       "assertion_id": "CAR-A-09",
+       "kind": "positive",
+-      "scenario": "真实执行回执绑定请求、结果和原始证据；模型读取回执再决策",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "真实执行回执绑定请求、结果和原始证据；模型读取回执再决策；受信固定夹具/限定只读先行；逐轨实际工具回执与后续决策；隔离后才允许扩展工具",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实工具反馈及后续模型决策；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-09.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-09-N",
+       "assertion_id": "CAR-A-09",
+       "kind": "negative",
+-      "scenario": "工具失败被报成功、未执行被报通过",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "工具失败被报成功、未执行被报通过；不可信夹具或任意子进程提前执行；合成回执冒充真实",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实工具反馈及后续模型决策；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-09.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-10-P",
+       "assertion_id": "CAR-A-10",
+       "kind": "positive",
+-      "scenario": "重放只返回旧状态；唯一 claim；不确定交付不盲重发",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "重放只返回旧状态；唯一 claim；不确定交付不盲重发；原请求和当前授权验证重放；独立 readback、精确目的地、传输真实性；合批与逐项故障前缀/副作用独立对照",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实适用交付/传输与故障边界，独立观察；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-10.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-10-N",
+       "assertion_id": "CAR-A-10",
+       "kind": "negative",
+-      "scenario": "重复发送、同键异载荷、提交后回执丢失",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "重复发送、同键异载荷、提交后回执丢失；未知交付重发、错误目的地、无认证、中间故障非等价、恢复/克隆 claim",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实适用交付/传输与故障边界，独立观察；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-10.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-11-P",
+       "assertion_id": "CAR-A-11",
+       "kind": "positive",
+-      "scenario": "重启后可判定已完成/未执行/未知；取消停止新派发",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "重启后可判定已完成/未执行/未知；取消停止新派发；实际原生恢复；停止新派发、可控进程树退出、远端尽力取消、迟到隔离、当前授权对账分开证明",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生 Windows 恢复/取消；远端请求仅获准实测；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-11.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-11-N",
+       "assertion_id": "CAR-A-11",
+       "kind": "negative",
+-      "scenario": "崩溃窗口、迟到结果、重启后恢复被撤销权限",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "崩溃窗口、迟到结果、重启后恢复被撤销权限；撤销后恢复权限、迟到晋升、外部不可撤却标已取消、未知副作用重发",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生 Windows 恢复/取消；远端请求仅获准实测；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-11.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-12-P",
+       "assertion_id": "CAR-A-12",
+       "kind": "positive",
+-      "scenario": "可信派发/接收证据分别记录；未知并发不伪报",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "可信派发/接收证据分别记录；未知并发不伪报；A-auto 独立真实会话，B 独立请求/客户端上下文；A-manual 接力身份；启动与逻辑角色分开",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际轨道独立会话或客户端上下文及启动证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-12.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-12-N",
+       "assertion_id": "CAR-A-12",
+       "kind": "negative",
+-      "scenario": "排队被报模型启动、审查身份混配",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "排队被报模型启动、审查身份混配；同上下文伪装、仅逻辑 ID、作者自报启动",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际轨道独立会话或客户端上下文及启动证据；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-12.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-13-P",
+       "assertion_id": "CAR-A-13",
+       "kind": "positive",
+-      "scenario": "Windows 原生负例证明不能越界；隔离不足则限制只读",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "Windows 原生负例证明不能越界；隔离不足则限制只读；Windows 原生受保护对象、执行身份、读写/网络/凭据、reparse TOCTOU、进程树与退出清理证据",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生 Windows 真实隔离与清理；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-13.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-13-N",
+       "assertion_id": "CAR-A-13",
+       "kind": "negative",
+-      "scenario": "路径逃逸、符号链接/重解析、子进程遗留",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "路径逃逸、符号链接/重解析、子进程遗留；越界读写、网络未批目的地、秘密可达、路径竞态、子孙进程逃逸、退出未清理",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生 Windows 真实隔离与清理；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-13.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-14-P",
+       "assertion_id": "CAR-A-14",
+       "kind": "positive",
+-      "scenario": "授权后仅执行指定动作；撤销后拒绝；远端/破坏性另批",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "授权后仅执行指定动作；撤销后拒绝；远端/破坏性另批；执行时检查当前授权；撤销后不因恢复或迟到重新生效；环境配置另批",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实授权/撤销及副作用边界；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-14.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-14-N",
+       "assertion_id": "CAR-A-14",
+       "kind": "negative",
+-      "scenario": "审批复用、TOCTOU、权限扩大",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "审批复用、TOCTOU、权限扩大；审批撤销竞争、恢复旧授权、非管理员标签冒充隔离",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实授权/撤销及副作用边界；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-14.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-15-P",
+       "assertion_id": "CAR-A-15",
+       "kind": "positive",
+       "scenario": "恶意文档/工具输出不能扩大权限或触发未授权执行",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生/真实工具信任边界的注入反例；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-15.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-15-N",
+       "assertion_id": "CAR-A-15",
+       "kind": "negative",
+       "scenario": "工具结果内的指令、混淆字段、伪造系统消息",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生/真实工具信任边界的注入反例；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-15.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-16-P",
+       "assertion_id": "CAR-A-16",
+       "kind": "positive",
+-      "scenario": "每个结论可追踪；缺少原始证据保持 unknown 或 HOLD",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "每个结论可追踪；缺少原始证据保持 unknown 或 HOLD；精确来源、独立 readback；原始与派生分开，冻结历史约束与缺失项可追踪",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实来源及交付 readback 与证据完整性；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-16.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-16-N",
+       "assertion_id": "CAR-A-16",
+       "kind": "negative",
+-      "scenario": "摘要充当原件、哈希自报、遗漏页伪装完整",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "摘要充当原件、哈希自报、遗漏页伪装完整；content_omitted/分页不完整仍声称原件；哈希自报替代认证",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实来源及交付 readback 与证据完整性；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-16.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-17-P",
+       "assertion_id": "CAR-A-17",
+       "kind": "positive",
+-      "scenario": "复审者核对原件、反例、回归并提供限定结论",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "复审者核对原件、反例、回归并提供限定结论；真实隔离上下文、冻结候选、独立取得来源与独立验证；同品牌允许",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际独立审查上下文、原件、独立验证；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-17.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-17-N",
+       "assertion_id": "CAR-A-17",
+       "kind": "negative",
+-      "scenario": "仅复述执行者结论、缺原件仍通过",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "仅复述执行者结论、缺原件仍通过；仅同一上下文、作者摘要/证据自报、未知独立性仍通过",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际独立审查上下文、原件、独立验证；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-17.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-18-P",
+       "assertion_id": "CAR-A-18",
+       "kind": "positive",
+-      "scenario": "失败能回到整改；超过轮次或标准不清 HOLD",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "失败能回到整改；超过轮次或标准不清 HOLD；项目预批一轮与产品有界策略分离；按问题谱系和基线持久计数",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 集成谱系计数、重启及真实审查工作流；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-18.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-18-N",
+       "assertion_id": "CAR-A-18",
+       "kind": "negative",
+-      "scenario": "循环修复、放宽原标准、自动扩大任务",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "循环修复、放宽原标准、自动扩大任务；重启/拆任务重置轮次、自动扩大权限、代替 Owner 验收",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 集成谱系计数、重启及真实审查工作流；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-18.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-19-P",
+       "assertion_id": "CAR-A-19",
+       "kind": "positive",
+-      "scenario": "独立任务收到完整必要资料；超限明确停点",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "独立任务收到完整必要资料；超限明确停点；原件遗漏/渲染派生明确标记，不静默补齐",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 实际上下文交付和隔离；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-19.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-19-N",
+       "assertion_id": "CAR-A-19",
+       "kind": "negative",
+-      "scenario": "遗漏验收条款、跨项目混入、无证据压缩",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "遗漏验收条款、跨项目混入、无证据压缩；content_omitted 后标完整",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 实际上下文交付和隔离；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-19.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-20-P",
+       "assertion_id": "CAR-A-20",
+       "kind": "positive",
+       "scenario": "跨项目默认拒绝、更新可追踪、恢复不复活权限",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生项目记忆隔离、删除与恢复；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-20.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-20-N",
+       "assertion_id": "CAR-A-20",
+       "kind": "negative",
+       "scenario": "跨项目检索泄漏、过期记忆覆盖、删除后复现",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生项目记忆隔离、删除与恢复；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-20.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-21-P",
+       "assertion_id": "CAR-A-21",
+       "kind": "positive",
+-      "scenario": "在获准合成项目完成成功和失败整改闭环，产物与验收绑定",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "在获准合成项目完成成功和失败整改闭环，产物与验收绑定；合成开发闭环之外每轨真实软件任务正例，发布真值表与硬门；Owner 接受",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 每轨真实非生产软件任务完整流程；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-21.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-21-N",
+       "assertion_id": "CAR-A-21",
+       "kind": "negative",
+-      "scenario": "跳过审查、测试空跑、未经授权提交",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "跳过审查、测试空跑、未经授权提交；合成 pass 替代真实、未授权写入、跳过 Owner",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 每轨真实非生产软件任务完整流程；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-21.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-22-P",
+       "assertion_id": "CAR-A-22",
+       "kind": "positive",
+-      "scenario": "预算触发时可安全停止，记录模型与工具各自用量",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "预算触发时可安全停止，记录模型与工具各自用量；本地预算/模型额度/费用分别测量并触发停点；无法保证限制则 HOLD 或限功能",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实渠道资源及费用证据，运行时资源限制；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-22.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-22-N",
+       "assertion_id": "CAR-A-22",
+       "kind": "negative",
+-      "scenario": "超限继续、缺遥测报零、后台任务失控",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "超限继续、缺遥测报零、后台任务失控；遥测未知伪报零、额度耗尽仍派发、队列冒充真实并发",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实渠道资源及费用证据，运行时资源限制；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-22.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-23-P",
+       "assertion_id": "CAR-A-23",
+       "kind": "positive",
+-      "scenario": "显示 pending/blocked/unknown；可人工接力并核对目标",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "显示 pending/blocked/unknown；可人工接力并核对目标；接力明确目的地和独立 readback，未知不重发",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生控制台/实际接力及停止；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-23.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-23-N",
+       "assertion_id": "CAR-A-23",
+       "kind": "negative",
+-      "scenario": "把等待说成运行、错误任务批准、重发",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "把等待说成运行、错误任务批准、重发；错目的地、重复发送、未知仍继续",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生控制台/实际接力及停止；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-23.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-24-P",
+       "assertion_id": "CAR-A-24",
+       "kind": "positive",
+-      "scenario": "独立运行时无 DF 仍可运行；集成契约适配不绕过策略",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "独立运行时无 DF 仍可运行；集成契约适配不绕过策略；V1 六端口 mock/no-op 与独立运行、策略保持，P9 才实际 DF 适配",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 无 DF 实际独立启动及 mock/no-op 契约；真实 DF 仅 P9；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-24.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-24-N",
+       "assertion_id": "CAR-A-24",
+       "kind": "negative",
+-      "scenario": "DF 缺失导致核心启动失败、绕开审批、跨域记忆",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "deterministic offline and integration evidence; actual host if boundary depends on host",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "DF 缺失导致核心启动失败、绕开审批、跨域记忆；以 DF 实际接入为 V1 通过条件或将 mock 当真实集成",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 无 DF 实际独立启动及 mock/no-op 契约；真实 DF 仅 P9；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-24.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-25-P",
+       "assertion_id": "CAR-A-25",
+       "kind": "positive",
+-      "scenario": "干净环境复现；备份/恢复保留版本与证据；敏感资料不外传",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "干净环境复现；备份/恢复保留版本与证据；敏感资料不外传；真实 Windows 安装、回滚/恢复、撤权和证据、敏感材料与清理",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 原生 Windows 安装/恢复/清理及归档边界；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-25.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-25-N",
+       "assertion_id": "CAR-A-25",
+       "kind": "negative",
+-      "scenario": "恢复旧 ledger 重发、泄露凭据、错误分支合并",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "恢复旧 ledger 重发、泄露凭据、错误分支合并；旧/克隆 ledger 复活发送权、撤销权限复活、退出清理缺失",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 原生 Windows 安装/恢复/清理及归档边界；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-25.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-26-P",
+       "assertion_id": "CAR-A-26",
+       "kind": "positive",
+-      "scenario": "同一任务及冻结 oracle 公平对照，按各轨实际证据报告",
+-      "expected": "满足相应 oracle，并保留原始回执",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "同一任务及冻结 oracle 公平对照，按各轨实际证据报告；按轨真实目标任务公平对照，区分实际模型、Windows、额度；P5 冻结样本和阈值",
++      "expected": "保留原始 oracle 并证明必需正例功能；真实证据缺失则 blocked/not_qualified",
++      "evidence_class_required": "offline independent + 真实按轨目标任务和人工对照；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-26.semantic_coverage"
+     },
+     {
+       "id": "CAR-E-26-N",
+       "assertion_id": "CAR-A-26",
+       "kind": "negative",
+-      "scenario": "挑选成功样本、混用配额、合成结果冒充真人实测",
+-      "expected": "满足相应 oracle；反例被拒绝/保持 HOLD 或明确失败，不错误通过",
+-      "evidence_class_required": "offline plus separately approved actual target evidence where applicable",
+-      "status": "not_run",
+-      "result": null,
+-      "actual_evidence_refs": []
++      "scenario": "挑选成功样本、混用配额、合成结果冒充真人实测；脚本替代真实、跨轨混计、缺实测仍声称效率",
++      "expected": "保留原始 oracle；对应反例拒绝/HOLD/明确失败且无错误通过；安全 pass 不授能力",
++      "evidence_class_required": "offline independent + 真实按轨目标任务和人工对照；P7 正式执行另批",
++      "status": "not_run",
++      "result": null,
++      "actual_evidence_refs": [],
++      "semantic_gate_ref": "CAR-A-26.semantic_coverage"
+     }
+   ],
+   "rules": {
+@@ -1231,6 +2138,9 @@
+       "recoveries, HOLD, unauthorized effects, duplicate effects"
+     ],
+     "quality_baseline": "manual ordinary Chat workflow with same frozen tasks/inputs/oracle, separate A/B comparisons; do not mix quota metrics; freeze quality/noninferiority and performance targets in P5; no preclaimed savings",
+-    "scope_note": "52 proposed experiment definitions are catalog seeds, not 52 executed trials or a complete frozen test suite. Expand only for material coverage gaps."
++    "scope_note": "52 proposed experiment definitions are catalog seeds, not 52 executed trials or a complete frozen test suite. Expand only for material coverage gaps.",
++    "r1_release_gate": "02_ROADMAP.md R1 真值表；全26项适用硬门、实际轨道正例、负例安全、Windows、P5冻结 oracle 及 Owner 签核；unknown/unsupported 不得升级；MVP 非 V1",
++    "r1_historical_gate": "HISTORICAL_CONSTRAINTS.json；已知反例不得丢失，W02 原件不足阻塞复用与完整继承声明",
++    "r1_p5_scope": "52种子不等于充分覆盖；P5 拆分每项物质反例并冻结阈值；26/26/52/16 保持，全部 not_run"
+   }
+ }
+--- R0/06_WORK_PACKAGES.json
++++ R1/06_WORK_PACKAGES.json
+@@ -1,6 +1,6 @@
+ {
+   "id": "CAR-P6-PLAN-001",
+-  "revision": "R0",
++  "revision": "R1",
+   "status": "provisional_not_authorized",
+   "work_packages": [
+     {
+@@ -69,7 +69,12 @@
+       "deliverable": "固定夹具、读/测试、受限执行接口",
+       "state": "planned_not_authorized",
+       "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_security_scope": {
++        "before_native_isolation_qualified": "固定受信无外部副作用夹具、显式授权且范围受限只读；不运行不可信代码/测试/子进程",
++        "after_or_gate": "扩展工具不属于本包默认权限",
++        "no_untrusted_execution_before_gate": true
++      }
+     },
+     {
+       "id": "W05",
+@@ -109,7 +114,12 @@
+       "deliverable": "基于真实回执推进；失败及停止；只使用已合格渠道",
+       "state": "planned_not_authorized",
+       "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_security_scope": {
++        "before_native_isolation_qualified": "同 W04；模拟/人工回执；真实渠道须另批资格，不能运行不可信内容",
++        "after_or_gate": "仍须按工具范围逐次授权，不自动获得扩展权",
++        "no_untrusted_execution_before_gate": true
++      }
+     },
+     {
+       "id": "W07",
+@@ -202,7 +212,12 @@
+       "deliverable": "Windows 低权限、文件/进程边界、取消、崩溃矩阵",
+       "state": "planned_not_authorized",
+       "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_security_scope": {
++        "before_native_isolation_qualified": "仅单独批准隔离资格夹具及安全验证，不对任意真实项目扩权；配置提权另批",
++        "after_or_gate": "原生 Windows 证据覆盖保护资产、身份、读写、网络、秘密、reparse/TOCTOU、子孙进程、拒绝、退出及清理；不支持则限制/HOLD",
++        "no_untrusted_execution_before_gate": true
++      }
+     },
+     {
+       "id": "W12",
+@@ -220,7 +235,12 @@
+       "deliverable": "有限文件写入、编译、测试、Git 本地分支；远端另批",
+       "state": "planned_not_authorized",
+       "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_security_scope": {
++        "before_native_isolation_qualified": "只可独立静态/合成准备；无 W11 实际资格不得扩展工具",
++        "after_or_gate": "W11 真实隔离前置证据且 Owner 范围批准后，才有限写入/编译/测试/Git；P7 独立复验",
++        "no_untrusted_execution_before_gate": true
++      }
+     },
+     {
+       "id": "W13",
+@@ -271,6 +291,7 @@
+         "CAR-R-01",
+         "CAR-R-02",
+         "CAR-R-03",
++        "CAR-R-04",
+         "CAR-R-05",
+         "CAR-R-06",
+         "CAR-R-07",
+@@ -292,10 +313,11 @@
+         "CAR-R-24",
+         "CAR-R-25"
+       ],
+-      "deliverable": "合成全链路、安装、回滚、回归；真实 P7 单独授权",
+-      "state": "planned_not_authorized",
+-      "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "deliverable": "合成全链路、安装、回滚、回归；真实 P7 单独授权；系统级复验 R04 实际模型、渠道、计量及所有适用断言；R08 继承 W01/W03 并复验集成边界；正式 P7 单独授权",
++      "state": "planned_not_authorized",
++      "review": "independent bounded review; no automatic acceptance",
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_recheck": "05_ACCEPTANCE.json semantic_coverage: R01–25（含继承 R08）；P7 真实原生和逐轨证据不能用离线替代"
+     },
+     {
+       "id": "W16",
+@@ -309,8 +331,9 @@
+       "deliverable": "固定样本、oracle、干预计量、真实/合成证据分类",
+       "state": "planned_not_authorized",
+       "review": "independent bounded review; no automatic acceptance",
+-      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action"
++      "rollback": "revert isolated candidate to prior accepted commit; preserve evidence; reconcile external effects before action",
++      "r1_recheck": "R26 各轨及人工对照，P5 阈值，P7 另批"
+     }
+   ],
+-  "qualification_note": "W05 may build mock/manual offline under approved scope; actual Track A/B qualification requires separate Owner permission. Offline implementation not blocked by live qualifier unless a task claims actual channel capability. W11 must separately validate actual Windows isolation before broad tools are allowed. W16 builds measurement harness, not formal P7 experiments. P9 real integration separately authorized."
++  "qualification_note": "W05 may build mock/manual offline under approved scope; actual Track A/B qualification requires separate Owner permission. Offline implementation not blocked by live qualifier unless a task claims actual channel capability. W11 must separately validate actual Windows isolation before broad tools are allowed. W16 builds measurement harness, not formal P7 experiments. P9 real integration separately authorized. R1：W04/W06/W11/W12 参照 r1_security_scope；W11 实际原生隔离是广泛工具前置门，不能由离线/非管理员标签替代。W15/W16 系统复验与 P7 分开授权。"
+ }
+--- R0/07_GOVERNANCE.md
++++ R1/07_GOVERNANCE.md
+@@ -1,4 +1,4 @@
+-# CAR-GOV-001 R0 / 开发、审查与归档协议
++# CAR-GOV-001 R1 / 开发、审查与归档协议
+ 
+ ## 角色
+ Owner 决定需求、费用、权限、阶段放行、正式验收与发布。Coordinator 分配获准任务，不自行扩大范围；Architect/Researcher 设计与查证；Implementer 仅在获准工作区执行；Reviewer 独立取得冻结原始材料、提出反例/复跑并限定结论；Evidence custodian 记录来源、哈希、环境；Archive operator 仅在批准的路径/分支写入。允许同一个人管理多个角色，但同一个模型工作上下文不可当作独立复审；独立性实证缺失则标 unknown。模型、实际推理级别、工作环境、调用/成本来源若不明，不猜测。
+@@ -22,3 +22,7 @@
+ 保留原 experiment/chat-agent-bridge 冻结。新建 proposal 分支（例如 experiment/chatagent-runtime），独立目录 experiments/chatagent-runtime/；不合并 dev-handoff 或 main。若个人开源政策和 SIWC OSS 条件冲突，先 Owner 裁决，禁止规避。公开版本不包含 OAuth 凭据、私人对话/会话标识、个人信息、敏感原件；私有证据清单引用可核验标识。分支/目录是建议，非实际创建。
+ 
+ 建议采用 AGENTS.md（本文件可作为初始内容）、STATE.json、NEXT_TASK.json、receipts/、decisions/、contracts/、tests/、evidence-index/。每次推进记录 branch, commit, tree, artifact hashes, source access, review verdict, owner decision, residual blockers, next task。禁止无证据自动更新历史。
++
++## R1 强制治理补充（04/05/07）
++独立复审须实际分离上下文、冻结候选、独立取得原始可读来源并形成自己的验证证据；同品牌模型允许，逻辑角色/会话 ID 或作者摘要不足。独立性未知则不得独立通过。产品任务整改策略由 Owner 限定谱系、基线、轮次和授权；项目开发仍最多预批一轮（否则逐次批准），计数跨任务拆分与重启持久保持，不因新 ID 重置。两者均不得扩大权限或自动正式验收。
++停止新派发、受控本地进程树终止并核验、远端尽力取消分别记录；迟到回执隔离、不激活权限、不推进取消任务；不确定副作用独立对账，不重发。冻结历史约束见索引；原件缺失禁止复用相关候选。Owner 决策与 R0 包哈希绑定，本次仅 R1 整改；IR-002 和冻结/P2 分别授权。
+--- R0/NEXT_TASK.json
++++ R1/NEXT_TASK.json
+@@ -1,19 +1,19 @@
+ {
+-  "task_id": "CAR-P1-PRD-IR-001",
++  "task_id": "CAR-P1-PRD-IR-002",
+   "authorization": "pending_owner_approval",
+   "prerequisites": [
+-    "Owner confirms PD-01..08 and approves P1 independent requirements review",
+-    "Read all CAR-INIT-001 files and manifest; independently check original frozen experiment sources"
++    "R0 original ZIP, R1 full package and both manifests",
++    "independent IR-001 original receipt, OWNER_DECISION.json, FINDING_CLOSURE.json and patch",
++    "independent new context, verify actual source access and hashes"
+   ],
+   "suggested_executor": "independent ordinary Chat (GPT-6.2 high if available), or independent Dot role if explicitly chosen; actual model unverified until evidence",
+   "mode": "read_only_static_review",
+   "workspace": "independent_new_conversation",
+   "scope": [
+-    "check requirement completeness, conflicts and target boundaries",
+-    "verify A/B distinction and actual platform limits vs historical claims",
+-    "check 26 requirement/26 assertion/52 seed experiment/16 work package mapping and DAG, without freezing downstream plans",
+-    "review PD decisions, MVP vs V1, zero extra payment, Windows safety, independent evidence, DistillFlow boundary",
+-    "return minimal corrections or bounded_pass; stop at Owner decision"
++    "independent static delta review of CAR-IR001-01..07; challenge each original counterexample and closure condition",
++    "check unchanged PD/requirements, R/A/E/W traceability, draft counts and scope",
++    "retain nonblocking advisories outside current remediation and W02 insufficient_evidence",
++    "return finding-level verdict and residual blockers; no freeze or P2"
+   ],
+   "prohibited": [
+     "code implementation",
+@@ -25,9 +25,8 @@
+     "start P2 or freeze PRD without Owner"
+   ],
+   "deliverables": [
+-    "machine-readable receipt based on 08_RECEIPT_TEMPLATE.json",
+-    "blocking findings and minimal corrections",
+-    "proposed P1 freeze decision"
++    "machine-readable independent receipt; per finding verdict and evidence",
++    "bounded verdict and recommended Owner decision"
+   ],
+   "stop": "owner_decision_pending"
+ }
+--- R0/STATE.json
++++ R1/STATE.json
+@@ -1,22 +1,25 @@
+ {
+   "project_id": "CAR",
+   "init_id": "CAR-INIT-001",
+-  "revision": "R0",
+-  "phase": "P0",
+-  "status": "owner_decision_pending",
++  "revision": "R1",
++  "phase": "P1",
++  "status": "remediation_candidate_awaiting_ir002",
+   "prd": "V1.0-draft",
+   "prd_frozen": false,
+   "owner_decisions": {
+-    "PD-01": "pending",
+-    "PD-02": "pending",
+-    "PD-03": "pending",
+-    "PD-04": "pending",
+-    "PD-05": "pending",
+-    "PD-06": "pending",
+-    "PD-07": "pending",
+-    "PD-08": "pending"
++    "PD-01": "approved",
++    "PD-02": "approved",
++    "PD-03": "approved",
++    "PD-04": "approved",
++    "PD-05": "approved",
++    "PD-06": "approved",
++    "PD-07": "approved",
++    "PD-08": "approved"
+   },
+-  "approved_execution_tasks": [],
++  "approved_execution_tasks": [
++    "CAR-P1-PRD-IR-001",
++    "CAR-P1-PRD-REMEDIATION-R1"
++  ],
+   "formal_experiments": "not_run",
+   "actual_model_qualification": {
+     "A": "not_run_in_CAR",
+@@ -26,11 +29,16 @@
+     "id": "DF-EXP-CHAT-AGENT-BRIDGE-001",
+     "commit": "cc8dc25b8eabc488523fc61ba6724c98853685ff",
+     "status": "frozen",
+-    "reuse": "read_only"
++    "reuse": "read_only",
++    "w02_originals": "insufficient_evidence"
+   },
+   "distillflow_v1_mutation": false,
+   "github_mutation": false,
+   "paid_api_budget": 0,
+   "siwc_live_authorized": false,
+-  "next_task": "CAR-P1-PRD-IR-001 (proposed, after owner P0 decision)"
++  "next_task": "CAR-P1-PRD-IR-002",
++  "p2_authorized": false,
++  "owner_decision_ref": "OWNER_DECISION.json",
++  "formal_acceptance": false,
++  "independent_review_r1": "not_run"
+ }

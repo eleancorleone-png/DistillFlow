@@ -1,0 +1,69 @@
+{
+  "scope": "local document integrity and structural checks only; no runtime candidate executed",
+  "r0_manifest": "11/11 match",
+  "r0_archive_matches_ir": true,
+  "ir_original_copy_matches": true,
+  "counts": {
+    "requirements": 26,
+    "assertions": 26,
+    "seed_experiments": 52,
+    "work_packages": 16
+  },
+  "original_requirement_text_prefix_preserved": true,
+  "original_oracle_and_negative_prefix_preserved": true,
+  "pd_rows_unchanged": 8,
+  "requirement_work_package_edges": 76,
+  "edge_delta": [
+    "CAR-R-04 -> W15"
+  ],
+  "dag_edges": 42,
+  "dag_layers": [
+    [
+      "W01"
+    ],
+    [
+      "W02"
+    ],
+    [
+      "W03"
+    ],
+    [
+      "W04",
+      "W05"
+    ],
+    [
+      "W06"
+    ],
+    [
+      "W07",
+      "W08"
+    ],
+    [
+      "W09",
+      "W10",
+      "W11"
+    ],
+    [
+      "W12",
+      "W13",
+      "W14"
+    ],
+    [
+      "W15"
+    ],
+    [
+      "W16"
+    ]
+  ],
+  "dag_acyclic": true,
+  "prds_and_json_match": true,
+  "formal_experiments_not_run": 52,
+  "formal_assertions_not_run": 26,
+  "work_packages_not_authorized": 16,
+  "w02_insufficient_evidence": 7,
+  "formal_closure_count": 0,
+  "independent_review": "not_run",
+  "p2_authorized": false,
+  "github_mutation": false,
+  "actual_model_qualification": "not_run"
+}

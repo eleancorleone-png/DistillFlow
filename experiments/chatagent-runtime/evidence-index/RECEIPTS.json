@@ -1,0 +1,90 @@
+{
+  "schema": "car_evidence_index_v1",
+  "source_verification_this_archive": {
+    "R0": {
+      "archive_sha256": "df15e2092171d5d8b5cd670b3d14b493290b7aeca49ee358fc07cc93687e21ce",
+      "manifest": "11/11"
+    },
+    "R1": {
+      "archive_sha256": "aa04a7d089483c3a80cd7e25f793ac5a5a69fb2819f501166a47da4c9ab388d8",
+      "manifest": "18/18"
+    },
+    "R2": {
+      "archive_sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+      "manifest": "23/23"
+    },
+    "IR002_handoff": {
+      "sha256": "60171cb802dc957d17dbc294d80f0f262b1ea6ac293dcb39bb676aaa85dcfe12"
+    },
+    "IR003_handoff": {
+      "sha256": "5a32f2ee94d662b87f65ccdc690b96e617a887b4d09551e5dc9b24b5b3e564cc"
+    },
+    "archive_crc": "pass",
+    "total_manifest_matches": "52/52"
+  },
+  "receipts": [
+    {
+      "id": "CAR-P1-PRD-IR-001",
+      "source": "original_library_file",
+      "sha256": "7675aa16000441cdc46089221147a74c32f3453c0f192a5cb30dad12cfb4a2c0",
+      "verdict": "changes_required",
+      "blocking_findings": 7
+    },
+    {
+      "id": "CAR-P1-PRD-IR-002",
+      "source": "owner_relayed_full_text",
+      "original_bytes_authenticity": "unverified",
+      "verdict": "changes_required",
+      "static_satisfied": 6,
+      "technical_blocker": "CAR-IR002-01",
+      "independence_blocker": "CAR-IR002-EVIDENCE-01",
+      "state_combinations": 27,
+      "matched": 22,
+      "missing": 5
+    },
+    {
+      "id": "CAR-P1-PRD-IR-003",
+      "source": "owner_relayed_full_text",
+      "technical_verdict": "bounded_static_pass",
+      "bounded_verdict": "insufficient_evidence",
+      "reported_combinations": "27/27",
+      "reported_static_checks": "8/8",
+      "reported_prior_six_preserved": "6/6",
+      "formal_independence": "unverified"
+    },
+    {
+      "id": "CAR-P1-PRD-IR-003-EVIDENCE-ADDENDUM-001",
+      "source": "owner_relayed_full_text",
+      "reported_closure_conditions": "7/7",
+      "CAR_IR003_EVIDENCE_01": "resolved_at_full_text_access_level",
+      "formal_findings_closed": 0,
+      "remaining_blocker": "CAR-IR002-EVIDENCE-01"
+    },
+    {
+      "id": "CAR-P1-PRD-INDEPENDENCE-QUALIFICATION-001",
+      "verdict": "insufficient_evidence",
+      "formal_independence": "unverified"
+    },
+    {
+      "id": "CAR-P1-PRD-INDEPENDENCE-QUALIFICATION-001-ADDENDUM-001",
+      "materials": "5/5",
+      "remaining_blocker": "CAR-IR002-EVIDENCE-01"
+    },
+    {
+      "id": "CAR-P1-OWNER-DISPOSITION-001",
+      "option": "OWNER-OPTION-A",
+      "disposition": "accepted_bounded_static_scope"
+    },
+    {
+      "id": "CAR-P1-INDEPENDENCE-EVIDENCE-PATH-PREFLIGHT-001",
+      "status": "conditional_path_identified_not_qualified",
+      "experiment": "not_run_owner_deferred"
+    }
+  ],
+  "remaining_blocker": {
+    "id": "CAR-IR002-EVIDENCE-01",
+    "status": "unverified",
+    "requires_product_remediation": false
+  },
+  "note": "These are derived receipt summaries and references, not originals or historical execution attestations. Full owner-relayed receipt texts remain in the project conversation. No private conversation identifiers or credentials published."
+}

@@ -1,0 +1,778 @@
+{
+  "schema": "car_r2_release_static_witness_v1",
+  "scope": "document-level logical enumeration; no product code, live qualification or formal experiments executed",
+  "assumptions": {
+    "common_hard_gates": "pass",
+    "F": "verified functional_only (no safety failure)",
+    "Q": "all requisite evidence verified",
+    "excluded_tracks": "independent isolation and remaining safety verified",
+    "owner_release": "not_signed"
+  },
+  "normative_ref": "02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json",
+  "state_dimensions": [
+    "A-manual",
+    "A-auto",
+    "B-programmatic"
+  ],
+  "state_values": [
+    "Q",
+    "U",
+    "F"
+  ],
+  "rows": [
+    {
+      "id": "R2-W01",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "dual_track",
+      "selected_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "excluded_tracks": [],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W02",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "ordinary_chat_agent",
+      "selected_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "excluded_tracks": [
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W03",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "ordinary_chat_agent",
+      "selected_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "excluded_tracks": [
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W04",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "manual_only + subscription_agent",
+      "selected_tracks": [
+        "A-manual",
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W05",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "manual_only",
+      "selected_tracks": [
+        "A-manual"
+      ],
+      "excluded_tracks": [
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W06",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "manual_only",
+      "selected_tracks": [
+        "A-manual"
+      ],
+      "excluded_tracks": [
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W07",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "manual_only + subscription_agent",
+      "selected_tracks": [
+        "A-manual",
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W08",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "manual_only",
+      "selected_tracks": [
+        "A-manual"
+      ],
+      "excluded_tracks": [
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W09",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "manual_only",
+      "selected_tracks": [
+        "A-manual"
+      ],
+      "excluded_tracks": [
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W10",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W11",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "Q",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W12",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "Q",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W13",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W14",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "U",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W15",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "U",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W16",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W17",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "F",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W18",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "F",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W19",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W20",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "Q",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W21",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "Q",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W22",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W23",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "U",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W24",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "U",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W25",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "conditional_candidate": "subscription_agent",
+      "selected_tracks": [
+        "B-programmatic"
+      ],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto"
+      ],
+      "owner_scope_change_required": true,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W26",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "F",
+        "B-programmatic": "U"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    },
+    {
+      "id": "R2-W27",
+      "states": {
+        "A-manual": "F",
+        "A-auto": "F",
+        "B-programmatic": "F"
+      },
+      "conditional_candidate": "HOLD",
+      "selected_tracks": [],
+      "excluded_tracks": [
+        "A-manual",
+        "A-auto",
+        "B-programmatic"
+      ],
+      "owner_scope_change_required": false,
+      "release_authorized": false
+    }
+  ],
+  "priority_witnesses": [
+    {
+      "id": "G0-FAIL",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "共同硬门 fail",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G0-UNKNOWN",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "共同硬门 unknown",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G1-SAFETY",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto F=safety，即使隔离证据声称有效",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G1-MIXED",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "F"
+      },
+      "condition": "B F=mixed safety+functional",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G1-UNKNOWN",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto F性质未知",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G1-CONFLICT",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto Q但安全证据 unknown",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G1-Q-MISSING",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "B Q但必需正例缺失",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-FAIL",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto 仅功能失败，隔离证据 fail",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-UNKNOWN",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto U，隔离证据 unknown",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-SHARED",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto Q但未选轨共享权限风险未排除",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-LATE",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "F"
+      },
+      "condition": "B 仅功能失败但遗留副作用未对账",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-SELECTED",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "condition": "B 选中轨适用门未知",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-ISOLATED-F",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "A-auto 仅功能失败，禁用、隔离、剩余安全均已证明",
+      "expected_candidate": "manual_only + subscription_agent",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G3-ISOLATED-U",
+      "states": {
+        "A-manual": "U",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "A两轨独立隔离，B安全与共同门已通过",
+      "expected_candidate": "subscription_agent",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-SCOPE",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "U",
+        "B-programmatic": "Q"
+      },
+      "condition": "非dual候选未获独立范围变更，即使声称发布签核",
+      "expected_candidate": "manual_only + subscription_agent",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-APPROVAL",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "Owner发布签核未知",
+      "expected_candidate": "dual_track",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-INDEPENDENCE",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "独立复审资格未知",
+      "expected_candidate": "dual_track",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-MISMATCH",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "签核绑定旧版本",
+      "expected_candidate": "dual_track",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-PARTIAL",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "仅有范围变更、无发布签核",
+      "expected_candidate": "manual_only + subscription_agent",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-PRIORITY",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "F",
+        "B-programmatic": "Q"
+      },
+      "condition": "Owner范围变更与签核均声称通过，但安全失败",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "G4-P1",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "Q",
+        "B-programmatic": "Q"
+      },
+      "condition": "当前P1，无正式资格或Owner发布签核",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    },
+    {
+      "id": "INVALID",
+      "states": {
+        "A-manual": "Q",
+        "A-auto": "X",
+        "B-programmatic": "Q"
+      },
+      "condition": "输入非法",
+      "expected_candidate": "HOLD",
+      "expected_release": "HOLD",
+      "classification": "static_expected_not_runtime"
+    }
+  ],
+  "coverage": {
+    "unique_state_combinations": 27,
+    "functional_partition_crosscheck": "27/27",
+    "candidate_counts": {
+      "dual_track": 1,
+      "ordinary_chat_agent": 2,
+      "manual_only + subscription_agent": 2,
+      "manual_only": 4,
+      "subscription_agent": 6,
+      "HOLD": 12
+    },
+    "formal_experiments_executed": 0,
+    "priority_witnesses": 22,
+    "priority_witness_status": "document_reasoned_expected; not independent runtime tests"
+  }
+}

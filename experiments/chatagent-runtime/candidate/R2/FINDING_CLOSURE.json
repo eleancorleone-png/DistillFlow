@@ -1,0 +1,171 @@
+{
+  "source_receipt_sha256": "7675aa16000441cdc46089221147a74c32f3453c0f192a5cb30dad12cfb4a2c0",
+  "findings": [
+    {
+      "id": "CAR-IR001-01",
+      "original_title": "能力通过、拒绝通过与产品放行未彻底分离",
+      "original_counterexample": "A无官方自动入口，运行时正确HOLD；A-01的oracle仍可满足，R12仅有逻辑队列、R21合成闭环也可能通过；不能由此推出ordinary_chat_agent或dual_track。",
+      "original_closure_criterion": "逐轨真值表含manual_only、单轨、双轨、unsupported/unknown、负例通过而能力未通过；不能交叉替代。",
+      "r1_locators": [
+        "01_CHARTER_PRD.md#轨道与发布",
+        "02_ROADMAP.md#R1 逐轨真值表",
+        "05_ACCEPTANCE.json#CAR-A-01/09/12/21"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    },
+    {
+      "id": "CAR-IR001-02",
+      "original_title": "零额外支出与平台资格必须是可失败关闭的派发前条件",
+      "original_counterexample": "本地budget=0，但账号允许使用已有credits；本地请求被接受后供应商额度转入credits或模型替换，不能靠事后unknown撤销费用。",
+      "original_closure_criterion": "逐轨授权与费用决策表；credits开启或状态未知、额度耗尽、资格撤销/过期、无法验证实际模型等反例；实际探测仍另批。",
+      "r1_locators": [
+        "01_CHARTER_PRD.md#派发前授权和费用",
+        "03_RESEARCH.md#R1 研究约束",
+        "05_ACCEPTANCE.json#CAR-A-02/03/04/22"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    },
+    {
+      "id": "CAR-IR001-03",
+      "original_title": "Windows权限隔离的最低安全合同不够明确",
+      "original_counterexample": "非管理员进程仍可读取同一账户文件/令牌、发起网络请求或启动脱离控制的子进程；只读API或路径预检查不等于OS隔离。W04早于W11，若运行不可信测试夹具或子进程，可提前暴露边界。",
+      "original_closure_criterion": "W04/W06/W11/W12允许行为矩阵；实机验证门含读越界、网络、秘密、重解析点竞态、子孙进程、拒绝与清理；不支持则限制功能或HOLD。",
+      "r1_locators": [
+        "01_CHARTER_PRD.md#安全、传输和恢复",
+        "06_WORK_PACKAGES.json#W04/W06/W11/W12.r1_security_scope",
+        "05_ACCEPTANCE.json#CAR-A-09/13/14/25"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    },
+    {
+      "id": "CAR-IR001-04",
+      "original_title": "历史冻结反例及恢复/传输契约未形成强制继承门",
+      "original_counterexample": "ledger从备份恢复或复制后重用claim；中转提交后回执丢失、连接器返回content_omitted=true却被当完整、未验证目的地或观察身份时重发；当前泛化oracle不能明确证明旧W01/W02反例已保留。",
+      "original_closure_criterion": "历史已知反例到R/A/E/W映射；W02逐项缺证据并有阻塞复用门，后续补证不得降低旧标准。",
+      "r1_locators": [
+        "HISTORICAL_CONSTRAINTS.json#known_constraints/w02_original_findings",
+        "01_CHARTER_PRD.md#安全、传输和恢复",
+        "05_ACCEPTANCE.json#CAR-A-10/11/16/25",
+        "03_RESEARCH.md#R01"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "W02 originals insufficient_evidence; full historical reuse blocked"
+    },
+    {
+      "id": "CAR-IR001-05",
+      "original_title": "自主推进、独立复审与有限整改缺少足够明确的权限判定",
+      "original_counterexample": "执行与审核分别使用两个逻辑角色但共享同一上下文或候选作者提供的唯一证据；reviewer仅看到worker摘要仍报告通过；每次新建任务重置整改计数造成无限循环。",
+      "original_closure_criterion": "独立性缺失、同上下文伪装、证据自报、重启/拆任务重置轮次、未授权写入及取消后迟到的反例。",
+      "r1_locators": [
+        "07_GOVERNANCE.md#R1 强制治理补充",
+        "01_CHARTER_PRD.md#自主与独立",
+        "05_ACCEPTANCE.json#CAR-A-12/17/18/21/22"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    },
+    {
+      "id": "CAR-IR001-06",
+      "original_title": "数量及引用正确，但关键断言的语义覆盖不完整",
+      "original_counterexample": "通用expected和where applicable无法强制要求A/B实测、原生Windows、独立角色证据；W15未直接映射R04，系统集成的模型替换/错归属可能只在W05单组件检查。R07并行队列不能验证实际模型并发。",
+      "original_closure_criterion": "追踪矩阵包含正例能力与负例安全、轨道、真实环境、责任工作包与阶段；双向引用仍一致，正式试验仍not_run。",
+      "r1_locators": [
+        "05_ACCEPTANCE.json#assertions.semantic_coverage/experiments/rules",
+        "06_WORK_PACKAGES.json#W15/W16",
+        "01_CHARTER_PRD.md#CAR-R-04/07"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    },
+    {
+      "id": "CAR-IR001-07",
+      "original_title": "MVP与V1发布门及Owner决策持久绑定不明确",
+      "original_counterexample": "19/20/23/24/26被称为非核心但V1前必须验证，未定义MVP是否可用或何时可称发布；STATE仍为P0/pending，可能将当前审查授权错误推为PRD冻结或P2授权。",
+      "original_closure_criterion": "Owner决策与候选版本、范围、阶段绑定；P1通过不等于P2授权，MVP不得作为V1验收。",
+      "r1_locators": [
+        "OWNER_DECISION.json",
+        "STATE.json",
+        "NEXT_TASK.json",
+        "01_CHARTER_PRD.md#优先级/基线",
+        "02_ROADMAP.md#R1 逐轨真值表"
+      ],
+      "candidate_status": "addressed_pending_independent_review",
+      "formal_closure": false,
+      "runtime_evidence": "not_run",
+      "residual": "P1 document-only; implementation/qualification/P5/P7 remain separately authorized"
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CAR-IR001-A01",
+      "status": "deferred_outside_authorized_scope",
+      "original_title": "DistillFlow双向独立性应增加明确复验"
+    },
+    {
+      "id": "CAR-IR001-A02",
+      "status": "deferred_outside_authorized_scope",
+      "original_title": "SIWC预览的预算控制和工具限制应交由P2逐项设计"
+    }
+  ],
+  "independent_closed": 0,
+  "formal_acceptance": false,
+  "next": "CAR-P1-PRD-IR-003",
+  "r2": {
+    "source": "IR002_SOURCE_EXTRACT.json; full Owner-relayed receipt read in conversation",
+    "id": "CAR-IR002-01",
+    "parent": "CAR-IR001-01",
+    "candidate_status": "addressed_pending_ir003",
+    "formal_closure": false,
+    "locators": [
+      "02_ROADMAP.md#R2 逐轨发布决策",
+      "01_CHARTER_PRD.md#轨道与发布",
+      "05_ACCEPTANCE.json#CAR-A-01/CAR-A-21/rules",
+      "RELEASE_WITNESSES_R2.json"
+    ],
+    "closure_requirements": [
+      "将逐轨发布规则补充为覆盖全部 27 种组合的确定性映射，或采用等价的完备决策规则。",
+      "明确共同硬门失败或未知时 HOLD，且该规则具有最高优先级。",
+      "明确未通过轨道的功能失败和安全失败不得被简单等同；无法证明失败隔离及剩余轨道安全时 HOLD。",
+      "所有不满足现有明确候选规则的状态默认 HOLD。",
+      "消除 A 基础失败但 B 已合格时的标签判定歧义。",
+      "单轨发布仍必须经过 Owner 独立范围变更，不得自动降低双轨目标。",
+      "同步更新 A01/A21 的静态发布反例映射，不新增正式实验执行。"
+    ],
+    "static_witness_count": 27,
+    "priority_expected_witness_count": 22,
+    "prior_six": {
+      "CAR-IR001-01": "changes_required",
+      "CAR-IR001-02": "static_delta_satisfied",
+      "CAR-IR001-03": "static_delta_satisfied",
+      "CAR-IR001-04": "static_delta_satisfied_with_historical_evidence_limit",
+      "CAR-IR001-05": "static_delta_satisfied",
+      "CAR-IR001-06": "static_delta_satisfied_with_linked_release_blocker",
+      "CAR-IR001-07": "static_delta_satisfied_with_linked_release_blocker"
+    },
+    "linked_findings": [
+      "CAR-IR001-06",
+      "CAR-IR001-07"
+    ],
+    "evidence_blocker": {
+      "id": "CAR-IR002-EVIDENCE-01",
+      "status": "unverified",
+      "formal_closure": false
+    },
+    "next": "CAR-P1-PRD-IR-003"
+  }
+}

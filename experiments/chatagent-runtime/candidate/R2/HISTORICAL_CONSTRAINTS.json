@@ -1,0 +1,415 @@
+{
+  "source_commit": "cc8dc25b8eabc488523fc61ba6724c98853685ff",
+  "freeze": "preserved",
+  "source_refs": [
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/README.md",
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/FREEZE-20261210.md",
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/evidence/G0-capability-receipt.json",
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/evidence/G1-R2-live-loop-independent-review.json",
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/archive-g2-20261211/README.md",
+    "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/dot-relay-offline-v1/README.md"
+  ],
+  "known_constraints": [
+    {
+      "id": "H01",
+      "historical_locator": "W01 replay authorization",
+      "required_preservation": "重新核对当前授权与原请求/幂等键；旧回执仅观察，不授执行权",
+      "requirements": [
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-14",
+        "CAR-R-25"
+      ],
+      "assertions": [
+        "CAR-A-10",
+        "CAR-A-11",
+        "CAR-A-14",
+        "CAR-A-25"
+      ],
+      "seed_experiments": [
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N",
+        "CAR-E-14-P",
+        "CAR-E-14-N",
+        "CAR-E-25-P",
+        "CAR-E-25-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W03",
+        "W04",
+        "W06",
+        "W07",
+        "W11",
+        "W12",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H02",
+      "historical_locator": "W01 intermediary failure non-equivalence",
+      "required_preservation": "逐项与合批传输中间故障的提交/接受前缀、部分副作用须分别验证；不明 HOLD，不宣称等价",
+      "requirements": [
+        "CAR-R-07",
+        "CAR-R-10",
+        "CAR-R-11"
+      ],
+      "assertions": [
+        "CAR-A-07",
+        "CAR-A-10",
+        "CAR-A-11"
+      ],
+      "seed_experiments": [
+        "CAR-E-07-P",
+        "CAR-E-07-N",
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W11",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H03",
+      "historical_locator": "W01 transport authentication",
+      "required_preservation": "核验独立发送/接收身份、精确路由/目的地、回执来源；未经认证不接受",
+      "requirements": [
+        "CAR-R-08",
+        "CAR-R-10",
+        "CAR-R-16"
+      ],
+      "assertions": [
+        "CAR-A-08",
+        "CAR-A-10",
+        "CAR-A-16"
+      ],
+      "seed_experiments": [
+        "CAR-E-08-P",
+        "CAR-E-08-N",
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-16-P",
+        "CAR-E-16-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W03",
+        "W06",
+        "W07",
+        "W10",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H04",
+      "historical_locator": "offline relay unknown delivery",
+      "required_preservation": "claim 后不确定交付不得重发；独立 readback 只对账，不能新授发送权",
+      "requirements": [
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-23"
+      ],
+      "assertions": [
+        "CAR-A-10",
+        "CAR-A-11",
+        "CAR-A-23"
+      ],
+      "seed_experiments": [
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N",
+        "CAR-E-23-P",
+        "CAR-E-23-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W11",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H05",
+      "historical_locator": "offline relay exact destination/readback",
+      "required_preservation": "独立目的地、消息身份、正文、附件原始字节及摘要核验；缺失 HOLD",
+      "requirements": [
+        "CAR-R-10",
+        "CAR-R-16",
+        "CAR-R-23"
+      ],
+      "assertions": [
+        "CAR-A-10",
+        "CAR-A-16",
+        "CAR-A-23"
+      ],
+      "seed_experiments": [
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-16-P",
+        "CAR-E-16-N",
+        "CAR-E-23-P",
+        "CAR-E-23-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W06",
+        "W07",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H06",
+      "historical_locator": "rendered content_omitted",
+      "required_preservation": "原始字节与派生分开，遗漏/分页完整性未知不得标原件完整或静默规范化",
+      "requirements": [
+        "CAR-R-16",
+        "CAR-R-19"
+      ],
+      "assertions": [
+        "CAR-A-16",
+        "CAR-A-19"
+      ],
+      "seed_experiments": [
+        "CAR-E-16-P",
+        "CAR-E-16-N",
+        "CAR-E-19-P",
+        "CAR-E-19-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W02",
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H07",
+      "historical_locator": "ledger rollback/clone",
+      "required_preservation": "回滚、复制、恢复不得复活 claim/撤销权；不能独立排除则 HOLD",
+      "requirements": [
+        "CAR-R-10",
+        "CAR-R-11",
+        "CAR-R-25"
+      ],
+      "assertions": [
+        "CAR-A-10",
+        "CAR-A-11",
+        "CAR-A-25"
+      ],
+      "seed_experiments": [
+        "CAR-E-10-P",
+        "CAR-E-10-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N",
+        "CAR-E-25-P",
+        "CAR-E-25-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W11",
+        "W12",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H08",
+      "historical_locator": "G1 observed limits",
+      "required_preservation": "10 vs 9、仅 q1、停止无 q2；脚本和 15/15 offline 不当真实正例；Windows/额度未知",
+      "requirements": [
+        "CAR-R-01",
+        "CAR-R-04",
+        "CAR-R-09",
+        "CAR-R-12",
+        "CAR-R-21",
+        "CAR-R-26"
+      ],
+      "assertions": [
+        "CAR-A-01",
+        "CAR-A-04",
+        "CAR-A-09",
+        "CAR-A-12",
+        "CAR-A-21",
+        "CAR-A-26"
+      ],
+      "seed_experiments": [
+        "CAR-E-01-P",
+        "CAR-E-01-N",
+        "CAR-E-04-P",
+        "CAR-E-04-N",
+        "CAR-E-09-P",
+        "CAR-E-09-N",
+        "CAR-E-12-P",
+        "CAR-E-12-N",
+        "CAR-E-21-P",
+        "CAR-E-21-N",
+        "CAR-E-26-P",
+        "CAR-E-26-N"
+      ],
+      "work_packages": [
+        "W01",
+        "W04",
+        "W05",
+        "W06",
+        "W08",
+        "W09",
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    },
+    {
+      "id": "H09",
+      "historical_locator": "late result/cancel recovery",
+      "required_preservation": "取消/撤销后停止新派发，远端可能不可撤，迟到隔离及不确定副作用对账",
+      "requirements": [
+        "CAR-R-06",
+        "CAR-R-11",
+        "CAR-R-14",
+        "CAR-R-25"
+      ],
+      "assertions": [
+        "CAR-A-06",
+        "CAR-A-11",
+        "CAR-A-14",
+        "CAR-A-25"
+      ],
+      "seed_experiments": [
+        "CAR-E-06-P",
+        "CAR-E-06-N",
+        "CAR-E-11-P",
+        "CAR-E-11-N",
+        "CAR-E-14-P",
+        "CAR-E-14-N",
+        "CAR-E-25-P",
+        "CAR-E-25-N"
+      ],
+      "work_packages": [
+        "W02",
+        "W03",
+        "W04",
+        "W06",
+        "W11",
+        "W12",
+        "W13",
+        "W15"
+      ],
+      "source_status": "known_constraint_from_frozen_public_record_or_review_counterexample",
+      "qualification": "not_run",
+      "p5": "拆分物质反例并冻结独立 oracle；不得弱化历史标准"
+    }
+  ],
+  "w02_original_findings": [
+    {
+      "id": "W02-original-01",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-02",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-03",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-04",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-05",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-06",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    },
+    {
+      "id": "W02-original-07",
+      "status": "insufficient_evidence",
+      "original_finding_id": null,
+      "original_body": null,
+      "meaning": "占位序号，不推断真实编号或内容；P2 R01 只读补证，未授权",
+      "reuse_gate": "blocked"
+    }
+  ],
+  "reuse_gate": "历史 W01 HOLD 不视为验收；W02 缺完整原件禁止复用冻结候选；禁止解除旧实验冻结；其他独立限定设计不因此阻塞",
+  "complete_inheritance": "insufficient_evidence",
+  "historical_qualification": {
+    "G0": "manual relay eligible; automation not qualified",
+    "G1": "one Dot-mediated Linux q1 failure 10 vs 9; stop; second_dispatch=false; 15 offline tests reported, not rerun",
+    "W01": "HOLD; replay/transport failure equivalence/authentication unresolved",
+    "W02": "changes_required reported, 7 findings; 16 tests not_run; originals insufficient",
+    "offline_relay": "27/27 reported synthetic; no actual sends",
+    "formal_old_acceptance": false,
+    "freeze_preserved": true
+  }
+}

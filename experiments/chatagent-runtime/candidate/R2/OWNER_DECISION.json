@@ -1,0 +1,62 @@
+{
+  "project": "CAR",
+  "candidate_basis": "CAR-INIT-001-R0",
+  "r0_archive_sha256": "df15e2092171d5d8b5cd670b3d14b493290b7aeca49ee358fc07cc93687e21ce",
+  "r0_manifest_sha256": "3354fd4c8339a0b100e1236a653b39aa30324449c71e0797ea65d0341aa5260f",
+  "independent_receipt_sha256": "7675aa16000441cdc46089221147a74c32f3453c0f192a5cb30dad12cfb4a2c0",
+  "PD": {
+    "PD-01": "approved",
+    "PD-02": "approved",
+    "PD-03": "approved",
+    "PD-04": "approved",
+    "PD-05": "approved",
+    "PD-06": "approved",
+    "PD-07": "approved",
+    "PD-08": "approved"
+  },
+  "p1_review_authorized": true,
+  "remediation": {
+    "task_id": "CAR-P1-PRD-REMEDIATION-R1",
+    "authorization": "owner_approved",
+    "scope": [
+      "CAR-IR001-01",
+      "CAR-IR001-02",
+      "CAR-IR001-03",
+      "CAR-IR001-04",
+      "CAR-IR001-05",
+      "CAR-IR001-06",
+      "CAR-IR001-07"
+    ],
+    "nonblocking_advisories": "deferred_not_authorized",
+    "owner_message": "批准 CAR-P1-PRD-REMEDIATION-R1。以完整 CAR-INIT-001-R0 立项包及 CAR-P1-PRD-IR-001 独立复审回执为依据，仅整改 CAR-IR001-01 至 CAR-IR001-07。保留 PD-01 至 PD-08、双轨产品目标、未受影响需求及原实验冻结约束。输出完整 R1 立项包、R0→R1 变更清单、发现关闭映射及更新后的 SHA256 清单。历史原件缺失继续标记 insufficient_evidence，不得虚构或降低验收要求。停止于 CAR-P1-PRD-IR-002 独立复审交接。禁止代码实施、真实 OAuth、模型接入请求、额外付费、GitHub 修改、DistillFlow V1 修改、原实验解冻及提前启动 P2。"
+  },
+  "r1_acceptance": "pending_independent_review_and_owner_confirmation",
+  "prd_frozen": false,
+  "p2_authorized": false,
+  "authorization_provenance": "current user messages; not cryptographic signature",
+  "r2_remediation": {
+    "task_id": "CAR-P1-PRD-REMEDIATION-R2",
+    "authorization": "owner_approved",
+    "scope": [
+      "CAR-IR002-01",
+      "necessary A01/A21 and related release consistency only"
+    ],
+    "basis_r1_archive_sha256": "aa04a7d089483c3a80cd7e25f793ac5a5a69fb2819f501166a47da4c9ab388d8",
+    "basis_r1_manifest_sha256": "54ffb2fcb5e1efb8522cffc755f88d7ab6d1367b3dd16677d5c191e82fc25983",
+    "ir002_source": "Owner relayed full text in previous conversation turn; original attachment bytes unavailable",
+    "ir002_extract_sha256": "0305ec3191443e635fc52d8aa8ea1b77dbd02fc2cce0609a629c68d79e0975d8",
+    "prohibitions": [
+      "product code",
+      "live OAuth",
+      "live model requests",
+      "additional payment",
+      "GitHub mutation",
+      "DF V1 mutation",
+      "old experiment resume",
+      "PRD freeze",
+      "P2"
+    ],
+    "stop": "CAR-P1-PRD-IR-003 handoff"
+  },
+  "r2_acceptance": "pending_independent_review_and_owner_confirmation"
+}

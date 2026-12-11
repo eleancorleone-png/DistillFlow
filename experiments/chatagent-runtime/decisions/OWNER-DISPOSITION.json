@@ -1,0 +1,15 @@
+{
+  "schema": "car_owner_disposition_v1_proposed",
+  "id": "CAR-P1-OWNER-DISPOSITION-001",
+  "option": "OWNER-OPTION-A",
+  "decision": "accepted_bounded_static_scope",
+  "supplemental_owner_decision": "provisional_pass_stop_further_independence_attempts_archive_current_state",
+  "source": "explicit_owner_messages",
+  "candidate_sha256": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+  "formal_independence": "unverified",
+  "formal_acceptance": false,
+  "prd_frozen": false,
+  "p2_authorized": false,
+  "other_model_review": "optional_future_owner_authorized_only",
+  "note": "Different model brand by itself is insufficient evidence of independent context. No acceptance condition waived."
+}

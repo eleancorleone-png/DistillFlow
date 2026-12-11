@@ -1,0 +1,10 @@
+{
+  "schema": "car_next_task_v1_proposed",
+  "status": "deferred_by_owner",
+  "next_task": null,
+  "previous_proposal": "CAR-P1-CONTROLLED-INDEPENDENCE-QUALIFICATION-001",
+  "authorization": "not_authorized",
+  "automatic_retry": false,
+  "P2": "not_authorized",
+  "stop": "OWNER_DECISION_PENDING"
+}

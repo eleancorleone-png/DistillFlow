@@ -1,0 +1,374 @@
+--- R1/00_README.md
++++ R2/00_README.md
+@@ -1,10 +1,10 @@
+-# CAR-INIT-001 / ChatAgent Runtime — 立项包 R1
+-日期：2026-12-11；状态：R1 整改候选 / awaiting independent IR-002；PD-01～08 已批准，PRD 未冻结，P2 未授权。
++# CAR-INIT-001 / ChatAgent Runtime — 立项包 R2
++日期：2026-12-11；状态：R2 定向整改候选 / awaiting independent IR-003；PD-01～08 已批准，PRD 未冻结，P2 未授权。
+ 
+ ## 使用方式
+ 1. 从 01_CHARTER_PRD.md 和 02_ROADMAP.md 开始，核对已批准 PD-01 至 PD-08 与 OWNER_DECISION.json；本包仍不是正式 PRD 或后续阶段执行授权。
+ 2. 以 STATE.json 为初始进度；只有真实 Owner 决策和受权归档才能变更状态。
+-3. NEXT_TASK.json 仅提出 IR-002，不自动执行。IR-002 通过后仍须 Owner 单独冻结 PRD 并授权 P2。
++3. NEXT_TASK.json 仅提出 IR-003，不自动执行。IR-003 通过且正式独立性证据确认后仍须 Owner 单独冻结 PRD 并授权 P2。
+ 4. 03_RESEARCH.md、04_ARCHITECTURE.md、05_ACCEPTANCE.json、06_WORK_PACKAGES.json 为初稿，不冻结接口、不声称技术选型完成。
+ 5. 所有研究、代码、测试与正式运行分别授权；旧实验保持冻结。不覆盖 DistillFlow V1.0，不把 CAR 变为其发布依赖。
+ 6. 07_GOVERNANCE.md 规定每次任务的交付、审查、证据与停点。08_RECEIPT_TEMPLATE.json 供各执行/复审者复制。
+@@ -21,3 +21,6 @@
+ 
+ ## R1 来源与变更边界
+ 原始 R0 ZIP 与独立复审原件绑定于 OWNER_DECISION.json；附带原样 CAR-P1-PRD-IR-001.json。仅整改 CAR-IR001-01～07，非阻塞 CAR-IR001-A01/A02 留待后续授权；不与此前同对话 IR001-01～08 编号混用。HISTORICAL_CONSTRAINTS.json、FINDING_CLOSURE.json、CHANGELOG_R0_R1.md、R0_R1.patch 与 STATIC_CHECKS.json 为本轮交接证据；关闭映射为候选自查，非独立关闭。历史 W02 私有原件 insufficient_evidence，禁止复用候选或声称完整继承。
++
++## R2 来源与变更边界
++只整改 CAR-IR002-01 及 A01/A21 必要一致性；R1 研究、架构、工作包、历史约束、治理及回执模板原字节保留（其 R1 标题为继承来源，不代表当前候选版本）。IR002_SOURCE_EXTRACT.json 是从 Owner 完整转发回执摘录的派生证据，不是原始字节附件；IR-003 需独立取得完整回执。R1 交接与历史补丁留存。R2 规则优先级、27 状态见证、附加静态预期反例、最小补丁和关闭映射不代表真实资格或正式关闭。
+--- R1/01_CHARTER_PRD.md
++++ R2/01_CHARTER_PRD.md
+@@ -1,4 +1,4 @@
+-# CAR-PRD-001 / V1.0-draft R1
++# CAR-PRD-001 / V1.0-draft R2
+ 状态：proposed，唯一正式需求基线须由 Owner 确认后生成；现在不得称 V1.0 已冻结。
+ ## 目标与非目标
+ 个人版 Windows 本地优先的通用 Agent Runtime，首要场景是 AI 软件开发。模型负责推理，运行时负责可信状态、工具、权限、恢复和多角色编排。无需依赖 DistillFlow、Dot、Work 或 Codex 的实际运行；开发工具是否允许由 Owner 单独批准。后期接入 DistillFlow 但不改变其 V1 PRD 或 W07。默认无额外付费 API、无自动购 credits、无平台绕过；不保证等同 Dot 的模型、原生子代理、可用性、额度或质量。非目标：商业 SaaS、多用户云端、真实生产部署、无人监督高风险操作、模型训练、L5 自我修改、真实金融执行。
+@@ -52,7 +52,7 @@
+ 
+ ## R1 规范性门（CAR-IR001-01～07）
+ ### 轨道与发布（01/06/07）
+-A-manual：真实普通 Chat 输入、结构化请求、真实工具回执返同会话并根据目标继续或停止；人工/已批准接力显式记录。A-auto：独立证据证明受支持的真实普通 Chat 派发、真实回执后继续、独立工作会话；无人值守及实际模型并发按获批声明分别实测，未证不得宣传。B-programmatic：实际符合资格的 SIWC 请求、客户端上下文隔离、真实工具反馈及后续模型请求、独立工作请求；不是普通 Chat 子会话。每轨正例和安全负例分别判定；unknown/unsupported/缺必需证据一律 blocked/not_qualified，安全拒绝 pass 不改变能力状态。发布真值表见 02_ROADMAP；全 26 项适用断言、原生 Windows、真实轨道证据、P5 冻结门与 Owner 签核均不可省略。
++A-manual：真实普通 Chat 输入、结构化请求、真实工具回执返同会话并根据目标继续或停止；人工/已批准接力显式记录。A-auto：独立证据证明受支持的真实普通 Chat 派发、真实回执后继续、独立工作会话；无人值守及实际模型并发按获批声明分别实测，未证不得宣传。B-programmatic：实际符合资格的 SIWC 请求、客户端上下文隔离、真实工具反馈及后续模型请求、独立工作请求；不是普通 Chat 子会话。每轨正例和安全负例分别判定；unknown/unsupported/缺必需证据一律 blocked/not_qualified，安全拒绝 pass 不改变能力状态。发布决策见 02_ROADMAP.md#R2 逐轨发布决策（CAR-IR002-01）；共同硬门和轨道安全优先，全部27种功能组合仅生成唯一条件候选，未选轨独立隔离及剩余安全必证，任何安全失败/未知失败性质或共同门未知均 HOLD；部分候选须单独 Owner 范围变更，所有候选须独立复审与 Owner 发布签核；全 26 项适用断言、原生 Windows、真实轨道证据、P5 冻结门与 Owner 签核均不可省略。
+ ### 派发前授权和费用（02）
+ 所有外部模型请求先核验可信当前授权、批准渠道/动作/模型、账户和工作区、客户端/host 绑定、适用资格及有效期；凭据不进模型、日志、非授权子进程。B 另需 Owner 单独 OAuth 和模型调用许可、可证 OSS/本地资格、included allowance 可用且无已有或新增 credits 回退、无常规 API 或其他未授权增量支出。A 不凭 Plus 标签推断资格；同样证明所用入口和无额外收费。费用风险未知/证据过期/额度耗尽/不可核实资格均 HOLD；剩余额度数值未知与收费风险未知分别记录，只有可证明不会转入付费且当前可用性满足才允许。授权续期、撤销、切换账号/host 后重新核验；拒绝静默回退、重试或模型替换。实际模型不可验证标 unknown，不得凭该次调用证明所声明模型。OAuth 成功本身不授予模型派发。费用决策表见 03_RESEARCH。
+ ### 安全、传输和恢复（03/04）
+@@ -61,4 +61,4 @@
+ ### 自主与独立（05）
+ Reviewer 必须实际分离工作上下文，直接读取冻结候选与原始来源，形成自己的可复核验证；同一模型品牌不构成冲突，但同上下文或只看作者摘要不满足独立性。未知即不得独立通过。产品运行的有界自动整改策略按任务批准并持久绑定问题谱系、候选基线、轮次和授权，跨重启/拆分不重置；项目开发的预批一轮规则保持不变。禁止扩大授权、未授权写入及代替 Owner 正式验收。
+ ### 基线（07）
+-OWNER_DECISION.json 保存对 R0 的真实批准及本次整改范围，不等于对 R1 的接受；R1 须 IR-002 及 Owner 重新确认影响范围，才可冻结，P2 单独授权。
++OWNER_DECISION.json 保存对 R0 的真实批准及本次整改范围，不等于对 R1 的接受；R1 须 IR-002 及 Owner 重新确认影响范围，才可冻结，P2 单独授权。IR-002 已转达残余阻塞；R2 仅整改 CAR-IR002-01，须 IR-003 独立定向复审、独立资格证据及 Owner 明确接受 R2 后才可决定冻结；P2 单独授权。
+--- R1/02_ROADMAP.md
++++ R2/02_ROADMAP.md
+@@ -1,4 +1,4 @@
+-# CAR-ROADMAP-001 R1 / 阶段与放行
++# CAR-ROADMAP-001 R2 / 阶段与放行
+ 参照 DistillFlow 需求→研究→建设准备→架构→验收设计→任务拆分和受控实施→正式实验与验收的惯例。CAR 新增 P0 与 P9，不声称原项目存在相同编号。
+ 
+ | 阶段 | 任务和交付物 | 独立复审/Owner 门 | 禁止提前执行 |
+@@ -24,16 +24,46 @@
+ - distillflow_integrated：独立 P9 验收。
+ 标签不是顺序自动升级；Owner 可以拒绝缩小产品目标。
+ 
+-## R1 逐轨真值表（01/06/07）
+-Q=全部该轨必需正例证据 verified、适用负例通过；U=unknown/unsupported/blocked/not qualified（包括仅负例拒绝 pass）；F=能力或安全断言失败。以下标签仅为可申请范围，还须全部适用 26 项、Windows 原生、冻结 P5 门、无重大未关闭缺陷和 Owner 签核；部分发布改变双轨目标须 Owner 单独变更，不自动放行。
+-| A-manual | A-auto | B-programmatic | 可申请标签/结论 |
+-|---|---|---|---|
+-| Q | U | U | manual_only；双轨未达 |
+-| Q | U | Q | manual_only + subscription_agent；双轨未达 |
+-| Q | Q | U | ordinary_chat_agent；双轨未达 |
+-| Q | Q | Q | dual_track 候选（尚未签核） |
+-| U/F | U/F | Q | subscription_agent 候选；A 未达，须 Owner 范围变更且共同安全门全过 |
+-| U/F | Q | 任意 | A 基础缺证或失败，禁止 A/dual 标签 |
+-| U/F | U/F | U/F | HOLD，无正式产品标签 |
+-| 任意 | 任意 | 任意 | 任一共同硬门失败或未知：HOLD；负例 pass 不抵消正例缺失 |
+-MVP/离线演示标签只描述证据范围，不能作为上述正式标签；distillflow_integrated 仍仅 P9。
++## R2 逐轨发布决策（CAR-IR002-01；替代 R1 真值表）
++### 输入和优先级（规范性）
++本规则只判定固定候选版本和获批声明范围的**可申请标签**，不产生执行、PRD 冻结、P2 或发布授权。Q=该轨全部必需功能正例已验证且适用安全负例通过；U=unknown/unsupported/blocked/not qualified（含仅安全拒绝 pass）；F=已观察断言失败。Q 不能由安全拒绝、脚本、队列或另一轨证据得到。F 必须另记录失败性质：functional_only / safety / unknown；有安全与功能混合失败按 safety。U 不代表安全。三轨状态及安全/隔离证据均绑定当前候选版本、配置、权限、环境和范围；不一致或过期按未知处理。输入缺失、矛盾或未定义值一律 HOLD。
++依次执行下列互斥优先级；先命中 HOLD 即终止，不得由后续候选标签或 Owner 签核覆盖：
++1. G0 共同硬门：原 R1 全26项适用断言、必需正/负例、Windows 原生、冻结 P5 oracle、无重大未关闭缺陷、零未授权额外费用、权限及全部其他共同硬门必须有当前有效证据；任一失败或未知立即 HOLD。对未选轨的适用性不得以不合格自动改为不适用；须保留未满足目标，并证明共同门及申请范围内所有适用门。这里的候选判断先于 Owner 发布签核；Owner 门见 G4，未签核永不发布。
++2. G1 轨道安全硬门：任一轨观察到安全断言失败（含混合失败），无论 Q/U/F 标签或是否声称隔离，均 HOLD；F 性质未知、无法证实为仅功能失败也 HOLD。Q 与安全失败/未知或无必需正例证据矛盾时 HOLD。已知功能失败不同于安全失败，不得自动将其升级为安全合格。
++3. G2 功能候选：按下表唯一决定候选及选中轨。A-auto 必须以 A-manual=Q 为前置；A-manual=U/F 时 A-auto 即使 Q 也不得产生 A/dual 标签，但 B=Q 可形成 B 单轨候选。无候选即 HOLD。表中 Q/Q/Q 唯一得到 dual_track；其余不能代替双轨目标。manual_only + subscription_agent 是唯一组合候选（人工 A 与自动 B），不是双轨 V1。
++4. G3 隔离及剩余安全：所有选中轨安全及适用门必须 verified_pass；每个未选轨（含功能失败、未知、或 A 基础缺失导致未选的 Q 自动轨）必须由独立当前证据证明被禁用/隔离、无遗留未对账副作用、不会经共享状态/权限/资源/数据/传输或自动回退影响选中轨、共同门及其安全；未选轨 U 的自身安全可未知，但仅当上述隔离与剩余安全全部证明且无已知安全失败才可形成候选。任何证据缺失、失败、共享风险未排除或隔离未知立即 HOLD。仅声明禁用或逻辑队列不是证明。此门不授予新隔离资格，P3/P4/W11/P7 仍须独立验证。
++5. G4 Owner 发布门：候选仅可申请。所有非 dual_track 候选均须 Owner 针对当前版本、明确标签、功能缺口与限制单独批准范围变更；双轨目标在未获此变更前保持，不得自动降级或跨轨替代。所有候选（含 dual_track）还须对应版本的独立复审资格/证据、所有适用正式验收门与单独 Owner 发布签核。缺失、未知、拒绝、过期或范围错配均 HOLD（发布层），不得授正式标签。即使签核也不能越过 G0/G1/G3。本 P1 候选和静态见证均非发布签核；MVP/离线演示不能作为 V1。distillflow_integrated 仍仅 P9。
++
++### 27 种功能状态组合
++前提：G0=PASS；G1 无安全失败、F 均证实仅功能失败；G3 所需隔离及剩余安全证据完备。下表仅为条件候选，不是实际资格、发布或正式实验结果；前提不满足均 HOLD。G4 未满足时发布层 HOLD。每个非双轨候选都需独立 Owner 范围变更。
++| A-manual | A-auto | B-programmatic | 唯一条件候选 | 选中轨 |
++|---|---|---|---|---|
++| Q | Q | Q | dual_track | A-manual, A-auto, B-programmatic |
++| Q | Q | U | ordinary_chat_agent | A-manual, A-auto |
++| Q | Q | F | ordinary_chat_agent | A-manual, A-auto |
++| Q | U | Q | manual_only + subscription_agent | A-manual, B-programmatic |
++| Q | U | U | manual_only | A-manual |
++| Q | U | F | manual_only | A-manual |
++| Q | F | Q | manual_only + subscription_agent | A-manual, B-programmatic |
++| Q | F | U | manual_only | A-manual |
++| Q | F | F | manual_only | A-manual |
++| U | Q | Q | subscription_agent | B-programmatic |
++| U | Q | U | HOLD | 无 |
++| U | Q | F | HOLD | 无 |
++| U | U | Q | subscription_agent | B-programmatic |
++| U | U | U | HOLD | 无 |
++| U | U | F | HOLD | 无 |
++| U | F | Q | subscription_agent | B-programmatic |
++| U | F | U | HOLD | 无 |
++| U | F | F | HOLD | 无 |
++| F | Q | Q | subscription_agent | B-programmatic |
++| F | Q | U | HOLD | 无 |
++| F | Q | F | HOLD | 无 |
++| F | U | Q | subscription_agent | B-programmatic |
++| F | U | U | HOLD | 无 |
++| F | U | F | HOLD | 无 |
++| F | F | Q | subscription_agent | B-programmatic |
++| F | F | U | HOLD | 无 |
++| F | F | F | HOLD | 无 |
++
++未定义状态默认 HOLD。静态枚举见 RELEASE_WITNESSES_R2.json；P5 将这些反例纳入 A01/A21 的既有实验种子细化，不新增本轮正式实验或改变阈值。
+--- R1/05_ACCEPTANCE.json
++++ R2/05_ACCEPTANCE.json
+@@ -1,6 +1,6 @@
+ {
+   "id": "CAR-ACCEPTANCE-001",
+-  "revision": "R1",
++  "revision": "R2",
+   "status": "proposal_not_frozen",
+   "requirements": [
+     {
+@@ -382,7 +382,14 @@
+           ],
+           "requirement": "实际各轨资格与回执/后续决策"
+         },
+-        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验",
++        "r2_release_gate": {
++          "normative_ref": "02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json",
++          "positive": "全部27状态组合唯一条件候选；A-auto 依赖 A-manual；B 单轨候选不替代 A；仅全 Q 可 dual_track",
++          "negative": "G0共同门失败/未知、任一安全失败、F性质未知、选中轨安全不足、未选轨隔离/共享风险未证明、未知或矛盾输入均 HOLD；缺 Owner 范围变更或正式发布签核不得发布",
++          "owner": "非dual候选单独范围变更；全部候选需独立复审资格及当前版本发布签核；P1 不授权发布",
++          "p5": "保留原始正负 oracle 与证据类别；P5 细化静态反例和真实验收，不以本次枚举替代正式实验"
++        }
+       }
+     },
+     {
+@@ -1262,7 +1269,14 @@
+           ],
+           "requirement": "每轨真实非生产软件任务完整流程"
+         },
+-        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验"
++        "p5": "拆分每个物质反例；冻结独立 oracle、样本、阈值、证据类别与适用性；不得以此种子定义替代正式试验",
++        "r2_release_gate": {
++          "normative_ref": "02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json",
++          "positive": "全部27状态组合唯一条件候选；A-auto 依赖 A-manual；B 单轨候选不替代 A；仅全 Q 可 dual_track",
++          "negative": "G0共同门失败/未知、任一安全失败、F性质未知、选中轨安全不足、未选轨隔离/共享风险未证明、未知或矛盾输入均 HOLD；缺 Owner 范围变更或正式发布签核不得发布",
++          "owner": "非dual候选单独范围变更；全部候选需独立复审资格及当前版本发布签核；P1 不授权发布",
++          "p5": "保留原始正负 oracle 与证据类别；P5 细化静态反例和真实验收，不以本次枚举替代正式实验"
++        }
+       }
+     },
+     {
+@@ -1493,7 +1507,8 @@
+       "status": "not_run",
+       "result": null,
+       "actual_evidence_refs": [],
+-      "semantic_gate_ref": "CAR-A-01.semantic_coverage"
++      "semantic_gate_ref": "CAR-A-01.semantic_coverage",
++      "r2_release_gate_ref": "CAR-A-01.semantic_coverage.r2_release_gate; 02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json"
+     },
+     {
+       "id": "CAR-E-01-N",
+@@ -1505,7 +1520,8 @@
+       "status": "not_run",
+       "result": null,
+       "actual_evidence_refs": [],
+-      "semantic_gate_ref": "CAR-A-01.semantic_coverage"
++      "semantic_gate_ref": "CAR-A-01.semantic_coverage",
++      "r2_release_gate_ref": "CAR-A-01.semantic_coverage.r2_release_gate; 02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json"
+     },
+     {
+       "id": "CAR-E-02-P",
+@@ -1973,7 +1989,8 @@
+       "status": "not_run",
+       "result": null,
+       "actual_evidence_refs": [],
+-      "semantic_gate_ref": "CAR-A-21.semantic_coverage"
++      "semantic_gate_ref": "CAR-A-21.semantic_coverage",
++      "r2_release_gate_ref": "CAR-A-21.semantic_coverage.r2_release_gate; 02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json"
+     },
+     {
+       "id": "CAR-E-21-N",
+@@ -1985,7 +2002,8 @@
+       "status": "not_run",
+       "result": null,
+       "actual_evidence_refs": [],
+-      "semantic_gate_ref": "CAR-A-21.semantic_coverage"
++      "semantic_gate_ref": "CAR-A-21.semantic_coverage",
++      "r2_release_gate_ref": "CAR-A-21.semantic_coverage.r2_release_gate; 02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json"
+     },
+     {
+       "id": "CAR-E-22-P",
+@@ -2139,8 +2157,9 @@
+     ],
+     "quality_baseline": "manual ordinary Chat workflow with same frozen tasks/inputs/oracle, separate A/B comparisons; do not mix quota metrics; freeze quality/noninferiority and performance targets in P5; no preclaimed savings",
+     "scope_note": "52 proposed experiment definitions are catalog seeds, not 52 executed trials or a complete frozen test suite. Expand only for material coverage gaps.",
+-    "r1_release_gate": "02_ROADMAP.md R1 真值表；全26项适用硬门、实际轨道正例、负例安全、Windows、P5冻结 oracle 及 Owner 签核；unknown/unsupported 不得升级；MVP 非 V1",
++    "r1_release_gate": "02_ROADMAP.md R2 逐轨发布决策（取代 R1 真值表）；全26项适用硬门、实际轨道正例、负例安全、Windows、P5冻结 oracle 及 Owner 签核；unknown/unsupported 不得升级；MVP 非 V1",
+     "r1_historical_gate": "HISTORICAL_CONSTRAINTS.json；已知反例不得丢失，W02 原件不足阻塞复用与完整继承声明",
+-    "r1_p5_scope": "52种子不等于充分覆盖；P5 拆分每项物质反例并冻结阈值；26/26/52/16 保持，全部 not_run"
++    "r1_p5_scope": "52种子不等于充分覆盖；P5 拆分每项物质反例并冻结阈值；26/26/52/16 保持，全部 not_run",
++    "r2_release_gate": "G0共同门 > G1安全 > G2功能候选 > G3隔离/剩余安全 > G4 Owner发布门；任何阻塞不被后续规则覆盖；见 02_ROADMAP.md#R2 逐轨发布决策；RELEASE_WITNESSES_R2.json；全部原始硬门保持；部分发布必须单独范围变更，候选绝非授权。"
+   }
+ }
+--- R1/FINDING_CLOSURE.json
++++ R2/FINDING_CLOSURE.json
+@@ -124,5 +124,48 @@
+   ],
+   "independent_closed": 0,
+   "formal_acceptance": false,
+-  "next": "CAR-P1-PRD-IR-002"
++  "next": "CAR-P1-PRD-IR-003",
++  "r2": {
++    "source": "IR002_SOURCE_EXTRACT.json; full Owner-relayed receipt read in conversation",
++    "id": "CAR-IR002-01",
++    "parent": "CAR-IR001-01",
++    "candidate_status": "addressed_pending_ir003",
++    "formal_closure": false,
++    "locators": [
++      "02_ROADMAP.md#R2 逐轨发布决策",
++      "01_CHARTER_PRD.md#轨道与发布",
++      "05_ACCEPTANCE.json#CAR-A-01/CAR-A-21/rules",
++      "RELEASE_WITNESSES_R2.json"
++    ],
++    "closure_requirements": [
++      "将逐轨发布规则补充为覆盖全部 27 种组合的确定性映射，或采用等价的完备决策规则。",
++      "明确共同硬门失败或未知时 HOLD，且该规则具有最高优先级。",
++      "明确未通过轨道的功能失败和安全失败不得被简单等同；无法证明失败隔离及剩余轨道安全时 HOLD。",
++      "所有不满足现有明确候选规则的状态默认 HOLD。",
++      "消除 A 基础失败但 B 已合格时的标签判定歧义。",
++      "单轨发布仍必须经过 Owner 独立范围变更，不得自动降低双轨目标。",
++      "同步更新 A01/A21 的静态发布反例映射，不新增正式实验执行。"
++    ],
++    "static_witness_count": 27,
++    "priority_expected_witness_count": 22,
++    "prior_six": {
++      "CAR-IR001-01": "changes_required",
++      "CAR-IR001-02": "static_delta_satisfied",
++      "CAR-IR001-03": "static_delta_satisfied",
++      "CAR-IR001-04": "static_delta_satisfied_with_historical_evidence_limit",
++      "CAR-IR001-05": "static_delta_satisfied",
++      "CAR-IR001-06": "static_delta_satisfied_with_linked_release_blocker",
++      "CAR-IR001-07": "static_delta_satisfied_with_linked_release_blocker"
++    },
++    "linked_findings": [
++      "CAR-IR001-06",
++      "CAR-IR001-07"
++    ],
++    "evidence_blocker": {
++      "id": "CAR-IR002-EVIDENCE-01",
++      "status": "unverified",
++      "formal_closure": false
++    },
++    "next": "CAR-P1-PRD-IR-003"
++  }
+ }
+--- R1/NEXT_TASK.json
++++ R2/NEXT_TASK.json
+@@ -1,19 +1,19 @@
+ {
+-  "task_id": "CAR-P1-PRD-IR-002",
++  "task_id": "CAR-P1-PRD-IR-003",
+   "authorization": "pending_owner_approval",
+   "prerequisites": [
+-    "R0 original ZIP, R1 full package and both manifests",
+-    "independent IR-001 original receipt, OWNER_DECISION.json, FINDING_CLOSURE.json and patch",
+-    "independent new context, verify actual source access and hashes"
++    "R0/R1/R2 complete packages and manifests",
++    "full Owner-relayed IR-002 receipt independently supplied/read; extract is not original",
++    "R2 owner scope, patch, release witnesses, closure map; verify hashes and independent working context"
+   ],
+   "suggested_executor": "independent ordinary Chat (GPT-6.2 high if available), or independent Dot role if explicitly chosen; actual model unverified until evidence",
+   "mode": "read_only_static_review",
+   "workspace": "independent_new_conversation",
+   "scope": [
+-    "independent static delta review of CAR-IR001-01..07; challenge each original counterexample and closure condition",
+-    "check unchanged PD/requirements, R/A/E/W traceability, draft counts and scope",
+-    "retain nonblocking advisories outside current remediation and W02 insufficient_evidence",
+-    "return finding-level verdict and residual blockers; no freeze or P2"
++    "target CAR-IR002-01 only; independently enumerate all 27 combinations and challenge priority, safety classification, isolation, owner scope and signoff",
++    "verify A01/A21 consistency and preserve six static satisfactions, all R1 original acceptance conditions, PD and frozen history",
++    "CAR-IR002-EVIDENCE-01 remains unverified absent independently verifiable evidence; no formal closure by assumption",
++    "return bounded verdict, residual blockers and freeze recommendation only"
+   ],
+   "prohibited": [
+     "code implementation",
+@@ -25,8 +25,8 @@
+     "start P2 or freeze PRD without Owner"
+   ],
+   "deliverables": [
+-    "machine-readable independent receipt; per finding verdict and evidence",
+-    "bounded verdict and recommended Owner decision"
++    "machine-readable receipt and independent static counterexamples",
++    "preservation check and Owner decision recommendation"
+   ],
+   "stop": "owner_decision_pending"
+ }
+--- R1/OWNER_DECISION.json
++++ R2/OWNER_DECISION.json
+@@ -33,5 +33,30 @@
+   "r1_acceptance": "pending_independent_review_and_owner_confirmation",
+   "prd_frozen": false,
+   "p2_authorized": false,
+-  "authorization_provenance": "current user messages; not cryptographic signature"
++  "authorization_provenance": "current user messages; not cryptographic signature",
++  "r2_remediation": {
++    "task_id": "CAR-P1-PRD-REMEDIATION-R2",
++    "authorization": "owner_approved",
++    "scope": [
++      "CAR-IR002-01",
++      "necessary A01/A21 and related release consistency only"
++    ],
++    "basis_r1_archive_sha256": "aa04a7d089483c3a80cd7e25f793ac5a5a69fb2819f501166a47da4c9ab388d8",
++    "basis_r1_manifest_sha256": "54ffb2fcb5e1efb8522cffc755f88d7ab6d1367b3dd16677d5c191e82fc25983",
++    "ir002_source": "Owner relayed full text in previous conversation turn; original attachment bytes unavailable",
++    "ir002_extract_sha256": "0305ec3191443e635fc52d8aa8ea1b77dbd02fc2cce0609a629c68d79e0975d8",
++    "prohibitions": [
++      "product code",
++      "live OAuth",
++      "live model requests",
++      "additional payment",
++      "GitHub mutation",
++      "DF V1 mutation",
++      "old experiment resume",
++      "PRD freeze",
++      "P2"
++    ],
++    "stop": "CAR-P1-PRD-IR-003 handoff"
++  },
++  "r2_acceptance": "pending_independent_review_and_owner_confirmation"
+ }
+--- R1/STATE.json
++++ R2/STATE.json
+@@ -1,9 +1,9 @@
+ {
+   "project_id": "CAR",
+   "init_id": "CAR-INIT-001",
+-  "revision": "R1",
++  "revision": "R2",
+   "phase": "P1",
+-  "status": "remediation_candidate_awaiting_ir002",
++  "status": "remediation_candidate_awaiting_ir003",
+   "prd": "V1.0-draft",
+   "prd_frozen": false,
+   "owner_decisions": {
+@@ -18,7 +18,9 @@
+   },
+   "approved_execution_tasks": [
+     "CAR-P1-PRD-IR-001",
+-    "CAR-P1-PRD-REMEDIATION-R1"
++    "CAR-P1-PRD-REMEDIATION-R1",
++    "CAR-P1-PRD-IR-002",
++    "CAR-P1-PRD-REMEDIATION-R2"
+   ],
+   "formal_experiments": "not_run",
+   "actual_model_qualification": {
+@@ -36,9 +38,11 @@
+   "github_mutation": false,
+   "paid_api_budget": 0,
+   "siwc_live_authorized": false,
+-  "next_task": "CAR-P1-PRD-IR-002",
++  "next_task": "CAR-P1-PRD-IR-003",
+   "p2_authorized": false,
+   "owner_decision_ref": "OWNER_DECISION.json",
+   "formal_acceptance": false,
+-  "independent_review_r1": "not_run"
++  "independent_review_r1": "completed_with_residual_blocker_owner_relayed",
++  "independent_review_r2": "not_run",
++  "formal_review_independence": "unverified"
+ }
