@@ -1,0 +1,3 @@
+# CAR tool guide: independent cold review
+
+Exact candidate 21c34403709c1d226b77e22abca99fbfbb257dc3. PASS_BOUNDED_STATIC. The reviewer checked one terminal packet under lock, suppression of malformed/unauthorized/repeated traffic, one charged guide per phase, strict action and argument provenance, and separate approval authority. No new blocking Python finding. 43/43 tests were run by the author; reviewer did not rerun. Live platform acceptance remains open: transport must never emit a model-visible null, ACK, or frame for a suppressed result. No deployment, permission change or live tool calls.
