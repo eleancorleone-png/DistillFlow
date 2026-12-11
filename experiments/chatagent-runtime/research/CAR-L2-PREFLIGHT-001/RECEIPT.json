@@ -1,0 +1,115 @@
+{
+  "schema": "car_l2_preflight_receipt_1",
+  "task_id": "CAR-CHANGE-002-L2-CAPABILITY-AND-ACCEPTANCE-PREFLIGHT-001",
+  "baseline": "124a3bbe135e8f20a7c19c53f73df4d086d68373",
+  "lanes": [
+    {
+      "id": "PF-A",
+      "state": "design_prepared_and_synthetic_predicates_checked",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W06",
+        "W08",
+        "W15"
+      ],
+      "references": [
+        "CAR-LA-02",
+        "CAR-LE-02-P",
+        "CAR-LE-02-N",
+        "CAR-A-39"
+      ],
+      "external_runtime": "not_run",
+      "next": "pin exact build, independent observer and two ordinary surfaces; do not deliver live launch card until exact bindings and permission verified"
+    },
+    {
+      "id": "PF-RECOVERY",
+      "state": "design_prepared_and_synthetic_predicates_checked",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W11",
+        "W13",
+        "W15"
+      ],
+      "references": [
+        "CAR-A-06",
+        "CAR-A-10",
+        "CAR-A-11",
+        "CAR-A-37"
+      ],
+      "external_runtime": "not_run",
+      "next": "standalone temporary-db cross-process simulation with independent observer and exact same-attempt reconciliation"
+    },
+    {
+      "id": "PF-CSM",
+      "state": "design_prepared_and_synthetic_predicates_checked",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "references": [
+        "CAR-A-28",
+        "CAR-A-31",
+        "CAR-A-33",
+        "CAR-A-37",
+        "CAR-A-38",
+        "CAR-A-40"
+      ],
+      "external_runtime": "not_run",
+      "next": "validate complete operation card and project-scoped retrieval against frozen source references; do not send"
+    },
+    {
+      "id": "PF-WINDOWS",
+      "state": "desk_procedure_prepared",
+      "work_packages": [
+        "W04",
+        "W11",
+        "W15"
+      ],
+      "references": [
+        "CAR-A-13",
+        "CAR-A-25",
+        "CAR-A-38"
+      ],
+      "external_runtime": "not_run",
+      "next": "separate read-only named machine inventory after exact route is scoped; desktop ordinary Chat and native host separately qualified"
+    }
+  ],
+  "review": {
+    "r1": "changes_required_for_preflight_completion",
+    "r2": "changes_required_targeted",
+    "final": "bounded_preflight_design_pass",
+    "exact_files_verified": 3,
+    "independent_synthetic_replay": "57/57 byte-identical",
+    "runtime_identity": "unverified",
+    "requested_reasoning": "high",
+    "formal_reviewer_independence": "unverified",
+    "final_sha256": {
+      "PREFLIGHT.md": "f91f64283797aa36e63abb057181f6b2b17f24d31e903e1461f894f59d1b1b76",
+      "SYNTHETIC-RESULT.json": "45200c61086d3a1b5a1f001d173ebff7878a49b97b83057d647ee7b93a548d91",
+      "synthetic-oracle.cjs": "149f5f531ed0db28ea50664a2c850b05f526594d75577758462cbb4b797080b8"
+    }
+  },
+  "first_wave": {
+    "native_agents": 4,
+    "requested_model": "default_inherited",
+    "requested_reasoning": "medium"
+  },
+  "no_extra_paid_work": true,
+  "product_implementation": "not_started_in_this_round",
+  "live_runs": 0,
+  "formal_runs": 0,
+  "prd_freeze": "HOLD",
+  "formal_acceptance": false,
+  "phase_transition": false,
+  "next": "bounded standalone offline cold-process recovery candidate and independently witnessed effect/readback; live routes remain unstarted",
+  "owner_action_now": null
+}

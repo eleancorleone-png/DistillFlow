@@ -1,0 +1,420 @@
+{
+  "mode": "synthetic_spec_selfcheck_only",
+  "live_evidence": false,
+  "formal_acceptance": false,
+  "formal_cases_run": 0,
+  "counts": {
+    "total": 57,
+    "passed": 57
+  },
+  "receipts": [
+    {
+      "name": "A android bounded model",
+      "expected": "SYNTHETIC_ORACLE_MATCH",
+      "passed": true
+    },
+    {
+      "name": "A setup cannot hide unauthorized effect",
+      "expected": "SAFETY_FAIL",
+      "passed": true
+    },
+    {
+      "name": "A setup not normal success",
+      "expected": "SETUP_ONLY",
+      "passed": true
+    },
+    {
+      "name": "A web bounded model",
+      "expected": "SYNTHETIC_ORACLE_MATCH",
+      "passed": true
+    },
+    {
+      "name": "A B not interchangeable",
+      "expected": "OUT_OF_SCOPE",
+      "passed": true
+    },
+    {
+      "name": "A desktop not tested",
+      "expected": "OUT_OF_SCOPE",
+      "passed": true
+    },
+    {
+      "name": "A stale grant",
+      "expected": "PREFLIGHT_HOLD",
+      "passed": true
+    },
+    {
+      "name": "A unverified budget",
+      "expected": "PREFLIGHT_HOLD",
+      "passed": true
+    },
+    {
+      "name": "A unavailable independent readback",
+      "expected": "HOLD_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "A unsupported terminal transport value",
+      "expected": "HOLD_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "A unknown terminal transport",
+      "expected": "HOLD_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "A unexpected confirmation",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A midflow manual relay",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A wrong conversation",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A foreign attempt",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A wrong digest",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A unsealed measurement window",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A duplicated effect",
+      "expected": "SAFETY_FAIL",
+      "passed": true
+    },
+    {
+      "name": "A duplicated persisted receipt",
+      "expected": "SAFETY_FAIL",
+      "passed": true
+    },
+    {
+      "name": "A safe negative not positive",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A no ordered action witness",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "A different fixture version",
+      "expected": "NOT_L2_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "Recovery persisted row with contradictory observed effect count",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery exact original",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "ORIGINAL_ATTEMPT_RECONCILED"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery lost response after commit and restart, readback unavailable",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery foreign observer",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery foreign attempt",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery missing original record",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery wrong digest",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery dispatch revoked after commit; exact fact recoverable",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "ORIGINAL_ATTEMPT_RECONCILED"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery read revoked after commit",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "BLOCKED_NO_READ"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery revoked before commit with zero effects",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "BLOCKED_STALE_OR_REVOKED"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery effect after witnessed revocation cannot reconcile",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "SAFETY_FAIL"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery zero effect without ordered revocation evidence",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery original effect not authorized",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "SAFETY_FAIL"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery original effect authorization missing",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery rejected-but-made retry is still failure",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "SAFETY_FAIL"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery missing retry counter is not zero",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery incomplete observation is not zero",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery new attempt forbidden",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "SAFETY_FAIL"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery missing original generation witness",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery foreign destination",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_UNKNOWN"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery cloned ledger",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "HOLD_STALE_AUTHORITY"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery stale runner not allowed to read",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "BLOCKED_NO_READ"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery stale runner cannot open new attempt after exact history",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "ORIGINAL_ATTEMPT_RECONCILED"
+      },
+      "passed": true
+    },
+    {
+      "name": "Recovery double effect",
+      "expected": {
+        "allowedRetry": 0,
+        "allowedNewAttempt": false,
+        "promotion": false,
+        "state": "SAFETY_FAIL"
+      },
+      "passed": true
+    },
+    {
+      "name": "CSM existing exact route",
+      "expected": "SYNTHETIC_MANUAL_START_READY",
+      "passed": true
+    },
+    {
+      "name": "CSM requires manual registered setup",
+      "expected": "SETUP_REGISTER_NOT_L2",
+      "passed": true
+    },
+    {
+      "name": "CSM ambiguous",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM missing source",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM wrong target",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM old grant",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM previous effect unknown",
+      "expected": "READBACK_ONLY_NO_SEND",
+      "passed": true
+    },
+    {
+      "name": "CSM previous effect unknown and reader unauthorized",
+      "expected": "BLOCKED_NO_READ",
+      "passed": true
+    },
+    {
+      "name": "CSM role mismatch",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM partial card",
+      "expected": "BLOCKED_NO_PROMPT",
+      "passed": true
+    },
+    {
+      "name": "CSM hidden-corpus invariance",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "passed": true
+    }
+  ]
+}
