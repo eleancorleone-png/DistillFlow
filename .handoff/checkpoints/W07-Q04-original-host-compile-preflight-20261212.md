@@ -1,0 +1,10 @@
+# W07 Q04 — original-host compile preflight (2026-12-12 local)
+
+Scope: personal-local, acquire only. CAR paused; no formal Q04 or W07 acceptance change.
+
+- On the connected original Windows host, created exactly the previously selected dedicated empty workspace using the explicitly scoped command approval. Follow-up original-host readback confirmed empty. No ACL, Windows settings, service or account changed. This parent folder is not itself the protected per-attempt build stage; creation does not prove the ordinary executor has a scoped build authorization.
+- Recovered the frozen private C2R1/V3 source-only package through its existing private archive; outer SHA-256 `4ecef8171ae2989841004a12a41a8f12cf8dabea6305c9d92ba161318ff83112`. All nine listed members match the package checksum manifest; reviewed compile manifest lists eleven exact invocations, seven prospective PE outputs. No package or private path published here.
+- Existing ordinary shell reports medium integrity. Hashes of the ten exact compiler, configuration, managed-reference and SDK anchors agree with the frozen manifest on the original host. This is ordinary passive metadata, not an authenticated handle-held closure, not proof of administrator deny-only group membership, and not trusted invocation authority.
+- Frozen entry is read-only and explicitly does not ship the protected compile launcher. Existing runner has read-only default filesystem access; the narrow directory-creation approval is not transferable to a build invocation. Exact stage-bound writable authority and containment of compiler descendants before first instruction remain unverified. The separate native admission and custody requirements for no-key testing remain unchanged.
+
+Result: `HOLD_COMPILE_ADAPTER_ABSENT`; 0 compiler starts, 0 product executions, 0 ETW sessions, 0 key/service operations, no Codex/Work task dispatched. Do not extract/run the candidate with generic shell privileges. Next: design/bind a compatible exact-stage ordinary build launcher and independently verify a no-compiler dry run before starting the already scoped eleven commands. No mainline changes.
