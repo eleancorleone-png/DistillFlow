@@ -1,0 +1,30 @@
+{
+  "scope": "public safe archive only",
+  "original_artifact_sha256": {
+    "DistillFlow-GitHub-Archive-Intake.zip": "626f4484f2f1a37419c6efd64e550a4f65ea791dbbc5751c3d1fdfcc3fea5a6f",
+    "DistillFlow-Model-Toolbox-v1.zip": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7",
+    "DistillFlow-Model-Tool-Registry-v1.zip": "008ff2cb8222de3c704d9ec4056bbe5e607f268caa4ab93a8869e7871f5999d9",
+    "DistillFlow-Model-Tools-Archive-v1.zip": "2b909965582c69bf3288aa8cf23864c28fec2832b538f8e41bdd0c5a10bb0a5b",
+    "DistillFlow-W07-Original-Locator.zip": "34c66c005032156bcb8199ecb4598a43259d04f2ac42a9bc173b6f3cc00f46bb"
+  },
+  "public_files_sha256": {
+    "README.md": "4fd58728b5d90663b6bb08581dec2b293aef6b5e16771d67ab1c819625688fac",
+    "packages/DistillFlow-GitHub-Archive-Intake.zip": "626f4484f2f1a37419c6efd64e550a4f65ea791dbbc5751c3d1fdfcc3fea5a6f",
+    "packages/DistillFlow-Model-Toolbox-v1.zip": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7",
+    "source/df_tool_registry/README.md": "de1da99f4dcf98f4e0f43b3076aa59fea03f26e9ff60ae03cfa3d15e8ca6fa79",
+    "source/df_tool_registry/catalog/github-evidence.tool.json": "46e0fb898a16eb3a1fe35fa3e5d0a9a61dfe82c4a1049b83ecead1f5246ba863",
+    "source/df_tool_registry/catalog/local-evidence.tool.json": "a6f40b078b5ead5978af2167d66eec88c36c234504ebd93ebd72a3988ff64272",
+    "source/df_tool_registry/catalog/packet-preflight.tool.json": "8e0a59a261c7b680965f83768009c2283e7f5b2d573d9397f51c83245bc6cf4a",
+    "source/df_tool_registry/catalog/receipt-check.tool.json": "da846a9a1b3bf888925b5151bf0ed3289bf6be4319e427c68a83de68b68cfa70",
+    "source/df_tool_registry/catalog/task-queue.tool.json": "e2a62998b29ffef47673bf87ddeac0c38b8bc70d97c6fa325740e7a060915d19",
+    "source/df_tool_registry/discover_tools.py": "189ec68521223be83e31d5219f806320185c54313d5972f77ca948ea48297c43",
+    "source/df_tool_registry/test_registry.py": "44e9724f9364066cef578e289b53c642461a4beb4a995e58e20546197f64d8a1",
+    "source/w07_locator/README.md": "71bed78671514fc2a8e97dbb4498e6ab9d55d27452448da0085acfe3e06100d2",
+    "source/w07_locator/find_originals.py": "6e6ba4f85235036d66a74df47b51bdffd051558ebd1b2bd2ac8fcd41d1a8587d",
+    "source/w07_locator/test_locator.py": "eb1e4d24a9a2be0f756580a033f29e62c80639d2a5fd8c34cf9cc6e81d49e84f"
+  },
+  "private_members_not_published": [
+    "w07_locator/w07-known.json"
+  ],
+  "tool_execution_authorized_by_this_archive": false
+}

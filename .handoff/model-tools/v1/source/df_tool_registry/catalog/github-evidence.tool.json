@@ -1,0 +1,16 @@
+{
+  "id": "github-evidence",
+  "version": "1.0.0",
+  "capabilities": [
+    "artifact",
+    "github",
+    "fallback"
+  ],
+  "package": "DistillFlow-GitHub-Archive-Intake.zip",
+  "sha256": "626f4484f2f1a37419c6efd64e550a4f65ea791dbbc5751c3d1fdfcc3fea5a6f",
+  "entry": [
+    "archive_intake.py"
+  ],
+  "usage": "local_helper",
+  "review": "not_independently_reviewed"
+}

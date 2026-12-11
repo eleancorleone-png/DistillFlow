@@ -1,0 +1,17 @@
+{
+  "id": "packet-preflight",
+  "version": "1.0.0",
+  "capabilities": [
+    "artifact",
+    "review",
+    "hash"
+  ],
+  "package": "DistillFlow-Model-Toolbox-v1.zip",
+  "sha256": "f8306ce03fe9fdf50e720665fb9f8f0eabede7d49c7b6b90b6f7328eb941bed7",
+  "entry": [
+    "toolbox.py",
+    "packet"
+  ],
+  "usage": "integration_candidate",
+  "review": "not_independently_reviewed"
+}

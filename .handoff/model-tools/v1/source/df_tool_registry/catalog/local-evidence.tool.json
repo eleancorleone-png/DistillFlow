@@ -1,0 +1,15 @@
+{
+  "id": "local-evidence",
+  "version": "1.0.0",
+  "capabilities": [
+    "artifact",
+    "hash"
+  ],
+  "package": "DistillFlow-W07-Original-Locator.zip",
+  "sha256": "34c66c005032156bcb8199ecb4598a43259d04f2ac42a9bc173b6f3cc00f46bb",
+  "entry": [
+    "find_originals.py"
+  ],
+  "usage": "local_helper",
+  "review": "not_independently_reviewed"
+}
