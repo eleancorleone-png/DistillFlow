@@ -1,0 +1,10 @@
+# W07 Q01 — personal offline sender preview review
+
+Disposition: **bounded offline personal draft only**. Not merged, not approved for native launch, not accepted. The base is Candidate commit `e37883a14980453730f4a3ea8a6d69debc2a943e`. Existing transport and native-receipt proof requirements are unchanged outside the draft.
+
+- The personal draft preview reuses Candidate JSON serialization and emits an immutable 232-byte synthetic body into memory, without a port or network response. Body SHA-256: `3e832230831a465ac106010b261282e75a87f81d726b98ac21ad032758b3e19b`. The planned observation flags include no stream, shift or truncation, and one requested output token. This is a plan for a future test, not an inference receipt.
+- The legacy API-reported digest and original named-store raw-manifest digest are tagged as separate evidence domains; cross-domain swaps fail. Matching caller input is not authentication or authority. The legacy CLI and direct probe deny only inside the personal overlay; private legacy helpers are not a package security boundary.
+- Independent review reconstructed the staged patch from the clean base in memory and verified exact bytes. Focused replay passed 24 checks; both profile previews passed, swapped profiles and legacy invocation were denied. The child process denied socket-related calls; live loopback smoke was not counted as passed. Documentation-only follow-up reconciled the scope and combined apply check passed.
+- Candidate patch SHA-256 `e0bddb5d67bb4a1cc28a34b3ff870f98a50412940fdd43d90ece7261c51aea1c`; documentation-only patch SHA-256 `9c7a1a027c76e7a92539c1c05ae69a62584a2b62d60c62f93d7b9062fff152c5`. These are frozen separately, with their dispositions; this checkpoint is not an applied patch.
+
+The real receive-only path still requires an approved writable test workspace, separate restricted sender and receiver principals, protected receipt custody, and a reviewed one-shot launcher. It will verify raw transport bytes without loading a model; actual native token consumption remains a separate requirement. No private paths, raw prompts or credentials are included.
