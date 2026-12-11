@@ -1,0 +1,50 @@
+{
+  "schema": "car_l2_research_review_receipt_v1",
+  "scope": "research_report_only",
+  "baseline_commit": "268b9d532c8a70dce601914e01899ac4eb11a38f",
+  "requirement_count": 41,
+  "assertion_count": 41,
+  "experiment_seeds_not_run": 82,
+  "level_probes_not_run": 10,
+  "original_work_packages": 16,
+  "review": "bounded_static_pass_after_directed_wording",
+  "r1_verdict": "changes_required",
+  "frozen_r2_independently_read_sha256": {
+    "markdown": "b08fb47015c84f0badec59d263f424f9bdb67c12f91cb03e06f9ff2bb147d045",
+    "json": "f0e7d1d50c478903dff0b8f9ef79218a9488f863c92b5f080207e293bbe12860"
+  },
+  "post_review_exact_text_deltas": [
+    "R21 narrow ambiguity: selected-track safety must be verified; unselected-track isolation/residual safety independently verified, no known safety failure and no unknown F classification.",
+    "R24 explicit distillflow_integrated is separate P9, not a G2 candidate.",
+    "R39 counts actual unauthorized and duplicate effects; blocked attempts recorded separately."
+  ],
+  "post_review_delta_disposition": "reviewer prescribed wording; applied by coordinator; final archive bytes checked, no additional reviewer run",
+  "checks": [
+    "original R2 nested package and acceptance member hash",
+    "two exact GitHub overlays",
+    "41 assertions, 82 seeds, 145 WP links, 16 WPs, 10 level probes",
+    "41 Markdown and JSON row parity",
+    "release safety, one-start L2, authorization timing and lease, cross-project ranking, SIWC cost and Windows prerequisites"
+  ],
+  "runs": {
+    "research": {
+      "count": 4,
+      "requested_model": "default_inherited",
+      "requested_reasoning": "medium"
+    },
+    "review": {
+      "count": 1,
+      "requested_model": "default_inherited",
+      "requested_reasoning": "high",
+      "fresh_context_requested": true
+    },
+    "actual_model_and_reasoning": "unverified",
+    "quota_attribution": "unverified",
+    "formal_independence": "unverified"
+  },
+  "product_code_changed": false,
+  "live_tests_run": false,
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false
+}

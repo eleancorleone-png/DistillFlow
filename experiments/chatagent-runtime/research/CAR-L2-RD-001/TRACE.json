@@ -1,0 +1,1191 @@
+{
+  "schema": "car_l2_rd_001_v1",
+  "baseline_commit": "268b9d532c8a70dce601914e01899ac4eb11a38f",
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false,
+  "formal_tests_executed": 0,
+  "level_probes": [
+    {
+      "id": "CAR-LE-01-P",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-01-N",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-02-P",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-02-N",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-03-P",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-03-N",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-04-P",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-04-N",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-05-P",
+      "status": "not_run"
+    },
+    {
+      "id": "CAR-LE-05-N",
+      "status": "not_run"
+    }
+  ],
+  "rows": [
+    {
+      "id": "CAR-R-01",
+      "title": "双轨模型接入",
+      "assertion": "CAR-A-01",
+      "work_packages": [
+        "W01",
+        "W05",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-01-P",
+        "CAR-E-01-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用形态＋自研分轨",
+      "approach": "旧私有插件仅作 A 同会话参考；单独记录 A-manual/A-auto/B-programmatic。",
+      "first_check": "以独立入口与回执判通道；脚本、拒绝和 B 均不得代 A。",
+      "source_keys": [
+        "P1",
+        "P2",
+        "C1"
+      ]
+    },
+    {
+      "id": "CAR-R-02",
+      "title": "官方授权与撤销",
+      "assertion": "CAR-A-02",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-02-P",
+        "CAR-E-02-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研授权；复用官方授权机制",
+      "approach": "记录当前账户/工作区/客户端/宿主、范围、期限与撤销；OAuth 不等于 CAR 放行。",
+      "first_check": "错轨、过期、撤销竞争和凭据入日志均拒绝；B 活资格未核。",
+      "source_keys": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "CAR-R-03",
+      "title": "成本及额度",
+      "assertion": "CAR-A-03",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-03-P",
+        "CAR-E-03-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研六账和硬门",
+      "approach": "分别记普通 Chat、SIWC included Work/Codex allowance、已有 credits、新增 credits、普通 API、其他增量。区分 app credit-use OFF、应用限额低于 100% 的官方条件和 auto-purchase OFF；当前账号/应用未核。",
+      "first_check": "缺原生费用或硬预算保证不派发；B preview 不支持 max_output_tokens，未证等效硬门时不降级放行。",
+      "source_keys": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "CAR-R-04",
+      "title": "模型选择",
+      "assertion": "CAR-A-04",
+      "work_packages": [
+        "W01",
+        "W05",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-04-P",
+        "CAR-E-04-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研能力表；复用官方目录候选",
+      "approach": "区分建议、请求、实际模型/强度/渠道/计量和来源；目录不能证明实际执行或额度。",
+      "first_check": "以目标终态原件核验；静默替换和未知实际身份不能获得该能力声明。",
+      "source_keys": [
+        "P1",
+        "P4"
+      ]
+    },
+    {
+      "id": "CAR-R-05",
+      "title": "任务计划",
+      "assertion": "CAR-A-05",
+      "work_packages": [
+        "W07",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-05-P",
+        "CAR-E-05-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 graphlib＋自研语义",
+      "approach": "模型只提议有界 DAG；先做节点声明和权限/预算校验，再拓扑排序。",
+      "first_check": "缺失前置不会被 graphlib 自动加点掩盖；覆盖环、超限和未授权子任务。",
+      "source_keys": [
+        "P5"
+      ]
+    },
+    {
+      "id": "CAR-R-06",
+      "title": "确定性状态机",
+      "assertion": "CAR-A-06",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-06-P",
+        "CAR-E-06-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 local-v2 离线种子＋自研",
+      "approach": "SQLite 原子状态迁移；任务、模型、工具、复审分别建状态/版本，让 unknown 停点持久化。",
+      "first_check": "提交后丢回执再重启且不能读回：效果 1、重试 0、不晋升；旧版、伪造和迟到只隔离。",
+      "source_keys": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-07",
+      "title": "调度与并发",
+      "assertion": "CAR-A-07",
+      "work_packages": [
+        "W07",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-07-P",
+        "CAR-E-07-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 SQLite 单认领＋自研",
+      "approach": "先限并发 1。SQLite 单认领可借；原型 time.time_ns 是墙钟，不是防回拨或跨启动栅栏。CAR 新建依赖、冲突域、运行代际与效果时 CAS。",
+      "first_check": "时钟回拨、重启/还原和过期 worker 不得获得新发送权；没有独立当前代际就 HOLD；队列并发不等于真实模型并发。",
+      "source_keys": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-08",
+      "title": "结构化动作协议",
+      "assertion": "CAR-A-08",
+      "work_packages": [
+        "W01",
+        "W03"
+      ],
+      "experiments": [
+        "CAR-E-08-P",
+        "CAR-E-08-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 MCP/Schema 部件＋自研",
+      "approach": "原始 JSON 解码前限制大小并拒重复键、再严 schema；宿主注入并核验动作身份和目的地。",
+      "first_check": "错路由/身份/版本拒绝；独立接收与回执来源不能用裸哈希或 mock 证明。",
+      "source_keys": [
+        "P6",
+        "C1"
+      ]
+    },
+    {
+      "id": "CAR-R-09",
+      "title": "工具注册和真实反馈",
+      "assertion": "CAR-A-09",
+      "work_packages": [
+        "W04",
+        "W06",
+        "W12",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-09-P",
+        "CAR-E-09-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 MCP 协议＋自研固定动作",
+      "approach": "保留固定 allowlist、原请求/来源绑定；失败、未执行和成功分开。Site 足够则无需新 SDK。",
+      "first_check": "以同一真实 A Chat 成功/失败及下一动作和独立回执核验；不执行任意文件或终端。",
+      "source_keys": [
+        "P6",
+        "C1"
+      ]
+    },
+    {
+      "id": "CAR-R-10",
+      "title": "幂等与交付",
+      "assertion": "CAR-A-10",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-10-P",
+        "CAR-E-10-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 SQLite＋自研发送权",
+      "approach": "旧 done 分支只读返回经 caller/lease/结果证明及完整性核对的历史结果，可能晚于 TTL，不是新增效果；CAR 新建当前授权、精确目的地、独立只读证据、效果时栅栏与防克隆。",
+      "first_check": "提交后丢响应再重启、独立读回失败：effect_count=1、retry_count=0、HOLD_UNKNOWN、不晋升（历史合成 oracle 的同形重测，不是已通过原生）；批量效果另对照。",
+      "source_keys": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-11",
+      "title": "恢复与取消",
+      "assertion": "CAR-A-11",
+      "work_packages": [
+        "W06",
+        "W11",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-11-P",
+        "CAR-E-11-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研持久恢复/停派",
+      "approach": "持久 checkpoint 与撤权；不用框架跨外部效果自动重试。MockPlugin challenge/phase 和 OneChat 预算是进程内。",
+      "first_check": "原生分别证停新派发/进程退出/远程尽力撤销/迟到隔离；重启不恢复旧权限或未知尝试。",
+      "source_keys": [
+        "C1",
+        "M1",
+        "K1"
+      ]
+    },
+    {
+      "id": "CAR-R-12",
+      "title": "子 Agent 管理",
+      "assertion": "CAR-A-12",
+      "work_packages": [
+        "W08",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-12-P",
+        "CAR-E-12-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研 CSM/任务关系；SDK 作对照",
+      "approach": "区分逻辑角色、排队、真实启动和独立上下文；A 手工、A-auto 与 B 单独形成证据。",
+      "first_check": "排队未启动或同上下文换角色不能计独立工作。",
+      "source_keys": [
+        "P4",
+        "C4",
+        "K1"
+      ]
+    },
+    {
+      "id": "CAR-R-13",
+      "title": "隔离与最小权限",
+      "assertion": "CAR-A-13",
+      "work_packages": [
+        "W04",
+        "W11",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-13-P",
+        "CAR-E-13-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 Windows 原语＋自研接合",
+      "approach": "Windows 候选：预执行核实 AppContainer token/capabilities、默认拒绝 DACL、允许目标、无 breakaway 的 Job；从同一持有句柄绑定 VolumeSerial+FileId 到使用，不按路径重开；身份不是内容版本。",
+      "first_check": "实机证明错范围、未批网络/凭据、路径竞态和进程树终止、清理；资格不足只开放受信固定夹具或明确授权的限定只读。",
+      "source_keys": [
+        "M1"
+      ]
+    },
+    {
+      "id": "CAR-R-14",
+      "title": "审批与副作用",
+      "assertion": "CAR-A-14",
+      "work_packages": [
+        "W03",
+        "W04",
+        "W11",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-14-P",
+        "CAR-E-14-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研效果时授权",
+      "approach": "MCP/OAuth 不是 CAR 执行权；绑定资源、动作、版本、有效期和权限代际；外部效果不存在默认全球原子性。",
+      "first_check": "撤销竞争、版本换绑、旧 restore 或超预算不得产生获授权范围外新效果；迟到证据不晋升。",
+      "source_keys": [
+        "P2",
+        "K1"
+      ]
+    },
+    {
+      "id": "CAR-R-15",
+      "title": "提示注入防护",
+      "assertion": "CAR-A-15",
+      "work_packages": [
+        "W03",
+        "W04",
+        "W11",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-15-P",
+        "CAR-E-15-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研数据/权限分层，复用工具指南",
+      "approach": "资料和工具输出是不可信数据；服务端动作 allowlist/结构校验，不靠过滤器或 prompt 赋权。",
+      "first_check": "伪造操作授权、引导改目的地/增加动作不改变权限或产生额外效果。",
+      "source_keys": [
+        "C1",
+        "K2"
+      ]
+    },
+    {
+      "id": "CAR-R-16",
+      "title": "证据与来源",
+      "assertion": "CAR-A-16",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W10",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-16-P",
+        "CAR-E-16-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "参考 provenance＋自研原件核验",
+      "approach": "固定原字节和独立来源/目的地；当前 mode=ro 同路径重开不足以证明身份，裸哈希不证明来源。",
+      "first_check": "漏页、派生、自报哈希和同名替换不当原件；先保存原字节，不宣称原型规范化符合 RFC 8785。",
+      "source_keys": [
+        "C1",
+        "K3"
+      ]
+    },
+    {
+      "id": "CAR-R-17",
+      "title": "独立复审",
+      "assertion": "CAR-A-17",
+      "work_packages": [
+        "W09",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-17-P",
+        "CAR-E-17-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研冻结审查与证据资格",
+      "approach": "独立取得原件、重作反例/回归并提交受限结论；GitHub 审批辅助，不认证模型上下文本身。",
+      "first_check": "同上下文、自审、材料缺失、候选变化均阻断正式资格；本轮报告复审不等于产品 G4。",
+      "source_keys": [
+        "E3",
+        "K4"
+      ]
+    },
+    {
+      "id": "CAR-R-18",
+      "title": "有限整改",
+      "assertion": "CAR-A-18",
+      "work_packages": [
+        "W09",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-18-P",
+        "CAR-E-18-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用历史反例＋自研整改预算",
+      "approach": "按冻结基线和问题谱系计数；本项目预批轮次独立于产品策略；旧 W02 不复用。",
+      "first_check": "重启/拆分/更换 Chat 不能洗轮次；无进展、扩大范围或越权 HOLD。",
+      "source_keys": [
+        "C2",
+        "E1"
+      ]
+    },
+    {
+      "id": "CAR-R-19",
+      "title": "上下文管理",
+      "assertion": "CAR-A-19",
+      "work_packages": [
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-19-P",
+        "CAR-E-19-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用工具指南＋自研来源包",
+      "approach": "必需附件、约束、状态及回执按分区版本固定；可参考 BagIt/Schema，不当验收证明。",
+      "first_check": "遗漏、截断、项目混入或无来源压缩拒绝；未知效果仅对账。",
+      "source_keys": [
+        "C1",
+        "E2",
+        "P6"
+      ]
+    },
+    {
+      "id": "CAR-R-20",
+      "title": "项目记忆",
+      "assertion": "CAR-A-20",
+      "work_packages": [
+        "W10",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-20-P",
+        "CAR-E-20-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 SQLite＋自研版本与删权",
+      "approach": "项目权限先于查询/排序；显式公共记忆，记录来源、版本、墓碑和独立恢复边界。",
+      "first_check": "两项目同名和恢复旧快照不得泄漏、覆盖、恢复撤权或删除记录；secure_delete 不等于备份擦除。",
+      "source_keys": [
+        "C2",
+        "S2"
+      ]
+    },
+    {
+      "id": "CAR-R-21",
+      "title": "工程交付流程",
+      "assertion": "CAR-A-21",
+      "work_packages": [
+        "W09",
+        "W12",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-21-P",
+        "CAR-E-21-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 R2 静态见证＋自研门控",
+      "approach": "保留 G0→G4、逐轨真实软件正例及合成成功/失败整改。按 R2 表给条件候选；仅 A-manual 合格时最多 manual_only，不能授 ordinary_chat_agent；CI 严禁代 Owner。",
+      "first_check": "共同硬门未过、任一已知安全失败或 F 性质不明、选中轨安全未证、未选轨隔离/剩余安全不足、缺独立复审/Owner 改范围与精确版签核均拒绝。",
+      "source_keys": [
+        "E3"
+      ]
+    },
+    {
+      "id": "CAR-R-22",
+      "title": "可观测与资源限制",
+      "assertion": "CAR-A-22",
+      "work_packages": [
+        "W05",
+        "W06",
+        "W07",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-22-P",
+        "CAR-E-22-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用字节预算/Job Objects＋自研计量",
+      "approach": "时限、步数、任务、输出、进程及费用分账；Job 只约束本地进程，不是隔离或远端撤销。",
+      "first_check": "N/N+1、截止清理和费用凭证过期；真实额度未知不能填 0，不可证费用安全即停。",
+      "source_keys": [
+        "C1",
+        "M1",
+        "P3"
+      ]
+    },
+    {
+      "id": "CAR-R-23",
+      "title": "本地控制台",
+      "assertion": "CAR-A-23",
+      "work_packages": [
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-23-P",
+        "CAR-E-23-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 argparse/离线中转思路＋自研",
+      "approach": "CLI 先展示 pending/blocked/unknown，批准/取消/中转绑定真实任务版本及操作者。",
+      "first_check": "错目标、迟到、未知效果不得让控制台重派；远端取消需证据，不是发过命令就取消。",
+      "source_keys": [
+        "E1",
+        "E4"
+      ]
+    },
+    {
+      "id": "CAR-R-24",
+      "title": "DistillFlow 集成边界",
+      "assertion": "CAR-A-24",
+      "work_packages": [
+        "W14",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-24-P",
+        "CAR-E-24-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研六个窄接口；不接 V1",
+      "approach": "ModelProvider、ContextProvider、MemoryProvider、ToolProvider、EvidenceProvider、UsageProvider；版本协商、mock/no-op，真实适配及 distillflow_integrated 声明仅在单独获批 P9，非 G2 候选。",
+      "first_check": "未安装 DF 仍能启动；六端口不能绕过权限或伪造证据、用量。",
+      "source_keys": [
+        "E5"
+      ]
+    },
+    {
+      "id": "CAR-R-25",
+      "title": "部署和归档",
+      "assertion": "CAR-A-25",
+      "work_packages": [
+        "W11",
+        "W12",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-25-P",
+        "CAR-E-25-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 Windows 用户安装与 SQLite 备份＋自研",
+      "approach": "版本/日志与当前授权分存；公开档脱敏。当前身份/权限不能靠历史台账恢复。",
+      "first_check": "原生标准用户安装、升级失败回滚、退出清理、复原无重复；旧快照不得复活撤销权。",
+      "source_keys": [
+        "M2",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-26",
+      "title": "体验与质量基准",
+      "assertion": "CAR-A-26",
+      "work_packages": [
+        "W16"
+      ],
+      "experiments": [
+        "CAR-E-26-P",
+        "CAR-E-26-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用随机区组与单调钟＋自研口径",
+      "approach": "P5 冻结同等难度配对任务/预定顺序/独立质量 oracle；真实计量按轨。",
+      "first_check": "保留失败、HOLD 和未终结；无实际证据不声称省钱或更快。",
+      "source_keys": [
+        "E6"
+      ]
+    },
+    {
+      "id": "CAR-R-27",
+      "title": "命名规范",
+      "assertion": "CAR-A-27",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-27-P",
+        "CAR-E-27-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研；复用 UUID 标准",
+      "approach": "分段可逆命名加完整 UUID；别名和平台显示名不作身份。",
+      "first_check": "并发、截断、Unicode 和跨项目冲突均不覆盖。",
+      "source_keys": [
+        "S1",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-28",
+      "title": "会话身份",
+      "assertion": "CAR-A-28",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W05",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-28-P",
+        "CAR-E-28-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研；复用 UUID 与数据库约束",
+      "approach": "内部 UUID 独立于已验证的轨道/发行方/账户或工作区/原生 ID；B 不借普通 Chat 身份。",
+      "first_check": "同名、重命名和跨账号不得合并或派发；未验证外链不能变权威绑定。",
+      "source_keys": [
+        "S1",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-29",
+      "title": "命名控制与纠错",
+      "assertion": "CAR-A-29",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-29-P",
+        "CAR-E-29-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "L2 自研漂移检测／人工改名",
+      "approach": "维护期望与观察标题、版本、时间、证据；不假设开放程序改名/读回。",
+      "first_check": "超时、陈旧、错会话停在 pending；有正式精确接口与批准前不自动改名。",
+      "source_keys": [
+        "P1",
+        "S3"
+      ]
+    },
+    {
+      "id": "CAR-R-30",
+      "title": "会话注册表",
+      "assertion": "CAR-A-30",
+      "work_packages": [
+        "W02",
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-30-P",
+        "CAR-E-30-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 SQLite＋自研注册表",
+      "approach": "版本化项目/会话/任务关联、来源及别名；同键同内容幂等。",
+      "first_check": "同键异内容、跨项目和未验证链接不能覆盖。",
+      "source_keys": [
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-31",
+      "title": "索引检索",
+      "assertion": "CAR-A-31",
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-31-P",
+        "CAR-E-31-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 FTS5＋自研权限过滤",
+      "approach": "先精确键，关键词用独立授权语料或明确不依赖未授权语料的打分；共享 FTS5 表全局 BM25 不能靠返回行 ACL 解决。三字以下走真实短词回退；语义仍需本地候选和冻结样本/ground truth/top-k。",
+      "first_check": "改变隐藏语料时可见排名、数量、摘要必须不变；中文短词和歧义单测；不得用关键词替代语义验收。",
+      "source_keys": [
+        "S2",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-32",
+      "title": "生命周期",
+      "assertion": "CAR-A-32",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W07",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-32-P",
+        "CAR-E-32-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研确定性生命周期",
+      "approach": "本地 CAS 及追加事件；远端观察与本地授权分离，归档不是删除。",
+      "first_check": "旧版本、状态回退、未知时恢复均不得晋升。",
+      "source_keys": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "CAR-R-33",
+      "title": "上下文与后继会话",
+      "assertion": "CAR-A-33",
+      "work_packages": [
+        "W05",
+        "W06",
+        "W08",
+        "W10",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-33-P",
+        "CAR-E-33-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 local-v2 预算＋自研交接",
+      "approach": "字节/工具调用硬预算、保留终止帧；交接包固定任务、约束、关键原件、回执、未解决项和下一步；不声称测到宿主实际窗口。",
+      "first_check": "ACK 不明先读回；旧交接不复活权限；缺件不迁移，L2 后继会话人工开。",
+      "source_keys": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-34",
+      "title": "会话谱系",
+      "assertion": "CAR-A-34",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-34-P",
+        "CAR-E-34-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研带类型的会话谱系",
+      "approach": "任务/版本/角色关联分开；保存整改、审核、后继的证据来源。",
+      "first_check": "错版、环、跨项目拒绝；单凭角色或标题不证明独立。",
+      "source_keys": [
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-35",
+      "title": "统一管理入口",
+      "assertion": "CAR-A-35",
+      "work_packages": [
+        "W10",
+        "W13",
+        "W16",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-35-P",
+        "CAR-E-35-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研只读管理入口",
+      "approach": "先 CLI/结构化查询，后续可加 HTML 投影；写入和派发需各自权限。",
+      "first_check": "陈旧/坏链接不能跳到近似目标；显示内容不成为指令。",
+      "source_keys": [
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-36",
+      "title": "历史接入与索引重建",
+      "assertion": "CAR-A-36",
+      "work_packages": [
+        "W02",
+        "W05",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-36-P",
+        "CAR-E-36-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用官方导出作可选历史输入＋自研",
+      "approach": "只接经批准的精确来源；导出是快照，注册表才是权威；索引可重建。",
+      "first_check": "来源失败只标不可用；不得顺带删除、合并或解锁，迁移保留 ACL 和墓碑。",
+      "source_keys": [
+        "S3",
+        "S2",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-37",
+      "title": "一致性与恢复",
+      "assertion": "CAR-A-37",
+      "work_packages": [
+        "W02",
+        "W03",
+        "W10",
+        "W11",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-37-P",
+        "CAR-E-37-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用 SQLite＋自研恢复",
+      "approach": "CAS/幂等/审计，独立保存权威代际或重登记时重新审批；投影游标可重建。",
+      "first_check": "ACK 丢失并伴索引故障仍只有一次效果；无法读回 HOLD_UNKNOWN；旧快照不能恢复授权。",
+      "source_keys": [
+        "C1",
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "CAR-R-38",
+      "title": "项目隔离与权限",
+      "assertion": "CAR-A-38",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W09",
+        "W11",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-38-P",
+        "CAR-E-38-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研默认拒绝＋复用宿主隔离机制",
+      "approach": "按动作、项目、账号和轨道判定；搜索、打开、导出、写、派发分别核。",
+      "first_check": "撤销、跨项目候选和不允许上传的私密链接均拒绝；Windows 原生隔离另验。",
+      "source_keys": [
+        "C4",
+        "M1"
+      ]
+    },
+    {
+      "id": "CAR-R-39",
+      "title": "半人工交付与分轨能力声明",
+      "assertion": "CAR-A-39",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W06",
+        "W08",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-39-P",
+        "CAR-E-39-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用旧观测办法＋自研 L2 证据",
+      "approach": "CAR-LA-02：日常预授权 A 在同一精确 Chat 一次启动后不需中途人工中转；B 以独立明确启动的客户端单验，现禁用。创建/切换/授权按设置或例外另记，不冒充日常 L2 或 A-auto。",
+      "first_check": "先核 CSM 登记与已验证绑定、实际固定工具及独立读回；实际越权效果与重复效果必须为 0，已拦下的尝试单列。P5 冻结/P7 另批，未计划确认、结果未知、错轨均不能算一键。",
+      "source_keys": [
+        "P1",
+        "P2",
+        "C3"
+      ]
+    },
+    {
+      "id": "CAR-R-40",
+      "title": "Owner 最小人工操作单",
+      "assertion": "CAR-A-40",
+      "work_packages": [
+        "W01",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W13",
+        "W15"
+      ],
+      "experiments": [
+        "CAR-E-40-P",
+        "CAR-E-40-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "自研确定性 Owner 操作单",
+      "approach": "含任务/版本、轨道、目标或新建理由、标准名、建议模型及推理强度（不冒充实际）、固定输入、完整提示、预期回执和可信返回位置。",
+      "first_check": "缺必填、错目标/版本、缺原件或待授权时只发阻塞单；不让操作员找文件或拼提示。",
+      "source_keys": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "CAR-R-41",
+      "title": "能力等级验收与人工成本计量",
+      "assertion": "CAR-A-41",
+      "work_packages": [
+        "W10",
+        "W11",
+        "W13",
+        "W15",
+        "W16"
+      ],
+      "experiments": [
+        "CAR-E-41-P",
+        "CAR-E-41-N"
+      ],
+      "formal_status": "not_run",
+      "decision": "复用旧脚本输入检查＋自研授级证据",
+      "approach": "固定全量尝试及初始化名册、逐动作来源、十指标分母；级别和 G0–G4 不互替。",
+      "first_check": "漏失败、跨轨、把初始化藏掉、未知填零、用安全 HOLD 计成功均拒绝；旧脚本不是独立核验人。",
+      "source_keys": [
+        "C3",
+        "C5",
+        "E6"
+      ]
+    }
+  ],
+  "sources": {
+    "P1": [
+      "OpenAI 普通 Chat 插件与官方 extensions",
+      [
+        "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+        "https://developers.openai.com/plugins/build/extensions",
+        "https://developers.openai.com/plugins/build/mcp-events"
+      ]
+    ],
+    "P2": [
+      "OpenAI 应用权限／身份",
+      [
+        "https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt",
+        "https://developers.openai.com/plugins/build/auth"
+      ]
+    ],
+    "P3": [
+      "OpenAI SIWC 许可使用、额度和费用",
+      [
+        "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+        "https://developers.openai.com/siwc/token-sharing-open-source/sign-in",
+        "https://github.com/openai/sign-in-with-chatgpt-devkit/blob/main/LICENSE"
+      ]
+    ],
+    "P4": [
+      "OpenAI SIWC 模型、区域、预览限制",
+      [
+        "https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference",
+        "https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations",
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+      ]
+    ],
+    "P5": [
+      "CPython graphlib / PSF",
+      [
+        "https://docs.python.org/3/library/graphlib.html",
+        "https://docs.python.org/3/license.html"
+      ]
+    ],
+    "P6": [
+      "MCP Python SDK / JSON Schema",
+      [
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://json-schema.org/draft/2020-12",
+        "https://docs.python.org/3/library/json.html"
+      ]
+    ],
+    "C1": [
+      "CAR local-v2 及冷审",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/prototype/local-v2/INTEGRATION.md",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/prototype/local-v2/COLD-TOOL-GUIDE-REVIEW.md",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/prototype/local-v2/car_local.py",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/research/CAR-P2-LOCAL-FAULT-ORACLE-001.md"
+      ]
+    ],
+    "C2": [
+      "SQLite 官方事务、备份、许可与 WAL",
+      [
+        "https://sqlite.org/lang_transaction.html",
+        "https://sqlite.org/backup.html",
+        "https://sqlite.org/copyright.html",
+        "https://sqlite.org/wal.html"
+      ]
+    ],
+    "C3": [
+      "CAR 两端历史预检和证据脚本",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/research/CAR-P2-TWO-SURFACE-PROCEED-20261211.md",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/research/one-start-evidence-gate.cjs"
+      ]
+    ],
+    "C4": [
+      "CAR CSM 规范",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/requirements/CAR-REQ-ADD-001-R1/TRACE.json",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/requirements/CAR-REQ-ADD-001-R1/ARCHITECTURE.md"
+      ]
+    ],
+    "C5": [
+      "CAR L2 优先级、指标和分级规范",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/requirements/CAR-REQ-CHANGE-002-R1/TRACE-AND-LEVELS.json",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/requirements/CAR-REQ-CHANGE-002-R1/PRODUCT-ARCHITECTURE.md"
+      ]
+    ],
+    "S1": [
+      "RFC 9562 UUID",
+      [
+        "https://www.rfc-editor.org/rfc/rfc9562"
+      ]
+    ],
+    "S2": [
+      "SQLite FTS5、secure_delete；后续语义候选",
+      [
+        "https://sqlite.org/fts5.html",
+        "https://sqlite.org/pragma.html#pragma_secure_delete",
+        "https://huggingface.co/intfloat/multilingual-e5-small",
+        "https://github.com/huggingface/sentence-transformers/blob/main/LICENSE"
+      ]
+    ],
+    "S3": [
+      "OpenAI 官方历史查找、手动改名和导出",
+      [
+        "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt",
+        "https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt",
+        "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      ]
+    ],
+    "M1": [
+      "Microsoft 原生隔离与进程树",
+      [
+        "https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation",
+        "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+        "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandleex"
+      ]
+    ],
+    "M2": [
+      "Microsoft 用户级安装",
+      [
+        "https://learn.microsoft.com/en-us/windows/win32/msi/installation-context"
+      ]
+    ],
+    "E1": [
+      "原 Bridge 冻结记录及离线中转只作证据/模式",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/FREEZE-20261210.md",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/cc8dc25b8eabc488523fc61ba6724c98853685ff/experiments/chat-agent-bridge/dot-relay-offline-v1/README.md"
+      ]
+    ],
+    "E2": [
+      "RFC 8493 BagIt 清单",
+      [
+        "https://www.rfc-editor.org/rfc/rfc8493"
+      ]
+    ],
+    "E3": [
+      "CAR R2 发布见证",
+      [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/candidate/R2/RELEASE_WITNESSES_R2.json",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/268b9d532c8a70dce601914e01899ac4eb11a38f/experiments/chatagent-runtime/candidate/R2/R1_R2.patch"
+      ]
+    ],
+    "E4": [
+      "CPython argparse",
+      [
+        "https://docs.python.org/3/library/argparse.html"
+      ]
+    ],
+    "E5": [
+      "CPython Protocol；不承担安全控制",
+      [
+        "https://docs.python.org/3/library/typing.html#typing.Protocol"
+      ]
+    ],
+    "E6": [
+      "NIST 随机区组；CPython 单调钟",
+      [
+        "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+        "https://docs.python.org/3/library/time.html#time.monotonic_ns"
+      ]
+    ],
+    "K1": [
+      "框架的边界与取消",
+      [
+        "https://docs.temporal.io/activity-definition",
+        "https://docs.langchain.com/oss/python/langgraph/interrupts",
+        "https://developers.openai.com/api/docs/guides/agents/running-agents"
+      ]
+    ],
+    "K2": [
+      "OpenAI 安全防护与授权设计",
+      [
+        "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
+      ]
+    ],
+    "K3": [
+      "in-toto / SLSA / JSON 规范化",
+      [
+        "https://in-toto.io/docs/specs/",
+        "https://slsa.dev/spec/v1.2/build-provenance",
+        "https://www.rfc-editor.org/rfc/rfc8785.html"
+      ]
+    ],
+    "K4": [
+      "GitHub required reviews 的限制",
+      [
+        "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews"
+      ]
+    ],
+    "S4": [
+      "LibreChat schema / MIT（参考）",
+      [
+        "https://github.com/LibreChat-AI/LibreChat/blob/main/packages/data-schemas/src/schema/convo.ts",
+        "https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE"
+      ]
+    ]
+  },
+  "report_revision": "R2",
+  "release_rules_unchanged": {
+    "levels_are_not_release_labels": true,
+    "conditional_labels": [
+      "dual_track",
+      "ordinary_chat_agent",
+      "manual_only + subscription_agent",
+      "manual_only",
+      "subscription_agent",
+      "HOLD"
+    ],
+    "native_windows": true,
+    "independent_exclusion_isolation": true,
+    "current_owner_scope_and_exact_release_signoff": true
+  }
+}
