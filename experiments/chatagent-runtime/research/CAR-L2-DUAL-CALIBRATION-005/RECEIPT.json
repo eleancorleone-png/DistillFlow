@@ -1,0 +1,43 @@
+{
+  "scope": "offline synthetic calibration",
+  "formal_l2": false,
+  "live_chat_calls": 0,
+  "hosted_publishes": 0,
+  "actual_model_identity": "unverified",
+  "actual_reasoning": "unverified",
+  "readback": {
+    "author_r1_memory": "11/11",
+    "independent_r1_file_and_memory": "11/11 each",
+    "r1_independent_extra_cases": 5,
+    "r2_sha256": "4ea73494073481203ce508433d50742b0102091b8053676f7b3fe1a7e60fb761",
+    "r2_independent_file_mode_ro": "17/17",
+    "r2_independent_shared_memory": "17/17",
+    "fixed": [
+      "reject superseded active authority",
+      "reject conflicting current epoch rows",
+      "fail closed on source read error",
+      "separate shared verifier ledger denies replay across reader connections",
+      "check pinned binary digest"
+    ],
+    "limits": [
+      "fixture clock and proof inputs",
+      "no durable cross-host authority or whole-run atomicity",
+      "no production managed D1/native identity"
+    ]
+  },
+  "dummy": {
+    "r1_frozen": "24/24",
+    "r1_independent_extra_cases": 9,
+    "r2_frozen": "26/26",
+    "r2_independent_extra_cases": 12,
+    "r2_index_sha256": "8c6ef358500c6f9cbe0214bd342b93d9e6fbfd48b1d0937684fbf244e3e01cc8",
+    "fixed_horizon_ms": 800,
+    "dom_or_real_browser_run": false,
+    "limits": [
+      "synthetic fixture traces",
+      "browser chrome and window provenance unverified",
+      "no assertion outside the sealed window"
+    ]
+  },
+  "next": "Prepare and authorize actual isolated A2/B2 qualifiers only once costs, normal access, window consent and independent custody can be proven; no real Chat dispatch."
+}

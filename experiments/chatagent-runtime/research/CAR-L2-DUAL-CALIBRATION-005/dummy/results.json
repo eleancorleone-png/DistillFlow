@@ -1,0 +1,8 @@
+{
+  "passed": 26,
+  "scope": "Node executes the exact HTML reducer; constructed inputs only",
+  "page_driven": false,
+  "real_browser_observed": false,
+  "launch_allowed": false,
+  "reducer_sha256": "5c2348830a00c01950d7080271857b2bfe464e7fb00e37d2c3782861917f6096"
+}

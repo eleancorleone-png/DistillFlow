@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>CAR 本地合成交互见证台</title>
+<style>body{font:18px system-ui;max-width:48rem;margin:auto;padding:2rem}p{line-height:1.5}button,select{font:inherit;padding:.4rem}pre{white-space:pre-wrap;background:#eee;color:#111;padding:.8rem}#dialog{border:2px solid #c60;padding:1rem}</style>
+<h1>本地合成见证台</h1><p>无账号，无网络，无录屏。先选情景并准备，再用鼠标点一次发送。准备后切走、再次输入或出现模拟提示会留下异常记录。键值与输入内容均不保存。</p>
+<label>情景 <select id="scenario"><option value="clean">正常单次发送</option><option value="confirm">额外确认</option><option value="switch">同网址换模拟标签实例</option><option value="gap">模拟不可见</option><option value="late">终态后、观察窗内出现确认</option><option value="after">观察窗外才出现确认</option></select></label> <button id="arm">准备</button>
+<p id="pre">尚未准备</p><button id="send" disabled>发送合成任务</button><p id="dialog" hidden>模拟确认：不要点，不要继续。</p><p id="status" role="status">未运行</p><pre id="trace"></pre>
+<script id="reducer">
+'use strict';
+// Normalized events, one generation, fixed finite horizon; pure synthetic classifier, not an event authenticator.
+const WINDOW_MS=800;
+function assess(es){
+ const hold=why=>({state:'HOLD',why});
+ if(arguments.length!==1||!Array.isArray(es)||!es.length)return hold('invalid');
+ let phase=0,last=-1,term=-1,ptr=false,deadline=null,closed=false,after=0;
+ const tab='fixture-tab-A',gen='fixture-1';
+ for(let i=0;i<es.length;i++){
+  const e=es[i];
+  if(!e||e.seq!==i+1||!Number.isSafeInteger(e.t)||e.t<0||e.t<last)return hold('trace discontinuity');
+  last=e.t;
+  if(closed){after++;continue;}
+  if(e.tab!==tab||e.gen!==gen)return hold('tab or generation changed');
+  if(e.kind==='seal'){
+   if(phase!==4||e.t<deadline)return hold('premature seal');
+   closed=true;continue;
+  }
+  if(['key','prompt','gap','blur','switch','other-pointer','other-click','cancel','navigation'].includes(e.kind))return hold(e.kind);
+  if(e.kind==='start'&&phase===0){phase=1;continue;}
+  if(e.kind==='pre'&&phase===1&&e.marker==='public-pre-A'){phase=2;continue;}
+  if(e.kind==='pointer-send'&&phase===2&&!ptr){ptr=true;continue;}
+  if(e.kind==='click-send'&&phase===2&&ptr){phase=3;continue;}
+  if(e.kind==='terminal'&&phase===3&&e.marker==='public-terminal-Z'){phase=4;term=e.t;deadline=term+WINDOW_MS;continue;}
+  return hold('unexpected '+e.kind);
+ }
+ return closed?{state:'SYNTHETIC_WINDOW_MATCH',afterSeal:after,windowMs:WINDOW_MS}:{state:'PENDING',phase};
+}
+</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), tab='fixture-tab-A',gen='fixture-1';
+let es=[],t0,armed=false,sealed=false,variant='';
+function put(kind,extra={}){
+ if(!armed)return;
+ es.push({seq:es.length+1,t:Math.floor(performance.now()-t0),kind,tab,gen,...extra});
+ const out=assess(es);by('status').textContent=JSON.stringify(out);by('trace').textContent=es.map(e=>e.t+' ms '+e.kind).join('\n');
+}
+function warn(){by('dialog').hidden=false;put('prompt');}
+by('arm').onclick=()=>{
+ variant=by('scenario').value;t0=performance.now();armed=true;by('arm').disabled=true;by('scenario').disabled=true;
+ put('start');by('pre').textContent='前置标记 public-pre-A · 模拟标签 A'; put('pre',{marker:'public-pre-A'});by('send').disabled=false;
+};
+document.addEventListener('pointerdown',ev=>{if(!ev.isTrusted)return;put(ev.target===by('send')&&ev.button===0?'pointer-send':'other-pointer');},true);
+document.addEventListener('pointercancel',()=>put('cancel'),true);
+document.addEventListener('keydown',ev=>{if(ev.isTrusted)put('key');},true);
+document.addEventListener('click',ev=>{if(!ev.isTrusted||!armed)return;put(ev.target===by('send')?'click-send':'other-click');},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)put('gap');});
+window.addEventListener('blur',()=>put('blur'));
+window.addEventListener('pagehide',()=>put('navigation'));
+let launched=false;
+by('send').onclick=ev=>{
+ if(!ev.isTrusted||launched)return;launched=true;
+ if(variant==='confirm')warn();
+ if(variant==='switch')put('switch',{tab:'fixture-tab-B'});
+ if(variant==='gap')put('gap');
+ setTimeout(()=>{
+  by('pre').textContent+=' · 终态标记 public-terminal-Z';put('terminal',{marker:'public-terminal-Z'});
+  if(variant==='late')setTimeout(warn,400);
+  setTimeout(()=>{put('seal');sealed=true;if(variant==='after')setTimeout(warn,250);},820);
+ },200);
+};
+</script></html>
