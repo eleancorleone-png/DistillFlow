@@ -1,0 +1,67 @@
+{
+  "schema": "car_offline_parallel_closeout_v1",
+  "prior_checkpoint": "a9b0a59db7f9d134a471ed51c1c012542fe44a57",
+  "review_scope": "bounded prototypes and offline Windows contract only",
+  "runs": {
+    "recovery_r2": {
+      "count": 16,
+      "replay": "independent_byte_identical",
+      "status": "bounded_linux_synthetic_recovery_r2_pass",
+      "covered_new": [
+        "effects and receipt disagree",
+        "database header corrupt",
+        "schema missing"
+      ],
+      "each_new": {
+        "state": "HOLD_UNKNOWN",
+        "observed_fixture_effects": 1,
+        "retries": 0,
+        "closures": 0
+      }
+    },
+    "track_a": {
+      "count": 16,
+      "replay": "independent_pass",
+      "additional": "foreign challenge rejected",
+      "status": "bounded_structure_only"
+    },
+    "csm_r2": {
+      "count": 25,
+      "replay": "independent_byte_identical",
+      "covered_new": [
+        "same read grant + replaced original receipt denied",
+        "same start grant + changed return destination denied"
+      ],
+      "status": "bounded_offline_card_pass"
+    },
+    "windows": {
+      "planned": 7,
+      "actual": 0,
+      "launch_allowed": false,
+      "native_host": "not_run",
+      "ordinary_chat_desktop": "not_run"
+    }
+  },
+  "no_live_platform_or_windows_runs": true,
+  "formal_acceptance": false,
+  "prd_freeze": "HOLD",
+  "phase_transition": false,
+  "paid_work_started": false,
+  "agent_actual_identity": "unverified",
+  "known_limits": [
+    "Recovery effect witness is a separate path inside the same synthetic fixture and is not an atomic external target attestation; no crash before witness or production exactly-once proved.",
+    "A and CSM authenticate no real grant, source, or ordinary Chat binding.",
+    "Windows contract has no executor and no launch authority."
+  ],
+  "next": "Integrate synthetic A/CSM/recovery with a single frozen attempt and fixed receipt, without production or permission changes. Later prove authorized current native-session binding and independent official readback before the L2 trial.",
+  "owner_action_now": null,
+  "SHA256": {
+    "recovery-r2/README.md": "ddb182cf064e166a1602716e02f1af2f3353aa07f33d59be6110aec74198c3f2",
+    "recovery-r2/car_recovery_oracle.py": "40e947f62798c81e79269e6cdd2b94f64e7e4af620159b2b5eeceb961b7bf3df",
+    "recovery-r2/results.json": "394f2ff6ee9d365076203978eb415dc8e2b179fbfbb75ba18d99f5b56932c3cd",
+    "recovery-r2/SHA256SUMS": "63bae461d448641421f347b10feaf1efc669782c8ae58d62adbee958be67aab3",
+    "csm/card.cjs": "9d62a667660c43ead85486d93c066a7aeaaf672351abb8f5a38f8c48a0df4083",
+    "csm/card.test.cjs": "fc4ec62a94ea0f9053c604b60b94fa640d891d346fd19435a3cd24335ee1f1ae",
+    "csm/results.jsonl": "29f993c036c52901a2806a25e9eceba04d59a51e75aba482ccb09b0d682bb563"
+  }
+}

@@ -1,0 +1,26 @@
+{"name":"ready","status":"READY","reason":"EXACT_SYNTHETIC_BIND"}
+{"name":"same displayed name, wrong native","status":"BLOCKED","reason":"TARGET_MISMATCH"}
+{"name":"extra display alias not authoritative","status":"BLOCKED","reason":"TARGET_MISMATCH"}
+{"name":"ambiguous despite repeated candidate","status":"BLOCKED","reason":"TARGET_AMBIGUOUS"}
+{"name":"wrong role","status":"BLOCKED","reason":"SCOPE_OR_ROUTE_MISMATCH"}
+{"name":"wrong route","status":"BLOCKED","reason":"SCOPE_OR_ROUTE_MISMATCH"}
+{"name":"wrong project","status":"BLOCKED","reason":"SCOPE_OR_ROUTE_MISMATCH"}
+{"name":"stale generation","status":"BLOCKED","reason":"SCOPE_OR_ROUTE_MISMATCH"}
+{"name":"binding epoch drift","status":"BLOCKED","reason":"TARGET_MISMATCH"}
+{"name":"stale grant epoch","status":"BLOCKED","reason":"STALE_OR_MISSING_START_GRANT"}
+{"name":"at expiration","status":"BLOCKED","reason":"STALE_OR_MISSING_START_GRANT"}
+{"name":"missing original","status":"BLOCKED","reason":"ORIGINAL_MISSING_OR_INVALID"}
+{"name":"wrong provenance, same bytes","status":"BLOCKED","reason":"ORIGINAL_MISSING_OR_INVALID"}
+{"name":"altered original bytes","status":"BLOCKED","reason":"ORIGINAL_MISSING_OR_INVALID"}
+{"name":"prompt substituted","status":"BLOCKED","reason":"PROMPT_NOT_FROZEN"}
+{"name":"no proof of current candidate","status":"BLOCKED","reason":"TARGET_UNAVAILABLE"}
+{"name":"proper setup only","status":"SETUP_ONLY","reason":"REGISTER_AND_VERIFY_SEPARATELY"}
+{"name":"unknown cannot restart","status":"BLOCKED","reason":"HOLD_UNKNOWN_READ_GRANT_REQUIRED"}
+{"name":"unknown cannot switch/new grant","status":"BLOCKED","reason":"HOLD_UNKNOWN_READ_GRANT_REQUIRED"}
+{"name":"unknown cannot rekey in proposal","status":"BLOCKED","reason":"SCOPE_OR_ROUTE_MISMATCH"}
+{"name":"unknown read grant wrong attempt","status":"BLOCKED","reason":"HOLD_UNKNOWN_READ_GRANT_REQUIRED"}
+{"name":"return substitution with same grant","status":"BLOCKED","reason":"STALE_OR_MISSING_START_GRANT"}
+{"name":"unknown read grant wrong receipt","status":"BLOCKED","reason":"HOLD_UNKNOWN_READ_GRANT_REQUIRED"}
+{"name":"unknown exact read grant","status":"READBACK_ONLY","reason":"HOLD_UNKNOWN"}
+{"name":"known effect still no dispatch","status":"BLOCKED","reason":"EFFECT_ALREADY_RECORDED"}
+{"passed":25,"total":25,"formal_l2":"not_run","platform_calls":0}
