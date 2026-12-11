@@ -1,7 +1,10 @@
-# ChatAgent Runtime (CAR) — P1 archive
+# ChatAgent Runtime (CAR)
 
-CAR-INIT-001-R2 is accepted by the Owner only within the available bounded static technical scope (7/7 reported static satisfactions, no reported remaining technical blockers). Formal independence remains unverified; PRD freeze HOLD; P2 not authorized. The Owner stopped further independence qualification attempts for now. No R3 or repeat R2. A later independent reviewer, including a different model, requires separate approval and evidence of actual separation.
+Current work: **P2 read-only research**, explicitly released by the Owner after a prospective bounded P1 static review. This scope does not imply a formally frozen PRD, authentic historical reviewer context, product implementation, or live qualification.
 
-This branch is an archive-only CAR side branch, not a release of DistillFlow V1 and not a resumption of the frozen ChatAgent Bridge experiment. No merge to main or dev-handoff.
+- [Current state](STATE.json) and [next research task](NEXT_TASK.json)
+- [P2 Owner release](decisions/CAR-P2-OWNER-RESEARCH-RELEASE-001.json)
+- [R01–R03 initial evidence sheet](research/P2-R01-R03-INITIAL-20261211.md)
+- [P1 bounded closure](decisions/CAR-P1-COLD-ROUND-CLOSURE-20261211.json) and the unchanged [historical disposition](decisions/OWNER-DISPOSITION.json)
 
-Read STATE.json, decisions/OWNER-DISPOSITION.json, evidence-index/RECEIPTS.json and NEXT_TASK.json. The candidate/R2 directory contains available source files transferred from the library; MANIFEST.sha256 describes the complete original R2 ZIP, not the subset in this repository. Original ZIP archives, remaining candidate members, and full relayed receipts have not been fully transferred to GitHub. See STATE.json for coverage. The root state is a separate post-candidate disposition, not a modification to the frozen candidate. Original sensitive evidence stays private.
+This is an isolated CAR side branch, never merged into DistillFlow V1 by this research. It does not resume the frozen ChatAgent Bridge experiment. The existing candidate archive under `candidate/R2/` is unchanged and is not the complete original ZIP. Raw private evidence is not published.

@@ -1,10 +1,15 @@
 {
   "schema": "car_next_task_v1_proposed",
-  "status": "deferred_by_owner",
-  "next_task": null,
-  "previous_proposal": "CAR-P1-CONTROLLED-INDEPENDENCE-QUALIFICATION-001",
-  "authorization": "not_authorized",
-  "automatic_retry": false,
-  "P2": "not_authorized",
-  "stop": "OWNER_DECISION_PENDING"
+  "status": "active_bounded_read_only",
+  "next_task": "CAR-P2-R01-R03-RESEARCH-001",
+  "authorization": "owner_approved_read_only_research",
+  "baseline": "da2aa0f364d65d3b59b751cf7d17450bb5b2229652c7719f55fe2bd51782f6c0",
+  "work": "R01–R03 initial source/capability matrix; extend R04–R08 research without runtime effects",
+  "blocked": [
+    "historical W02 full originals",
+    "A-auto end-to-end ordinary Chat eligibility",
+    "B actual account authorization and credit safety",
+    "P3, implementation, live trials"
+  ],
+  "automatic_retry": false
 }
