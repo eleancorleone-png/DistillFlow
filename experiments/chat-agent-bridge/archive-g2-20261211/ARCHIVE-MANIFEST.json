@@ -1,0 +1,32 @@
+{
+  "status": "frozen_archive_only",
+  "source_members": {
+    "g2-w01-r1/candidate.js": {
+      "sha256": "bab6a963fe89be4496853201f6f60b4f94ecccedbae6aff066abd89e0b5867ff",
+      "size_bytes": 11735,
+      "provenance": "independent_hash_match"
+    },
+    "g2-w01-r2/candidate.js": {
+      "sha256": "ac874643699f2f9692e39d82491bc55b64a393ac9cb3d7278dda184e81f54d69",
+      "size_bytes": 15822,
+      "provenance": "independent_hash_match"
+    },
+    "g2-w01-r2/run-harness.cjs": {
+      "sha256": "bd1584c7c4ab1770e89c446710bee5d16f457cfc19c25b64bb1c19eb63ae930d",
+      "size_bytes": 676,
+      "provenance": "independent_hash_match"
+    },
+    "g2-w02-r1/candidate.rendered.py": {
+      "sha256": "2072df05fef33b0260715cc370d1df49640b4ab819c01e5ad908fa42576ec5cc",
+      "size_bytes": 14574,
+      "provenance": "rendered_derivative"
+    },
+    "g2-w02-r1/test_candidate.rendered.py": {
+      "sha256": "efb07b0c6843b8e7d8a251d8c889c8cc1556c181d0bef20c514dbc92ff61f7b5",
+      "size_bytes": 14767,
+      "provenance": "rendered_derivative"
+    }
+  },
+  "private_contents_published": false,
+  "archive_execution": false
+}
