@@ -1,0 +1,19 @@
+{
+  "classification": "actual_run_read_only",
+  "basis": "8ab6ca51485b60b1e62ec6b60bb28407d5545a71",
+  "observations": {
+    "accountDisabled": true,
+    "allowAssignedSomewhere": true,
+    "allowDirect": false,
+    "allowBroadSidListed": false,
+    "denyAssignedSomewhere": false,
+    "denyDirect": false,
+    "denyBroadSidListed": false,
+    "effectiveRights": "unverified",
+    "status": "HOLD",
+    "hostModified": false
+  },
+  "scope": "Local LSA snapshot for two service-logon rights; broad groups checked were Everyone, Authenticated Users, Local account and built-in Users; no member listing or credential use.",
+  "limits": "Unidentified allow assignment is not attributed to the test account; nested group membership and future applicable policy are not inferred. No service logon token was requested.",
+  "docs": "https://learn.microsoft.com/en-us/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumerateaccountswithuserright"
+}
