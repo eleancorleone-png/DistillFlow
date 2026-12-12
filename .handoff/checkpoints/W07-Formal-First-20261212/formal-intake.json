@@ -1,0 +1,99 @@
+{
+  "scope": "formal_first_read_only_requests_not_sent",
+  "source": "46a941200b9159d9947c11cba26f7fe96fd88162",
+  "baseline": "b737e01a1db1c62983ed83010758e6adc73d4114",
+  "compare_only": "e29002cfcfd4358c3afabd60fd78b95216b789a1",
+  "lanes": [
+    {
+      "lane": "Q01",
+      "requests": [
+        {
+          "id": "DF6/W07/formal/Q01/P1/unknown/root",
+          "source": "independent installer/registrar plus separate Owner-approved out-of-band pin source",
+          "required": [
+            "original root and delegation scope",
+            "independently obtained fingerprints for each role",
+            "control and recovery inventory verified against effective rights"
+          ]
+        },
+        {
+          "id": "DF6/W07/formal/Q01/P1/unknown/history",
+          "source": "independent custody reader and separate current reference authority",
+          "required": [
+            "exact lane ledger scope and freshness challenge",
+            "authoritative complete attempt inventory or retained original attempt",
+            "fresh protected monotone head outside all original restore/control domains",
+            "independently verified revocation and single-use ledger",
+            "if a prior attempt exists: actual outcome requires independent corroboration, not a historical label"
+          ]
+        }
+      ],
+      "verification": "unverified",
+      "next": "Read back only; absence in Git, missing provider or any uncertainty is not proof of no attempt."
+    },
+    {
+      "lane": "Q03_FILE",
+      "requests": [
+        {
+          "id": "DF6/W07/formal/Q03_FILE/P1/unknown/root",
+          "source": "independent installer/registrar plus separate Owner-approved out-of-band pin source",
+          "required": [
+            "original root and delegation scope",
+            "independently obtained fingerprints for each role",
+            "control and recovery inventory verified against effective rights"
+          ]
+        },
+        {
+          "id": "DF6/W07/formal/Q03_FILE/P1/unknown/history",
+          "source": "independent custody reader and separate current reference authority",
+          "required": [
+            "exact lane ledger scope and freshness challenge",
+            "authoritative complete attempt inventory or retained original attempt",
+            "fresh protected monotone head outside all original restore/control domains",
+            "independently verified revocation and single-use ledger",
+            "if a prior attempt exists: actual outcome requires independent corroboration, not a historical label"
+          ]
+        }
+      ],
+      "verification": "unverified",
+      "next": "Read back only; absence in Git, missing provider or any uncertainty is not proof of no attempt."
+    },
+    {
+      "lane": "Q03_RT",
+      "requests": [
+        {
+          "id": "DF6/W07/formal/Q03_RT/P1/unknown/root",
+          "source": "independent installer/registrar plus separate Owner-approved out-of-band pin source",
+          "required": [
+            "original root and delegation scope",
+            "independently obtained fingerprints for each role",
+            "control and recovery inventory verified against effective rights"
+          ]
+        },
+        {
+          "id": "DF6/W07/formal/Q03_RT/P1/unknown/history",
+          "source": "independent custody reader and separate current reference authority",
+          "required": [
+            "exact lane ledger scope and freshness challenge",
+            "authoritative complete attempt inventory or retained original attempt",
+            "fresh protected monotone head outside all original restore/control domains",
+            "independently verified revocation and single-use ledger",
+            "if a prior attempt exists: actual outcome requires independent corroboration, not a historical label"
+          ]
+        }
+      ],
+      "verification": "unverified",
+      "next": "Read back only; absence in Git, missing provider or any uncertainty is not proof of no attempt."
+    }
+  ],
+  "authorized": false,
+  "host_action": false,
+  "native": "not_run",
+  "formal_acceptance": false,
+  "separation": {
+    "formalUnique": 6,
+    "personalCompared": 6,
+    "overlap": 0,
+    "personalConverted": 0
+  }
+}
