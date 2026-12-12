@@ -1,0 +1,83 @@
+{
+  "id": "W07-BC-External-Provisioning-P1",
+  "source": {
+    "ref": "46a941200b9159d9947c11cba26f7fe96fd88162",
+    "blob": "2612ffaa4412390244741c1091492baf438ecf84",
+    "path": ".handoff/checkpoints/W07-BC-External-Provisioning-P1-20261212/packet.cjs",
+    "exact_readback": true
+  },
+  "inputs": {
+    "B2": {
+      "ref": "421d5b1af683c39fb71f05fd116c7379c8facb95",
+      "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/receipt.json"
+    },
+    "J3IR": {
+      "ref": "b7b33288bf0cac8a7bbf850af2576e8894bdedbb",
+      "path": ".handoff/checkpoints/W07-BC-Terminal-J3-IR1-20261212/receipt.json"
+    },
+    "C4": {
+      "ref": "4b3b4b1e9578ff8195a5f73cd92ad90c439bbb47",
+      "path": ".handoff/checkpoints/W07-C-Rollback-Boundary-C4-20261212/receipt.json"
+    },
+    "X1": {
+      "ref": "e925d9fbbbaed76f7375df3f94d1aa891c1fa449",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/receipt.json"
+    },
+    "R2": {
+      "ref": "b737e01a1db1c62983ed83010758e6adc73d4114",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json"
+    }
+  },
+  "other_inputs": {
+    "ref": "d53481db3e2721704ff49893b2a4d7ed7a8edea8",
+    "relative_to": ".handoff/checkpoints/",
+    "files": [
+      "Q01-Commissioned-D2-20261212/receipt.json",
+      "W07-Q03-EF-Single-Run-H1-20261212/FILE.json",
+      "W07-Q03-EF-Single-Run-H1-20261212/RT.json"
+    ]
+  },
+  "usage": "require('./packet.cjs').packet(lane,profile,history_claim_only,controlJSON). With no controller inventory, packet('Q01'), packet('Q03_FILE'), packet('Q03_RT') generate separate read-only request lists, not sends. Blank roles mean controls are not yet proven. Pass only bounded compact alias inventory, never secrets, live identifiers or signed bytes. Repeated list IDs are templates, not attempts or nonces.",
+  "actual_run": {
+    "platform": "V8, new Function('module','require',source)(m,{main:null}); m={exports:{}}; m.exports.test(). Author final source and byte-equal pinned replay. No Node CLI run.",
+    "checks": 88,
+    "unique_scoped_request_ids": 66,
+    "native": "not_run",
+    "qualified": false
+  },
+  "coverage": "88/88 synthetic planning assertions on final source only: 18 lane/profile/history selections x4, 5 cross-control, 7 malformed, 1 all-shared, 3 scope. No claim of Windows, predicate, line or branch coverage. No crypto or execution path.",
+  "decision": {
+    "current": "HOLD_UNKNOWN",
+    "authority": "unverified",
+    "blocked": [
+      "Independent root and real channel owners not established by these inputs.",
+      "Latest authenticated head and adjacent history outside joint rollback control not provided.",
+      "Actual native bind, authorization and corroboration unverified."
+    ],
+    "first": "Nominate read-only role and protected current-head sources per lane. Before first enrollment confirm authentic absence independently. If prior outcome uncertain read only; historical effects cannot be reconstructed or retried.",
+    "personal": "Prepare distinct local principals and isolated synthetic storage without treating common OS-admin, backup, recovery or restore control as external independence. Only eligible for separately approved personal tests under original gates.",
+    "formal": "Keep HOLD until independently proven channels, protected originals, separate non-rollbackable current authority and original contract evidence exist. Different labels or directories are not independence.",
+    "owner": "No new authority established. Future external enrollment, native effects or trust changes require separately bounded approval. No contact made."
+  },
+  "current_requests": {
+    "Q01": [
+      "DF6/W07/personal_local_test/Q01/P1/unknown/root",
+      "DF6/W07/personal_local_test/Q01/P1/unknown/history"
+    ],
+    "Q03_FILE": [
+      "DF6/W07/personal_local_test/Q03_FILE/P1/unknown/root",
+      "DF6/W07/personal_local_test/Q03_FILE/P1/unknown/history"
+    ],
+    "Q03_RT": [
+      "DF6/W07/personal_local_test/Q03_RT/P1/unknown/root",
+      "DF6/W07/personal_local_test/Q03_RT/P1/unknown/history"
+    ]
+  },
+  "native": "not_run",
+  "independent_review": "not_run",
+  "authorized": false,
+  "dispatch": false,
+  "retry": false,
+  "qualified": false,
+  "formal_acceptance": false
+}
