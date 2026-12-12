@@ -1,0 +1,412 @@
+{
+  "source": "092aeb19432634deac86330da9cda58cdbb03cd1",
+  "source_sha256": "508504a9f215f81e175059ec8b250853aa73711b5d25b109b88ae0021ce0f04d",
+  "precedents": [
+    "b902a61ba9e490fc9266e9956390bf2b3643560d",
+    "e774e4461bede5bcfe2dec73529cc0bd050481cb",
+    "4b3b4b1e9578ff8195a5f73cd92ad90c439bbb47"
+  ],
+  "independent_oracle": "248137c9932ad0e1590b1ba1aa78ebdf5a0aa53c",
+  "coordinator_replay": {
+    "abrupt_exits": 22,
+    "cuts": {
+      "HOLD_UNKNOWN": 19,
+      "RECONCILED_READ_ONLY": 1,
+      "REVOKED": 2
+    },
+    "formal_acceptance": false,
+    "passed": 28,
+    "python": "3.12.16",
+    "race": [
+      [
+        "ACK_consume",
+        "DENIED",
+        "DENIED",
+        "DENIED",
+        "DENIED",
+        "DENIED"
+      ]
+    ],
+    "source_sha256": "508504a9f215f81e175059ec8b250853aa73711b5d25b109b88ae0021ce0f04d",
+    "sqlite": "3.53.1",
+    "synthetic_only": true,
+    "windows": "not_run"
+  },
+  "cases": [
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "after:A:intent",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "before:A:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "after:A:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "before:B:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "after:B:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "before:A:dispatch",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "after:A:dispatch",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend",
+          "dispatch"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "before:B:effect+1",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend",
+          "dispatch"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "AB",
+      "cut": "after:B:effect+1",
+      "exit": 73,
+      "result": "RECONCILED_READ_ONLY",
+      "logs": [
+        [
+          "intent",
+          "spend",
+          "dispatch"
+        ],
+        [
+          "spend",
+          "effect+1"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "BA",
+      "cut": "before:B:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "BA",
+      "cut": "after:B:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "BA",
+      "cut": "before:A:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "consume",
+      "order": "BA",
+      "cut": "after:A:spend",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "intent",
+          "spend"
+        ],
+        [
+          "spend"
+        ]
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "AB",
+      "cut": "after:A:revoke_intent",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "AB",
+      "cut": "before:A:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "AB",
+      "cut": "after:A:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent",
+          "revoke"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "AB",
+      "cut": "before:B:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent",
+          "revoke"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "AB",
+      "cut": "after:B:revoke",
+      "exit": 73,
+      "result": "REVOKED",
+      "logs": [
+        [
+          "revoke_intent",
+          "revoke"
+        ],
+        [
+          "revoke"
+        ]
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "BA",
+      "cut": "before:B:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "BA",
+      "cut": "after:B:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent"
+        ],
+        [
+          "revoke"
+        ]
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "BA",
+      "cut": "before:A:revoke",
+      "exit": 73,
+      "result": "HOLD_UNKNOWN",
+      "logs": [
+        [
+          "revoke_intent"
+        ],
+        [
+          "revoke"
+        ]
+      ]
+    },
+    {
+      "op": "revoke",
+      "order": "BA",
+      "cut": "after:A:revoke",
+      "exit": 73,
+      "result": "REVOKED",
+      "logs": [
+        [
+          "revoke_intent",
+          "revoke"
+        ],
+        [
+          "revoke"
+        ]
+      ]
+    },
+    {
+      "control": "consume",
+      "writers": [
+        "ACK_consume"
+      ],
+      "result": "RECONCILED_READ_ONLY"
+    },
+    {
+      "control": "revoke",
+      "writers": [
+        "ACK_revoke"
+      ],
+      "result": "REVOKED"
+    },
+    {
+      "control": "race",
+      "writers": [
+        "ACK_consume",
+        "DENIED",
+        "DENIED",
+        "DENIED",
+        "DENIED",
+        "DENIED"
+      ],
+      "result": "RECONCILED_READ_ONLY"
+    },
+    {
+      "control": "wrong_binding",
+      "writers": [
+        "ACK_consume"
+      ],
+      "result": "HOLD_UNKNOWN"
+    },
+    {
+      "control": "missing_B",
+      "writers": [
+        "ACK_consume"
+      ],
+      "result": "HOLD_UNKNOWN"
+    },
+    {
+      "control": "effect_mismatch",
+      "writers": [
+        "ACK_consume"
+      ],
+      "result": "HOLD_UNKNOWN"
+    }
+  ],
+  "official_sqlite": "https://www.sqlite.org/atomiccommit.html",
+  "limit": "Actual process os._exit in same Linux host and UID on disposable SQLite files with cooperative flock. Starts after durable intent. Not physical power-off, independent custody, cross-host consistency, prior-to-intent crash coverage, terminal-zero/no-late-effect proof, or real external effect. Synthetic effect row only; confirmation is for original readback, no redispatch. No formal acceptance."
+}
