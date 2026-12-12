@@ -1,0 +1,350 @@
+{
+  "id": "DF-AEM-001-P0",
+  "status": "actual_public_tree_and_sample_readback",
+  "branches": {
+    "main": {
+      "commit": "6a52aa51dd9633666633a3edf01d0f91e055eb30",
+      "complete": true,
+      "entries": 5,
+      "blobs": 4
+    },
+    "dev-handoff": {
+      "commit": "90f5eab9e87855ec9292960e1dd166309566e2ed",
+      "complete": true,
+      "entries": 579,
+      "blobs": 496
+    },
+    "experiment/chatagent-runtime": {
+      "commit": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "complete": true,
+      "entries": 189,
+      "blobs": 151
+    },
+    "experiment/chat-agent-bridge": {
+      "commit": "cc8dc25b8eabc488523fc61ba6724c98853685ff",
+      "complete": true,
+      "entries": 206,
+      "blobs": 189
+    },
+    "w06-001": {
+      "commit": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "complete": true,
+      "entries": 48,
+      "blobs": 44
+    },
+    "w06-r1": {
+      "commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "complete": true,
+      "entries": 48,
+      "blobs": 44
+    },
+    "research-papers": {
+      "commit": "5c3faa61b596c82a970f73954161df90f0ed6ba7",
+      "complete": true,
+      "entries": 11,
+      "blobs": 8
+    },
+    "vision-archive": {
+      "commit": "c30aa64212f8974d52964a9f2d4c69ace595ae0c",
+      "complete": true,
+      "entries": 9,
+      "blobs": 6
+    }
+  },
+  "w07": {
+    "pinned_commit": "90f5eab9e87855ec9292960e1dd166309566e2ed",
+    "tree_entries": 579,
+    "manifest_sha256": "a6c30eadec217970000caecf326723c21a8a6f71ee1317d308cdd7e20777c838",
+    "members": 35,
+    "listed_regular": 7,
+    "verified_originals": 0,
+    "actual_readback": false,
+    "ready_to_close": false,
+    "visibility": "metadata_only_no_payload_reads",
+    "results": [
+      {
+        "path": "derived/ledger.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "derived/loss.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "derived/qpc.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "derived/reconciliation.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "execution.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "independent_review_handoff.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "qualification_receipt.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "raw/bindings.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/candidate.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/checkout_after.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/complete.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/complete.records.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/complete.xml",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/end.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/fixture.txt",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/loss.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/loss.records.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/loss.xml",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/preflight.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "raw/queue.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/registration.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/tokenizer.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/transport.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/transport_trace.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/transport_trace.records.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "raw/transport_trace.xml",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/candidate.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/derive.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/etw.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/extract.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/observe.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/preflight.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/qpc.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/render.py",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "src/session.py",
+        "status": "NOT_LISTED_AT_PIN"
+      }
+    ]
+  },
+  "car": {
+    "pinned_commit": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+    "tree_entries": 189,
+    "manifest_sha256": "f907ac941e21084970f4c196604f722ce52081ad97cd6430e100ad5c4d9c60cb",
+    "members": 23,
+    "listed_regular": 11,
+    "verified_originals": 0,
+    "actual_readback": false,
+    "ready_to_close": false,
+    "visibility": "metadata_only_no_payload_reads",
+    "results": [
+      {
+        "path": "00_README.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "01_CHARTER_PRD.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "02_ROADMAP.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "03_RESEARCH.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "04_ARCHITECTURE.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "05_ACCEPTANCE.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "06_WORK_PACKAGES.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "07_GOVERNANCE.md",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "08_RECEIPT_TEMPLATE.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "CAR-P1-PRD-IR-001.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "CHANGELOG_R0_R1.md",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "CHANGELOG_R1_R2.md",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "FINDING_CLOSURE.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "HISTORICAL_CONSTRAINTS.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "IR002_SOURCE_EXTRACT.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "NEXT_TASK.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "OWNER_DECISION.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "R0_R1.patch",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "R1_R2.patch",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "RELEASE_WITNESSES_R2.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "STATE.json",
+        "status": "NOT_LISTED_AT_PIN"
+      },
+      {
+        "path": "STATIC_CHECKS.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      },
+      {
+        "path": "STATIC_CHECKS_R2.json",
+        "status": "LISTED_REGULAR_BYTES_NOT_READ"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "project": "W07",
+      "commit": "90f5eab9e87855ec9292960e1dd166309566e2ed",
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/loss.json",
+      "expected": "682207f9bcb032dd380c0ef999a3126217b32f6e166e7193be4e235bfdf0b408",
+      "git_blob": "588da022c6626feec40b2d338d9ea3694bd6e59d",
+      "bytes": 1695,
+      "actual_sha256": "682207f9bcb032dd380c0ef999a3126217b32f6e166e7193be4e235bfdf0b408",
+      "verified_exact": true
+    },
+    {
+      "project": "W07",
+      "commit": "90f5eab9e87855ec9292960e1dd166309566e2ed",
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/qpc.json",
+      "expected": "f3fcadcf9560aa5a184bd8e104ab2a79f6bf55bd42b6bcee23a1b088d7ae73ae",
+      "git_blob": "cc32575d3ca245c9af2837acf8d996148fbe10dd",
+      "bytes": 796,
+      "actual_sha256": "f3fcadcf9560aa5a184bd8e104ab2a79f6bf55bd42b6bcee23a1b088d7ae73ae",
+      "verified_exact": true
+    },
+    {
+      "project": "CAR",
+      "commit": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "path": "experiments/chatagent-runtime/candidate/R2/CHANGELOG_R1_R2.md",
+      "expected": "9cbfb5c5151e7e6d24b8eaae8fc542c2aa54fd5f536d307d0a05b6a4664b08c2",
+      "git_blob": "19c4d06b255583f67afacda23087e5da6ce8f736",
+      "bytes": 1469,
+      "actual_sha256": "9cbfb5c5151e7e6d24b8eaae8fc542c2aa54fd5f536d307d0a05b6a4664b08c2",
+      "verified_exact": true
+    }
+  ],
+  "tests": 5,
+  "target_environment_readback": "not_run",
+  "closure_gate": "not_deployed",
+  "raw_bytes_published": false,
+  "windows_run": false,
+  "formal_acceptance": false
+}
