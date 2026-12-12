@@ -1,0 +1,54 @@
+{
+  "baseline": "aa446dd16bd6d729bf9b58859539b1f02f1621b0",
+  "scope": "Q04 NC05 only, offline preparation, unsigned",
+  "native": "not_run",
+  "release": false,
+  "dispatch": false,
+  "compile": false,
+  "entry": {
+    "status": "SUPPORTED_METADATA_APIS_NO_QUALIFIED_NC05_ORIGIN",
+    "docs": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2w",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryservicestatusex",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceobjectsecurity"
+    ],
+    "scope": "Service metadata and DACL are not a test of custody store, principal continuity or provenance. O1c is historical diagnostics; D2 synthetic; V3 unchanged."
+  },
+  "known_sample": {
+    "samples": {
+      "id": "Q04-NC05-KnownSample-U1",
+      "kind": "SYNTHETIC_READBACK_CONTROL",
+      "encoding": "base64",
+      "len": 33,
+      "sha256": "f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f",
+      "bytes_base64": "REY2LVcwNy9RMDQvTkMwNS9LTk9XTi1TQU1QTEUvVTEK"
+    },
+    "tests": 38,
+    "native": "not_run",
+    "source": "'use strict';\nconst {createHash}=require('node:crypto');\nconst label='DF6-W07/Q04/NC05/KNOWN-SAMPLE/U1';\nconst sample=Buffer.from(label+'\\n','ascii');\nconst sha256=b=>createHash('sha256').update(b).digest('hex');\nconst SAMPLE=Object.freeze({id:'Q04-NC05-KnownSample-U1',kind:'SYNTHETIC_READBACK_CONTROL',\n  encoding:'base64',len:sample.length,sha256:sha256(sample),bytes_base64:sample.toString('base64')});\nfunction compare(input){\n  const status=Buffer.isBuffer(input)&&input.length===SAMPLE.len&&sha256(input)===SAMPLE.sha256\n    ?'KNOWN_SAMPLE_BYTES_MATCH_ONLY':'KNOWN_SAMPLE_MISMATCH';\n  return {status,native:'not_run',authority_verified:false,origin_verified:false,\n    run_evidence:false,release:false,dispatch:false,retry:false};\n}\nfunction test(){\n  let n=0;\n  function check(input,status){\n    const r=compare(input);\n    if(r.status!==status||r.authority_verified||r.origin_verified||r.run_evidence||r.release||r.dispatch||r.retry)throw Error('case '+n);\n    n++;\n  }\n  check(Buffer.from(SAMPLE.bytes_base64,'base64'),'KNOWN_SAMPLE_BYTES_MATCH_ONLY');\n  for(let i=0;i<SAMPLE.len;i++){\n    const b=Buffer.from(sample);\n    b[i]^=1;\n    check(b,'KNOWN_SAMPLE_MISMATCH');\n  }\n  for(const x of [sample.subarray(1),Buffer.concat([sample,Buffer.from([0])]),SAMPLE.bytes_base64,null])\n    check(x,'KNOWN_SAMPLE_MISMATCH');\n  return {samples:SAMPLE,tests:n,native:'not_run'};\n}\nmodule.exports={SAMPLE,compare,test};\nif(require.main===module)console.log(JSON.stringify(test()));\n",
+    "sha256": "2cd96a7cb4dc70728751cb4a474cb274fdd42ef956c11d2fcbc0eb7a34bfff64",
+    "registry_anchor": null,
+    "protected_object_ref": null,
+    "readback_result": null,
+    "owners": {
+      "profile": "contract registry",
+      "observer_enrollment": "independent registrar",
+      "protected_store": "custodian",
+      "readonly_grant": "issuer",
+      "known_sample": "custodian pins actual immutable object, not public bytes alone",
+      "readback_challenge": "independent verifier"
+    },
+    "note": "Public bytes and nonce computation do not attest access. Offline control only. No provisioning."
+  },
+  "cold_review": {
+    "synthetic_rechecks": 5,
+    "actual_formal_independence": "unverified",
+    "finding": "Do not conflate absence of a current check effect with unknown prior effect."
+  },
+  "readiness_R2": {
+    "src": "const PUBLIC_SAMPLE=\"f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f\";\nfunction readiness(anchor, packet) {\n  const out=(kind,missing=[])=>({kind,missing,native:\"not_run\",origin:\"unverified\",prior_effect:\"unverified\",current_check_effect:\"none\",disposition:kind===\"HOLD_UNKNOWN_READBACK_ONLY\"?kind:\"HOLD_NO_EFFECT\",release:false,compile:false,dispatch:false,retry:false});\n  const F=[\"profile\",\"observer_enrollment\",\"protected_store\",\"readonly_grant\",\"known_sample\",\"readback_challenge\"];\n  const keys=(x,ks)=>x!==null&&typeof x===\"object\"&&!Array.isArray(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n  const hash=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x)&&!/^0+$/.test(x);\n  if(!keys(anchor,F)||!keys(packet,[\"mode\",\"history\",\"pre_run\",\"run_evidence\"]))return out(\"FORMAT\");\n  if(packet.mode!==\"NC05_PRE_RUN_ONLY\")return out(\"WRONG_SCOPE\");\n  if(packet.history!==\"never_started_confirmed_externally\")return out(\"HOLD_UNKNOWN_READBACK_ONLY\");\n  if(packet.run_evidence!==null)return out(\"FUTURE_EVIDENCE_MUST_REMAIN_EMPTY\");\n  if(!keys(packet.pre_run,F))return out(\"FORMAT\");\n  const missing=F.filter(k=>anchor[k]===null||packet.pre_run[k]===null);\n  if(missing.length)return out(\"MISSING_SOURCE\",missing);\n  if(F.some(k=>!hash(anchor[k])||packet.pre_run[k]!==anchor[k]))return out(\"SOURCE_MISMATCH\");\n  if(anchor.known_sample===PUBLIC_SAMPLE)return out(\"PUBLIC_SAMPLE_NOT_PROTECTED_REFERENCE\");\n  if(new Set(F.map(k=>anchor[k])).size!==F.length)return out(\"ALIAS_SOURCE\");\n  return out(\"DESCRIPTOR_MATCH_ONLY\");\n}\nmodule.exports={readiness};\n",
+    "test": "\nconst {readiness}=require('./readiness.cjs');\nconst F=[\"profile\",\"observer_enrollment\",\"protected_store\",\"readonly_grant\",\"known_sample\",\"readback_challenge\"];\nconst a=Object.fromEntries(F.map((k,i)=>[k,(i+1).toString(16).repeat(64)]));\nconst p={mode:\"NC05_PRE_RUN_ONLY\",history:\"never_started_confirmed_externally\",pre_run:{...a},run_evidence:null};\nlet n=0;\nfunction t(x,y,k){\n const r=readiness(x,y);\n if(r.kind!==k||r.prior_effect!==\"unverified\"||r.current_check_effect!==\"none\"||\n    r.disposition!==(k===\"HOLD_UNKNOWN_READBACK_ONLY\"?k:\"HOLD_NO_EFFECT\")||\n    [\"release\",\"compile\",\"dispatch\",\"retry\"].some(j=>r[j]!==false))throw Error(k+\" \"+JSON.stringify(r));\n n++;\n}\nt(a,p,\"DESCRIPTOR_MATCH_ONLY\");\nfor(const k of F){\n t(a,{...p,pre_run:{...a,[k]:null}},\"MISSING_SOURCE\");\n t(a,{...p,pre_run:{...a,[k]:\"a\".repeat(64)}},\"SOURCE_MISMATCH\");\n}\nt(a,{...p,history:\"unknown\"},\"HOLD_UNKNOWN_READBACK_ONLY\");\nt(a,{...p,history:\"terminal_reported\"},\"HOLD_UNKNOWN_READBACK_ONLY\");\nt(a,{...p,run_evidence:{from:\"older_attempt\"}},\"FUTURE_EVIDENCE_MUST_REMAIN_EMPTY\");\nconst alias={...a,readback_challenge:a.known_sample};\nt(alias,{...p,pre_run:alias},\"ALIAS_SOURCE\");\nt(a,{...p,mode:\"NC05_NATIVE_RUN\"},\"WRONG_SCOPE\");\nconst sample={...a,known_sample:\"f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f\"};\nt(sample,{...p,pre_run:sample},\"PUBLIC_SAMPLE_NOT_PROTECTED_REFERENCE\");\nt({...a,extra:\"irrelevant\"},p,\"FORMAT\");\nconsole.log(JSON.stringify({tests:n,native:\"not_run\",release:false}));\n",
+    "run": "{\"tests\":20,\"native\":\"not_run\",\"release\":false}\n3372a9ae91b99eec6cecdf9eb9969a220afcb6c0e89075092f4cf5fd6c4ad40f  readiness.cjs\n4ed0e756a8547e7e7ab8a6f3a8fde14dd943f516584e878f07d38b0fd095df12  test.cjs\n"
+  },
+  "remaining": "Bind an independent registered Observer and authenticate a readback of a pre-existing protected sample with independently verified object identity. Keep future run evidence empty and V3’s 11 compile commands frozen."
+}
