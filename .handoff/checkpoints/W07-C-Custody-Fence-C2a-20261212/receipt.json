@@ -1,0 +1,81 @@
+{
+  "id": "DF6-W07-C-Custody-Fence-C2a",
+  "source": {
+    "ref": "f447926836e50cb678451690132f5da4bef591b8",
+    "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2a-20261212/custody.cjs",
+    "blob": "76d0d4e370d295a0e551e8662e93e4ee825d5e15",
+    "readback_exact": true
+  },
+  "parent": {
+    "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2-20261212/custody.cjs",
+    "ref": "d972ecb3f3f04bdf83b10cfd56cc003597fb90c8"
+  },
+  "review": {
+    "ref": "e02440f587c1e9efc3f0d0a4a6296c1a140b781a",
+    "path": ".handoff/checkpoints/W07-BC-Cold-Joint-IR1-20261212/receipt.json",
+    "blob": "9eb61240968bb5fdb0e7f1f1130b41c99007da28"
+  },
+  "scope": "synthetic V8 run(), before archive and replayed once by author from pinned source. No native, no original evidence, no CLI.",
+  "result": {
+    "base": 153,
+    "delta": 517,
+    "passed": 670,
+    "scope": "synthetic_in_memory",
+    "native": "not_run",
+    "authenticity": "unverified",
+    "status": "HOLD",
+    "dispatch": false,
+    "qualified": false
+  },
+  "counterexample": {
+    "driver": "(source)=>{\n  const {fixture}=new Function(\"module\",\"require\",source+\"\\nreturn {fixture}\")({exports:{}},{main:null});\n  const rows=[];\n  for(const lane of ['Q01','Q03_FILE','Q03_RT']){\n    const a=fixture(lane), p=a.pin;\n    a.begin(p);\n    const t=a.observe(p,\"RECORDED\"), f=a.observe(p,\"FAILED\");\n    if(!a.append(t)||!a.witness(t))throw Error(\"setup\");\n    const pre=a.read(p), rejected=!a.witness(f), post=a.read(p);\n    if(a.append(f)||a.begin(p))throw Error(\"bad effect\");\n    rows.push({lane,pre:JSON.stringify(pre),rejected,afterWitness:post.terminal,afterAppend:a.read(p).history});\n  }\n  return {distinct:new Set(rows.map(r=>r.pre)).size,observed:rows.map(({pre,...v})=>v)};\n}",
+    "before": {
+      "distinct": 1,
+      "observed": [
+        {
+          "lane": "Q01",
+          "rejected": true,
+          "afterWitness": "RECORDED",
+          "afterAppend": "unknown"
+        },
+        {
+          "lane": "Q03_FILE",
+          "rejected": true,
+          "afterWitness": "RECORDED",
+          "afterAppend": "unknown"
+        },
+        {
+          "lane": "Q03_RT",
+          "rejected": true,
+          "afterWitness": "RECORDED",
+          "afterAppend": "unknown"
+        }
+      ]
+    },
+    "after": {
+      "distinct": 3,
+      "observed": [
+        {
+          "lane": "Q01",
+          "rejected": true,
+          "afterWitness": null,
+          "afterAppend": "unknown"
+        },
+        {
+          "lane": "Q03_FILE",
+          "rejected": true,
+          "afterWitness": null,
+          "afterAppend": "unknown"
+        },
+        {
+          "lane": "Q03_RT",
+          "rejected": true,
+          "afterWitness": null,
+          "afterAppend": "unknown"
+        }
+      ]
+    }
+  },
+  "change": "BC-IR1-01 author correction: single retained observation set on both append and witness; second authenticated fixture ticket quarantines, conservatively even if same result. Duplicate of identical ticket and alien inputs not contradictions. Side-effect-free lookup by held pin identity. Initial terminal, ordered conflicting originals retained in fixture. Original C2 file/tests untouched. One old test now uses a genuinely unrecognized ticket before valid acknowledgment; retained conflict previously misclassified as foreign now has separate tests.",
+  "limits": "BC-IR1-02 partially addressed for display only. Labels are process-local ordinals only and can repeat after reset. Not portable identity, no actual independent trust or secure join. Require externally authenticated original, role/contract, registration, host/boot, epoch, generation and monotone protected witness. No B1/X1 integration, no native/ETW, no new authority; personal/formal HOLD. Independent replay pending."
+}
