@@ -1,0 +1,82 @@
+{
+  "id": "DF6-W07-BC-JOINT-PUBLIC-J2-IR1",
+  "verdict": "bounded_static_pass_synthetic_projection_only",
+  "pins": [
+    {
+      "ref": "00fc4ce80d53f146d9369ee568b50e4f539af4d7",
+      "path": ".handoff/checkpoints/W07-BC-Joint-Public-J2-20261212/j2.py",
+      "blob": "2f7c27315dfeb633a2fe1a6dd485cad4bd90370f",
+      "sha256": "37909a7d27c3ce8f876d92cc5fd915852ba0ac47d6a3b8348aa742a2fc450c7a"
+    },
+    {
+      "ref": "25e0dc3ebd16ebc703137be23a4632c5ec9d44fb",
+      "path": ".handoff/checkpoints/W07-BC-Joint-Public-J2-20261212/receipt.json",
+      "blob": "88110c72034db222c9a233f14b70bb3385478ced",
+      "sha256": "f988b8a8f45af4fcde7a226c77ebed8ba64f50077647c8c43f704bcd54963560"
+    },
+    {
+      "ref": "de1e06188197e3ef5f0d3c3bf53b31e590222010",
+      "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/public_verify.cjs",
+      "blob": "b18e7f5e521bc2582c9a276358d8d2f68a4ee3b0",
+      "sha256": "540e3620a1e41f54a1b951427fd404215a1b336995f81b1322248e1f1935ed2c"
+    },
+    {
+      "ref": "1fa03791a834dffeef4960e9a56adcbca4d0b2b2",
+      "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/df6_c3_restart.py",
+      "blob": "87e27629ea7f16fb4e50e2a75f47e79e4cbc2b5b",
+      "sha256": "2d295cd4865a5826a7b513cb8e7fa5e611bd278475110ba487df49b2ba3f7bb6"
+    },
+    {
+      "ref": "421d5b1af683c39fb71f05fd116c7379c8facb95",
+      "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/receipt.json",
+      "blob": "575510a5a223823ed81a7c4b4bd8598cac2d4c2b",
+      "sha256": "e7bead017e22c6cfe501f1c76b2caa143c8a854eb5460ecaad4e73c6aa311000"
+    },
+    {
+      "ref": "e774e4461bede5bcfe2dec73529cc0bd050481cb",
+      "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/receipt.json",
+      "blob": "cf9797db787b6a1600e45cd18db4ee1e6e931b84",
+      "sha256": "27df61d2820cc7cd8dbc1cc9131861dbc3ba9691a5b6351037c1a2c779d5f448"
+    }
+  ],
+  "actual_run": {
+    "method": "In-memory JS, independent byte re-encoding; no imported candidate execution. SHA256 abc known answer matched. Recomputed SHA256 on all six fetched texts; B2/C3/J2 source hashes match archived pins. Rebuilt each B2 known-answer chain per B2:64-82 using public fixture bytes only, SHA256 of raw public keys, slots 0/1/2/2, exact compact JSON arrays and previous-envelope hashes. Checked complete wire hashes against J2 receipt. Projection digest = SHA256(compact ASCII JSON of J2:61 seven fields); new comparison vectors, not a trusted root or independent SQLite result.",
+    "wire_matches": "3/3",
+    "vectors": [
+      {
+        "lane": "Q01",
+        "wire_sha256": "10c791c0a79daf75a9076dfa4d368d4068a3d378388105c89760ea017d17896d",
+        "generation": "122452ce8a86302e7769d25f87a2a315469a1eb303e072c19c636ecfdec24346",
+        "projection_sha256": "9c61637ed77f8c6629c8fac4b164ce748a2914cc49ac43d989ac0d2c7da6521f"
+      },
+      {
+        "lane": "Q03_FILE",
+        "wire_sha256": "cce23398b0aa15e287ce1c87f608259de1ddf91fd469c8e00c8a1d2ec4a10a9e",
+        "generation": "3341fcbe747b2a59ae9fe863bd55b8c3d1002847955afa98c33a6b3746e51164",
+        "projection_sha256": "93a7561b6730917bb5842135e3d73564c86096109044018f314b04bb603ec293"
+      },
+      {
+        "lane": "Q03_RT",
+        "wire_sha256": "fcee65552a5cea1abd7316d852197b31426246e8ec0e4946a4e84c50614ecc2d",
+        "generation": "54bee7612593a3a0d32cde70b1be68665fbba6c578b2c03085d6b5d82d9484c4",
+        "projection_sha256": "afd50af76f3262ce657aad07565e85b045823d7bb0732809e3e868b7aaf94391"
+      }
+    ]
+  },
+  "static_pass": [
+    "B2:84–113 requires four test signatures and tick 13; J2:46–61 requires a canonical known-answer wire plus four checks with no authority flags. Generation is B2 slot 8 as full hex, not the integer 7. C3:30–49,66–82 reconstructs legacy rows using its own six-element pin, not J2's seven-element projection. No old rows converted.",
+    "J2:63–81 compares packed expected binding before database reads. Later chain and head mismatches return rejection labels. J2:27,138–150 and C3:22–23 preserve prior_effect UNKNOWN and HOLD_UNKNOWN, gate 79; no dispatch, retry, spend, qualification or authorization. Unhandled failures are not valid HOLD receipts."
+  ],
+  "finding": {
+    "id": "J2-IR1-CUSTODY-01",
+    "status": "blocked_for_authority",
+    "evidence": "J2:94–104 supplies both ids and head from the same parent as the fixture writer. B2's signed test head is not a commitment to this later witness. J2:75–81 returns HISTORICAL_ONLY for a single observation without naming its value, unlike C3:78–80.",
+    "minimal_next": "As a separate precondition require an independently anchored, freshness-checked reference over full binding, ordered original/witness identities, monotonic sequence, previous and current heads, and explicit historical terminal. Absent anchor, regression or same-sequence divergence must HOLD. Keep recorded terminal distinct from authoritative effect readback; never upgrade UNKNOWN from history alone."
+  },
+  "limits": "No D2 ZIP examination, no Ed25519 re-verification or SQLite/33-case rerun. Author results are not independent replays. No native actions, external trust, operational qualification or formal independence proved. Actual model/effort unverified.",
+  "dispatch": false,
+  "authorized": false,
+  "qualified": false,
+  "formal": false,
+  "prior_effect": "UNKNOWN"
+}
