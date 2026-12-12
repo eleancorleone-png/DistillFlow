@@ -1,0 +1,71 @@
+{
+  "kind": "one_turn_replay_on_pinned_project_receipts_with_synthetic_event_delivery",
+  "scheduler_reused": "W07-Parallel-Scheduler-E1a, Q02 adapter keeps lane separate",
+  "source": "// E1a companion for Q02 only. No scheduling service, dispatch, or host effects.\n// Input objects must already be fetched at separately pinned commits.\nfunction continueQ02(finished, admission, event) {\n const seen=[];\n const report=(status) => ({status, steps:seen, native_started:false, retry:false,formal_acceptance:false});\n if(event?.type!==\"verified_artifact_completed\"||event?.lane!==\"Q02\"||\n    event?.commit!==\"485f6c862bc2c7ece4462f407f1465c0b715446d\") return report(\"IGNORE_EVENT\");\n const f=finished?.runtime,r=f?.result;\n seen.push(\"read_exact_completion\");\n if(finished?.formal!==\"HOLD\"||f?.exit_code!==0||f?.joined!==true||r?.native_etw!==\"not_run\"||\n    r?.readfile_calls!==1||r?.close_handle_ok!==true||r?.returned_raw_content!==false) return report(\"HOLD_UNVERIFIED_COMPLETION\");\n if(r?.requested_bytes!==8192||r?.returned_bytes!==13) return report(\"HOLD_UNVERIFIED_COMPLETION\");\n seen.push(\"reconcile_readonly_completed\");\n // From a verified read completion, proceed now to test admission without waiting for another user message.\n if(event?.admissionCommit!==\"da7d88c3ebf82c66450d2bb6a886bae5a7f0d167\"||typeof admission!==\"object\"||\n    admission===null||!Array.isArray(admission.decisions)) return report(\"HOLD_UNRESOLVED_GATE\");\n seen.push(\"evaluate_next_admission\");\n const exact=[\"scope\",\"physical_bounds\",\"terminal\",\"custody\"];\n if(admission.decisions.length!==exact.length||\n    !exact.every(k=>admission.decisions.filter(d=>d?.gate===k).length===1)) return report(\"HOLD_UNRESOLVED_GATE\");\n if(admission.status!==\"HOLD_NOT_ARMABLE\"||admission.new_capture!==false) return report(\"HOLD_UNRESOLVED_GATE\");\n if(admission.decisions.some(d=>d.pass!==true)) return report(\"HOLD_REAL_PREREQUISITES\");\n return report(\"HOLD_REQUIRES_FRESH_AUTHENTICATED_REVIEW\");\n}",
+  "results": [
+    {
+      "name": "actual_archive_inputs",
+      "status": "HOLD_REAL_PREREQUISITES",
+      "steps": [
+        "read_exact_completion",
+        "reconcile_readonly_completed",
+        "evaluate_next_admission"
+      ],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    },
+    {
+      "name": "no_completion_event",
+      "status": "IGNORE_EVENT",
+      "steps": [],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    },
+    {
+      "name": "other_commit",
+      "status": "IGNORE_EVENT",
+      "steps": [],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    },
+    {
+      "name": "uncertain_child",
+      "status": "HOLD_UNVERIFIED_COMPLETION",
+      "steps": [
+        "read_exact_completion"
+      ],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    },
+    {
+      "name": "missing_gate",
+      "status": "HOLD_UNRESOLVED_GATE",
+      "steps": [
+        "read_exact_completion",
+        "reconcile_readonly_completed",
+        "evaluate_next_admission"
+      ],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    },
+    {
+      "name": "forged_all_pass_does_not_arm",
+      "status": "HOLD_REQUIRES_FRESH_AUTHENTICATED_REVIEW",
+      "steps": [
+        "read_exact_completion",
+        "reconcile_readonly_completed",
+        "evaluate_next_admission"
+      ],
+      "native_started": false,
+      "retry": false,
+      "formal_acceptance": false
+    }
+  ],
+  "trigger_support": "GitHub connector advertises pull request events only, not plain branch archive commits or generic local program completion. No background workflow or timer registered. Live completion notification can continue same flow while running.",
+  "blocked_next": "Lack of demonstrated bounded scoped ETW, exact-generation terminal stop, and separately controlled original custody remains before any capture. Rechecking known directories with no new source is not actionable."
+}
