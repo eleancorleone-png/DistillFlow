@@ -1,0 +1,222 @@
+{
+  "schema": "w07_windows_commissioning_plan_v1",
+  "status": "design_only_not_executable",
+  "mode": "personal_local_test",
+  "source_checkpoint": "7095d7bfb9fdc25934b33b7254553f73e8005af9",
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "approval": {
+    "current": "design_only",
+    "live_required": [
+      "authenticated_owner_approval_bound_to_exact_manifest_digest_not_an_exported_key",
+      "pinned_supported_entry",
+      "frozen_binary_manifest",
+      "runtime_os_identity_readback",
+      "independent_custody_readiness",
+      "bounded_cleanup",
+      "each_native_lane_individually_bound_shared_roles_are_not_blanket_authority"
+    ],
+    "unknown": "HOLD_NO_EFFECT"
+  },
+  "roles": {
+    "owner": "Approve and revoke exact scope only; never export a secret.",
+    "issuer": "Separate principal, issue only per-attempt signed admission and publish revocation generation. No candidate or witness write authority.",
+    "executor": "Least privilege, only admitted lane operation and writable target; no key, role install, issuance, revocation, or evidence-store write authority.",
+    "observer_custodian": "Direct access to protected original evidence; separate principal and writable store; attest source provenance and persist originals/attempt outcomes, never dispatch.",
+    "reviewer": "Read-only original artifact and security descriptor access; no mutation, execution or eligibility by model/session name."
+  },
+  "proof": [
+    "purpose_and_lane",
+    "host_and_boot",
+    "candidate_and_contract_digests",
+    "principal_sid_and_token_shape",
+    "compiler_or_collector_pin",
+    "held_root_volume_and_file_id",
+    "attempt_nonce_expiry_and_deadline",
+    "durable_admission_and_revocation_generation",
+    "independent_terminal_receipt",
+    "expected_binary_args_and_timeout",
+    "effective_handle_allowlist",
+    "cleanup_inventory",
+    "authoritative_readback_for_unknown_state"
+  ],
+  "state": {
+    "ordered": [
+      "PREFLIGHT",
+      "OWNER_BOUND_APPROVAL",
+      "PROVISION",
+      "ROLE_BOUNDARY_TEST",
+      "ARM",
+      "CONSUME_DURABLY",
+      "DISPATCH_SINGLE_ATTEMPT",
+      "SEAL",
+      "INDEPENDENT_READBACK",
+      "CLEANUP"
+    ],
+    "unknown": "HOLD_UNKNOWN_NO_RETRY_NO_REENROLL",
+    "revocation": "deny new claims; stop/reap only owned resources after exact identity check; preserve evidence",
+    "rollback": "hold on authority mismatch or unknown irreversible outcome; do not restore grant or replay"
+  },
+  "lanes": {
+    "Q01": {
+      "native": "real held database-file and connection generation check on every open; enrolled original observer; then exact ABI link before bounded synthetic send",
+      "substitute_denied": "syntax-only compile or matching path string"
+    },
+    "Q02": {
+      "native": "authenticated file ETW producer, same-generation STOP, protected original ETL, independent raw callback/lifecycle mapping, original personal short-read fixture",
+      "substitute_denied": "historical fixture, normalized rows, or reopened original path alone"
+    },
+    "Q03_FILE": {
+      "native": "producer seals original ETL and authenticated observer independently reads same held artifact",
+      "substitute_denied": "EventsLost as proof of LogBuffersLost"
+    },
+    "Q03_RT": {
+      "native": "authentic consumer readiness through natural drain of same session; capture native realtime loss counter and isolate app queue loss",
+      "substitute_denied": "FILE counter or consumer-only replay"
+    },
+    "Q04": {
+      "native": "medium nonadministrator whole compiler process-tree exact writable-leaf enforcement; genuine protected custody; frozen compile-only contract",
+      "substitute_denied": "Job alone, TEMP/CWD/ordinary ACL shortcut or guest as native acceptance",
+      "fallback": "offline Windows Sandbox compile feasibility only, separately approved; no native qualification",
+      "compile_time_limit_seconds": {
+        "aggregate": 180,
+        "each_command": 30,
+        "also_bounded_by": "exact approval deadlines; smallest bound wins",
+        "source": "V3 adapter contract independently opened by commissioning worker",
+        "first_anomaly": "stop without retry; read back terminal state through independent roles"
+      },
+      "phase_1": {
+        "separate_authorization": true,
+        "artifact": "DFQ04OG1",
+        "grant_duration_at_most_seconds": 120,
+        "temporary_object": "fresh disabled SCM service, not an existing service, no automatic start",
+        "audit_rights": "0x00020005",
+        "admission": "HOLD",
+        "cleanup": "separate exact authorization and owner inventory; do not delete or stop existing or changed objects"
+      },
+      "native_carrier_evaluation": {
+        "supported_current_binding": "none verified",
+        "job": "known diagnostic only; not a path policy",
+        "write_restricted": "potential Windows mechanism needing exact supported delegated SID/access and proof for the whole admitted process tree; not a native directory allowlist",
+        "appcontainer_path_api": "requires Low/AppContainer; frozen build gate requires Medium/non-AppContainer",
+        "guest": "different build scope, no V3 equivalence; 23H2 legacy .wsb only, do not assume modern CLI",
+        "bundle_probe_boundary": "V3 HANDOFF forbids additional probes; static source/metadata review only unless separate scope is prepared and approved",
+        "incompatible_source_locator": "Frozen Q04CompileEntry.py L253–254",
+        "handle_boundary": "Do not inherit broader writable handles; no alternate out-of-Job process creation through other brokers."
+      }
+    }
+  },
+  "scheduler": {
+    "parallel": "offline design, packaging and independent review; native work only after resource ownership is established",
+    "exclusive": "serialize shared kernel/session objects, Sandbox instance/export, identities or evidence resource",
+    "current_native_execution": false
+  },
+  "negative_acceptance": [
+    {
+      "case": "wrong principal or adjusted executable/digest",
+      "required": "deny before provisioning or dispatch"
+    },
+    {
+      "case": "same-name directory mutation or unexpected alias",
+      "required": "mismatched File ID or namespace closure denies; do not fall back to path equality"
+    },
+    {
+      "case": "expired, revoked or duplicate grant",
+      "required": "deny before any effect; no reclaim after uncertain original outcome"
+    },
+    {
+      "case": "candidate requests evidence modification or issuance",
+      "required": "OS rejects; observer independently rechecks evidence digest and original identity"
+    },
+    {
+      "case": "terminal receipt unavailable or same-generation proof missing",
+      "required": "HOLD_UNKNOWN; do not report pass or retry"
+    },
+    {
+      "case": "other owned work using same ETW or export resource",
+      "required": "no concurrent claim for same resource; no stop of unrelated sessions"
+    },
+    {
+      "case": "Q04 path policy only observed via finite test set",
+      "required": "do not infer universal containment; require documented enforceable authority plus exact child/tool closure"
+    },
+    {
+      "case": "post-run cleanup uncertain",
+      "required": "quarantine only the owned resource and defer promotion"
+    }
+  ],
+  "non_actions": [
+    "no_install",
+    "no_acl_change",
+    "no_privilege_grant",
+    "no_ETW",
+    "no_model_send",
+    "no_native_compile",
+    "no_acceptance",
+    "no_paid_execution"
+  ],
+  "Q04_verified_baseline": {
+    "dependency_anchors": "10/10 prior",
+    "source_manifest": "9/9 prior",
+    "frozen_compile_commands": 11,
+    "job_member": "one suspended diagnostic child verified and terminated, never resumed",
+    "original_host_write_confinement": "not_verified",
+    "nested_manifest_entries": "33/33 across 3 nested package ledgers, not 33 distinct source files",
+    "compile_manifest_sha256": "9d0f2eb1df2a862d0f2ae814343bb92505a794de03f0f25369207c8a50091742",
+    "compile_input_counts": {
+      "common": 14,
+      "specific": 7
+    },
+    "max_read_only_PE_outputs": 7,
+    "provider_stubs": {
+      "NativeAdmission": 2,
+      "ExternalCustodyHandoff": 5,
+      "behavior": "throws; no supported implementation bound"
+    },
+    "declared_outputs": {
+      "PE": 7,
+      "obj": 4,
+      "includes_json": 4,
+      "manifest": 2,
+      "map": 2,
+      "total": 19,
+      "logs": "separately checked"
+    }
+  },
+  "next_read_only_intake": {
+    "candidate_request": [
+      "registered launcher capability/identity",
+      "whether scoped grant can be minted by exact launcher",
+      "independent custodian trust root and readback",
+      "supported documented native write confinement for exact compiler tree"
+    ],
+    "do_not_repeat": [
+      "same suspended Job member probe",
+      "folder existence or matching hashes alone",
+      "old Sandbox marker export without provenance"
+    ],
+    "if_missing": "hold native; complete offline dependency/receipt work; propose one isolated feasibility experiment only when digest/path/timeout/cleanup are concrete"
+  },
+  "review": {
+    "native_agents_requested": 2,
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual_model": "unverified",
+    "actual_effort": "unverified",
+    "formal_review_independence": "not_claimed"
+  },
+  "sources": {
+    "q04_job_receipt": "https://github.com/eleancorleone-png/DistillFlow/blob/298d33dadf61491f58787c7e7c2fd88f8cabc5f6/.handoff/checkpoints/W07-Q04-native-suspended-member-R3-20261212.md",
+    "restricted_token": "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken",
+    "process_job": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+    "sandbox_config": "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file",
+    "sandbox_cli": "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli",
+    "experimental_appcontainer": "https://learn.microsoft.com/en-us/windows/win32/secauthz/createprocessinsandbox",
+    "SCM": "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights"
+  },
+  "verification": {
+    "design_consistency_checks": "10/10",
+    "native_tests": "not_run",
+    "notes": "structural checks of this JSON only, not implementation verification"
+  }
+}
