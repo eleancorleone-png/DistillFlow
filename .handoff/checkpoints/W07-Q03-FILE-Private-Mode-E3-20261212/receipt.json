@@ -1,0 +1,52 @@
+{
+  "task": "DF6-W07-Q03-FILE-E3",
+  "lane": "Q03_FILE",
+  "scope": "Offline x64 private-mode profile classifier, not a permit, controller, full-file parser, native observer or admission check.",
+  "candidate": {
+    "path": ".handoff/checkpoints/W07-Q03-FILE-Private-Mode-E3-20261212/private_file.cpp",
+    "commit": "0907157715894e768ab0490ea408d71972af75ae",
+    "blob": "83cd7da7d28050ce6f8f9e0c458144e4e707a8bd",
+    "sha256": "aab50ec17a387be81a79ebd91a908bd8baa3d72215d258aade2071fc6f1ff876",
+    "source_readback_exact": true
+  },
+  "dependency": {
+    "path": ".handoff/checkpoints/W07-Q03-FILE-Closed-Loss-E2-20261212/reconcile.cpp",
+    "commit": "72d0fc9852daf9659cc1e06bb00609ef58ce4a7b",
+    "blob": "ec26f24503b26c1b858d85703ea12175e68f5edb",
+    "local_git_hash_match": true,
+    "usage": "include once from sibling directory; E2 source unchanged; existing E2 and H1 routes continue to reject private FILE"
+  },
+  "motivation": {
+    "H1_commit": "7081482c850629f129dd5b92c97a7c170b56ebc6",
+    "H1_path": ".handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs",
+    "profile": "requested, STOP and normalized header LogFileMode must each equal 0x00020801 exactly; no conversion. This is a hypothesis for later calibration only.",
+    "preserve": "both snapshots' raw mode words, EventsLost, LogBuffersLost, RealTimeBuffersLost and header total; only STOP LogBuffersLost supplies FILE counter. Header total equality is a candidate corroboration constraint, not proof of actual semantics."
+  },
+  "execution": {
+    "status": "actual_run",
+    "host": "Linux cloud",
+    "compiler": "g++ 14.2.0",
+    "reproduce_from_candidate_dir": "g++ -std=c++17 -Wall -Wextra -Werror -pedantic -DDF6_FILE_E3_SELFTEST private_file.cpp -o test && ./test",
+    "command_exit": 0,
+    "stdout": "ec26f24503b26c1b858d85703ea12175e68f5edb\naab50ec17a387be81a79ebd91a908bd8baa3d72215d258aade2071fc6f1ff876  E3/private_file.cpp\nQ03_FILE_E3 synthetic_total=154 failures=0 native=not_run qualified=false release=false\n",
+    "author_synthetic_cases": 154,
+    "failed": 0,
+    "scope_breakdown": "128 single-bit mode changes (requested / STOP / header / jointly), 26 other checks including baseline E2 rejection, mismatched paths, stale generations, substitute counters, RT, signedness and layout. Not code coverage.",
+    "branch_coverage": "unmeasured",
+    "windows": "not_run",
+    "ETW": "not_run",
+    "independent_review": "pending",
+    "formal_independence": "unverified",
+    "release": false,
+    "qualified": false
+  },
+  "blocked": [
+    "Independently verify expected role identities, full original seals, protected path & held file identity incl. actual PID suffix, generation & session, recovery and lane-exclusive warrant before any native action.",
+    "A synthetic profile cannot predict Windows outputs. A separately approved short calibration must establish actual returned modes and header semantics. Any mismatch stays HOLD, never strip flags or infer a loss.",
+    "Independent native observation, terminal readback, and positive FILE evidence remain outstanding. No authority for ETW, pressure, retries, real identities or host changes."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties"
+  ]
+}
