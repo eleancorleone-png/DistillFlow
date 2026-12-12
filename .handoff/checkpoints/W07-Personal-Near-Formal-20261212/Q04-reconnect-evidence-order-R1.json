@@ -1,0 +1,72 @@
+{
+  "status": "HOLD_ORIGINAL_HOST_OFFLINE_AND_UNBOUND",
+  "archive_tip": "f68d8d8bd347a357bee6b3e97dc4b0d306f18208",
+  "verified_artifacts": {
+    "pending": {
+      "blob": "6f4c95a21af00fe240ee99270371af2501802108",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json"
+    },
+    "staging": {
+      "blob": "025b4a26647df435bed9d9fcdb19fef8c08663ad",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-staging-receipt-R1.json"
+    },
+    "acl": {
+      "blob": "bd7afe4a8fd06536025bd4515bdaf1c18642672a",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-storage-candidate-native-admission-R1.json"
+    },
+    "seal": {
+      "blob": "b047d82a3113d71b283ddadb12f9414e12f5e864",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/model-tools/q04-seal-provision-r1/intent.json"
+    },
+    "issuer": {
+      "blob": "9a4641666f92577bd1e71e819f905a259fc924e2",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/model-tools/q04-issuer-fence-r2b/cold-review.json"
+    },
+    "observer": {
+      "blob": "b390d8969a58462b94cd7ce363988d95bb7f10a6",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f68d8d8bd347a357bee6b3e97dc4b0d306f18208/.handoff/model-tools/q04-observer-interval-r1/cold-review.json"
+    }
+  },
+  "scoped_archive_delta": {
+    "from": "d854d3cc60a37cb99ab202a66468d5c6b430eda8",
+    "steps": 17,
+    "actual_staging_and_dacl_metadata_only": true,
+    "no_new_role_or_held_original_evidence_in_observed_delta": true
+  },
+  "windows_attempt": {
+    "attach": "unavailable_offline",
+    "executed_actions": 0
+  },
+  "slots_missing_on_frozen_config": {
+    "issuer": 7,
+    "custody": 3,
+    "observer": 4
+  },
+  "reconnect_queue": [
+    {
+      "id": "Q04-RECONNECT-RO-01",
+      "max_invocations": 1,
+      "allowed": "Read-only identity/provenance inventory of exact predeclared role and seal candidates. Confirm held original evidence from original custodian if already present.",
+      "stop": "Stop on unknown outcome, denied source, mismatched identity or missing provenance; no new original or retry.",
+      "prove_not": "Effective rights, live access or acceptance."
+    },
+    {
+      "id": "Q04-PREALLOC-READBACK-01",
+      "max_invocations_if_separately_admitted": 1,
+      "allowed": "evidence of same exact original empty slot and held protected parent after preallocation; no seal, no file writes",
+      "requires": "authoritative prior attempt reconciliation and authorized preallocation already observed; separately authorized original readback",
+      "current": "blocked"
+    },
+    {
+      "id": "Q04-SEALED-OBS-01",
+      "max_invocations_if_separately_admitted": 1,
+      "allowed": "independent live observer read of the same held sealed original, scoped to exact lease",
+      "requires": "verified identity, parent/object separation, latest revocation, verified seal original; not interchangeable with preallocation readback",
+      "current": "blocked"
+    }
+  ],
+  "dispatch": false,
+  "auto_retry": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
