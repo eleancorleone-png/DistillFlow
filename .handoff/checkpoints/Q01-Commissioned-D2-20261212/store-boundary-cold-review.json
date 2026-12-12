@@ -1,0 +1,23 @@
+{
+  "type": "independent_read_only_source_review",
+  "model_requested": "gpt-6.3-astra high",
+  "model_and_effort_actual": "unverified",
+  "original_native_receipt": "d12c90dd913e43cb8d39dd11b94d0838e18d5bee",
+  "source_digest_comparisons": "5/5 by independent reviewer (D1, D2, combination, C3, C4); no COFF binary reread",
+  "continuity_comparison": "D2 reusable for same-open-window consistency only; not authenticated live reads",
+  "primitives": {
+    "acquire": "independent trust root and actual held original/partial custody",
+    "consume": "original authorization, revocation and durable single atomic consumption",
+    "read_current": "held-object authority, real sample and trusted previous version",
+    "terminal": "independent sender, original ACK and Q01END02 witness",
+    "finish": "authentic controller, partial acquisition reconciliation, handoff recheck and durable confirmation"
+  },
+  "not_a_provider": [
+    "C3 restart diagnostics",
+    "C4 rollback fixtures"
+  ],
+  "next": "Q01 root and history read-only intake from verified independent sources; offline field mapping only in their absence",
+  "decision": "HOLD_NO_LINK",
+  "native_new_run": false,
+  "production_link": false
+}
