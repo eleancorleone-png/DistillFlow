@@ -1,0 +1,48 @@
+{
+  "id": "DF-AEM-001-R1",
+  "frozen_cold_candidate": "7a4fa690f51a52ab95e7e65fa7760a819ac17770",
+  "independent_review": {
+    "verdict": "bounded_offline_pass",
+    "tests": 62,
+    "scenarios": 15,
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual_model_effort": "unverified",
+    "original_fault_report_exact_match": true
+  },
+  "review_clarifications": [
+    "Public metadata is not allowlist approval.",
+    "Source stable means unchanged during the test; initial source must be verified against external pins."
+  ],
+  "root_replay_after_clarification": {
+    "tests": 62,
+    "scenarios": 15
+  },
+  "actual_recovery": {
+    "W07": {
+      "original_members_matched": 35,
+      "missing_public_path_members_restored_to_private_cloud_cas": 28,
+      "private_cas_readback": 28,
+      "public_uploads": 0,
+      "stable_original_remains_in_library": true,
+      "windows_readback": false
+    },
+    "CAR": {
+      "nested_archive_matches_original_pin": true,
+      "original_members_matched": 23,
+      "missing_public_path_members_restored_to_private_cloud_cas": 12,
+      "private_cas_readback": 12,
+      "public_uploads": 0,
+      "stable_original_remains_in_library": true,
+      "windows_readback": false
+    },
+    "public_tree_audit_unchanged": true,
+    "private_retrieval_index": "saved in owner's private Library; no locator in public receipt",
+    "w05": "Library item read and hashed; historical source identity not independently verified",
+    "ir003_ir004": "full historical originals unverified; archived owner disposition is not reviewer original",
+    "df_rl_01": "private R3 recovery pack read; contemporary byte binding is not historical, original D3 review still unverified"
+  },
+  "deployed": false,
+  "windows_run": false,
+  "formal_acceptance": false
+}

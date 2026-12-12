@@ -107,7 +107,7 @@ def closure(by_id, superseded, roots, project):
 
 def observe(r, read, source_read=None):
     """Source lookups are diagnostics only. No filename/hash-only substitutions."""
-    result = {"public": "prohibited" if r["access"] != "public" else "eligible_by_policy",
+    result = {"public": "prohibited" if r["access"] != "public" else "declared_public_metadata_only",
               "target": "unverified", "state": "unknown"}
 
     def inspect(reader, where):

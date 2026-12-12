@@ -2,7 +2,8 @@
 python3 -I -B -S fault_matrix.py > local-receipt.json
 No discovery, plugin, network, shell or externally supplied test IDs.
 Exit 0 = selected synthetic regression cases passed, NOT task qualification.
-Missing/skipped cases, modified sources or test errors return exit 1.
+Missing/skipped cases, source changes during the run, or test errors return exit 1.
+Verify the initial source hashes against an externally pinned version separately.
 This is a rerunnable observation, not a signed receipt or an independent review.
 """
 import contextlib
