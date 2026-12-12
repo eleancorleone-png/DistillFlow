@@ -217,6 +217,17 @@
   "verification": {
     "design_consistency_checks": "10/10",
     "native_tests": "not_run",
-    "notes": "structural checks of this JSON only, not implementation verification"
+    "notes": "structural checks of this JSON only, not implementation verification",
+    "q04_independent_portable_replay": {
+      "entry": "Original Q04CompileEntry.py --verify-inputs (cloud, isolated Python -I -B -S)",
+      "positive": "Exit 0; PORTABLE_INPUTS_VERIFIED_ONLY; 21 bound sources, 11 vectors, 10 manifest tool anchors, 7 maximum PE files (no PE produced).",
+      "mutated_copy": "One byte flipped in disposable intake archive; exit 79 at SHA-256 gate.",
+      "admission": false,
+      "compilers_started": 0,
+      "outputs_executed": 0,
+      "windows_writes": 0,
+      "native_preflight_executed": false,
+      "notes": "Original package not modified, no output created by the original verifier in either trial. Tool anchors in this run are references, not new host binary observations."
+    }
   }
 }
