@@ -1,0 +1,47 @@
+{
+  "status": "WINDOWS_PREVIEW_ONLY",
+  "baseline": "8c60f3d5ac435ef116f9ed227a02d0a186cc27d9",
+  "target_leaf": "Q02_PERSONAL_ZERO_4096_R1.bin",
+  "constraints": "Only exact 4096 bytes, create-exclusive, no overwrite, prior unknown outcome kept, no ACL changes, no alternate executor used. Native approved runtime write capability not present; separate deliberate staging by the Owner or a supported preauthorized scoped executor required.",
+  "redacted_source": "\"\"\"Q02 personal one-file stager. Default no effect. No ACLs, ETW, or service operations.\"\"\"\nimport hashlib,json,os,stat,sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nWINDOWS_DIR=Path(r'<approved-local-root>\\Q02_RANGE_DIAG_ONCE_01')\nNAME='Q02_PERSONAL_ZERO_4096_R1.bin'\nSHA='ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7'\nDATA=bytes(4096)\n\ndef check_dir(p):\n    for q in [p,*p.parents]:\n        a=q.lstat()\n        if not stat.S_ISDIR(a.st_mode) or getattr(a,'st_file_attributes',0)&0x400:\n            raise ValueError('directory not eligible')\n\ndef stage(p, write, sync=os.fsync):\n    check_dir(p)\n    target=p/NAME\n    if not write:\n        return dict(result='PREVIEW',bytes=4096,sha256=SHA)\n    if hashlib.sha256(DATA).hexdigest()!=SHA: raise ValueError('pin')\n    try:\n        f=os.open(target,os.O_RDWR|os.O_CREAT|os.O_EXCL|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0),0o600)\n    except FileExistsError:\n        return dict(result='HOLD_EXISTS_NO_OVERWRITE',retry=False)\n    except OSError:\n        return dict(result='HOLD_OPEN_UNKNOWN',retry=False)\n    try:\n        if os.write(f,DATA)!=4096: raise OSError('short write')\n        sync(f)\n        recorded=os.fstat(f)\n        if os.lseek(f,0,os.SEEK_SET)!=0 or hashlib.sha256(os.read(f,4096)).hexdigest()!=SHA:\n            raise OSError('readback')\n        if not stat.S_ISREG(recorded.st_mode) or recorded.st_size!=4096 or os.fstat(f).st_size!=4096:\n            raise OSError('size')\n    except OSError:\n        return dict(result='HOLD_PRESERVE_NO_RETRY',retry=False)\n    finally:\n        os.close(f)\n    return dict(result='STAGED_EXACT_SAMPLE_ONLY',sha256=SHA,bytes=4096,retry=False)\n\ndef test():\n    out=[]\n    def ck(n,x):\n        if not x: raise AssertionError(n)\n        out.append(n)\n    with TemporaryDirectory() as td:\n        # Resolve OS-provided tmp path (e.g. macOS /var) before positive test.\n        root=Path(td).resolve()\n        dest=root/NAME\n        ck('default_preview_no_effect',stage(root,False)['result']=='PREVIEW' and not dest.exists())\n        ck('create_one_and_verify',stage(root,True)['result']=='STAGED_EXACT_SAMPLE_ONLY' and set(root.iterdir())=={dest})\n        ck('exact_bytes',dest.read_bytes()==DATA)\n        ck('no_overwrite_even_exact_original',stage(root,True)['result']=='HOLD_EXISTS_NO_OVERWRITE' and dest.read_bytes()==DATA)\n        sub=root/'occupied';sub.mkdir()\n        (sub/NAME).write_bytes(b'keep')\n        ck('foreign_bytes_untouched',stage(sub,True)['result']=='HOLD_EXISTS_NO_OVERWRITE' and (sub/NAME).read_bytes()==b'keep')\n        (root/'alias').symlink_to(sub,target_is_directory=True)\n        try: stage(root/'alias',True)\n        except ValueError: ck('symlink_parent_rejected',True)\n        else: raise AssertionError('linked directory')\n        cut=root/'cut';cut.mkdir()\n        def fail(_): raise OSError('fixture injected sync failure')\n        ck('error_preserves_original_attempt',stage(cut,True,sync=fail)['result']=='HOLD_PRESERVE_NO_RETRY' and (cut/NAME).exists())\n        ck('no_reclaim_after_error',stage(cut,True)['result']=='HOLD_EXISTS_NO_OVERWRITE')\n    return dict(cases=len(out),passed=out,scope='linux_fixture_only')\n\nif __name__=='__main__':\n    args=sys.argv[1:]\n    if args==['--offline-selftest'] and os.name!='nt':\n        print(json.dumps(test(),sort_keys=True))\n    elif os.name=='nt' and args in ([],['--stage-owner-approved']):\n        print(json.dumps(stage(WINDOWS_DIR,bool(args)),sort_keys=True))\n    else:\n        raise SystemExit('HOLD: no authorized target')\n",
+  "run_fixture_linux": {
+    "cases": 8,
+    "passed": [
+      "default_preview_no_effect",
+      "create_one_and_verify",
+      "exact_bytes",
+      "no_overwrite_even_exact_original",
+      "foreign_bytes_untouched",
+      "symlink_parent_rejected",
+      "error_preserves_original_attempt",
+      "no_reclaim_after_error"
+    ],
+    "scope": "linux_fixture_only"
+  },
+  "tested_original_source_sha256": "1d388ed3fed27eaf94d69ad21af9c577cf7161f418ad6efb020833788fe5e196",
+  "actual_original_windows_preview": {
+    "preview": {
+      "bytes": 4096,
+      "result": "PREVIEW",
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    "fixture_present_before": false,
+    "fixture_present_after": false,
+    "write_requested": false,
+    "actual_host": "original_windows"
+  },
+  "continued_q03_file": {
+    "source": "https://github.com/eleancorleone-png/DistillFlow/blob/65ed7623ffc6188d73a3a2b5a0357cf90f9a4726/.handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212/dispatch.cpp",
+    "e3_blob": "83cd7da7d28050ce6f8f9e0c458144e4e707a8bd",
+    "independent_worker_receipt": {
+      "offline_cxx17_syntax": true,
+      "cxx20_modified_compiletime_only": 38,
+      "original_windows": "not_run",
+      "real_etw": "not_run"
+    },
+    "limits": "New C++ E2/E3 route code, parsed projections only; no independent original proof, capture or formal acceptance."
+  },
+  "q04": "Compile-child containment is separate; Q02 stager cannot be reused as a broader compiler entry.",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
