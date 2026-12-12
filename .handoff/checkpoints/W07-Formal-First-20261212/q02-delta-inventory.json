@@ -1,0 +1,16 @@
+{
+  "prior_snapshot": "a75407f388905c42bd288944cf7cc1f8cf80865f",
+  "head": "f5b5f0915c5717cc8bd75d54d7bdd89224f75f7e",
+  "old_entries": 312,
+  "delta_blobs": 88,
+  "raw_etl_path_count": 0,
+  "q02_changed_paths": [
+    ".handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212/README.md",
+    ".handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212/route.cjs",
+    ".handoff/checkpoints/W07-Q02-scoped-specimen-inventory-20261212.json"
+  ],
+  "result": "NO_NEW_ETL_PATH_IN_SCOPED_DELTA",
+  "limits": "Git tree path metadata only. No archive bytes, local disk, private store or external custodian checked. No claim that a specimen never existed or that differently named objects are not ETLs.",
+  "runtime": "HOLD",
+  "capture_started": false
+}
