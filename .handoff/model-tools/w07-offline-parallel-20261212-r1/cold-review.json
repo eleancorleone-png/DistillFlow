@@ -1,0 +1,41 @@
+{
+  "candidate": "115b6eb7708e6ff70a638f80ab7a5407375e3f2e",
+  "baseline": "037150e3f095f2be3c7481a869513ef860b5aa13",
+  "verdict": "bounded_offline_pass_all_four_lanes",
+  "reviewer_requests": {
+    "count": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "actual_model_effort": "unverified"
+  },
+  "lanes": {
+    "Q01": {
+      "positive_join": 1,
+      "negative_joins": 8,
+      "ack_checks": 3,
+      "inputs_pinned": 5,
+      "receipt_exact": true,
+      "blocked": "independent root and current history plus original ACK/terminal and live backend; 0/5 actual store obligations"
+    },
+    "Q02": {
+      "frozen_checks": 83,
+      "blocked": "authenticated sealed ETL and same-generation STOP",
+      "limit": "historical dry classification is an exact-byte fingerprint, not all dry material; byte consistency is not evidence"
+    },
+    "Q03": {
+      "FILE": 59,
+      "RT": 59,
+      "additional_cross_lane": 32,
+      "blocked": "actual distinct positive counters, FILE protected ETL and RT same-generation drain"
+    },
+    "Q04": {
+      "controls": 1,
+      "rejections": 59,
+      "r2_exact": true,
+      "blocked": "qualified roles, protected seal destination and held original; three distinct readback slots including original reconciliation"
+    }
+  },
+  "native_run": false,
+  "acceptance": false,
+  "authorization_changed": false
+}
