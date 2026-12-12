@@ -1,0 +1,15 @@
+{
+  "candidate": "https://github.com/eleancorleone-png/DistillFlow/blob/94b0e1470079081ff8392afc64f6c3c84c6086c0/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-R1.json",
+  "blob": "d415aa6ca238f23020e209c75289ea490f8ad1f2",
+  "verdict": "bounded_static_pass_inventory_only",
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "historical_effect": "UNKNOWN",
+  "inventory_scope_only": true,
+  "existing_attempt": "authoritative original readback only",
+  "authenticated_genesis": "conditional preparation only; no terminal proof needed before first run and no actual grant",
+  "native_run": false,
+  "authorization_changed": false,
+  "acceptance": false
+}
