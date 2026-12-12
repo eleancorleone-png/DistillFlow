@@ -1,0 +1,17 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/082ab0202cc137965c7b803a85a012d3da45c809/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-three-blockers-native-readonly-and-h1-prototype-R1.json",
+  "blob": "a7f07904c138efde0d1e541bbc0fa1ab37a5eb71",
+  "scope": "cold review frozen R1 only; separately recorded second host probe, not part of frozen review",
+  "verdict": "BOUNDED_OFFLINE_STATIC_PASS_NATIVE_HOLD",
+  "formal_independence": "unverified",
+  "h1_scope": "26 synthetic test-key checks; no native identity or protected custody claims",
+  "supplemental_actual_original_windows_readonly": {
+    "tool": "Microsoft icacls display-only exact root /L",
+    "output": "ICACLS_DISPLAY_EXIT=5\r\nDACL_DISPLAY=UNAVAILABLE",
+    "source": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+    "changed": false,
+    "interpretation": "Access denied for current connector. Does not establish effective rights of target identities or immutable storage."
+  },
+  "next_gate": "Explicit approval for one read of the exact root owner/DACL under an already-authorized administrator identity, if available; no platform bypass or grant change. Stop if unsupported or denied; summarize results only. No account, directory, service, key changes, data inspection or compilation.",
+  "native_acceptance": false
+}
