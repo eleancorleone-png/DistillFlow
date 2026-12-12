@@ -1,0 +1,41 @@
+{
+  "id": "DF6-W07-Q03-RT-DRAIN-R1",
+  "source": {
+    "ref": "784912040e20a7900790a2b87dff7a011db30c88",
+    "sha": "2febdab3666009304bc722c6725153966152f2f7",
+    "exact": true
+  },
+  "scope": "personal_local_test, RT synthetic trace-shape replay only",
+  "basis": [
+    "431914a6478329bebc516b08834051bcaf939384",
+    "fb1fa6af09eea9b838db9c574a145fde40713f61",
+    "b737e01a1db1c62983ed83010758e6adc73d4114",
+    "RT38 0044ba22d795675a0101642f4d74878984d8e70aacbcc6eca31b65fc8525f9a9",
+    "RT09 780ec3e2657c6f1680360e8e62e0a48017ab7b7bf1c834872cd47691fb0c0170"
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-processtrace",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties"
+  ],
+  "actual_run": "Author V8 in-memory source and exact pinned readback; new Function(\"module\",\"require\",source)({exports:{}},{main:null}) with reference retained to call module.exports.run(). Same result both times. No CLI or Windows execution.",
+  "assertions": {
+    "assertions": 216,
+    "schedules": 120,
+    "matched": 10,
+    "rejected": 206
+  },
+  "coverage": "120/120 permutations of STOP enter/success, final EVENT enter/exit and ProcessTrace return under fixture ordering; plus 96 targeted checks. Not native or code coverage.",
+  "limits": [
+    "Distinct JS objects/role labels cannot establish independence, genuine signatures, root pin, generation or raw custody. Two matching edited transcripts may agree. No decoding of raw objects.",
+    "Fixture assumes serialized callback entries with cross-role order, one controller STOP and sealed non-dropping recorder. No Windows ordering promise or binding to real QPC. No loss attribution to individual records.",
+    "Terminal counters require same-generation STOP snapshots and no wrap in the window. A positive fixture delta is not native RealTimeBuffersLost. App drops, EventsLost and LogBuffersLost cannot substitute."
+  ],
+  "native": "not_run",
+  "independent_review": "not_run",
+  "qualified": false,
+  "armed": false,
+  "formal_acceptance": false,
+  "decision": "HOLD",
+  "next": "Require native raw callback and counter origins, owner-authorized same-generation controller and sealed independent readback. Acquire exclusive ETW slot with Q02 and FILE only after admission. No retry.",
+  "archive_reconciliation": "409 dev-handoff branch moved. Read back unchanged source and absent receipt (404); rebase create-only scope on advanced head."
+}
