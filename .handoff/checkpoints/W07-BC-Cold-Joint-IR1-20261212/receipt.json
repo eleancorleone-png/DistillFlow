@@ -1,0 +1,120 @@
+{
+  "id": "DF6-W07-BC-Cold-Joint-IR1",
+  "scope": "personal_local_test/independent technical delta review only; formal independence unverified",
+  "input": [
+    {
+      "path": ".handoff/checkpoints/W07-B-External-Authorization-B1-20261212/intake.cjs",
+      "ref": "ce1e837271757503ecb5f92c09501f5fd9d1f021",
+      "blob": "b17c874c5b3e8a33b9e09b1cb6ef20024a87fb70"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2-20261212/custody.cjs",
+      "ref": "d972ecb3f3f04bdf83b10cfd56cc003597fb90c8",
+      "blob": "69ab9ba9b67173c73470080bb22f2c42a00596ae"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/route.cjs",
+      "ref": "c6ee7d21eeb98fc2b9198bd46c3e57f161bffa6c",
+      "blob": "4b2209f3453dd5fb9572fc60819921b9624dda4d"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-B-External-Authorization-B1-20261212/receipt.json",
+      "ref": "d99f71dc0981bc3f0fea4210c1691619a376542e",
+      "blob": "c9e208ff18c1dac553549de5cecb7ffdb499eacc"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2-20261212/receipt.json",
+      "ref": "8f4acb550b791cffef95db0775c50aab2215f03f",
+      "blob": "e31e7dbb7bab73bbcf8ae9fd9179cad627b82eec"
+    }
+  ],
+  "verdict": "changes_required_before_joint_integration",
+  "findings": [
+    {
+      "id": "BC-IR1-01",
+      "location": "C2 fixture.witness / append / read",
+      "observed": "3/3 lanes: after a witnessed RECORDED, a distinct retained FAILED for that same prior intent rejected via witness() leaves RECORDED visible; via append() it quarantines. Not a dispatch or privilege grant.",
+      "required": "Quarantine conflicting authenticated same-intent outcomes regardless of which ingress sees the conflict, preserve the original and both observations, including conflicts before first witness. Do not treat foreign or unrecognized tickets or duplicate acknowledgment as authenticated contradictions. Test both terminal orders, both ingress orders and no retry."
+    },
+    {
+      "id": "BC-IR1-02",
+      "location": "B1.inspect + C2.read -> X1.plan (no adapter integrated)",
+      "observed": "Three different lane pins produce one identical serialized read summary. Symbols are fixture-local, and B1 rejects a revoked last read independent of the C history. No portable authenticated join is demonstrated. This is a missing bridge, not a failure of B1 to grant permission.",
+      "required": "Keep status summaries non-authoritative. Bind independently authenticated original bytes and execution object+generation, contract/lane, enrollment/warrant/nonce/attempt, host/boot, ACL epoch, monotone registry head/ordinal, freshness and signer roles to consumed intent and witnessed terminal in protected custody. Reconcile prior unknown read-only; never infer no effect from absence or authorise via history. Revocation blocks new effects, not preservation of earlier observations. Keep Q01 DB open generation, FILE held file and native LogBuffersLost, RT callbacks, generation STOP, drain and native RealTimeBuffersLost separate."
+    }
+  ],
+  "actual_run": {
+    "scope": "V8 memory only, three lane-specific differential sequences; not native coverage. No author suite rerun. Private fixture helpers exposed only via appended lexical return in test memory. No X1 execution.",
+    "driver_expression": "(B,C) => {\nconst b=new Function('module','require',B+'\\nreturn {fixtures,inspect};')({exports:{}},{main:null});\nconst c=new Function('module','require',C+'\\nreturn {fixture};')({exports:{}},{main:null});\nconst out={};\nfor(const lane of ['Q01','Q03_FILE','Q03_RT']){\n const r=b.fixtures(lane), original=b.inspect(lane,...r.map(o=>JSON.stringify(o)),12);\n r[4].state='revoked';\n const revoked=b.inspect(lane,...r.map(o=>JSON.stringify(o)),12);\n const a=c.fixture(lane), p=a.pin;\n if(!a.begin(p)) throw Error('fixture');\n const pending=a.read(p);\n const t=a.observe(p,'RECORDED'), f=a.observe(p,'FAILED');\n if(!a.append(t)||!a.witness(t)) throw Error('setup');\n const pre=a.read(p), conflictingWitness=a.witness(f), post=a.read(p), conflictingAppend=a.append(f), last=a.read(p);\n out[lane]={before:original.reason,after:revoked.reason,bothDenied:[original,revoked].every(z=>!z.effect&&!z.consume&&!z.retry&&!z.authorized), pending:pending.history,conflictingWitness,retainedAfterConflict:post.terminal,conflictingAppend,afterAppend:last.history,noDispatch:[pending,pre,post,last].every(z=>!z.dispatch&&!z.retry&&!z.qualified),returns:pre};\n}\nreturn {out,distinctSerializedTerminals:new Set(Object.values(out).map(x=>JSON.stringify(x.returns))).size}\n}",
+    "observations": {
+      "out": {
+        "Q01": {
+          "before": "HOLD_MISSING_EXTERNAL_VERIFIER",
+          "after": "REVOKED_USED_OR_UNKNOWN",
+          "bothDenied": true,
+          "pending": "unknown",
+          "conflictingWitness": false,
+          "retainedAfterConflict": "RECORDED",
+          "conflictingAppend": false,
+          "afterAppend": "unknown",
+          "noDispatch": true,
+          "returns": {
+            "history": "existing_terminal",
+            "terminal": "RECORDED",
+            "status": "HOLD",
+            "retry": false,
+            "dispatch": false,
+            "qualified": false
+          }
+        },
+        "Q03_FILE": {
+          "before": "HOLD_MISSING_EXTERNAL_VERIFIER",
+          "after": "REVOKED_USED_OR_UNKNOWN",
+          "bothDenied": true,
+          "pending": "unknown",
+          "conflictingWitness": false,
+          "retainedAfterConflict": "RECORDED",
+          "conflictingAppend": false,
+          "afterAppend": "unknown",
+          "noDispatch": true,
+          "returns": {
+            "history": "existing_terminal",
+            "terminal": "RECORDED",
+            "status": "HOLD",
+            "retry": false,
+            "dispatch": false,
+            "qualified": false
+          }
+        },
+        "Q03_RT": {
+          "before": "HOLD_MISSING_EXTERNAL_VERIFIER",
+          "after": "REVOKED_USED_OR_UNKNOWN",
+          "bothDenied": true,
+          "pending": "unknown",
+          "conflictingWitness": false,
+          "retainedAfterConflict": "RECORDED",
+          "conflictingAppend": false,
+          "afterAppend": "unknown",
+          "noDispatch": true,
+          "returns": {
+            "history": "existing_terminal",
+            "terminal": "RECORDED",
+            "status": "HOLD",
+            "retry": false,
+            "dispatch": false,
+            "qualified": false
+          }
+        }
+      },
+      "distinctSerializedTerminals": 1
+    }
+  },
+  "windows": "not_run",
+  "authority": "unverified",
+  "real_keys": "not_run",
+  "qualified": false,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "actual_model": "unverified",
+  "actual_effort": "unverified"
+}
