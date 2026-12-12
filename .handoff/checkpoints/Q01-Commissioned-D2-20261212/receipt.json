@@ -1,0 +1,56 @@
+{
+  "id": "DF6-W07-Q01-Commissioned-D2",
+  "parent": "b376ee47b73683cd9d33789b921527d1744ab48b",
+  "sources": {
+    "read_window.inc": "e9341726223232ab272a86401ccae82f67d7b02c",
+    "replay_d2.py": "81a247b8cea4d7b45574b9d7816755558aba27f6"
+  },
+  "exact_commit_readbacks": 2,
+  "execution": "actual_run: cloud Linux tempdir compilation, C++17 and nm using D1 pinned test runner with D2-specific main. Inputs supplied inline through stdin. D1 test cases not counted.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "defined": 4,
+  "unresolved_store_primitives": 5,
+  "synthetic_cases": [
+    "consistent samples only",
+    "same clock resolution",
+    "a.status=state_t::unknown",
+    "b.status=state_t::reserved",
+    "c.status=state_t::revoked",
+    "c.status=state_t::ambiguous",
+    "c.tick=100",
+    "c.qpc=200",
+    "b.qpc=-1",
+    "b.tick=79",
+    "c.qpc=189",
+    "++c.held.frozen.fence",
+    "++a.held.frozen.generation",
+    "++b.held.open_generation",
+    "++b.held.vfs_object[0]",
+    "++c.held.slot[0]",
+    "++c.held.db_path[0]",
+    "++c.held.frequency",
+    "++b.held.enrollment_record[0]",
+    "++c.principal.boot[0]",
+    "++c.principal.attempt[0]"
+  ],
+  "native": "not_run",
+  "production_link": "not_run",
+  "qualification": false,
+  "combined_source_sha256": "bd6b71606d48687fc1b4eef8a44719a304fce1728defac423faf4af027537b7c",
+  "d2_sha256": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4",
+  "test_result": "21/21 synthetic only; 2 consistency cases and 19 holds",
+  "issue": {
+    "id": "D2-TEST-01",
+    "failure": "<TMP>/probe.cpp: In function ‘int main()’:\n<TMP>/probe.cpp:20:2: error: reference to ‘binding’ is ambiguous\n   20 |  binding pin{{{1},{2},{3},{4},{5},{6},7,8,100,200},{9},{10},{11},{12},{13},{14},{15},16,1000};\n      |  ^~~~~~~\nIn file included from <TMP>/unit.cpp:1,\n                 from <TMP>/probe.cpp:1:\n<TMP>/provider.cpp:31:8: note: candidates are: ‘struct {anonymous}::binding’\n   31 | struct binding{\n      |        ^~~~~~~\nIn file included from <TMP>/unit.cpp:2:\n<TMP>/commissioned_d1.inc:132:8: note:                 ‘struct q01_commissioned::d2::binding’\n  132 | struct binding {\n      |        ^~~~~~~\n<TMP>/probe.cpp:23:11: error: ‘pin’ was not declared in this scope\n   23 |  sample a{pin,e,80,180,state_t::consumed_here}, b{pin,e,90,190,state_t::consumed_here},\n      |           ^~~\n\n",
+    "fix": "Fully qualify D2 binding in test. No change to original provider. Exit 1 to exit 0."
+  },
+  "status": "HOLD_NO_LINK",
+  "limits": "Pure read_current comparison for a single DB open only. Does not sample objects, read kernel handles, provide cryptographic authenticity, prove race freedom, establish consumed status or implement protected storage. Prior read floor must be independently retained. Store lock required throughout the bracket. All five D1 store primitives still missing. No live grant, native build, broker execution, or release.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64",
+    "https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps"
+  ],
+  "replay": "python3 -I -B replay_d2.py ../Q01-Commissioned-D1-20261212 W07-Q01-G2-Win-R4d.zip W07-Q01-Provider-Adapter-R1.zip W07-Q01-Provider-R1.2-Nested-Pins.zip",
+  "independent_review": "not_run",
+  "formal_acceptance": false
+}
