@@ -1,0 +1,28 @@
+{
+  "basis": "26c7787416be250a791c5376d59e3af9d84650ed",
+  "scope": "actual original Windows, existing synthetic fixture only, one native read, no tracing",
+  "runtime": {
+    "exit_code": 0,
+    "joined": true,
+    "scan_terminated_session": false,
+    "result": {
+      "close_handle_ok": true,
+      "native_etw": "not_run",
+      "readfile_calls": 1,
+      "requested_bytes": 8192,
+      "returned_bytes": 13,
+      "returned_raw_content": false,
+      "same_held_handle": true,
+      "size_unchanged": true
+    }
+  },
+  "probe_source": "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\ncreate=k.CreateFileW\ncreate.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]\ncreate.restype=w.HANDLE\nmeta=k.GetFileInformationByHandleEx\nmeta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD]\nmeta.restype=w.BOOL\nsize=k.GetFileSizeEx\nsize.argtypes=[w.HANDLE,c.POINTER(c.c_longlong)];size.restype=w.BOOL\nread=k.ReadFile\nread.argtypes=[w.HANDLE,w.LPVOID,w.DWORD,c.POINTER(w.DWORD),w.LPVOID]\nread.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nif len(sys.argv)!=2: raise SystemExit(31)\nh=create(sys.argv[1],0x80000000,1,None,3,0x00200000,None)\nif not h or h==c.c_void_p(-1).value: raise SystemExit(32)\ndone=None\ntry:\n    tag=(w.DWORD*2)()\n    n=c.c_longlong()\n    if not meta(h,9,tag,c.sizeof(tag)) or tag[0] & (0x10|0x400): raise SystemExit(33)\n    if not size(h,c.byref(n)) or n.value!=13: raise SystemExit(34)\n    buf=c.create_string_buffer(8192);got=w.DWORD()\n    if not read(h,buf,8192,c.byref(got),None): raise SystemExit(35)\n    after=c.c_longlong()\n    if not size(h,c.byref(after)) or after.value!=13 or got.value!=13: raise SystemExit(36)\n    done={'readfile_calls':1,'requested_bytes':8192,'returned_bytes':got.value,'same_held_handle':True,\n          'size_unchanged':True,'returned_raw_content':False,'native_etw':'not_run'}\nfinally:\n    if not close(h): raise SystemExit(37)\nif not done: raise SystemExit(38)\ndone['close_handle_ok']=True\nprint(json.dumps(done,sort_keys=True))\n",
+  "safety": "Immediate target parents and file checked for reparse attributes before launch; file typed and sized again on held handle. No bytes disclosed, no rerun, no project-file writes, no services, no trace session.",
+  "limitations": [
+    "Caller reports return count; no independent I/O observer, trusted original receipt, or authenticated file identity held by a custodian.",
+    "This read started from offset zero on an existing 13-byte synthetic fixture; it is not the formal Q02 3072-offset / 1024-byte scenario.",
+    "Successful child exit/handle close is not evidence that any ETW session stopped or drained."
+  ],
+  "official": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile",
+  "formal": "HOLD"
+}
