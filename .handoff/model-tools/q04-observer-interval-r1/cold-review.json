@@ -1,0 +1,20 @@
+{
+  "candidate": "e7bc8a2a2d3585b05cc13ff86990237bdbfd95a2",
+  "verdict": "bounded_synthetic_pass",
+  "independent_sources_verified": 2,
+  "independent_assertions": 211,
+  "independent_cli_checks": 2,
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "pre_and_post_claims": 11,
+  "interval_claims": 7,
+  "limitations": [
+    "fixed synthetic input",
+    "no actual observer, Windows permission or held object provenance",
+    "EOF or external timeout required"
+  ],
+  "windows_run": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
