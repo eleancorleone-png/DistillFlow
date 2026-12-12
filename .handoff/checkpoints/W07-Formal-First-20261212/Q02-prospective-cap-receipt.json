@@ -1,0 +1,13 @@
+{
+  "source": "ebc1668d7ee6a210ccd820f44d6730aa49cdc7df",
+  "baseline": "93ccf30818cd07a85a660845184e825874a59ad3",
+  "count": {
+    "passed": 86,
+    "total": 86,
+    "decision": "HOLD_NOT_ARMABLE",
+    "native": "not_run"
+  },
+  "scope": "synthetic decoded draft metadata only; no verification of enforced native bounds or external provenance, no run even on complete shape",
+  "native": "not_run",
+  "formal_acceptance": false
+}
