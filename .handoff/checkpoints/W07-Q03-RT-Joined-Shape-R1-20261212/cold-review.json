@@ -1,0 +1,20 @@
+{
+  "type": "independent_bounded_offline_review",
+  "candidate_receipt": "c31bcae7f66e702cb033eb09f506ba37e8dca378",
+  "reviewed_blob": "9178c9646d574f439f2e18abb0d515c656375435",
+  "candidate_replay": "70/70",
+  "independent_targeted_checks": "108/108, 76 shape-only and 32 rejected; all HOLD",
+  "cases": [
+    "tight expiration incl sealed terminal",
+    "missing metadata request and readback",
+    "five reservation field mismatches",
+    "observer terminal divergence",
+    "row cap"
+  ],
+  "formal_independence": "unverified",
+  "native": "not_run",
+  "limits": "No H1 outer seal/status/stopCalls verification, no authenticated originals, authority, observer independence, or proof of no actual file writes.",
+  "decision": "bounded_offline_pass_only",
+  "dispatch": false,
+  "qualified": false
+}
