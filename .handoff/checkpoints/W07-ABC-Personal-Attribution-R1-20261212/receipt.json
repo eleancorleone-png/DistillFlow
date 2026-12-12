@@ -1,0 +1,45 @@
+{
+  "source": "90bb535932511d37749101e0416408a7163fc333",
+  "refs": {
+    "acl": "f3f3fc18ae4921b2bd2d6bc7449b58e31926db95",
+    "service_policy": "c4a6a58070b3f30ae0163104ca5c69eb57c3ac75",
+    "p1": "46a941200b9159d9947c11cba26f7fe96fd88162"
+  },
+  "counts": {
+    "total": 23,
+    "passed": 23,
+    "laneRequests": [
+      {
+        "lane": "Q01",
+        "requests": [
+          "DF6/W07/personal_local_test/Q01/P1/unknown/root",
+          "DF6/W07/personal_local_test/Q01/P1/unknown/history"
+        ]
+      },
+      {
+        "lane": "Q03_FILE",
+        "requests": [
+          "DF6/W07/personal_local_test/Q03_FILE/P1/unknown/root",
+          "DF6/W07/personal_local_test/Q03_FILE/P1/unknown/history"
+        ]
+      },
+      {
+        "lane": "Q03_RT",
+        "requests": [
+          "DF6/W07/personal_local_test/Q03_RT/P1/unknown/root",
+          "DF6/W07/personal_local_test/Q03_RT/P1/unknown/history"
+        ]
+      }
+    ],
+    "native": "not_run",
+    "decision": "HOLD"
+  },
+  "limits": "Archived projections plus synthetic mutants only. Does not authenticate Windows actions, identities, rights or originals. No merge of old cust and new disabled service identity.",
+  "A_next": "Complete scoped read-only attribution of direct and inherited policy to that exact disabled account; no new grant, enabling, SCM registration, start, or reboot under this step. If a future single trial is considered, protected build/dual pins, independent observer and crash-safe cleanup must be ready before seeking one scoped approval.",
+  "personal": "Separate local synthetic roles can be developed independently. Shared admin/recovery is not an external trust root.",
+  "formal": "Per lane, original independently verified root and fresh independent custody head/history remain missing.",
+  "docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumerateaccountswithuserright",
+    "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/log-on-as-a-service"
+  ]
+}
