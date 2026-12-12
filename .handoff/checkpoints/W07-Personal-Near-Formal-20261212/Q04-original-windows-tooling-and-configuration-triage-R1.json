@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN_PENDING_COLD_REVIEW",
+  "scope": "actual default read-only Windows tool metadata plus public and archival configuration planning, not tool execution qualification",
+  "metadata": "POWERSHELL_MAJOR=7\nPROCESS_X64=True\nDOTNET_HOST_PRESENT=False\nDOTNET_SDK_VERSIONS=\nFRAMEWORK64_CSC_PRESENT=True\nVSWHERE_PRESENT=True\nVSWHERE_EXIT=0\nVC_TOOLS_INSTANCE_VERSIONS=17.14.37906.3\nVC_CL_VISIBILITY_EXIT=0\nX64_CL_METADATA_MATCHES=1\nWINDOWS_SDK_HEADER_VERSIONS=10.0.22621.0\nRESULT=TOOLCHAIN_METADATA_ONLY",
+  "framework_registry": ".NET_FRAMEWORK_RELEASE=533509\nOPTIONAL_OPENSSL_COMMAND_VISIBLE=False\nOPTIONAL_NODE_COMMAND_VISIBLE=True\nRESULT=REGISTRY_AND_TOOL_PRESENCE_ONLY",
+  "no_download_or_install": true,
+  "no_host_changes": true,
+  "compilers_executed": false,
+  "result": "VS C/C++ x64 visible; SDK header tree and .NET Framework csc present. Release 533509 meets Microsoft threshold for Framework 4.8.1. Modern SDK not found in standard probed location, not proved globally absent. Optional PATH visibility does not verify Node trust or OpenSSL absence.",
+  "tool_docs": [
+    "https://learn.microsoft.com/en-us/visualstudio/install/tools-for-managing-visual-studio-instances",
+    "https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions",
+    "https://learn.microsoft.com/en-us/dotnet/framework/install/how-to-determine-which-versions-are-installed"
+  ],
+  "dependencies": {
+    "current": "No blocking install need for role/storage scope. Probe source has no standalone entry and ports are inert; do not compile frozen V3 or present newly installed SDK as substitute. If a separately reviewed non-V3 harness meets existing Framework toolchain, prefer reuse.",
+    "future_crypto": "Pin vetted exact Ed25519 library only when actual Q04 signer/ref needs it; validate NuGet publisher trust, package/DLL SHA, build binding and vectors. BouncyCastle.Cryptography 2.7.0 targets net461 as candidate compatible at runtime only; no P-256 substitution, no downloads selected now.",
+    "refs": [
+      "https://www.nuget.org/packages/BouncyCastle.Cryptography/2.7.0",
+      "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-verify",
+      "https://doc.libsodium.org/installation"
+    ]
+  },
+  "authority_first": [
+    "Qualification needs independently registered issuer and current original durable consume/readback.",
+    "Independent K retained object exists, confirmed candidate cannot mutate/replace on live verified boundaries.",
+    "Authorized W genuine role with prebound exclusive synchronous handle at offset 0; no existing shared file pointer users; one fixed same-object read then seal one independent receipt. Documentation: https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle"
+  ],
+  "native_qualification": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
