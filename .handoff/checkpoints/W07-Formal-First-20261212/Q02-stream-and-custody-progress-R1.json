@@ -1,0 +1,71 @@
+{
+  "baseline": "da7d88c3ebf82c66450d2bb6a886bae5a7f0d167",
+  "parallel_review": {
+    "count": 2,
+    "requested": "gpt-6.3-astra/high",
+    "actual": "unverified",
+    "scope": "read-only source studies"
+  },
+  "capture_bound": {
+    "physical_extent": "A fixed disk caps footprint; it cannot cap cumulative writes.",
+    "scope": {
+      "schema": "manifested OperationEnd24:v0 (host metadata previously read)",
+      "limit": "pre-Read admission only sees session/pid/event type/status/byte-like value; target IRP is not yet available. Synthetic indistinguishability, not verified provider filtering or runtime.",
+      "cases": 32,
+      "proof_class": "fixture counterexample"
+    },
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhcreatepayloadfilter"
+    ]
+  },
+  "stream_commitment": {
+    "source": "\"\"\"Q02 synthetic stream commitment only. No ETL parser, signatures, or I/O.\"\"\"\nimport hashlib, struct, json\n\ndef commitment(ctx, records):\n    if type(ctx) is not dict or set(ctx)!={'attempt','generation','original_sha256','intent_sha256'}:\n        raise ValueError('context')\n    def ident(k):\n        v=ctx[k]\n        if type(v) is not str or not (1<=len(v)<=64) or not v.isascii() or not v.isalnum():\n            raise ValueError(k)\n        b=v.encode('ascii')\n        return struct.pack('>H',len(b))+b\n    def dg(k):\n        v=ctx[k]\n        if type(v) is not str or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) or set(v)=={'0'}:\n            raise ValueError(k)\n        return bytes.fromhex(v)\n    if type(records) is not list or not 1<=len(records)<=256:\n        raise ValueError('count')\n    h=hashlib.sha256(b'W07-Q02-STREAM-SYNTHETIC-R1\\0'+ident('attempt')+ident('generation')+\n        dg('original_sha256')+dg('intent_sha256')+struct.pack('>I',len(records)))\n    cap=0\n    for i,r in enumerate(records):\n        if type(r) is not tuple or len(r)!=6: raise ValueError('record_shape')\n        kind,seq,qpc,header,filled,raw=r\n        if kind not in ('buffer','event') or type(seq) is not int or seq!=i:\n            raise ValueError('order')\n        if type(qpc) is not int or not 0<=qpc<=2**64-1: raise ValueError('qpc')\n        if not (type(raw) is bytes and type(header) is int and type(filled) is int and\n                1<=header<=filled<=len(raw)<=2097152):\n            raise ValueError('extent')\n        cap+=len(raw)\n        if cap>2097152: raise ValueError('total_input_bytes')\n        h.update(struct.pack('>cIQII', b'B' if kind=='buffer' else b'E', seq,qpc,header,filled))\n        h.update(raw[:filled])\n    return h.hexdigest()\n\ndef match(ctx, rows, closed, readback):\n    try:\n        own=commitment(ctx,rows)\n        if not (type(closed) is str and type(readback) is str and own==closed==readback):\n            return 'HOLD'\n        return 'SYNTHETIC_COMMITMENT_MATCH'\n    except (TypeError,ValueError,OverflowError): return 'HOLD'\n\ndef main():\n    ctx=dict(attempt='fixture1',generation='g1',original_sha256='a'*64,intent_sha256='b'*64)\n    b=('buffer',0,2**53+1,2,4,b'abcdX')\n    e=('event',1,2**53,1,3,b'123Y') # Clock delivery order is not replaced by timestamp sort.\n    source=[b,e]\n    good=commitment(ctx,source)\n    cases=[\n      ('exact',ctx,source,good,good,True),\n      ('ignored_tail',ctx,[(*b[:-1],b'abcdZ'),e],good,good,True),\n      ('qpc_precision',ctx,[(b[0],b[1],2**53,*b[3:]),e],good,good,False),\n      ('missing_record',ctx,[b],good,good,False),\n      ('reordered',ctx,[e,b],good,good,False),\n      ('reordered_reindexed',ctx,[(e[0],0,*e[2:]),(b[0],1,*b[2:])],good,good,False),\n      ('changed_extent',ctx,[(*b[:4],5,b[5]),e],good,good,False),\n      ('short_header',ctx,[(*b[:3],5,4,b[5]),e],good,good,False),\n      ('overflow_extent',ctx,[(*b[:4],6,b[5]),e],good,good,False),\n      ('changed_raw',ctx,[(*b[:-1],b'abdXQ'),e],good,good,False),\n      ('foreign_gen',dict(ctx,generation='g2'),source,good,good,False),\n      ('foreign_original',dict(ctx,original_sha256='c'*64),source,good,good,False),\n      ('bad_scope',dict(ctx,extra='x'),source,good,good,False),\n      ('second_copy_disagrees',ctx,source,good,'d'*64,False),\n      ('missing_closed',ctx,source,None,good,False),\n      ('wrong_kind',ctx,[('event',*b[1:]),e],good,good,False),\n      ('out_of_range',ctx,[(b[0],b[1],2**64,*b[3:]),e],good,good,False),\n      ('aggregate_input_over_cap',ctx,[('buffer',0,0,1,1,b'X'*1048577),\n                                     ('buffer',1,0,1,1,b'X'*1048576)],good,good,False)]\n    out={}\n    for name,c,r,s,t,ok in cases:\n        z=match(c,r,s,t)\n        if z!=('SYNTHETIC_COMMITMENT_MATCH' if ok else 'HOLD'):\n            raise AssertionError((name,z))\n        out[name]=z\n    print(json.dumps(dict(tests=len(out),passed=out,fixture_sha256=good,actual_capture=False,formal='HOLD'),sort_keys=True))\nif __name__=='__main__': main()\n",
+    "actual_linux_run": {
+      "actual_capture": false,
+      "fixture_sha256": "9b1e0dca2b0842a1521bd29b5eca1f9bccbe4996d7c810288db0329f969e7ed2",
+      "formal": "HOLD",
+      "passed": {
+        "aggregate_input_over_cap": "HOLD",
+        "bad_scope": "HOLD",
+        "changed_extent": "HOLD",
+        "changed_raw": "HOLD",
+        "exact": "SYNTHETIC_COMMITMENT_MATCH",
+        "foreign_gen": "HOLD",
+        "foreign_original": "HOLD",
+        "ignored_tail": "SYNTHETIC_COMMITMENT_MATCH",
+        "missing_closed": "HOLD",
+        "missing_record": "HOLD",
+        "out_of_range": "HOLD",
+        "overflow_extent": "HOLD",
+        "qpc_precision": "HOLD",
+        "reordered": "HOLD",
+        "reordered_reindexed": "HOLD",
+        "second_copy_disagrees": "HOLD",
+        "short_header": "HOLD",
+        "wrong_kind": "HOLD"
+      },
+      "tests": 18
+    },
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-etw_buffer_header",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-opentracefrombufferstream"
+    ],
+    "limitations": "Synthetic byte slices and submitted comparison values; no ETL decoding, original authentication, all-event coverage, same-run STOP, or actual custody."
+  },
+  "external_anchor": {
+    "sample": "https://github.com/sigsum/sigsum-go/blob/99dfa61aab9bc6d38efce2affc075d3cb098b262/pkg/types/tree_head_test.go#L134-L151",
+    "blob": "bec5c8a78b038ba9326b0e8d6fce3d2ad71b69a1",
+    "verification_source": "import base64,hashlib,json,subprocess\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef verify(v):\n    blob=base64.b64decode(v['ssh'],validate=True)\n    # RFC 4253 Ed25519 public key, exact upstream vector.\n    if blob[:19]!=bytes.fromhex('0000000b7373682d6564323535313900000020') or len(blob)!=51:\n        raise ValueError('not the pinned SSH Ed25519 key shape')\n    key=blob[19:]\n    signature=bytes.fromhex(v['sig'])\n    root=bytes.fromhex(v['root'])\n    origin='sigsum.org/v1/tree/'+hashlib.sha256(key).hexdigest()\n    def body(o=origin,n=v['size'],h=root):\n        return (o+'\\n'+str(n)+'\\n'+base64.b64encode(h).decode()+'\\n').encode('ascii')\n    out={}\n    with TemporaryDirectory() as r:\n        p=Path(r)\n        (p/'key').write_bytes(bytes.fromhex('302a300506032b6570032100')+key)\n        for name,b,s in [('upstream',body(),signature),('changed_size',body(n=v['size']+1),signature),\n                          ('changed_root',body(h=bytes([root[0]^1])+root[1:]),signature),\n                          ('changed_origin',body(o=origin+'x'),signature),\n                          ('changed_signature',body(),bytes([signature[0]^1])+signature[1:])]:\n            (p/'body').write_bytes(b); (p/'sig').write_bytes(s)\n            code=subprocess.run(['openssl','pkeyutl','-verify','-rawin','-pubin','-inkey',str(p/'key'),\n              '-keyform','DER','-in',str(p/'body'),'-sigfile',str(p/'sig')],capture_output=True,timeout=4).returncode\n            out[name]=code\n            if code!=(0 if name=='upstream' else 1): raise RuntimeError((name,code))\n    print(json.dumps(out,sort_keys=True))\n",
+    "actual_linux_openssl": {
+      "changed_origin": 1,
+      "changed_root": 1,
+      "changed_signature": 1,
+      "changed_size": 1,
+      "upstream": 0
+    },
+    "live": "public endpoint read unavailable via web tool; no production participation, current cosignatures or inclusion verified, no data submitted"
+  },
+  "host_changed": false,
+  "formal": "HOLD"
+}
