@@ -1,0 +1,18 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/bc6ea31df45754683f388534d9236d516a8ab854/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-original-windows-privileged-acl-readonly-R1.json",
+  "target_commit": "bc6ea31df45754683f388534d9236d516a8ab854",
+  "target_blob": "2d60d452598533295a13589143a2928af2f8255a",
+  "requested_model": "gpt-6.3-astra",
+  "requested_reasoning": "high",
+  "runtime_attribution": "not independently verifiable",
+  "review": "fresh context archive-only; no original host execution by reviewer",
+  "verdict": "BOUNDED_STATIC_PASS_FOR_METADATA_ARCHIVE_ONLY",
+  "formal_independence": "unverified",
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "notes": [
+    "Root protected with 4 entries and 0 heuristic matches; parent unprotected with 6 entries and 2 heuristic matches. Neither determines effective access.",
+    "Object identity, token-specific ordered ACL including parent rights, independently held handles and unknown historical effects remain outside result. Candidate writability and integrity unverified."
+  ],
+  "next": "First identify actual roles, then evaluate exact parent/held-object metadata and effective rights in a separate authorized scope. No account, ACL, filesystem content, service, compiler or test changes."
+}
