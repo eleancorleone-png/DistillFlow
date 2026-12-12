@@ -1,0 +1,16 @@
+{
+  "candidate": "3eb992a1eaa843a4fcf3e237829bd8cb22a32a61",
+  "verdict": "bounded_offline_pass",
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "author_cases": 78,
+  "author_cli": 2,
+  "independent_original_cases": 78,
+  "independent_original_cli": 2,
+  "independent_additional_cli": 7,
+  "unbound_refs": 14,
+  "limit": "Caller must bound open stdin; no actual authority, activation or Windows readback",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
