@@ -1,0 +1,27 @@
+{
+  "A": {
+    "source": "f185ef582e5249386cdd214b0aaedd43c0314895",
+    "source_static": 14,
+    "rights_plan": "8d35b270f226179572eb95ab688839f8db1b6e12",
+    "rights_cases": 12,
+    "original_host_readonly": {
+      "planned_login": "ABSENT",
+      "lab_service_query": 1060,
+      "private_pin_ready": false,
+      "effective_logon_policy": "not_verified",
+      "authorized_to_start": false
+    },
+    "next": "cold source review and owner scope for a dedicated non-admin local logon, private pinning and effective policy checks; no substitute administrator account"
+  },
+  "EF": {
+    "ref": "7081482c850629f129dd5b92c97a7c170b56ebc6",
+    "file_synthetic": 43,
+    "rt_synthetic": 42,
+    "native_capture": false,
+    "file_private_mode": "does not satisfy E2 sequential-only mode byte",
+    "rt_private_mode": "not supported for real-time delivery"
+  },
+  "distinct_program_tasks": 4,
+  "subagent_invocations": 2,
+  "formal_acceptance": false
+}
