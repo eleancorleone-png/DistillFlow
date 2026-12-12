@@ -1,0 +1,74 @@
+{
+  "id": "DF6-W07-B-EXTERNAL-AUTHORIZATION-B1",
+  "scope": "personal_local_test",
+  "source": {
+    "path": ".handoff/checkpoints/W07-B-External-Authorization-B1-20261212/intake.cjs",
+    "ref": "ce1e837271757503ecb5f92c09501f5fd9d1f021",
+    "blob": "b17c874c5b3e8a33b9e09b1cb6ef20024a87fb70"
+  },
+  "baselines": [
+    {
+      "ref": "e925d9fbbbaed76f7375df3f94d1aa891c1fa449",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/receipt.json",
+      "blob": "0ee6150dc8acf8377e593e53278ac8796e079eaa"
+    },
+    {
+      "ref": "3d208d399aed83f7c1ce0d14b7e5ea0e869e90a6",
+      "path": ".handoff/checkpoints/Q04-Witness-Service-C1b-20261212/before_write.cjs",
+      "blob": "956123a690b855852dcc767da5eb234ab5a9df21"
+    },
+    {
+      "ref": "504a0e9591bc3bb8c670bd941416787ed9c90d55",
+      "path": ".handoff/checkpoints/Q04-dual-advancement-readback-D2-and-launch-receipt-20261212.md",
+      "blob": "576dbe21eb8780f2fc42aca58c3b0b99e9b8e687"
+    },
+    {
+      "ref": "b737e01a1db1c62983ed83010758e6adc73d4114",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+      "blob": "f4b75223e9f89e1d6a89a9f9da1cecbf9e84462c"
+    },
+    {
+      "ref": "c6ee7d21eeb98fc2b9198bd46c3e57f161bffa6c",
+      "blob": "4b2209f3453dd5fb9572fc60819921b9624dda4d",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/route.cjs",
+      "exact": true
+    },
+    {
+      "commit": "75a0ad71ab07b697b74e073c615d88b3582052a5",
+      "path": ".handoff/checkpoints/Q01-Provider-Resolution-P1-20261212/provider_resolution.cjs",
+      "blob": "c7d5b0a22e3d974680800a70d77f17b2a906712b"
+    },
+    {
+      "commit": "fca3f2df562f44021ae026d03dcd74a5c0941b3a",
+      "path": ".handoff/checkpoints/W07-Q03-Enrollment-Recheck-E1-20261212/recheck.cjs",
+      "blob": "59cdea1e8d0dd0a6e4770bce0cfdaab68c433d21"
+    }
+  ],
+  "actual_run": {
+    "engine": "V8 new Function('module','require',source)({exports:{}},{main:null}), then module.exports.run() on exact GitHub readback; dummy markers only",
+    "counts": {
+      "Q01": 80,
+      "Q03_FILE": 80,
+      "Q03_RT": 80
+    },
+    "total": 240,
+    "passed": 240,
+    "coverage": "B1 synthetic assertion matrix only; no native, line or branch coverage",
+    "node_cli": "not_run",
+    "windows": "not_run",
+    "independent_review": "not_run"
+  },
+  "integration": "B1 is a proposed prefilter for projections derived from independently retained authorized originals; no change to actual wire formats. Never feed pinWire from the candidate. inspect(lane,pinWire,enrollmentWire,warrantWire,firstWire,lastWire,now) takes flat canonical ASCII JSON strings and a safe nonnegative integer tick, single boot. Field order and names in fixtures(). Domain-separated lanes Q01, Q03_FILE and Q03_RT; no pooled credentials. Identifier fields are nonzero 64-digit lower hex references; the rootGeneration field is a reference, not a counter. Signature fields are untrusted text slots. The two registry reads use separate expected challenges, exact sampled times and a retained high-water head. Newer head -> reconcile, not auto-accept. All paths HOLD; no permission, consume, retry or native action.",
+  "limits": [
+    "No signature verification, digest derivation, key trust, trusted clock, proof of effective role separation, original root retention, two genuinely independent reads, prior-effect determination or durable one-shot consumption. A matching projection including any signature-shaped text is NOT evidence.",
+    "Upstream X1 no-effect/unknown/terminal rules still apply; prior unknown or interrupted attempts require external reconciliation, never replay. Do not substitute synthetic data or retrospective signatures.",
+    "Effective enrollment verification and authorized issuer, trust-root registration outside candidate control, protected monotonic revocation state and actual durable consumption remain blocked. No account changes, ETW or real data. No claim of host or organizational independence."
+  ],
+  "consistent_shape": "HOLD_MISSING_EXTERNAL_VERIFIER",
+  "actual_model": "unverified",
+  "actual_effort": "unverified",
+  "qualified": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "archive": "Source create initially returned 409 branch-head conflict; branch readback confirmed absent path (404), then fresh create succeeded and exact commit content matched. No repeated native effect."
+}
