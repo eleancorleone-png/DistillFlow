@@ -1,0 +1,162 @@
+{
+  "all_passed": true,
+  "covered": 15,
+  "formal_acceptance": false,
+  "independent_review": "unverified",
+  "scenarios": [
+    {
+      "case": "AEM08-01",
+      "fault": "original_absent_review_present",
+      "passed": true,
+      "tests": {
+        "test_registry.GateTests.test_no_receipt_substitution": "passed"
+      }
+    },
+    {
+      "case": "AEM08-02",
+      "fault": "same_name_different_bytes",
+      "passed": true,
+      "tests": {
+        "test_registry.GateTests.test_wrong_content_same_name": "passed"
+      }
+    },
+    {
+      "case": "AEM08-03",
+      "fault": "same_bytes_new_path",
+      "passed": true,
+      "tests": {
+        "test_locate.LocatorTests.test_same_bytes_new_path": "passed",
+        "test_registry.GateTests.test_moved_bytes_need_new_binding": "passed"
+      }
+    },
+    {
+      "case": "AEM08-04",
+      "fault": "default_branch_gap",
+      "passed": true,
+      "tests": {
+        "test_fault_matrix.IntegrationFaults.test_branch_fallback_forbidden": "passed",
+        "test_nav.TestNavigation.test_branch_omitted": "passed"
+      }
+    },
+    {
+      "case": "AEM08-05",
+      "fault": "hash_known_bytes_inaccessible",
+      "passed": true,
+      "tests": {
+        "test_registry.GateTests.test_denied_even_with_correct_digest": "passed"
+      }
+    },
+    {
+      "case": "AEM08-06",
+      "fault": "concurrent_archive",
+      "passed": true,
+      "tests": {
+        "test_nav.TestNavigation.test_concurrent": "passed",
+        "test_storage.StorageTests.test_concurrent_class_conflict": "passed"
+      }
+    },
+    {
+      "case": "AEM08-07",
+      "fault": "interrupted_archive",
+      "passed": true,
+      "tests": {
+        "test_locate.LocatorTests.test_interrupted_no_retry": "passed",
+        "test_storage.StorageTests.test_interruption": "passed",
+        "test_storage.StorageTests.test_lost_ack_verify_only": "passed"
+      }
+    },
+    {
+      "case": "AEM08-08",
+      "fault": "duplicate_submit",
+      "passed": true,
+      "tests": {
+        "test_locate.LocatorTests.test_exact_and_repeated": "passed",
+        "test_nav.TestNavigation.test_duplicate_and_isolation": "passed",
+        "test_storage.StorageTests.test_concurrent_duplicates": "passed",
+        "test_storage.StorageTests.test_readback_and_duplicate": "passed"
+      }
+    },
+    {
+      "case": "AEM08-09",
+      "fault": "index_corruption",
+      "passed": true,
+      "tests": {
+        "test_nav.TestNavigation.test_damaged_index": "passed"
+      }
+    },
+    {
+      "case": "AEM08-10",
+      "fault": "stale_version",
+      "passed": true,
+      "tests": {
+        "test_nav.TestNavigation.test_history": "passed",
+        "test_nav.TestNavigation.test_movement": "passed",
+        "test_registry.GateTests.test_historical": "passed"
+      }
+    },
+    {
+      "case": "AEM08-11",
+      "fault": "access_revoked",
+      "passed": true,
+      "tests": {
+        "test_fault_matrix.IntegrationFaults.test_revoked_after_read": "passed"
+      }
+    },
+    {
+      "case": "AEM08-12",
+      "fault": "privacy_mislabel",
+      "passed": true,
+      "tests": {
+        "test_locate.LocatorTests.test_visibility": "passed",
+        "test_registry.GateTests.test_privacy_error": "passed",
+        "test_storage.StorageTests.test_private_cannot_be_promoted": "passed"
+      }
+    },
+    {
+      "case": "AEM08-13",
+      "fault": "incomplete_dependency",
+      "passed": true,
+      "tests": {
+        "test_fault_matrix.IntegrationFaults.test_complete_without_dependencies": "passed"
+      }
+    },
+    {
+      "case": "AEM08-14",
+      "fault": "restore_rollback",
+      "passed": true,
+      "tests": {
+        "test_storage.StorageTests.test_stale_backup_restore": "passed"
+      }
+    },
+    {
+      "case": "AEM08-15",
+      "fault": "false_completion_claim",
+      "passed": true,
+      "tests": {
+        "test_fault_matrix.IntegrationFaults.test_no_ai_close": "passed",
+        "test_registry.GateTests.test_technical_not_a_proof": "passed"
+      }
+    }
+  ],
+  "schema": "DF-AEM-001/faults/1",
+  "scope": "offline_synthetic",
+  "source_sha256": {
+    "aem.py": "c57677aea2662eb245837350ecafef665c6df3feb5b559ce95de9625a0e90d51",
+    "fault_matrix.py": "5c4f18151ae4342445cf9ee0db9df7fd6b0579371778025d748476ba0b68b0fd",
+    "inventory.py": "05139bc1c984ecd2a6f993adcde37b2612feda9ca124a5c8955e2513439f0570",
+    "locate.py": "02687491dea94cfe6d96ef2f155906185dbb630375f257e8ed1351bf82baf0c8",
+    "nav.py": "c04a50c041d6fbe67fbc6f00816b63cbf3558e99da42619ecdf171caf6f632dc",
+    "registry.py": "edadf6fcce65a135498acd51727cb5433e816f4fb440b5c89fe2140c7840411f",
+    "storage.py": "48c2ab3241077844cdab94de9cdc1b6e43f3bb08a8884d31a4cced50ab95180a",
+    "test_fault_matrix.py": "187ed6aa2903baa79b71511c72926cf44c40d191bd6284a09806f681f6fc570e",
+    "test_integration.py": "3796fa769e79b8b3e78f4c0cb220bf46c13ee2370f776fb581af5e4f397cda89",
+    "test_inventory.py": "3c32b64fa659998babb97718356a305a2fe8b1a547b2907e737ac086bfaf8072",
+    "test_locate.py": "a55d214206a60ef38f98ccfe01f56ba6cf5cc334b3171006abe6144887e064a8",
+    "test_nav.py": "c2ece2d36f7c64a2fe0c50d10f0a77c1e95554a6e448453dba5f6113cbd94e30",
+    "test_registry.py": "6fda14923b5a57dd2fc46a05fe8b8a19b641e63760bd49a3a9bdc2667eef8054",
+    "test_storage.py": "2b012a356bf4fd59b2da88cff0800058d735451ab0804e20b8d6d27b40281575"
+  },
+  "stable_sources": true,
+  "task_closed": false,
+  "total": 15
+}
