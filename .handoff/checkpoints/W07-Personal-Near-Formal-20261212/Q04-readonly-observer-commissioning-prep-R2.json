@@ -1,0 +1,133 @@
+{
+  "baseline": "9a242427540b7425fd635fae112ffec47e590e9f",
+  "id": "Q04-NC05-READONLY-OBSERVER-PREP-R2",
+  "status": "DRAFT_FROZEN_FOR_COLD_REVIEW",
+  "scope": "personal_local_test / NC05 only / no operational authority",
+  "native": "not_run",
+  "review": {
+    "required": true,
+    "status": "pending",
+    "rule": "A completed phase needs a fresh independent review of its exact frozen commit before promotion. Existing helpers' comments are not a cold review. Freeze → start new cold reviewer immediately → archive its verdict → hold or amend. No public claim that cold context establishes formal independence.",
+    "changes_require_new_review": true,
+    "previous_review": "changes_required",
+    "previous_blob": "3c6c2e800e46b7decdf12da55bdbba37903e4cf5",
+    "formal_independence": "unverified"
+  },
+  "known": {
+    "old_temporary_observer_service": "checked; not registered (1060) at last scoped Windows read; no inference about all alternatives",
+    "protected_registered_observer": null,
+    "remote_or_external_independence": false,
+    "sample": {
+      "name_proposed": "Q04-NC05-KnownSample-U1.dat",
+      "length": 33,
+      "sha256": "f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f",
+      "bytes_base64": "REY2LVcwNy9RMDQvTkMwNS9LTk9XTi1TQU1QTEUvVTEK",
+      "scope": "public control only; no proof of protected store or actual run"
+    }
+  },
+  "branches": {
+    "A_existing": {
+      "allowed": "Only read the exact independently enrolled existing object using existing authority independently proven for this caller/object/operation and verified current revocation. If not proven, hold pending separate bounded readback approval. No implicit new grant, journal mutation or NC05 authority.",
+      "stop": "unknown attempt outcome, mismatch, source unavailable or rights absent"
+    },
+    "B_proposed_new_objects": {
+      "approved_now": false,
+      "reviewable_effect_cap": {
+        "workspace": {
+          "new_leaf_max": 1,
+          "new_sample_max": 1,
+          "sample_lengths_bytes": [
+            33
+          ]
+        },
+        "registry": {
+          "new_inert_pointer_append_max": 1,
+          "authorization_change_max": 0,
+          "modifications_of_existing_records": 0
+        },
+        "independent_existing_audit_sink": {
+          "intent_append_max": 1,
+          "outcome_append_max": 1,
+          "role_separate_from_candidate": true
+        },
+        "rollback_inside_this_approval": false,
+        "revocation_state_changes_inside_this_approval": false,
+        "other_semantic_effects": 0
+      },
+      "exclude": [
+        "new account",
+        "enable account",
+        "install/start service",
+        "key or trust root generation",
+        "existing ACL changes",
+        "compiler",
+        "NC05 run",
+        "ETW"
+      ],
+      "protected_identity": "before any mutation, pin exact existing trusted parent and accountable custodian; no assumption paths alone uniquely identify objects",
+      "sample_rights": "existing registered observer can read the exact sample only; candidate and issuer cannot modify that object under admitted roles; rights of same-host administrator are not independent",
+      "rollback": "Not included in this preparation scope. Preserve history. Revoke or clean only under a separate exact owner-approved manifest with pinned object IDs, ownership/epoch readback, independent terminal record and bounded effect count. No deletion, overwrite or re-registration when identity/outcome is unknown. Do not remove pre-existing objects or edit original journal entries.",
+      "approval_condition": "exact identities, protected location, rights, expected object identities/timing fields, manifest, expiry and recovery responsibility must be recorded and independently reviewed before requesting one approval Reversible cleanup, if needed, is a separately scoped decision; no current write or actual approval.",
+      "role_safety": "Registry pointer is inert descriptive metadata and creates no reader, enrollment, eligibility, access, issuer, trust root, key, or delegation. Existing exact rights and registered roles must be independently verified; otherwise use branch C.",
+      "write_order": "Independently persist and read back one attempt-specific intent/fence before any new object or inert pointer. Bind exact manifest, protected parent identity, role identities, deadline and current authority. Same attempt is never redispatched, even on interruption before receipt. Read back original authoritative state only; preserve records and tentative objects when uncertain. Append at most one outcome for that original attempt if supported and authorized."
+    },
+    "C_no_issuer_or_observer": {
+      "disposition": "HOLD_NO_EFFECT",
+      "required_next": "separate exact design for any new account/service/ACL/trust boundary, with owner approval only after concrete scope; B is not a shortcut"
+    }
+  },
+  "evidence_required": {
+    "pre_run": [
+      "registered current observer",
+      "custodian distinct from issuer/candidate",
+      "pinned independently held parent",
+      "protected existing or newly approved sample",
+      "bounded grant and expiry",
+      "revocation and cleanup liability"
+    ],
+    "readback_only": [
+      "prove completed read from same held object using volume/file identity",
+      "match all sample bytes and EOF",
+      "independently authenticate source and bound challenge; a public echo cannot establish access",
+      "retain protected result without overwriting history"
+    ],
+    "future_NC05_run": "separate approval; never prefill raw event evidence",
+    "V3": "11 compile commands remain frozen and separate"
+  },
+  "validator": {
+    "source": "function stageDecision(x) {\n  const deny=(status,missing=[])=>({status,missing,write:false,start:false,dispatch:false,compile:false,retry:false,native:\"not_run\"});\n  const r=[\"identity_registry\",\"configured_observer_entry\",\"observer_effective_readonly\",\"custodian_distinct_from_candidate_and_issuer\",\"parent_identity\",\"protected_object_plan\",\"rotation_and_revocation\",\"id_bound_cleanup\"];\n  if(!x||Object.keys(x).sort().join(\"|\")!==\"existing_object|history|refs\")return deny(\"BAD_PACKET\");\n  if(x.history!==\"NO_UNRESOLVED_PRIOR_EFFECT_IN_SCOPE\")return deny(\"AUTHORITATIVE_READBACK_ONLY\");\n  if(x.existing_object===\"PRESENT\" )return deny(\"INSPECT_EXISTING_READONLY_DO_NOT_REPLACE\");\n  if(x.existing_object!==\"ABSENT_VERIFIED\")return deny(\"VERIFY_OBJECT_ABSENCE_OR_REUSE\");\n  const f=x.refs;\n  if(!f||Object.keys(f).sort().join(\"|\")!==[...r].sort().join(\"|\"))return deny(\"BAD_REFERENCES\");\n  const missing=r.filter(k=>f[k]===null);\n  if(missing.length)return deny(\"PREPARATION_NOT_APPROVABLE\",missing);\n  if(r.some(k=>typeof f[k]!==\"string\"||!/^[a-f0-9]{64}$/.test(f[k])||/^0+$/.test(f[k])))return deny(\"BAD_REFERENCE_FORMAT\");\n  return deny(\"REFERENCES_PRESENT_ONLY_SEND_TO_INDEPENDENT_REVIEW\");\n}",
+    "test_statuses": [
+      "AUTHORITATIVE_READBACK_ONLY",
+      "INSPECT_EXISTING_READONLY_DO_NOT_REPLACE",
+      "VERIFY_OBJECT_ABSENCE_OR_REUSE",
+      "PREPARATION_NOT_APPROVABLE",
+      "REFERENCES_PRESENT_ONLY_SEND_TO_INDEPENDENT_REVIEW"
+    ],
+    "current_snapshot": {
+      "history": "UNKNOWN",
+      "existing_object": "UNKNOWN",
+      "refs": {
+        "identity_registry": null,
+        "configured_observer_entry": null,
+        "observer_effective_readonly": null,
+        "custodian_distinct_from_candidate_and_issuer": null,
+        "parent_identity": null,
+        "protected_object_plan": null,
+        "rotation_and_revocation": null,
+        "id_bound_cleanup": null
+      }
+    }
+  },
+  "refs": {
+    "file_identity": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info",
+    "service_rights": "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights",
+    "access_control": "https://learn.microsoft.com/windows/security/identity-protection/access-control/access-control"
+  },
+  "findings_addressed": {
+    "frozen_R1_sha256": "e0c7a3c6674b2cb9e12b939b026ff202d57d17fb6c9d6ee277a8a83cf94e0f09",
+    "audit_effect_cap": "explicit",
+    "registration": "inert only",
+    "unknown_effects": "durable intent and same-attempt readback only",
+    "existing_A": "proven exact rights or separate approval"
+  }
+}
