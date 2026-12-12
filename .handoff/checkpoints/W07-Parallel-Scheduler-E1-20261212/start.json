@@ -1,0 +1,29 @@
+{
+  "source_baseline": "c859e6e073f2e345fd58c90300363feaf665ad5a",
+  "scheduler": "558df37799e19eb545f4bba095e90a64beab6f66",
+  "program_scheduler_synthetic": 35,
+  "actual_host_readonly_A": {
+    "schema": "w07.a.native_account_gate.v1",
+    "role_sid_count": 3,
+    "test_logins_disabled": true,
+    "no_direct_admin_membership": true,
+    "service_unregistered": true,
+    "effective_service_token": "not_observed",
+    "logon_rights": "not_verified",
+    "external_independence": "not_verified",
+    "authorized_to_start": false
+  },
+  "lanes": {
+    "A": "original host readiness check only",
+    "B": "external authorization type and revocation binding",
+    "C": "original/generation/terminal custody",
+    "D": "G20 provider closure",
+    "E": "FILE native LogBuffersLost provenance",
+    "F": "RT native RealTimeBuffersLost provenance"
+  },
+  "etw_shared_mutual_exclusion": true,
+  "native_capture": false,
+  "common_authority_substitutes_for_lanes": false,
+  "external_independence": false,
+  "automatic_retry": false
+}
