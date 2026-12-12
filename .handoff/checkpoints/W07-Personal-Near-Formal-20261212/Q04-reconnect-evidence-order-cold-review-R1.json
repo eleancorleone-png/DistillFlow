@@ -1,0 +1,19 @@
+{
+  "candidate": "https://github.com/eleancorleone-png/DistillFlow/blob/0d488e016b5254d1df2665e25d7ea3836132dbd2/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-reconnect-evidence-order-R1.json",
+  "verdict": "bounded_archive_reconciliation_only",
+  "independently_verified_artifact_references": 6,
+  "missing_refs_by_role": {
+    "issuer": 7,
+    "custody": 3,
+    "observer": 4
+  },
+  "meaning": "unbound in this frozen configuration, not globally absent",
+  "original_host_rerun": false,
+  "reconnect_grants_authority": false,
+  "retry": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified"
+}
