@@ -1,0 +1,26 @@
+{
+  "schema": "w07.a1.disabled_principal_receipt.v1",
+  "baseline": "d53481db3e2721704ff49893b2a4d7ed7a8edea8",
+  "review": "f990af6f77e843bd34ffdfa18e92041a9b7ac8d6",
+  "classification": "actual_run",
+  "scope": "One disabled test principal plus exact principal readback and direct read-only service logon rights query.",
+  "account_created_once": true,
+  "verified_disabled": true,
+  "local_principal": true,
+  "direct_administrator": false,
+  "explicit_service_logon_allow": false,
+  "explicit_service_logon_deny": false,
+  "effective_service_logon": "unverified; direct rights do not establish inherited/group policy",
+  "login_attempted": false,
+  "service_registered": false,
+  "service_started": false,
+  "policy_changed": false,
+  "credential_or_sid_archived": false,
+  "independent_observer_readiness": "unverified",
+  "native_qualification": false,
+  "next_gate": "HOLD: no enabling, service registration or start. Effective allow/deny and independent same-instance observer are separate prerequisites.",
+  "references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/new-localuser?view=powershell-5.1",
+    "https://learn.microsoft.com/en-us/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumerateaccountrights"
+  ]
+}
