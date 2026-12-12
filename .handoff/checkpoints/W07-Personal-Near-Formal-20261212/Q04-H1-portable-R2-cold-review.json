@@ -1,0 +1,16 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/e27e0b1b0d0c61e0aece7bf8a51d0be0d52ff3c8/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-single-slot-portable-candidate-R2.json",
+  "target_blob": "bf7c149c6cf7fdbeeba3fe41955c7cb9efc04075",
+  "R1_dependency_blob": "646a12c08c646ef1d04abb4d66fbc0c534c58f7d",
+  "verdict": "BOUNDED_STATIC_PASS_SYNTHETIC_INTACT_MARKER_ONLY",
+  "notes": [
+    "Exclusive prepared marker flush precedes issuance. Recovery never reissues a writer in tested/precisely scoped same-marker model.",
+    "Concurrent 7 dispositions are readback-only, not 7 verified reads.",
+    "Child exits represent before/after-commit boundaries, not machine power failure, Windows effective rights, provider trust or common rollback."
+  ],
+  "review_scope": "fresh GPT-6.3 Astra / High requested; no independent runtime rerun of R2",
+  "formal_independence": "unverified",
+  "native": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
