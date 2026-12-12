@@ -1,0 +1,75 @@
+{
+  "id": "DF6-W07-Q03-RT-READY-F2",
+  "profile": "personal_local_test",
+  "scope": "RT-only; offline projections of synthetic JSON; authorship check, not independent review.",
+  "source": {
+    "file": "ready.cjs",
+    "commit": "9cb1103b2c9e9af9cfdeca7c7ea882ab753a284f",
+    "blob": "dad70906f0bab307be7e1511f55ee3d1441e4867",
+    "equal": true,
+    "result": {
+      "cases": {
+        "PRE_SHAPE_ONLY": 1,
+        "CALLBACK_PREFIX_ONLY": 1,
+        "PROFILE": 7,
+        "PINS": 6,
+        "LEASE": 8,
+        "PRE_ORDER": 3,
+        "PRE_ACK": 80,
+        "READBACK": 8,
+        "STREAM": 39,
+        "MARKER": 12,
+        "ORDER": 15,
+        "CALLBACK": 4,
+        "BASE": 1
+      },
+      "total": 185,
+      "native": "not_run",
+      "qualified": false
+    }
+  },
+  "basis": {
+    "h1": {
+      "ref": "7081482c850629f129dd5b92c97a7c170b56ebc6",
+      "file": ".handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs",
+      "blob": "83ceb23472216ab268881ad34580caa49d09d632"
+    },
+    "interlock": {
+      "ref": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+      "file": ".handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs",
+      "blob": "145383a4505fc77b400b7d0e7d08584698391681"
+    },
+    "drain_schema_only": "297fcec070062702aced7920838be34c02c86633"
+  },
+  "actual_run": "Author, offline V8: ready.run(h1, interlock) on locally composed source and again on exact GitHub readback. Two runs, 185 distinct fixture cases total; not native process, statement or integration coverage.",
+  "coverage": {
+    "expected_shape_only": 2,
+    "negative": 183,
+    "matched": 185,
+    "total": 185
+  },
+  "semantics": [
+    "Pre: existing reservation, H1 plan, separate role pins, collector armed -> observer readback -> controller fresh recheck with zero effects. No native call.",
+    "Prefix: a separate post-start projection, never a prerequisite for creating an RT session. Uses H1 marker #1, no extra traffic. Distinct consumer and observer streams bind the same generation, original-object tags, first retained event and continuing buffer. H1 ticks shifted by 3 only in this fixture. Strictly increasing fixture ticks are not guaranteed native ordering.",
+    "No new terminal policy. Retain R1 STOP, natural drain, custody and RealTimeBuffersLost conditions. Slot not mutated or released. Registration, authentication, expiry and atomic spend remain outside this projection."
+  ],
+  "limitations": [
+    "A matching transcript or separate tags cannot establish actual callback delivery, origin, principal independence, absence of other records or reliable pre-start freshness. Source pins, authenticated channels, independent journal capture and protected readback unavailable.",
+    "Native blocker: isolated dedicated non-private RT controller/provider and consumer, with lawful access, unrelated-data exclusion, lease continuity, bounded same-generation recovery and separate Owner grant. No native positive loss; do not force loss. No retry."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-opentracew",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-processtrace",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_logfilew"
+  ],
+  "decision": "HOLD",
+  "gate": 79,
+  "etw": "not_run",
+  "native": "not_run",
+  "independent_review": "not_run",
+  "qualified": false,
+  "formal_acceptance": false,
+  "release": false,
+  "retry": false
+}
