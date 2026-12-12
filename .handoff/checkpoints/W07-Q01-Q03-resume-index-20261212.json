@@ -1,0 +1,72 @@
+{
+  "schema": "w07.resume_index.v1",
+  "scope": "personal_local_test",
+  "native": false,
+  "formal_acceptance": false,
+  "program_checks": {
+    "completed": 8,
+    "pass": 8
+  },
+  "lanes": {
+    "Q01": {
+      "pinned": "3049623a96af788f093294d0511cd0eebfea2e3c",
+      "ready": [
+        "provider_readonly_diagnostic"
+      ],
+      "hold": "HOLD_NO_LINK",
+      "required": [
+        "independently commissioned backend",
+        "protected original terminal evidence"
+      ]
+    },
+    "Q02": {
+      "pinned": "725e94ed5a99d3ee8e3cb603b8ae9381a67f8ad1",
+      "ready": [
+        "fixed_specimen_intake_contract"
+      ],
+      "hold": "HOLD_NO_ELIGIBLE_SPECIMEN",
+      "required": [
+        "presealed original ETL",
+        "independent expected manifest and custody proof",
+        "exact hash/length and protected file identity",
+        "ordered raw buffers and events",
+        "two exact nonce/QPC markers"
+      ],
+      "file_bounds": {
+        "max_bytes": 2097152,
+        "max_buffers": 256
+      },
+      "effects_authorized": false
+    },
+    "Q03_FILE": {
+      "pinned": "431914a6478329bebc516b08834051bcaf939384",
+      "ready": [
+        "enrollment_and_revocation_contract"
+      ],
+      "hold": "HOLD_NO_EFFECT",
+      "shared_resource": "original_host_etw",
+      "required": [
+        "independently protected retained original",
+        "actual LogBuffersLost positive evidence"
+      ]
+    },
+    "Q03_RT": {
+      "pinned": "431914a6478329bebc516b08834051bcaf939384",
+      "ready": [
+        "enrollment_and_revocation_contract"
+      ],
+      "hold": "HOLD_NO_EFFECT",
+      "shared_resource": "original_host_etw",
+      "required": [
+        "same-generation stop and natural drain",
+        "actual RealTimeBuffersLost positive evidence"
+      ]
+    }
+  },
+  "rules": {
+    "share_etw_parallel": false,
+    "swap_file_rt_evidence": false,
+    "assume_original_created": false,
+    "auto_retry": false
+  }
+}
