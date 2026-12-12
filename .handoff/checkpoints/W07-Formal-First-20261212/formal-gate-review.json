@@ -1,0 +1,54 @@
+{
+  "mode": "formal-first, personal fallback not selected",
+  "formal_contract": {
+    "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+    "ref": "e29002cfcfd4358c3afabd60fd78b95216b789a1",
+    "ranges": [
+      "137–195",
+      "1438–1481"
+    ],
+    "note": "R4 does not replace these role/custody gates. Recovered measurement contract reviewed, not a replacement for complete private native signing contract."
+  },
+  "Q01": {
+    "status": "HOLD_NO_LINK",
+    "cause": "0/5 commissioned storage obligations supported by original native evidence",
+    "next": "Verify exact independent registrar/root, authorized original enrollment and custody head outside shared rollback; no substitute implementations."
+  },
+  "Q02": {
+    "status": "HOLD_NO_ELIGIBLE_SPECIMEN_IN_SCOPED_INVENTORY",
+    "delta": "bde428278f23f45deaf30e1aa6612e5f605f181d",
+    "next": "Independently presealed original only: original intent, closure manifest, custody readback and raw digest for intake. Calibration does not qualify formal kernel events, bytes and attribution."
+  },
+  "Q03_FILE": {
+    "status": "HOLD",
+    "next": "Read-only root/history before effects; need actual same-generation STOP, closed original and independent readback, genuine LogBuffersLost, horizon/gaps/unknowns."
+  },
+  "Q03_RT": {
+    "status": "HOLD",
+    "next": "Separate read-only root/history before effects; need actual native callback, same-generation STOP, natural drain and genuine RealTimeBuffersLost, horizon/gaps/unknowns."
+  },
+  "Q04": {
+    "status": "UNISSUED_NOT_READY",
+    "basis": [
+      "W07-Q04-same-PC-intake-D2-static-review-20261210.json",
+      "W07-Q04-governance-intake-v2-static-review.json",
+      "W07-C-Rollback-Boundary-C4-20261212/receipt.json"
+    ],
+    "contract_core": "Independent registrar, controlled observation, authoritative custody with tamper separation, independently sealed inventory and independent adjudication.",
+    "archive_boundary": "Fifteen required original slots, seven signer assets and seven mandatory signed stages are D2 checklist counts, not total identities. Earlier documentation reports eight distinct roles/public keys and Ed25519; exact expanded private signing R3 not recovered from this scoped archive. No requirement removed or weakened.",
+    "topology": "Measurement R3 does not prescribe a second computer or outside organization. The decisive question is whether issuer/candidate/common restore powers can control authoritative evidence or its independently retained current reference. No current verified independent source identified.",
+    "next": "Locate and pin original expanded signing contract and read-only registrar/revocation and independently retained current evidence sources. Verify durable history or authentic absence before any first enrollment."
+  },
+  "programs": [
+    "6 read-only formal request IDs generated with zero overlap with personal IDs",
+    "88 changed GitHub blobs checked by path delta only for Q02"
+  ],
+  "reviews": {
+    "agents": 2,
+    "requested": "gpt-6.3-astra / high",
+    "actual_model_and_effort": "unverified"
+  },
+  "formal_acceptance": false,
+  "native_new_effect": false,
+  "contacts": 0
+}
