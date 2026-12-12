@@ -1,0 +1,52 @@
+{
+  "status": "HOLD_NO_LINK",
+  "historical_effect": "UNKNOWN",
+  "scope": {
+    "branch_tip": "ea376bab686f05944c1713beec8edde9a33cd68e",
+    "delta_base": "5be00e2259315974e58a6d03ef0b39258dffc375",
+    "delta_paths": 11,
+    "library": "Targeted title metadata and one historical producer-origin receipt; not a full scan",
+    "original_host": "offline_not_queried",
+    "independent_live_sources": "UNKNOWN_SOURCE_UNAVAILABLE"
+  },
+  "root": {
+    "classification": "SEARCHED_NOT_FOUND_WITH_SCOPE",
+    "archive_only": [
+      "G20 and later object/syntax records",
+      "provider input hashes",
+      "four compiled policy definitions"
+    ],
+    "acquire": [
+      "read-only commissioning manifest from original registrar",
+      "separate Owner-approved expected trust fingerprint and revocation source",
+      "independently approved brokerObject and unique artifact/ABI tuples for borrow, verify, live, retire"
+    ],
+    "no_substitute": "Mode1 registrar, generic archive references, and synthetic issuer not admitted"
+  },
+  "terminal": {
+    "classification": "SEARCHED_NOT_FOUND_WITH_SCOPE",
+    "archive_only": [
+      "terminal format source and bounded parser",
+      "offline P1+D2 join checks"
+    ],
+    "acquire": [
+      "sole retained raw sender ACK (not control ACK)",
+      "protected original Q01END02 for the same attempted generation",
+      "fresh authoritative original-attempt inventory/retained current head and independent revocation/one-use records"
+    ],
+    "no_substitute": "a copy whose own hash is supplied, historical receipts from a different attempt, and synthetic runs cannot establish provenance"
+  },
+  "next": {
+    "reuse": "Q01 P1 unknown/root and unknown/history requests, offline prepared and not sent",
+    "existing_attempt": "authoritative readback only; do not issue a second effect",
+    "confirmed_genesis": "prepare personal-only first enrollment with approved new identities and separated local custody; require a new exact authorization before any real effect",
+    "unknown": "hold; archive absence is not authenticated absence"
+  },
+  "request_locations_only": true,
+  "no_publication_of_private_originals": true,
+  "authorizations_changed": false,
+  "dispatch": false,
+  "retry": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
