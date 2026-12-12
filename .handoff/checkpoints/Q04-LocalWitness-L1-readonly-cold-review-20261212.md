@@ -1,0 +1,5 @@
+# Q04 LocalWitness L1 read-only diagnostic
+
+L1 SHA-256 `83256e7e1b217381111c88c8f10152697b18cc000b0d18cf4cbad58daf60607e`. Cold review read all five files; clean archive, 4/4 manifest, 8/8 rerun, 6 additional mocked Win64 ABI cases; actual Windows not run. Entry returns 79. The same trusted original separation remains a design premise, not a proven result.
+
+The independent cold reviewer found transport-form aliases could look distinct in mock handle validation, sequential per-actor primary token samples do not prove continuous process-token binding or effective thread identity, and replacing both a claimed pin and envelope can pass metadata checks without authenticating anything. Neither a numeric donor tag nor a local protected-by-claim pin is an independent witness. Keep these caveats until source-only L1a and a separately commissioned signed provider. A same-host witness outside Candidate's restore authority addresses that personal threat; same-administrator or whole-system rollback not covered. No keys/accounts/services/ACLs or native compilation. Requested GPT-6.3 Astra High; actual unverified.
