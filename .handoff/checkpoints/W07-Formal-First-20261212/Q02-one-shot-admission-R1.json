@@ -1,0 +1,55 @@
+{
+  "status": "HOLD_NOT_ARMABLE",
+  "basis": "59c3b4ca5cd71c45b8cb3ab33992e2c366469677",
+  "read_only_native": {
+    "windows_service_status_only": [
+      {
+        "name": "Pla",
+        "status": "Stopped"
+      },
+      {
+        "name": "vmcompute",
+        "status": "Running"
+      }
+    ],
+    "hyper_v_query_available": false,
+    "scoped_vm_query_result": "not_queried_command_missing",
+    "scoped_visible_vm_count": null,
+    "activated": false,
+    "changed": false
+  },
+  "decisions": [
+    {
+      "gate": "scope",
+      "pass": false,
+      "why": "Exact provider schema present. PID/event-ID filter documentation is not evidence that both target phases are captured or unrelated I/O excluded."
+    },
+    {
+      "gate": "physical_bounds",
+      "pass": false,
+      "why": "F0's 2 MiB is an input-validation limit, not a demonstrated aggregate pre-effect limit; buffer size or circular volume alone doesn't prove it."
+    },
+    {
+      "gate": "terminal",
+      "pass": false,
+      "why": "No independent same-generation one-STOP terminal or pre-effect crash containment on the qualified target. No name-based or repeated stop on ambiguous effect."
+    },
+    {
+      "gate": "custody",
+      "pass": false,
+      "why": "No independently held eligible sealed original or qualifying custody source."
+    }
+  ],
+  "narrowest_order": [
+    "Prefer already-qualified independently held original; no broad search without new source.",
+    "For a prospective route, first prove bounded output and an exact-generation stop on the approved test target without activating broad capture; bind fixture-only observation including Read15, OperationEnd24 and independent returned bytes to the original and custody; then submit one scoped acquisition for approval.",
+    "Do not label Hyper-V service availability as verified guest, or guest as the original host, or a calibration fixture as FileIO acceptance."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew"
+  ],
+  "new_capture": false,
+  "formal_acceptance": false
+}
