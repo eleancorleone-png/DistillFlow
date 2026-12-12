@@ -1,0 +1,56 @@
+{
+  "scope": "Independent parallel public research; no install, native execution, fees or authority granted",
+  "baseline": "https://github.com/eleancorleone-png/DistillFlow/blob/ac45261855f34d185dd9606958e6d2d20657356e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-DAY-native-row-and-closure-seams-cold-review-R1.json",
+  "verdict": "NO_DROP_IN_REPLACEMENT; reuse narrow proven interfaces, keep native HOLD",
+  "research": {
+    "open_source": {
+      "recommended": [
+        "https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/IO/File.cs",
+        "https://github.com/jedisct1/libsodium",
+        "https://doc.libsodium.org/public-key_cryptography/public-key_signatures"
+      ],
+      "decision": "Use existing Windows/.NET handle layer and already-approved signature library when available. If not, evaluate pinned libsodium detached Ed25519 only, with exact version and license. Do not assume Windows provider or library currently installed. immudb master uses BSL and adds a service; don't add as drop-in.",
+      "license_source": "https://github.com/codenotary/immudb/blob/master/LICENSE"
+    },
+    "Microsoft": {
+      "refs": [
+        "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck",
+        "https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo",
+        "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew",
+        "https://learn.microsoft.com/en-us/sql-server/editions-and-components-of-sql-server-2022?view=sql-server-ver16",
+        "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview?view=sql-server-ver16"
+      ],
+      "finding": "Win32 held object identity, actual access check and prior handle control fit personal boundary. SQL Server 2022 Express Ledger assists tamper evidence but external digest custody is required and does not replace exact held H1 file; no deployment."
+    },
+    "community": {
+      "leads": [
+        "https://stackoverflow.com/questions/18541713/how-can-i-determine-if-a-file-was-opened-for-append-on-windows",
+        "https://serverfault.com/questions/1088743/ntfs-file-owner-is-able-to-delete-a-file-with-read-permission"
+      ],
+      "confirmation": [
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/file-access-rights-constants",
+        "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers",
+        "https://devblogs.microsoft.com/oldnewthing/20200320-00/?p=103579"
+      ],
+      "finding": "Application append alone, filesystem append permission, reserved filename and DACL after write do not prove single sealed write. Owner implicit rights, parent child deletion and prior handles separate."
+    },
+    "papers": {
+      "refs": [
+        "https://static.usenix.org/events/sec09/tech/full_papers/crosby.pdf",
+        "https://eprint.iacr.org/2017/107",
+        "https://arxiv.org/abs/1503.08768",
+        "https://drops.dagstuhl.de/storage/00lipics/lipics-vol356-disc2025/html/LIPIcs.DISC.2025.39/LIPIcs.DISC.2025.39.html"
+      ],
+      "reuse": "Separate record inclusion/current continuity and independently anchored original-state readback after crash/lost receipt. Do not run a new service upfront. Same-host recovery domain cannot be called formal independent checkpoint."
+    }
+  },
+  "recommendation": "Keep the current Windows personal stack; separately qualified custodian creates only one final protected object, process under test never holds a writable handle to it, separate Observer/reader confirms the same held object, proper role and current authority. Exact append/terminal history requires independently protected state and original-attempt readback; not same-host global rollback proof.",
+  "gates": [
+    "Actual genuine source roles and execution sessions not yet verified, existing disabled candidates don't qualify.",
+    "Protected store and held-identity evidence not yet verified; old Modify and parent metadata not enough.",
+    "R2b native provider ports still HOLD, no endpoints or real W07 Candidate integration."
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "cold_review": "pending"
+}
