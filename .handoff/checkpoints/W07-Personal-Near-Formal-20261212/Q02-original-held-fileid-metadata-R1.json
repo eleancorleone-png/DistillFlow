@@ -1,0 +1,18 @@
+{
+  "basis": "8c60f3d5ac435ef116f9ed227a02d0a186cc27d9",
+  "type": "actual_original_windows_readonly_metadata_probe",
+  "runtime": {
+    "host": "original_windows",
+    "method": "FileIdInfo",
+    "both_metadata_handles_matched": true,
+    "handle_closed": true,
+    "data_read_calls": 0,
+    "project_writes": 0,
+    "etw": "not_run",
+    "raw_identifiers_exported": false
+  },
+  "source": "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\nopen_file=k.CreateFileW\nopen_file.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE];open_file.restype=w.HANDLE\nget=k.GetFileInformationByHandleEx\nget.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD];get.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nclass FileID(c.Structure):\n    _fields_=[('volume',c.c_uint64),('identifier',c.c_ubyte*16)]\ndef id_of(h):\n    t=(w.DWORD*2)()\n    if not get(h,9,t,c.sizeof(t)) or t[0] & (0x10|0x400): raise RuntimeError('scope')\n    i=FileID()\n    if not get(h,18,c.byref(i),c.sizeof(i)): raise RuntimeError('FileIdInfo')\n    return i.volume,bytes(i.identifier)\nhs=[]\ntry:\n    for _ in range(2):\n        h=open_file(sys.argv[1],0x80,1,None,3,0x00200000,None)\n        if not h or h==c.c_void_p(-1).value: raise RuntimeError('open')\n        hs.append(h)\n    a,b=id_of(hs[0]),id_of(hs[1])\n    ok=a==b and a[0]!=0 and any(a[1])\n    if not ok: raise RuntimeError('identity')\nfinally:\n    if not all([bool(close(h)) for h in hs]): raise RuntimeError('close')\nprint(json.dumps({'host':'original_windows','method':'FileIdInfo','both_metadata_handles_matched':ok,\n  'handle_closed':len(hs)==2,'data_read_calls':0,'project_writes':0,'etw':'not_run','raw_identifiers_exported':False}))\n",
+  "limitation": "Existing 13-byte synthetic fixture; neither the new exact 4096 fixture nor independently enrolled custody or ETW. Identity values stay private; only comparison result archived.",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
