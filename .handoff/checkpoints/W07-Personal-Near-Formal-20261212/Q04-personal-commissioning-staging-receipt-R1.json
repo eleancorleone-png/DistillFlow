@@ -1,0 +1,26 @@
+{
+  "status": "actual_run_inert_manifest_staging_only",
+  "manifest": "https://github.com/eleancorleone-png/DistillFlow/blob/d854d3cc60a37cb99ab202a66468d5c6b430eda8/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+  "manifest_blob": "6f4c95a21af00fe240ee99270371af2501802108",
+  "sha256": "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363",
+  "bytes": 1442,
+  "actual_writes": 1,
+  "services_started": 0,
+  "downloads": 0,
+  "accounts_acl_keys_changed": false,
+  "enabled": false,
+  "cold_review": {
+    "verdict": "PASS_INERT_STAGING_ONLY",
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual_model_and_effort": "unverified",
+    "null_bindings": 14
+  },
+  "remaining": {
+    "issuer": "no qualified persistent consume/revocation provider",
+    "custody": "no independently bound protected seal destination",
+    "observer": "no qualified read-only identity or live held original"
+  },
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
