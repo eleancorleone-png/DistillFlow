@@ -1,0 +1,5 @@
+# Q04 LocalWitness L1a incremental read-only correction
+
+SHA-256 `731d89ea69c8dba09f4b57dfd8d11e8edfd2ebbe5fff970ebd40a8becc9b0798`; L1 base unchanged. Independent SHA/CRC and four-entry manifest verified, full diff read: only executable change is stricter _held transport validation. Independently replayed 11/11 existing tests and 126/126 mock malformed, alias-format, and duplicate cases; all reject before first query. Numeric format validity is not independent handle origin. Role readings remain sequential, and repeated snapshots do not prove stable continuous process-to-token identity. No signed provider, native access proof, or real Windows operation. Activation always refused (79).
+
+This closes the limited transport defect only. Next missing capability is a release-ready legitimate OS carrier with actual least-privilege process-tree enforcement, and independent protected witness service with genuine authority and local provenance. No native deployment, builds or acceptance; other qualifications remain paused.
