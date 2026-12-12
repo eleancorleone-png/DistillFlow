@@ -1,0 +1,16 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/45895621613d4e5afb8dfd12d10ebf64099c2ebf/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-ops-boundary-native-seams-R1.json",
+  "target_blob": "e8742191e38d1a76a2d4e9d804bc6bc0838f7a35",
+  "verdict": "BOUNDED_STATIC_PASS_OFFLINE_ONLY",
+  "formal_independence": "unverified",
+  "compiled": false,
+  "native": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "notes": [
+    "C projection is 208 bytes with 200-byte expected body. Shape match cannot establish actual consumed authority.",
+    "C# fixed U1 length 33 and raw FILE_ID_INFO bytes preserve exact order. Unbound provider returns null, no path reaches native functions today.",
+    "Witness call follows metadata queries; operational preflight authority, role and held-object lifetimes must therefore come from independently qualified upstream before first API. Runtime trust not inferred."
+  ],
+  "next": "Protected and already authorized consume authority, independently held isolated Windows roles and object scope are real prerequisites. No candidate or V3 operation or account change."
+}
