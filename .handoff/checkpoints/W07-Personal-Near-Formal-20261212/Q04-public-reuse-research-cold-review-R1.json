@@ -1,0 +1,14 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/bdff02bf23edc5c1a18e2e4975c939c2f4abce59/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-public-reuse-four-lane-research-R1.json",
+  "target_blob": "8f96cc73602e6e5453b7b5fc670ceb06809e1909",
+  "verdict": "BOUNDED_RESEARCH_PASS_WITH_FACTUAL_CORRECTION",
+  "formal_independence": "unverified",
+  "native": "not_run",
+  "correction": "immudb can be Go embedded; its use is not blocked by a requirement for a separate service, but by scope/integration and lack of independent original H1 same-object custody. Master BSL and embedding docs cited. SQL Server matrix link corrected.",
+  "refs": [
+    "https://github.com/codenotary/immudb/blob/master/docs/EMBEDDING.md",
+    "https://github.com/codenotary/immudb/blob/master/LICENSE",
+    "https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2022"
+  ],
+  "decision": "Keep reusable Windows/CNG or validated exact Ed25519 dependencies; build only missing sealed role/receipt integration. No host installs or signature production."
+}
