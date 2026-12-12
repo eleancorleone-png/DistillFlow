@@ -1,0 +1,22 @@
+{
+  "candidate": "2dbf5c44decbf60f8ec6b3749a930d90fc69e952",
+  "verdict": "bounded_static_pass_plan_only",
+  "checks": {
+    "inert": true,
+    "zero_effect": true,
+    "native_refs_unbound": true,
+    "no_retry_on_unknown": true,
+    "new_target": true,
+    "preallocation_excludes_seal": true,
+    "seal_excludes_rebuild": true,
+    "no_promotion": true
+  },
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "followup": "Execution edition must explicitly budget and authorize pre-seal authoritative preallocation readback separately from the sole post-seal observation.",
+  "windows_run": false,
+  "issued_authority": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
