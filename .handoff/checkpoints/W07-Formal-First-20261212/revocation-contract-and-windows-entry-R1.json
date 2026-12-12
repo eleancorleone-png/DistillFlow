@@ -1,0 +1,50 @@
+{
+  "baseline_implementation": "e0aae74160220710e32d6971ed7be6199f5b9e59",
+  "measurement_contract": {
+    "ref": "becc14e1834c00df772185a169ffd6d1df919fe4",
+    "blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+    "sources": [
+      "https://github.com/eleancorleone-png/DistillFlow/blob/becc14e1834c00df772185a169ffd6d1df919fe4/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L594-L619",
+      "https://github.com/eleancorleone-png/DistillFlow/blob/becc14e1834c00df772185a169ffd6d1df919fe4/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L654-L686",
+      "https://github.com/eleancorleone-png/DistillFlow/blob/becc14e1834c00df772185a169ffd6d1df919fe4/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1474-L1481"
+    ],
+    "expanded_native_signing_contract": "not_located_in_prior_scoped_search; lack unwaived"
+  },
+  "dispositions": {
+    "at_use": "Determine current effective authority at exact use from applicable authoritative timeline. Later actual uses evaluated separately.",
+    "revoked_before_first_need": "fail_evidence_or_permission",
+    "ambiguous_effective_order": "insufficient_evidence; do not infer grant or revocation order",
+    "pending_request_then_effect": "Fixture reproduction only; pending is not itself proof of effective order and target fence alone does not prove contract timing. No live promotion.",
+    "post_effective_revocation": "No new effect permitted; preserve independently established violation; no historical evidence rewrite."
+  },
+  "windows_readonly": {
+    "host_type": "original_windows",
+    "powershell_language_mode": 3,
+    "service_query": "Get-Service specified project prefixes; only visible matches",
+    "project_service_matches": 0,
+    "project_services_running": 0,
+    "known_witness_present": true,
+    "known_witness_enabled": false,
+    "compile_staging_acl_status": "read",
+    "compile_staging_admin_allow_full": true,
+    "compile_staging_system_allow_full": true,
+    "host_modified": false,
+    "limited_scope": "Visible SCM names with three project prefixes, one exact disabled test principal, one exact compile staging DACL. Not exhaustive; staging is not custody. No effective token, host write, service start, ETW, or role separation proved.",
+    "previous_custody_acl_commit": "b293d9f9bbd313ce8f8e894a749b437ab8b79703",
+    "invocation_note": "First read-only attempt failed because its exception classification used a method restricted in this PowerShell language mode. Replaced with property-only classification/SDDL inspection; no escalation."
+  },
+  "admission": {
+    "status": "HOLD",
+    "candidate_can_proceed": "source/review only in current formal scope",
+    "requirements": [
+      "Pin expanded native signing contract before interpretation of remaining gates.",
+      "Independently retained latest authority and custody references not writable or resettable by candidate or shared Owner recovery.",
+      "Show bound live observer, and independently prove whether use precedes effective withdrawal. Missing or concurrent ordering never allows official claim.",
+      "On a future qualified Windows entry verify exact service identity and separately controlled custody; project-based service name and ACL shape do not substitute for this."
+    ]
+  },
+  "official_windows_reference": "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights",
+  "new_keys": 0,
+  "contacts": 0,
+  "formal_accepted": false
+}
