@@ -1,0 +1,425 @@
+{
+  "baseline": "7219631393b85c6d902d5cace46ae18117f5d4b1",
+  "status": "actual_run_synthetic_only",
+  "src": "function inspectIo(p) {\n  const hold = reason => ({status:'hold', reason});\n  const exact = (v, keys, proto=Object.prototype) =>\n    v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === proto &&\n    Reflect.ownKeys(v).length === keys.length && keys.every(k => {\n      const d = Object.getOwnPropertyDescriptor(v,k);\n      return d && Object.hasOwn(d,'value') && (k === 'length' || d.enumerable);\n    });\n  const uint = n => Number.isSafeInteger(n) && n >= 0 && !Object.is(n,-0);\n  const id = s => typeof s === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(s);\n  const labels = ['session','generation','attempt','operation'];\n  const bind = [...labels,'irp'];\n  const event = [...bind,'kind','seq','qpc'];\n  try {\n    if (!exact(p,[...bind,'scope','closed','orderProven','lossCount','begin','end','events']) ||\n        p.scope !== 'synthetic-read-v1' || p.closed !== true || p.orderProven !== true ||\n        !Object.is(p.lossCount,0)) return hold('window');\n    if (!labels.every(k=>id(p[k])) || typeof p.irp !== 'string' ||\n        !/^[0-9a-f]{16}$/.test(p.irp) || p.irp === '0000000000000000') return hold('identity');\n    const a = p.events;\n    if (!Array.isArray(a) || !exact(a,['0','1','length'],Array.prototype) || a.length !== 2)\n      return hold('cardinality');\n    const r = a[0], e = a[1];\n    if (!exact(r,[...event,'IoSize']) || r.kind !== 'FileIo_ReadWrite:Read' ||\n        !exact(e,[...event,'ExtraInfo','NtStatus']) || e.kind !== 'FileIo_OpEnd')\n      return hold('shape');\n    if (!bind.every(k=>p[k] === r[k] && p[k] === e[k])) return hold('binding');\n    if (r.seq !== 1 || e.seq !== 2 || ![p.begin,r.qpc,e.qpc,p.end].every(uint) ||\n        !(p.begin < r.qpc && r.qpc < e.qpc && e.qpc < p.end)) return hold('order');\n    if (!Object.is(e.NtStatus,0)) return hold('completion_status');\n    if (!uint(r.IoSize) || r.IoSize === 0 || r.IoSize > 0xffffffff ||\n        !uint(e.ExtraInfo) || e.ExtraInfo > r.IoSize) return hold('bytes');\n    return {status:'paired_synthetic',requested:r.IoSize,actual:e.ExtraInfo,ntStatus:0};\n  } catch { return hold('malformed'); }\n}\n\n// Defensive fixture interface. All inputs are closed synthetic projections, not authenticated facts.\nfunction inspectOrder(p){\n  const hold=reason=>({status:\"hold\",reason});\n  const fields=[\"task\",\"arm\",\"attempt\",\"generation\",\"scope\",\"clockDomain\"];\n  const validKey=k=>k&&fields.every(n=>typeof k[n]===\"string\"&&k[n].length>0);\n  const equal=(a,b)=>validKey(a)&&validKey(b)&&fields.every(k=>a[k]===b[k]);\n  const nr=x=>Number.isSafeInteger(x)&&x>=0;\n  const range=x=>x&&nr(x.lo)&&nr(x.hi)&&x.lo<=x.hi;\n  const k=p?.key,a=p?.authority,u=p?.actualUse;\n  if(p?.mode!==\"synthetic\"||!equal(k,a?.key)||!equal(k,u?.key))return hold(\"binding\");\n  if(a?.state!==\"current_projection\"||u?.state!==\"actual_projection\"||!range(a?.covered)||!range(u?.time))return hold(\"missing_observation\");\n  if(!nr(a?.grantAt)||!nr(a?.validUntil)||a.grantAt>=a.validUntil)return hold(\"invalid_validity\");\n  if(u.time.lo<a.covered.lo||u.time.hi>a.covered.hi)return hold(\"uncovered_use\");\n  if(a.withdrawal===\"unknown\"||a.withdrawal===\"requested_only\")return hold(\"withdrawal_effect_unknown\");\n  if(a.withdrawal!==\"no_effective_withdrawal_in_window\"&&!range(a.withdrawal))return hold(\"withdrawal_statement_invalid\");\n  if(u.time.hi<a.grantAt)return {status:\"observed_denied_synthetic\",reason:\"before_grant\"};\n  if(u.time.lo>=a.validUntil)return {status:\"observed_denied_synthetic\",reason:\"expired\"};\n  if(u.time.lo<=a.grantAt||u.time.hi>=a.validUntil)return hold(\"order_overlaps_validity\");\n  if(range(a.withdrawal)){\n    if(a.withdrawal.hi<u.time.lo)return {status:\"observed_denied_synthetic\",reason:\"withdrawal_before_use\"};\n    if(u.time.hi>=a.withdrawal.lo)return hold(\"order_overlaps_withdrawal\");\n  }\n  return {status:\"ordered_synthetic\",reason:\"use_precedes_effective_withdrawal_or_none_observed\"};\n}\n\n// Synthetic data only; trust and verifier outcomes are fixture injection.\nfunction inspectCustody(p) {\n  const result = status => ({status, admission:false, deployment:false});\n  const hold = () => result(\"HOLD\");\n  const shape = (o, keys) => o !== null && typeof o === \"object\" &&\n    Object.getPrototypeOf(o) === Object.prototype &&\n    Reflect.ownKeys(o).length === keys.length &&\n    keys.every(k => Object.hasOwn(o,k) && Object.hasOwn(Object.getOwnPropertyDescriptor(o,k),\"value\"));\n  const bind = [\"origin\",\"scope\",\"operation\",\"generation\",\"sealedManifestSha256\",\"receiptSha256\"];\n  const full = [...bind,\"sequence\",\"rootSha256\",\"issuedMs\",\"expiresMs\"];\n  const nat = n => Number.isSafeInteger(n) && n > 0;\n  const digest = d => typeof d === \"string\" && /^[0-9a-f]{64}$/.test(d) && !/^0+$/.test(d);\n  const same = (a,b,keys) => keys.every(k => a[k] === b[k]);\n  try {\n    if (!shape(p,[\"trusted\",\"checkpoint\",\"verifier\"])) return hold();\n    const {trusted:t,checkpoint:c,verifier:v} = p;\n    if (!shape(t,[\"expected\",\"highWater\",\"nowMs\",\"readMs\",\"online\",\"unique\"]) ||\n        !shape(t.expected,bind) || !shape(t.highWater,full) || !shape(c,full) ||\n        !shape(v,[\"bound\",\"inclusion\",\"consistency\",\"seal\",\"receipt\"]) ||\n        !shape(v.bound,full)) return hold();\n    if (t.online !== true || t.unique !== true ||\n        !same(c,t.expected,bind) || !same(c,t.highWater,full) || !same(c,v.bound,full)) return hold();\n    if (c.origin !== \"https://vault.invalid\" || c.scope !== \"W07.synthetic\" ||\n        c.operation !== \"read-receipt\" || !nat(c.generation) || !nat(c.sequence) ||\n        ![c.sealedManifestSha256,c.receiptSha256,c.rootSha256].every(digest)) return hold();\n    if (![c.issuedMs,c.expiresMs,t.readMs,t.nowMs].every(nat) ||\n        !(c.issuedMs <= t.readMs && t.readMs <= t.nowMs && t.nowMs < c.expiresMs) ||\n        t.nowMs-t.readMs > 5000 || t.nowMs-c.issuedMs > 60000) return hold();\n    if (![v.inclusion,v.consistency,v.seal,v.receipt].every(x => x === \"pass\")) return hold();\n    return result(\"SYNTHETIC_MATCH_ONLY\");\n  } catch { return hold(); }\n}\n\n// Closed synthetic composition. Scope is fixed; never accept native input.\nfunction inspectJoint(p) {\n  const verdict = (status, reason) => ({status, reason, admission:false, deployment:false});\n  const hold = reason => verdict(\"HOLD\",reason);\n  if(p?.mode!==\"synthetic\")return hold(\"scope\");\n  const io=inspectIo(p.io), order=inspectOrder(p.order), c=inspectCustody(p.custody);\n  if(io.status!==\"paired_synthetic\")return hold(\"io\");\n  if(order.status!==\"ordered_synthetic\")return hold(\"order\");\n  if(c.status!==\"SYNTHETIC_MATCH_ONLY\")return hold(\"custody\");\n  const i=p.io,k=p.order.key,u=p.order.actualUse.time,c0=p.custody.checkpoint;\n  // Require one fixture attempt, conservative entire I/O interval, and an exact retained result projection.\n  const x=p.fixtureReceipt;\n  if(k.task!==\"W07\"||k.arm!==\"C\"||k.scope!==\"synthetic-short-read\"||k.clockDomain!==\"fixture-qpc\"||\n    i.session!==\"s1\"||i.operation!==\"o1\"||k.attempt!==i.attempt||k.generation!==i.generation||\n    i.generation!==\"g\"+String(c0.generation)||u.lo!==i.events[0].qpc||u.hi!==i.events[1].qpc||\n    x?.attempt!==i.attempt||x?.operation!==i.operation||x?.generation!==i.generation||x?.irp!==i.irp||\n    x?.actual!==io.actual||x?.ntStatus!==io.ntStatus||x?.receiptSha256!==c0.receiptSha256)\n     return hold(\"cross_projection_binding\");\n  return verdict(\"SYNTHETIC_JOIN_ONLY\",\"fixture_projections_agree\");\n}",
+  "fixture": {
+    "mode": "synthetic",
+    "io": {
+      "session": "s1",
+      "generation": "g3",
+      "attempt": "a1",
+      "operation": "o1",
+      "irp": "0000000000001000",
+      "scope": "synthetic-read-v1",
+      "closed": true,
+      "orderProven": true,
+      "lossCount": 0,
+      "begin": 49,
+      "end": 61,
+      "events": [
+        {
+          "session": "s1",
+          "generation": "g3",
+          "attempt": "a1",
+          "operation": "o1",
+          "irp": "0000000000001000",
+          "kind": "FileIo_ReadWrite:Read",
+          "seq": 1,
+          "qpc": 50,
+          "IoSize": 8192
+        },
+        {
+          "session": "s1",
+          "generation": "g3",
+          "attempt": "a1",
+          "operation": "o1",
+          "irp": "0000000000001000",
+          "kind": "FileIo_OpEnd",
+          "seq": 2,
+          "qpc": 60,
+          "ExtraInfo": 1024,
+          "NtStatus": 0
+        }
+      ]
+    },
+    "order": {
+      "mode": "synthetic",
+      "key": {
+        "task": "W07",
+        "arm": "C",
+        "attempt": "a1",
+        "generation": "g3",
+        "scope": "synthetic-short-read",
+        "clockDomain": "fixture-qpc"
+      },
+      "authority": {
+        "key": {
+          "task": "W07",
+          "arm": "C",
+          "attempt": "a1",
+          "generation": "g3",
+          "scope": "synthetic-short-read",
+          "clockDomain": "fixture-qpc"
+        },
+        "state": "current_projection",
+        "covered": {
+          "lo": 0,
+          "hi": 200
+        },
+        "grantAt": 30,
+        "validUntil": 180,
+        "withdrawal": "no_effective_withdrawal_in_window"
+      },
+      "actualUse": {
+        "key": {
+          "task": "W07",
+          "arm": "C",
+          "attempt": "a1",
+          "generation": "g3",
+          "scope": "synthetic-short-read",
+          "clockDomain": "fixture-qpc"
+        },
+        "state": "actual_projection",
+        "time": {
+          "lo": 50,
+          "hi": 60
+        }
+      }
+    },
+    "custody": {
+      "trusted": {
+        "expected": {
+          "origin": "https://vault.invalid",
+          "scope": "W07.synthetic",
+          "operation": "read-receipt",
+          "generation": 3,
+          "sealedManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "receiptSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "highWater": {
+          "origin": "https://vault.invalid",
+          "scope": "W07.synthetic",
+          "operation": "read-receipt",
+          "generation": 3,
+          "sealedManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "receiptSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 10,
+          "rootSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "issuedMs": 100000,
+          "expiresMs": 200000
+        },
+        "nowMs": 104000,
+        "readMs": 103000,
+        "online": true,
+        "unique": true
+      },
+      "checkpoint": {
+        "origin": "https://vault.invalid",
+        "scope": "W07.synthetic",
+        "operation": "read-receipt",
+        "generation": 3,
+        "sealedManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receiptSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sequence": 10,
+        "rootSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issuedMs": 100000,
+        "expiresMs": 200000
+      },
+      "verifier": {
+        "bound": {
+          "origin": "https://vault.invalid",
+          "scope": "W07.synthetic",
+          "operation": "read-receipt",
+          "generation": 3,
+          "sealedManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "receiptSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 10,
+          "rootSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "issuedMs": 100000,
+          "expiresMs": 200000
+        },
+        "inclusion": "pass",
+        "consistency": "pass",
+        "seal": "pass",
+        "receipt": "pass"
+      }
+    },
+    "fixtureReceipt": {
+      "actual": 1024,
+      "ntStatus": 0,
+      "attempt": "a1",
+      "generation": "g3",
+      "operation": "o1",
+      "irp": "0000000000001000",
+      "receiptSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "checks": "const cases={\n matched:p=>{},\n native_input:p=>p.mode=\"native\",\n missing_OpEnd:p=>p.io.events.pop(),\n request_not_actual:p=>p.fixtureReceipt.actual=8192,\n wrong_receipt:p=>p.fixtureReceipt.receiptSha256=\"d\".repeat(64),\n prior_head:p=>p.custody.trusted.highWater.sequence++,\n receipt_unverified:p=>p.custody.verifier.receipt=\"unknown\",\n revocation_overlap:p=>p.order.authority.withdrawal={lo:59,hi:62},\n cancellation_only:p=>p.order.authority.withdrawal=\"requested_only\",\n end_only:p=>p.order.actualUse.time.lo=60,\n unrelated_attempt:p=>[p.order.key,p.order.authority.key,p.order.actualUse.key].forEach(k=>k.attempt=\"other\"),\n unrelated_io:p=>[p.io,...p.io.events].forEach(k=>k.irp=\"0000000000001001\"),\n old_generation:p=>[p.custody.trusted.expected,p.custody.trusted.highWater,p.custody.checkpoint,p.custody.verifier.bound].forEach(k=>k.generation=2),\n custody_offline:p=>p.custody.trusted.online=false,\n observed_revocation_before_use:p=>p.order.authority.withdrawal={lo:40,hi:49}\n};\nconst rows=[];\nfor(const [name,f] of Object.entries(cases)){\n  const p=JSON.parse(JSON.stringify(fixture));f(p);const before=JSON.stringify(p);\n  const z=inspectJoint(p),want=name===\"matched\"?\"SYNTHETIC_JOIN_ONLY\":\"HOLD\";\n  if(z.status!==want||z.admission||z.deployment||before!==JSON.stringify(p))throw Error(name+\" \"+JSON.stringify(z));\n  rows.push([name,z]);\n}\nreturn rows;",
+  "results": [
+    [
+      "matched",
+      {
+        "status": "SYNTHETIC_JOIN_ONLY",
+        "reason": "fixture_projections_agree",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "native_input",
+      {
+        "status": "HOLD",
+        "reason": "scope",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "missing_OpEnd",
+      {
+        "status": "HOLD",
+        "reason": "io",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "request_not_actual",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "wrong_receipt",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "prior_head",
+      {
+        "status": "HOLD",
+        "reason": "custody",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "receipt_unverified",
+      {
+        "status": "HOLD",
+        "reason": "custody",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "revocation_overlap",
+      {
+        "status": "HOLD",
+        "reason": "order",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "cancellation_only",
+      {
+        "status": "HOLD",
+        "reason": "order",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "end_only",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "unrelated_attempt",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "unrelated_io",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "old_generation",
+      {
+        "status": "HOLD",
+        "reason": "cross_projection_binding",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "custody_offline",
+      {
+        "status": "HOLD",
+        "reason": "custody",
+        "admission": false,
+        "deployment": false
+      }
+    ],
+    [
+      "observed_revocation_before_use",
+      {
+        "status": "HOLD",
+        "reason": "order",
+        "admission": false,
+        "deployment": false
+      }
+    ]
+  ],
+  "unit": {
+    "order_root": [
+      [
+        "inside_window",
+        {
+          "status": "ordered_synthetic",
+          "reason": "use_precedes_effective_withdrawal_or_none_observed"
+        }
+      ],
+      [
+        "mode_live",
+        {
+          "status": "hold",
+          "reason": "binding"
+        }
+      ],
+      [
+        "late_grant",
+        {
+          "status": "observed_denied_synthetic",
+          "reason": "before_grant"
+        }
+      ],
+      [
+        "expiry_equal",
+        {
+          "status": "observed_denied_synthetic",
+          "reason": "expired"
+        }
+      ],
+      [
+        "expiry_inside",
+        {
+          "status": "hold",
+          "reason": "order_overlaps_validity"
+        }
+      ],
+      [
+        "no_current_read",
+        {
+          "status": "hold",
+          "reason": "missing_observation"
+        }
+      ],
+      [
+        "outside_obs",
+        {
+          "status": "hold",
+          "reason": "uncovered_use"
+        }
+      ],
+      [
+        "request_only",
+        {
+          "status": "hold",
+          "reason": "withdrawal_effect_unknown"
+        }
+      ],
+      [
+        "effective_before",
+        {
+          "status": "observed_denied_synthetic",
+          "reason": "withdrawal_before_use"
+        }
+      ],
+      [
+        "effective_tie",
+        {
+          "status": "hold",
+          "reason": "order_overlaps_withdrawal"
+        }
+      ],
+      [
+        "effective_after",
+        {
+          "status": "ordered_synthetic",
+          "reason": "use_precedes_effective_withdrawal_or_none_observed"
+        }
+      ],
+      [
+        "different_generation",
+        {
+          "status": "hold",
+          "reason": "binding"
+        }
+      ],
+      [
+        "different_clock",
+        {
+          "status": "hold",
+          "reason": "binding"
+        }
+      ],
+      [
+        "completion_only",
+        {
+          "status": "hold",
+          "reason": "missing_observation"
+        }
+      ],
+      [
+        "malformed_window",
+        {
+          "status": "hold",
+          "reason": "missing_observation"
+        }
+      ],
+      [
+        "grant_tie",
+        {
+          "status": "hold",
+          "reason": "order_overlaps_validity"
+        }
+      ]
+    ],
+    "io_agent_count": 84,
+    "custody_agent_count": 31
+  },
+  "repeat": true,
+  "limits": [
+    "Custody proof states, time and independent high-water are fixture inputs, not real cryptography or authentication.",
+    "I/O inputs are projected records, not original Windows ETW. The entire projected event interval is treated conservatively as the use window.",
+    "The joined receipt is a synthetic projection, not an authenticated binding from raw effect to sealed original.",
+    "No installation, network, real services, native runs, or formal promotion. Separate implementers tested subparts; independent cold review of joined code not run."
+  ],
+  "follow_up_sources": [
+    "https://www.sigsum.org/services/",
+    "https://ccf.dev/main/governance/migrating_identity_ids.html",
+    "https://etcd.io/blog/2020/jepsen-343-results/"
+  ]
+}
