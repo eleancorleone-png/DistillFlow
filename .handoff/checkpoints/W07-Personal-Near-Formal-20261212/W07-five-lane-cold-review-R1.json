@@ -1,0 +1,16 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/3d63dc611611d4f0dfaaacdd034f42fa43752e50/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-contract-and-replay-R1.json",
+  "blob": "d085ef1597edc51d82caafb11f153eaf919fdd28",
+  "individual_review_request": "GPT-6.3 Astra / High, two new contexts",
+  "verdict": "BOUNDED_STATIC_PASS_NONE_NATIVE_RELEASED",
+  "formal_independence": "unverified",
+  "native_operations": 0,
+  "notes": {
+    "Q01": "Cold Boolean reconstruction: 2112 pre-stop + 474 closing without finish + 325 finish unconfirmed + 161 done = 3072. Of done, 160 are non-success cleanup/handover, one is conditional success. No native or C++ execution.",
+    "Q02": "15/15 root V8 synthetic replay, cold static math checked. Timing reason is not authority or stop-state classifier: retain raw STOP effect independently, 234 is stopped/incomplete stats and not retryable; failed provenance remains HOLD. The 2-tick margin is a local conservative check, not a real-time guarantee.",
+    "Q03_FILE": "No PID suffix applies to first process when multiple processes register the provider; later distinct processes get suffix, not generic registration count. Frozen name never widened; header total not same as file loss counter and path is not held object proof.",
+    "Q03_RT": "Veto only. Full validated same-session same-generation single ProcessTrace replay with registered BufferCallback, complete nonoverlapping serialized callback records and exactly one final PROCESS_RETURN, independently excludes cancellation/early close; otherwise HOLD. Author's 3/3 not re-run by reviewer; not proof of per-buffer provenance.",
+    "Q04": "Matrix proposal only. Use independently selected queryable role token, object-specific rights mapping, and on API failure record access and granted mask unknown rather than claiming denial. Previous root/parent ACL metadata is not effective access or native qualification."
+  },
+  "next": "Only defensively refine the source guards or resolve actual enrollment/custody and exact native bounded authorities. Unknown prior outcomes never generate retries."
+}
