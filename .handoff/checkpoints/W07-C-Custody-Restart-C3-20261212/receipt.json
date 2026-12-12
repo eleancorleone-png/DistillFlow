@@ -1,0 +1,63 @@
+{
+  "id": "DF6-W07-C-Custody-Restart-C3",
+  "scope": "Synthetic Linux tempfile only. No platform credentials, ETW or original machine effects.",
+  "source": {
+    "ref": "1fa03791a834dffeef4960e9a56adcbca4d0b2b2",
+    "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/df6_c3_restart.py",
+    "sha256": "2d295cd4865a5826a7b513cb8e7fa5e611bd278475110ba487df49b2ba3f7bb6",
+    "blob": "87e27629ea7f16fb4e50e2a75f47e79e4cbc2b5b",
+    "exact_readback": true
+  },
+  "precursors": [
+    {
+      "ref": "f447926836e50cb678451690132f5da4bef591b8",
+      "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2a-20261212/custody.cjs"
+    },
+    {
+      "ref": "e02440f587c1e9efc3f0d0a4a6296c1a140b781a",
+      "path": ".handoff/checkpoints/W07-BC-Cold-Joint-IR1-20261212/receipt.json",
+      "blob": "9eb61240968bb5fdb0e7f1f1130b41c99007da28"
+    },
+    {
+      "ref": "504a0e9591bc3bb8c670bd941416787ed9c90d55",
+      "path": ".handoff/checkpoints/Q04-dual-advancement-readback-D2-and-launch-receipt-20261212.md"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "Q04-LocalWitness-Readback-D2.zip",
+      "sha256": "0ccb0455baf80cc0fb055efd714514d2599302122e3499d3b3ff038eabdc08e9",
+      "entry": "readback_d2.py",
+      "entry_sha256": "44536ec2c9af7bb5aaad9505ebe487324233340ac8d0210b3116ed593ff06bb6",
+      "usage": "D2 strict SQLite byte reader and fixture helper functions directly reused. Place beside script."
+    },
+    {
+      "name": "Q04-LocalWitness-Store-D1a.zip",
+      "sha256": "268d3121e03f304dd2bd8ed2bef102cb798bacdd6febe544e3cb4ac0ab3c4472",
+      "usage": "inspected two DB layout only; not invoked or modified"
+    }
+  ],
+  "command": "python3 -I -B df6_c3_restart.py",
+  "test_exit": 79,
+  "actual_run": {
+    "child_readbacks": 60,
+    "counts": {
+      "HISTORICAL_ONLY": 6,
+      "PENDING": 6,
+      "QUARANTINE": 12,
+      "UNAVAILABLE": 36
+    },
+    "dispatch": false,
+    "eligibility": false,
+    "formal": false,
+    "gate": 79,
+    "native": "not_run",
+    "platform": "linux",
+    "provider": "absent",
+    "retry": false,
+    "sqlite": "3.53.1",
+    "status": "HOLD_UNKNOWN"
+  },
+  "coverage": "60/60 expected read results, three lanes x two terminal orders x ten separate-process readbacks. Includes incomplete witness, stale pin, wrong lane, absent witness, post-conflict restart and exact history retention. Not line or platform coverage.",
+  "gaps": "Two temporary files under same account, parent-supplied expected head, no independent provider. No active concurrency, hard crash, both-database rollback with stale external reference, authentication, live clock or boot changes, ETW or W07 qualification. No cross-lane grant. Only quiescent disposable fixtures, not production input. C2a arrival handling stays separate. Reader is restarted; writer stays in parent and closes connections after every write. Independent verification pending."
+}
