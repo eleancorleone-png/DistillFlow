@@ -1,0 +1,19 @@
+{
+  "source": "fd32f38b23c610de53b8f374572458af10273d71",
+  "counts": {
+    "passed": 23,
+    "total": 23,
+    "native": "not_run",
+    "decision": "HOLD",
+    "qualified": false
+  },
+  "basis": {
+    "joined": "c31bcae7f66e702cb033eb09f506ba37e8dca378",
+    "terminal": "29194820102a0e35a96db0ccf2d2b9b884771d80",
+    "file": "2ac025224f3e8fe17e183056dd2b2b1e6a1e7869"
+  },
+  "review_finding": "Earlier independent FILE/RT checks consumed separate projections. RT now computes shape and stop counters from one synthetic row stream and compares retained-index scope plus full stop/seal rows. STOP total is not delta. FILE still lacks direct E2/E3 native bound adapter provenance.",
+  "limits": "Synthetic exact archived source replay; retained index labels do not authenticate Windows originals. No real loss, native effect, authorization, or formal promotion.",
+  "independent_new_composition_review": "not_run",
+  "formal_acceptance": false
+}
