@@ -1,0 +1,24 @@
+{
+  "gate": "HOLD_NATIVE",
+  "round_start": "61105dde282f642c6464b0158caf250fdf527b7a",
+  "original_windows_file_compile": "ed4c5c486510e52bc49a7896e871bbdf48eca63c",
+  "c2a_source": "f447926836e50cb678451690132f5da4bef591b8",
+  "c2a_author": "00fc5ad65d1f62de99c23830d1fab8047e969c98",
+  "c2a_coordinator_replay": {
+    "passed": 670,
+    "native": false
+  },
+  "c2a_independent_closure": "329e3565afd402c944fda2d6264b653f911783c3",
+  "scheduler_event_next": "CHECK_EXTERNAL_ORIGINALS",
+  "remaining": {
+    "A": "distinct-login live token qualification not completed",
+    "B": "external verifier and enrollment",
+    "C": "authentic cross-process proof and durable custody",
+    "D": "five protected store primitives and native production link",
+    "E": "authorized original ETL and positive native LogBuffersLost",
+    "F": "authorized RT same-generation stop/drain and positive native RealTimeBuffersLost",
+    "Q02": "no eligible sealed original or newly authorized acquisition"
+  },
+  "formal_acceptance": false,
+  "native_etw_run": false
+}
