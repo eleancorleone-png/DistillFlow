@@ -1,0 +1,24 @@
+{
+  "candidate": "51910705f49360ec2c2393f7480a1f7a1cc589d0",
+  "verdict": "bounded_offline_pass",
+  "author_and_independent_each": {
+    "original_archives": 2,
+    "c_shape_cases_per_archive": 18,
+    "pin_and_hold_cases_per_archive": 8,
+    "unique_cases": 26
+  },
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "limits": "Input pin equality is not authenticity, same physical attempt, independent authority, or terminal custody. No raw real evidence archived.",
+  "remaining": [
+    "commissioned and independently pinned real backend",
+    "same-attempt raw sender ACK and protected Q01END02 original",
+    "original Windows qualification"
+  ],
+  "status": "HOLD_NO_LINK",
+  "production_link": false,
+  "windows_run": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
