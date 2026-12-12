@@ -1,0 +1,56 @@
+{
+  "startup": "d611c0cde3c44a614080fdcb823a177202d7d9b9",
+  "A": {
+    "actual_readonly": {
+      "schema": "w07.a.native_account_gate.v1",
+      "role_sid_count": 3,
+      "test_logins_disabled": true,
+      "no_direct_admin_membership": true,
+      "service_unregistered": true,
+      "effective_service_token": "not_observed",
+      "logon_rights": "not_verified",
+      "external_independence": "not_verified",
+      "authorized_to_start": false
+    },
+    "next": "separate account versus service-group role comparison; no deployment"
+  },
+  "B": {
+    "receipt": "d99f71dc0981bc3f0fea4210c1691619a376542e",
+    "offline": 240,
+    "replayed_by": "coordinator",
+    "native": false
+  },
+  "C": {
+    "receipt": "8f4acb550b791cffef95db0775c50aab2215f03f",
+    "offline": 153,
+    "replayed_by": "coordinator",
+    "native": false
+  },
+  "D": {
+    "receipt": "b376ee47b73683cd9d33789b921527d1744ab48b",
+    "compiled": "cloud Linux",
+    "defined": 4,
+    "offline": 21,
+    "remaining_store_primitives": 5,
+    "native": false
+  },
+  "E": {
+    "receipt": "50516cead671f0f18da5cb4f1d8a444b2396d598",
+    "compiled": "cloud Linux",
+    "offline": 430,
+    "native": false
+  },
+  "F": {
+    "receipt": "297fcec070062702aced7920838be34c02c86633",
+    "offline": 216,
+    "native": false
+  },
+  "next": {
+    "BC_joint_cold": "started",
+    "DEF": "verify/archive/review; do not infer native effect",
+    "ETW": "not_run; Q02/E/F mutual exclusion"
+  },
+  "formal_acceptance": false,
+  "program_suites_or_batches_distinct": 7,
+  "agent_invocations_so_far": 6
+}
