@@ -1,0 +1,19 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/c7990a3b24b6f816db663d239017d29bcd4c2244/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-defensive-delta-R2.json",
+  "commit": "c7990a3b24b6f816db663d239017d29bcd4c2244",
+  "blob": "dfea59faa9e68f7179660900192cad5272acf088",
+  "verdict": "BOUNDED_STATIC_PASS_HOLD_NATIVE",
+  "scope": "Two fresh context GPT-6.3 Astra / High cold reviews requested; exact component and frozen archive, formal independence unverified.",
+  "operation_count": 0,
+  "Q01": "Local projection does not authenticate anchor and caller-provided chain; decoded bounded fixtures only. release_history_projected_only is not cleanup or proof of independently held original.",
+  "Q02": "WeakMap fixture values not an authoritative source. R2 tests primarily verify decoupling when QPC invalid. Additional main-session run with valid timing 4/4 separately included, not independently cold-replayed; implementation unchanged.",
+  "Q02_supplement": {
+    "source": "function joinedTest(){\n const t=100n; const base=Object.freeze({attempt:'i',generation:'g',frequency:10n,budgetTicks:15n,start:t,begin:t+2n,end:t+4n,stopCall:t+6n,stopReturn:t+8n,sealed:t+10n,stopStatus:0,stopCount:1});\n const cases=[[{},'WINDOW_ONLY','STOPPED'],[{stopStatus:234},'STOP_EFFECT_STATS_INCOMPLETE','STOPPED_INCOMPLETE'],[{stopStatus:5},'UNKNOWN_STOP_EFFECT','UNKNOWN'],[{budgetTicks:11n},'ELAPSED_OVER_BUDGET','STOPPED']];\n for(const [v,reason,effect] of cases){\n  const x=Object.freeze({...base,...v});\n  const m=new WeakMap([[x,Object.freeze({attempt:x.attempt,generation:x.generation,status:x.stopStatus,count:x.stopCount})]]);\n  const r=q02Report(x,m);if(r.reason!==reason||r.stopEffect!==effect||r.rawStopStatus!==x.stopStatus||r.arm||r.retry||r.accepted)throw Error(reason);\n }\n return cases.length;\n}",
+    "passed": 4,
+    "scope": "additional root-only coverage on accepted timing inputs; unchanged candidate; not reviewed by cold reviewer as part of frozen R2 and no real source"
+  },
+  "Q03_FILE": "Seven replayed exact shape cases, 24 refers to author tests. KEEP_* never admits; registration order, file identity and loss provenance remain unverified.",
+  "Q03_RT": "Thirteen locally replayed pinned offline fixtures, no streaming proof. Registered serial BufferCallback + all independently verified provenance and matching pinned upstream needed. Cold source review confirmed fail-closed.",
+  "Q04": "No successful Windows authority claim: API failure unverified, narrow assumed mapping only. Role, token, object, parent effective authority and handle continuity unbound.",
+  "next": "Do not repeat these tests as progress. Actual independent same-attempt original/role custody and scoped native authorization are still missing. No native promotion or extra expense."
+}
