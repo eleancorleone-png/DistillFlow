@@ -22,3 +22,5 @@ Only write documentation within research-papers/research/DF-RESEARCH-001. No mod
 ## Change log
 
 - R0 / 2026-12-10: initial English working manuscript, evidence register, preliminary related-work register, publication gates. Engineering W07 full qualification not established. Author identity and submission pending.
+
+- R1 / 2026-12-12: selected pinned evidence E09–E16 on reference token binding, native dry short read, identity-alias counterexample, synthetic loss reconciliation, and suspended Job diagnostic. Formal gates remain HOLD. Remaining changed artifacts not yet substantively reviewed; R0 baseline remains the lower bound for future intake, deduplicate E09–E16 by blob identity. Related work unchanged.
