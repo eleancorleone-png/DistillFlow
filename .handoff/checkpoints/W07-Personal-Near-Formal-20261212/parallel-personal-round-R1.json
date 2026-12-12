@@ -1,0 +1,74 @@
+{
+  "mode": "personal_local_test",
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "priority": "reuse official and pinned existing artifacts before narrow self-built adapter",
+  "Q01": {
+    "kind": "actual_linux_synthetic_pipe_agent_run",
+    "tests": 97,
+    "source_sha256": "e4242a0e787d5b43779f54a98d79222254425485f22f61a138c4e8855b313324",
+    "scope": "two single-process local anonymous pipe exchanges over toy byte lengths; no real Ollama, HTTP or Windows; no unknown retry; separately held object handles reject mismatched attempt/controller/channel for fixed fixture only",
+    "native_gate": "HOLD_NO_LINK; five protected primitives and same-attempt actual receiver still required",
+    "baseline": "https://github.com/eleancorleone-png/DistillFlow/commit/d12c90dd913e43cb8d39dd11b94d0838e18d5bee"
+  },
+  "Q02": {
+    "fixture": "https://github.com/eleancorleone-png/DistillFlow/blob/8c60f3d5ac435ef116f9ed227a02d0a186cc27d9/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-identified-fixture-packet-R1.json",
+    "original_metadata": "https://github.com/eleancorleone-png/DistillFlow/blob/0e727a4389db8a1df2ea0334daa3b53e1d71aea1/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-original-held-fileid-metadata-R1.json",
+    "windows_exact_candidate": "not_run",
+    "next": "sanctioned staging for the exact 4096-byte sample and per-attempt object identity before native one-shot; no ETW"
+  },
+  "Q03": {
+    "baseline": "https://github.com/eleancorleone-png/DistillFlow/commit/fd32f38b23c610de53b8f374572458af10273d71",
+    "finding": "RT legacy offline composer matched repeated or unrelated second marker at format level; no authority previously granted",
+    "rt_source": "'use strict';\nfunction check(x,w,m) {\n  const hold=reason=>({reason,decision:'HOLD',native:'not_run',authorize:false,dispatch:false,release:false,retry:false,qualified:false});\n  try {\n    const {p,pin,slot,acks,prefix,tail,props,records}=x;\n    if(m.compose.bind(p,pin,slot,acks,prefix,tail,props,records,m).reason!=='COMPOSED_SHAPE_ONLY')return hold('UPSTREAM');\n    if(!w||Object.keys(w).sort().join(',')!=='collector,observer'||w.collector===w.observer)return hold('WITNESS');\n    const eq=(a,b)=>Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>Object.hasOwn(a,i)&&v===a[i]);\n    let n=0;\n    for(const side of ['collector','observer']){\n      const log=tail[side],rows=log.stream.rows.filter(r=>r[3]==='EVENT_IN');\n      n=rows.length;\n      if(!Array.isArray(w[side])||w[side].length!==n||n<1||n>2)return hold('COUNT');\n      for(let i=0;i<n;i++){\n        const [seq,t,g,,ordinal,id]=rows[i];\n        if(ordinal!==i+1||id!=='T_M'+ordinal)return hold('MARKER');\n        const expected=[log.actor,p.scope.attempt,g,log.handle,seq,t,ordinal,pin.provider,pin.process,pin.context,pin.challenge,id,p.bytes];\n        if(!eq(w[side][i],expected))return hold('BIND');\n      }\n    }\n    return hold(n===2?'M1_M2_SHAPE_ONLY':'M1_ONLY_SHAPE');\n  }catch{return hold('MALFORMED');}\n}\nmodule.exports={check};",
+    "test": {
+      "agent_upstream_reuse": 63,
+      "coordinator_isolated_smoke": [
+        [
+          "valid",
+          "M1_M2_SHAPE_ONLY"
+        ],
+        [
+          "single",
+          "M1_ONLY_SHAPE"
+        ],
+        [
+          "dupe",
+          "MARKER"
+        ],
+        [
+          "other",
+          "MARKER"
+        ],
+        [
+          "mismatch",
+          "BIND"
+        ],
+        [
+          "upstream",
+          "UPSTREAM"
+        ]
+      ]
+    },
+    "native": "not_run",
+    "file": "Existing E2/E3 input projections unchanged; actual protected File loss evidence absent; RT still requires original same-generation natural drain."
+  },
+  "Q04": {
+    "checks": 14,
+    "metadata_source_and_tests": "function lint(x) {\n const expected={profile:'A1-O1d',service:'DFW07WitnessC1a',account:'DFW07A1Witness',audit:0x20005,sidType:3,soleRequiredPrivilege:'SeChangeNotifyPrivilege',separateLogonPin:true,ordinaryMatches:1,restrictedMatches:1};\n const valid=x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===Object.keys(expected).length+1&&Object.hasOwn(x,'ordinaryMask')&&Object.keys(expected).every(k=>Object.hasOwn(x,k)&&x[k]===expected[k])&&Number.isInteger(x.ordinaryMask)&&x.ordinaryMask>=0&&x.ordinaryMask<=0xffffffff&&(x.ordinaryMask&0x14)===4;\n return {shapeMatches:valid,decision:'HOLD',compile:false};\n}\nconst x={profile:'A1-O1d',service:'DFW07WitnessC1a',account:'DFW07A1Witness',audit:0x20005,sidType:3,soleRequiredPrivilege:'SeChangeNotifyPrivilege',separateLogonPin:true,ordinaryMatches:1,restrictedMatches:1,ordinaryMask:4};\nconst mutations=[{},{audit:0x20007},{sidType:1},{account:x.service},{separateLogonPin:false},{ordinaryMatches:0},{restrictedMatches:0},{ordinaryMask:0x14},{ordinaryMask:0},{ordinaryMatches:true},{ordinaryMask:2**32+4},{soleRequiredPrivilege:''},{compile:true},{profile:'O1c'}];\nreturn mutations.map((p,i)=>{const a=lint({...x,...p});if(a.shapeMatches!==(i===0)||a.compile||a.decision!=='HOLD') throw Error('case '+i);return a;});",
+    "official": [
+      "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/ns-winsvc-service_sid_info",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/ns-winsvc-service_required_privileges_infow"
+    ],
+    "finding": "Read-only SCM metadata rights and witness service identity are not a compiler identity or a directory-write allowlist; requested privileges list cannot replace actual tokens; five plus two provider stubs remain.",
+    "native": "HOLD; no service, key, rights or compile actions"
+  },
+  "agents": {
+    "requested_count": 3,
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual": "unverified"
+  },
+  "next_common": "Verify a supported Windows personal-scoped writable entry and separate actual least-privilege execution and protected original custody. No fake auth, no capture/wider access or recast formal test."
+}
