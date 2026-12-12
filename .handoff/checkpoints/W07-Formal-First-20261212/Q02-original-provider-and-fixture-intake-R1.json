@@ -1,0 +1,174 @@
+{
+  "status": "actual_original_windows_read_only_metadata_then_synthetic_schema_regression",
+  "baseline": "2018d8725170f889ce94d1ad34243e2f31998f20",
+  "native_provider": {
+    "events": [
+      {
+        "id": 15,
+        "version": 0,
+        "task": "Read",
+        "fields": [
+          "ByteOffset",
+          "Irp",
+          "ThreadId",
+          "FileObject",
+          "FileKey",
+          "IOSize",
+          "IOFlags"
+        ]
+      },
+      {
+        "id": 15,
+        "version": 1,
+        "task": "Read",
+        "fields": [
+          "ByteOffset",
+          "Irp",
+          "FileObject",
+          "FileKey",
+          "IssuingThreadId",
+          "IOSize",
+          "IOFlags",
+          "ExtraFlags"
+        ]
+      },
+      {
+        "id": 24,
+        "version": 0,
+        "task": "OperationEnd",
+        "fields": [
+          "Irp",
+          "ExtraInformation",
+          "Status"
+        ]
+      }
+    ],
+    "analytic_present": true,
+    "analytic_enabled": false,
+    "actual_event_records_read": 0
+  },
+  "scoped_fixture": {
+    "directory_present": true,
+    "existing_entry_deny_only": true,
+    "issuer_deployed": false,
+    "formal_acceptance": false,
+    "compilation_receipt_scope": "68 compile-time checks; previous portable 218 distinct synthetic cases referenced, not repeated",
+    "raw_contents_read": false
+  },
+  "historical_trace_reference": {
+    "path": ".handoff/checkpoints/W07-Q01-Q02-Q04-native-preflight-run-20261209.md",
+    "observed_target_events": 0,
+    "when": "prior actual Windows playback, not rerun"
+  },
+  "schema_test": {
+    "source": "// Schema gate only. Not ETL decoding, capture approval, or effect attribution.\nfunction detectKernelFileProfile(p) {\n  const denied=reason=>({status:\"HOLD\",reason,qualifies_effect:false});\n  const forms={\n    \"15:0\":[\"Read\",\"ByteOffset\",\"Irp\",\"ThreadId\",\"FileObject\",\"FileKey\",\"IOSize\",\"IOFlags\"],\n    \"15:1\":[\"Read\",\"ByteOffset\",\"Irp\",\"FileObject\",\"FileKey\",\"IssuingThreadId\",\"IOSize\",\"IOFlags\",\"ExtraFlags\"],\n    \"24:0\":[\"OperationEnd\",\"Irp\",\"ExtraInformation\",\"Status\"]\n  };\n  if(p?.provider!==\"Microsoft-Windows-Kernel-File\"||p?.meta_only!==true||!Array.isArray(p?.events))return denied(\"profile\");\n  const seen=new Set();\n  for(const e of p.events){\n    if(!Number.isSafeInteger(e?.id)||!Number.isSafeInteger(e?.version))return denied(\"id_version\");\n    const k=e.id+\":\"+e.version, f=forms[k];\n    if(!f||seen.has(k)||!Array.isArray(e.fields)||f[0]!==e.task||JSON.stringify(f.slice(1))!==JSON.stringify(e.fields))return denied(\"schema\");\n    seen.add(k);\n  }\n  if(!seen.has(\"24:0\")||(!seen.has(\"15:0\")&&!seen.has(\"15:1\")))return denied(\"missing_pair_type\");\n  return {status:\"MANIFEST_SCHEMA_RECOGNIZED\",forms:[...seen].sort(),qualifies_effect:false,requires_independent_actual_bytes:true};\n}",
+    "checks": "const cs={current_host_fixture:[p=>{},true],v0_only:[p=>p.events.splice(1,1),true],v1_only:[p=>p.events.shift(),true],missing_end:[p=>p.events.pop(),false],wrong_provider:[p=>p.provider=\"classic-MOF\",false],classic_end_fields:[p=>p.events[2].fields=[\"Irp\",\"ExtraInfo\",\"NtStatus\"],false],future_end_version:[p=>p.events[2].version=1,false],extra_read_field:[p=>p.events[0].fields.push(\"Payload\"),false],reordered_abi:[p=>p.events[1].fields.reverse(),false],duplicate:[p=>p.events.push(p.events[0]),false],wrong_kind:[p=>p.events[2].task=\"Read\",false],numeric_text:[p=>p.events[2].version=\"0\",false],all_types_missing:[p=>p.events.length=0,false],not_metadata:[p=>p.meta_only=false,false]};\nreturn Object.entries(cs).map(([n,[f,allow]])=>{const q=JSON.parse(JSON.stringify(base));f(q);const z=detectKernelFileProfile(q);if((z.status===\"MANIFEST_SCHEMA_RECOGNIZED\")!==allow||z.qualifies_effect!==false)throw Error(n);return[n,z.status]});",
+    "results": [
+      [
+        "current_host_fixture",
+        "MANIFEST_SCHEMA_RECOGNIZED"
+      ],
+      [
+        "v0_only",
+        "MANIFEST_SCHEMA_RECOGNIZED"
+      ],
+      [
+        "v1_only",
+        "MANIFEST_SCHEMA_RECOGNIZED"
+      ],
+      [
+        "missing_end",
+        "HOLD"
+      ],
+      [
+        "wrong_provider",
+        "HOLD"
+      ],
+      [
+        "classic_end_fields",
+        "HOLD"
+      ],
+      [
+        "future_end_version",
+        "HOLD"
+      ],
+      [
+        "extra_read_field",
+        "HOLD"
+      ],
+      [
+        "reordered_abi",
+        "HOLD"
+      ],
+      [
+        "duplicate",
+        "HOLD"
+      ],
+      [
+        "wrong_kind",
+        "HOLD"
+      ],
+      [
+        "numeric_text",
+        "HOLD"
+      ],
+      [
+        "all_types_missing",
+        "HOLD"
+      ],
+      [
+        "not_metadata",
+        "HOLD"
+      ]
+    ],
+    "profile": {
+      "provider": "Microsoft-Windows-Kernel-File",
+      "meta_only": true,
+      "events": [
+        {
+          "id": 15,
+          "version": 0,
+          "task": "Read",
+          "fields": [
+            "ByteOffset",
+            "Irp",
+            "ThreadId",
+            "FileObject",
+            "FileKey",
+            "IOSize",
+            "IOFlags"
+          ]
+        },
+        {
+          "id": 15,
+          "version": 1,
+          "task": "Read",
+          "fields": [
+            "ByteOffset",
+            "Irp",
+            "FileObject",
+            "FileKey",
+            "IssuingThreadId",
+            "IOSize",
+            "IOFlags",
+            "ExtraFlags"
+          ]
+        },
+        {
+          "id": 24,
+          "version": 0,
+          "task": "OperationEnd",
+          "fields": [
+            "Irp",
+            "ExtraInformation",
+            "Status"
+          ]
+        }
+      ]
+    }
+  },
+  "blocker": "No same-attempt original Kernel-File Read15/OperationEnd24 pair and independent actual returned bytes were available in the checked sources. Public classic MOF conventions do not establish native manifest runtime semantics. A schema match cannot authorize ETW acquisition or close measurement.",
+  "next": "Use a qualified independently held original, or pursue the already drafted one-shot calibrated acquisition only when its exact generation, write limits, stop authority and evidence custody are independently established and specifically approved. No repeat of deny-only preflight.",
+  "host_changes": 0,
+  "formal": "HOLD"
+}
