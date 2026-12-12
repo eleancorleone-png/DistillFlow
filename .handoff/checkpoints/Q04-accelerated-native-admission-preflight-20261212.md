@@ -1,0 +1,7 @@
+# Q04 accelerated iteration: original-host admission preflight
+
+Owner resumed only Windows least-privilege executor and independent authorization/custody. Preserve Q01–Q03 and other lanes paused; CAR paused. Baselines: NC05 H2 `a893afe3edf717877710c27cbe68be4332696447`, custody R2a `4dadb05000acceddb0fc7136e4b0d3ab284eedb2`, witness L1a `88c5333cdb75f7ff43aaac6b5ccca2d7e6e83dd0`. No change to formal or personal acceptance requirements.
+
+`actual_run`: connected original Windows; single read-only metadata probe exited 0. Managed filesystem profile read-only; PowerShell ConstrainedLanguage; process integrity label S-1-16-8192 (Medium, not evidence of standard/nonadministrator rights). Exact intended old compile-staging directory exists and reports non-protected DACL. Exact named planned `LocalWitnessService` not registered by that name (not a global service search). Not an admission, isolation or deployment test.
+
+`blocked` for native effect: no supported writable scoped carrier, protected output root or commissioned independent witness is verified in this entry. Native compile, launch, install, account/ACL changes and protected data access `not_run`. Do not bypass the read-only policy. Candidate and benign functional tests can run in approved independent offline workspace; they do not promote native qualifications or prove identity. New unattended schedules not enabled. Responsible negative controls are limited to product denial, expiry, role separation, shutdown and recovery invariants with fixed synthetic inputs, not exploitation.
