@@ -1,0 +1,18 @@
+{
+  "scope": "actual Linux C++17 runtime of synthetic FILE projections; no Windows native execution or ETW",
+  "baseline": "65ed7623ffc6188d73a3a2b5a0357cf90f9a4726",
+  "runtime_harness_cpp": "// Actual C++17 execution of the exact staged FILE dispatch source.\n#include \"dispatch.cpp\"\n#include <cstdlib>\n#include <iostream>\nnamespace df6::q03_file_dispatch {\ntemplate<std::size_t N> void put(Bytes<N>& d,unsigned i,u32 v){\n for(unsigned j=0;j<4;++j)d.at(i+j)=std::uint8_t(v>>(8*j));\n}\nbool probe(Kind k,unsigned mutation){\n const u32 mode=static_cast<u32>(k);\n Plan p{{{9},{10},{11},{12}},k,{{Lane::file,{1},{2},{3},{4},{5},100,300},{6},{7},{8},mode}};\n Copy a{p.scope,{{p.profile.pins,p.profile.controller,1,0,125,155},p.profile.actual_path},1,mode};\n auto& x=a.view.record;\n put(x.stop,0,1024); x.stop[24]=5; put(x.stop,64,mode); put(x.stop,88,1);\n put(x.stop,92,2); put(x.stop,96,3); put(x.header,16,3000); put(x.header,32,mode);\n put(x.header,36,2); put(x.header,44,8); put(x.header,48,1); put(x.header,264,2000);\n put(x.header,276,3);\n if(mutation==1){put(x.stop,96,0);put(x.header,276,0);}\n if(mutation==2)put(x.stop,100,1);\n if(mutation==3)put(x.stop,64,mode^0x20800);\n if(mutation==4)put(x.header,32,mode^0x20800);\n if(mutation==5)put(x.header,48,2);\n if(mutation==6)put(x.header,276,2);\n if(mutation==7)x.status=234;\n Copy b=a;b.view.record.reader=p.profile.observer;\n if(mutation==8)b.scope.lease={};\n if(mutation==9)a.scope.attempt={};\n if(mutation==10)b.view.actual_path={2};\n if(mutation==11)a.stop_calls=2;\n if(mutation==12)b.requested^=0x20800;\n if(mutation==13)b.view.record.pins.generation={6};\n if(mutation==14)b.view.record.after_stop++;\n if(mutation==15)b.view.record.stop[112]++;\n if(mutation==16)p.scope.boot=b.scope.boot=a.scope.boot=p.scope.host;\n if(mutation==17)p.kind=Kind::none;\n if(mutation==18)a.view.record.pins.lane=Lane::rt;\n const auto g=mutation==19?check(p,a,a):check(p,a,b);\n return !g.authorize&&!g.qualified&&!g.release&&!g.retry&&g.reason==\n (mutation>1?Outcome::rejected:mutation==1?Outcome::no_file_loss:\n k==Kind::sequential?Outcome::e2_consistency_only:Outcome::e3_consistency_only);\n}\n}\nint main(){\n using namespace df6::q03_file_dispatch;\n int n=0;\n for(const auto k:{Kind::sequential,Kind::private_in_proc})\n   for(unsigned i=0;i<20;i++){\n    if(!probe(k,i)){std::cerr<<\"failed \"<<static_cast<u32>(k)<<\" \"<<i<<\"\\n\";return EXIT_FAILURE;}\n    ++n;\n   }\n std::cout<<\"{\\\"cases\\\":\"<<n<<\",\\\"fixed_routes\\\":2,\\\"real_etw\\\":false,\\\"accepted\\\":false}\\n\";\n}\n",
+  "actual_result": [
+    "W07-Q03-FILE-Dispatch-R1-20261212/dispatch.cpp 67add7b87c54673daf3c15a4da11b8963f3ea9f2",
+    "W07-Q03-FILE-Private-Mode-E3-20261212/private_file.cpp 83cd7da7d28050ce6f8f9e0c458144e4e707a8bd",
+    "W07-Q03-FILE-Closed-Loss-E2-20261212/reconcile.cpp ec26f24503b26c1b858d85703ea12175e68f5edb",
+    "W07-Q03-FILE-Dispatch-R1-20261212/runtime-check.cpp c68ed2102dbac5a7b628edd1e064e96ea5ad5f04",
+    "g++ (Debian 14.2.0-19) 14.2.0",
+    "{\"cases\":40,\"fixed_routes\":2,\"real_etw\":false,\"accepted\":false}",
+    "{\"cases\":40,\"fixed_routes\":2,\"real_etw\":false,\"accepted\":false}"
+  ],
+  "notes": "Both E2/E3 normal, zero, rejections and source-copy alias cases ran using exact unmodified archived production adapter; second build uses undefined-behavior sanitizer. Same 40 cases each build, not 80 unique. Not proof of native original, positive counter actuality, observer independently controlled, or acceptance.",
+  "native": "not_run",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
