@@ -1,0 +1,45 @@
+{
+  "id": "Q04-K-LOCAL-01",
+  "state": "PLAN_ONLY_UNAPPROVABLE_WITH_UNVERIFIED_ACTORS",
+  "scope": "Q04 NC05 personal-only, same-host administrator not external independent",
+  "native": "not_run",
+  "base_observer_review": "https://github.com/eleancorleone-png/DistillFlow/blob/c0f2e8c4ddacf2309d7bbc6ba6822d83e29076ed/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-C-LOCAL-01-cold-review.json",
+  "H1_review": "https://github.com/eleancorleone-png/DistillFlow/blob/014e479999ff6d0864e33a002f73f377b489fd73/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-branch-C-retention-cold-review-R1.json",
+  "option": {
+    "existing_custodian_design_role": "Q04.Custody.01",
+    "proposed_new_identity_if_separately_scoped": "DFW07Q4Cust01",
+    "proposed_slot_label": "Q04-NC05-RB-01.seal",
+    "actual_local_role": null,
+    "actual_protected_parent": null,
+    "actual_sealing_authority": null,
+    "prior_effect": "unknown",
+    "operation_if_ready": "One revocable designation of existing separately verified custodian, no permission or system registration by itself; H1 readback retention is separate.",
+    "excludes": [
+      "account creation",
+      "actual delegation or rights modification",
+      "writing a receipt",
+      "sampling",
+      "NC05 dispatch",
+      "V3 compile",
+      "rollback effects"
+    ]
+  },
+  "D1a": {
+    "source": "https://github.com/eleancorleone-png/DistillFlow/blob/6d202f11a8cc121af7ed483c07f9f737cf637245/.handoff/checkpoints/Q04-accelerated-D1a-witness-actual-run-20261212.md",
+    "reuse": "conceptual store/readback pattern, not issuance or authority; fixed synthetic consume not reusable as H1"
+  },
+  "D2": {
+    "source": "https://github.com/eleancorleone-png/DistillFlow/blob/6d202f11a8cc121af7ed483c07f9f737cf637245/.handoff/checkpoints/Q04-dual-advancement-readback-D2-and-launch-receipt-20261212.md",
+    "reuse": "challenge/head/reference read-only protocol; no permission, sealing, authenticated actual provenance or independent Windows actor"
+  },
+  "required": [
+    "Independent enrollment and verified actual principal/capability for custodian, separately from candidate/executor, observer and issuer as scoped",
+    "exact independently held protected parent identity and non-journal storage authority",
+    "verify candidate cannot modify, replace, delete or delegate; sealed object is not writable even by append path afterward",
+    "retention and explicit effective revocation and recovery owner",
+    "uniquely pinned receipt scope and source, separately authorized readback; reject public echo",
+    "cannot establish external independence with shared administrator or recovery"
+  ],
+  "for_unknown": "One authoritative lookup of original attempt only; never retry, fill evidence, choose near match, or synthesize receipt.",
+  "review": "pending"
+}
