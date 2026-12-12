@@ -1,0 +1,29 @@
+{
+  "schema": "df_w07_q04_owner_route_decision_v1",
+  "task_id": "DF6-W07-Q04-NATIVE-COMMISSIONING-REMEDIATION-001",
+  "baseline": {
+    "carrier": "20cde826b228b4eb18efd21266e11f8acfc1226e",
+    "w07_native_ingress": "31081088c0be39a7467a34380d6556e36f2eb190",
+    "frozen_v3_sha256": "4ecef8171ae2989841004a12a41a8f12cf8dabea6305c9d92ba161318ff83112"
+  },
+  "decision": "APPROVED_DESIGN_SEPARATE_OWNER_ORIGIN_CHARACTERIZATION_ONLY",
+  "track": "Q04-PERSONAL-CARRIER-CHAR-NC05-v1",
+  "scope": {
+    "preparation": true,
+    "source_and_inert_offline_checks": true,
+    "live_owner_approval": false,
+    "native_execution": false,
+    "compiler_commands": false,
+    "service_key_account_acl_changes": false,
+    "acceptance": false,
+    "changes_to_frozen_contract": false
+  },
+  "limits": {
+    "exact_fixture": "NC05 only; all production/V3 inputs outside scope",
+    "proposed_max": "3 inert starts, 12 separately bound slots, absolute grant plus 30-second aggregate cap with 10-second shutdown/reap reserve; no re-use; not an authorization",
+    "stop": "HOLD_NO_EFFECT if provider under existing authority, pinned inert helper, held isolated canaries, actual qualified principals and independent custody cannot be proved",
+    "next_owner_decision": "Approval to run the exact isolated no-compiler fixture is separate, only after a release-pinned auditable and independently reviewed package exists."
+  },
+  "parallel": "Q01–Q03 continue independently",
+  "formal_standard": "unchanged"
+}
