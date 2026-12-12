@@ -1,0 +1,9 @@
+# Q04 original Windows single short-command identity verification
+
+Owner explicitly approved identity-only, short-lived enable of one dedicated role, output-based identity proof, then disable. Preserves original failed run `55c56ae882b03d0ba1daa8d39b22e69a43fe703c` and diagnosed input-length defect `343bfe03a3d63c91d79d7c2038685571286cdd68`. Did not broaden logon rights, run a compiler or write test data.
+
+`actual_run`, original Windows, run `8eff78eb15944611ba3d3f57bffc1b70`: approved administrative caller only set short-lived in-memory credential and cleanup for one ordinary lab identity. Checked existing protected lab object pin and signed Windows inbox identity binary; fixed 50-character command; explicit standard stream handling; one process-start attempt. Child actually started, exited 0, returned matching expected SID (raw SID not recorded), no native exception. Both test accounts read back disabled and the owned process closed; all three leaves empty. No experimental service, compiler, ACL writes or Candidate started. Time limit and cleanup are bounded in this scope only.
+
+`qualified` **identity-only** for that one executor identity and invocation. No proof of custodian login, other token attributes/effective ACL, continuous isolation, NC05, compile, witness or formal/personal acceptance. Both command length and stdin handling differed from the prior attempt, so successful run does not identify a unique historical root cause. Next scope, only under separately valid authorization: one reviewed protected short-command synthetic create-only bilateral ACL experiment with role identities and cleanup, not general host permissions.
+
+Owner's general process preference is to consult Microsoft first-party Windows docs before Windows work; preserve source/limit and applicability where used.
