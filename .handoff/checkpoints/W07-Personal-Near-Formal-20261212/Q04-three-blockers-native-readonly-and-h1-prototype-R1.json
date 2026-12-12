@@ -1,0 +1,31 @@
+{
+  "state": "HOLD_NO_EFFECT_PENDING_COLD_REVIEW",
+  "profile": "personal_local_test",
+  "baseline": "b6b904b26c53b8b0075c82ee8bfdbcf74068d37b",
+  "identity": {
+    "option": "dedicated standard Windows local SAM principal for single-purpose custodian, separate from Observer/executor/issuer/registrar; proposed, not created or authorized",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/ad/local-user-accounts",
+    "required": "Authenticate actual identity/role, least privilege, scoped rights and recovery boundary. No reuse of old disabled or historical service by inference."
+  },
+  "storage": {
+    "archive": "https://github.com/eleancorleone-png/DistillFlow/blob/d6469d546df0d2ac5b001bf6da2058a908a73a9b/.handoff/checkpoints/Q04-native-lab-bootstrap-owner-admin-20261212.md",
+    "previous_Custody": "Modify reported historically; not accepted as an immutable slot",
+    "candidate_new_leaf": "ReceiptSeal-01",
+    "actual_readonly_original_windows": "PROGRAMDATA=DIR\r\nLAB_ROOT=DIR\r\nROOT_DACL_READ=UNKNOWN_OR_DENIED\r\nCANDIDATE_NEW_LEAF=NOT_FOUND",
+    "interpretation": "Current connector did not obtain root DACL; root existence and leaf name check do not establish identity, effective rights or protection. No filesystem or host configuration changes.",
+    "reference": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info"
+  },
+  "defensive_prototype": {
+    "source": "'use strict';\n// Q04 H1 synthetic Ed25519 receipt format. No filesystem other than module load.\n// RFC 8032 public TEST seed; the key is not secret and cannot authenticate a real actor.\nconst {createPrivateKey,createPublicKey,sign,verify,createHash}=require('node:crypto');\nconst seed='9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60';\nconst pub='d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a';\nconst sk=createPrivateKey({key:Buffer.from('302e020100300506032b657004220420'+seed,'hex'),format:'der',type:'pkcs8'});\nconst pk=createPublicKey({key:Buffer.from('302a300506032b6570032100'+pub,'hex'),format:'der',type:'spki'});\nconst F=['profile','attempt','challenge','held_identity','authority','observer','custodian','retention_slot','content_sha256'];\nconst fixed={schema:'DFW07-Q04-H1-SYNTHETIC-R1',scope:'SYNTHETIC_ONLY'};\nconst pin=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)&&!/^0+$/.test(x);\nconst shape=(x,fields)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k));\nconst encoded=r=>Buffer.from(JSON.stringify([r.schema,r.scope,...F.map(k=>r[k]),r.len,r.eof]),'utf8');\nfunction inspect(anchor, rawBytes, packet){\n const out=status=>({status,native:'not_run',real_authority:false,origin_verified:false,custody_verified:false,dispatch:false,release:false,retry:false});\n if(!shape(anchor,F)||!shape(packet,['record','sig'])||!shape(packet.record,['schema','scope',...F,'len','eof']))return out('SHAPE');\n const r=packet.record;\n if(r.schema!==fixed.schema||r.scope!==fixed.scope)return out('SCOPE');\n if(!F.every(k=>pin(anchor[k])&&pin(r[k])&&r[k]===anchor[k])||r.observer===r.custodian)return out('BINDING');\n if(!Buffer.isBuffer(rawBytes)||rawBytes.length!==33||r.len!==rawBytes.length||r.eof!==true||\n    createHash('sha256').update(rawBytes).digest('hex')!==anchor.content_sha256)return out('BYTES');\n if(typeof packet.sig!=='string'||!/^[0-9a-f]{128}$/.test(packet.sig)||!verify(null,encoded(r),pk,Buffer.from(packet.sig,'hex')))return out('SIGNATURE');\n return out('SYNTHETIC_SIGNATURE_MATCH_ONLY');\n}\nfunction test(){\n const raw=Buffer.from('DF6-W07/Q04/NC05/KNOWN-SAMPLE/U1\\n','ascii');\n const a=Object.fromEntries(F.map((k,i)=>[k,(i+1).toString(16).repeat(64)]));\n a.content_sha256=createHash('sha256').update(raw).digest('hex');\n const r={...fixed,...a,len:raw.length,eof:true};\n const packet=x=>({record:x,sig:sign(null,encoded(x),sk).toString('hex')});\n const p=packet(r);\n let n=0;\n function check(an,b,x,status) {\n   const t=inspect(an,b,x);\n   if(t.status!==status||t.origin_verified||t.real_authority||t.custody_verified||t.release||t.retry||t.dispatch)throw Error(n+':'+JSON.stringify(t));\n   n++;\n }\n check(a,raw,p,'SYNTHETIC_SIGNATURE_MATCH_ONLY');\n for(const k of F){\n   check({...a,[k]:'a'.repeat(64)},raw,p,'BINDING');\n   check(a,raw,packet({...r,[k]:'a'.repeat(64)}),'BINDING');\n }\n const b=Buffer.from(raw);b[0]^=1;\n check(a,b,p,'BYTES');\n check(a,raw,packet({...r,eof:false}),'BYTES');\n check(a,raw,packet({...r,len:32}),'BYTES');\n check(a,raw,packet({...r,scope:'NATIVE'}),'SCOPE');\n check(a,raw,{...p,sig:(p.sig[0]==='a'?'b':'a')+p.sig.slice(1)},'SIGNATURE');\n const merged={...a,custodian:a.observer};\n check(merged,raw,packet({...r,...merged}),'BINDING');\n check(a,raw,{...p,extra:true},'SHAPE');\n return {tests:n,native:'not_run',release:false,uses_public_test_key:true};\n}\nmodule.exports={inspect,test};\nif(require.main===module)console.log(JSON.stringify(test()));\n",
+    "result": {
+      "tests": 26,
+      "native": "not_run",
+      "release": false,
+      "uses_public_test_key": true
+    },
+    "sha": "60961eadcb7499c4633b147d4a3684a782eafb520621139785a2ad007c3b9018",
+    "reference": "https://www.rfc-editor.org/rfc/rfc8032#section-7.1",
+    "limit": "Actual cryptographic execution only over synthetic known bytes using a public test key. Not a credential, proof of Windows isolation, append-only file, protected seal, authority or actual readback."
+  },
+  "next": "One separately scoped read-only evaluation of the exact root, parent/immutability conditions and effective rights using an already authorized identity. If none, require explicit separately reviewed permission for the exact metadata read. No account, directory, key or service provisioning, NC05, compile or proof of formal external independence."
+}
