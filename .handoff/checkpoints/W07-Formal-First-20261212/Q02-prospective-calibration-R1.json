@@ -1,0 +1,115 @@
+{
+  "id": "Q02-PROSPECTIVE-CAL-01",
+  "type": "new prospective draft; no historical evidence reconstruction",
+  "baseline": [
+    "b737e01a1db1c62983ed83010758e6adc73d4114",
+    "82d24e205f12d5162a71887974840a3c34b11b71",
+    "d7de91f8ae1a8f80f19f30b3ee4f921aa0eaadf2"
+  ],
+  "encoding": "Versioned canonical bytes, duplicate/unknown keys rejected. Exact original hashes; unsigned drafts and references are not authorization. Time and counters preserve integer precision.",
+  "records": {
+    "envelope": [
+      "schema",
+      "kind",
+      "attempt_id",
+      "host_pin",
+      "boot_pin",
+      "nonce",
+      "sequence",
+      "signed_at",
+      "signer_role",
+      "enrollment_ref",
+      "payload",
+      "signature"
+    ],
+    "intent": {
+      "timing": "independently durable before any effect",
+      "required": [
+        "synthetic_only",
+        "Q02_F0",
+        "contract_sha256",
+        "profile_sha256",
+        "producer_build_sha256",
+        "permitted_marker_spec_sha256",
+        "separate_authority_and_custody_refs",
+        "warrant_ref",
+        "expiry",
+        "revocation_epoch",
+        "one_use_ledger_ref",
+        "generation_policy_ref",
+        "protected_root_ref",
+        "retention_ref",
+        "exclusive_conflict_group",
+        "max_total_write_bytes",
+        "max_terminal_elapsed_ticks",
+        "clock_frequency",
+        "max_closed_bytes",
+        "max_buffers",
+        "bounds_proof_ref",
+        "sole_manual_terminal_proof_ref",
+        "crash_containment_ref",
+        "custody_preflight_ref",
+        "cleanup_or_quarantine_ref"
+      ]
+    },
+    "closed_manifest": {
+      "timing": "after future actual independently observed terminal",
+      "required": [
+        "intent_sha256",
+        "generation_ref",
+        "two_observed_marker_qpcs",
+        "observer_seal_ref",
+        "terminal_receipt_ref",
+        "terminal_stats_ref",
+        "held_object_volume_and_file_ids",
+        "byte_length",
+        "original_sha256",
+        "ordered_raw_buffer_and_event_commitments",
+        "clock_header",
+        "loss_counters",
+        "cleanup_disposition"
+      ]
+    },
+    "custody_readback": {
+      "timing": "independent readback of that original",
+      "required": [
+        "intent_sha256",
+        "manifest_sha256",
+        "generation_ref",
+        "protected_root_ref",
+        "held_object_volume_and_file_ids",
+        "byte_length",
+        "original_sha256",
+        "independent_stream_commitments",
+        "non_alias_proof_ref",
+        "retention_receipt_ref",
+        "readback_ref",
+        "ledger_ordinal"
+      ]
+    },
+    "notice": [
+      "intent_sha256",
+      "manifest_sha256",
+      "custody_readback_sha256",
+      "original_sha256"
+    ]
+  },
+  "hard_gate": "No start until independent native proof of enforced aggregate pre-effect resource bounds, unique same-generation manual terminal, crash-safe preservation/cleanup, and protected independent original custody. Future metadata completion means precheck only. No unknown-effect retry, repeat STOP, or implicit release.",
+  "frozen_inner_limits": {
+    "F0": "2df19fc7b5f4ea692ab3a92f3957bd5c79e1b560d0e988b3d9e71bfa3cc30c72",
+    "max_closed_bytes": "2097152",
+    "max_buffers": "256",
+    "scope": "calibration only; not actual FileIO or acceptance"
+  },
+  "official": [
+    "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew"
+  ],
+  "review_model_requested": "GPT-6.3 Astra / High",
+  "actual_model_and_effort": "unverified",
+  "native": "not_run",
+  "status": "HOLD_NOT_ARMABLE",
+  "dispatch": false,
+  "formal_acceptance": false
+}
