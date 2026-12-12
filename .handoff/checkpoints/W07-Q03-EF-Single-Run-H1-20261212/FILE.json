@@ -1,0 +1,45 @@
+{
+  "id": "W07-EF-H1-Q03_FILE",
+  "profile": "personal_local_test",
+  "scope": "single attempt synthetic metadata only",
+  "source": {
+    "commit": "2ecb2c81ee1767e30405a3ce152397f99ab61be2",
+    "sha256": "ed49729f9786eaf61e80e90e2a822b12530fa5a2950072f1bae173124f22f7ee",
+    "readback_equal": true
+  },
+  "dependencies": {
+    "interlock": {
+      "commit": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+      "sha256": "fcb3bd83e9b0030fba57da5902565acf2953a6bb5db4455f727607235845fbd2"
+    },
+    "file": {
+      "e2_receipt": "ed4c5c486510e52bc49a7896e871bbdf48eca63c",
+      "scope": "projected E2 positive only; no E2 execution"
+    }
+  },
+  "actual_run": "Dot Cloud Linux, Node v24.24.0, caller injected archived modules; author first run and exact archived source replay agree; not additive coverage",
+  "result": {
+    "lane": "Q03_FILE",
+    "cases": {
+      "FILE_SHAPE_ONLY": 1,
+      "BUSY_OR_UNCERTAIN": 10,
+      "UNKNOWN": 17,
+      "CAP_OR_PROVIDER": 6,
+      "MODE": 1,
+      "PRIVATE_FILE_E2_MODE_MISMATCH": 1,
+      "FILE_SEAL_OR_COUNTER": 7
+    },
+    "total": 43,
+    "native": "not_run",
+    "qualified": false
+  },
+  "limits": "Distinct synthetic labels and exact shape are not independent signatures, authenticated custody, resource enforcement, unique generations, or complete historical evidence. R1 transition is hypothetical, does not lock or release native slots. Input JSON projections are illustrative, not admission records. No synthetic count is native.",
+  "counter": "Only STOP.LogBuffersLost projected alongside E2 shape and same object/readback labels. No raw ETL, genuine STOP, SDK invocation or evidence authentication.",
+  "blocked": "Private in-proc scope feasible in principle for FILE, but the requested private mode does not match E2 profile. No enforced aggregate storage or single STOP proof, original sealing or independent readback.",
+  "independent_review": "not_run",
+  "etw": "not_run",
+  "owner_action": "none_now",
+  "dispatch": false,
+  "retry": false,
+  "formal_acceptance": false
+}
