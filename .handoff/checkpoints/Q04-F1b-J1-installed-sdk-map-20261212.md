@@ -1,0 +1,6 @@
+# F1b-J1 read-only original Windows SDK import map
+- Header pinned at c6b62f3d4fae6aaf73aaa9185fc51889fb5caf29 / .handoff/checkpoints/Q04-F1b-Job-Custody-J1-20261212/empty_job.h.
+- Windows SDK 10.0.22621.0 x64, observed on original Windows. CompareObjectHandles and BCryptGenRandom declarations present; advapi32.lib and bcrypt.lib present; kernelbase.lib absent in the installed SDK's selected x64 import-library directory.
+- Microsoft-signed DUMPBIN /LINKERMEMBER:2 exit 0 for all four inputs. CompareObjectHandles matches: kernel32.lib 0, OneCore.lib 2, OneCoreUAP.lib 2. BCryptGenRandom matches: Bcrypt.lib 2. These are symbol observations, not a successful target link or runtime import check. Do not pass nonexistent KernelBase.lib merely because a runtime DLL name matches. A future fixed empty-Job fixture should use a documented import library and verify exact link/load under its original-host plan.
+- Microsoft reference: https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-compareobjecthandles
+- No compilation, candidate or test process, Job creation, permissions effect or authorization. J1 remains HOLD: trusted cross-identity same-object handoff and lifecycle proof are missing.
