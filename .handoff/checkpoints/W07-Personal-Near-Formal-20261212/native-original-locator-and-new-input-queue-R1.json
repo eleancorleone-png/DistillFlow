@@ -1,0 +1,114 @@
+{
+  "baseline": "ac56a3885eb0805558a9312ee122ed332ef4a194",
+  "result": {
+    "archives_read": 43,
+    "archives_seen": 43,
+    "deeper_not_read": 1,
+    "entries": 557,
+    "errors": {},
+    "lanes": {
+      "Q01": {
+        "do_not_reuse_historical_run_id": true,
+        "name_hits_not_evidence": 0,
+        "native": "not_run",
+        "new_input_status": "NOT_COLLECTED",
+        "next_work_if_no_qualified_original": "new_receiver_observation",
+        "precondition": "authorized_exact_scope_and_independent_producer",
+        "qualified_original": false,
+        "status": "COVERAGE_INCOMPLETE"
+      },
+      "Q02": {
+        "do_not_reuse_historical_run_id": true,
+        "name_hits_not_evidence": 0,
+        "native": "not_run",
+        "new_input_status": "NOT_COLLECTED",
+        "next_work_if_no_qualified_original": "new_same_attempt_terminal_and_original",
+        "precondition": "authorized_exact_scope_and_independent_producer",
+        "qualified_original": false,
+        "status": "COVERAGE_INCOMPLETE"
+      },
+      "Q03_FILE": {
+        "do_not_reuse_historical_run_id": true,
+        "name_hits_not_evidence": 0,
+        "native": "not_run",
+        "new_input_status": "NOT_COLLECTED",
+        "next_work_if_no_qualified_original": "new_file_lane_original_with_native_loss",
+        "precondition": "authorized_exact_scope_and_independent_producer",
+        "qualified_original": false,
+        "status": "COVERAGE_INCOMPLETE"
+      },
+      "Q03_RT": {
+        "do_not_reuse_historical_run_id": true,
+        "name_hits_not_evidence": 0,
+        "native": "not_run",
+        "new_input_status": "NOT_COLLECTED",
+        "next_work_if_no_qualified_original": "new_realtime_lane_original_with_native_loss",
+        "precondition": "authorized_exact_scope_and_independent_producer",
+        "qualified_original": false,
+        "status": "COVERAGE_INCOMPLETE"
+      },
+      "Q04": {
+        "do_not_reuse_historical_run_id": true,
+        "name_hits_not_evidence": 0,
+        "native": "not_run",
+        "new_input_status": "NOT_COLLECTED",
+        "next_work_if_no_qualified_original": "new_nc05_independent_observer_original",
+        "precondition": "authorized_exact_scope_and_independent_producer",
+        "qualified_original": false,
+        "status": "COVERAGE_INCOMPLETE"
+      }
+    },
+    "may_execute": false,
+    "native": "not_run",
+    "nested_read": 8,
+    "nested_skipped": 0,
+    "q04_design": "pinned_original_design_only",
+    "scope": "top-level W07-named ZIPs in the selected Cloud project workspace; central directory names only, plus one bounded nesting level"
+  },
+  "github_exact_checkpoint_readbacks": [
+    {
+      "lane": "Q01",
+      "ref": "d12c90dd913e43cb8d39dd11b94d0838e18d5bee",
+      "path": ".handoff/checkpoints/W07-Q01-receiver-r21-windows-witness-r2-20261211.md",
+      "sha": "ef879438bd6a5a7ed3077be71ecea057217b21e0",
+      "found": true
+    },
+    {
+      "lane": "Q02",
+      "ref": "ff001746a45e42b281df723b08eda6ee43b8c923",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json",
+      "sha": "5a9bcb09774ae40889ec037106e1553bb418898e",
+      "found": true
+    },
+    {
+      "lane": "Q03",
+      "ref": "431914a6478329bebc516b08834051bcaf939384",
+      "path": ".handoff/checkpoints/W07-Q03-native-entry-source-boundary-20261212.md",
+      "sha": "6ceb8d0eaa4dc829c59178413c64afcb026da56b",
+      "found": true
+    },
+    {
+      "lane": "Q04",
+      "ref": "2bb794bebf01f100a734ccd23b77b50700a53d88",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-NC05-joined-observation-ingress-R1.json",
+      "sha": "b566137f7eef9cdcf00dd7ddf99cde73d606c144",
+      "found": true
+    }
+  ],
+  "tests": {
+    "scenarios": 7,
+    "passed": 7,
+    "scope": "Linux temporary synthetic filename/ZIP fixtures; no native or acceptance evidence"
+  },
+  "files": {
+    "scan.py": {
+      "sha256": "7d765cf86bfa8454354a46ff82225a27b62a80901d7b25195fe9428f6d5796df",
+      "source": "\"\"\"Bounded W07 filename inventory + no-effect acquisition queue. No unzip or host calls.\"\"\"\nimport argparse\nimport hashlib\nimport io\nimport json\nimport os\nfrom pathlib import Path, PurePosixPath\nimport re\nimport stat\nimport zipfile\nfrom concurrent.futures import ThreadPoolExecutor\n\nCAP = 64 * 1024 * 1024\nMEMBERS = 10000\nPIN = \"73ef97b17754776e8ace59218ddc285a9df8a475425b0932b06682d7250a8bb4\"\nRULES = {\n    \"Q01\": (r\"q01end02|receiver.*(?:raw|original|terminal|ack)\", \"new_receiver_observation\"),\n    \"Q02\": (r\"\\.etl$|q02.*(?:raw|original).*terminal\", \"new_same_attempt_terminal_and_original\"),\n    \"Q03_FILE\": (r\"\\.etl$|(?:file.*logbufferslost|logbufferslost.*file)\", \"new_file_lane_original_with_native_loss\"),\n    \"Q03_RT\": (r\"realtimebufferslost|rt.*(?:raw|original).*(?:callback|stop)\", \"new_realtime_lane_original_with_native_loss\"),\n    \"Q04\": (r\"nc05.*(?:observer|observations|witness|terminal|custody)\", \"new_nc05_independent_observer_original\"),\n}\nPREFIX = re.compile(r\"^(?:DF6-W07-|W07-|Q0[1-4]-)\",re.I)\n\ndef inspect(path):\n    try:\n        if path.is_symlink(): return (\"skipped_link\",(),0,0,0)\n        with path.open(\"rb\") as f:\n            s=os.fstat(f.fileno())\n            if not stat.S_ISREG(s.st_mode) or s.st_size>CAP: return (\"size_or_type\",(),0,0,0)\n            with zipfile.ZipFile(f) as z:\n                items=z.infolist()\n                if len(items)>MEMBERS: return (\"member_limit\",(),0,0,0)\n                names=[]\n                opened=skipped=deeper=0\n                nested_budget=16*1024*1024\n                def leaf(x):\n                    return PurePosixPath(x.filename.replace(chr(92),\"/\")).name.casefold()\n                for x in items:\n                    if x.is_dir(): continue\n                    n=leaf(x)\n                    names.append(n)\n                    if not n.endswith(\".zip\"): continue\n                    if opened>=32 or not 0<x.file_size<=min(2*1024*1024,nested_budget):\n                        skipped+=1\n                        continue\n                    nested_budget-=x.file_size\n                    try:\n                        with z.open(x) as nz:\n                            data=nz.read(x.file_size+1)\n                        if len(data)!=x.file_size: raise ValueError(\"wrong_length\")\n                        with zipfile.ZipFile(io.BytesIO(data)) as iz:\n                            inner=iz.infolist()\n                            if len(inner)>MEMBERS: raise ValueError(\"member_limit\")\n                            extra=[leaf(y) for y in inner if not y.is_dir()]\n                            if len(names)+len(extra)>4*MEMBERS: raise ValueError(\"total_member_limit\")\n                            names.extend(extra)\n                            deeper+=sum(v.endswith(\".zip\") for v in extra)\n                        opened+=1\n                    except (OSError, ValueError, RuntimeError, NotImplementedError, zipfile.BadZipFile):\n                        skipped+=1\n                return (\"read\",tuple(names),opened,skipped,deeper)\n    except (OSError, ValueError, zipfile.BadZipFile):\n        return (\"unreadable\",(),0,0,0)\n\ndef run(root):\n    paths=sorted(p for p in root.iterdir() if PREFIX.match(p.name) and p.suffix.lower()==\".zip\")\n    if len(paths)>512: raise ValueError(\"too_many_archives\")\n    with ThreadPoolExecutor(max_workers=4) as pool:\n        results=list(pool.map(inspect,paths))\n    failures={}\n    names=[]\n    for status,members,*_ in results:\n        if status!=\"read\":\n            failures[status]=failures.get(status,0)+1\n        names.extend(members)\n    out={\"scope\":\"top-level W07-named ZIPs in the selected Cloud project workspace; central directory names only, plus one bounded nesting level\",\n         \"archives_seen\":len(paths),\"archives_read\":len(paths)-sum(failures.values()),\n         \"entries\":len(names),\"nested_read\":sum(row[2] for row in results),\"nested_skipped\":sum(row[3] for row in results),\"deeper_not_read\":sum(row[4] for row in results),\n         \"errors\":failures,\"lanes\":{},\"native\":\"not_run\",\"may_execute\":False}\n    for lane,(rule,action) in RULES.items():\n        matches=sum(bool(re.search(rule,n,re.I)) for n in names)\n        status=\"CANDIDATE_NAMES_ONLY\" if matches else (\"COVERAGE_INCOMPLETE\" if failures or not paths or out[\"nested_skipped\"] or out[\"deeper_not_read\"] else \"SCOPED_NAME_MISS\")\n        out[\"lanes\"][lane]={\"name_hits_not_evidence\":matches,\"status\":status,\n            \"qualified_original\":False,\"next_work_if_no_qualified_original\":action,\n            \"new_input_status\":\"NOT_COLLECTED\",\"do_not_reuse_historical_run_id\":True,\n            \"precondition\":\"authorized_exact_scope_and_independent_producer\",\"native\":\"not_run\"}\n    return out\n\ndef verify_design(path):\n    if path is None: return \"not_requested\"\n    if path.is_symlink() or path.name!=\"Q04-NC05-C1.zip\": return \"refused\"\n    try:\n        with path.open(\"rb\") as f: data=f.read(65537)\n    except OSError: return \"unavailable\"\n    return \"pinned_original_design_only\" if len(data)<=65536 and hashlib.sha256(data).hexdigest()==PIN else \"mismatch\"\n\nif __name__==\"__main__\":\n    p=argparse.ArgumentParser()\n    p.add_argument(\"root\",type=Path)\n    p.add_argument(\"--known-design\",type=Path)\n    a=p.parse_args()\n    out=run(a.root)\n    out[\"q04_design\"]=verify_design(a.known_design)\n    print(json.dumps(out,indent=2,sort_keys=True))\n"
+    },
+    "test_scan.py": {
+      "sha256": "44dced6942c98a7f9e11d97725aad2f91ed37bc8ae6743121a38d3423023214a",
+      "source": "import io, tempfile, zipfile\nfrom pathlib import Path\nfrom types import ModuleType\nm=ModuleType('scan')\np=Path(__file__).with_name('scan.py')\nexec(compile(p.read_bytes(),str(p),'exec'),m.__dict__)\ndef zipped(name, data):\n    b=io.BytesIO()\n    with zipfile.ZipFile(b,'w') as z:\n        z.writestr(name,data)\n    return b.getvalue()\nwith tempfile.TemporaryDirectory() as d:\n    root=Path(d)\n    assert m.run(root)['lanes']['Q01']['status']=='COVERAGE_INCOMPLETE'\n    (root/'Q04-test.zip').write_bytes(zipped('nested.zip',zipped('q01end02.bin',b'not an original')))\n    (root/'other.zip').write_bytes(zipped('q02.etl',b'off project'))\n    a=m.run(root)\n    assert a['nested_read']==1 and a['archives_seen']==1\n    assert a['lanes']['Q01']['status']=='CANDIDATE_NAMES_ONLY' and not a['lanes']['Q01']['qualified_original']\n    assert a['lanes']['Q02']['status']=='SCOPED_NAME_MISS' and a['may_execute'] is False\n    (root/'Q02-bad.zip').write_bytes(b'not a zip')\n    a=m.run(root)\n    assert a['errors']=={'unreadable':1} and a['lanes']['Q02']['status']=='COVERAGE_INCOMPLETE'\n    (root/'Q03-over.zip').write_bytes(zipped('nested.zip',b'\\0'*(2*1024*1024+1)))\n    assert m.run(root)['nested_skipped']==1\n    (root/'Q04-NC05-C1.zip').write_bytes(b'not pinned')\n    assert m.verify_design(root/'Q04-NC05-C1.zip')=='mismatch'\nprint('7 scenario checks passed; all held')\n"
+    }
+  },
+  "interpretation": "No qualifying originals identified by the scoped filename inventory. Opaque names, the unexpanded deeper archive, unscoped locations and raw artifact authenticity were not established. The queue is not authorization; new native records must be emitted by the authorized source in a fresh attempt. Existing Q02 1024-byte check remains dry; NC05 ZIP is design only."
+}
