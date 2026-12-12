@@ -1,0 +1,75 @@
+{
+  "review_scope": "Four isolated review workstreams, exact GitHub frozen inputs, static only; fresh reviewer context does not establish formal organizational independence.",
+  "status": "BOUNDED_OFFLINE_ACCEPTANCE_ONLY_ALL_LANES_HOLD_NATIVE",
+  "native_operations_this_review": 0,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "inputs": {
+    "joint": {
+      "ref": "76788aadc4f1bcc636c1efb8d6d000e9cb9af811",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/parallel-evidence-intake-R3.json",
+      "blob": "8cd95c4c92655920f2af9950b54c57530e3f5c93",
+      "display_url": "https://github.com/eleancorleone-png/DistillFlow/blob/76788aadc4f1bcc636c1efb8d6d000e9cb9af811/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/parallel-evidence-intake-R3.json"
+    },
+    "r4": {
+      "ref": "ac56a3885eb0805558a9312ee122ed332ef4a194",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/native-provenance-handoff-R4.json",
+      "blob": "1f179b0cc24deda6792b1d2b51340fd03979b354",
+      "display_url": "https://github.com/eleancorleone-png/DistillFlow/blob/ac56a3885eb0805558a9312ee122ed332ef4a194/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/native-provenance-handoff-R4.json"
+    },
+    "handoffs": {
+      "ref": "aa446dd16bd6d729bf9b58859539b1f02f1621b0",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/parallel-unsigned-materials-and-q04-readiness-R1.json",
+      "blob": "94bd54af681ca07897d479fe92808f6ad2d0db09",
+      "display_url": "https://github.com/eleancorleone-png/DistillFlow/blob/aa446dd16bd6d729bf9b58859539b1f02f1621b0/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/parallel-unsigned-materials-and-q04-readiness-R1.json"
+    },
+    "q4host": {
+      "ref": "6252050001af35e9df41fe57a9aaf85bae325109",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-original-windows-SCM-readback-and-next-gate-R1.json",
+      "blob": "f86ab096543856eaf44147b29c898698260dad8c",
+      "display_url": "https://github.com/eleancorleone-png/DistillFlow/blob/6252050001af35e9df41fe57a9aaf85bae325109/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-original-windows-SCM-readback-and-next-gate-R1.json"
+    },
+    "q4r2": {
+      "ref": "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-readonly-observer-commissioning-prep-R2.json",
+      "blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+      "display_url": "https://github.com/eleancorleone-png/DistillFlow/blob/b8ee832ee371cf3e6ca79977155f04b4bd164d29/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-readonly-observer-commissioning-prep-R2.json"
+    }
+  },
+  "cold_review": {
+    "Q01": {
+      "verdict": "HOLD_NO_LINK",
+      "actual": "Original-host x64 compile-only inert COFF exists; four defined policy functions, five unresolved sealed storage primitives. Not link/run or backend. Zero new Windows runs belongs to the reviewed batches, not all project history.",
+      "compile_review_blob": "8059940681025bce14d26fba4ca4f4cf7744d896",
+      "policy_blob": "4b2209f3453dd5fb9572fc60819921b9624dda4d",
+      "blocker": "Need independently held receiver bytes, ACK, Q01END02 and protected commissioned backend; unknown history only authoritative readback, no redispatch."
+    },
+    "Q02": {
+      "verdict": "HOLD",
+      "actual": "Archive documents native dry ReadFile 1024 (requested 8192 at offset 3072); earlier identical Linux test is distinct. No ETW or independent same-attempt terminal. Synthetic consistent tuple not a live grant.",
+      "native_dry_blob": "5a9bcb09774ae40889ec037106e1553bb418898e",
+      "admission_blob": "5411d1546fef24bac7984283ee6179ee8fb41ce5",
+      "blocker": "Independent issuer/custody, protected same-attempt terminal and original; no dry receipt joined with later STOP."
+    },
+    "Q03": {
+      "verdict": "HOLD_UNSIGNED_FILE_AND_RT",
+      "actual": "Read-only original-Windows source inventory, and separately documented Linux/synthetic checks. No positive native lane losses. Replayed identical cases are not additional new coverage.",
+      "source_boundary_blob": "6ceb8d0eaa4dc829c59178413c64afcb026da56b",
+      "file_dispatch_blob": "67add7b87c54673daf3c15a4da11b8963f3ea9f2",
+      "rt_compose_blob": "894ad210afd4a3033b78e6eb983e5c63b9eb8427",
+      "rt_replay_blob": "68d13d3085de9e72d2efbd6b981cc02c9e4e7737",
+      "blocker": "Both need independently enrolled and authenticated lane custody/authority. FILE needs sealed ETL and positive same-generation LogBuffersLost; RT needs original callbacks, natural drain and positive RealTimeBuffersLost delta. No substitution. Coordinate shared ETW with Q02."
+    },
+    "Q04": {
+      "verdict": "BOUNDED_STATIC_PASS_FOR_OFFLINE_ARCHIVE_ONLY",
+      "native": "HOLD_NO_EFFECT",
+      "R1_cold_review": "https://github.com/eleancorleone-png/DistillFlow/blob/7cb43209332fc83c8730894e30a06764c091cfe4/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-observer-preparation-cold-review-R1.json",
+      "R2_draft": "https://github.com/eleancorleone-png/DistillFlow/blob/b8ee832ee371cf3e6ca79977155f04b4bd164d29/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-readonly-observer-commissioning-prep-R2.json",
+      "R2_blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+      "R2_sha256": "be0151045dd7318358409e83abdb45fa03ee318710926c46ad9572de63bdf14e",
+      "actual": "Historical temporary service current read returned 1060 only for exact archived name. Five bounded proposed effects recorded, none authorized or performed by this review. No V3 compilation.",
+      "blocker": "Real registered observer/custodian, effective non-revoked rights and pinned parent. Before an operational request, independently fix whether and where read evidence may be retained without mutating a forbidden journal. Owner approval alone cannot establish Windows rights."
+    }
+  },
+  "shared": "W07 production readiness cannot be inferred from open-source reuse, offline tests or same-admin bearer evidence. Prior unknown stays readback-only. Keep phase promotions behind exact frozen artifact cold reviews, report results as they complete."
+}
