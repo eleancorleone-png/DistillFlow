@@ -1,0 +1,28 @@
+{
+  "id": "DF6-W07-Q01-Q03-EXTERNAL-INTAKE-X1",
+  "source": {
+    "ref": "c6ee7d21eeb98fc2b9198bd46c3e57f161bffa6c",
+    "blob": "4b2209f3453dd5fb9572fc60819921b9624dda4d",
+    "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/route.cjs",
+    "exact": true
+  },
+  "scope": "personal_local_test",
+  "actual_run": "V8 author run of route.cjs run() via new Function(module,require,source), module={exports:{}}, require={main:null} before archive; archived bytes read back exactly. Node CLI not run.",
+  "assertions": {
+    "passed": 74,
+    "total": 74,
+    "coverage": "new synthetic routing matrix only, no native/line/branch coverage"
+  },
+  "boundary": "Tags represent typed inventory claims only, not authentication. Never send original material to this helper. A complete tag list still yields HOLD. No effect, no retry, no auto-recommission. No new P1/E1 result claimed.",
+  "unknown_history": "Independent readback of prior effects first. Absence in the archive is not evidence of no previous attempt. Resolve unknowns before any new operation.",
+  "none_confirmed": "Once independently established, request missing original inputs or prepare a separately authorized fresh commissioning. Do not require terminal or native loss records before a first run; those belong to later qualification. This is not native preflight or a change in acceptance criteria.",
+  "existing_terminal": "Recover missing historical records from independent retained sources only. No replay, reconstruction or fresh data substituted for history.",
+  "Q01": "HOLD_NO_LINK. Need externally pinned commissioning/build manifest, independent broker inventory and four concrete commissioned backend definitions with ABI pins. P1.diagnose is read-only on existing attempt projections, including protected terminal and consumption records. No credentials, pointers or candidate self-assertions.",
+  "Q03": "HOLD_NO_EFFECT. For each lane require original signed preregistration, effective role separation and two independent same-boot held-root and revocation readbacks. E1.check is fixture-only. A protected retained FILE original with positive LogBuffersLost is not RT same-generation STOP, native callback/drain and positive RealTimeBuffersLost. No simultaneous Q02/FILE/RT ETW.",
+  "native": "not_run",
+  "independent_review": "not_run",
+  "authenticity": "unverified",
+  "qualified": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
