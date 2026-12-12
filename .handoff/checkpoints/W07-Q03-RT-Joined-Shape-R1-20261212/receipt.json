@@ -1,0 +1,21 @@
+{
+  "id": "W07-Q03-RT-Joined-Shape-R1",
+  "source": "e7583ca4ff2491de00d9cf483dddd85de97a5f4e",
+  "prior_seam": "323174e341250e267c2a857c66f818a28c13a761",
+  "basis": {
+    "H1": "7081482c850629f129dd5b92c97a7c170b56ebc6",
+    "F2": "9cb1103b2c9e9af9cfdeca7c7ea882ab753a284f",
+    "interlock": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+    "drain": "784912040e20a7900790a2b87dff7a011db30c88"
+  },
+  "execution": "V8 synthetic author run and exact commit source replay. No native, no branch/code coverage claim.",
+  "counts": {
+    "total": 70,
+    "passed": 70,
+    "native": "not_run",
+    "qualified": false,
+    "decision": "HOLD"
+  },
+  "next": "Independent source review, then source-bound raw Windows control roundtrip and independently witnessed callbacks only after separate admission.",
+  "cannot_infer": "Projected field agreement does not authenticate original bytes, observers, native clocks, retained callbacks, loss, or authorization."
+}
