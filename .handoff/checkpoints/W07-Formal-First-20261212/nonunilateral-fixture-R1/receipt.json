@@ -1,0 +1,158 @@
+{
+  "source": "53f4b031aba20ae24314afd6c492f3b0d1a09742",
+  "scope": "V8 closed alphabet synthetic actual_run; exact archive source replay independently rerun by coordinator",
+  "candidate": {
+    "cases": 35,
+    "appends": 9,
+    "results": [
+      [
+        "replacement genesis",
+        "genesis"
+      ],
+      [
+        "altered domain pin",
+        "genesis"
+      ],
+      [
+        "A alone",
+        "old-votes"
+      ],
+      [
+        "W alone",
+        "old-votes"
+      ],
+      [
+        "repeat A",
+        "old-votes"
+      ],
+      [
+        "false auth",
+        "old-votes"
+      ],
+      [
+        "disagree",
+        "old-votes"
+      ],
+      [
+        "old only",
+        "new-votes"
+      ],
+      [
+        "new only",
+        "old-votes"
+      ],
+      [
+        "old recycled",
+        "new-votes"
+      ],
+      [
+        "same name",
+        "reuse"
+      ],
+      [
+        "issue t",
+        "append"
+      ],
+      [
+        "votes on stale head",
+        "old-votes"
+      ],
+      [
+        "witness unavailable",
+        "offline"
+      ],
+      [
+        "unreadable",
+        "head"
+      ],
+      [
+        "split head",
+        "head"
+      ],
+      [
+        "first spend",
+        "append"
+      ],
+      [
+        "owner rollback",
+        "head"
+      ],
+      [
+        "one domain rollback",
+        "head"
+      ],
+      [
+        "second spend fresh approvals",
+        "spent"
+      ],
+      [
+        "duplicate issue",
+        "reissue"
+      ],
+      [
+        "issue v",
+        "append"
+      ],
+      [
+        "revoke",
+        "append"
+      ],
+      [
+        "pre-revocation restore",
+        "head"
+      ],
+      [
+        "stale revocation view",
+        "rev"
+      ],
+      [
+        "stale witness rev",
+        "rev"
+      ],
+      [
+        "revoked",
+        "revoked"
+      ],
+      [
+        "correction",
+        "append"
+      ],
+      [
+        "correction cannot un-revoke",
+        "revoked"
+      ],
+      [
+        "edit history",
+        "head"
+      ],
+      [
+        "issue w",
+        "append"
+      ],
+      [
+        "verified successor",
+        "append"
+      ],
+      [
+        "unused old epoch",
+        "obsolete"
+      ],
+      [
+        "new epoch issue",
+        "append"
+      ],
+      [
+        "new epoch spend",
+        "append"
+      ]
+    ],
+    "common_rollback_outside_scope": "append",
+    "formal": "HOLD"
+  },
+  "cold_oracle": "f1158602a609b2f9a29d0c36bb2dc3fc6d6bf3b3",
+  "comparison": "Candidate covers live agreement, split-head, old/new votes, stale restore/revocation, appended corrections and sequential single-use; independent oracle additionally covers write order, crash, lost receipts and interleaving not implemented in candidate. Oracle counts are not candidate counts.",
+  "next": "Durable two-domain local synthetic harness with independently persisted heads, fenced one-use consume, crash-between-writes and unknown-response recovery; no live credentials or services in this approval.",
+  "formal_acceptance": false,
+  "native": "not_run",
+  "external_effects": false
+}
