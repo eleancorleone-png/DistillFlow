@@ -1,0 +1,44 @@
+{
+  "owner_disposition": "W07 personal_local_test active first; as close to formal as feasible; frozen formal criteria unmodified",
+  "retains": {
+    "identity_isolation": true,
+    "actual_io_and_independent_local_readback": true,
+    "native_lifecycle_and_terminal": true,
+    "fail_closed": true,
+    "private_originals": true
+  },
+  "formal_gap": "Same host local principal separation does not prove independent control against administrator or common rollback. Other formal requirements are not waived.",
+  "baseline": {
+    "prior_personal_profile": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+    "native_one_read": "485f6c862bc2c7ece4462f407f1465c0b715446d",
+    "previous_fixture_actual_bytes": 13
+  },
+  "actual_native_vm": false,
+  "windows_run": {
+    "candidate_runtime": "not_run",
+    "candidate_source_syntax": "pass",
+    "etw": "not_run",
+    "geometry": {
+      "expected_returned": 1024,
+      "file_size": 4096,
+      "offset": 3072,
+      "requested": 8192
+    },
+    "sample_geometry_only": true,
+    "sample_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+  },
+  "draft_source": "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\ncreate=k.CreateFileW\ncreate.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]\ncreate.restype=w.HANDLE\nmeta=k.GetFileInformationByHandleEx\nmeta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD]\nmeta.restype=w.BOOL\nsize=k.GetFileSizeEx\nsize.argtypes=[w.HANDLE,c.POINTER(c.c_longlong)];size.restype=w.BOOL\nseek=k.SetFilePointerEx\nseek.argtypes=[w.HANDLE,c.c_longlong,c.POINTER(c.c_longlong),w.DWORD]\nseek.restype=w.BOOL\nread=k.ReadFile\nread.argtypes=[w.HANDLE,w.LPVOID,w.DWORD,c.POINTER(w.DWORD),w.LPVOID]\nread.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nif len(sys.argv)!=3 or sys.argv[2]!='PERSONAL_DIAGNOSTIC_NO_ETW': raise SystemExit(31)\nh=create(sys.argv[1],0x80000000,1,None,3,0x00200000,None)\nif not h or h==c.c_void_p(-1).value: raise SystemExit(32)\ndone=None\ntry:\n    tag=(w.DWORD*2)()\n    n=c.c_longlong()\n    if not meta(h,9,tag,c.sizeof(tag)) or tag[0] & (0x10|0x400): raise SystemExit(33)\n    if not size(h,c.byref(n)) or n.value!=4096: raise SystemExit(34)\n    offset=c.c_longlong()\n    if not seek(h,3072,c.byref(offset),0) or offset.value!=3072: raise SystemExit(39)\n    buf=c.create_string_buffer(8192);got=w.DWORD()\n    if not read(h,buf,8192,c.byref(got),None): raise SystemExit(35)\n    after=c.c_longlong()\n    if not size(h,c.byref(after)) or after.value!=4096 or got.value!=1024: raise SystemExit(36)\n    if buf.raw[:1024]!=bytes(1024): raise SystemExit(40)\n    done={'offset':3072,'readfile_calls':1,'requested_bytes':8192,'returned_bytes':got.value,'same_held_handle':True,\n          'size_unchanged':True,'returned_raw_content':False,'native_etw':'not_run'}\nfinally:\n    if not close(h): raise SystemExit(37)\nif not done: raise SystemExit(38)\ndone['close_handle_ok']=True\nprint(json.dumps(done,sort_keys=True))\n",
+  "source_scope": "Core source-only; positional path requires separate pinned launcher/held identity binding and dedicated synthetic fixture; no launch authorization. No input files created or read by this candidate in this round.",
+  "existing_fixture_inventory": {
+    "status": "no_matching_immediate_4096_fixture_in_scoped_known_directories",
+    "not_global_absence": true
+  },
+  "next": {
+    "Q01": "retain actual linkage and receiver witness; local controlled identity, no unapproved dispatch",
+    "Q02": "stage exact zero-filled 4096-byte synthetic fixture in verified scoped writable entry, pin object and run once without ETW; separately commission observation/stop/custody before capture",
+    "Q03": "preserve FILE vs RT and real positive counter, same-generation stop and raw custody; no new capture",
+    "Q04": "reuse existing personal commissioning profile; verify whole compiler tree write scope and local custodian denial before any deployment"
+  },
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
