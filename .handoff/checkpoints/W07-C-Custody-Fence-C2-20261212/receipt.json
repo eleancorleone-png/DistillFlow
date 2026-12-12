@@ -1,0 +1,42 @@
+{
+  "id": "DF6-W07-C-CUSTODY-FENCE-C2",
+  "candidate": {
+    "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2-20261212/custody.cjs",
+    "ref": "d972ecb3f3f04bdf83b10cfd56cc003597fb90c8",
+    "blob": "69ab9ba9b67173c73470080bb22f2c42a00596ae",
+    "exact_readback": true
+  },
+  "references": [
+    {
+      "ref": "504a0e9591bc3bb8c670bd941416787ed9c90d55",
+      "path": ".handoff/checkpoints/Q04-dual-advancement-readback-D2-and-launch-receipt-20261212.md",
+      "blob": "576dbe21eb8780f2fc42aca58c3b0b99e9b8e687"
+    },
+    {
+      "ref": "e925d9fbbbaed76f7375df3f94d1aa891c1fa449",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/receipt.json",
+      "blob": "0ee6150dc8acf8377e593e53278ac8796e079eaa"
+    },
+    {
+      "ref": "c6ee7d21eeb98fc2b9198bd46c3e57f161bffa6c",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212/route.cjs",
+      "blob": "4b2209f3453dd5fb9572fc60819921b9624dda4d"
+    }
+  ],
+  "actual_run": {
+    "passed": 153,
+    "scope": "synthetic_in_memory",
+    "native": "not_run",
+    "authenticity": "unverified",
+    "status": "HOLD",
+    "dispatch": false,
+    "qualified": false
+  },
+  "execution": "V8 run() before upload and after exact pinned GitHub readback (same author). Single suite; CLI not_run.",
+  "coverage": "153/153 fixture assertions across Q01, Q03_FILE, Q03_RT. Not code or native coverage. No original material processed.",
+  "increment": "Opaque terminal tied to exact prior intent, attempt, warrant, lane, boot, generation, original object, epoch and reference head. Missing separate witness or stale binding cannot resolve unknown. Readback distinguishes failed terminal; conflicting terminal quarantines without replacement. No issue/dispatch/retry.",
+  "limitations": "Single-process synchronous fixture. Authority, durable write ordering, memory/host isolation, recovery after restart, cryptography, protected monotone witness, authentic bytes and trusted independent verification not demonstrated. No real credentials, keys, ETW, native action or eligibility. No migration of previous holds. D2 checkpoint and X1 sources are references, not integrated or requalified.",
+  "downstream": "Only independently authenticated existing provider history may be passed to X1. Never forward these synthetic states. Q01 requires held DB generation, durable consumption and protected terminal; FILE requires retained original and LogBuffersLost; RT requires native callback, same-generation STOP, natural drain and RealTimeBuffersLost. Independent review pending.",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
