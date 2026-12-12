@@ -1,0 +1,62 @@
+{
+  "status": "actual_run_read_only_acl_projection",
+  "source": {
+    "storage_format": "NTFS",
+    "distinct_candidates": true,
+    "execution_enabled": false,
+    "custody_enabled": false,
+    "allow_ace_projection": [
+      {
+        "directory": "parent",
+        "allow_bits": [
+          "create_file",
+          "create_dir"
+        ],
+        "inherited": false,
+        "principal_class": "everyone"
+      },
+      {
+        "directory": "parent",
+        "allow_bits": [
+          "create_file",
+          "create_dir"
+        ],
+        "inherited": false,
+        "principal_class": "builtin_users"
+      },
+      {
+        "directory": "execution",
+        "allow_bits": [
+          "create_file",
+          "create_dir",
+          "delete_object"
+        ],
+        "inherited": false,
+        "principal_class": "execution"
+      },
+      {
+        "directory": "custody",
+        "allow_bits": [
+          "create_file",
+          "create_dir",
+          "delete_object"
+        ],
+        "inherited": false,
+        "principal_class": "custody"
+      }
+    ],
+    "effective_access_tested": false,
+    "held_original_tested": false,
+    "mutations": 0
+  },
+  "findings": {
+    "prior_lab_custody_leaf": "not_qualified_as_sealed_storage; candidate allow entries include creation and object deletion; no effective access conclusion",
+    "existing_candidates": "disabled standby only, no token or authority",
+    "lab_root": "no matching allow bits in projected principals; not a security pass",
+    "seal_storage": "unverified; require dedicated protected parent and frozen non-journal original, including parent delete-child and post-seal writer exclusion"
+  },
+  "next": "No-key/no-service exact protected-parent and separate role provisioning package, with live read-only role verification before original readback",
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "source_reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-access-rights-constants"
+}
