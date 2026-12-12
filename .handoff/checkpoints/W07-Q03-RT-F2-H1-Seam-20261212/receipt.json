@@ -1,0 +1,37 @@
+{
+  "check": "Q03 RT F2/H1 seam",
+  "source": "2dbf02b0f1ed5be594066fbbf0f2c41029bbcff1",
+  "sources": {
+    "f2": "9cb1103b2c9e9af9cfdeca7c7ea882ab753a284f",
+    "h1": "7081482c850629f129dd5b92c97a7c170b56ebc6",
+    "interlock": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+    "drain": "784912040e20a7900790a2b87dff7a011db30c88"
+  },
+  "execution": "V8 in-memory synthetic, 16 distinct assertions, exact archive readback replay",
+  "finding": "Historical F2/H1 are independent synthetic tests, not a composable run. One reservation, shared time domain and preserved original pins required. Native no-file requires raw request/readback, not flags alone.",
+  "native_reference": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties#members",
+  "results": {
+    "prior_h1_shape": true,
+    "prior_f2_shape": true,
+    "h1_rejects_reserved": true,
+    "f2_rejects_empty": true,
+    "legacy_timestamps_conflict": true,
+    "legacy_seam_replay_rejects": true,
+    "coherent_full_window_replays": true,
+    "coherent_prefix_matches": true,
+    "old_window_not_same_prefix": true,
+    "expires_before_terminal_rejects": true,
+    "no_file_both_shapes": true,
+    "no_file_offset_required": true,
+    "no_file_readback_required": true,
+    "offset_and_path_conflict": true,
+    "false_offset_rejected": true,
+    "no_target_required": true
+  },
+  "total": 16,
+  "authorized": false,
+  "dispatch": false,
+  "native": "not_run",
+  "qualified": false,
+  "decision": "HOLD"
+}
