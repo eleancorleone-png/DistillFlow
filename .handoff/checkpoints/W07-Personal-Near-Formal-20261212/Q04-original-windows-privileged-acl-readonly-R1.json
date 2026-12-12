@@ -1,0 +1,22 @@
+{
+  "baseline": "42e8ba04862fd11d32366d5de17a0b3ffc9c165c",
+  "profile": "personal_local_test",
+  "status": "ACTUAL_ORIGINAL_WINDOWS_METADATA_READ_ONLY_PENDING_COLD_REVIEW",
+  "operation": "One owner-approved elevated query of the named Q04 isolation root and its direct parent only, existing administrator token confirmed. No recursion or file-content read.",
+  "result_sanitized": "ADMIN_TOKEN=VERIFIED\nPARENT=ACL_READ\nPARENT.OWNER_CLASS=BUILTIN_PRIVILEGED\nPARENT.INHERITANCE_PROTECTED=False\nPARENT.ACES=6\nPARENT.BROAD_MUTATION_ACE_LABEL_MATCHES=2\nROOT=ACL_READ\nROOT.OWNER_CLASS=BUILTIN_PRIVILEGED\nROOT.INHERITANCE_PROTECTED=True\nROOT.ACES=4\nROOT.BROAD_MUTATION_ACE_LABEL_MATCHES=0\nRESULT=EXACT_METADATA_READ_COMPLETE",
+  "meaning": "The root has a protected DACL (does not inherit), four ACEs, and zero matches for the script's enumerated broad-principal names with selected mutation bits. Parent has an unprotected DACL and two heuristic matches. Owner classified as builtin privileged at both. Counts are not a full effective access check; inherit-only flags, restrictions, subject token, ordinal, held file ID and mutation via parent/handles were not proven. No effective writer/immutability or isolation claim.",
+  "not_run": [
+    "native identity role test",
+    "effective authority evaluation",
+    "NC05",
+    "service/start",
+    "V3 compile"
+  ],
+  "changed": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "refs": [
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilea"
+  ]
+}
