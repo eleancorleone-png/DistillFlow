@@ -1,0 +1,55 @@
+{
+  "profile": "personal_local_test",
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "plan": "event-driven known work until blocked; no native ETW or new allowances",
+  "Q01": {
+    "reference": "https://github.com/eleancorleone-png/DistillFlow/commit/7fa1cf1ca3c6065ad063a09013c3a78914c524ff",
+    "candidate_and_test_py": "\"\"\"Q01-P-JOIN-02, python -I -B. Synthetic offline comparison only.\n7fa1cf1: read_current + terminal subset. Not a wire format / Q01END02.\nOrder: floor, before, TX, RX EOF, RX ACK, TX ACK EOF, after.\n\"\"\"\nfrom hashlib import sha256\nfrom struct import pack\n\n# Toy boot, attempt, controller, channel, sender PID/birth, receiver PID/birth,\n# ledger generation, fence, VFS open generation, QPC frequency.\nK=(9,17,28,31,41,42,51,52,61,71,81,1000)\nF=b'TOY-ONLY'.ljust(178,b'.')+b'x'*232\nA=b'TOY-ACK'.ljust(46,b'.')\nT=sha256(b'JOIN-02'+pack('>12Q',*K)+F+A).digest()\nH='HOLD_UNKNOWN'\nM='OFFLINE_CONSISTENT_ONLY'\n\ndef exact(x,y):\n    if type(x) is not type(y): return False\n    if type(y) is tuple:\n        return len(x)==len(y) and all(map(exact,x,y))\n    return x==y\n\ndef join(tx,rx,window):\n    for row,role in ((tx,'TX'),(rx,'RX')):\n        if type(row) is not tuple or len(row)!=8: return H\n        if not exact(row[:6],(role,K,F,A,True,T)): return H\n    if type(window) is not tuple or len(window)!=3: return H\n    for sample in window:\n        if type(sample) is not tuple or len(sample)!=3: return H\n        if not exact(sample[:2],(K,'consumed_here')): return H\n    t=q=1\n    for pair in (window[0][2],window[1][2],tx[6],rx[6],rx[7],tx[7],window[2][2]):\n        if type(pair) is not tuple or len(pair)!=2: return H\n        a,b=pair\n        if type(a) is not int or type(b) is not int or not (t<=a<100 and q<=b<200): return H\n        t,q=a,b\n    return M\n\nif __name__=='__main__':\n    x=('TX',K,F,A,True,T,(3,13),(6,16))\n    y=('RX',K,F,A,True,T,(4,14),(5,15))\n    w=tuple((K,'consumed_here',(i,i+10)) for i in (1,2,7))\n    def sub(r,i,v): return r[:i]+(v,)+r[i+1:]\n    def bad():\n        yield y,x,w\n        yield x,x,w\n        yield None,y,w\n        yield x,y,w[:-1]\n        for i,n in enumerate(K):\n            b=sub(K,i,n+1)\n            yield sub(x,1,b),y,w\n            yield x,sub(y,1,b),w\n            yield sub(x,1,b),sub(y,1,b),tuple(sub(s,0,b) for s in w)\n        for j,v in ((2,F[::-1]),(3,A[::-1]),(4,1),(5,T[:-1]),(5,bytearray(T))):\n            yield sub(x,j,v),y,w\n            yield x,sub(y,j,v),w\n            yield sub(x,j,v),sub(y,j,v),w\n        for i in range(3):\n            yield x,y,sub(w,i,sub(w[i],1,'revoked'))\n            yield x,y,sub(w,i,sub(w[i],0,K[:-1]))\n        for p in ((100,17),(7,200),(5,17),(7,15),(True,17),(7,17.0)):\n            yield x,y,sub(w,2,sub(w[2],2,p))\n        yield x,sub(y,6,(2,14)),w\n        yield x,sub(y,7,(5,13)),w\n        yield sub(x,7,(6,14)),y,w\n    if join(x,y,w)!=M or join(x,sub(y,7,y[6]),w)!=M: raise ValueError('positive')\n    for n,case in enumerate(bad(),1):\n        if join(*case)!=H: raise ValueError(n)\n    print('matched 2; held',n,'; native=false dispatch=false retry=false HOLD_NO_LINK')\n",
+    "actual_linux_output": "matched 2; held 70 ; native=false dispatch=false retry=false HOLD_NO_LINK\n24b5215abe05fd090d91eab4a9c52afd238df0fe66cdf65a16401f615aa6aba7  -",
+    "limits": "2 matching +70 rejected synthetic cases, replayed by coordinator; source identity, durable replay, five protected primitives and live Windows link unproved."
+  },
+  "Q02": {
+    "basis": "ff001746a45e42b281df723b08eda6ee43b8c923",
+    "differential_check_js": "function q02Delta(r,p){\nconst a=r.native_short_read,o=a.observation,m=p.receipt.manifest,d=r.separate_readonly_file_verification,s=r.staging;\nif(!(a.executed_once===true&&a.observed_exit_code===0&&a.metadata_pin_checked===true&&a.manifest_digest_checked===true&&o.readfile_calls===1&&o.same_held_handle===true&&o.size_unchanged===true&&o.close_handle_ok===true&&o.native_etw===\"not_run\"&&m.fixture_bytes===4096&&d.bytes===4096&&s.bytes===4096&&s.sha256===d.sha256&&s.sha256===m.fixture_sha256&&m.offset===3072&&m.request===8192&&m.expected===1024&&o.offset===m.offset&&o.requested_bytes===m.request&&o.returned_bytes===m.expected&&p.native_source.includes(\"buf=c.create_string_buffer(8192)\")))throw Error(\"wrong baseline\");\nconst n=Math.min(m.request,d.bytes-o.offset),b=new Uint8Array(m.request),legacy=()=>b.subarray(0,n).every(x=>x===0),check=(got,pos)=>got===n&&pos===o.offset+n&&legacy()&&b.subarray(n).every(x=>x===165);\nconst oldNoCopy=legacy();b.fill(165);const newNoCopy=check(n,d.bytes);\nb.fill(0,0,n);const good=check(n,d.bytes),bad=[check(n,3072),check(n,4095),check(n,4097),check(n-1,d.bytes),check(n+1,d.bytes),check(m.request,d.bytes)];\nlet missed=0;for(let i=0;i<b.length;i++){b[i]^=165;missed+=+check(n,d.bytes);b[i]^=165}\nif(!oldNoCopy||newNoCopy||!good||bad.some(Boolean)||missed)throw Error(\"oracle\");\nreturn {oldNoCopy,newNoCopy,good,boundaryRejected:bad.length,singleByteFaultsRejected:b.length-missed,scope:\"synthetic_only\",native_rerun:false,etw:false,accept:false}\n}",
+    "actual_synthetic_replay": {
+      "oldNoCopy": true,
+      "newNoCopy": false,
+      "good": true,
+      "boundaryRejected": 6,
+      "singleByteFaultsRejected": 8192,
+      "scope": "synthetic_only",
+      "native_rerun": false,
+      "etw": false,
+      "accept": false
+    },
+    "new_candidate_py": "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\ncreate=k.CreateFileW\ncreate.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]\ncreate.restype=w.HANDLE\nmeta=k.GetFileInformationByHandleEx\nmeta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD]\nmeta.restype=w.BOOL\nsize=k.GetFileSizeEx\nsize.argtypes=[w.HANDLE,c.POINTER(c.c_longlong)];size.restype=w.BOOL\nseek=k.SetFilePointerEx\nseek.argtypes=[w.HANDLE,c.c_longlong,c.POINTER(c.c_longlong),w.DWORD]\nseek.restype=w.BOOL\nread=k.ReadFile\nread.argtypes=[w.HANDLE,w.LPVOID,w.DWORD,c.POINTER(w.DWORD),w.LPVOID]\nread.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nif len(sys.argv)!=5 or sys.argv[2]!='PERSONAL_DIAGNOSTIC_NO_ETW': raise SystemExit(31)\nimport re\nif not re.fullmatch('[0-9a-f]{16}',sys.argv[3]) or not re.fullmatch('[0-9a-f]{32}',sys.argv[4]): raise SystemExit(41)\nexpected=(int(sys.argv[3],16),bytes.fromhex(sys.argv[4]))\nclass FileIdInfo(c.Structure):\n    _fields_=[('volume',c.c_uint64),('id',c.c_ubyte*16)]\ndef held_id():\n    i=FileIdInfo()\n    if not meta(h,18,c.byref(i),c.sizeof(i)): raise SystemExit(42)\n    return (i.volume,bytes(i.id))\nh=create(sys.argv[1],0x80000000,1,None,3,0x00200000,None)\nif not h or h==c.c_void_p(-1).value: raise SystemExit(32)\ndone=None\ntry:\n    tag=(w.DWORD*2)()\n    n=c.c_longlong()\n    if not meta(h,9,tag,c.sizeof(tag)) or tag[0] & (0x10|0x400): raise SystemExit(33)\n    if not size(h,c.byref(n)) or n.value!=4096: raise SystemExit(34)\n    if held_id()!=expected: raise SystemExit(43)\n    offset=c.c_longlong()\n    if not seek(h,3072,c.byref(offset),0) or offset.value!=3072: raise SystemExit(39)\n    buf=c.create_string_buffer(8192);c.memset(buf,165,8192);got=w.DWORD()\n    if not read(h,buf,8192,c.byref(got),None): raise SystemExit(35)\n    after=c.c_longlong()\n    if not size(h,c.byref(after)) or after.value!=4096 or got.value!=1024: raise SystemExit(36)\n    if held_id()!=expected: raise SystemExit(44)\n    now=c.c_longlong()\n    if not seek(h,0,c.byref(now),1) or now.value!=4096: raise SystemExit(45)\n    if buf.raw[:1024]!=bytes(1024) or buf.raw[1024:]!=bytes([165])*7168: raise SystemExit(40)\n    done={'offset':3072,'readfile_calls':1,'requested_bytes':8192,'returned_bytes':got.value,'same_held_handle':True,\n          'size_unchanged':True,'returned_raw_content':False,'native_etw':'not_run'}\nfinally:\n    if not close(h): raise SystemExit(37)\nif not done: raise SystemExit(38)\ndone['close_handle_ok']=True\nprint(json.dumps(done,sort_keys=True))\n",
+    "limits": "The zero-initialization failure is a synthetic discriminating test point only, not an observed native failure. Already-run 1024 Windows read remains valid in original stated scope. New candidate, independent ETW origin and same-generation STOP not run."
+  },
+  "Q03": {
+    "file": "https://github.com/eleancorleone-png/DistillFlow/blob/898ac4904f8f1f0fb399f99dfbe4f124d77b8e06/.handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212/runtime-receipt.json",
+    "realtime": "https://github.com/eleancorleone-png/DistillFlow/blob/6de0f51572508615a76466ecc8b5c3c2bca7a300/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q03-RT-exact-dependency-replay-R1.json",
+    "limits": "FILE 40 unique cases each build, RT 63 exact-source replay. No Windows capture, original or positive native counter."
+  },
+  "Q04": {
+    "library_original_name": "Q04-NC05-C1.zip",
+    "original_sha256": "73ef97b17754776e8ace59218ddc285a9df8a475425b0932b06682d7250a8bb4",
+    "runtime_projection_harness_c": "#include \"NC05-C1.h\"\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    if (nc05_activation_gate()!=79) return EXIT_FAILURE;\n    unsigned cases=0;\n    for (uint64_t i=1;i<=12;i++) {\n        nc05_diagnostic d=nc05_describe(i);\n        if (d.hold!=79 || memcmp(d.tag,\"NC05-H01\",8)!=0) return EXIT_FAILURE;\n        for (unsigned k=0;k<32;k++) if(d.preview[k]) return EXIT_FAILURE;\n        printf(\"%u %u %u %u %u %u %u\\n\",d.ord,d.gen,d.object,d.op,d.mask,d.nbytes,d.outcome);\n        ++cases;\n    }\n    for(unsigned i=0;i<245;i++){\n        uint64_t v=i==0?0:i+12;\n        nc05_diagnostic d=nc05_describe(v), expected={0};\n        expected.hold=79;\n        if(memcmp(&d,&expected,sizeof(d))!=0)return EXIT_FAILURE;\n        ++cases;\n    }\n    nc05_diagnostic a=nc05_describe(UINT64_MAX), e={0};e.hold=79;\n    if(memcmp(&a,&e,sizeof(a))!=0)return EXIT_FAILURE;\n    printf(\"runtime=%u\\n\",cases+1);\n    return 0;\n}",
+    "actual_linux_projection": {
+      "activation": "HOLD_NO_EFFECT",
+      "host_processes_started": 0,
+      "native_C11_projection_cases": 258,
+      "objects": 9,
+      "original_members_hash_verified": 5,
+      "original_profile_rows_matched": 12,
+      "sequence_after_slots": [
+        4,
+        8
+      ],
+      "starts": 3,
+      "windows_runtime": "not_run"
+    },
+    "original_topology": "qualified controller starts generation 1; generation 1 starts generation 2 after sealed slot 4; generation 2 starts generation 3 after sealed slot 8. Prior sibling-only F1 does not meet topology.",
+    "limits": "C11 diagnostic descriptors match original profile; no start, runtime configuration, write authorization, service, or compiler operation on original Windows. Authenticated source and custody still missing. Review cannot promote V3."
+  }
+}
