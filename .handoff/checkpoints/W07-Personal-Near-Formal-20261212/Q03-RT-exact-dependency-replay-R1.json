@@ -1,0 +1,51 @@
+{
+  "scope": "actual V8 replay against seven exact archived dependency inputs; synthetic markers only",
+  "frozen": "fd32f38b23c610de53b8f374572458af10273d71",
+  "source": "'use strict';\nfunction check(x,w,m) {\n  const hold=reason=>({reason,decision:'HOLD',native:'not_run',authorize:false,dispatch:false,release:false,retry:false,qualified:false});\n  try {\n    const {p,pin,slot,acks,prefix,tail,props,records}=x;\n    if(m.compose.bind(p,pin,slot,acks,prefix,tail,props,records,m).reason!=='COMPOSED_SHAPE_ONLY')return hold('UPSTREAM');\n    if(!w||Object.keys(w).sort().join(',')!=='collector,observer'||w.collector===w.observer)return hold('WITNESS');\n    const eq=(a,b)=>Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>Object.hasOwn(a,i)&&v===a[i]);\n    let n=0;\n    for(const side of ['collector','observer']){\n      const log=tail[side],rows=log.stream.rows.filter(r=>r[3]==='EVENT_IN');\n      n=rows.length;\n      if(!Array.isArray(w[side])||w[side].length!==n||n<1||n>2)return hold('COUNT');\n      for(let i=0;i<n;i++){\n        const [seq,t,g,,ordinal,id]=rows[i];\n        if(ordinal!==i+1||id!=='T_M'+ordinal)return hold('MARKER');\n        const expected=[log.actor,p.scope.attempt,g,log.handle,seq,t,ordinal,pin.provider,pin.process,pin.context,pin.challenge,id,p.bytes];\n        if(!eq(w[side][i],expected))return hold('BIND');\n      }\n    }\n    return hold(n===2?'M1_M2_SHAPE_ONLY':'M1_ONLY_SHAPE');\n  }catch{return hold('MALFORMED');}\n}\nmodule.exports={check};",
+  "fixture_extraction": "compose.cjs function test declaration through before let total=0; same frozen source as originally used",
+  "r": {
+    "total": 63,
+    "passed": 63,
+    "native": "not_run",
+    "decision": "HOLD"
+  },
+  "body": "function make(label='T_M2'){ const x=JSON.parse(JSON.stringify(origin)); for(const side of ['collector','observer']){const r=x.tail[side].stream.rows;r.splice(7,0,[0,0,s.generation,'EVENT_IN',2,label],[0,0,s.generation,'EVENT_OUT',2,label,'RETAINED'],[0,0,s.generation,'BUFFER_IN',2,'T_BUF2'],[0,0,s.generation,'BUFFER_OUT',2,'T_BUF2','CONTINUE']);r.at(-1)[4]=r.at(-1)[5]=2;r.forEach((v,i)=>{v[0]=i+1;v[1]=i+4});}const rr=x.tail.collector.stream.rows;x.records.retained_index.stopRow=[...rr.find(y=>y[3]==='STOP_OK')];x.records.retained_index.sealRow=[...rr.at(-1)];return x;}\nfunction run(x){return compose.bind(x.p,x.pin,x.slot,x.acks,x.prefix,x.tail,x.props,x.records,{join,f2,drain,terminal})}\nfunction witnesses(x) {\n  return Object.fromEntries(['collector','observer'].map(k=>{\n    const a=x.tail[k];\n    return [k,a.stream.rows.filter(r=>r[3]==='EVENT_IN').map(r=>[a.actor,x.p.scope.attempt,r[2],a.handle,r[0],r[1],r[4],x.pin.provider,x.pin.process,x.pin.context,x.pin.challenge,r[5],x.p.bytes])];\n  }));\n}\nlet n=0;\nfunction t(x,expected,mut=()=>{}){\n const w=witnesses(x);mut(w,x);\n const before=JSON.stringify([x,w]),v=check(x,w,{compose,join,f2,terminal,drain});\n if(v.reason!==expected||v.decision!=='HOLD'||v.native!=='not_run'||[v.authorize,v.dispatch,v.release,v.retry,v.qualified].some(x=>x!==false)||before!==JSON.stringify([x,w]))throw Error(v.reason+':'+expected);\n ++n;\n}\nt(JSON.parse(JSON.stringify(origin)),'M1_ONLY_SHAPE');\nt(make(),'M1_M2_SHAPE_ONLY');\nfor(const id of ['T_M1','T_OTHER']){if(run(make(id)).reason!=='COMPOSED_SHAPE_ONLY')throw Error('historical delta');t(make(id),'MARKER');}\nt(make(),'UPSTREAM',(w,x)=>x.slot.phase='EMPTY');\nt(make(),'UPSTREAM',(w,x)=>x.tail.observer.stream.rows[7][5]='T_M1');\nt(make(),'WITNESS',w=>w.observer=w.collector);\nfor(const side of ['collector','observer']){\n t(make(),'COUNT',w=>w[side].pop());\n t(make(),'BIND',w=>w[side].reverse());\n for(const j of [0,1])for(let i=0;i<13;i++)t(make(),'BIND',w=>w[side][j][i]=null);\n}\nreturn {total:n,passed:n,native:'not_run',decision:'HOLD'};",
+  "refs": [
+    {
+      "part": "h1",
+      "path": ".handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs",
+      "sha": "83ceb23472216ab268881ad34580caa49d09d632"
+    },
+    {
+      "part": "f2",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Ready-F2-20261212/ready.cjs",
+      "sha": "dad70906f0bab307be7e1511f55ee3d1441e4867"
+    },
+    {
+      "part": "drain",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Drain-R1-20261212/drain.cjs",
+      "sha": "2febdab3666009304bc722c6725153966152f2f7"
+    },
+    {
+      "part": "interlock",
+      "path": ".handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs",
+      "sha": "145383a4505fc77b400b7d0e7d08584698391681"
+    },
+    {
+      "part": "join",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Joined-Shape-R1-20261212/join.cjs",
+      "sha": "9178c9646d574f439f2e18abb0d515c656375435"
+    },
+    {
+      "part": "terminal",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Terminal-Envelope-R1-20261212/terminal.cjs",
+      "sha": "b4e99f14bdbeaecde9685b650c6cd6958853b0ec"
+    },
+    {
+      "part": "compose",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Composed-R1-20261212/compose.cjs",
+      "sha": "894ad210afd4a3033b78e6eb983e5c63b9eb8427"
+    }
+  ],
+  "limits": "Same 63 cases independently reran after prior report; not 63 new conditions. Native callback, origin, collector readiness, real RT loss, terminal drain not proved. No ETW, changed owner scopes or acceptance."
+}
