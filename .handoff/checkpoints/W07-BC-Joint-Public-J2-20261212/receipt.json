@@ -1,0 +1,115 @@
+{
+  "id": "DF6-W07-BC-JOINT-PUBLIC-J2",
+  "source": {
+    "path": ".handoff/checkpoints/W07-BC-Joint-Public-J2-20261212/j2.py",
+    "ref": "00fc4ce80d53f146d9369ee568b50e4f539af4d7",
+    "exact_readback": true,
+    "blob": "2f7c27315dfeb633a2fe1a6dd485cad4bd90370f",
+    "sha256": "37909a7d27c3ce8f876d92cc5fd915852ba0ac47d6a3b8348aa742a2fc450c7a"
+  },
+  "pins": [
+    {
+      "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/public_verify.cjs",
+      "ref": "de1e06188197e3ef5f0d3c3bf53b31e590222010",
+      "blob": "b18e7f5e521bc2582c9a276358d8d2f68a4ee3b0"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/df6_c3_restart.py",
+      "ref": "1fa03791a834dffeef4960e9a56adcbca4d0b2b2",
+      "blob": "87e27629ea7f16fb4e50e2a75f47e79e4cbc2b5b"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/receipt.json",
+      "ref": "421d5b1af683c39fb71f05fd116c7379c8facb95",
+      "blob": "575510a5a223823ed81a7c4b4bd8598cac2d4c2b"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/receipt.json",
+      "ref": "e774e4461bede5bcfe2dec73529cc0bd050481cb",
+      "blob": "cf9797db787b6a1600e45cd18db4ee1e6e931b84"
+    }
+  ],
+  "d2": {
+    "name": "Q04-LocalWitness-Readback-D2.zip",
+    "sha256": "0ccb0455baf80cc0fb055efd714514d2599302122e3499d3b3ff038eabdc08e9",
+    "entry": "readback_d2.py",
+    "entry_sha256": "44536ec2c9af7bb5aaad9505ebe487324233340ac8d0210b3116ed593ff06bb6",
+    "usage": "D2 strict SQLite byte reader and fixture helper functions directly reused. Place beside script."
+  },
+  "scope": "New synthetic projection only. The B2 KAT signs lane/boot/object/generation/attempt, not the derived SQLite history or witness. J2 retains full signed generation digest, links the complete canonical wire SHA256 and a dedicated domain. The old C3 integer generation 7 and synthetic object/attempt are not converted; original c3.inspect rejected J2 DBs in all three lanes. No raw production object or inherited terminal was used.",
+  "reproduction": "In a private disposable offline directory, place j2.py, the first two pinned source files under their basenames, and the exact D2 ZIP. python3 -I -B j2.py; require complete JSON with all listed cases and HOLD exit 79. No automatic retry. Python/Node stdlib only.",
+  "actual_run": {
+    "authorized": false,
+    "cases": {
+      "Q01": {
+        "altered_witness_and_pin": "CHAIN_MISMATCH",
+        "before_witness": "PARTIAL",
+        "conflicting_terminal": "QUARANTINE",
+        "different_attempt": "BINDING_MISMATCH",
+        "different_object": "BINDING_MISMATCH",
+        "foreign_wire": "B2_DOMAIN",
+        "intent": "PENDING",
+        "old_head": "HEAD_MISMATCH",
+        "sealed": "HISTORICAL_ONLY",
+        "stale_generation": "BINDING_MISMATCH",
+        "tampered_signature": "B2_BAD_SIGNATURE"
+      },
+      "Q03_FILE": {
+        "altered_witness_and_pin": "CHAIN_MISMATCH",
+        "before_witness": "PARTIAL",
+        "conflicting_terminal": "QUARANTINE",
+        "different_attempt": "BINDING_MISMATCH",
+        "different_object": "BINDING_MISMATCH",
+        "foreign_wire": "B2_DOMAIN",
+        "intent": "PENDING",
+        "old_head": "HEAD_MISMATCH",
+        "sealed": "HISTORICAL_ONLY",
+        "stale_generation": "BINDING_MISMATCH",
+        "tampered_signature": "B2_BAD_SIGNATURE"
+      },
+      "Q03_RT": {
+        "altered_witness_and_pin": "CHAIN_MISMATCH",
+        "before_witness": "PARTIAL",
+        "conflicting_terminal": "QUARANTINE",
+        "different_attempt": "BINDING_MISMATCH",
+        "different_object": "BINDING_MISMATCH",
+        "foreign_wire": "B2_DOMAIN",
+        "intent": "PENDING",
+        "old_head": "HEAD_MISMATCH",
+        "sealed": "HISTORICAL_ONLY",
+        "stale_generation": "BINDING_MISMATCH",
+        "tampered_signature": "B2_BAD_SIGNATURE"
+      }
+    },
+    "child_readbacks": 33,
+    "consume": false,
+    "dispatch": false,
+    "eligibility": false,
+    "formal": false,
+    "gate": 79,
+    "legacy_c3_inspect_unavailable": 3,
+    "native": "not_run",
+    "node": "v24.24.0",
+    "openssl": "3.5.10",
+    "platform": "linux",
+    "prior_effect": "UNKNOWN",
+    "provider": "absent",
+    "python": "3.12.16",
+    "qualified": false,
+    "retry": false,
+    "sqlite": "3.53.1",
+    "status": "HOLD_UNKNOWN",
+    "wire_sha256": {
+      "Q01": "10c791c0a79daf75a9076dfa4d368d4068a3d378388105c89760ea017d17896d",
+      "Q03_FILE": "cce23398b0aa15e287ce1c87f608259de1ddf91fd469c8e00c8a1d2ec4a10a9e",
+      "Q03_RT": "fcee65552a5cea1abd7316d852197b31426246e8ec0e4946a4e84c50614ecc2d"
+    }
+  },
+  "exit": 79,
+  "coverage": "33/33 expected reader-process outcomes, 11 per lane. Of these 18 reached SQLite snapshots and 15 stopped earlier (B2 or binding rejection). Plus three legacy C3 inspection refusals. Not line coverage. Stale generation uses a deliberately different expected digest, not a live generation oracle.",
+  "limits": "Immutable public KAT signatures at synthetic tick 13 only. No real authorization, signed witness, independent custodian, clock, external head, one-shot spending, native identity or ETW. Same-account disposable DBs; not a concurrent or anti-rollback proof. A regenerated chain and replaced parent reference are not excluded. Prior unknown effects stay unknown. No dispatch, retry or qualification.",
+  "next": "Require independent review of the projection, external trusted root and independently pinned custody reference before any authority or qualification inference.",
+  "independent_review": "not_run",
+  "model_actual": "unverified",
+  "effort_actual": "unverified"
+}
