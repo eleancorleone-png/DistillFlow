@@ -1,0 +1,55 @@
+{
+  "id": "DF6-W07-Q03-FILE-CLOSED-LOSS-E2",
+  "profile": "personal_local_test",
+  "track": "Q03_FILE",
+  "baseline": {
+    "native_boundary": "431914a6478329bebc516b08834051bcaf939384",
+    "enrollment_recheck": "fb1fa6af09eea9b838db9c574a145fde40713f61",
+    "gates": "b737e01a1db1c62983ed83010758e6adc73d4114",
+    "historical_counter": "W07-Q03-file-r15-native-historical-counter-ef953b53.json (summary only, not reused as original evidence)"
+  },
+  "source": {
+    "commit": "72d0fc9852daf9659cc1e06bb00609ef58ce4a7b",
+    "file": "reconcile.cpp",
+    "readback_same": true,
+    "sha256": "2aef0a4b1b10503e3dfa53e84a02cece20896b8d2e201360ac4ab9cbf9e23dad"
+  },
+  "actual_run": {
+    "environment": "Dot cloud Linux, g++ Debian 14.2.0-19",
+    "scope": "author synthetic memory tests only",
+    "command": "g++ -std=c++17 -Wall -Wextra -Werror -pedantic -DDF6_FILE_E2_SELFTEST reconcile.cpp -o e2 && ./e2",
+    "exit": 0,
+    "stdout": "synthetic_total=430 failures=0 native=not_run qualified=false",
+    "assertions": {
+      "fixed": 30,
+      "stop_prefix_byte_changes": 120,
+      "normalized_header_byte_changes": 280
+    },
+    "coverage": "430/430 assertions, not code coverage or native evidence"
+  },
+  "decision": "HOLD_NO_EFFECT",
+  "contract": [
+    "Only sequential mode 1 V1 Win64 properties prefix; mixed mode or unrecognized flags remain HOLD. Native SDK offsets asserted conditionally; Win64 build not run.",
+    "Only successful original STOP.LogBuffersLost can supply a positive counter. Header.BuffersLost is aggregate corroboration only. Mismatch is unresolved, not an assertion that all ETW modes guarantee equality. No inference of missing event IDs or exact loss beyond ULONG observation.",
+    "Snapshots are immutable in-memory inputs after independent verification of seals, QPC domain, STOP bracket and retained object. No ETL opened; never deserialize untrusted wire data into C++ structs or place raw path/pointer bytes in receipts. Normalize both header pointer slots to zero prior to sealing. Reader compares identical sealed STOP prefix and normalized header bytes, not independent API calls with mutable runtime details.",
+    "Distinct caller-supplied labels and matching snapshots cannot prove identity, signature, authorization, raw object provenance, exclusive control, non-replay, session continuity, or independent readback. Even a consistent positive cannot admit or qualify a run."
+  ],
+  "blocked": [
+    "E1 independent original role/root enrollment and revocation proof",
+    "Independently authenticated raw original ETL under continuous custody, controller STOP output and same-generation observer readback",
+    "Native Win64 SDK layout build and independent synthetic replay; no authorized live FILE session in this work"
+  ],
+  "next": "Connect only to authenticated FILE-specific sealed reader; isolate from Q02 and RT. Keep shared ETW serialized and require separate capture approval.",
+  "native": "not_run",
+  "etw": "not_run",
+  "independent_review": "not_run",
+  "qualified": false,
+  "formal_acceptance": false,
+  "model_effort_actual": "unverified",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-trace_logfile_header",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew",
+    "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants"
+  ]
+}
