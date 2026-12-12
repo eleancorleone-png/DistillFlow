@@ -1,0 +1,30 @@
+{
+  "goal": "personal-only exact legacy fixture reuse, no lowered gate",
+  "status": "PROPOSED_PENDING_COLD_REVIEW_AND_OWNER_APPROVAL",
+  "source": "https://github.com/eleancorleone-png/DistillFlow/blob/d6469d546df0d2ac5b001bf6da2058a908a73a9b/.handoff/checkpoints/Q04-native-lab-bootstrap-owner-admin-20261212.md",
+  "current_root_snapshot": "bc6ea31df45754683f388534d9236d516a8ab854",
+  "allowed_if_approved": {
+    "identity": "existing proven administrator token, only metadata, no changes",
+    "paths": [
+      "fixed historical Q04 lab root",
+      "Execution",
+      "Custody",
+      "OutsideControl"
+    ],
+    "subtree_enumeration": false,
+    "contents": false,
+    "account_lookup": "Only local user records resolved from direct candidate identity annotations in known exact leaves/archived setup. At most two exact deduplicated users; if multiple or ambiguous do not guess. No export of name, SID or raw ACL.",
+    "bounds": "one attempt; stop on reparse, missing identity/ACL, permission error or ambiguity; no automatic retry",
+    "output": "role-distinct match status, whether present/disabled, aggregate DACL ownership/inheritance and label findings per fixed object; preserve any unknown",
+    "obj_pin": "Current protected object ID proof requires held-native read and trusted baseline, not implied by this limited snapshot"
+  },
+  "explicit_exclusions": [
+    "account creation/enablement/credential fetch",
+    "ACL or group changes",
+    "new seal, setup, services or keys",
+    "effective restricted token proof",
+    "compiler, live H1, NC05 or W07 Candidate"
+  ],
+  "promotion": false,
+  "reuse_rule": "Existing two archived disabled users and three leaves are real historical setup only. Reuse as starting point only if current independently compared authority source pins exact roles and object identity with no ambiguity. A legacy Modify custodian store cannot serve as immutable seal. Unknown prior attempt state remains original-authority-readback-only. Actual W may still be missing."
+}
