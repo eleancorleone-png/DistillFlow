@@ -1,0 +1,91 @@
+{
+  "version": "W07-NATIVE-GATES-R2",
+  "supersedes_only": [
+    "design_next_steps"
+  ],
+  "source": "6c7847faa84d5f86a9f88901a1c7a08015d4b0af",
+  "admission": "3307da9719bc61ad32285ea807aea27627c8f877",
+  "scope": "personal_local_test",
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "native_tests": "not_run",
+  "mode": "static_evidence_and_readiness_gates",
+  "continuation": {
+    "trigger": "actual work result or independently verified state change, not periodic continuation",
+    "parallel": "disjoint lanes can proceed under existing authorization",
+    "irreversible_or_uncertain": "hold affected lane; reconcile; never retry an uncertain effect",
+    "report": "on material result, review, real blocker or authorization required",
+    "CAR": "paused"
+  },
+  "Q01": {
+    "status": "HOLD_NO_EFFECT",
+    "new": "G20 linkage and earlier R2a entry factory are distinct seams; dependencies are not conflated",
+    "G20": [
+      "q18_owner_take_original_mode2",
+      "q18_owner_verify_original_enrollment",
+      "q18_owner_current",
+      "q18_owner_close_or_quarantine"
+    ],
+    "boundary": [
+      "original installer trust root held externally to candidate",
+      "authorized issuer signs original enrollment; distinct attempt warrant",
+      "observer independently binds original DB object and per-open generation; custodian retains original and terminal result",
+      "durable one-time consumption and independent revocation readback"
+    ],
+    "reject": [
+      "self-bootstrap",
+      "zero or candidate-defined trust pin",
+      "documented signed plan promoted to enrollment bytes",
+      "path or numerical SQLite pointer as evidence",
+      "syntax-only as native linkage"
+    ],
+    "next": "pin exact ABI source and identify independent enrollment/decoder authority; no authorization or host modification by this receipt"
+  },
+  "Q02": {
+    "status": "HOLD_NOT_ARMABLE",
+    "reason": [
+      "sequential cap can independently stop recording; this conflicts with one same-generation manual STOP proof",
+      "MaximumBuffers is not a total disk-write budget",
+      "a timeout on the caller does not guarantee synchronous STOP or hard terminal deadline",
+      "post-run lengths cannot establish pre-run resource enforcement"
+    ],
+    "next": "accept only an independently pre-sealed eligible specimen for read-only F0 input qualification; no new search or capture; F0 is calibration only",
+    "hold_rule": "no eligible specimen means no run",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew"
+    ]
+  },
+  "Q03": {
+    "status": "HOLD_NO_EFFECT",
+    "next": "obtain existing signed enrollment original, independent revocation source and protected root; no effect before receipt passes",
+    "prereg": {
+      "lane": "Q03_FILE or Q03_RT, not pooled",
+      "binding": [
+        "host and boot",
+        "contract candidate and manifest digests",
+        "expiry and nonce",
+        "original signed record and trust-root pin",
+        "revocation source/ordinal",
+        "issuer producer/controller observer custodian identities and effective role separation",
+        "protected root object and independent readback",
+        "resource conflict and cleanup plan"
+      ],
+      "result_if_complete": "INVENTORY_COMPLETE_NOT_ARMED"
+    },
+    "FILE": "independent same-original readback and authentic LogBuffersLost positive evidence; app queue overflow and EventsLost are not substitutes",
+    "RT": "same-generation controller, ready real consumer, native callbacks, independently witnessed STOP and natural drain, authentic RealTimeBuffersLost positive evidence; FILE cannot substitute"
+  },
+  "model": {
+    "requested": "gpt-6.3-astra",
+    "effort_by_lane": {
+      "Q01": "high",
+      "Q02": "medium",
+      "Q03": "medium"
+    },
+    "actual_model": "unverified",
+    "actual_effort": "unverified",
+    "quota_attribution": "unverified"
+  }
+}
