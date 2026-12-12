@@ -1,7 +1,7 @@
 ---
 id: DF-RESEARCH-001
-revision: R0
-date: 2026-12-10
+revision: R1
+date: 2026-12-12
 status: public_working_draft_not_peer_reviewed
 engineering_acceptance: pending
 novelty_verified: false
@@ -66,6 +66,17 @@ The project archive records static integration of R3 plus R4 with 9/9 patch oper
 A bounded runtime qualification receipt reports 3 matched synthetic TCP sends, 32 WordPiece serialized occurrences (ASCII JSON fixture), successful detection of withheld observations, forced replay queue overflow and candidate reconciliation conflicts. A withheld-send control retained a known subtotal of 21 and left the qualified total and qualified repeat delta null. An independently measured fixture total of 32 was preserved in a candidate conflict control. These are archived fixture observations, not product benchmarks and not independent reruns performed for this manuscript.
 
 The Dec 9 scoped preflight records Q01 no dispatch, Q02 historical ETL replay with zero target kernel events, and Q04 a native Ed25519 public-vector test only. Q03 activation was separately held after cold review. All four runtime qualification lanes remain without documented full acceptance in the inspected snapshot. See EVIDENCE.md. Do not conflate these records with W07 formal acceptance or M6/product experiments.
+
+### 5.1. December 11–12 evidence increment (R1)
+
+The following bounded findings are drawn from pinned public archive records E09–E16; this manuscript update did not rerun them. They extend, rather than replace, the historical R0 observations.
+
+- Q01: independent offline replay of four synthetic render/token cases checked contiguous byte coverage and typed token vectors. Three cases had 185 UTF-8 bytes and 39 ordered tokens; the history case had 276 bytes and 56 tokens. A same-count token-ID substitution changed the digest. This supports exact occurrence binding in the tested reference path, not actual runner consumption or native send/receive qualification (E09).
+- Q02: a reported original-Windows dry read of a synthetic 4096-byte fixture requested 8192 bytes at offset 3072 and returned 1024, using one held handle. This is caller-reported native behavior, without independent ETW or same-attempt terminal evidence. Separately, a cold synthetic counterexample exposed a false match when trace and workload identities coincided; the revised intake rejected before invoking the reader (40/40 offline). These results support treating returned bytes and identity separation as explicit evidence requirements, not inferring read length or authentic attribution from a successful call (E10, E13).
+- Q03: the archived Linux C++ synthetic FILE dispatch harness reports 40 cases, repeated with undefined-behavior sanitizer (not 80 unique). A separate reported independent replay of the positive-loss contract passed 41/41, with four additional counterexamples; opposite-channel movement yields HOLD_CHANNEL_CONTRADICTION, retaining observed deltas while leaving causal attribution unknown. Neither establishes positive native FILE or RT loss, same-generation STOP, or independent custody (E11–E12).
+- Q04: a reported native diagnostic observed one suspended child in a held Job and terminated/reaped it without resuming application code. This does not demonstrate descendant containment, compiler execution, write confinement or independent custody. Separate offline scope checks rejected numeric-type drift (137/137 independent rerun); a consistent synthetic transcript still remained HOLD (E13–E14).
+
+The formal gate review and unified static cold review retain HOLD across lanes (E15–E16). Q01 has no qualified commissioned storage/receiver link; Q02 lacks authenticated same-attempt kernel evidence; Q03 FILE and RT need distinct native loss/terminal evidence; Q04 lacks verified operational authority and independent custody. A fresh review context does not establish organizational independence. No qualified repeat delta, product savings or formal W07 acceptance is established by these records.
 
 ## 6. Evaluation plan (not run)
 
