@@ -1,0 +1,17 @@
+{
+  "source_receipt": "25e0dc3ebd16ebc703137be23a4632c5ec9d44fb",
+  "scheduler": "05062ece133c1e6851f45bf3d0a489e7dae50a3b",
+  "checked_assertions": 8,
+  "revision_routes": {
+    "B": "VERIFY_ARCHIVE_AND_REVIEW",
+    "C": "VERIFY_ARCHIVE_AND_REVIEW"
+  },
+  "not_promoted": [
+    "Q01",
+    "Q03_FILE",
+    "Q03_RT"
+  ],
+  "next": "independent cold review; external authority and separate original custody reference required",
+  "formal_acceptance": false,
+  "native_etw_started": false
+}
