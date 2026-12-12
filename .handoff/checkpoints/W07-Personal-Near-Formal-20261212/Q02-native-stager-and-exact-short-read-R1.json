@@ -1,0 +1,42 @@
+{
+  "baseline": "3fe2065535c7cf45175a1f69cafde06fb1a0a950",
+  "candidate_source": "8c60f3d5ac435ef116f9ed227a02d0a186cc27d9",
+  "scope": "personal_local_test, original Windows, exact synthetic file only",
+  "permission": "One-time platform-reviewed command for exclusive create and verification of the exact fixture; no general or persistent rights changes. Later verifications used normal read-only access.",
+  "staging": {
+    "result": "CREATED_AND_READBACK_VERIFIED",
+    "bytes": 4096,
+    "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "etw": "not_run"
+  },
+  "separate_readonly_file_verification": {
+    "present": true,
+    "bytes": 4096,
+    "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "scope": "readback_default"
+  },
+  "native_short_read": {
+    "executed_once": true,
+    "observed_exit_code": 0,
+    "metadata_pin_checked": true,
+    "manifest_digest_checked": true,
+    "observation": {
+      "close_handle_ok": true,
+      "native_etw": "not_run",
+      "offset": 3072,
+      "readfile_calls": 1,
+      "requested_bytes": 8192,
+      "returned_bytes": 1024,
+      "returned_raw_content": false,
+      "same_held_handle": true,
+      "size_unchanged": true
+    }
+  },
+  "limits": [
+    "Separate progression: physical sample created, hash verified, one on-machine dry ReadFile on pinned file ID. Actual byte count observed from caller return; no authenticated independent ETW observer.",
+    "Raw identifiers and file data not exported. No Linux substitution, no collection, no status proxy for ETW stop, no scope expansion.",
+    "Only zero-source mode was exercised. Live HTTPS remains not_run. No qualification of whole-directory writes or compiler confinement."
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
