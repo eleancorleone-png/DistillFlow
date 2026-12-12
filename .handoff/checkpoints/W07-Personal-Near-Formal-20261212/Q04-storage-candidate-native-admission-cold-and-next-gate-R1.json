@@ -1,0 +1,45 @@
+{
+  "candidate": "https://github.com/eleancorleone-png/DistillFlow/blob/b03b616f3851204fdb65a530ff99bbd45a43293e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-storage-candidate-native-admission-R1.json",
+  "verdict": "bounded_acl_projection_pass_storage_admission_hold",
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "independent_host_rerun": false,
+  "interpretation": [
+    "Parent create rights do not imply delete-child.",
+    "A leaf directory DELETE flag is not the right to delete files inside it.",
+    "Disabled candidate identities have no proven usable token; there was no token-based check."
+  ],
+  "next_gate": {
+    "mode": "plan_only_no_key_no_service",
+    "reuse_old_lab_custody": false,
+    "bind_required": [
+      "new dedicated protected parent exact identity and held handle",
+      "separate actual execution/custody/observer identities",
+      "retained original non-journal file and same-object readback",
+      "pre-seal and post-seal access matrix and rollback owner"
+    ],
+    "assertions": [
+      {
+        "object": "protected parent",
+        "test": "actual role authz evaluation of delete-child, distinct from original DELETE",
+        "required": "no replacement right for candidate or observer"
+      },
+      {
+        "object": "original",
+        "test": "actual role authz evaluation of write/delete",
+        "required": "executor and observer lack write/delete; closing every writer is separately attested"
+      },
+      {
+        "object": "held sealed original",
+        "test": "read-only observation and current identity continuity",
+        "required": "read permitted for observer and same held object independently verified"
+      }
+    ],
+    "permission_changes_this_round": 0,
+    "live_stage_admitted": false
+  },
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object"
+}
