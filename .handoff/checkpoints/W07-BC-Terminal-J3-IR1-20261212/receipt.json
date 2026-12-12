@@ -1,0 +1,69 @@
+{
+  "id": "DF6-W07-BC-Terminal-J3-IR1-20261212",
+  "verdict": "bounded_public_fixture_pass",
+  "scope": "Cold technical review; no native runtime, key generation, private material, registration, SQLite, state update, live authority or effect. Not formal independent qualification. Model and effort actual unverified.",
+  "source": {
+    "path": ".handoff/checkpoints/W07-BC-Terminal-J3-20261212/j3.cjs",
+    "ref": "850112a674a42af8c1c7a29b4504c40528aa6fda",
+    "blob": "5f3ec891eb0a8ef6a1bc6b56cd443fa606f88128",
+    "exact_readback": true,
+    "sha256": "8aebd5245cfefe5d07be73d226eeb5693df0530b772a1738abbbef10163b3735"
+  },
+  "receipts": [
+    {
+      "ref": "702f1f25ae6e07f5206146ad87d8e9ce373f08b7",
+      "path": ".handoff/checkpoints/W07-BC-Terminal-J3-20261212/receipt.json",
+      "blob": "d08c0703fe0dfa73de6c0069831d0ade42c9cf83"
+    },
+    {
+      "ref": "ca3a65ec20239a76363344580fbd8147240fc77a",
+      "path": ".handoff/checkpoints/W07-BC-Joint-Public-J2-IR1-20261212/receipt.json",
+      "blob": "d507d3d25219274f8d67634ac54580015b934cfc"
+    }
+  ],
+  "actual_run": {
+    "platform": "linux",
+    "node": "v24.24.0",
+    "openssl": "3.5.10",
+    "signatures": 18,
+    "projection_matches": 3,
+    "cases": 243,
+    "reasons": {
+      "HISTORICAL_TEST_ONLY": 3,
+      "REFERENCE_SIGNATURE": 54,
+      "REFERENCE_PIN": 12,
+      "OBSERVER_SIGNATURE": 162,
+      "CONTINUITY": 9,
+      "HEAD": 3
+    },
+    "accepted": [
+      [
+        "Q01",
+        "SUCCESSFUL"
+      ],
+      [
+        "Q03_FILE",
+        "FAILED"
+      ],
+      [
+        "Q03_RT",
+        "UNKNOWN"
+      ]
+    ]
+  },
+  "exit": 0,
+  "method": "Independent reconstruction of J2 projection from J2-IR1 and C3 chains plus DER-SPKI verification of nine observer and nine reference public signatures. Each of 3 caller lanes x 9 observations x 9 references (current, old, fork by lane) calls original check only; not author run(). Each of 3 exact tuples exposes synthetic historical state only; 240 yield null history. All 243 retain gate 79, HOLD_UNKNOWN, prior_effect UNKNOWN and six false flags. Exit 0 is reviewer assertions, not candidate CLI.",
+  "reproduce": "On reviewed pinned bytes only: Node CommonJS (-e); define const source as exact J3 UTF8 string and const pins as J2-IR1 actual_run.vectors; insert original J3 source in its own block before reviewer_js. Alternatively require pinned j3.cjs as module.exports and provide same source and pins. No CLI invocation of J3.",
+  "reviewer_js": "const C=require('node:crypto'),A=require('node:assert/strict'),P=JSON.stringify,H=x=>C.createHash('sha256').update(x).digest('hex'),D=x=>H(P(x)),K=k=>H(Buffer.from(k,'hex'));\nA.equal(H(source),'8aebd5245cfefe5d07be73d226eeb5693df0530b772a1738abbbef10163b3735');\nconst fixtures=JSON.parse(source.split('const fixtures=')[1].split(';')[0]);\nconst domain='DF6/W07/J3/TEST_ONLY/v1', states=['SUCCESSFUL','FAILED','UNKNOWN'];\nconst pairs=pins.map(({lane:l,wire_sha256:wire,generation:g,projection_sha256:p},i)=>{\nconst b=[l,H(l+' boot'),H(l+' object'),g,H(l+' attempt'),wire,'DF6/W07/J2/SYNTHETIC/v1'];A.equal(D(b),p);\nconst f=fixtures[i],o=['original','witness'].map(r=>D([domain,r,b]));\nfunction make(s,n,sig,rSig) {\nconst d=(...v)=>D(['W07-C3-SYNTHETIC',...v]);\nlet h=d('intent',b),w=d('witness',b),k=0,final;\nfor(const state of ['PENDING',s==='SUCCESSFUL'?'RECORDED':s==='FAILED'?'FAILED':null].filter(Boolean)){\nk++;const t=k===1?'INTENT':'TERMINAL';h=d('history',h,k,t,P([b,state,k]));w=d('witness',w,k,t,h);final=state;}\nlet a=[domain,'OBSERVER',K(f.observer),b,o,n,f.prev,s,[k,final,h,w]],y=[domain,'REFERENCE',K(f.anchor),b,o,n,D(a)];a.push(D(a));\nfor(const [key,v,z] of [[f.observer,a,sig],[f.anchor,y,rSig]])A(C.verify(null,Buffer.from(P(v)),C.createPublicKey({format:'der',type:'spki',key:Buffer.from('302a300506032b6570032100'+key,'hex')}),Buffer.from(z,'hex')));\nA.equal(D(y)===f.expected,sig===f.normal);\nreturn [P([a,sig]),P([y,rSig])];}\nreturn [make(states[i],42,f.normal,f.reference),make(states[i],41,f.stale,f.old),make(states[(i+1)%3],42,f.alternate,f.divergent)];});\nconst reasons={};let accepted=[];\nfor(let i=0;i<3;i++)for(let j=0;j<9;j++)for(let k=0;k<9;k++){\nconst l=pins[i].lane,got=module.exports.check(l,pairs[j%3][Math.floor(j/3)][0],pairs[k%3][Math.floor(k/3)][1]);\nconst ok=i===j&&i===k;\nA.equal(got.historical,ok?states[i]:null);A.equal(got.gate,79);A.equal(got.prior_effect,'UNKNOWN');A.equal(got.status,'HOLD_UNKNOWN');\nfor(const a of ['dispatch','consume','retry','qualified','formal','authorized'])A.equal(got[a],false);\nreasons[got.reason]=(reasons[got.reason]||0)+1;if(ok)accepted.push([l,got.historical]);}\nconsole.log(P({platform:process.platform,node:process.version,openssl:process.versions.openssl,signatures:18,projection_matches:3,cases:243,reasons,accepted}));",
+  "static_pass": "J3:121–125,181–199: observer covers explicit state separately from C3 item plus ordered ids, prior head and sequence. Digest of exact reference body is pinned; signed reference binds recomputed observation head to lane, objects and seq 42. Entire well-signed fork pair fails pin. Older pair fails continuity. stop:76–79 has no effect.",
+  "finding": {
+    "id": "J2-IR1-CUSTODY-01",
+    "status": "blocked_for_authority",
+    "next": "No observed signed predecessor 41 governing seq 42: the synthetic old observation itself cites f.prev as its own previous head, not a demonstrated predecessor. Static f.prev and expected are local fixture constants, not independently provided or durable across restart. Before live use require external readback and anti-rollback, a genuine adjacent predecessor/successor pair, identity and freshness evidence. One designated historical state per lane is not all states per lane."
+  },
+  "formal": false,
+  "qualified": false,
+  "authorized": false,
+  "dispatch": false,
+  "prior_effect": "UNKNOWN"
+}
