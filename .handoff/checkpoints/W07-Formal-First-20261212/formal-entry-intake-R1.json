@@ -1,0 +1,149 @@
+{
+  "scope": "W07 formal read-only qualification intake; not enrollment or acceptance",
+  "baseline": "287a8e388694950543aae703cacc8029b0cde7a9",
+  "decisions": {
+    "formal": "HOLD",
+    "alternate_personal": "not_selected",
+    "owner_cannot_unilaterally_modify": "required; applies to accepted history and effective authority, not local file availability"
+  },
+  "current_registry": {
+    "status": "UNISSUED_NOT_READY",
+    "revocation_source": null,
+    "custody_source": null,
+    "observer_source": null,
+    "independent_review_qualification": null,
+    "expanded_native_signing_contract": null
+  },
+  "read_only_steps": [
+    {
+      "id": "A0",
+      "lane": "revocation",
+      "request": [
+        "Opaque source reference",
+        "public trust-root fingerprint or authenticated root reference",
+        "documented current-state/readback API",
+        "signed original enrollment / explicit authoritative empty-history proof",
+        "who can sign, change access, recover, or reset this source"
+      ],
+      "deny": [
+        "current head missing or not authenticated",
+        "unresolved ordering with the exact use",
+        "Owner/candidate can unilaterally replace accepted root, signer or latest state"
+      ]
+    },
+    {
+      "id": "C0",
+      "lane": "custody",
+      "request": [
+        "Opaque independent evidence-source reference",
+        "original handle/object and generation authority",
+        "authenticated read-only current manifest and predecessor reference",
+        "who can write, remove, replace, or restore the authoritative records",
+        "control and recovery paths not shared with issuer/executor"
+      ],
+      "deny": [
+        "only digest, timestamp or mirrored self-report",
+        "cannot independently observe coverage or bind raw origin",
+        "common restore control can replay both authoritative head and evidence"
+      ]
+    },
+    {
+      "id": "J0",
+      "lane": "joint",
+      "request": [
+        "Prove access is read-only without publishing bytes",
+        "compare matched action/run/role/boot-generation/scope and complete interval",
+        "verify applicable current revocation at actual use; distinguish request, effect and observation",
+        "verify closed original manifest and independent latest head"
+      ],
+      "deny": [
+        "stale or offline source",
+        "uncontrolled credential or membership change",
+        "effect and withdrawal order not established",
+        "expanded original missing or review qualification unverified"
+      ]
+    }
+  ],
+  "production_side_effects": {
+    "registration": false,
+    "external_contact": false,
+    "public_submission": false,
+    "services": false,
+    "keys": false,
+    "paid": false
+  },
+  "public_repo_readback": {
+    "branch": {
+      "protected": false,
+      "sha": "287a8e388694950543aae703cacc8029b0cde7a9",
+      "signature_verified": false
+    },
+    "visible_rules": {
+      "visible": 0
+    },
+    "visible_actions_artifacts": {
+      "visible": 0
+    },
+    "scope": "metadata and visible rules/artifacts only; not exhaustive admin audit and not independent governance"
+  },
+  "route_checks": [
+    {
+      "route": "Windows original lab ACL plus project service names",
+      "status": "not_qualified",
+      "basis": "287a8e3; shared Administrators/SYSTEM control and no verified live independent entry"
+    },
+    {
+      "route": "Current DistillFlow GitHub dev-handoff",
+      "status": "archive_only",
+      "basis": "Live branch and rules readback; public, owner-controlled archival mirror"
+    },
+    {
+      "route": "C2SP tlog-witness or Sigstore Rekor",
+      "status": "supplementary_only",
+      "basis": "Consistency or metadata inclusion is not an independent source for current revocation, original bytes, or observation completeness.",
+      "references": [
+        "https://c2sp.org/tlog-witness@v1.1.0",
+        "https://docs.sigstore.dev/logging/overview/"
+      ]
+    },
+    {
+      "route": "AWS S3 Object Lock compliance",
+      "status": "custody_component_only_not_provisioned",
+      "basis": "Version retention does not establish live effective withdrawal, independent provenance, or independently controlled head. Separate account lifecycle and pricing not qualified.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ]
+    }
+  ],
+  "parallel_revocation": {
+    "candidate": "Open-source etcd v3 transactional ledger entrusted to verified independent operator",
+    "disposition": "bounded API candidate, not hosted/authorized/qualified",
+    "limit": "Strictly serialized at ledger use only; does not prove actual Windows file read/send timing, effective target fence, or independent control. Root/recovery powers and latest anchor need separate qualification.",
+    "docs": [
+      "https://etcd.io/docs/v3.6/learning/api/",
+      "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+      "https://etcd.io/docs/v3.6/op-guide/recovery/"
+    ]
+  },
+  "parallel_review": {
+    "calls": 2,
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual_model_effort": "unverified",
+    "qualification": "separate read-only research, not formal independent review or real deployment"
+  },
+  "parallel_custody": {
+    "github_read_only": {
+      "owner_type": "User",
+      "owner_admin": true,
+      "push_runs_for_checked_head": 0
+    },
+    "immutable_release": "Release deletion and latest-label changes do not establish independent latest-state authority",
+    "artifact_attestations": "Published build provenance; does not retain original measurement evidence or prove full coverage/current withdrawal",
+    "docs": [
+      "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+      "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+    ],
+    "status": "no_verified_operational_source"
+  }
+}
