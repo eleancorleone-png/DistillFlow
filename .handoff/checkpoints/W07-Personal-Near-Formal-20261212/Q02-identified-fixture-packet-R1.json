@@ -1,0 +1,35 @@
+{
+  "kind": "actual_linux_fixture_read_and_archive_verification; Windows source candidate only",
+  "parents": [
+    "291d0ef8dd3bd1468b939662210b820317c5131e",
+    "485f6c862bc2c7ece4462f407f1465c0b715446d"
+  ],
+  "native_source": "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\ncreate=k.CreateFileW\ncreate.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]\ncreate.restype=w.HANDLE\nmeta=k.GetFileInformationByHandleEx\nmeta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD]\nmeta.restype=w.BOOL\nsize=k.GetFileSizeEx\nsize.argtypes=[w.HANDLE,c.POINTER(c.c_longlong)];size.restype=w.BOOL\nseek=k.SetFilePointerEx\nseek.argtypes=[w.HANDLE,c.c_longlong,c.POINTER(c.c_longlong),w.DWORD]\nseek.restype=w.BOOL\nread=k.ReadFile\nread.argtypes=[w.HANDLE,w.LPVOID,w.DWORD,c.POINTER(w.DWORD),w.LPVOID]\nread.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nif len(sys.argv)!=5 or sys.argv[2]!='PERSONAL_DIAGNOSTIC_NO_ETW': raise SystemExit(31)\nimport re\nif not re.fullmatch('[0-9a-f]{16}',sys.argv[3]) or not re.fullmatch('[0-9a-f]{32}',sys.argv[4]): raise SystemExit(41)\nexpected=(int(sys.argv[3],16),bytes.fromhex(sys.argv[4]))\nclass FileIdInfo(c.Structure):\n    _fields_=[('volume',c.c_uint64),('id',c.c_ubyte*16)]\ndef held_id():\n    i=FileIdInfo()\n    if not meta(h,18,c.byref(i),c.sizeof(i)): raise SystemExit(42)\n    return (i.volume,bytes(i.id))\nh=create(sys.argv[1],0x80000000,1,None,3,0x00200000,None)\nif not h or h==c.c_void_p(-1).value: raise SystemExit(32)\ndone=None\ntry:\n    tag=(w.DWORD*2)()\n    n=c.c_longlong()\n    if not meta(h,9,tag,c.sizeof(tag)) or tag[0] & (0x10|0x400): raise SystemExit(33)\n    if not size(h,c.byref(n)) or n.value!=4096: raise SystemExit(34)\n    if held_id()!=expected: raise SystemExit(43)\n    offset=c.c_longlong()\n    if not seek(h,3072,c.byref(offset),0) or offset.value!=3072: raise SystemExit(39)\n    buf=c.create_string_buffer(8192);got=w.DWORD()\n    if not read(h,buf,8192,c.byref(got),None): raise SystemExit(35)\n    after=c.c_longlong()\n    if not size(h,c.byref(after)) or after.value!=4096 or got.value!=1024: raise SystemExit(36)\n    if held_id()!=expected: raise SystemExit(44)\n    if buf.raw[:1024]!=bytes(1024): raise SystemExit(40)\n    done={'offset':3072,'readfile_calls':1,'requested_bytes':8192,'returned_bytes':got.value,'same_held_handle':True,\n          'size_unchanged':True,'returned_raw_content':False,'native_etw':'not_run'}\nfinally:\n    if not close(h): raise SystemExit(37)\nif not done: raise SystemExit(38)\ndone['close_handle_ok']=True\nprint(json.dumps(done,sort_keys=True))\n",
+  "reproducible_synthetic_packager_py": "\"\"\"Create and verify a disposable synthetic test package in the current sandbox.\nNo installation, machine state change, capture, or execution of the Windows candidate.\"\"\"\nimport io, json, hashlib, zipfile, os\nfrom pathlib import Path\n\ndef build(base, source):\n    base=Path(base)\n    src=source.encode('utf-8')\n    fixture=bytes(4096)\n    public=lambda b: hashlib.sha256(b).hexdigest()\n    expected='ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7'\n    if public(fixture)!=expected: raise RuntimeError('fixture')\n    compile(source,'q02-read-only.py','exec')\n    manifest=dict(scope='personal_local_test; prerequisite only', fixture_bytes=4096,\n      source_sha256=public(src), fixture_sha256=public(fixture),offset=3072,request=8192,\n      expected=1024,windows_entry='HOLD_PINNED_WRITABLE_STAGING_AND_EXACT_RUN_APPROVAL',\n      etw='not_run', personal_acceptance=False, formal_acceptance=False)\n    manifest_bytes=(json.dumps(manifest,sort_keys=True,indent=2)+'\\n').encode('utf-8')\n    p=base/'W07-Q02-personal-fixture-and-source-R1.zip'\n    with zipfile.ZipFile(p,'x',compression=zipfile.ZIP_DEFLATED) as z:\n        for name,content in [('fixture.bin',fixture),('q02-read-only.py',src),('manifest.json',manifest_bytes)]:\n            info=zipfile.ZipInfo(name,(2026,12,12,0,0,0))\n            info.compress_type=zipfile.ZIP_DEFLATED\n            z.writestr(info,content)\n    with zipfile.ZipFile(p) as z:\n        if z.namelist()!=['fixture.bin','q02-read-only.py','manifest.json'] or z.testzip() is not None: raise RuntimeError('zip')\n        if z.read('fixture.bin')!=fixture or z.read('q02-read-only.py')!=src: raise RuntimeError('readback')\n        if json.loads(z.read('manifest.json'))!=manifest: raise RuntimeError('manifest')\n    # Real Linux file operation on exact synthetic bytes; not a Windows claim.\n    q=base/'fixture.bin';q.write_bytes(fixture)\n    fd=os.open(q,os.O_RDONLY)\n    try:\n        b=os.fstat(fd)\n        pos=os.lseek(fd,3072,os.SEEK_SET)\n        got=os.read(fd,8192)\n        a=os.fstat(fd)\n        if pos!=3072 or got!=bytes(1024) or (a.st_dev,a.st_ino,a.st_size)!=(b.st_dev,b.st_ino,b.st_size):\n            raise RuntimeError('geometry')\n    finally: os.close(fd)\n    print(json.dumps(dict(zip_sha256=public(p.read_bytes()),archive_bytes=p.stat().st_size,\n      archive_members_checked=3,actual_linux=dict(request=8192,returned=len(got),offset=pos),\n      windows_read='not_run',manifest=manifest),sort_keys=True))\n",
+  "receipt": {
+    "actual_linux": {
+      "offset": 3072,
+      "request": 8192,
+      "returned": 1024
+    },
+    "archive_bytes": 1689,
+    "archive_members_checked": 3,
+    "manifest": {
+      "etw": "not_run",
+      "expected": 1024,
+      "fixture_bytes": 4096,
+      "fixture_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "formal_acceptance": false,
+      "offset": 3072,
+      "personal_acceptance": false,
+      "request": 8192,
+      "scope": "personal_local_test; prerequisite only",
+      "source_sha256": "610597d91f6558b35754020cd07e0f2e62c9624802f0aaec882b5542705ec19d",
+      "windows_entry": "HOLD_PINNED_WRITABLE_STAGING_AND_EXACT_RUN_APPROVAL"
+    },
+    "windows_read": "not_run",
+    "zip_sha256": "f5888f34890803c1a80e15018b2b66be7f20fb540bf9fd6b7f03cb53929caa7a"
+  },
+  "official": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info",
+  "limits": "FILE_ID_INFO verification is newly coded but not executed on the original Windows. Scoped staging, identity pin provenance, single-use approval and independent local verification not provided. Original native Windows 13-byte read was a separate prior diagnostic. No ETW capture, host writes, personal or formal pass."
+}
