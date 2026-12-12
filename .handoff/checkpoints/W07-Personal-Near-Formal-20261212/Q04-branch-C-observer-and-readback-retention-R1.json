@@ -1,0 +1,96 @@
+{
+  "baseline": "fd4c92006c1cc3b16cd60986abff648d4e9a224e",
+  "R2": "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+  "scope": "personal_local_test/Q04/NC05 preparation only",
+  "status": "HOLD_NO_EFFECT",
+  "cold_review": "pending",
+  "native": "not_run",
+  "actual_execution_authorized": false,
+  "observer": {
+    "existing_qualified": null,
+    "historical_disabled_principal": "not reusable by inference; R2 B excludes account enablement",
+    "archived_service_exact_result": 1060,
+    "known_probe_from": "6252050001af35e9df41fe57a9aaf85bae325109",
+    "decision": "branch C unless independently qualified existing observer is identified; do not re-query historical service or enable account under R2"
+  },
+  "retention": {
+    "name": "H1",
+    "state": "UNSIGNED_NOT_APPROVABLE_NO_PINNED_REAL_ROLES_OR_TARGET",
+    "A": "reader has read only; no implicit evidence-store or journal mutation",
+    "B": "R2 job preparation audit slots cannot be reused for a later readback receipt",
+    "possible_separate_effect": "One fresh authenticated and sealed receipt by the pre-existing independent custodian, to one separately authorized and pinned object in a protected non-journal store. No grant creation, modified access rights, edits to existing objects, overwrites, delete or retry. A valid existing explicit permission can cover this exact one effect; otherwise requires frozen scope and separate approval.",
+    "prior_unknown": "Read authoritative state of original request only; no new read or receipt creation to repair missing observations.",
+    "bind": [
+      "same held object and object generation",
+      "readback attempt ID and fresh challenge",
+      "observer identity",
+      "exact byte count and content digest",
+      "EOF",
+      "current authorization/revocation",
+      "independent custody readback, retention and deadline"
+    ],
+    "before_new_read": "verify retained evidence route and independent custody; if unavailable remain HOLD"
+  },
+  "routing_helper": {
+    "src": "function nextReview(frozen, r) {\n const base={native:\"not_run\",can_dispatch_native:false,can_promote:false};\n const sha=x=>typeof x===\"string\"&&/^[0-9a-f]{40}$/.test(x);\n if(!sha(frozen))return {...base,next:\"FIX_FREEZE_REFERENCE\"};\n if(!r||r.commit!==frozen||!sha(r.receipt_blob))return {...base,next:\"COLD_REVIEW_EXACT_FROZEN_VERSION\"};\n if(r.verdict===\"CHANGES_REQUIRED\")return {...base,next:\"REMEDIATE_AND_FREEZE_AGAIN\"};\n if(r.verdict===\"BOUNDED_STATIC_PASS\")return {...base,next:\"CONTINUE_UNBLOCKED_PREPARATION_ONLY\"};\n return {...base,next:\"HOLD_FOR_REVIEW_EVIDENCE\"};\n}",
+    "tests": [
+      "COLD_REVIEW_EXACT_FROZEN_VERSION",
+      "COLD_REVIEW_EXACT_FROZEN_VERSION",
+      "REMEDIATE_AND_FREEZE_AGAIN",
+      "CONTINUE_UNBLOCKED_PREPARATION_ONLY",
+      "HOLD_FOR_REVIEW_EVIDENCE"
+    ],
+    "cases": [
+      [
+        "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+        null,
+        "COLD_REVIEW_EXACT_FROZEN_VERSION"
+      ],
+      [
+        "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+        {
+          "commit": "9a242427540b7425fd635fae112ffec47e590e9f",
+          "receipt_blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+          "verdict": "BOUNDED_STATIC_PASS"
+        },
+        "COLD_REVIEW_EXACT_FROZEN_VERSION"
+      ],
+      [
+        "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+        {
+          "commit": "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+          "receipt_blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+          "verdict": "CHANGES_REQUIRED"
+        },
+        "REMEDIATE_AND_FREEZE_AGAIN"
+      ],
+      [
+        "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+        {
+          "commit": "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+          "receipt_blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+          "verdict": "BOUNDED_STATIC_PASS"
+        },
+        "CONTINUE_UNBLOCKED_PREPARATION_ONLY"
+      ],
+      [
+        "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+        {
+          "commit": "b8ee832ee371cf3e6ca79977155f04b4bd164d29",
+          "receipt_blob": "2051e3a9945ee311f1c23638ad3f03d0ac5f3675",
+          "verdict": "UNKNOWN"
+        },
+        "HOLD_FOR_REVIEW_EVIDENCE"
+      ]
+    ],
+    "limits": "Pure result-label checks; cases are synthetic shape exercises, not actual receipt review. Deployment must independently fetch exact immutable signed/authorized artifacts; no automated dispatch integration."
+  },
+  "do_not": [
+    "start service",
+    "enable account",
+    "alter trust roots/ACLs",
+    "launch NC05",
+    "compile V3",
+    "ask for blank authorization"
+  ]
+}
