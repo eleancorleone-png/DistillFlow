@@ -1,0 +1,42 @@
+{
+  "id": "Q04-C-LOCAL-01",
+  "state": "PLAN_ONLY_NOT_APPROVABLE",
+  "profile": "personal_local_test",
+  "requires_cold_review": true,
+  "base": "https://github.com/eleancorleone-png/DistillFlow/blob/7a47004e4386d34bada02cf18cf4bcf689adb3fe/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-branch-C-observer-and-readback-retention-R1.json",
+  "cold_of_base": "https://github.com/eleancorleone-png/DistillFlow/blob/014e479999ff6d0864e33a002f73f377b489fd73/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-branch-C-retention-cold-review-R1.json",
+  "proposal": {
+    "observer_candidate_name": "DFW07Q4Obs01",
+    "observer_design_role": "Q04.Reader.01",
+    "proposed_local_changes_if_separately_approved": {
+      "new_default_disabled_standard_observer_identity_max": 1,
+      "pending_identification_only_registration_max": 1
+    },
+    "custodian_design_role": "Q04.Custody.01",
+    "issuer_design_role": "Q04.Issuer.01",
+    "registrar_design_role": "Q04.Registrar.01",
+    "names_unverified": true,
+    "custodian_appointment_separate": true
+  },
+  "scope_excluded": [
+    "login or role activation",
+    "new permissions or groups granted by project",
+    "service install/start",
+    "account reuse without verified role",
+    "ACL/keys/trust root changes",
+    "filesystem sample or receipt creation",
+    "NC05 run",
+    "V3 compile",
+    "modified existing account objects"
+  ],
+  "minimum_preapproval": [
+    "original host and exact local name namespace; no conflict",
+    "currently qualified registrar, issuer, distinct custodian and independent hold/readback",
+    "account mechanism default groups, automatic audit effects and credential handling explicitly bounded",
+    "observer vendor-supported readback existence not assumed",
+    "one pinned plan hash, expiry, per-effect itemization, recovery and independently reviewed exact scope"
+  ],
+  "separation": "W is read-only on the sample and cannot serve as executor, issuer, stager, sample-parent owner or H1 sealing custodian for this design. Owner approves only. No new external recipients or accounts proposed for them; same-admin is personal only.",
+  "disposition": "Do not create disabled account for its own sake; if the independent custodian or retention is not yet available, keep this option dormant and resolve custody boundary first. Unknown history readback-only. Zero actual Windows changes, no approval requested.",
+  "rollback": "Separate approved cleanup of exact new SID and registration only after authoritative matching outcome; never mutate old identity or history."
+}
