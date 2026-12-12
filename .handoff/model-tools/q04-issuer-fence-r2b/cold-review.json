@@ -1,0 +1,19 @@
+{
+  "candidate": "0027b1c2250a4b6c09bd48a49883d86b0111112f",
+  "verdict": "bounded_synthetic_pass",
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "high",
+  "actual_model_effort": "unverified",
+  "independent_originals": 4,
+  "independent_tests_passed": 5,
+  "scope": "single wrapped synthetic consume; cross-process sequential revocation and readback only",
+  "limitations": [
+    "no independent protected storage",
+    "no proof of resistance to common-controller state rollback",
+    "no verified principal or trusted grant",
+    "no concurrent-race, power-failure or Windows claim"
+  ],
+  "parallel_custody_review": "https://github.com/eleancorleone-png/DistillFlow/blob/217fa5a6eb1d26466f306ab08c6f9624fdc5c94f/.handoff/model-tools/q04-custody-precheck-r2/cold-review.json",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
