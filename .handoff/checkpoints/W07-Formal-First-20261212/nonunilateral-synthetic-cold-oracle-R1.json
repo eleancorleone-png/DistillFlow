@@ -1,0 +1,64 @@
+{
+  "basis": "89d543d0d8d86db3cfd9ab7ec96d33a718663277",
+  "basis_blob": "c4696253f81338c5eb61a4af1d52fb7c84848a3f",
+  "classification": "independent abstract V8 oracle actual_run; not candidate verification",
+  "model_requested": "GPT-6.3 Astra High",
+  "model_actual": "unverified",
+  "results": {
+    "scenarios": 6113,
+    "assertions": 22026,
+    "failures": 0
+  },
+  "coverage": {
+    "admission_and_restore": [
+      5145,
+      {
+        "allow": 1,
+        "invalid": 2985,
+        "missing": 1035,
+        "not_independent": 750,
+        "hold": 372,
+        "revoked_or_spent": 2
+      }
+    ],
+    "old_new_root": [
+      144,
+      {
+        "allow": 1
+      }
+    ],
+    "append_correction": [
+      588,
+      {
+        "allow": 1
+      }
+    ],
+    "partial_commit": [
+      50,
+      {
+        "not_committed": 2,
+        "diverged_hold": 2,
+        "unknown_hold": 44,
+        "readonly_confirmation": 2
+      }
+    ],
+    "revoke_consume_orderings": [
+      90,
+      {
+        "max_effects": 1
+      }
+    ],
+    "rotation_freshness": [
+      96,
+      {
+        "hold": 90,
+        "old_only": 2,
+        "new_only": 2,
+        "one_effect_each": 2
+      }
+    ]
+  },
+  "critical": "Split update never uses old or new root. Lost effect receipt is read-only reconciliation, never automatic retry. Missing and invalid evidence remain different.",
+  "limits": "Oracle assumes independent retained anchors and linearized consume; no persistence, real cryptography, deployment, hardware or verified trust domains; candidate not read or compared.",
+  "formal_acceptance": false
+}
