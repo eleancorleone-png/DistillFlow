@@ -1,0 +1,19 @@
+{
+  "source": "140b907a26470e3327a79a28dd4275971a13a688",
+  "counts": {
+    "total": 121,
+    "passed": 121,
+    "lanes": [
+      "Q01",
+      "Q03_FILE",
+      "Q03_RT",
+      "Q04"
+    ],
+    "decision": "HOLD",
+    "native": "not_run",
+    "formal_acceptance": false
+  },
+  "contract": "f1c6c09a401d61772bcc5be62043a2b620394f43",
+  "purpose": "Prospective formal reference handoff shape only. Does not create original evidence, accept signatures, assert genuine absence, transfer authority or replace Q04 original signing contract. Q02 separate.",
+  "actual_run": "V8 author run and exact archived source replay, synthetic only"
+}
