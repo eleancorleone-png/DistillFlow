@@ -1,0 +1,31 @@
+{
+  "basis": "b902a61ba9e490fc9266e9956390bf2b3643560d",
+  "classification": "independent V8 synthetic oracle, actual_run; candidate not read or executed",
+  "checks": {
+    "admission": 64,
+    "admission_held": 63,
+    "recovery": 1280,
+    "hold": 1272,
+    "terminal_original_effect_one": 4,
+    "terminal_original_effect_zero": 4,
+    "followup_exact_readback": {
+      "one": 256,
+      "zero": 256,
+      "hold": 768
+    }
+  },
+  "cuts": [
+    "before_writes",
+    "after_first_domain",
+    "after_second_domain",
+    "visible_commit",
+    "durable_intent_before_launch",
+    "launched_before_effect",
+    "effect_then_reply_lost",
+    "success_seen_only_in_memory"
+  ],
+  "rules": "Both heads, visible commit, or durable intent do not prove an effect. Unknown and conflict stay read-only. Close original attempt only with contemporaneous legitimate scopes, durable intent and authenticated exact final evidence; proof of zero additionally precludes a late effect. No retry.",
+  "actual_model_and_effort": "unverified",
+  "native": "not_run",
+  "formal_acceptance": false
+}
