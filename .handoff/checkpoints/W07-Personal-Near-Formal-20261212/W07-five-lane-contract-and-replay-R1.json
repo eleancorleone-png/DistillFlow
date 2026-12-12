@@ -1,0 +1,86 @@
+{
+  "baseline": "fd4c92006c1cc3b16cd60986abff648d4e9a224e",
+  "state": "FROZEN_PENDING_COLD_REVIEW",
+  "new_original_host_runs": 0,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "workstreams": {
+    "Q01": {
+      "status": "HOLD_NO_LINK",
+      "source": {
+        "ref": "d12c90dd913e43cb8d39dd11b94d0838e18d5bee",
+        "blob": "9018e951000495e34f18aca03b206dba2bf9033a",
+        "path": ".handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc"
+      },
+      "result": {
+        "author_static_model_combinations": 3072,
+        "precondition_stops": 2112,
+        "entered": 960,
+        "no_finish": 474,
+        "finish": 486,
+        "done": 161
+      },
+      "scope": "Source-level Boolean model enumeration, not C++ build, execution, authority or backend",
+      "finding": "An earlier verification/terminal/readback failure can leave closing; independently reconcile original attempt, reservation, generation, fence and actual protected terminal. Do not translate failed close into rollback or retry. Five primitives unqualified."
+    },
+    "Q02": {
+      "source": "function q02Window(x) {\n  const hold = reason => ({reason, arm:false, retry:false, accepted:false});\n  const fields = ['frequency','budgetTicks','start','begin','end','stopCall','stopReturn','sealed'];\n  if (!x || !fields.every(k=>typeof x[k]==='bigint' && x[k]>0n && x[k]<=9223372036854775807n)) return hold('BAD_QPC_INPUT');\n  const {frequency:f,budgetTicks:b,start:s,begin:a,end:z,stopCall:c,stopReturn:t,sealed:u}=x;\n  if (x.stopCount!==1) return hold('AMBIGUOUS_STOP_COUNT');\n  if (x.stopStatus===234) return hold('STOP_EFFECT_STATS_INCOMPLETE');\n  if (x.stopStatus!==0) return hold('UNKNOWN_STOP_EFFECT');\n  if ([a-s,z-a,c-z,t-c,u-t].some(d=>d<=1n)) return hold('ORDER_UNPROVEN');\n  const upperTicks=u-s+2n;\n  if (upperTicks>b) return hold('ELAPSED_OVER_BUDGET');\n  return {...hold('WINDOW_ONLY'),upperTicks:String(upperTicks),upperNs:String((upperTicks*1000000000n+f-1n)/f)};\n}",
+      "test": "function test() {\n const s=9007199254740993n;\n const base={frequency:3n,budgetTicks:13n,start:s,begin:s+2n,end:s+4n,stopCall:s+6n,stopReturn:s+8n,sealed:s+11n,stopCount:1,stopStatus:0};\n const cases=[[{},'WINDOW_ONLY'],[{budgetTicks:12n},'ELAPSED_OVER_BUDGET'],[{frequency:0n},'BAD_QPC_INPUT'],[{start:Number(s)},'BAD_QPC_INPUT'],[{sealed:2n**63n},'BAD_QPC_INPUT'],[{stopStatus:234},'STOP_EFFECT_STATS_INCOMPLETE'],[{stopStatus:5},'UNKNOWN_STOP_EFFECT'],[{stopCount:0},'AMBIGUOUS_STOP_COUNT'],[{stopCount:2},'AMBIGUOUS_STOP_COUNT'],...[['begin',1n],['end',3n],['stopCall',5n],['stopReturn',7n],['sealed',9n],['end',-1n]].map(([k,d])=>[{[k]:s+d},'ORDER_UNPROVEN'])];\n for(const [patch,expected] of cases){const r=q02Window({...base,...patch});if(r.reason!==expected||r.arm!==false||r.retry!==false||r.accepted!==false||(expected==='WINDOW_ONLY'&&r.upperNs!=='4333333334')) throw Error(expected);}\n return cases.length;\n}",
+      "actual_replay": 15,
+      "scope": "post-run synthetic time window; native not_run",
+      "status": "HOLD_NOT_ARMABLE",
+      "scope_limits": "Only post-run synthetic window with independently preverified common QPC and provenance; conservative 2-tick allowance not an advance real-time bound, no proof of cumulative writes, ETW or authority.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps",
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-controltracew"
+      ]
+    },
+    "Q03_FILE": {
+      "status": "HOLD_UNSIGNED",
+      "finding": "Private logging documentation describes first process filename without PID suffix and later registrations with PID suffix. Do not widen frozen case: separately pin expected registration order/profile/name plus held parent and file identity, otherwise HOLD. File header BuffersLost is not a documented drop-in replacement for same-generation STOP.LogBuffersLost; path-based OpenTraceFromFile does not establish held-object identity.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants",
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties",
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-trace_logfile_header",
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-opentracefromfile"
+      ]
+    },
+    "Q03_RT": {
+      "status": "HOLD_UNSIGNED",
+      "fixture": "RT-BUFFER-TAIL-01",
+      "scope": "Author-reported 3/3 V8 synthetic fixtures; no Windows test. Retain pinned full replay and apply only with independently established registered BufferCallback and complete serialized records. This is a conservative tail consistency check, not a proof of per-buffer provenance or native drain.",
+      "guard": "let dirty=false; for(const r of c.rows){if(r[3]==='EVENT_OUT')dirty=true;if(r[3]==='BUFFER_OUT')dirty=false;if(r[3]==='PROCESS_RETURN'&&dirty)return {...v,reason:'UNWITNESSED_BUFFER_TAIL',fixtureMatch:false,counts:null};}",
+      "refs": [
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nc-evntrace-pevent_trace_buffer_callbackw",
+        "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-processtrace"
+      ]
+    },
+    "Q04": {
+      "status": "HOLD_NO_EFFECT",
+      "advance": "DACL-R2 proposed rights-by-role matrix, no operation: bound actual subject, protected parent & root IDs, complete Owner/Group/DACL, exact individual AccessCheck rights incl separate root DELETE and parent FILE_DELETE_CHILD, API failure unverified. Even bounded pass is not handle non-writability nor full-window identity proof.",
+      "construct": [
+        "role_ref",
+        "token_ref",
+        "object_id",
+        "descriptor_hash",
+        "requested_right",
+        "api_ok",
+        "access_status",
+        "granted_mask",
+        "error"
+      ],
+      "ref": "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck"
+    }
+  },
+  "request": {
+    "workers": "GPT-6.3 Astra requested",
+    "strength": {
+      "Q01": "High",
+      "Q02": "Medium",
+      "Q03_FILE": "Medium",
+      "Q03_RT": "Medium",
+      "Q04": "Medium"
+    },
+    "attribution": "not independently verified"
+  }
+}
