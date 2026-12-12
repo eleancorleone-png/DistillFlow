@@ -1,0 +1,20 @@
+{
+  "scope": "one authorized program-assisted original Windows read-only metadata query of exact lab Root, Execution, Custody, OutsideControl, ordered. No recursion, contents, fallback, service or account actions.",
+  "baseline": [
+    "88cc39cc00e460ea43d9e5a0cb2d85c325824e2b",
+    "75d48d31b88b65b57afe365c579673165eec53df"
+  ],
+  "status": "ACTUAL_PATH_ID_METADATA_ONLY",
+  "source": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-file",
+  "result": "IDS_READ=4\nDISTINCT_IDS=4\nPATH_METADATA_ORDERED_DIGEST=4bcaaca63dffe5f6057acfe7471ddd945c3d4e3b2f3c378626bbb494427611f3\nRESULT=PATH_ID_SCOPE_METADATA_ONLY",
+  "changed": false,
+  "interpretation": "CLI path-based metadata read saw four distinct directory identifiers after ordinary non-reparse screening. Domain-separated textual aggregate only, can't compare to older unknown serialization. Not a jointly held FILE_ID_INFO, historical identity continuity, actual role, independently authenticated authority/consume, readback of same original, protected store, immutable custody or native admission.",
+  "blocked_core": [
+    "No independently verified real issuer or durable marker provider.",
+    "No independently registered/verified W and its uniquely held protected object.",
+    "No diagnostic-run or W07 Candidate acceptance under these results."
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "cold_review": "pending"
+}
