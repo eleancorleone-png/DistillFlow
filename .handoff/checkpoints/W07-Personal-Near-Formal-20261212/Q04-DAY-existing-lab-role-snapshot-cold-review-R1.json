@@ -1,0 +1,19 @@
+{
+  "target": "https://github.com/eleancorleone-png/DistillFlow/blob/0f7150bec4324d56dea4e11da00c6e118472677b/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-DAY-existing-lab-role-snapshot-preflight-R1.json",
+  "reviewed_commit": "0f7150bec4324d56dea4e11da00c6e118472677b",
+  "verdict": "OWNER_MAY_APPROVE_ONLY_WITH_NARROWING_CONDITIONS",
+  "request": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "high",
+    "fresh_context": true,
+    "formal_independence": "unverified"
+  },
+  "scope": [
+    "exact historical Q04 root plus Execution, Custody, OutsideControl only; excludes parent, recursion, file contents, any changes or tests",
+    "exact at most two distinct local candidate account lookups derived uniquely and privately by direct leaf ACE identification; reject ambiguity, group or domain; no enumeration or raw identity output",
+    "analytic labels only; current candidate distinctness/presence/disabled not historic identity equivalence, no effective-permission or immutable-storage claim",
+    "one separate explicit approval and attempt including failure/unknown, stop without retry"
+  ],
+  "native": "not_run",
+  "approval": false
+}
