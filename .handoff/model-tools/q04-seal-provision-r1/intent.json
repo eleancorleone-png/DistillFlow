@@ -1,0 +1,72 @@
+{
+  "schema": "q04.seal.intention.r1",
+  "base": "5d08e9613440066500010bea937099a4ca09d45b",
+  "profile": "personal_local_test",
+  "scope": "Q04/NC05/H1",
+  "status": "HOLD_PLAN_ONLY",
+  "authority": false,
+  "enabled": false,
+  "dispatch": false,
+  "retry": false,
+  "prior_effect": "unknown",
+  "prior_effect_action": "authoritative_readback_of_original_attempt_only",
+  "plan_refs": {
+    "held_ntfs_ancestor": null,
+    "current_descriptors": null,
+    "provisioner_approval": null,
+    "executor_identity": null,
+    "custodian_identity": null,
+    "observer_identity": null,
+    "recovery_owner": null
+  },
+  "target": {
+    "new_parent_label": "ReceiptSeal-01",
+    "slot_label": "Q04-NC05-RB-01.seal",
+    "reuse_old_custody": false,
+    "non_journal": true
+  },
+  "stages": [
+    {
+      "id": "preallocate",
+      "current_max_effects": 0,
+      "if_separately_admitted": {
+        "new_parent": 1,
+        "empty_slot": 1,
+        "seals": 0
+      },
+      "gate": [
+        "original attempt reconciled; authenticate finite exact one-shot grant",
+        "bind exact parent owner and held ancestry independently",
+        "verify disjoint roles and protected storage design before any write",
+        "new names only; no overwrite, no restore on unknown"
+      ]
+    },
+    {
+      "id": "seal_and_readback",
+      "current_max_effects": 0,
+      "if_separately_admitted": {
+        "seals": 1,
+        "authoritative_observations": 1,
+        "new_parent": 0,
+        "empty_slot": 0
+      },
+      "gate": [
+        "original preallocation authoritative readback and distinct fresh approvals for seal and readback",
+        "runtime executor and observer cannot mutate or replace",
+        "seal authority alone may populate the exact slot before sealing; after seal no principal involved in the run retains write capability",
+        "check parent delete-child separately from original DELETE, no writable handle retained, actual observer can read exact same held object"
+      ]
+    }
+  ],
+  "global_exclusions": [
+    "account change",
+    "keys",
+    "service operations",
+    "old directory ACL changes",
+    "V3 or Candidate execution",
+    "external organizational independence claim"
+  ],
+  "undo": "Separate recovery approval for unused empty objects identified by retained handles, child before parent. Retain committed seal or unknown, no retry or cleanup under uncertainty.",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
