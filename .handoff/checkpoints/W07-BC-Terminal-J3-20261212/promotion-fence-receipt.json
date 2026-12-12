@@ -1,0 +1,32 @@
+{
+  "id": "W07-J3-RECEIPT-PROMOTION-FENCE",
+  "input": "702f1f25ae6e07f5206146ad87d8e9ce373f08b7",
+  "run_scope": "Actual deterministic verification of archived receipt metadata only; no signature re-run, no external evidence authenticated.",
+  "perLane": [
+    {
+      "lane": "Q01",
+      "receiptAssertions": 8,
+      "historical_fixture": "SUCCESSFUL",
+      "actual_effect": "UNKNOWN",
+      "native_gate": "HOLD_NOT_AUTHORIZED"
+    },
+    {
+      "lane": "Q03_FILE",
+      "receiptAssertions": 8,
+      "historical_fixture": "FAILED",
+      "actual_effect": "UNKNOWN",
+      "native_gate": "HOLD_NOT_AUTHORIZED"
+    },
+    {
+      "lane": "Q03_RT",
+      "receiptAssertions": 8,
+      "historical_fixture": "UNKNOWN",
+      "actual_effect": "UNKNOWN",
+      "native_gate": "HOLD_NOT_AUTHORIZED"
+    }
+  ],
+  "total": 24,
+  "windows": false,
+  "dispatch": false,
+  "formal": false
+}
