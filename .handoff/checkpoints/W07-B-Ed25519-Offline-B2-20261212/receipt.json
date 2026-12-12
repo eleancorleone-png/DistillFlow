@@ -1,0 +1,49 @@
+{
+  "id": "DF6-W07-B2-PUBLIC-VERIFY",
+  "scope": "personal_local_test/synthetic_only",
+  "source": {
+    "path": ".handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212/public_verify.cjs",
+    "ref": "de1e06188197e3ef5f0d3c3bf53b31e590222010",
+    "blob": "b18e7f5e521bc2582c9a276358d8d2f68a4ee3b0"
+  },
+  "predecessor": {
+    "path": ".handoff/checkpoints/W07-B-External-Authorization-B1-20261212/intake.cjs",
+    "ref": "ce1e837271757503ecb5f92c09501f5fd9d1f021",
+    "blob": "b17c874c5b3e8a33b9e09b1cb6ef20024a87fb70"
+  },
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc8032#section-7.1",
+    "https://nodejs.org/api/crypto.html#cryptoverifyalgorithm-data-key-signature-callback"
+  ],
+  "actual_run": {
+    "platform": "linux",
+    "node": "v24.24.0",
+    "openssl": "3.5.10",
+    "sourceSha256": "540e3620a1e41f54a1b951427fd404215a1b336995f81b1322248e1f1935ed2c",
+    "tests": {
+      "rfcChecks": 2,
+      "keySeparation": 1,
+      "counts": {
+        "Q01": 102,
+        "Q03_FILE": 102,
+        "Q03_RT": 102
+      },
+      "total": 309,
+      "signedFixtureRecords": 12,
+      "authorized": false,
+      "qualified": false
+    }
+  },
+  "method": "Cloud read-only Linux, no installs. Initial stdin invocation without explicit run() produced no stdout since require.main was not module; no result claimed. Then invoked module.exports.run() via node --input-type=commonjs -; replayed same entry from byte-exact GitHub readback. Node standalone file CLI not run. Count per run, not cumulative.",
+  "coverage": "309/309 authored assertions, not line/branch coverage; RFC 8032 §7.1 TEST 1 + changed message, one key-uniqueness check, 102/lane. Includes cryptographic verification of 12 synthetic message signatures under 9 distinct synthetic public keys plus altered signatures, stages, pins, wrong lane, altered field bytes, time and wire form. Not an exercise of real revocation or replay safety.",
+  "origin": "Fixture preparation only: one ephemeral Node Ed25519 keypair per lane/role (registrar,issuer,revoker) in isolated cloud memory. Private halves never exported; only public halves and detached KAT signatures retained. No external trust, identity or authorization inference from self-generated test signatures. No native credentials, private material, enrollment or signing operations on any real data.",
+  "next": "Require externally established root/issuer pins, independent verification using contract-defined original bytes, protected clock/generation/registry and durable consumptions. Do not feed B2 into B1 as an authorization provider. Hold unknown prior effects for independent readback; no dispatch, ETW or replay.",
+  "native": "not_run",
+  "independent_review": "not_run",
+  "B1_integrated": false,
+  "real_authority": "unverified",
+  "accepted": false,
+  "qualified": false,
+  "model_actual": "unverified",
+  "effort_actual": "unverified"
+}
