@@ -1,4 +1,4 @@
-# DF-RESEARCH-001 — Evidence and open gates (R0)
+# DF-RESEARCH-001 — Evidence and open gates (R1)
 
 Snapshot inspected: dev-handoff, 2026-12-10; reported branch/tree identifier 1d613fee637cea214d590dbbff02d35f069e01f2. Archive receipts are not independent replication by the manuscript author. Historical records must retain original scope; later checkpoints supersede only explicitly reconciled claims.
 
@@ -39,3 +39,27 @@ Snapshot inspected: dev-handoff, 2026-12-10; reported branch/tree identifier 1d6
 - [ ] Owner confirms authorship, contribution, AI disclosure, venue, licensing and public submission.
 
 R0 contains no new runtime execution, formal experiments, product acceptance or original research result beyond existing archived evidence.
+
+## R1 evidence increment — 2026-12-12
+
+Pinned engineering commit: `4005c9ffa55636b9e95bb7e8bfb104da9dd5a194`. This is a selected material increment, not an exhaustive review of every changed artifact. Unreviewed changes remain unclassified and must not be skipped in future intake. Historical R0 sources retain their original scope.
+
+- E09 [W07-Q01-exact-render-reference-token-join-20261211.md](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Q01-exact-render-reference-token-join-20261211.md) (Git blob `a725f612d2bb114701cf0c05de4891162a75fc13`): Independent offline replay; four synthetic cases; exact byte coverage and typed token vectors; no live runner.
+- E10 [W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json) (Git blob `5a9bcb09774ae40889ec037106e1553bb418898e`): Reported native dry read on synthetic fixture, 8192 requested / 1024 returned at offset 3072; caller observation only, no ETW.
+- E11 [W07-Q03-FILE-Dispatch-R1-20261212/runtime-receipt.json](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212/runtime-receipt.json) (Git blob `35913329fef8604155ac56c091113fa4ec3a4249`): Author Linux synthetic runtime, 40 cases repeated under sanitizer; not 80 unique; no native ETW.
+- E12 [W07-Q01-Q03-parallel-review-closures-20261212.md](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Q01-Q03-parallel-review-closures-20261212.md) (Git blob `e2f721939ed2f25c0e1ad27bfcd804da16ff5445`): Reported independent Q03 replay 41/41 plus four counterexamples; contradictory channels HOLD, raw deltas retained.
+- E13 [W07-Q02-Q04-offline-counterexample-closures-20261212.md](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Q02-Q04-offline-counterexample-closures-20261212.md) (Git blob `e362b0617acd86fabca51fab81aa6fe3830e763f`): Cold synthetic replay exposed Q02 false match; R2 rejected before reader; 40/40 offline. Q04 type checks 137/137 independent rerun.
+- E14 [W07-Q04-native-suspended-member-R3-20261212.md](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Q04-native-suspended-member-R3-20261212.md) (Git blob `b9bc7aa02e9e2479967275fac9312e0b22596bfe`): Reported native suspended child membership and termination, no resume, compile or measured writes; no independent custody.
+- E15 [W07-Formal-First-20261212/formal-gate-review.json](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Formal-First-20261212/formal-gate-review.json) (Git blob `62d542e744aa761dafff6fa5a476ae2d27e2e129`): Formal gates HOLD; no verified independent authority/custody source; expanded signing contract not recovered in scoped review.
+- E16 [W07-Personal-Near-Formal-20261212/W07-unified-github-cold-review-R1.json](https://github.com/eleancorleone-png/DistillFlow/blob/4005c9ffa55636b9e95bb7e8bfb104da9dd5a194/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-unified-github-cold-review-R1.json) (Git blob `6aef1f609e5b1f252265ffbfbe2c5333062968eb`): Static review of frozen inputs; all lanes native HOLD, no personal/formal acceptance; reviewer context not organizational independence.
+
+| Incremental claim | Status | Basis |
+|---|---|---|
+| Exact reference token/byte binding | bounded offline independent replay | E09 |
+| Native exact short read | caller-reported dry synthetic fixture | E10 |
+| Identity alias rejection | bounded offline cold replay | E13 |
+| FILE dispatch and loss contradiction handling | synthetic runtime / reported independent replay | E11–E12 |
+| Suspended Job member termination | bounded native diagnostic | E14 |
+| Formal qualification | HOLD; no promotion | E15–E16 |
+
+No publication gate is closed by this increment. No new experiment or independent replication was performed by the manuscript updater.
