@@ -1,0 +1,31 @@
+{
+  "baseline": "f62373a0910949c1e78c161af66ae1bfe78deab8",
+  "mode": "personal_local_test",
+  "requested_subagents": 2,
+  "requested_model": "gpt-6.3-astra/high",
+  "actual_model_effort": "unverified",
+  "q02": {
+    "decision": "Owner saves only one inert synthetic binary, no execution from the attachment",
+    "artifact": {
+      "name": "Q02_PERSONAL_ZERO_4096_R1.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    "target_leaf": "Q02_RANGE_DIAG_ONCE_01",
+    "readback": "Agent checked Windows exact directory tree without reparse attributes and no exact target file; filesystem remains read-only for current dot",
+    "previous_create_only_program": "Scope-check/absolute-open gap identified; not suitable as privilege or directory isolation proof, not used on Windows",
+    "after_owner_handoff": "Read-only verify identity, length and digest, then pinned single dry ReadFile only; no ETW or other writes. Do not overwrite imported files or retry unknown results."
+  },
+  "q04": {
+    "decision": "Separate no-compiler, no-SCM low-scope personal confinement candidate before commissioning; stage only when genuine least-privilege executor, supervisor and exact sinks are available and authorized.",
+    "design": "Ordinary separate login token plus write-restricted token and a staged ACL can test bounded behavior. It is not itself a directory allowlist. Refuse broad inherited writable handles, high/admin token, absent OS basis for child confinement, unknown target identity or incomplete terminal evidence.",
+    "microsoft": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken",
+      "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+      "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights"
+    ],
+    "current": "HOLD_NATIVE; no runtime test, no service changes, never grant broad access."
+  },
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
