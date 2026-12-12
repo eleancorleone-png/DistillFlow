@@ -1,0 +1,65 @@
+{
+  "baseline": "3d63dc611611d4f0dfaaacdd034f42fa43752e50",
+  "previous_cold": "d7610d66996bd388bf425abb525f36089bba0057",
+  "state": "FROZEN_PENDING_COLD_REVIEW",
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "native_operations": 0,
+  "lanes": {
+    "Q01": {
+      "source": "function inspect(query, snapshot) {\n  const result = reason => ({reason, gate:\"HOLD_NO_LINK\", authoritative:false,retry:false,dispatch:false,cleanupProven:false});\n  const id=s=>typeof s===\"string\"&&/^[a-f0-9]{64}$/.test(s)&&!/^0+$/.test(s);\n  const ord=n=>Number.isSafeInteger(n)&&n>0;\n  const valid=q=>q&&q.lane===\"Q01\"&&id(q.attempt)&&id(q.reservation)&&ord(q.generation)&&ord(q.fence);\n  if(!valid(query)) return result(\"invalid_query\");\n  if(!snapshot) return result(\"no_protected_source\");\n  const same=q=>valid(q)&&[\"attempt\",\"reservation\",\"generation\",\"fence\"].every(k=>query[k]===q[k]);\n  const {anchor,records}=snapshot;\n  if(!same(anchor)||!id(anchor.root)||!id(anchor.head)||!ord(anchor.count)||!Array.isArray(records)||anchor.count!==records.length)return result(\"incomplete_cut\");\n  let prev=anchor.root;const ids=new Set([prev]);\n  for(const [i,r] of records.entries()){\n    if(!same(r)||r.seq!==i+1||r.prev!==prev||!id(r.ref)||ids.has(r.ref))return result(\"chain_mismatch\");\n    ids.add(r.ref);prev=r.ref;\n  }\n  if(prev!==anchor.head)return result(\"head_mismatch\");\n  const steps=records.map(x=>x.stage);\n  if(steps.some(x=>typeof x!==\"string\"||!/^[A-Z_]+$/.test(x)))return result(\"schema\");\n  switch(steps.join(\"/\")){\n    case \"CONSUME/TERMINAL/POSTCHECK_STOP\":return result(\"stop_before_finish_projected\");\n    case \"CONSUME/TERMINAL/POSTCHECK/FINISH_INTENT\":return result(\"finish_unknown\");\n    case \"CONSUME/TERMINAL/POSTCHECK/FINISH_INTENT/RELEASE_OBSERVED\":return result(\"release_history_projected_only\");\n    default:return result(\"unresolved\");\n  }\n}",
+      "test": "function test(){\n const q={lane:'Q01',attempt:'a'.repeat(64),reservation:'b'.repeat(64),generation:1,fence:3};\n const make=steps=>{const records=steps.split('/').map((stage,i)=>({...q,stage,seq:i+1,prev:String(i+1).repeat(64),ref:String(i+2).repeat(64)}));return {anchor:{...q,root:records[0].prev,head:records.at(-1).ref,count:records.length},records}};\n let cases=0;function check(s,reason){const o=inspect(q,s);if(o.reason!==reason||o.authoritative||o.cleanupProven||o.dispatch||o.retry||o.gate!=='HOLD_NO_LINK')throw Error(JSON.stringify(o));cases++}\n check(null,'no_protected_source');check(make('CONSUME/TERMINAL/POSTCHECK_STOP'),'stop_before_finish_projected');check(make('CONSUME/TERMINAL/POSTCHECK/FINISH_INTENT'),'finish_unknown');const base=()=>make('CONSUME/TERMINAL/POSTCHECK/FINISH_INTENT/RELEASE_OBSERVED');check(base(),'release_history_projected_only');for(let i=0;i<5;i++)for(const k of ['attempt','reservation','generation','fence','lane','seq','prev','ref']){let s=base();s.records[i][k]=null;check(s,'chain_mismatch')}for(let i=0;i<5;i++){let s=base();s.records.splice(i,1);check(s,'incomplete_cut')}let s=base();s.anchor.head='c'.repeat(64);check(s,'head_mismatch');\n return cases;\n}",
+      "synthetic_replay": 50,
+      "limit": "Only offline trusted-size JSON fixtures; no cryptographic authenticity, provenance, native state, backend or independent authorization."
+    },
+    "Q02": {
+      "source": "function q02Report(x, verifiedPairs) {\n  const deny = {reason:'PROVENANCE_HOLD',rawStopStatus:null,stopEffect:'UNVERIFIED',arm:false,retry:false,accepted:false};\n  if (!x || !verifiedPairs || !Object.isFrozen(x)) return deny;\n  const p = verifiedPairs.get(x);\n  if (!p || !Object.isFrozen(p) || !p.attempt || !p.generation || x.attempt!==p.attempt || x.generation!==p.generation || x.stopCount!==p.count || x.stopStatus!==p.status) return deny;\n  const rawStopStatus = Number.isInteger(p.status) && p.status>=0 && p.status<=4294967295 ? p.status : null;\n  const stopEffect = p.count!==1 ? 'AMBIGUOUS_COUNT' : rawStopStatus===234 ? 'STOPPED_INCOMPLETE' : rawStopStatus===0 ? 'STOPPED' : 'UNKNOWN';\n  return {...q02Window(x),rawStopStatus,stopEffect};\n}",
+      "test": "function delta() {\n const m=new WeakMap();\n const data={attempt:'a',generation:'g',stopCount:1,stopStatus:234,frequency:0n};\n const a=Object.freeze(data);\n const bind=(x,patch={})=>m.set(x,Object.freeze({attempt:'a',generation:'g',count:x.stopCount,status:x.stopStatus,...patch}));\n let n=0;\n function check(x,raw,eff,reason='BAD_QPC_INPUT'){\n  const r=q02Report(x,m);\n  if(r.reason!==reason||r.rawStopStatus!==raw||r.stopEffect!==eff||r.arm!==false||r.retry!==false||r.accepted!==false) throw Error(String(n));\n  n++;\n }\n const hold=x=>check(x,null,'UNVERIFIED','PROVENANCE_HOLD');\n hold(a);bind(a);check(a,234,'STOPPED_INCOMPLETE');hold(Object.freeze({...a}));\n for(const p of [{attempt:'b'},{generation:'h'},{count:2},{status:0}]){bind(a,p);hold(a)}\n for(const [status,count,raw,e] of [[0,1,0,'STOPPED'],[5,1,5,'UNKNOWN'],[234,2,234,'AMBIGUOUS_COUNT'],['234',1,null,'UNKNOWN']]){\n  const x=Object.freeze({...a,stopStatus:status,stopCount:count});bind(x);check(x,raw,e)\n }\n return n;\n}",
+      "new_synthetic_replay": 11,
+      "preexisting_replay": 15,
+      "limit": "Verifier-private frozen object WeakMap only; record object shape alone cannot authenticate genuine same-attempt authority. No native trace or retry.",
+      "base_record": "3d63dc611611d4f0dfaaacdd034f42fa43752e50 Q02.source"
+    },
+    "Q03_FILE": {
+      "source": "function fileNameVeto(p,seen,order){\n const pid=n=>Number.isInteger(n)&&n>0&&n<=0xffffffff;\n if(!p||typeof p.base!==\"string\"||!p.base.endsWith(\".etl\")||p.base.includes(\"\\0\")||seen!==p.exact)return \"HOLD\";\n if(p.profile===\"E2\"&&p.mode===1&&p.exact===p.base)return \"KEEP_E2_GATES\";\n if(p.profile!==\"E3\"||p.mode!==0x20801||!pid(p.pid)||p.exact!==p.base+\"_\"+p.pid||!Array.isArray(order)||order.length<2)return \"HOLD\";\n const ids=new Set();\n for(const n of order){if(!pid(n)||ids.has(n))return \"HOLD\";ids.add(n)}\n return order.indexOf(p.pid)>0?\"KEEP_E3_GATES\":\"HOLD\";\n}",
+      "test": "function test(){\n const p={profile:\"E3\",mode:0x20801,base:\"T.etl\",pid:7,exact:\"T.etl_7\"};\n const e={profile:\"E2\",mode:1,base:\"T.etl\",exact:\"T.etl\"};\n const cases=[[p,p.exact,[1,7],\"KEEP_E3_GATES\"],[p,p.exact,[7,1],\"HOLD\"],[p,p.exact,null,\"HOLD\"],[p,p.exact,[1,7,7],\"HOLD\"],[p,p.base,[1,7],\"HOLD\"],[e,e.base,undefined,\"KEEP_E2_GATES\"],[e,\"T.etl_7\",undefined,\"HOLD\"]];\n for(const [a,b,c,w] of cases)if(fileNameVeto(a,b,c)!==w)throw Error(w);\n return cases.length;\n}",
+      "replay": 7,
+      "author_replay": 24,
+      "limit": "Inputs are bounded, exact, pinned internal projections, with independently proven distinct-process ordered registration. Labels return only permission to continue other checks, never acceptance. E3 HOLD today.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/windows/win32/etw/logging-mode-constants"
+      ]
+    },
+    "Q03_RT": {
+      "source": "function tailVeto(drain,p,c,w,pre){\n const out=reason=>({reason,decision:'HOLD',native:'not_run',authorize:false,dispatch:false,release:false,retry:false,qualified:false});\n try{\n  const fields='sameSessionGeneration singleProcessTrace bufferCallbackRegistered completeSerializedLog independentCancelExcluded independentEarlyCloseExcluded'.split(' ');\n  if(!pre||Object.getPrototypeOf(pre)!==Object.prototype||Object.keys(pre).length!==fields.length||!fields.every(k=>Object.hasOwn(pre,k)&&pre[k]===true))return out('PRECONDITION');\n  const v=drain.replay(p,c,w);\n  if(v.reason!=='TRACE_SHAPE_ONLY'||v.fixtureMatch!==true||v.decision!=='HOLD'||v.native!=='not_run'||v.authorization!==false||v.qualified!==false||v.retry!==false)return out('UPSTREAM');\n  let dirty=false,returns=0;\n  for(const row of c.rows){\n   const op=row[3];\n   if(op==='PROCESS_RETURN'){if(++returns!==1||row[4]!==0)return out('RETURN_COUNT');if(dirty)return out('UNWITNESSED_BUFFER_TAIL');}\n   if(['EVENT_IN','EVENT_OUT','BUFFER_IN','BUFFER_OUT'].includes(op)&&returns)return out('LATE_CALLBACK');\n   if(op==='EVENT_OUT')dirty=true;\n   if(op==='BUFFER_OUT')dirty=false;\n  }\n  return out(returns===1?'NO_TAIL_VETO_ONLY':'RETURN_COUNT');\n }catch{return out('MALFORMED');}\n}",
+      "test": "function test(drain,tailVeto){\n const bind={lane:'Q03_RT',attempt:'T_A',boot:'T_B',generation:'T_G',root:'T_R',session:'T_S'},p={bind,issued:1,expires:100};\n const pre={sameSessionGeneration:true,singleProcessTrace:true,bufferCallbackRegistered:true,completeSerializedLog:true,independentCancelExcluded:true,independentEarlyCloseExcluded:true};\n const passed=[];\n function check(id,n,expect,edit=()=>{}){\n  const rows=[['BASE',4,0,1],['OPEN'],['PROCESS_ENTER'],['EVENT_IN',1,'T_E1'],['EVENT_OUT',1,'T_E1','RETAINED'],['BUFFER_IN',1,'T_B1'],['BUFFER_OUT',1,'T_B1','CONTINUE'],['STOP_ENTER'],['STOP_OK',5,0,1],...(n?[['EVENT_IN',2,'T_E2'],['EVENT_OUT',2,'T_E2','RETAINED']]:[]),...(n===2?[['BUFFER_IN',2,'T_B2'],['BUFFER_OUT',2,'T_B2','CONTINUE']]:[]),['PROCESS_RETURN',0],['CLOSE_RETURN',0],['SEALED',n?2:1,n===2?2:1,0]];\n  const q={...pre};edit(rows,q);\n  const c={role:'consumer',bind,rows:rows.map((r,i)=>[i+1,i+1,'T_G',...r])},w=JSON.parse(JSON.stringify({...c,role:'observer'}));\n  const v=tailVeto(drain,p,c,w,q);\n  if(v.reason!==expect||v.decision!=='HOLD'||v.native!=='not_run'||[v.authorize,v.dispatch,v.release,v.retry,v.qualified].some(x=>x!==false))throw Error(id);\n  passed.push(id);\n }\n check('empty',0,'NO_TAIL_VETO_ONLY');check('missing',1,'UNWITNESSED_BUFFER_TAIL');check('complete',2,'NO_TAIL_VETO_ONLY');\n check('double',2,'UPSTREAM',a=>a.splice(-2,0,['PROCESS_RETURN',0]));\n check('absent',2,'UPSTREAM',a=>a.splice(-3,1));\n check('late',2,'UPSTREAM',a=>a.splice(9,0,...a.splice(-3,1)));\n check('cancel',2,'UPSTREAM',a=>a.at(-4)[3]='CANCEL');\n for(const k of Object.keys(pre))check(k,2,'PRECONDITION',(a,q)=>q[k]=false);\n return passed;\n}",
+      "replay": [
+        "empty",
+        "missing",
+        "complete",
+        "double",
+        "absent",
+        "late",
+        "cancel",
+        "sameSessionGeneration",
+        "singleProcessTrace",
+        "bufferCallbackRegistered",
+        "completeSerializedLog",
+        "independentCancelExcluded",
+        "independentEarlyCloseExcluded"
+      ],
+      "base_blob": "2febdab3666009304bc722c6725153966152f2f7",
+      "base_ref": "https://github.com/eleancorleone-png/DistillFlow/blob/fd32f38b23c610de53b8f374572458af10273d71/.handoff/checkpoints/W07-Q03-RT-Drain-R1-20261212/drain.cjs",
+      "limit": "Pinned full offline replay plus synthetic preconditions; no native origin or callback proof, veto only"
+    },
+    "Q04": {
+      "source": "function classify(r) {\n  const unknown = \"unverified\";\n  if (!r || Object.getPrototypeOf(r) !== Object.prototype ||\n      Reflect.ownKeys(r).length !== 5 ||\n      ![\"apiOK\",\"accessStatus\",\"desired\",\"granted\",\"lastError\"].every(k =>\n        Object.getOwnPropertyDescriptor(r,k)?.enumerable &&\n        Object.hasOwn(Object.getOwnPropertyDescriptor(r,k),\"value\"))) return unknown;\n  const {apiOK,accessStatus,desired,granted,lastError}=r;\n  if (apiOK !== true || ![2,4,16,64,256,65536,262144,524288].includes(desired)) return unknown;\n  if (accessStatus === false && Object.is(granted,0) && lastError === 5) return \"checked_denied\";\n  if (accessStatus === true && granted === desired && lastError === null) return \"checked_granted\";\n  return unknown;\n}",
+      "test": "function test() {\n  const d={apiOK:true,accessStatus:false,desired:65536,granted:0,lastError:5};\n  const g={...d,accessStatus:true,granted:65536,lastError:null};\n  const cases=[[d,\"checked_denied\"],[g,\"checked_granted\"],[{...d,desired:64},\"checked_denied\"]];\n  for(const r of [null,{}, {...d,apiOK:false,accessStatus:null,granted:null},\n    {...d,apiOK:false},{...d,apiOK:1},{...d,accessStatus:0},\n    {...d,desired:6},{...d,desired:0x40000000},{...d,granted:2},\n    {...d,lastError:122},{...g,lastError:5},{...g,granted:2},{...d,approved:true}])\n    cases.push([r,\"unverified\"]);\n  cases.forEach(([r,want],i)=>{if(classify(r)!==want)throw Error(String(i))});\n  return cases.length;\n}",
+      "synthetic_replay": 16,
+      "native": "not_run",
+      "limit": "Only classifications for independently bound decoded AccessCheck fields on synthetic fixtures. No native call, no effective Windows authentication, no authorization. API failure remains unknown, never denied-success.",
+      "ref": "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck"
+    }
+  },
+  "history": "No prior unknown effect can lead to rerun; original linked evidence and independent custody still absent; full stage progression not authorized."
+}
