@@ -1,0 +1,103 @@
+{
+  "status": "actual_run_offline_synthetic",
+  "baseline": "e5636f4bd9fd8bcf80b55e491c3572a289f448c7",
+  "source_sha256": "c38fa4c8d137046b65b9a0df5c025ea7bf9c08a42272951663f4279cc197bd74",
+  "runner_py": "\"\"\"W07 defensive fixture: stdlib only, no external effect or shared lock.\"\"\"\nfrom multiprocessing import get_context\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path\nimport json, sqlite3\n\nINIT = ('W07', 1, 'genesis', 'ticket', 'open')\nHOLD = 'HOLD_UNKNOWN'\nMATCH = 'OBSERVED_OVERLAP_ONLY'\n\ndef worker(p, file):\n    with sqlite3.connect(file, isolation_level=None) as db:\n        db.execute('PRAGMA synchronous=FULL')\n        db.execute('CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), rev INTEGER NOT NULL, body TEXT NOT NULL)')\n        db.execute('INSERT OR IGNORE INTO state VALUES (1,0,?)', (json.dumps(INIT),))\n        def read():\n            rev, body = db.execute('SELECT rev,body FROM state WHERE id=1').fetchone()\n            return (rev,tuple(json.loads(body)))\n        p.send('ready')\n        while True:\n            cmd,*args=p.recv()\n            if cmd=='done': return\n            if cmd=='read': p.send(read()); continue\n            expected, body=args\n            db.execute('BEGIN IMMEDIATE')\n            prior=read()\n            ok = (prior==expected and body[0]==INIT[0] and body[3]==INIT[3]\n                  and body[1]>=prior[1][1] and\n                  (prior[1][4]=='open' or (body[4]=='revoked' and prior[1][4]=='spent'))\n                  and body[4] in ('open','spent','revoked'))\n            if ok: db.execute('UPDATE state SET rev=rev+1,body=? WHERE id=1',(json.dumps(body),))\n            db.commit()\n            p.send(ok)\n\ndef ask(p,*msg):\n    p.send(msg)\n    if not p.poll(3): raise TimeoutError()\n    return p.recv()\n\ndef observe(a,b,expected,at=lambda _:None):\n    try:\n        reads=[]\n        for i,p in enumerate((a,b,a,b)):\n            reads.append(ask(p,'read'))\n            at(i)\n        a1,b1,a2,b2=reads\n        if a1==a2 and b1==b2 and a1[1]==b1[1]==expected and expected[4]=='open':\n            return MATCH\n    except (TimeoutError,EOFError,OSError):\n        pass\n    return HOLD\n\ndef main():\n    ctx=get_context('spawn')\n    out=[]\n    def must(name,got,want):\n        if got!=want: raise AssertionError((name,got,want))\n        out.append(name)\n    with TemporaryDirectory(prefix='w07-fixture-') as d:\n        def launch(name):\n            p,c=ctx.Pipe()\n            w=ctx.Process(target=worker,args=(c,str(Path(d)/name)))\n            w.start();c.close()\n            if not p.poll(5) or p.recv()!='ready': raise RuntimeError('startup')\n            return p,w\n        def stop(p,w):\n            if w.is_alive():\n                p.send(('done',));w.join(4)\n            if w.is_alive(): w.terminate();w.join(4)\n            p.close()\n        routes=[]\n        def start(n):\n            pair=launch(n);routes.append(pair);return pair\n        new=(INIT[0],2,'next',INIT[3],'open')\n        def set_state(p,body): return ask(p,'cas',ask(p,'read'),body)\n        try:\n            a,wa=start('A'); b,wb=start('B')\n            must('stable_pair',observe(a,b,INIT),MATCH)\n            must('wrong_head',observe(a,b,new),HOLD)\n            must('first_side_updated',set_state(a,new),True)\n            must('split_head',observe(a,b,new),HOLD)\n            # A1 matches before A advances; B reaches the target only afterward.\n            newer=(INIT[0],3,'third',INIT[3],'open')\n            def no_joint_at(i):\n                if i==0:\n                    assert set_state(a,newer)\n                    assert set_state(b,new)\n            must('no_joint_interval',observe(a,b,new,no_joint_at),HOLD)\n            must('epoch_regression_rejected',set_state(a,new),False)\n            must('other_side_caught_up',set_state(b,newer),True)\n            prior=ask(a,'read')\n            def same_body_changed_at(i):\n                if i==1:\n                    assert set_state(a,(*newer[:2],'temp',*newer[3:]))\n                    assert set_state(a,newer)\n            must('same_value_new_revision',observe(a,b,newer,same_body_changed_at),HOLD)\n            must('stale_local_cas',ask(a,'cas',prior,newer),False)\n            must('stable_after_local_updates',observe(a,b,newer),MATCH)\n            must('expected_local_revision',ask(a,'read')[0],4)\n            stop(a,wa);a,wa=start('A')\n            must('durable_local_state',ask(a,'read'),(4,newer))\n            must('restart_matches',observe(a,b,newer),MATCH)\n            advanced=(*newer[:2],'after-last-read',*newer[3:])\n            def after_last_read(i):\n                if i==3: assert set_state(a,advanced)\n            must('overlap_is_not_current_authority',observe(a,b,newer,after_last_read),MATCH)\n            must('new_read_rejects_prior_overlap',observe(a,b,newer),HOLD)\n            revoked=(*newer[:4],'revoked')\n            must('one_side_revocation',set_state(b,revoked),True)\n            must('reject_single_side_revoked',observe(a,b,newer),HOLD)\n            must('closed_local_state',set_state(b,newer),False)\n            must('both_revoked',set_state(a,revoked),True)\n            must('reject_both_revoked',observe(a,b,revoked),HOLD)\n            before=ask(a,'read')\n            wb.terminate(); wb.join(5)\n            must('unavailable_peer',observe(a,b,revoked),HOLD)\n            must('read_only_recovery',ask(a,'read'),before)\n        finally:\n            for p,w in routes:\n                if not p.closed: stop(p,w)\n    print(json.dumps(dict(tests=len(out),passed=out,shared_application_lock=False,\n        scope='one Linux host and UID; two subprocesses; no action dispatched',\n        cryptographic_identity='not_run',real_control_domain='unverified',\n        power_loss='not_run',windows='not_run',formal='HOLD'),sort_keys=True))\n\nif __name__=='__main__': main()\n\n",
+  "execution": {
+    "cryptographic_identity": "not_run",
+    "formal": "HOLD",
+    "passed": [
+      "stable_pair",
+      "wrong_head",
+      "first_side_updated",
+      "split_head",
+      "no_joint_interval",
+      "epoch_regression_rejected",
+      "other_side_caught_up",
+      "same_value_new_revision",
+      "stale_local_cas",
+      "stable_after_local_updates",
+      "expected_local_revision",
+      "durable_local_state",
+      "restart_matches",
+      "overlap_is_not_current_authority",
+      "new_read_rejects_prior_overlap",
+      "one_side_revocation",
+      "reject_single_side_revoked",
+      "closed_local_state",
+      "both_revoked",
+      "reject_both_revoked",
+      "unavailable_peer",
+      "read_only_recovery"
+    ],
+    "power_loss": "not_run",
+    "real_control_domain": "unverified",
+    "scope": "one Linux host and UID; two subprocesses; no action dispatched",
+    "shared_application_lock": false,
+    "tests": 22,
+    "windows": "not_run"
+  },
+  "repeat": {
+    "cryptographic_identity": "not_run",
+    "formal": "HOLD",
+    "passed": [
+      "stable_pair",
+      "wrong_head",
+      "first_side_updated",
+      "split_head",
+      "no_joint_interval",
+      "epoch_regression_rejected",
+      "other_side_caught_up",
+      "same_value_new_revision",
+      "stale_local_cas",
+      "stable_after_local_updates",
+      "expected_local_revision",
+      "durable_local_state",
+      "restart_matches",
+      "overlap_is_not_current_authority",
+      "new_read_rejects_prior_overlap",
+      "one_side_revocation",
+      "reject_single_side_revoked",
+      "closed_local_state",
+      "both_revoked",
+      "reject_both_revoked",
+      "unavailable_peer",
+      "read_only_recovery"
+    ],
+    "power_loss": "not_run",
+    "real_control_domain": "unverified",
+    "scope": "one Linux host and UID; two subprocesses; no action dispatched",
+    "shared_application_lock": false,
+    "tests": 22,
+    "windows": "not_run"
+  },
+  "independent_review": {
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "actual_model_effort": "unverified",
+    "kind": "separate abstract schedule oracle; not candidate re-execution or formal independence",
+    "single_AB": {
+      "schedules": 210,
+      "positive": 26,
+      "never_joint_positive": 2
+    },
+    "revisioned_ABAB": {
+      "schedules": 756,
+      "positive": 24,
+      "never_joint_positive": 0,
+      "stale_by_decision": 18
+    },
+    "unversioned_ABAB_with_ABA": {
+      "schedules": 90090,
+      "positive": 3740,
+      "never_joint_positive": 2
+    },
+    "revisioned_ABAB_with_ABA": {
+      "schedules": 90090,
+      "positive": 1472,
+      "never_joint_positive": 0,
+      "stale_by_decision": 1104
+    }
+  },
+  "limit": "Only overlap during observation. No grant, dispatch, action, cross-store atomic commit, real independent control domain, Windows or power-loss qualification. Local versions are assumed non-reused within each database history; independent rollback-resistant freshness not provided."
+}
