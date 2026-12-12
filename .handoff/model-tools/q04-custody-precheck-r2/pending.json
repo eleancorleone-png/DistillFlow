@@ -1,0 +1,52 @@
+{
+  "schema": "q04_commissioning_pending_r1",
+  "profile": "personal_local_test",
+  "scope": "Q04/NC05/H1",
+  "classification": "non_executable_pending_configuration",
+  "enabled": false,
+  "dispatch": false,
+  "retry": false,
+  "prior_effect": "unknown",
+  "recovery": "original_authoritative_readback_only",
+  "issuer": {
+    "role_label": "Q04.Issuer.01",
+    "registrar_label": "Q04.Registrar.01",
+    "principal_ref": null,
+    "enrollment_ref": null,
+    "trust_anchor_ref": null,
+    "grant_ref": null,
+    "revocation_head_ref": null,
+    "consume_receipt_ref": null,
+    "original_readback_ref": null
+  },
+  "custody": {
+    "role_label": "Q04.Custody.01",
+    "slot_label": "Q04-NC05-RB-01.seal",
+    "non_journal": true,
+    "max_seals": 1,
+    "principal_ref": null,
+    "protected_parent_ref": null,
+    "seal_authority_ref": null
+  },
+  "observer": {
+    "role_label": "Q04.Reader.01",
+    "principal_ref": null,
+    "receipt_ref": null,
+    "lease_ref": null,
+    "held_object_ref": null,
+    "sample_label": "U1",
+    "sample_bytes": 33,
+    "sample_sha256": "f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f",
+    "exclusive_synchronous_offset": 0,
+    "expected_links": 1
+  },
+  "acceptance": {
+    "personal": false,
+    "formal": false
+  },
+  "baseline": [
+    "304b61b82bcd18566128f008ec2f09f51c639d67",
+    "e0d553c91068065db763e8e2fee510e6b1f05958",
+    "5682a17d28aaee90202d59d7618efda3d8dea586"
+  ]
+}
