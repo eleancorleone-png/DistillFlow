@@ -1,0 +1,47 @@
+{
+  "id": "W07-EF-H1-Q03_RT",
+  "profile": "personal_local_test",
+  "scope": "single attempt synthetic metadata only",
+  "source": {
+    "commit": "2ecb2c81ee1767e30405a3ce152397f99ab61be2",
+    "sha256": "ed49729f9786eaf61e80e90e2a822b12530fa5a2950072f1bae173124f22f7ee",
+    "readback_equal": true
+  },
+  "dependencies": {
+    "interlock": {
+      "commit": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+      "sha256": "fcb3bd83e9b0030fba57da5902565acf2953a6bb5db4455f727607235845fbd2"
+    },
+    "rt": {
+      "commit": "784912040e20a7900790a2b87dff7a011db30c88",
+      "sha256": "8e3d725f5f62c2a56ce8823cf66f464afcd2c1a6b9a5f885293777f5a9093142",
+      "receipt": "297fcec070062702aced7920838be34c02c86633"
+    }
+  },
+  "actual_run": "Dot Cloud Linux, Node v24.24.0, caller injected archived modules; author first run and exact archived source replay agree; not additive coverage",
+  "result": {
+    "lane": "Q03_RT",
+    "cases": {
+      "RT_SHAPE_ONLY": 1,
+      "BUSY_OR_UNCERTAIN": 10,
+      "UNKNOWN": 17,
+      "CAP_OR_PROVIDER": 6,
+      "MODE": 1,
+      "PRIVATE_RT_UNSUPPORTED": 1,
+      "RT_ROWS_OR_COUNTER": 2,
+      "RT_DRAIN_OR_COUNTER": 4
+    },
+    "total": 42,
+    "native": "not_run",
+    "qualified": false
+  },
+  "limits": "Distinct synthetic labels and exact shape are not independent signatures, authenticated custody, resource enforcement, unique generations, or complete historical evidence. R1 transition is hypothetical, does not lock or release native slots. Input JSON projections are illustrative, not admission records. No synthetic count is native.",
+  "counter": "RealTimeBuffersLost delta via RT Drain R1; controlled synthetic callback order; natural end required",
+  "blocked": "Private logger disallows RT delivery. No authorized non-private isolated provider route, bounded STOP/drain or observer continuity.",
+  "independent_review": "not_run",
+  "etw": "not_run",
+  "owner_action": "none_now",
+  "dispatch": false,
+  "retry": false,
+  "formal_acceptance": false
+}
