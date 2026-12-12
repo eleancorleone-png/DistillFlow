@@ -1,0 +1,56 @@
+{
+  "id": "DF6-W07-Q01-Commissioned-D1",
+  "baseline": [
+    "3049623a96af788f093294d0511cd0eebfea2e3c",
+    "268ec592d2c962b29e50d8394bc54fd7758d3ba2"
+  ],
+  "sources": {
+    "commissioned_d1.inc": "d4d38a696c29f96bf364932e0daca009ede8decc",
+    "replay.py": "dbb39bbf218c78581eb09555fa0a1dacbb6d05b7"
+  },
+  "exact_commit_readbacks": 2,
+  "execution": "actual_run: cloud Linux isolated temp build using g++17 and nm; replay script supplied via stdin with source bytes inline instead of adjacent file",
+  "source_sha256": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "defined": 4,
+  "unresolved_store_primitives": 5,
+  "synthetic_cases": [
+    "baseline comparison only",
+    "no empty pair",
+    "installation[0]",
+    "lease_id[0]",
+    "ledger[0]",
+    "observer[0]",
+    "db_file[0]",
+    "custodian[0]",
+    "generation",
+    "fence",
+    "until_tick",
+    "until_qpc",
+    "role alias",
+    "live before borrow",
+    "zero anchor no acquire",
+    "duplicate rejected",
+    "no verify after refusal",
+    "foreign lease",
+    "unknown disposition",
+    "no retirement retry",
+    "no redispatch"
+  ],
+  "native": "not_run",
+  "production_link": "not_run",
+  "qualification": false,
+  "status": "HOLD_NO_LINK",
+  "actual_scope": "Policy layer for original four C++ functions in same TU as immutable R1.2 wrappers. Compiled exact R4d provider.cpp, broker18.hpp and q16_private.hpp with R1 retirement and R1.2 nested pin. Lower dependencies use inert R1 test types extended with original warrant declaration and only required permit fields. Zero sentinels only, all store doubles deny. nm names on Linux not native ABI proof. No approval/positive role test.",
+  "source_lineage": "Preserve R1 corrected broker bb7d2e8af509fac2322d9c59dc5752678a1587d87547073a2037934a154d5564. No broker source changed, built or run. No R4c private inspection amendment activated.",
+  "replay": "python3 -I -B replay.py W07-Q01-G2-Win-R4d.zip W07-Q01-Provider-Adapter-R1.zip W07-Q01-Provider-R1.2-Nested-Pins.zip",
+  "missing": [
+    "Independent protected installed release and enrolled anchors (originals unprovisioned), authenticated original decoder/encoder, approved build lineage",
+    "Static sealed::acquire, consume, read_current, terminal and finish tied to original in-process holder and independently authenticated warrant, DB/VFS generation, ledger and full terminal receipts",
+    "Independent review of private boundary, positive-path continuity and failed partial reconciliation, Win64 compiler closure and real native observations"
+  ],
+  "next": "Bind protected commissioning primitives only after verified B/C source intake. Never substitute projections, empty signatures, synthetic shims or fallback stubs. No retry after an unknown result; require original-holder reconciliation.",
+  "independent_review": "not_run",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
