@@ -1,0 +1,12 @@
+{
+  "scope": "one separately approved original Windows metadata read; root plus Execution, Custody and OutsideControl only, plus two SID-exact candidate local user records; no files/content/parent/role tests",
+  "approval_basis": "https://github.com/eleancorleone-png/DistillFlow/blob/141d299bc47f8c43f5a79b6870b1e962aafe00bd/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-DAY-existing-lab-role-snapshot-cold-review-R1.json",
+  "historical_bootstrap": "d6469d546df0d2ac5b001bf6da2058a908a73a9b",
+  "status": "ACTUAL_METADATA_READ_NOT_QUALIFICATION_PENDING_COLD_REVIEW",
+  "result": "ADMIN=VERIFIED\nRoot.INHERITANCE_PROTECTED=True\nRoot.EXPLICIT_ACES=4\nExecution.INHERITANCE_PROTECTED=True\nExecution.EXPLICIT_ACES=3\nCustody.INHERITANCE_PROTECTED=True\nCustody.EXPLICIT_ACES=3\nOutsideControl.INHERITANCE_PROTECTED=True\nOutsideControl.EXPLICIT_ACES=2\nCANDIDATE_SIDS_DISTINCT=YES\nExecution.CANDIDATE_EXISTS=YES\nExecution.CANDIDATE_DISABLED=True\nCustody.CANDIDATE_EXISTS=YES\nCustody.CANDIDATE_DISABLED=True\nRESULT=EXACT_METADATA_COMPLETE_CURRENT_CANDIDATES_ONLY",
+  "meaning": "Two distinct currently disabled candidate local users are associated with direct allow/Modify attributes on the respective named leaves. No raw identity or ACL exposed. Not proof of historical SID continuity, effective rights, read-only Observer, immutable custody, true runtime or approval.",
+  "changed": false,
+  "followup_gate": "Independently bind roles / current effective authority and realize a retention provider before any active acceptance step.",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
