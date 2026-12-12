@@ -1,0 +1,49 @@
+{
+  "id": "DF6-W07-Q03-ENROLLMENT-RECHECK-E1",
+  "mode": "personal_local_test",
+  "source": {
+    "ref": "fca3f2df562f44021ae026d03dcd74a5c0941b3a",
+    "sha": "59cdea1e8d0dd0a6e4770bce0cfdaab68c433d21",
+    "exact": true
+  },
+  "baseline": [
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/b737e01a1db1c62983ed83010758e6adc73d4114/.handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+      "blob": "f4b75223e9f89e1d6a89a9f9da1cecbf9e84462c"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/431914a6478329bebc516b08834051bcaf939384/.handoff/checkpoints/W07-Q03-native-entry-source-boundary-20261212.md",
+      "blob": "6ceb8d0eaa4dc829c59178413c64afcb026da56b"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/checkpoints/W07-offline-intake-tools-Q01-Q03-Q04-20261212.md",
+      "blob": "2f625f63dc3f98270cbdd98f14f3d0461e82b131"
+    }
+  ],
+  "scope": "Pure synthetic before/after consistency only; each fixture has pinned identities, root, registry head, synthetic clock; any head advance requires reconciliation, no retry.",
+  "actual_run": "Author V8 in-memory new Function(module,require,source) with module={exports:{}} and require={main:null}; module.exports.run(); throws on mismatch. Assertions per suite, not line or branch coverage. No original-host actions.",
+  "assertions": {
+    "Q03_FILE": {
+      "total": 73,
+      "successful_shape_only": 1,
+      "rejected": 72
+    },
+    "Q03_RT": {
+      "total": 73,
+      "successful_shape_only": 1,
+      "rejected": 72
+    }
+  },
+  "independent_review": "not_run",
+  "qualified": false,
+  "formal_acceptance": false,
+  "armed": false,
+  "blocked": [
+    "Independent same-host signed enrollment original, root pin and protected role/image custody not established",
+    "Independent fresh revocation witness and actual held-root readback not established",
+    "Synthetic tick and identity labels do not prove freshness, authorization, atomic consumption, effective separation or continuity after last read",
+    "FILE retained-original LogBuffersLost and RT same-generation natural-drain RealTimeBuffersLost remain separate; native ETW mutually exclusive with Q02"
+  ],
+  "native": "not_run",
+  "next": "Bind two independently retained same-lane readbacks to verifiable originals before any native admission. No admission or collection by E1."
+}
