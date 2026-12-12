@@ -1,0 +1,58 @@
+{
+  "id": "DF6-W07-C-ROLLBACK-BOUNDARY-C4",
+  "scope": "Synthetic disposable Linux fixture. Three closed databases, fresh subprocess readers. No live data.",
+  "source": {
+    "ref": "c5545083602f2d2bb9cdbc7278397e124d18a78f",
+    "path": ".handoff/checkpoints/W07-C-Rollback-Boundary-C4-20261212/df6_c4.py",
+    "sha256": "7ef450516f80c962da043050b89cf6d9551debd030e3aea3fcfd0346f34a5eec",
+    "blob": "dca5b9b29081959026a75cbaddb0d30702ff44b3",
+    "exact_readback": true
+  },
+  "precursors": [
+    {
+      "ref": "e774e4461bede5bcfe2dec73529cc0bd050481cb",
+      "path": ".handoff/checkpoints/W07-C-Custody-Restart-C3-20261212/df6_c3_restart.py",
+      "blob": "87e27629ea7f16fb4e50e2a75f47e79e4cbc2b5b",
+      "sha256": "2d295cd4865a5826a7b513cb8e7fa5e611bd278475110ba487df49b2ba3f7bb6"
+    },
+    {
+      "ref": "702f1f25ae6e07f5206146ad87d8e9ce373f08b7",
+      "path": ".handoff/checkpoints/W07-BC-Terminal-J3-20261212/receipt.json",
+      "blob": "d08c0703fe0dfa73de6c0069831d0ade42c9cf83"
+    }
+  ],
+  "dependencies": "C3 source and original pinned Q04-LocalWitness-Readback-D2.zip beside df6_c4.py; C3 checks D2 module bytes. J3 read as scope reference, not invoked or integrated.",
+  "command": "python3 -I -B df6_c4.py",
+  "setup": "Before execution the cloud session disconnected at process creation. After reconnect checked C4 file absent and verified both C3 and D2 hashes. Exclusive-create execution then succeeded. No uncertain effect replay.",
+  "exit": 79,
+  "actual_run": {
+    "child_readbacks": 36,
+    "counts": {
+      "absent_anchor": 3,
+      "absent_floor": 3,
+      "all_files_and_floor_restored": 3,
+      "all_files_restored_floor_retained": 3,
+      "candidate_and_stale_floor": 3,
+      "candidate_pair_restored": 3,
+      "conflict": 3,
+      "conflict_recovered": 3,
+      "prior_cut": 3,
+      "stale_anchor": 3,
+      "stale_anchor_and_floor": 3,
+      "stale_floor": 3
+    },
+    "dispatch": false,
+    "eligibility": false,
+    "formal": false,
+    "gate": 79,
+    "native": "not_run",
+    "platform": "linux",
+    "provider": "absent",
+    "retry": false,
+    "sqlite": "3.53.1",
+    "status": "HOLD_UNKNOWN"
+  },
+  "coverage": "36/36 expected results, 3 lanes x 12 fresh-reader cuts. Missing or old separate checkpoint, missing or old parent reference, and paired original+witness rollback detect divergence. Results stay HOLD 79 regardless. Restored checkpoint plus both DB images with retained current parent tip is rejected.",
+  "boundary": "Old pair, old checkpoint AND old external expected tip are indistinguishable from a genuine earlier cut: byte-identical old SQLite images and identical child stdout on all three lanes (HISTORICAL_ONLY diagnostic, still HOLD). Requires independently retained fresh monotone anchor. Parent holds expected tip in test memory only; separate directory/same principal is not independently protected. No writer crash guarantees, clock, Windows ACL, key, authentication, service or ETW. No original acceptance. Independent review pending.",
+  "formal_acceptance": false
+}
