@@ -1,0 +1,9 @@
+# Q04 NC05 C1 — bounded design, HOLD_NO_EFFECT
+
+Owner selected preparation of separate personal no-compiler route B, recorded in `21f46ba526c338f397dec4595add9c51e8c18c16`. E2 and frozen V3 unchanged. This is not native authorization, an executable helper, protected provider, or evidence of confinement. No Windows process, test, install, ACL, accounts, keys, services or compiler. Formal and personal acceptance remain unchanged.
+
+C1 ZIP SHA-256 `73ef97b17754776e8ace59218ddc285a9df8a475425b0932b06682d7250a8bb4`, 10,994 bytes, 6 entries; independent full manifest checked. Header descriptor SHA-256 `fd92ccdecd08264f2d0d33c6f3feb253a09d97ba798dc45fb91e39f57e854504`, hard refusal 79, no native runtime/command input. Indexed three inert parent/child starts (after slots 4 and 8), nine disposable objects, twelve fixed access slots and bounded time. Diagnostics are data only. Distinct prerequisite provisioning and execution authority, no authority recycling, max proposed 30 s with final 10 s reserved for safe owned shutdown, and no implicit cleanup.
+
+Independent cold replay reproduced 24 targeted Python checks, 448 time/overflow boundary combinations and 180 ordering/duplicate/other-generation shape probes. A duplicated symbolic trace can produce the same shape result but cannot grant an effect. Not runtime proof of monotonic continuous deadline, pre-effect prevention, held object identity or single use.
+
+Current blocker: 16 actual bindings (protected launch route, exact native helper and resolver closure, host and scoped principals/objects, independent witness, current authority and durable consumption/terminal included) are deliberately null. Seek a genuine qualified Owner-origin provider and independently pinned evidence first. Only then request a separately reviewed, single no-compiler fixture approval. A successful fixture under this route still does not adopt it as the frozen V3 execution carrier or authorize the 11 commands.
