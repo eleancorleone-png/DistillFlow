@@ -1,0 +1,46 @@
+{
+  "profile": "personal_local_test",
+  "baseline": "76788aadc4f1bcc636c1efb8d6d000e9cb9af811",
+  "round": "read_only_source_resolution",
+  "new_native_runs": 0,
+  "new_synthetic_runs": 0,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "lanes": {
+    "Q01": {
+      "bounded_scope": "indexed checkpoint sources and 64 subsequent GitHub commits reported by lane reviewer; not a global absence claim",
+      "receiver_archive": "https://github.com/eleancorleone-png/DistillFlow/blob/d12c90dd913e43cb8d39dd11b94d0838e18d5bee/.handoff/checkpoints/W07-Q01-receiver-r21-windows-witness-r2-20261211.md",
+      "handoff": "https://github.com/eleancorleone-png/DistillFlow/blob/d12c90dd913e43cb8d39dd11b94d0838e18d5bee/.handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc#L107-L118",
+      "status": "HOLD_NO_LINK",
+      "missing": "Independently held same-attempt receiver bytes, raw ACK and Q01END02; original held backend. Unknown history permits readback only."
+    },
+    "Q02": {
+      "native_dry": "https://github.com/eleancorleone-png/DistillFlow/blob/ff001746a45e42b281df723b08eda6ee43b8c923/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json",
+      "admission": "https://github.com/eleancorleone-png/DistillFlow/blob/da7d88c3ebf82c66450d2bb6a886bae5a7f0d167/.handoff/checkpoints/W07-Formal-First-20261212/Q02-one-shot-admission-R1.json",
+      "status": "HOLD",
+      "missing": "Read-only registration/current revocation/spend from trusted issuer and an actually separate protected observer/custodian for same-generation STOP and originals. A previous dry read and prior calibration are not attributable native terminal evidence."
+    },
+    "Q03": {
+      "baseline": "https://github.com/eleancorleone-png/DistillFlow/blob/431914a6478329bebc516b08834051bcaf939384/.handoff/checkpoints/W07-Q03-native-entry-source-boundary-20261212.md",
+      "status": "HOLD",
+      "file_missing": "Same sealed original, protected independent readback and real same-generation positive LogBuffersLost.",
+      "realtime_missing": "Original callbacks, same-generation natural drain and real positive RealTimeBuffersLost delta; prior one-role/read-only diagnostics do not supply these."
+    },
+    "Q04": {
+      "parser": "https://github.com/eleancorleone-png/DistillFlow/blob/d7d02e6a38134b4811862b572d0e504c03a829fb/.handoff/checkpoints/Q04-C1a-Token-Reason-O1c-20261212/parse_diagnostic.cjs",
+      "parser_blob": "8041259a1a7b592fbea6791f95ba6869b801299f",
+      "reuse": "Inert ready/terminal correlation and process generation identity diagnostic only. Never populate live observation from its status.",
+      "outstanding": "Supported same-attempt source for independent observations of held processes, 12 exact slot effects, and protected same-attempt original readback. No extant verified usable route identified.",
+      "native_signal_screen": {
+        "sysmon": "Process and file creation are supporting observations only, not exact held-object I/O observations or original bytes.",
+        "audit": "4656 reports handle request; 4663 reports use of an access right and does not have failure events. These events do not directly establish the 64-byte matching content, actual return, or protected custody from the same NC05 run.",
+        "references": [
+          "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events",
+          "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4656",
+          "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4663"
+        ]
+      }
+    }
+  },
+  "next": "Concentrate on the supported independent Observer and protected no-effect readback qualification for Q04, where the existing parser can be reused for narrow correlation. Keep lane-specific authority and original evidence separate. No deployment or live approval request without a pinned independently reviewable package."
+}
