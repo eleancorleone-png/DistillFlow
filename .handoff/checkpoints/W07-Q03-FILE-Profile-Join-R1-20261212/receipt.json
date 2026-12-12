@@ -1,0 +1,19 @@
+{
+  "source": "92844431af9314aa0c9eb6329c7db1779118c80e",
+  "prior": [
+    "7081482c850629f129dd5b92c97a7c170b56ebc6",
+    "0907157715894e768ab0490ea408d71972af75ae"
+  ],
+  "counts": {
+    "passed": 124,
+    "total": 124,
+    "native": "not_run",
+    "decision": "HOLD",
+    "qualified": false
+  },
+  "kind": "offline synthetic decoded fixture only",
+  "notes": "E2 exact 0x1 and E3 exact 0x20801 separate; no flag normalization, native ETL decoding, proof of session original or authoritative STOP, nor H1 promotion. Windows E3 compile not_run.",
+  "authorized": false,
+  "dispatch": false,
+  "formal_acceptance": false
+}
