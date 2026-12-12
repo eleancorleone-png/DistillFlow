@@ -1,0 +1,7 @@
+# DistillFlow V1 adversarial audit final disposition
+
+[Audit and residual risk register](./DF-V1-mainline-adversarial-audit-20261212.md) · [Read-only source navigation](../MAINLINE-AUDIT-NAVIGATION-20261212.md).
+
+The first accounting R2 and initial W02 C1 were rejected by adversarial review and are not in the final package. The replacement R2B rejected the missing-resolution, prior-null, invalid-type, bad-JSON and missing-frame cases without changing state or admitting old proof; independent seven probe and 22 targeted regression checks passed. This is bounded trusted synthetic journal consistency, not defense against arbitrary database substitution. Replacement W02 C2 uses the hashed request snapshot for body persistence; independent 146/146, forced record/observation races fixed, 560-level list compatibility and numeric key bytes preserved. Historical data not rewritten.
+
+Private final candidate consisting of R1, D, R2B, C2 and optional W02 test cleanup SHA-256 `ced6d9a13af188c2c7a286238f44a4723cd262962d0ec1c4dd7e375b351f0c7a`. Exact-source fresh combined Linux run **185/185**; component fixes were cold-reviewed separately. W06 R1 original, W07 receipts, formal acceptance and Windows configuration unchanged. No code merged, no native tests, real billing/model calls, Work or Codex. Residual work: authorized Windows regression, release/dependency baseline and index adoption, qualified export/recovery, separate cross-scenario receipt identity and integrated W07 evidence. Candidate review does not authorize those actions.
