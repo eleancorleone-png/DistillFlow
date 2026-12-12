@@ -1,0 +1,43 @@
+{
+  "dispatch": false,
+  "formal_acceptance": false,
+  "input_pins": 5,
+  "missing": {
+    "acquire": "independently enrolled installer/trust root and originals, distinct authenticated observer/custodian",
+    "consume": "authenticated signed records, fresh independent revocation and crash-durable atomic single-use with readback",
+    "finish": "real controller/custodian and durable final readback; failure before finish does not prove cleanup",
+    "read_current": "authoritative held objects, live samples and post-consumption prior anchor under lock",
+    "terminal": "native independent sender/effect observation and raw terminal custody"
+  },
+  "native": "not_run",
+  "negative_joins": 8,
+  "prior_effect": "UNKNOWN",
+  "qualified": false,
+  "read_only": [
+    {
+      "id": "DF6/W07/personal_local_test/Q01/P1/unknown/root",
+      "next_read_only": "Obtain independently verified installer/registrar delegation, Owner-approved trust pin source and effective role control.",
+      "required": [
+        "original root and delegation scope",
+        "independently obtained fingerprints for each role",
+        "control and recovery inventory verified against effective rights"
+      ],
+      "source": "independent installer/registrar plus separate Owner-approved out-of-band pin source"
+    },
+    {
+      "id": "DF6/W07/personal_local_test/Q01/P1/unknown/history",
+      "next_read_only": "Obtain independently retained current reference outside joint restore control and original attempt/revocation/single-use history, or authenticate absence/genesis.",
+      "required": [
+        "exact lane ledger scope and freshness challenge",
+        "authoritative complete attempt inventory or retained original attempt",
+        "fresh protected monotone head outside all original restore/control domains",
+        "independently verified revocation and single-use ledger",
+        "if a prior attempt exists: actual outcome requires independent corroboration, not a historical label"
+      ],
+      "source": "independent custody reader and separate current reference authority"
+    }
+  ],
+  "retry": false,
+  "status": "HOLD_NO_LINK",
+  "synthetic_ack_checks": 3
+}
