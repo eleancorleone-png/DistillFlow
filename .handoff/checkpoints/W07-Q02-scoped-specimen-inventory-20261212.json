@@ -1,0 +1,17 @@
+{
+  "snapshot_commit": "a75407f388905c42bd288944cf7cc1f8cf80865f",
+  "entries": 312,
+  "tree_truncated": false,
+  "checks": 4,
+  "q02_metadata_entries": 25,
+  "associated_metadata_paths": [
+    ".handoff/checkpoints/W07-Q02-F0-I1-intake-cold-review-20261212.md"
+  ],
+  "raw_etl_path_count": 0,
+  "result": "SEARCHED_NOT_FOUND_WITH_SCOPE",
+  "scope": "GitHub dev-handoff tree entries only; no local disk, library or external custodian was searched; not a claim that an original never existed",
+  "runtime_gate": "HOLD_NO_ELIGIBLE_SPECIMEN",
+  "collector_started": false,
+  "authorizes_new_capture": false,
+  "next": "pass a verified independently presealed original or request a separate agreed calibration acquisition; do not repeat this scan for the same revision"
+}
