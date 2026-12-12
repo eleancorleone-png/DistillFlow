@@ -1,0 +1,31 @@
+{
+  "baseline": "d08c21d344158bba15bde96496d734356867d93d",
+  "lane": "Q04",
+  "profile": "personal_local_test",
+  "status": "HOLD_NO_EFFECT",
+  "actual_readonly_run": {
+    "platform": "original_windows",
+    "scope": "only the exact archived temporary diagnostic service name; no enumeration",
+    "service_name": "DFW07WitnessC1a",
+    "service_name_source": "https://github.com/eleancorleone-png/DistillFlow/blob/70fcde45475634252954a3e83ba367e50357c525/.handoff/checkpoints/Q04-C1a-Token-Reason-O1c-20261212/observe_c1a.c#L19",
+    "scm_result": 1060,
+    "interpretation": "not registered at observation time; does not rule out other services or non-service providers",
+    "readback_rendering_note": "Initial wrapper emitted a constrained PowerShell JSON conversion error; second narrow read-only query emitted code 1060 without changing policy."
+  },
+  "historical_scope": "Original O1c service attempt failed qualification and was cleaned up. Exact query does not qualify even if present. Native qualification and compile not run.",
+  "next_gate": {
+    "if_existing": "Read only with existing authority when independently enrolled observer and exact protected preexisting sample are separately identified; verify actual object read, not a hash echo.",
+    "if_confirmed_missing": "Prepare exact local Observer and protected readback sample commissioning change set with real role names, scope, expiry, revocation, audit and reversible boundary; submit the new effect once for Owner approval. Public U1 is not proof of access.",
+    "if_history_unknown": "Only authoritative readonly resolution of the original attempt; no re-register, retry or history overwrite."
+  },
+  "changes": {
+    "service": false,
+    "registry": false,
+    "acl": false,
+    "accounts": false,
+    "provider_start": false,
+    "compiler": false
+  },
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
