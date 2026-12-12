@@ -1,0 +1,76 @@
+{
+  "scope": "independent offline field dependency mapping; no wire schema",
+  "baseline": "2c411ab5a42d2cb5aca9d23afbf3c3f79af417dd",
+  "recomputed_source_hashes_match": "5/5",
+  "binding": {
+    "common": [
+      "installation",
+      "lease_id",
+      "ledger",
+      "observer",
+      "db_file",
+      "custodian",
+      "generation",
+      "fence",
+      "until_tick",
+      "until_qpc"
+    ],
+    "enrollment": [
+      "mode",
+      "attempt",
+      "boot",
+      "plan",
+      "policy",
+      "keyset_id",
+      "observer_image",
+      "observer_sid",
+      "observer_point",
+      "until"
+    ],
+    "singleUse": [
+      "attempt",
+      "warrantDigest",
+      "nonce",
+      "notBefore",
+      "expires",
+      "uses=1"
+    ]
+  },
+  "obligations": {
+    "acquire": {
+      "source": "D1:10–18,38–46,73–84",
+      "bind": "original lease/owner thread, reservation, observer pin, held objects, BEGIN, DB guard, worker and partial inventory",
+      "missing": "independently enrolled installer/trust root and originals, distinct authenticated observer/custodian"
+    },
+    "consume": {
+      "source": "D1:19–20,56–66,85–97",
+      "bind": "held warrant bytes, reservation, deadline, exact enrollment/transport and nonzero nonce",
+      "missing": "authenticated signed records, fresh independent revocation and crash-durable atomic single-use with readback"
+    },
+    "read_current": {
+      "source": "D1:21–22,67–71,98–106; D2:1–54",
+      "bind": "frozen stamp, reservation/warrant/enrollment, held VFS object, slot/endpoint/open generation/frequency; prior, before/after and monotone tick+QPC",
+      "missing": "authoritative held objects, live samples and post-consumption prior anchor under lock"
+    },
+    "terminal": {
+      "source": "D1:23,107–115",
+      "bind": "same active attempt and controller; before/after readback; exact original ACK and Q01END02",
+      "missing": "native independent sender/effect observation and raw terminal custody"
+    },
+    "finish": {
+      "source": "D1:14–16,24–25,107–119",
+      "bind": "same lease/controller and outcome, reconciled partial inventory, handoff-time recheck and sealed release/takeover",
+      "missing": "real controller/custodian and durable final readback; failure before finish does not prove cleanup"
+    }
+  },
+  "next_read_only": {
+    "root": "Obtain independently verified installer/registrar delegation, Owner-approved trust pin source and effective role control.",
+    "history": "Obtain independently retained current reference outside joint restore control and original attempt/revocation/single-use history, or authenticate absence/genesis."
+  },
+  "store_obligations_satisfied": "0/5",
+  "native": "not_run",
+  "dispatch": false,
+  "retry": false,
+  "formal_acceptance": false,
+  "decision": "HOLD_NO_LINK"
+}
