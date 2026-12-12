@@ -1,0 +1,64 @@
+{
+  "basis": "becc14e1834c00df772185a169ffd6d1df919fe4",
+  "Q02": {
+    "actual_run_read_only": [
+      {
+        "id": "runtime_original",
+        "state": "pinned_archive_index_read",
+        "entries": 36,
+        "private_fixture_etl_names": [],
+        "etl_count": 0,
+        "fileio_candidate_named": 0
+      },
+      {
+        "id": "remediation_original",
+        "state": "pinned_archive_index_read",
+        "entries": 9,
+        "private_fixture_etl_names": [
+          "prior/complete.etl",
+          "prior/loss.etl",
+          "prior/transport_trace.etl"
+        ],
+        "etl_count": 3,
+        "fileio_candidate_named": 0
+      }
+    ],
+    "prior_receipt": "DF6-W07-RUNTIME-QUALIFICATION-REMEDIATION-001",
+    "prior_receipt_content": "Three anchored private ETLs support Q03 diagnostic only. No kernel FileKey/FileObject/IRP to lifecycle/ranges/send proof for Q02.",
+    "limitation": "Exactly two known packages rehashed and ZIP central directory names listed. No extraction, trace open, new capture, or inference of global absence.",
+    "status": "HOLD_NO_ELIGIBLE_ORIGINAL_IN_CHECKED_PACKAGES"
+  },
+  "A": {
+    "actual_run_read_only": {
+      "accountDisabled": true,
+      "namedLocalGroupsFound": 0,
+      "unresolvedLocalGroupNames": 0,
+      "allowMatches": 0,
+      "denyMatches": 0,
+      "scope": "exact account and resolvable local group rights only",
+      "effectiveServiceToken": "not_run",
+      "hostModified": false
+    },
+    "prior_direct_snapshot": "c4a6a58070b3f30ae0163104ca5c69eb57c3ac75",
+    "limits": "NetUserGetLocalGroups plus direct LSA lookup, not a real service token. Not an effective logon guarantee and not authorization to assign rights.",
+    "official": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/lmaccess/nf-lmaccess-netusergetlocalgroups",
+      "https://learn.microsoft.com/en-us/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumerateaccountrights"
+    ]
+  },
+  "Q04": {
+    "scopedLibraryTitleMatches": 70,
+    "attach_or_chat_results": "Diagnostic/source/receipt records, no exact expanded signing R3 via the checked references. NC05 owner intake full text confirmed personal profile only.",
+    "windows_scope": "Immediate project subdirectory names only, no exact formal-signing contract candidate.",
+    "status": "ORIGINAL_EXPANDED_CONTRACT_NOT_FOUND_WITHIN_SCOPE; original measurement R3 already pinned; no weakening"
+  },
+  "formal_lanes": {
+    "Q01": "Prepared independent root and history source verification; no new source nominated, no production linking",
+    "Q03_FILE": "Same-lane protected original plus raw file loss and independent closed readback required; no ETW",
+    "Q03_RT": "Separate raw same-generation STOP, natural drain and independently kept callback/counter required; no ETW"
+  },
+  "native_deploy": false,
+  "host_policy_changed": false,
+  "formal_acceptance": false,
+  "personal_fallback_selected": false
+}
