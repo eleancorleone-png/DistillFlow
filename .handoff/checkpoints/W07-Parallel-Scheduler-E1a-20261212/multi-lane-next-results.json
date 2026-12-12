@@ -1,0 +1,36 @@
+{
+  "A": {
+    "ref": "1208c5616adbdf029ab688ba2130867392f0582a",
+    "synthetic": 16,
+    "native": false
+  },
+  "B": {
+    "ref": "b7b33288bf0cac8a7bbf850af2576e8894bdedbb",
+    "offline_independent": 243,
+    "native": false
+  },
+  "C": {
+    "ref": "4b3b4b1e9578ff8195a5f73cd92ad90c439bbb47",
+    "linux_sqlite_cases": 36,
+    "native": false
+  },
+  "D": {
+    "ref": "e6a06b8458af88b7c57e49fee761b972242b473e",
+    "linux_cpp_cases": 21,
+    "remaining_unresolved_trusted_primitives": 5,
+    "native": false
+  },
+  "EF_Q02": {
+    "ref": "592c94c679ba5d19d962e9a5db18e0c7ab4f1d47",
+    "synthetic_interlock": 34,
+    "etw_started": false
+  },
+  "receipt_fence": {
+    "ref": "497912fcf2ac688ceb8a49e7451fef92c061c8f4",
+    "checks": 24
+  },
+  "effects_authorized": false,
+  "formal_acceptance": false,
+  "program_tasks": 6,
+  "subagent_invocations": 3
+}
