@@ -1,0 +1,87 @@
+{
+  "id": "DF6-W07-BC-Cold-Joint-IR1-C2a-delta",
+  "prior": {
+    "path": ".handoff/checkpoints/W07-BC-Cold-Joint-IR1-20261212/receipt.json",
+    "ref": "e02440f587c1e9efc3f0d0a4a6296c1a140b781a",
+    "blob": "9eb61240968bb5fdb0e7f1f1130b41c99007da28"
+  },
+  "inputs": [
+    {
+      "ref": "f447926836e50cb678451690132f5da4bef591b8",
+      "path": ".handoff/checkpoints/W07-C-Custody-Fence-C2a-20261212/custody.cjs",
+      "blob": "76d0d4e370d295a0e551e8662e93e4ee825d5e15"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-B-External-Authorization-B1-20261212/intake.cjs",
+      "ref": "ce1e837271757503ecb5f92c09501f5fd9d1f021",
+      "blob": "b17c874c5b3e8a33b9e09b1cb6ef20024a87fb70"
+    }
+  ],
+  "scope": "Focused follow-up by IR1 reviewer on C2a; no author suite replay. B1 unchanged pinned reference only. Not formal independence.",
+  "findings": {
+    "BC-IR1-01": "closed_for_original_synthetic_witness_conflict. 3/3 lanes reject witness conflict after seal, retain two observations, no replacement, unknown/HOLD and no second attempt. Null, foreign and cloned tokens inert.",
+    "BC-IR1-02": "Diagnostic lane/instance distinction present. External binding still blocked: symbols and sequence local to this module, no authenticated B1 original or terminal chain, no durable persistence, no actual authority.",
+    "IR1-delta-observation": "Partial seal + exact same ticket append before first witness: fail closed without conflicting rows. mid=[first append, duplicate append, witness same, read history, observation count]. Availability caveat only: append checks held!==independent before same-row equality; do not infer durable idempotent recovery. No permission to retry."
+  },
+  "actual_run": {
+    "scope": "V8 synthetic in-memory only. Private fixture helper exposed by appended lexical return in memory. No candidate modification.",
+    "driver_expression": "S=>{\nconst {fixture}=new Function('module','require',S+'\\nreturn {fixture};')({exports:{}},{main:null});\nconst out={};\nfor(const lane of ['Q01','Q03_FILE','Q03_RT']){\n const a=fixture(lane),b=fixture(lane==='Q01'?'Q03_RT':'Q01'),p=a.pin;\n if(!a.begin(p)||!b.begin(b.pin))throw Error('fixture');\n const t=a.observe(p,'RECORDED'),f=a.observe(p,'FAILED'),foreign=b.observe(b.pin,'FAILED');\n if(!a.append(t)||!a.witness(t))throw Error('setup');\n const sealed=a.snapshot(),pre=a.read(p);\n const ignored=[foreign,null,{...t}].every(x=>!a.witness(x)&&!a.append(x)&&a.read(p).terminal==='RECORDED'&&a.snapshot()===sealed&&a.observations().length===1);\n const conflict=a.witness(f),post=a.read(p);\n const partial=fixture(lane),q=partial.pin;\n partial.begin(q);const u=partial.observe(q,'RECORDED');\n const mid=[partial.append(u),partial.append(u),partial.witness(u),partial.read(q).history,partial.observations().length];\n out[lane]={ignored,conflict,pre:pre.terminal,post:post.history,quarantined:post.terminal===null&&post.status==='HOLD'&&!post.retry&&!post.qualified&&!post.dispatch&&a.observations().length===2&&a.snapshot()===sealed&&!a.begin(p)&&a.count()===1,diagnostic:post.authority,binding:post.binding,mid};\n}\nreturn out\n}",
+    "observations": {
+      "Q01": {
+        "ignored": true,
+        "conflict": false,
+        "pre": "RECORDED",
+        "post": "unknown",
+        "quarantined": true,
+        "diagnostic": "NONE_SYNTHETIC_DIAGNOSTIC_ONLY",
+        "binding": "SYNTHETIC_PROCESS_LOCAL:Q01:1",
+        "mid": [
+          true,
+          false,
+          false,
+          "unknown",
+          1
+        ]
+      },
+      "Q03_FILE": {
+        "ignored": true,
+        "conflict": false,
+        "pre": "RECORDED",
+        "post": "unknown",
+        "quarantined": true,
+        "diagnostic": "NONE_SYNTHETIC_DIAGNOSTIC_ONLY",
+        "binding": "SYNTHETIC_PROCESS_LOCAL:Q03_FILE:4",
+        "mid": [
+          true,
+          false,
+          false,
+          "unknown",
+          1
+        ]
+      },
+      "Q03_RT": {
+        "ignored": true,
+        "conflict": false,
+        "pre": "RECORDED",
+        "post": "unknown",
+        "quarantined": true,
+        "diagnostic": "NONE_SYNTHETIC_DIAGNOSTIC_ONLY",
+        "binding": "SYNTHETIC_PROCESS_LOCAL:Q03_RT:7",
+        "mid": [
+          true,
+          false,
+          false,
+          "unknown",
+          1
+        ]
+      }
+    }
+  },
+  "windows": "not_run",
+  "external_verification": "not_run",
+  "qualified": false,
+  "actual_model": "unverified",
+  "actual_effort": "unverified",
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
