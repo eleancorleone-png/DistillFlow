@@ -1,0 +1,57 @@
+{
+  "basis": "becc14e1834c00df772185a169ffd6d1df919fe4",
+  "windows_native_readback": {
+    "lab": {
+      "state": "read",
+      "administratorsFullControlAce": true,
+      "systemFullControlAce": true,
+      "daclProtected": true
+    },
+    "exec": {
+      "state": "read",
+      "administratorsFullControlAce": true,
+      "systemFullControlAce": true,
+      "daclProtected": true
+    },
+    "cust": {
+      "state": "read",
+      "administratorsFullControlAce": true,
+      "systemFullControlAce": true,
+      "daclProtected": true
+    },
+    "control": {
+      "state": "read",
+      "administratorsFullControlAce": true,
+      "systemFullControlAce": true,
+      "daclProtected": true
+    }
+  },
+  "windows_limit": "Specific directory DACL allow entries only, not a live access or restore test. Built-in common admin/SYSTEM control appears on all candidate/observer/custody lab leaves. Medium-integrity initial read not available; scoped privileged read-only path succeeded. No changes.",
+  "github_readback": {
+    "visibility": "public",
+    "ownerType": "User",
+    "branchProtected": false,
+    "head": "6752ef6344f5903f80dbf897b58b7eaf176bf7ab",
+    "headSignature": false,
+    "visibleRuleCount": 0,
+    "adminProtectionReadable": false,
+    "branchRuleEndpointReadable": false
+  },
+  "github_limit": "Unauthenticated public metadata plus GitHub connector identity. Restricted administrative endpoints were not readable. Current repo is public; no reviewer or alternate authority assumed. Do not publish original evidence or secrets here.",
+  "decision": "Existing project branch and these lab DACLs do not establish independently controlled latest source or genuine issuer. Formal HOLD.",
+  "next_minimal_source_roles": [
+    "Name/locate the independently controlled registrar and authorization withdrawal source",
+    "Name/locate the independently retained current custody head/history from a different recovery/control domain"
+  ],
+  "external_witness_scope": "Optional future consistency witness under a different controller, e.g. C2SP witness. A witness does not certify original bytes, authorization, revocation, freshest consumption state, or role independence on its own.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists",
+    "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+    "https://c2sp.org/tlog-witness@v1.1.0"
+  ],
+  "contacts": 0,
+  "secret_reads": 0,
+  "policy_changes": 0,
+  "native_deploy": false,
+  "formal_acceptance": false
+}
