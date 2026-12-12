@@ -1,0 +1,311 @@
+{
+  "base": "54befa8c85e951a46084f007e01ae193ece63a44",
+  "profile": "personal_local_test",
+  "status": "HOLD_NO_EFFECT",
+  "native_runs": 0,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "null_means": "not supplied, not zero, not an absence finding or waiver",
+  "shared": "Each lane has separate enrollment and originals; unknown historical effect permits authoritative readback only, no automatic replay. No signatures or authorizations generated.",
+  "Q01": {
+    "id": "Q01-P-RECEIVER-HANDOFF-04",
+    "status": "HOLD_NO_LINK",
+    "source_pins": {
+      "policy_commit": "d12c90dd913e43cb8d39dd11b94d0838e18d5bee",
+      "field_map_commit": "7fa1cf1ca3c6065ad063a09013c3a78914c524ff",
+      "D1_sha256": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5",
+      "D2_sha256": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4",
+      "receiver_R2_1_reviewed_source_sha256": "af726392f2c690ee51fe10a2bbdfe7b04a049fe7c2f74b64fe2dc3704681ea04",
+      "terminal_interface": "q01_commissioned::d1::sealed::terminal",
+      "installed_identity_verified": false
+    },
+    "history": {
+      "state": "unknown",
+      "independent_readback_ref": null,
+      "unknown": "READ_ONLY_RECONCILE_NO_REDISPATCH",
+      "none_confirmed": "PRE_RUN_INPUTS_ONLY",
+      "existing_terminal": "RECOVER_SAME_ATTEMPT_ORIGINALS_ONLY"
+    },
+    "pre_run": {
+      "independent_registrar": {
+        "trust_root_ref": null,
+        "commissioned_backend_ref": null,
+        "enrollment_original_ref": null,
+        "effective_role_isolation_ref": null
+      },
+      "issuer": {
+        "distinct_single_use_warrant_ref": null,
+        "attempt_nonce_ref": null,
+        "fresh_revocation_ref": null,
+        "absolute_deadlines_ref": null
+      },
+      "custodian": {
+        "protected_store_ref": null,
+        "outside_restore_history_head_ref": null,
+        "receiver_build_identity_ref": null
+      }
+    },
+    "post_run_only": {
+      "independent_receiver": {
+        "held_process_and_connection_ref": null,
+        "original_raw_frame_ref": null,
+        "ordered_eof_ref": null,
+        "commit_before_ack_ref": null,
+        "original_raw_ack_ref": null
+      },
+      "independent_observer": {
+        "same_boot_attempt_controller_ref": null,
+        "sender_receiver_process_generations_ref": null,
+        "sender_effect_and_ack_eof_ref": null,
+        "consumed_once_readback_ref": null,
+        "held_db_open_generation_ref": null,
+        "prior_before_after_tick_qpc_ref": null
+      },
+      "custodian": {
+        "original_Q01END02_ref": null,
+        "terminal_custody_chain_ref": null,
+        "durable_release_or_takeover_ref": null
+      }
+    },
+    "rules": {
+      "null_means": "NOT_PROVIDED_NOT_PROOF_OF_ABSENCE",
+      "dispatch": false,
+      "retry": false,
+      "personal_acceptance": false,
+      "formal_acceptance": false,
+      "link": false
+    }
+  },
+  "Q02": {
+    "id": "Q02-ISSUER-CUSTODY-INPUT-R1",
+    "state": "UNSIGNED_NOT_ARMABLE",
+    "sources": {
+      "3307da9719bc61ad32285ea807aea27627c8f877": [
+        "W07-personal-commissioning-admission-R1-20261212.json"
+      ],
+      "da7d88c3ebf82c66450d2bb6a886bae5a7f0d167": [
+        "W07-Q01-Q03-native-gates-R2-20261212.json",
+        "W07-Formal-First-20261212/Q02-one-shot-admission-R1.json",
+        "W07-Formal-First-20261212/Q02-prospective-calibration-R1.json"
+      ],
+      "ff001746a45e42b281df723b08eda6ee43b8c923": [
+        "W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json"
+      ]
+    },
+    "prior": {
+      "fixture_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8f48892ca7",
+      "dry_read": [
+        3072,
+        8192,
+        1024
+      ],
+      "same_attempt_evidence": false,
+      "F0_calibration_only": true
+    },
+    "pre_run": {
+      "issuer": {
+        "signed_enrollment_ref": null,
+        "root_and_principal_pin_ref": null,
+        "control_recovery_boundary_ref": null,
+        "authenticated_revocation_head_ref": null,
+        "durable_single_use_ledger_ref": null,
+        "scoped_warrant_ref": null
+      },
+      "observer_custodian": {
+        "signed_enrollment_ref": null,
+        "root_and_principal_pin_ref": null,
+        "separation_from_issuer_executor_ref": null,
+        "protected_root_volume_file_id_ref": null,
+        "raw_callback_and_lifecycle_capability_ref": null,
+        "authoritative_readback_and_retention_ref": null
+      },
+      "joint": {
+        "host_boot_attempt_nonce_expiry_ref": null,
+        "frozen_manifest_binary_contract_scope_ref": null,
+        "supported_entry_and_effective_identity_ref": null,
+        "fixture_only_Read15_End24_proof_ref": null,
+        "aggregate_write_and_elapsed_enforcement_ref": null,
+        "same_generation_single_stop_and_crash_containment_ref": null,
+        "conflict_reservation_and_cleanup_ref": null,
+        "independent_review_ref": null,
+        "owner_exact_manifest_approval_ref": null,
+        "durable_intent_ref": null
+      }
+    },
+    "at_effect": {
+      "single_use_consume_and_current_revocation_ref": null,
+      "observed_generation_and_held_fixture_ref": null
+    },
+    "post_run_only": {
+      "caller_actual_bytes_and_qpc_ref": null,
+      "same_attempt_raw_Read15_End24_ref": null,
+      "single_stop_terminal_drain_and_loss_stats_ref": null,
+      "sealed_original_identity_length_sha256_and_streams_ref": null,
+      "nonalias_independent_custody_readback_ordinal_ref": null,
+      "cleanup_or_quarantine_ref": null
+    },
+    "rules": {
+      "null_means": "NOT_PROVIDED_NOT_PROOF_OF_ABSENCE",
+      "dispatch": false,
+      "retry": false,
+      "personal_acceptance": false,
+      "formal_acceptance": false,
+      "capture": false,
+      "prior_dry_join": false,
+      "release": false
+    }
+  },
+  "Q03_FILE": {
+    "status": "HOLD_UNSIGNED",
+    "dispatch": false,
+    "release": false,
+    "id": "Q03-FILE-intake-U1",
+    "lane": "Q03_FILE",
+    "source": {
+      "commit": "76788aadc4f1bcc636c1efb8d6d000e9cb9af811",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212/dispatch.cpp",
+      "git_blob": "67add7b87c54673daf3c15a4da11b8963f3ea9f2",
+      "E2_blob": "ec26f24503b26c1b858d85703ea12175e68f5edb",
+      "E3_blob": "83cd7da7d28050ce6f8f9e0c458144e4e707a8bd"
+    },
+    "pre": {
+      "independent_custodian": {
+        "prior_effect": null,
+        "pinned_root": null,
+        "protected_root_object": null,
+        "role_image_custody": null
+      },
+      "independent_reader": {
+        "root_registry_read_1": null,
+        "root_registry_read_2": null,
+        "revocation_source_ordinal_freshness": null
+      },
+      "controller": {
+        "attempt_generation": null,
+        "exclusive_ETW_lease": null,
+        "resource_limits_cleanup": null
+      },
+      "issuer": {
+        "signed_FILE_enrollment": null,
+        "host_boot": null,
+        "contract_candidate_manifest_digests": null,
+        "lane_roles": null,
+        "profile_E2_or_E3": null,
+        "nonce_expiry": null,
+        "single_attempt_warrant": null
+      }
+    },
+    "post": {
+      "controller": {
+        "same_generation_single_stop_receipt": null,
+        "stop_LogBuffersLost": null,
+        "stop_RealTimeBuffersLost": null
+      },
+      "custodian": {
+        "retained_original_seal": null,
+        "volume_file_id_resolved_path": null,
+        "ETL_digest_length": null
+      },
+      "independent_reader": {
+        "same_original_readback": null,
+        "requested_stop_header_modes": null,
+        "header_BuffersLost": null
+      }
+    },
+    "criteria": "Exact E2 or E3. Require positive STOP.LogBuffersLost and matching header; RT zero. No EventsLost substitution."
+  },
+  "Q03_RT": {
+    "status": "HOLD_UNSIGNED",
+    "dispatch": false,
+    "release": false,
+    "id": "Q03-RT-intake-U1",
+    "lane": "Q03_RT",
+    "source": {
+      "commit": "76788aadc4f1bcc636c1efb8d6d000e9cb9af811",
+      "path": ".handoff/checkpoints/W07-Q03-RT-Composed-R1-20261212/compose.cjs",
+      "git_blob": "894ad210afd4a3033b78e6eb983e5c63b9eb8427",
+      "marker_receipt_path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q03-RT-exact-dependency-replay-R1.json",
+      "marker_receipt_blob": "68d13d3085de9e72d2efbd6b981cc02c9e4e7737"
+    },
+    "pre": {
+      "independent_custodian": {
+        "prior_effect": null,
+        "pinned_root": null,
+        "protected_root_object": null,
+        "role_image_custody": null
+      },
+      "independent_reader": {
+        "root_registry_read_1": null,
+        "root_registry_read_2": null,
+        "revocation_source_ordinal_freshness": null
+      },
+      "controller": {
+        "attempt_generation": null,
+        "exclusive_ETW_lease": null,
+        "resource_limits_cleanup": null
+      },
+      "issuer": {
+        "signed_RT_enrollment": null,
+        "host_boot": null,
+        "contract_candidate_manifest_digests": null,
+        "lane_roles": null,
+        "isolated_provider_process_context": null,
+        "nonce_expiry": null,
+        "single_attempt_warrant": null
+      },
+      "collector": {
+        "armed_ack": null
+      }
+    },
+    "post": {
+      "collector": {
+        "original_callback_stream_seal": null,
+        "first_marker_receipt": null,
+        "natural_ProcessTrace_return_then_close": null,
+        "application_queue_drops": null
+      },
+      "controller": {
+        "same_generation_single_stop_receipt": null,
+        "base_RealTimeBuffersLost": null,
+        "stop_RealTimeBuffersLost": null,
+        "stop_LogBuffersLost": null
+      },
+      "independent_reader": {
+        "callback_stop_drain_readback": null,
+        "retained_stop_and_seal_index": null
+      }
+    },
+    "criteria": "Dedicated RT, no FILE target. Require natural drain and positive RT delta; FILE zero. No application queue or EventsLost substitution."
+  },
+  "Q04": {
+    "tests": 18,
+    "then": {
+      "kind": "HOLD_UNKNOWN_READBACK_ONLY",
+      "missing": [],
+      "native": "not_run",
+      "origin": "unverified",
+      "disposition": "HOLD_NO_EFFECT",
+      "release": false,
+      "compile": false,
+      "dispatch": false,
+      "retry": false
+    },
+    "source": "function readiness(anchor, packet) {\n  const out=(kind,missing=[])=>({kind,missing,native:\"not_run\",origin:\"unverified\",disposition:\"HOLD_NO_EFFECT\",release:false,compile:false,dispatch:false,retry:false});\n  const F=[\"profile\",\"observer_enrollment\",\"protected_store\",\"readonly_grant\",\"known_sample\",\"readback_challenge\"];\n  const keys=(x,ks)=>x!==null&&typeof x===\"object\"&&!Array.isArray(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n  const hash=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x)&&!/^0+$/.test(x);\n  if(!keys(anchor,F)||!keys(packet,[\"mode\",\"history\",\"pre_run\",\"run_evidence\"]))return out(\"FORMAT\");\n  if(packet.mode!==\"NC05_PRE_RUN_ONLY\")return out(\"WRONG_SCOPE\");\n  if(packet.history!==\"never_started_confirmed_externally\")return out(\"HOLD_UNKNOWN_READBACK_ONLY\");\n  if(packet.run_evidence!==null)return out(\"FUTURE_EVIDENCE_MUST_REMAIN_EMPTY\");\n  if(!keys(packet.pre_run,F))return out(\"FORMAT\");\n  const missing=F.filter(k=>anchor[k]===null||packet.pre_run[k]===null);\n  if(missing.length)return out(\"MISSING_SOURCE\",missing);\n  if(F.some(k=>!hash(anchor[k])||packet.pre_run[k]!==anchor[k]))return out(\"SOURCE_MISMATCH\");\n  if(new Set(F.map(k=>anchor[k])).size!==F.length)return out(\"ALIAS_SOURCE\");\n  return out(\"DESCRIPTOR_MATCH_ONLY\");\n}\nmodule.exports={readiness};\n",
+    "blank": {
+      "mode": "NC05_PRE_RUN_ONLY",
+      "history": "unknown",
+      "pre_run": {
+        "profile": null,
+        "observer_enrollment": null,
+        "protected_store": null,
+        "readonly_grant": null,
+        "known_sample": null,
+        "readback_challenge": null
+      },
+      "run_evidence": null
+    },
+    "source_sha256": "fe95bbb7ea0c807a128259003f195df3e7d9fda7177cd760f1d9f85f493a5340",
+    "limitations": "Only compares synthetic references from an independently supplied anchor; does not validate signatures, known-sample bytes, actual read access, source identity, freshness or custody. No readback service called. O1c and D2 are historical/reference only.",
+    "pre_run_roles": "Verify existing registered read-only Observer source, custodian ownership/permissions and protected known sample. Only after a separately admitted run look for same-attempt raw generation/24 observation pins/9 objects/terminal."
+  }
+}
