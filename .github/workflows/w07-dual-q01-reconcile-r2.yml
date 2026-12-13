@@ -1,0 +1,38 @@
+name: W07 dual Q01 read-only reconciliation
+on:
+  push:
+    branches: [personal/w07-cloud-dual-r2]
+    paths:
+      - 'personal/w07-cloud-dual-r1/q01/reconcile_r2/**'
+      - '.github/workflows/w07-dual-q01-reconcile-r2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-dual-r2'
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Preserve frozen input bytes in checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Check out immutable input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checked-out identity
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Candidate revision mismatch' }
+      - name: Build and test the read-only evidence reconciliation fixture
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          python -I -B -S personal/w07-cloud-dual-r1/q01/reconcile_r2/run.py

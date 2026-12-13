@@ -1,0 +1,75 @@
+{
+  "acceptance": false,
+  "actual_disposition_confirmed": false,
+  "baseline": "37759239aa53f779fc59505b3b9e35890ac63e58",
+  "cases": {
+    "acquired": {
+      "db_sha256_before_and_after": "29118daeadd28ad5bdf8079bd67eca5c748dfeaca9b87840af63e379fcf280fc",
+      "probes": 24,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    },
+    "drift": {
+      "db_sha256_before_and_after": "e3672904b6f1577d461cba8f23cdaa3d6acb660544b8f2c40b4285a9855c8d8a",
+      "probes": 1,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    },
+    "old": {
+      "db_sha256_before_and_after": "ddb90180a950647c9dc2f76820110b0cd3a54d5121f10d0a3d06d48ed164a04c",
+      "probes": 24,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    },
+    "release": {
+      "db_sha256_before_and_after": "bba0e87fa5c4a75e4caff26278a6cb92ce0854ef14082d3dfd1d7f2406446d40",
+      "probes": 24,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    },
+    "spent": {
+      "db_sha256_before_and_after": "fbb9ddbebbd1fd81cee43da7e3f4ef53f7994d7da13e9936a57cdcb7b4c661ba",
+      "probes": 24,
+      "producer_last_exit": 71,
+      "readback": "HOLD"
+    },
+    "takeover": {
+      "db_sha256_before_and_after": "46d2b07af74ba698c1053fdcbbf27ed1227aa9867f73abd2f5149d97d722ebc0",
+      "probes": 24,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    },
+    "witness": {
+      "db_sha256_before_and_after": "c32439ec7082fc0a4200142a27c77214d2ee623bf91b5279f8ae291cee5e36d3",
+      "probes": 26,
+      "producer_last_exit": 0,
+      "readback": "HOLD"
+    }
+  },
+  "cleanup": "temp_absent",
+  "db_byte_matches": 7,
+  "decision": "HOLD_NO_LINK",
+  "dispatch": false,
+  "executables": {
+    "fixture": "40b7f3e032046805abcb6b378f078faf25d0cb4523a91c852039bd930e41c8e9",
+    "watch": "013ebd1b99277bece4de741a8d5852efa55d14eac4da339d37beed3e82a8faf9"
+  },
+  "original_host": false,
+  "pins": {
+    "fixture.cpp": "7349ab2d18b25520647050564e41dbbf4561d5c9dc709dbcf29afb5a0f1201b3",
+    "run.py": "7e673700f0c8b3b2c4a4470bb931b34b2b27faa823c8d8a063e6ab94aadba3c4",
+    "sealed_d1.inc": "932fb08b49e6eaeae4496364a9d4009a7cbad5c0ddcbc9c3b78b00c04ea9cbe6",
+    "sealed_store.hpp": "a270afa073e6857ba152d6808353049099aaf97e3e0bf41cf22e04fb308441b1"
+  },
+  "platform": "Linux",
+  "private_adapter_linked": false,
+  "probes": 147,
+  "protected_origin_verified": false,
+  "scope": "READ_ONLY_R1_ESCROW_DIAGNOSTICS",
+  "source_sha256": {
+    "run.py": "dab70ead84ca48b8796dedcfc8fadbb8ea760408b63eca20dcc7145dd6902929",
+    "watch.cpp": "33989a468f580eeff580915b5619e38902ec41ced2fac204f7dab442bc357fa7",
+    "watch.hpp": "af2b918e605f810d27baaa7b272ef30703448177b3057c30f31d0837cfa70f21"
+  },
+  "unknown_effect_retried": false
+}
