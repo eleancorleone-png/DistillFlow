@@ -1,0 +1,175 @@
+{
+  "id": "Q04-WINDOWS-CUSTODY-EVIDENCE-R1",
+  "scope": "Q04 personal local, new disposable sample only",
+  "references": {
+    "file_rights": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-access-rights-constants",
+    "token_access_check": "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck",
+    "file_identity": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info",
+    "sharing": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+    "file_standard_info": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info"
+  },
+  "requirements": [
+    "Use actual disjoint restricted local identities and record effective access; an account label or ACE listing is insufficient.",
+    "Evaluate object DELETE and parent FILE_DELETE_CHILD separately, and explicitly distinguish an access decision from API or sharing errors.",
+    "Record pre/post volume plus FILE_ID_128 through the same held handle; additionally retain the held lifetime and check one link, no pending delete, no reparse, and fixed sample content. File identifiers alone prove neither continuity nor provenance.",
+    "Keep the compiled DLL outside this chain; only a new public 33-byte fixture may enter after the actual storage and local reader gates are met."
+  ],
+  "offline": {
+    "source": "function gateQ04(x) {\n const hold=state=>({state,native:false,dispatch:false,retry:false,accepted:false});\n if(x?.profile!==\"personal_local_test\"||x?.scope!==\"new_disposable_sample\")return hold(\"HOLD_SCOPE\");\n if(x?.oldAttemptModified!==false)return hold(\"HOLD_HISTORY\");\n if(x?.disjointLiveRoles!==true||x?.observerIsReadOnly!==true)return hold(\"HOLD_ROLE\");\n if(x?.leafProtected!==true||x?.parentDeleteChildDenied!==true||x?.fileDeleteDenied!==true||x?.observerRightsCheck!==\"explicit_verified_denial_for_mutation\"||x?.writerHandlesClosed!==true)return hold(\"HOLD_ACCESS\");\n if(x?.fileIdAndVolumeMatch!==true||x?.sameHeldLifetime!==true||x?.links!==1||x?.pendingDelete!==false||x?.reparse!==false)return hold(\"HOLD_OBJECT\");\n if(x?.readState!==\"success\"||x?.readLength!==33||x?.sampleDigestMatches!==true)return hold(\"HOLD_READ\");\n return hold(\"METADATA_REVIEW_ONLY\");\n}",
+    "cases": [
+      {
+        "delta": {},
+        "expected": "METADATA_REVIEW_ONLY",
+        "actual": "METADATA_REVIEW_ONLY",
+        "pass": true
+      },
+      {
+        "delta": {
+          "profile": "formal"
+        },
+        "expected": "HOLD_SCOPE",
+        "actual": "HOLD_SCOPE",
+        "pass": true
+      },
+      {
+        "delta": {
+          "oldAttemptModified": true
+        },
+        "expected": "HOLD_HISTORY",
+        "actual": "HOLD_HISTORY",
+        "pass": true
+      },
+      {
+        "delta": {
+          "disjointLiveRoles": null
+        },
+        "expected": "HOLD_ROLE",
+        "actual": "HOLD_ROLE",
+        "pass": true
+      },
+      {
+        "delta": {
+          "observerIsReadOnly": false
+        },
+        "expected": "HOLD_ROLE",
+        "actual": "HOLD_ROLE",
+        "pass": true
+      },
+      {
+        "delta": {
+          "leafProtected": false
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "parentDeleteChildDenied": null
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "fileDeleteDenied": null
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "observerRightsCheck": "api_error"
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "observerRightsCheck": "sharing_violation"
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "writerHandlesClosed": false
+        },
+        "expected": "HOLD_ACCESS",
+        "actual": "HOLD_ACCESS",
+        "pass": true
+      },
+      {
+        "delta": {
+          "fileIdAndVolumeMatch": false
+        },
+        "expected": "HOLD_OBJECT",
+        "actual": "HOLD_OBJECT",
+        "pass": true
+      },
+      {
+        "delta": {
+          "sameHeldLifetime": false
+        },
+        "expected": "HOLD_OBJECT",
+        "actual": "HOLD_OBJECT",
+        "pass": true
+      },
+      {
+        "delta": {
+          "links": 2
+        },
+        "expected": "HOLD_OBJECT",
+        "actual": "HOLD_OBJECT",
+        "pass": true
+      },
+      {
+        "delta": {
+          "pendingDelete": true
+        },
+        "expected": "HOLD_OBJECT",
+        "actual": "HOLD_OBJECT",
+        "pass": true
+      },
+      {
+        "delta": {
+          "reparse": true
+        },
+        "expected": "HOLD_OBJECT",
+        "actual": "HOLD_OBJECT",
+        "pass": true
+      },
+      {
+        "delta": {
+          "readState": "api_error"
+        },
+        "expected": "HOLD_READ",
+        "actual": "HOLD_READ",
+        "pass": true
+      },
+      {
+        "delta": {
+          "readLength": 32
+        },
+        "expected": "HOLD_READ",
+        "actual": "HOLD_READ",
+        "pass": true
+      },
+      {
+        "delta": {
+          "sampleDigestMatches": false
+        },
+        "expected": "HOLD_READ",
+        "actual": "HOLD_READ",
+        "pass": true
+      }
+    ]
+  },
+  "native": "not_run",
+  "next": "Verify an approved protected parent and an existing distinct limited observer before any new write; otherwise seek exact bounded Owner approval without touching historical material.",
+  "acceptance": false
+}
