@@ -1,32 +1,46 @@
 {
   "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
   "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
-  "stage": "A_B_C_parallel_and_D_preselection",
-  "research_completed": false,
+  "research_completed": true,
+  "research_completion_scope": "bounded R1 discovery and offline evaluation; not exhaustive literature or full original contract",
   "original_requirements_reconstructed": false,
   "original_requirements_preserved": true,
-  "expanded_formal_signing_original": "unverified",
-  "threat_model_completed": false,
+  "threat_model_completed": true,
+  "threat_model_scope": "documentary and abstract; formal applicability depends on missing expanded contract",
   "candidate_architecture_selected": false,
-  "feasibility_verdict": "pending",
-  "minimum_external_trust_dependencies": "pending",
-  "prototype_completed": false,
-  "static_verification": "charter_audited",
-  "offline_verification": "not_run",
+  "formal_candidates_admitted": 0,
+  "feasibility_verdict": "CONDITIONAL_RESEARCH_ONLY__BLOCKED_MISSING_ORIGINAL_AND_EXTERNAL_TRUST",
+  "minimum_external_trust_dependencies": [
+    "At least one authenticated source of current history and recovery/rotation whose truth cannot be reset by the same threat actor or shared restore domain.",
+    "An effect admission and withdrawal boundary that actually mediates the protected operation at the contract-defined point, not just a signature or log.",
+    "Independent authenticated observation of that exact attempt/effect and protected custody/raw readback, with original role eligibility and separation still to be verified."
+  ],
+  "prototype_completed": true,
+  "prototype_scope": "E0 pure deterministic research model only; no real system or selected production design",
+  "static_verification": "R1 charter reviewed; contract evidence reviewed and missing originals recorded",
+  "offline_verification": {
+    "cases": "10/10",
+    "assertions": "70/70",
+    "portable_replay": "Linux x64 Node 24 exact stdout SHA match",
+    "effects_dispatched": 0
+  },
   "native_windows_verification": "not_run",
   "actual_independent_environment_verification": "not_run",
   "formal_independence_evidence_status": "unverified",
   "residual_blockers": [
-    "expanded_signing_contract_requires_source_proof",
-    "prior_TR01_06_BLOCKED_EXTERNAL_TRUST_not_released"
+    "complete original V1 PRD and expanded Q04 formal signing instrument not confirmed within scoped sources",
+    "no verified eligible independent control/restore domain and no original real effect observation or protected custody for MITA"
   ],
-  "academic_novelty_status": "unverified",
-  "evidence_archive_complete": false,
-  "independent_review_ready": false,
+  "academic_novelty_status": "not_established",
+  "evidence_archive_complete": true,
+  "evidence_archive_scope": "all R1 research/test artifacts in handoff read back; original contract gaps explicitly remain",
+  "independent_review_ready": true,
+  "independent_review_scope": "bounded research and synthetic reproduction only",
   "independent_review_completed": false,
   "q04_personal_execution_paused": true,
   "q04_resume_authorized": false,
   "integration_authorized": false,
   "formal_acceptance": false,
-  "owner_decision_required": true
+  "owner_decision_required": true,
+  "disposition": "STOP_AT_OWNER_AND_INDEPENDENT_COLD_REVIEW"
 }
