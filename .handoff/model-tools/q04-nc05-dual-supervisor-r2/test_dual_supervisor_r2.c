@@ -13,7 +13,8 @@ typedef struct {
 } Slot;
 static Slot slots[12];
 static DWORD sid[3][7]={{1281,0,21,1,2,3,20},{1281,0,21,1,2,3,21},{1281,0,21,1,2,3,22}};
-static int me,worker[2],selftoken,q[2],mode,signals,checks,issued,closed,started;
+static int me,worker[2],selftoken,q[2],fresh_token[2],mode,signals,checks,issued,closed,started;
+static int assoc_open,assoc_compare,assoc_close;
 static DWORD err;
 static ULONGLONG tick=10;
 static ACL *last;
@@ -34,7 +35,19 @@ BOOL GetHandleInformation(HANDLE h,DWORD*f){*f=mode==5&&h==&worker[1];return TRU
 BOOL OpenThreadToken(HANDLE h,DWORD n,BOOL a,HANDLE*t){
     assert(h&&n==8&&a&&t);err=ERROR_NO_TOKEN;return FALSE;
 }
-BOOL OpenProcessToken(HANDLE h,DWORD n,HANDLE*t){assert(h==&me&&n==8);*t=&selftoken;return TRUE;}
+BOOL OpenProcessToken(HANDLE h,DWORD n,HANDLE*t){
+    assert(t&&n==TOKEN_QUERY);
+    if(h==&me){*t=&selftoken;return TRUE;}
+    assert((h==&worker[0]||h==&worker[1])&&checks>0&&checks<=2&&signals==2);
+    ++assoc_open;
+    if(mode==25&&h==&worker[1]){err=ERROR_ACCESS_DENIED;return FALSE;}
+    *t=&fresh_token[which(h)];return TRUE;
+}
+BOOL CompareObjectHandles(HANDLE a,HANDLE b){
+    assert((a==&fresh_token[0]&&b==&q[0])||(a==&fresh_token[1]&&b==&q[1]));
+    ++assoc_compare;
+    return !(mode==26&&checks==2&&b==&q[1]);
+}
 BOOL GetTokenInformation(HANDLE h,TOKEN_INFORMATION_CLASS kind,void*out,DWORD n,DWORD*got){
     int i=which(h);
     *got=n; memset(out,0,n);
@@ -51,6 +64,9 @@ BOOL GetTokenInformation(HANDLE h,TOKEN_INFORMATION_CLASS kind,void*out,DWORD n,
     case TokenElevation:((TOKEN_ELEVATION*)out)->TokenIsElevated=mode==12;break;
     case TokenElevationType:*(TOKEN_ELEVATION_TYPE*)out=TokenElevationTypeDefault;break;
     case TokenSessionId:*(DWORD*)out=1;break;
+    case TokenType:
+        assert((h==&fresh_token[0]||h==&fresh_token[1])&&n==sizeof(TOKEN_TYPE));
+        *(TOKEN_TYPE*)out=TokenPrimary;break;
     case TokenGroups:case TokenIsAppContainer:break;
     default:assert(0);
     }
@@ -103,6 +119,7 @@ BOOL UnmapViewOfFile(const void*p){return !!p;}
 void MemoryBarrier(void){}
 BOOL CloseHandle(HANDLE h){
     if(h==&selftoken)return TRUE;
+    if(h==&fresh_token[0]||h==&fresh_token[1]){++assoc_close;return TRUE;}
     Slot*s=h;assert(!s->closed);s->closed=1;++closed;return TRUE;
 }
 BOOL SetEvent(HANDLE h){
@@ -110,6 +127,7 @@ BOOL SetEvent(HANDLE h){
     assert(!s->set&&started);
     if(h==run.go){
         assert(signals==2&&checks==2&&issued==12);
+        assert(assoc_open==4&&assoc_compare==4&&assoc_close==4);
         ++signals;
         if(mode==16)return FALSE;
     }else{assert(h==run.obj[signals][PUBLISHED]);++signals;}
@@ -173,6 +191,7 @@ BOOL df_dual_custody_current_r2(const struct df_dual_roster_r2*r,const struct df
     const Offer o[2],const struct df_dual_loans_r2 l[2],ULONGLONG t){
     assert(r&&p&&o&&l&&signals==2&&t>tick);
     ++checks;
+    if(mode==27)return FALSE;
     if(checks==2){
         assert(t==tick+2000);
         if(mode==15)return FALSE;
@@ -193,6 +212,9 @@ int main(int argc,char**argv){
     int go=mode==0||mode==16||mode==23;
     assert(df_dual_pair_once_r2()==(mode==16?DF_DUAL_GO_UNKNOWN:go?DF_DUAL_GO_SIGNALED:DF_DUAL_HOLD));
     assert((signals==3)==go);
+    if(mode==25)assert(checks==1&&issued==9&&assoc_open==2&&assoc_compare==1&&assoc_close==1);
+    if(mode==26)assert(checks==2&&issued==12&&assoc_open==4&&assoc_compare==4&&assoc_close==4);
+    if(mode==27)assert(checks==1&&issued==9&&assoc_open==0&&assoc_compare==0&&assoc_close==0);
     assert(df_dual_pair_once_r2()==DF_DUAL_HOLD);
     assert(df_dual_retire_once_r2()==(mode!=23));
     assert(mode==23?closed==0:closed==issued);
