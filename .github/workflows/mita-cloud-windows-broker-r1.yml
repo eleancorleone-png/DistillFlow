@@ -1,0 +1,100 @@
+name: MITA Windows broker authority timing R1
+on:
+  push:
+    branches: [research/mita-cloud-windows-read-r1]
+    paths: [.github/workflows/mita-cloud-windows-broker-r1.yml]
+permissions: {}
+jobs:
+  broker-timing:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Observe authorized read and verify no extra read on rejection
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or -not $env:RUNNER_TEMP) { throw 'Expected Windows CI' }
+          $root = Join-Path $env:RUNNER_TEMP ('mita-auth-' + [guid]::NewGuid().ToString('N'))
+          $null = [IO.Directory]::CreateDirectory($root)
+          $script:seq = 0
+          $script:physicalReads = 0
+          $script:events = [Collections.Generic.List[object]]::new()
+          $script:registry = @{}
+          function Observe([string]$id,[string]$kind,[string]$result) {
+            $script:seq++
+            $script:events.Add([ordered]@{ seq=$script:seq; id=$id; kind=$kind; result=$result })
+          }
+          function RegisterFixture([string]$id) {
+            $script:registry[$id] = @{ allowed=$true; consumed=$false; uncertain=$false; first_need='not_observed' }
+            Observe $id 'register_and_grant' 'allowed'
+          }
+          function FirstNeed([string]$id) {
+            $r = $script:registry[$id]
+            if ($r.first_need -ne 'not_observed') { throw 'First-need reused' }
+            $r.first_need = if ($r.allowed) { 'allowed' } else { 'denied' }
+            Observe $id 'first_need' $r.first_need
+          }
+          function RevokeFixture([string]$id) {
+            $script:registry[$id].allowed = $false
+            Observe $id 'revoke' 'denied'
+          }
+          function BrokerRead([string]$id,[int]$offset,[int]$length,[bool]$simulateLostReceipt) {
+            if (-not $script:registry.ContainsKey($id) -or $offset -ne 5 -or $length -ne 8) {
+              Observe $id 'use' 'DENY_BINDING'; return 'DENY_BINDING'
+            }
+            $r = $script:registry[$id]
+            if ($r.uncertain) { Observe $id 'use' 'HOLD_ORIGINAL'; return 'HOLD_ORIGINAL' }
+            if (-not $r.allowed) { Observe $id 'use' 'DENY_REVOKED'; return 'DENY_REVOKED' }
+            if ($r.consumed) { Observe $id 'use' 'DENY_REPEAT'; return 'DENY_REPEAT' }
+            if ($r.first_need -eq 'not_observed') { throw 'Incomplete test setup' }
+            # This fixture uses one serial broker; no external issuer or concurrent revocation claims.
+            $r.consumed = $true
+            $r.uncertain = $true
+            Observe $id 'consume_at_broker' 'once'
+            $f = [IO.File]::OpenRead((Join-Path $root 'fixture.txt'))
+            try {
+              $f.Position = $offset
+              $bytes = [byte[]]::new($length)
+              $f.ReadExactly($bytes,0,$length)
+              $script:physicalReads++
+            } finally { $f.Dispose() }
+            if ($simulateLostReceipt) { Observe $id 'receipt' 'HOLD_UNKNOWN'; return 'HOLD_UNKNOWN' }
+            $sha = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+            if ($sha -ne '98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac') { throw 'Unexpected source bytes' }
+            Observe $id 'source_range_sha256' $sha
+            $r.uncertain = $false
+            return 'READ_OK'
+          }
+          $tests=[Collections.Generic.List[object]]::new()
+          function AssertCase([string]$name,[string]$actual,[string]$expected,[int]$reads) {
+            if ($actual -cne $expected -or $script:physicalReads -ne $reads) { throw ('Fixture gate failed: ' + $name) }
+            $tests.Add([ordered]@{ name=$name; outcome=$actual; total_physical_reads=$reads })
+          }
+          try {
+            [IO.File]::WriteAllBytes((Join-Path $root 'fixture.txt'),[Text.Encoding]::ASCII.GetBytes("MITA harmless source fixture" + [char]10))
+            RegisterFixture 'valid'; FirstNeed 'valid'
+            AssertCase 'authorized' (BrokerRead 'valid' 5 8 $false) 'READ_OK' 1
+            AssertCase 'duplicate' (BrokerRead 'valid' 5 8 $false) 'DENY_REPEAT' 1
+            RegisterFixture 'withdraw-after-need'; FirstNeed 'withdraw-after-need'; RevokeFixture 'withdraw-after-need'
+            AssertCase 'withdraw-after-need' (BrokerRead 'withdraw-after-need' 5 8 $false) 'DENY_REVOKED' 1
+            RegisterFixture 'withdraw-before-need'; RevokeFixture 'withdraw-before-need'; FirstNeed 'withdraw-before-need'
+            AssertCase 'withdraw-before-need' (BrokerRead 'withdraw-before-need' 5 8 $false) 'DENY_REVOKED' 1
+            AssertCase 'unregistered-attempt' (BrokerRead 'not-registered' 5 8 $false) 'DENY_BINDING' 1
+            RegisterFixture 'scope'; FirstNeed 'scope'
+            AssertCase 'wrong-range' (BrokerRead 'scope' 6 8 $false) 'DENY_BINDING' 1
+            RegisterFixture 'lost'; FirstNeed 'lost'
+            AssertCase 'synthetic-receipt-loss-after-real-read' (BrokerRead 'lost' 5 8 $true) 'HOLD_UNKNOWN' 2
+            AssertCase 'resubmit-after-unknown' (BrokerRead 'lost' 5 8 $false) 'HOLD_ORIGINAL' 2
+            if ($script:registry['withdraw-before-need'].first_need -cne 'denied' -or $script:registry['withdraw-after-need'].first_need -cne 'allowed') { throw 'Need/use distinction lost' }
+            $summary=[ordered]@{ task='MITA-BROKER-USE-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT; os=[Environment]::OSVersion.VersionString; test_count=$tests.Count; tests=$tests; events=$script:events; physical_reads=$script:physicalReads; independent_authority=$false; independent_observer=$false; current_checkpoint=$false; formal_acceptance=$false }
+            $json = $summary | ConvertTo-Json -Depth 7 -Compress
+            $path=Join-Path $root 'receipt.json'
+            $utf8=[Text.Encoding]::UTF8.GetBytes($json)
+            [IO.File]::WriteAllBytes($path,$utf8)
+            if ([Convert]::ToHexString([IO.File]::ReadAllBytes($path)) -cne [Convert]::ToHexString($utf8)) { throw 'Receipt readback mismatch' }
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+            if (Test-Path -LiteralPath $root) { throw 'Temporary object remains' }
+            Write-Output 'MITA_BROKER_FIXTURE_ABSENT'
+          }
+          Write-Output ('MITA_BROKER_RESULT ' + $json)
