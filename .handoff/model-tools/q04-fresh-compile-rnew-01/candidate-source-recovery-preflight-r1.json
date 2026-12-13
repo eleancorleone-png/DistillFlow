@@ -1,0 +1,28 @@
+{
+  "scope": "source-only recovery plan for personal Candidate; not a run or product qualification",
+  "origin_windows": {
+    "original_worktree_head": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "tree": "3e1853c615883903cfbd83a430e933c801635596",
+    "identified_as": "W06, not production Candidate"
+  },
+  "private_package_checks": {
+    "minimal_manifest_sha256_members": "7/7",
+    "later_patch_old_blobs_matching_intermediate": 3,
+    "older_combined_package_targets": "seven helper executables only, not W07 product"
+  },
+  "planned_source_chain": [
+    {
+      "stage": "W06 to MINIMAL",
+      "patch_sha256": "7402341da206c8c39e5ea19a6cc5fcc99cd5847fb7f0c84aff66e53425c3fa9b",
+      "expected_tree": "44bb97a3044b23f72ae34c18c6dba8b2701ae421"
+    },
+    {
+      "stage": "MINIMAL to R3",
+      "patch_sha256": "5831b409c016b08518fd7b5101d8a5d7848f7d0e939ab09ecf7125b3a4b92cdb",
+      "expected_tree": "a21e5cb20d30725c846a30e5b6897934778453d9"
+    }
+  ],
+  "actual_patch_application": "not_run; full base unavailable at isolated cloud host",
+  "next": "Use a new isolated source workspace from the verified W06 base and the two individually pinned private patch inputs, independently verify both trees in order, never run archive staging scripts, and preserve the current workspace. Then perform separate Candidate identity and authority readiness. No existing Windows code was run.",
+  "acceptance": false
+}
