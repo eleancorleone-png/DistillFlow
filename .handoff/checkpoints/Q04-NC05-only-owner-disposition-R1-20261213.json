@@ -1,0 +1,40 @@
+{
+  "status": "NC05_ONLY_ACTIVE",
+  "baseline": "ad696b1669cd178d1402fb215fbc5c0c9e377fd6",
+  "generic_windows_entry_tool": {
+    "status": "FROZEN_UNFINISHED",
+    "scope": [
+      "generic planner",
+      "scheduled-task template",
+      "SCM service template"
+    ],
+    "archive_commit": "7c4f7289c5bdb086f12f3ec1a70c3accbddf7b13",
+    "archive_path": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_entry_planner_UNFINISHED.py",
+    "archive_readback": "reported_equal",
+    "tests": "not_run",
+    "mainline_merge": false,
+    "resume": "separate later decision"
+  },
+  "active_work": {
+    "profile": "personal_local_test",
+    "operation": "Q04-PERSONAL-CARRIER-CHAR-NC05-v1",
+    "route": "dedicated ordinary Windows identity and fixed program",
+    "parallel": [
+      "fixed single entry candidate",
+      "independent local observer and protected evidence handoff"
+    ],
+    "first_native_scope": "one approved no-compiler fixture; no broad execution, services or scheduled tasks",
+    "held_on": [
+      "actual enrolled identity",
+      "supported verified entrance",
+      "separate observer/custodian ready and bound",
+      "fresh one-shot authority and cleanup scope"
+    ],
+    "native": "not_run",
+    "state": "HOLD_NO_EFFECT"
+  },
+  "prior_route_decision": "Q04-NC05-Windows-entry-route-decision-R1-20261213.md",
+  "supersession": "Project scope narrowed; historical implementation and formal requirements preserved; no widening of authority.",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
