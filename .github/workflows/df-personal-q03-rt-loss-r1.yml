@@ -1,0 +1,243 @@
+name: DF personal Q03 RT loss observation R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q03-rt-loss-r1.yml]
+permissions: {}
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  realtime:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Single bounded RT batch, raw counters and natural drain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='windows_cloud_rt_loss_diagnostic'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            os=[Environment]::OSVersion.Version.ToString(); build='not_run'; capture='not_run'
+            rt_positive_loss='not_run'; file='not_run'; drain='not_run'; original_host='not_run'
+            qualified=$false; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq03rtloss-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // Diagnostic only. See Microsoft Learn ProcessTrace / ControlTraceW / CloseTrace.
+          // One ephemeral user-mode RT session and a new synthetic provider, no kernel flags.
+          // An early CloseTrace or a BufferCallback cancellation can never count as a drain.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <objbase.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <evntprov.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include <cstring>
+          #include <atomic>
+          struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[1025]; wchar_t file[1025]; };
+          GUID provider{}, marker{}, session{};
+          wchar_t name[]=L"DF6-Q03-RT-Loss-Cloud-R1";
+          // Microsoft Learn: EVENT_TRACE_PROPERTIES, About Event Tracing, EventWrite.
+          HANDLE received{}, releaseGate{};
+          constexpr ULONG limit=96;
+          struct Payload { GUID stamp; ULONG seq; BYTE zeros[3052]; };
+          static_assert(sizeof(Payload)==3072);
+          std::atomic<ULONG> batchSeen{0}, invalid{0}, pauseResult{WAIT_FAILED};
+          std::atomic<bool> sequenceSeen[limit]{};
+          TRACEHANDLE reader=INVALID_PROCESSTRACE_HANDLE;
+          std::atomic<ULONG> seen{0},exact{0},buffers{0};
+          std::atomic<LONGLONG> matchedAt{0},returnedAt{0};
+          std::atomic<ULONG> processed{ERROR_IO_PENDING};
+          LONGLONG now() {
+            LARGE_INTEGER v{};
+            return QueryPerformanceCounter(&v) ? v.QuadPart : 0;
+          }
+          void WINAPI consume(PEVENT_RECORD r) {
+            const auto &h=r->EventHeader;
+            if (!IsEqualGUID(h.ProviderId,provider)) return;
+            ++seen;
+            if(h.EventDescriptor.Id==2) {
+              Payload item{};
+              if(h.ProcessId!=GetCurrentProcessId() || !r->UserData || r->UserDataLength!=sizeof item) { ++invalid; return; }
+              memcpy(&item,r->UserData,sizeof item);
+              Payload expected{marker,item.seq,{}};
+              if(item.seq>=limit || memcmp(&item,&expected,sizeof item) || sequenceSeen[item.seq].exchange(true)) ++invalid;
+              else ++batchSeen;
+              return;
+            }
+            if (h.ProcessId==GetCurrentProcessId() && h.EventDescriptor.Id==1 &&
+                r->UserDataLength==sizeof marker && r->UserData && !memcmp(r->UserData,&marker,sizeof marker)) {
+              ++exact;
+              matchedAt=now();
+              if(exact.load()==1) {
+                SetEvent(received);
+                pauseResult=WaitForSingleObject(releaseGate,900);
+              }
+            }
+          }
+          ULONG WINAPI onBuffer(PEVENT_TRACE_LOGFILEW) { ++buffers; return TRUE; }
+          DWORD WINAPI pump(void*) {
+            processed=ProcessTrace(&reader,1,nullptr,nullptr);
+            returnedAt=now();
+            return 0;
+          }
+          void init(Props& v) {
+            v.p.Wnode.BufferSize=sizeof v;
+            v.p.Wnode.Flags=WNODE_FLAG_TRACED_GUID;
+            v.p.Wnode.Guid=session;
+            v.p.LoggerNameOffset=offsetof(Props,name);
+            v.p.LogFileNameOffset=offsetof(Props,file);
+          }
+          bool clean(const EVENT_TRACE_PROPERTIES& p) {
+            return IsEqualGUID(p.Wnode.Guid,session) && (p.LogFileMode&EVENT_TRACE_REAL_TIME_MODE) &&
+              !p.EnableFlags && !p.LogBuffersLost;
+          }
+          int wmain() {
+            if (FAILED(CoCreateGuid(&provider)) || FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker))) return 1;
+            Props start{},before{},stop{},after{}; init(start); init(before); init(stop); init(after);
+            start.p.Wnode.ClientContext=1;
+            start.p.LogFileNameOffset=0;
+            start.p.LogFileMode=EVENT_TRACE_REAL_TIME_MODE;
+            start.p.BufferSize=4; start.p.FlushTimer=1;
+            start.p.MinimumBuffers=4; start.p.MaximumBuffers=4;
+            for(auto &s:sequenceSeen) s.store(false);
+            received=CreateEventW(nullptr,TRUE,FALSE,nullptr);
+            if(!received) return 2;
+            releaseGate=CreateEventW(nullptr,TRUE,FALSE,nullptr);
+            if(!releaseGate) { CloseHandle(received); return 2; }
+            REGHANDLE reg{};
+            ULONG e=EventRegister(&provider,nullptr,nullptr,&reg);
+            printf("register=%lu\n",e);
+            if(e) { CloseHandle(releaseGate); CloseHandle(received); return 3; }
+            TRACEHANDLE trace{};
+            e=StartTraceW(&trace,name,&start.p);
+            printf("start=%lu\n",e);
+            if(e) { printf("unregister=%lu\n",EventUnregister(reg)); CloseHandle(releaseGate); CloseHandle(received); return 4; }
+            // No early return while the newly created session is live. Never stop by name.
+            HANDLE worker{};
+            EVENT_TRACE_LOGFILEW log{};
+            DWORD got=WAIT_FAILED;
+            ULONG tried=0, accepted=0, batchError=0;
+            ULONGLONG elapsed=0;
+            do {
+              e=ControlTraceW(trace,nullptr,&before.p,EVENT_TRACE_CONTROL_QUERY);
+              printf("query=%lu mode=%lu baseline_rt_lost=%lu bound=%d\n",e,before.p.LogFileMode,before.p.RealTimeBuffersLost,!!IsEqualGUID(before.p.Wnode.Guid,session));
+              const auto& b=before.p;
+              printf("baseline_events_lost=%lu baseline_file_lost=%lu size_kib=%lu min=%lu max=%lu actual=%lu\n",
+                b.EventsLost,b.LogBuffersLost,b.BufferSize,b.MinimumBuffers,b.MaximumBuffers,b.NumberOfBuffers);
+              // Windows can round limits upwards; no payload unless reported capacity is small.
+              if(e || !clean(b) || b.RealTimeBuffersLost || b.EventsLost ||
+                 b.BufferSize<4 || b.BufferSize>16 || !b.MaximumBuffers || b.MaximumBuffers>64 ||
+                 !b.NumberOfBuffers || b.NumberOfBuffers>b.MaximumBuffers || b.BufferSize*b.MaximumBuffers>256) break;
+              log.LoggerName=name;
+              log.ProcessTraceMode=PROCESS_TRACE_MODE_REAL_TIME|PROCESS_TRACE_MODE_EVENT_RECORD;
+              log.EventRecordCallback=consume; log.BufferCallback=onBuffer;
+              reader=OpenTraceW(&log);
+              if(reader==INVALID_PROCESSTRACE_HANDLE) { printf("open_error=%lu\n",GetLastError()); break; }
+              worker=CreateThread(nullptr,0,pump,nullptr,0,nullptr);
+              if(!worker) { printf("thread_error=%lu\n",GetLastError()); break; }
+              e=EnableTraceEx2(trace,&provider,EVENT_CONTROL_CODE_ENABLE_PROVIDER,TRACE_LEVEL_INFORMATION,1,0,3000,nullptr);
+              printf("enable=%lu\n",e);
+              if(e) break;
+              EVENT_DESCRIPTOR desc{}; desc.Id=1; desc.Level=TRACE_LEVEL_INFORMATION; desc.Keyword=1;
+              EVENT_DATA_DESCRIPTOR data{};
+              EventDataDescCreate(&data,&marker,sizeof marker);
+              e=EventWrite(reg,&desc,1,&data); printf("write=%lu\n",e);
+              if(e) break;
+              got=WaitForSingleObject(received,5000);
+              if(got!=WAIT_OBJECT_0 || exact.load()!=1) break;
+              const ULONGLONG t=GetTickCount64();
+              desc.Id=2;
+              Payload payload{marker,0,{}};
+              EventDataDescCreate(&data,&payload,sizeof payload);
+              for(ULONG i=0;i<limit && GetTickCount64()-t<550;++i) {
+                if(pauseResult.load()!=WAIT_FAILED || returnedAt.load()!=0) break;
+                payload.seq=i;
+                ++tried;
+                batchError=EventWrite(reg,&desc,1,&data);
+                if(batchError) break;
+                ++accepted;
+                if((accepted%4)==0) Sleep(1);
+              }
+              elapsed=GetTickCount64()-t;
+            } while(false);
+            const BOOL released=SetEvent(releaseGate);
+            const LONGLONG begin=now();
+            const ULONG stopped=ControlTraceW(trace,nullptr,&stop.p,EVENT_TRACE_CONTROL_STOP);
+            const LONGLONG end=now();
+            const ULONG removed=EventUnregister(reg);
+            const DWORD wait=worker ? WaitForSingleObject(worker,10000) : WAIT_FAILED;
+            const ULONG closed=reader==INVALID_PROCESSTRACE_HANDLE ? ERROR_INVALID_HANDLE : CloseTrace(reader);
+            // A timeout is permanently inconclusive even if teardown then succeeds.
+            const bool joined=worker && (wait==WAIT_OBJECT_0 || WaitForSingleObject(worker,3000)==WAIT_OBJECT_0);
+            const ULONG absence=ControlTraceW(0,name,&after.p,EVENT_TRACE_CONTROL_QUERY);
+            printf("stop=%lu unregister=%lu wait=%lu close=%lu joined=%d absence_query=%lu absent=%d\n",
+              stopped,removed,wait,closed,joined,absence,absence==ERROR_WMI_INSTANCE_NOT_FOUND);
+            if(worker && !joined) { fflush(stdout); ExitProcess(5); }
+            const bool cleanHandles=(!worker || CloseHandle(worker)) && CloseHandle(received) && CloseHandle(releaseGate);
+            const auto& p=stop.p;
+            printf("tried=%lu accepted_by_api=%lu first_error=%lu interval_ms=%llu observed=%lu invalid=%lu pause_wait=%lu\n",
+              tried,accepted,batchError,elapsed,batchSeen.load(),invalid.load(),pauseResult.load());
+            printf("stop_mode=%lu bound=%d events_lost=%lu file_lost=%lu rt_lost=%lu buffers_written=%lu\n",
+              p.LogFileMode,!!IsEqualGUID(p.Wnode.Guid,session),p.EventsLost,p.LogBuffersLost,p.RealTimeBuffersLost,p.BuffersWritten);
+            printf("callback_wait=%lu process=%lu seen=%lu exact=%lu buffer_callbacks=%lu\n",
+              got,processed.load(),seen.load(),exact.load(),buffers.load());
+            printf("qpc_callback=%lld qpc_stop_begin=%lld qpc_stop_end=%lld qpc_return=%lld return_after_stop_ack=%d\n",
+              matchedAt.load(),begin,end,returnedAt.load(),returnedAt.load()>end);
+            if(!cleanHandles || stopped || removed || absence!=ERROR_WMI_INSTANCE_NOT_FOUND || closed ||
+               !joined || wait!=WAIT_OBJECT_0 || processed.load() || got!=WAIT_OBJECT_0 || e) return 6;
+            if(!clean(before.p) || !clean(p) || p.LogFileMode!=before.p.LogFileMode ||
+               before.p.EventsLost || before.p.RealTimeBuffersLost ||
+               !released || pauseResult.load()!=WAIT_OBJECT_0 || !tried || !accepted || tried>limit ||
+               invalid.load() || batchSeen.load()>accepted || seen.load()!=1+batchSeen.load() ||
+               exact.load()!=1 || !buffers.load()) return 7;
+            // A failed write ends the batch immediately. Only documented backpressure errors may be classified.
+            if(batchError && batchError!=ERROR_NOT_ENOUGH_MEMORY && batchError!=0xC0000188UL) return 9;
+            // ProcessTrace may return during the STOP call. Report actual ordering, not an inferred STOP-ack order.
+            if(matchedAt.load()<=0 || matchedAt.load()>=begin || end<=begin || returnedAt.load()<=begin) return 8;
+            if(p.RealTimeBuffersLost<before.p.RealTimeBuffersLost) return 10;
+            printf("rt_delta=%lu\n",p.RealTimeBuffersLost-before.p.RealTimeBuffersLost);
+            return 0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $report.capture='unknown'; $report.drain='not_proven'; $report.rt_positive_loss='unverified'
+            $lines = @(& .\probe.exe)
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -ne 0) { $report.capture='not_proven'; throw "native diagnostic code=$code" }
+            if ($lines[-1] -notmatch '^rt_delta=([0-9]+)$') { throw 'No classified raw counter delta' }
+            $report.rt_delta = [long]$Matches[1]
+            $report.rt_positive_loss = if ($report.rt_delta -gt 0) { 'observed_diagnostic_only' } else { 'not_observed' }
+            $report.capture='fixture_callback_verified'; $report.drain='natural_return_observed'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q03_RT_LOSS_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
