@@ -1,0 +1,33 @@
+{
+  "ack_bytes": 0,
+  "attempt": "f0e9805953827bc4e38ad3aaa1d4e663",
+  "binding_checks": {
+    "fresh_reader_after_sender_exit": "READBACK_ONLY",
+    "missing_holder_head": "HOLD_MISSING_CURRENT_HEAD",
+    "not_sealed": "HOLD_UNSEALED",
+    "old_epoch": "HOLD_BINDING",
+    "old_generation": "HOLD_BINDING",
+    "same_generation_wrong_digest": "HOLD_BYTES",
+    "stale_challenge": "HOLD_CHALLENGE",
+    "substituted_current": "HOLD_HEAD_CONFLICT",
+    "wrong_attempt": "HOLD_BINDING"
+  },
+  "bytes": 33,
+  "formal_acceptance": false,
+  "head_sha256": "39e2164aef61979181e0c7df9e44067ca6da24e6fbb5a2652e6facdb445fb897",
+  "held_across_worker_exit": true,
+  "holder_head": "volatile_trusted_parent",
+  "independent_custody": false,
+  "live_ports": 0,
+  "original_host": false,
+  "personal_acceptance": false,
+  "process_count_excluding_parent": 2,
+  "reader_exit": 0,
+  "replay_count": 0,
+  "sample_sha256": "910f157199ca101fe515838c02c517ffc30ce804de549f73f1dc9207b7491058",
+  "scope": "Q04_SYNTHETIC_RESTART_R1",
+  "sender_exit": 79,
+  "source_sha256": "0c09a4429985fafec258ee5be3ca4b5dd4333975c715fb2afecdac94fa4913c2",
+  "synthetic_file_writes": 1,
+  "whole_host_restart_verified": false
+}

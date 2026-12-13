@@ -1,0 +1,12 @@
+{
+  "scope": "independent_fresh_Linux_fixture",
+  "reexecuted_with_distinct_attempt": true,
+  "expected_stable_fields_match": true,
+  "one_positive_eight_refusals": true,
+  "synthetic_file_writes": 1,
+  "replay_count": 0,
+  "holder_head": "volatile_same_control_domain",
+  "independent_custody": false,
+  "whole_host_restart_verified": false,
+  "personal_acceptance": false
+}
