@@ -1,0 +1,149 @@
+name: DF personal Q02 synthetic SDK parity R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-sdk-parity-r1.yml]
+permissions: {}
+jobs:
+  sdk-parity:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Native SDK layouts plus Python synthetic decoding only
+        shell: pwsh
+        env:
+          DECODER: 'IiIiQm91bmRlZCBzeW50aGV0aWMgeDY0IEVWRU5UX1JFQ09SRCBwcm9qZWN0aW9uLiBOZXZlciBwYXJzZSBFVEwsIGF0dGFjaCBvciBhdXRob3JpemUuIiIiCmltcG9ydCBzdHJ1Y3QKZnJvbSB0eXBpbmcgaW1wb3J0IE5hbWVkVHVwbGUKCk1BTklGRVNUX1JFQ0VJUFQgPSAiYmYxYjcyNjhiZGZlODNkMDZjOWJmODViYTc0NmE1MjgwOGJlYjExYmY3YTczNzI4NDA5N2FiNjMxMTMwMjQ0ZSIKR1VJRCA9ICJFREQwODkyNy05Q0M0LTRFNjUtQjk3MC1DMjU2MEZCNUMyODkiCiMgKElkLCBWZXJzaW9uLCBDaGFubmVsLCBMZXZlbCwgT3Bjb2RlLCBUYXNrLCBLZXl3b3JkKSBmcm9tIFRESCBwcm9iZS4KUkVBRDAgPSAoMTUsMCwwLDQsMCwxNSwweDEyMCkKUkVBRDEgPSAoMTUsMSwwLDQsMCwxNSwweDEyMCkKRU5EMCA9ICgyNCwwLDAsNCwwLDI0LDB4NjApCkxBWU9VVCA9IHsKICAgIFJFQUQwOiAoIkJ5dGVPZmZzZXQgSXJwIFRocmVhZElkIEZpbGVPYmplY3QgRmlsZUtleSBJT1NpemUgSU9GbGFncyIsICgxMCwxNiwxNiwxNiwxNiw4LDgpKSwKICAgIFJFQUQxOiAoIkJ5dGVPZmZzZXQgSXJwIEZpbGVPYmplY3QgRmlsZUtleSBJc3N1aW5nVGhyZWFkSWQgSU9TaXplIElPRmxhZ3MgRXh0cmFGbGFncyIsICgxMCwxNiwxNiwxNiw4LDgsOCw4KSksCiAgICBFTkQwOiAoIklycCBFeHRyYUluZm9ybWF0aW9uIFN0YXR1cyIsICgxNiwxNiw4KSksCn0KV0lEVEg2NCA9IHs4OjQsIDEwOjgsIDE2Ojh9CgoKY2xhc3MgQmluZGluZyhOYW1lZFR1cGxlKToKICAgICMgU3VwcGxpZWQgYnkgZml4dHVyZSBvbmx5OyBub3QgZmllbGRzIHN1cHBsaWVkIGJ5IHRoZSBFVFcgcHJvdmlkZXIuCiAgICBhdHRlbXB0OiBieXRlcwogICAgZ2VuZXJhdGlvbjogaW50CiAgICBzb3VyY2Vfc2Vzc2lvbjogYnl0ZXMKICAgIHZvbHVtZV9maWxlX2lkOiBieXRlcwoKCmNsYXNzIFJlY29yZChOYW1lZFR1cGxlKToKICAgIHNpZGVjYXI6IEJpbmRpbmcKICAgIG9yZGluYWw6IGludAogICAgcHJvdmlkZXI6IHN0cgogICAgZGVzY3JpcHRvcjogdHVwbGUKICAgIGhlYWRlcl9mbGFnczogaW50CiAgICBwaWQ6IGludAogICAgdXNlcl9kYXRhX2xlbmd0aDogaW50CiAgICB1c2VyX2RhdGE6IGJ5dGVzCgoKY2xhc3MgUGluKE5hbWVkVHVwbGUpOgogICAgYmluZGluZzogQmluZGluZwogICAgcmVhZF92ZXJzaW9uOiBpbnQKICAgIHBpZDogaW50CiAgICBpcnA6IGludAogICAgZmlsZV9vYmplY3Q6IGludAogICAgZmlsZV9rZXk6IGludAogICAgdGhyZWFkX2ZpZWxkOiBpbnQgICAjIG9wYXF1ZSBWMCBwb2ludGVyOyBpc3N1aW5nIFRJRCBpbiBWMQogICAgb2Zmc2V0OiBpbnQKICAgIGlvX3NpemU6IGludAogICAgZXh0cmFfaW5mb3JtYXRpb246IGludCAgICMgcmF3IGZpeHR1cmUgdmFsdWUsIG5vdCBhIHRyYW5zZmVycmVkIGJ5dGUgY2xhaW0KCgpkZWYgcmVxdWlyZShvayk6CiAgICBpZiBub3Qgb2s6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiT1VUU0lERV9GSVhFRF9DT05UUkFDVCIpCgoKZGVmIHVpbnQoeCxiaXRzLG1pbmltdW09MSk6CiAgICByZXR1cm4gdHlwZSh4KSBpcyBpbnQgYW5kIG1pbmltdW08PXg8MTw8Yml0cwoKCmRlZiBiaW5kaW5nKGIpOgogICAgcmVxdWlyZSh0eXBlKGIpIGlzIEJpbmRpbmcgYW5kIHVpbnQoYi5nZW5lcmF0aW9uLDY0KSkKICAgIGZvciByYXcsbiBpbiAoKGIuYXR0ZW1wdCwxNiksKGIuc291cmNlX3Nlc3Npb24sMTYpLChiLnZvbHVtZV9maWxlX2lkLDI0KSk6CiAgICAgICAgcmVxdWlyZSh0eXBlKHJhdykgaXMgYnl0ZXMgYW5kIGxlbihyYXcpPT1uIGFuZCBhbnkocmF3KSkKICAgIHJlcXVpcmUoYW55KGIudm9sdW1lX2ZpbGVfaWRbODpdKSkKCgpkZWYgZGVjb2RlKHIpOgogICAgcmVxdWlyZSh0eXBlKHIpIGlzIFJlY29yZCBhbmQgdHlwZShyLnByb3ZpZGVyKSBpcyBzdHIgYW5kIHIucHJvdmlkZXI9PUdVSUQpCiAgICBiaW5kaW5nKHIuc2lkZWNhcikKICAgIHJlcXVpcmUodWludChyLm9yZGluYWwsNjQpIGFuZCB1aW50KHIucGlkLDMyKSkKICAgIHJlcXVpcmUodHlwZShyLmRlc2NyaXB0b3IpIGlzIHR1cGxlIGFuZCBsZW4oci5kZXNjcmlwdG9yKT09NyBhbmQKICAgICAgICAgICAgYWxsKHR5cGUodikgaXMgaW50IGZvciB2IGluIHIuZGVzY3JpcHRvcikgYW5kIHIuZGVzY3JpcHRvciBpbiBMQVlPVVQpCiAgICAjIE9ubHkgdGhlIHN5bnRoZXRpYyA2NF9CSVRfSEVBREVSIHByb2plY3Rpb24sIG5vIGFsdGVybmF0ZSBoZWFkZXIgaW50ZXJwcmV0YXRpb25zLgogICAgcmVxdWlyZSh0eXBlKHIuaGVhZGVyX2ZsYWdzKSBpcyBpbnQgYW5kIHIuaGVhZGVyX2ZsYWdzPT0weDQwKQogICAgcmVxdWlyZSh0eXBlKHIudXNlcl9kYXRhKSBpcyBieXRlcyBhbmQgdWludChyLnVzZXJfZGF0YV9sZW5ndGgsMTYpIGFuZAogICAgICAgICAgICBsZW4oci51c2VyX2RhdGEpPT1yLnVzZXJfZGF0YV9sZW5ndGgpCiAgICBuYW1lcyxraW5kcz1MQVlPVVRbci5kZXNjcmlwdG9yXQogICAgdmFsdWVzPXt9CiAgICBwb3M9MAogICAgZm9yIG5hbWUsa2luZCBpbiB6aXAobmFtZXMuc3BsaXQoKSxraW5kcyxzdHJpY3Q9VHJ1ZSk6CiAgICAgICAgd2lkdGg9V0lEVEg2NFtraW5kXQogICAgICAgIHJlcXVpcmUocG9zK3dpZHRoPD1yLnVzZXJfZGF0YV9sZW5ndGgpCiAgICAgICAgdmFsdWVzW25hbWVdPXN0cnVjdC51bnBhY2tfZnJvbSgiPFEiIGlmIHdpZHRoPT04IGVsc2UgIjxJIixyLnVzZXJfZGF0YSxwb3MpWzBdCiAgICAgICAgcG9zKz13aWR0aAogICAgcmVxdWlyZShwb3M9PXIudXNlcl9kYXRhX2xlbmd0aCkKICAgIHJldHVybiB2YWx1ZXMKCgpkZWYgY2hlY2socGluLHJlY29yZHMpOgogICAgb3V0PWRpY3Qoc2NvcGU9InN5bnRoZXRpY19wcm9qZWN0aW9uX29ubHkiLGdhdGU9IkhPTERfU09VUkNFX1NDT1BFIiwKICAgICAgICAgICAgIGF1dGhvcml0eT1GYWxzZSxxdWFsaWZpZWQ9RmFsc2UsZGlzcGF0Y2g9RmFsc2UsYWNjZXB0YW5jZT1GYWxzZSwKICAgICAgICAgICAgIGFjdHVhbF9rZXJuZWxfY2FwdHVyZT1GYWxzZSxzb3VyY2VfcHJvdmVuPUZhbHNlLGZpeHR1cmVfbWF0Y2g9RmFsc2UpCiAgICB0cnk6CiAgICAgICAgcmVxdWlyZSh0eXBlKHBpbikgaXMgUGluIGFuZCB0eXBlKHJlY29yZHMpIGlzIHR1cGxlIGFuZCBsZW4ocmVjb3Jkcyk9PTIpCiAgICAgICAgYmluZGluZyhwaW4uYmluZGluZykKICAgICAgICByZXF1aXJlKHVpbnQocGluLnJlYWRfdmVyc2lvbiw4LDApIGFuZCBwaW4ucmVhZF92ZXJzaW9uPD0xIGFuZCB1aW50KHBpbi5waWQsMzIpKQogICAgICAgIHJlcXVpcmUoYWxsKHVpbnQoeCw2NCkgZm9yIHggaW4gKHBpbi5pcnAscGluLmZpbGVfb2JqZWN0LHBpbi5maWxlX2tleSkpKQogICAgICAgIHJlcXVpcmUodWludChwaW4udGhyZWFkX2ZpZWxkLDMyIGlmIHBpbi5yZWFkX3ZlcnNpb24gZWxzZSA2NCkpCiAgICAgICAgcmVxdWlyZSh1aW50KHBpbi5vZmZzZXQsNjQsMCkgYW5kIHVpbnQocGluLmlvX3NpemUsMzIpIGFuZAogICAgICAgICAgICAgICAgcGluLmlvX3NpemU8PTgxOTIgYW5kIHBpbi5vZmZzZXQrcGluLmlvX3NpemU8PTE8PDY0IGFuZAogICAgICAgICAgICAgICAgdWludChwaW4uZXh0cmFfaW5mb3JtYXRpb24sNjQsMCkpCiAgICAgICAgYSxiPXJlY29yZHMKICAgICAgICB4LHk9ZGVjb2RlKGEpLGRlY29kZShiKQogICAgICAgIHJlcXVpcmUoYS5kZXNjcmlwdG9yPT0oUkVBRDAsUkVBRDEpW3Bpbi5yZWFkX3ZlcnNpb25dIGFuZCBiLmRlc2NyaXB0b3I9PUVORDApCiAgICAgICAgcmVxdWlyZShhLm9yZGluYWw9PTEgYW5kIGIub3JkaW5hbD09MiBhbmQgYS5waWQ9PWIucGlkPT1waW4ucGlkIGFuZAogICAgICAgICAgICAgICAgYS5zaWRlY2FyPT1iLnNpZGVjYXI9PXBpbi5iaW5kaW5nKQogICAgICAgIHJlcXVpcmUoeFsiSXJwIl09PXlbIklycCJdPT1waW4uaXJwIGFuZCB4WyJGaWxlT2JqZWN0Il09PXBpbi5maWxlX29iamVjdCBhbmQKICAgICAgICAgICAgICAgIHhbIkZpbGVLZXkiXT09cGluLmZpbGVfa2V5IGFuZCB4WyJCeXRlT2Zmc2V0Il09PXBpbi5vZmZzZXQgYW5kCiAgICAgICAgICAgICAgICB4WyJJT1NpemUiXT09cGluLmlvX3NpemUgYW5kIHhbIklPRmxhZ3MiXT09MCBhbmQKICAgICAgICAgICAgICAgIHguZ2V0KCJFeHRyYUZsYWdzIiwwKT09MCBhbmQgeVsiU3RhdHVzIl09PTAgYW5kCiAgICAgICAgICAgICAgICB5WyJFeHRyYUluZm9ybWF0aW9uIl09PXBpbi5leHRyYV9pbmZvcm1hdGlvbikKICAgICAgICByZXF1aXJlKHhbIklzc3VpbmdUaHJlYWRJZCIgaWYgcGluLnJlYWRfdmVyc2lvbiBlbHNlICJUaHJlYWRJZCJdPT1waW4udGhyZWFkX2ZpZWxkKQogICAgICAgIG91dFsiZml4dHVyZV9tYXRjaCJdPVRydWUKICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgIHBhc3MKICAgIHJldHVybiBvdXQK'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='hosted_x64_sdk_synthetic_payload_parity_only'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            basis='49154176572'; os=[Environment]::OSVersion.Version.ToString()
+            tdh='not_run'; native_event_decode='not_run'; etl_input='not_run'; acceptance=$false
+            gate='HOLD_SOURCE_SCOPE'; capture='not_run'; qualified=$false; original_host='not_run'
+            build='not_run'; parity='not_run'; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq02abi-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // Microsoft Learn: TdhGetProperty and TdhGetPropertySize specify records
+          // supplied to EventRecordCallback. Never pass a synthetic record to those APIs.
+          // SDK structure layout only, no trace/session/provider/TDH operations.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <cstddef>
+          #include <cstdio>
+          using Q=ULONGLONG;
+          using U=ULONG;
+          static_assert(sizeof(void*)==8 && sizeof(U)==4 && sizeof(Q)==8);
+          static_assert(sizeof(EVENT_DESCRIPTOR)==16 && EVENT_HEADER_FLAG_64_BIT_HEADER==0x40);
+          static_assert(sizeof(EVENT_HEADER)==80 && sizeof(EVENT_RECORD)==112);
+          static_assert(offsetof(EVENT_RECORD,UserDataLength)==86 && offsetof(EVENT_RECORD,UserData)==96);
+          static_assert(offsetof(EVENT_HEADER,EventDescriptor)==40);
+          // Fixture layouts only, not SDK payload structs. Pointer-shaped fields are integers.
+          #pragma pack(push,1)
+          struct R0 { Q offset,irp,thread,obj,key; U size,flags; };
+          struct R1 { Q offset,irp,obj,key; U tid,size,flags,extra; };
+          struct E0 { Q irp,extra; U status; };
+          #pragma pack(pop)
+          static_assert(sizeof(R0)==48 && sizeof(R1)==48 && sizeof(E0)==20);
+          constexpr GUID source={0xedd08927,0x9cc4,0x4e65,{0xb9,0x70,0xc2,0x56,0x0f,0xb5,0xc2,0x89}};
+          void hex(const void* p,size_t n) {
+            auto b=static_cast<const BYTE*>(p);
+            for(size_t i=0;i<n;++i) std::printf("%02x",unsigned(b[i]));
+          }
+          template<class T> void sendRow(EVENT_DESCRIPTOR desc, T& payload) {
+            EVENT_RECORD r{};
+            r.EventHeader.ProviderId=source;
+            r.EventHeader.Flags=EVENT_HEADER_FLAG_64_BIT_HEADER;
+            r.EventHeader.EventDescriptor=desc;
+            r.EventHeader.ProcessId=42;
+            r.UserDataLength=static_cast<USHORT>(sizeof(T));
+            r.UserData=&payload;
+            hex(&r.EventHeader.ProviderId,16);
+            std::printf(" ");
+            hex(&r.EventHeader.EventDescriptor,16);
+            std::printf(" %u %lu %u ",unsigned(r.EventHeader.Flags),r.EventHeader.ProcessId,unsigned(r.UserDataLength));
+            hex(r.UserData,r.UserDataLength);
+            std::printf("\n");
+          }
+          int main() {
+            R0 first{0x100000001ULL,0x200000002ULL,0x300000003ULL,0x400000004ULL,
+                     0x500000005ULL,0x80000006U,0x80000007U};
+            R1 second{0x100000001ULL,0x200000002ULL,0x400000004ULL,0x500000005ULL,
+                      0x80000008U,0x80000006U,0x80000007U,0x80000009U};
+            E0 finish{0x200000002ULL,0xA0000000AULL,0x8000000BU};
+            sendRow(EVENT_DESCRIPTOR{15,0,0,4,0,15,0x120},first);
+            sendRow(EVENT_DESCRIPTOR{15,1,0,4,0,15,0x120},second);
+            sendRow(EVENT_DESCRIPTOR{24,0,0,4,0,24,0x60},finish);
+            return std::ferror(stdout)?1:0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            @'
+          import base64,hashlib,json,os,struct,sys,types,uuid
+          decoder=base64.b64decode(os.environ["DECODER"],validate=True)
+          pin="984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb"
+          def need(ok):
+              if not ok: raise ValueError("parity failed")
+          need(hashlib.sha256(decoder).hexdigest()==pin and sys.platform=="win32" and struct.calcsize("P")==8)
+          d=types.ModuleType("decoder")
+          exec(compile(decoder,"decoder.py","exec"),d.__dict__)
+          lines=sys.stdin.buffer.read(2049)
+          need(len(lines)<2049 and len(lines.splitlines())==3)
+          side=d.Binding(b"A"*16,1,b"B"*16,b"C"*24)
+          expect=[
+              ("ByteOffset Irp ThreadId FileObject FileKey IOSize IOFlags",[1,2,3,4,5,-6,-7]),
+              ("ByteOffset Irp FileObject FileKey IssuingThreadId IOSize IOFlags ExtraFlags",[1,2,4,5,-8,-6,-7,-9]),
+              ("Irp ExtraInformation Status",[2,10,-11])]
+          count=0
+          for i,line in enumerate(lines.splitlines()):
+              g,x,f,p,n,b=line.decode("ascii").split()
+              fields=struct.unpack("<HBBBBHQ",bytes.fromhex(x))
+              need(fields==(d.READ0,d.READ1,d.END0)[i] and int(p)==42 and int(n)==(48,48,20)[i])
+              r=d.Record(side,1 if i<2 else 2,str(uuid.UUID(bytes_le=bytes.fromhex(g))).upper(),
+                         fields,int(f),int(p),int(n),bytes.fromhex(b))
+              names,codes=expect[i]
+              wanted=[(k,j*(2**32+1) if j>0 else 2**31-j) for k,j in zip(names.split(),codes,strict=True)]
+              need(list(d.decode(r).items())==wanted)
+              count+=len(wanted)
+          need(count==18)
+          print(json.dumps(dict(decoded=count,rows=3,decoder_sha256=pin,python=sys.version.split()[0],
+                                sample_stream_sha256=hashlib.sha256(lines).hexdigest())))
+          '@ | Set-Content parity.py -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            $report.check_sha256 = (Get-FileHash parity.py -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $report.parity='unverified'
+            $rows=@(& .\probe.exe)
+            if ($LASTEXITCODE -ne 0 -or $rows.Count -ne 3) { throw 'fixture failure' }
+            $test=@($rows | & python.exe -I -B -S parity.py)
+            if ($LASTEXITCODE -ne 0 -or $test.Count -ne 1) { throw 'parity incomplete' }
+            $report.details=$test[0] | ConvertFrom-Json
+            if ($report.details.rows -ne 3 -or $report.details.decoded -ne 18) { throw 'incomplete fields' }
+            $report.parity='synthetic_18_fields_only'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q02_SDK_PARITY_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
