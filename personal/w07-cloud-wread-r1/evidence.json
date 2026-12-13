@@ -1,0 +1,71 @@
+{
+  "schema": "df.w07.wread-durable.v1",
+  "task_id": "DF6-W07-CLOUD-WREAD-001",
+  "baseline": "592850b564693c875bd77b595009b8b2afd45621",
+  "original_host": false,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "dispatch": false,
+  "q04": {
+    "commit": "dd141233975b6ad503578cd2638b341a520e04cb",
+    "windows_run": 49168790730,
+    "job": 151254467717,
+    "actual": true,
+    "review": "non-author independently read exact source and actual job",
+    "cases": {
+      "pass": {
+        "native_w_reads": 1,
+        "state": "TERMINAL"
+      },
+      "revoke_before_w_read": {
+        "native_w_reads": 0,
+        "state": "REVOKED"
+      },
+      "worker_end_after_spend": {
+        "native_w_reads": 0,
+        "state": "HOLD_SPENT_UNKNOWN_NO_REPLAY",
+        "reconciler": "new read-only process",
+        "database_unchanged": true,
+        "w_respawn": false
+      }
+    },
+    "negative_scope": "E/K still ran; only W read is zero",
+    "production_ports_bound": 0,
+    "whole_host_restart": false,
+    "os_effect_atomic_fence": false,
+    "late_revocation_after_read": false,
+    "decision": "HOLD_UNCOMMISSIONED"
+  },
+  "q01": {
+    "active_historical_windows_inputs": 23,
+    "total_historical_windows_inputs": 32,
+    "original_missing_direct_headers": 3,
+    "new_originals_found": 0,
+    "new_candidate": "DF6-Q01-G20-WIRE-BRIDGE-R1",
+    "linux_actual_build": true,
+    "linux_compile_and_link": true,
+    "coordinator_reproduced": true,
+    "byte_comparison_controls": 2,
+    "expected_denials": 851,
+    "real_signature": false,
+    "native_production_link": false,
+    "decision": "HOLD_NO_LINK"
+  },
+  "q03": {
+    "action": "research_only",
+    "file": "HOLD_UNPROVISIONED",
+    "new_etw": false,
+    "positive_loss": "not_run",
+    "approved_second_ordinary_user_verified": false,
+    "rt": "documented flag meaning without host-specific causal qualification"
+  },
+  "decoded_logs": [
+    {
+      "bytes": 16827,
+      "job": 151254467717,
+      "original_host": false,
+      "readback": "verified_private_aem",
+      "sha256": "d8620ff042ff1c6ba164a17c376bcd4af34f3d2f169c9d62a6cd2b239513fa33"
+    }
+  ]
+}
