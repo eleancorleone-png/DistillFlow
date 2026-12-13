@@ -1,0 +1,32 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155278169",
+  "job_id": 151211251843,
+  "receipt": {
+    "scope": "hosted_x64_sdk_synthetic_payload_parity_only",
+    "sha": "dca5e1578b9184b1f4d70504ba758d7baee7f2a7",
+    "run": "49155278169",
+    "basis": "49154176572",
+    "os": "10.0.26100.0",
+    "tdh": "not_run",
+    "native_event_decode": "not_run",
+    "etl_input": "not_run",
+    "acceptance": false,
+    "gate": "HOLD_SOURCE_SCOPE",
+    "capture": "not_run",
+    "qualified": false,
+    "original_host": "not_run",
+    "build": "passed",
+    "parity": "synthetic_18_fields_only",
+    "cleanup": "workdir_absent",
+    "source_sha256": "530782FD4E14430DFD775D74DFFA654AA9B5400C59659AE2E1106FB989A6BF6F",
+    "check_sha256": "87E8E6D3082C58C8A24888E2823DD931AC86B6B2C6FF8E295413720A1981D8B0",
+    "exe_sha256": "321F6D8A12953D69BD21C50367C39F58C164511466ABAFB252826DB87C7115E7",
+    "details": {
+      "decoded": 18,
+      "rows": 3,
+      "decoder_sha256": "984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb",
+      "python": "3.12.10",
+      "sample_stream_sha256": "2539e42379a3cff7013c21b0f229b4309724d6fe98c4c0eeb5f587ede19ecbd4"
+    }
+  }
+}
