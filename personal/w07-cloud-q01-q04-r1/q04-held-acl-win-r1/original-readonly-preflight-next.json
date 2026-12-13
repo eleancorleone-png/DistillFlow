@@ -1,0 +1,17 @@
+{
+  "scope": "read_only_reconciliation_of_personal_handoff",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "pending_reference": "Q04-personal-commissioning-pending-R1.json",
+  "pending_sha256": "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363",
+  "status": "disabled_unbound",
+  "missing_references": 14,
+  "first_after_explicit_resume": [
+    "exact current one-time authority and revocation reference",
+    "registered K and W role identities",
+    "protected same-object parent and scoped read-only lease",
+    "persistent privately held originals and observer receipt destination"
+  ],
+  "no_selector_guessing": true,
+  "no_old_account_activation": true,
+  "no_original_operations": true
+}

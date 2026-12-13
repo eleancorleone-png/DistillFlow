@@ -1,0 +1,17 @@
+{
+  "scope": "independent_source_and_native_log",
+  "run": 49156157114,
+  "job": 151214077251,
+  "unchanged_files_at_sampled_points": true,
+  "native_win32_access_denials": 22,
+  "holder_write_head_denied": true,
+  "sharing": "ReadWrite|Delete",
+  "destructive_probes_on_protected_files": false,
+  "positive_controls": "scratch write rename delete",
+  "limitations": [
+    "same administrator",
+    "identity from credentialed child SID/PID, not direct primary token check",
+    "not proof against all mutation paths or temporal drift",
+    "no independent custody, at-use issuer or original host"
+  ]
+}

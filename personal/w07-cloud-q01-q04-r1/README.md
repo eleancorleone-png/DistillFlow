@@ -43,3 +43,10 @@ Earlier experiment receipts remain in this directory, with the [earlier handoff]
 
 - [Q02 native SDK parity](q02-synthetic-decoder-r1/windows-sdk-parity-receipt.json) matched three synthetic records and 18 decoded fields, without TDH, ETL or real event collection.
 - [Q03 FILE across STOP](q03-file-across-stop-cloud-r2/windows-receipt.json): after one first-party marker and one documented flush, a held handle survived STOP; ReOpenFile checked the same volume/file ID, two exact 32,768-byte reads and EOF. The decoder still opens a path, custody was the same controller, and all loss deltas were 0. The first attempt remains a [file-not-found HOLD](q03-file-across-stop-cloud-r1/windows-hold-receipt.json); changing both path naming and flush timing does not isolate its root cause.
+
+## Latest targeted continuity and role tests
+
+- [Q01 restart readback](q01-restart-check-r1/receipt.json): after two writer exits, fresh verifier processes compare the 116-byte synthetic terminal and opaque ACK with a prior same-UID parent pin. 21 checks, no actual dispatch or independent continuity.
+- [Q02 range adapter](q02-range-adapter-r1/receipt.json): pinned short read covers only [3072,4096), 1,024 bytes; 7,168 of the requested bytes were not returned. No archived raw ETL or authentic source binding, qualified bytes remain null.
+- [Q03 terminal observer](q03-rt-terminal-observer-cloud-r1/windows-receipt.json): separate process has scoped handles, observes real controller process and consumer thread exit after a one-event RT test. A handshake is not independent callback return evidence. Zero loss and the unmodified strict gate remain HOLD.
+- [Q04 scoped ACL](q04-held-acl-win-r1/windows-receipt.json): two ordinary identities, 22 requested mutation/administrative/file access rights denied by Win32 while holders allowed sharing, plus own scratch write/rename/delete positive control. No destructive operations on protected objects, cross-admin resistance or real custody/issuance.
