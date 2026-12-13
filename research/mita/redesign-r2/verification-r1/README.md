@@ -1,0 +1,3 @@
+# MITA R2 bounded progress
+
+This branch records one model revision and one scoped intake, not a native authorization implementation. Use the pure JavaScript functions in the two source files and the fixed JSON fixture. The exact output and SHA pins are in `mita-r2-p1-stdout-r1.json` and `p1-handoff.json`. No production keys or connectors are needed. Axiom-like inputs (e.g. independent, authentic, exact coverage) are synthetic premises. Do not use the evaluator for policy or authorization. Read `status.json` for explicit holds. Do not reuse older confirmations to release Windows, qualification, or formal integration.
