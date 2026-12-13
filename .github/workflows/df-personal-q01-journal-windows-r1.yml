@@ -26,7 +26,7 @@ jobs:
             $script = Join-Path $root 'personal/w07-cloud-q01-q04-r1/q01-attempt-journal-r1/test_journal.py'
             $output = & python -B -S $script
             if ($LASTEXITCODE) { throw 'Journal tests failed' }
-            $receipt = ($output -join "\n") | ConvertFrom-Json
+            $receipt = ($output -join [Environment]::NewLine) | ConvertFrom-Json
             if ($receipt.platform -cne 'Windows' -or $receipt.tests -ne 8 -or $receipt.passed -ne $true -or $receipt.network_sends -ne 0) { throw 'Receipt condition mismatch' }
             $receipt.Windows_execution = $true
             $receipt.workflow_dispatch = $true
