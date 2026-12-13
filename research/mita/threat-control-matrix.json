@@ -1,0 +1,581 @@
+{
+  "schema": "mita.threat_control_model.v1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "work_packages": [
+    "B",
+    "D.preselection"
+  ],
+  "scope": "abstract defensive research, no architecture selected, no real system or network activity",
+  "contract_status": "A_PENDING: no formal requirement, adversary scope, or equivalence stipulated by this model",
+  "security_goal": "Adversary cannot obtain an accepted invalid decision or accepted false origin/continuity in the declared trust model. Prevention of a protected external effect is a separate property and needs an actual mediation boundary.",
+  "scope_status_vocabulary": [
+    "pending_original_contract",
+    "contract_required",
+    "contract_excluded_with_citation",
+    "research_stress_only",
+    "conditional_no_go",
+    "offline_model_only",
+    "not_run"
+  ],
+  "stages": [
+    "enrollment",
+    "policy_and_binary_update",
+    "issuance",
+    "revocation",
+    "atomic_consume",
+    "first_controlled_effect",
+    "observation",
+    "sealing",
+    "acceptance",
+    "rotation_and_recovery"
+  ],
+  "control_domains": [
+    {
+      "id": "D_WORK",
+      "control": [
+        "candidate code and input",
+        "ordinary execution state",
+        "untrusted driver output"
+      ],
+      "inverse": "Cannot alone define acceptance policy, register trusted actors, or authenticate originals."
+    },
+    {
+      "id": "D_AUTH",
+      "control": [
+        "grant rule",
+        "signed issuance",
+        "ordering of expiry, revoke and consume",
+        "key operation policy, not just export"
+      ],
+      "inverse": "Actual accepted decisions require an authority whose binding and update differ from controlled candidate claims."
+    },
+    {
+      "id": "D_HISTORY",
+      "control": [
+        "trusted current-head observation",
+        "monotone floor or independent state continuity",
+        "recovery across epoch or key retirement"
+      ],
+      "inverse": "Cannot accept a self-reported old signed state as current."
+    },
+    {
+      "id": "D_EFFECT",
+      "control": [
+        "resource-side permission/reference monitor",
+        "binding of exact effect to an accepted live grant",
+        "authoritative readback or idempotence, if provided"
+      ],
+      "inverse": "Refusing an invalid receipt does not itself stop the effect."
+    },
+    {
+      "id": "D_OBSERVE",
+      "control": [
+        "independent route to actual source",
+        "attested measurement collection path",
+        "binding to same attempt/object/effect and bounded observation window"
+      ],
+      "inverse": "A hash or signature over bytes supplied only by the executor is not independent observation."
+    },
+    {
+      "id": "D_CUSTODY",
+      "control": [
+        "durable write-once or hold protected source",
+        "allowed reader and retention",
+        "scope-bound private raw readback and absence of unapproved publication"
+      ],
+      "inverse": "A digest pin or append-only head is not original availability."
+    },
+    {
+      "id": "D_VERIFY",
+      "control": [
+        "prior trusted roots and current appraisal policy",
+        "reference values and freshness",
+        "acceptance/rejection and safe transition"
+      ],
+      "inverse": "Results asserted by or shown only inside the challenged control domain are not independent decisions."
+    },
+    {
+      "id": "D_GOV",
+      "control": [
+        "authority for initial admission, update, key replacement, withdrawal, recovery and exceptional operation"
+      ],
+      "inverse": "A daemon can automate predetermined policy; that does not settle who may change policy or make a non-programmed judgment."
+    }
+  ],
+  "actor_control_matrix": [
+    {
+      "actor": "AI_agent",
+      "potential": [
+        "D_WORK"
+      ],
+      "co_control": "Treat generated source, input, status and tool output as untrusted task requests; actual delegated rights checked separately.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "ordinary_executor",
+      "potential": [
+        "D_WORK"
+      ],
+      "co_control": "Only verified effective permissions and the effect resource decide actual reachability; do not assume ACL from label.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "developer_or_release_admin",
+      "potential": [
+        "D_WORK",
+        "D_GOV",
+        "D_VERIFY"
+      ],
+      "co_control": "Can influence role policy, pins or update only if actual release and recovery authority allows it; document transitive authority.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "host_admin_or_os",
+      "potential": [
+        "D_WORK",
+        "D_EFFECT",
+        "D_OBSERVE",
+        "D_HISTORY",
+        "D_AUTH",
+        "D_CUSTODY",
+        "D_VERIFY",
+        "D_GOV"
+      ],
+      "co_control": "Worst-case positive capabilities depend on candidates' externally anchored key, verifier, raw capture, protected monotone state, update or recovery. No blanket claim that firmware/hardware or remote actors are host-controlled.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "storage_controller",
+      "potential": [
+        "D_HISTORY",
+        "D_CUSTODY"
+      ],
+      "co_control": "May restore/drop/fork stored state; valid bytes and authentic history are separate; model data loss independently of corrupt current head.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "supply_chain_or_update_signer",
+      "potential": [
+        "D_WORK",
+        "D_AUTH",
+        "D_EFFECT",
+        "D_OBSERVE",
+        "D_VERIFY",
+        "D_GOV"
+      ],
+      "co_control": "Software signature proves authorized release only under an independently pinned authority/update policy. Model signed but unacceptable build separately from unsigned tampering.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "trust_service_operator",
+      "potential": [
+        "D_AUTH",
+        "D_HISTORY",
+        "D_CUSTODY",
+        "D_GOV",
+        "D_VERIFY"
+      ],
+      "co_control": "Ordinary operational access not necessarily full policy authority; include provider recovery administrators and ability to direct key use, not only extract keys.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "physical_holder_or_enrollment_admin",
+      "potential": [
+        "D_GOV",
+        "D_HISTORY",
+        "D_EFFECT",
+        "D_OBSERVE"
+      ],
+      "co_control": "Distinguish inability to enforce use from ability to erase/disable. Clearing a trust device must not silently make a prior epoch valid.",
+      "formal_scope": "pending_original_contract"
+    },
+    {
+      "actor": "coalition",
+      "potential": [
+        "D_WORK",
+        "D_AUTH",
+        "D_HISTORY",
+        "D_EFFECT",
+        "D_OBSERVE",
+        "D_CUSTODY",
+        "D_VERIFY",
+        "D_GOV"
+      ],
+      "co_control": "Evaluate declared sets of co-controlled paths and operators. Different sessions, processes, device count and account names do not establish independence; document common recovery and updates.",
+      "formal_scope": "pending_original_contract"
+    }
+  ],
+  "proof_obligations": [
+    {
+      "id": "P_GOV",
+      "minimum": "Accepted role and policy authority has a verifier-known authority outside the contested control closure, including reset/rotation/recovery. If an original clause specifically requires independent-human governance, this remains a non-substitutable constraint until a formal authorized decision says otherwise.",
+      "look_at": [
+        "initial registration",
+        "signed transition",
+        "revocation",
+        "root rotation",
+        "recovery",
+        "policy version"
+      ],
+      "scope": "conditional"
+    },
+    {
+      "id": "P_FRESH",
+      "minimum": "For histories whose distinct policy outcomes depend on revocation/consumption, at least one mandatory independently authenticated observation of the current state must not be jointly reversible/rebindable by that adversary.",
+      "look_at": [
+        "head",
+        "epoch",
+        "floor",
+        "restoration",
+        "observation cut",
+        "source liveness"
+      ],
+      "scope": "conditional"
+    },
+    {
+      "id": "P_EFFECT",
+      "minimum": "Every scoped controlled effect crosses an enforcement gate the modeled adversary cannot bypass, with exact input, current authority, and order bound to a contractually defined commitment or effect point.",
+      "look_at": [
+        "signature validity",
+        "authorization at use",
+        "consume",
+        "effect",
+        "revocation cutoff",
+        "cancellation"
+      ],
+      "scope": "conditional"
+    },
+    {
+      "id": "P_ORIGIN",
+      "minimum": "A verifier-known live source produces the original claim from an actual observed effect/object in the same bound attempt, or a separately qualified authority produces equivalent evidence allowed by contract.",
+      "look_at": [
+        "source identity",
+        "challenge",
+        "collection cut",
+        "host/epoch",
+        "object and bytes",
+        "clock reliance",
+        "terminal"
+      ],
+      "scope": "conditional"
+    },
+    {
+      "id": "P_RETAIN",
+      "minimum": "Original bytes and required independent reader must remain available for the retention contract, separately from proof of digest consistency; actual readback provenance is required.",
+      "look_at": [
+        "readback identity",
+        "raw object",
+        "archive retention",
+        "private scope",
+        "cleanup after known preservation"
+      ],
+      "scope": "conditional"
+    },
+    {
+      "id": "P_STOP",
+      "minimum": "When mandatory facts are missing/stale/ambiguous, qualified mediators block future effects and trusted verifier denies acceptance; uncertain previous effects remain unknown and are not redispatched. Does not promise global process shutdown or detection after total takeover of all relied-upon components.",
+      "look_at": [
+        "unavailability",
+        "mismatched views",
+        "outage",
+        "new effect boundary",
+        "known past signal",
+        "no automatic retry"
+      ],
+      "scope": "conditional"
+    }
+  ],
+  "abstract_world_pairs": [
+    {
+      "id": "X_COMMON_RESTORE",
+      "invariant": "Old valid state is not sufficient as the current authorization state.",
+      "premise": "All views relied upon on the same epoch can be reverted, including local logs, counters, and any local freshness signal. No independently fixed current-state observation is available.",
+      "world_a": {
+        "history": "Grant remains current; not consumed.",
+        "policy_allows": true,
+        "visible": [
+          "same_epoch",
+          "valid_grant",
+          "last_local_head",
+          "local_unspent"
+        ]
+      },
+      "world_b": {
+        "history": "Same grant consumed; common restore makes all reliance inputs match world A.",
+        "policy_allows": false,
+        "visible": [
+          "same_epoch",
+          "valid_grant",
+          "last_local_head",
+          "local_unspent"
+        ]
+      },
+      "minimal_distinguishing_fact": "Verifier-mandated authentic current head/floor (or equivalent protected history), including trustworthy reconnect/recovery and an out-of-band source or stronger local hardware trust assumption not in the same restore closure.",
+      "evidence_boundary": "An unexportable signer or fresh signature over reverted state does not distinguish worlds."
+    },
+    {
+      "id": "X_COMMON_ROOT_CHANGE",
+      "invariant": "New roots cannot be accepted solely by mutable views that the developer or recovery actor controls.",
+      "premise": "Verifier trusts newly presented root, policy, recovery claims and ledgers entirely from the same mutable authority; there is neither externally fixed old root nor independent recovery authorization.",
+      "world_a": {
+        "history": "Proposed root B was validly admitted.",
+        "policy_allows": true,
+        "visible": [
+          "currently_presented_root_B",
+          "valid_B_signature",
+          "local_transition_accepted",
+          "local_head_B"
+        ]
+      },
+      "world_b": {
+        "history": "Proposed root B was never validly admitted, but mutually consistent local claims present it.",
+        "policy_allows": false,
+        "visible": [
+          "currently_presented_root_B",
+          "valid_B_signature",
+          "local_transition_accepted",
+          "local_head_B"
+        ]
+      },
+      "minimal_distinguishing_fact": "Verifier independently anchored prior key/root policy plus authenticated authorized rotation/recovery, epoch binding, and rollback continuity; new key possession alone is not authorization.",
+      "evidence_boundary": "If an unaffiliated relying verifier correctly pins an authority and recovery floor, the premise is false and this no-go witness does not apply."
+    },
+    {
+      "id": "X_CHECK_EFFECT_ORDER",
+      "invariant": "Where the source contract requires validity at actual effect, freshness at earlier check/consume does not prove it.",
+      "premise": "The acceptance view verifies grant/consume and existence of revoke and effect, but lacks their relative order or effect-gate authority binding. For this example only, policy requires no revocation before the protected effect.",
+      "world_a": {
+        "history": "consume, actual effect, revoke",
+        "policy_allows": true,
+        "visible": [
+          "valid_at_consume",
+          "revocation_exists",
+          "effect_exists",
+          "relative_order_unproven"
+        ]
+      },
+      "world_b": {
+        "history": "consume, revoke, actual effect",
+        "policy_allows": false,
+        "visible": [
+          "valid_at_consume",
+          "revocation_exists",
+          "effect_exists",
+          "relative_order_unproven"
+        ]
+      },
+      "minimal_distinguishing_fact": "A contract-defined point which serializes competing authority/effect transitions; bind enforceable effect admission to that decision. If the original allows already-committed continuation, model that exact cutoff instead.",
+      "evidence_boundary": "A linearizable grant service alone does not linearize a different irreversible resource's effects."
+    },
+    {
+      "id": "X_INTERRUPTED_UNKNOWN_EFFECT",
+      "invariant": "Durable intent and absent response cannot establish whether an effect occurred.",
+      "premise": "External resource has neither authoritative idempotent-once binding/atomic coupling nor usable exact status, and only local pre-effect durable intent survives restart.",
+      "world_a": {
+        "history": "Run interrupted before physical effect.",
+        "retry_safe": true,
+        "visible": [
+          "intent_held",
+          "response_missing",
+          "effect_authority_unavailable"
+        ]
+      },
+      "world_b": {
+        "history": "Physical effect occurred; response lost before durable acknowledgement.",
+        "retry_safe": false,
+        "visible": [
+          "intent_held",
+          "response_missing",
+          "effect_authority_unavailable"
+        ]
+      },
+      "minimal_distinguishing_fact": "Authenticated exact resource outcome enabling reconciliation, or approved true resource-side atomicity/idempotence that changes the safety question. Otherwise do not dispatch a second effect.",
+      "evidence_boundary": "This is a safety/availability tradeoff, not an assertion that every recovery protocol is impossible."
+    },
+    {
+      "id": "X_SIGNED_REPORTED_ORIGIN",
+      "invariant": "A signature made by a logger over executor-only bytes does not independently establish actual source.",
+      "premise": "Accepting verifier sees only the identical claimed payload and genuine custodial signature over the payload; no independent live measurement channel is included.",
+      "world_a": {
+        "history": "Real effect generated the bytes.",
+        "origin_qualifies": true,
+        "visible": [
+          "payload_digest",
+          "valid_custodial_signature",
+          "same_metadata"
+        ]
+      },
+      "world_b": {
+        "history": "No effect generated the reported bytes.",
+        "origin_qualifies": false,
+        "visible": [
+          "payload_digest",
+          "valid_custodial_signature",
+          "same_metadata"
+        ]
+      },
+      "minimal_distinguishing_fact": "Authenticated independently observed actual event/held object and bounded dependency on that channel, not simply signed metadata or a timestamp.",
+      "evidence_boundary": "Even after origin proof, the retention/availability guarantee for raw source is separate."
+    }
+  ],
+  "experiment_plan": [
+    {
+      "id": "M1_ONCE",
+      "kind": "finite state model proposed",
+      "states": [
+        "issued",
+        "revoked",
+        "consumed",
+        "effect_held",
+        "effect_confirmed",
+        "effect_unknown"
+      ],
+      "actions": [
+        "abstract allow/reject/consume",
+        "one simulated irreversible marker",
+        "crash state cut",
+        "reconcile"
+      ],
+      "assertions": [
+        "at most one abstract consume per authorized scope/epoch",
+        "no second dispatch from unknown",
+        "different attempts never share authority"
+      ],
+      "limits": "No original-system binding and no real external resource."
+    },
+    {
+      "id": "M2_ORDER",
+      "kind": "bounded abstract interleavings proposed",
+      "states": [
+        "grant_active",
+        "grant_revoked",
+        "effect_cut",
+        "independent_result"
+      ],
+      "actions": [
+        "invoke and linearize competing revoke or effect under two policy candidates",
+        "model missing readback"
+      ],
+      "assertions": [
+        "outcome depends on the explicitly selected source cutoff",
+        "absence or ambiguity cannot be promoted to success",
+        "claim no stronger than original policy"
+      ],
+      "limits": "A must select effective cutoff; no Windows/runtime proof."
+    },
+    {
+      "id": "M3_CURRENT_HEAD",
+      "kind": "paired-world observation proposed",
+      "states": [
+        "known_verified_floor",
+        "head_current",
+        "head_unavailable",
+        "head_conflicting",
+        "alternate_epoch"
+      ],
+      "actions": [
+        "assert independent current state reference",
+        "select locally consistent old or conflicting fixture",
+        "rotate/recover using an abstract admitted proof"
+      ],
+      "assertions": [
+        "signature integrity is not currentness",
+        "fail closed on missing current authority or invalid epoch transition",
+        "no acceptance where common restore equivalence remains"
+      ],
+      "limits": "Not a real cryptographic ledger, backing store, or remote service."
+    },
+    {
+      "id": "M4_CUSTODY",
+      "kind": "finite symbolic source/retention model proposed",
+      "states": [
+        "source_unproven",
+        "source_bound",
+        "seal_recorded",
+        "archive_access_confirmed",
+        "archive_unknown",
+        "retired"
+      ],
+      "actions": [
+        "mark sampled facts independently from metadata",
+        "seal original references",
+        "confirm exact raw readback under an admitted independent reader",
+        "model accidental loss or uncertain archive completion"
+      ],
+      "assertions": [
+        "hash consistency not accepted as origin or availability",
+        "retain or explicit hold before retirement",
+        "cannot mark historical unknown as definitely absent",
+        "only offline semantic evidence"
+      ],
+      "limits": "No real data, identities, filesystem permissions, system changes, or production candidate."
+    }
+  ],
+  "stop_conditions": [
+    "Missing contract clauses prevent an equivalence decision: INDETERMINATE_ORIGINAL_CONTRACT. Proceed only with bounded research separated from acceptance.",
+    "Necessary protected authority, freshness, actual source or enforcement assumptions are not available under admitted control: CONDITIONAL_EXTERNAL_TRUST or INFEASIBLE_UNDER_STATED_CONTROL as proof warrants, retain countermodel and stop candidate promotion.",
+    "No qualified real observation/control domain or real system run: OFFLINE_MODEL_ONLY, no real guarantee or eligibility.",
+    "Unknown past effect is not evidence of absence; no automatic replay, no production attempt, W07 remains paused.",
+    "Formal contract requires external human discretion rather than merely external machine control: escalation for authorized interpretation, not silent replacement or narrower threat model."
+  ],
+  "primary_references": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html#section-10",
+      "purpose": "Freshness: nonce bounds signing recency, not claim generation; attestation has race and separate relying-party policy."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9162.html#section-11.3",
+      "purpose": "Append-only auditing and separate consideration of conflicting views, not generic trust substitution."
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/memoir-practical-state-continuity-for-protected-modules/",
+      "purpose": "Execution/code integrity distinguished from stable state continuity; minimal trusted memory examples."
+    },
+    {
+      "url": "https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf",
+      "purpose": "Linearization for concurrent objects, not an automatic composite authorization/physical-effect proof."
+    },
+    {
+      "url": "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html",
+      "purpose": "Complete mediation, least privilege, power over changes and protection dynamics."
+    }
+  ],
+  "native_windows_verification": "not_run",
+  "actual_independent_control_domain": "unverified",
+  "formal_acceptance": false,
+  "q04_execution_paused": true,
+  "implementation_selected": false,
+  "abstract_witness_check": {
+    "environment": "pure_js_no_io",
+    "checks": [
+      {
+        "id": "X_COMMON_RESTORE",
+        "visible_equal": true,
+        "desired_outcome_differs": true
+      },
+      {
+        "id": "X_COMMON_ROOT_CHANGE",
+        "visible_equal": true,
+        "desired_outcome_differs": true
+      },
+      {
+        "id": "X_CHECK_EFFECT_ORDER",
+        "visible_equal": true,
+        "desired_outcome_differs": true
+      },
+      {
+        "id": "X_INTERRUPTED_UNKNOWN_EFFECT",
+        "visible_equal": true,
+        "desired_outcome_differs": true
+      },
+      {
+        "id": "X_SIGNED_REPORTED_ORIGIN",
+        "visible_equal": true,
+        "desired_outcome_differs": true
+      }
+    ],
+    "passed": 5,
+    "total": 5,
+    "scope": "checks explicit observation tuples supplied by this model; not proof of reachability in deployment, not Windows"
+  }
+}
