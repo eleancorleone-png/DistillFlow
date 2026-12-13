@@ -91,7 +91,8 @@
         "https://docs.rs/risc0-zkvm/latest/risc0_zkvm/guest/env/fn.read.html",
         "https://learn.microsoft.com/en-us/azure/confidential-ledger/overview",
         "https://learn.microsoft.com/en-us/azure/confidential-ledger/write-transaction-receipts",
-        "https://www.microsoft.com/en-us/research/uploads/prod/2022/04/hardlog-sp22.pdf"
+        "https://www.microsoft.com/en-us/research/uploads/prod/2022/04/hardlog-sp22.pdf",
+        "https://github.com/reclaimprotocol/reclaim-tee#attestation--certificate-verification"
       ],
       "metrologyOps": [
         "https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt/federated",
@@ -121,7 +122,8 @@
       "TLSNotary": "Session-specific supplementary proof; version and endpoint compatibility must be verified, not a replacement for Windows measurement. The official FAQ currently specifies TLS 1.2.",
       "zkVM": "A fixed computation receipt does not authenticate the origin of stdin; need a real source proof. No need to add until source is established.",
       "confidentialLedger": "Possible retention/control building block only. Azure ledger's data and management plane, deployment controls, recoveries and deletion must be independently verified; no qualified no-cost route found.",
-      "hardwareObservation": "Optical screenshot attests at most rendered output. Dedicated measurement component could offer a distinct path but no suitable hardware or independent custody verified within constraints."
+      "hardwareObservation": "Optical screenshot attests at most rendered output. Dedicated measurement component could offer a distinct path but no suitable hardware or independent custody verified within constraints.",
+      "Reclaim_TEE": "TLS 1.3 conditional Q01 endpoint-side corroboration candidate; uses separately appraised TEE identities and a managed hardware trust stack. No production trust, zero cost, privacy compatibility, complete run window, or W07 authorization verified."
     },
     "cost_note": "Free features and allowances are not verified zero total cost, outside Owner recovery, or formal qualification. No provider selected.",
     "governance_limits": {
