@@ -1,0 +1,111 @@
+{
+  "schema": "mita.e0.private-handoff.r1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "work_package": "D0/E0",
+  "status": "PASS_FIXED_REPLAY",
+  "classification": "offline_synthetic_differential_only",
+  "design_input": "mita-tr-reuse-differential-oracle-r1.md: exact scenario IDs and expected classifications",
+  "contract_input": "mita-a-original-contract-matrix-r1.json: R3 subset A02-A07 only; expanded signing original still missing",
+  "how_to_replay": "Read the four exact ASCII LF private artifacts without line-ending or whitespace conversion. No host or network interface is required. In strict JS compute function definitions from core followed by replay source, get {evaluate,replay,sha256Ascii}, call replay(JSON.parse(fixtures),evaluate,sha256Ascii) one time and compare returned string byte-for-byte to recorded stdout. The caller may display returned text, but source does not print or do I/O. A root replay can cross-check hashes independently with a standard SHA-256 implementation. If any mismatch, preserve bytes/output and stop.",
+  "hashes": {
+    "evaluator_js": "1350afb5271c92f5dd9ab28cb086ca12bcfee052ceee000c94eca6b98833fc2d",
+    "replay_js": "96c76169adc96829e91ec7f9f7282b0d490072dbf7632f2ba4d6be6e8d7d80a3",
+    "fixtures_json": "fe9d28291742a6174895b0fda4dfaa3eed1a2b746c06fbb43e087f69fe19fcae",
+    "stdout_json": "e24f32d2499946b402a9df808ae584695a15db56b6a9dccfd65e282c29b33efd"
+  },
+  "exact_readback": [
+    {
+      "name": "mita-e0-evaluator-r1.js",
+      "size": 4526,
+      "exact_ascii_bytes_equal": true
+    },
+    {
+      "name": "mita-e0-replay-r1.js",
+      "size": 6635,
+      "exact_ascii_bytes_equal": true
+    },
+    {
+      "name": "mita-e0-fixtures-r1.json",
+      "size": 23871,
+      "exact_ascii_bytes_equal": true
+    },
+    {
+      "name": "mita-e0-stdout-r1.json",
+      "size": 3485,
+      "exact_ascii_bytes_equal": true
+    }
+  ],
+  "result_counts": {
+    "cases_executed": 10,
+    "total_assertions": 70,
+    "assertions_passed": 70,
+    "by_layer": {
+      "replay_integrity": {
+        "passed": 3,
+        "total": 3
+      },
+      "original_oracle_labels": {
+        "passed": 10,
+        "total": 10
+      },
+      "original_oracle_admission": {
+        "passed": 10,
+        "total": 10
+      },
+      "original_oracle_effect": {
+        "passed": 10,
+        "total": 10
+      },
+      "common_observable_scope": {
+        "passed": 10,
+        "total": 10
+      },
+      "global_no_effect": {
+        "passed": 10,
+        "total": 10
+      },
+      "revocation_premise": {
+        "passed": 2,
+        "total": 2
+      },
+      "recovery_readonly": {
+        "passed": 4,
+        "total": 4
+      },
+      "recovery_known_consumed": {
+        "passed": 4,
+        "total": 4
+      },
+      "differential": {
+        "passed": 7,
+        "total": 7
+      }
+    }
+  },
+  "canonical_FR1_FR2": "ea8fc2396ed12cb0de4c14427028f77055264c710f54edda63d46ea62ca9d24a",
+  "bounded_charge": "One actual run of this suite in in-memory JS; no historical TR artifacts rerun. Private note writes only archived results.",
+  "intent": "Detached pure functions. Fixture assumptions deliberately supplied and are not assertions that actual outside proof sources exist.",
+  "scope_limits": [
+    "Only FR3 admits model preparation. Neither it nor any other case ever dispatches, consumes or retries.",
+    "FR3 and FR4 use the same single modeled fence premise so that only authenticated-current head value changes.",
+    "Reconciliation's consume-known check does not infer effect. REC2 requires same-source/model-proven protected original plus bound order; REC4 also requires actual absence of a future effect as an explicit model premise. No host enforcement, durable store, cryptographic evidence validation, verified identity or deployment.",
+    "The evaluator honors independently proven complete-original effect violation if modeled; this branch is not one of the ten fixed executed scenarios.",
+    "No OS capability, real timing, effects, credentials, network connections, hosted public sharing or formal equivalence tested.",
+    "Testing type and result counts apply only to this exact synthetic fixture."
+  ],
+  "verification": {
+    "static_semantics_review": "developer routine scope, independent review not conducted in this lane",
+    "actual_offline_mock": "pass_10_cases_70_assertions",
+    "native_windows": "not_run",
+    "actual_independent_environment": "not_run",
+    "formal_independence_evidence": "unverified"
+  },
+  "candidate_architecture_selected": false,
+  "independent_review_completed": false,
+  "q04_personal_execution_paused": true,
+  "q04_resume_authorized": false,
+  "integration_authorized": false,
+  "formal_acceptance": false,
+  "owner_decision_required": true
+}
