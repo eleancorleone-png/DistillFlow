@@ -1,0 +1,29 @@
+{
+  "id": "Q04-U1-HELD-METADATA-R1",
+  "based_on": "https://github.com/eleancorleone-png/DistillFlow/blob/bcdf9fa4e97fa6a4b6ea63ccb24dfd8c32e1216d/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-ops-boundary-native-seams-R1.json",
+  "purpose": "Factor the original H1 Win32 metadata calls behind an already-held read handle for a separate disposable U1 sample.",
+  "scope": "metadata only; fixed x64 personal local sample shape; no OS effect invoked here",
+  "source": "// No path, opening, writing, sample reading, or authority issuance.\nusing System;\nusing System.Runtime.InteropServices;\nusing Microsoft.Win32.SafeHandles;\n\ninternal static class U1HeldMetadata {\n    internal sealed class Snap {\n        internal readonly string Identity;\n        internal readonly long Length;\n        internal readonly uint Links;\n        internal readonly bool PendingDelete, Directory, Reparse;\n        internal Snap(string id, long length, uint links, bool pending, bool dir, bool reparse) {\n            Identity=id; Length=length; Links=links;\n            PendingDelete=pending; Directory=dir; Reparse=reparse;\n        }\n        internal bool IsFixtureShape {\n            get { return Length==33 && Links==1 && !PendingDelete && !Directory && !Reparse; }\n        }\n    }\n\n    [DllImport(\"kernel32.dll\", ExactSpelling=true, SetLastError=true)]\n    [return: MarshalAs(UnmanagedType.Bool)]\n    private static extern bool GetFileInformationByHandleEx(\n        SafeFileHandle handle, int infoClass, [Out] byte[] buffer, uint length);\n\n    internal static bool CaptureFromExistingReadHandle(SafeFileHandle held, out Snap snap) {\n        snap=null;\n        if (Environment.OSVersion.Platform!=PlatformID.Win32NT || IntPtr.Size!=8 ||\n            !BitConverter.IsLittleEndian || held==null || held.IsInvalid || held.IsClosed) return false;\n        try {\n            byte[] id=new byte[24], info=new byte[24], tag=new byte[8];\n            if (!GetFileInformationByHandleEx(held,18,id,24) ||\n                !GetFileInformationByHandleEx(held,1,info,24) ||\n                !GetFileInformationByHandleEx(held,9,tag,8)) return false;\n            bool volume=false, file=false;\n            for (int i=0;i<8;i++) volume |= id[i]!=0;\n            for (int i=8;i<24;i++) file |= id[i]!=0;\n            if (!volume || !file) return false;\n            uint attributes=BitConverter.ToUInt32(tag,0);\n            uint reparseTag=BitConverter.ToUInt32(tag,4);\n            snap=new Snap(BitConverter.ToString(id).Replace(\"-\",\"\"),\n                BitConverter.ToInt64(info,8), BitConverter.ToUInt32(info,16),\n                info[20]!=0, info[21]!=0, (attributes & 0x400U)!=0 || reparseTag!=0);\n            return true;\n        } catch (ObjectDisposedException) { return false; }\n    }\n\n    // Binding/lifetime and actual role are the caller's separate evidence obligations.\n    internal static bool MetadataMatchesOnly(Snap before, Snap after) {\n        return before!=null && after!=null && !Object.ReferenceEquals(before,after) &&\n            before.IsFixtureShape && after.IsFixtureShape &&\n            String.Equals(before.Identity,after.Identity,StringComparison.Ordinal);\n    }\n}\n",
+  "source_checks": {
+    "no_open": true,
+    "only_documented_import": true,
+    "id_reads_24": true,
+    "standard_reads_24": true,
+    "tag_reads_8": true,
+    "fixture_length_33": true,
+    "no_authority_or_launch": true
+  },
+  "limitations": [
+    "Caller must supply the already-admitted handle; no handle acquisition, transfer, or permission elevation is implemented.",
+    "Snapshots do not themselves establish continuous lifetime or detect transient changes.",
+    "Token identity, live effective rights, and protected custody must be supplied independently. Do not reuse old compile staging or amend old evidence."
+  ],
+  "refs": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ne-minwinbase-file_info_by_handle_class",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info"
+  ],
+  "compiled": "not_run",
+  "native_run": "not_run",
+  "acceptance": false
+}
