@@ -48,6 +48,9 @@ BRANCHES = (
     ("personal/w07-cloud-wread-r1", "W07 W 一次读取", "云端组件证据与 Q01/Q03 进展；原机 HOLD。", (
         ("本轮结果", "personal/w07-cloud-wread-r1/README.md", "629189327140d9dbd4cbfdae8904f9915f7bcba8"),
     )),
+    ("personal/w07-cloud-wread-r2", "W07 Q04 读后中断", "云端固定夹具只读对账，无原机验收。", (
+        ("本轮结果", "personal/w07-cloud-wread-r2/README.md", "1a16e01454a31c66f1f73f4990a8b401069a431c"),
+    )),
     ("personal/token-and-migration-r1", "Token 与迁移实验", "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。", (
         ("Token 基准", "personal/token-benchmark-r1/README.md", "bbdf3ddc0304c792093f6212568e9187023c915b"),
         ("迁移演练", "personal/migration-r1/README.md", "f06bdbaed0bd367ea683b158b53115b9c097f245"),
