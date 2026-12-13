@@ -1,0 +1,141 @@
+name: MITA cloud Windows role separation R1
+on:
+  push:
+    branches: [research/mita-cloud-windows-read-r1]
+    paths: [.github/workflows/mita-cloud-windows-roles-r1.yml]
+permissions: {}
+jobs:
+  one-role-fixture:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Verify distinct Windows identity with broker read and protected custody
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true') { throw 'Require hosted Windows CI' }
+          $nonce = [guid]::NewGuid().ToString('N')
+          $root = Join-Path $env:ProgramData ('mita-roles-' + $nonce)
+          if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require NTFS' }
+          $uname = 'mita' + $nonce.Substring(0,12)
+          $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $systemSid = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $actor = $null
+          $proc = $null
+          $hold = $null
+          $secret = $null
+          $createdRoot = $false
+          $createdUser = $false
+          function ProtectDir([string]$dir,[Security.Principal.SecurityIdentifier]$executor,[string]$rights,[bool]$inherit) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            $children = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            $none = [Security.AccessControl.PropagationFlags]::None
+            foreach ($id in @($ownerSid,$systemSid)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,[Security.AccessControl.FileSystemRights]::FullControl,$children,$none,'Allow'))
+            }
+            if ($rights) {
+              $mask = [Security.AccessControl.FileSystemRights]$rights
+              $flags = if ($inherit) { $children } else { [Security.AccessControl.InheritanceFlags]::None }
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($executor,$mask,$flags,$none,'Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'Unexpected inheritance setting' }
+          }
+          try {
+            if ((Test-Path -LiteralPath $root) -or (Get-LocalUser -Name $uname -ErrorAction SilentlyContinue)) { throw 'Fixture identity collision' }
+            $secret = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+            $actor = New-LocalUser -Name $uname -Password $secret -Description 'Ephemeral MITA synthetic fixture'
+            $createdUser = $true
+            if ($actor.SID -eq $ownerSid) { throw 'No identity separation' }
+            $null = [IO.Directory]::CreateDirectory($root)
+            $createdRoot = $true
+            ProtectDir $root $actor.SID 'ReadAndExecute' $false
+            $work = Join-Path $root 'work'
+            $submit = Join-Path $root 'submit'
+            $priv = Join-Path $root 'custody'
+            foreach ($d in @($work,$submit,$priv)) { $null = [IO.Directory]::CreateDirectory($d) }
+            ProtectDir $work $actor.SID 'ReadAndExecute' $true
+            ProtectDir $submit $actor.SID 'Modify' $true
+            ProtectDir $priv $actor.SID '' $false
+            $launch = Join-Path $work 'request.ps1'
+            $body = @'
+          $ErrorActionPreference = 'Stop'
+          $root = Split-Path -Parent $PSScriptRoot
+          $priv = Join-Path $root 'custody'
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          function OpenResult([string]$path,[IO.FileAccess]$access) {
+            try {
+              $s = [IO.File]::Open($path,[IO.FileMode]::Open,$access,[IO.FileShare]::ReadWrite)
+              $s.Dispose()
+              return 0
+            } catch {
+              $e = $_.Exception.GetBaseException()
+              if ($e -isnot [UnauthorizedAccessException]) { throw }
+              return ($e.HResult -band 65535)
+            }
+          }
+          $source = OpenResult (Join-Path $priv 'fixture.txt') ([IO.FileAccess]::Read)
+          $custody = OpenResult (Join-Path $priv 'evidence.json') ([IO.FileAccess]::Write)
+          $request = [ordered]@{ attempt = '__NONCE__'; operation = 'read'; offset = 5; length = 8; sid = $identity.User.Value; pid = $PID; is_admin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); direct_read_error = $source; evidence_write_error = $custody }
+          [IO.File]::WriteAllText((Join-Path $root 'submit\request.json'),($request | ConvertTo-Json -Compress))
+          '@
+            [IO.File]::WriteAllText($launch,$body.Replace('__NONCE__',$nonce))
+            $sourcePath = Join-Path $priv 'fixture.txt'
+            $target = Join-Path $priv 'evidence.json'
+            $bytes = [Text.Encoding]::ASCII.GetBytes("MITA harmless source fixture" + [char]10)
+            [IO.File]::WriteAllBytes($sourcePath,$bytes)
+            [IO.File]::WriteAllText($target,'PENDING')
+            $hold = [IO.File]::Open($target,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::ReadWrite)
+            $cred = [PSCredential]::new(('.\' + $uname),$secret)
+            $arg = '-NoLogo -NoProfile -NonInteractive -File "{0}"' -f $launch
+            $proc = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $arg -Credential $cred -WorkingDirectory $work -PassThru
+            if (-not $proc.WaitForExit(20000)) { throw 'Executor did not exit within the bound' }
+            if ($proc.ExitCode -ne 0) { throw ('Executor exited ' + $proc.ExitCode) }
+            $requestPath = Join-Path $submit 'request.json'
+            if ((Get-Item -LiteralPath $requestPath).Length -gt 2048) { throw 'Invalid request length' }
+            $request = [IO.File]::ReadAllText($requestPath) | ConvertFrom-Json
+            if ($request.attempt -cne $nonce -or $request.operation -cne 'read' -or $request.offset -ne 5 -or $request.length -ne 8 -or $request.sid -cne $actor.SID.Value -or $request.pid -ne $proc.Id -or $request.is_admin -ne $false) { throw 'Request or executor identity mismatch' }
+            if ($request.direct_read_error -ne 5 -or $request.evidence_write_error -ne 5) { throw 'Protected object access was not denied as expected' }
+            Write-Output 'MITA_EXECUTOR_STANDARD_DISTINCT_AND_DENIED'
+            $pre = [byte[]]::new(7)
+            $hold.ReadExactly($pre,0,7)
+            if ([Text.Encoding]::ASCII.GetString($pre) -cne 'PENDING' -or $hold.Length -ne 7) { throw 'Held custody object changed' }
+            # Observer performs and directly records this one broker-mediated read.
+            $f = [IO.File]::OpenRead($sourcePath)
+            try {
+              $f.Position=5
+              $chunk = [byte[]]::new(8)
+              $f.ReadExactly($chunk,0,8)
+            } finally { $f.Dispose() }
+            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($chunk)).ToLowerInvariant()
+            if ($hash -ne '98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac') { throw 'Observer did not read registered bytes' }
+            $evidence = [ordered]@{ task='MITA-CLOUD-WINDOWS-ROLES-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$nonce; executor_is_admin=$false; executor_distinct_from_observer=$true; executor_direct_read_win32=5; executor_evidence_write_win32=5; observer_is_also_custodian=$true; source_read='broker_mediated_live_ntfs'; offset=5; actual_bytes=8; sha256=$hash; held_original_readback=$true; independent_control_domain=$false; formal_acceptance=$false }
+            $payload = [Text.Encoding]::UTF8.GetBytes(($evidence | ConvertTo-Json -Compress))
+            $hold.SetLength(0); $hold.Position=0; $hold.Write($payload,0,$payload.Length); $hold.Flush($true)
+            $hold.Position=0; $actual = [byte[]]::new($payload.Length); $hold.ReadExactly($actual,0,$actual.Length)
+            if ($hold.Length -ne $payload.Length -or [Convert]::ToHexString($payload) -cne [Convert]::ToHexString($actual)) { throw 'Held evidence readback mismatch' }
+            $json = [Text.Encoding]::UTF8.GetString($actual)
+          } finally {
+            if ($hold) { $hold.Dispose() }
+            if ($proc) {
+              if (-not $proc.HasExited) { $proc.Kill(); if (-not $proc.WaitForExit(5000)) { throw 'Executor cleanup timed out' } }
+              $proc.Dispose()
+            }
+            try {
+              if ($createdUser) {
+                Remove-LocalUser -SID $actor.SID
+                if (Get-LocalUser -Name $uname -ErrorAction SilentlyContinue) { throw 'Temporary account remains' }
+                Write-Output 'MITA_TEST_ACCOUNT_ABSENT'
+              }
+            } finally {
+              if ($createdRoot) {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { throw 'Temporary directory remains' }
+                Write-Output 'MITA_ROLE_FIXTURE_ABSENT'
+              }
+              if ($secret) { $secret.Dispose() }
+            }
+          }
+          Write-Output ('MITA_ROLE_RESULT ' + $json)
