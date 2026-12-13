@@ -1,0 +1,115 @@
+{
+  "schema": "df.w07.q04.cloud-boundary-receipt.v2",
+  "status": "HOLD_REAL_PROVIDERS_AND_ORIGINAL_PREFLIGHT",
+  "k": {
+    "commit": "504ca5e4785e229fb1f479b9b2a0d363cdd2406c",
+    "generated_c": "b9219616fb196c9e68fffbf745cdd77beac150e80956f54e2f6fb72e1146160f",
+    "native_object_run": 49174805521,
+    "job": 151273727994,
+    "actual_checks": "objects compiled; 3 Q04 external dependencies; no link or execution",
+    "mutated_generation_inputs_rejected": 3,
+    "bounded_independent_static_review": "pass",
+    "private_log": {
+      "bytes": 17479,
+      "sha256": "3719edae9d24741fd18c0d3436ae35f5829cbfeee977be619cef4e0e64b4ad3b",
+      "readback": true
+    }
+  },
+  "w": {
+    "commit": "eda58c7040366a3bbb8887db9a3597102526121c",
+    "source_sha256": "55597278c444341797adc1761cf0d4f30d605fd41326ff857e5a1958fb83bdc6",
+    "native_object_run": 49174778680,
+    "job": 151273644338,
+    "direct_read_open_imports": 0,
+    "linux_synthetic_cases": 24,
+    "bounded_independent_static_review": "pass",
+    "private_log": {
+      "bytes": 14996,
+      "sha256": "d7547a327f8bbda736fa6e47eaf0f62fa108910e21657b2f2e3f2f2e9a55c18c",
+      "readback": true
+    }
+  },
+  "release_inventory": {
+    "commit": "c0d3023e1e19acfa1cc4e82b332f44b7268e5c6d",
+    "profile": "joined K preclaim + W effect R2 + frozen PR44",
+    "synthetic_metadata_checks": 17,
+    "default_hold_exit": 79,
+    "always_holds_even_structural_match": true
+  },
+  "historical_native_boundary": {
+    "commit": "15187ee4a8c68ff52b256c92571cdedb5cc4284e",
+    "run": 49174643259,
+    "job": 151273212010,
+    "unresolved": 5,
+    "status": "expected_negative",
+    "note": "prior topology, not new A+C"
+  },
+  "latest_joint_diagnostics": [
+    {
+      "run": 49174924387,
+      "job": 151274103821,
+      "status": "mixed_system_and_provider_imports",
+      "additional_system_symbol": "CompareObjectHandles",
+      "private_log": {
+        "bytes": 18647,
+        "sha256": "db806e0decdf38f6b773de93b42954ecbd255782de54ed63896878e6fb391b55",
+        "readback": true
+      }
+    },
+    {
+      "run": 49175032787,
+      "job": 151274443571,
+      "status": "documented_Kernelbase_import_library_not_in_this_SDK",
+      "private_log": {
+        "bytes": 17376,
+        "sha256": "2cf7120a25ee78f948f16d4dd7088d54f503a0aae3ae2be3e504f0222cdc0817",
+        "readback": true
+      }
+    }
+  ],
+  "original": {
+    "connection": "offline",
+    "accessed": false,
+    "preflight_verified": 0,
+    "preflight_total": 4,
+    "approved_live_provider_evidence": 0,
+    "next": [
+      "scoped read-only current authority/revocation and prior outcome",
+      "registered E/K/W identities and effective rights",
+      "same held protected stream/object and private readback",
+      "bind authority and complete no-stub native link before separately scoped trial"
+    ]
+  },
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "dispatch": false,
+  "latest_joint": {
+    "commit": "cc2223d57f01c4dba95809b6f9878919dba11b47",
+    "run": 49175128050,
+    "job": 151274744016,
+    "objects": 3,
+    "system_imports_resolved_with": [
+      "matching Windows CRT",
+      "Windows SDK OneCore.lib"
+    ],
+    "link_attempted": true,
+    "linked": false,
+    "image_produced": false,
+    "launched": false,
+    "status": "expected_refusal_exactly_six_real_provider_symbols",
+    "unresolved": [
+      "df_q04_k_claim_capture_once_context_r1",
+      "df_q04_k_verify_capture_origin_context_r1",
+      "df_q04_ovl_claim_existing_transport_r1",
+      "df_q04_read33_acquire_verified_lease_r1",
+      "df_q04_read33_confirm_verified_lease_r1",
+      "df_q04_read33_consume_and_read_r2"
+    ],
+    "private_log": {
+      "bytes": 18878,
+      "sha256": "f615374f9aefc01ccd71baf82d96fc1b780a0be2984348ae35fbe58dbc455c77",
+      "readback": true
+    },
+    "w_private_abi": "w_provider_abi.h is declaration-only exact extract; not native provider validation"
+  }
+}
