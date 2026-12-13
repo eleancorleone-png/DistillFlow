@@ -1,0 +1,41 @@
+{
+  "task": "Q04-NC05-controller-rx-r1",
+  "parent": "a01935d948187c191858ea42279c882e76a1888d",
+  "state": "offline_fixture_only",
+  "wire": {
+    "request": "NC05REQ1 || release || attempt || registration || prearmed_observer || protected_fixture",
+    "digest_bytes": 32,
+    "frame_bytes": 168,
+    "response_bytes": 8,
+    "replies": [
+      "NC05ACK1",
+      "NC05HLD1"
+    ],
+    "meaning": "transport hint only, not authorization, execution, delivery proof or terminal"
+  },
+  "entry": "df_nc05_controller_receive_once_r1",
+  "verification": {
+    "platform": "Linux synthetic Windows declarations and injected in-memory I/O counters",
+    "run": "python3 -B test_nc05_controller_rx.py",
+    "build": "cc -std=c11 -pedantic -Wall -Wextra -Werror -O2",
+    "result": "synthetic controller receive: 200 passed",
+    "cases": {
+      "paths": 32,
+      "single_byte_mismatches": 168
+    },
+    "inputs": {
+      "nc05_native_fixed_port_r1.h": "dff6d4c0fbd5b8810ba20e7d608a5d5ab9a04d641c8afebf576bac91867b89e0",
+      "nc05_controller_rx_r1.h": "e57c498eb85e380451f63026f6fa43d5cce5835199886abc64e49a4586fec763",
+      "nc05_controller_rx_r1.c": "b95635f44d705ef0c681412c3bc99121d0918abe8c6d474b5416d1aaeec07df2",
+      "test_nc05_controller_rx.py": "136ffd239df929a94a6924bc3fdc8cf862d6982b778566f798d87478fe289b64"
+    }
+  },
+  "budget": "min(pre-existing controller deadline, start + 2000 ms), initial read-only handshake only; no hard real-time guarantee",
+  "remaining": "Controller-owned verified connected local endpoint, authenticated current peer and protected registration provider, completion quarantine owner; no default port implementations.",
+  "windows_sdk_build": "not_run",
+  "named_pipe": "not_run",
+  "ledger_use": false,
+  "fixture_run": false,
+  "independence": "unverified",
+  "qualified": false
+}
