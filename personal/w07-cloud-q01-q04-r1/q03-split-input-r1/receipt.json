@@ -1,0 +1,234 @@
+{
+  "id": "Q03_SPLIT_INPUT_R1",
+  "scope": "offline_exact_marker_excerpts_not_original_artifacts",
+  "outcomes": [
+    {
+      "lane": "FILE",
+      "run": "49154173703",
+      "job": 151207713869,
+      "commit": "3adc67b533853c9c126db208d8b370d6df1d96ee",
+      "source_sha256": "A02FD372E24C09CBD5860A4611F78A92DBD88AF8DC126AF6E73826B715735C61",
+      "marker_sha256": "5a0e0b76b8fcc9beee0c95a3a1fde4d5db8bf1efdb2a7f04a7f5bedcfa67c87f",
+      "counter": "LogBuffersLost",
+      "pair": [
+        0,
+        0
+      ],
+      "limitation": {
+        "post_stop_eof_checks": 5,
+        "escrow_before_stop": "not_proven",
+        "open_trace": "path_not_held_handle"
+      },
+      "independent_custody": false,
+      "positive_loss": false,
+      "decision": "HOLD"
+    },
+    {
+      "lane": "RT",
+      "run": "49153529835",
+      "job": 151205671766,
+      "commit": "1baef226e3d1c1cd5625e5bd64dfb1db3c77f908",
+      "source_sha256": "17DBF679F75AF4392BB1A3827BD2AE9F72EFD1092FF4FFB6AC3B9C9AFD4F6FDF",
+      "marker_sha256": "21956ee5d79ca51cf143dd4bf3d3295ca341c31d3725eeb7eab3c170ce72acd5",
+      "counter": "RealTimeBuffersLost",
+      "pair": [
+        0,
+        0
+      ],
+      "limitation": {
+        "requested_mode": 256,
+        "returned_mode": 4194560,
+        "returned_offset": 2170,
+        "target": "empty_slot",
+        "legacy_exact_match": false,
+        "timing": "consumer_local_only_return_during_stop",
+        "independent_timeline": "not_recorded"
+      },
+      "independent_custody": false,
+      "positive_loss": false,
+      "decision": "HOLD"
+    }
+  ],
+  "oracle_blob": "3094feb7e01fc0df4b58baf4b0e04f13845d0bea",
+  "controls_passed": 24,
+  "synthetic_controls": [
+    [
+      "FILE",
+      "baseline ",
+      "file_lost=0",
+      "file_lost=4294967295",
+      "RANGE_OR_WRAP"
+    ],
+    [
+      "RT",
+      "query ",
+      "rt_lost=0",
+      "rt_lost=4294967295",
+      "RANGE_OR_WRAP"
+    ],
+    [
+      "FILE",
+      "terminal ",
+      "file_lost=0",
+      "file_lost=4294967296",
+      "RANGE_OR_WRAP"
+    ],
+    [
+      "RT",
+      "stop_props ",
+      "rt_lost=0",
+      "rt_lost=-1",
+      "RANGE_OR_WRAP"
+    ],
+    [
+      "FILE",
+      "stop_mode=",
+      "file_lost=0",
+      "file_lost=1",
+      "STOP_SPLIT"
+    ],
+    [
+      "RT",
+      "stop_mode=",
+      "rt_lost=0",
+      "rt_lost=1",
+      "STOP_SPLIT"
+    ],
+    [
+      "FILE",
+      "process=",
+      "header_buffers_lost=0",
+      "header_buffers_lost=1",
+      "HEADER_SPLIT"
+    ],
+    [
+      "FILE",
+      "delta_file=",
+      "delta_file=0",
+      "delta_file=1",
+      "DELTA_SPLIT"
+    ],
+    [
+      "FILE",
+      "post_stop_pin=",
+      "checks_eof=5",
+      "checks_eof=4",
+      "POST_HOLD"
+    ],
+    [
+      "FILE",
+      "post_stop_pin=",
+      "post_stop_pin=1",
+      "post_stop_pin=0",
+      "POST_HOLD"
+    ],
+    [
+      "FILE",
+      "terminal ",
+      "offset=2170",
+      "offset=0",
+      "FILE_PROFILE"
+    ],
+    [
+      "RT",
+      "query ",
+      "out_mode=4194560",
+      "out_mode=256",
+      "RT_RAW_DRIFT"
+    ],
+    [
+      "RT",
+      "stop_props ",
+      "out_offset=2170",
+      "out_offset=0",
+      "RT_RAW_DRIFT"
+    ],
+    [
+      "RT",
+      "stop_props ",
+      "target=empty_slot",
+      "target=zero_offset",
+      "RT_RAW_DRIFT"
+    ],
+    [
+      "RT",
+      "ordinal=5 ",
+      "BUFFER_OUT",
+      "STOP_ENTER",
+      "TIMELINE"
+    ],
+    [
+      "RT",
+      "qpc_callback=",
+      "qpc_return=1541186358",
+      "qpc_return=1541187000",
+      "CLOCK_SPLIT"
+    ],
+    [
+      0,
+      "wrong_job_rejected"
+    ],
+    [
+      "Q03_FILE",
+      "oracle",
+      [
+        4294967295,
+        0
+      ],
+      "NO_POSITIVE_DELTA"
+    ],
+    [
+      "Q03_FILE",
+      "oracle",
+      [
+        4294967294,
+        4294967295
+      ],
+      "CONSISTENT_PROJECTION_ONLY"
+    ],
+    [
+      "Q03_FILE",
+      "oracle",
+      [
+        0,
+        4294967296
+      ],
+      "NO_POSITIVE_DELTA"
+    ],
+    [
+      1,
+      "wrong_job_rejected"
+    ],
+    [
+      "Q03_RT",
+      "oracle",
+      [
+        4294967295,
+        0
+      ],
+      "NO_POSITIVE_DELTA"
+    ],
+    [
+      "Q03_RT",
+      "oracle",
+      [
+        4294967294,
+        4294967295
+      ],
+      "CONSISTENT_PROJECTION_ONLY"
+    ],
+    [
+      "Q03_RT",
+      "oracle",
+      [
+        0,
+        4294967296
+      ],
+      "NO_POSITIVE_DELTA"
+    ]
+  ],
+  "cross_run_join": false,
+  "new_etw_capture": false,
+  "qualified": false,
+  "decision": "HOLD"
+}

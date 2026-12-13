@@ -1,0 +1,43 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155016772",
+  "job_id": 151210418996,
+  "receipt": {
+    "commit": "41590ee083d709989de44862997203384914c994",
+    "fixture_result": {
+      "authorization": false,
+      "caller_pin_trusted_by_assumption": true,
+      "counterexample_detected_by_verifier": false,
+      "current_head": "161e9e9ccbd14eaf5532ddc20ffc1cdadb32ab627225e84cb5baf2b3e593c515",
+      "external_provider_verified": false,
+      "formal_acceptance": false,
+      "fresh_reader_exits": 8,
+      "host_restart": false,
+      "live_port_count": 0,
+      "personal_acceptance": false,
+      "platform": "win32",
+      "previous_head": "7984839daea4d84041446545627410217aa8774a71252da06ef4d8c513d01112",
+      "private_storage": "discarded_temporary",
+      "same_admin_resistance": false,
+      "scope": "synthetic_local_holder_restart",
+      "sealed_synthetic_records": 2,
+      "source_sha256": "cca74b981fcc1d454e728e6f1015a50703049e34211574d559ecdfbb5fc27bf5",
+      "tests": {
+        "counterexample_if_caller_also_rolled_back": "READBACK_ONLY",
+        "fresh_holder": "READBACK_ONLY",
+        "lost_local_head": "HOLD_ORIGINAL_UNAVAILABLE",
+        "lost_prior_original": "HOLD_ORIGINAL_UNAVAILABLE",
+        "missing_pin": "HOLD_NO_EXTERNAL_HEAD",
+        "provider_unavailable": "HOLD_UNTRUSTED_PIN",
+        "revived_old_external_pin": "HOLD_UNTRUSTED_PIN",
+        "same_controller_substitute": "HOLD_UNTRUSTED_PIN",
+        "same_generation_changed_pin": "HOLD_UNTRUSTED_PIN",
+        "same_size_replacement": "HOLD_ORIGINAL_CONFLICT",
+        "stale_head_only": "HOLD_HEAD_CONFLICT",
+        "whole_target_rollback": "HOLD_HEAD_CONFLICT"
+      },
+      "writer_exits": 1
+    },
+    "run_id": "49155016772",
+    "source_cleanup": true
+  }
+}

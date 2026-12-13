@@ -1,0 +1,26 @@
+{
+  "acceptance": false,
+  "authorized": false,
+  "capture": "not_run",
+  "case_order_sha256": "e4de838c1e96e420e539dad8a661ffecb33c2565c1c7e03db02f290e1e777c77",
+  "gate": "HOLD_SOURCE_SCOPE",
+  "manifest_fields_checked": 18,
+  "manifest_receipt_sha256": "bf1b7268bdfe83d06c9bf85ba746a52808beb11bf7a737284097ab631130244e",
+  "matches": [
+    "v0.pair",
+    "v1.pair"
+  ],
+  "metadata_run": "49154176572",
+  "native_decoder": "not_run",
+  "original_host": "not_run",
+  "platform": "linux",
+  "python": "3.12.16",
+  "qualified": false,
+  "rejected": 384,
+  "scope": "offline_x64_synthetic_read_end_projection",
+  "source": {
+    "decoder.py": "984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb",
+    "test_decoder.py": "784ed84d086004911e9e4011ef44aaadd4245bf035df91a0201af3351abef4ba"
+  },
+  "tested": 386
+}
