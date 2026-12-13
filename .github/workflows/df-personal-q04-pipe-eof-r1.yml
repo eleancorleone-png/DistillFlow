@@ -1,0 +1,136 @@
+name: DF personal Q04 frozen E pipe EOF R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-pipe-eof-r1.yml]
+permissions: {}
+jobs:
+  q04-e-pipe:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Build pinned public E and observe one terminal stdout frame
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          # Exact public 44d42bdb4715061fc2e6781b1be38fd371aca6a0
+          # .handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_e_stdout33_r1.c
+          function Digest([byte[]]$data) {
+            return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data)).ToLowerInvariant()
+          }
+          $source = [Convert]::FromBase64String('LyogUTA0IGN1c3RvZHkgRTogZGlhZ25vc3RpYyBwYXlsb2FkIG9ubHk7IG5vIHRydXN0IG9yIGFjY2VwdGFuY2UgZGVjaXNpb24uCiAqIENvbnRyYWN0OiBhcmdjID09IDIsIGFyZ3ZbMV0gaXMgdGhlIHNpbmdsZSBwcmUtYm91bmQgcHVibGljIGZpeHR1cmUgbm9uY2UuCiAqIExhdW5jaGVyIHN1cHBsaWVzIG9uZSBwcm90ZWN0ZWQgbG9jYWwgc3luY2hyb25vdXMgc3Rkb3V0IGNhcHR1cmUgd3JpdGVyLgogKiBGSUxFX1RZUEVfUElQRSByZWplY3RzIGZpbGVzIGFuZCBjb25zb2xlcywgYnV0IGlzIG5vdCBlbmRwb2ludCBwcm92ZW5hbmNlLgogKiBUaGUgbGF1bmNoZXIgbXVzdCBpbmRlcGVuZGVudGx5IHBpbiBzb3VyY2UvaW1hZ2UsIHNjb3BlLCBhbmQgc3RyZWFtLgogKi8KI2luY2x1ZGUgPHdpbmRvd3MuaD4KI2luY2x1ZGUgPHN0ZGRlZi5oPgoKZW51bSB7IEVfQVJHUz0xMCwgRV9TVERPVVQ9MTEsIEVfV1JJVEVfQVBJPTEyLCBFX1dSSVRFX0NPVU5UPTEzIH07CgppbnQgd21haW4oaW50IGFyZ2Msd2NoYXJfdCAqKmFyZ3YpIHsKICAgIEJZVEUgcGF5bG9hZFszM107CiAgICBEV09SRCB3cm90ZT0wOwogICAgc2l6ZV90IGk7CiAgICBIQU5ETEUgb3V0OwogICAgY29uc3Qgd2NoYXJfdCAqbm9uY2U7CiAgICBpZihhcmdjIT0yIHx8ICFhcmd2IHx8ICEobm9uY2U9YXJndlsxXSkpIHJldHVybiBFX0FSR1M7CiAgICBwYXlsb2FkWzBdPSdFJzsKICAgIGZvcihpPTA7aTwzMjtpKyspIHsKICAgICAgICB3Y2hhcl90IGM9bm9uY2VbaV07CiAgICAgICAgaWYgKCEoKGM+PUwnMCcgJiYgYzw9TCc5JykgfHwgKGM+PUwnYScgJiYgYzw9TCdmJykpKQogICAgICAgICAgICByZXR1cm4gRV9BUkdTOwogICAgICAgIHBheWxvYWRbaSsxXT0oQllURSljOwogICAgfQogICAgaWYobm9uY2VbMzJdIT1MJ1wwJykgcmV0dXJuIEVfQVJHUzsKICAgIG91dD1HZXRTdGRIYW5kbGUoU1REX09VVFBVVF9IQU5ETEUpOwogICAgaWYoIW91dCB8fCBvdXQ9PUlOVkFMSURfSEFORExFX1ZBTFVFIHx8IEdldEZpbGVUeXBlKG91dCkhPUZJTEVfVFlQRV9QSVBFKQogICAgICAgIHJldHVybiBFX1NURE9VVDsKICAgIC8qIEJvcnJvd2VkIHN0ZG91dDogbm8gb3BlbmluZywgY2hhbmdpbmcsIGZsdXNoaW5nLCBvciBjbG9zaW5nIGEgaGFuZGxlLgogICAgICogQSBwYXJ0aWFsIG9yIGZhaWxlZCB3cml0ZSBpcyBuZXZlciByZXRyaWVkLiAqLwogICAgaWYoIVdyaXRlRmlsZShvdXQscGF5bG9hZCwoRFdPUkQpc2l6ZW9mKHBheWxvYWQpLCZ3cm90ZSxOVUxMKSkKICAgICAgICByZXR1cm4gRV9XUklURV9BUEk7CiAgICBpZih3cm90ZSE9KERXT1JEKXNpemVvZihwYXlsb2FkKSkgcmV0dXJuIEVfV1JJVEVfQ09VTlQ7CiAgICByZXR1cm4gMDsKfQo=')
+          $pin = '26f265a52a53930b4666b4503ae62d9145049f168c8f16968530c20dfecc59cb'
+          if ($source.Length -ne 1370 -or (Digest $source) -cne $pin) { throw 'Source bytes mismatch' }
+          $attempt = [guid]::NewGuid().ToString('N')
+          $root = Join-Path $env:RUNNER_TEMP ('q04-e-' + $attempt)
+          if (Test-Path -LiteralPath $root) { throw 'Unexpected directory collision' }
+          $programs = [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86)
+          $locator = Join-Path $programs 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $locator -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'No Visual Studio C++ tools' }
+          $dev = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
+          if (-not (Test-Path -LiteralPath $dev -PathType Leaf)) { throw 'Missing VS setup' }
+          # Only accept the fixed build environment fields, not a child-supplied command.
+          $setup = 'call "' + $dev + '" -no_logo -host_arch=x64 -arch=x64 >nul && set'
+          $build = & $env:ComSpec /d /c $setup | Where-Object { $_ -match '^(VCToolsInstallDir|WindowsSDKVersion|INCLUDE|LIB|Path)=' }
+          if ($LASTEXITCODE -ne 0) { throw 'VS x64 environment failed' }
+          $vars = @{}
+          foreach ($line in $build) { $k,$v = $line -split '=',2; $vars[$k]=$v }
+          foreach ($key in @('VCToolsInstallDir','WindowsSDKVersion','INCLUDE','LIB','Path')) {
+            if (-not $vars[$key]) { throw 'Incomplete tool environment' }
+          }
+          $tools = Join-Path $vars['VCToolsInstallDir'] 'bin\Hostx64\x64'
+          $cl = Join-Path $tools 'cl.exe'
+          $dumpbin = Join-Path $tools 'dumpbin.exe'
+          $toolPins = [ordered]@{}
+          foreach ($tool in @('cl.exe','link.exe','dumpbin.exe')) {
+            $toolPins[$tool] = (Get-FileHash -LiteralPath (Join-Path $tools $tool) -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $env:INCLUDE=$vars['INCLUDE']; $env:LIB=$vars['LIB']; $env:Path=$vars['Path']
+          $env:CL=$null; $env:_CL_=$null; $env:LINK=$null; $env:_LINK_=$null
+          $proc=$null; $image=$null; $started=$false; $pushed=$false
+          $null=[IO.Directory]::CreateDirectory($root)
+          try {
+            Push-Location -LiteralPath $root
+            $pushed=$true
+            $c = Join-Path $root 'q04_e_stdout33_r1.c'
+            $exe = Join-Path $root 'frame.exe'
+            [IO.File]::WriteAllBytes($c,$source)
+            if ((Get-FileHash -LiteralPath $c -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pin) { throw 'Staged source mismatch' }
+            & $cl /nologo /TC /W4 /WX /MT /O1 /GS /Fe:frame.exe q04_e_stdout33_r1.c /link /MACHINE:X64 /SUBSYSTEM:CONSOLE /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'E compile or link failed' }
+            # Keep the exact image open against replacement through the one child lifetime.
+            $image=[IO.File]::Open($exe,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            $exeHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant()
+            $imports = & $dumpbin /nologo /dependents frame.exe
+            if ($LASTEXITCODE -ne 0) { throw 'Dumpbin failed' }
+            $dlls = [ordered]@{}
+            foreach ($row in $imports) {
+              if ($row -match '^\s*([a-zA-Z0-9_.-]+\.dll)\s*$') {
+                $dll=$Matches[1].ToLowerInvariant()
+                if ($dll -notin @('kernel32.dll','advapi32.dll','user32.dll','ntdll.dll')) { throw 'Unapproved direct import' }
+                $dlls[$dll] = (Get-FileHash -LiteralPath (Join-Path ([Environment]::SystemDirectory) $dll) -Algorithm SHA256).Hash.ToLowerInvariant()
+              } elseif ($row -match '\.dll') { throw 'Unparsed DLL dependency' }
+            }
+            if (-not $dlls.Contains('kernel32.dll')) { throw 'Missing fixed runtime import' }
+            $want=[Text.Encoding]::ASCII.GetBytes('E'+$attempt)
+            $expected=Digest $want
+            $start=[Diagnostics.ProcessStartInfo]::new()
+            $start.FileName=$exe
+            $start.WorkingDirectory=$root
+            $start.UseShellExecute=$false
+            $start.RedirectStandardOutput=$true
+            $start.CreateNoWindow=$true
+            $start.ArgumentList.Add($attempt)
+            $start.Environment.Clear()
+            $start.Environment['SystemRoot']=$env:SystemRoot
+            $start.Environment['WINDIR']=$env:WINDIR
+            $proc=[Diagnostics.Process]::new()
+            $proc.StartInfo=$start
+            $timer=[Diagnostics.Stopwatch]::StartNew()
+            $started=$proc.Start()
+            if (-not $started) { throw 'E start failed' }
+            $pipe=$proc.StandardOutput.BaseStream
+            if ($pipe.CanSeek -or -not $pipe.CanRead) { throw 'Not a redirected pipe' }
+            # Single WriteFile, 33 bytes only. No line conversion, no synthesized EOF.
+            # Capture EOF separately from the terminal exit on the same redirected stream.
+            $raw=[byte[]]::new(34)
+            $first=$pipe.ReadAsync($raw,0,34)
+            if (-not $first.Wait(5000) -or $first.Result -ne 33) { throw 'No exact 33-byte read' }
+            $last=$pipe.ReadAsync($raw,33,1)
+            if (-not $last.Wait(5000) -or $last.Result -ne 0) { throw 'EOF absent or extra data' }
+            if (-not $proc.WaitForExit(5000) -or -not $proc.HasExited -or $proc.ExitCode -ne 0) { throw 'No exact terminal success' }
+            $timer.Stop()
+            $frame=[byte[]]$raw[0..32]
+            if ((Digest $frame) -cne $expected -or [Convert]::ToHexString($frame) -cne [Convert]::ToHexString($want)) { throw 'Frame mismatch' }
+            $image.Position=0
+            if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant() -cne $exeHash) { throw 'Held image changed' }
+            $receipt=[ordered]@{
+              task='DF6-W07-Q04-CLOUD-PIPE-EOF-R1'; run_id=$env:GITHUB_RUN_ID; commit=$env:GITHUB_SHA; attempt=$attempt
+              scope='public_E_only_hosted_windows_synthetic'; source_ref='44d42bdb4715061fc2e6781b1be38fd371aca6a0'
+              source_sha256=$pin; image_sha256=$exeHash; sdk=$vars['WindowsSDKVersion']; tools=$toolPins; direct_import_system_files=$dlls
+              starts=1; exit_code=$proc.ExitCode; read_count=$first.Result; exact_bytes_equal=$true; eof_read_count=$last.Result
+              eof_observed=$true; frame_sha256=$expected; elapsed_ms=$timer.ElapsedMilliseconds
+              loaded_image_closure_verified=$false; independent_custody=$false; origin_port_bound=$false; k_w_ports_bound=0
+              candidate_execution='not_run'; personal_acceptance=$false; formal_acceptance=$false
+            }
+          } finally {
+            try {
+              if ($proc) {
+                try {
+                  if ($started -and -not $proc.HasExited) { $proc.Kill(); if (-not $proc.WaitForExit(3000)) { throw 'Child terminal unknown' } }
+                } finally { $proc.Dispose() }
+              }
+            } finally {
+              if ($image) { $image.Dispose() }
+              if ($pushed) { Pop-Location }
+              Remove-Item -LiteralPath $root -Recurse -Force
+              if (Test-Path -LiteralPath $root) { throw 'Temporary directory remains' }
+            }
+          }
+          $receipt['cleanup']='child_exited_and_fixture_absent'
+          Write-Output ('DF_Q04_PIPE_RESULT ' + ($receipt | ConvertTo-Json -Depth 5 -Compress))
