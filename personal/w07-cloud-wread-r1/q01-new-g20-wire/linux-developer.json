@@ -1,0 +1,43 @@
+{
+  "acceptance": false,
+  "actual_platform": "Linux",
+  "baseline": "4f3b60514305a410cb7611b74fee8e375af6739c",
+  "binary_sha256": "dcfc40344e0950129d987eb3627da110baf94edc4c0e984aa3bcf9cf29a1dfbd",
+  "byte_comparison_controls": 2,
+  "cleanup": true,
+  "compile": true,
+  "decision": "HOLD_NO_LINK",
+  "denials": 851,
+  "dispatch": false,
+  "fixture_only": true,
+  "historical_recovery": false,
+  "inputs": {
+    "constructor_wire.h": "dc40a7a193847fb794439bea8d62d1353c29a0eb74f8d453354de5486d7d9542",
+    "supplement_wire.h": "b155e11dfacff0a3ee2e56d683337c09af16fae86b568a326575f9c45d0fdbf0"
+  },
+  "legacy_header_inputs_required_not_supplied": [
+    "fixed.inc",
+    "q15_bridge_final.h",
+    "deadline.h"
+  ],
+  "link": true,
+  "new_source": true,
+  "object_sha256": "31805f9881aaf42d84c74d6c6b123a00884c9dcb7e0d5a50097f61506b17fc18",
+  "original_authority": false,
+  "production_integration": false,
+  "real_signature_verification": false,
+  "sealed_store_sha256": "a270afa073e6857ba152d6808353049099aaf97e3e0bf41cf22e04fb308441b1",
+  "single_byte_changes": 824,
+  "source_sha256": {
+    "bridge.hpp": "77148a1b2dd465528e4ccb62f3498ff0af1461c8c420b03d9933ebe9227b667a",
+    "run.py": "73a342d9c1795c9444d9e76d044aaef941bdd86cc69399791aeb2853c7f8e2d4",
+    "test.cpp": "85fbd34f1d55e8c1955122e568ba8c53b48d19c9105aaae5237a1a6cebd51e9e"
+  },
+  "stdout": "G20_COMPARISON_ONLY 2 851",
+  "task_id": "DF6-Q01-G20-WIRE-BRIDGE-R1",
+  "windows_abi": false,
+  "zip_sha256": [
+    "ec03316fd5264b3af7d5fff48db974e0fa5dfae561654a060d71079e532e0e1e",
+    "2485d59dc253c702a5f30f4b1c446f27a62f867f1e82cc3bdded282cdcae7960"
+  ]
+}

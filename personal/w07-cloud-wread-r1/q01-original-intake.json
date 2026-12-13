@@ -1,0 +1,21 @@
+{
+  "schema": "df.w07.q01.scoped-original-intake.v1",
+  "baseline": "592850b564693c875bd77b595009b8b2afd45621",
+  "previous_windows_manifest": {
+    "verified": 23,
+    "total": 32
+  },
+  "scope": "W07 exact new AEM entries and Library metadata since vertical baseline; unchanged pinned inventory was not searched repeatedly; not a whole-host conclusion",
+  "new_original_headers_matched": 0,
+  "known_direct_missing": [
+    "fixed.inc",
+    "q15_bridge_final.h",
+    "deadline.h"
+  ],
+  "same_name_alternate_rejected": "grant_section.h (different pinned SHA)",
+  "private_source_exposed": false,
+  "new_candidate": "DF6-Q01-G20-WIRE-BRIDGE-R1, structural check only",
+  "old_header_recreated": false,
+  "native_link_attempted": false,
+  "decision": "HOLD_NO_LINK"
+}
