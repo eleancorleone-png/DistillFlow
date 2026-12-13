@@ -1,0 +1,240 @@
+name: DF personal Q01 cloud Windows loopback R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q01-cloud-r1.yml]
+permissions: {}
+jobs:
+  bounded-synthetic:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Bind two disposable non-admin Windows peers, raw loopback and ACK
+        shell: pwsh
+        env:
+          HOST_ENV: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:HOST_ENV -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Requires first attempt on hosted Windows CI' }
+          $attempt = [guid]::NewGuid().ToString('N')
+          $root = Join-Path $env:ProgramData ('df-q01-' + $attempt)
+          $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $users = @{}; $secrets = @{}; $procs = @{}; $created = $false
+          $roles = @('rx','tx')
+          $stage = 'setup'
+          $outcome = $null
+          $common = @'
+          function CheckTime([long]$cutoff) {
+            if ([Environment]::TickCount64 -ge $cutoff) { throw 'Deadline reached' }
+          }
+          function WaitFile([string]$p,[long]$cutoff) {
+            while (-not [IO.File]::Exists($p)) {
+              CheckTime $cutoff
+              Start-Sleep -Milliseconds 25
+            }
+            CheckTime $cutoff
+            return [IO.File]::ReadAllText($p)
+          }
+          function Publish([string]$p,[string]$value) {
+            [IO.File]::WriteAllText($p+'.tmp',$value)
+            [IO.File]::Move($p+'.tmp',$p)
+          }
+          function Digest([byte[]]$b) {
+            return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($b)).ToLowerInvariant()
+          }
+          function EqualBytes([byte[]]$got,[byte[]]$expected) {
+            if (-not [Linq.Enumerable]::SequenceEqual[byte]($got,$expected)) { throw 'Raw bytes differ' }
+          }
+          function StoreRaw([string]$p,[byte[]]$data) {
+            $f = [IO.File]::Open($p,'CreateNew','Write','None')
+            try { $f.Write($data,0,$data.Length); $f.Flush($true) } finally { $f.Dispose() }
+            EqualBytes ([IO.File]::ReadAllBytes($p)) $data
+          }
+          function ReadExactEOF($stream,[int]$length) {
+            $raw = [byte[]]::new($length)
+            $stream.ReadExactly($raw,0,$length)
+            if ($stream.ReadByte() -ne -1) { throw 'Not clean EOF' }
+            return ,$raw
+          }
+          $ascii = [Text.Encoding]::ASCII
+          $body = $ascii.GetBytes('{"fixture":"df-personal-q01-cloud-r1","kind":"synthetic-transport-only","stream":false,"shift":false,"truncate":false,"requested_output_tokens":1,"provider":null,"model":null,"marker":"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"}')
+          if ($body.Length -ne 232 -or (Digest $body) -cne 'c72f75f79fa2feaa49ebac62eeabb692ea4181c31171088f95ecfdb77c4497e8') { throw 'Unexpected new fixture' }
+          [byte[]]$frame = $ascii.GetBytes('DF-Q01-R1:' + $attempt + ':') + $body
+          [byte[]]$ack = $ascii.GetBytes('DF-Q01-R1-ACK:' + (Digest $frame))
+          '@
+          $worker = @'
+          param([string]$role,[string]$attempt,[long]$setupEnd)
+          $ErrorActionPreference = 'Stop'
+          $root = $PSScriptRoot
+          . (Join-Path $root 'common.ps1')
+          $who = [Security.Principal.WindowsIdentity]::GetCurrent()
+          if ([Security.Principal.WindowsPrincipal]::new($who).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Admin peer' }
+          $dir = Join-Path $root $role
+          $client = $null; $listener = $null
+          $ip = [Net.IPAddress]::Loopback
+          try {
+            Publish "$dir\ready" $who.User.Value
+            $start = [long](WaitFile "$root\start" $setupEnd)
+            $bindEnd = $start + 15000L; $end = $start + 25000L
+            CheckTime $bindEnd
+            if ($role -eq 'rx') {
+              $listener = [Net.Sockets.TcpListener]::new($ip,0)
+              $listener.ExclusiveAddressUse = $true
+              $listener.Start(1)
+              Publish "$dir\port" ([string]$listener.LocalEndpoint.Port)
+              $accept = $listener.AcceptTcpClientAsync()
+              if (-not $accept.Wait(15000)) { throw 'Accept timeout' }
+              $client = $accept.Result
+              $listener.Stop()
+            } else {
+              $port = [int](WaitFile "$root\port" $bindEnd)
+              $client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
+              if (-not $client.ConnectAsync($ip,$port).Wait(10000)) { throw 'Connect timeout' }
+            }
+            $connected = [Environment]::TickCount64
+            CheckTime $bindEnd
+            $sock = $client.Client
+            if (-not $ip.Equals($sock.LocalEndPoint.Address) -or -not $ip.Equals($sock.RemoteEndPoint.Address)) { throw 'Non-loopback peer' }
+            Publish "$dir\connected" ("{0},{1},{2}" -f $sock.LocalEndPoint.Port,$sock.RemoteEndPoint.Port,$connected)
+            if ((WaitFile "$root\bound" $bindEnd) -cne $attempt) { throw 'Wrong attempt' }
+            CheckTime $bindEnd
+            $stream = $client.GetStream()
+            $stream.ReadTimeout = 5000; $stream.WriteTimeout = 5000
+            if ($role -eq 'rx') {
+              [byte[]]$got = ReadExactEOF $stream $frame.Length
+              CheckTime $end
+              EqualBytes $got $frame
+              StoreRaw "$dir\frame.bin" $got
+              StoreRaw "$dir\ack.bin" $ack
+              CheckTime $end
+              $stream.Write($ack,0,$ack.Length)
+              $sock.Shutdown([Net.Sockets.SocketShutdown]::Send)
+            } else {
+              StoreRaw "$dir\frame.bin" $frame
+              CheckTime $end
+              $stream.Write($frame,0,$frame.Length)
+              $sock.Shutdown([Net.Sockets.SocketShutdown]::Send)
+              [byte[]]$reply = ReadExactEOF $stream $ack.Length
+              CheckTime $end
+              EqualBytes $reply $ack
+              StoreRaw "$dir\ack.bin" $reply
+            }
+            CheckTime $end
+            Publish "$dir\done" ([string][Environment]::TickCount64)
+          } finally {
+            if ($client) { $client.Dispose() }
+            if ($listener) { $listener.Stop() }
+          }
+          '@
+          function LockDir([string]$dir,[string]$writer) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            foreach ($id in @($owner,[Security.Principal.SecurityIdentifier]::new('S-1-5-18'))) {
+              $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,'FullControl','ContainerInherit,ObjectInherit','None','Allow'))
+            }
+            foreach ($r in $roles) {
+              if ($writer -and $writer -ne $r) { continue }
+              $rights = if ($writer) { 'Modify' } else { 'ReadAndExecute' }
+              $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($users[$r].SID,$rights,'ContainerInherit,ObjectInherit','None','Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'ACL not protected' }
+          }
+          try {
+            if ((Test-Path -LiteralPath $root) -or [IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require fresh NTFS workspace' }
+            foreach ($r in $roles) {
+              $name = 'dfq1' + $r + $attempt.Substring(0,10)
+              $secrets[$r] = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+              $users[$r] = New-LocalUser -Name $name -Password $secrets[$r] -Description 'Ephemeral Q01 synthetic loopback'
+            }
+            if ($users.rx.SID -eq $users.tx.SID) { throw 'SID collision' }
+            $null = New-Item -ItemType Directory -Path $root
+            $created = $true
+            LockDir $root ''
+            [IO.File]::WriteAllText("$root\common.ps1",$common)
+            [IO.File]::WriteAllText("$root\peer.ps1",$worker)
+            . "$root\common.ps1"
+            $stage = 'launch'
+            $setupEnd = [Environment]::TickCount64 + 45000L
+            foreach ($r in $roles) {
+              $null = New-Item -ItemType Directory -Path "$root\$r"
+              LockDir "$root\$r" $r
+              $cred = [PSCredential]::new(('.\' + $users[$r].Name),$secrets[$r])
+              $arg = '-NoLogo -NoProfile -NonInteractive -File "{0}\peer.ps1" {1} {2} {3}' -f $root,$r,$attempt,$setupEnd
+              $procs[$r] = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $arg -Credential $cred -WorkingDirectory $root -PassThru
+            }
+            foreach ($r in $roles) {
+              if ((WaitFile "$root\$r\ready" $setupEnd) -cne $users[$r].SID.Value) { throw 'Unexpected peer SID' }
+            }
+            $stage = 'connect'
+            $start = [Environment]::TickCount64
+            $bindEnd = $start + 15000L; $end = $start + 25000L
+            Publish "$root\start" ([string]$start)
+            $port = [int](WaitFile "$root\rx\port" $bindEnd)
+            if ($port -lt 1 -or $port -gt 65535) { throw 'Bad listener port' }
+            Publish "$root\port" ([string]$port)
+            $stage = 'identity'
+            $marks = @{}
+            foreach ($r in $roles) {
+              [long[]]$m = (WaitFile "$root\$r\connected" $bindEnd).Split(',')
+              if ($m.Count -ne 3 -or $m[2] -lt $start -or $m[2] -ge $bindEnd) { throw 'Invalid connection stamp' }
+              $marks[$r] = $m
+              $peer = $procs[$r]
+              $proc = Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId=' + $peer.Id)
+              $token = Invoke-CimMethod -InputObject $proc -MethodName GetOwnerSid
+              $tcp = @(Get-NetTCPConnection -State Established -LocalAddress '127.0.0.1' -LocalPort $m[0] -RemoteAddress '127.0.0.1' -RemotePort $m[1] -OwningProcess $peer.Id)
+              if ($token.ReturnValue -ne 0 -or $token.Sid -cne $users[$r].SID.Value -or $tcp.Count -ne 1 -or $peer.HasExited) { throw 'OS peer mismatch' }
+            }
+            if ($marks.rx[0] -ne $port -or $marks.tx[1] -ne $port -or $marks.rx[1] -ne $marks.tx[0] -or $procs.rx.Id -eq $procs.tx.Id) { throw 'Connection mismatch' }
+            $bound = [Environment]::TickCount64
+            CheckTime $bindEnd
+            $stage = 'exchange'
+            Publish "$root\bound" $attempt
+            foreach ($r in $roles) {
+              if (-not $procs[$r].WaitForExit(25000) -or $procs[$r].ExitCode -ne 0) { throw 'Peer did not finish successfully' }
+              $done = [long](WaitFile "$root\$r\done" $end)
+              if ($done -lt $bound -or $done -ge $end) { throw 'Bad terminal time' }
+              EqualBytes ([IO.File]::ReadAllBytes("$root\$r\frame.bin")) $frame
+              $captured = [IO.File]::ReadAllBytes("$root\$r\ack.bin")
+              EqualBytes $captured $ack
+            }
+            CheckTime $end
+            $outcome = [ordered]@{
+              task='DF-PERSONAL-Q01-CLOUD-R1'; run_id=$env:GITHUB_RUN_ID; commit=$env:GITHUB_SHA; attempt=$attempt
+              environment='hosted_windows'; fixture='new_synthetic_only'; body_bytes=$body.Length; body_sha256=(Digest $body)
+              frame_bytes=$frame.Length; frame_sha256=(Digest $frame); ack_bytes=$ack.Length; ack_sha256=(Digest $ack)
+              ack_raw_base64=[Convert]::ToBase64String($captured); raw_files_matched=4; eof_both=$true
+              sender_pid=$procs.tx.Id; receiver_pid=$procs.rx.Id; os_sid_pid_tcp_bound=$true; distinct_nonadmin_peers=$true
+              sender_connect_ms=($marks.tx[2]-$start); receiver_connect_ms=($marks.rx[2]-$start); identity_ms=($bound-$start)
+              readback_ms=([Environment]::TickCount64-$start); strict_bind_ms=15000; strict_finish_ms=25000
+              retries=0; provider=$false; candidate=$false; original_host=$false; protected_custody=$false
+              personal_acceptance=$false; formal_acceptance=$false
+            }
+            if ($outcome.readback_ms -ge 25000) { throw 'Readback late' }
+          } finally {
+            $clean = $true
+            foreach ($p in $procs.Values) {
+              try {
+                if (-not $p.HasExited) { $p.Kill(); $null = $p.WaitForExit(5000) }
+                if (-not $p.HasExited) { $clean = $false }
+                $p.Dispose()
+              } catch { $clean = $false }
+            }
+            if ($created) {
+              try {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { $clean = $false }
+              } catch { $clean = $false }
+            }
+            foreach ($u in $users.Values) {
+              try {
+                Remove-LocalUser -SID $u.SID
+                if (Get-LocalUser | Where-Object { $_.SID -eq $u.SID }) { $clean = $false }
+              } catch { $clean = $false }
+            }
+            foreach ($s in $secrets.Values) { $s.Dispose() }
+            Write-Host "Q01_STAGE=$stage CLEANUP=$clean"
+            if (-not $clean) { throw 'Bounded cleanup unverified' }
+          }
+          $outcome['cleanup_checked'] = $true
+          Write-Host ('DF_Q01_RESULT=' + ($outcome | ConvertTo-Json -Compress))
