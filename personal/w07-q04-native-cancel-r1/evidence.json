@@ -1,0 +1,44 @@
+{
+  "schema": "df.w07.q04.cancel-followup.receipt.v1",
+  "adapter_r2": "172fad40ff1a136bf15e4bd9f49ff633ad2c7729",
+  "native_tested_commit": "9c219ba6876341d537a8bb45337b5c72004635dd",
+  "native": {
+    "status": "actual_hosted_windows",
+    "run": 49173031946,
+    "job": 151268027081,
+    "attempts": 1,
+    "cancel_calls": 1,
+    "state_at_return": "SPENT",
+    "same_request_terminal_win32": 995,
+    "fixture_cleanup_verified": true,
+    "delayed_pending_at_return": "not_observed",
+    "production_ports_bound": 0,
+    "exact_private_log": {
+      "bytes": 16449,
+      "sha256": "f2bcfd636e292c40050613635787cea4574a30c131f0c156d4bb0175338817a8",
+      "private_aem_readback": true
+    }
+  },
+  "synthetic": {
+    "status": "actual_linux_GCC_UBSan_replay",
+    "checks": 102,
+    "reentrant_calls_denied": 21,
+    "stdout_exact_sha256": "e449c8d55e4aa04fad2acf08a3909fe2f2565c33fcf10f83ebaa99bec4ce04be",
+    "retry_or_early_retirement": false,
+    "later_result_reexposed": false,
+    "private_source_replay": {
+      "bytes": 15609,
+      "sha256": "716893f701f1fb20a5be75459631c0a827d01422b8dc19852035589ad50b7014",
+      "private_aem_readback": true
+    }
+  },
+  "integration": {
+    "checklist": "carrier-integration-checklist.json",
+    "status": "NO_GO",
+    "production_ports_bound": 0
+  },
+  "fixture_revision_note": "The tested commit read the unchanged event member before retirement on this already-SPENT trace. In the current, unrun fixture source the direct request-member read is deferred until terminal verification and reap. This correction is not retroactively counted as Windows runtime coverage.",
+  "original_host_accessed": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}

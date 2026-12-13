@@ -57,8 +57,7 @@ static int run_once(void) {
     CHECK(result==DF_Q04_K_IO_UNKNOWN_R1 && got==0 && bytes_are(raw,sizeof(raw),0xA5));
     CHECK(owner.spent==1 && owner.operation_busy==0 && claim_calls==1 && f->consumed &&
           owner.context.cancel_requested && elapsed>=650);
-    CHECK(owner.context.reader==f->pin.reader && owner.context.event==f->pin.event &&
-          owner.context.request.hEvent==f->pin.event);
+    CHECK(owner.context.reader==f->pin.reader && owner.context.event==f->pin.event);
     was_pending=owner.context.state==DF_Q04_OVL_KERNEL_PENDING_R1;
     CHECK(was_pending || owner.context.state==DF_Q04_OVL_SPENT_R1);
     printf("Q04_R2_CANCEL_CUT returned=%s cancel_call=1\n",was_pending?"KERNEL_PENDING":"SPENT");
@@ -72,7 +71,8 @@ static int run_once(void) {
     terminal_error=GetLastError();
     CHECK(terminal_error==ERROR_OPERATION_ABORTED);
     CHECK(df_q04_k_pr44_try_reap_once_cut_r1(&owner));
-    CHECK(owner.context.state==DF_Q04_OVL_SPENT_R1 && owner.operation_busy==0);
+    CHECK(owner.context.state==DF_Q04_OVL_SPENT_R1 && owner.operation_busy==0 &&
+          owner.context.request.hEvent==f->pin.event);
     CHECK(df_q04_k_pr44_retire_after_private_disposition_r1(&owner));
     CHECK(bytes_are(owner.context.raw,sizeof(owner.context.raw),0) &&
           bytes_are((const BYTE *)&owner.context.request,sizeof(owner.context.request),0) &&
