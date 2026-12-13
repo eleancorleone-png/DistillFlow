@@ -1,0 +1,11 @@
+{
+  "scope": "independent_archive_only",
+  "verified_bytes_pins": 14,
+  "stable_day_one_baseline": true,
+  "independent_memory_negative_cases": 28,
+  "manifest_tamper_rejected": true,
+  "hold_rows": 5,
+  "dispatch": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}

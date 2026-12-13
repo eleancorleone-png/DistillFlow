@@ -1,0 +1,29 @@
+{
+  "archive_commit": "8fd0b3f644937bafbc4b5702e3eef5a8fafd56be",
+  "archive_objects": 11,
+  "authority": "unverified",
+  "contract_sha256": "6cefbd30a2979947dd15bd460ccbbfa0d904095f9bb2da7289d82d319f77c438",
+  "decision": "HOLD_NO_LINK",
+  "dispatch": false,
+  "enroll": false,
+  "evidence": {},
+  "finding": "REFERENCE_AND_FIXTURES_ONLY",
+  "formal_acceptance": false,
+  "history_current": "unverified",
+  "original_host": "not_run",
+  "personal_acceptance": false,
+  "program_sha256": "0128786f14c60b6583af25c458ab8d572dba9956528b95ef10b8e4e5e98e8a59",
+  "retry": false,
+  "scope": "offline_readonly_inventory",
+  "scope_note": "All extra input cases use test bytes only. No original supplied or probed.",
+  "sealed_backend_verified": false,
+  "test_sha256": "e709e0f7b85b06718afbf62b400b185ea21ba9e32dd05b1d1d66f6b53e80698b",
+  "tests": 61,
+  "unresolved": [
+    "q01_commissioned::d1::sealed::acquire",
+    "q01_commissioned::d1::sealed::consume",
+    "q01_commissioned::d1::sealed::read_current",
+    "q01_commissioned::d1::sealed::terminal",
+    "q01_commissioned::d1::sealed::finish"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "independent_offline_read_only",
+  "cases": 68,
+  "historical_disabled_references": 14,
+  "live_checks_verified": 0,
+  "all_supplied_references_still_hold": true,
+  "original_host_probed": false,
+  "acceptance": false
+}

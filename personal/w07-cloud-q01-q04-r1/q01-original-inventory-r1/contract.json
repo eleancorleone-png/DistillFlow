@@ -1,0 +1,64 @@
+{
+  "schema": "Q01.personal.readonly.inventory.r1",
+  "repo": "eleancorleone-png/DistillFlow",
+  "revision": "8fd0b3f644937bafbc4b5702e3eef5a8fafd56be",
+  "archive_sha256": {
+    ".handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5",
+    ".handoff/checkpoints/Q01-Commissioned-D1-20261212/receipt.json": "c8257830bbaa1c1fa866f846307450a071abb2e1118778b60e5a7484770ccacf",
+    ".handoff/checkpoints/Q01-Commissioned-D2-20261212/independent-evidence-field-map.json": "2ab041865768abf5d5e827b77c99c132169521ad75a33d53c9e2955b2b361295",
+    ".handoff/checkpoints/Q01-Commissioned-D2-20261212/read_window.inc": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4",
+    ".handoff/checkpoints/Q01-Commissioned-D2-20261212/receipt.json": "ab736a1783a69f71859c3abf73f6c516583708da35ba0a0e84e4e1d2dfffffb7",
+    ".handoff/checkpoints/Q01-Commissioned-D2-20261212/store-boundary-cold-review.json": "a6150be6511c35889934ed115ce818729875866dd276bce581ae8d8c6be415d7",
+    "personal/w07-cloud-q01-q04-r1/q01-fixture-join-r1/receipt.json": "545337137d538d573213a78fcc06f756e98aa536bee4e14782c4e4cb56411402",
+    "personal/w07-cloud-q01-q04-r1/q01-joined-r3/windows-receipt.json": "37d2398acfd7fae3b21fa49c915907010342de5d51fa5c2b572dbe01521adff8",
+    "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/cold-review.json": "825dde3997695b19441ed874974eb2df65c021af22d26a6ded1e49c82764a2e6",
+    "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/receipt.json": "d877b24176cdb649b0c53e6bf8ba31b2b9a2220c939294d8607cd16be4e45877",
+    "personal/w07-cloud-q01-q04-r1/q01-terminal-store-r1/windows-receipt.json": "b428bd668f9792d9862646192ebbc458aca28dae65251ef5dbc849b8514a2121"
+  },
+  "source_scope": "First six archive entries are D1/D2 reference material. Personal branch entries are fixtures and reviews only; no substitution or cross-run join.",
+  "namespace": "q01_commissioned::d1::sealed",
+  "unresolved": {
+    "acquire": {
+      "signature": "bool acquire(q18::lease&,stamp&) noexcept;",
+      "source": "D1:10–18,38–46,73–84",
+      "bind": "original lease/owner thread, reservation, observer pin, held objects, BEGIN, DB guard, worker and partial inventory",
+      "missing": "independently enrolled installer/trust root and originals, distinct authenticated observer/custodian"
+    },
+    "consume": {
+      "signature": "bool consume(const stamp&,const unsigned char*,size_t,const q01cc_signed_plan&,q18::enrollment&) noexcept;",
+      "source": "D1:19–20,56–66,85–97",
+      "bind": "held warrant bytes, reservation, deadline, exact enrollment/transport and nonzero nonce",
+      "missing": "authenticated signed records, fresh independent revocation and crash-durable atomic single-use with readback"
+    },
+    "read_current": {
+      "signature": "bool read_current(const q18::enrollment&,stamp&) noexcept;",
+      "source": "D1:21–22,67–71,98–106; D2:1–54",
+      "bind": "frozen stamp, reservation/warrant/enrollment, held VFS object, slot/endpoint/open generation/frequency; prior, before/after and monotone tick+QPC",
+      "missing": "authoritative held objects, live samples and post-consumption prior anchor under lock"
+    },
+    "terminal": {
+      "signature": "bool terminal(const stamp&,const q18::enrollment&,q01_controller*) noexcept;",
+      "source": "D1:23,107–115",
+      "bind": "same active attempt and controller; before/after readback; exact original ACK and Q01END02",
+      "missing": "native independent sender/effect observation and raw terminal custody"
+    },
+    "finish": {
+      "signature": "disposition finish(int,q01_controller*&) noexcept;",
+      "source": "D1:14–16,24–25,107–119",
+      "bind": "same lease/controller and outcome, reconciled partial inventory, handoff-time recheck and sealed release/takeover",
+      "missing": "real controller/custodian and durable final readback; failure before finish does not prove cleanup"
+    }
+  },
+  "read_only_first": {
+    "root": "Obtain independently verified installer/registrar delegation, Owner-approved trust pin source and effective role control.",
+    "history": "Obtain independently retained current reference outside joint restore control and original attempt/revocation/single-use history, or authenticate absence/genesis."
+  },
+  "restrictions": [
+    "explicit bytes in memory only, no discovery",
+    "no enrollment, signing, linked backend, native probes or dispatch",
+    "no installing absent roots or treating missing history as genesis",
+    "unknown outcome: read-only reconciliation of the existing attempt, no retry",
+    "terminal requires same held source; no restart reopen as proof"
+  ],
+  "decision": "HOLD_NO_LINK"
+}

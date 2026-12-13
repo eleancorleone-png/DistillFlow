@@ -1,0 +1,109 @@
+{
+  "all_archive_inputs_match": true,
+  "dispatch_authorized": false,
+  "formal_acceptance": false,
+  "lanes": [
+    {
+      "archive_inputs_match": true,
+      "checks": [
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/receipt.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/cold-review.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": ".handoff/checkpoints/Q01-Commissioned-D2-20261212/windows-object-receipt.md",
+          "status": "PIN_MATCH"
+        }
+      ],
+      "decision": "HOLD_NO_LINK",
+      "lane": "q01",
+      "required_next_original_observation": "Original sealed backend links its five storage primitives; exact registered roles, original approval and same-attempt protected terminal/ACK"
+    },
+    {
+      "archive_inputs_match": true,
+      "checks": [
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/receipt.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/cold-review.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/windows-sdk-parity-receipt.json",
+          "status": "PIN_MATCH"
+        }
+      ],
+      "decision": "HOLD_SOURCE_SCOPE",
+      "lane": "q02",
+      "required_next_original_observation": "Source-side scoping and approved original mapping; exact same-generation file/event and protected decoder input"
+    },
+    {
+      "archive_inputs_match": true,
+      "checks": [
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/windows-receipt.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/cold-review.json",
+          "status": "PIN_MATCH"
+        }
+      ],
+      "decision": "HOLD_NO_POSITIVE_FILE_LOSS",
+      "lane": "q03_file",
+      "required_next_original_observation": "Native positive LogBuffersLost with same-generation original FILE evidence and independent observation"
+    },
+    {
+      "archive_inputs_match": true,
+      "checks": [
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/windows-receipt.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/cold-review.json",
+          "status": "PIN_MATCH"
+        }
+      ],
+      "decision": "HOLD_NO_POSITIVE_RT_LOSS",
+      "lane": "q03_rt",
+      "required_next_original_observation": "Native positive RealTimeBuffersLost, strict raw mode/target proof and independent time/terminal observation"
+    },
+    {
+      "archive_inputs_match": true,
+      "checks": [
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/windows-receipt.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/cold-review.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+          "status": "PIN_MATCH"
+        },
+        {
+          "source": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+          "status": "PIN_MATCH"
+        }
+      ],
+      "decision": "HOLD_ORIGINAL_COMMISSIONING_DISABLED",
+      "lane": "q04",
+      "required_next_original_observation": "Registered original K/W identities, scoped single-use authority with revocation, same-object read lease and durable private original receipt"
+    }
+  ],
+  "original_host_probed": false,
+  "owner_resume_required": true,
+  "personal_acceptance": false,
+  "reference_commit": "8fd0b3f644937bafbc4b5702e3eef5a8fafd56be",
+  "release_authorized": false,
+  "scope": "PINNED_ARCHIVE_OFFLINE_ONLY"
+}

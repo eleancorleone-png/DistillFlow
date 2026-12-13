@@ -1,0 +1,9 @@
+{
+  "scope": "independent_actual_source_log_comparison",
+  "run": 49156680108,
+  "exact_exports_present": 8,
+  "native_sdk_verified": false,
+  "tdh_invoked": false,
+  "original_host_probed": false,
+  "gate": "HOLD_SOURCE_SCOPE"
+}

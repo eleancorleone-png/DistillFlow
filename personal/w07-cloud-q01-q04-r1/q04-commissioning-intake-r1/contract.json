@@ -1,0 +1,105 @@
+{
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "binding_ref_fields": [
+    "owner_scope_ref",
+    "frozen_release_ref",
+    "host_ref",
+    "boot_ref",
+    "attempt_ref",
+    "registry_ref"
+  ],
+  "digest_rule": "SHA256 canonical sorted compact ASCII JSON for binding; externally pinned SHA256 of exact packet bytes",
+  "gate_order": [
+    {
+      "evidence_refs": [
+        "registration",
+        "issuer",
+        "owner_scope_valid",
+        "revocation_head",
+        "valid_window",
+        "prior_outcome_readback"
+      ],
+      "gate": "R1.current_registration",
+      "missing": "HOLD_CURRENT_GRANT_UNBOUND"
+    },
+    {
+      "evidence_refs": [
+        "custodian",
+        "observer",
+        "executor",
+        "role_provisioning",
+        "actual_ordinary_distinct_identities",
+        "observer_readonly"
+      ],
+      "gate": "R2.K_and_W_role_roster",
+      "missing": "HOLD_ACTIVE_CUSTODY_OR_OBSERVER_UNBOUND"
+    },
+    {
+      "evidence_refs": [
+        "protected_parent",
+        "source_lease",
+        "held_parent_identity",
+        "unnamed_stream",
+        "no_writer_or_alias",
+        "effective_rights",
+        "leaf_delete_denied",
+        "parent_delete_child_denied"
+      ],
+      "gate": "R3.protected_parent_and_source_lease",
+      "missing": "HOLD_PROTECTED_PARENT_OR_EFFECTIVE_RIGHTS_UNBOUND"
+    },
+    {
+      "evidence_refs": [
+        "private_sink",
+        "independent_observer_reply",
+        "durable_originals",
+        "latest_head",
+        "retained_after_exit",
+        "recovery_readback"
+      ],
+      "gate": "R4.private_receipt_sink_and_observer_reply",
+      "missing": "HOLD_PRIVATE_ARCHIVE_OR_OBSERVER_ROUTE_UNBOUND"
+    }
+  ],
+  "input_shape": {
+    "binding": "exact six named digest fields",
+    "checks": "gate names mapped to {binding_sha256, refs, status: claimed_current}; absent gates HOLD",
+    "scope": "Q04/NC05/H1:original_windows_metadata_only",
+    "version": "DF-Q04-PERSONAL-READONLY-IMPORT-R1"
+  },
+  "legacy_auto_fill": false,
+  "legacy_disabled_empty_fields": [
+    "issuer.principal_ref",
+    "issuer.enrollment_ref",
+    "issuer.trust_anchor_ref",
+    "issuer.grant_ref",
+    "issuer.revocation_head_ref",
+    "issuer.consume_receipt_ref",
+    "issuer.original_readback_ref",
+    "custody.principal_ref",
+    "custody.protected_parent_ref",
+    "custody.seal_authority_ref",
+    "observer.principal_ref",
+    "observer.receipt_ref",
+    "observer.lease_ref",
+    "observer.held_object_ref"
+  ],
+  "originals_path_git_sha1_sha256_bytes": [
+    [
+      ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "2f961da101a291754a1ea449a44843b2acc159dc",
+      "ba5c32bed60102180afc93aacd29137c16a3e4aa459a48ee2b1ca1546b94b6bf",
+      2171
+    ],
+    [
+      ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+      "6f4c95a21af00fe240ee99270371af2501802108",
+      "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363",
+      1442
+    ]
+  ],
+  "reference_rule": "64 lowercase nonzero hex, never names, paths, handles, account aliases or live credentials",
+  "scope": "Q04/NC05/H1:original_windows_metadata_only",
+  "trust_limit": "references only, no live validation or authorization; no new evidence inferred from historical gaps",
+  "version": "DF-Q04-PERSONAL-READONLY-IMPORT-R1"
+}

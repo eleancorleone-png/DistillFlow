@@ -1,0 +1,29 @@
+{
+  "gate": "HOLD_SOURCE_SCOPE",
+  "allow_capture": false,
+  "acceptance": false,
+  "kernel": "not_run",
+  "tdh_query": "not_run",
+  "authenticated": false,
+  "source_proven": false,
+  "handle_identity": "unverified",
+  "sdk": "not_checked",
+  "auto_retry": false,
+  "basis": {
+    "49151720078": "4827724941951b9b4975c801e53f8343af7ff8ec22f7550e67d4f564c6fcf23b",
+    "49154176572": "bf1b7268bdfe83d06c9bf85ba746a52808beb11bf7a737284097ab631130244e",
+    "49149590512": "4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb"
+  },
+  "prior_receipts_rehashed": 3,
+  "synthetic_counts": {
+    "fixed_exports_only": 2,
+    "invalid_or_unavailable": 29,
+    "different_abi": 3,
+    "recheck_build": 1,
+    "missing_exports": 11,
+    "non_windows_refused": 1
+  },
+  "tests": 47,
+  "program_sha256": "ae22599140a3cb1897cbf7c203db90954cf7cd69392152d6fafc500bbf5b61bc",
+  "native_run_in_this_test": false
+}

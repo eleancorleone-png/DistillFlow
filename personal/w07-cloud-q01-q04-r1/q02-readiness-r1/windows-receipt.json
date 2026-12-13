@@ -1,0 +1,25 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49156680108",
+  "job_id": 151215782941,
+  "receipt": {
+    "acceptance": false,
+    "allow_capture": false,
+    "authenticated": false,
+    "auto_retry": false,
+    "comparison": "fixed_exports_only",
+    "gate": "HOLD_SOURCE_SCOPE",
+    "handle_identity": "unverified",
+    "kernel": "not_run",
+    "manifest": "{\"attempt\":\"1e59012920534b8a97a3da8b10e33a84\",\"basis\":{\"49149590512\":\"4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb\",\"49151720078\":\"4827724941951b9b4975c801e53f8343af7ff8ec22f7550e67d4f564c6fcf23b\",\"49154176572\":\"bf1b7268bdfe83d06c9bf85ba746a52808beb11bf7a737284097ab631130244e\"},\"domain\":\"hosted_r1\",\"program_sha256\":\"ae22599140a3cb1897cbf7c203db90954cf7cd69392152d6fafc500bbf5b61bc\",\"schema\":\"DF-Q02-CAPS-1\",\"surface\":{\"exports\":{\"kernel32.dll!GetFileInformationByHandleEx\":\"present\",\"kernel32.dll!ReOpenFile\":\"present\",\"sechost.dll!CloseTrace\":\"present\",\"sechost.dll!OpenTraceFromBufferStream\":\"present\",\"sechost.dll!OpenTraceFromFile\":\"present\",\"sechost.dll!ProcessTrace\":\"present\",\"sechost.dll!ProcessTraceAddBufferToBufferStream\":\"present\",\"tdh.dll!TdhGetManifestEventInformation\":\"present\"},\"native_machine\":34404,\"pointer_bytes\":8,\"process_machine\":0,\"version_log\":[10,0,26100]}}",
+    "native_x64_reported": true,
+    "original_host": "not_run",
+    "report_sha256": "e85162a915c8f77386145d619d0d1c77700adfe8e1a895b340cbec63a712d0a2",
+    "run": "49156680108",
+    "same_logged_build": true,
+    "sdk": "not_checked",
+    "sha": "86f87e6de5c34e0d0259b4eb93c6767c475254cc",
+    "source_proven": false,
+    "tdh_query": "not_run",
+    "unavailable": []
+  }
+}

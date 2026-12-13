@@ -1,0 +1,76 @@
+{
+  "version": "W07-FOUR-LANE-PREFLIGHT-R1",
+  "snapshot": "8fd0b3f644937bafbc4b5702e3eef5a8fafd56be",
+  "files": [
+    {
+      "lane": "q01",
+      "path": "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/receipt.json",
+      "sha256": "d877b24176cdb649b0c53e6bf8ba31b2b9a2220c939294d8607cd16be4e45877"
+    },
+    {
+      "lane": "q01",
+      "path": "personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/cold-review.json",
+      "sha256": "825dde3997695b19441ed874974eb2df65c021af22d26a6ded1e49c82764a2e6"
+    },
+    {
+      "lane": "q01",
+      "path": ".handoff/checkpoints/Q01-Commissioned-D2-20261212/windows-object-receipt.md",
+      "sha256": "10a82c92f673782f133e262525bcddac10bd04ef6a57d96ca20d58f72ce1e1da"
+    },
+    {
+      "lane": "q02",
+      "path": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/receipt.json",
+      "sha256": "f1e84edeca8d3891be23ccc9520f021a21eb129c5761f13fcbb6628802cd7914"
+    },
+    {
+      "lane": "q02",
+      "path": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/cold-review.json",
+      "sha256": "dcd68ded3bf8ec89a2c2e122a86b4980a27e8a65582c63f841c1a08ebe00d88b"
+    },
+    {
+      "lane": "q02",
+      "path": "personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/windows-sdk-parity-receipt.json",
+      "sha256": "144b89aa9f737dfb08960e66248a668f6aaa4f0efbc6827d4c6aacd0547bd14c"
+    },
+    {
+      "lane": "q03_file",
+      "path": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/windows-receipt.json",
+      "sha256": "1c5baba27f0061b4769a3f22e4ef8f6ce317cbcb7c785e3ad1971496511e4bc0"
+    },
+    {
+      "lane": "q03_file",
+      "path": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/cold-review.json",
+      "sha256": "36e5711f915f28933c27e99239b1d1a1bac32f96f126a278c6f5f479aa49b91b"
+    },
+    {
+      "lane": "q03_rt",
+      "path": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/windows-receipt.json",
+      "sha256": "7830954ce5c08feac8ba4984a6e2f1a7f2895bb4ca8134fbf4488f1c9cdef2df"
+    },
+    {
+      "lane": "q03_rt",
+      "path": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/cold-review.json",
+      "sha256": "e64a123561872d0dde3e43fa6f41fada4a91d252c6acb02abc26158a4d73f591"
+    },
+    {
+      "lane": "q04",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/windows-receipt.json",
+      "sha256": "436b0c6405b614c64430c9e53d68b4fab262d8b58ed1b1d4dfe1139abb421922"
+    },
+    {
+      "lane": "q04",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/cold-review.json",
+      "sha256": "81b5221e517a14db6813baf3584c2afd89c286da47e803281e6bea57377a5d81"
+    },
+    {
+      "lane": "q04",
+      "path": ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "sha256": "ba5c32bed60102180afc93aacd29137c16a3e4aa459a48ee2b1ca1546b94b6bf"
+    },
+    {
+      "lane": "q04",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+      "sha256": "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363"
+    }
+  ]
+}
