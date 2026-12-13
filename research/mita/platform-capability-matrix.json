@@ -1,0 +1,209 @@
+{
+  "schema": "df.mita.c2c5.public_capability_control_matrix.v1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "research_lanes": [
+    "C2",
+    "C5"
+  ],
+  "evidence_scope": "Primary public documentation only; no vendor account, console, runtime endpoint, Windows host, procurement or repository writes.",
+  "formal_binding": "UNKNOWN",
+  "formal_binding_policy": "No Q04 acceptance assertion is credited; A must provide exact frozen IDs and preserved predicates. D must bind each proposed composition to those predicates and B's explicit adversary. These are capability comparators, not a selection.",
+  "status_legend": {
+    "PUBLIC_DOCUMENTED": "Vendor/spec text supports only the stated property and preconditions.",
+    "INFERENCE": "Design implication, not an observed undocumented implementation.",
+    "UNKNOWN": "Missing binding, data, deployment or verified control.",
+    "NOT_RUN": "No runtime verification."
+  },
+  "common_gate": {
+    "official_evidence": [
+      "RFC9334-10.2",
+      "WIN-WEF-COVERAGE"
+    ],
+    "coverage": "Mandatory gating is pass/fail/unknown before weighted C7 comparison. No credit from feature name, percentage, or an archivable post-effect receipt.",
+    "before_effect": "Name the actual protected resource that cannot be used directly behind the gate; prove freshness, same attempt, revocation/consumption at the contract-defined effect point and fail-closed on unavailable authority. Cross this only with approved bounds; test pre-effect refusal via inert state-machine behavior, not exploit reproduction.",
+    "observation": "Bind the observation to the actual same-attempt transition, authenticate source and exact original at retention/readback, record sequence/current head and gaps. Identify claims outside the measuring boundary; successful writes to an external store are not proof of event occurrence or completeness.",
+    "recovery": "Map actual update, policy/allow-list, signing, use, rotation, tenant/resource deletion, clock/network, backup/restore and recovery quorum actors. Detect disappearance and stale or incomparable authoritative state independently; fail closed rather than silently re-enroll.",
+    "economics": "Public prices/features do not prove a project has no incremental cost. For each reference costs, entitlement and operator/quorum availability for this user are UNVERIFIED; nothing is acquired."
+  },
+  "references": [
+    {
+      "id": "WIN-VBS-TPM",
+      "title": "Windows VBS enclave with TPM-rooted attestation",
+      "public_preconditions": "Windows 11 Build 26100.2314 or later or Windows Server 2025 or later for the documented VBS enclave path; VBS is needed; SDK and signing prerequisites and suitable host hardware/firmware must be checked. The documented Azure VBS attestation protocol needs TPM evidence. Project's host build/settings/privileges/entitlement are UNKNOWN.",
+      "domain": "One Windows execution host can add a hardware/hypervisor-backed boundary; that alone does not show independent policy, verification and recovery governance.",
+      "public_capability": "Isolated workload memory and an attestation protocol for boot/security state and enclave-generated key. The protocol's verifier challenge is not a Q04 action observation.",
+      "control": {
+        "identity": "TPM evidence, measured boot chain, enclave report/identity, verifier appraisal; separate relying-party appraisal and reference-value ownership matter.",
+        "administrator": "Isolation limits host-app access but does not by itself displace authority over boot/update policies, accepted reference values or evidence inputs.",
+        "recovery_and_deletion": "TPM clear loses created TPM-associated keys. Establish an independently authorized re-enrollment/reset behavior, fresh epoch and fail-closed rules for lost continuity; not validated on project host."
+      },
+      "pre_effect_gate": "PARTIAL_REFERENCE_ONLY: attestation is an input to a separate resource gate, not a substitute for that gate or proof of revocation/consumption at effect.",
+      "observation": "NOT_PROVIDED_BY_REFERENCE: measured boot and enclave identity do not authenticate arbitrary original host output or prove an action took effect.",
+      "evidence": [
+        "WIN-VBS",
+        "WIN-AZ-ATP",
+        "WIN-TPM-CLEAR",
+        "RFC9334-10.2"
+      ],
+      "economic_status": "UNVERIFIED",
+      "actual_runtime": "NOT_RUN",
+      "formal_mapping": "UNKNOWN"
+    },
+    {
+      "id": "AWS-NITRO-KMS",
+      "title": "AWS Nitro Enclaves plus KMS attestation conditions",
+      "public_preconditions": "Requires supported Nitro-based EC2 parent and AWS KMS/IAM for the shown key governance. Vendor lists Linux or Windows 2016+ parent under supported configurations; this is not native portability to a standalone Windows host. Region, instance, entitlement and tenancy UNKNOWN.",
+      "domain": "Provider-backed isolate plus managed key service; EC2 parent admin, KMS key-policy controllers and cloud account owners are distinct actors in the design, but actual separation is not automatic.",
+      "public_capability": "Attestation can restrict selected cryptographic access to qualifying enclave measurements; parent instance root/admin cannot access enclave memory per vendor documentation.",
+      "control": {
+        "identity": "AWS attestation evidence and selected measured fields map to the reported enclave; KMS key policy still identifies callers and allowed recipient attestation.",
+        "administrator": "Authorized key-policy controller can change policy. The vault or resource administrator need not hold exported keys to control whether a decrypt/release gate is available.",
+        "recovery_and_deletion": "Authorized policy can disable a key or schedule deletion. Enclave has no persistent storage, interactively accessible endpoint or external networking; persistent state depends on an explicitly separately controlled backing mechanism."
+      },
+      "pre_effect_gate": "PARTIAL_REFERENCE_ONLY: gating eligible key use can precede the particular operation that intrinsically depends on that key; does not force mediation of unrelated Windows effects or validate arbitrary Q04 freshness predicates.",
+      "observation": "NOT_PROVIDED_BY_REFERENCE: claims from host-provided inputs and external side effects still need an independently bound observing path and retained originals.",
+      "evidence": [
+        "AWS-NITRO",
+        "AWS-KMS-ATTEST",
+        "AWS-KMS-POLICY",
+        "AWS-KMS-DELETE"
+      ],
+      "economic_status": "UNVERIFIED; vendor notes standard EC2 and other AWS services are billed even without an incremental Nitro Enclaves feature charge.",
+      "actual_runtime": "NOT_RUN",
+      "formal_mapping": "UNKNOWN"
+    },
+    {
+      "id": "AZURE-CONFIDENTIAL-LEDGER",
+      "title": "Azure Confidential Ledger transaction receipts and resource controls",
+      "public_preconditions": "Azure subscription/instance and authenticated access (Entra ID or certificate and ledger role); observer needs pinned ledger trust and authorized lookup. Resource SKU, region, provider policy, permissions and data retention for project UNKNOWN.",
+      "domain": "Hosted service can separate ledger users from local Windows admins, but it is customer-managed within the Azure subscription unless custody controls are actually assigned elsewhere.",
+      "public_capability": "Ledger receipt supports independent verification that a specified transaction was committed. Public and private ledger types and managed regional redundancy are vendor-described.",
+      "control": {
+        "identity": "Data-plane identity, service/network identity trust root and independent verifier; commit origin is not the same as native event origin.",
+        "administrator": "Control-plane administrators can manage instances; separately audit resource control, data-plane writers, reader, subscription authority and recovery.",
+        "recovery_and_deletion": "Provider documents regional recovery features and hard deletion of the ledger resource. A valid old receipt can survive independently but does not provide availability nor an authoritative latest head on its own."
+      },
+      "pre_effect_gate": "NOT_PROVIDED_FOR_Q04_BY_REFERENCE: a commit receipt is post-commit data proof; requiring commitment before effect would be a separate composed mediator whose direct alternative paths must be excluded.",
+      "observation": "PARTIAL_REFERENCE_ONLY: proves inclusion/content integrity for supplied data, not truth, completeness or contemporaneity of the source event.",
+      "evidence": [
+        "AZ-LEDGER",
+        "AZ-LEDGER-RECEIPT",
+        "AZ-LEDGER-USERS"
+      ],
+      "economic_status": "UNVERIFIED",
+      "actual_runtime": "NOT_RUN",
+      "formal_mapping": "UNKNOWN"
+    },
+    {
+      "id": "AWS-S3-OBJECT-LOCK",
+      "title": "S3 Object Lock compliance retention (version-scoped WORM)",
+      "public_preconditions": "Versioning plus Object Lock general-purpose bucket, actual Compliance mode, retention period, precise object version and authenticated read/gov policy. Account authority, region and entitlement UNKNOWN.",
+      "domain": "Hosted immutable retention for object versions; account, encryption-key, reader and anchoring/control-plane governance can remain common and must be checked.",
+      "public_capability": "During Compliance retention a protected object version cannot be deleted by ordinary authorized users including account root. A protected version does not prevent new versions or delete markers.",
+      "control": {
+        "identity": "Writers, retention configurators, readers, account controllers, and exact protected version are distinct fields, not intrinsically distinct actors.",
+        "administrator": "Repository or link to newest version is not approved original version; verify version-specific identity and a separate trusted checkpoint.",
+        "recovery_and_deletion": "Vendor documents deleting the associated AWS account as the route for deletion before retention expiry. Key availability and independently authorized readback are separate from locked bytes."
+      },
+      "pre_effect_gate": "NOT_PROVIDED_FOR_Q04_BY_REFERENCE: retention can protect artifacts after write, not mediate local process launch or one-time authorization.",
+      "observation": "PARTIAL_REFERENCE_ONLY: preserves a version after entry; cannot prove who correctly observed an event or whether an omitted native event happened.",
+      "evidence": [
+        "AWS-S3-LOCK",
+        "AWS-S3-CONFIG"
+      ],
+      "economic_status": "UNVERIFIED",
+      "actual_runtime": "NOT_RUN",
+      "formal_mapping": "UNKNOWN"
+    },
+    {
+      "id": "AZURE-MANAGED-HSM",
+      "title": "Azure Key Vault Managed HSM, local RBAC and guarded recovery",
+      "public_preconditions": "Azure Managed HSM instance, appropriate data/control role and key algorithm. Public supported key table lists RSA, approved EC curves and symmetric types; it does not list Ed25519. If the frozen Q04 form mandates Ed25519, do not substitute a listed algorithm; exact Q04 algorithm predicate and compatible provider protocol are UNKNOWN.",
+      "domain": "Managed HSM protects keys; actual Admin/User/Officer control, cloud control plane, signer API policy, and security-domain recovery keyholders must be independently governed.",
+      "public_capability": "HSM-protected cryptographic operations and local role controls, including per-key scope; backed up security domain and recovery roles.",
+      "control": {
+        "identity": "Azure RBAC at control plane is separate from data-plane local RBAC; permitted signing key use must be bound by a contract-approved authorization decision, not treated as the decision.",
+        "administrator": "Local Managed HSM Administrator covers security domain and role management; crypto roles govern key operations. Role labels do not prove holder separation or quorum non-collusion.",
+        "recovery_and_deletion": "Same security domain is needed for full restore; deployer must govern recovery material/quorum and any backup key independently. Purge protection, if configured, prevents permanent deletion until the protected interval ends; loss/unavailability still needs a fail-closed rule."
+      },
+      "pre_effect_gate": "PARTIAL_REFERENCE_ONLY: cryptographic authorization can gate a dependent step, not arbitrary actual effects; signer validity, one-use grant and policy revocation need separate implementation evidence.",
+      "observation": "NOT_PROVIDED_BY_REFERENCE: not an independent execution observer or original evidence store by itself.",
+      "evidence": [
+        "AZ-HSM-KEYS",
+        "AZ-HSM-ROLES",
+        "AZ-HSM-BACKUP",
+        "AZ-HSM-RELIABILITY"
+      ],
+      "economic_status": "UNVERIFIED",
+      "actual_runtime": "NOT_RUN",
+      "formal_mapping": "UNKNOWN"
+    }
+  ],
+  "exclusion_witnesses": [
+    {
+      "id": "X1_BOOT_PUBLIC",
+      "primary": [
+        "WIN-AZ-ATP",
+        "RFC9334-10.2"
+      ],
+      "documented_fact": "Attestation is bound to measured state and a verifier challenge; RFC warns a fresh challenge does not establish age of every underlying claim.",
+      "decision": "Do not directly substitute for actual execution, revocation current-at-effect, original Q04 observation or custody."
+    },
+    {
+      "id": "X2_LOG_LIFECYCLE",
+      "primary": [
+        "AZ-LEDGER",
+        "AZ-LEDGER-RECEIPT",
+        "AWS-S3-LOCK",
+        "AWS-S3-CONFIG"
+      ],
+      "documented_fact": "Commit or WORM proofs preserve distinct accepted data with typed limits; Azure resource hard-delete and S3 account deletion/version semantics remain explicit.",
+      "decision": "Do not directly substitute for live independent availability, authenticated provenance/completeness, or correct gate invocation."
+    },
+    {
+      "id": "X3_REMOTE_OBSERVER_COVERAGE",
+      "primary": [
+        "WIN-WEF-COVERAGE"
+      ],
+      "documented_fact": "Microsoft documents local event-log overwrite while disconnected, with loss that the collector may not be notified of.",
+      "decision": "Independent transport or remote receiver alone is not complete independent observation or pre-effect admission."
+    },
+    {
+      "id": "X4_KEY_GOVERNANCE",
+      "primary": [
+        "AWS-KMS-POLICY",
+        "AZ-HSM-ROLES",
+        "AZ-HSM-BACKUP"
+      ],
+      "documented_fact": "KMS key policy is mutable by actors allowed to change it; HSM roles separate but govern crypto use, role management and recovery.",
+      "decision": "Don't substitute key non-exportability, provider branding or labels for operational policy independence."
+    }
+  ],
+  "sources": {
+    "WIN-VBS": "https://learn.microsoft.com/en-us/windows/win32/trusted-execution/vbs-enclaves",
+    "WIN-AZ-ATP": "https://learn.microsoft.com/en-us/azure/attestation/virtualization-based-security-protocol",
+    "WIN-TPM-CLEAR": "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm",
+    "RFC9334-10.2": "https://www.rfc-editor.org/rfc/rfc9334.html#section-10.2",
+    "WIN-WEF-COVERAGE": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection",
+    "AWS-NITRO": "https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html",
+    "AWS-KMS-ATTEST": "https://docs.aws.amazon.com/kms/latest/developerguide/cryptographic-attestation.html",
+    "AWS-KMS-POLICY": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html",
+    "AWS-KMS-DELETE": "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html",
+    "AZ-LEDGER": "https://learn.microsoft.com/en-us/azure/confidential-ledger/overview",
+    "AZ-LEDGER-RECEIPT": "https://learn.microsoft.com/en-us/azure/confidential-ledger/write-transaction-receipts",
+    "AZ-LEDGER-USERS": "https://learn.microsoft.com/en-us/azure/confidential-ledger/choose-how-to-manage-ledger-users",
+    "AWS-S3-LOCK": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "AWS-S3-CONFIG": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html",
+    "AZ-HSM-KEYS": "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details",
+    "AZ-HSM-ROLES": "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/built-in-roles",
+    "AZ-HSM-BACKUP": "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/backup-restore",
+    "AZ-HSM-RELIABILITY": "https://learn.microsoft.com/en-us/azure/reliability/reliability-managed-hsm"
+  },
+  "next_status": {
+    "candidate_selected": false,
+    "live_entitlement_verified": false,
+    "native_windows": "NOT_RUN",
+    "independent_environment": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}
