@@ -24,9 +24,15 @@ BOOL df_q04_ovl_claim_existing_transport_r1(const struct df_q04_ovl_pin_r1 *pin,
     /* Fixture-only link adapter, not the live K port. */
     if(!f || !f->enabled || f->consumed || pin!=&f->pin || ctx!=f->ctx ||
        ctx->state!=DF_Q04_OVL_SPENT_R1 ||
-       (!f->allow_open_writer_for_timeout && f->writer) ||
-       !GetNamedPipeInfo(pin->reader,&flags,NULL,NULL,&instances) ||
-       flags!=PIPE_SERVER_END || instances!=1) return FALSE;
+       (!f->allow_open_writer_for_timeout && f->writer)) return FALSE;
+    SetLastError(0);
+    {
+        const BOOL info=GetNamedPipeInfo(pin->reader,&flags,NULL,NULL,&instances);
+        const DWORD error=info?0:GetLastError();
+        printf("Q04_PIPE_INFO info=%u flags=%lu max_instances=%lu error=%lu\n",
+            (unsigned)info,(unsigned long)flags,(unsigned long)instances,(unsigned long)error);
+        if(!info || flags!=PIPE_SERVER_END || instances!=1) return FALSE;
+    }
     f->consumed=TRUE;
     return TRUE;
 }
@@ -134,6 +140,9 @@ static int take_case(DWORD size,BOOL enabled,BOOL timeout,
     result=df_q04_capture_overlapped_eof_once_r1(f->ctx,&f->pin,&out);
     elapsed=GetTickCount64()-start;
     pending=f->ctx->state==DF_Q04_OVL_KERNEL_PENDING_R1;
+    if(f->consumed!=enabled)
+        printf("Q04_CLAIM_MISMATCH name=%s result=%u state=%u consumed=%u expected=%u\n",
+            label,(unsigned)result,(unsigned)f->ctx->state,(unsigned)f->consumed,(unsigned)enabled);
     CHECK(f->consumed==enabled);
     if(timeout) {
         CHECK(result==DF_Q04_OVL_DEADLINE_R1 || result==DF_Q04_OVL_PENDING_HOLD_R1);
