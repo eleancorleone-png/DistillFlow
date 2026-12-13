@@ -1,0 +1,65 @@
+{
+  "review_id": "MITA-R1-INDEPENDENT-COLD-REVIEW-001",
+  "scope": "offline fixed research evidence only, no remediation",
+  "reviewed_commit": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+  "original_baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "reviewer_streams": [
+    "primary-contract-and-provenance",
+    "exact-fixed-offline-reproduction",
+    "assumptions-and-formal-screening"
+  ],
+  "verdict": "BOUNDED_OFFLINE_PASS_WITH_FINDINGS__NO_FORMAL_PROMOTION",
+  "documentary_verification": {
+    "source_blobs": "14/14",
+    "contract_citations": "44/44",
+    "oracle_source_pins": "15/15",
+    "formal_candidates": "0/7"
+  },
+  "independent_replay": {
+    "sha256_manifest": "13/13",
+    "git_blob_digests_including_manifest": "14/14",
+    "cases": "10/10",
+    "assertions": "70/70",
+    "exit_code": 0,
+    "stdout_bytes": 3485,
+    "stdout_sha256": "e24f32d2499946b402a9df808ae584695a15db56b6a9dccfd65e282c29b33efd",
+    "effect_dispatches": 0,
+    "notes": "README and status are pinned by the frozen commit but not counted in the SHA list. Fixed output matches archived bytes."
+  },
+  "findings": [
+    {
+      "id": "MITA-R1-IR-B01",
+      "scope": "blocks A-07 generalization, not fixed replay",
+      "source": "model/mita-e0-evaluator-r1.js#L36-L55",
+      "finding": "If current authorization or consumption is unproven, the model can return UNKNOWN before retaining a separately independently proven past violation. Formal verdict precedence in R3 applies independently of unknown per-event attribution; R4 preserves it. The fixed replay does not include the combination.",
+      "close_condition": "Keep the fixed-fixture claim narrow; separately authorized generalization must preserve the independently proven historical finding independently of the current authorization assessment."
+    },
+    {
+      "id": "MITA-R1-IR-B02",
+      "scope": "blocks exact-one and formal equivalence claims beyond the fixed model",
+      "source": "model/mita-e0-evaluator-r1.js#L45-L61; REC2",
+      "finding": "REC2's observed first-effect classification is not general proof that exactly one effect occurred throughout the attempt. The model supplies no independent count/deduplication and evidence excluding later effects.",
+      "close_condition": "Limit the classification to the modeled fixture; general strict exactly-one claims require independently verified count, coverage and closure."
+    },
+    {
+      "id": "MITA-R1-IR-N01",
+      "scope": "nonblocking documentary clarification",
+      "source": "original-contract-matrix.json A-01/A-03/A-07",
+      "finding": "Directly cite overall R3/R4 precedence, separate per-event attribution from overall verdict, and describe independent observation of actual execution rather than infer independent authority controls the executor itself."
+    }
+  ],
+  "unverified": [
+    "complete V1 PRD and expanded Q04 signing original",
+    "actual independent control/recovery domain, original Windows effect and protected raw readback",
+    "architecture eligibility and novelty beyond the bounded literature sample"
+  ],
+  "independent_review_completed": true,
+  "review_scope_independence_not_runtime_independence": true,
+  "native_windows_verification": "not_run",
+  "actual_independent_environment_verification": "not_run",
+  "remediation_started": false,
+  "q04_personal_execution_paused": true,
+  "q04_resume_authorized": false,
+  "integration_authorized": false,
+  "formal_acceptance": false
+}
