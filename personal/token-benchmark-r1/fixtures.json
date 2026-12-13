@@ -1,0 +1,38 @@
+[
+  {
+    "id":"zh-short",
+    "before":"仅修复 README.md 的标题，不改示例。\n",
+    "after":"仅修复 README.md 的标题，不改示例。\n待办：检查目录链接。",
+    "markers":{"constraint":"不改示例","file":"README.md","unfinished":"待办：检查目录链接"}
+  },
+  {
+    "id":"en-edit",
+    "before":"Investigate the intermittent lookup delay in src/cache.py. Keep the public interface intact; do not change TTL=30s. Compare the local trace to the reference trace, include any key collisions and retain the empty-input test.\nStatus: waiting for a fixture.\nPending: measure p95 and report sample size.",
+    "after":"Investigate the intermittent lookup delay in src/cache.py. Keep the public interface intact; do not change TTL=30s. Compare the local trace to the reference trace, include any key collisions and retain the empty-input test.\nStatus: fixture ready, benchmarks not run.\nPending: measure p95 and report sample size.",
+    "markers":{"constraint":"do not change TTL=30s","file":"src/cache.py","unfinished":"Pending: measure p95 and report sample size"}
+  },
+  {
+    "id":"code-crlf",
+    "before":"修改 src/parse.py；不能使用 float。\r\nfrom decimal import Decimal\r\n\r\ndef price(text):\r\n    if text is None:\r\n        return None\r\n    return Decimal(text)\r\n",
+    "after":"修改 src/parse.py；不能使用 float。\r\nfrom decimal import Decimal\r\n\r\ndef price(text):\r\n    if text is None:\r\n        return None\r\n    return Decimal(text)\r\n# TODO: test Decimal('0.01')\r\n",
+    "markers":{"constraint":"不能使用 float","file":"src/parse.py","unfinished":"TODO: test Decimal('0.01')","indent":"    if text is None:\r\n        return None"}
+  },
+  {
+    "id":"zh-structured",
+    "before":{"任务":"重现换机后索引丢失","范围":["只读备份","不得覆盖原件"],"输入":"样本/快照-03.json","结果":{"索引":null,"历史记录":"未检查"},"待办":["核对版本","检查重复记录","补齐恢复验证"]},
+    "after":{"任务":"重现换机后索引丢失","范围":["只读备份","不得覆盖原件"],"输入":"样本/快照-03.json","结果":{"索引":false,"历史记录":"已恢复 17 条"},"待办":["核对版本","检查重复记录","补齐恢复验证"]},
+    "markers":{"constraint":"不得覆盖原件","file":"样本/快照-03.json","unfinished":"补齐恢复验证","number":"已恢复 17 条","status":"false"}
+  },
+  {
+    "id":"en-structured",
+    "before":{"task":"Track async fixture cleanup in a disposable working directory.","file":"tests/test_store.py","constraints":["No network access","Preserve exit status 17","Leave external paths untouched"],"results":{"linux":"pending","windows":"not_run"},"open":["Add a stale-handle case","Verify the unchanged source hash"],"threshold":{"milliseconds":250,"retries":0}},
+    "after":{"task":"Track async fixture cleanup in a disposable working directory.","file":"tests/test_store.py","constraints":["No network access","Preserve exit status 17","Leave external paths untouched"],"results":{"linux":"passed","windows":"not_run"},"open":["Add a stale-handle case","Verify the unchanged source hash"],"threshold":{"milliseconds":250,"retries":0}},
+    "markers":{"constraint":"No network access","file":"tests/test_store.py","unfinished":"Add a stale-handle case","status":"not_run","number":"250"}
+  },
+  {
+    "id":"code-structured",
+    "before":{"task":"验证 HTTP 响应和类型定义一致","path":"src/types.ts","sample":["type State = 'pending' | 'done' | null;","function valid(x: string): boolean {","  return x === 'done';","}"],"constraints":["不改 API v2","禁止将 null 视为 done"],"pending":["TODO: add null case","检查严格模式"],"errors":["E_BAD_STATE"]},
+    "after":{"task":"验证 HTTP 响应和类型定义一致","path":"src/types.ts","sample":["type State = 'pending' | 'done' | null;","function valid(x: string): boolean {","  return x === 'done' || x === 'pending';","}"],"constraints":["不改 API v2","禁止将 null 视为 done"],"pending":["TODO: add null case","检查严格模式"],"errors":["E_BAD_STATE"]},
+    "markers":{"constraint":"禁止将 null 视为 done","file":"src/types.ts","unfinished":"TODO: add null case","code":"  return x === 'done' || x === 'pending';"}
+  }
+]
