@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "raw_output_exact": true,
+  "hashes": {
+    "mita-e0-evaluator-r1.js": "1350afb5271c92f5dd9ab28cb086ca12bcfee052ceee000c94eca6b98833fc2d",
+    "mita-e0-replay-r1.js": "96c76169adc96829e91ec7f9f7282b0d490072dbf7632f2ba4d6be6e8d7d80a3",
+    "mita-e0-fixtures-r1.json": "fe9d28291742a6174895b0fda4dfaa3eed1a2b746c06fbb43e087f69fe19fcae",
+    "mita-e0-stdout-r1.json": "e24f32d2499946b402a9df808ae584695a15db56b6a9dccfd65e282c29b33efd"
+  },
+  "cases": 10,
+  "checks": 70,
+  "process": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.24.0"
+  },
+  "one_sample": {
+    "elapsed_ns": 27258132,
+    "heap_bytes_before": 8142104,
+    "heap_bytes_after": 9849552
+  },
+  "resource_scope": "One cloud-Linux process sample; process heap includes harness and JavaScript runtime. Not a production/native benchmark or quota measure."
+}
