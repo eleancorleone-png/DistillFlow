@@ -1,0 +1,47 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49154297670",
+  "job_id": 151208116534,
+  "receipt": {
+    "scope": "Q04_TEST_MARKER_ONLY_WIN_R1",
+    "attempt": "49154297670",
+    "commit": "e1db28e676bf8b37acf4793161fa69de749bc6d4",
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "personal_acceptance": false,
+    "formal_acceptance": false,
+    "live_ports_bound": 0,
+    "effect": "inert_sqlite_row",
+    "dispatch": false,
+    "independent_custody": false,
+    "runtime": "windows-2025_hosted_python_sqlite",
+    "sources": {
+      "lease_core.py": "965aa5f498c70df1d907022485485fa3e6b2e3f9a1cb38c29282f1b8bb5f825e",
+      "test_lease.py": "9edce236fdcd2bc82428b36a0fbe5aeeb3a3a8da0e1067b98eb094cdd0b5d9cc"
+    },
+    "tests": 17,
+    "cases": [
+      "test_drift",
+      "test_duplicate_known_outcome",
+      "test_exclusive_deadline",
+      "test_expired_after_intent",
+      "test_half_commit",
+      "test_interrupted",
+      "test_issue_not_effect",
+      "test_lost_ack_read_only",
+      "test_marker_omission",
+      "test_missing_current",
+      "test_one_sided_rollback",
+      "test_one_sided_witness_rollback",
+      "test_revoked",
+      "test_revoked_after_intent",
+      "test_revoked_after_marker",
+      "test_same_controller_limit",
+      "test_two_workers_single_winner"
+    ],
+    "failures": [],
+    "errors": [],
+    "skipped": 0,
+    "status": "PASS_TEST_ONLY",
+    "source_cleanup": true
+  }
+}

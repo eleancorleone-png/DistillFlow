@@ -1,0 +1,13 @@
+{
+  "scope": "independent_source_and_native_log_readback",
+  "run": 49154176572,
+  "ordered_fields": 18,
+  "verified": [
+    "names",
+    "order",
+    "input types"
+  ],
+  "not_asserted": "output types were printed only",
+  "trace_started": false,
+  "gate": "HOLD_SOURCE_SCOPE"
+}

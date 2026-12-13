@@ -1,0 +1,9 @@
+{
+  "scope": "independent_static_Linux_model_review_and_native_log_readback",
+  "frozen_source_pair_verified": true,
+  "test_catalog": 17,
+  "shared_controller_rollback_counterexample": true,
+  "has_actual_os_effect": false,
+  "authorizes_native_effect": false,
+  "independent_custody": false
+}

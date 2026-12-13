@@ -1,0 +1,16 @@
+{
+  "scope": "independent_source_and_native_log_readback",
+  "run": 49154173703,
+  "held_file_phase": "after STOP only",
+  "readbacks": 5,
+  "raw_bytes_reported": 32768,
+  "validated": [
+    "same volume/file ID",
+    "sha256 stability",
+    "zero-byte EOF"
+  ],
+  "decoder": "OpenTraceW path, internal handle not proven",
+  "log_buffers_lost_delta": 0,
+  "independent_observer": false,
+  "gate": "HOLD"
+}
