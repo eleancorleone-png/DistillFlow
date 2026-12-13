@@ -1,0 +1,97 @@
+{
+  "scope": "Q01_DUAL_A_R1_DEVELOPER_VALIDATION",
+  "tested_commit": "1079183c04fea03f56180836992063de24c14a20",
+  "baseline": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+  "staged_files_exact_readback": 4,
+  "linux_actual": {
+    "D1_text_signatures": 5,
+    "acceptance": false,
+    "architecture": "x86_64",
+    "authority": "fixture_only",
+    "baseline": {
+      "Q01-Commissioned-D1-20261212/commissioned_d1.inc": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5",
+      "Q01-Commissioned-D2-20261212/read_window.inc": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4"
+    },
+    "cases": {
+      "ack_change": [
+        0,
+        0,
+        0
+      ],
+      "commit_lost": [
+        71,
+        0
+      ],
+      "engine": "sqlite=3.46.1",
+      "guard_denials_and_pin_drift": true,
+      "partial": [
+        70,
+        0
+      ],
+      "stale_copy_rejected_against_separate_fixture_head": true,
+      "takeover": [
+        0
+      ],
+      "terminal_ack_restart_and_finish": true,
+      "two_contenders": [
+        0,
+        79
+      ]
+    },
+    "cleanup": "temp_absent",
+    "decision": "HOLD_NO_LINK",
+    "dispatch": false,
+    "executable_sha256": "c18c523a5957024232f49a5751fbaac61a0f6fb3bbfc357e03d08d3a17838fe9",
+    "independent_custody": false,
+    "legacy_claim_sql": false,
+    "live_anti_rollback": false,
+    "original_host": false,
+    "platform": "Linux",
+    "private_adapter_linked": false,
+    "retry": false,
+    "scope": "Q01_DURABLE_CORE_ONLY",
+    "source_sha256": {
+      "fixture.cpp": "b55545641fcb067e4f9aa405d1399dfc5500a6b7aa8d14754d540d8dc257f63e",
+      "run.py": "75f5fca69d7ae2b7d306336a32dbe993e443a8979a5868cf25c803fb9dc39c32",
+      "sealed_d1.inc": "932fb08b49e6eaeae4496364a9d4009a7cbad5c0ddcbc9c3b78b00c04ea9cbe6",
+      "sealed_store.hpp": "cdf314a3075c9cee7bc19ad2ed6215280c8d346d79e97ad0c0f0fbf4ca8e88c0"
+    },
+    "witness": "fixture_only"
+  },
+  "private_static_object_only": {
+    "platform": "Linux x86_64",
+    "compiler": "g++ C++17",
+    "method": "pinned D1 replay.py lower test types, exact provider.cpp, nested and retirement headers, unmodified D1 and D2, staged sealed_d1.inc with absolute include for sealed_store.hpp, object only; nm -C",
+    "input_archive_sha256": [
+      "ec03316fd5264b3af7d5fff48db974e0fa5dfae561654a060d71079e532e0e1e",
+      "f1f299f7bdda1fa56b25157bf06ba588e31900b5526ceaea3533264aa71ba2dc",
+      "5afd83bdeb25a1de891e64afcd5c73e70563d6f95a5db32c77c937ed5d499b8f"
+    ],
+    "defined_policy": 4,
+    "defined_sealed": 5,
+    "object_sha256": "53e2dedcc9d872d637f478f7902981fe56bd603716d9d6882f23397e5d23a2a1",
+    "unresolved_original_port": [
+      "authenticate",
+      "sample_current",
+      "consumption_floor",
+      "disposition_proof",
+      "verify_under_lock",
+      "confirm_disposition",
+      "confirm_head_and_effect",
+      "retain",
+      "witness"
+    ],
+    "real_lower_types": false,
+    "production_link": false,
+    "controller_executed": false
+  },
+  "open_findings": [
+    "Q01-A-PARTIAL-01",
+    "Q01-A-FINAL-02",
+    "Q01-A-PORTS-03"
+  ],
+  "production_link": false,
+  "original_host": false,
+  "acceptance": false,
+  "decision": "HOLD_NO_LINK"
+}
