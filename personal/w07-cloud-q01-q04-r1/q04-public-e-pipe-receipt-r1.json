@@ -1,0 +1,47 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149742790",
+  "run_id": 49149742790,
+  "tested_commit": "6e7589cd83fb94afd18310b82cd02a7ba6174678",
+  "job_id": 151193660082,
+  "conclusion": "bounded_cloud_pass",
+  "scope": "pinned public E component only; exact 33 B and real EOF, direct import file provenance not full loaded-image closure",
+  "previous_wrapper_failure": null,
+  "original_host": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "receipt": {
+    "task": "DF6-W07-Q04-CLOUD-PIPE-EOF-R1",
+    "run_id": "49149742790",
+    "commit": "6e7589cd83fb94afd18310b82cd02a7ba6174678",
+    "attempt": "4ec8acc5ffa24bcc8915cfa38260b3c0",
+    "scope": "public_E_only_hosted_windows_synthetic",
+    "source_ref": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "source_sha256": "26f265a52a53930b4666b4503ae62d9145049f168c8f16968530c20dfecc59cb",
+    "image_sha256": "26af5832acc65b5d48cd4325bea6bf3b061e97f2b6359e2c626db56033d3f475",
+    "sdk": "10.0.26100.0\\",
+    "tools": {
+      "cl.exe": "87b094e4fb3c646247b8eb515b5daa4fd73f991fe7cc42e98c0c9e3d3805d6fb",
+      "link.exe": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51",
+      "dumpbin.exe": "34f2e3490499f92ac68870f198464bc0dcd662dca095bc2c41f035b96da6d134"
+    },
+    "direct_import_system_files": {
+      "kernel32.dll": "77e618cfe3bbeef3211655d1b0b0dad622a2cfe5405f1fc4d5e63e48b3c35283"
+    },
+    "starts": 1,
+    "exit_code": 0,
+    "read_count": 33,
+    "exact_bytes_equal": true,
+    "eof_read_count": 0,
+    "eof_observed": true,
+    "frame_sha256": "d60bb2b5315739f549c698642a00dbf92bc3f108f1a57eac2d3898b34ddbf1ee",
+    "elapsed_ms": 32,
+    "loaded_image_closure_verified": false,
+    "independent_custody": false,
+    "origin_port_bound": false,
+    "k_w_ports_bound": 0,
+    "candidate_execution": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false,
+    "cleanup": "child_exited_and_fixture_absent"
+  }
+}

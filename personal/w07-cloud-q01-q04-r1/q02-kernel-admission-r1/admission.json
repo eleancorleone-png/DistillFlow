@@ -1,0 +1,68 @@
+{
+  "task_id": "DF-W07-Q02-KERNEL-ADMISSION-R1",
+  "basis": "49149590512",
+  "basis_limit": "diagnostic user provider; path-based ETL; not kernel FileIO or independent source",
+  "result": "HOLD_SOURCE_SCOPE",
+  "verification": "documentation_only",
+  "scope": "Windows hosted; only the one disposable fixture process and exact file object; no shared/kernel session",
+  "assessments": [
+    {
+      "issue": "EVENT_FILTER_TYPE_PID",
+      "verdict": "not_admissible_for_kernel_registration",
+      "reason": "Enables provider only within matching user-mode processes, not kernel-driver registration. Logger mode is distinct from provider execution mode. No exact file identity constraint.",
+      "source": "https://learn.microsoft.com/en-us/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor"
+    },
+    {
+      "issue": "Microsoft-Windows-Kernel-File",
+      "verdict": "specific_source_isolation_unverified",
+      "reason": "Microsoft PerfView maps EDD08927-9CC4-4E65-B970-C2560FB5C289 and Read/OpEnd keyword constants. It does not guarantee capture-time PID plus held-object scope or exact event schema on this image.",
+      "source": "https://github.com/microsoft/perfview/blob/main/src/TraceEvent/Parsers/Microsoft-Windows-Kernel-File.cs"
+    },
+    {
+      "issue": "System IO",
+      "verdict": "out_of_scope",
+      "reason": "Distinct SystemIoProviderGuid; system logger required. Not a private in-process trace.",
+      "source": "https://learn.microsoft.com/en-us/windows/win32/etw/system-providers"
+    },
+    {
+      "issue": "Read and OpEnd",
+      "verdict": "requires_proven_mapping",
+      "reason": "Classic FileIo schemas document offset, request fields and IRP correlation with completion status and ExtraInfo. Not proof of equal manifest schema or a durable FILE_ID_INFO. IRP alone cannot establish process, object, attempt or generation.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/win32/etw/fileio-readwrite",
+        "https://learn.microsoft.com/en-us/windows/win32/etw/fileio-opend"
+      ]
+    },
+    {
+      "issue": "post-filtering",
+      "verdict": "insufficient",
+      "reason": "Filtering after event production is not proof that the source was limited to the fixture. Filtering output in a callback cannot narrow original capture.",
+      "source": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-enabletraceex2"
+    }
+  ],
+  "next_probe": {
+    "type": "read_only_target_manifest_metadata_only",
+    "provider": "EDD08927-9CC4-4E65-B970-C2560FB5C289",
+    "apis": [
+      "TdhEnumerateManifestProviderEvents",
+      "TdhGetManifestEventInformation",
+      "TdhEnumerateProviderFilters"
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhenumeratemanifestproviderevents",
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhgetmanifesteventinformation",
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhenumerateproviderfilters"
+    ],
+    "boundaries": "No trace, event collection, kernel/system session or mutations. Manifest filters do not certify enforcement. Empty or unavailable metadata does not establish absence of other mechanisms."
+  },
+  "resume_requires": [
+    "documented source limitation to exact process and file generation before collection OR separately authorized broadened collection boundary",
+    "event-field mapping validated against image",
+    "same-attempt, nonambiguous operation, generation and held-object binding"
+  ],
+  "executed_event_capture": false,
+  "workflow_dispatched": false,
+  "native_validation": "not_run",
+  "qualified": false,
+  "acceptance": false
+}

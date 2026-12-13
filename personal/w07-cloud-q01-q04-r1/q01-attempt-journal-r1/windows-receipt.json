@@ -1,0 +1,104 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149746921",
+  "run_id": 49149746921,
+  "tested_commit": "90a11a3cb4d4f727ee71cc8a7839e193bb714d5a",
+  "job_id": 151193673641,
+  "conclusion": "bounded_cloud_pass",
+  "scope": "real Windows multiprocessing restart checks with temporary file effects, no sockets or provider; earlier 49149661499 ran 8 tests but wrapper failed to parse JSON",
+  "previous_wrapper_failure": {
+    "run": 49149661499,
+    "evidence": "8/8 test stdout, workflow failed; single corrected run used actual line breaks in JSON parser"
+  },
+  "original_host": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "receipt": {
+    "Windows_execution": true,
+    "actual_independence": false,
+    "body_sha256": "31c3a340943e691fdcd1cb26bb5af42a5474d7123ff601f7ac594f6ed5ad7265",
+    "case_results": [
+      {
+        "attempt": "66c38a1318c84d15987788cf3c2ddaac",
+        "case": "test_ambiguous_claim_readback",
+        "file_effects": 0,
+        "frame_sha256": "bb55148f40657a06443b41678ad5c3738dd91b854ca5da8bbd58e314faf65bde",
+        "raw_ack_hex": null,
+        "state": "CLAIMED"
+      },
+      {
+        "attempt": "0aaf30a0cc764f5abbc60f2ffc410b05",
+        "case": "test_concurrent_claims",
+        "file_effects": 1,
+        "frame_sha256": "82bacb399a02e8832b5b9d58cf8f382f812b99cc9f6793f561dcc371654b6b8f",
+        "raw_ack_hex": "444651303152322d41434b3a38326261636233393961303265383833326235623964353863663866333832663831326239396363396636373933663536316463633337313635346236623866",
+        "state": "ACKED"
+      },
+      {
+        "attempt": "f158580b969f4c8d9efd149447036b38",
+        "case": "test_conflicts_no_claim",
+        "file_effects": 0,
+        "frame_sha256": "ea598a832f5688de642bb7531ea3bb62ab1f26e5b58ef88883363f7f96d17b97",
+        "raw_ack_hex": null,
+        "state": "PREPARED"
+      },
+      {
+        "attempt": "a036915404db4eefa844bed809537a1d",
+        "case": "test_crash_after_claim",
+        "file_effects": 0,
+        "frame_sha256": "d4aa5cd7e39b7d92c5fdcfb63c2c5d83b69e4960e010976313294ca918ed2fe9",
+        "raw_ack_hex": null,
+        "state": "CLAIMED"
+      },
+      {
+        "attempt": "1daff3df63424a8e9b36b73e6cab71f5",
+        "case": "test_exact_reconciliation",
+        "file_effects": 1,
+        "frame_sha256": "bc6c46f5278e1b63d6fee608baa0f9583366c0437bdd598bcec26c5d787098f1",
+        "raw_ack_hex": "444651303152322d41434b3a62633663343666353237386531623633643666656536303862616130663935383333363663303433376264643539386263656332366335643738373039386631",
+        "state": "ACKED"
+      },
+      {
+        "attempt": "ad6ad5371f124248ae04d793f90291af",
+        "case": "test_lost_terminal_return",
+        "file_effects": 1,
+        "frame_sha256": "8e20b06e25b92f1774a8f6334360b1ee9ae7e9fcfdf49fcd15bbe57d243e7640",
+        "raw_ack_hex": "444651303152322d41434b3a38653230623036653235623932663137373461386636333334333630623165653961653765396663666466343966636431356262653537643234336537363430",
+        "state": "ACKED"
+      },
+      {
+        "attempt": "d93d7ed7f366456aba875ad6857895ef",
+        "case": "test_success_and_duplicate",
+        "file_effects": 1,
+        "frame_sha256": "9da3055da81411a53f23fdab5a1d3c2c9b4431d844449cf7a5e84e0d71df90c4",
+        "raw_ack_hex": "444651303152322d41434b3a39646133303535646138313431316135336632336664616235613164336332633962343433316438343434343963663761356538346530643731646639306334",
+        "state": "ACKED"
+      },
+      {
+        "attempt": "b6d7b950007040e18079445dca4494f2",
+        "case": "test_unknown_after_effect",
+        "file_effects": 1,
+        "frame_sha256": "b2a6c1db665d1e15353daf3702c8de494bdf1202f9b89f8ed3f66d445f37b288",
+        "raw_ack_hex": null,
+        "state": "CLAIMED"
+      }
+    ],
+    "formal_acceptance": false,
+    "network_sends": 0,
+    "passed": true,
+    "personal_acceptance": false,
+    "platform": "Windows",
+    "protected_custody": false,
+    "protocol": "DFQ01R2",
+    "provider": false,
+    "python": "3.12.10",
+    "replayed_historical_attempts": 0,
+    "sqlite": "3.49.1",
+    "synthetic_effect": "isolated_temporary_file_only",
+    "task": "DF-Q01-ATTEMPT-JOURNAL-R1",
+    "tests": 8,
+    "workflow_dispatch": true,
+    "commit": "90a11a3cb4d4f727ee71cc8a7839e193bb714d5a",
+    "run_id": "49149746921",
+    "cleanup": "verified"
+  }
+}
