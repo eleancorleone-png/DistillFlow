@@ -1,0 +1,236 @@
+{
+  "schema": "mita.r2.p2.existing-domain-intake.v1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R2-P2",
+  "method": "Read-only bounded qualification of previously named project records; not contact, request, enrollment, proof of impossibility, exhaustive inventory or deployment.",
+  "baselines": {
+    "design": "199e59681cfb90eb4c153d3072ae52920b317912",
+    "design_branch_at_check": "research/mita-feasibility-redesign-r2",
+    "design_branch_compare": "identical",
+    "w07": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "w07_branch_at_check": "dev-handoff",
+    "w07_branch_compare": "identical"
+  },
+  "scoped_access": {
+    "project_sources_read": 16,
+    "known_aem_indices": {
+      "access": "reviewed existing named source-read handoffs and published contract integrity inventory; did not reopen underlying private service, raw files, or credentials",
+      "historical_original_recovery_index": "prior authorized read recorded 35 historical W07 indexed artifacts, not a live authority or a MITA/expanded signing file",
+      "historical_provenance_supplement": "IR003/IR004 source-message text only and pre-existing evidence provenance; original independent receipt bytes not authenticated",
+      "authoritative_current_qualification": "not_attested_in_reviewed_scope",
+      "raw_or_live_access": "not_run_by_design"
+    },
+    "correlated_source_warning": "Formal intake, TR receipt, MITA matrix, and AEM handoff are lineage-linked, not independent corroboration of an accountable owner. Existing nonqualification and lack of records prove scope only."
+  },
+  "source_refs": {
+    "R2_design": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/199e59681cfb90eb4c153d3072ae52920b317912/research/mita/redesign-r2/DESIGN.md",
+      "git_blob": "55915b8371ce7b2e1a61a3022910d451fa1d1365"
+    },
+    "R2_screen": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/199e59681cfb90eb4c153d3072ae52920b317912/research/mita/redesign-r2/architecture-screen.json",
+      "git_blob": "38401a64147fabb42b7e274377d026de3a0d4e17"
+    },
+    "R1_status": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5f15cc589e0817c3dfcbc3515346f80c293c6b12/research/mita/status.json",
+      "git_blob": "8168597c0d274b1d7f77d84dd89371a8a1256ebd"
+    },
+    "contract_matrix": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5f15cc589e0817c3dfcbc3515346f80c293c6b12/research/mita/original-contract-matrix.json",
+      "git_blob": "d57c9f146e1a427a6ceafa360e5284fe0a1096e3"
+    },
+    "R1_cold": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/b172f436477a232f6d2bf52d2390b2959af95a1b/research/mita/reviews/independent-cold-review-r1.json",
+      "git_blob": "2490eaca75b8e8d768c34d88f9a66fbf2721fedb"
+    },
+    "expanded_proposal": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/724b0f6864eafc490a47f6c82d66ce493db918f7/research/mita/contracts/q04-expanded-signing-proposal-r1/CONTRACT.md",
+      "git_blob": "e40bca0d88b4edc7b4569ea7ed80d903f7d4669e"
+    },
+    "formal_intake": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json",
+      "git_blob": "5b43d975fa0636f635b060a065324d75625b1ebe"
+    },
+    "TR_receipt": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json",
+      "git_blob": "e728ef1c00436b4684e7724ee76a553b580e2b07"
+    },
+    "KW_intake": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "git_blob": "2f961da101a291754a1ea449a44843b2acc159dc"
+    },
+    "AEM_adapter": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/df-aem-001/r1/q04_private_original.py",
+      "git_blob": "258d650f064ad27decf2dd57311d809b862c5f58"
+    },
+    "R3Q04": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46"
+    },
+    "R3actual": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46"
+    },
+    "R4verdict": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "git_blob": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0"
+    },
+    "I1": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/Q04-I1-Windows-one-role-actual-20261213.json",
+      "git_blob": "b53868a3801700c9495c94e3e51763b4a56b7b68"
+    },
+    "R3Intake": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md",
+      "git_blob": "96e4de8753a16604bf61861843b3ca91972b3cf6"
+    },
+    "R2_GATES": {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/199e59681cfb90eb4c153d3072ae52920b317912/research/mita/redesign-r2/control-recovery-gates.json",
+      "git_blob": "7091bd2bbbbdffd14ca1f2bca25a128893b3696a"
+    }
+  },
+  "gates": [
+    {
+      "id": "G0_contract_and_qualification",
+      "disposition": "HOLD",
+      "evidence": {
+        "confirmed": "R3/R4 scoped formal measurement, distinct from expanded signing instrument; mapped verified subset and original precedence retained.",
+        "unverified": "Complete V1/expanded governing original after scoped lookup; proposed substitute is authored now, unsigned/unadopted/unissued and unresolved role/key/algorithm/automation and eligibility mapping."
+      },
+      "refs": [
+        "R2_GATES",
+        "contract_matrix",
+        "R3Q04",
+        "R3Intake",
+        "expanded_proposal"
+      ],
+      "exact_input_to_clear": "Authenticated original source and complete applicable qualification clauses; or separately reviewed and explicitly adopted future instrument preserving historical standards. Not an effect authorization."
+    },
+    {
+      "id": "G1_real_control_matrix",
+      "disposition": "HOLD",
+      "evidence": {
+        "confirmed": "Project formal intake current_registry UNISSUED_NOT_READY with source/qualification fields null. Historical TR reports independent authority, observer, custody, freshness/recovery and review qualification all unverified. Personal K/W preflight native_not_run, all four observed_source slots null and five native interfaces unbound.",
+        "unverified": "No existing pre-admitted domain in scoped material; need separation of actual final administrators and credential recovery, access/grant/revocation, update, rotation, snapshot restore, deletion, retention and key destruction, policy/readback and veto paths."
+      },
+      "refs": [
+        "R2_GATES",
+        "R2_screen",
+        "formal_intake",
+        "TR_receipt",
+        "KW_intake"
+      ],
+      "exact_input_to_clear": "One opaque existing-domain reference and permission for bounded read-only attestations that establish who can change and jointly restore each scoped control fact; no credentials or contact. No presumption of merged roles."
+    },
+    {
+      "id": "G2_anchor_continuity",
+      "disposition": "HOLD",
+      "evidence": {
+        "confirmed": "Historic append-only/archive digest or AEM preserved bytes are not a pinned independently governed current head; project AEM adapter explicitly needs external prior pins from a trusted host and claims no authority, freshness or NTFS custody.",
+        "unverified": "No authenticated genesis or predecessor, fresh current revocation/policy state/freshness evidence, independent recovery checkpoint/root rotation and re-enrollment continuity record."
+      },
+      "refs": [
+        "R2_GATES",
+        "formal_intake",
+        "TR_receipt",
+        "AEM_adapter",
+        "contract_matrix"
+      ],
+      "exact_input_to_clear": "Existing canonical root and independently retained current/predecessor references with authorized recovery and replacement limits, exact epoch/expiry — only by eligible source after approval."
+    },
+    {
+      "id": "G3_actual_use_fence",
+      "disposition": "HOLD",
+      "evidence": {
+        "confirmed": "R3 requires observed exact required step/effective authorization and ordering. A current grant/remote timestamp alone is not an effect fence. Historical I1 was a signed-image suspended single-role identity probe, never resumed, no cross transport, no Go.",
+        "unverified": "No evidence of resource-side at-use control for actual formal Windows effect and qualified current ordered revocation; no verified mediation in A or protected resource boundary in B."
+      },
+      "refs": [
+        "R2_GATES",
+        "R3actual",
+        "R3Q04",
+        "I1",
+        "R2_design",
+        "R1_status"
+      ],
+      "exact_input_to_clear": "Evidence for exact original action and from its actual resource at use (not an external receipt only), correlated subject/action/object/revision/attempt/order and independently governed fence; separate authorization for any original operation still required."
+    },
+    {
+      "id": "G4_origin_count_and_custody",
+      "disposition": "HOLD",
+      "evidence": {
+        "confirmed": "R3 requires independent observation, custody and sealed inventory. AEM indices archived older W07 source material, not active origin/control. Historic R05 fixture terminated and I1 shows no stdout; neither is authorized current independent intake. Cold B02 limits one observation to observed-first; no exact count/full coverage inferred.",
+        "unverified": "No genuine current same-attempt measured effect, bounded full-window count and closure, qualified distinct observer, protected source custody and independent raw original readback outside correlated restoration."
+      },
+      "refs": [
+        "R2_GATES",
+        "R3Q04",
+        "R1_cold",
+        "contract_matrix",
+        "I1",
+        "KW_intake",
+        "AEM_adapter"
+      ],
+      "exact_input_to_clear": "Qualified current observation and custody plus exact same-attempt original artifact and independent protected readback from the retained source, with completeness/count/terminal proof if an exact cardinality is claimed."
+    },
+    {
+      "id": "G5_history_and_stop",
+      "disposition": "HOLD_OPERATIONAL_WITH_DOCUMENTARY_STOP_CONFIRMED",
+      "evidence": {
+        "confirmed": "R3 requires unknown effect/order handling and retains independently proven higher-priority failure; cold B01 generalization remains a finding. MITA R2 archival design is research only, old authorization not reusable and q04_resume_authorized=false. This read-only task was inert.",
+        "unverified": "No actual independently reconciled authority history or cold-qualified runtime stop/recovery behavior; fixed replay does not establish it."
+      },
+      "refs": [
+        "R2_GATES",
+        "R3actual",
+        "R1_cold",
+        "R2_screen",
+        "contract_matrix",
+        "R1_status"
+      ],
+      "exact_input_to_clear": "Current qualified history, precise previous authoritative source and replay-free recovery handling; preserve proven past findings independently of unknown current authorization."
+    }
+  ],
+  "candidate_intake": {
+    "known_already_authorized_qualifying_domain": "NOT_PROVEN_IN_SCOPED_RECORDS",
+    "qualifying_candidate_count": 0,
+    "actual_existing_domain_count": "unknown",
+    "not_global_absence": true,
+    "a_online_external_domain": "HOLD_MISSING_VERIFIED_INDEPENDENT_CONTROL_RECOVERY_AND_EFFECT_EVIDENCE",
+    "b_protected_local_gate_external_recovery": "CONDITIONAL_RESEARCH_ONLY_CANNOT_BYPASS_SAME_UNVERIFIED_EXTERNAL_RECOVERY_AND_CONTRACT",
+    "preexisting_project_archive_or_named_local_identity": "not_eligible_as_candidate_from_available_evidence",
+    "historical_R1_formally_accredited": 0,
+    "declared_role_mergers": 0,
+    "cases": [
+      "GitHub archive readback, append-only claim, hash, controlled OS local identity or public technology documentation does not authorize qualification.",
+      "A and B could lower ongoing human effort only if actual distinct control, approved responsibilities, admissible separation and compliant timely revocation at use are evidenced. B still needs an independent initial/final recovery and verifier anchor. A steward's role cadence is a design possibility, not an eligibility decision."
+    ]
+  },
+  "minimal_owner_decision_if_qualification_is_desired": {
+    "now": "No input needed to leave HOLD and avoid all setup.",
+    "choices": [
+      {
+        "id": "HOLD_NO_SETUP",
+        "meaning": "Retain result, no setup, pay, contact, native work or assumption; only reconsider on new verified evidence."
+      },
+      {
+        "id": "NOMINATE_ALREADY_AVAILABLE_INDEPENDENT_STEWARD",
+        "meaning": "If one genuinely exists, provide only an opaque project record/reference and permission for a bounded read-only qualification review. A separately governed stewardship posture could remain limited to qualification, recovery or governance without daily approval; the actual role count, non-overlap and effective powers are not assumed."
+      }
+    ],
+    "minimum_if_positive": [
+      "Opaque existing domain/reference and a permitted source for trust/recovery documentation",
+      "Identification of which responsibilities are in scope and who independently controls credential recovery, rotation, policy changes, restore and retention/readback. No secrets, physical addresses, account enumeration or contact needed."
+    ],
+    "does_not_authorize": "Tool/service contact, enrollment, provision, purchases, role activation or merge, native activity, contract adoption, or changes to paused W07."
+  },
+  "action_status": {
+    "qualification_verified": false,
+    "owner_scope_needed_only_if_moving_beyond_hold": true,
+    "w07_paused": true,
+    "q04_resume_authorized": false,
+    "native": "not_run",
+    "external_service": "not_accessed",
+    "integration_authorized": false,
+    "formal_acceptance": false,
+    "project_git_write": false
+  }
+}
