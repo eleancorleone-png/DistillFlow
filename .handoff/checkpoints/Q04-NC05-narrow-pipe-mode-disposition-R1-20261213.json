@@ -3,7 +3,7 @@
   "scope": "fixed read-only NC05 handshake only, no changes to role separation or acceptance",
   "baseline": "2c8c42e97cfdcc57d4d1d75e4746e6973221c640",
   "blocked_candidate": {
-    "commit": "d7b2d320873f0bd4827d77b231582e57e1ea84b",
+    "commit": "d7b2d320873f0bd4827d77e9485177e53957af22",
     "status": "ARCHIVED_NOT_COMMISSIONED",
     "finding": "Current duplex client changes read mode, but SetNamedPipeHandleState documents GENERIC_WRITE for duplex. Least-privilege contract intentionally denies create-instance right covered by generic write. Compile/mocked tests do not resolve this. Do not widen access or rely on undocumented behavior."
   },
