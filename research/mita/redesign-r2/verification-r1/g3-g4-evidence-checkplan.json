@@ -1,0 +1,219 @@
+{
+  "schema": "mita.r2.g3-g4-evidence-check-plan.v1",
+  "baseline": "199e59681cfb90eb4c153d3072ae52920b317912",
+  "scope": "documentary_read_only_design_and_model_expectations_not_run",
+  "status": {
+    "G3_actual_use_fence": "NOT_ESTABLISHED",
+    "G4_origin_count_and_custody": "NOT_ESTABLISHED",
+    "formal_disposition": "HOLD",
+    "eligible_external_actual_control_verified": false,
+    "native_windows": "not_run",
+    "actual_independent_environment": "not_run",
+    "model_check_plan": "expected_only_not_run",
+    "q04_resume_authorized": false,
+    "integration_authorized": false,
+    "formal_acceptance": false
+  },
+  "sources": [
+    {
+      "id": "r2_design",
+      "path": "research/mita/redesign-r2/DESIGN.md",
+      "blob": "55915b8371ce7b2e1a61a3022910d451fa1d1365"
+    },
+    {
+      "id": "r2_screen",
+      "path": "research/mita/redesign-r2/architecture-screen.json",
+      "blob": "38401a64147fabb42b7e274377d026de3a0d4e17"
+    },
+    {
+      "id": "r2_gates",
+      "path": "research/mita/redesign-r2/control-recovery-gates.json",
+      "blob": "7091bd2bbbbdffd14ca1f2bca25a128893b3696a"
+    },
+    {
+      "id": "r3",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "scope": "only recovered scoped original; not expanded signing instrument"
+    },
+    {
+      "id": "r4",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "blob": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "lines": [
+        [
+          42,
+          47
+        ],
+        [
+          340,
+          405
+        ],
+        [
+          948,
+          955
+        ]
+      ],
+      "scope": "targeted overlay; preserves hard-failure precedence"
+    },
+    {
+      "id": "target_txn",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/target-effect-transaction-R1/receipt.json",
+      "blob": "09a819e6b9c78a5c046feca20a21e2ef3e38cfd3",
+      "limit": "historical same-host synthetic SQLite row; injected local clock and no genuine commit deadline, native effect or verified independent domains"
+    },
+    {
+      "id": "historical_read_fixture",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-native-one-read-nocapture-R1/receipt.json",
+      "blob": "a3b2de9dcbd6e022626cea745fb425be988e9c2b",
+      "limit": "historical bounded actual 13B Windows synthetic-fixture read, self-reported; no trace or authenticated independent custody and not required Q02 setup"
+    },
+    {
+      "id": "historical_sender_review",
+      "path": ".handoff/checkpoints/W07-Q01-g15-original-sender-045f7b9e.json",
+      "blob": "7f723515b96436cf024ffef8a89c4e966dd518bc",
+      "limit": "compiled sender and static review only; no current live authority, channel or request"
+    },
+    {
+      "id": "personal_kw_hold",
+      "path": ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "blob": "2f961da101a291754a1ea449a44843b2acc159dc",
+      "limit": "historical plan/read-only-check scope; qualified runtime fields absent"
+    },
+    {
+      "id": "historical_local_observer",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/observer-isolation-native-result-R05.json",
+      "blob": "ed9b6b81a8e8354784eef897c60ad1083b6b8d56",
+      "limit": "historical disposable 33B local isolation only, retired roles; not current custody or formal observation"
+    }
+  ],
+  "operations": [
+    {
+      "id": "read",
+      "r3_lines": [
+        [
+          152,
+          166
+        ],
+        [
+          530,
+          619
+        ]
+      ],
+      "actual_use_proof": "Independent exact source and held file/object/operation generation, actor and applicable ACL epoch, physical completed read and returned exact authorized byte interval, authority current in independently proven use order.",
+      "observation": "Correlate process/thread/file lifecycle and actual completion from registered original observation path; independently preserved whole window.",
+      "not_equivalent": [
+        "request or metadata",
+        "path or commit alone",
+        "success return or self-reported count"
+      ]
+    },
+    {
+      "id": "send",
+      "r3_lines": [
+        [
+          168,
+          179
+        ],
+        [
+          245,
+          265
+        ],
+        [
+          296,
+          307
+        ],
+        [
+          337,
+          375
+        ]
+      ],
+      "actual_use_proof": "Exact actual sender-side effect, actor/scope/current permission, actual request/event identity and authorized exact outbound plaintext with bound serializer/renderer/tokenizer.",
+      "observation": "Independently preserved sender-boundary original and sealed metering inventory; distinguish actual repeated transfers from duplicate observations; wrapper still physically accounted.",
+      "not_equivalent": [
+        "remote ACK/receive-only",
+        "candidate request intent",
+        "network byte count/renderer inference"
+      ]
+    },
+    {
+      "id": "dereference",
+      "r3_lines": [
+        [
+          219,
+          235
+        ],
+        [
+          245,
+          265
+        ],
+        [
+          579,
+          619
+        ],
+        [
+          621,
+          686
+        ],
+        [
+          705,
+          733
+        ]
+      ],
+      "actual_use_proof": "Registered dependency, receiver context and effective exact object/version/range at independently proven arm-local first need and every actual dereference/later use, with current applicable authority and evidence of any refetch/resend.",
+      "observation": "Independently authenticated original of actual logical use and its effective scope; separately measure newly transmitted reference wrapper; no positive reuse if refetch/resend occurred or proof is absent.",
+      "not_equivalent": [
+        "cache hit or reference label",
+        "wrapper cost used as underlying actual use",
+        "candidate step or incomparable timestamp"
+      ]
+    }
+  ],
+  "common_proof": {
+    "r3_lines": [
+      [
+        137,
+        195
+      ],
+      [
+        455,
+        507
+      ],
+      [
+        594,
+        619
+      ],
+      [
+        680,
+        692
+      ],
+      [
+        835,
+        889
+      ],
+      [
+        1472,
+        1481
+      ]
+    ],
+    "current_admission": "Resource-side exclusive mediation of actual use in applicable threat/control/recovery scope. The check, effective authorization order and physical effect must be bound at the actual use; prior signature, consumption, request and ACK do not establish it.",
+    "order": "Permitted authoritative sequence/causal relation/nonoverlapping calibrated times; don't assume phase order in an overlap. Later withdrawal does not rewrite a prior valid use. Preserve independently proven applicable failures.",
+    "custody": "Registered independent direct raw source, sealed same-attempt observation window/inventory and actual raw readback, protected unchanged against candidate and common recovery scope. Same-ID duplicated observations count once; different actual IDs with same bytes count separately; conflicting disputed facts do not erase unaffected known facts."
+  },
+  "fixture": {
+    "classification": "closed_pure_offline_expected_only",
+    "design": "One symbolic immutable byte, one original attempt, one ordered synthetic effect and a separate frozen observation/closure input. Read/send/dereference are documentary action labels. No file/handle/native/network actions and no vulnerability reproduction. Never promote mock supplied independent/bound flags into live evidence."
+  },
+  "cold_plan": {
+    "B01": [
+      "Current unknown plus independently proven applicable historical unauthorized use retains priority-1 past failure and blocks new effect.",
+      "Wrong provenance/scope or a conflict on that very claim without another decisive source must not create a proved failure.",
+      "Effective revocation order before, after and unknown are distinct; later actual use requires proof. Lost response triggers same-original read-only reconciliation, zero new effects."
+    ],
+    "B02": [
+      "Same authoritative event with agreeing provenance dedups; distinct valid equal-byte events each count.",
+      "Incomplete coverage or late effects not excluded: maintain observed lower bound and unknown exact count, including apparent zero or first one.",
+      "Complete authoritative coverage and terminal/no-late-effect proof is needed before exact zero/one. Preserve a witnessed breach of a separately proven upper limit despite unknown exact total."
+    ]
+  }
+}
