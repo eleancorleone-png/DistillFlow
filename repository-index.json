@@ -4,7 +4,7 @@
     {
       "boundary": "先读首页；默认分支不代表全部研发成果。",
       "branch": "main",
-      "commit": "0bfd28b72d9db072f03f547af64406a2886fc8db",
+      "commit": "194ee9f8df43fdceebe9ca8ec127ccceb9c3ebf6",
       "curated_paths": [],
       "object_counts": {
         "directories": 6,
@@ -13,7 +13,7 @@
         "symlinks": 0
       },
       "title": "默认分支",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0bfd28b72d9db072f03f547af64406a2886fc8db"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/194ee9f8df43fdceebe9ca8ec127ccceb9c3ebf6"
     },
     {
       "boundary": "可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。",
@@ -199,6 +199,29 @@
       },
       "title": "W07 纵向联调",
       "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/592850b564693c875bd77b595009b8b2afd45621"
+    },
+    {
+      "boundary": "云端组件证据与 Q01/Q03 进展；原机 HOLD。",
+      "branch": "personal/w07-cloud-wread-r1",
+      "commit": "e292722723481eed87256ed6bf4e2e7c7977c0e9",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "629189327140d9dbd4cbfdae8904f9915f7bcba8",
+          "label": "本轮结果",
+          "observed_object": "629189327140d9dbd4cbfdae8904f9915f7bcba8",
+          "path": "personal/w07-cloud-wread-r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/e292722723481eed87256ed6bf4e2e7c7977c0e9/personal/w07-cloud-wread-r1/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 188,
+        "regular_files": 1086,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "W07 W 一次读取",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e292722723481eed87256ed6bf4e2e7c7977c0e9"
     },
     {
       "boundary": "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。",
