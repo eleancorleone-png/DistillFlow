@@ -104,7 +104,7 @@ static HANDLE create_channel(Pin *p) {
     union { ACL acl; BYTE b[sizeof(ACL)+sizeof(ACCESS_ALLOWED_ACE)+SECURITY_MAX_SID_SIZE]; } d;
     SECURITY_DESCRIPTOR descriptor;
     SECURITY_ATTRIBUTES sa = {sizeof sa, &descriptor, FALSE};
-    DWORD rights = FILE_GENERIC_READ | FILE_WRITE_DATA | FILE_WRITE_ATTRIBUTES;
+    DWORD rights = FILE_GENERIC_READ | FILE_WRITE_DATA;
     if (!InitializeAcl(&d.acl, sizeof d, ACL_REVISION) ||
         !AddAccessAllowedAce(&d.acl, ACL_REVISION, rights, p->original.expected.sid) ||
         !InitializeSecurityDescriptor(&descriptor, SECURITY_DESCRIPTOR_REVISION) ||

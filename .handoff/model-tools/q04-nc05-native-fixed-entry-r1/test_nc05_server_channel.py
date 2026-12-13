@@ -147,7 +147,7 @@ HANDLE GetCurrentProcess(void){return &self;}
 DWORD WaitForSingleObject(HANDLE h,DWORD t){assert(h==&peer && !t);return mode==16?0:WAIT_TIMEOUT;}
 BOOL InitializeAcl(ACL*a,DWORD n,DWORD v){assert(v==2 && n>=sizeof(ACL));a->count=0;return TRUE;}
 BOOL AddAccessAllowedAce(ACL*a,DWORD v,DWORD mask,void*s){
-    assert(v==2 && mask==0x12018b && !(mask&4) && EqualSid(s,client));++a->count;return mode!=17;
+    assert(v==2 && mask==0x12008b && !(mask & (4 | FILE_WRITE_ATTRIBUTES)) && EqualSid(s,client));++a->count;return mode!=17;
 }
 BOOL InitializeSecurityDescriptor(SECURITY_DESCRIPTOR*d,DWORD v){assert(d && v==1);return TRUE;}
 BOOL SetSecurityDescriptorOwner(SECURITY_DESCRIPTOR*d,void*s,BOOL def){assert(!def);d->owner=s;return TRUE;}
