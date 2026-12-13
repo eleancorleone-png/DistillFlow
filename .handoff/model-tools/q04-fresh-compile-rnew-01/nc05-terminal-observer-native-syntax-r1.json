@@ -1,0 +1,25 @@
+{
+  "scope": "single exact read-only observer source Windows syntax-only; no link or run",
+  "source_commit": "bccbaf8d7775469f5789e2bf0c12380b0c34c017",
+  "source_sha256": "0f038d333c7ea9db757d0061861230c9e8bd37da517d7e911ccfb0a6676d2901",
+  "windows_sdk": "10.0.22621.0",
+  "msvc_file_version": "19.44.35230.0",
+  "flags": [
+    "/TC",
+    "/std:c11",
+    "/W4",
+    "/WX",
+    "/Zs"
+  ],
+  "actual": {
+    "syntax_exit": 0,
+    "unexpected_outputs": 0,
+    "exact_source_and_scratch_removed": true
+  },
+  "independent_cold_review": "bounded read-only source sample, C11/C++17 syntax with declarations; not an independent original Windows rerun",
+  "observer_run": "not_run",
+  "candidate_run": "not_run",
+  "real_terminal_or_custody": "not_verified",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
