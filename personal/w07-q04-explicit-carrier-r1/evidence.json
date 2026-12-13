@@ -1,0 +1,44 @@
+{
+  "schema": "df.w07.q04.explicit-carrier.receipt.v1",
+  "candidate": "72f0ec468f5df13eaf36d845f63a14af8c575c57",
+  "generated_c_sha256": "ea460f98a91aa78a5dfc2ebff2934ad3ba3368f0ad0041d8ff19923bc91b0cd4",
+  "frozen_k_c_git_blob": "87a5d0fb27641495713fffb0e64bb210f2ad36b9",
+  "generator_checks": {
+    "deterministic": true,
+    "modified_inputs_rejected": 4,
+    "existing_output_not_overwritten": true
+  },
+  "native": {
+    "status": "actual_hosted_windows_object_compile",
+    "run": 49173413608,
+    "job": 151269264356,
+    "object_count": 3,
+    "link": false,
+    "run_candidate": false,
+    "exact_private_log": {
+      "bytes": 17693,
+      "sha256": "87d018817933edb7a04861ceffcf6c15f964c6c3423cd34e1ee9f968593d8275",
+      "readback": true
+    }
+  },
+  "cold_review": {
+    "result": "bounded_static_pass",
+    "same_frozen_check_order": true,
+    "independent_of_implementation_role": true,
+    "formal_review_independence_verified": false,
+    "caveat": "Before durable K claim the real provider must verify already-held transport is live and eligible: valid exclusive event/context, unspent holder and scoped bounded time. Structural precheck is not authority or durable one-shot."
+  },
+  "derived_external": [
+    "df_q04_k_claim_capture_once_context_r1",
+    "df_q04_k_verify_capture_origin_context_r1",
+    "df_q04_ovl_claim_existing_transport_r1"
+  ],
+  "frozen_production_port_count_unbound": 5,
+  "production_ports_bound": 0,
+  "conditional_transport_bound": false,
+  "w_unchanged": true,
+  "original_host_status_at_check": "offline",
+  "original_host_accessed": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
