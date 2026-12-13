@@ -38,5 +38,5 @@ jobs:
           call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
           set "SRC=.handoff\model-tools\q04-personal-overlapped-observer-r1"
           set "FIX=personal\w07-cloud-mainline-final-r1\q04-overlapped-native"
-          cl /nologo /W4 /WX /TC /D_WIN32_WINNT=0x0A00 /I"%SRC%" "%FIX%\test_overlapped_win.c" "%SRC%\q04_overlapped_eof_r1.c" bcrypt.lib advapi32.lib /Fe:q04-overlapped.exe || exit /b 4
+          cl /nologo /W4 /WX /TC /D_WIN32_WINNT=0x0A00 /I"%SRC%" "%FIX%\test_overlapped_win.c" "%SRC%\q04_overlapped_eof_r1.c" /Fe:q04-overlapped.exe /link bcrypt.lib advapi32.lib || exit /b 4
           q04-overlapped.exe

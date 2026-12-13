@@ -1,0 +1,42 @@
+name: W07 Q03 RT zero-input ABI discriminator
+on:
+  push:
+    branches: [personal/w07-cloud-mainline-final-r1]
+    paths:
+      - 'personal/w07-cloud-mainline-final-r1/q03-rt-zero-input/**'
+      - '.github/workflows/w07-cloud-mainline-final-q03-rt.yml'
+permissions:
+  contents: read
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  rt-only:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-mainline-final-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify immutable input and scope
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'Wrong executor or SHA' }
+          $src='personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/monitor.py'
+          if ((git hash-object --no-filters $src) -cne '007245e2f71cffe064c6e2e1a1e7cea46614b13c') { throw 'Observer changed' }
+      - name: Native build and one pre-existing isolated single-marker test with changed ABI input
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE "personal\w07-cloud-mainline-final-r1\q03-rt-zero-input\probe.cpp" /link advapi32.lib ole32.lib /OUT:probe.exe || exit /b 4
+          python -I -B "personal\w07-cloud-q01-q04-r1\q03-rt-terminal-observer-cloud-r1\monitor.py"
