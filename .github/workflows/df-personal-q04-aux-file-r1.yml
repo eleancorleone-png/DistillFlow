@@ -1,0 +1,225 @@
+name: DF personal Q04 isolated inert file bootstrap R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-aux-file-r1.yml]
+permissions: {}
+jobs:
+  q04-aux-file:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: One isolated read-only -File launch, sanitized phase receipt
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          # Parent-only inert padding: same eleven names and value lengths as
+          # 017264331d035907a5709ce67d062f183b75bf3f (LF-normalized metadata).
+          # Measure size only. Do not send this block to a process or test a failure.
+          $sizes=[ordered]@{
+            DF_Q04_PIN1=4348
+            DF_Q04_PIN2=1660
+            DF_Q04_PIN3=4516
+            DF_Q04_PIN4=2244
+            DF_Q04_PIN5=2468
+            DF_Q04_PIN6=1084
+            DF_Q04_PIN7=3040
+            DF_EMITTER=1828
+            DF_OBSERVER=1987
+            DF_GUARD=7088
+            DF_HELPER=1865
+          }
+          function Units($vars) {
+            [long]$count=1
+            foreach ($key in $vars.Keys) { $count += $key.Length+2+$vars[$key].Length }
+            return $count
+          }
+          $attempt=[guid]::NewGuid().ToString('N')
+          $name='dft'+$attempt.Substring(0,12)
+          $added=[Collections.Generic.List[string]]::new()
+          $actor=$null; $process=$null; $password=$null; $started=$false; $bad=0
+          $systemSid=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User
+          $dirRoot=Join-Path $env:ProgramData ('dfq04-auxfile-'+$attempt)
+          $made=$false; $scriptHold=$null; $passed=$false
+          function ProtectDir([string]$dir,[array]$actors,[string]$rights,[bool]$inherit) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            $children = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            $none = [Security.AccessControl.PropagationFlags]::None
+            foreach ($id in @($ownerSid,$systemSid)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,[Security.AccessControl.FileSystemRights]::FullControl,$children,$none,'Allow'))
+            }
+            foreach ($executor in $actors) {
+              $mask = [Security.AccessControl.FileSystemRights]$rights
+              $flags = if ($inherit) { $children } else { [Security.AccessControl.InheritanceFlags]::None }
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($executor,$mask,$flags,$none,'Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'Unexpected inheritance setting' }
+          }
+          # Only fixed labels / known HRESULT values can leave this process.
+          function Category([string]$msg) {
+            if (-not $msg) { return 'NONE' }
+            if ($msg -match 'PSSecurityException|execution of scripts|running scripts|not digitally signed|execution policy') { return 'SCRIPT_POLICY' }
+            if ($msg -match 'ParserError|Unexpected token|Missing closing') { return 'PARSE' }
+            if ($msg -match 'UnauthorizedAccess|Access is denied|permission denied') { return 'ACCESS' }
+            if ($msg -match 'USERPROFILE|APPDATA|home directory|temporary directory|GetTempPath') { return 'PROFILE_TEMP' }
+            if ($msg -match 'path|file.+not found|not recognized|does not exist') { return 'PATH' }
+            if ($msg -match 'TypeInitialization|assembly|runtime|could not load') { return 'RUNTIME' }
+            return 'OTHER'
+          }
+          $receipt=[ordered]@{
+            task='DF6-W07-Q04-CLOUD-AUX-FILE-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$attempt
+            result='HOLD'; phase='prepare'; starts=0; stdout_phase='NONE'; stderr_category='UNAVAILABLE'; known_hresult=$null
+            exit_code=$null; launch_win32=$null; old_failure_cause='unconfirmed'; large_environment_launch='not_run'
+            emitter='not_run'; custody='not_run'; observer='not_run'; candidate='not_run'
+            personal_acceptance=$false; formal_acceptance=$false
+          }
+          $child=@'
+          [Console]::WriteLine('SCRIPT')
+          $ErrorActionPreference='Stop'
+          try {
+            $me=[Security.Principal.WindowsIdentity]::GetCurrent()
+            if ($me.User.Value -cne '__SID__') { exit 11 }
+            $principal=[Security.Principal.WindowsPrincipal]::new($me)
+            if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 12 }
+            [Console]::WriteLine('SID')
+            foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
+              if ($key -like 'DF_*' -or $key -like 'GITHUB_*') { exit 13 }
+            }
+            if (-not $env:WINDIR -or -not $env:SystemRoot -or -not [IO.Directory]::Exists($env:TEMP)) { exit 14 }
+            [Console]::WriteLine('ENV')
+            try {
+              $f=[IO.File]::Open($PSCommandPath,[IO.FileMode]::Open,[IO.FileAccess]::Write,[IO.FileShare]::ReadWrite)
+              $f.Dispose()
+              exit 15
+            } catch {
+              $e=$_.Exception.GetBaseException()
+              if ($e -isnot [UnauthorizedAccessException] -or ($e.HResult -band 65535) -ne 5) { throw }
+            }
+            [Console]::WriteLine('READONLY')
+            exit 0
+          } catch {
+            [Console]::Error.WriteLine(('0x{0:X8}' -f $_.Exception.GetBaseException().HResult))
+            exit 16
+          }
+          '@
+          try {
+            $before=Units ([Environment]::GetEnvironmentVariables())
+            foreach ($key in $sizes.Keys) {
+              if ($null -ne [Environment]::GetEnvironmentVariable($key)) { throw 'Metadata collision' }
+              [Environment]::SetEnvironmentVariable($key,('x' * $sizes[$key]),[EnvironmentVariableTarget]::Process)
+              $added.Add($key)
+            }
+            $padded=Units ([Environment]::GetEnvironmentVariables())
+            if ($added.Count -ne 11 -or ($padded-$before) -ne 32265) { throw 'Size mismatch' }
+            $receipt['padding_block_utf16_bytes']=2*($padded-$before+1)
+            $receipt['parent_utf16_bytes']=2*$padded
+            $receipt.phase='identity'
+            if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'Identity collision' }
+            $password=ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+            $actor=New-LocalUser -Name $name -Password $password -Description 'Ephemeral Q04 inert file bootstrap'
+            $sid=$actor.SID.Value
+            if ($sid -cnotmatch '^S-1-5-21-[0-9]+-[0-9]+-[0-9]+-[0-9]+$') { throw 'Unexpected SID' }
+            $receipt.phase='scope'
+            if (Test-Path -LiteralPath $dirRoot) { throw 'Directory collision' }
+            $null=[IO.Directory]::CreateDirectory($dirRoot)
+            $made=$true
+            ProtectDir $dirRoot @($actor.SID) 'ReadAndExecute' $true
+            $scratch=Join-Path $dirRoot 'scratch'
+            $null=[IO.Directory]::CreateDirectory($scratch)
+            ProtectDir $scratch @($actor.SID) 'Modify' $true
+            foreach ($d in @('tmp','roaming','local')) { $null=[IO.Directory]::CreateDirectory((Join-Path $scratch $d)) }
+            $script=Join-Path $dirRoot 'inert.ps1'
+            [IO.File]::WriteAllText($script,$child.Replace('__SID__',$sid),[Text.UTF8Encoding]::new($false))
+            $scriptHold=[IO.File]::Open($script,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            $receipt['template_sha256']=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($child))).ToLowerInvariant()
+            $psi=[Diagnostics.ProcessStartInfo]::new()
+            $psi.FileName=Join-Path $PSHOME 'pwsh.exe'
+            $psi.WorkingDirectory=$dirRoot
+            $psi.UserName=$actor.Name
+            $psi.Domain='.'
+            $psi.Password=$password
+            $psi.LoadUserProfile=$false
+            $psi.UseShellExecute=$false
+            $psi.CreateNoWindow=$true
+            $psi.RedirectStandardOutput=$true
+            $psi.RedirectStandardError=$true
+            foreach ($a in @('-NoLogo','-NoProfile','-NonInteractive','-File',$script)) { $psi.ArgumentList.Add($a) }
+            $psi.Environment.Clear()
+            $safe=@{
+              SystemRoot=$env:SystemRoot; WINDIR=$env:WINDIR; SystemDrive=$env:SystemDrive
+              TEMP=(Join-Path $scratch 'tmp'); TMP=(Join-Path $scratch 'tmp')
+              USERPROFILE=$scratch; HOME=$scratch; APPDATA=(Join-Path $scratch 'roaming')
+              LOCALAPPDATA=(Join-Path $scratch 'local'); PSModulePath=(Join-Path $PSHOME 'Modules')
+              ProgramFiles=$env:ProgramFiles; ProgramData=$env:ProgramData
+            }
+            foreach ($k in $safe.Keys) { $psi.Environment[$k]=$safe[$k] }
+            $small=Units $psi.Environment
+            if ($psi.Environment.Count -ne 12 -or $small -gt 2048) { throw 'Environment bound' }
+            $receipt['child_requested_utf16_bytes']=2*$small
+            $receipt['child_requested_count']=$psi.Environment.Count
+            $process=[Diagnostics.Process]::new()
+            $process.StartInfo=$psi
+            $receipt.phase='launch'
+            $started=$process.Start()
+            if (-not $started) { throw 'No child' }
+            $receipt.starts=1
+            $receipt.phase='wait'
+            $outRead=$process.StandardOutput.ReadToEndAsync()
+            $errRead=$process.StandardError.ReadToEndAsync()
+            if (-not $process.WaitForExit(20000)) { throw 'Terminal unknown' }
+            $receipt.exit_code=$process.ExitCode
+            $receipt.phase='classify'
+            if (-not $outRead.Wait(2000) -or -not $errRead.Wait(2000)) { throw 'Output incomplete' }
+            $stdout=$outRead.Result.Replace([string][char]13,'').Trim()
+            $receipt.stderr_category=Category $errRead.Result
+            if ($errRead.Result -match '\b(0x80070005|0x80070002|0x80070003|0x80070057|0x80131500|0x80131501|0x80131509|0x80131522|0x80131534|0x80004005)\b') { $receipt.known_hresult=$Matches[1] }
+            $seen=''
+            foreach ($tag in @('SCRIPT','SID','ENV','READONLY')) {
+              if ($seen) { $seen+=[char]10 }
+              $seen+=$tag
+              if ($stdout -ceq $seen) { $receipt.stdout_phase=$tag }
+            }
+            if ($process.ExitCode -ne 0 -or $receipt.stdout_phase -cne 'READONLY' -or $receipt.stderr_category -cne 'NONE') { throw 'Inert checks incomplete' }
+            $receipt.phase='complete'
+            $passed=$true
+          } catch {
+            $base=$_.Exception.GetBaseException()
+            if ($base -is [ComponentModel.Win32Exception]) { $receipt.launch_win32=$base.NativeErrorCode }
+            $receipt['failure_class']=Category $base.Message
+          } finally {
+            if ($process) {
+              try {
+                if ($started -and -not $process.HasExited) { $process.Kill(); if (-not $process.WaitForExit(4000)) { $bad++ } }
+              } catch { $bad++ } finally { $process.Dispose() }
+            }
+            if ($scriptHold) { $scriptHold.Dispose() }
+            if ($actor) {
+              try {
+                Remove-LocalUser -SID $actor.SID
+                try { $null=Get-LocalUser -Name $actor.Name -ErrorAction Stop; $bad++ }
+                catch { if ($_.CategoryInfo.Category -ne 'ObjectNotFound' -and $_.FullyQualifiedErrorId -notmatch '^UserNotFound,') { throw } }
+              } catch { $bad++ }
+            }
+            if ($password) { $password.Dispose() }
+            if ($made) {
+              try {
+                Remove-Item -LiteralPath $dirRoot -Recurse -Force
+                if (Test-Path -LiteralPath $dirRoot) { $bad++ }
+              } catch { $bad++ }
+            }
+            foreach ($key in $added) {
+              [Environment]::SetEnvironmentVariable($key,$null,[EnvironmentVariableTarget]::Process)
+              if ([Environment]::GetEnvironmentVariable($key)) { $bad++ }
+            }
+          }
+          $receipt['cleanup_verified']=($bad -eq 0)
+          if ($passed -and $bad -eq 0) { $receipt.result='INERT_FILE_ONLY' }
+          Write-Output ('DF_Q04_AUX_FILE_RESULT ' + ($receipt | ConvertTo-Json -Compress))
+          if (-not $passed -or $bad -ne 0) { throw 'Inert bootstrap HOLD' }
