@@ -1,0 +1,136 @@
+name: DF personal Q04 auxiliary launch-only environment R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-aux-env-r1.yml]
+permissions: {}
+jobs:
+  q04-aux-env:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: One inert non-admin pwsh with an explicit small environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          # Parent-only inert padding: same eleven names and value lengths as
+          # 017264331d035907a5709ce67d062f183b75bf3f (LF-normalized metadata).
+          # Measure size only. Do not send this block to a process or test a failure.
+          $sizes=[ordered]@{
+            DF_Q04_PIN1=4348
+            DF_Q04_PIN2=1660
+            DF_Q04_PIN3=4516
+            DF_Q04_PIN4=2244
+            DF_Q04_PIN5=2468
+            DF_Q04_PIN6=1084
+            DF_Q04_PIN7=3040
+            DF_EMITTER=1828
+            DF_OBSERVER=1987
+            DF_GUARD=7088
+            DF_HELPER=1865
+          }
+          function Units($vars) {
+            [long]$count=1
+            foreach ($key in $vars.Keys) { $count += $key.Length+2+$vars[$key].Length }
+            return $count
+          }
+          $attempt=[guid]::NewGuid().ToString('N')
+          $name='dft'+$attempt.Substring(0,12)
+          $added=[Collections.Generic.List[string]]::new()
+          $actor=$null; $process=$null; $password=$null; $started=$false; $bad=0
+          $child=@'
+          $ErrorActionPreference='Stop'
+          $me=[Security.Principal.WindowsIdentity]::GetCurrent()
+          if ($me.User.Value -cne '__SID__') { exit 11 }
+          if ([Security.Principal.WindowsPrincipal]::new($me).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 12 }
+          foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
+            if ($key -like 'DF_*' -or $key -like 'GITHUB_*') { exit 13 }
+          }
+          if (-not $env:WINDIR -or -not $env:SystemRoot) { exit 14 }
+          [Console]::Write('ORDINARY_ENV_OK')
+          exit 0
+          '@
+          try {
+            $before=Units ([Environment]::GetEnvironmentVariables())
+            foreach ($key in $sizes.Keys) {
+              if ($null -ne [Environment]::GetEnvironmentVariable($key)) { throw 'Unexpected metadata collision' }
+              [Environment]::SetEnvironmentVariable($key,('x' * $sizes[$key]),[EnvironmentVariableTarget]::Process)
+              $added.Add($key)
+            }
+            $padded=Units ([Environment]::GetEnvironmentVariables())
+            if ($added.Count -ne 11 -or ($padded-$before) -ne 32265) { throw 'Size mismatch' }
+            if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'Identity collision' }
+            $password=ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+            $actor=New-LocalUser -Name $name -Password $password -Description 'Ephemeral Q04 inert environment test'
+            $sid=$actor.SID.Value
+            if ($sid -cnotmatch '^S-1-5-21-[0-9]+-[0-9]+-[0-9]+-[0-9]+$') { throw 'Unexpected test SID type' }
+            $psi=[Diagnostics.ProcessStartInfo]::new()
+            $psi.FileName=Join-Path $PSHOME 'pwsh.exe'
+            $psi.WorkingDirectory=$PSHOME
+            $psi.UserName=$actor.Name
+            $psi.Domain='.'
+            $psi.Password=$password
+            $psi.LoadUserProfile=$false
+            $psi.UseShellExecute=$false
+            $psi.CreateNoWindow=$true
+            $psi.RedirectStandardOutput=$true
+            $psi.RedirectStandardError=$true
+            foreach ($a in @('-NoLogo','-NoProfile','-NonInteractive','-Command',$child.Replace('__SID__',$sid))) { $psi.ArgumentList.Add($a) }
+            $inherited=Units $psi.Environment
+            if ($inherited -lt 32266) { throw 'Missing parent metadata' }
+            $psi.Environment.Clear()
+            $psi.Environment['SystemRoot']=$env:SystemRoot
+            $psi.Environment['WINDIR']=$env:WINDIR
+            $small=Units $psi.Environment
+            if ($psi.Environment.Count -ne 2 -or $small -gt 1024) { throw 'Child environment not bounded' }
+            $process=[Diagnostics.Process]::new()
+            $process.StartInfo=$psi
+            try { $started=$process.Start() }
+            catch {
+              $base=$_.Exception.GetBaseException()
+              if ($base -is [ComponentModel.Win32Exception]) { throw ('Inert launch failed, win32={0}' -f $base.NativeErrorCode) }
+              throw 'Unexpected inert launcher failure'
+            }
+            if (-not $started) { throw 'No inert child' }
+            $outRead=$process.StandardOutput.ReadToEndAsync()
+            $errRead=$process.StandardError.ReadToEndAsync()
+            if (-not $process.WaitForExit(20000)) { throw 'Terminal unknown' }
+            if ($process.ExitCode -ne 0) { throw ('Inert probe exit {0}' -f $process.ExitCode) }
+            if (-not $outRead.Wait(2000) -or -not $errRead.Wait(2000) -or $outRead.Result -cne 'ORDINARY_ENV_OK' -or $errRead.Result.Length -ne 0) { throw 'Unexpected inert reply' }
+            $receipt=[ordered]@{
+              task='DF6-W07-Q04-CLOUD-AUX-ENV-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$attempt
+              result='ONE_INERT_SMALL_ENV_LAUNCH_ONLY'; parent_metadata_entries=11
+              metadata_only_utf16_bytes=2*($padded-$before+1); parent_unpadded_utf16_bytes=2*$before
+              parent_padded_utf16_bytes=2*$padded; process_start_info_before_clear_utf16_bytes=2*$inherited
+              child_requested_environment_entries=2; child_requested_utf16_bytes=2*$small
+              child_metadata_absent=$true; child_nonadmin_sid_matched=$true; pwsh_exit_code=$process.ExitCode
+              starts=1; large_environment_launch='not_run'; old_failure_cause='unconfirmed'
+              emitter='not_run'; custody='not_run'; observer='not_run'; candidate='not_run'
+              personal_acceptance=$false; formal_acceptance=$false
+            }
+          } finally {
+            if ($process) {
+              try {
+                if ($started -and -not $process.HasExited) { $process.Kill(); if (-not $process.WaitForExit(4000)) { $bad++ } }
+              } catch { $bad++ } finally { $process.Dispose() }
+            }
+            if ($actor) {
+              try {
+                Remove-LocalUser -SID $actor.SID
+                try { $null=Get-LocalUser -Name $actor.Name -ErrorAction Stop; $bad++ }
+                catch { if ($_.CategoryInfo.Category -ne 'ObjectNotFound' -and $_.FullyQualifiedErrorId -notmatch '^UserNotFound,') { throw } }
+              } catch { $bad++ }
+            }
+            if ($password) { $password.Dispose() }
+            foreach ($key in $added) {
+              [Environment]::SetEnvironmentVariable($key,$null,[EnvironmentVariableTarget]::Process)
+              if ([Environment]::GetEnvironmentVariable($key)) { $bad++ }
+            }
+            if ($bad -ne 0) { throw 'Scoped cleanup unverified' }
+          }
+          $receipt['cleanup']='account_absent_and_parent_padding_cleared'
+          Write-Output ('DF_Q04_AUX_ENV_RESULT ' + ($receipt | ConvertTo-Json -Compress))
