@@ -1,0 +1,109 @@
+{
+  "id": "DF6-W07-Q03-RT-MODE-DISCREPANCY-R1",
+  "scope": "offline_excerpts_and_isolated_fixture_gate",
+  "reference": {
+    "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "path": ".handoff/checkpoints/W07-Q03-RT-Joined-Shape-R1-20261212/join.cjs",
+    "git_blob": "9178c9646d574f439f2e18abb0d515c656375435",
+    "sdk": "microsoft/win32metadata:generation/WinSDK/RecompiledIdlHeaders/shared/evntrace.h:610",
+    "sdk_git_blob": "d41fbbfa8cb7a14ddb954feaeea0c12c25cef04c",
+    "extra_bit": "0x00400000 EVENT_TRACE_STOP_ON_HYBRID_SHUTDOWN",
+    "bit_origin": "not independently established"
+  },
+  "runs": [
+    {
+      "job": 151191293092,
+      "run": 49149001228,
+      "commit": "0769aa798f5c89e3e795a36685f270cd0fd3117b",
+      "source_sha256": "D29B5B3988079BDA6C34BC2C59BF847ED4E660F50E03BA74679425E8D83D96F5",
+      "excerpt_sha256": "05bf04a1645abe5c24c68af37892efe7b0ff6246ee5ca8b3e77cddd5fa9ccc81",
+      "workflow": ".github/workflows/df-personal-q03-rt-cloud-r1.yml",
+      "requested_by_source": "0x00000100",
+      "query": 4194560,
+      "stop": 4194560,
+      "raw_hex": "0x00400100",
+      "readback_offset": null,
+      "readback_file_target_status": "NOT_RECORDED",
+      "null_offset_means": "unknown_not_zero",
+      "callback_qpc": 2004153174,
+      "stop_enter": 2004153399,
+      "stop_return": 2004162719,
+      "process_return": 2004162439,
+      "observed_order": "during_stop",
+      "callback_exit_order": "not_recorded",
+      "independent_witness": "unverified",
+      "rt_delta": 0,
+      "strict_unprojected_gate": "FILE_TARGET",
+      "decision": "HOLD"
+    },
+    {
+      "job": 151192395289,
+      "run": 49149345893,
+      "commit": "6c9c0b75b1d17e646d667b71f550eec567227bf9",
+      "source_sha256": "EB03264A62BF1F05E22B8D99BDACAE07BA5845125FC3BE69EBBEF5DBB764C5AD",
+      "excerpt_sha256": "fe08b54f9ccad8939bef1cb1c33771767d31c1e5dd9ddcf33b4056bf93731a2c",
+      "workflow": ".github/workflows/df-personal-q03-rt-loss-r1.yml",
+      "requested_by_source": "0x00000100",
+      "query": 4194560,
+      "stop": 4194560,
+      "raw_hex": "0x00400100",
+      "readback_offset": null,
+      "readback_file_target_status": "NOT_RECORDED",
+      "null_offset_means": "unknown_not_zero",
+      "callback_qpc": 1070184658,
+      "stop_enter": 1072558508,
+      "stop_return": 1072575112,
+      "process_return": 1072576836,
+      "observed_order": "after_stop",
+      "callback_exit_order": "not_recorded",
+      "independent_witness": "unverified",
+      "rt_delta": 0,
+      "strict_unprojected_gate": "FILE_TARGET",
+      "decision": "HOLD"
+    }
+  ],
+  "tests": [
+    {
+      "name": "observed_mode_even_with_ideal_target",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_missing_offset",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_offset_absent",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_target_absent",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_target_unknown",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_scratch_offset",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "projected_nonempty_target",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "unknown_flag",
+      "got": "FILE_TARGET"
+    },
+    {
+      "name": "ideal_projection_without_timeline",
+      "got": "WINDOW"
+    }
+  ],
+  "passed": 9,
+  "semantic_projection_authorized": false,
+  "caveat": "No actual prefix supplied. WINDOW means the isolated target gate no longer rejected an ideal fixture; no tail, no release. Existing strict contract unchanged.",
+  "native": "not_run_this_review",
+  "qualified": false,
+  "decision": "HOLD"
+}
