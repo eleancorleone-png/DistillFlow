@@ -1,0 +1,19 @@
+{
+  "scope": "independent_read_only_terminal_review",
+  "run": 49157994232,
+  "job": 151219941076,
+  "verdict": "INERT_W_PRIMARY_SAME_OBJECT_ONLY",
+  "source_hashes_match": true,
+  "ordinary_primary_token_verified_before_resume": true,
+  "single_resume": true,
+  "file_identity_bytes": 24,
+  "payload_bytes": 33,
+  "file_eof": true,
+  "pipe_eof_win32": 109,
+  "write_open_denial_win32": 5,
+  "same_controller_domain": true,
+  "real_lease": false,
+  "independent_custody": false,
+  "promotion": false,
+  "original_host_probed": false
+}
