@@ -1,0 +1,212 @@
+{
+  "common_restore_control": {
+    "independently_retained_head": "HOLD_HEAD_MISMATCH",
+    "inputs_identical": true,
+    "interpretation": "independent trusted head is necessary for this model; READ_MATCH does not show any new operation",
+    "jointly_restored_view": "READ_MATCH"
+  },
+  "environment": "Linux",
+  "formal_acceptance": false,
+  "independent_control": "not_established",
+  "independent_observation": "not_established",
+  "limits": "One Linux process, lab fixture, same control domain; hashes are not signatures; supplied checkpoint and synthetic events are model inputs, not trusted external evidence. No OS enforcement or independent observation shown.",
+  "local_actual_io": {
+    "chain": [
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "registered",
+        "hash": "9b1c093a318788293a789724487e375e217fac3ab0e8cef987b72430312ba042",
+        "prev": null,
+        "seq": 1
+      },
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "granted",
+        "hash": "aacdd126cc32a747af3ae9574a75a709920badbf6a341e81aea4995a1fceb483",
+        "prev": "9b1c093a318788293a789724487e375e217fac3ab0e8cef987b72430312ba042",
+        "seq": 2
+      },
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "first_need",
+        "hash": "5f9556f487476754ef715ba5f0e3c99d81b613d23a77c26f2069e32854c56806",
+        "prev": "aacdd126cc32a747af3ae9574a75a709920badbf6a341e81aea4995a1fceb483",
+        "seq": 3
+      },
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "consumed",
+        "hash": "9dd6d1d98a7dbd204e79aad47627ebc351ce342fd4de73e377b41f3630acea26",
+        "prev": "5f9556f487476754ef715ba5f0e3c99d81b613d23a77c26f2069e32854c56806",
+        "seq": 4
+      },
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "read_observed",
+        "hash": "f16428604550edec5ce7607cff84386549dfb0afe3f84131a903599cfc9e5e58",
+        "observed_bytes": 8,
+        "prev": "9dd6d1d98a7dbd204e79aad47627ebc351ce342fd4de73e377b41f3630acea26",
+        "same_open_object": true,
+        "seq": 5,
+        "sha256": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac"
+      },
+      {
+        "binding": {
+          "acl_epoch": 1,
+          "arm": "candidate-demo",
+          "attempt": "A1",
+          "object": "fixture.txt",
+          "operation": "read",
+          "pair": "pilot",
+          "principal": "demo-reader",
+          "range": [
+            5,
+            13
+          ],
+          "revision": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+          "task": "MITA-READ-PILOT-R1"
+        },
+        "event": "terminal",
+        "full_window": true,
+        "hash": "4d1752534aa57ba807825193099521f8a8548e8277bc7df7b6f6037296d95a47",
+        "prev": "f16428604550edec5ce7607cff84386549dfb0afe3f84131a903599cfc9e5e58",
+        "seq": 6
+      }
+    ],
+    "demo_head": {
+      "count": 6,
+      "hash": "4d1752534aa57ba807825193099521f8a8548e8277bc7df7b6f6037296d95a47"
+    },
+    "exact_bytes_roundtrip": true,
+    "readback": "READ_MATCH"
+  },
+  "native_windows": "not_run",
+  "synthetic_pass": 9,
+  "synthetic_results": [
+    {
+      "expected": "READ_MATCH",
+      "name": "valid",
+      "observed": "READ_MATCH",
+      "pass": true
+    },
+    {
+      "expected": "DENIED_NO_OBSERVED_READ",
+      "name": "revoked_before_read",
+      "observed": "DENIED_NO_OBSERVED_READ",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_REPEATED_CONSUMPTION",
+      "name": "repeat_consume",
+      "observed": "HOLD_REPEATED_CONSUMPTION",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_HEAD_MISMATCH",
+      "name": "rollback_to_old_prefix",
+      "observed": "HOLD_HEAD_MISMATCH",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_NO_CURRENT_HEAD",
+      "name": "checkpoint_unavailable",
+      "observed": "HOLD_NO_CURRENT_HEAD",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_OBSERVATION_GAP",
+      "name": "observation_window_gap",
+      "observed": "HOLD_OBSERVATION_GAP",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_UNKNOWN_EFFECT",
+      "name": "effect_unknown_no_retry",
+      "observed": "HOLD_UNKNOWN_EFFECT",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_BAD_EVIDENCE",
+      "name": "wrong_attempt",
+      "observed": "HOLD_BAD_EVIDENCE",
+      "pass": true
+    },
+    {
+      "expected": "HOLD_BAD_OBSERVATION",
+      "name": "wrong_observed_payload",
+      "observed": "HOLD_BAD_OBSERVATION",
+      "pass": true
+    }
+  ],
+  "task_id": "MITA-READ-PILOT-R1"
+}
