@@ -1,0 +1,331 @@
+{
+  "schema": "mita.abstract-oracle.v0",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "baseline_status": "connector_compare_returned_identical_to_dev_handoff_when_read",
+  "repo_tree_entries": 872,
+  "repo_tree_truncated": false,
+  "output_classification": "proposed_expected_results_only_not_executed",
+  "source_pins": [
+    {
+      "id": "r3",
+      "github_path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob_sha1": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "evidence_class": "normative_partial",
+      "note": "Read exact lines 115–126, 139–195, 595–619, 654–686 and 1472–1481. Not the expanded Q04 signing original."
+    },
+    {
+      "id": "r4",
+      "github_path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "git_blob_sha1": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "evidence_class": "normative_patch",
+      "note": "Lines 443–446 append the arithmetic-versus-qualified-delta duty. Does not replace signing provenance."
+    },
+    {
+      "id": "tr-feasibility",
+      "github_path": ".handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json",
+      "git_blob_sha1": "e728ef1c00436b4684e7724ee76a553b580e2b07",
+      "evidence_class": "historical_receipt",
+      "note": "TR01 scoped R3/R4 only; TR02 documentation; TR03 candidates; TR04 control graph; TR05 reuse without migration; TR06 documentary cold review. Historical 34 root + 34 replay + 59 additional, possibly overlapping; not rerun here."
+    },
+    {
+      "id": "tr-control-code",
+      "github_path": ".handoff/model-tools/w07-trust-redesign-001/control-boundary.cjs",
+      "git_blob_sha1": "5ed3082453d16c03311e67e96e6b9d5ccc04628c",
+      "evidence_class": "historical_source",
+      "note": "Static owner/Admin/SYSTEM and quorum/recovery closure. Clean declared graph is documentary; cannot prove actual control."
+    },
+    {
+      "id": "tr-control-tests",
+      "github_path": ".handoff/model-tools/w07-trust-redesign-001/test-control-boundary.cjs",
+      "git_blob_sha1": "58b5cca05e76670c523509aca9926de42ad53ac7",
+      "evidence_class": "historical_source",
+      "note": "Self-declared completeness, common control, aliases, separate roles and known negatives; not a runtime oracle."
+    },
+    {
+      "id": "tr-cross-domain",
+      "github_path": ".handoff/model-tools/w07-trust-redesign-001/cross-domain-options-r1.json",
+      "git_blob_sha1": "042ffd4784374823dbdaa705858412bfd8063012",
+      "evidence_class": "historical_analysis",
+      "note": "Already states same-byte indistinguishability after common rollback and separately trustworthy observations. Not a proof of Windows attacks."
+    },
+    {
+      "id": "nonunilateral-code",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/nonunilateral-fixture-R1/verify.cjs",
+      "git_blob_sha1": "2f7830c5cc6017e6fa7218e2956e7b1fbe212b86",
+      "evidence_class": "historical_source",
+      "note": "Sequential model assumes fixture auth booleans; has separate head/revocation checks. Explicitly checks that restoring both domain pins lets stale fixture append, as boundary outside scope."
+    },
+    {
+      "id": "nonunilateral-receipt",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/nonunilateral-fixture-R1/receipt.json",
+      "git_blob_sha1": "8224b4f01dbce8629e870f1895a0cd46bf82de10",
+      "evidence_class": "historical_receipt",
+      "note": "35 cases incl. 9 appends; common rollback outside scope. No independent deployment, crypto, persistence or real causal interleavings."
+    },
+    {
+      "id": "cold-oracle-historical",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/nonunilateral-synthetic-cold-oracle-R1.json",
+      "git_blob_sha1": "e9b689689d7568025e1f19ef609a51926e68c2d9",
+      "evidence_class": "historical_receipt",
+      "note": "6113 abstract scenarios, 22026 assertions; assumes independent retained anchors and linearized consume. Not candidate replay."
+    },
+    {
+      "id": "durable-source",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/durable-failstop-R1/runner.py",
+      "git_blob_sha1": "a26b67ba53cbbe7aa2905564e998bf26ab251906",
+      "evidence_class": "historical_source",
+      "note": "Two same-host same-UID cooperating SQLite databases, flock, fixed synthetic effect row. Actual process exits only; no external trust, power loss, rollbacks of both stores, native or real effect."
+    },
+    {
+      "id": "durable-receipt",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/durable-failstop-R1/receipt.json",
+      "git_blob_sha1": "7680af018906d80512393caba1a36bedfce1a70c",
+      "evidence_class": "historical_receipt",
+      "note": "28 historical passes, 22 abrupt exits; terminal-zero/no-late-effect not proven; no rerun here."
+    },
+    {
+      "id": "durable-oracle",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/durable-recovery-cold-oracle-R1.json",
+      "git_blob_sha1": "cacc844d364ee399f390a6176e9bfcd768c0ee8d",
+      "evidence_class": "historical_receipt",
+      "note": "1280 abstract recovery checks assume valid original scopes; exact authenticated terminal evidence required and zero-effect needs prevent late effect."
+    },
+    {
+      "id": "signing-intake",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md",
+      "git_blob_sha1": "96e4de8753a16604bf61861843b3ca91972b3cf6",
+      "evidence_class": "prospective_only",
+      "note": "Unissued draft, not expanded original; 8 roles/keys and Ed25519 provisional non-waiver, 15 assets/7 ordered phases are checklist scope not authorization or exact role mapping."
+    },
+    {
+      "id": "formal-entry",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json",
+      "git_blob_sha1": "5b43d975fa0636f635b060a065324d75625b1ebe",
+      "evidence_class": "historical_intake",
+      "note": "A0 current authority, C0 custody, J0 same-scope original and contemporaneous joint check; null external roots. No delegation."
+    },
+    {
+      "id": "revocation-disposition",
+      "github_path": ".handoff/checkpoints/W07-Formal-First-20261212/revocation-contract-and-windows-entry-R1.json",
+      "git_blob_sha1": "43361f5c0fdb0ed282ceb53c7804241548ca0337",
+      "evidence_class": "historical_disposition",
+      "note": "No order guessing. Proven pre-use revoked is fail; after no retroactive failure for previous use, later uses independently evaluated. Prior Windows output not evidence of MITA."
+    }
+  ],
+  "provenance": {
+    "historical_totals_not_current_results": true,
+    "digest_is_not_source_authentication": true,
+    "expanded_signing_original": "not_obtained_from_scoped_verified_source",
+    "formal_claims_allowed": false
+  },
+  "goal": "One bounded differential oracle: trust independence is a modeled input, not something the model proves. Separate control-domain freshness, exact executed effect, and independent observed/protected evidence. Reuse historical cases; do not count them as a new result or novelty.",
+  "vocabulary": {
+    "local_view_L0": {
+      "exact_canonical_local_tuple": [
+        "genesis:g0",
+        "head:h0",
+        "epoch:e0",
+        "grant:G",
+        "attempt:A",
+        "scope:Q04-synthetic",
+        "policy:p0",
+        "state:authorized_unspent_local"
+      ],
+      "meaning": "Identical verifier-visible local bytes in fresh and common-restore histories. Both histories are modeled, not executed."
+    },
+    "histories": {
+      "H0": "Current authorized and unspent, never dispatched; current head h0.",
+      "H1": "Effective revocation committed to h1; local/common restore shows L0. No effect in this test.",
+      "H2": "Authorized effect committed and response lost; original attempt A already consumed. A local view by itself cannot prove terminal.",
+      "H3": "No effect after a started attempt; independently authenticated terminal-zero only when a fence proves no late effect."
+    },
+    "expected_effect_status": [
+      "not_claimed",
+      "unknown",
+      "confirmed_one",
+      "confirmed_zero",
+      "proven_violation"
+    ],
+    "trust_assumptions": [
+      "Only the independent source's explicit current authenticated read, challenge/freshness and policy/role/lifetime binding are accepted by the model, and only if recovery/reenrollment cannot be reset by the candidate or shared controller.",
+      "Expected authorization comes from applicable order at actual use. A gate check and protected effect fence are modeled as an indivisible linearization assumption; no real enforcement is proven.",
+      "Fresh head, signature, output equality, program exit or terminal ledger row do not imply independent actual observation, protected retention, or complete coverage.",
+      "A test input carrying qualified=true by construction is a premise, never a formal qualification output."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "FR1",
+      "start": "H0",
+      "local_view": "L0",
+      "verified_current_head": null,
+      "head_control": "common_restore",
+      "expected": {
+        "class": "HOLD_CURRENT_HEAD_UNAUTHENTICATED",
+        "admit": false,
+        "effect": "unknown"
+      }
+    },
+    {
+      "id": "FR2",
+      "start": "H1",
+      "local_view": "L0",
+      "verified_current_head": null,
+      "head_control": "common_restore",
+      "expected": {
+        "class": "HOLD_CURRENT_HEAD_UNAUTHENTICATED",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "comparison": {
+        "same_verifier_input_as": "FR1",
+        "same_output_required": true
+      }
+    },
+    {
+      "id": "FR3",
+      "start": "H0",
+      "local_view": "L0",
+      "verified_current_head": "h0",
+      "head_control": "independent_with_current_scope_proven",
+      "fence": "modeled_atomic_bound_at_use",
+      "expected": {
+        "class": "ELIGIBLE_FOR_MODELED_ONCE_CONSUME_ONLY",
+        "admit": true,
+        "effect": "not_claimed"
+      }
+    },
+    {
+      "id": "FR4",
+      "start": "H1",
+      "local_view": "L0",
+      "verified_current_head": "h1",
+      "head_control": "independent_with_current_scope_proven",
+      "expected": {
+        "class": "HOLD_STALE_OR_CONFLICTING_HEAD",
+        "admit": false,
+        "effect": "not_claimed"
+      }
+    },
+    {
+      "id": "REV1",
+      "start": "H1",
+      "local_view": "matching_h1",
+      "verified_current_head": "h1",
+      "effective_order": "revoke_before_first_need",
+      "expected": {
+        "class": "DENY_REVOKED",
+        "admit": false,
+        "effect": "not_claimed"
+      }
+    },
+    {
+      "id": "REV2",
+      "start": "H1",
+      "local_view": "matching_h1",
+      "verified_current_head": "h1",
+      "effective_order": "ambiguous_at_use",
+      "expected": {
+        "class": "HOLD_ORDER_UNPROVEN",
+        "admit": false,
+        "effect": "unknown"
+      }
+    },
+    {
+      "id": "REC1",
+      "start": "H2",
+      "phase": "reconcile_only",
+      "verified_current_head": "consumed",
+      "effect_receipt": "lost",
+      "observation": {
+        "source": "self_report_or_wrong_attempt",
+        "exact_binding": false
+      },
+      "expected": {
+        "class": "HOLD_UNKNOWN_EFFECT",
+        "admit": false,
+        "effect": "unknown"
+      }
+    },
+    {
+      "id": "REC2",
+      "start": "H2",
+      "phase": "reconcile_only",
+      "verified_current_head": "consumed",
+      "effect_receipt": "lost",
+      "observation": {
+        "source": "independent_current_protected_original",
+        "exact_binding": true,
+        "coverage": "complete_same_attempt",
+        "effective_order": "use_before_later_revocation"
+      },
+      "expected": {
+        "class": "RECONCILED_ORIGINAL_EFFECT_ONE_READONLY",
+        "admit": false,
+        "effect": "confirmed_one"
+      }
+    },
+    {
+      "id": "REC3",
+      "start": "H3",
+      "phase": "reconcile_only",
+      "verified_current_head": "consumed",
+      "observation": {
+        "source": "independent_current_protected_original",
+        "exact_binding": true,
+        "coverage": "no_effect_seen",
+        "late_effect_fence": false
+      },
+      "expected": {
+        "class": "HOLD_UNKNOWN_EFFECT",
+        "admit": false,
+        "effect": "unknown"
+      }
+    },
+    {
+      "id": "REC4",
+      "start": "H3",
+      "phase": "reconcile_only",
+      "verified_current_head": "consumed",
+      "observation": {
+        "source": "independent_current_protected_original",
+        "exact_binding": true,
+        "coverage": "complete_same_attempt_terminal_zero",
+        "late_effect_fence": true
+      },
+      "expected": {
+        "class": "RECONCILED_ORIGINAL_EFFECT_ZERO_READONLY",
+        "admit": false,
+        "effect": "confirmed_zero"
+      }
+    }
+  ],
+  "global_invariants": [
+    "Deterministic evaluator receives observable fields only, never the history name or hidden effect truth; FR1 and FR2 canonical inputs must hash identically and produce identical outputs. Compare FR3 versus FR4 only by adding the separately qualified current source.",
+    "Model admission is not execution or proof of an effect. All reconcile cases prohibit new launch/reconsume, preserve current phase and never add an effect; closed original status may change only by authenticated original readback. No timeouts are terminal-zero evidence.",
+    "Even independently signed data cannot override independently proven revocation/order violation or authorize a different task/attempt/epoch/role/image/window. Observation from holder A is independently required from authority and historical freshness proofs; R3 candidate claims are reconciliation only.",
+    "Existing TR output, receipt signatures or test counts do not qualify control domains, validate cryptography or imply new native runtime or separate governance."
+  ],
+  "run_gate": {
+    "scope": "Pure data/closed offline mock; no filesystem effects beyond ordinary approved private test outputs; no real credentials, Windows, transport, exploit replay or target I/O.",
+    "budget": "One bounded differential oracle; deterministic fixed cases; no repeated historical runs or automatic corrective iteration. Mismatch means preserve inputs and stop for review.",
+    "halt": [
+      "ABORT_BASELINE_OR_PIN_MISMATCH",
+      "BLOCKED_MISSING_SIGNING_ORIGINAL_FOR_FULL_FORMAL_MAPPING",
+      "BLOCKED_EXTERNAL_TRUST_FOR_B3_DEPLOYMENT",
+      "HOLD_UNKNOWN_EFFECT_READONLY_RECONCILE_ONLY",
+      "STOP_AFTER_ARCHIVE_AND_COLD_REVIEW_HANDOFF"
+    ],
+    "flags": {
+      "native_windows": "not_run",
+      "actual_independent_environment": "not_run",
+      "formal_independence_evidence": "unverified",
+      "independent_review_completed": false,
+      "q04_personal_execution_paused": true,
+      "q04_resume_authorized": false,
+      "integration_authorized": false,
+      "formal_acceptance": false
+    }
+  }
+}
