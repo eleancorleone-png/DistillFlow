@@ -1,0 +1,42 @@
+name: DF personal Q01 journal and loopback Windows R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q01-journal-transport-windows-r1.yml]
+permissions: {}
+jobs:
+  journal-replay:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Run three fresh IPv4 loopback attempts with the persistent journal
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (-not $IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'Unexpected execution context' }
+          $root = Join-Path $env:RUNNER_TEMP ('dfjournal-' + [guid]::NewGuid().ToString('N'))
+          [void][IO.Directory]::CreateDirectory($root)
+          try {
+            & git -C $root init --quiet
+            if ($LASTEXITCODE) { throw 'git init' }
+            & git -C $root fetch --quiet --depth 1 https://github.com/eleancorleone-png/DistillFlow.git $env:GITHUB_SHA
+            if ($LASTEXITCODE) { throw 'git exact fetch' }
+            & git -c core.autocrlf=false -C $root checkout --quiet --detach FETCH_HEAD
+            if ($LASTEXITCODE -or ((& git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA)) { throw 'git verified checkout' }
+            $script = Join-Path $root 'personal/w07-cloud-q01-q04-r1/q01-journal-transport-r1/integration.py'
+            $output = & python -B -S $script
+            if ($LASTEXITCODE) { throw 'Journal transport tests failed' }
+            $receipt = ($output -join [Environment]::NewLine) | ConvertFrom-Json
+            if ($receipt.host -cne 'Windows' -or $receipt.cases.Count -ne 3 -or $receipt.synthetic_loopback_actual -ne $true) { throw 'Receipt condition mismatch' }
+            foreach ($case in $receipt.cases) {
+              if ($case.connections -ne 1 -or $case.replay_connections -ne 0) { throw 'Unexpected connection count' }
+            }
+            if ($receipt.cases[0].state -cne 'ACKED' -or $receipt.cases[1].state -cne 'CLAIMED' -or $receipt.cases[2].state -cne 'ACKED') { throw 'State mismatch' }
+            $receipt | Add-Member -NotePropertyName 'commit' -NotePropertyValue $env:GITHUB_SHA
+            $receipt | Add-Member -NotePropertyName 'run_id' -NotePropertyValue $env:GITHUB_RUN_ID
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+            if (Test-Path -LiteralPath $root) { throw 'Temporary checkout still exists' }
+          }
+          $receipt | Add-Member -NotePropertyName 'cleanup' -NotePropertyValue 'verified'
+          Write-Output ('DF_Q01_JOURNAL_TRANSPORT_WINDOWS_RESULT ' + ($receipt | ConvertTo-Json -Depth 8 -Compress))
