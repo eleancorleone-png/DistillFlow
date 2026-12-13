@@ -1,0 +1,37 @@
+{
+  "scope": "read_only_personal_commissioning_handoff",
+  "reference_run": 49153526262,
+  "retained_fixture_pass": true,
+  "authority": "PLAN is a fixture digest and not a grant",
+  "current_real_ports": 0,
+  "decision": "HOLD",
+  "next_test_only": {
+    "reuse": {
+      "path": ".handoff/model-tools/q04-issuer-fence-r2b/issuer_delta.py",
+      "git_blob": "c00ea1f9bdc6bac7f1da1d3f3ff8b1e7c0393974"
+    },
+    "fixture_name": "q04-test-lease-r1",
+    "work": [
+      "issue or revoke a scoped test lease",
+      "claim_at_use and read back terminal attempt without real E/K/W effect",
+      "persist mutually exclusive authorization outcomes; reconcile unknown results without replay"
+    ],
+    "hard_cases": [
+      "two fixture instances only one winner",
+      "revoke wins first",
+      "expiry",
+      "lost acknowledgement",
+      "rollback without trusted current head holds"
+    ],
+    "preserve": [
+      "separate purpose-specific E/K/W/H1 leases",
+      "registration and controlled key provenance not simulated as real",
+      "persist and independently read original evidence before cleanup",
+      "authorization effective at the actual action equivalent to ResumeThread, not wrapper start"
+    ]
+  },
+  "proposed_test_implemented": false,
+  "original_host": "not_run",
+  "candidate": "not_run",
+  "personal_acceptance": false
+}
