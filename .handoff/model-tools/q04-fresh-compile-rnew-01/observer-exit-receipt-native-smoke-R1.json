@@ -1,0 +1,71 @@
+{
+  "id": "Q04-R03-EXIT-TERMINAL-ORACLE-R1",
+  "base": "f5fd96c6ec16744fdb9143dda935eb60459d5280",
+  "scope": "same-identity harmless original Windows PowerShell child processes; no OS state or account changes",
+  "process_tests": [
+    {
+      "mechanism": "Start-Process -Wait -PassThru",
+      "expected": 0,
+      "matched": true
+    },
+    {
+      "mechanism": "direct synchronous",
+      "expected": 0,
+      "matched": true
+    },
+    {
+      "mechanism": "Start-Process -Wait -PassThru",
+      "expected": 17,
+      "matched": true
+    },
+    {
+      "mechanism": "direct synchronous",
+      "expected": 17,
+      "matched": true
+    }
+  ],
+  "actual_original_host": true,
+  "offline_terminal_classifier": "function classify(ob){if(!ob||ob.wait!==\"signaled\"||!Number.isSafeInteger(ob.exitCode)||ob.exitCode<0||ob.exitCode>0xffffffff)return \"HOLD_MISSING_TERMINAL\";if(ob.exitCode!==0)return \"HOLD_CHILD_FAILURE\";return \"TERMINAL_ONLY\"}",
+  "offline_checks": [
+    {
+      "actual": "TERMINAL_ONLY",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_CHILD_FAILURE",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_MISSING_TERMINAL",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_MISSING_TERMINAL",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_MISSING_TERMINAL",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_MISSING_TERMINAL",
+      "pass": true
+    },
+    {
+      "actual": "HOLD_MISSING_TERMINAL",
+      "pass": true
+    }
+  ],
+  "interpretation": "Synchronous wait paths can retrieve real zero and nonzero child codes in this bounded case. The next distinct-observer adapter must verify exit from the actual launched process; a marker, blank code or timeout cannot fill in a number.",
+  "limits": [
+    "not tested under alternate credentials or redirected output",
+    "no in-flight hard timeout in the Start-Process -Wait comparison; choose a bounded wait or held process handle for observer use",
+    "R03 exit code remains missing; no re-run or retrospective promotion"
+  ],
+  "native_observer_integration": "not_run",
+  "personal_acceptance": false,
+  "sources": [
+    "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/start-process",
+    "https://learn.microsoft.com/dotnet/api/system.diagnostics.process.exitcode"
+  ]
+}
