@@ -1,0 +1,19 @@
+{
+  "scope": "independent_Linux_only",
+  "tests": 30,
+  "passed": 30,
+  "raw_terminal_and_ack_preserved": true,
+  "identity": "device and inode across two names",
+  "covered": [
+    "exclusive reservation",
+    "crash before publication",
+    "lost return after publication",
+    "same-content distinct object rejected"
+  ],
+  "limits": [
+    "no independent authority or custody",
+    "no Windows and no power-cut test in this review",
+    "trusted shared directory"
+  ],
+  "hold": "HOLD_NO_LINK"
+}
