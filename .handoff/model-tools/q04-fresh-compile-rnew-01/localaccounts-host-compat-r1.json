@@ -1,0 +1,24 @@
+{
+  "id": "Q04-WIN-LOCALACCOUNTS-HOST-COMPAT-R1",
+  "scope": "original Windows no-effect type initialization diagnosis, not permissions or actual account creation",
+  "prior_attempt": "5784fd316ffb1e7b3d529fa3e1cc7a472195d73c",
+  "operation": "ConvertTo-SecureString on public fixture and New-LocalUser -Disabled -WhatIf only",
+  "runs": [
+    {
+      "host": "PowerShell 7.7.0",
+      "language": "ConstrainedLanguage",
+      "secure_string": "OK",
+      "result": "System.TypeLoadException,Microsoft.PowerShell.Commands.NewLocalUserCommand"
+    },
+    {
+      "host": "inbox Windows PowerShell 5.1.22621.7649",
+      "language": "ConstrainedLanguage",
+      "secure_string": "OK",
+      "result": "WhatIf returned"
+    }
+  ],
+  "conclusion": "Host-specific failure reproduced without effects. Inbox 5.1 is the compatibility candidate only; actual account rights, shell mode under permitted scope, and custody still require admission.",
+  "actual_account_creation": false,
+  "old_attempt_retried": false,
+  "microsoft": "https://learn.microsoft.com/powershell/module/microsoft.powershell.localaccounts/new-localuser"
+}
