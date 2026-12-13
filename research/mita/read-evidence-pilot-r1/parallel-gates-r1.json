@@ -1,0 +1,238 @@
+{
+  "task": "MITA-Q04-PARALLEL-GATES-R1",
+  "formal_acceptance": false,
+  "w07_resumed": false,
+  "lanes": {
+    "authority": {
+      "conclusion": "bounded_serial_windows_broker_pass",
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49145166019",
+      "job_id": 151179023184,
+      "receipt": {
+        "task": "MITA-BROKER-USE-R1",
+        "commit": "b2d36fe02515804cab4ea661a87aeacaede2250f",
+        "run_id": "49145166019",
+        "attempt": "1",
+        "os": "Microsoft Windows NT 10.0.26100.0",
+        "test_count": 8,
+        "tests": [
+          {
+            "name": "authorized",
+            "outcome": "READ_OK",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "duplicate",
+            "outcome": "DENY_REPEAT",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "withdraw-after-need",
+            "outcome": "DENY_REVOKED",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "withdraw-before-need",
+            "outcome": "DENY_REVOKED",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "unregistered-attempt",
+            "outcome": "DENY_BINDING",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "wrong-range",
+            "outcome": "DENY_BINDING",
+            "total_physical_reads": 1
+          },
+          {
+            "name": "synthetic-receipt-loss-after-real-read",
+            "outcome": "HOLD_UNKNOWN",
+            "total_physical_reads": 2
+          },
+          {
+            "name": "resubmit-after-unknown",
+            "outcome": "HOLD_ORIGINAL",
+            "total_physical_reads": 2
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "valid",
+            "kind": "register_and_grant",
+            "result": "allowed"
+          },
+          {
+            "seq": 2,
+            "id": "valid",
+            "kind": "first_need",
+            "result": "allowed"
+          },
+          {
+            "seq": 3,
+            "id": "valid",
+            "kind": "consume_at_broker",
+            "result": "once"
+          },
+          {
+            "seq": 4,
+            "id": "valid",
+            "kind": "source_range_sha256",
+            "result": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac"
+          },
+          {
+            "seq": 5,
+            "id": "valid",
+            "kind": "use",
+            "result": "DENY_REPEAT"
+          },
+          {
+            "seq": 6,
+            "id": "withdraw-after-need",
+            "kind": "register_and_grant",
+            "result": "allowed"
+          },
+          {
+            "seq": 7,
+            "id": "withdraw-after-need",
+            "kind": "first_need",
+            "result": "allowed"
+          },
+          {
+            "seq": 8,
+            "id": "withdraw-after-need",
+            "kind": "revoke",
+            "result": "denied"
+          },
+          {
+            "seq": 9,
+            "id": "withdraw-after-need",
+            "kind": "use",
+            "result": "DENY_REVOKED"
+          },
+          {
+            "seq": 10,
+            "id": "withdraw-before-need",
+            "kind": "register_and_grant",
+            "result": "allowed"
+          },
+          {
+            "seq": 11,
+            "id": "withdraw-before-need",
+            "kind": "revoke",
+            "result": "denied"
+          },
+          {
+            "seq": 12,
+            "id": "withdraw-before-need",
+            "kind": "first_need",
+            "result": "denied"
+          },
+          {
+            "seq": 13,
+            "id": "withdraw-before-need",
+            "kind": "use",
+            "result": "DENY_REVOKED"
+          },
+          {
+            "seq": 14,
+            "id": "not-registered",
+            "kind": "use",
+            "result": "DENY_BINDING"
+          },
+          {
+            "seq": 15,
+            "id": "scope",
+            "kind": "register_and_grant",
+            "result": "allowed"
+          },
+          {
+            "seq": 16,
+            "id": "scope",
+            "kind": "first_need",
+            "result": "allowed"
+          },
+          {
+            "seq": 17,
+            "id": "scope",
+            "kind": "use",
+            "result": "DENY_BINDING"
+          },
+          {
+            "seq": 18,
+            "id": "lost",
+            "kind": "register_and_grant",
+            "result": "allowed"
+          },
+          {
+            "seq": 19,
+            "id": "lost",
+            "kind": "first_need",
+            "result": "allowed"
+          },
+          {
+            "seq": 20,
+            "id": "lost",
+            "kind": "consume_at_broker",
+            "result": "once"
+          },
+          {
+            "seq": 21,
+            "id": "lost",
+            "kind": "receipt",
+            "result": "HOLD_UNKNOWN"
+          },
+          {
+            "seq": 22,
+            "id": "lost",
+            "kind": "use",
+            "result": "HOLD_ORIGINAL"
+          }
+        ],
+        "physical_reads": 2,
+        "independent_authority": false,
+        "independent_observer": false,
+        "current_checkpoint": false,
+        "formal_acceptance": false
+      },
+      "cleanup_verified": true,
+      "scope": "Authorization, revocation, consumption, and injected receipt loss are controlled in-process test inputs. File reads actually ran on Windows. No durable or independent issuer, cross-process/concurrent revocation, or actual qualification. A stopped request is not a prohibited successful effect."
+    },
+    "observation": {
+      "conclusion": "R3_traceability_done_full_window_not_verified",
+      "references": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L137-L195",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L455-L530",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L594-L692",
+        "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      ],
+      "require": [
+        "Independently register task/pair/arm, requested resource revision and range, actor/host/session, effective ACL epoch, clock, dependencies and observation window",
+        "Separate first need authorization and availability from actual-use authority; subsequent withdrawals do not retroactively reclassify first need",
+        "Observe actual action independently from candidate, bind resource revision/range, coverage and terminal conclusion, with same-window negative control, sealed inventory, original readback and independent totals"
+      ],
+      "limits": "Cloud role proof used one combined observer/custodian, and executor self-reported denial tested the placeholder; the broker read happened after executor exit. It did not observe arbitrary candidate I/O or establish formal full-window raw evidence."
+    },
+    "custody": {
+      "conclusion": "BLOCKED_EXTERNAL_TRUST",
+      "checked": [
+        "Existing GitHub Actions run 49144692415 returned no listed artifacts at review time",
+        "Existing AEM fixed producer intake/archival and restart readback is not independent latest-state or restore governance",
+        "Cloud role fixture used same runner account for observation and custody and cleaned up"
+      ],
+      "refs": [
+        "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts",
+        "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+      ],
+      "minimum": [
+        "Read-only verify actual root, account recovery, unilateral deletion, reset and re-registration permissions for a separately controlled authority",
+        "Read freshly authenticated authoritative checkpoint and withdrawal/consume history continuously bound to independently pinned baseline",
+        "Independently capture and seal matching same-attempt originals with coverage, and verify bytes directly in private custody after producer exits",
+        "Reject common rollback, stale checkpoint, newly self-enrolled root, same-attempt mismatch, missing original with ACK, or unknown effect. No automatic replay."
+      ],
+      "limits": "No qualified domain verified within checked resources; this is not proof that none exists."
+    }
+  },
+  "review": "Two scoped read-only subagent inquiries requested GPT-6.3 Astra high; effective backend/model not independently attested. This is not formal independent review. No external contact, spending, real services/keys or candidate activation."
+}
