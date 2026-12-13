@@ -1,0 +1,15 @@
+{
+  "scope": "independent_source_and_native_log_readback",
+  "run": 49154559179,
+  "source_and_frame_hash_matched": true,
+  "worker_exited": true,
+  "actual_ack_bytes": 0,
+  "synthetic_writes": 1,
+  "replays": 0,
+  "readback_role": "parent-held file streamed to new reader process",
+  "negative_controls": 8,
+  "latest_head": "volatile same controller",
+  "independent_custody": false,
+  "whole_host_restart_verified": false,
+  "personal_acceptance": false
+}
