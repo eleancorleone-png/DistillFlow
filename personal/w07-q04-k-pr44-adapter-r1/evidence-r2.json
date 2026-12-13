@@ -1,0 +1,46 @@
+{
+  "schema": "df.w07.q04.k-pr44-adapter.receipt.v1",
+  "revision": "R2",
+  "candidate": "172fad40ff1a136bf15e4bd9f49ff633ad2c7729",
+  "source_parent": "90976c9b69e7abaa4299282a54c8e72e15223fc5",
+  "supersedes_candidate": "bd778b4581c6411cdc5779e8933681c33d9ed7e9",
+  "candidate_c_sha256": "8e9dba89e4f91836f7ea5fcb1ca4e15bc7258b11e1ab43ed610dce49b980ee61",
+  "candidate_h_sha256": "efd0c68d5fd8397801f9aa904bdb4a675b4141cc01a224c2983458a8a63ae7b4",
+  "hosted_windows": {
+    "run": 49172451464,
+    "job": 151266166838,
+    "compiled_objects": 1,
+    "link_attempted": false,
+    "executables_started": 0,
+    "raw_log_private_aem": {
+      "bytes": 15521,
+      "sha256": "9bd84ff90f22801af70690392d987ea13c8b3539ee5270f2e33979228eb23e63",
+      "readback": true
+    }
+  },
+  "independent_static_review": {
+    "scope": "exact R2 pair",
+    "result": "bounded_pass",
+    "guard": "same-holder public read/reap/retire exclusion, not kernel completion, holder lifetime, cross-holder arbitration or authority"
+  },
+  "native_delayed_pending_test": "not_run",
+  "production_ports_unbound": 5,
+  "conditional_transport_claim_unbound": 1,
+  "original_host_accessed": false,
+  "dispatch": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "offline_synthetic": {
+    "actual_run": true,
+    "compiler": "GCC C11 with UBSan",
+    "checks": 102,
+    "nested_rejections": 21,
+    "mock_callbacks": 7,
+    "exit_code": 0,
+    "win32_io": false,
+    "concurrent_thread_test": false,
+    "test_source_sha256": "d683f5b7faf613a7053eaa3bb81275fba74321983d0ea4674460a9fb38294554",
+    "local_agent_receipt_sha256": "e449c8d55e4aa04fad2acf08a3909fe2f2565c33fcf10f83ebaa99bec4ce04be",
+    "scope": "deterministic doubles only; no actual Windows pending or retirement behavior"
+  }
+}
