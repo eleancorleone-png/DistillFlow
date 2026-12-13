@@ -1,0 +1,66 @@
+{
+  "task": "MITA-PRIVATE-LAB-PILOT-INTAKE-R1",
+  "provider_candidate": {
+    "name": "中国信息安全测评中心",
+    "official_scope": "产品测评下设定制测试",
+    "business_source": "https://www.itsec.gov.cn/cp/ywjs/",
+    "contact_source": "https://www.itsec.gov.cn/zxjs/lxwm/",
+    "published_product_inquiry_phone": "010-82341592",
+    "custom_synthetic_individual_project_accepted": null,
+    "private_retention_supported": null,
+    "independent_readback_supported": null,
+    "recovery_governance_verified": false,
+    "contacted": false,
+    "engaged": false,
+    "fee_authorized": false
+  },
+  "scope": {
+    "synthetic_input": "lab-created harmless fixed text with a unique per-run registration",
+    "target": "one approved eight-byte source read via the broker in isolated Windows, with pre-registered same-window negative control",
+    "no_access": [
+      "personal computer",
+      "project source or real Candidate",
+      "private project logs",
+      "production credentials"
+    ],
+    "reuse_anchors": [
+      {
+        "path": ".github/workflows/mita-cloud-windows-roles-r1.yml",
+        "ref": "734cea873882910347da98289196c334b8087a54",
+        "blob": "d2a83c6fb0c2906d038bac5fdb27f871ccc09179"
+      },
+      {
+        "path": ".github/workflows/mita-cloud-windows-broker-r1.yml",
+        "ref": "b2d36fe02515804cab4ea661a87aeacaede2250f",
+        "blob": "b700b70774c4aaad4b3db47d25ff8a23a543e956"
+      },
+      {
+        "path": "research/mita/read-evidence-pilot-r1/windows-roles-run-1.json",
+        "ref": "017e1d7e17544aa1270993fdb92c285d3762b456",
+        "blob": "1d3a13b21e1428ef193e84703aaaf918c3f8a5b0"
+      }
+    ]
+  },
+  "advance": {
+    "desk": "Human-readable response alone is feasibility evidence, not technical qualification. Accept only if independent control evidence can be demonstrated and works for an individual applicant; no purchase or deployment here.",
+    "pre_run_evidence": [
+      "Freeze allowed task, attempt, object version and range, role identities, ACL and observation window",
+      "Identify effective controllers for enrollment, signing/revoke, latest checkpoint, original evidence, independent readback, deletion, recovery, key replacement and re-registration; identify which unilateral actions are possible",
+      "Record trusted initial/current checkpoint and a verified method to check continuity without trusting executor; record all stop conditions",
+      "Agree exact private sealed evidence/metadata format, independent read access, retention and deletion rules; avoid publication of originals"
+    ],
+    "trial": [
+      "One authorized broker read plus a matching negative control where revoke is effective before actual use; fresh repeat must not produce a second effect",
+      "Independent observation captures exact real effect, original source and full registered window through known terminal closure; distinguish absence from coverage gap",
+      "Separately governed custodian and directly authorized reader verify the immutable same-attempt original bytes via matching inventory; validate current checkpoint continuity and reject stale head without mutating real state"
+    ],
+    "stop": [
+      "Unknown or shared control, uncontrolled reset/key replacement, absence of raw readback, paper-only report, known applicant ineligibility, new spending or scope not approved",
+      "Authority lost, actual effect unknown, observation coverage gap, or ambiguous cleanup: stop, retain evidence, reconcile original attempt only; do not retry"
+    ],
+    "result_if_all_trial_gates_hold": "bounded_one_synthetic_attempt_pass_not_formal_Q04"
+  },
+  "status": "UNCONTACTED_UNQUALIFIED",
+  "formal_acceptance": false,
+  "w07_resumed": false
+}
