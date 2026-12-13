@@ -1,4 +1,4 @@
-name: MITA cloud Windows icacls restoration R3
+name: MITA cloud Windows ACL structure diagnostic R4
 on:
   push:
     branches: [research/mita-cloud-windows-read-r1]
@@ -24,6 +24,30 @@ jobs:
           $savedDacl = $null
           $accessSection = [Security.AccessControl.AccessControlSections]::Access
           function HashText([string]$s) { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($s))).ToLowerInvariant() }
+          $aceIds = [Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+          function SnapshotAcl([string]$path) {
+            $acl = Get-Acl -LiteralPath $path
+            $raw = [Security.AccessControl.RawSecurityDescriptor]::new($acl.GetSecurityDescriptorBinaryForm(), 0)
+            if ($null -eq $raw.DiscretionaryAcl) { throw 'Diagnostic requires a non-null DACL' }
+            $entries = @(
+              foreach ($ace in $raw.DiscretionaryAcl) {
+                $ab = [byte[]]::new($ace.BinaryLength)
+                $ace.GetBinaryForm($ab, 0)
+                $key = [Convert]::ToHexString($ab)
+                if (-not $aceIds.ContainsKey($key)) { $aceIds.Add($key,$aceIds.Count + 1) }
+                [ordered]@{ id=$aceIds[$key]; type=$ace.AceType.ToString(); flags=[int]$ace.AceFlags; inherited=$ace.IsInherited; mask=$(if ($ace -is [Security.AccessControl.KnownAce]) {[int64]$ace.AccessMask} else {$null}) }
+              }
+            )
+            [ordered]@{
+              control=([int]$raw.ControlFlags)
+              dacl_control=([int]$raw.ControlFlags -band 0x150C)
+              auto_inherited=(([int]$raw.ControlFlags -band 0x0400) -ne 0)
+              auto_inherit_requested=(([int]$raw.ControlFlags -band 0x0100) -ne 0)
+              protected=(([int]$raw.ControlFlags -band 0x1000) -ne 0)
+              revision=[int]$raw.DiscretionaryAcl.Revision
+              ordered_aces=$entries
+            }
+          }
           $aclChanged = $false
           $icacls = Join-Path ([Environment]::SystemDirectory) 'icacls.exe'
           if (-not [IO.File]::Exists($icacls)) { throw 'Missing Windows inbox icacls' }
@@ -39,6 +63,7 @@ jobs:
             $rangeSha = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($chunk)).ToLowerInvariant()
             if ($rangeSha -ne '98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac') { throw 'Range differs from pilot' }
             $original = Get-Acl -LiteralPath $file
+            $snapshotBefore = SnapshotAcl $file
             $savedSddl = $original.Sddl
             $savedDacl = $original.GetSecurityDescriptorSddlForm($accessSection)
             Push-Location -LiteralPath $root
@@ -56,6 +81,7 @@ jobs:
             $changed.AddAccessRule($rule)
             $aclChanged = $true
             Set-Acl -LiteralPath $file -AclObject $changed
+            $snapshotDenied = SnapshotAcl $file
             $applied = Get-Acl -LiteralPath $file
             $rules = @($applied.GetAccessRules($true,$false,[Security.Principal.SecurityIdentifier]) | Where-Object {
               $_.IdentityReference -eq $sid -and $_.AccessControlType -eq 'Deny' -and ($_.FileSystemRights -band [Security.AccessControl.FileSystemRights]::ReadData)
@@ -83,16 +109,25 @@ jobs:
             $afterExport = Join-Path $root 'after.dacl'
             $sameExport = [Convert]::ToHexString([IO.File]::ReadAllBytes($baselineExport)) -ceq [Convert]::ToHexString([IO.File]::ReadAllBytes($afterExport))
             Write-Output ('MITA_ICACLS_EXPORT_EQUAL ' + $sameExport)
+            $snapshotAfter = SnapshotAcl $file
             $recovered = Get-Acl -LiteralPath $file
             $restoredDacl = $recovered.GetSecurityDescriptorSddlForm($accessSection)
             Write-Output ('MITA_ACL_DIGESTS ' + (@{
               original_dacl=(HashText $savedDacl); restored_dacl=(HashText $restoredDacl)
               original_sddl=(HashText $savedSddl); restored_sddl=(HashText $recovered.Sddl)
             } | ConvertTo-Json -Compress))
-            if (-not $sameExport) { throw 'Native DACL export restoration mismatch' }
-            if ($restoredDacl -cne $savedDacl) { throw 'DACL restoration mismatch' }
-            if ($recovered.Sddl -cne $savedSddl) { throw 'Full ACL restoration mismatch' }
-            $aclChanged = $false
+            $idsBefore = @($snapshotBefore.ordered_aces | ForEach-Object { $_.id })
+            $idsAfter = @($snapshotAfter.ordered_aces | ForEach-Object { $_.id })
+            $strictRestore = ($sameExport -and ($restoredDacl -ceq $savedDacl) -and ($recovered.Sddl -ceq $savedSddl))
+            $aclChanged = -not $strictRestore
+            Write-Output ('MITA_ACL_STRUCTURE ' + ([ordered]@{
+               before=$snapshotBefore; denied=$snapshotDenied; after=$snapshotAfter;
+               same_ordered_entries=(($idsBefore -join ',') -ceq ($idsAfter -join ','));
+               same_acl_revision=($snapshotBefore.revision -eq $snapshotAfter.revision);
+               dacl_control_xor=($snapshotBefore.dacl_control -bxor $snapshotAfter.dacl_control);
+               full_control_xor=($snapshotBefore.control -bxor $snapshotAfter.control);
+               strict_restore=$strictRestore
+             } | ConvertTo-Json -Depth 8 -Compress))
             $confirmed = [IO.File]::OpenRead($file)
             try {
               $confirmed.Position = 5
@@ -101,9 +136,10 @@ jobs:
               if ([Convert]::ToHexString($restoredChunk) -cne [Convert]::ToHexString($chunk)) { throw 'Read after restore mismatch' }
             } finally { $confirmed.Dispose() }
             Write-Output 'MITA_RESTORED_READ_MATCH'
+            if (-not $strictRestore) { throw 'Strict ACL restore mismatch after diagnostic and fresh read' }
             $fixtureSha = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
             if ($fixtureSha -ne '9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f') { throw 'Fixture revision changed' }
-            $receipt = [ordered]@{ task='MITA-CLOUD-WINDOWS-READ-R3'; restore_method='icacls'; dacl_exports_match=$sameExport; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; os=[Environment]::OSVersion.VersionString; filesystem=$drive.DriveFormat; fixture_sha256=$fixtureSha; offset=5; actual_bytes=8; sha256=$rangeSha; explicit_deny_readback=$true; fresh_open_win32_error=$denyCode; dacl_restored=$true; full_acl_restored=$true; read_after_restore=$true; receipt_byte_readback=$true; distinct_observer=$false; independent_checkpoint=$false; formal_acceptance=$false }
+            $receipt = [ordered]@{ task='MITA-CLOUD-WINDOWS-READ-R4'; restore_method='icacls'; dacl_exports_match=$sameExport; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; os=[Environment]::OSVersion.VersionString; filesystem=$drive.DriveFormat; fixture_sha256=$fixtureSha; offset=5; actual_bytes=8; sha256=$rangeSha; explicit_deny_readback=$true; fresh_open_win32_error=$denyCode; dacl_restored=$true; full_acl_restored=$true; read_after_restore=$true; receipt_byte_readback=$true; distinct_observer=$false; independent_checkpoint=$false; formal_acceptance=$false }
             $json = $receipt | ConvertTo-Json -Compress
             $receiptBytes = [Text.Encoding]::UTF8.GetBytes($json)
             [IO.File]::WriteAllBytes($evidence,$receiptBytes)
