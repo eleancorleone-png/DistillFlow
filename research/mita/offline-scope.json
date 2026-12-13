@@ -1,0 +1,23 @@
+{
+  "scope": "research_only_no_external_effect",
+  "source_assertions": [
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-06",
+    "A-07"
+  ],
+  "reference_assumptions": [
+    "The original observer, current source and same attempt are explicitly modeled input premises, never inferred from labels.",
+    "The exercise compares distinguishability and fail-closed disposition, not delivery of a real effect.",
+    "The two strategies under comparison are co-recoverable history versus an independent current fact. Neither is a chosen formal architecture."
+  ],
+  "gate": "only one side-effect-free deterministic differential model; no formal backend, real access, deployment, or attack reproduction",
+  "eligible_formal_candidates": 0,
+  "missing_originals": [
+    "complete original V1 PRD not confirmed within scoped searches",
+    "expanded Q04 formal signing original not confirmed"
+  ],
+  "status": "offline_fixture_model_allowed_formal_equivalence_hold"
+}
