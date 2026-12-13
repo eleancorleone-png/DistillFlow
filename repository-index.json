@@ -4,7 +4,7 @@
     {
       "boundary": "先读首页；默认分支不代表全部研发成果。",
       "branch": "main",
-      "commit": "b6b2efeab3b241ff5439b101ed498331a642c535",
+      "commit": "30d5566d43264a76408b3077a913c4cce182a9a7",
       "curated_paths": [],
       "object_counts": {
         "directories": 6,
@@ -13,7 +13,7 @@
         "symlinks": 0
       },
       "title": "默认分支",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b6b2efeab3b241ff5439b101ed498331a642c535"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/30d5566d43264a76408b3077a913c4cce182a9a7"
     },
     {
       "boundary": "可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。",
@@ -153,6 +153,29 @@
       },
       "title": "W07 Q01/Q04 只读增量",
       "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4f3b60514305a410cb7611b74fee8e375af6739c"
+    },
+    {
+      "boundary": "云端组件证据与剩余原机门槛；尚未原机验收。",
+      "branch": "personal/w07-cloud-mainline-final-r1",
+      "commit": "27e6076410da9767fa9cbf8561bb30c146528a59",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "4541506a063c86e5692253f15c35b5847dc67553",
+          "label": "主线入口",
+          "observed_object": "4541506a063c86e5692253f15c35b5847dc67553",
+          "path": "personal/w07-cloud-mainline-final-r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/27e6076410da9767fa9cbf8561bb30c146528a59/personal/w07-cloud-mainline-final-r1/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 182,
+        "regular_files": 1066,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "W07 主线云端整合",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/27e6076410da9767fa9cbf8561bb30c146528a59"
     },
     {
       "boundary": "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。",
