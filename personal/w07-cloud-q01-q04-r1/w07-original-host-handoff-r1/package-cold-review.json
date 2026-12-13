@@ -1,0 +1,13 @@
+{
+  "scope": "independent_final_zip_extraction_and_offline_review",
+  "zip_sha256": "6bb02858bc90032330c2003254d7acda65b22cebe8427e661789fac73d794b0d",
+  "zip_entries": 103,
+  "listed_files_verified": 102,
+  "baseline_pins_verified": 14,
+  "q01_references_verified": 22,
+  "q04_references_verified": 15,
+  "hold_rows": 5,
+  "autorun_detected": false,
+  "original_host_run": false,
+  "personal_acceptance": false
+}
