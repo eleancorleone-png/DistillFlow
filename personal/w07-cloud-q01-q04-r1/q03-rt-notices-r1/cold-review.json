@@ -1,0 +1,17 @@
+{
+  "scope": "independent_sdk_abi_source_and_receipt_review",
+  "ref": "81d546311627453a79f4c48d8017847a552dc124",
+  "run": 49150605313,
+  "job": 151196379753,
+  "verdict": "BOUNDED_WINDOWS_SDK_SYNTHETIC_PASS",
+  "exact_workflow_sources_rechecked": 2,
+  "synthetic_checks": 6,
+  "trace_started": false,
+  "positive_native_loss": false,
+  "msvc_version_marker": 1952,
+  "limits": [
+    "GUID and opcode indicate candidate notification shape, not authenticated origin",
+    "No actual callback, natural drain or native STOP delta is proven"
+  ],
+  "personal_acceptance": false
+}

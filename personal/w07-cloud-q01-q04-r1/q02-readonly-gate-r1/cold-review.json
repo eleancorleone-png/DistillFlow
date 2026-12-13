@@ -1,0 +1,15 @@
+{
+  "scope": "independent_offline_source_and_gate_review",
+  "ref": "7295be898dd530ccdd9a079effaf31604a8318c5",
+  "verdict": "PASS_BOUNDED_OFFLINE",
+  "pinned_blobs_verified": 4,
+  "embedded_build_sources_sha256_verified": 2,
+  "offline_negative_controls": 22,
+  "missing_root_refused": true,
+  "id_version_pairs": 43,
+  "distinct_ids": 25,
+  "etl_size": "historical report, native bytes not read",
+  "same_attempt": false,
+  "trace_started": false,
+  "admission": "HOLD_SOURCE_SCOPE"
+}
