@@ -1,0 +1,81 @@
+{
+  "schema": "df-mita-redesign-decision/1",
+  "id": "DF6-W07-MITA-FEASIBILITY-REDESIGN-R2",
+  "state": "DESIGN_ONLY__FORMAL_HOLD",
+  "design_recommendation": "A_prefer_readonly_qualification_if_candidate_exists",
+  "formal_architecture_selected": false,
+  "latest_inputs": {
+    "mita_r1": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+    "cold_review": "b172f436477a232f6d2bf52d2390b2959af95a1b",
+    "prospective_unissued_proposal": "724b0f6864eafc490a47f6c82d66ce493db918f7",
+    "formal_measurement_baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0"
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "independent_controller_with_one_Windows_executor",
+      "proof": [
+        "independent_authority_and_recovery",
+        "actual_use_mediated_in_original_scope",
+        "authentic_independent_observation_original_and_private_readback"
+      ],
+      "verified": false
+    },
+    {
+      "id": "B",
+      "name": "qualified_on_host_isolation_with_external_governance",
+      "proof": [
+        "all_of_A_properties",
+        "protected_same_use_resource_and_observation",
+        "non_common_state_recovery_and_authority",
+        "revocation_at_required_actual_use"
+      ],
+      "verified": false
+    },
+    {
+      "id": "CONTROL",
+      "name": "destination_observation",
+      "proof": [
+        "affirmative_original_semantic_equivalence_for_each_effect"
+      ],
+      "verified": false,
+      "disposition": "partial_without_proved_equivalence"
+    }
+  ],
+  "known_existence_of_pre_admitted_control_domain": "unverified",
+  "source_equivalence": "unverified",
+  "blockers": [
+    "historical_expanded_signing_original_or_explicit_separate_owner_adoption_and_role_mapping",
+    "real_independent_control_recovery_and_trusted_current_history",
+    "at_use_mediation_and_independent_raw_observation_custody_unproven"
+  ],
+  "model_design": {
+    "B01": "Separate current admission, independently established historical fact and overall existing verdict. Scope and actual proof of each remain explicit.",
+    "B02": "Record a deduplicated independently established lower bound plus verified upper bound or unknown, with exact cardinality only if both are equal."
+  },
+  "next": [
+    {
+      "id": "P0",
+      "state": "drafted_not_adopted"
+    },
+    {
+      "id": "P1",
+      "state": "not_run_no_remediation"
+    },
+    {
+      "id": "P2",
+      "state": "not_run_needs_real_candidate_and_explicit_scope"
+    },
+    {
+      "id": "P3",
+      "state": "not_run_needs_separate_native_approval"
+    }
+  ],
+  "no_go_if": "common_control_can_restore_or_replace_all_trusted_state_with_no_distinguishing_reference",
+  "native_windows": "not_run",
+  "actual_independent_environment": "not_run",
+  "formal_acceptance": false,
+  "q04_resume_authorized": false,
+  "w07_paused": true,
+  "remediation_started": false
+}
