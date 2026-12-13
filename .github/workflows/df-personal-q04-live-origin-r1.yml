@@ -1,0 +1,205 @@
+name: DF personal Q04 NTFS origin fixture R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-live-origin-r1.yml]
+permissions: {}
+jobs:
+  q04-origin:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Compare same held file across two scoped identities
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          # Synthetic public E + 32 lowercase hex wire format from q04_e_stdout33_r1.c at 44d42bd.
+          # No product, release, credentials, host, or K/W activation contracts are imported.
+          # Reuse isolated runner ACL + Start-Process pattern of role fixture 734cea8.
+          $nonce = [guid]::NewGuid().ToString('N')
+          $root = Join-Path $env:ProgramData ('dfq04-origin-' + $nonce)
+          if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require NTFS' }
+          $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $systemSid = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $createdRoot = $false
+          $users = @{}
+          $passwords = @{}
+          $held = @{}
+          $replies = @{}
+          $cleanupErrors = 0
+          function ProtectDir([string]$dir,[array]$actors,[string]$rights,[bool]$inherit) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            $children = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            $none = [Security.AccessControl.PropagationFlags]::None
+            foreach ($id in @($ownerSid,$systemSid)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,[Security.AccessControl.FileSystemRights]::FullControl,$children,$none,'Allow'))
+            }
+            foreach ($executor in $actors) {
+              $mask = [Security.AccessControl.FileSystemRights]$rights
+              $flags = if ($inherit) { $children } else { [Security.AccessControl.InheritanceFlags]::None }
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($executor,$mask,$flags,$none,'Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'Unexpected inheritance setting' }
+          }
+          # FILE_ID_INFO: volume serial and 128-bit FileId, via FileIdInfo (18).
+          # Only fixed handles are queried. No externally selectable paths or commands.
+          $helper = @'
+          using System;
+          using System.IO;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+          public static class DfOriginId {
+              [DllImport("kernel32.dll", SetLastError=true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int kind,
+                  [Out] byte[] data, uint size);
+              public static string Of(FileStream f) {
+                  byte[] info = new byte[24];
+                  if (!GetFileInformationByHandleEx(f.SafeFileHandle,18,info,24))
+                      throw new IOException("FileIdInfo unavailable");
+                  if (BitConverter.ToUInt64(info,8)==0 && BitConverter.ToUInt64(info,16)==0)
+                      throw new IOException("No file identity");
+                  return BitConverter.ToString(info).Replace("-","");
+              }
+          }
+          '@
+          $child = @'
+          $ErrorActionPreference='Stop'
+          $role='__ROLE__'
+          $root = Split-Path -Parent $PSScriptRoot
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          if ($identity.User.Value -cne '__ROLE_SID__' -or $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Unexpected role token' }
+          $source = Join-Path $root 'source\frame.bin'
+          function RequireDenied([IO.FileAccess]$access) {
+            try {
+              $probe = [IO.File]::Open($source,[IO.FileMode]::Open,$access,[IO.FileShare]::ReadWrite)
+              $probe.Dispose()
+              throw 'Unexpected successful direct access'
+            } catch {
+              $e = $_.Exception.GetBaseException()
+              if ($e -isnot [UnauthorizedAccessException] -or ($e.HResult -band 65535) -ne 5) { throw }
+              return 5
+            }
+          }
+          $r = [ordered]@{ attempt='__ATTEMPT__'; role=$role; sid=$identity.User.Value; child_pid=$PID; write_denial=(RequireDenied ([IO.FileAccess]::Write)) }
+          if ($role -ceq 'E') {
+            $r['read_denial'] = RequireDenied ([IO.FileAccess]::Read)
+          } elseif ($role -ceq 'W') {
+            Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'id.cs')))
+            $reader = [IO.File]::Open($source,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            try {
+              $r['before'] = [DfOriginId]::Of($reader)
+              if ($r.before -cne '__REGISTERED_ID__' -or $reader.Length -ne 33 -or $reader.Position -ne 0 -or $reader.CanWrite) { throw 'Wrong object or lease' }
+              $buf = [byte[]]::new(33)
+              $reader.ReadExactly($buf,0,33)
+              if ($reader.ReadByte() -ne -1) { throw 'No exact EOF' }
+              $r['after']=[DfOriginId]::Of($reader)
+              if ($r.before -cne $r.after) { throw 'Held object changed' }
+              $r['count']=$buf.Length
+              $r['sha256']=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($buf)).ToLowerInvariant()
+            } finally { $reader.Dispose() }
+          } else { throw 'Unknown role' }
+          [IO.File]::WriteAllText((Join-Path $root ($role+'\reply.json')),($r | ConvertTo-Json -Compress))
+          '@
+          function CheckLink($report,[string]$authorizedSid,[string]$expectedID) {
+            if ($report.sid -cne $authorizedSid -or $report.role -cne 'W') { return 'HOLD_ROLE' }
+            if ($report.before -cne $expectedID -or $report.after -cne $expectedID) { return 'HOLD_OBJECT' }
+            if ($report.attempt -cne $nonce -or $report.count -ne 33 -or $report.sha256 -cne $expectedHash) { return 'HOLD_FRAME' }
+            return 'FIXTURE_LINK_ONLY'
+          }
+          try {
+            if (Test-Path -LiteralPath $root) { throw 'Unexpected root collision' }
+            Add-Type -TypeDefinition $helper
+            foreach ($role in @('E','W')) {
+              $name = 'dfo' + $role + $nonce.Substring(0,12)
+              if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'Unexpected identity collision' }
+              $passwords[$role] = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+              $users[$role] = New-LocalUser -Name $name -Password $passwords[$role] -Description 'Ephemeral Q04 synthetic role'
+            }
+            $ids = @($users['E'].SID,$users['W'].SID)
+            if ($ids[0] -eq $ids[1] -or $ids -contains $ownerSid) { throw 'Role alias' }
+            $null = [IO.Directory]::CreateDirectory($root)
+            $createdRoot = $true
+            ProtectDir $root $ids 'ReadAndExecute' $false
+            $work = Join-Path $root 'work'
+            $src = Join-Path $root 'source'
+            foreach ($name in @('work','source','E','W')) { $null=[IO.Directory]::CreateDirectory((Join-Path $root $name)) }
+            ProtectDir $work $ids 'ReadAndExecute' $true
+            ProtectDir $src @($users['W'].SID) 'Read' $true
+            foreach ($role in @('E','W')) { ProtectDir (Join-Path $root $role) @($users[$role].SID) 'Modify' $true }
+            [IO.File]::WriteAllText((Join-Path $work 'id.cs'),$helper)
+            $frame = [Text.Encoding]::ASCII.GetBytes('E'+$nonce)
+            $expectedHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($frame)).ToLowerInvariant()
+            # Two distinct identical-byte objects. Parent retains live read handles through child exit.
+            foreach ($stem in @('frame','twin')) {
+              $path = Join-Path $src ($stem+'.bin')
+              [IO.File]::WriteAllBytes($path,$frame)
+              $held[$stem] = [IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            }
+            $sourceId = [DfOriginId]::Of($held['frame'])
+            $otherId = [DfOriginId]::Of($held['twin'])
+            if ($sourceId -ceq $otherId) { throw 'Need distinct object control' }
+            foreach ($role in @('E','W')) {
+              $actor = $users[$role]
+              $launch = Join-Path $work ($role+'.ps1')
+              $body = $child.Replace('__ATTEMPT__',$nonce).Replace('__ROLE__',$role).Replace('__ROLE_SID__',$actor.SID.Value).Replace('__REGISTERED_ID__',$sourceId)
+              [IO.File]::WriteAllText($launch,$body)
+              $cred = [PSCredential]::new(('.\' + $actor.Name),$passwords[$role])
+              $arg = '-NoLogo -NoProfile -NonInteractive -File "{0}"' -f $launch
+              $proc = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $arg -Credential $cred -WorkingDirectory $work -PassThru
+              try {
+                if (-not $proc.WaitForExit(30000)) { throw 'Fixture child timed out' }
+                if ($proc.ExitCode -ne 0) { throw ('Fixture child failed: ' + $role) }
+                $reply = Join-Path $root ($role+'\reply.json')
+                $obj = Get-Item -LiteralPath $reply
+                if ($obj.Length -gt 2048 -or ($obj.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected reply' }
+                $r = [IO.File]::ReadAllText($reply) | ConvertFrom-Json
+                if ($r.child_pid -ne $proc.Id -or $r.attempt -cne $nonce -or $r.role -cne $role -or $r.sid -cne $actor.SID.Value -or $r.write_denial -ne 5) { throw 'Role response mismatch' }
+                $replies[$role]=$r
+              } finally {
+                if (-not $proc.HasExited) { $proc.Kill(); if (-not $proc.WaitForExit(5000)) { throw 'Child termination unknown' } }
+                $proc.Dispose()
+              }
+            }
+            $w = $replies['W']
+            if ($replies['E'].read_denial -ne 5 -or [DfOriginId]::Of($held['frame']) -cne $sourceId -or [DfOriginId]::Of($held['twin']) -cne $otherId) { throw 'Missing denial or identity changed' }
+            $wrongRole = CheckLink $w ($ids[0].Value) $sourceId
+            $wrongObject = CheckLink $w ($ids[1].Value) $otherId
+            $joined = CheckLink $w ($ids[1].Value) $sourceId
+            if ($wrongRole -cne 'HOLD_ROLE' -or $wrongObject -cne 'HOLD_OBJECT' -or $joined -cne 'FIXTURE_LINK_ONLY') { throw 'Comparison error' }
+            $receipt = [ordered]@{
+              task='DF6-W07-Q04-CLOUD-LIVE-ORIGIN-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$nonce
+              scope='native_ntfs_synthetic_frame_only'; result=$joined; observer_sha256=$w.sha256; bytes=$w.count; exact_file_eof=$true
+              reader_and_holder_same_file_id_info=$true; different_file_same_bytes=$wrongObject; different_role=$wrongRole
+              distinct_fixture_sids=3; role_check='fixed_child_sid_and_pid_not_independent_token_attestation'
+              executor_direct_read_win32=$replies['E'].read_denial; executor_write_win32=$replies['E'].write_denial; observer_write_win32=$w.write_denial
+              live_registration=$false; independent_control_domain=$false; k_w_production_ports_bound=0; candidate_execution='not_run'
+              durable_custody=$false; personal_acceptance=$false; formal_acceptance=$false
+            }
+          } finally {
+            foreach ($file in $held.Values) { try { $file.Dispose() } catch { $cleanupErrors++ } }
+            foreach ($actor in $users.Values) {
+              try {
+                Remove-LocalUser -SID $actor.SID
+                try { $null = Get-LocalUser -Name $actor.Name -ErrorAction Stop; $cleanupErrors++ }
+                catch { if ($_.CategoryInfo.Category -ne 'ObjectNotFound' -and $_.FullyQualifiedErrorId -notmatch '^UserNotFound,') { throw } }
+              } catch { $cleanupErrors++ }
+            }
+            foreach ($key in $passwords.Values) { $key.Dispose() }
+            if ($createdRoot) {
+              try {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { $cleanupErrors++ }
+              } catch { $cleanupErrors++ }
+            }
+            if ($cleanupErrors -ne 0) { throw 'Scoped cleanup not verified' }
+          }
+          $receipt['cleanup']='two_accounts_and_fixture_absent'
+          Write-Output ('DF_Q04_ORIGIN_RESULT ' + ($receipt | ConvertTo-Json -Compress))
