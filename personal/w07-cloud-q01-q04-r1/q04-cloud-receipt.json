@@ -1,0 +1,144 @@
+{
+  "run_id": 49147958496,
+  "job_id": 151187958649,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49147958496",
+  "tested_commit": "576022d8729936379445a2c4fa55d37dec9ed619",
+  "verified_workflow_conclusion": "success",
+  "actual_receipt": {
+    "evidence": {
+      "task": "DF6-W07-Q04-CLOUD-ADAPTER-R1",
+      "commit": "576022d8729936379445a2c4fa55d37dec9ed619",
+      "run_id": "49147958496",
+      "run_attempt": "1",
+      "attempt": "f0c16d9d16e64fa3819bbe720696c316",
+      "request_binding": "26e5ffcb2324089674c27336f0f404947f6c8152a20ac57d277f2376d063d94c",
+      "grant": "single-use",
+      "executor_is_admin": false,
+      "executor_distinct_from_observer": true,
+      "executor_direct_read_win32": 5,
+      "executor_evidence_write_win32": 5,
+      "actor_identity_check": "fixed_script_sid_and_launcher_pid_not_token_attestation",
+      "observer_is_also_custodian": true,
+      "authority": "serial_in_memory_only",
+      "source_read": "broker_mediated_live_ntfs_synthetic_fixture",
+      "offset": 5,
+      "actual_bytes": 8,
+      "sha256": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+      "events": [
+        {
+          "seq": 1,
+          "id": "withdraw-after-need",
+          "kind": "register_and_grant",
+          "result": "allowed"
+        },
+        {
+          "seq": 2,
+          "id": "withdraw-after-need",
+          "kind": "first_need",
+          "result": "allowed"
+        },
+        {
+          "seq": 3,
+          "id": "withdraw-after-need",
+          "kind": "revoke",
+          "result": "denied"
+        },
+        {
+          "seq": 4,
+          "id": "withdraw-after-need",
+          "kind": "use",
+          "result": "DENY_REVOKED"
+        },
+        {
+          "seq": 5,
+          "id": "single-use",
+          "kind": "register_and_grant",
+          "result": "allowed"
+        },
+        {
+          "seq": 6,
+          "id": "single-use",
+          "kind": "first_need",
+          "result": "allowed"
+        },
+        {
+          "seq": 7,
+          "id": "single-use",
+          "kind": "use",
+          "result": "DENY_BINDING"
+        },
+        {
+          "seq": 8,
+          "id": "single-use",
+          "kind": "use",
+          "result": "DENY_BINDING"
+        },
+        {
+          "seq": 9,
+          "id": "single-use",
+          "kind": "consume_at_broker",
+          "result": "once"
+        },
+        {
+          "seq": 10,
+          "id": "single-use",
+          "kind": "source_range_sha256",
+          "result": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac"
+        },
+        {
+          "seq": 11,
+          "id": "single-use",
+          "kind": "use",
+          "result": "HOLD_ORIGINAL"
+        }
+      ],
+      "candidate_activated": false,
+      "distinct_observer_identity": false,
+      "independent_control_domain": false,
+      "personal_acceptance": false,
+      "formal_acceptance": false
+    },
+    "evidence_sha256": "013e0e7e54b22982efc95f419d81ed8f7f8ccbd07adc47dae15d0d00cc846a34",
+    "held_readback": true,
+    "tests": [
+      {
+        "name": "revoked-after-need",
+        "outcome": "DENY_REVOKED",
+        "total_physical_reads": 0
+      },
+      {
+        "name": "wrong-attempt",
+        "outcome": "DENY_BINDING",
+        "total_physical_reads": 0
+      },
+      {
+        "name": "wrong-range",
+        "outcome": "DENY_BINDING",
+        "total_physical_reads": 0
+      },
+      {
+        "name": "one-read",
+        "outcome": "READ_OK",
+        "total_physical_reads": 1
+      },
+      {
+        "name": "pending-duplicate",
+        "outcome": "HOLD_ORIGINAL",
+        "total_physical_reads": 1
+      },
+      {
+        "name": "consumed-duplicate",
+        "outcome": "DENY_REPEAT",
+        "total_physical_reads": 1
+      }
+    ],
+    "physical_reads": 1,
+    "durable_custody": false,
+    "q04_candidate": "not_run",
+    "cleanup": "executor_exited_account_and_fixture_absent"
+  },
+  "source_machine": "GitHub-hosted Windows Server 2025",
+  "original_machine": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
