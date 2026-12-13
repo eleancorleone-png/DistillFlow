@@ -1,0 +1,85 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149966773",
+  "job_id": 151194371151,
+  "tested_commit": "d5940bcd47a7a02608348585b9d95217753fda40",
+  "scope": "native Windows loopback + SQLite journal, three fresh synthetic attempts, restart additional connections=0",
+  "original_host": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "receipt": {
+    "task": "DF-Q01-JOURNAL-TRANSPORT-R1",
+    "host": "Windows",
+    "python": "3.12.10",
+    "cases": [
+      {
+        "mode": "normal",
+        "attempt": "b7248f62dee4412bade837a21ea0988c",
+        "exits": [
+          0,
+          17
+        ],
+        "connections": 1,
+        "replay_connections": 0,
+        "frame_sha256": "29bf1acac6b3147d296f89e2e96b01b61b4e0a97d9eb296c9f7852fa7aecb259",
+        "frame_length": 271,
+        "frame_eof": true,
+        "ack_eof": true,
+        "ack_hex": "444651303152322d41434b3a32396266316163616336623331343764323936663839653265393662303162363162346530613937643965623239366339663738353266613761656362323539",
+        "state": "ACKED",
+        "delivery": "fixture_ack_readback"
+      },
+      {
+        "mode": "withheld_ack",
+        "attempt": "0ea90caa68774694aae912b9996476d1",
+        "exits": [
+          22,
+          17
+        ],
+        "connections": 1,
+        "replay_connections": 0,
+        "frame_sha256": "089cbb3b58c39ea74fdcf9f967684a7414c65d2b24e4c0994e7cecc0d517d89d",
+        "frame_length": 271,
+        "frame_eof": true,
+        "ack_eof": true,
+        "ack_hex": null,
+        "state": "CLAIMED",
+        "delivery": "hold_unknown"
+      },
+      {
+        "mode": "lost_return",
+        "attempt": "1c0d25d7195642f2831f2263aaa59b90",
+        "exits": [
+          24,
+          17
+        ],
+        "connections": 1,
+        "replay_connections": 0,
+        "frame_sha256": "923961ac2e71d6830727132c2faf7962ed70b6ef79f81762a94a42fd4dce6692",
+        "frame_length": 271,
+        "frame_eof": true,
+        "ack_eof": true,
+        "ack_hex": "444651303152322d41434b3a39323339363161633265373164363833303732373133326332666166373936326564373062366566373966383137363261393461343266643464636536363932",
+        "state": "ACKED",
+        "delivery": "fixture_ack_readback"
+      }
+    ],
+    "program_sha256": {
+      "integration.py": "3390ddcc0d670691a0383bfbd7e01a0b880a7c89ed7a06be07e10d1a72314f03",
+      "producer.py": "576bc59cc1aa94a72b57c0d2de8c9556fdaca8ebfa1062febb98af35ec0a9eb8",
+      "contracts.py": "42f1d56ec7436effc4f62052362b2889389b5e240617273ab3b4306e09257153",
+      "journal.py": "eddd7c334a2b3b7dc884598a204280286b8ddbd361bb75dd540e83df5e9319fa"
+    },
+    "protocol": "DFQ01R2",
+    "synthetic_loopback_actual": true,
+    "pid_boundary_only": true,
+    "provider": false,
+    "original_host": false,
+    "independent_custody": false,
+    "real_candidate": false,
+    "acceptance": false,
+    "passed": true,
+    "commit": "d5940bcd47a7a02608348585b9d95217753fda40",
+    "run_id": "49149966773",
+    "cleanup": "verified"
+  }
+}

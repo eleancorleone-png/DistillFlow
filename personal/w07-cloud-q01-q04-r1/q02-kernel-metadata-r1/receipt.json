@@ -1,0 +1,31 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149985936",
+  "job_id": 151194432148,
+  "tested_commit": "f9ae576e1d2a2937e9affd061d71fb045bcd2178",
+  "scope": "only specified Kernel-File manifest query, actual event collection not run; no source-filter qualification",
+  "original_host": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "receipt": {
+    "scope": "hosted_manifest_metadata_only",
+    "sha": "f9ae576e1d2a2937e9affd061d71fb045bcd2178",
+    "run": "49149985936",
+    "provider": "Microsoft-Windows-Kernel-File",
+    "guid": "EDD08927-9CC4-4E65-B970-C2560FB5C289",
+    "gate": "HOLD_SOURCE_SCOPE",
+    "capture": "not_run",
+    "qualified": false,
+    "original_host": "not_run",
+    "build": "passed",
+    "metadata": "query_success",
+    "cleanup": "workdir_absent",
+    "source_sha256": "2DF27E75C94D1561CCF1952C4AC13E7F6F838B20772A7EF532A71B2B78ECB273",
+    "exe_sha256": "2167B2B10C7D9A8E24996A20F1968A2534F7755DEBA4EC9921DA52E435278136",
+    "code": 0,
+    "diagnostics": [
+      "event_code=0 filter_code=0",
+      "manifest_filter_count=0",
+      "event_count=43 listed=43 id_version=10:0,11:0,12:0,13:0,14:0,15:0,16:0,17:0,18:0,19:0,20:0,21:0,22:0,23:0,24:0,25:0,26:0,27:0,28:0,29:0,30:0,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,25:1,26:1,27:1,28:1,29:1,30:1,31:1,32:1,33:1,34:1"
+    ]
+  }
+}
