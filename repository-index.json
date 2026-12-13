@@ -1,0 +1,216 @@
+{
+  "acceptance_evaluated": false,
+  "branches": [
+    {
+      "boundary": "先读首页；默认分支不代表全部研发成果。",
+      "branch": "main",
+      "commit": "6a52aa51dd9633666633a3edf01d0f91e055eb30",
+      "curated_paths": [],
+      "object_counts": {
+        "directories": 1,
+        "regular_files": 4,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "默认分支",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/6a52aa51dd9633666633a3edf01d0f91e055eb30"
+    },
+    {
+      "boundary": "可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。",
+      "branch": "w06-r1",
+      "commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "7811a18ab519dd9e184389d02204dcf1bde7d61a",
+          "label": "基线说明",
+          "observed_object": "7811a18ab519dd9e184389d02204dcf1bde7d61a",
+          "path": "README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/963685eecf5599109d6c8837c550fdc153bff5fc/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 4,
+        "regular_files": 44,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "主线冻结基线 W06 R1",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/963685eecf5599109d6c8837c550fdc153bff5fc"
+    },
+    {
+      "boundary": "含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。",
+      "branch": "dev-handoff",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "98904def4bc755061973f816e01df171677f9d96",
+          "label": "主线审计导航（历史）",
+          "observed_object": "98904def4bc755061973f816e01df171677f9d96",
+          "path": ".handoff/MAINLINE-AUDIT-NAVIGATION-20261212.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/MAINLINE-AUDIT-NAVIGATION-20261212.md"
+        },
+        {
+          "expected_curated_blob": "e4ef1eb2604733bab5e6387bc66654ae48f6d24b",
+          "label": "AEM R1 说明",
+          "observed_object": "e4ef1eb2604733bab5e6387bc66654ae48f6d24b",
+          "path": ".handoff/model-tools/df-aem-001/r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/df-aem-001/r1/README.md"
+        },
+        {
+          "expected_curated_blob": "75c095677226bb338f05e12c8bd1a35aa39e085b",
+          "label": "AEM R4 测试回执",
+          "observed_object": "75c095677226bb338f05e12c8bd1a35aa39e085b",
+          "path": ".handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json"
+        }
+      ],
+      "object_counts": {
+        "directories": 117,
+        "regular_files": 755,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "工程交接与 AEM",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/44d42bdb4715061fc2e6781b1be38fd371aca6a0"
+    },
+    {
+      "boundary": "云端 Windows 受控实验与原机复现包；不代替原机实测或验收。",
+      "branch": "personal/w07-cloud-q01-q04-r1",
+      "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "f39147037b862d3fab7ab39e19104e47aee602b3",
+          "label": "原机复现入口",
+          "observed_object": "f39147037b862d3fab7ab39e19104e47aee602b3",
+          "path": "personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/START-HERE.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/START-HERE.md"
+        },
+        {
+          "expected_curated_blob": "862d685e88764f7889100189cbf6bbcea43deae9",
+          "label": "复现包回执",
+          "observed_object": "862d685e88764f7889100189cbf6bbcea43deae9",
+          "path": "personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/package-receipt.json",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/package-receipt.json"
+        }
+      ],
+      "object_counts": {
+        "directories": 168,
+        "regular_files": 1013,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "W07 个人版",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/081b37b0db983b806d2660d10b3c2a75a72716d5"
+    },
+    {
+      "boundary": "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。",
+      "branch": "personal/token-and-migration-r1",
+      "commit": "c825bfcc982f14bdce28b96cf7bd807f783cb8eb",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "bbdf3ddc0304c792093f6212568e9187023c915b",
+          "label": "Token 基准",
+          "observed_object": "bbdf3ddc0304c792093f6212568e9187023c915b",
+          "path": "personal/token-benchmark-r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/c825bfcc982f14bdce28b96cf7bd807f783cb8eb/personal/token-benchmark-r1/README.md"
+        },
+        {
+          "expected_curated_blob": "f06bdbaed0bd367ea683b158b53115b9c097f245",
+          "label": "迁移演练",
+          "observed_object": "f06bdbaed0bd367ea683b158b53115b9c097f245",
+          "path": "personal/migration-r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/c825bfcc982f14bdce28b96cf7bd807f783cb8eb/personal/migration-r1/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 9,
+        "regular_files": 55,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "Token 与迁移实验",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c825bfcc982f14bdce28b96cf7bd807f783cb8eb"
+    },
+    {
+      "boundary": "架构、研究及受控原型；独立于 DistillFlow V1。",
+      "branch": "experiment/chatagent-runtime",
+      "commit": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "d8ec73c2c2102ec6989058c879d439ce83424e3f",
+          "label": "CAR 导览",
+          "observed_object": "d8ec73c2c2102ec6989058c879d439ce83424e3f",
+          "path": "experiments/chatagent-runtime/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/f13bc41b4082b5f1ea314289d0a1d95ddd40b07f/experiments/chatagent-runtime/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 38,
+        "regular_files": 151,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "CAR 支线",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f13bc41b4082b5f1ea314289d0a1d95ddd40b07f"
+    },
+    {
+      "boundary": "独立信任边界研究；非 Q04 正式证据。",
+      "branch": "research/mita-r1",
+      "commit": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "d741ba89d9537cac732fbb629fc462e7315153d9",
+          "label": "研究说明",
+          "observed_object": "d741ba89d9537cac732fbb629fc462e7315153d9",
+          "path": "research/mita/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5f15cc589e0817c3dfcbc3515346f80c293c6b12/research/mita/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 120,
+        "regular_files": 771,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "MITA 历史研究",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5f15cc589e0817c3dfcbc3515346f80c293c6b12"
+    },
+    {
+      "boundary": "工作草稿；未据此宣称投稿或录用。",
+      "branch": "research-papers",
+      "commit": "611c174cb5b6b1ae0ac2b59cec09967ff4cc5327",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "09b7f3b0212ecb6083e37be03588d6717b40dbba",
+          "label": "草稿与证据索引",
+          "observed_object": "09b7f3b0212ecb6083e37be03588d6717b40dbba",
+          "path": "research/DF-RESEARCH-001/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/611c174cb5b6b1ae0ac2b59cec09967ff4cc5327/research/DF-RESEARCH-001/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 3,
+        "regular_files": 8,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "论文草稿",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/611c174cb5b6b1ae0ac2b59cec09967ff4cc5327"
+    }
+  ],
+  "payload_bytes_read": false,
+  "repository": "eleancorleone-png/DistillFlow",
+  "schema": "distillflow.aem.public-repository-index.v1",
+  "scope": "allowlisted_fetched_refs_metadata_only"
+}
