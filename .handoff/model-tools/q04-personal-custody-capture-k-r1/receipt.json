@@ -1,0 +1,17 @@
+{
+  "scope": "inactive_offline_only",
+  "base": "4ef09b3b360e47c60f8c98d1a7e2f8da034b46b3",
+  "cold_review": {
+    "input_hashes": "6/6",
+    "strict_syntax": "2/2",
+    "protected_ports_unbound": "3/3",
+    "forbidden_calls_absent": "9/9",
+    "runtime_by_cold_reviewer": "not_run_read_only"
+  },
+  "root_replay": "36/36 isolated Linux mock",
+  "native_windows_build": "not_run",
+  "native_windows_run": "not_run",
+  "real_custody": "not_bound",
+  "new_original": false,
+  "personal_acceptance": false
+}
