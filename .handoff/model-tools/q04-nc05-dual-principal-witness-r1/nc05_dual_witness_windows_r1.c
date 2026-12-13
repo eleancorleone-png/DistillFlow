@@ -138,7 +138,7 @@ static HANDLE open_server(void) {
 }
 static OVERLAPPED connect_io, request_io, reply_io;
 static BYTE request_buffer[DF_NC05_IPC_REQUEST_SIZE_R1+1];
-static const BYTE ack[DF_NC05_IPC_RESPONSE_SIZE_R1]=DF_NC05_IPC_ACK_MARK_R1;
+static const BYTE ack[DF_NC05_IPC_RESPONSE_SIZE_R1]={'N','C','0','5','A','C','K','1'};
 static BOOL complete(BOOL invoked,DWORD err,OVERLAPPED *io,DWORD *size) {
     if (!invoked && err!=ERROR_IO_PENDING) return FALSE;
     if (!left(plan.deadline) || !GetOverlappedResultEx(channel_owned,io,size,
