@@ -1,7 +1,12 @@
-# W07 personal cloud component verification R1
+# W07 personal cloud verification
 
-- Q01: two distinct temporary Windows accounts; real localhost exchange of a newly generated synthetic 232-byte body wrapped in a 275-byte frame; 78-byte raw acknowledgement, four exact file readbacks, two EOFs, live SID/PID/TCP bindings and cleanup. Not a recovery of the historical preview or integration of the historical Candidate/commissioned provider. No model or real tokens.
-- Q04: prior hosted Windows role and broker fixtures joined into one fresh scoped test. Under a distinct ordinary requester, direct source read and evidence write were denied, in-memory serial authority produced one real 8-byte read, and the same held evidence was read back. Six cases with real read counts 0,0,0,1,1,1. Broker also observed and retained custody; not a durable or independently controlled custody service. Real Candidate activation not run; old attempts not retried.
-- Q02: the existing exact frozen native short-read program and 4096-byte fixture were packaged and read back; separate Windows or ETW launch did not occur. Q03 ETW not run.
+These are bounded synthetic or read-only checks, not personal-edition qualification. The owner's physical PC, production Candidates, mainline and original contracts were not changed.
 
-No original Windows use, formal or personal W07 qualification, or change to acceptance contracts. Observed OS behavior is bounded to these hosted Windows fixtures. Existing W07 desktop suspension is unchanged.
+| Lane | Latest verified evidence | Remaining gate |
+|---|---|---|
+| Q01 | [Windows](q01-joined-r3/windows-receipt.json): one loopback write with two ordinary Windows identities, claim before connect, exact ACK and both EOFs, four denied ledger opens, fresh-process duplicate rejections and cleanup. | Candidate still requires the commissioned backend, original authority registration and same-attempt terminal custody. The R3 fixture ledger is not that authority. |
+| Q02 | [Read-only gate](q02-readonly-gate-r1/receipt.json): independently rechecks both pinned workflow source hashes, 43 event ID/version pairs for 25 unique IDs, and the held ETL path observations. 22 offline rejection controls. | No source-level kernel capture scope or decoder handle identity proven; keep `HOLD_SOURCE_SCOPE`. No raw ETL acquired by this recheck. |
+| Q03 | [Offline](q03-rt-notices-r1/receipt.json) and [Windows ABI](q03-rt-notices-r1/windows-abi-receipt.json): 21 offline and 6 Windows SDK synthetic record checks. Diagnostic notifications cannot establish positive native STOP counters. | No native positive loss evidence; this workflow did not start ETW. |
+| Q04 | [Windows](q04-ekw-r1/windows-receipt.json): new single-attempt E→K→W fixture, 33 exact pipe bytes plus Win32 EOF, just one emitter launch, three matching digests, same held file identity and scoped access denials. | Hosted runner shares the admin domain. Live registration and lease/revocation ports, emitter token attestation, production Candidate and durable custody were not verified. |
+
+Earlier experiment receipts remain in this directory, with the [earlier handoff](https://github.com/eleancorleone-png/DistillFlow/tree/734cecfc9c6afb19182db85d9bf79d916351d578/personal/w07-cloud-q01-q04-r1) preserved.
