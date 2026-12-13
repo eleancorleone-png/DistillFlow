@@ -1,0 +1,27 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-READ-R2",
+  "tested_commit": "0b1cf0f51d705aa396d2591459e8048df493982e",
+  "run_id": 49143572346,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49143572346",
+  "job_id": 151173877331,
+  "conclusion": "failure",
+  "actual_windows": true,
+  "verified_native_range": [
+    5,
+    13
+  ],
+  "access_denied_win32": 5,
+  "acl_restore": "failed_literal_original_dacl_and_full_descriptor",
+  "receipt_exact_readback": "not_run",
+  "cleanup": "confirmed_by_local_finally_and_path_absence",
+  "formal_acceptance": false,
+  "native_independence": "not_established",
+  "mitigation_next_unrun": "Do not replay. On a fresh test file, examine inheritance flags and individual access-rule differences before writing, after denial, and after specifically removing the single temporary rule. Retain strict descriptor readback and verify a fresh allowed reopen. Determine whether the mismatch is policy, inheritance, ordering or serialization before further restore changes.",
+  "records": [
+    "MITA_POSITIVE_RANGE_SHA256 98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "MITA_FRESH_OPEN_WIN32 5",
+    "MITA_ACL_DIGESTS {\"restored_dacl\":\"4defc5837a382c85a7af7a9b15360dd7311c5626e5c985ff8fe2a61ae66eae20\",\"original_dacl\":\"b4085a1cd09f12cc05fcf4bae6829d2509a0bed167ce7db55164231d7670ce17\",\"original_sddl\":\"09d630d31e1dc7a8d1c63696d7c5415adb658eac5ec26dd3ec3df51ac7591f88\",\"restored_sddl\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\"}",
+    "MITA_CLEANUP_WITHOUT_VERIFIED_ACL_RESTORE",
+    "MITA_CLEANUP_CONFIRMED"
+  ]
+}
