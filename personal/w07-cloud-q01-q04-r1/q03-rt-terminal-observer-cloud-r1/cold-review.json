@@ -1,0 +1,18 @@
+{
+  "scope": "independent_read_only_cold_review",
+  "run": 49156248948,
+  "job": 151214373028,
+  "actual_source_pair_hashes_verified": true,
+  "event_seen": 1,
+  "buffer_callbacks": 1,
+  "observer": "separate process with scoped wait/query, same account",
+  "consumer_thread_exit": 0,
+  "controller_exit": 0,
+  "process_trace_returned": "while STOP was in progress",
+  "return_before_stop_ack_qpc_ticks": 332,
+  "independent_callback_exit_observed": false,
+  "independently_controlled_observer": false,
+  "positive_loss": false,
+  "strict_pair": false,
+  "decision": "HOLD"
+}
