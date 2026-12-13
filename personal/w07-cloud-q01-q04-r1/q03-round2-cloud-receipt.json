@@ -1,0 +1,39 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149001228",
+  "run_id": 49149001228,
+  "job_id": 151191293092,
+  "tested_commit": "0769aa798f5c89e3e795a36685f270cd0fd3117b",
+  "conclusion": "bounded_cloud_pass",
+  "scope": "single user-provider RT event, zero loss, natural return during STOP window; no positive loss",
+  "original_host": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "receipt": {
+    "scope": "windows_cloud_realtime_fixture",
+    "sha": "0769aa798f5c89e3e795a36685f270cd0fd3117b",
+    "run": "49149001228",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "one_fixture_verified",
+    "rt_positive_loss": "not_run",
+    "file": "not_run",
+    "drain": "natural_return_observed",
+    "original_host": "not_run",
+    "qualified": false,
+    "cleanup": "workdir_absent",
+    "source_sha256": "D29B5B3988079BDA6C34BC2C59BF847ED4E660F50E03BA74679425E8D83D96F5",
+    "exe_sha256": "798298DA6B18E0FF5A134DBD74062C048A76DF10983C8120482738600CDA49F4",
+    "code": 0,
+    "diagnostics": [
+      "register=0",
+      "start=0",
+      "query=0 mode=4194560 baseline_rt_lost=0 bound=1",
+      "enable=0",
+      "write=0",
+      "stop=0 unregister=0 wait=0 close=0 joined=1 absence_query=4201 absent=1",
+      "stop_mode=4194560 bound=1 events_lost=0 file_lost=0 rt_lost=0 buffers_written=1",
+      "callback_wait=0 process=0 seen=1 exact=1 buffer_callbacks=1",
+      "qpc_callback=2004153174 qpc_stop_begin=2004153399 qpc_stop_end=2004162719 qpc_return=2004162439 return_after_stop_ack=0"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "admission": "HOLD_CANDIDATE_UNCOMMISSIONED",
+  "archive_sha256": "24a94f4413703d8467f30a4599c56b1bbd59297a444806f3bd685b1cd108528b",
+  "authorization": false,
+  "candidate_execution": "not_run",
+  "files": 54,
+  "formal_acceptance": false,
+  "git_tree_sha1": "a21e5cb20d30725c846a30e5b6897934778453d9",
+  "live_origin_verified": false,
+  "manifest_sha256": "c7c49453aa5e864baea3aa1480be5295ee46bcfdcaa669f5ec944976db464618",
+  "mode_projection": "100644_not_observed",
+  "personal_acceptance": false,
+  "private_retention_verified": false,
+  "retry": false,
+  "schema": "q04.source-link.r2",
+  "source_hashes_verified": 7,
+  "source_link_sha256": "ecfd9d1f9cb5db28a7ec51f68a6f541914d3d0a96a127348043c13a4466e68e2",
+  "status": "OFFLINE_SOURCE_LINK_ONLY",
+  "zip_entries": 60,
+  "source_recovery_commit": "cd05e7f198c28522c8b2b7ea9d470c435cb69f52",
+  "manifest_commit": "66110ffb62af88aa54c59a987dc3a09c3733c119",
+  "manifest_path": ".handoff/model-tools/q04-fresh-compile-rnew-01/candidate-invocation-static-manifest-R1.json",
+  "public_contract_ref": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "synthetic_tests_passed": 7,
+  "synthetic_tests_total": 7,
+  "private_negative_controls": [
+    {
+      "mutation": "manifest last byte to !",
+      "result": "HOLD_MANIFEST_PIN"
+    },
+    {
+      "mutation": "zip last byte to !",
+      "result": "HOLD_ARCHIVE_PIN"
+    },
+    {
+      "mutation": "manifest absent",
+      "result": "HOLD_UNKNOWN"
+    }
+  ],
+  "control_scope": "read-only in-memory derivatives; no mutation of originals",
+  "actual_run": "offline Linux; zip, public static invocation manifest, seven member paths, git-tree reconstruction (assumed 100644 files only); no private project code imported or run",
+  "aem": "q04_private_original.verify(expected,observed,raw) requires distinct trusted expected and observed Binding values from a new attempt; not called for historical source code",
+  "unbound": "df_q04_k_verify_capture_origin_r1(pin,ENTRY/AFTER) requires a protected independent observer to recheck same held objects, process, role, image, stream, lease and pre-registered digest; not established by ZIP or registration test fixtures.",
+  "independent_review": "not_run"
+}
