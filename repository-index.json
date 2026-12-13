@@ -4,7 +4,7 @@
     {
       "boundary": "先读首页；默认分支不代表全部研发成果。",
       "branch": "main",
-      "commit": "bab605a7c25660636efacd92f9a3d0897465777e",
+      "commit": "957333b8bfa22a539d76d46078da0a71bdb34705",
       "curated_paths": [],
       "object_counts": {
         "directories": 6,
@@ -13,7 +13,7 @@
         "symlinks": 0
       },
       "title": "默认分支",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/bab605a7c25660636efacd92f9a3d0897465777e"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/957333b8bfa22a539d76d46078da0a71bdb34705"
     },
     {
       "boundary": "可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。",
@@ -107,6 +107,29 @@
       },
       "title": "W07 个人版",
       "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/081b37b0db983b806d2660d10b3c2a75a72716d5"
+    },
+    {
+      "boundary": "两个持久组件的云端 Windows、失败谱系和原机准入；未集成验收。",
+      "branch": "personal/w07-cloud-dual-r1",
+      "commit": "37759239aa53f779fc59505b3b9e35890ac63e58",
+      "curated_paths": [
+        {
+          "expected_curated_blob": "ebe1f8eb6a410ae3f9ef150995f02c8ae2bc5ab1",
+          "label": "双线结果与操作卡",
+          "observed_object": "ebe1f8eb6a410ae3f9ef150995f02c8ae2bc5ab1",
+          "path": "personal/w07-cloud-dual-r1/README.md",
+          "status": "matches_curated_git_blob",
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/37759239aa53f779fc59505b3b9e35890ac63e58/personal/w07-cloud-dual-r1/README.md"
+        }
+      ],
+      "object_counts": {
+        "directories": 171,
+        "regular_files": 1027,
+        "submodules": 0,
+        "symlinks": 0
+      },
+      "title": "W07 Q01/Q04 云端候选",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/37759239aa53f779fc59505b3b9e35890ac63e58"
     },
     {
       "boundary": "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。",
