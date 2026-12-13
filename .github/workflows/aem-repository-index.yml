@@ -1,0 +1,42 @@
+name: AEM repository index
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+permissions: {}
+concurrency:
+  group: aem-repository-index-write-v1
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch trusted workflow commit and allowlisted source refs
+        env:
+          AEM_WORKFLOW_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$AEM_WORKFLOW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c core.hooksPath=/dev/null fetch --no-tags --depth=1 origin "$AEM_WORKFLOW_SHA"
+          git -c core.hooksPath=/dev/null checkout --detach --quiet "$AEM_WORKFLOW_SHA"
+          python3 -IB .handoff/model-tools/df-aem-001/r2/github_publish.py fetch
+      - name: Run index and publication controls without passing a token
+        run: python3 -IB .handoff/model-tools/df-aem-001/r2/test_github_publish.py
+      - name: Refresh and read back only the two managed index files
+        env:
+          AEM_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -IB .handoff/model-tools/df-aem-001/r2/github_publish.py publish
