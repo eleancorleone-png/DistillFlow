@@ -1,0 +1,35 @@
+name: DistillFlow personal fresh Windows restore R1
+on:
+  push:
+    branches: [personal/token-and-migration-r1]
+    paths: [.github/workflows/df-personal-migration-r1.yml]
+permissions: {}
+jobs:
+  fresh-windows:
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - name: Check out public candidate by immutable commit and rehearse restore
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'Not the configured Windows CI' }
+          $p = Join-Path $env:RUNNER_TEMP ('df-personal-' + [guid]::NewGuid().ToString('N'))
+          $null = New-Item -ItemType Directory -Path $p
+          try {
+            & git -C $p init --quiet
+            if ($LASTEXITCODE) { throw 'git init failed' }
+            & git -C $p fetch --quiet --depth 1 https://github.com/eleancorleone-png/DistillFlow.git $env:GITHUB_SHA
+            if ($LASTEXITCODE) { throw 'fetch exact candidate failed' }
+            & git -c core.autocrlf=false -C $p checkout --quiet --detach FETCH_HEAD
+            if ($LASTEXITCODE) { throw 'checkout failed' }
+            if ((& git -C $p rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong candidate' }
+            & python -ISB (Join-Path $p 'personal/migration-r1/test_migration.py') $p
+            if ($LASTEXITCODE) { throw 'Fresh restore tests did not pass' }
+            Write-Output ('DF_PERSONAL_WINDOWS_TESTED ' + $env:GITHUB_SHA)
+          } finally {
+            Remove-Item -LiteralPath $p -Recurse -Force
+            if (Test-Path -LiteralPath $p) { throw 'Temporary checkout remains' }
+            Write-Output 'DF_PERSONAL_WINDOWS_CHECKOUT_CLEANED'
+          }
