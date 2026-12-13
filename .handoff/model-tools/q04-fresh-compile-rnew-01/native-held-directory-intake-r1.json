@@ -1,0 +1,21 @@
+{
+  "profile": "personal_local_test",
+  "baseline": "46c18745faecef7138e601a655b7c26b062d00d7",
+  "scope": "read-only native metadata on existing compile staging, isolated Python runtime, and recovered source directories",
+  "result": {
+    "status": "actual_native_read_only_metadata",
+    "bound_plain_distinct_directories": 3,
+    "same_ntfs_volume": true,
+    "same_held_handles_before_after": true,
+    "compiler_or_candidate_launched": false,
+    "write_scope_proven": false,
+    "custody_proven": false
+  },
+  "exit_code": 0,
+  "method": "FILE_READ_ATTRIBUTES, non-inheritable handles, FILE_ID_INFO and file attributes before/after, filesystem type by held handle; no raw host identifiers published",
+  "compiler_tree_write_enforcement": "not_verified",
+  "same_run_grant_and_observer_custody": "not_verified",
+  "independent_readback_of_protected_candidate_evidence": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
