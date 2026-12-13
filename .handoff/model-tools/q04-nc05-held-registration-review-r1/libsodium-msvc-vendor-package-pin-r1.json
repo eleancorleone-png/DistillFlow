@@ -1,0 +1,49 @@
+{
+  "status": "VENDOR_PACKAGE_VERIFIED_NOT_ADMITTED",
+  "scope": "dependency candidate for syntax/build of held-registration component, not published NC05 executable",
+  "distribution": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.21-msvc.zip",
+  "signature": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.21-msvc.zip.minisig",
+  "publisher_key_source": "https://doc.libsodium.org/doc/installation",
+  "signature_format_source": "https://jedisct1.github.io/minisign/",
+  "method": "cloud Python cryptography Ed25519; verified Ed25519 over Blake2b-512 artifact digest and separate signed trusted-comment binding; matching vendor key ID; ZIP inspected without extracting or executing code",
+  "actual": {
+    "verified_vendor_signatures": 2,
+    "archive_sha256": "0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b",
+    "signature_sha256": "9712d30de6180085482967dc06a41813f98c501fd74b92a55280ae730cd66312",
+    "size": 26809465,
+    "signed_comment": "timestamp:1767714172\tfile:libsodium-1.0.21-msvc.zip\thashed",
+    "possible_vs2022_libraries": [
+      {
+        "member": "libsodium/x64/Release/v143/dynamic/libsodium.lib",
+        "sha256": "c7bdcb0a9185ad5108e13ab6bd2801a5baad3e1c5a4a868e5bfbb37d009ec195",
+        "size": 202768
+      },
+      {
+        "member": "libsodium/x64/Release/v143/ltcg/libsodium.lib",
+        "sha256": "b36605bc3dfe62ae12c0ee49944d7af864669da6d37cb622a73072930c63e5ee",
+        "size": 5319328
+      },
+      {
+        "member": "libsodium/x64/Release/v143/static/libsodium.lib",
+        "sha256": "94f0b5de3d89d69082bb26a35499e5c533d0474c830ae45ee7f7cef161ec6205",
+        "size": 2781128
+      }
+    ],
+    "public_header": [
+      {
+        "member": "libsodium/include/sodium.h",
+        "sha256": "69cf4a4b0aa92add50984e363ca2d9b454afd9472695d3b2462def505924f8b8",
+        "size": 3103
+      }
+    ]
+  },
+  "preferred_candidate": {
+    "member": "libsodium/x64/Release/v143/static/libsodium.lib",
+    "sha256": "94f0b5de3d89d69082bb26a35499e5c533d0474c830ae45ee7f7cef161ec6205",
+    "size": 2781128
+  },
+  "windows_install": "not_run",
+  "windows_build_or_execution": "not_run",
+  "project_registrar_key": "not_established_by_vendor_signature",
+  "authority": false
+}
