@@ -1,0 +1,37 @@
+name: W07 Q03 FILE synthetic held observer
+on:
+  push:
+    branches: [personal/w07-cloud-vertical-r1]
+    paths:
+      - 'personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/q03_file_observer.cpp'
+      - 'personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/run.py'
+      - '.github/workflows/w07-cloud-vertical-q03-file.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-vertical-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: LF checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm exact hosted input
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'Wrong version or executor' }
+      - name: Compile and run the fixed synthetic FILE observer; no ETW
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          python -I -B -S personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/run.py

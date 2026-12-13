@@ -1,0 +1,38 @@
+{
+  "schema": "df.w07.q01-historical-input-review.v1",
+  "baseline": "27e6076410da9767fa9cbf8561bb30c146528a59",
+  "archive_internal_pins": {
+    "verified": 32,
+    "total": 32,
+    "distinct_from_historical_windows_scope": true
+  },
+  "historical_windows_scope": {
+    "verified": 23,
+    "total": 32,
+    "direct_compile_headers_missing": [
+      "fixed.inc",
+      "q15_bridge_final.h",
+      "deadline.h"
+    ],
+    "historical_include_owner_unverified": [
+      "grant_section.h"
+    ],
+    "historical_evidence_not_compile_inputs": [
+      "compile-broker20.log",
+      "compile-broker20.json"
+    ],
+    "separate_historical_translation_units": [
+      "adapter20.cpp",
+      "issuer20.cpp",
+      "claim_sql.c"
+    ],
+    "same_named_grant_rejected": "different SHA-256; no substitution"
+  },
+  "scope": "authorized private archives, pinned public tree and bounded Library metadata; not a claim of global absence",
+  "private_bytes_published": false,
+  "new_build": false,
+  "original_host": false,
+  "authority_ports_unbound": 9,
+  "decision": "HOLD_NO_LINK",
+  "next": "Obtain exact four pinned headers and known build invocation from authorized private source; only three direct include edges currently confirmed."
+}
