@@ -1,0 +1,32 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-READ-R3",
+  "tested_commit": "01e5649189606eb255b785ffd0d1453f47e6df88",
+  "run_id": 49143789823,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49143789823",
+  "job_id": 151174599557,
+  "engine": "Windows inbox icacls /save and /restore",
+  "conclusion": "failure",
+  "save_exit_zero": true,
+  "restore_exit_zero": true,
+  "baseline_export_equals_after": false,
+  "descriptor_digest_vector_matches_r2": true,
+  "cleanup_confirmed": true,
+  "native_permission_restore_pass": false,
+  "formal_acceptance": false,
+  "records": [
+    "MITA_ICACLS_SAVE_OK",
+    "MITA_POSITIVE_RANGE_SHA256 98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "MITA_FRESH_OPEN_WIN32 5",
+    "MITA_ICACLS_RESTORE_OK",
+    "MITA_ICACLS_EXPORT_EQUAL False",
+    "MITA_ACL_DIGESTS {\"restored_dacl\":\"4defc5837a382c85a7af7a9b15360dd7311c5626e5c985ff8fe2a61ae66eae20\",\"original_dacl\":\"b4085a1cd09f12cc05fcf4bae6829d2509a0bed167ce7db55164231d7670ce17\",\"restored_sddl\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\",\"original_sddl\":\"09d630d31e1dc7a8d1c63696d7c5415adb658eac5ec26dd3ec3df51ac7591f88\"}",
+    "MITA_CLEANUP_WITHOUT_VERIFIED_ACL_RESTORE",
+    "MITA_CLEANUP_CONFIRMED"
+  ],
+  "root_cause": "unknown; distinct restore front ends yielded the same complete digest vector on this Windows image. Inheritance descriptor control bits, ACE flags/mask/order and inherited versus explicit entries must be compared separately; do not infer effective-permission equality from the digests.",
+  "next_unrun": "Run a diagnostic on one new synthetic file logging descriptor flags plus anonymized ordered ACE vectors at baseline, after deny, and after restore. Use a protected fixture as a negative/control for inherited semantics if needed. Retain strict restore gate; no blind rerun.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/automatic-propagation-of-inheritable-aces"
+  ]
+}
