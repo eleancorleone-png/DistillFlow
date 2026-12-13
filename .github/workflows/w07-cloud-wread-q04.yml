@@ -1,7 +1,7 @@
-name: W07 Q04 durable W read fixture
+name: W07 Q04 interrupted after native W read
 on:
   push:
-    branches: [personal/w07-cloud-wread-r1]
+    branches: [personal/w07-cloud-wread-r2]
     paths:
       - 'personal/w07-cloud-mainline-final-r1/q04-wread-durable/wread_durable.py'
       - '.github/workflows/w07-cloud-wread-q04.yml'
@@ -12,7 +12,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       toJSON(github.event.repository.private) == 'false' &&
-      github.ref == 'refs/heads/personal/w07-cloud-wread-r1' &&
+      github.ref == 'refs/heads/personal/w07-cloud-wread-r2' &&
       github.run_attempt == 1
     runs-on: windows-2025
     timeout-minutes: 8
@@ -36,7 +36,7 @@ jobs:
           if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.c') -cne 'e87f605b26093f6360475261cc950b2704b02caa') { throw 'Wrong source blob' }
           if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.h') -cne 'c80919151fc9efcc6e574c8e217fb4a2bba756a6') { throw 'Wrong source blob' }
           if ((git hash-object --no-filters '.handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h') -cne '10e5fcee7f806ca171428560767b35f392cd0607') { throw 'Wrong source blob' }
-      - name: Build the fixed fixtures and check durable W once-use
+      - name: Build the fixed fixtures and check no replay after native W read
         shell: cmd
         run: |
           for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"

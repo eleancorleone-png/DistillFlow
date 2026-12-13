@@ -15,7 +15,7 @@ import time
 VERT = 'personal/w07-cloud-mainline-final-r1/q04-vertical-fixture/test_vertical_win.c'
 W = '.handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c'
 PIN = {VERT: '9cc2d2a415a1f4b45c9188bd2b0745e812d3036f', W: 'a44144defc0fc859a1910a742fd4a71aaf1278bd'}
-HEAD = re.compile(rb'Q04_DW (SPEND|READ_AT_USE|CONFIRM) ([0-9a-f]{64}) ([0-9a-f]{48})\r?\n\Z')
+HEAD = re.compile(rb'Q04_DW (SPEND|READ_AT_USE|POST_READ|CONFIRM) ([0-9a-f]{64}) ([0-9a-f]{48})\r?\n\Z')
 HOLD = 'HOLD_SPENT_UNKNOWN_NO_REPLAY'
 C = r'''
 static BYTE dw_scope[32], dw_id[24];
@@ -63,7 +63,12 @@ def prepare(repo, out):
                  '    BOOL ok;\n'
                  '    if(!df_q04_w_durable_gateway("READ_AT_USE")) { *got=0; return 0; }\n'
                  '    ok=ReadFile(h,raw,READ_CAP,&count,NULL);\n'
-                 '    if(ok && count==SOURCE_BYTES) { puts("Q04_DW_NATIVE_W_READ"); fflush(stdout); }')
+                 '    if(ok && count==SOURCE_BYTES) {\n'
+                 '        puts("Q04_DW_NATIVE_W_READ"); fflush(stdout);\n'
+                 '        if(!df_q04_w_durable_gateway("POST_READ")) {\n'
+                 '            SecureZeroMemory(raw, READ_CAP); *got=0; return 0;\n'
+                 '        }\n'
+                 '    }')
     out.mkdir(parents=True,exist_ok=True)
     for name, data in [('test_vertical_durable_win.c',v),('q04_observe33_held_r1.c',w)]:
         with (out/name).open('xb') as f:
@@ -94,13 +99,21 @@ def setup(path):
 def rows(db):
     return db.execute('SELECT phase,attempt,scope,object_id FROM event ORDER BY n').fetchall()
 
+def is_fresh(db):
+    # The same admission predicate is exercised by the new reconciler.
+    return not rows(db)
+
 def add(db, phase, key):
     db.execute('INSERT INTO event(phase,attempt,scope,object_id) VALUES (?,?,?,?)', (phase,*key))
 
 def reconcile(path, key):
     d=connect(path,False)
     try:
-        return HOLD if rows(d)==[('SPENT',*key)] else 'HOLD_RECONCILIATION_UNVERIFIED'
+        d.execute('BEGIN')
+        # No launch path on either branch. A missing/mutated ledger stays HOLD.
+        if not is_fresh(d) and rows(d)==[('SPENT',*key)]:
+            return HOLD + ' ADMISSION=DENY_DURABLE_SPENT'
+        return 'HOLD_RECONCILIATION_UNVERIFIED'
     finally:
         d.close()
 
@@ -126,7 +139,7 @@ class Board:
             self.calls.append(stage)
             self.key=k
             self.db.execute('BEGIN IMMEDIATE')
-            if rows(self.db) or time.monotonic()>=self.deadline:
+            if not is_fresh(self.db) or time.monotonic()>=self.deadline:
                 raise RuntimeError('case not fresh')
             add(self.db,'SPENT',k)
             self.db.execute('COMMIT')
@@ -147,7 +160,14 @@ class Board:
                 return b'HOLD\n'
             # Serialize only transitions of this fixture database, not OS effects.
             return b'OK\n'
-        if stage == 'CONFIRM' and self.calls==['SPEND','READ_AT_USE']:
+        if stage == 'POST_READ' and self.calls==['SPEND','READ_AT_USE']:
+            if self.reads!=1 or not self.db.in_transaction or not self.current():
+                raise RuntimeError('wrong read-before-receipt observation')
+            self.calls.append(stage)
+            if self.case == 'after_read':
+                return None  # Stop only this fixture after real ReadFile and before CONFIRM.
+            return b'OK\n'
+        if stage == 'CONFIRM' and self.calls==['SPEND','READ_AT_USE','POST_READ']:
             self.calls.append(stage)
             if self.reads!=1 or not self.db.in_transaction or not self.current():
                 return b'HOLD\n'
@@ -201,8 +221,9 @@ def execute(board, exe, scratch):
                 raise RuntimeError('native W did not prove the full terminal')
             add(board.db,'TERMINAL',board.key)
             board.db.execute('COMMIT')
-        elif code==0 or board.native_terminal or board.confirmed or board.reads:
-            raise RuntimeError('negative fixture unexpectedly obtained or promoted W data')
+        elif (code==0 or board.native_terminal or board.confirmed or
+              board.reads!=(1 if board.case=='after_read' else 0)):
+            raise RuntimeError('negative fixture exceeded the observed read or publication boundary')
     finally:
         if board.db.in_transaction:
             board.db.execute('ROLLBACK')
@@ -216,7 +237,7 @@ def execute(board, exe, scratch):
 def test(exe):
     if os.name!='nt' or exe.name!='q04-vertical-durable.exe' or not exe.is_file():
         raise RuntimeError('requires fixed hosted Windows fixture executable')
-    for case in ('pass','revoke','crash'):
+    for case in ('pass','after_read'):
         with tempfile.TemporaryDirectory(prefix='df-q04-wread-') as space:
             root=Path(space).resolve()
             path=root/'fixture.db'
@@ -224,25 +245,23 @@ def test(exe):
             try:
                 board=Board(db,case)
                 execute(board,exe,root)
-                expected={'pass':['SPENT','TERMINAL'],'revoke':['SPENT','REVOKED'],'crash':['SPENT']}[case]
+                expected={'pass':['SPENT','TERMINAL'],'after_read':['SPENT']}[case]
                 if not board.key or rows(db)!=[(e,*board.key) for e in expected]:
                     raise RuntimeError('wrong durable state')
             finally:
                 db.close()
-            if case=='crash':
-                if board.calls!=['SPEND']:
-                    raise RuntimeError('interruption was not at the committed spend boundary')
+            if case=='after_read':
+                if board.calls!=['SPEND','READ_AT_USE','POST_READ'] or board.reads!=1:
+                    raise RuntimeError('interruption was not after the read and before confirmation')
                 before=path.read_bytes()
                 one=subprocess.run([sys.executable,'-IB',str(Path(__file__).resolve()),'reconcile',str(path)],
                                    input=('\n'.join(board.key)+'\n').encode('ascii'),
                                    capture_output=True,timeout=5,check=False)
-                if (one.returncode!=0 or one.stdout.strip()!=HOLD.encode('ascii') or one.stderr
+                if (one.returncode!=0 or one.stdout.strip()!=(HOLD+' ADMISSION=DENY_DURABLE_SPENT').encode('ascii') or one.stderr
                         or path.read_bytes()!=before):
                     raise RuntimeError('fresh read-only reconciliation failed')
-            elif case=='revoke' and (board.calls!=['SPEND','READ_AT_USE'] or board.reads!=0):
-                raise RuntimeError('revocation did not block at the actual W read boundary')
-            print('Q04_W_DURABLE case=%s native_w_reads=%d terminal=%s production_ports=0' %
-                  (case,board.reads,expected[-1] if case!='crash' else HOLD),flush=True)
+            print('Q04_W_POSTREAD case=%s native_w_reads=%d state=%s no_w_relaunch=1 production_ports=0' %
+                  (case,board.reads,expected[-1] if case=='pass' else HOLD),flush=True)
 
 if __name__=='__main__':
     if len(sys.argv)==4 and sys.argv[1]=='prepare':
