@@ -1,0 +1,23 @@
+{
+  "scope": "read_only_integration_mapping",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "reference_run": 49150581881,
+  "result": "HOLD_UNCOMMISSIONED",
+  "production_bound_ports": 0,
+  "port_boundaries": {
+    "source_authentication": "frozen emitter source/image pin verified; actual emitter primary token and at-use identity are not verified",
+    "single_consumption": "fixture launches once; no durable authority consumption or revocation-at-use",
+    "bounded_eof": "native same redirect pipe received exact 33 and 109; not the production overlapped capture contract",
+    "read_lease": "ordinary observer ACL permits reads; no trusted independent lease issuer",
+    "readback": "same file identity and digest; bridge allows shared writes before seal and no durable independent custody"
+  },
+  "smallest_next_source": {
+    "path": ".handoff/model-tools/q04-nc05-retained-inputs-r1/nc05_dual_primary_assoc_r1.c",
+    "blob": "485cc0e62d763d771a18a7651464ed592e57bb7c",
+    "symbol": "df_dual_compare_current_primary_r1",
+    "scope": "held process and TOKEN_QUERY pair while live, then exact exited classification; not authorization"
+  },
+  "production_candidate": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}

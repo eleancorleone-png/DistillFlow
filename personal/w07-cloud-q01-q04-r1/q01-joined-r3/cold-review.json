@@ -1,0 +1,23 @@
+{
+  "scope": "independent_read_only_cold_review",
+  "verdict": "bounded_fixture_pass",
+  "run": 49150529620,
+  "job": 151196141368,
+  "workflow_commit": "6733a8d3e72840acaf8e180888e8099f8be37212",
+  "independently_checked": [
+    "exact workflow blob and job receipt",
+    "nonce bound to 165-byte body, 271-byte frame and 76-byte ACK",
+    "SID/PID checked before persisted claim, TCP endpoints checked before exchange",
+    "exact frame and ACK plus both EOFs before ACKED",
+    "fresh-process duplicate denied in CLAIMED and ACKED"
+  ],
+  "one_write_scope": "one sender application-layer request write; not TCP packets or proof of exactly-once under arbitrary faults",
+  "limits": [
+    "four ledger denials were measured on the fixture accounts",
+    "journal and accounts removed; no durability beyond that run",
+    "no real provider, production Candidate, original host or personal acceptance"
+  ],
+  "native_reexecuted": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
