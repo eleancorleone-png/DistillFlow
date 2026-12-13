@@ -1,0 +1,32 @@
+{
+  "status": "HOLD_NO_EFFECT",
+  "scope": "fixed read-only NC05 handshake only, no changes to role separation or acceptance",
+  "baseline": "2c8c42e97cfdcc57d4d1d75e4746e6973221c640",
+  "blocked_candidate": {
+    "commit": "d7b2d320873f0bd4827d77e9485177e53957af22",
+    "status": "ARCHIVED_NOT_COMMISSIONED",
+    "finding": "Current duplex client changes read mode, but SetNamedPipeHandleState documents GENERIC_WRITE for duplex. Least-privilege contract intentionally denies create-instance right covered by generic write. Compile/mocked tests do not resolve this. Do not widen access or rely on undocumented behavior."
+  },
+  "selected_remediation_candidate": {
+    "status": "not_run",
+    "method": "Keep server message semantics; use client's documented default byte-read mode and fixed application framing with overlapped exact-request write and bounded reply read. No mode switch or transaction API requiring message-read client.",
+    "bounds": [
+      "one already-authenticated local dedicated channel",
+      "no privilege widening or automatic reconnect",
+      "single fixed-size request and fail-closed response parsing with no replay",
+      "verified peer and protected origin required",
+      "acknowledgment is a clue only; never authority, effect, or terminal",
+      "extra or unseen bytes cannot be ruled out by an instantaneous snapshot; no standalone terminal claim"
+    ],
+    "requires": "original-host validation under exact rights, protected peer enrollment/lifecycle, and separately approved one-shot read-only fixture"
+  },
+  "source_docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-type-read-and-wait-modes",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-client"
+  ],
+  "native_verified": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
