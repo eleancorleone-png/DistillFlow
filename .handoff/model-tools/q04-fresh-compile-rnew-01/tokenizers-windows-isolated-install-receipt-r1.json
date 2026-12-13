@@ -1,0 +1,29 @@
+{
+  "scope": "Q04 personal engineering dependency smoke only",
+  "windows": {
+    "isolated_venv": true,
+    "global_python_changed": false,
+    "architecture": "Windows x64 CPython 3.11",
+    "tokenizers": "0.21.4",
+    "native_module_sha256": "4ccc571ee71aef83f4a7f362213cad04e309fc8c679b7c4119509d26313fdbf6"
+  },
+  "packages_installed": 15,
+  "verification": {
+    "wheel_hashes_enforced_by_pip": true,
+    "pip_check": "pass",
+    "loaded_module_inside_venv": true,
+    "synthetic_token_ids": [
+      1,
+      2
+    ],
+    "actual_target_artifact": "not_verified"
+  },
+  "first_attempt": "Windows resolver identified missing colorama platform marker; no installation done before closure. Second invocation used same isolated environment and fixed locked dependency set.",
+  "portable_ports": {
+    "pinned_ref": "b6740bbe33c6c59361c669c2a7121961ca02cb57",
+    "actual_inert_tests_reported": 11,
+    "provider_status": "unbound"
+  },
+  "candidate": "not_run",
+  "formal_or_personal_acceptance": false
+}

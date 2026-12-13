@@ -1,0 +1,18 @@
+{
+  "scope": "offline interface, no production callable Providers",
+  "source": "\"\"\"Personal Q04 dry interface: metadata only, never Candidate launch.\"\"\"\nfrom threading import Lock\n\ndef bind(verifier, guard, witness):\n    lock, spent = Lock(), False\n\n    def once(manifest, preissued):\n        nonlocal spent\n        with lock:\n            if spent:\n                return \"HOLD_SPENT\"\n            spent = True\n        try:\n            if verifier is guard or guard is witness or witness is verifier:\n                return \"HOLD_PORTS\"\n            pin = verifier.verify(manifest, preissued)\n            if type(pin) is not bytes or len(pin) != 32 or not any(pin):\n                return \"HOLD_PIN\"\n            effect = guard.consume_at_use(pin)\n            if type(effect) is not bytes or len(effect) != 32 or not any(effect) or effect == pin:\n                return \"HOLD_UNKNOWN\"\n            raw = witness.read_original(pin)\n            if type(raw) is not bytes or not 0 < len(raw) <= 1048576:\n                return \"HOLD_OBSERVATION\"\n            if verifier.verify_join(pin, effect, raw) is True:\n                return \"HOLD_COMPARISON_ONLY\"\n            return \"HOLD_JOIN\"\n        except Exception:\n            return \"HOLD_UNKNOWN\"\n    return once\n",
+  "tests": "from types import SimpleNamespace as NS\np,b=b\"P\"*32,b\"B\"*32\ndef trial(mode):\n    calls=[]\n    def check(m,t):\n        calls.append(\"v\")\n        return p if m==\"m\" and t==\"t\" else None\n    def use(k):\n        calls.append(\"g\")\n        assert k==p\n        if mode==\"fault\": raise RuntimeError\n        return {\"denied\":None,\"boolean\":True,\"same\":p}.get(mode,b)\n    def observe(k):\n        calls.append(\"w\")\n        assert k==p\n        return {\"absent\":b\"\",\"foreign\":b\"X\",\"huge\":b\"x\"*1048577}.get(mode,b\"raw\")\n    def verify(k,e,x):\n        calls.append(\"j\")\n        if mode==\"truthy\": return 1\n        return (k,e,x)==(p,b,b\"raw\")\n    v=NS(verify=check,verify_join=verify)\n    a=bind(v,NS(consume_at_use=use),v if mode==\"alias\" else NS(read_original=observe))\n    q=a(\"m\",None if mode==\"missing\" else \"t\")\n    assert a(\"m\",\"t\")==\"HOLD_SPENT\"\n    return q,\"\".join(calls)\ncases={\"alias\":(\"PORTS\",\"\"),\"missing\":(\"PIN\",\"v\"),\"fault\":(\"UNKNOWN\",\"vg\"),\"denied\":(\"UNKNOWN\",\"vg\"),\"boolean\":(\"UNKNOWN\",\"vg\"),\"same\":(\"UNKNOWN\",\"vg\"),\"absent\":(\"OBSERVATION\",\"vgw\"),\"huge\":(\"OBSERVATION\",\"vgw\"),\"foreign\":(\"JOIN\",\"vgwj\"),\"truthy\":(\"JOIN\",\"vgwj\"),\"normal\":(\"COMPARISON_ONLY\",\"vgwj\")}\nfor m,(s,seq) in cases.items():\n    assert trial(m)==(\"HOLD_\"+s,seq),m\nprint(len(cases),\"synthetic modes passed, second invocation always spent\")\n",
+  "development_report": {
+    "inert_pass": 11,
+    "inprocess_reentry_refusals": 11
+  },
+  "boundary": [
+    "only trusted offline wiring",
+    "no Candidate entry, network, filesystem or OS launch implemented here",
+    "object equality checks cannot prove independent roles; verifier must use real source evidence",
+    "in-process latch is not persistent, atomic grant consumption",
+    "witness must be armed and authorized independently before any real effect; not implemented here"
+  ],
+  "native_run": "not_run",
+  "qualification": false
+}
