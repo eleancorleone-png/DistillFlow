@@ -12,6 +12,11 @@ authorize or deploy that carrier. Source base: `e63eac10bff775d8dc34de01ae3db138
   deadline. K must still check the expected digest and canonical frame.
   Other outcomes do not write payload bytes. A local one-shot latch prevents
   re-entry on this holder; it is not durable redemption or global replay control.
+- Each public entry acquires the same per-holder, nonwaiting interlocked guard.
+  A busy read, reap, or retire leaves output and attempt state untouched. This
+  prevents public API reentry during temporary SPENT states. Once-zeroed,
+  naturally aligned storage and exclusive holder lifetime remain requirements.
+  A clear guard does not prove completion or allow a second attempt.
 - An unresolved request requires the same holder and a zero-wait completion
   check. No late success, reissue, second cancel, premature clearing or
   closure. Cleanup happens only after terminal completion and actual private

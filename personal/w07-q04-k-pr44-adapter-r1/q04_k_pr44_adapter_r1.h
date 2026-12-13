@@ -8,11 +8,14 @@
  * registration format, trust source, selector, durable spend or authority.
  * Keep the object at its original address and the pins and handles live and
  * unchanged. The same holder serializes all operations through terminal
- * confirmation and private disposition. Never access raw/request memory,
+ * confirmation and private disposition. Public calls reject overlap; a clear
+ * operation guard does not imply kernel completion. Do not call the underlying
+ * adapter directly on this context. Never access raw/request memory,
  * clear, recycle, or close while the kernel may still retain the request. */
 struct df_q04_k_pr44_holder_r1 {
     const struct df_q04_k_capture_pin_r1 *exact_k_pin;
     const struct df_q04_ovl_pin_r1 *exact_overlapped_pin;
+    volatile LONG operation_busy;
     volatile LONG spent;
     struct df_q04_ovl_context_r1 context;
     struct df_q04_ovl_raw_r1 private_sample;

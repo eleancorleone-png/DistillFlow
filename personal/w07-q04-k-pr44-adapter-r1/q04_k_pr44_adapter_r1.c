@@ -17,7 +17,7 @@ static BOOL exact_scope(const BYTE *a,const BYTE *b) {
     return nonzero!=0 && diff==0;
 }
 
-enum df_q04_k_read_r1 df_q04_k_pr44_read_once_r1(
+static enum df_q04_k_read_r1 read_locked(
     struct df_q04_k_pr44_holder_r1 *h,const struct df_q04_k_capture_pin_r1 *p,
     BYTE *raw,DWORD cap,DWORD *got) {
     enum df_q04_ovl_result_r1 observed;
@@ -68,13 +68,38 @@ enum df_q04_k_read_r1 df_q04_k_pr44_read_once_r1(
     return DF_Q04_K_IO_UNKNOWN_R1;
 }
 
+static BOOL enter(struct df_q04_k_pr44_holder_r1 *h) {
+    return h && InterlockedCompareExchange(&h->operation_busy,1,0)==0;
+}
+static void leave(struct df_q04_k_pr44_holder_r1 *h) {
+    (void)InterlockedExchange(&h->operation_busy,0);
+}
+
+enum df_q04_k_read_r1 df_q04_k_pr44_read_once_r1(
+    struct df_q04_k_pr44_holder_r1 *h,const struct df_q04_k_capture_pin_r1 *p,
+    BYTE *raw,DWORD cap,DWORD *got) {
+    enum df_q04_k_read_r1 result;
+    if(!enter(h)) return DF_Q04_K_IO_UNKNOWN_R1;
+    result=read_locked(h,p,raw,cap,got);
+    leave(h);
+    return result;
+}
 BOOL df_q04_k_pr44_try_reap_once_cut_r1(struct df_q04_k_pr44_holder_r1 *h) {
-    if(!h || h->spent!=1 || h->context.state==DF_Q04_OVL_UNUSED_R1) return FALSE;
-    return df_q04_ovl_try_reap_r1(&h->context);
+    BOOL result=FALSE;
+    if(!enter(h)) return FALSE;
+    if(h->spent==1 && h->context.state!=DF_Q04_OVL_UNUSED_R1)
+        result=df_q04_ovl_try_reap_r1(&h->context);
+    leave(h);
+    return result;
 }
 BOOL df_q04_k_pr44_retire_after_private_disposition_r1(struct df_q04_k_pr44_holder_r1 *h) {
-    if(!h || h->spent!=1 || h->context.state!=DF_Q04_OVL_SPENT_R1 ||
-       !df_q04_ovl_retire_private_r1(&h->context)) return FALSE;
-    SecureZeroMemory(&h->private_sample,sizeof(h->private_sample));
-    return TRUE;
+    BOOL result=FALSE;
+    if(!enter(h)) return FALSE;
+    if(h->spent==1 && h->context.state==DF_Q04_OVL_SPENT_R1 &&
+       df_q04_ovl_retire_private_r1(&h->context)) {
+        SecureZeroMemory(&h->private_sample,sizeof(h->private_sample));
+        result=TRUE;
+    }
+    leave(h);
+    return result;
 }
