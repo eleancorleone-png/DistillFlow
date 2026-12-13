@@ -1,0 +1,109 @@
+name: DF W07 original workpack verifier controls R2
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-w07-workpack-verifier-r2.yml]
+permissions: {}
+jobs:
+  verify-read-only:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    steps:
+      - name: Read-only PowerShell verifier controls on synthetic files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'host' }
+          $root=Join-Path $env:RUNNER_TEMP ('w07workpack-'+[guid]::NewGuid().ToString('N'))
+          $null = New-Item -ItemType Directory -Path $root
+          try {
+            $code=@'
+          # Windows PowerShell 5.1+ / PowerShell 7; no admin, writes, network, or host probe.
+          $ErrorActionPreference = 'Stop'
+          try {
+              $root = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd([IO.Path]::DirectorySeparatorChar)
+              $m = Get-Content -LiteralPath (Join-Path $root 'SHA256SUMS.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+              $names = @{}
+              $count = 0
+              foreach ($row in $m.files) {
+                  $name = [string]$row.path
+                  if ($name -notmatch '^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$' -or
+                      $name -match '(^|/)\.\.?($|/)' -or $names.ContainsKey($name) -or
+                      $row.bytes -lt 0 -or $row.bytes -gt 2097152) { throw 'invalid manifest path' }
+                  $names[$name] = $true
+                  $path = $root
+                  foreach ($part in $name.Split('/')) {
+                      $path = Join-Path $path $part
+                      $item = Get-Item -LiteralPath $path -Force
+                      if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'reparse point' }
+                  }
+                  if ($item.PSIsContainer -or $item.Length -ne $row.bytes -or
+                     (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ine $row.sha256) { throw 'file mismatch' }
+                  $count++
+              }
+              if ($count -eq 0) { throw 'empty' }
+              [ordered]@{status='PACKAGE_BYTES_MATCH';files=$count;source_commit=$m.source_commit;
+                original_host_probed=$false;dispatch_authorized=$false;personal_acceptance=$false} | ConvertTo-Json -Compress
+          } catch {
+              Write-Output '{"status":"HOLD_PACKAGE_INTEGRITY","dispatch_authorized":false}'
+              exit 2
+          }
+          '@
+            $code=$code.Replace([string][char]13,'')+[char]10
+            $script=Join-Path $root 'Verify-Workpack.ps1'
+            [IO.File]::WriteAllText($script,$code,[Text.UTF8Encoding]::new($false))
+            $actual=(Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne '42321b2bccdfdb54e421d4e2c12caf0411f252cadad36f3a3301d1457c719c9c') { throw 'source drift' }
+            $example=Join-Path $root 'example.bin'
+            [IO.File]::WriteAllBytes($example,[byte[]](9,10,11))
+            $file=[ordered]@{path='example.bin';bytes=3;sha256=(Get-FileHash $example).Hash.ToLowerInvariant()}
+            $mfile=Join-Path $root 'SHA256SUMS.json'
+            $m=[ordered]@{source_commit='synthetic';files=@($file)}
+            function Stage { [IO.File]::WriteAllText($mfile,($m | ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false)) }
+            $pw=Join-Path $PSHOME 'pwsh.exe'
+            Stage
+            $good=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 0 -or $good.status -ne 'PACKAGE_BYTES_MATCH' -or $good.files -ne 1 -or $good.dispatch_authorized) { throw 'good' }
+            [IO.File]::WriteAllBytes($example,[byte[]](9,10,12))
+            $bad=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $bad.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'modified' }
+            [IO.File]::Delete($example)
+            $missing=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $missing.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'missing' }
+            $file.path='../outside.bin'; Stage
+            $outside=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $outside.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'outside' }
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+            if (Test-Path -LiteralPath $root) { throw 'cleanup' }
+          }
+          Write-Host ('DF_W07_WORKPACK_VERIFY_RESULT '+([ordered]@{run=$env:GITHUB_RUN_ID;commit=$env:GITHUB_SHA;verifier_sha256=$actual;controls=4;synthetic_only=$true;original_host='not_run';dispatch_authorized=$false;cleanup='workdir_absent'}|ConvertTo-Json -Compress))
+          exit 0
+  q03-passive:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    steps:
+      - name: Read-only Q03 platform and clock preflight only
+        shell: python -I -B {0}
+        run: |
+          import hashlib,json,os,subprocess,sys,tempfile
+          from pathlib import Path
+          if sys.platform!='win32' or os.getenv('RUNNER_ENVIRONMENT')!='github-hosted' or os.getenv('GITHUB_RUN_ATTEMPT')!='1':
+              raise SystemExit('HOLD_HOST')
+          with tempfile.TemporaryDirectory(prefix='w07-passive-') as root:
+              p=Path(root)/'passive.py'
+              raw="\"\"\"Read-only Q03 card. Python -I -B. No ETW calls, file writes, uploads, or subprocesses.\"\"\"\nfrom pathlib import Path\nimport struct,sys,hashlib,json\nPIN={'FILE':'aaa6c57feb81b80257dfdf49bb73d3a3ae3f5b1dedddec19daccd591875e0169',\n     'RT':'8296658e49687d301c860ee1705daa498b101700f9b5e108e47d115441f54509'}\ndef guard(c):\n    if not c: raise ValueError('HOLD')\ndef main(args):\n    guard(len(args) in [1,2] and args[0] in PIN)\n    k=args[0]\n    d=json.loads(Path(__file__).with_name('pins.json').read_text('ascii'))[k]\n    guard(d['workflow_sha256']==PIN[k] and not d['original_run_authorized'])\n    r=dict(lane=k,source_commit=d['commit'],reference_build=26100,\n           workflow_readback='not_supplied',system=sys.platform,\n           python=list(sys.version_info[:3]),process_bits=struct.calcsize('P')*8,\n           native_machine='unverified',etw_called=False,source_permissions_verified=False,\n           one_shot_grant_verified=False,acquire=False,retry=False,decision='HOLD')\n    if len(args)==2:\n        guard(args[1]=='--verify-workflow-stdin')\n        raw=sys.stdin.buffer.read(65537)\n        guard(len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==PIN[k])\n        guard(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()==d['blob'])\n        r['workflow_readback']='pinned_workflow_bytes_match_only'\n    if sys.platform=='win32':\n        import ctypes as c\n        dll=c.WinDLL('kernel32.dll',winmode=0x800)\n        get=dll.GetCurrentProcess\n        get.restype=c.c_void_p;get.argtypes=[]\n        wow=dll.IsWow64Process2\n        u=c.c_ushort;p=c.POINTER(u);proc,host=u(),u()\n        wow.argtypes=[c.c_void_p,p,p];wow.restype=c.c_int\n        guard(wow(get(),c.byref(proc),c.byref(host)))\n        hz=c.c_longlong()\n        f=dll.QueryPerformanceFrequency\n        f.restype=c.c_int;f.argtypes=[c.POINTER(c.c_longlong)]\n        guard(f(c.byref(hz)) and hz.value>0)\n        build=sys.getwindowsversion().build\n        r.update(native_machine=host.value,process_machine=proc.value,\n                 native_x64=host.value==0x8664 and proc.value==0 and r['process_bits']==64,\n                 qpc_frequency=hz.value,reported_build=build,build_matches_reference=build==26100)\n    print(json.dumps(r,sort_keys=True))\nif __name__=='__main__':\n    try:main(sys.argv[1:])\n    except (OSError,ValueError,KeyError,AttributeError,TypeError):\n        print('{\"decision\":\"HOLD\",\"reason\":\"input_or_capability_unverified\",\"acquire\":false}')\n        raise SystemExit(2)\n".encode('utf8')
+              pins="{\n  \"FILE\": {\n    \"commit\": \"1f72b86b16c20f840f95fe2a936a7bac5a620061\",\n    \"path\": \".github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml\",\n    \"blob\": \"43d6cf9b8a8c0cede6221f98426f37c9e3a6330f\",\n    \"workflow_sha256\": \"aaa6c57feb81b80257dfdf49bb73d3a3ae3f5b1dedddec19daccd591875e0169\",\n    \"pins_crlf\": {\n      \"build.cmd\": \"df724d36ee015ba21a57cc7dea332338b5a3c3aa39cae22599a220f0843d510b\",\n      \"probe.cpp\": \"36e49d9ff841b350799d85090eb5cc4d0f578ad1d9e04abd13c651ffd40ae11e\",\n      \"bound.py\": \"c79b51ea471dee0af90d2c1ca4f6ec9d2e199600a93610a75785b0e7107b7a6a\"\n    },\n    \"job\": 151212396475,\n    \"run\": 49155635471,\n    \"hosted_only\": true,\n    \"original_run_authorized\": false,\n    \"cloud_exe_sha256_not_local_allowlist\": \"56a609a619d0f0b2b379026f002f3a9cbbea128308bf6c7484cce18841fb6594\",\n    \"url\": \"https://github.com/eleancorleone-png/DistillFlow/blob/1f72b86b16c20f840f95fe2a936a7bac5a620061/.github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml\",\n    \"job_url\": \"https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155635471/job/151212396475\"\n  },\n  \"RT\": {\n    \"commit\": \"bfe009c5f1fe7e3df2522c9f48b77fa1329e2360\",\n    \"path\": \".github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml\",\n    \"blob\": \"0f6f5557a63761b5029daeb375938a7ac00b7cd4\",\n    \"workflow_sha256\": \"8296658e49687d301c860ee1705daa498b101700f9b5e108e47d115441f54509\",\n    \"pins_crlf\": {\n      \"build.cmd\": \"2de9b8c844b4c96181a7180e176e98b9c4e69b29a30dd637fab16a14734d0f6a\",\n      \"probe.cpp\": \"a78d744ae10d8a46d360ca0730f4576c2e5e88694f66b824c808c8aa586519d2\",\n      \"monitor.py\": \"2fc9e6c7ea3de77b492eb70574255b026b3d9d2fe668581cf53378d81c29d66b\"\n    },\n    \"job\": 151214373028,\n    \"run\": 49156248948,\n    \"hosted_only\": true,\n    \"original_run_authorized\": false,\n    \"cloud_exe_sha256_not_local_allowlist\": \"83e4a04dc7a109b0d563d915ace550896f15a647bdff696880afd02405142f77\",\n    \"url\": \"https://github.com/eleancorleone-png/DistillFlow/blob/bfe009c5f1fe7e3df2522c9f48b77fa1329e2360/.github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml\",\n    \"job_url\": \"https://github.com/eleancorleone-png/DistillFlow/actions/runs/49156248948/job/151214373028\"\n  }\n}\n".encode('utf8')
+              p.write_bytes(raw)
+              (Path(root)/'pins.json').write_bytes(pins)
+              rows=[]
+              for lane in ('FILE','RT'):
+                  r=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(p),lane],timeout=10))
+                  if r['lane']!=lane or r['decision']!='HOLD' or r['acquire'] or r['etw_called'] or not r['native_x64'] or r['qpc_frequency']<=0:
+                      raise SystemExit('HOLD_SCOPE')
+                  rows.append(r)
+          if Path(root).exists():
+              raise SystemExit('HOLD_CLEANUP')
+          print('DF_W07_Q03_PASSIVE_RESULT '+json.dumps(dict(run=os.environ['GITHUB_RUN_ID'],commit=os.environ['GITHUB_SHA'],source_sha256=hashlib.sha256(raw).hexdigest(),pins_sha256=hashlib.sha256(pins).hexdigest(),checks=rows,scope='hosted_only_no_etw',cleanup=True),sort_keys=True))
