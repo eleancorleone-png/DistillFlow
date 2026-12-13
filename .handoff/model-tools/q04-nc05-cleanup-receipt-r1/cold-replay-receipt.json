@@ -1,0 +1,17 @@
+{
+  "kind": "independent_cold_replay",
+  "scope": "inactive_offline_cleanup_evidence_join",
+  "reviewed_commit": "b84a2fe39548ee9870298354e9f235d5579c7eee",
+  "source_sha256": "4680ac8460d1e9668589cf29ac8e4ff9d1de82b519dbe2d964e55c36098f479e",
+  "test_sha256": "fb5462e71acbb4ee9067040fcc4676bfa1dd22f41efc8e9037ba25eeeb34651a",
+  "linux_synthetic": {
+    "executed": 13,
+    "passed": 13,
+    "exit_code": 0
+  },
+  "windows": "not_run",
+  "native_custody_integration": "not_run",
+  "qualification": "hold",
+  "independent_source_authentication": "required_external_to_classifier",
+  "review": "archive_only"
+}
