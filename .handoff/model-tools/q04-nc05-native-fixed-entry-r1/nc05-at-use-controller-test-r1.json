@@ -1,0 +1,25 @@
+{
+  "base": "6ef3e96208caf4e5a303f3c2b31984009fe94cbd",
+  "scope": "NC05 personal, fixed C controller handshake and SQLite admission ordering only",
+  "implements": "df_nc05_native_attempt_frozen_fixture_once_r1",
+  "runner": "Cloud Linux isolated temporary files, C11 -Wall -Wextra -Werror -pedantic, fake Windows type declarations, SQLite test declarations against system libsqlite3.so.0, synthetic controller ports and counter only",
+  "actual": {
+    "exit": 0,
+    "output": "nc05_native_fixed_port_r1.h dff6d4c0fbd5b8810ba20e7d608a5d5ab9a04d641c8afebf576bac91867b89e0\nnc05_consume.py 3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00\ntest_nc05_consume.py 6574ecb2d249d50ed57ba0f41ac72214c5a21a55c8dd11386f3b5b4a68f51eae\nnc05_at_use_r1.h 42d857c9b94af878241ff7a0f6db740f9669e26f9aea3f461989412316f115c1\nnc05_at_use_r1.c 04fba70f23cb23a9f30dadacdcf8a4b66fb4cd7fbf06d0cc800e33aa26c649d5\ntest_nc05_at_use_c.py c965cb3097938e9d0d3b0bd1fc671846f326f97db559453b49897a5c967cd677\n17/17 fixed synthetic modes, writer exclusion and #17 readback; no native qualification\n",
+    "tests": 17,
+    "passed": 17,
+    "synthetic_positive": 1,
+    "competing_write": "SQLITE_BUSY at fixed effect",
+    "uncertain_commit_or_effect": "reconciliation only, consumed or pending never resumed"
+  },
+  "not_run": [
+    "real registration or signature verification",
+    "Windows compilation/linkage/operation",
+    "real role and storage isolation",
+    "actual native fixture, lifecycle, cleanup and qualification"
+  ],
+  "ports": "Missing control_enter/current/hash/fixed_fixture_only/leave means no production linkage. Only a protected controller can bind the exact signed original, live identity, clock, pinned release, single non-rollbackable ledger, raw observation and revocation at the effect point. Do not link privileged ports in an unprotected executor.",
+  "review": "pending",
+  "authority": false,
+  "qualified": false
+}
