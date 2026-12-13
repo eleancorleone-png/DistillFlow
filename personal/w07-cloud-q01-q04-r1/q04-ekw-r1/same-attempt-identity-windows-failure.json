@@ -1,0 +1,30 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49151842628",
+  "job_id": 151200278024,
+  "commit": "017264331d035907a5709ce67d062f183b75bf3f",
+  "conclusion": "failed_hold_no_replay",
+  "native_compile_logged": [
+    "guard.c",
+    "nc05_dual_primary_assoc_r1.c",
+    "q04_e_stdout33_r1.c"
+  ],
+  "observed_failure": {
+    "stage": "supplemental E or W credentialed probe launch",
+    "tool": "Start-Process -Credential",
+    "message": "The parameter is incorrect."
+  },
+  "prior_sequence_reached_by_source_order": [
+    "guard exit checks",
+    "configured pipe frame/EOF checks",
+    "on-run K file readback"
+  ],
+  "direct_phase_receipts_present": false,
+  "final_result_marker_present": false,
+  "observer_success_verified": false,
+  "cleanup_readback_independently_verified": false,
+  "old_fixture_replay_authorized": false,
+  "retry_count": 0,
+  "production_candidate": "not_run",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
