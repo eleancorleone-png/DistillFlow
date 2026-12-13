@@ -1,0 +1,32 @@
+{
+  "schema": "df.w07.q04.k-pr44-adapter.receipt.v1",
+  "candidate": "bd778b4581c6411cdc5779e8933681c33d9ed7e9",
+  "source_base": "e63eac10bff775d8dc34de01ae3db1388613ce76",
+  "hosted_windows": {
+    "run": 49172307104,
+    "job": 151265697210,
+    "compiled_objects": 1,
+    "link_attempted": false,
+    "executables_started": 0,
+    "raw_log_private_aem": {
+      "bytes": 15522,
+      "sha256": "d28d21d502b3e3f27828402b44d760bba64700baa0034cddb43585d865825bc2",
+      "readback": true
+    }
+  },
+  "independent_static_review": {
+    "scope": "exact pair only",
+    "result": "bounded_pass",
+    "prerequisites": [
+      "serialized nonreentrant immutable trusted holder",
+      "verified private disposition before retirement"
+    ]
+  },
+  "native_delayed_pending_test": "not_run",
+  "production_ports_unbound": 5,
+  "conditional_transport_claim_unbound": 1,
+  "original_host_accessed": false,
+  "dispatch": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
