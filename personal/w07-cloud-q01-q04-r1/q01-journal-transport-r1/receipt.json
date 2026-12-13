@@ -1,0 +1,73 @@
+{
+  "task": "DF-Q01-JOURNAL-TRANSPORT-R1",
+  "host": "Linux",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "mode": "normal",
+      "attempt": "386a6f21ec684cd58a130a5f43b74361",
+      "exits": [
+        0,
+        17
+      ],
+      "connections": 1,
+      "replay_connections": 0,
+      "frame_sha256": "6903b78a0c5b781275880c41a3ff1f543280e86c3f576193e68e2c3a003909ae",
+      "frame_length": 271,
+      "frame_eof": true,
+      "ack_eof": true,
+      "ack_hex": "444651303152322d41434b3a36393033623738613063356237383132373538383063343161336666316635343332383065383663336635373631393365363865326333613030333930396165",
+      "state": "ACKED",
+      "delivery": "fixture_ack_readback"
+    },
+    {
+      "mode": "withheld_ack",
+      "attempt": "03e17b4c99f046178535b08b46c302db",
+      "exits": [
+        22,
+        17
+      ],
+      "connections": 1,
+      "replay_connections": 0,
+      "frame_sha256": "6471969fe05de2288e0205ea91be8028cc20164bad16e988c9e88be76542e955",
+      "frame_length": 271,
+      "frame_eof": true,
+      "ack_eof": true,
+      "ack_hex": null,
+      "state": "CLAIMED",
+      "delivery": "hold_unknown"
+    },
+    {
+      "mode": "lost_return",
+      "attempt": "ada382e22a3b4fc48b06624ac2661c0c",
+      "exits": [
+        24,
+        17
+      ],
+      "connections": 1,
+      "replay_connections": 0,
+      "frame_sha256": "d553b2807a16d81cb44acc205c50d4892ed5010bb48882876863b7a368bf9ff9",
+      "frame_length": 271,
+      "frame_eof": true,
+      "ack_eof": true,
+      "ack_hex": "444651303152322d41434b3a64353533623238303761313664383163623434616363323035633530643438393265643530313062623438383832383736383633623761333638626639666639",
+      "state": "ACKED",
+      "delivery": "fixture_ack_readback"
+    }
+  ],
+  "program_sha256": {
+    "integration.py": "3390ddcc0d670691a0383bfbd7e01a0b880a7c89ed7a06be07e10d1a72314f03",
+    "producer.py": "576bc59cc1aa94a72b57c0d2de8c9556fdaca8ebfa1062febb98af35ec0a9eb8",
+    "contracts.py": "42f1d56ec7436effc4f62052362b2889389b5e240617273ab3b4306e09257153",
+    "journal.py": "eddd7c334a2b3b7dc884598a204280286b8ddbd361bb75dd540e83df5e9319fa"
+  },
+  "protocol": "DFQ01R2",
+  "synthetic_loopback_actual": true,
+  "pid_boundary_only": true,
+  "provider": false,
+  "original_host": false,
+  "independent_custody": false,
+  "real_candidate": false,
+  "acceptance": false,
+  "passed": true
+}
