@@ -1,0 +1,13 @@
+{
+  "scope": "independent_offline",
+  "same_receipt": true,
+  "original_tests": 386,
+  "extra_checks": 36,
+  "field_layouts_bytes": [
+    48,
+    48,
+    20
+  ],
+  "captures_run": false,
+  "decision": "HOLD_SOURCE_SCOPE"
+}

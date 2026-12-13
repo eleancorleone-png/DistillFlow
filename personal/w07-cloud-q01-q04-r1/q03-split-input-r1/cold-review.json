@@ -1,0 +1,10 @@
+{
+  "scope": "independent_raw_log_and_offline",
+  "unique_log_marker_per_run": true,
+  "original_tests": 24,
+  "same_receipt": true,
+  "FILE_positive": false,
+  "RT_positive": false,
+  "cross_run_join": false,
+  "decision": "HOLD"
+}

@@ -33,3 +33,10 @@ Earlier experiment receipts remain in this directory, with the [earlier handoff]
 - [Q04 test-marker lease](q04-test-lease-r1/windows-receipt.json) passed 17 checks on Windows as on Linux. No execution callback: the only effect is an inert SQLite marker. A caller who restores both journal and current head can conceal consumption, so this is not an independent authority or production lease.
 
 - [Q04 worker exit and readback](q04-worker-restart-r1/windows-receipt.json) independently verified on Linux and hosted Windows: original worker exited with no ACK, parent held the raw synthetic object and sent its bytes to a fresh reader; a single write, zero replay and eight HOLD cases. Reader did not open the file itself; the latest head remained volatile under the same controller.
+
+## Combined checks and holder restart
+
+- [Q01 combined fixture](q01-fixture-join-r1/receipt.json): 41 cases verify registration, consumed-state assertion, attempt/generation, same held object, terminal and opaque test ACK together. Real authorization, sender provenance and independently commissioned storage are not verified.
+- [Q02 synthetic decoder](q02-synthetic-decoder-r1/receipt.json): 386 checks, including exact version selection across two equal-sized Read layouts and malformed inputs. No live source, file-identity linkage or native collection claimed.
+- [Q03 split input gate](q03-split-input-r1/receipt.json): separate immutable FILE and RT evidence, 24/24, both counters 0→0, no cross-run join or admission. Real positive-loss/independent witness requirements are unchanged.
+- [Q04 holder restart](q04-holder-restart-r1/windows-receipt.json): 12 matching expected verdicts in Linux and hosted Windows. Fresh readers recover sealed files while a caller retains the current pin; a stale target copy is rejected. Simultaneously replacing the target and the trust pin is a demonstrated counterexample, not a protected external provider.

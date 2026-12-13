@@ -1,0 +1,9 @@
+{
+  "scope": "independent_offline",
+  "original_tests": 41,
+  "extra_rejections": 5,
+  "pins_must_be_trusted": true,
+  "sender_authenticated": false,
+  "actual_consumption": false,
+  "decision": "HOLD_NO_LINK"
+}

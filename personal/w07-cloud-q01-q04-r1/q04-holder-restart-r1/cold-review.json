@@ -1,0 +1,11 @@
+{
+  "scope": "independent_Linux_rerun_and_hosted_Windows_log_readback",
+  "run": 49155016772,
+  "tests": 12,
+  "readers": 8,
+  "retained_caller_pin_detects_old_target": true,
+  "whole_rollback_with_changed_caller_not_detected": true,
+  "external_provider_verified": false,
+  "host_restart": false,
+  "personal_acceptance": false
+}
