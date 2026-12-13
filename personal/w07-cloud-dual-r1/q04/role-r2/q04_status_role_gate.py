@@ -75,7 +75,8 @@ if os.name == "nt":
                                 *([ct.POINTER(w.FILETIME)] * 4))
     WaitForSingleObject = signature(k, "WaitForSingleObject", w.DWORD, w.HANDLE, w.DWORD)
     GetTickCount64 = signature(k, "GetTickCount64", ct.c_ulonglong)
-    CompareObjectHandles = signature(k, "CompareObjectHandles", w.BOOL, w.HANDLE, w.HANDLE)
+    CompareObjectHandles = signature(ct.WinDLL("kernelbase.dll", use_last_error=True, winmode=0x800),
+                                     "CompareObjectHandles", w.BOOL, w.HANDLE, w.HANDLE)
     OpenProcessToken = signature(a, "OpenProcessToken", w.BOOL, w.HANDLE, w.DWORD, HANDLE_PTR)
     GetTokenInformation = signature(a, "GetTokenInformation", w.BOOL, w.HANDLE, ct.c_int,
                                     PVOID, w.DWORD, ULONG)
