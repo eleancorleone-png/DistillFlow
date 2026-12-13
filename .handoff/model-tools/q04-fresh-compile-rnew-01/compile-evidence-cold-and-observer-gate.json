@@ -1,0 +1,46 @@
+{
+  "run_id": "Q04-CO-RNEW-01",
+  "scope": "personal_local_test; compile-only evidence plus next observation admission",
+  "compile_receipt": "https://github.com/eleancorleone-png/DistillFlow/blob/4c6e4fc6da6126d34d93740c768aff90cba3b489/.handoff/model-tools/q04-fresh-compile-rnew-01/compile-only-receipt.json",
+  "review": {
+    "source_hash_independently_recomputed": true,
+    "receipt_vs_readback_digest_consistent": true,
+    "dll_independently_obtained_by_reviewer": false,
+    "scope": "static receipt review only"
+  },
+  "compile_context": {
+    "submission_sha256": "de1e7445d8b65686f9e998cce7263cfffc9b7a8c2962e48c9e109e1cf4fe4275",
+    "intent": "one reviewed command and one Windows compiler invocation",
+    "owner_approved_one_compile": true,
+    "supported_platform_approval_path_requested": true,
+    "request_compiler_hash_verified_before_call": "guard in submitted script; mismatch would stop before COMPILE_BEGIN",
+    "argv": "manifest pinned and submitted; no separate OS tracer",
+    "raw_approval_message_private": true
+  },
+  "original_host_header_read": {
+    "actual_run": true,
+    "expected_pinned_size": 4096,
+    "amd64": true,
+    "pe32plus": true,
+    "dll_flag": true,
+    "clr_directory_size": 72,
+    "loaded": false
+  },
+  "next": {
+    "id": "Q04-CO-RNEW-01-OBS-RO1",
+    "status": "HOLD_UNBOUND_OBSERVER_AND_OBJECT",
+    "candidate_effect": "zero",
+    "requires": [
+      "original compile receipt with digest",
+      "original output object identity and continuous custody evidence",
+      "existing separately qualified read-only Windows observer",
+      "fresh exact one-shot read authorization bound to this run and object"
+    ],
+    "once_admitted": "read the exact held object once with pre/post provenance; no compile, load, write or reopen; record same-run receipt and verified readback",
+    "stop": "missing, ambiguous or changed scope/object/role/authority; keep original state and never retry blindly",
+    "note": "This proposes only bounded fresh-sample readback, not historical H1/NC05 observation or protected final evidence."
+  },
+  "old_h1": "UNKNOWN_UNCHANGED",
+  "native_candidate_runtime": "not_run",
+  "personal_acceptance": false
+}
