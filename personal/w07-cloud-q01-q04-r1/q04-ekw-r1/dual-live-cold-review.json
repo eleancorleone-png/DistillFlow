@@ -1,0 +1,24 @@
+{
+  "scope": "independent_offline_cold_check_of_native_probe",
+  "verdict": "bounded_hosted_fixture_pass",
+  "run": 49151211511,
+  "job": 151198282392,
+  "commit": "2815d7af7f38bca2dd18f660c9d1750236ffe74e",
+  "checks": {
+    "frozen_sources": 7,
+    "workflow_local_sources": 2,
+    "ordinary_pinned_sids": 2,
+    "queries_matching": 4,
+    "swapped_no_match": 2,
+    "exit_classifications": 2,
+    "cleanup_verified": true
+  },
+  "caveats": [
+    "direct parent-held process handles were not reopened by PID",
+    "distinctness follows from observed pinned SIDs, not from swapped comparison failures alone",
+    "two inert workers are not the separate E/K/W pipe attempt or a real Candidate",
+    "no Go and no production ports bound"
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
