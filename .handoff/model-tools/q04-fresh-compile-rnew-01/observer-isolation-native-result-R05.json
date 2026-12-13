@@ -1,0 +1,42 @@
+{
+  "id": "Q04-OBS-U1-ONCE-R05",
+  "scope": "one public 33-byte disposable fixture on original Windows, standard local observer; no W07 Candidate",
+  "source": "https://github.com/eleancorleone-png/DistillFlow/blob/c7285f1d5eb4cd5a75fb597ee950a870c4cbe55f/.handoff/model-tools/q04-fresh-compile-rnew-01/U1ScopeProbe-R05.cs",
+  "source_sha256": "8db5b14808b38b8910229c2398a01a05a03d296253c33fc145ca1cdc3cfca327",
+  "prior": {
+    "R04": "setup stopped at serialized source integrity check before compiler or observer; cleanup confirmed; replaced with new R05, not relabeled"
+  },
+  "actual": {
+    "native_run": true,
+    "observer_process_exit": 0,
+    "wrapper_exit": 0,
+    "reported_stages": [
+      "FIXTURE_PIN_VERIFIED",
+      "PROBE_BYTES_PIN_VERIFIED",
+      "TEMP_OBSERVER_CREATED",
+      "ISOLATED_LEAF_CREATED",
+      "PROBE_COMPILED",
+      "READER_EXIT=0",
+      "READER_STANDARD_TOKEN",
+      "FILE_WRITE_ACCESS=5",
+      "FILE_DELETE_ACCESS=5",
+      "PARENT_DELETE_CHILD_ACCESS=5",
+      "SAME_HELD_SAMPLE_AND_DIGEST",
+      "TEMP_OBSERVER_DISABLED",
+      "ISOLATED_LEAF_REMOVED",
+      "TEMP_OBSERVER_REMOVED",
+      "READ_VERIFIED=True",
+      "CLEANUP_VERIFIED=True"
+    ],
+    "cleanup_separate_readonly_verified": true,
+    "attempted_access": "non-mutating OPEN_EXISTING requests for write-data, delete on the file, and delete-child on the directory; no writes made through the observer",
+    "same_held_file": "volume serial and 128-bit file identity compared on the same still-open read handle before and after the fixed SHA-256 read"
+  },
+  "not_qualified": [
+    "actual W07 Candidate end-to-end",
+    "authorization issuer and custody critical paths under candidate role",
+    "original H1 historical trial",
+    "formal independent domain"
+  ],
+  "personal_acceptance": false
+}
