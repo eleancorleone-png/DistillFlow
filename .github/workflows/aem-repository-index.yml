@@ -1,8 +1,10 @@
 name: AEM repository index
 on:
   push:
-    branches: [main, aem/repository-automation-r2]
+    branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
 permissions: {}
 concurrency:
   group: aem-repository-index-write-v1
@@ -12,7 +14,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       toJSON(github.event.repository.private) == 'false' &&
-      (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/aem/repository-automation-r2'))
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

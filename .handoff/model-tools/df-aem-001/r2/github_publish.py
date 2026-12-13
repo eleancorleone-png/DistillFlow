@@ -72,7 +72,7 @@ def fetch_sources():
     expected = source_heads(True)
     if source_heads(False):
         raise Hold("source fetch requires a fresh metadata checkout")
-    git("fetch", "--no-tags", "--no-write-fetch-head", "--depth=1", "origin",
+    git("fetch", "--filter=blob:none", "--no-tags", "--no-write-fetch-head", "--depth=1", "origin",
         *(f"refs/heads/{name}:refs/remotes/origin/{name}" for name in expected))
     if source_heads(False) != expected:
         raise Hold("source heads changed during fetch")
@@ -176,7 +176,7 @@ def main():
         return 0
     token = os.environ.pop("AEM_GITHUB_TOKEN", "")
     if not token or os.environ.get("GITHUB_REPOSITORY") != REPO or os.environ.get("GITHUB_REF") not in (
-        "refs/heads/main", "refs/heads/aem/repository-automation-r2",
+        "refs/heads/main",
     ):
         raise Hold("fixed publication worker context or token unavailable")
     expected = source_heads(False)

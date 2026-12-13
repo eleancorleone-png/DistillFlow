@@ -19,7 +19,7 @@ DistillFlow 是一个面向 AI 编程的个人研究项目：在模型或会话�
 安装 Python 3 后运行。以下命令拉取并固定源码版本；测试使用合成数据，不调用模型 API，不需要密钥。
 
 ```sh
-git clone --branch w06-r1 https://github.com/eleancorleone-png/DistillFlow.git
+git clone --single-branch --branch w06-r1 https://github.com/eleancorleone-png/DistillFlow.git
 cd DistillFlow
 git checkout --detach 963685eecf5599109d6c8837c550fdc153bff5fc
 python -S -B -m unittest discover -s tests -p test_W06.py -v
@@ -27,4 +27,4 @@ python -S -B -m unittest discover -s tests -p test_W06.py -v
 
 ## 维护入口 / Maintainers
 
-到 [Actions → AEM repository index](https://github.com/eleancorleone-png/DistillFlow/actions/workflows/aem-repository-index.yml) 查看刷新记录；有仓库写权限的维护者可用 **Run workflow** 手动刷新。AEM 只更新独立分支上的索引，不改产品源码、实验原件或这份首页。固定版本的复现链接不会被覆盖。
+到 [Actions → AEM repository index](https://github.com/eleancorleone-png/DistillFlow/actions/workflows/aem-repository-index.yml) 查看刷新记录；有仓库写权限的维护者可用 **Run workflow** 手动刷新（选择 `main`）。`main` 更新自动触发；其他分支由每日补扫同步。AEM 只更新独立分支上的索引，不改产品源码、实验原件或这份首页。固定版本的复现链接不会被覆盖。
