@@ -1,0 +1,97 @@
+name: DF personal Q02 Kernel-File metadata only R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-kernel-metadata-r1.yml]
+permissions: {}
+jobs:
+  metadata:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Read metadata only for one specified provider; no sessions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='hosted_manifest_metadata_only'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            provider='Microsoft-Windows-Kernel-File'; guid='EDD08927-9CC4-4E65-B970-C2560FB5C289'
+            gate='HOLD_SOURCE_SCOPE'; capture='not_run'; qualified=$false; original_host='not_run'
+            build='not_run'; metadata='not_run'; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq02meta-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link tdh.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // Microsoft PerfView: src/TraceEvent/Parsers/Microsoft-Windows-Kernel-File.cs.
+          // Microsoft Learn: TdhEnumerateManifestProviderEvents, PROVIDER_EVENT_INFO,
+          // TdhEnumerateProviderFilters. Manifest filters are not enforcement evidence.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <evntrace.h>
+          #include <tdh.h>
+          #include <cstddef>
+          #include <cstdio>
+          int main() {
+            GUID provider={0xedd08927,0x9cc4,0x4e65,{0xb9,0x70,0xc2,0x56,0x0f,0xb5,0xc2,0x89}};
+            alignas(16) static BYTE catalog[65536]{};
+            alignas(16) static BYTE filters[65536]{};
+            auto events=reinterpret_cast<PPROVIDER_EVENT_INFO>(catalog);
+            ULONG n=sizeof catalog, m=sizeof filters, count=0;
+            ULONG ec=TdhEnumerateManifestProviderEvents(&provider,events,&n);
+            ULONG fc=TdhEnumerateProviderFilters(&provider,0,nullptr,&count,
+                                                reinterpret_cast<PPROVIDER_FILTER_INFO*>(filters),&m);
+            printf("event_code=%lu filter_code=%lu\n",ec,fc);
+            if(!fc) {
+              if(m>sizeof filters || count>m/sizeof(void*)) return 2;
+              printf("manifest_filter_count=%lu\n",count);
+            }
+            if(!ec) {
+              constexpr size_t base=offsetof(PROVIDER_EVENT_INFO,EventDescriptorsArray);
+              if(n>sizeof catalog || n<base || events->NumberOfEvents>(n-base)/sizeof(EVENT_DESCRIPTOR)) return 3;
+              ULONG limit=events->NumberOfEvents>128?128:events->NumberOfEvents;
+              printf("event_count=%lu listed=%lu id_version=",events->NumberOfEvents,limit);
+              for(ULONG i=0;i<limit;++i) {
+                const auto& e=events->EventDescriptorsArray[i];
+                printf("%s%u:%u",i?",":"",unsigned(e.Id),unsigned(e.Version));
+              }
+              printf("\n");
+            }
+            return (ec||fc)?4:0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $report.metadata='unknown'
+            $lines = @(& .\probe.exe)
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -eq 4) { $report.metadata='partial_or_unavailable'; throw 'TDH metadata incomplete; no retry' }
+            if ($code -ne 0) { $report.metadata='not_verified'; throw 'Metadata bounds or probe failure' }
+            $report.metadata='query_success'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q02_KERNEL_METADATA_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
+
