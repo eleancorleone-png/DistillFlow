@@ -1,0 +1,26 @@
+{
+  "id": "Q04-OBS-U1-ONCE-R02",
+  "profile": "personal_local_test",
+  "source": "f4100b22026db2c43ee9039ec38506183331035d",
+  "actual_approval_mediated_readonly": {
+    "host": "inbox Windows PowerShell 5.1.22621.7649",
+    "language": "FullLanguage",
+    "setup_identity_admin": true,
+    "existing_lab_dir": true,
+    "existing_lab_reparse": false,
+    "dacl_protected": true,
+    "old_attempt_leaf": "not_found_from_authorized_view",
+    "new_attempt_leaf": "not_found_from_authorized_view"
+  },
+  "previous_attempt": "R01 failed before reader launch; authority-specific directory absence reconciled; no R01 replay or reuse",
+  "fresh_candidate": {
+    "entry": "platform-approved same scoped Windows tool invoking inbox 5.1, no policy changes",
+    "objects": "one newly named temporary standard test reader, one newly named protected leaf, one public 33-byte fixture",
+    "guard": "pre-effect verify exact parent, effective role rights, new identifiers, and cleanup scope; leave old objects untouched; abort on uncertainty",
+    "limit": "one test only; no DLL, service, ETW, new privilege grant to existing principals, or acceptance",
+    "cleanup": "only exact confirmed fresh resources, verify absence, no repeated native effects"
+  },
+  "actual_mutation": "not_run",
+  "native_observer": "not_run",
+  "personal_acceptance": false
+}
