@@ -1,0 +1,31 @@
+{
+  "scope": "inactive_sampler_plus_original_host_self_control",
+  "reviewed_source_commit": "88b265e931fe355cbb81de4b87eea0249f7dc59b",
+  "cold": {
+    "linux_synthetic_passed": 21,
+    "linux_synthetic_total": 21,
+    "skips": 0,
+    "src_sha256": "95d033965afd3fddfd5ac0d9c49c57a0e8b9c4da7f747cd8b9569e6da8c01b10",
+    "tests_sha256": "d2463716f95381ee229257d0f3a1793e828252e4af75277841337208bb9c78f9",
+    "verdict": "inactive_archive_only"
+  },
+  "windows": {
+    "observed": {
+      "amd64": true,
+      "error": 0,
+      "own_process_handle_close_succeeded": true,
+      "reference_read": true,
+      "scope": "native_self_abi_only",
+      "stage": "",
+      "status": "sampled_association_match"
+    },
+    "execution_exit": 0,
+    "self_scope_only": true,
+    "cross_account": "not_run",
+    "private_pid_sid_pins": "not_exported",
+    "control_harness_appended_to_exact_source": "\nif __name__ == '__main__':\n    import json, os, platform\n    result = {'scope':'native_self_abi_only','amd64':platform.machine().lower() in ('amd64','x86_64')}\n    h = None\n    try:\n        if not result['amd64']:\n            raise _Hold('unverified_architecture')\n        api=_Windows()\n        k=C.WinDLL('kernel32',use_last_error=True)\n        op=k.OpenProcess\n        op.restype=H\n        op.argtypes=[D,I,D]\n        h=op(0x00101000,0,os.getpid())\n        if not h:\n            raise _Hold('open_self_process',C.get_last_error())\n        created=api.process(h)\n        if created is None or created[0] != os.getpid():\n            raise _Hold('self_process_mismatch')\n        token=api.open(h,TOKEN_QUERY)\n        try:\n            key, sid, session, elevation, integrity=api.sample(token)\n        finally:\n            api.close(token)\n        result['reference_read']=True\n        sample=observe_held_process(h,Pin(created[0],created[1],session,sid))\n        result.update(status=sample.status,stage=sample.stage,error=sample.os_error)\n    except _Hold as e:\n        result.update(status='reference_unavailable',stage=e.stage,error=e.error)\n    finally:\n        result['own_process_handle_close_succeeded']=bool(h and k.CloseHandle(h))\n    print(json.dumps(result,sort_keys=True))\n"
+  },
+  "q04_supervisor_integration": "not_run",
+  "qualification": "hold",
+  "note": "Sampled association on this one process does not establish ongoing token continuity or independent observer qualification."
+}
