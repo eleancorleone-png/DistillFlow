@@ -1,5 +1,6 @@
 """Actual SQLite/CLI and same-held-object tests over temporary private data."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -94,7 +95,7 @@ class Q04(unittest.TestCase):
         self.assertEqual(self.call("status", "W")["status"], r["status"])
         self.assertEqual(self.call("seal", "K")["status"], HOLD)
         self.assertEqual(self.call("finish", "K", observation=observed["observation"])["status"], HOLD)
-        with sqlite3.connect((self.root/"authority.sqlite3").as_uri()+"?mode=ro", uri=True) as d:
+        with closing(sqlite3.connect((self.root/"authority.sqlite3").as_uri()+"?mode=ro", uri=True)) as d:
             self.assertEqual(d.execute("SELECT raw FROM events WHERE kind='SEAL'").fetchone(), (RAW,))
 
     def test_role_binding_and_grant_tamper(self):
@@ -157,7 +158,7 @@ class Q04(unittest.TestCase):
                            capture_output=True, timeout=25)
         self.assertEqual(p.returncode, 71, p.stderr)
         self.assertEqual(self.call("claim", "E", grant=grant)["status"], "CLAIMED_UNKNOWN_NO_REPLAY")
-        with sqlite3.connect(db) as recovered:
+        with closing(sqlite3.connect(db)) as recovered:
             self.assertEqual(recovered.execute("PRAGMA user_version").fetchone(), (0,))
 
     def test_expiry_and_clock_regression_use_transactional_clock(self):

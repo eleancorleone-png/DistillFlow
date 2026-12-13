@@ -1,0 +1,47 @@
+name: W07 dual Q01 hosted Windows
+on:
+  push:
+    branches: [personal/w07-cloud-dual-r1]
+    paths:
+      - 'personal/w07-cloud-dual-r1/q01/**'
+      - '.github/workflows/w07-dual-q01-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-dual-r1'
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Preserve frozen input bytes in checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Check out immutable input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checked-out identity
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Candidate revision mismatch' }
+      - name: Compile and exercise the frozen ABI with a bounded fixture
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          set "DF_Q01_BUILD_OUT=%RUNNER_TEMP%\df-q01-fixture-binary"
+          mkdir "%DF_Q01_BUILD_OUT%" || exit /b 4
+          python -I -B -S personal/w07-cloud-dual-r1/q01/run.py
+      - name: Keep public fixture build where produced
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: q01-windows-fixture-${{ github.run_id }}
+          path: ${{ runner.temp }}/df-q01-fixture-binary/*.exe
+          if-no-files-found: error
+          retention-days: 5
