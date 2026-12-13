@@ -1,0 +1,157 @@
+name: DF personal Q03 cloud R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q03-cloud-r1.yml]
+permissions: {}
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  private-file:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: One in-process FILE fixture; no kernel, RT, stress or uploads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='windows_cloud_private_file_fixture'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            os=[Environment]::OSVersion.Version.ToString(); build='not_run'; capture='not_run'
+            file_positive_loss='not_run'; rt='not_run'; original_host='not_run'
+            qualified=$false; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq03-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // E3 mode, diagnostic only. See Microsoft: Configuring and Starting a Private Logger Session;
+          // EVENT_TRACE_PROPERTIES.LogFileNameOffset (PID suffix); ControlTraceW; ProcessTrace.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <objbase.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <evntprov.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include <cstring>
+          struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[1025]; wchar_t file[1025]; };
+          constexpr ULONG mode = EVENT_TRACE_PRIVATE_LOGGER_MODE | EVENT_TRACE_PRIVATE_IN_PROC | EVENT_TRACE_FILE_MODE_SEQUENTIAL;
+          static_assert(mode==0x20801);
+          GUID provider{}, marker{}, session{};
+          ULONG seen{}, exact{};
+          void WINAPI consume(PEVENT_RECORD r) {
+            const auto &h = r->EventHeader;
+            if (!IsEqualGUID(h.ProviderId,provider)) return;
+            ++seen;
+            if (h.ProcessId==GetCurrentProcessId() && h.EventDescriptor.Id==1 &&
+                r->UserDataLength==sizeof marker && r->UserData && !memcmp(r->UserData,&marker,sizeof marker)) ++exact;
+          }
+          void init(Props& v) {
+            v.p.Wnode.BufferSize=sizeof v;
+            v.p.Wnode.Flags=WNODE_FLAG_TRACED_GUID;
+            v.p.Wnode.Guid=session;
+            v.p.LogFileMode=mode;
+            v.p.LoggerNameOffset=offsetof(Props,name);
+            v.p.LogFileNameOffset=offsetof(Props,file);
+          }
+          int wmain(int argc,wchar_t** argv) {
+            if (argc!=2 || wcslen(argv[1])>900 || FAILED(CoCreateGuid(&provider)) ||
+                FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker))) return 1;
+            wchar_t name[64]=L"DF-Q03-";
+            if (!StringFromGUID2(session,name+7,57)) return 2;
+            Props start{},stop{}; init(start); init(stop);
+            start.p.Wnode.ClientContext=1;
+            start.p.BufferSize=16; start.p.MaximumFileSize=2;
+            if (wcscpy_s(start.file,argv[1])) return 3;
+            REGHANDLE reg{};
+            ULONG e=EventRegister(&provider,nullptr,nullptr,&reg);
+            printf("register=%lu\n",e); if(e) return 4;
+            TRACEHANDLE trace{};
+            e=StartTraceW(&trace,name,&start.p);
+            printf("start=%lu\n",e);
+            if(e) { printf("unregister=%lu\n",EventUnregister(reg)); return 5; }
+            e=EnableTraceEx2(trace,&provider,EVENT_CONTROL_CODE_ENABLE_PROVIDER,TRACE_LEVEL_INFORMATION,1,0,3000,nullptr);
+            printf("enable=%lu\n",e);
+            if(!e) {
+              EVENT_DESCRIPTOR desc{}; desc.Id=1; desc.Level=TRACE_LEVEL_INFORMATION; desc.Keyword=1;
+              EVENT_DATA_DESCRIPTOR data{};
+              EventDataDescCreate(&data,&marker,sizeof marker);
+              e=EventWrite(reg,&desc,1,&data); printf("write=%lu\n",e);
+            }
+            const ULONG stopped=ControlTraceW(trace,nullptr,&stop.p,EVENT_TRACE_CONTROL_STOP);
+            const ULONG removed=EventUnregister(reg);
+            printf("stop=%lu unregister=%lu\n",stopped,removed);
+            if(stopped || removed || e) return 6;
+            const auto& p=stop.p;
+            printf("stop_mode=%lu events_lost=%lu file_lost=%lu rt_lost=%lu buffers=%lu\n",p.LogFileMode,p.EventsLost,p.LogBuffersLost,p.RealTimeBuffersLost,p.BuffersWritten);
+            // Only the fresh, dedicated directory can contain the PID-suffixed ETL.
+            WIN32_FIND_DATAW d{}; HANDLE f=FindFirstFileW(L"trace\\*",&d);
+            if(f==INVALID_HANDLE_VALUE) return 7;
+            unsigned files=0; wchar_t actual[1024]{};
+            do {
+              if(!wcscmp(d.cFileName,L".") || !wcscmp(d.cFileName,L"..")) continue;
+              ++files;
+              if(d.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY) ||
+                 d.nFileSizeHigh || !d.nFileSizeLow || d.nFileSizeLow>2097152) { FindClose(f); return 8; }
+              swprintf_s(actual,L"trace\\%s",d.cFileName);
+            } while(FindNextFileW(f,&d));
+            const DWORD last=GetLastError();
+            if(!FindClose(f) || last!=ERROR_NO_MORE_FILES || files!=1) return 9;
+            wchar_t full[1024]{};
+            const DWORD len=GetFullPathNameW(actual,1024,full,nullptr);
+            if(!len || len>=1024) return 10;
+            EVENT_TRACE_LOGFILEW log{};
+            log.LogFileName=full;
+            log.ProcessTraceMode=PROCESS_TRACE_MODE_EVENT_RECORD;
+            log.EventRecordCallback=consume;
+            TRACEHANDLE read=OpenTraceW(&log);
+            if(read==INVALID_PROCESSTRACE_HANDLE) { printf("open_error=%lu\n",GetLastError()); return 11; }
+            const ULONG processed=ProcessTrace(&read,1,nullptr,nullptr);
+            const ULONG closed=CloseTrace(read);
+            const auto& h=log.LogfileHeader;
+            printf("process=%lu close=%lu seen=%lu exact=%lu header_mode=%lu header_buffers=%lu header_events_lost=%lu header_buffers_lost=%lu\n",
+              processed,closed,seen,exact,h.LogFileMode,h.BuffersWritten,h.EventsLost,h.BuffersLost);
+            if(processed || closed || seen!=1 || exact!=1) return 12;
+            if(p.EventsLost || p.LogBuffersLost || p.RealTimeBuffersLost || h.EventsLost || h.BuffersLost ||
+                !p.BuffersWritten || p.BuffersWritten!=h.BuffersWritten) return 13;
+            return 0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $trace = (New-Item -ItemType Directory -Path trace).FullName
+            $report.capture='unknown'
+            $lines = @(& .\probe.exe (Join-Path $trace 'q03.etl'))
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -ne 0) { $report.capture='not_proven'; throw "native diagnostic code=$code" }
+            $report.capture='one_fixture_verified'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q03_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
+
