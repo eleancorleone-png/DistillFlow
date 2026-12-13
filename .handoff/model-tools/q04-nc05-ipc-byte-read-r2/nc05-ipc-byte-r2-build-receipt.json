@@ -1,0 +1,40 @@
+{
+  "task_id": "DF6-W07-Q04-NC05-IPC-BYTE-READ-R2",
+  "base": "2c8c42e97cfdcc57d4d1d75e4746e6973221c640",
+  "archived_predecessors": [
+    "980af97add3272c0763a977b231582e57e1ea84b",
+    "d7b2d320873f0bd4827d77e9485177e53957af22"
+  ],
+  "result": "offline_native_source_candidate_uncommissioned",
+  "fixed_server": "local duplex message-type/message-read; one 8-byte reply write; no on-connect authority",
+  "fixed_client": "read-byte default; one WriteFile 168 bytes then one ReadFile capacity 9, only length 8 marker; no mode setter/TransactNamedPipe; ACK and HOLD only local marker clues",
+  "client_mask": "GENERIC_READ | FILE_WRITE_DATA",
+  "wire_changed": false,
+  "upper_budget_ms": 2000,
+  "expires_at_shorter_authenticated_lease": true,
+  "final_response_framing_verified": false,
+  "terminal_or_actual_effect_proven": false,
+  "unsettled_io": "one targeted cancel, no assumed non-delivery, no further writes/connects; portable overlap storage retained until exit on uncertainty",
+  "auth_input": "independently held current controller process and read-only primary token, exact registered epoch/attempt/release with same-process association and readiness authenticated by missing protected provider",
+  "protected_provider_missing": [
+    "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+    "df_nc05_trusted_confirm_controller_enrollment_byte_r2"
+  ],
+  "actual_final_runner": "R2_BYTE_SOURCE_SHAPE 4/4; Linux synthetic declarations only\nSYNTHETIC_BYTE_CLIENT_ONLY 25/25; no Windows IPC or controller\nSYNTHETIC_BYTE_LENDER_ONLY 25/25; no Windows pipe or actual enrollment",
+  "actual_linux_compilation": "4/4 x64 GCC assembly with synthetic type shape, not Windows SDK",
+  "actual_linux_synthetic_client": "25/25",
+  "actual_linux_synthetic_lender": "25/25",
+  "windows_sdk": "not_run",
+  "windows_connection": "not_run",
+  "actual_controller_evidence": "not_run",
+  "independent_review": "pending",
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "source_docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-type-read-and-wait-modes",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/transactions-on-named-pipes",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/cancelioex-func"
+  ]
+}
