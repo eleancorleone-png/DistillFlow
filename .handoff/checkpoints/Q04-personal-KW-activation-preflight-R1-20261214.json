@@ -1,0 +1,51 @@
+{
+  "id": "Q04-PERS-CUSTODY-ACTIVATION-INTAKE-R1",
+  "base": "c9b423376f6e33ab35937c849563e9c1c0719ba3",
+  "scope": "personal_local_test_readonly_preflight_only",
+  "status": "HOLD_LIVE_REGISTRY_NOT_BOUND",
+  "deployment_authorized": false,
+  "acceptance": false,
+  "native_preflight": "not_run",
+  "selector_policy": "Use only an exact already registered object reference supplied by the authenticated current registry. Proposed names and role aliases are never selectors: no name collision probe, account or directory discovery, creation or enablement.",
+  "checked_offline": {
+    "pinned_inputs": 8,
+    "structural_checks_passed": 10
+  },
+  "pending_current_metadata": [
+    {
+      "gate": "R1.current_registration",
+      "on_missing": "HOLD_CURRENT_GRANT_UNBOUND",
+      "evidence": null
+    },
+    {
+      "gate": "R2.K_and_W_role_roster",
+      "on_missing": "HOLD_ACTIVE_CUSTODY_OR_OBSERVER_UNBOUND",
+      "evidence": null
+    },
+    {
+      "gate": "R3.protected_parent_and_source_lease",
+      "on_missing": "HOLD_PROTECTED_PARENT_OR_EFFECTIVE_RIGHTS_UNBOUND",
+      "evidence": null
+    },
+    {
+      "gate": "R4.private_receipt_sink_and_observer_reply",
+      "on_missing": "HOLD_PRIVATE_ARCHIVE_OR_OBSERVER_ROUTE_UNBOUND",
+      "evidence": null
+    }
+  ],
+  "interfaces_unbound": [
+    "df_q04_k_verify_capture_origin_r1",
+    "df_q04_k_claim_capture_once_r1",
+    "df_q04_k_read_raw_eof_once_r1",
+    "df_q04_read33_acquire_verified_lease_r1",
+    "df_q04_read33_confirm_verified_lease_r1"
+  ],
+  "on_online": "One read-only scoped validation of the live registered roles/current scoped authorization, held protected parent/effective rights and long-lived private sink/independent observer reply. No actual sample, external send, Go, or role launch.",
+  "new_attempt_only_outputs": [
+    "held_original_file_and_stream",
+    "authentic_current_observer_lease",
+    "independent_originals_private_readback"
+  ],
+  "order": "Retain protected originals then revoke or retire temporary scope; unknown means read-only reconcile, never repeat an effect.",
+  "on_offline_or_missing": "HOLD with explicit pending evidence; no automatic effect or approval."
+}
