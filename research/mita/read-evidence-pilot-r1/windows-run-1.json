@@ -1,0 +1,33 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-READ-R1",
+  "tested_commit": "2e332d1611ea64786ede95e1a2e6fd6b0b33a383",
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49143335202",
+  "github_run_id": 49143335202,
+  "job_id": 151173107958,
+  "os": "Microsoft Windows Server 2025 Datacenter, 10.0.26100",
+  "executions": 1,
+  "conclusion": "failed",
+  "observations": {
+    "runner_started": "platform_log",
+    "native_ntfs_preflight": "passed_by_reached_line",
+    "exact_range_read_and_hash": "passed_by_reached_line",
+    "explicit_deny_rule_readback": "passed_by_reached_line",
+    "fresh_open_denied_win32_5": "passed_by_reached_line",
+    "original_acl_readback": "failed",
+    "failure": "Original ACL did not read back",
+    "exact_receipt": "not_emitted",
+    "cleanup_marker": "not_emitted",
+    "temp_removal": "not_independently_confirmed"
+  },
+  "limits": {
+    "role_isolation": "not_tested",
+    "independent_checkpoint": "not_tested",
+    "formal_acceptance": false,
+    "w07_resumed": false
+  },
+  "follow_up_not_run": {
+    "change": "Persist only the original Access (DACL) section, then compare the resulting DACL, full descriptor and deny-rule absence; log checkpoints before each gate and cleanup even on failure. No retry or deployment.",
+    "root_cause": "Unverified: the initial Get-Acl object might not mark the access section modified, or persisted/readback descriptors might differ. Log non-sensitive comparison details to distinguish.",
+    "reference": "https://learn.microsoft.com/dotnet/api/System.Security.AccessControl.ObjectSecurity.SetSecurityDescriptorSddlForm"
+  }
+}
