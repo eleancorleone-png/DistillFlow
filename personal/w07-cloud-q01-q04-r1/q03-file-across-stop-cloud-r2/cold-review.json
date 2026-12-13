@@ -1,0 +1,24 @@
+{
+  "scope": "independent_source_and_log_cold_review",
+  "run": 49155635471,
+  "job": 151212396475,
+  "source_hash_matched": true,
+  "sequence": [
+    "QUERY",
+    "one owner marker",
+    "single FLUSH with configured filename match",
+    "attribute handle",
+    "STOP",
+    "ReOpenFile",
+    "two EOF reads"
+  ],
+  "stable_file_id_and_digest": true,
+  "size_bytes": 32768,
+  "read_hits": 1,
+  "pre_STOP_shared_write": true,
+  "decoder": "path; internal handle unverified",
+  "root_cause_previous_not_isolated": true,
+  "positive_loss": false,
+  "independent_custody": false,
+  "decision": "HOLD"
+}
