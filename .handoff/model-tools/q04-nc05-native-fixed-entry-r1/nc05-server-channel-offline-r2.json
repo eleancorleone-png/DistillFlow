@@ -1,0 +1,24 @@
+{
+  "parent": "2c8c42e97cfdcc57d4d1d75e4746e6973221c640",
+  "task": "Q04-NC05-server-channel-r2",
+  "delta": "Dedicated peer ACE FILE_GENERIC_READ | FILE_WRITE_DATA (0x12008b), no FILE_WRITE_ATTRIBUTES, no FILE_CREATE_PIPE_INSTANCE. Fixed duplex message-type server, message-read receive, one 8-byte reply unchanged. Client uses default byte-read; ACK is a transport hint only.",
+  "verification": {
+    "command": "python3 -B test_nc05_server_channel.py",
+    "environment": "Linux synthetic OS calls only, same C receiver and server sources linked",
+    "exit_code": 0,
+    "output": "Linux synthetic server + receiver: 28 passed",
+    "input_sha256": {
+      "nc05_native_fixed_port_r1.h": "dff6d4c0fbd5b8810ba20e7d608a5d5ab9a04d641c8afebf576bac91867b89e0",
+      "nc05_controller_rx_r1.c": "b95635f44d705ef0c681412c3bc99121d0918abe8c6d474b5416d1aaeec07df2",
+      "nc05_controller_rx_r1.h": "e57c498eb85e380451f63026f6fa43d5cce5835199886abc64e49a4586fec763",
+      "test_nc05_controller_rx.py": "136ffd239df929a94a6924bc3fdc8cf862d6982b778566f798d87478fe289b64",
+      "nc05_server_channel_r1.h": "b22d7151a20ff0eeeb05d8b7b2ec77d05900e80b182f85280ec314a72698866a",
+      "nc05_server_channel_r1.c": "aa52436723edb92756ea927b423f78dbd8dcaadab9a3e293799de9ee7d7fc526",
+      "test_nc05_server_channel.py": "7cf980ba43033a24669029600ec7ef25bfb44814a1965ab075dc9432bf299ffc"
+    }
+  },
+  "windows_native": "not_run",
+  "controller_enrollment": "unverified",
+  "authorized_action": false,
+  "qualified": false
+}
