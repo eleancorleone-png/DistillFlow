@@ -1,0 +1,43 @@
+{
+  "schema": "df.w07.q04.post-read-interruption.v1",
+  "task": "DF6-W07-CLOUD-WREAD-POST-001",
+  "baseline": "e292722723481eed87256ed6bf4e2e7c7977c0e9",
+  "source_commit": "b6c9e2ff572ef9f34913edaa9893cc31d60f0d32",
+  "windows_run": 49169248568,
+  "job": 151255938090,
+  "positive": {
+    "w_actual_read_count": 1,
+    "terminal_committed": true
+  },
+  "after_read": {
+    "w_actual_read_count": 1,
+    "worker_stopped_at": "POST_READ_BEFORE_CONFIRM",
+    "terminal_committed": false,
+    "spent_current": true,
+    "fresh_reconciler": "read-only exact SPENT tuple and same freshness predicate",
+    "admission": "DENY_DURABLE_SPENT",
+    "db_bytes_unchanged": true,
+    "w_relaunch": false,
+    "state": "HOLD_SPENT_UNKNOWN_NO_REPLAY"
+  },
+  "cold_review": "exact-source non-author cold-read of successful hosted job",
+  "decoded_connector_private_receipts": [
+    {
+      "bytes": 16754,
+      "job": 151255938090,
+      "original_host": false,
+      "readback": "verified_private_aem",
+      "sha256": "783b80226f79eef8000cdd5e3773045f16cd24ac70818eb662df688480054e59"
+    }
+  ],
+  "production_ports_bound": 0,
+  "original_host_operated": false,
+  "authority_demonstrated": false,
+  "os_restart_not_tested": true,
+  "source_handle_revival_not_tested": true,
+  "after_send_ack_not_tested": true,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "q01_q02_q03_changed": false,
+  "dispatch": false
+}
