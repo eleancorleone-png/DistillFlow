@@ -1,0 +1,110 @@
+{
+  "profile": "personal_local_test",
+  "scope": "synthetic input for Q04 engineering only; not a real model or W07 measurement",
+  "fixture_utf8_no_bom_no_trailing_newline": "{\"version\":\"1.0\",\"truncation\":null,\"padding\":null,\"added_tokens\":[],\"normalizer\":null,\"pre_tokenizer\":{\"type\":\"WhitespaceSplit\"},\"post_processor\":null,\"decoder\":null,\"model\":{\"type\":\"WordLevel\",\"vocab\":{\"[UNK]\":0,\"alpha\":1,\"beta\":2,\"中\":3},\"unk_token\":\"[UNK]\"}}",
+  "vectors": [
+    {
+      "input": "alpha beta",
+      "ids": [
+        1,
+        2
+      ],
+      "utf8_spans": [
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          10
+        ]
+      ]
+    },
+    {
+      "input": "中 alpha",
+      "ids": [
+        3,
+        1
+      ],
+      "utf8_spans": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "input": "beta missing",
+      "ids": [
+        2,
+        0
+      ],
+      "utf8_spans": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ]
+      ]
+    },
+    {
+      "input": "alpha\talpha",
+      "ids": [
+        1,
+        1
+      ],
+      "utf8_spans": [
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          11
+        ]
+      ]
+    },
+    {
+      "input": "",
+      "ids": [],
+      "utf8_spans": []
+    }
+  ],
+  "negative": [
+    "wrong digest",
+    "invalid UTF-8"
+  ],
+  "actual_windows": {
+    "status": "actual_native_fixture_only",
+    "fixture_sha256": "4c6e6855a4feaea63baf7e76abf7feb9a6c98a208c5b7100e7dbb99acb08811b",
+    "fixture_bytes": 262,
+    "wire_source_sha256": "d825e0a9d9ee79e091abe5e078b0c328c3f29dc62b473819035d4237dd1ff967",
+    "tokenizers": "0.21.4",
+    "positive_vectors": 5,
+    "negative_vectors": 2,
+    "candidate_run": false,
+    "provider_readiness_verified": false,
+    "network_calls": false,
+    "exit_code": 0,
+    "invocation_boundary": "isolated Python; verified exact wire.py SHA-256 before extracting sha and pinned_tokenizer functions only; caller-provided in-memory bytes, no filesystem custody proof"
+  },
+  "contract": "Q04 isolation may be exercised using synthetic data, but this does not qualify W07 model measurement or confer authorization.",
+  "state": "HOLD_PROVIDER_READINESS",
+  "not_run": [
+    "candidate",
+    "loopback",
+    "authorization consumption and revocation",
+    "pre-armed independent observer and custody",
+    "cleanup acceptance"
+  ],
+  "next": "Register one exact new Candidate manifest, verify the original local identity and readiness receipts for issuer, executor, and pre-armed observer/custodian, and verify durable one-use authorization before any Candidate execution.",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
