@@ -1,0 +1,325 @@
+name: DF personal Q04 retained dual primary association R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-dual-live-r1.yml]
+permissions: {}
+jobs:
+  q04-dual-live:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Two live inert roles, swapped token and post-exit controls
+        shell: pwsh
+        env:
+          DF_Q04_PIN1: 'I2luY2x1ZGUgIm5jMDVfZHVhbF9wcmltYXJ5X2Fzc29jX3IxLmgiCiNpbmNsdWRlIDxoYW5kbGVhcGkuaD4KCnN0YXRpYyBCT09MIG9yZGluYXJ5X2hhbmRsZShIQU5ETEUgaCkgewogICAgVUxPTkdfUFRSIG49KFVMT05HX1BUUiloOwogICAgcmV0dXJuIG4gIT0gMCAmJiBuIDwgKFVMT05HX1BUUiktMTY7Cn0KCnN0YXRpYyBlbnVtIGRmX2R1YWxfYXNzb2Nfc3RhdHVzX3IxIGxpdmVfcGluKAogICAgY29uc3Qgc3RydWN0IGRmX2R1YWxfb3duZWRfcjIgKm93bmVkLERXT1JEICp3aHkpIHsKICAgIEZJTEVUSU1FIGJpcnRoLCBleGl0LCBrZXJuZWwsIHVzZXI7CiAgICBEV09SRCBwaWQsdz1XYWl0Rm9yU2luZ2xlT2JqZWN0KG93bmVkLT5wcm9jZXNzLDApOwogICAgaWYodz09V0FJVF9PQkpFQ1RfMCkgcmV0dXJuIERGX0RVQUxfQVNTT0NfUFJPQ0VTU19FWElURURfUjE7CiAgICBpZih3IT1XQUlUX1RJTUVPVVQpIHsKICAgICAgICBpZih3PT1XQUlUX0ZBSUxFRCkgKndoeT1HZXRMYXN0RXJyb3IoKTsKICAgICAgICByZXR1cm4gREZfRFVBTF9BU1NPQ19QUk9DRVNTX1VOQVZBSUxBQkxFX1IxOwogICAgfQogICAgcGlkPUdldFByb2Nlc3NJZChvd25lZC0+cHJvY2Vzcyk7CiAgICBpZighcGlkKSB7CiAgICAgICAgKndoeT1HZXRMYXN0RXJyb3IoKTsKICAgICAgICByZXR1cm4gREZfRFVBTF9BU1NPQ19QUk9DRVNTX1VOQVZBSUxBQkxFX1IxOwogICAgfQogICAgaWYocGlkIT1vd25lZC0+cGlkKSByZXR1cm4gREZfRFVBTF9BU1NPQ19QUk9DRVNTX1BJTl9SMTsKICAgIGlmKCFHZXRQcm9jZXNzVGltZXMob3duZWQtPnByb2Nlc3MsJmJpcnRoLCZleGl0LCZrZXJuZWwsJnVzZXIpKSB7CiAgICAgICAgKndoeT1HZXRMYXN0RXJyb3IoKTsKICAgICAgICByZXR1cm4gREZfRFVBTF9BU1NPQ19QUk9DRVNTX1VOQVZBSUxBQkxFX1IxOwogICAgfQogICAgaWYoYmlydGguZHdMb3dEYXRlVGltZSE9b3duZWQtPmJpcnRoLmR3TG93RGF0ZVRpbWUgfHwKICAgICAgIGJpcnRoLmR3SGlnaERhdGVUaW1lIT1vd25lZC0+YmlydGguZHdIaWdoRGF0ZVRpbWUpCiAgICAgICAgcmV0dXJuIERGX0RVQUxfQVNTT0NfUFJPQ0VTU19QSU5fUjE7CiAgICByZXR1cm4gREZfRFVBTF9BU1NPQ19NQVRDSF9SMTsKfQoKZW51bSBkZl9kdWFsX2Fzc29jX3N0YXR1c19yMSBkZl9kdWFsX2NvbXBhcmVfY3VycmVudF9wcmltYXJ5X3IxKAogICAgY29uc3Qgc3RydWN0IGRmX2R1YWxfb3duZWRfcjIgKm93bmVkLEhBTkRMRSByZXRhaW5lZCwKICAgIFVMT05HTE9ORyBkZWFkbGluZSxEV09SRCAqd2luMzJfZXJyb3IpIHsKICAgIEhBTkRMRSBmcmVzaD1OVUxMOwogICAgVE9LRU5fVFlQRSB0eXBlPTA7CiAgICBEV09SRCBnb3Q9MCx3aHk9MDsKICAgIGVudW0gZGZfZHVhbF9hc3NvY19zdGF0dXNfcjEgcmVzdWx0PURGX0RVQUxfQVNTT0NfQkFEX0lOUFVUX1IxOwogICAgaWYod2luMzJfZXJyb3IpICp3aW4zMl9lcnJvcj0wOwogICAgaWYoIW93bmVkIHx8ICFvcmRpbmFyeV9oYW5kbGUob3duZWQtPnByb2Nlc3MpIHx8ICFvcmRpbmFyeV9oYW5kbGUocmV0YWluZWQpIHx8CiAgICAgICBvd25lZC0+cHJvY2Vzcz09cmV0YWluZWQgfHwgIW93bmVkLT5waWQgfHwKICAgICAgICghb3duZWQtPmJpcnRoLmR3TG93RGF0ZVRpbWUgJiYgIW93bmVkLT5iaXJ0aC5kd0hpZ2hEYXRlVGltZSkgfHwgIWRlYWRsaW5lKQogICAgICAgIHJldHVybiByZXN1bHQ7CiAgICBpZihHZXRUaWNrQ291bnQ2NCgpPj1kZWFkbGluZSkgcmV0dXJuIERGX0RVQUxfQVNTT0NfREVBRExJTkVfUjE7CiAgICByZXN1bHQ9bGl2ZV9waW4ob3duZWQsJndoeSk7CiAgICBpZihyZXN1bHQhPURGX0RVQUxfQVNTT0NfTUFUQ0hfUjEpIGdvdG8gZG9uZTsKICAgIGlmKEdldFRpY2tDb3VudDY0KCk+PWRlYWRsaW5lKSByZXR1cm4gREZfRFVBTF9BU1NPQ19ERUFETElORV9SMTsKICAgIGlmKCFPcGVuUHJvY2Vzc1Rva2VuKG93bmVkLT5wcm9jZXNzLFRPS0VOX1FVRVJZLCZmcmVzaCkpIHsKICAgICAgICB3aHk9R2V0TGFzdEVycm9yKCk7CiAgICAgICAgcmVzdWx0PXdoeT09RVJST1JfQUNDRVNTX0RFTklFRCA/IERGX0RVQUxfQVNTT0NfT1BFTl9ERU5JRURfUjEgOgogICAgICAgICAgICBERl9EVUFMX0FTU09DX09QRU5fVU5BVkFJTEFCTEVfUjE7CiAgICAgICAgZ290byBkb25lOwogICAgfQogICAgLyogSW52YWxpZCBvciBhbGlhc2VkIG91dHB1dHMgY2Fubm90IGJlIGNsb3NlZCBhcyBvd25lZCBsb2NhbCBoYW5kbGVzLiAqLwogICAgaWYoIW9yZGluYXJ5X2hhbmRsZShmcmVzaCkgfHwgZnJlc2g9PXJldGFpbmVkIHx8IGZyZXNoPT1vd25lZC0+cHJvY2VzcykgewogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX1RPS0VOX1VOQVZBSUxBQkxFX1IxOwogICAgICAgIGdvdG8gZG9uZTsKICAgIH0KICAgIGlmKCFHZXRUb2tlbkluZm9ybWF0aW9uKGZyZXNoLFRva2VuVHlwZSwmdHlwZSwoRFdPUkQpc2l6ZW9mKHR5cGUpLCZnb3QpKSB7CiAgICAgICAgd2h5PUdldExhc3RFcnJvcigpOwogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX1RPS0VOX1VOQVZBSUxBQkxFX1IxOwogICAgfSBlbHNlIGlmKGdvdCE9KERXT1JEKXNpemVvZih0eXBlKSkgewogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX1RPS0VOX1VOQVZBSUxBQkxFX1IxOwogICAgfSBlbHNlIGlmKHR5cGUhPVRva2VuUHJpbWFyeSkgewogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX05PVF9QUklNQVJZX1IxOwogICAgfSBlbHNlIGlmKCFDb21wYXJlT2JqZWN0SGFuZGxlcyhmcmVzaCxyZXRhaW5lZCkpIHsKICAgICAgICAvKiBGYWxzZSBtYXkgYWxzbyBiZSBmYWlsdXJlOyBuZXZlciBjbGFpbSBvYnNlcnZlZCBkaXN0aW5jdCBvYmplY3RzLiAqLwogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX05PX09CSkVDVF9NQVRDSF9SMTsKICAgIH0gZWxzZSB7CiAgICAgICAgcmVzdWx0PWxpdmVfcGluKG93bmVkLCZ3aHkpOwogICAgfQogICAgaWYoIUNsb3NlSGFuZGxlKGZyZXNoKSkgewogICAgICAgIHdoeT1HZXRMYXN0RXJyb3IoKTsKICAgICAgICByZXN1bHQ9REZfRFVBTF9BU1NPQ19DTE9TRV9VTktOT1dOX1IxOwogICAgfQogICAgaWYocmVzdWx0PT1ERl9EVUFMX0FTU09DX01BVENIX1IxICYmIEdldFRpY2tDb3VudDY0KCk+PWRlYWRsaW5lKQogICAgICAgIHJlc3VsdD1ERl9EVUFMX0FTU09DX0RFQURMSU5FX1IxOwpkb25lOgogICAgaWYod2luMzJfZXJyb3IpICp3aW4zMl9lcnJvcj13aHk7CiAgICByZXR1cm4gcmVzdWx0Owp9Cg=='
+          DF_Q04_PIN2: 'I2lmbmRlZiBERl9OQzA1X0RVQUxfUFJJTUFSWV9BU1NPQ19SMV9ICiNkZWZpbmUgREZfTkMwNV9EVUFMX1BSSU1BUllfQVNTT0NfUjFfSAojaW5jbHVkZSAibmMwNV9kdWFsX3N1cGVydmlzb3JfcjIuaCIKCmVudW0gZGZfZHVhbF9hc3NvY19zdGF0dXNfcjEgewogICAgREZfRFVBTF9BU1NPQ19IT0xEX1IxPTAsIERGX0RVQUxfQVNTT0NfTUFUQ0hfUjEsCiAgICBERl9EVUFMX0FTU09DX0JBRF9JTlBVVF9SMSwgREZfRFVBTF9BU1NPQ19ERUFETElORV9SMSwKICAgIERGX0RVQUxfQVNTT0NfUFJPQ0VTU19FWElURURfUjEsIERGX0RVQUxfQVNTT0NfUFJPQ0VTU19QSU5fUjEsCiAgICBERl9EVUFMX0FTU09DX1BST0NFU1NfVU5BVkFJTEFCTEVfUjEsIERGX0RVQUxfQVNTT0NfT1BFTl9ERU5JRURfUjEsCiAgICBERl9EVUFMX0FTU09DX09QRU5fVU5BVkFJTEFCTEVfUjEsIERGX0RVQUxfQVNTT0NfTk9fT0JKRUNUX01BVENIX1IxLAogICAgREZfRFVBTF9BU1NPQ19UT0tFTl9VTkFWQUlMQUJMRV9SMSwgREZfRFVBTF9BU1NPQ19OT1RfUFJJTUFSWV9SMSwKICAgIERGX0RVQUxfQVNTT0NfQ0xPU0VfVU5LTk9XTl9SMQp9OwoKLyogSW5hY3RpdmUsIG9uZSByb2xlIGFuZCBvbmUgZ2F0ZS4gaG9sZGVyIGluZGVwZW5kZW50bHkgYXV0aGVudGljYXRlcyB0aGUKICogbGl2ZSAjMzQgb3duZWQgcHJvY2VzcywgY29ycmVjdCBhdHRlbXB0IGFuZCBjdXN0b2R5LCByZXRhaW5lZCBxdWVyeS1vbmx5CiAqIHRva2VuIGFuZCBkZWFkbGluZS4gQm9ycm93ZWQgaGFuZGxlcyBzdGF5IG9wZW4gYW5kIHVucmVhc3NpZ25lZCBkdXJpbmcgdGhlCiAqIGNhbGwuIFRha2VzIG5vIFBJRCBvciB3b3JrZXItc3VwcGxpZWQgaGFuZGxlOyBuZXZlciBlbWl0cyBvciBjbG9zZXMgbG9hbnMuCiAqIE9ubHkgY2hlY2tzIGEgcG9pbnQtaW4tdGltZSBhc3NvY2lhdGlvbi4gTm90IGlkZW50aXR5L3JvbGUgYXV0aG9yaXphdGlvbiwKICogY3VzdG9keSwgcGVlciBncmFudHMsIGFuIGltcGxlbWVudGF0aW9uIG9mIHRoZSAjMzQgcG9ydHMsIG9yIGFjY2VwdGFuY2UuICovCmVudW0gZGZfZHVhbF9hc3NvY19zdGF0dXNfcjEgZGZfZHVhbF9jb21wYXJlX2N1cnJlbnRfcHJpbWFyeV9yMSgKICAgIGNvbnN0IHN0cnVjdCBkZl9kdWFsX293bmVkX3IyICpvd25lZCwgSEFORExFIHJldGFpbmVkX3ByaW1hcnlfcXVlcnksCiAgICBVTE9OR0xPTkcgZXhjbHVzaXZlX2RlYWRsaW5lLCBEV09SRCAqd2luMzJfZXJyb3IpOwojZW5kaWYK'
+          DF_Q04_PIN3: 'I2lmbmRlZiBERl9OQzA1X0RVQUxfU1VQRVJWSVNPUl9SMl9ICiNkZWZpbmUgREZfTkMwNV9EVUFMX1NVUEVSVklTT1JfUjJfSAojaW5jbHVkZSAibmMwNV9kdWFsX2luZXJ0X3N0YWdlX3IyLmgiCgovKiBQcml2YXRlIHNpbmdsZS11c2UgT3duZXIgdGVzdCBwcm9jZXNzLiBObyBsYXVuY2gsIGNyZWRlbnRpYWxzIG9yIGF1dGhvcml0eQogKiBpbiB0aGlzIGNvbXBvbmVudC4gQ2FsbCBwcmVwYXJlIEJFRk9SRSB0aGUgYWxyZWFkeSBhcHByb3ZlZCBub3JtYWwtbG9naW4KICogbGF1bmNoZXIgc3RhcnRzIHRoZSB0d28gZXhhY3QgaW5lcnQgcm9sZSBpbWFnZXMuIFRoZW4gcGFpciBvbmNlLiBFdmVuIEdPCiAqIGlzIG5vdCBldmlkZW5jZSBvZiBkZWxpdmVyeSwgYWNjZXB0YW5jZSwgZWZmZWN0LCBleGl0IG9yIGNsZWFudXAuICovCmVudW0gZGZfZHVhbF9zdGFnZV9yZXN1bHRfcjIgewogICAgREZfRFVBTF9IT0xEPTAsIERGX0RVQUxfUFJFUEFSRUQsIERGX0RVQUxfR09fVU5LTk9XTiwgREZfRFVBTF9HT19TSUdOQUxFRAp9OwplbnVtIGRmX2R1YWxfc3RhZ2VfcmVzdWx0X3IyIGRmX2R1YWxfcHJlcGFyZV9yMih2b2lkKTsKZW51bSBkZl9kdWFsX3N0YWdlX3Jlc3VsdF9yMiBkZl9kdWFsX3BhaXJfb25jZV9yMih2b2lkKTsKLyogQWZ0ZXIgaW5kZXBlbmRlbnQgdGVybWluYWwgY2hlY2tzIG9ubHkuIE5vIHJlcGxheSBvbiBmYWlsdXJlLiAqLwpCT09MIGRmX2R1YWxfcmV0aXJlX29uY2VfcjIodm9pZCk7CgpzdHJ1Y3QgZGZfZHVhbF9yb3N0ZXJfcjIgewogICAgQllURSBhdHRlbXB0WzMyXSwgcmVsZWFzZVszMl0sIGhvc3RfZXBvY2hbMzJdLCBnZW5lcmF0aW9uWzMyXTsKICAgIEJZVEUgY2hhbGxlbmdlWzJdWzMyXSwgc2lkWzJdW1NFQ1VSSVRZX01BWF9TSURfU0laRV07CiAgICBEV09SRCBzaWRfc2l6ZVsyXSwgc2Vzc2lvbjsKICAgIFVMT05HTE9ORyBleHBpcmVzOyAvKiBleGNsdXNpdmUgYWRtaXNzaW9uIGVuZCBmb3IgYm90aCBwaGFzZXMsIEdldFRpY2tDb3VudDY0ICovCn07CnN0cnVjdCBkZl9kdWFsX293bmVkX3IyIHsKICAgIEhBTkRMRSBwcm9jZXNzOyAvKiBkaXJlY3QgaGVsZCBwcm9jZXNzIGluIHN1cGVydmlzb3IsIE5PVCBhIFBJRCAqLwogICAgSEFORExFIHN1cGVydmlzb3JfcmVmOyAvKiByZWR1Y2VkIHF1ZXJ5K3N5bmMgdmFsdWUgaW5zaWRlIHRoaXMgd29ya2VyICovCiAgICBEV09SRCBwaWQ7CiAgICBGSUxFVElNRSBiaXJ0aDsKfTsKc3RydWN0IGRmX2R1YWxfbG9hbnNfcjIgewogICAgSEFORExFIHByaW1hcnlfcXVlcnk7IC8qIGhlbGQgYXV0aGVudGljYXRlZCB0b2tlbiBxdWVyeSBpbiBzdXBlcnZpc29yICovCiAgICBIQU5ETEUgcGVlcl9wcm9jZXNzLCBwZWVyX3F1ZXJ5OyAvKiByZWR1Y2VkIHBlZXIgdmFsdWVzIGluc2lkZSB0aGlzIHdvcmtlciAqLwp9OwoKLyogUmVxdWlyZWQgcHJvdGVjdGVkIHN0YXRpYyBwb3J0cywgbm8gZGVmYXVsdHMuIFNjb3BlOiBpc29sYXRlZCB0ZXN0IG9ubHksCiAqIHNlcnZlciBbMF0gLyBjbGllbnQgWzFdLiBSZXNwZWN0IHRoZSBkZWFkbGluZXM7IG5ldmVyIHN0YXJ0IG9yIHJldHJ5LgogKiAxOiBWZXJpZnkgY3VycmVudCBwcml2YXRlIE93bmVyIGFkbWlzc2lvbiwgZnJlc2ggZGlzdGluY3QgY2hhbGxlbmdlcywgaG9zdCwKICogaW1tdXRhYmxlIGV4YWN0IHJvbGUgaW1hZ2VzLCBlbnJvbGxlZCBkaXN0aW5jdCBvcmRpbmFyeSBsb2NhbCB1c2Vycy4gKi8KQk9PTCBkZl9kdWFsX3Jvc3Rlcl9jdXJyZW50X3IyKFVMT05HTE9ORywgc3RydWN0IGRmX2R1YWxfcm9zdGVyX3IyICopOwovKiAyOiBWZXJpZnkgb25seSB0aGUgZXhhY3QgdHdvIGFwcHJvdmVkLCBkaXJlY3RseSBoZWxkLCBpbmVydCBwcm9jZXNzIG9iamVjdHMKICogYW5kIHRoZWlyIHJvbGUtbG9jYWwgcmVhZC1vbmx5IHJlZmVyZW5jZXMgdG8gdGhpcyBhY3R1YWwgc3VwZXJ2aXNvci4gKi8KQk9PTCBkZl9kdWFsX293bmVkX3BhaXJfcjIoY29uc3Qgc3RydWN0IGRmX2R1YWxfcm9zdGVyX3IyICosIFVMT05HTE9ORywKICAgIHN0cnVjdCBkZl9kdWFsX293bmVkX3IyIHBhaXJbMl0pOwovKiAzOiBSZXNvbHZlIEJPVEggY29vcGVyYXRpdmUgb2JzZXJ2YXRpb25zIG9ubHkgdW5kZXIgdGhlIGV4aXN0aW5nIGxhdW5jaGVyCiAqIGN1c3RvZHkuIFZlcmlmeSBhY3R1YWwgcHJpbWFyeS10b2tlbiBhc3NvY2lhdGlvbiwgcmlnaHRzLCBpc29sYXRpb24gYW5kCiAqIHJvbGUtc3BlY2lmaWMgaW1tdXRhYmxlLWhhbmRsZSBsaWZldGltZXMgKGluY2x1ZGluZyBzZWxmX3F1ZXJ5KSBhZ2FpbnN0CiAqIGF1dGhvcml0YXRpdmUgc291cmNlczsgbmV2ZXIgdHJ1c3QgYSBjbGllbnQtc3VwcGxpZWQgaGFuZGxlIHZhbHVlIGl0c2VsZi4KICogUmV0dXJuIG9ubHkgYXBwcm92ZWQgaGVsZCBxdWVyeSBsb2FuczogcHJvY2VzcyBxdWVyeS1saW1pdGVkICsgU1lOQ0hST05JWkUsCiAqIHByaW1hcnkgVE9LRU5fUVVFUlkuIE5vIFBJRCBvcGVuaW5nLCBmYWxsYmFjayBvciBleHBhbmRlZCBhY2Nlc3MuICovCkJPT0wgZGZfZHVhbF9iaW5kX2hlbGRfcGFpcl9yMihjb25zdCBzdHJ1Y3QgZGZfZHVhbF9yb3N0ZXJfcjIgKiwKICAgIGNvbnN0IHN0cnVjdCBkZl9kdWFsX293bmVkX3IyIHBhaXJbMl0sIGNvbnN0IHN0cnVjdCBkZl9kdWFsX2luZXJ0X29mZmVyX3IyIG9mZmVyc1syXSwKICAgIFVMT05HTE9ORywgc3RydWN0IGRmX2R1YWxfbG9hbnNfcjIgbG9hbnNbMl0pOwovKiA0OiBSZXZhbGlkYXRlIGltbXV0YWJsZSBlbnJvbGxtZW50LCBjdXN0b2R5LCBjdXJyZW50IHByaW1hcnkgYXNzb2NpYXRpb24KICogYW5kIGZyZXNobmVzcyBvZiBhbGwgdGhlIGFib3ZlLiBOZWl0aGVyIHJvbGUgbWF5IHJlYXNzaWduIGJvcnJvd2VkIGhhbmRsZXMuCiAqIE5ldmVyIGFsbG93IGR1cGxpY2F0ZSBkZWxpdmVyeSwgc3RhbGUgZ2VuZXJhdGlvbnMgb3IgcGFydGlhbCBzdGF0ZS4gKi8KQk9PTCBkZl9kdWFsX2N1c3RvZHlfY3VycmVudF9yMihjb25zdCBzdHJ1Y3QgZGZfZHVhbF9yb3N0ZXJfcjIgKiwKICAgIGNvbnN0IHN0cnVjdCBkZl9kdWFsX293bmVkX3IyIHBhaXJbMl0sIGNvbnN0IHN0cnVjdCBkZl9kdWFsX2luZXJ0X29mZmVyX3IyIG9mZmVyc1syXSwKICAgIGNvbnN0IHN0cnVjdCBkZl9kdWFsX2xvYW5zX3IyIGxvYW5zWzJdLCBVTE9OR0xPTkcpOwovKiBSZXF1aXJlZCBldmVuIGFmdGVyIGEgcGFydGlhbCBsYXVuY2guIENvbmZpcm0gYm90aCBleGl0cyBvciBleGFjdCBhYnNlbmNlCiAqIGFuZCBwcm90ZWN0ZWQgb3V0Y29tZSBjdXN0b2R5LiBMYXVuY2hlciBvd25zIGl0cyBsb2FucyB0aHJvdWdoIHJldGlyZW1lbnQuICovCkJPT0wgZGZfZHVhbF9leGl0c19wcmVzZXJ2ZWRfcjIoY29uc3Qgc3RydWN0IGRmX2R1YWxfcm9zdGVyX3IyICopOwojZW5kaWYK'
+          DF_Q04_PIN4: 'I2lmbmRlZiBERl9OQzA1X0RVQUxfSU5FUlRfU1RBR0VfUjJfSAojZGVmaW5lIERGX05DMDVfRFVBTF9JTkVSVF9TVEFHRV9SMl9ICiNpbmNsdWRlICJuYzA1X2R1YWxfd2l0bmVzc19yMS5oIgoKI2RlZmluZSBERl9JTkVSVF9CT09UX01BWF9NU19SMiA0NTAwMHUKLyogUHJpdmF0ZSB4NjQgbmF0aXZlIGxheW91dDogYSBzdXBlcnZpc29yIG11c3QgemVyby1pbml0aWFsaXplIGJlZm9yZSBjb3B5LgogKiBObyBjYXBhYmlsaXR5LCBjcmVkZW50aWFsLCBlbmNyeXB0aW9uIGtleSBvciBwcm9kdWN0aW9uIHJlZ2lzdHJhdGlvbi4KICogUElEIGFuZCByYXcgaGFuZGxlIHZhbHVlcyBhcmUgcHJpdmF0ZS90ZXN0LWxvY2FsIGFuZCBuZXZlciBleHRlcm5hbCBsb2dzLiAqLwpzdHJ1Y3QgZGZfZHVhbF9pbmVydF9zZWVkX3IyIHsKICAgIEJZVEUgY2hhbGxlbmdlWzMyXSx0YWdbOF07IC8qIHRhZyA9IEFTQ0lJIE5DMDVJTlIyICovCiAgICBCWVRFIGF0dGVtcHRbMzJdLHJlbGVhc2VbMzJdLGhvc3RfZXBvY2hbMzJdLGdlbmVyYXRpb25bMzJdOwogICAgRFdPUkQgcm9sZSxyb2xlX3BpZCxzdXBlcnZpc29yX3BpZCxzZXNzaW9uLHNpZF9zaXplOwogICAgRklMRVRJTUUgcm9sZV9iaXJ0aCxzdXBlcnZpc29yX2JpcnRoOwogICAgQllURSByb2xlX3NpZFtTRUNVUklUWV9NQVhfU0lEX1NJWkVdLHBlZXJfc2lkW1NFQ1VSSVRZX01BWF9TSURfU0laRV07CiAgICBEV09SRCBwZWVyX3NpZF9zaXplOwogICAgSEFORExFIHN1cGVydmlzb3JfcmVmOyAvKiBleGFjdCBxdWVyeStzeW5jIGhhbmRsZSB2YWx1ZSBoZWxkIGluIHRoaXMgcm9sZSAqLwogICAgVUxPTkdMT05HIGV4cGlyZXM7Cn07CnN0cnVjdCBkZl9kdWFsX2luZXJ0X29mZmVyX3IyIHsKICAgIEJZVEUgY2hhbGxlbmdlWzMyXSxhdHRlbXB0WzMyXSxyZWxlYXNlWzMyXSxob3N0X2Vwb2NoWzMyXSxnZW5lcmF0aW9uWzMyXTsKICAgIERXT1JEIHJvbGU7CiAgICBzdHJ1Y3QgZGZfbmMwNV9uYXRpdmVfaWRlbnRpdHlfcjEgaWRlbnRpdHk7CiAgICBIQU5ETEUgc2VsZl9xdWVyeTsgLyogcmVhbCBzZWxmLW9wZW5lZCBUT0tFTl9RVUVSWSwgdmFsaWQgaW4gd29ya2VyIG9ubHkgKi8KfTsKCi8qIENvbXBpbGVkIGludG8gZWFjaCBmaXhlZCBuby1hcmd1bWVudCByb2xlLiBPbmx5IHNlbGYtdG9rZW4gYW5kIGxvY2FsIHByb3RlY3RlZAogKiBvYmplY3Qgb3BlcmF0aW9ucy4gT25lIGluZXJ0IHdhaXQsIG9uZSBjb250cmlidXRpb24sIG9uZSBPd25lciBHbywgbm8KICogcHJvZHVjdGlvbiBwcm92aWRlciBvciB0cmFuc3BvcnQgd2hpbGUgcGVuZGluZy4gV29ya2VyIGtlZXBzIGl0cyBxdWVyeQogKiBoYW5kbGUgdW50b3VjaGVkIHRocm91Z2ggZXhpdDsgc3VwZXJ2aXNvciBjYW4gZHVwbGljYXRlIHF1ZXJ5LW9ubHkgdmlhIHRoZQogKiBkaXJlY3RseSByZXR1cm5lZCBvd25lZCBwcm9jZXNzIGhhbmRsZSB1bmRlciB0aGUgYXBwcm92ZWQgdGVzdCB3b3JrZmxvdy4gKi8KQk9PTCBkZl9kdWFsX2luZXJ0X3N0YWdlX3dhaXRfcjIoZW51bSBkZl9uYzA1X2R1YWxfcm9sZV9yMSByb2xlKTsKQk9PTCBkZl9kdWFsX2luZXJ0X3N0YWdlX21hdGNoZXNfcGxhbl9yMihlbnVtIGRmX25jMDVfZHVhbF9yb2xlX3IxIHJvbGUsCiAgICBjb25zdCBzdHJ1Y3QgZGZfbmMwNV9kdWFsX3dpdG5lc3NfcGxhbl9yMSAqcGxhbik7CiNlbmRpZgo='
+          DF_Q04_PIN5: 'I2lmbmRlZiBERl9OQzA1X0RVQUxfV0lUTkVTU19SMV9ICiNkZWZpbmUgREZfTkMwNV9EVUFMX1dJVE5FU1NfUjFfSAojaW5jbHVkZSAibmMwNV9uYXRpdmVfZml4ZWRfcG9ydF9yMS5oIgojaW5jbHVkZSAibmMwNV9pcGNfd2lyZV9yMS5oIgoKLyogSXNvbGF0ZWQgdGVzdC1vbmx5IHJvbGUuIEEgcHJvdGVjdGVkIHN0YXJ0IHNvdXJjZSBNVVNUIHZlcmlmaWFibHkgYmluZCBib3RoCiAqIHJvbGVzLCBzYW1lIGN1cnJlbnQgbGlmZWN5Y2xlL2ZyZXNobmVzcywgZGlzdGluY3QgZW5yb2xsZWQgbG9jYWwgbm9uLWFkbWluCiAqIHByaW5jaXBhbHMsIHJlbGVhc2UgY2xvc3VyZSwgcHJvcG9zZWQgc2luZ2xlLXVzZSBhdHRlbXB0IGFuZCBwcmUtaGVsZAogKiBwZWVyIFBST0NFU1NfUVVFUllfTElNSVRFRF9JTkZPUk1BVElPTnxTWU5DSFJPTklaRSAvIFRPS0VOX1FVRVJZIGN1c3RvZHkuCiAqIEl0IHByb3ZpZGVzIGFuIG9yZGluYXJ5IGluaXRpYWwgc2hhcmVkIGRlYWRsaW5lLiBCZWZvcmUgYWNjZXB0aW5nIHRydWUKICogcmVhZGluZXNzLCBpdCBtdXN0IHZlcmlmeSB0aGUgZXhhY3QgZml4ZWQgbmV3IHRlc3QgZW5kcG9pbnQgZm9yIHRoaXMKICogcHJvY2VzcyBwYWlyIGFuZCByZWplY3QgcmVwbGF5cy4gTm8gc3RhcnR1cCBmaXh0dXJlLCBubyBmYWxsYmFjayBhdXRob3JpdHkuCiAqIFJvbGUgcHJvY2VzcyBtYXkgbm90IHBhc3MgY29tbWFuZC9oYW5kbGUvcGF0aCBhcmd1bWVudHMgb3IgcHJvbXB0IGZvciBjcmVkcy4KICovCmVudW0gZGZfbmMwNV9kdWFsX3JvbGVfcjEgeyBERl9EVUFMX1NFUlZFUiA9IDEsIERGX0RVQUxfQ0xJRU5UID0gMiB9OwpzdHJ1Y3QgZGZfbmMwNV9kdWFsX3dpdG5lc3NfcGxhbl9yMSB7CiAgICBzdHJ1Y3QgZGZfbmMwNV9uYXRpdmVfaWRlbnRpdHlfcjEgY29udHJvbGxlciwgZXhlY3V0b3I7CiAgICBCWVRFIHJlbGVhc2VbMzJdLCBhdHRlbXB0WzMyXTsgLyogcHJvdGVjdGVkIE9PQiBwaW5zLCBuZXZlciB0cmFuc21pdHRlZCAqLwogICAgSEFORExFIGhlbGRfcGVlcl9wcm9jZXNzLCBoZWxkX3BlZXJfcHJpbWFyeV9xdWVyeTsKICAgIFVMT05HTE9ORyBkZWFkbGluZTsKfTsKQk9PTCBkZl9uYzA1X3Byb3RlY3RlZF9kdWFsX3dpdG5lc3NfYmVnaW5fcjEoZW51bSBkZl9uYzA1X2R1YWxfcm9sZV9yMSwgVUxPTkdMT05HLAogICAgc3RydWN0IGRmX25jMDVfZHVhbF93aXRuZXNzX3BsYW5fcjEgKik7CkJPT0wgZGZfbmMwNV9wcm90ZWN0ZWRfZHVhbF93aXRuZXNzX2NvbmZpcm1fcjEoZW51bSBkZl9uYzA1X2R1YWxfcm9sZV9yMSwKICAgIGNvbnN0IHN0cnVjdCBkZl9uYzA1X2R1YWxfd2l0bmVzc19wbGFuX3IxICosIEhBTkRMRSBjaGFubmVsX29yX251bGwsCiAgICBCT09MIGxpc3RlbmluZ19jaGVja3BvaW50KTsKCi8qIENvbmZpcm0gdmFsaWRhdGVzIHRoYXQgdGhlIGhlbGQgcGVlciB0b2tlbiBpcyBzdGlsbCB0aGlzIHNwZWNpZmljIHBlZXIncwogKiBjdXJyZW50IHByaW1hcnkgdG9rZW4uIFNlcnZlciB3aXRoIGxpc3RlbmluZ19jaGVja3BvaW50PVRSVUUgcmVjb3JkcyB0aGUKICogaW5kZXBlbmRlbnRseSBjb3Jyb2JvcmF0ZWQgbmV3IGxpc3RlbmVyOyBjbGllbnQgd2l0aCBpdCBmaXJzdCB2ZXJpZmllcwogKiBhY3R1YWwgcmVhZGluZXNzIGZvciB0aGUgc2FtZSBhdHRlbXB0IGJlZm9yZSBwZXJmb3JtaW5nIGl0cyBzb2xlIG9wZW4uCiAqIENvbmZpcm1hdGlvbiBpcyByZWFkLW9ubHkgd2l0aCByZXNwZWN0IHRvIGF1dGhvcml0eTsgbm8gQ2FuZGlkYXRlL2xlZGdlci4KICogQ2FsbGVyIHJlY2VpdmVzIG5vIGNyZWRlbnRpYWxzLCBvbmx5IGFscmVhZHktc2NvcGVkIGV2aWRlbmNlL2hhbmRsZXMuCiAqLwojZW5kaWYK'
+          DF_Q04_PIN6: 'I2lmbmRlZiBERl9OQzA1X0lQQ19XSVJFX1IxX0gKI2RlZmluZSBERl9OQzA1X0lQQ19XSVJFX1IxX0gKCi8qIFByaXZhdGUgTkMwNSBjYW5kaWRhdGUgd2lyZS4gQnl0ZXMsIG5vdCBhIHBhY2tlZCBzdHJ1Y3Qgb3Igc3RyaW5ncy4KICogRml4ZWQgZHVwbGV4IG1lc3NhZ2UgZXhjaGFuZ2UuIE5vIE5VTCwgbm8gZXh0cmEgcmVzcG9uc2UgZmllbGQuCiAqIFRoZSBmaXZlIHBpbnMgbG9jYXRlIG9uZSBhdHRlbXB0OyB0aGV5IGFyZSBOT1QgYmVhcmVyIGNyZWRlbnRpYWxzLgogKi8KZW51bSB7CiAgICBERl9OQzA1X0lQQ19NQUdJQ19TSVpFX1IxID0gOCwKICAgIERGX05DMDVfSVBDX1BJTl9TSVpFX1IxID0gMzIsCiAgICBERl9OQzA1X0lQQ19SRUxFQVNFX09GRl9SMSA9IDgsCiAgICBERl9OQzA1X0lQQ19BVFRFTVBUX09GRl9SMSA9IDQwLAogICAgREZfTkMwNV9JUENfUkVHSVNUUkFUSU9OX09GRl9SMSA9IDcyLAogICAgREZfTkMwNV9JUENfT0JTRVJWRVJfT0ZGX1IxID0gMTA0LAogICAgREZfTkMwNV9JUENfRklYVFVSRV9PRkZfUjEgPSAxMzYsCiAgICBERl9OQzA1X0lQQ19SRVFVRVNUX1NJWkVfUjEgPSAxNjgsCiAgICBERl9OQzA1X0lQQ19SRVNQT05TRV9TSVpFX1IxID0gOCwKICAgIERGX05DMDVfSVBDX0xPQ0FMX0JVREdFVF9NU19SMSA9IDIwMDAKfTsKI2RlZmluZSBERl9OQzA1X0lQQ19SRVFVRVNUX01BUktfUjEgIk5DMDVSRVExIgojZGVmaW5lIERGX05DMDVfSVBDX0hPTERfTUFSS19SMSAgICAiTkMwNUhMRDEiCiNkZWZpbmUgREZfTkMwNV9JUENfQUNLX01BUktfUjEgICAgICJOQzA1QUNLMSIKI2VuZGlmCg=='
+          DF_Q04_PIN7: 'I2lmbmRlZiBERl9OQzA1X05BVElWRV9GSVhFRF9QT1JUX1IxX0gKI2RlZmluZSBERl9OQzA1X05BVElWRV9GSVhFRF9QT1JUX1IxX0gKCiNpbmNsdWRlIDx3aW5kb3dzLmg+CgovKgogKiBOQzA1LW9ubHkgcHJpdmF0ZSBidWlsZCBjb250cmFjdC4gTm8gcHJvdmlkZXIgaW1wbGVtZW50YXRpb24sIG9wdGlvbmFsCiAqIHdlYWsgc3ltYm9sLCBydW50aW1lIGxvb2t1cCBvciBmYWxsYmFjayBleGlzdHMgaW4gdGhpcyByZXZpc2lvbi4KICogVGhlIHJlbGVhc2UgbXVzdCBsaW5rIGV4YWN0IGluZGVwZW5kZW50bHkgcXVhbGlmaWVkIGltcGxlbWVudGF0aW9ucyBhbmQKICogcGluIHRoZSByZXN1bHRpbmcgaW1hZ2UvZGVwZW5kZW5jeSBjbG9zdXJlIGJlZm9yZSBhbnkgcmVhbCB1c2UuCiAqLwplbnVtIHsgREZfTkMwNV9OQVRJVkVfQUJJX1IxID0gMSwgREZfTkMwNV9ESUdFU1RfQllURVMgPSAzMiB9OwoKc3RydWN0IGRmX25jMDVfbmF0aXZlX2lkZW50aXR5X3IxIHsKICAgIERXT1JEIHByb2Nlc3NfaWQsIHNlc3Npb25faWQsIHNpZF9zaXplOwogICAgTFVJRCB0b2tlbl9pZCwgYXV0aGVudGljYXRpb25faWQsIG1vZGlmaWVkX2lkOwogICAgRklMRVRJTUUgcHJvY2Vzc19iaXJ0aDsKICAgIEJZVEUgc2lkW1NFQ1VSSVRZX01BWF9TSURfU0laRV07Cn07CgpzdHJ1Y3QgZGZfbmMwNV9uYXRpdmVfcmVnaXN0cmF0aW9uX3IxIHsKICAgIERXT1JEIGFiaTsKICAgIHN0cnVjdCBkZl9uYzA1X25hdGl2ZV9pZGVudGl0eV9yMSBleHBlY3RlZDsKICAgIEJZVEUgcHJvZmlsZVtERl9OQzA1X0RJR0VTVF9CWVRFU10sIHNjaGVkdWxlW0RGX05DMDVfRElHRVNUX0JZVEVTXTsKICAgIEJZVEUgcmVsZWFzZVtERl9OQzA1X0RJR0VTVF9CWVRFU10sIGhvc3RfZXBvY2hbREZfTkMwNV9ESUdFU1RfQllURVNdOwogICAgQllURSBhdHRlbXB0W0RGX05DMDVfRElHRVNUX0JZVEVTXSwgcmVnaXN0cmF0aW9uW0RGX05DMDVfRElHRVNUX0JZVEVTXTsKICAgIEJZVEUgcHJlYXJtZWRfb2JzZXJ2ZXJbREZfTkMwNV9ESUdFU1RfQllURVNdLCBwcm90ZWN0ZWRfZml4dHVyZVtERl9OQzA1X0RJR0VTVF9CWVRFU107Cn07CgovKiBSZWFkIG9ubHkuIEF1dGhlbnRpY2F0ZSBwcm90ZWN0ZWQgb3JpZ2luYWxzIGZvciB0aGlzIGxpdmUgcHJvY2VzczoKICogbG9jYWwgZW5yb2xsbWVudCwgc291cmNlL3JlbGVhc2UsIGJvb3QvYXR0ZW1wdCwgcHJvdGVjdGVkIGZpeHR1cmUsCiAqIGluZGVwZW5kZW50IHByZWFybWVkIG9ic2VydmVyLCBhbmQgYWN0dWFsIHRva2VuIC8gc2NvcGVkIHJpZ2h0cy4KICogTm8gYWNjb3VudCBwcm92aXNpb25pbmcsIGNvbnN1bXB0aW9uLCBzdGFydCwgY2xlYW51cCwgb3IgcmUtZW5yb2xsbWVudC4KICovCkJPT0wgZGZfbmMwNV9uYXRpdmVfcmVhZF9yZWdpc3RyYXRpb25fcjEoCiAgICBjb25zdCBzdHJ1Y3QgZGZfbmMwNV9uYXRpdmVfaWRlbnRpdHlfcjEgKm9ic2VydmVkLAogICAgc3RydWN0IGRmX25jMDVfbmF0aXZlX3JlZ2lzdHJhdGlvbl9yMSAqcmVnaXN0ZXJlZCk7CgovKgogKiBObyBhcmJpdHJhcnkgb3BlcmF0aW9uLCBhcmd2LCBwYXRoLCBleHRlcm5hbCBoYW5kbGUgb3IgY2FsbGJhY2sgcGFyYW1ldGVyLgogKiBJbXBsZW1lbnQgb25seSB0aGUgZnJvemVuIG5vLWNvbXBpbGVyIE5DMDUgZml4dHVyZS4gQXQgYWN0dWFsIHVzZSwKICogaW5kZXBlbmRlbnRseSByZWNoZWNrIGVmZmVjdGl2ZSBjdXJyZW50IGF1dGhvcml6YXRpb24sIGV4YWN0IGlkZW50aXR5LAogKiByZXZvY2F0aW9uLCBkZWFkbGluZSwgZml4dHVyZSwgYW5kIG9ic2VydmVyLiBBdG9taWNhbGx5IGZlbmNlIG9uZSBhdHRlbXB0CiAqIGJlZm9yZSBhbnkgZWZmZWN0IGFuZCByZWNvcmQgdW5jZXJ0YWluIHJlc3VsdHMgd2l0aG91dCByZXRyeS4gRG8gbm90CiAqIHNwbGl0IHZhbGlkYXRpb24gZnJvbSB0aGUgZWZmZWN0IGFjcm9zcyBhbiB1bnByb3RlY3RlZCBjYWxsZXIgcGF0aC4KICogTGlmZWN5Y2xlIC8gdGVybWluYWwgLyBjbGVhbnVwIGV2aWRlbmNlIGlzIGEgc2VwYXJhdGUgb3JpZ2luYWwgcmVhZGJhY2suCiAqIENhbGwgcmV0dXJuIGFuZCBwcm9ncmFtIGV4aXQgYXJlIG5ldmVyIGV2aWRlbmNlIG9mIHRoaXMuCiAqLwp2b2lkIGRmX25jMDVfbmF0aXZlX2F0dGVtcHRfZnJvemVuX2ZpeHR1cmVfb25jZV9yMSgKICAgIGNvbnN0IHN0cnVjdCBkZl9uYzA1X25hdGl2ZV9yZWdpc3RyYXRpb25fcjEgKnJlZ2lzdGVyZWQsCiAgICBjb25zdCBzdHJ1Y3QgZGZfbmMwNV9uYXRpdmVfaWRlbnRpdHlfcjEgKm9ic2VydmVkKTsKCiNlbmRpZgo='
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          function Digest([byte[]]$data) {
+            return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data)).ToLowerInvariant()
+          }
+          $attempt = [guid]::NewGuid().ToString('N')
+          $programs = [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86)
+          $locator = Join-Path $programs 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $locator -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'No Visual Studio C++ tools' }
+          $dev = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
+          if (-not (Test-Path -LiteralPath $dev -PathType Leaf)) { throw 'Missing VS setup' }
+          # Only accept the fixed build environment fields, not a child-supplied command.
+          $setup = 'call "' + $dev + '" -no_logo -host_arch=x64 -arch=x64 >nul && set'
+          $build = & $env:ComSpec /d /c $setup | Where-Object { $_ -match '^(VCToolsInstallDir|WindowsSDKVersion|INCLUDE|LIB|Path)=' }
+          if ($LASTEXITCODE -ne 0) { throw 'VS x64 environment failed' }
+          $vars = @{}
+          foreach ($line in $build) { $k,$v = $line -split '=',2; $vars[$k]=$v }
+          foreach ($key in @('VCToolsInstallDir','WindowsSDKVersion','INCLUDE','LIB','Path')) {
+            if (-not $vars[$key]) { throw 'Incomplete tool environment' }
+          }
+          $tools = Join-Path $vars['VCToolsInstallDir'] 'bin\Hostx64\x64'
+          $cl = Join-Path $tools 'cl.exe'
+          $toolPins = [ordered]@{}
+          foreach ($tool in @('cl.exe','link.exe')) {
+            $toolPins[$tool] = (Get-FileHash -LiteralPath (Join-Path $tools $tool) -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $env:INCLUDE=$vars['INCLUDE']; $env:LIB=$vars['LIB']; $env:Path=$vars['Path']
+          $env:CL=$null; $env:_CL_=$null; $env:LINK=$null; $env:_LINK_=$null
+          $nonce=$attempt
+          $pushed=$false
+          $childrenByRole=@{}
+          $started=@{}
+          $images=@{}
+          $root = Join-Path $env:ProgramData ('dfq04-dual-live-' + $nonce)
+          if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require NTFS' }
+          $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $systemSid = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $createdRoot = $false
+          $users = @{}
+          $passwords = @{}
+          $cleanupErrors = 0
+          function ProtectDir([string]$dir,[array]$actors,[string]$rights,[bool]$inherit) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            $children = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            $none = [Security.AccessControl.PropagationFlags]::None
+            foreach ($id in @($ownerSid,$systemSid)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,[Security.AccessControl.FileSystemRights]::FullControl,$children,$none,'Allow'))
+            }
+            foreach ($executor in $actors) {
+              $mask = [Security.AccessControl.FileSystemRights]$rights
+              $flags = if ($inherit) { $children } else { [Security.AccessControl.InheritanceFlags]::None }
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($executor,$mask,$flags,$none,'Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'Unexpected inheritance setting' }
+          }
+          $public = @(
+            @{name='nc05_dual_primary_assoc_r1.c'; n=3259; blob='485cc0e62d763d771a18a7651464ed592e57bb7c'; sha='9e0f76986187276b2ac3ab5547f418204d09f146cda3c17fcf5faef9834b5aff'; data=$env:DF_Q04_PIN1}
+            @{name='nc05_dual_primary_assoc_r1.h'; n=1245; blob='dda2af7c44d84d75742558e95a77aeea6df501d0'; sha='732be2164cbc004f8b859dfe04c429bcbc9e60286aff76d91389ffbbe1fce55b'; data=$env:DF_Q04_PIN2}
+            @{name='nc05_dual_supervisor_r2.h'; n=3387; blob='e61ebce1632862220cd156ad54351070fdcb709d'; sha='52363864f3da0994a10164291bd3896505149ee3d4acab7452deebfa439b1c51'; data=$env:DF_Q04_PIN3}
+            @{name='nc05_dual_inert_stage_r2.h'; n=1682; blob='2ea69722b26035dba45e67554877d6a4d605bb66'; sha='f1d8231d0c30fd122f9c4387fbaf1edface332825ffbab8fa0da7b39444d964a'; data=$env:DF_Q04_PIN4}
+            @{name='nc05_dual_witness_r1.h'; n=1851; blob='dac0a98929f7b8248d2fb98c7d2dbb30f498ca59'; sha='2ff7245030ae6be93781a5a9cdb071967f9ae1d5d2345fc857bff39ce407f5aa'; data=$env:DF_Q04_PIN5}
+            @{name='nc05_ipc_wire_r1.h'; n=811; blob='ed49a75bbced2a7da7c69f2fccfbaf6fe6fadb7e'; sha='3ee61145af2659c6448549e704cf2ebfb36e77b28d1730b51d2cca4cbfd5d2df'; data=$env:DF_Q04_PIN6}
+            @{name='nc05_native_fixed_port_r1.h'; n=2279; blob='c265463afc5455ac7700edde6f52cbc4d75265f5'; sha='dff6d4c0fbd5b8810ba20e7d608a5d5ab9a04d641c8afebf576bac91867b89e0'; data=$env:DF_Q04_PIN7}
+          )
+          $controller = @'
+          #include "nc05_dual_primary_assoc_r1.h"
+          #include <sddl.h>
+          
+          /* This single-use probe receives only live parent-owned process handles and
+           * expected local SIDs. No PID lookup, impersonation or privilege adjustment. */
+          static BOOL expected_user(HANDLE h, PSID sid) {
+              union { TOKEN_USER user; BYTE area[1024]; } u;
+              union { TOKEN_GROUPS groups; BYTE area[16384]; } g;
+              DWORD n=0,i;
+              TOKEN_ELEVATION e;
+              if(!GetTokenInformation(h,TokenUser,&u,(DWORD)sizeof(u),&n) ||
+                 !IsValidSid(u.user.User.Sid) || !EqualSid(u.user.User.Sid,sid)) return FALSE;
+              if(!GetTokenInformation(h,TokenElevation,&e,(DWORD)sizeof(e),&n) ||
+                 n!=(DWORD)sizeof(e) || e.TokenIsElevated) return FALSE;
+              if(!GetTokenInformation(h,TokenGroups,&g,(DWORD)sizeof(g),&n)) return FALSE;
+              for(i=0;i<g.groups.GroupCount;i++)
+                  if(IsWellKnownSid(g.groups.Groups[i].Sid,WinBuiltinAdministratorsSid)) return FALSE;
+              return TRUE;
+          }
+          __declspec(dllexport) DWORD WINAPI DfDualFixture(HANDLE first,HANDLE second,
+                  LPCWSTR sa,LPCWSTR sb,DWORD *why) {
+              static volatile LONG latch=0;
+              HANDLE children[2]={first,second},tokens[2]={NULL,NULL};
+              PSID pins[2]={NULL,NULL};
+              struct df_dual_owned_r2 p[2]={0};
+              FILETIME exitTime,kernel,user;
+              DWORD i,stage=1,code=0,err=0;
+              ULONGLONG deadline=GetTickCount64()+24000,now;
+              enum df_dual_assoc_status_r1 s;
+              if(InterlockedCompareExchange(&latch,1,0)!=0) return 99;
+              *why=0;
+              if(!first || !second || first==second || !ConvertStringSidToSidW(sa,&pins[0]) ||
+                 !ConvertStringSidToSidW(sb,&pins[1]) || EqualSid(pins[0],pins[1])) goto done;
+              for(i=0;i<2;i++) {
+                  stage=10+i;
+                  p[i].process=children[i];
+                  p[i].pid=GetProcessId(p[i].process);
+                  if(!p[i].pid || !GetProcessTimes(p[i].process,&p[i].birth,&exitTime,&kernel,&user)) {
+                      *why=GetLastError(); goto done;
+                  }
+                  stage=12+i;
+                  if(!OpenProcessToken(children[i],TOKEN_QUERY,&tokens[i])) {
+                      *why=GetLastError(); goto done;
+                  }
+                  stage=14+i;
+                  if(!expected_user(tokens[i],pins[i])) goto done;
+              }
+              stage=16;
+              if(p[0].pid==p[1].pid || tokens[0]==tokens[1]) goto done;
+              for(i=0;i<2;i++) {
+                  s=df_dual_compare_current_primary_r1(&p[i],tokens[i],deadline,&err);
+                  if(s!=DF_DUAL_ASSOC_MATCH_R1) {stage=20+i; *why=err; goto done;}
+              }
+              /* A no-match alone is not proof of a different identity. Distinct
+               * actual TokenUser SIDs were checked above against independent pins. */
+              for(i=0;i<2;i++) {
+                  s=df_dual_compare_current_primary_r1(&p[i],tokens[1-i],deadline,&err);
+                  if(s!=DF_DUAL_ASSOC_NO_OBJECT_MATCH_R1) {stage=22+i; *why=err; goto done;}
+              }
+              for(i=0;i<2;i++) {
+                  s=df_dual_compare_current_primary_r1(&p[i],tokens[i],deadline,&err);
+                  if(s!=DF_DUAL_ASSOC_MATCH_R1) {stage=24+i; *why=err; goto done;}
+              }
+              stage=26;
+              if(WaitForSingleObject(first,0)!=WAIT_TIMEOUT ||
+                 WaitForSingleObject(second,0)!=WAIT_TIMEOUT) goto done;
+              now=GetTickCount64();
+              if(now>=deadline ||
+                 WaitForMultipleObjects(2,children,TRUE,(DWORD)(deadline-now))!=WAIT_OBJECT_0) goto done;
+              for(i=0;i<2;i++) {
+                  stage=30+i;
+                  if(!GetExitCodeProcess(children[i],&code) || code!=0) goto done;
+                  s=df_dual_compare_current_primary_r1(&p[i],tokens[i],deadline,&err);
+                  if(s!=DF_DUAL_ASSOC_PROCESS_EXITED_R1) {stage=32+i; *why=err; goto done;}
+              }
+              stage=0;
+          done:
+              for(i=0;i<2;i++) {
+                  if(tokens[i] && !CloseHandle(tokens[i])) stage=40+i;
+                  if(pins[i] && LocalFree(pins[i])!=NULL) stage=42+i;
+              }
+              return stage;
+          }
+          '@
+          $childSource = @'
+          #include <windows.h>
+          int main(void) {
+              Sleep(12000);
+              return 0;
+          }
+          '@
+          # Load exactly the newly built, pinned, held DLL. No reflection into the worker process.
+          $helper = @'
+          using System;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+          public static class DfDualLive {
+              [UnmanagedFunctionPointer(CallingConvention.Winapi, CharSet=CharSet.Unicode)]
+              private delegate uint Run(SafeProcessHandle a,SafeProcessHandle b,
+                  [MarshalAs(UnmanagedType.LPWStr)] string left,[MarshalAs(UnmanagedType.LPWStr)] string right,out uint why);
+              public static uint Test(string fixedDll,SafeProcessHandle a,SafeProcessHandle b,string left,string right,out uint why) {
+                  IntPtr mod=NativeLibrary.Load(fixedDll);
+                  try {
+                      var run = Marshal.GetDelegateForFunctionPointer<Run>(NativeLibrary.GetExport(mod,"DfDualFixture"));
+                      return run(a,b,left,right,out why);
+                  } finally { NativeLibrary.Free(mod); }
+              }
+          }
+          '@
+          try {
+            if (Test-Path -LiteralPath $root) { throw 'Unexpected root collision' }
+            Add-Type -TypeDefinition $helper
+            foreach ($role in @('A','B')) {
+              $name = 'dfp' + $role + $nonce.Substring(0,12)
+              if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'Unexpected identity collision' }
+              $passwords[$role] = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+              $users[$role] = New-LocalUser -Name $name -Password $passwords[$role] -Description 'Ephemeral Q04 synthetic role'
+            }
+            $ids = @($users['A'].SID,$users['B'].SID)
+            if ($ids[0] -eq $ids[1] -or $ids -contains $ownerSid) { throw 'Role alias' }
+            $null = [IO.Directory]::CreateDirectory($root)
+            $createdRoot = $true
+            ProtectDir $root $ids 'ReadAndExecute' $false
+            $work = Join-Path $root 'work'
+            $null=[IO.Directory]::CreateDirectory($work)
+            ProtectDir $work $ids 'ReadAndExecute' $true
+            Push-Location -LiteralPath $work
+            $pushed=$true
+            if ($public.Count -ne 7) { throw 'Unexpected public closure' }
+            $manifest=[ordered]@{}
+            foreach ($file in $public) {
+              $bytes=[Convert]::FromBase64String($file.data)
+              $header=[Text.Encoding]::ASCII.GetBytes(('blob ' + $bytes.Length + [char]0))
+              $oid=[Convert]::ToHexString([Security.Cryptography.SHA1]::HashData([byte[]]($header+$bytes))).ToLowerInvariant()
+              if ($bytes.Length -ne $file.n -or $oid -cne $file.blob -or (Digest $bytes) -cne $file.sha) { throw 'Frozen input mismatch' }
+              $path=Join-Path $work $file.name
+              if (Test-Path -LiteralPath $path) { throw 'Source collision' }
+              [IO.File]::WriteAllBytes($path,$bytes)
+              if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $file.sha) { throw 'Staged source drift' }
+              $manifest[$file.name]=$file.sha
+            }
+            [IO.File]::WriteAllText((Join-Path $work 'dual.c'),$controller,[Text.Encoding]::ASCII)
+            [IO.File]::WriteAllText((Join-Path $work 'idle.c'),$childSource,[Text.Encoding]::ASCII)
+            foreach ($src in @('dual.c','idle.c')) {
+              $manifest[$src]=(Get-FileHash -LiteralPath (Join-Path $work $src) -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+            $dll=Join-Path $work 'pair.dll'
+            $exe=Join-Path $work 'idle.exe'
+            # CompareObjectHandles: choose a single SDK import library before build, not a second attempt.
+            $sdkBins=@($env:LIB -split ';' | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) })
+            $import='onecore.lib'
+            foreach ($dir in $sdkBins) {
+              if (Test-Path -LiteralPath (Join-Path $dir 'kernelbase.lib') -PathType Leaf) { $import='kernelbase.lib'; break }
+            }
+            & $cl /nologo /TC /W4 /MT /O1 /GS /D_WIN32_WINNT=0x0A00 /DWINVER=0x0A00 /LD /Fe:pair.dll dual.c nc05_dual_primary_assoc_r1.c /link /MACHINE:X64 /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO advapi32.lib $import
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $dll -PathType Leaf)) { throw 'Helper compile/link failed' }
+            & $cl /nologo /TC /W4 /WX /MT /O1 /GS /Fe:idle.exe idle.c /link /MACHINE:X64 /SUBSYSTEM:CONSOLE /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Idle child compile/link failed' }
+            $imageHashes=[ordered]@{}
+            foreach ($name in @('pair.dll','idle.exe')) {
+              $images[$name]=[IO.File]::Open((Join-Path $work $name),[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+              $imageHashes[$name]=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($images[$name])).ToLowerInvariant()
+            }
+            $watch=[Diagnostics.Stopwatch]::StartNew()
+            foreach ($role in @('A','B')) {
+              $credUser=$users[$role]
+              $start=[Diagnostics.ProcessStartInfo]::new()
+              $start.FileName=$exe
+              $start.WorkingDirectory=$work
+              $start.UserName=$credUser.Name
+              $start.Domain='.'
+              $start.Password=$passwords[$role]
+              $start.UseShellExecute=$false
+              $start.CreateNoWindow=$true
+              $start.Environment.Clear()
+              $start.Environment['SystemRoot']=$env:SystemRoot
+              $start.Environment['WINDIR']=$env:WINDIR
+              $proc=[Diagnostics.Process]::new()
+              $proc.StartInfo=$start
+              $childrenByRole[$role]=$proc
+              $started[$role]=$proc.Start()
+              if (-not $started[$role] -or $proc.SafeHandle.IsInvalid) { throw 'Missing direct process handle' }
+            }
+            [uint32]$failure=0
+            $result=[DfDualLive]::Test($dll,$childrenByRole['A'].SafeHandle,$childrenByRole['B'].SafeHandle,$ids[0].Value,$ids[1].Value,[ref]$failure)
+            if ($result -ne 0) { throw ('Dual association HOLD, stage={0}, win32={1}, no retry' -f $result,$failure) }
+            $watch.Stop()
+            foreach ($proc in $childrenByRole.Values) {
+              if (-not $proc.WaitForExit(0) -or $proc.ExitCode -ne 0) { throw 'Exit evidence incomplete' }
+            }
+            foreach ($name in @('pair.dll','idle.exe')) {
+              $images[$name].Position=0
+              $terminal=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($images[$name])).ToLowerInvariant()
+              if ($terminal -cne $imageHashes[$name]) { throw 'Held image changed' }
+            }
+            $receipt=[ordered]@{
+              task='DF6-W07-Q04-CLOUD-DUAL-LIVE-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$attempt
+              result='DUAL_ASSOCIATION_FIXTURE_ONLY'; source_ref='44d42bdb4715061fc2e6781b1be38fd371aca6a0'
+              sdk=$vars['WindowsSDKVersion']; import_lib=$import; sources=$manifest; tools=$toolPins; images=$imageHashes
+              public_blob_pins=7; ordinary_sids_matched=2; admin_groups_absent=2; live_roles=2; retained_primary_query_tokens=2
+              positive_associations=4; swapped_no_match=2; post_exit_classifications=2; normal_exits=2; elapsed_ms=$watch.ElapsedMilliseconds
+              privilege_adjustments=0; privilege_baseline='hosted_runner_not_independently_attested'
+              real_registration=$false; independent_control_domain=$false; protected_supervisor_ports_bound=0; k_w_production_ports_bound=0
+              go_signaled=$false; candidate_execution='not_run'; personal_acceptance=$false; formal_acceptance=$false
+            }
+          } finally {
+            foreach ($role in $childrenByRole.Keys) {
+              $proc=$childrenByRole[$role]
+              try {
+                if ($started[$role] -and -not $proc.HasExited) { $proc.Kill(); if (-not $proc.WaitForExit(4000)) { $cleanupErrors++ } }
+              } catch { $cleanupErrors++ } finally { $proc.Dispose() }
+            }
+            if ($pushed) { Pop-Location }
+            foreach ($file in $images.Values) { try { $file.Dispose() } catch { $cleanupErrors++ } }
+            foreach ($actor in $users.Values) {
+              try {
+                Remove-LocalUser -SID $actor.SID
+                try { $null = Get-LocalUser -Name $actor.Name -ErrorAction Stop; $cleanupErrors++ }
+                catch { if ($_.CategoryInfo.Category -ne 'ObjectNotFound' -and $_.FullyQualifiedErrorId -notmatch '^UserNotFound,') { throw } }
+              } catch { $cleanupErrors++ }
+            }
+            foreach ($key in $passwords.Values) { $key.Dispose() }
+            if ($createdRoot) {
+              try {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { $cleanupErrors++ }
+              } catch { $cleanupErrors++ }
+            }
+            if ($cleanupErrors -ne 0) { throw 'Scoped cleanup not verified' }
+          }
+          $receipt['cleanup']='two_accounts_and_fixture_absent'
+          Write-Output ('DF_Q04_DUAL_LIVE_RESULT ' + ($receipt | ConvertTo-Json -Compress))
