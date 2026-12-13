@@ -1,0 +1,39 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49154410146",
+  "job_id": 151208472841,
+  "receipt": {
+    "commit": "1312409ed08cf4aeee0a8f0c938e5eeef47579dd",
+    "run_id": "49154410146",
+    "scope": "synthetic_temp_files_only",
+    "source_commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "parser_sha256": "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa",
+    "probe_sha256": "d8c35d10e8c786f8a4650ec6875aa73e2d65a6d5081d7c604aeea88d8840ee41",
+    "result": "HELD_HARDLINK_FIXTURE_ONLY",
+    "cleanup": "temporary_root_absent",
+    "decision": "HOLD_NO_LINK",
+    "authority": false,
+    "independent_custody": false,
+    "durability_verified": false,
+    "exclusive_write_continuity": false,
+    "provider": "not_run",
+    "transport": "not_run",
+    "original_host": "not_run",
+    "dispatch": false,
+    "acceptance": false,
+    "details": {
+      "anchors": 2,
+      "changed_digest": "HOLD_BYTES",
+      "duplicate_create_win32": 80,
+      "envelope_sha256": "a13b15dd100ef91611db6018c4dfa569c47072647da1ca9a49d77f9ba9e769e4",
+      "exact_eof_reads": 5,
+      "file_id_info_bytes": 24,
+      "final_readback": true,
+      "links_each": 2,
+      "opaque_ack_bytes": 39,
+      "parse_checks": 5,
+      "result": "HELD_HARDLINK_FIXTURE_ONLY",
+      "same_digest_different_object": "HOLD_OBJECT",
+      "terminal_bytes": 116
+    }
+  }
+}
