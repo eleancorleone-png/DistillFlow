@@ -1,0 +1,15 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49152157905",
+  "job_id": 151201282158,
+  "commit": "5a0518cf46b64d110d2b990aa5438479f16dfeae",
+  "conclusion": "inert_child_launched_but_failed_exit_1",
+  "actual_error": "Inert probe exit 1",
+  "launcher_returned_child_by_source_order": true,
+  "expected_sid_and_metadata_receipt_present": false,
+  "confirmed_root_cause": false,
+  "failed_inert_child_stderr_not_archived": true,
+  "large_environment_launch": "not_run",
+  "emit_or_custody_replay": false,
+  "real_candidate": "not_run",
+  "personal_acceptance": false
+}
