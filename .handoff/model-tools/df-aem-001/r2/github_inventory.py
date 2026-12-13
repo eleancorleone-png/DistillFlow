@@ -36,6 +36,9 @@ BRANCHES = (
     ("personal/w07-cloud-dual-r1", "W07 Q01/Q04 云端候选", "两个持久组件的云端 Windows、失败谱系和原机准入；未集成验收。", (
         ("双线结果与操作卡", "personal/w07-cloud-dual-r1/README.md", "ebe1f8eb6a410ae3f9ef150995f02c8ae2bc5ab1"),
     )),
+    ("personal/w07-cloud-dual-r2", "W07 Q01/Q04 只读增量", "独立复核的云端只读对账和观察身份；原机与真实授权仍为 HOLD。", (
+        ("新增试验与边界", "personal/w07-cloud-dual-r2/README.md", "70b6b0447ac97c72bb5d2c9cf1484893d74d391d"),
+    )),
     ("personal/token-and-migration-r1", "Token 与迁移实验", "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。", (
         ("Token 基准", "personal/token-benchmark-r1/README.md", "bbdf3ddc0304c792093f6212568e9187023c915b"),
         ("迁移演练", "personal/migration-r1/README.md", "f06bdbaed0bd367ea683b158b53115b9c097f245"),
