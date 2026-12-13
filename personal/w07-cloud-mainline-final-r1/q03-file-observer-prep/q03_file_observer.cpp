@@ -240,7 +240,7 @@ int run(){
  wchar_t cwd[32768]{};
  const DWORD len=GetCurrentDirectoryW(static_cast<DWORD>(std::size(cwd)),cwd);
  if(!len || len>=std::size(cwd))return 9;
- const auto* base=wcsrchr(cwd,L'\');
+ const auto* base=wcsrchr(cwd,L'\\');
  if(!base || wcsncmp(base+1,L"df-q03-file-observer-",21))return 9;
  directory d;
  if(!CreateDirectoryW(name,nullptr))return 10;
