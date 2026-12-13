@@ -23,7 +23,7 @@ def main():
     if (root/IMAGE).exists() or not all((root/x).is_file() for x in INPUTS):
         raise SystemExit("Missing frozen objects or output already exists")
     p=subprocess.run(["link", "/NOLOGO", "/DLL", "/NOENTRY", "/INCREMENTAL:NO",
-        "/OPT:NOREF", "/OUT:"+IMAGE, *INPUTS, "kernel32.lib", "bcrypt.lib"],
+        "/OPT:NOREF", "/OUT:"+IMAGE, *INPUTS, "kernel32.lib", "bcrypt.lib", "libvcruntime.lib", "libucrt.lib"],
         cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=45)
     lines=p.stdout.decode("ascii", "replace").splitlines()
     for line in lines:
