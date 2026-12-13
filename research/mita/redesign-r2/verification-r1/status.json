@@ -1,0 +1,35 @@
+{
+  "task_id": "MITA-R2-P1-P2-BOUNDED-PROGRESS-R1",
+  "base": "199e59681cfb90eb4c153d3072ae52920b317912",
+  "disposition": "P1_BOUNDED_SYNTHETIC_PASS__P2_HOLD_NO_QUALIFIED_DOMAIN_EVIDENCED",
+  "p1": {
+    "cases": "20/20",
+    "assertions": "101/101",
+    "independent_exact_replay": true,
+    "root_verified_trace": true,
+    "no_real_effect": true,
+    "windows": "not_run",
+    "formal_qualification": false
+  },
+  "p2": {
+    "scope": "read-only existing project evidence, not real authority authentication",
+    "gates": "0/6 actual release",
+    "existing_qualifying_domains_evidenced": 0,
+    "actual_existence": "unknown"
+  },
+  "g3_g4": {
+    "source_evidence": "not_established",
+    "formal_release": false
+  },
+  "source_gaps_preserved": [
+    "expanded formal signing original unverified; prospective proposal unadopted and unissued",
+    "actual distinct control and recovery not verified",
+    "native effect gate, raw capture and independent custody not verified"
+  ],
+  "architecture_selected_for_formal": false,
+  "integration_authorized": false,
+  "formal_acceptance": false,
+  "w07_paused": true,
+  "q04_resume_authorized": false,
+  "next": "HOLD any native or deployment. If an existing independent custodian is offered, obtain explicit scoped authorization for read-only qualification; do not provision a domain or chase broad searches."
+}
