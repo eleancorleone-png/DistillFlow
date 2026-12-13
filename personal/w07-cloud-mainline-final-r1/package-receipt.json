@@ -1,0 +1,14 @@
+{
+  "archive_bytes_reproducible": true,
+  "archive_delivery": "private",
+  "bytes": 807511,
+  "dispatch_authorized": false,
+  "filename": "W07-Original-Host-Handoff-R2.zip",
+  "files": 172,
+  "original_host_executed": false,
+  "personal_acceptance": false,
+  "private_bundle_reason": "preserve previous artifacts and prevent accidental public exposure",
+  "schema": "df.w07.mainline-package.v2",
+  "sha256": "84161765cb9fea1be75ca22a2fe511049e59d104ceece8923d7d8b849e488b48",
+  "windows_public_reproduction": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164279729"
+}

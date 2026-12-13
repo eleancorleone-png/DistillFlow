@@ -1,0 +1,204 @@
+{
+  "aem_decoded_log_readback": [
+    {
+      "bytes": 11206,
+      "job_id": 151238150404,
+      "private_aem_readback": "exact",
+      "sha256": "7562914e93fc877b57ae56d74c324b070a6aadb7e72bc5e76d1c32dbd1324b88"
+    },
+    {
+      "bytes": 13510,
+      "job_id": 151238641527,
+      "private_aem_readback": "exact",
+      "sha256": "d82f111d511121211112acaf9f08fdba46be430e6979e3b9dd2e79b0d0cad706"
+    },
+    {
+      "bytes": 13899,
+      "job_id": 151238641640,
+      "private_aem_readback": "exact",
+      "sha256": "2fcbe0ae0d4ad045e8e85dd6c349ebecd43bff1cdc6023d4190d5687694a0612"
+    },
+    {
+      "bytes": 13650,
+      "job_id": 151238936471,
+      "private_aem_readback": "exact",
+      "sha256": "1c8567c634f8f9280b94c22babba994c2e67a8841aaf831656783e126c0be75d"
+    },
+    {
+      "bytes": 15991,
+      "job_id": 151238937349,
+      "private_aem_readback": "exact",
+      "sha256": "7063165e667a06b1c1978b4bddecca1266c98ecaa820d0d1a21f7851440564e0"
+    },
+    {
+      "bytes": 13838,
+      "job_id": 151239433295,
+      "private_aem_readback": "exact",
+      "sha256": "205fc3ab2d78ab503ca7893be259b0bce34ee8be6224e961cc869884f2e094f7"
+    },
+    {
+      "bytes": 14579,
+      "job_id": 151239694493,
+      "private_aem_readback": "exact",
+      "sha256": "7688676ab2166686f6f1f1153a362afc97a055573dde84ce526651bf3128e5f4"
+    },
+    {
+      "bytes": 12139,
+      "job_id": 151239786368,
+      "private_aem_readback": "exact",
+      "sha256": "ebfefb0c10972699ebd9a1e488a82b0897926e59e8feb019ae3314bb3cdfb1a6"
+    },
+    {
+      "bytes": 4455,
+      "job_id": 151239813612,
+      "private_aem_readback": "exact",
+      "sha256": "2d6f7c326672d39ea33a255a654a74ed0dff9c0638d831001916a4c9a0f516d2"
+    },
+    {
+      "bytes": 11565,
+      "job_id": 151240068994,
+      "private_aem_readback": "exact",
+      "sha256": "ee5b5ce105ae919a565932c09d2c0ff830bc3d55e328b30a6834f1e0762446f9"
+    }
+  ],
+  "baseline": "4f3b60514305a410cb7611b74fee8e375af6739c",
+  "baseline_dev": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "dispatch_authorized": false,
+  "formal_acceptance": false,
+  "lanes": {
+    "Q01": {
+      "cloud_implemented": "read-only held-open guard only",
+      "independently_checked": true,
+      "linux_checks": 18,
+      "not_run": [
+        "nine original authority bindings",
+        "D1/D2 private original link",
+        "enrollment, held source lock and authentic sound disposition"
+      ],
+      "receipt": {
+        "acceptance": false,
+        "actual_source_lock": false,
+        "authenticated_enrollment": false,
+        "baseline": "4f3b60514305a410cb7611b74fee8e375af6739c",
+        "binary_sha256": "5a551e60609eb68f3029e35bd6b4208725d4a548c8c207688ceabfac0d02ac92",
+        "checks": 22,
+        "cleanup": "temp_absent",
+        "decision": "HOLD_NO_LINK",
+        "dispatch": false,
+        "original_host": false,
+        "os": "Windows",
+        "private_adapter_linked": false,
+        "reopen_rejected": true,
+        "same_open_lifetime": true,
+        "scope": "Q01_SEALED_SAMPLE_CURRENT_HELD_OPEN_COMPONENT",
+        "sealed_store_sha256": "a270afa073e6857ba152d6808353049099aaf97e3e0bf41cf22e04fb308441b1",
+        "source_sha256": {
+          "held_open.hpp": "3fa0d51188a298ec187abe114e633fd36b7cf0c46a41e6e364ebbd451e8d88d0",
+          "held_test.cpp": "857bb7df350005f131c212de2fcb8aa7c763cfc6a13fe9cd04bfd584414725fc",
+          "run.py": "72b8c8762c950574454dd4ebf3fd25645b318a7547b4fb5fadb18045049034a7"
+        },
+        "sqlite": "3.53.4",
+        "unix_vfs_move": "not_run",
+        "unrelated_commit_detected": true,
+        "windows_native_handle_and_file_id": "lab_pass"
+      },
+      "state": "HOLD_NO_LINK",
+      "windows": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163828299"
+    },
+    "Q02": {
+      "cloud_implemented": "no new candidate",
+      "new_capture": false,
+      "original_required": [
+        "authenticated producer and exact held ETL",
+        "actual read and completion event binding",
+        "same-generation STOP, natural drain, loss and independent readback"
+      ],
+      "previous_cloud_runs": [
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149590512",
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49151720078",
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155278169",
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49156680108"
+      ],
+      "private_f01_readback": "7/7 archive members",
+      "private_f01_windows_build": "not_run",
+      "state": "HOLD_SOURCE_SCOPE/HOLD_NOT_ARMABLE"
+    },
+    "Q03_FILE": {
+      "historical_reported_delta": 0,
+      "new_capture": false,
+      "offline_projection_checks": 37,
+      "positive_load": "not_run",
+      "state": "HOLD_POSITIVE_LOSS",
+      "windows_prior": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155635471"
+    },
+    "Q03_RT": {
+      "capture": "single marker fixture",
+      "independently_checked": true,
+      "input_offsets": [
+        0,
+        0
+      ],
+      "original_required": [
+        "independently authenticated real callback",
+        "same-generation terminal custody and positive loss",
+        "continuous window and natural drain"
+      ],
+      "output_mode": "0x400100",
+      "output_offsets": [
+        0,
+        0
+      ],
+      "positive_load": "not_run",
+      "reported_real_time_buffers_lost": [
+        0,
+        0
+      ],
+      "state": "HOLD_POSITIVE_LOSS_AND_STRICT_PROFILE",
+      "strict_pair": false,
+      "windows": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163920090"
+    },
+    "Q04": {
+      "cancellation": "requested; same request terminal before fixture report",
+      "checks": 6,
+      "frozen_adapter_unchanged": true,
+      "independently_checked": true,
+      "native_delayed_pending_branch": "not_exercised",
+      "original_ekw": false,
+      "production_ports_bound": 0,
+      "retained_failures": [
+        {
+          "issue": "CL /TC library arguments",
+          "run": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163828296"
+        },
+        {
+          "issue": "fixture claim refused; stale Win32 last error not causal",
+          "run": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163919912"
+        },
+        {
+          "issue": "GetNamedPipeInfo reported 9 while fixture expected 1; no production code change",
+          "run": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164078061"
+        }
+      ],
+      "state": "HOLD_UNCOMMISSIONED",
+      "windows": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164158403"
+    }
+  },
+  "open_pr_27_promoted": false,
+  "original_host_operated": false,
+  "original_prd_modified": false,
+  "owner_decision": "original-host read-only resume or separate scoped Q03 positive-loss experiment",
+  "package_verification": {
+    "final_public_conclusion": "success",
+    "final_public_run": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164279729",
+    "first_public_attempt": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164187732",
+    "first_public_attempt_result": "temp path alias rejected as designed; resolve isolated test root instead",
+    "private_bundle_check": "offline closed inventory and externally delivered SHA-256",
+    "public_subset_only": true,
+    "windows_fixture": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163672051"
+  },
+  "personal_acceptance": false,
+  "qualified": false,
+  "schema": "df.w07.cloud-mainline-final.v1",
+  "stop": "bounded cloud scope; real admissions remain HOLD; no replay or additional authorized test implied",
+  "task_id": "DF6-W07-CLOUD-MAINLINE-FINAL-001"
+}

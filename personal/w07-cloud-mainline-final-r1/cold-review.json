@@ -1,0 +1,28 @@
+{
+  "Q01": {
+    "judgment": "PASS_BOUNDED_COMPONENT",
+    "limit": "Separate enrollment handle matches file identity only; durable current authority and source lock not proven.",
+    "linux_independent_checks": 18,
+    "native_independently_read": true
+  },
+  "Q02": {
+    "judgment": "HOLD_NO_CLOSURE",
+    "method": "direct previous archive and private package readback; no new build or candidate to review"
+  },
+  "Q03": {
+    "classifier_independent_checks": 37,
+    "judgment": "PASS_PROJECTION_AND_BOUNDED_NATIVE_DIAGNOSTIC",
+    "limit": "One RT native observation, offset 0, raw mode mismatch, zero reported delta; no positive or independent custody proof."
+  },
+  "Q04": {
+    "independently_read_cases": 6,
+    "judgment": "PASS_BOUNDED_NATIVE_PR44_FIXTURE",
+    "limit": "Native cancellation terminal before return; delayed pending-retention branch not exercised. Five principal ports remain unbound."
+  },
+  "handoff": {
+    "judgment": "PASS_CLOSED_INVENTORY_COMPONENT_ONLY",
+    "limit": "Pin delivered ZIP hash separately. Fresh stable extraction, not concurrent adversarial filesystem proof."
+  },
+  "original_acceptance": false,
+  "scope": "non-author subagent bounded cold review; formal independence not qualified"
+}
