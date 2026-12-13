@@ -1,0 +1,700 @@
+{
+  "schema": "distillflow.mita.requirements-trace.v1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "work_package": "A",
+  "baseline": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "branch": "dev-handoff",
+    "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "tree_entries": 872,
+    "truncated": false
+  },
+  "scope": "public-safe MITA research artifact; read-only source evidence; no W07 execution, real trust enrollment, formal integration or acceptance",
+  "sources": {
+    "R3": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob_sha1": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "grade": "original",
+      "source_scope": "已实读的恢复版 R3 测量设计原文；仅适用于本版本与明确的 R4 覆盖，不是完整 V1 PRD、扩展签发契约或运行证据。"
+    },
+    "R4": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "git_blob_sha1": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "grade": "original",
+      "source_scope": "已实读的原 R4 定向覆盖；仅明确目标覆盖 R3，其他保持不变；并非全量新合同。"
+    },
+    "O4": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+      "git_blob_sha1": "96ac00580e8f5be194eb11f1e63c9d086caada27",
+      "grade": "owner",
+      "source_scope": "归档 Owner 决策记录；批准的是有界 R4 静态契约复审，运行与集成验收未完成。"
+    },
+    "INTEG": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml",
+      "git_blob_sha1": "2905556d886c271fa34c09d959705a1245deb3ec",
+      "grade": "secondary",
+      "source_scope": "历史集成回执转录的来源说明；历史 ZIP 核验不可证实，无原机或实施授权。"
+    },
+    "D2": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Q04-same-PC-intake-D2-static-review-20261210.json",
+      "git_blob_sha1": "c9e28166c7f8dfb494d8a9a905fafc063952d497",
+      "grade": "static",
+      "source_scope": "仅范围内独立静态变化；未复核原始来源字节、不证明当事角色身份。"
+    },
+    "GOV": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Q04-governance-intake-v2-static-review.json",
+      "git_blob_sha1": "fc8ae51e4b7f6866b702a785c29f147209d7b946",
+      "grade": "static",
+      "source_scope": "治理 intake v2 静态复审；正式签发与原始完整契约仍须追证，不是签发记录。"
+    },
+    "DRAFT": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md",
+      "git_blob_sha1": "96e4de8753a16604bf61861843b3ca91972b3cf6",
+      "grade": "secondary",
+      "source_scope": "拟制清单，自称未签发且不是历史扩展签发原件；提及八角色、Ed25519 为暂不豁免的待核项。"
+    },
+    "FGATE": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/formal-gate-review.json",
+      "git_blob_sha1": "62d542e744aa761dafff6fa5a476ae2d27e2e129",
+      "grade": "static",
+      "source_scope": "历史正式准入复审归档；列出原签发缺口，不是原签发正文。"
+    },
+    "FIN": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json",
+      "git_blob_sha1": "5b43d975fa0636f635b060a065324d75625b1ebe",
+      "grade": "secondary",
+      "source_scope": "已归档正式只读入场方案：当前独立根、撤销、保管、观察和复审资格引用均未绑定；不是登记或审批。"
+    },
+    "REV": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Formal-First-20261212/revocation-contract-and-windows-entry-R1.json",
+      "git_blob_sha1": "43361f5c0fdb0ed282ceb53c7804241548ca0337",
+      "grade": "secondary",
+      "source_scope": "归档历史本机元数据只读及合同映射；准入 HOLD，元数据不证明实际权限/隔离。"
+    },
+    "TR": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/model-tools/w07-trust-redesign-001/README.md",
+      "git_blob_sha1": "4f6a8a44d064249da48fdde863181b633bbc9ac9",
+      "grade": "secondary",
+      "source_scope": "前期研究拟议边界与排除；认定当前正式路径 blocked，不是安排某个技术的规范来源。"
+    },
+    "TRR": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json",
+      "git_blob_sha1": "e728ef1c00436b4684e7724ee76a553b580e2b07",
+      "grade": "secondary",
+      "source_scope": "真实独立控制域均未验证；既有合成模型与复审不可获得正式资格。"
+    },
+    "PAUSE": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json",
+      "git_blob_sha1": "40f109825d1fec4f7ff9a3554616733e725518a3",
+      "grade": "owner",
+      "source_scope": "历史 Owner 范围记录，适用当时个人版；当前暂停由之后明确的 MITA 指令支配。"
+    },
+    "PERSONAL": {
+      "repo": "eleancorleone-png/DistillFlow",
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "git_blob_sha1": "147d83d662c74668f2ea505699462e225e7d387c",
+      "grade": "secondary",
+      "source_scope": "个人版设计草案，仅作边界对照，从不是正式 Q04 规范或授权。"
+    }
+  },
+  "trace_rows": [
+    {
+      "id": "A-01",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_r4_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "保留 V1 基线、原验收强度、历史反例和判定先后；R4 仅覆盖列明的目标，静态复审不授权实施或运行。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            81,
+            94
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L81-L94"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1535,
+            1587
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1535-L1587"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1639,
+            1654
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1639-L1654"
+        },
+        {
+          "source": "R4",
+          "lines": [
+            42,
+            47
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml#L42-L47"
+        },
+        {
+          "source": "O4",
+          "lines": [
+            1,
+            14
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml#L1-L14"
+        }
+      ],
+      "architecture_freedom": "可隔离原型与选择新的实现；不能以 MITA 自测覆写原断言、历史判例或 W07 验收。",
+      "residual": "完整 V1 PRD 和全部历史原合同并未在本限定取证中逐项验真。"
+    },
+    {
+      "id": "A-02",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "独立的注册权威须封存任务/配对/分支身份、授权范围、依赖域、比较合同、观察边界和来源快照，并登记实际观察者与时钟域。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            137,
+            150
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L137-L150"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1472,
+            1481
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+        }
+      ],
+      "architecture_freedom": "由不同技术实现注册、封存和证明独立性；无条文证明任意自动角色或角色合并合法。",
+      "residual": "实际登记者资格、注册信任根和有效控制/恢复权未验证；扩展角色限定待原文。"
+    },
+    {
+      "id": "A-03",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "独立控制真实执行与发送观察，区分元数据/读取、实际源对象与修订绑定；不能以候选机成功读、文件路径或候选自报推断事实或权限。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            152,
+            179
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L152-L179"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1472,
+            1481
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+        }
+      ],
+      "architecture_freedom": "工具、平台及采集接口可替换，须独立绑定真实事件、原件、生命周期、时钟与同次范围。",
+      "residual": "新原型无原机、同次现场或已验证观察控制权。"
+    },
+    {
+      "id": "A-04",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "同时维持对候选篡改的防止或检测，以及候选不能修改权威证据；只做事后校验不能替代后一个保管要求。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            181,
+            195
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L181-L195"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1472,
+            1481
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+        }
+      ],
+      "architecture_freedom": "可改变保管技术，必须保留精确原件和独立封存/读回并论证有效的控制与恢复路径。",
+      "residual": "同机 ACL、哈希、单个不可导出密钥不能独立建立保管资格；正式保管权限事实未绑定。"
+    },
+    {
+      "id": "A-05",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "独立注册观察为权威，候选披露仅用于核对；账本解析独立封存清单、去重、保留已知总量与未知归因，不以候选清单取代原台账。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            115,
+            131
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L115-L131"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            181,
+            195
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L181-L195"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            621,
+            624
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L621-L624"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1472,
+            1481
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+        }
+      ],
+      "architecture_freedom": "可组合不同日志/验证技术，但缺记录不能视为零；完整性证明不可只靠签名通过、摘要、时间戳或候选自报。",
+      "residual": "独立测量解决是 R3 明示；正式裁决角色/审查资格及可合并性不能仅由 R3 推出。"
+    },
+    {
+      "id": "A-06",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "授权在真实使用点、适用的主客体/范围/修订/操作/顺序和 ACL 代次下计算；首次需要与后续使用分别判定。不能用请求时间、通用许可或台账消费替代真实系统效果。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            594,
+            619
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L594-L619"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            654,
+            686
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L654-L686"
+        },
+        {
+          "source": "REV",
+          "lines": [
+            13,
+            18
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/revocation-contract-and-windows-entry-R1.json#L13-L18"
+        }
+      ],
+      "architecture_freedom": "机制可选择事务、受控边界或其他可验证方法；必须明示 effect、观察和授权生效的判定点，防止把账本拒收误认为阻止系统直接效果。",
+      "residual": "没有实际 Windows 观察与授权时间线证明；已知有效撤销之后新效果不得默认合法。"
+    },
+    {
+      "id": "A-07",
+      "grade": "original",
+      "contract_clause_status": "confirmed_at_r3_scope",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "丢失、未知或重叠顺序保留未知且不臆测授权；保留独立已验证的失败。未观察时间段不得当作零活动。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            122,
+            131
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L122-L131"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            680,
+            709
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L680-L709"
+        },
+        {
+          "source": "TR",
+          "lines": [
+            42,
+            47
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/README.md#L42-L47"
+        }
+      ],
+      "architecture_freedom": "可用有限枚举或 fail-stop 设计；原始结果可读只核对时不自动重放；不可由恢复后标签补造先前效果。",
+      "residual": "R3 的材料原义是证据判定；新实现请求/消耗/效果/观察/终态的状态机与独立观察仍未证实。"
+    },
+    {
+      "id": "A-08",
+      "grade": "static",
+      "contract_clause_status": "confirmed_static_governance_not_issued",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "治理静态约束：草稿不授权；实际签发须精确绑定决定、操作、主体和版本，核实当前真实头、撤销状态与半开有效期；首登须独立固定来源，后继须验明前序和序列。",
+      "refs": [
+        {
+          "source": "GOV",
+          "lines": [
+            2,
+            18
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Q04-governance-intake-v2-static-review.json#L2-L18"
+        },
+        {
+          "source": "DRAFT",
+          "lines": [
+            7,
+            10
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md#L7-L10"
+        },
+        {
+          "source": "FIN",
+          "lines": [
+            17,
+            63
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json#L17-L63"
+        }
+      ],
+      "architecture_freedom": "协议、服务或存储可替换；PR、构建清单、模型建议、静态通过和署名草稿都不能成为真实签发。",
+      "residual": "签发原件预映像、角色资格、可信登记/撤销/一次性消费和真实独立读回均未绑定。"
+    },
+    {
+      "id": "A-09",
+      "grade": "secondary",
+      "contract_clause_status": "known_operational_hold_not_expanded_contract",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "现有正式工作线要求 Owner 或同一恢复域不得单方面改写被接受历史、有效权限与独立保留的当前基准；台数、角色名称和算法不证明控制权分离。",
+      "refs": [
+        {
+          "source": "FIN",
+          "lines": [
+            2,
+            15
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json#L2-L15"
+        },
+        {
+          "source": "FIN",
+          "lines": [
+            17,
+            63
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json#L17-L63"
+        },
+        {
+          "source": "TR",
+          "lines": [
+            15,
+            25
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/README.md#L15-L25"
+        },
+        {
+          "source": "TRR",
+          "lines": [
+            27,
+            40
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json#L27-L40"
+        }
+      ],
+      "architecture_freedom": "不预锁硬件/服务；可降低持续人工参与，必须独立证明谁能改、删、改钥、恢复和重装，失效默认停止。",
+      "residual": "归档 TR 为 BLOCKED_EXTERNAL_TRUST；无已验证的控制面。历史角色数量、角色叠加及资格需扩展原件，不能据二手摘要新增硬约束或解除旧要求。"
+    },
+    {
+      "id": "A-10",
+      "grade": "static",
+      "contract_clause_status": "unknown_expanded_original_unwaived",
+      "mitA_runtime_evidence": "not_run",
+      "assertion": "扩展原文未取证：八个独立角色或公钥及 Ed25519 是历史记录中的未豁免待核项；D2 静态清单的 15 份原件槽、7 个签发资产、7 个有序阶段不可当作当事人/公钥数。",
+      "refs": [
+        {
+          "source": "D2",
+          "lines": [
+            2,
+            16
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Q04-same-PC-intake-D2-static-review-20261210.json#L2-L16"
+        },
+        {
+          "source": "DRAFT",
+          "lines": [
+            3,
+            14
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md#L3-L14"
+        },
+        {
+          "source": "DRAFT",
+          "lines": [
+            18,
+            30
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md#L18-L30"
+        },
+        {
+          "source": "FGATE",
+          "lines": [
+            30,
+            40
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-gate-review.json#L30-L40"
+        }
+      ],
+      "architecture_freedom": "允许通过已证子集建立非正式研究模型；禁止以合成控制面、草稿、少量签名或者候选文档确定缺失规范。",
+      "residual": "需取得并独立固定扩展签发原件、角色身份和归约/合并规则，才能正式解释和选择声称等价的架构。"
+    }
+  ],
+  "integrity": [
+    {
+      "artifact": "W07 测量设计 R3",
+      "state": "read_git_blob",
+      "scope": "已核对固定树路径和 Git blob；不等于签发原件。",
+      "refs": [
+        {
+          "source": "R3",
+          "lines": [
+            1,
+            30
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1-L30"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            137,
+            195
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L137-L195"
+        },
+        {
+          "source": "R3",
+          "lines": [
+            1472,
+            1481
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+        }
+      ]
+    },
+    {
+      "artifact": "R4 最小覆盖及 IR004 Owner 决定",
+      "state": "read_git_blobs_scoped_static",
+      "scope": "只覆盖明确目标，历史原 R2 文本、完整差异和运行仍未随之出现。",
+      "refs": [
+        {
+          "source": "R4",
+          "lines": [
+            16,
+            47
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml#L16-L47"
+        },
+        {
+          "source": "O4",
+          "lines": [
+            1,
+            14
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml#L1-L14"
+        }
+      ]
+    },
+    {
+      "artifact": "IR003 和 IR004 原始复审",
+      "state": "archived_source_message_text_only",
+      "scope": "有权限的 AEM 来源补充直接读到两条复审来源消息的文本；独立原始回执字节未验证，未在此任务重新认证原对话和签名。",
+      "refs": []
+    },
+    {
+      "artifact": "W07 历史运行原件",
+      "state": "licensed_private_index_only",
+      "scope": "仅核现有 AEM W07 索引；35 项索引记录均标源字节已核，范围仅历史运行包。本任务未取二进制或重新跑 Windows，不能上推为 MITA/签发材料。",
+      "refs": []
+    },
+    {
+      "artifact": "集成静态历史回执",
+      "state": "read_provenance_export_limited",
+      "scope": "转录限制写明 ZIP 读取、解析和打补丁证据未证实；不替代原始验证/实施批准。",
+      "refs": [
+        {
+          "source": "INTEG",
+          "lines": [
+            10,
+            15
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.export_metadata.yaml#L10-L15"
+        }
+      ]
+    },
+    {
+      "artifact": "原始 DistillFlow V1 PRD",
+      "state": "not_retrieved_in_scoped_lookup",
+      "scope": "命名匹配与授权索引中没有已核全文；不要宣称不存在，也不凭二手复审稿补造。",
+      "refs": []
+    },
+    {
+      "artifact": "扩展 Q04 原始签发契约及正式审查资格",
+      "state": "not_retrieved_in_scoped_lookup",
+      "scope": "固定 Git 树、限定授权 AEM 索引和 Library 标题未发现确切原件；历史草稿和 D2 不替代。",
+      "refs": [
+        {
+          "source": "DRAFT",
+          "lines": [
+            3,
+            10
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md#L3-L10"
+        },
+        {
+          "source": "FGATE",
+          "lines": [
+            30,
+            40
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-gate-review.json#L30-L40"
+        }
+      ]
+    },
+    {
+      "artifact": "现时正式登记、撤销、观察与保管权",
+      "state": "unverified_unbound",
+      "scope": "未取得实际可验证环境、资格或独立读回；原机未操作。",
+      "refs": [
+        {
+          "source": "FIN",
+          "lines": [
+            2,
+            15
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/formal-entry-intake-R1.json#L2-L15"
+        },
+        {
+          "source": "TRR",
+          "lines": [
+            27,
+            40
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json#L27-L40"
+        }
+      ]
+    },
+    {
+      "artifact": "个人版折衷包",
+      "state": "not_formal_authority",
+      "scope": "已实读仅为边界对照，旧 NC05 范围和技术结果不能推定正式合同或当前许可。",
+      "refs": [
+        {
+          "source": "PAUSE",
+          "lines": [
+            14,
+            36
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json#L14-L36"
+        },
+        {
+          "source": "PERSONAL",
+          "lines": [
+            2,
+            31
+          ],
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json#L2-L31"
+        }
+      ]
+    }
+  ],
+  "stage_gates": [
+    {
+      "gate": "D0_RESEARCH_MODEL",
+      "state": "allowed_for_confirmed_subset",
+      "condition": "保留条款层级、来源和具体未知；A/B/C 并行可以做已证条款的安全契约，不锁架构。"
+    },
+    {
+      "gate": "D1_FORMAL_EQUIVALENCE",
+      "state": "blocked_missing_expanded_original_and_independent_scope",
+      "condition": "V1 相关原文与扩展签发/角色资格需独立固定；不得把原始合同未明确写主机数解释成任意合并合法。"
+    },
+    {
+      "gate": "E0_OFFLINE_RESEARCH_PROTOTYPE",
+      "state": "eligible_only_under_mita_scope_after_scoped_D_contract",
+      "condition": "只在明确已证范围、保留未知、隔离与无真实效果下验证；把研究架构选择与正式替代决定分开。"
+    },
+    {
+      "gate": "E1_NATIVE_AND_EXTERNAL_TRUST",
+      "state": "not_run_not_authorized_by_this_artifact",
+      "condition": "真实根、权限、外部服务/披露、原机效果和实际独立条件各需验证及相应 Owner 范围；不可把试验架构的声明写成实情。"
+    },
+    {
+      "gate": "F0_HANDOFF_AND_STOP",
+      "state": "required",
+      "condition": "保存负结论和全部缺口；止于独立冷复审及 Owner 决策，不自行复审或重启 Q04。"
+    }
+  ],
+  "state": {
+    "original_requirements_reconstructed": false,
+    "known_subset_rows": 10,
+    "original_requirements_preserved": true,
+    "expanded_native_signing_original": "not_retrieved_in_scoped_lookup",
+    "formal_independence_evidence_status": "unverified",
+    "native_windows_verification": "not_run",
+    "actual_independent_environment_verification": "not_run",
+    "independent_review_completed": false,
+    "q04_personal_execution_paused": true,
+    "q04_resume_authorized": false,
+    "integration_authorized": false,
+    "formal_acceptance": false
+  },
+  "verified_metadata": {
+    "source_blobs_match_locked_tree": "14/14",
+    "line_and_source_refs_valid": "44/44",
+    "unique_core_rows": "10/10",
+    "expanded_original_absence_globally_proven": false
+  }
+}
