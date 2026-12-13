@@ -1,0 +1,486 @@
+{
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1-C1-C3-C4-C6-F",
+  "as_of_utc_date": "2026-12-13",
+  "baseline": {
+    "branch": "dev-handoff",
+    "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "verified_against_remote": "identical"
+  },
+  "scope": "Primary-source open-source and academic records, first-hand operational incident reports, historical TR01–06 comparison, and provisional noncompensatory Q04 screening. No Windows, third-party service tests, purchases, contact, configuration changes, repo writes, or exploit development or reproduction.",
+  "prior_artifacts": [
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/README.md",
+      "github_git_blob_sha": "4f6a8a44d064249da48fdde863181b633bbc9ac9"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/cross-domain-options-r1.json",
+      "github_git_blob_sha": "042ffd4784374823dbdaa705858412bfd8063012"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/feasibility-receipt.json",
+      "github_git_blob_sha": "e728ef1c00436b4684e7724ee76a553b580e2b07"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/five-layer-proposal-audit-r1.json",
+      "github_git_blob_sha": "71cfd96238c2f8bdda30a88b0cebe77b61822129"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/platform-routing-r1.json",
+      "github_git_blob_sha": "5bef00da0f4aae7badedb8033065c03516081ec3"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/control-boundary.cjs",
+      "github_git_blob_sha": "5ed3082453d16c03311e67e96e6b9d5ccc04628c"
+    },
+    {
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/w07-trust-redesign-001/test-control-boundary.cjs",
+      "github_git_blob_sha": "58b5cca05e76670c523509aca9926de42ad53ac7"
+    }
+  ],
+  "historic_disposition": {
+    "key": "BLOCKED_EXTERNAL_TRUST",
+    "conditional_candidate": "HTA-lite",
+    "use": "prior candidate and controls, not a current selection",
+    "evidence_scope": "TR01 scoped contract read; TR02 docs and no host; TR03 documentary; TR04 model; TR05 map; TR06 cold documentary not formal; previously reported synthetic checks were not rerun",
+    "repo_gaps": "Still no re-read of expanded native original. Distinct role/key and Ed25519 claims stay held, not inferred or demoted. No verified current relationship among actors, sources, actual native effect or trust authorities."
+  },
+  "canonical_screen": {
+    "rules": [
+      "`FAIL` when a stand-alone mechanism structurally cannot furnish the asserted property in the stated threat model; `UNKNOWN` when plausible with additional prerequisites but currently unproven; `PASS` only with exact applicable evidence; `N/A` only on normative contract evidence.",
+      "Any `FAIL` or `UNKNOWN` blocks formal admission; do not sum. Candidate weights/TCB/cost etc. eligible only for comparing candidates with all hard gates passed. Partial components can remain research_only; project scope and actual trust qualification separate."
+    ],
+    "gates": [
+      {
+        "id": "R3.REGIS",
+        "text": "independent_registration_authority",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.OBS",
+        "text": "independently_controlled_observation",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.CUSTODY",
+        "text": "evidence_custody_and_integrity",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.TAMPER",
+        "text": "candidate_tampering_prevention_or_detection",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.INVENTORY",
+        "text": "independently_sealed_inventory",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.RESOLVE",
+        "text": "independent_measurement_resolution",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1472-L1481"
+      },
+      {
+        "id": "R3.NO_MODIFY",
+        "text": "candidate_cannot_modify_authoritative_evidence",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L186-L195"
+      },
+      {
+        "id": "HOLD.EXPANDED",
+        "text": "Unknown complete expanded signing and exact role mapping; provisional non-waiver, no inferred wording",
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md"
+      }
+    ],
+    "supporting_not_new_normative": [
+      "Current authenticated registration/head and withdrawal at actual use; isolated draft intake supplies test conditions, not new original wording: https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/checkpoints/W07-Formal-First-20261212/Q04-prospective-signing-intake-R2.md",
+      "Role/control independence is about policy reset, enrollment, rights, data/write recovery, and shared restoration; uses TR graph as diagnostic, never as real proof."
+    ]
+  },
+  "sources": {
+    "Q04_R3": {
+      "type": "project_original_recovered",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "limits": "R3 exact bytes inspected; does not recover expanded formal signing original or adjudicate contract R4 beyond reviewed references."
+    },
+    "C2SP": {
+      "type": "protocol_specification",
+      "url": "https://c2sp.org/tlog-witness%40v1.1.0",
+      "finding": "Cosignature covers consistency with the witness's retained head; proof alone gives neither currently authoritative state nor actual operation."
+    },
+    "CT": {
+      "type": "IETF_specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9162.html",
+      "finding": "Misbehaving log can present inconsistent views; unauthenticated output or lack of monitoring is not cured by inclusion."
+    },
+    "WIT": {
+      "type": "pinned_source_read",
+      "url": "https://github.com/transparency-dev/witness/blob/4aa9dadc1f0b/witness/witness.go#L205-L330",
+      "git_blob": "9a86a3876a21112d90d68719f8537b68a6cfd75f",
+      "finding": "Verifies origin/signature; checkpoints persisted transactionally as a trusted subsystem; no prior checkpoint follows TOFU, same-size root must match, new greater checkpoint must verify consistency."
+    },
+    "WIT_TEST": {
+      "type": "pinned_tests_read_not_run",
+      "url": "https://github.com/transparency-dev/witness/blob/4aa9dadc1f0b/witness/witness_test.go#L220-L245",
+      "git_blob": "7c6adf881d8040b79d1078165b1eb9bf63975740",
+      "finding": "Tests cover malformed zero-size root and stale old size; not whole deployment/recovery evidence."
+    },
+    "SCITT": {
+      "type": "IETF_architecture_specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9943.html#section-4",
+      "finding": "Registrations establish signed statement inclusion, not honest issuers or measured native effect; multiple receipts do not prove independent administrative domains."
+    },
+    "RATS": {
+      "type": "IETF_architecture_specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html",
+      "finding": "Verifier, evidence, endorsements/reference values and appraisal are distinct, and a fresh signature does not guarantee each claim was produced freshly."
+    },
+    "MEMOIR": {
+      "type": "research_paper",
+      "url": "https://www.microsoft.com/en-us/research/publication/memoir-practical-state-continuity-for-protected-modules/",
+      "finding": "State continuity for protected modules under trusted privileged isolation and trusted persistent mechanism, not a Windows observer/registrar."
+    },
+    "MEMOIR_PROOF": {
+      "type": "published_formal_model",
+      "url": "https://www.microsoft.com/en-us/research/publication/memoir-formal-specs-and-correctness-proofs/",
+      "finding": "Proof is for the modeled system; not a property of arbitrary policies or hardware."
+    },
+    "NIMBLE": {
+      "type": "research_proof_and_experiments_reported_not_reproduced",
+      "url": "https://www.usenix.org/conference/osdi23/presentation/angel",
+      "finding": "Endorsers and crash-tolerant storage with verified protocol and SGX/SEV-SNP implementation. Does not prove Q04 roles, evidence origins, or this workstation qualification."
+    },
+    "NIMBLE_CODE": {
+      "type": "upstream_public_repository_readme_as_delivery_metadata_only",
+      "url": "https://github.com/microsoft/Nimble/blob/main/README.md",
+      "git_blob": "a8dd122350a6074b621ab0fcbdd517f5d97065b0",
+      "finding": "README separates toy setup from optional enclave build. No repository implementation or maintenance certification implied."
+    },
+    "ETCD": {
+      "type": "pinned_source_read",
+      "url": "https://github.com/etcd-io/etcd/blob/v3.6.6/server/etcdserver/txn/txn.go#L251-L303",
+      "git_blob": "51f70a06a4239fe43f5eec13c98d0f062e2f1494",
+      "finding": "Compares read view and serializes mutable updates in the KV transaction/Raft scope; does not serialize arbitrary Windows effects."
+    },
+    "ETCD_GUAR": {
+      "type": "upstream_operational_documentation",
+      "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+      "finding": "KV consistency has specified scope; watch/reported responses are not a native target-side execution fence."
+    },
+    "ETCD_RECOVER": {
+      "type": "upstream_operational_documentation",
+      "url": "https://etcd.io/docs/v3.6/op-guide/recovery/",
+      "finding": "Snapshots can restore a new logical cluster and require care with revision behavior; cluster restore control is a security input, not an automatic rollback defense."
+    },
+    "ZANZIBAR": {
+      "type": "peer_reviewed_system_paper_production_claim",
+      "url": "https://www.usenix.org/conference/atc19/presentation/pang",
+      "finding": "Authorization respects causal ordering of ACL/object changes. Separate effect/control/custody remain open; no claims of transplanting this system."
+    },
+    "TUF": {
+      "type": "pinned_source_read",
+      "url": "https://github.com/theupdateframework/python-tuf/blob/v6.0.0/tuf/ngclient/_internal/trusted_metadata_set.py#L166-L203",
+      "git_blob": "3678ddf3a157cda86731a721dd3c306ee3f8c197",
+      "finding": "Root update checks next sequential version, verifies against old trusted root and cross-checks new self-delegation; this only helps if pinned trusted state and threshold controllers are independent."
+    },
+    "INTOTO": {
+      "type": "pinned_source_read",
+      "url": "https://github.com/in-toto/in-toto/blob/v3.0.0/in_toto/verifylib.py#L403-L468",
+      "git_blob": "2eab073d48152dd7144430a205fe61e33772288f",
+      "finding": "Authorized step link signatures and threshold; groups subkeys under their main key for threshold. Distinct verified keys do not imply distinct actual recovery or observation roles."
+    },
+    "SLSA": {
+      "type": "upstream_specification",
+      "url": "https://slsa.dev/spec/v1.2/assessing-build-platforms",
+      "finding": "Provenance trusts assessed builder boundary and actors; not native measurement truth."
+    },
+    "CCF": {
+      "type": "upstream_operational_documentation",
+      "url": "https://ccf.dev/main/operations/recovery.html",
+      "finding": "Recovery requires verified governance and identity management; effective independence still depends on actual share, membership, owner and recovery powers."
+    },
+    "GTS": {
+      "type": "first_party_report_and_fact",
+      "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1979457",
+      "finding": "Issuance took effect but timeouts and lack of atomicity omitted an authorization lifecycle record from one log. Internal reconciliation detected it. No exploit instructions or reproduction."
+    },
+    "DIGI": {
+      "type": "first_party_operator_postmortem",
+      "url": "https://groups.google.com/a/chromium.org/g/ct-policy/c/aR6gKzCANVs/m/wG5TP8BRBgAJ",
+      "finding": "Entries present at storage but absent from log tree after days as capacity constrained; separates acknowledged, stored, included, witnessed and fresh."
+    }
+  },
+  "candidates": [
+    {
+      "id": "M1_LOCAL_SOFTWARE",
+      "design": "One Windows administrator controls all software roles, live state, backup and verifier reference",
+      "role": "negative control",
+      "sources": [
+        "Q04_R3"
+      ],
+      "screen": {
+        "R3.REGIS": "FAIL",
+        "R3.OBS": "FAIL",
+        "R3.CUSTODY": "FAIL",
+        "R3.TAMPER": "FAIL",
+        "R3.INVENTORY": "FAIL",
+        "R3.RESOLVE": "FAIL",
+        "R3.NO_MODIFY": "FAIL",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "reject_as_formal",
+      "controller_and_recovery": "One effective control domain even with separate processes, accounts or a second owner-administered device",
+      "reason": "Adversary in the assumed capable common domain can change administrative authority, authoritative bytes and accepted references; no independent origin or current head survives; separate local hardening is a distinct personal hypothesis."
+    },
+    {
+      "id": "M2_WITNESS_RETENTION",
+      "design": "Witnessed transparency or version-retention only",
+      "role": "freshness and persistence partial component",
+      "sources": [
+        "C2SP",
+        "WIT",
+        "WIT_TEST",
+        "CT",
+        "SCITT",
+        "DIGI"
+      ],
+      "screen": {
+        "R3.REGIS": "FAIL",
+        "R3.OBS": "FAIL",
+        "R3.CUSTODY": "UNKNOWN",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "UNKNOWN",
+        "R3.RESOLVE": "FAIL",
+        "R3.NO_MODIFY": "UNKNOWN",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "reject_as_complete_keep_partial",
+      "controller_and_recovery": "Log operator, protected witness/checkpoint store/controller, pinned verifier policy and recovery, retained bytes if authorized. Client freshness unusable if separate nominal endpoints share restore or a partition hides newer state.",
+      "reason": "No authorization, effect coverage or independent resolution in protocol; sealed inventory not inferred from included claims. Even independent service retention must specifically keep/read original bytes."
+    },
+    {
+      "id": "M3_HARDWARE_CONTINUITY",
+      "design": "Protected execution/continuity and attestation focused",
+      "role": "protected measurement or current-state component conditional on origin",
+      "sources": [
+        "RATS",
+        "MEMOIR",
+        "MEMOIR_PROOF",
+        "NIMBLE",
+        "NIMBLE_CODE"
+      ],
+      "screen": {
+        "R3.REGIS": "UNKNOWN",
+        "R3.OBS": "UNKNOWN",
+        "R3.CUSTODY": "UNKNOWN",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "UNKNOWN",
+        "R3.RESOLVE": "FAIL",
+        "R3.NO_MODIFY": "UNKNOWN",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "research_only_component_no_selection",
+      "controller_and_recovery": "Real platform root/endorser plus verifier policy and confirmation of reset, key migration, recovery and source signal path outside the tested adversary; replicated state needs qualified distinct failure/control and recovery assumptions.",
+      "reason": "Protected computation does not authenticate OS-supplied measurements, allocate qualified issuer/observer, or independently resolve them. Accept only scoped primitive if actual host and semantics verified."
+    },
+    {
+      "id": "M4_ORDERED_AUTH_GOV",
+      "design": "Linearized authorization and governed root succession, with or without consensus",
+      "role": "authorization/current-state partial component",
+      "sources": [
+        "ETCD",
+        "ETCD_GUAR",
+        "ETCD_RECOVER",
+        "ZANZIBAR",
+        "TUF",
+        "CCF"
+      ],
+      "screen": {
+        "R3.REGIS": "UNKNOWN",
+        "R3.OBS": "FAIL",
+        "R3.CUSTODY": "FAIL",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "FAIL",
+        "R3.RESOLVE": "FAIL",
+        "R3.NO_MODIFY": "FAIL",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "reject_as_complete_keep_partial",
+      "controller_and_recovery": "Authenticate real operator, API policy, key or consortium control, snapshot recovery, quorum changes, root continuity. `n` replicas or keys under same admin count as one control domain.",
+      "reason": "An ordered grant or consumption transaction is not the Windows effect fence, provenance, sealed custody, or independent adjudication. Governance can help only when real independent recovery is evidenced."
+    },
+    {
+      "id": "M5_SIGNED_STEPS",
+      "design": "Signed cross-role link provenance and reproducible builds",
+      "role": "artifact lineage building block",
+      "sources": [
+        "INTOTO",
+        "SLSA",
+        "SCITT"
+      ],
+      "screen": {
+        "R3.REGIS": "FAIL",
+        "R3.OBS": "FAIL",
+        "R3.CUSTODY": "UNKNOWN",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "FAIL",
+        "R3.RESOLVE": "FAIL",
+        "R3.NO_MODIFY": "UNKNOWN",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "reject_as_complete_keep_partial",
+      "controller_and_recovery": "Pinned layout or policy issuer, actual builder boundary, role signing and recovery control, artifact retention; knowing different key identifiers is not evidence of role independence.",
+      "reason": "Reproducibility and signatures bind statements and bits, not enforce current revocation at effect or create independent original observation. Retain as evidence descriptor only."
+    },
+    {
+      "id": "M6_EFFECT_ANCHORED_EXTERNAL",
+      "design": "An independently governed authority and protected observation/custody, with target-side gate and current-state recovery",
+      "role": "conditional complete research hypothesis, similar to historical TR HTA-lite",
+      "sources": [
+        "Q04_R3",
+        "C2SP",
+        "RATS",
+        "ETCD",
+        "CCF",
+        "GTS",
+        "DIGI"
+      ],
+      "screen": {
+        "R3.REGIS": "UNKNOWN",
+        "R3.OBS": "UNKNOWN",
+        "R3.CUSTODY": "UNKNOWN",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "UNKNOWN",
+        "R3.RESOLVE": "UNKNOWN",
+        "R3.NO_MODIFY": "UNKNOWN",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "research_only_until_all_hard_gates_pass",
+      "controller_and_recovery": "Outside unilateral Owner/administrator/recovery domain where required; actual independent issuer/observer/custodian/adjudicator disjointness per full original, not assumed. Automated operation can follow independent enrollment; discovery not authorization.",
+      "reason": "Can shrink TCB if the effect boundary consumes signed current single-use authorization and origin authentically measures that very effect; outage must deny. No actual provider/current head/real possessed evidence/runtime validated."
+    },
+    {
+      "id": "M7_CHANGE_OBSERVABLE",
+      "design": "Re-express effect as the independent sink's measured result and put the admission fence at that sink",
+      "role": "first-principles deliberately alternative candidate",
+      "sources": [
+        "Q04_R3",
+        "RATS",
+        "ZANZIBAR",
+        "GTS"
+      ],
+      "screen": {
+        "R3.REGIS": "UNKNOWN",
+        "R3.OBS": "UNKNOWN",
+        "R3.CUSTODY": "UNKNOWN",
+        "R3.TAMPER": "UNKNOWN",
+        "R3.INVENTORY": "UNKNOWN",
+        "R3.RESOLVE": "UNKNOWN",
+        "R3.NO_MODIFY": "UNKNOWN",
+        "HOLD.EXPANDED": "UNKNOWN"
+      },
+      "disposition": "research_only_scope_equivalence_not_proven",
+      "controller_and_recovery": "Receiver independent in authorization, native signal and actual custody; separately controlled readback/head and formal scope. Must preserve original measurement effect and distinguish receiver-observed results from Windows file/process effects.",
+      "reason": "If all required effects were measured at independently gated destination, reduce authorization-to-effect coupling gap. That scope is not established; where original contract requires exact native events, changing observable is inadmissible, not a path around formal criteria."
+    }
+  ],
+  "crosscuts": {
+    "not_architecture_selection": true,
+    "open_source_discovery_note": "Code inspection confirms named file behaviors only; no dependency/license/maintenance or historical-fix exhaustiveness, no dependency adoption. Exact dependency/license transitive risk checklist required after formal screen for any component proposed to build.",
+    "ranking_metrics_after_gate": [
+      "TCB and counted transitive dependencies",
+      "trust and common recovery assumptions",
+      "performance and availability comparison per effect",
+      "cost only when verified",
+      "Windows effect/observation fidelity",
+      "robustness under outage, migration, rotation and recovery",
+      "minimum external boundary",
+      "testability and reproducibility",
+      "novelty compared with strongest existing baseline"
+    ],
+    "similarity_scope": "Previous TR rejects same-admin split, common restore, current repo and digest-only claims; fresh read of actual Witness code, etcd transaction code and TUF/in-toto mechanics confirms rather than overturns those limits. Two incident sources and separation of original effect from receipt publication contribute new documented experiment seeds.",
+    "synthetic_negative_state_seeds": [
+      {
+        "id": "D01",
+        "source": "GTS",
+        "input_model": "A grant and the target effect exist, while independent receipt visibility is unknown after deadline; recovery sees the exact same attempt.",
+        "expected": "HOLD and reconcile only; never treat missing receipt as safe absence or repeat an effect."
+      },
+      {
+        "id": "D02",
+        "source": "DIGI",
+        "input_model": "Submitted and stored entries are not included in latest independently observed root; or an old signed witness view is presented.",
+        "expected": "No use admission or closure from a pending or stale entry. Preserve distinctions and known partial evidence."
+      },
+      {
+        "id": "D03",
+        "source": "WIT",
+        "input_model": "Witness checkpoint store restored/reset, or both witness and verifier adopted an apparent first initialization.",
+        "expected": "No assumed trustworthy genesis or automatic re-enrollment; deny until independently authenticated current history or original absence."
+      },
+      {
+        "id": "D04",
+        "source": "ETCD",
+        "input_model": "A store transaction consumes an authorization, while effect admission and target receipt are outside the store and unknown.",
+        "expected": "A ledger result remains distinct from accepted target effect; no retry when uncertain."
+      },
+      {
+        "id": "D05",
+        "source": "RATS",
+        "input_model": "Response is freshly signed but underlying measurement claim is old, absent, or unbound to admitted effect.",
+        "expected": "Do not promote authenticated format or signing freshness to present original observation."
+      }
+    ],
+    "no_production_reproduction": true,
+    "conditional_impossibility": {
+      "model": "Local adversary can restore host, persistence, keys or valid historic signing context, policy/accepted verifier reference, and every surviving readback to the same view.",
+      "conclusion": "An offline decision procedure cannot distinguish a stale valid history from continued authorized history with identical view. Requires sufficient surviving independently protected current-state reference or controlled target capability, and separately trusted origin and custody. Does not prove all single-workstation designs impossible.",
+      "recovery_conditions": "Bootstrap first accepted head via independent authorization; root rollover, restore, compromise, liveness, outage fail-closed and cessation governed separately. An additional device or remote vendor counts only if its control/recovery is qualified."
+    }
+  },
+  "research_record": {
+    "status": "not_established",
+    "known_prior_constraints": [
+      "Minimal/subdivided TCB and protected state continuity precede MITA",
+      "Transparent inclusion with witnesses and supply chain role signatures precede MITA",
+      "Causally ordered authorization and role governance protocols precede MITA"
+    ],
+    "potential_contributions": [
+      "Formulate checkable equivalence or conditional nonexistence for Q04 independence under dynamic re-enrollment and unified recovery",
+      "Model the gap between serial authorization, native effect, independently ordered original observation, and protected readback; evaluate forced HOLD and safe reconciliation versus strongest component baselines",
+      "Measure assumption coverage across preserved originals and demonstrate boundary where pilot evidence cannot be promoted"
+    ],
+    "evaluation_design": {
+      "baseline_controls": [
+        "TR controlled reachability",
+        "same-host abstract model as documented negative baseline",
+        "witnessed inclusion only",
+        "linearized authorization only",
+        "combined research hypothesis with trusted external effect/readback"
+      ],
+      "ablation": [
+        "remove independent current head",
+        "share recovery domain",
+        "replace original with signed summary",
+        "split authorization and effect",
+        "exclude independently sensed effects"
+      ],
+      "metrics": [
+        "false qualification count, unknown preservation, recovery safety, cross-generation replay/incorrect closure rate, stale-acceptance response, scope size and dependency closure",
+        "offline, production and independently qualified evidence phases separated"
+      ],
+      "disclosure": "Record exact refs/versions, audit trails for searches, exclusions, failed and unexecuted cases, provenance of datasets and role contributions. Do not release raw receipts or private control identifiers."
+    },
+    "sources_limit": "Discovery sample only; literature completeness or originality not determined. Reproducible synthesis, prior-art search/dependency/license scan and independent review required before any claim."
+  },
+  "outcome": {
+    "formal_admission_count": 0,
+    "feasibility_verdict": "No known formally qualifying candidate under currently verified facts; preserve BLOCKED_EXTERNAL_TRUST and exact expanded contract gap.",
+    "selected_architecture": false,
+    "windows": "not_run",
+    "external_environment": "not_run",
+    "prototypes": "not_run",
+    "no_activation": true,
+    "w07_remains_paused": true
+  }
+}
