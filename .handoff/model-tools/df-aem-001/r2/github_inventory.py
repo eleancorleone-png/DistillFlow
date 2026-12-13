@@ -42,6 +42,9 @@ BRANCHES = (
     ("personal/w07-cloud-mainline-final-r1", "W07 主线云端整合", "云端组件证据与剩余原机门槛；尚未原机验收。", (
         ("主线入口", "personal/w07-cloud-mainline-final-r1/README.md", "4541506a063c86e5692253f15c35b5847dc67553"),
     )),
+    ("personal/w07-cloud-vertical-r1", "W07 纵向联调", "Q04 与 Q03 云端夹具和 Q01 缺件核查；不代替原机验收。", (
+        ("联调入口", "personal/w07-cloud-vertical-r1/README.md", "127979544e06498581d1e56b1bc9e2271435f38b"),
+    )),
     ("personal/token-and-migration-r1", "Token 与迁移实验", "固定样本基准与合成导入演练；不外推为生产节省或原机迁移。", (
         ("Token 基准", "personal/token-benchmark-r1/README.md", "bbdf3ddc0304c792093f6212568e9187023c915b"),
         ("迁移演练", "personal/migration-r1/README.md", "f06bdbaed0bd367ea683b158b53115b9c097f245"),
