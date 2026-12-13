@@ -1,0 +1,40 @@
+{
+  "id": "DF6-W07-Q04-NC05-NATIVE-LENDER-R1",
+  "practice": "personal_build_candidate_no_original_host_actions",
+  "inspected_dev_handoff": "5a6cf4ca33533f7e71dbbe7d9fa5f28b9bdc8392",
+  "ipc_ports_sha1": "c71b68d5a7319ae8a6cd91ba56b51ed0486aeb20",
+  "frozen_nc05_port_sha1": "c265463afc5455ac7700edde6f52cbc4d75265f5",
+  "coordinated_fixed_path": "\\\\.\\pipe\\DistillFlow.W07.Q04.NC05.R1",
+  "client_mask": "GENERIC_READ | FILE_WRITE_DATA | FILE_WRITE_ATTRIBUTES; no GENERIC_WRITE, FILE_APPEND_DATA or FILE_CREATE_PIPE_INSTANCE",
+  "named_pipe_io": "no dispatch/ReadFile/WriteFile/transaction from this component; authenticated connection only; at most one attempt and one local OPEN_EXISTING",
+  "preflight": "current authentic protected controller enrollment, exact #16 fields, separately held noninheritable enrolled process object, distinct SID, live birth/SID/session/LUID verification before and after, single local message instance and exact connected kernel PID/session, current shorter deadline and authentic protected controller re-confirmation",
+  "actual_cloud": {
+    "configured_compiler": "GCC 14.2.0, isolated Linux Cloud",
+    "source_shape": "2/2 strict C11 translations to Linux x86-64 assembly with explicit synthetic Win32 declarations",
+    "synthetic_C": "23/23 Linux actual",
+    "stdout": "SYNTHETIC_LENDER_ONLY 23/23; no Windows pipe or actual enrollment",
+    "witness_limit": "no original Windows, namespace, pipe, server, protected enrollment source, real authority, acceptance or Win32 semantics; fake API only, single-thread atomic test witness"
+  },
+  "outstanding": {
+    "required_link_ports": [
+      "df_nc05_trusted_borrow_controller_enrollment_r1",
+      "df_nc05_trusted_confirm_controller_enrollment_r1"
+    ],
+    "originals_required": "independent current protected controller enrollment, already-held process with query/sync rights, constrained local role and authentic one-attempt readiness",
+    "original_Windows_check": "exact read/write attribute mask acceptance in same actual API family, TOKEN_QUERY under interpreter ordinary account and actual server control DACL/role; HOLD if unsupported, never broaden rights",
+    "real_controller": "not_run",
+    "real_NC05_candidate": "not_run",
+    "windows_sdk": "not_run",
+    "independent_review": "pending"
+  },
+  "official_references": [
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo",
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/impersonating-a-named-pipe-client",
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe"
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "disposition": "HOLD_UNCOMMISSIONED"
+}
