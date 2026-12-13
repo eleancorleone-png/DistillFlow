@@ -1,0 +1,37 @@
+{
+  "task": "DF-PERSONAL-Q02-CLOUD-R1",
+  "run_id": 49148312630,
+  "job_id": 151189090686,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49148312630",
+  "tested_commit": "77715285dd7124acd3a8b8257e593538d61d883e",
+  "result": "bounded_native_cloud_pass",
+  "receipt": {
+    "attempt": "1",
+    "cleanup": true,
+    "commit": "77715285dd7124acd3a8b8257e593538d61d883e",
+    "coordinator_same_file_identity": true,
+    "fixture_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "fixture_size": 4096,
+    "formal_acceptance": false,
+    "frozen_source_sha256": "610597d91f6558b35754020cd07e0f2e62c9624802f0aaec882b5542705ec19d",
+    "native": {
+      "close_handle_ok": true,
+      "native_etw": "not_run",
+      "offset": 3072,
+      "readfile_calls": 1,
+      "requested_bytes": 8192,
+      "returned_bytes": 1024,
+      "returned_raw_content": false,
+      "same_held_handle": true,
+      "size_unchanged": true
+    },
+    "original_machine": false,
+    "personal_acceptance": false,
+    "raw_identifiers_exported": false,
+    "receipt_readback": true,
+    "receipt_sha256": "34df310d3687a859d3cea74270e22f27c3dd23e29eae97ee465949e98002864a",
+    "run_id": "49148312630",
+    "task": "DF-PERSONAL-Q02-CLOUD-R1"
+  },
+  "scope": "Staged synthetic 4096-byte NTFS fixture and byte-pinned reader; parent retained an attributes handle while the child read and verified the same file identity. IDs remain private. No ETL provenance, ETW, Candidate, original machine, independent host control, or W07 acceptance."
+}
