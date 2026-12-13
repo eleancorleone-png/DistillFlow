@@ -1,0 +1,41 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155635471",
+  "job_id": 151212396475,
+  "receipt": {
+    "scope": "windows_cloud_private_file_flush_across_stop_r2_fixture",
+    "sha": "1f72b86b16c20f840f95fe2a936a7bac5a620061",
+    "run": "49155635471",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "flushed_same_id_across_stop_post_stop_reopen_two_reads",
+    "file_positive_loss": "not_observed",
+    "rt": "not_run",
+    "original_host": "not_run",
+    "qualified": false,
+    "observer": "same_controller",
+    "independent_escrow": false,
+    "original_join": "HOLD",
+    "cleanup": "workdir_absent",
+    "source_sha256": "36E49D9FF841B350799D85090EB5CC4D0F578AD1D9E04ABD13C651FFD40AE11E",
+    "exe_sha256": "56A609A619D0F0B2B379026F002F3A9CBBEA128308BF6C7484CCE18841FB6594",
+    "code": 0,
+    "diagnostics": [
+      "register=0",
+      "start=0",
+      "baseline status=0 qpc_begin=1279370443 qpc_end=1279371052 mode=133121 buffers=1 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "baseline_and_enable_gate=0",
+      "write=0 qpc_end=1279373971",
+      "flushed status=0 qpc_begin=1279374206 qpc_end=1279377437 mode=133121 buffers=2 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "flush_filename_slot=1 nonempty=1 configured_match=1",
+      "pre_stop_gate_or_upstream_failure=0 configured_base_only=1 qpc_begin=1279381041 qpc_end=1279381611 bytes=32768",
+      "terminal status=0 qpc_begin=1279383907 qpc_end=1282399632 mode=133121 buffers=2 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "stop=0 unregister=0",
+      "stop_mode=133121 events_lost=0 file_lost=0 rt_lost=0 buffers=2",
+      "delta_file=0 delta_events=0 delta_rt=0 prefilled_guid_mode=1",
+      "reopen_ok=1 qpc_begin=1282403161 qpc_end=1282404323",
+      "process=0 close=0 seen=1 exact=1 header_mode=133121 header_buffers=2 header_events_lost=0 header_buffers_lost=0",
+      "across_stop_pin=1 qpc_verified=1282417539 checks_eof=2 bytes=32768 same_file_id=1 sha256_stable=1 handles_closed=1 etl_sha256=227b247bc87f81b6ecb65f0320f917fb5fcd07970b4f1e08e4a0230d82b17892",
+      "file_loss_positive=0 original_hold=1 independent_observer=0 consumer_path_only=1 independent_escrow=0"
+    ]
+  }
+}
