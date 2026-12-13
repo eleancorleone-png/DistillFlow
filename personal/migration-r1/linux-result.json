@@ -1,0 +1,86 @@
+{
+  "cli_sha256": "c7b9c4efc1f089a25a9e8c1477dfa1bfc7d8c2ec1f0bcce8d8e6fdfe489bf926",
+  "evidence": "offline_synthetic_only",
+  "formal_acceptance": false,
+  "full_backup": false,
+  "host_keys_transferred": false,
+  "installations": 2,
+  "negative_cases_rejected_before_target_creation": {
+    "active_history": "fixture_validation_failed",
+    "authority": "fixture_validation_failed",
+    "baseline_drift": "baseline_mismatch",
+    "duplicate_keys": "noncanonical",
+    "edited_memory": "pin_mismatch_or_size",
+    "eligible": "fixture_validation_failed",
+    "forged_blob": "fixture_validation_failed",
+    "local_retention": "fixture_validation_failed",
+    "missing_category": "fixture_validation_failed",
+    "missing_dependencies": "scope_or_dependency_mismatch",
+    "same_project": "same_project",
+    "truncated": "pin_mismatch_or_size",
+    "wrong_pin": "pin_mismatch_or_size"
+  },
+  "original_machine": "not_run",
+  "personal_acceptance": false,
+  "platform": "linux",
+  "python": "3.12.16",
+  "real_user_data": false,
+  "result": "pass",
+  "source": {
+    "baseline": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "category_counts": {
+      "configuration": 1,
+      "history": 4,
+      "memory": 1,
+      "user_data": 2
+    },
+    "evidence": "offline_synthetic_only",
+    "package_bytes": 1564,
+    "source_artifact_sha256": "0e8fec1902809e7fa845144f64211f37244c0902bf1b546a46c72222a8091c6c",
+    "source_pin": "ebfafb2e537058a15226bd3e8e8140a5154c32515fbd93f2b72471d7dbaa6602",
+    "status": "ok"
+  },
+  "source_bytes_equal_target": true,
+  "source_target_no_overwrite": true,
+  "sqlite": "3.53.1",
+  "target": {
+    "active_authority_transferred": false,
+    "artifact_sha256": [
+      "0e8fec1902809e7fa845144f64211f37244c0902bf1b546a46c72222a8091c6c"
+    ],
+    "baseline": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "copied_counts": {
+      "configuration": 0,
+      "history": 4,
+      "memory": 0,
+      "user_data": 2
+    },
+    "database_sha256": "33f9ab63bea607052ed3365dbe4b899017b352386b527775bd64be22d48d7e58",
+    "dispatch": false,
+    "evidence": "offline_synthetic_only",
+    "fresh_authority_reopen": "denied",
+    "missing_dependencies": [
+      "real_current_ACL",
+      "real_contracts",
+      "production_credentials",
+      "local_only_artifacts_omitted"
+    ],
+    "preview_counts": {
+      "configuration": 1,
+      "history": 4,
+      "memory": 1,
+      "user_data": 2
+    },
+    "preview_only": [
+      "configuration",
+      "memory"
+    ],
+    "source_pin": "ebfafb2e537058a15226bd3e8e8140a5154c32515fbd93f2b72471d7dbaa6602",
+    "state": "isolated_materialized",
+    "status": "ok",
+    "unknown_replay": false,
+    "write_enabled": false
+  },
+  "task_id": "DF-PERSONAL-MIGRATION-R1",
+  "test_sha256": "feb909b80467c706d13690bdc9dd3bc346da2432fb44b815fc65f989d8ff8ab5"
+}
