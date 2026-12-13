@@ -50,7 +50,7 @@
       "Agree exact private sealed evidence/metadata format, independent read access, retention and deletion rules; avoid publication of originals"
     ],
     "trial": [
-      "One authorized broker read plus a matching negative control where revoke is effective before actual use; fresh repeat must not produce a second effect",
+      "One isolated batch, two different pre-registered attempt IDs and one synthetic fixture. Positive: authorized read [5,13) exactly once. Negative: withdrawal becomes effective after independently observed first need but before actual use, then observe zero target reads over the complete registered negative window. Repeated request must not cause a second read.",
       "Independent observation captures exact real effect, original source and full registered window through known terminal closure; distinguish absence from coverage gap",
       "Separately governed custodian and directly authorized reader verify the immutable same-attempt original bytes via matching inventory; validate current checkpoint continuity and reject stale head without mutating real state"
     ],
@@ -58,7 +58,8 @@
       "Unknown or shared control, uncontrolled reset/key replacement, absence of raw readback, paper-only report, known applicant ineligibility, new spending or scope not approved",
       "Authority lost, actual effect unknown, observation coverage gap, or ambiguous cleanup: stop, retain evidence, reconcile original attempt only; do not retry"
     ],
-    "result_if_all_trial_gates_hold": "bounded_one_synthetic_attempt_pass_not_formal_Q04"
+    "result_if_all_trial_gates_hold": "bounded_one_synthetic_attempt_pass_not_formal_Q04",
+    "review": "Independently delegated design review agreed on HOLD_EXTERNAL_TRUST and did not approve service enrollment or a test."
   },
   "status": "UNCONTACTED_UNQUALIFIED",
   "formal_acceptance": false,
