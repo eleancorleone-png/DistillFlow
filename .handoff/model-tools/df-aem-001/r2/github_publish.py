@@ -23,6 +23,7 @@ SOURCES = ("main", "dev-handoff", "w06-r1", "experiment/chatagent-runtime",
            "personal/w07-cloud-vertical-r1",
            "personal/w07-cloud-wread-r1",
            "personal/w07-cloud-wread-r2",
+           "personal/w07-cloud-wread-r3",
            "research/mita-r1", "research-papers")
 
 class Hold(RuntimeError):
