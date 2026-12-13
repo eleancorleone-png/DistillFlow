@@ -1,0 +1,35 @@
+{
+  "scope": "Native original host syntax checks of the same fixed diagnostic, no linked program",
+  "role_initial_source": "26e7cbab619dfd75281c73ae66dbef3b223b2ebc",
+  "role_fixed_source": "7a9890296c483d43e39ab97b9324d1718ed2d8f2",
+  "carrier_reviewed_source": "d75fd6646aa1a6802731878fca77b3e0189565ba",
+  "windows_sdk": "10.0.22621.0",
+  "flags": [
+    "/TC",
+    "/std:c11",
+    "/W4",
+    "/WX",
+    "/Zs"
+  ],
+  "actual": {
+    "initial_server_exit": 2,
+    "initial_client_exit": 0,
+    "initial_server_issue": "C4295; explicit eight bytes corrected without warning relaxation",
+    "fixed_server_exit": 0,
+    "fixed_client_exit": 0,
+    "carrier_reader_exit": 0,
+    "carrier_publisher_exit": 0,
+    "unexpected_files": 0,
+    "scratch_removed": true,
+    "carrier_used_dummy_sid_for_syntax_only": true
+  },
+  "cold_review_limits": [
+    "Local namespace requires supervisor in same session as both roles; current source not complete proof.",
+    "Full exact DACL and lifetime must be checked independently before accepting input. Event modification access is not signal-only.",
+    "Snapshot confirmation is insufficient for live process/primary-token relationship or independent observation.",
+    "Need authorized fixed supervisor, paired live identity proof, and cleanup readback."
+  ],
+  "signed_or_linked": "not_run",
+  "real_accounts_or_pipe": "not_run",
+  "qualification": false
+}
