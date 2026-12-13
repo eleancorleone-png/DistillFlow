@@ -1,0 +1,11 @@
+{
+  "scope": "independent_read_only_check",
+  "negatives": 16,
+  "extra_tests": 5,
+  "raw_receipt_matches_native_log": true,
+  "explicit_stop_not_natural_eof": true,
+  "source_scope": "HOLD_SOURCE_SCOPE",
+  "kernel": "not_run",
+  "protected_input_handle": "unverified",
+  "acceptance": false
+}

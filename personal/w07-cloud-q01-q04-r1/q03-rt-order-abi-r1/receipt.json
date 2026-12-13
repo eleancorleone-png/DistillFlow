@@ -1,0 +1,17 @@
+{
+ "task_id":"DF6-W07-Q03-RT-ORDER-ABI-R1",
+ "scope":"offline_fixed_projection_and_callback_order",
+ "build":"g++ -Wall -Wextra -Werror -pedantic -std=c++17 probe.cpp -o check",
+ "linux_projection":"actual_run",
+ "exit":0,
+ "stdout":["windows_sdk=0 linux_projection=1","synthetic=1 returned_mode=4194560 input_offset=2066 output_offset=2066 empty_slot=1 strict_match=0","checks=20 etw_run=0 independent_witness=0 qualified=0"],
+ "checks":20,
+ "workflow_source_lf_equals_probe":true,
+ "probe_lf_sha256":"5b08debcc42e9df303be93252a9d465f3592e30f1b7084162ddfb82d7004c7e9",
+ "windows_sdk_at_author_handoff":"not_run",
+ "native_etw":"not_run",
+ "observer":"unverified",
+ "limits":"Input blocks and callbacks synthetic. Linux offsets not Windows ABI. OUT is final software hook, not proof of kernel return. No complete marker, seal, generation, independent witness, counter or drain proof.",
+ "qualified":false,
+ "decision":"HOLD"
+}

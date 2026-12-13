@@ -1,0 +1,10 @@
+{
+  "scope": "independent_Linux_cold_review",
+  "tests": 61,
+  "exact_receipt_reproduced": true,
+  "candidate_controls_public_keys": true,
+  "independent_key_pins": false,
+  "proof_of_observer_key_possession": false,
+  "replay_protection": false,
+  "decision": "fixture_only_HOLD_NO_LINK"
+}

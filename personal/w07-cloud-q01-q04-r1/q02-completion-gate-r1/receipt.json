@@ -1,0 +1,46 @@
+{
+  "acceptance": false,
+  "allow_capture": false,
+  "archive": "89ea063f5b1358526f278496bb2db4baf8105671",
+  "completed": 2,
+  "completion_proves_stream_eof": false,
+  "independent_custody": false,
+  "initial_open": "path",
+  "inputs": {
+    ".github/workflows/df-personal-q02-buffer-transfer-r1.yml": "78f7755d1d34cf8176dd02b4f827ea925e960e61b463408e0e250d551fbdf031",
+    "personal/w07-cloud-q01-q04-r1/q02-buffer-transfer-r1/windows-receipt.json": "4827724941951b9b4975c801e53f8343af7ff8ec22f7550e67d4f564c6fcf23b"
+  },
+  "internal_handle": "unverified",
+  "max_copy_arena_bytes": 2097152,
+  "natural_stream_eof": false,
+  "order_evidence": "pinned_program_checked_per_slot_sha256",
+  "qualified": false,
+  "raw_buffers_independently_replayed": false,
+  "run": "49151720078",
+  "source_file": "process_returned_then_closed",
+  "source_scope": "HOLD_SOURCE_SCOPE",
+  "source_sha256": "F3F6E4D55FC20D9B447C510A0ACB606B77D56E7733AC57DC277AB4587E8ADB95",
+  "stream_end": "explicit_callback_stop",
+  "stream_process": 0,
+  "synthetic": {
+    "missing_stream_end": "not_witnessed",
+    "negative_controls": 16,
+    "rejected": [
+      "receipt_drift",
+      "workflow_drift",
+      "internal_handle",
+      "independent_custody",
+      "natural_drain_claim",
+      "events_lost=0",
+      "file_close=0",
+      "file_process=0",
+      "header_buffers=2",
+      "submitted=2",
+      "completion=2",
+      "bad_completion=0",
+      "mismatch=0",
+      "reordered_phases",
+      "all_counts_129"
+    ]
+  }
+}

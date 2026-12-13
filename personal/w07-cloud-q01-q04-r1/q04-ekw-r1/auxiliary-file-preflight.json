@@ -1,0 +1,32 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49153234046",
+  "job_id": 151204697144,
+  "receipt": {
+    "task": "DF6-W07-Q04-CLOUD-AUX-FILE-R1",
+    "commit": "2a888252f3532f26a49316d3750777bb323d31b4",
+    "run_id": "49153234046",
+    "attempt": "60e17d9f5bc24bb6b35142ce10a5f47d",
+    "result": "INERT_FILE_ONLY",
+    "phase": "complete",
+    "starts": 1,
+    "stdout_phase": "READONLY",
+    "stderr_category": "NONE",
+    "known_hresult": null,
+    "exit_code": 0,
+    "launch_win32": null,
+    "old_failure_cause": "unconfirmed",
+    "large_environment_launch": "not_run",
+    "emitter": "not_run",
+    "custody": "not_run",
+    "observer": "not_run",
+    "candidate": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false,
+    "padding_block_utf16_bytes": 64532,
+    "parent_utf16_bytes": 82922,
+    "template_sha256": "d7bd33a99c8a65bf995b5d87c52bfe1b4eadb97dd0cd203ead56184bb02bb2bb",
+    "child_requested_utf16_bytes": 1306,
+    "child_requested_count": 12,
+    "cleanup_verified": true
+  }
+}
