@@ -1,0 +1,85 @@
+name: DF personal Q02 cloud held-file short read R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-cloud-r1.yml]
+permissions: {}
+jobs:
+  fresh-short-read:
+    runs-on: windows-2025
+    timeout-minutes: 4
+    steps:
+      - name: Run the pinned synthetic Windows probe once
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $probe = @'
+          import ctypes as c
+          from ctypes import wintypes as w
+          import hashlib, json, os, sys, subprocess, tempfile
+          from pathlib import Path
+          
+          def check(ok, reason):
+              if not ok: raise RuntimeError(reason)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          check(sys.platform=="win32" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("GITHUB_ACTIONS")=="true" and
+                os.environ.get("GITHUB_REF")=="refs/heads/personal/w07-cloud-q01-q04-r1" and
+                os.environ.get("GITHUB_REPOSITORY","").lower()=="eleancorleone-png/distillflow" and
+                os.environ.get("GITHUB_RUN_ATTEMPT")=="1","cloud Windows only")
+          
+          SOURCE_TEXT = "import ctypes as c\nfrom ctypes import wintypes as w\nimport json,sys\nk=c.WinDLL('kernel32',use_last_error=True)\ncreate=k.CreateFileW\ncreate.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]\ncreate.restype=w.HANDLE\nmeta=k.GetFileInformationByHandleEx\nmeta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD]\nmeta.restype=w.BOOL\nsize=k.GetFileSizeEx\nsize.argtypes=[w.HANDLE,c.POINTER(c.c_longlong)];size.restype=w.BOOL\nseek=k.SetFilePointerEx\nseek.argtypes=[w.HANDLE,c.c_longlong,c.POINTER(c.c_longlong),w.DWORD]\nseek.restype=w.BOOL\nread=k.ReadFile\nread.argtypes=[w.HANDLE,w.LPVOID,w.DWORD,c.POINTER(w.DWORD),w.LPVOID]\nread.restype=w.BOOL\nclose=k.CloseHandle\nclose.argtypes=[w.HANDLE];close.restype=w.BOOL\nif len(sys.argv)!=5 or sys.argv[2]!='PERSONAL_DIAGNOSTIC_NO_ETW': raise SystemExit(31)\nimport re\nif not re.fullmatch('[0-9a-f]{16}',sys.argv[3]) or not re.fullmatch('[0-9a-f]{32}',sys.argv[4]): raise SystemExit(41)\nexpected=(int(sys.argv[3],16),bytes.fromhex(sys.argv[4]))\nclass FileIdInfo(c.Structure):\n    _fields_=[('volume',c.c_uint64),('id',c.c_ubyte*16)]\ndef held_id():\n    i=FileIdInfo()\n    if not meta(h,18,c.byref(i),c.sizeof(i)): raise SystemExit(42)\n    return (i.volume,bytes(i.id))\nh=create(sys.argv[1],0x80000000,1,None,3,0x00200000,None)\nif not h or h==c.c_void_p(-1).value: raise SystemExit(32)\ndone=None\ntry:\n    tag=(w.DWORD*2)()\n    n=c.c_longlong()\n    if not meta(h,9,tag,c.sizeof(tag)) or tag[0] & (0x10|0x400): raise SystemExit(33)\n    if not size(h,c.byref(n)) or n.value!=4096: raise SystemExit(34)\n    if held_id()!=expected: raise SystemExit(43)\n    offset=c.c_longlong()\n    if not seek(h,3072,c.byref(offset),0) or offset.value!=3072: raise SystemExit(39)\n    buf=c.create_string_buffer(8192);got=w.DWORD()\n    if not read(h,buf,8192,c.byref(got),None): raise SystemExit(35)\n    after=c.c_longlong()\n    if not size(h,c.byref(after)) or after.value!=4096 or got.value!=1024: raise SystemExit(36)\n    if held_id()!=expected: raise SystemExit(44)\n    if buf.raw[:1024]!=bytes(1024): raise SystemExit(40)\n    done={'offset':3072,'readfile_calls':1,'requested_bytes':8192,'returned_bytes':got.value,'same_held_handle':True,\n          'size_unchanged':True,'returned_raw_content':False,'native_etw':'not_run'}\nfinally:\n    if not close(h): raise SystemExit(37)\nif not done: raise SystemExit(38)\ndone['close_handle_ok']=True\nprint(json.dumps(done,sort_keys=True))\n"
+          source=SOURCE_TEXT.encode("utf-8")
+          fixture=bytes(4096)
+          check(sha(source)=="610597d91f6558b35754020cd07e0f2e62c9624802f0aaec882b5542705ec19d","source drift")
+          check(sha(fixture)=="ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7","fixture drift")
+          k=c.WinDLL("kernel32",use_last_error=True)
+          op=k.CreateFileW
+          op.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE];op.restype=w.HANDLE
+          meta=k.GetFileInformationByHandleEx
+          meta.argtypes=[w.HANDLE,c.c_int,w.LPVOID,w.DWORD];meta.restype=w.BOOL
+          close=k.CloseHandle
+          close.argtypes=[w.HANDLE];close.restype=w.BOOL
+          class FileId(c.Structure):
+              _fields_=[("volume",c.c_uint64),("id",c.c_ubyte*16)]
+          def identity(h):
+              x=FileId()
+              check(meta(h,18,c.byref(x),c.sizeof(x)) and x.volume and any(x.id),"FileIdInfo unavailable")
+              return x.volume,bytes(x.id)
+          with tempfile.TemporaryDirectory(prefix="df-q02-") as d:
+              root=Path(d)
+              fp=root/"fixture.bin"
+              sp=root/"q02-read-only.py"
+              with fp.open("xb") as f:
+                  f.write(fixture)
+                  f.flush(); os.fsync(f.fileno())
+              with sp.open("xb") as f: f.write(source)
+              check(fp.read_bytes()==fixture and sp.read_bytes()==source,"staging mismatch")
+              holder=op(str(fp),0x80,1,None,3,0x00200000,None)
+              check(holder and holder!=c.c_void_p(-1).value,"hold failed")
+              try:
+                  before=identity(holder)
+                  cmd=[sys.executable,"-ISB",str(sp),str(fp),"PERSONAL_DIAGNOSTIC_NO_ETW",
+                       f"{before[0]:016x}",before[1].hex()]
+                  child=subprocess.run(cmd, stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20)
+                  check(child.returncode==0,"frozen probe exit "+str(child.returncode))
+                  raw=child.stdout
+                  r=json.loads(raw)
+                  goal={"offset":3072,"readfile_calls":1,"requested_bytes":8192,"returned_bytes":1024,
+                        "same_held_handle":True,"size_unchanged":True,"returned_raw_content":False,
+                        "native_etw":"not_run","close_handle_ok":True}
+                  check(r==goal,"native observation mismatch")
+                  check(identity(holder)==before,"staged file identity drift")
+                  (root/"receipt.json").write_bytes(raw)
+                  check((root/"receipt.json").read_bytes()==raw,"receipt readback")
+              finally:
+                  check(close(holder),"holder close failed")
+          check(not root.exists(),"temporary cleanup unverified")
+          print("DF_Q02_RESULT "+json.dumps({"task":"DF-PERSONAL-Q02-CLOUD-R1","commit":os.environ["GITHUB_SHA"],
+             "run_id":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+             "native":r,"fixture_size":len(fixture),"fixture_sha256":sha(fixture),"frozen_source_sha256":sha(source),
+             "coordinator_same_file_identity":True,"raw_identifiers_exported":False,"receipt_sha256":sha(raw),
+             "receipt_readback":True,"cleanup":True,"original_machine":False,"personal_acceptance":False,
+             "formal_acceptance":False},sort_keys=True,separators=(",",":")))
+          '@
+          $probe | python -ISB -
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic short-read probe did not pass' }
