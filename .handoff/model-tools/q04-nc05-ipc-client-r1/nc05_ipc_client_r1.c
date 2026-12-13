@@ -22,7 +22,8 @@
 #define ipc_close CloseHandle
 #endif
 
-_Static_assert((int)DF_NC05_DIGEST_BYTES == (int)DF_NC05_IPC_PIN_SIZE_R1, "pin size");
+_Static_assert(DF_NC05_DIGEST_BYTES == 32u, "ABI digest size");
+_Static_assert(DF_NC05_IPC_PIN_SIZE_R1 == 32u, "wire pin size");
 _Static_assert(DF_NC05_IPC_FIXTURE_OFF_R1 + DF_NC05_IPC_PIN_SIZE_R1 ==
                DF_NC05_IPC_REQUEST_SIZE_R1, "request size");
 
