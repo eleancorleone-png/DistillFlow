@@ -1,0 +1,96 @@
+{
+  "schema": "mita.design-only.control-and-recovery-variants.r1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "status": "DESIGN_ONLY_NO_FORMAL_SELECTION",
+  "scope": "parallel redesign; no execution, no real host or authority change",
+  "baselines": {
+    "R1": "https://github.com/eleancorleone-png/DistillFlow/blob/5f15cc589e0817c3dfcbc3515346f80c293c6b12/research/mita/status.json",
+    "cold": "https://github.com/eleancorleone-png/DistillFlow/blob/b172f436477a232f6d2bf52d2390b2959af95a1b/research/mita/reviews/independent-cold-review-r1.json",
+    "proposal": "https://github.com/eleancorleone-png/DistillFlow/blob/724b0f6864eafc490a47f6c82d66ce493db918f7/research/mita/contracts/q04-expanded-signing-proposal-r1/CONTRACT.md"
+  },
+  "non_waiver": [
+    "R1 0/7 formal candidates; replay is offline only",
+    "Cold review B01 requires preserving independently proven applicable historical failure despite unknown present authorization or attribution; B02 disallows exactly-one generalization from any single observation",
+    "Unsigned proposal R1 is newly drafted, unadopted and unissued; U-01–U-03 unresolved; no inferred role/key/algorithm mapping, reallocation, merger or acceptance",
+    "One Windows execution environment does not imply one controlling domain. Distinct devices/accounts under a shared effective administrator or reset domain do not prove independent control."
+  ],
+  "variants": [
+    {
+      "id": "A_external_online_authority",
+      "design": "一台 Windows 负责执行；现有、由开发端以外合格主体管理的独立域在线提供当前授权头、撤销及一次性判定，保有可独立核验的连续性。Windows 候选只提交请求和受限证明。受控资源以独立可核验、不可由候选/据实纳入威胁的 Windows 管理者跳过的门，落实实际使用点。真实性观察与保管具体落在哪些不同主体须待合同认定。",
+      "ctrl_rotation": "签发或撤销操作者由合格登记授权；旧根及核验端的绑定在 Windows 控制之外固定，换根、恢复和可接受新代次须由合格独立治理主体审核并证明旧头到新头连续；运行签名者不能自行重写历史或重注册出干净状态。云租户、总管理员、账户恢复方、备份及密钥销毁者逐项核验。",
+      "custody": "保管主体把候选不能改写的同次原始字节封存，记录确切版本、保存窗口和授权读者；真实可读性不随开发机重装或相同备份一起消失。删除、更改保留期限、取消读取和销毁解密密钥均有独立权责。",
+      "distinct_requirement": "每次受控使用依赖当时在线、授权及新鲜的判定路径；分区或独立域未知禁止新使用。远程签发不自动阻止本机真实效果，远程存档不证明来源。",
+      "no_go": "不存在符合当前成本/权限范围且不由开发端复原控制的一方；或保护的是原合同所指本机实际操作、但本机被纳入威胁的管理员可绕过资源边界；或只可验证请求/回执、不能验证实际使用。"
+    },
+    {
+      "id": "B_local_protected_gate_external_recovery",
+      "design": "同台硬件上利用可信子系统承载受控资源关口及连续状态，正常处理不依赖方案 A 的常在线授权服务。Windows 管理员不掌握这个子系统的授权、政策更新、计数状态或重绑定。仍要由合格独立控制方持有可信初始登记、可接受的恢复下界和换根/恢复权，独立核验者从不由开发端给定证据政策。",
+      "ctrl_rotation": "日常撤销以有权独立主体进入可信子系统的权威顺序生效；正常路径若无法确定应知的当前撤销，就拒绝，不以本地缓存或长效离线租约默认替代。清空、换硬件、旧版恢复或看不到受保护前序时保持锁定，独立核验方必须先对连续性及授权再登记，不允开发端以密钥重新生成建立当前起点。",
+      "custody": "同可信子系统关口的原始观察必须覆盖原合同实际操作，且独立于候选提供的日志/文件；保管或合格原始读回仍由符合合同的另外信任职责确认。受控边界不能只包住密钥、度量或门票而把原合同效果留给可被绕过的宿主入口。",
+      "distinct_requirement": "运行时判定及历史状态受本地不同信任层保护，非 Windows 用户空间的独立账号；外部域主要定资格、治理及恢复，不必持续参加每次操作，但只有合同允许且可信撤销到达机制确证时才可离线。物理拆除最多退成拒绝服务，不能变成一次被认可的重置。",
+      "no_go": "现有设备无此受保护资源的完整中介/原始观察/连续状态；平台、固件、策略更新或核验仍可被同一控制人恢复或替换；原契约要求无法离线知晓的实时撤销；仅证明 VBS 分区保护或 TPM key 不可导出。"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G0_contract_and_qualification",
+      "go_evidence": "A 范围内原文 R3/R4 持续有效；另外取得扩展规范原件或经独立审查后明确采纳新规范，按原契约精确冻结职责、资格、是否可自动化、算法、公钥、每个资产阶段。签发/部署授权仍分开。",
+      "hold": "历史扩展正文未取得、拟稿未采纳、角色是否可自动化不明，均不得作正式等价或部署承诺。"
+    },
+    {
+      "id": "G1_real_control_matrix",
+      "go_evidence": "现有经授权的独立证据列出每项权限和实际最终控制者：签发、撤销、更新策略、根轮换、重设凭据、恢复快照/终止、变更时间/版本、改写/删除原件、减保留、取消读权限和毁密钥。考虑转授、共同归属与共同恢复；区分可导致停机与可造出被接受的虚假归档。",
+      "hold": "任何纳入威胁的一人未经授权能共同替换必要信任事实，且不存在保护后的否决权或可信外部引用。无独立主体/控制路径对 A/B 一并 HOLD。"
+    },
+    {
+      "id": "G2_anchor_continuity",
+      "go_evidence": "信赖方从独立于候选的渠道固定原根及前序状态下界，验证现时授权头、策略版本、代次、时序和根的正当变更，能在同代次复原、共同快照、关闭和销钥后处理可接受/拒绝边界。必要时对同一阶段的多视图作独立比对。",
+      "hold": "旧有效签名/时间戳、可恢复成旧状态的计数器、不属于同一过程的摘要或无独立控制的只追加日志不作现时证据；失联缺新鲜头时拒绝。"
+    },
+    {
+      "id": "G3_actual_use_fence",
+      "go_evidence": "围定原契约要求的精确效果和必要证据。资源侧校验当时的实际主体、任务/配对/尝试/宿主/代次、对象、动作/修订、范围、ACL 代次和权威顺序；只有验证外部实际使用受同一有序门支配才认可。较晚撤销不抹去之前合格使用，后续重新评估。",
+      "hold": "检查时有效但实际作用点独立可跳过；只能验证数据出门或收据，未证明受控资源的原操作；不推断请求必然执行。"
+    },
+    {
+      "id": "G4_origin_count_and_custody",
+      "go_evidence": "具资格的观察端从非候选回声的途径直接绑定同次真实对象/效果/时间窗，独立封存原件且能读回。全程恰好一次需完整覆盖、独立去重或已核验的等价约束、末态与阻止迟到证据；已观察一次单独记录。",
+      "hold": "哈希/签名/锚点只能覆盖其确切语义，不能解决原件来源、非执行、保留期或密钥删除导致不可读。"
+    },
+    {
+      "id": "G5_history_and_stop",
+      "go_evidence": "现时受理与历史判定独立；适用且独立已证的硬失败按 R3/R4 优先级保留。撤销次序未知、原件不完整、效果未知或恢复中，默认拒绝新使用；只读对账原尝试，不重派、不以重建数据补齐。",
+      "hold": "把缺失当零、晚到结果覆盖硬失败、重派未知效果、把个人版或离线正例提升为正式。"
+    }
+  ],
+  "priority": "先核实 A 的治理可得性。它比 B 少依赖未证实的同机可信执行、资源强制中介及复原路径，且更容易清楚证明独立治理；它并非优先选为最终架构。A 的必要条件不满足时，B 应仅作为条件研究，而不是自动降级。",
+  "conditional_stop": "若 Windows 管理员/开发端可以单方面控制或者共同复原供验证者接受的授权、历史、根与观察，且没有任何不可共同支配的真实事实，则在该威胁范围内不能形式化满足正式独立性。无独立域时判 CONDITIONAL_NO_GO，保持 W07/Q04 原暂停状态与正式门槛。",
+  "minimal_owner_decision": "只确认是否有一种现有、允许核验的独立控制/恢复域；如有，是否同意只读核验所需角色资格、撤销/换根/恢复主体和原始证据保管条件。无候选时保留 HOLD。此决定不采纳提案，不提供凭证，不购买/建服务，不运行或接入 Q04。",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html#section-10",
+      "use": "RATS 的证据新鲜性和时点区分；测量/授权/实际效果不能由 nonce 或启动证明合并。"
+    },
+    {
+      "url": "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html",
+      "use": "完整中介和可撤销动态权限必须处在效果路径。"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/vbs-enclaves",
+      "use": "微软的 VBS Enclave 保证说明用于限定候选：可以隔离部分秘密，不推断特定 Q04 效果边界已覆盖。"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm",
+      "use": "重置 TPM 会清除密钥；不能将可清零设备本身等同连续的治理锚。"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/memoir-practical-state-continuity-for-protected-modules/",
+      "use": "受保护模块的代码完整性与状态连续性是独立研究问题。"
+    }
+  ],
+  "q04_resume_authorized": false,
+  "integration_authorized": false,
+  "formal_acceptance": false,
+  "real_world_verification": "not_run"
+}
