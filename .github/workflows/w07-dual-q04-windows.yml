@@ -1,0 +1,36 @@
+name: W07 dual Q04 hosted Windows
+on:
+  push:
+    branches: [personal/w07-cloud-dual-r1]
+    paths:
+      - 'personal/w07-cloud-dual-r1/q04/**'
+      - '.github/workflows/w07-dual-q04-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-dual-r1'
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Preserve frozen input bytes in checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Check out immutable input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checked-out identity
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Candidate revision mismatch' }
+      - name: Exercise the isolated authority and custody program
+        shell: pwsh
+        run: |
+          python -I -B personal/w07-cloud-dual-r1/q04/test_q04_authority.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
