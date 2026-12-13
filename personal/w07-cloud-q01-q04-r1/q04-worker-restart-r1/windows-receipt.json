@@ -1,0 +1,42 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49154559179",
+  "job_id": 151208951368,
+  "receipt": {
+    "commit": "df252614ef5f23fd2f43902290c52f0bec6877ce",
+    "fixture_result": {
+      "ack_bytes": 0,
+      "attempt": "898a3e3bf0e67f6bf21855510ea50d27",
+      "binding_checks": {
+        "fresh_reader_after_sender_exit": "READBACK_ONLY",
+        "missing_holder_head": "HOLD_MISSING_CURRENT_HEAD",
+        "not_sealed": "HOLD_UNSEALED",
+        "old_epoch": "HOLD_BINDING",
+        "old_generation": "HOLD_BINDING",
+        "same_generation_wrong_digest": "HOLD_BYTES",
+        "stale_challenge": "HOLD_CHALLENGE",
+        "substituted_current": "HOLD_HEAD_CONFLICT",
+        "wrong_attempt": "HOLD_BINDING"
+      },
+      "bytes": 33,
+      "formal_acceptance": false,
+      "head_sha256": "3ecbf02c7e0f2118a56bca7f1535324268333f9a6c5b051aef392aae62a30898",
+      "held_across_worker_exit": true,
+      "holder_head": "volatile_trusted_parent",
+      "independent_custody": false,
+      "live_ports": 0,
+      "original_host": false,
+      "personal_acceptance": false,
+      "process_count_excluding_parent": 2,
+      "reader_exit": 0,
+      "replay_count": 0,
+      "sample_sha256": "e45bdd6d27e316ac1ee40845fb0bb39105d123b36647aa760fbe8f8ba17231b7",
+      "scope": "Q04_SYNTHETIC_RESTART_R1",
+      "sender_exit": 79,
+      "source_sha256": "0c09a4429985fafec258ee5be3ca4b5dd4333975c715fb2afecdac94fa4913c2",
+      "synthetic_file_writes": 1,
+      "whole_host_restart_verified": false
+    },
+    "run_id": "49154559179",
+    "source_cleanup": true
+  }
+}
