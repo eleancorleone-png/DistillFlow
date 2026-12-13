@@ -1,0 +1,25 @@
+{
+  "task": "DF-PERSONAL-Q01-JOINED-R3",
+  "mode": "offline_bridge_only",
+  "platform": "Linux",
+  "workflow_sha256": "fd85b0962bc8c84efd1dfbd012ac30de493026e4fec4a5a43a3637e0248960e6",
+  "negatives": [
+    "duplicate_claim",
+    "wrong_peer_binding",
+    "wrong_eof",
+    "modified_ack",
+    "duplicate_terminal_claim"
+  ],
+  "stages": [
+    "init",
+    "producer",
+    "claim",
+    "blocked",
+    "record",
+    "verify"
+  ],
+  "network_sends": 0,
+  "native_windows": "not_run_here",
+  "passed": true,
+  "acceptance": false
+}

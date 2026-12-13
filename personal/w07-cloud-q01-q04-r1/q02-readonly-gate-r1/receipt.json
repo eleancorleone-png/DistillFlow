@@ -1,0 +1,58 @@
+{
+  "allow_capture": false,
+  "archive_ref": "734cecfc9c6afb19182db85d9bf79d916351d578",
+  "cpp_sha256_matched": [
+    "2DF27E75C94D1561CCF1952C4AC13E7F6F838B20772A7EF532A71B2B78ECB273",
+    "2994002E23A1E8FC7B7AB26B3EC36623242971BEC87C0CED5484BFD3FD1B5E04"
+  ],
+  "diagnostic": "pinned_pair_valid_not_joinable",
+  "direct_consumer_handle": "unverified",
+  "distinct_event_ids": 25,
+  "etl_bytes_reported": 32768,
+  "etl_path_observations": 3,
+  "etl_raw_bytes_reread": false,
+  "formal_acceptance": false,
+  "hashes": {
+    ".github/workflows/df-personal-q02-custody-r1.yml": "1d534fb834b6e0268f70503b473b550ba3e6b1affcdad3b1d58ae8cef5d49468",
+    ".github/workflows/df-personal-q02-kernel-metadata-r1.yml": "d2bbd0cef700521bcb71d00ac5c936757a43cfe2871baade2e5847cfb732dc3f",
+    "personal/w07-cloud-q01-q04-r1/q02-held-etl-receipt-r1.json": "4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb",
+    "personal/w07-cloud-q01-q04-r1/q02-kernel-metadata-r1/receipt.json": "472ef222ee8fe72178b14128d4b09fbf2089fa26c5d44794fb44fedf49c69226"
+  },
+  "kernel_capture": "not_run",
+  "manifest_filters_reported": 0,
+  "metadata_id_version_pairs": 43,
+  "mode": "offline_recheck_only",
+  "personal_acceptance": false,
+  "provider_source_scope_verified": false,
+  "qualified": false,
+  "runs": [
+    "49149985936",
+    "49149590512"
+  ],
+  "same_attempt": false,
+  "status": "HOLD_SOURCE_SCOPE",
+  "synthetic_rejections": [
+    "changed_blob_0",
+    "changed_blob_1",
+    "changed_blob_2",
+    "changed_blob_3",
+    "mixed_roles",
+    "listed=43",
+    "10:0",
+    "12:1",
+    "manifest_filter_count=0",
+    "filter_code=0",
+    "path_checks",
+    "etl_access",
+    "consumer_handle_identity",
+    "kernel_file_io",
+    "same_digest_twin",
+    "original_file_id_stable",
+    "positive_controls",
+    "stop=0",
+    "buffers=2",
+    "file_lost=0",
+    "bytes=32768",
+    "exact=1"
+  ]
+}
