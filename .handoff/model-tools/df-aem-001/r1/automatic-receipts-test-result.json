@@ -1,0 +1,30 @@
+{
+  "id": "DF-AEM-001-AUTOMATIC-RECEIPTS-CANDIDATE-01",
+  "base": "6cf225a48eaea779b0d8b0123cbed148a9d67771",
+  "scope": "offline_synthetic",
+  "root": {
+    "unittest_passed": 120,
+    "baseline_unittest": 70,
+    "added_unittest": 50,
+    "fault_harness_passed": 15,
+    "fault_harness_overlaps_baseline": true
+  },
+  "cold": {
+    "initial_frozen_discovery": 119,
+    "baseline_fault_harness": 15,
+    "additional_interruption_restore_probes": 3,
+    "final_car_delta_tests": 13,
+    "final_joint_restore_test": 1,
+    "scope": "offline_synthetic",
+    "actual_model_effort": "unverified"
+  },
+  "delivery": {
+    "dot_and_subagent": "atomic local event candidate; actual platform callback binding not installed",
+    "car": "synthetic outbox; exact read-only ACK reconciliation; real authenticated intake/outbox not deployed",
+    "private_restore": "fresh local target against supplied latest pin; no independent production pin established"
+  },
+  "raw_receipts_public": false,
+  "production_hook_installed": false,
+  "car_site_changed": false,
+  "formal_acceptance_changed": false
+}
