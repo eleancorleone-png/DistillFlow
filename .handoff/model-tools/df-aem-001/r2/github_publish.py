@@ -21,6 +21,7 @@ SOURCES = ("main", "dev-handoff", "w06-r1", "experiment/chatagent-runtime",
            "personal/token-and-migration-r1", "personal/w07-cloud-q01-q04-r1", "personal/w07-cloud-dual-r1", "personal/w07-cloud-dual-r2",
            "personal/w07-cloud-mainline-final-r1",
            "personal/w07-cloud-vertical-r1",
+           "personal/w07-cloud-wread-r1",
            "research/mita-r1", "research-papers")
 
 class Hold(RuntimeError):
