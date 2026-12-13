@@ -1,5 +1,7 @@
 # W07 personal cloud verification
 
+**Return-to-host starting point:** [W07 personal preflight pack](w07-personal-preflight-r1/README.md). It verifies 14 frozen archive inputs and reports five separate HOLD rows, with no original host probing, launch or acceptance. Q02 [hosted fixed-capability checklist](q02-readiness-r1/windows-receipt.json) is not source authorization.
+
 These are bounded synthetic or read-only checks, not personal-edition qualification. The owner's physical PC, production Candidates, mainline and original contracts were not changed.
 
 | Lane | Latest verified evidence | Remaining gate |

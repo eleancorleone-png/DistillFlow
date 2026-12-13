@@ -1,0 +1,14 @@
+{
+  "scope": "independent_offline",
+  "original_controls": 76,
+  "extra_counter_controls": 6,
+  "pinned_contract_blobs_checked": 5,
+  "lanes_separate": true,
+  "FILE_loss_positive": false,
+  "RT_loss_positive": false,
+  "RT_raw_mode_mismatch": true,
+  "etw_started": false,
+  "original_host_probed": false,
+  "dispatch_authorized": false,
+  "decision": "HOLD"
+}
