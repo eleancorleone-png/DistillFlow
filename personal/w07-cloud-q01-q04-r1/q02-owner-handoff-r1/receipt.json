@@ -1,0 +1,22 @@
+{
+  "gate": "HOLD_SOURCE_SCOPE",
+  "allow_capture": false,
+  "auto_retry": false,
+  "acceptance": false,
+  "authenticated": false,
+  "original_provenance": "unverified",
+  "kernel": "not_run",
+  "tdh_query": "not_run",
+  "sdk": "not_checked",
+  "test_scope": "offline_only",
+  "hosted_reference": "49156680108",
+  "hosted_archive_sha256": "1e17527205bad1f1bcac2f812e9683e036cf136a9dbf75ed82cd44c6f00fa30b",
+  "script_sha256": "222bb1e8339e1466b1001027c18315e6084dff5c285b7d82242eb203974526a7",
+  "tests": {
+    "rejected": 21,
+    "report_framing": 3,
+    "drift": 5
+  },
+  "total": 29,
+  "original_host": "not_run"
+}

@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "FILE": {
+      "actual_capture": false,
+      "empty_template_held": true,
+      "git_blob_matches": true,
+      "host": {
+        "acquire": false,
+        "decision": "HOLD",
+        "etw_called": false,
+        "lane": "FILE",
+        "native_machine": "unverified",
+        "one_shot_grant_verified": false,
+        "process_bits": 64,
+        "python": [
+          3,
+          12,
+          16
+        ],
+        "reference_build": 26100,
+        "retry": false,
+        "source_commit": "1f72b86b16c20f840f95fe2a936a7bac5a620061",
+        "source_permissions_verified": false,
+        "system": "linux",
+        "workflow_readback": "not_supplied"
+      },
+      "reference_sha256_matches": true,
+      "wrong_lane_edited_empty_oversize_rejected": 4
+    },
+    "RT": {
+      "actual_capture": false,
+      "empty_template_held": true,
+      "git_blob_matches": true,
+      "host": {
+        "acquire": false,
+        "decision": "HOLD",
+        "etw_called": false,
+        "lane": "RT",
+        "native_machine": "unverified",
+        "one_shot_grant_verified": false,
+        "process_bits": 64,
+        "python": [
+          3,
+          12,
+          16
+        ],
+        "reference_build": 26100,
+        "retry": false,
+        "source_commit": "bfe009c5f1fe7e3df2522c9f48b77fa1329e2360",
+        "source_permissions_verified": false,
+        "system": "linux",
+        "workflow_readback": "not_supplied"
+      },
+      "reference_sha256_matches": true,
+      "wrong_lane_edited_empty_oversize_rejected": 4
+    }
+  },
+  "decision": "HOLD",
+  "file_hashes": {
+    "FILE-CARD.md": "7331e9f6ab1076fac654f11320132a4d4a1f9208cb911f206812606492cb6bbc",
+    "FILE.json": "c1240da2bd19bc116863e4f50904cb795eb4c8f72329ebc50d331d7d0ab9725b",
+    "README.md": "cf9938a36cf7c3fda8f3a0ff87809d2a44bcc720bd353eaa06f37540ad448e00",
+    "RT-CARD.md": "11a739fde42c73e31860d23c5d277f18369b27b312ae940a44c31929ae3d0da3",
+    "RT.json": "b4170ea1025e11b698981b211f5b835a9243af1e18c4c2370429dacb69017374",
+    "contract-index.json": "5de82b828773a14edb118f0f9b9ab80735720161a258cfce30bde29ba9a5ed18",
+    "passive.py": "e8cf2bc88bd3efe1a4fa8db4e10155f5554055c2972e8e74ad93e1a04e478f7a",
+    "pins.json": "04d90e21a1ade859357f8d32965b18ef6dd12eae8b961df65e8f5e570b1a20c2",
+    "preflight.py": "8d55a4e36d618b204a655c4be4038cd7f7cd15778b5ae5f7ee0223ce79df17dd"
+  },
+  "offline_preflight_controls": 76,
+  "original_windows_verified": false,
+  "platform": "linux"
+}

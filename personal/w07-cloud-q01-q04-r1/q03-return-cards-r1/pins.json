@@ -1,0 +1,38 @@
+{
+  "FILE": {
+    "commit": "1f72b86b16c20f840f95fe2a936a7bac5a620061",
+    "path": ".github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml",
+    "blob": "43d6cf9b8a8c0cede6221f98426f37c9e3a6330f",
+    "workflow_sha256": "aaa6c57feb81b80257dfdf49bb73d3a3ae3f5b1dedddec19daccd591875e0169",
+    "pins_crlf": {
+      "build.cmd": "df724d36ee015ba21a57cc7dea332338b5a3c3aa39cae22599a220f0843d510b",
+      "probe.cpp": "36e49d9ff841b350799d85090eb5cc4d0f578ad1d9e04abd13c651ffd40ae11e",
+      "bound.py": "c79b51ea471dee0af90d2c1ca4f6ec9d2e199600a93610a75785b0e7107b7a6a"
+    },
+    "job": 151212396475,
+    "run": 49155635471,
+    "hosted_only": true,
+    "original_run_authorized": false,
+    "cloud_exe_sha256_not_local_allowlist": "56a609a619d0f0b2b379026f002f3a9cbbea128308bf6c7484cce18841fb6594",
+    "url": "https://github.com/eleancorleone-png/DistillFlow/blob/1f72b86b16c20f840f95fe2a936a7bac5a620061/.github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml",
+    "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155635471/job/151212396475"
+  },
+  "RT": {
+    "commit": "bfe009c5f1fe7e3df2522c9f48b77fa1329e2360",
+    "path": ".github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml",
+    "blob": "0f6f5557a63761b5029daeb375938a7ac00b7cd4",
+    "workflow_sha256": "8296658e49687d301c860ee1705daa498b101700f9b5e108e47d115441f54509",
+    "pins_crlf": {
+      "build.cmd": "2de9b8c844b4c96181a7180e176e98b9c4e69b29a30dd637fab16a14734d0f6a",
+      "probe.cpp": "a78d744ae10d8a46d360ca0730f4576c2e5e88694f66b824c808c8aa586519d2",
+      "monitor.py": "2fc9e6c7ea3de77b492eb70574255b026b3d9d2fe668581cf53378d81c29d66b"
+    },
+    "job": 151214373028,
+    "run": 49156248948,
+    "hosted_only": true,
+    "original_run_authorized": false,
+    "cloud_exe_sha256_not_local_allowlist": "83e4a04dc7a109b0d563d915ace550896f15a647bdff696880afd02405142f77",
+    "url": "https://github.com/eleancorleone-png/DistillFlow/blob/bfe009c5f1fe7e3df2522c9f48b77fa1329e2360/.github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml",
+    "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49156248948/job/151214373028"
+  }
+}

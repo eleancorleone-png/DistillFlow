@@ -1,0 +1,26 @@
+{
+  "revision": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "scope": "Versioned archived comparison gates, not full requirements or executable providers",
+  "source": [
+    {
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Profile-Join-R1-20261212/route.cjs",
+      "blob": "725ef2695836c9a0a5e328f1dd11eae225d8d744"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q03-RT-Composed-R1-20261212/compose.cjs",
+      "blob": "894ad210afd4a3033b78e6eb983e5c63b9eb8427"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q03-RT-Drain-R1-20261212/drain.cjs",
+      "blob": "2febdab3666009304bc722c6725153966152f2f7"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q03-RT-Joined-Shape-R1-20261212/join.cjs",
+      "blob": "9178c9646d574f439f2e18abb0d515c656375435"
+    },
+    {
+      "path": ".handoff/model-tools/w07-offline-parallel-20261212-r1/q03/q03_join.cjs",
+      "blob": "3094feb7e01fc0df4b58baf4b0e04f13845d0bea"
+    }
+  ]
+}

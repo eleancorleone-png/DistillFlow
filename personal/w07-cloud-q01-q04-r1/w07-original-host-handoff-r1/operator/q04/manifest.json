@@ -1,0 +1,287 @@
+{
+  "version": "DF6-W07-Q04-PERSONAL-OPERATOR-R1",
+  "scope": "handoff_metadata_only",
+  "repo": "eleancorleone-png/DistillFlow",
+  "status": "HOLD_LIVE_REGISTRY_NOT_BOUND",
+  "card_utf8_sha256": "2b1772a27ed717af373df579e16e00ec3e83e974cc0d310297d7d3d28ef7fd25",
+  "git_inputs": {
+    "admission": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-candidate-admission-02.json",
+      "sha": "8e0385a222544af2a5f87dc82cf27636c40352fd",
+      "sha256": "14d7249919597829379db37c853b648d1beb8cdaf337f5a002d1d1c2af1684c2",
+      "bytes": 1201
+    },
+    "intake_cold": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/cold-review.json",
+      "sha": "512d17144e34500df9cb2b2af9d25ff5e285c016",
+      "sha256": "48e3701474c05d15728f472e3bfff691b83b68a11216fd9320e1fe4c1e844f22",
+      "bytes": 233
+    },
+    "intake_program": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/commissioning.py",
+      "sha": "34322ef836942ed2bf67b8a90d93a1eddbe6c4b4",
+      "sha256": "f3176df5745d65de0a869ab8e49a9838cf549e0b7050fc8d78b830185ba9a8d7",
+      "bytes": 6345
+    },
+    "intake_contract": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/contract.json",
+      "sha": "5dc1b39899d493b4d71a96c7b7f8abfa5546d692",
+      "sha256": "e8380cc252a3e2daa84dc4335888051df6de765e924606b614c1fd59be8b422f",
+      "bytes": 3372
+    },
+    "hosted_ekw": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-ekw-r1/same-attempt-identity-r2-windows-receipt.json",
+      "sha": "ce8ea29a195318f7bb6cd883ea4f8b312a6813d4",
+      "sha256": "69e452b1a0a797e87aaf19973ad4cc98ed2dfd7eb9835de412fd2351bf160a97",
+      "bytes": 5366
+    },
+    "acl_cold": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/cold-review.json",
+      "sha": "c822bc6b30d3d429bf94998f039cabf88cf60361",
+      "sha256": "81b5221e517a14db6813baf3584c2afd89c286da47e803281e6bea57377a5d81",
+      "bytes": 604
+    },
+    "original_next": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/original-readonly-preflight-next.json",
+      "sha": "0a39089fe8bbb399e3d4db7d4c98d6fdcf2c0e11",
+      "sha256": "2db27bc2cad437bb584279e1b23bbb25d6cb5c9dfed78f41b6dea0f0feb33a23",
+      "bytes": 725
+    },
+    "hosted_acl": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/windows-receipt.json",
+      "sha": "b75faa3c41e61c39b3ca1f769a5b269fd0f32940",
+      "sha256": "436b0c6405b614c64430c9e53d68b4fab262d8b58ed1b1d4dfe1139abb421922",
+      "bytes": 2951
+    },
+    "hosted_restart": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-holder-restart-r1/windows-receipt.json",
+      "sha": "d13d00f0d86f5aba0a0a662a0db19ff1d2eb2833",
+      "sha256": "85b95c26db2f8f18ea80622a5cf974ca0b68366fbd3cddd648810a1c85a5dd41",
+      "bytes": 1806
+    },
+    "hosted_lease": {
+      "commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-test-lease-r1/windows-receipt.json",
+      "sha": "d32a4aa025057ee5bf4db64790be9a41d72ce749",
+      "sha256": "aac3c7bb05ffd7ef00eaefa79c1a8b2e9f2a4a839db69c136d7daf00186d66aa",
+      "bytes": 1458
+    },
+    "observe_work_order": {
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/Q04-custody-observe-one-work-order-R1-20261214.json",
+      "sha": "a21732a1cc0f4c5454db022e95e70d352f5561db",
+      "sha256": "ad7d8fb7eb17a017ae40ef0227cb681e995f86e707f54424ed8c1aaa0ee1f1d6",
+      "bytes": 4030
+    },
+    "activation": {
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "sha": "2f961da101a291754a1ea449a44843b2acc159dc",
+      "sha256": "ba5c32bed60102180afc93aacd29137c16a3e4aa459a48ee2b1ca1546b94b6bf",
+      "bytes": 2171
+    },
+    "disabled": {
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+      "sha": "6f4c95a21af00fe240ee99270371af2501802108",
+      "sha256": "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363",
+      "bytes": 1442
+    },
+    "k_interface": {
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.h",
+      "sha": "f63881631d1c7284e95dbe01d5015f00293accf8",
+      "sha256": "f1b3409878b1f75f434f1b631f57e3fbadb007dbab0e818f5b2cc5b58808ad53",
+      "bytes": 3464
+    },
+    "w_interface": {
+      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "path": ".handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c",
+      "sha": "a44144defc0fc859a1910a742fd4a71aaf1278bd",
+      "sha256": "be46a85b57b09641eedc0d3f73f0efe85c43a0696a4d710c616330934086b4b6",
+      "bytes": 8473
+    }
+  },
+  "snapshot": {
+    "legacy_references_null": [
+      "issuer.principal_ref",
+      "issuer.enrollment_ref",
+      "issuer.trust_anchor_ref",
+      "issuer.grant_ref",
+      "issuer.revocation_head_ref",
+      "issuer.consume_receipt_ref",
+      "issuer.original_readback_ref",
+      "custody.principal_ref",
+      "custody.protected_parent_ref",
+      "custody.seal_authority_ref",
+      "observer.principal_ref",
+      "observer.receipt_ref",
+      "observer.lease_ref",
+      "observer.held_object_ref"
+    ],
+    "live_observations_verified": 0,
+    "ports_bound": 0,
+    "original_host": "not_run",
+    "historical_prior_effect": "unknown",
+    "candidate_admission": "HOLD_CANDIDATE_UNCOMMISSIONED",
+    "previous_attempt_recovery": "original_authoritative_readback_only",
+    "personal_acceptance": false,
+    "formal_acceptance": false
+  },
+  "first_window": {
+    "requires": "explicit owner resume + already authenticated current registry and exact registered objects; otherwise HOLD, no discovery",
+    "operation": "One read-only scoped validation of the live registered roles/current scoped authorization, held protected parent/effective rights and long-lived private sink/independent observer reply. No actual sample, external send, Go, or role launch.",
+    "selector_policy": "Use only an exact already registered object reference supplied by the authenticated current registry. Proposed names and role aliases are never selectors: no name collision probe, account or directory discovery, creation or enablement.",
+    "binding_ref_fields": [
+      "owner_scope_ref",
+      "frozen_release_ref",
+      "host_ref",
+      "boot_ref",
+      "attempt_ref",
+      "registry_ref"
+    ],
+    "ordered_gates": [
+      {
+        "evidence_refs": [
+          "registration",
+          "issuer",
+          "owner_scope_valid",
+          "revocation_head",
+          "valid_window",
+          "prior_outcome_readback"
+        ],
+        "gate": "R1.current_registration",
+        "missing": "HOLD_CURRENT_GRANT_UNBOUND"
+      },
+      {
+        "evidence_refs": [
+          "custodian",
+          "observer",
+          "executor",
+          "role_provisioning",
+          "actual_ordinary_distinct_identities",
+          "observer_readonly"
+        ],
+        "gate": "R2.K_and_W_role_roster",
+        "missing": "HOLD_ACTIVE_CUSTODY_OR_OBSERVER_UNBOUND"
+      },
+      {
+        "evidence_refs": [
+          "protected_parent",
+          "source_lease",
+          "held_parent_identity",
+          "unnamed_stream",
+          "no_writer_or_alias",
+          "effective_rights",
+          "leaf_delete_denied",
+          "parent_delete_child_denied"
+        ],
+        "gate": "R3.protected_parent_and_source_lease",
+        "missing": "HOLD_PROTECTED_PARENT_OR_EFFECTIVE_RIGHTS_UNBOUND"
+      },
+      {
+        "evidence_refs": [
+          "private_sink",
+          "independent_observer_reply",
+          "durable_originals",
+          "latest_head",
+          "retained_after_exit",
+          "recovery_readback"
+        ],
+        "gate": "R4.private_receipt_sink_and_observer_reply",
+        "missing": "HOLD_PRIVATE_ARCHIVE_OR_OBSERVER_ROUTE_UNBOUND"
+      }
+    ],
+    "absent_or_uncertain": "first applicable HOLD; only authoritative readback of same historical attempt; no new effect",
+    "intake_ceiling": "HOLD_REFERENCES_ONLY_NOT_AUTHENTICATED, exit 79; claimed refs never prove origin, freshness or authorization",
+    "dispatch": false,
+    "sample_reads": 0,
+    "role_launch": false,
+    "writes": false,
+    "retry": false,
+    "auto_resume": false,
+    "legacy_auto_fill": false,
+    "synthetic_import": false
+  },
+  "future_only_after_distinct_approval": [
+    "If missing: review an exact new role/registry, storage, protection and recovery delta with independent cold review, scoped authorization, expiry and reversible cleanup. No provisioning from labels.",
+    "New attempt: bind released candidate and roles; authorize actual-use, consume once, capture, retain sealed original in protected non-journal storage, read only with independent W lease, archive and verify private reply. Not authorized by this handoff.",
+    "Read back before any authorized scope retirement and cleanup. Never pre-fill consume or observer receipts. Real candidate launch remains separate."
+  ],
+  "new_attempt_outputs": [
+    "held_original_file_and_stream",
+    "authentic_current_observer_lease",
+    "independent_originals_private_readback"
+  ],
+  "required_unbound_ports": [
+    {
+      "symbol": "df_q04_k_verify_capture_origin_r1",
+      "source": "k_interface",
+      "state": "unbound",
+      "requires": "Authenticate held process, role/image, stream, active scope and expected hash from protected prior registration at ENTRY and AFTER."
+    },
+    {
+      "symbol": "df_q04_k_claim_capture_once_r1",
+      "source": "k_interface",
+      "state": "unbound",
+      "requires": "Atomic one-use protected read, all writer copies closed, exclusive dedicated reader, private path and enforced bound."
+    },
+    {
+      "symbol": "df_q04_k_read_raw_eof_once_r1",
+      "source": "k_interface",
+      "state": "unbound",
+      "requires": "Single deadline-bounded transaction on held stream, cap 34, exact 33 bytes plus real EOF; preserve failures privately; no retry."
+    },
+    {
+      "symbol": "df_q04_read33_acquire_verified_lease_r1",
+      "source": "w_interface",
+      "state": "unbound",
+      "requires": "Independent W process and primary token, sealed same object and unnamed stream, noninheritable synchronous read-only independent cursor at zero; no writers or delete rights."
+    },
+    {
+      "symbol": "df_q04_read33_confirm_verified_lease_r1",
+      "source": "w_interface",
+      "state": "unbound",
+      "requires": "After read reconfirm current same-attempt object and lease independently, with no reopen or second read."
+    }
+  ],
+  "nontransferable_hosted_evidence": {
+    "do_not_join": true,
+    "ekw": {
+      "run": "49153526262",
+      "real_pipe_eof_win32": 109,
+      "emitter_primary": true,
+      "observer_primary": false,
+      "exclusive_writer": false,
+      "same_33_byte_hash_across_fixture_roles": true,
+      "matches_disabled_sample_sha256": false
+    },
+    "acl": {
+      "run": "49156157114",
+      "open_existing_win32_5": 22,
+      "ordinary_roles": 2,
+      "sharing": "ReadWrite|Delete",
+      "cross_admin_resistance": false
+    },
+    "lease": {
+      "run": "49154297670",
+      "marker_only_tests": 17
+    },
+    "holder": {
+      "run": "49155016772",
+      "retained_newer_pin_full_target_rollback": "HOLD_HEAD_CONFLICT",
+      "counterexample_when_caller_pin_also_rolled_back": "READBACK_ONLY",
+      "host_restart": false
+    }
+  },
+  "optional_cloud_delta": "W only: retained primary token before first execution + read-only observer over a fresh inert object and retained process terminal binding. Not a second E/K attempt. Does not bind issuer, seal or live lease."
+}

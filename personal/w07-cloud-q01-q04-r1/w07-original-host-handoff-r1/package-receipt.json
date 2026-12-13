@@ -1,0 +1,16 @@
+{
+  "artifact": "W07-Original-Host-Handoff-R1.zip",
+  "sha256": "6bb02858bc90032330c2003254d7acda65b22cebe8427e661789fac73d794b0d",
+  "size_bytes": 190409,
+  "listed_content_files": 102,
+  "zip_files": 103,
+  "snapshot": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+  "preflight_pinned_archive_inputs": 14,
+  "windows_workpack_check": 49157868247,
+  "native_W_fixture": 49157994232,
+  "exact_zip_extracted_and_verified": true,
+  "tamper_and_missing_refused": true,
+  "original_host": "not_run",
+  "dispatch_authorized": false,
+  "personal_acceptance": false
+}

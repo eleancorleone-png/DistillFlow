@@ -1,0 +1,94 @@
+{
+  "passed_runs": [
+    {
+      "job": "q03-passive",
+      "job_id": 151219528964,
+      "rows": [
+        {
+          "checks": [
+            {
+              "acquire": false,
+              "build_matches_reference": true,
+              "decision": "HOLD",
+              "etw_called": false,
+              "lane": "FILE",
+              "native_machine": 34404,
+              "native_x64": true,
+              "one_shot_grant_verified": false,
+              "process_bits": 64,
+              "process_machine": 0,
+              "python": [
+                3,
+                12,
+                10
+              ],
+              "qpc_frequency": 10000000,
+              "reference_build": 26100,
+              "reported_build": 26100,
+              "retry": false,
+              "source_commit": "1f72b86b16c20f840f95fe2a936a7bac5a620061",
+              "source_permissions_verified": false,
+              "system": "win32",
+              "workflow_readback": "not_supplied"
+            },
+            {
+              "acquire": false,
+              "build_matches_reference": true,
+              "decision": "HOLD",
+              "etw_called": false,
+              "lane": "RT",
+              "native_machine": 34404,
+              "native_x64": true,
+              "one_shot_grant_verified": false,
+              "process_bits": 64,
+              "process_machine": 0,
+              "python": [
+                3,
+                12,
+                10
+              ],
+              "qpc_frequency": 10000000,
+              "reference_build": 26100,
+              "reported_build": 26100,
+              "retry": false,
+              "source_commit": "bfe009c5f1fe7e3df2522c9f48b77fa1329e2360",
+              "source_permissions_verified": false,
+              "system": "win32",
+              "workflow_readback": "not_supplied"
+            }
+          ],
+          "cleanup": true,
+          "commit": "62c0769a532cffac51898860171dcb4b4e754922",
+          "pins_sha256": "04d90e21a1ade859357f8d32965b18ef6dd12eae8b961df65e8f5e570b1a20c2",
+          "run": "49157868247",
+          "scope": "hosted_only_no_etw",
+          "source_sha256": "e8cf2bc88bd3efe1a4fa8db4e10155f5554055c2972e8e74ad93e1a04e478f7a"
+        }
+      ],
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49157868247"
+    },
+    {
+      "job": "verify-read-only",
+      "job_id": 151219529362,
+      "rows": [
+        {
+          "cleanup": "workdir_absent",
+          "commit": "62c0769a532cffac51898860171dcb4b4e754922",
+          "controls": 4,
+          "dispatch_authorized": false,
+          "original_host": "not_run",
+          "run": "49157868247",
+          "synthetic_only": true,
+          "verifier_sha256": "42321b2bccdfdb54e421d4e2c12caf0411f252cadad36f3a3301d1457c719c9c"
+        }
+      ],
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49157868247"
+    }
+  ],
+  "prior_wrapper_failure": {
+    "kind": "CI propagated expected last rejected-control exit; positive verification marker existed; R2 made wrapper exit explicit",
+    "original_host": "not_run",
+    "run_id": "49157790995"
+  },
+  "scope": "hosted_WINDOWS_only"
+}

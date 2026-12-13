@@ -1,0 +1,516 @@
+{
+  "files": [
+    {
+      "bytes": 3316,
+      "path": "START-HERE.md",
+      "sha256": "68307ca4d8aa26bde4ee5ffdd29cbd653756b4c4bb78b45cb6b2958583ea2148"
+    },
+    {
+      "bytes": 1529,
+      "path": "Verify-Workpack.ps1",
+      "sha256": "42321b2bccdfdb54e421d4e2c12caf0411f252cadad36f3a3301d1457c719c9c"
+    },
+    {
+      "bytes": 1652,
+      "path": "Verify-Workpack.py",
+      "sha256": "3576fa30bd2c7eeb96db1650f55644b9021381fc830a555e25798c1f66789c25"
+    },
+    {
+      "bytes": 965,
+      "path": "cloud-proof/SCOPE.md",
+      "sha256": "33ad9a2b153c1a06cd3e9ecd5b173eb8c8198762154e69fe3ec1bb375cd1873d"
+    },
+    {
+      "bytes": 3180,
+      "path": "cloud-proof/hosted-preflight-verifier.json",
+      "sha256": "a4358a97ad2320ff5c6860a4d57fb02359b0949d1bfd51be9f949681b6cf12ce"
+    },
+    {
+      "bytes": 2755,
+      "path": "cloud-proof/q04-w-primary-windows-receipt.json",
+      "sha256": "7b3332e3eb048c4be47381b6998710c3272c515980e3df6d858f1bad78188302"
+    },
+    {
+      "bytes": 4260,
+      "path": "operator/CONTROLLED-REPRO.md",
+      "sha256": "d32df16b3ec3d31e2a14fdf42bb3f769a1c9d9bc57fb7a5c625be2ff397992cf"
+    },
+    {
+      "bytes": 1940,
+      "path": "operator/q01/OPERATOR.md",
+      "sha256": "035a9e1e33816cb277fa58c6e1bec6622eb8038f1be8f46ac389c89e993cbadc"
+    },
+    {
+      "bytes": 4859,
+      "path": "operator/q01/manifest.json",
+      "sha256": "527435c1632adbf22345046675ca67df1f1df399c32588bc9ea69e09f832073d"
+    },
+    {
+      "bytes": 2811,
+      "path": "operator/q04/README.md",
+      "sha256": "2b1772a27ed717af373df579e16e00ec3e83e974cc0d310297d7d3d28ef7fd25"
+    },
+    {
+      "bytes": 12370,
+      "path": "operator/q04/manifest.json",
+      "sha256": "5601c4c6707d37021ddc09e0661a8a0f5b18c28f939d6a49f29ca2e112183399"
+    },
+    {
+      "bytes": 20934,
+      "path": "snapshot/.github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml",
+      "sha256": "aaa6c57feb81b80257dfdf49bb73d3a3ae3f5b1dedddec19daccd591875e0169"
+    },
+    {
+      "bytes": 30575,
+      "path": "snapshot/.github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml",
+      "sha256": "8296658e49687d301c860ee1705daa498b101700f9b5e108e47d115441f54509"
+    },
+    {
+      "bytes": 5981,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc",
+      "sha256": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5"
+    },
+    {
+      "bytes": 2958,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D1-20261212/receipt.json",
+      "sha256": "c8257830bbaa1c1fa866f846307450a071abb2e1118778b60e5a7484770ccacf"
+    },
+    {
+      "bytes": 2828,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D2-20261212/independent-evidence-field-map.json",
+      "sha256": "2ab041865768abf5d5e827b77c99c132169521ad75a33d53c9e2955b2b361295"
+    },
+    {
+      "bytes": 3025,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D2-20261212/read_window.inc",
+      "sha256": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4"
+    },
+    {
+      "bytes": 3417,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D2-20261212/receipt.json",
+      "sha256": "ab736a1783a69f71859c3abf73f6c516583708da35ba0a0e84e4e1d2dfffffb7"
+    },
+    {
+      "bytes": 1206,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D2-20261212/store-boundary-cold-review.json",
+      "sha256": "a6150be6511c35889934ed115ce818729875866dd276bce581ae8d8c6be415d7"
+    },
+    {
+      "bytes": 1529,
+      "path": "snapshot/.handoff/checkpoints/Q01-Commissioned-D2-20261212/windows-object-receipt.md",
+      "sha256": "10a82c92f673782f133e262525bcddac10bd04ef6a57d96ca20d58f72ce1e1da"
+    },
+    {
+      "bytes": 4030,
+      "path": "snapshot/.handoff/checkpoints/Q04-custody-observe-one-work-order-R1-20261214.json",
+      "sha256": "ad7d8fb7eb17a017ae40ef0227cb681e995f86e707f54424ed8c1aaa0ee1f1d6"
+    },
+    {
+      "bytes": 2171,
+      "path": "snapshot/.handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "sha256": "ba5c32bed60102180afc93aacd29137c16a3e4aa459a48ee2b1ca1546b94b6bf"
+    },
+    {
+      "bytes": 2314,
+      "path": "snapshot/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-R1.json",
+      "sha256": "c038a68adf1f8151785d5df8288146a068c29002d6d61bce17af877b5b9fef1c"
+    },
+    {
+      "bytes": 768,
+      "path": "snapshot/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-cold-review-R1.json",
+      "sha256": "4bc57c602d2e2c3258833830b4644763dc1d0d0f1ee5cb65aa9759f45f69df14"
+    },
+    {
+      "bytes": 1442,
+      "path": "snapshot/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-personal-commissioning-pending-R1.json",
+      "sha256": "14ce72f870d5ed0465099e34a6ce12dd99b451e3c243d75d380806dd91bc2363"
+    },
+    {
+      "bytes": 854,
+      "path": "snapshot/.handoff/model-tools/q01-terminal-intake-r1/cold-review.json",
+      "sha256": "5537fccaf989674cfb3e5a96ea7742f2ced5abc0a0b3e5b808b0e13b781db55e"
+    },
+    {
+      "bytes": 3136,
+      "path": "snapshot/.handoff/model-tools/q01-terminal-intake-r1/replay.py",
+      "sha256": "1fa272da72c503916f1e69be9738d7b17461d45e307aea9cae695ae7dd9e164a"
+    },
+    {
+      "bytes": 1908,
+      "path": "snapshot/.handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py",
+      "sha256": "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa"
+    },
+    {
+      "bytes": 3464,
+      "path": "snapshot/.handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.h",
+      "sha256": "f1b3409878b1f75f434f1b631f57e3fbadb007dbab0e818f5b2cc5b58808ad53"
+    },
+    {
+      "bytes": 8473,
+      "path": "snapshot/.handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c",
+      "sha256": "be46a85b57b09641eedc0d3f73f0efe85c43a0696a4d710c616330934086b4b6"
+    },
+    {
+      "bytes": 3117,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-fixture-join-r1/receipt.json",
+      "sha256": "545337137d538d573213a78fcc06f756e98aa536bee4e14782c4e4cb56411402"
+    },
+    {
+      "bytes": 1129,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-joined-r3/backend-inventory.json",
+      "sha256": "e39defc16eebe6f8fee70bb819449c7aaa2ec60c2f24a508671ad0ffeb7e2c25"
+    },
+    {
+      "bytes": 2561,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-joined-r3/windows-receipt.json",
+      "sha256": "37d2398acfd7fae3b21fa49c915907010342de5d51fa5c2b572dbe01521adff8"
+    },
+    {
+      "bytes": 304,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/cold-review.json",
+      "sha256": "dd8e1f0bb610c0c30502c59b248507b372043f346897c34aef9ed0bf2f1b29e9"
+    },
+    {
+      "bytes": 4758,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/contract.json",
+      "sha256": "6cefbd30a2979947dd15bd460ccbbfa0d904095f9bb2da7289d82d319f77c438"
+    },
+    {
+      "bytes": 3095,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/inventory.py",
+      "sha256": "0128786f14c60b6583af25c458ab8d572dba9956528b95ef10b8e4e5e98e8a59"
+    },
+    {
+      "bytes": 1098,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/receipt.json",
+      "sha256": "4563b8268151aea0268e7b7f566581a391740e42daef32c2fc400705f0e3e927"
+    },
+    {
+      "bytes": 3189,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/test_inventory.py",
+      "sha256": "e709e0f7b85b06718afbf62b400b185ea21ba9e32dd05b1d1d66f6b53e80698b"
+    },
+    {
+      "bytes": 280,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/cold-review.json",
+      "sha256": "825dde3997695b19441ed874974eb2df65c021af22d26a6ded1e49c82764a2e6"
+    },
+    {
+      "bytes": 2285,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-restart-check-r1/receipt.json",
+      "sha256": "d877b24176cdb649b0c53e6bf8ba31b2b9a2220c939294d8607cd16be4e45877"
+    },
+    {
+      "bytes": 6773,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-terminal-store-r1/windows-probe.py",
+      "sha256": "d8c35d10e8c786f8a4650ec6875aa73e2d65a6d5081d7c604aeea88d8840ee41"
+    },
+    {
+      "bytes": 1399,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q01-terminal-store-r1/windows-receipt.json",
+      "sha256": "b428bd668f9792d9862646192ebbc458aca28dae65251ef5dbc849b8514a2121"
+    },
+    {
+      "bytes": 1489,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-buffer-transfer-r1/windows-receipt.json",
+      "sha256": "4827724941951b9b4975c801e53f8343af7ff8ec22f7550e67d4f564c6fcf23b"
+    },
+    {
+      "bytes": 2790,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-held-etl-receipt-r1.json",
+      "sha256": "4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb"
+    },
+    {
+      "bytes": 2170,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-kernel-schema-r1/windows-receipt.json",
+      "sha256": "bf1b7268bdfe83d06c9bf85ba746a52808beb11bf7a737284097ab631130244e"
+    },
+    {
+      "bytes": 3701,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-owner-handoff-r1/README.md",
+      "sha256": "73c5a9c77065ba0f4523d4a1f131c3c133ad27739e7da15b4b1940ff5f82e8d2"
+    },
+    {
+      "bytes": 3778,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-owner-handoff-r1/owner.py",
+      "sha256": "222bb1e8339e1466b1001027c18315e6084dff5c285b7d82242eb203974526a7"
+    },
+    {
+      "bytes": 618,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-owner-handoff-r1/receipt.json",
+      "sha256": "be76475487d4c993045f3b3fb712ae658306d979fb75e3f37b32a46d6168942d"
+    },
+    {
+      "bytes": 2522,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-owner-handoff-r1/test_handoff.py",
+      "sha256": "8cd24407895756848da1011600fdb1d290e9cf6d84841800902f1814056ed51d"
+    },
+    {
+      "bytes": 303,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/cold-review.json",
+      "sha256": "dcd68ded3bf8ec89a2c2e122a86b4980a27e8a65582c63f841c1a08ebe00d88b"
+    },
+    {
+      "bytes": 1625,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/receipt.json",
+      "sha256": "f1e84edeca8d3891be23ccc9520f021a21eb129c5761f13fcbb6628802cd7914"
+    },
+    {
+      "bytes": 2784,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/README.md",
+      "sha256": "76b47c7fe9953cb494605622fb0942f5f4e387b994c4e4ea60b0127744be6b25"
+    },
+    {
+      "bytes": 230,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/cold-review.json",
+      "sha256": "a73b0fd968dcdf45e5cf4b97d3c30c954952b980a8d7e71f3f8e481b4fe1bcff"
+    },
+    {
+      "bytes": 5485,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/readiness.py",
+      "sha256": "ae22599140a3cb1897cbf7c203db90954cf7cd69392152d6fafc500bbf5b61bc"
+    },
+    {
+      "bytes": 911,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/receipt.json",
+      "sha256": "bdadf170a830da7e2a25409af481d744abd100324e15adb517f6236b8b1bc564"
+    },
+    {
+      "bytes": 3319,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/test_readiness.py",
+      "sha256": "3b8d7bb7648bcfe9564ef2b1d01d6ba6df234abe5a30d249dd5b191d9c4339cb"
+    },
+    {
+      "bytes": 1750,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-readiness-r1/windows-receipt.json",
+      "sha256": "1e17527205bad1f1bcac2f812e9683e036cf136a9dbf75ed82cd44c6f00fa30b"
+    },
+    {
+      "bytes": 1201,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/windows-sdk-parity-receipt.json",
+      "sha256": "144b89aa9f737dfb08960e66248a668f6aaa4f0efbc6827d4c6aacd0547bd14c"
+    },
+    {
+      "bytes": 599,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/cold-review.json",
+      "sha256": "36e5711f915f28933c27e99239b1d1a1bac32f96f126a278c6f5f479aa49b91b"
+    },
+    {
+      "bytes": 14209,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/probe.cpp",
+      "sha256": "e998a9f53f19dbf26596ff23ababb6a51e5c49c7f723e7b800af20cf007144f0"
+    },
+    {
+      "bytes": 2285,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/windows-receipt.json",
+      "sha256": "1c5baba27f0061b4769a3f22e4ef8f6ce317cbcb7c785e3ad1971496511e4bc0"
+    },
+    {
+      "bytes": 2117,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/FILE.json",
+      "sha256": "c1240da2bd19bc116863e4f50904cb795eb4c8f72329ebc50d331d7d0ab9725b"
+    },
+    {
+      "bytes": 2181,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/README.md",
+      "sha256": "cf9938a36cf7c3fda8f3a0ff87809d2a44bcc720bd353eaa06f37540ad448e00"
+    },
+    {
+      "bytes": 3204,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/RT.json",
+      "sha256": "b4170ea1025e11b698981b211f5b835a9243af1e18c4c2370429dacb69017374"
+    },
+    {
+      "bytes": 362,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/cold-review.json",
+      "sha256": "9189b8b9acd652515c1fa75e34ee065e9abfbafad5aa8999b34bed4d10aa2c2c"
+    },
+    {
+      "bytes": 942,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/contract-index.json",
+      "sha256": "5de82b828773a14edb118f0f9b9ab80735720161a258cfce30bde29ba9a5ed18"
+    },
+    {
+      "bytes": 13882,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/preflight.py",
+      "sha256": "8d55a4e36d618b204a655c4be4038cd7f7cd15778b5ae5f7ee0223ce79df17dd"
+    },
+    {
+      "bytes": 8293,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-native-handoff-r1/receipt.json",
+      "sha256": "6911b481ad0aad46b985b01ea216b0c1c555441daa6ae32614ce6d6707acb08a"
+    },
+    {
+      "bytes": 4527,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/FILE-CARD.md",
+      "sha256": "7331e9f6ab1076fac654f11320132a4d4a1f9208cb911f206812606492cb6bbc"
+    },
+    {
+      "bytes": 2117,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/FILE.json",
+      "sha256": "c1240da2bd19bc116863e4f50904cb795eb4c8f72329ebc50d331d7d0ab9725b"
+    },
+    {
+      "bytes": 2181,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/README.md",
+      "sha256": "cf9938a36cf7c3fda8f3a0ff87809d2a44bcc720bd353eaa06f37540ad448e00"
+    },
+    {
+      "bytes": 4953,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/RT-CARD.md",
+      "sha256": "11a739fde42c73e31860d23c5d277f18369b27b312ae940a44c31929ae3d0da3"
+    },
+    {
+      "bytes": 3204,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/RT.json",
+      "sha256": "b4170ea1025e11b698981b211f5b835a9243af1e18c4c2370429dacb69017374"
+    },
+    {
+      "bytes": 2478,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/card-checks.json",
+      "sha256": "766e0ccd4573e73476e20f729ccd8d1bc9a1528a08199b2fc1fcbd6d374a4bdf"
+    },
+    {
+      "bytes": 942,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/contract-index.json",
+      "sha256": "5de82b828773a14edb118f0f9b9ab80735720161a258cfce30bde29ba9a5ed18"
+    },
+    {
+      "bytes": 2479,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/passive.py",
+      "sha256": "e8cf2bc88bd3efe1a4fa8db4e10155f5554055c2972e8e74ad93e1a04e478f7a"
+    },
+    {
+      "bytes": 2193,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/pins.json",
+      "sha256": "04d90e21a1ade859357f8d32965b18ef6dd12eae8b961df65e8f5e570b1a20c2"
+    },
+    {
+      "bytes": 13882,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-return-cards-r1/preflight.py",
+      "sha256": "8d55a4e36d618b204a655c4be4038cd7f7cd15778b5ae5f7ee0223ce79df17dd"
+    },
+    {
+      "bytes": 576,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/cold-review.json",
+      "sha256": "e64a123561872d0dde3e43fa6f41fada4a91d252c6acb02abc26158a4d73f591"
+    },
+    {
+      "bytes": 7645,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/monitor.py",
+      "sha256": "335d572582ee6f435c4306514d0db2eb2db17122c7deaac1ae99bc968a585e47"
+    },
+    {
+      "bytes": 14798,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/probe.cpp",
+      "sha256": "828fd6c54b9d46828be6c2b9bdc6394396e29f9e3e78e5bec8e811f1a656c2a7"
+    },
+    {
+      "bytes": 3373,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/windows-receipt.json",
+      "sha256": "7830954ce5c08feac8ba4984a6e2f1a7f2895bb4ca8134fbf4488f1c9cdef2df"
+    },
+    {
+      "bytes": 1201,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-candidate-admission-02.json",
+      "sha256": "14d7249919597829379db37c853b648d1beb8cdaf337f5a002d1d1c2af1684c2"
+    },
+    {
+      "bytes": 233,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/cold-review.json",
+      "sha256": "48e3701474c05d15728f472e3bfff691b83b68a11216fd9320e1fe4c1e844f22"
+    },
+    {
+      "bytes": 6345,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/commissioning.py",
+      "sha256": "f3176df5745d65de0a869ab8e49a9838cf549e0b7050fc8d78b830185ba9a8d7"
+    },
+    {
+      "bytes": 3372,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/contract.json",
+      "sha256": "e8380cc252a3e2daa84dc4335888051df6de765e924606b614c1fd59be8b422f"
+    },
+    {
+      "bytes": 4401,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/receipt.json",
+      "sha256": "53c91bf3a6831fc6092d4bacedc6fa4c5d7ececb277bbdfd65b66332be54a734"
+    },
+    {
+      "bytes": 3737,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-commissioning-intake-r1/test_import.py",
+      "sha256": "f33cafc03aba896b37a20a314c6fab7a5570b2b7fa6c56d3c6a646e4fdce3d56"
+    },
+    {
+      "bytes": 5366,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-ekw-r1/same-attempt-identity-r2-windows-receipt.json",
+      "sha256": "69e452b1a0a797e87aaf19973ad4cc98ed2dfd7eb9835de412fd2351bf160a97"
+    },
+    {
+      "bytes": 604,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/cold-review.json",
+      "sha256": "81b5221e517a14db6813baf3584c2afd89c286da47e803281e6bea57377a5d81"
+    },
+    {
+      "bytes": 725,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/original-readonly-preflight-next.json",
+      "sha256": "2db27bc2cad437bb584279e1b23bbb25d6cb5c9dfed78f41b6dea0f0feb33a23"
+    },
+    {
+      "bytes": 2951,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-held-acl-win-r1/windows-receipt.json",
+      "sha256": "436b0c6405b614c64430c9e53d68b4fab262d8b58ed1b1d4dfe1139abb421922"
+    },
+    {
+      "bytes": 1806,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-holder-restart-r1/windows-receipt.json",
+      "sha256": "85b95c26db2f8f18ea80622a5cf974ca0b68366fbd3cddd648810a1c85a5dd41"
+    },
+    {
+      "bytes": 1458,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-test-lease-r1/windows-receipt.json",
+      "sha256": "aac3c7bb05ffd7ef00eaefa79c1a8b2e9f2a4a839db69c136d7daf00186d66aa"
+    },
+    {
+      "bytes": 1596,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/q04-worker-restart-r1/windows-receipt.json",
+      "sha256": "b2a038dd280d4b76ed8622bc9ec533ef886336f23732544654aeca060256c21f"
+    },
+    {
+      "bytes": 2592,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/README.md",
+      "sha256": "4d61220ac93bf8c26c5fd33ecd37c49446410f635bc64af68e49e427256f4893"
+    },
+    {
+      "bytes": 4029,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/baseline-report.json",
+      "sha256": "74874f05573a94cdc1803d6c1538ab2a42368ce2bfdf1906b59fc7fd2ccf5a58"
+    },
+    {
+      "bytes": 286,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/cold-review.json",
+      "sha256": "2aacc55870f7c794d288315f90c4dcaa063e9759c4d7828a36f7045ba7cea3d0"
+    },
+    {
+      "bytes": 3075,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/pins.json",
+      "sha256": "831f21a10b46d92c90c952e0d1008925ac88cee89430e730163b759303e2bd9c"
+    },
+    {
+      "bytes": 3496,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/preflight.py",
+      "sha256": "04d468b2b894d56ae2e16dc83d12c7fbafbd60b5ab54e5625fe197ca003dd5bf"
+    },
+    {
+      "bytes": 174,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/test-receipt.json",
+      "sha256": "8c5cb4d9dff859966833e1e3d39da962db5132b843e4998df0f23369c49844b1"
+    },
+    {
+      "bytes": 1914,
+      "path": "snapshot/personal/w07-cloud-q01-q04-r1/w07-personal-preflight-r1/test_preflight.py",
+      "sha256": "e588e3f80e6af2d4f8bdfe29ddd3bfe66a76aae33fb6180d8728674eefb84716"
+    }
+  ],
+  "name": "W07-Original-Host-Handoff-R1",
+  "source_commit": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145"
+}

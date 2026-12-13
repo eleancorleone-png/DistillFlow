@@ -1,0 +1,57 @@
+{
+  "task": "Q01-ORIGINAL-HANDOFF-R1",
+  "repository": "eleancorleone-png/DistillFlow",
+  "ref": "7f6aad7ef06b73b7e45fb3bf6e884a896635d145",
+  "contract_archive_ref": "8fd0b3f644937bafbc4b5702e3eef5a8fafd56be",
+  "sha256": {
+    ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-R1.json": "c038a68adf1f8151785d5df8288146a068c29002d6d61bce17af877b5b9fef1c",
+    ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-cold-review-R1.json": "4bc57c602d2e2c3258833830b4644763dc1d0d0f1ee5cb65aa9759f45f69df14",
+    ".handoff/model-tools/q01-terminal-intake-r1/cold-review.json": "5537fccaf989674cfb3e5a96ea7742f2ced5abc0a0b3e5b808b0e13b781db55e",
+    ".handoff/model-tools/q01-terminal-intake-r1/replay.py": "1fa272da72c503916f1e69be9738d7b17461d45e307aea9cae695ae7dd9e164a",
+    ".handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py": "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa",
+    "personal/w07-cloud-q01-q04-r1/q01-joined-r3/backend-inventory.json": "e39defc16eebe6f8fee70bb819449c7aaa2ec60c2f24a508671ad0ffeb7e2c25",
+    "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/cold-review.json": "dd8e1f0bb610c0c30502c59b248507b372043f346897c34aef9ed0bf2f1b29e9",
+    "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/contract.json": "6cefbd30a2979947dd15bd460ccbbfa0d904095f9bb2da7289d82d319f77c438",
+    "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/inventory.py": "0128786f14c60b6583af25c458ab8d572dba9956528b95ef10b8e4e5e98e8a59",
+    "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/receipt.json": "4563b8268151aea0268e7b7f566581a391740e42daef32c2fc400705f0e3e927",
+    "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/test_inventory.py": "e709e0f7b85b06718afbf62b400b185ea21ba9e32dd05b1d1d66f6b53e80698b"
+  },
+  "archive_11_pins_at": "personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/contract.json#/archive_sha256",
+  "archive_11_blob_ids_equal_across_refs": true,
+  "read_only_rehearsal": {
+    "scope": "explicit, optional metadata smoke only; trusted exact LF snapshot, offline Python 3.10+, no host input",
+    "cli": "python -I -B -S -",
+    "stdin_ascii": "from pathlib import Path\nfrom hashlib import sha256\nimport json,sys\ndef raw(path,pin):\n    with Path(path).open(\"rb\") as f:\n        b=f.read(65537)\n    if len(b)>65536 or sha256(b).hexdigest()!=pin: raise SystemExit(\"HOLD: source drift\")\n    return b\ni,t={},{}\np=\"personal/w07-cloud-q01-q04-r1/q01-original-inventory-r1/\"\nexec(raw(p+\"inventory.py\",\"0128786f14c60b6583af25c458ab8d572dba9956528b95ef10b8e4e5e98e8a59\"),i)\nexec(raw(\".handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py\",\"2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa\"),t)\nc=raw(p+\"contract.json\",i[\"CONTRACT\"])\na={k:raw(k,v) for k,v in json.loads(c)[\"archive_sha256\"].items()}\nx=i[\"inspect\"](c,a)\ny=t[\"inspect\"](None,None,None)\nprint(json.dumps(dict(inventory=x,terminal=y),sort_keys=True))\nsys.exit(79)",
+    "expected_exit": 79,
+    "inventory": "REFERENCE_AND_FIXTURES_ONLY",
+    "terminal": "missing_expected_pin",
+    "not_for_replay": "replay.py compiles a synthetic C fixture, not an original-host operator entry"
+  },
+  "private_review": {
+    "status": "HOLD_NO_LINK",
+    "cli_for_private_evidence": null,
+    "inventory_api": "inventory.inspect(contract_bytes, pinned_archive_bytes_by_path, originals={'root':root_bytes,'history':history_bytes}, retained={'root':prior_root_digest32,'history':prior_history_digest32})",
+    "terminal_api": "terminal_intake.inspect(raw_116, raw_sender_ack, terminal_intake.Expected(nonce16, prior_terminal_digest32, prior_sender_ack_digest32))",
+    "source_policy": "Only from previously authorized custody, same attempt and generation, prior pins retained separately; no private bytes on CLI, in logs or public archive. No self-derived pins. Equality is not authority.",
+    "current_authority": "unverified",
+    "history": "UNKNOWN",
+    "linked_sealed_backend": "not_found_in_checked_public_evidence",
+    "unresolved": [
+      "q01_commissioned::d1::sealed::acquire",
+      "q01_commissioned::d1::sealed::consume",
+      "q01_commissioned::d1::sealed::read_current",
+      "q01_commissioned::d1::sealed::terminal",
+      "q01_commissioned::d1::sealed::finish"
+    ],
+    "existing_attempt": "read-only reconciliation, no reissue",
+    "authenticated_genesis": "prepare first enrollment separately, no prior terminal required, no effects",
+    "unknown": "HOLD; no enrollment or resend"
+  },
+  "hosted_next": "NO_DISTINCT_QUALIFICATION_TEST_BEFORE_NEW_AUTHENTICATED_INPUT",
+  "original_host": "not_run",
+  "auto_execute": false,
+  "dispatch": false,
+  "retry": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
