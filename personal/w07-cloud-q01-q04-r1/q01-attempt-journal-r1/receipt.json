@@ -1,0 +1,86 @@
+{
+  "Windows_execution": false,
+  "actual_independence": false,
+  "body_sha256": "31c3a340943e691fdcd1cb26bb5af42a5474d7123ff601f7ac594f6ed5ad7265",
+  "case_results": [
+    {
+      "attempt": "6301e70f937741fe9b42d3d155706018",
+      "case": "test_ambiguous_claim_readback",
+      "file_effects": 0,
+      "frame_sha256": "85f5c746082f1d09a2ef19b55a2fcebea0462d6849b4b5505add070e34c3daa8",
+      "raw_ack_hex": null,
+      "state": "CLAIMED"
+    },
+    {
+      "attempt": "4a63c9684f5645a888cbd205d1639aaa",
+      "case": "test_concurrent_claims",
+      "file_effects": 1,
+      "frame_sha256": "fc6a299658e3e555e6b41a13ea4345d2adde3c967cf1dd6c5790caf39f13e878",
+      "raw_ack_hex": "444651303152322d41434b3a66633661323939363538653365353535653662343161313365613433343564326164646533633936376366316464366335373930636166333966313365383738",
+      "state": "ACKED"
+    },
+    {
+      "attempt": "cec28bbc05c64336bb355de67f987f63",
+      "case": "test_conflicts_no_claim",
+      "file_effects": 0,
+      "frame_sha256": "7e21511cdd63827cbdfec99c0e8b7664c331723ebce44a601fd26cff6a010812",
+      "raw_ack_hex": null,
+      "state": "PREPARED"
+    },
+    {
+      "attempt": "858f0b04ebfe42688c1f456e3da1275b",
+      "case": "test_crash_after_claim",
+      "file_effects": 0,
+      "frame_sha256": "2be2a0ba0c8f0ec635d42ff5869a1c2ad841d736d4fe43fabdf31c4df3c5313a",
+      "raw_ack_hex": null,
+      "state": "CLAIMED"
+    },
+    {
+      "attempt": "07ac78b85da44e79be955067a736259b",
+      "case": "test_exact_reconciliation",
+      "file_effects": 1,
+      "frame_sha256": "91b703fc07f8bfffedf6993dc9ca08f2f55ba5ed8bdf18849302a80575dcda3f",
+      "raw_ack_hex": "444651303152322d41434b3a39316237303366633037663862666666656466363939336463396361303866326635356261356564386264663138383439333032613830353735646364613366",
+      "state": "ACKED"
+    },
+    {
+      "attempt": "ccb22e22814a4cb6bf30a61e669e24c4",
+      "case": "test_lost_terminal_return",
+      "file_effects": 1,
+      "frame_sha256": "34182002d12571b30ac3747f849afd3aa19e9c9a50cef2999295b0f47f8b6e18",
+      "raw_ack_hex": "444651303152322d41434b3a33343138323030326431323537316233306163333734376638343961666433616131396539633961353063656632393939323935623066343766386236653138",
+      "state": "ACKED"
+    },
+    {
+      "attempt": "cbb5422079454db0b6f86380a142d65f",
+      "case": "test_success_and_duplicate",
+      "file_effects": 1,
+      "frame_sha256": "536b6d925ffe19d89aa891d610f13acf39e50f395a4be7b547fbc5c86a31be21",
+      "raw_ack_hex": "444651303152322d41434b3a35333662366439323566666531396438396161383931643631306631336163663339653530663339356134626537623534376662633563383661333162653231",
+      "state": "ACKED"
+    },
+    {
+      "attempt": "dd295a2ec2914116aabcd9a0a9b18991",
+      "case": "test_unknown_after_effect",
+      "file_effects": 1,
+      "frame_sha256": "45d4447f08ec5cd9c3a22291346cfcb18574729804bcc9e545277f201b2384b9",
+      "raw_ack_hex": null,
+      "state": "CLAIMED"
+    }
+  ],
+  "formal_acceptance": false,
+  "network_sends": 0,
+  "passed": true,
+  "personal_acceptance": false,
+  "platform": "Linux",
+  "protected_custody": false,
+  "protocol": "DFQ01R2",
+  "provider": false,
+  "python": "3.12.16",
+  "replayed_historical_attempts": 0,
+  "sqlite": "3.53.1",
+  "synthetic_effect": "isolated_temporary_file_only",
+  "task": "DF-Q01-ATTEMPT-JOURNAL-R1",
+  "tests": 8,
+  "workflow_dispatch": false
+}
