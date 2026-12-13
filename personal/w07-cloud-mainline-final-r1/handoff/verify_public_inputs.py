@@ -12,7 +12,7 @@ repo = here.parents[2]
 spec = json.loads((here/"windows-public-pins.json").read_bytes(),
                   object_pairs_hook=verify["strict_object"])
 with tempfile.TemporaryDirectory(prefix="w07-public-package-") as folder:
-    top=Path(folder)
+    top=Path(folder).resolve()
     stage=top/"inputs"
     stage.mkdir()
     shutil.copyfile(here/"Verify-Workpack.py",stage/"Verify-Workpack.py")
