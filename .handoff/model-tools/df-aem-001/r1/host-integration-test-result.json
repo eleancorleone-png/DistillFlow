@@ -1,0 +1,41 @@
+{
+  "schema": "aem.host-integration.result.v1",
+  "id": "DF-AEM-001-HOST-INTEGRATION-02",
+  "base": "9b540891d733518f71c2e8d9e9d2ca701ce51250",
+  "root": {
+    "unittest_passed": 150,
+    "new_tests": 30,
+    "baseline": 120,
+    "existing_fault_scenarios_passed": 15
+  },
+  "cold": {
+    "dot_cli": "process+restart exact readback",
+    "portable_private_envelope": "pass",
+    "car_final_focused_and_joint": 28,
+    "wrong_store_case": "zero pull and zero writes, fixed",
+    "actual_model_effort": "unverified"
+  },
+  "dot": {
+    "scope": "actual fixed local subprocess",
+    "automatic_local_capture": true,
+    "parts": 2,
+    "restart_readonly_readback": true,
+    "fresh_private_restore": true,
+    "platform_hook": false
+  },
+  "car": {
+    "scope": "local durable private outbox using synthetic receipts",
+    "pins_actual_destination_before_pull": true,
+    "live_site_changed": false,
+    "ordinary_chat_end_to_end": "not_run"
+  },
+  "private_target": {
+    "scope": "one hosted private Library transport of a synthetic-only baseline snapshot",
+    "exact_container_readback": true,
+    "fresh_private_restore": true,
+    "source_class_records": 3,
+    "automated_upload_deployed": false
+  },
+  "source_receipts_public": false,
+  "formal_acceptance": false
+}

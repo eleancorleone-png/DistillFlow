@@ -123,6 +123,15 @@ def deliver_one(store, source, *, trusted_grant):
     An ambiguous send is reconciled with reconcile_source_ack, never next pull.
     """
     _grant(trusted_grant)
+    # Registered local outboxes must authorize the actual DB before releasing
+    # any bytes. Legacy synthetic fixtures implement no destination hook.
+    if hasattr(source, 'qualify_destination'):
+        try:
+            approved = source.qualify_destination(store, trusted_grant)
+        except Exception as exc:
+            raise Hold('CAR_DESTINATION_UNVERIFIED') from exc
+        if approved is not True:
+            raise Hold('CAR_DESTINATION_UNVERIFIED')
     packet = _call(source, 'pull', trusted_grant)
     if type(packet) is not tuple or len(packet) != 3:
         raise Hold('BAD_CAR_DELIVERY')
