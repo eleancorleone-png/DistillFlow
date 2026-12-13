@@ -1,0 +1,35 @@
+{
+  "task": "DF-PERSONAL-Q04-CANDIDATE-ADMISSION-02",
+  "scope": "read-only exact provenance; no Candidate execution",
+  "frozen_public_base": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "public_unique_blobs_verified": 25,
+  "nc05_manifest_source_pins_verified": 7,
+  "r3_private_source_package": {
+    "bytes": 96400,
+    "sha256": "24a94f4413703d8467f30a4599c56b1bbd59297a444806f3bd685b1cd108528b",
+    "entries": 60,
+    "files": 54,
+    "directories": 6,
+    "crc_errors": 0,
+    "raw_source_pins_verified": 7,
+    "manifest_commit": "66110ffb62af88aa54c59a987dc3a09c3733c119",
+    "integrity": "actual_offline_pass",
+    "raw_source_published": false
+  },
+  "admission": {
+    "state": "HOLD_CANDIDATE_UNCOMMISSIONED",
+    "k_real_ports_unbound": 3,
+    "w_real_ports_unbound": 2,
+    "reasons": [
+      "trusted original source registration",
+      "one-time authorized consumption binding",
+      "same held stream and bounded actual EOF",
+      "independent local read-only lease issuance",
+      "read-only lease re-verification at observation"
+    ],
+    "candidate_run": "not_run",
+    "original_machine": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false
+  }
+}

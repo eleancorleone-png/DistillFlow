@@ -1,0 +1,35 @@
+{
+  "task": "DF-PERSONAL-Q03-CLOUD-FILE-R1",
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49148500119",
+  "run_id": 49148500119,
+  "job_id": 151189678326,
+  "tested_commit": "d45d80475f87862d70eb84dc818e62530897b871",
+  "result": "bounded_native_private_file_single_event_pass",
+  "receipt": {
+    "scope": "windows_cloud_private_file_fixture",
+    "sha": "d45d80475f87862d70eb84dc818e62530897b871",
+    "run": "49148500119",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "one_fixture_verified",
+    "file_positive_loss": "not_run",
+    "rt": "not_run",
+    "original_host": "not_run",
+    "qualified": false,
+    "cleanup": "workdir_absent",
+    "source_sha256": "716007B7F20284BEA2AF338CAD126585F403990E49780CB4ECC3663B25BEF823",
+    "exe_sha256": "BD837D53435E72181DDB0FB026F6CB7D14ACB96C79E93A6294A2068709E493F6",
+    "code": 0,
+    "diagnostics": [
+      "register=0",
+      "start=0",
+      "enable=0",
+      "write=0",
+      "stop=0 unregister=0",
+      "stop_mode=133121 events_lost=0 file_lost=0 rt_lost=0 buffers=2",
+      "process=0 close=0 seen=1 exact=1 header_mode=133121 header_buffers=2 header_events_lost=0 header_buffers_lost=0"
+    ]
+  },
+  "caveat": "One registered same-process user provider, one event written and matched on readback; no global kernel capture, positives for LogBuffersLost or realtime path. Counters are negative control only.",
+  "docs": "https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-a-private-logger-session"
+}

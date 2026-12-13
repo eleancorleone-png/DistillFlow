@@ -1,0 +1,59 @@
+{
+  "task_id": "DF-PERSONAL-Q01-CLOUD-R1-SOURCE-BINDING-01",
+  "scope": "cloud only / archived source reconciliation, no execution",
+  "status": "HOLD_NO_LINK",
+  "source_search": "SEARCHED_NOT_FOUND_WITH_SCOPE",
+  "repository": "eleancorleone-png/DistillFlow",
+  "dev_handoff": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "checkpoints": [
+    {
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q01-original-material-intake-and-reacquisition-R1.json",
+      "blob": "d415aa6ca238f23020e209c75289ea490f8ad1f2"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q01-personal-offline-sender-preview-review-20261211.md",
+      "blob": "48a73c70ead0006d1ee45a515c233ed665295bb0"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q01-receive-transport-joint-r1-review-20261211.md",
+      "blob": "eea8e714e659c51e7af1087c3070251f04cbb9a8"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q01-receive-transport-r2-cutoff-review-20261211.md",
+      "blob": "edd418a0e8f4f11e6119d267fc31ca5cd66a0d04"
+    }
+  ],
+  "candidate_base": "e37883a14980453730f4a3ea8a6d69debc2a943e",
+  "candidate_tree_lookup": "GitHub git/trees HTTP 422: invalid object in scoped repository; original repository and other stores unknown",
+  "sought_sha256": {
+    "candidate_patch": "e0bddb5d67bb4a1cc28a34b3ff870f98a50412940fdd43d90ece7261c51aea1c",
+    "preview_232_bytes": "3e832230831a465ac106010b261282e75a87f81d726b98ac21ad032758b3e19b",
+    "sender_r1": "5dd1ddc5a0ea582b5f840568279e880669cc4de0a26140d96c44e0727dbecef4",
+    "receiver_r2": "ea5d4c9db383072c35aebb427416ba4b1f03736944c7faef8460e5e076b5d986",
+    "state_r2": "f07a5912d91dc503d8c1511ebf8e5aa1de5e281162f204b217eb91931b7b3d0f"
+  },
+  "verification": {
+    "archives_checked": 4,
+    "members": 100,
+    "exact_sha256_hits": 0,
+    "full_id_string_hits": 0,
+    "skipped_members": 0,
+    "private_aem_indexes_checked": 3,
+    "source_locator_verified": false,
+    "scope_limit": "No global absence claim. Source archive of a provider, broker or review receipt does not authenticate the Candidate preview."
+  },
+  "required_inputs": [
+    "Authorized read-only source tree resolving Candidate commit, plus original staged patch matching SHA256; apply in a clean offline workspace, no fuzzy substitutions.",
+    "Recompute exact 232-byte serialization, verify digest in preview domain; keep API and raw manifest evidence domains separate.",
+    "Obtain version-bound original sender/receiver and one-shot state source; recover approved R2.1 or independently review strict simultaneous connection/identity cutoff. Require same-attempt original frame, ACK and EOF before any transport claim.",
+    "If unavailable use a separately approved fresh Candidate generation, not a reconstruction of this historical attempt. Unknown historical action: only reconcile via protected original terminal inventory; no replay."
+  ],
+  "new_cloud_fixture_eligible_as_original": false,
+  "raw_bytes_verified": false,
+  "original_host": "not_run",
+  "candidate": "not_run",
+  "sent": 0,
+  "retries": 0,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
