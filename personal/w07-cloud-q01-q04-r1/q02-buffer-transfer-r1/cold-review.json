@@ -1,0 +1,19 @@
+{
+  "scope": "independent_source_and_native_log_review",
+  "verdict": "PASS_BOUNDED_CALLBACK_TRANSFER",
+  "hold": "HOLD_SOURCE_SCOPE",
+  "run": 49151720078,
+  "job": 151199883672,
+  "commit": "889999aa9630a0b2d43e19e57fbaf3bbe861a832",
+  "build_source_hash_recomputed": true,
+  "source_buffers": 2,
+  "submitted": 2,
+  "destination_buffers": 2,
+  "completed": 2,
+  "matching_user_events": 1,
+  "digest_and_order_verified": true,
+  "termination": "explicit_destination_callback_false_not_natural_drain",
+  "first_open": "path_based_no_handle_attestation",
+  "kernel": "not_run",
+  "personal_acceptance": false
+}
