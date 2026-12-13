@@ -1,0 +1,61 @@
+name: W07 Q04 explicit K carrier Windows object audit
+on:
+  push:
+    branches: [personal/w07-q04-explicit-carrier-r1]
+    paths:
+      - 'personal/w07-q04-explicit-carrier-r1/build_k_context_overlay.py'
+      - 'personal/w07-q04-explicit-carrier-r1/q04_k_context_capture_r1.h'
+      - 'personal/w07-q04-explicit-carrier-r1/audit_context_coff.py'
+      - '.github/workflows/w07-q04-explicit-carrier.yml'
+permissions:
+  contents: read
+jobs:
+  objects-only:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-q04-explicit-carrier-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: LF frozen checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify hosted executor and exact frozen headers
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'Wrong version or executor' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.c') -cne '87a5d0fb27641495713fffb0e64bb210f2ad36b9') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.h') -cne 'f63881631d1c7284e95dbe01d5015f00293accf8') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c') -cne 'a44144defc0fc859a1910a742fd4a71aaf1278bd') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.c') -cne 'e87f605b26093f6360475261cc950b2704b02caa') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.h') -cne 'c80919151fc9efcc6e574c8e217fb4a2bba756a6') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h') -cne '10e5fcee7f806ca171428560767b35f392cd0607') { throw 'Wrong frozen input' }
+          if ((git hash-object --no-filters 'personal/w07-q04-k-pr44-adapter-r1/q04_k_pr44_adapter_r1.c') -cne '9d2e5610b1f43089ad52db0cfa5e333f49c3a29d') { throw 'Wrong holder R2 source' }
+          if ((git hash-object --no-filters 'personal/w07-q04-k-pr44-adapter-r1/q04_k_pr44_adapter_r1.h') -cne '23ae93fc84d7d4ac6219e45444e73989f74508a8') { throw 'Wrong holder R2 header' }
+      - name: Generate audited K variant and compile objects
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          set "VSLANG=1033"
+          set "K=%GITHUB_WORKSPACE%\.handoff\model-tools\q04-personal-custody-capture-k-r1"
+          set "O=%GITHUB_WORKSPACE%\.handoff\model-tools\q04-personal-overlapped-observer-r1"
+          set "T=%GITHUB_WORKSPACE%\.handoff\model-tools\q04-fresh-compile-rnew-01"
+          set "A=%GITHUB_WORKSPACE%\personal\w07-q04-k-pr44-adapter-r1"
+          set "C=%GITHUB_WORKSPACE%\personal\w07-q04-explicit-carrier-r1"
+          set "D=%RUNNER_TEMP%\df-q04-explicit-carrier-%GITHUB_RUN_ID%"
+          if exist "%D%" exit /b 4
+          mkdir "%D%" || exit /b 4
+          pushd "%D%" || exit /b 5
+          python -I -B "%C%\build_k_context_overlay.py" "%K%\q04_k_capture_one_r1.c" "%D%\q04_k_context.generated.c" || exit /b 6
+          python -I -B -c "import hashlib,pathlib,sys; sys.exit(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != 'ea460f98a91aa78a5dfc2ebff2934ad3ba3368f0ad0041d8ff19923bc91b0cd4')" "%D%\q04_k_context.generated.c" || exit /b 10
+          cl /nologo /c /TC /W4 /WX /D_WIN32_WINNT=0x0A00 /I"%T%" /I"%K%" /I"%O%" /I"%A%" /I"%C%" "%D%\q04_k_context.generated.c" /Foq04-context.obj || exit /b 7
+          cl /nologo /c /TC /W4 /WX /D_WIN32_WINNT=0x0A00 /I"%T%" /I"%K%" /I"%O%" /I"%A%" "%A%\q04_k_pr44_adapter_r1.c" /Foq04-holder.obj || exit /b 8
+          cl /nologo /c /TC /W4 /WX /D_WIN32_WINNT=0x0A00 /I"%O%" "%O%\q04_overlapped_eof_r1.c" /Foq04-ovl.obj || exit /b 9
+          python -I -B "%C%\audit_context_coff.py" "%D%"
