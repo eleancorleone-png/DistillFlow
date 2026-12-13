@@ -108,10 +108,6 @@ struct allowed { PSID who; DWORD mask; };
 static struct allowed allowed_pair(PSID who,DWORD mask) {
     struct allowed ret={who,mask}; return ret;
 }
-static struct allowed allow(PSID who,DWORD mask) {
-    struct allowed a={who,mask};
-    return a;
-}
 static BOOL verify_object(HANDLE obj,PSID owner,const struct allowed *expected,unsigned n) {
     PSID seen_owner=NULL;
     PACL acl=NULL;
