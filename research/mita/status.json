@@ -1,0 +1,32 @@
+{
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "stage": "A_B_C_parallel_and_D_preselection",
+  "research_completed": false,
+  "original_requirements_reconstructed": false,
+  "original_requirements_preserved": true,
+  "expanded_formal_signing_original": "unverified",
+  "threat_model_completed": false,
+  "candidate_architecture_selected": false,
+  "feasibility_verdict": "pending",
+  "minimum_external_trust_dependencies": "pending",
+  "prototype_completed": false,
+  "static_verification": "charter_audited",
+  "offline_verification": "not_run",
+  "native_windows_verification": "not_run",
+  "actual_independent_environment_verification": "not_run",
+  "formal_independence_evidence_status": "unverified",
+  "residual_blockers": [
+    "expanded_signing_contract_requires_source_proof",
+    "prior_TR01_06_BLOCKED_EXTERNAL_TRUST_not_released"
+  ],
+  "academic_novelty_status": "unverified",
+  "evidence_archive_complete": false,
+  "independent_review_ready": false,
+  "independent_review_completed": false,
+  "q04_personal_execution_paused": true,
+  "q04_resume_authorized": false,
+  "integration_authorized": false,
+  "formal_acceptance": false,
+  "owner_decision_required": true
+}
