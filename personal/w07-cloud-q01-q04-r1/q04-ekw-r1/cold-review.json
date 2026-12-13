@@ -1,0 +1,20 @@
+{
+  "scope": "independent_source_and_single_run_cold_review",
+  "run": 49150581881,
+  "job": 151196304775,
+  "workflow_commit": "441782a3130a7296818d5827b4364789b8d872f9",
+  "findings": [
+    "frozen emitter source hash matches public baseline",
+    "expected 33-byte challenge frame hash matches each of pipe, custody, observer",
+    "same pipe ReadFile EOF status FALSE/109/0 and same file FileIdInfo are backed within this attempt",
+    "executor credential ACL probe denied read/write and observer write was denied; cleanup readbacks succeeded",
+    "bridge retains identity but permits shared writes in the writer-to-seal transition, so continuous immutability is not proven",
+    "executor companion probe is not direct emitter primary-token attestation",
+    "wrong object is a comparator negative; the observer did not open the alternate target",
+    "no independently controlled durable custody, live authority, production Candidate, or full process-tree evidence"
+  ],
+  "native_reexecuted": false,
+  "verdict": "bounded_fixture_only",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
