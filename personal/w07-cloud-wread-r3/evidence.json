@@ -1,0 +1,57 @@
+{
+  "schema": "df.w07.q04.terminal-reply-readback.v1",
+  "task": "DF6-W07-CLOUD-WREAD-TERMINAL-001",
+  "baseline": "43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+  "source_commit": "c6aa556c9bc2b02b468e3dd30579f36c9ac59b33",
+  "windows_run": 49170821127,
+  "job": 151260965643,
+  "actual_cases": {
+    "delivered": {
+      "w_reads": 1,
+      "caller_receipt_bytes": 405
+    },
+    "dropped_reply": {
+      "w_reads": 1,
+      "caller_receipt_bytes": 0,
+      "worker_deliberate_exit": 86,
+      "terminal_committed_before_drop": true,
+      "exact_existing_proof_read_back": true,
+      "repoll_same_proof": true,
+      "db_bytes_unchanged": true,
+      "w_never_relaunched": true
+    },
+    "negative_fixture_controls": [
+      "wrong attempt",
+      "distinct expected digest for same attempt",
+      "only SPENT",
+      "inconsistent SPENT/TERMINAL scope on synthetic clone"
+    ],
+    "all_negative_hold": true
+  },
+  "review": [
+    "non-author Windows source/job cold readback",
+    "separate readonly predicate review"
+  ],
+  "decoded_job_logs": [
+    {
+      "bytes": 17447,
+      "job": 151260965643,
+      "original_host": false,
+      "readback": "verified_private_aem",
+      "sha256": "a641723d838820e347109bb399663d8b2052468d47ff980db902d704e9c9a21a"
+    }
+  ],
+  "qualification": {
+    "original_host": false,
+    "live_ports_bound": 0,
+    "external_current_tip": false,
+    "original_role": false,
+    "original_bytes_on_restart": false,
+    "independent_retention": false,
+    "detect_same_owner_coherent_rollback": false,
+    "simulated_caller_drop_not_transport_failure": true,
+    "personal_acceptance": false,
+    "formal_acceptance": false
+  },
+  "dispatch": false
+}
