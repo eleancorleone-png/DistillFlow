@@ -1,0 +1,23 @@
+{
+  "id": "Q04-OBS-U1-ONCE-R01",
+  "scope": "personal_local_test; one fresh 33-byte public sample, not the DLL, not H1/NC05",
+  "baseline": "8df84eaf9f889912dd7c05a92c2aea5784510b61",
+  "actual_readonly_preflight": {
+    "required_builtin_commands_visible": true,
+    "proposed_test_account_name_available": true,
+    "exact_leaf_absence_not_yet_proven_with_authorized_view": true,
+    "existing_entry": "read-only ConstrainedLanguage"
+  },
+  "proposed_after_exact_owner_and_platform_approval": {
+    "objects": "one new protected leaf below existing Q04 lab only and one temporary non-admin local observer account with unique test-only credential; no changes to existing roles or parent ACL",
+    "preflight": "confirm exact names absent, parent protected and suitable under admitted context before any creation; abort on mismatch",
+    "action": "seed exactly one public fixture, verify local observer token is distinct from provisioner and non-admin, read one fixture through that identity and record token class, source and digest; no DLL loading, service, ETW or historical evidence read",
+    "cleanup": "verify the one observer process ended; remove only the exact newly created fixture, empty leaf and known test-only account. On ambiguous state, stop before attempting a second test, keep scope bounded and request reconciliation.",
+    "limit": "This demonstrates a new sample can be read under a distinct test identity, not full effective permissions, held-object continuity, personal acceptance or formal independence."
+  },
+  "actual_setup": "not_run",
+  "actual_read": "not_run",
+  "historical_status": "UNKNOWN_UNCHANGED",
+  "authorization": "pending",
+  "acceptance": false
+}
