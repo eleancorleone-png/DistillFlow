@@ -1,0 +1,18 @@
+{
+  "scope": "independent_source_and_actual_log_cold_review",
+  "run": 49153526262,
+  "verdict": "PASS_BOUNDED_IDENTITY_FIXTURE",
+  "same_attempt_phases_and_terminal": 9,
+  "synthetic_frame_sha256_recomputed": true,
+  "raw_eof": 109,
+  "emitter_ordinary_primary_attested_before_resume": true,
+  "observed_file_identity_readback": true,
+  "partial_public_plan_reproducibility": "SID and FileId not disclosed; same plan digest correlated only",
+  "limitations": [
+    "W primary token not independently attested",
+    "runner custody is not durable or external",
+    "exclusive writer and live authority not proven",
+    "no Candidate and no independent deployment"
+  ],
+  "personal_acceptance": false
+}

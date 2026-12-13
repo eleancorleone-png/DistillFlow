@@ -1,0 +1,16 @@
+{
+  "scope": "independent_source_and_actual_log_cold_review",
+  "run": 49153529835,
+  "verdict": "pass_bounded_native_timeline_only",
+  "raw_return": "0x00400100/2170/empty_slot",
+  "strict_pair": false,
+  "ordering": [
+    "STOP_ENTER",
+    "PROCESS_RETURN",
+    "STOP_RETURN",
+    "CLOSE_RETURN"
+  ],
+  "rt_positive_loss": false,
+  "external_observer": false,
+  "qualified": false
+}
