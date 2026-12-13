@@ -1,0 +1,30 @@
+name: W07 final handoff reproducibility
+on:
+  push:
+    branches: [personal/w07-cloud-mainline-final-r1]
+    paths:
+      - 'personal/w07-cloud-mainline-final-r1/handoff/**'
+      - '.github/workflows/w07-cloud-mainline-final-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  handoff:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-mainline-final-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checkout and exercise deterministic handoff builder
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong version' }
+          python -B personal/w07-cloud-mainline-final-r1/handoff/test_workpack.py
