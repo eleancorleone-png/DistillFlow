@@ -2,6 +2,7 @@
  * Reuse its exact private Owner SID, descriptor verification, two-plan
  * publisher, readiness event and retirement. No worker or role entry linked. */
 #include "nc05_dual_supervisor_r2.h"
+#include "nc05_dual_primary_assoc_r1.h"
 #define DF_DUAL_CARRIER_PUBLISHER_BUILD 1
 #include "nc05_dual_test_carrier_r1.c"
 
@@ -243,7 +244,9 @@ static BOOL corroborate(PSID owner,ULONGLONG limit) {
             l->peer_query==run.offer[i].self_query ||
             l->peer_process==run.child[i].supervisor_ref || l->peer_query==run.child[i].supervisor_ref ||
             !inspect(i,FALSE) || !live(i) || !snap(run.child[i].process,l->primary_query,&observed) ||
-            memcmp(&observed,&run.offer[i].identity,sizeof(observed))) return FALSE;
+            memcmp(&observed,&run.offer[i].identity,sizeof(observed)) ||
+            df_dual_compare_current_primary_r1(&run.child[i],l->primary_query,limit,NULL)!=
+                DF_DUAL_ASSOC_MATCH_R1) return FALSE;
     }
     return budget(limit)!=0;
 }
