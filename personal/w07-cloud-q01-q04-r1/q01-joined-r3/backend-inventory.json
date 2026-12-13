@@ -1,0 +1,35 @@
+{
+  "scope": "read_only_candidate_backend_inventory",
+  "checked_refs": {
+    "personal": "9e9ba82f5e91c1b68a9e7102387cf932f280f0e6",
+    "dev_handoff": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "main": "6a52aa5"
+  },
+  "public_releases_reviewed": true,
+  "existing_terminal_intake_reused": true,
+  "new_duplicate_intake_written": false,
+  "compile_receipt": {
+    "path": ".handoff/checkpoints/Q01-Commissioned-D2-20261212/windows-object-receipt.md",
+    "git_blob": "8059940681025bce14d26fba4ca4f4cf7744d896",
+    "coff_bytes": 53260,
+    "coff_sha256": "1a787f1c93b5b55779b19daa884db3885ad172b99c7c2db739631dc7179500f1",
+    "defined_policy_functions": 4,
+    "unresolved_storage_functions": [
+      "acquire",
+      "consume",
+      "read_current",
+      "terminal",
+      "finish"
+    ],
+    "linked": false
+  },
+  "authorized_compiled_backend_found": false,
+  "verdict": "HOLD_NO_LINK",
+  "additional_requirements": [
+    "trusted enrollment",
+    "same-attempt protected originals and terminal readback"
+  ],
+  "historic_effect_replayed": false,
+  "production_candidate": "not_run",
+  "personal_acceptance": false
+}
