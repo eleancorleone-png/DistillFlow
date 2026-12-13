@@ -1,0 +1,33 @@
+{
+  "task_id": "DF6-W07-Q04-NC05-DUAL-PRINCIPAL-WITNESS-R1",
+  "baseline": "2a4df28fc20f47a8040c38bf3d857e9db8e69c9f",
+  "role_source_ref": "7a9890296c483d43e39ab97b9324d1718ed2d8f2",
+  "reused": "#31 same-principal transport fixture constants and scoped methods; merged R2 client; existing controller isolation shape only, no production receiver",
+  "linux_actual": {
+    "strict_GCC_assembly": "4/4 (two roles, read-only carrier, publisher)",
+    "scope_assertions": "14/14",
+    "stdout": "SYNTHETIC_SCOPE_ONLY 14/14; not Windows, no endpoint"
+  },
+  "windows_role_original_host_syntax": {
+    "initial": "server /Zs C4295 on exact 8-byte string including NUL; client /Zs passed; root observed",
+    "remediation": "role source spells exact eight byte initializer without terminator; rerun tracked by root"
+  },
+  "windows_carrier_sdk": "not_run",
+  "windows_two_principal_exchange": "not_run",
+  "actual_protected_carrier_or_login": "not_run",
+  "prerequisites": [
+    "private compile-time individually enrolled Owner SID",
+    "two lawful role process and peer primary-token query handle sets",
+    "existing same-session trusted supervisor and first readiness/cleanup evidence"
+  ],
+  "deployment": false,
+  "authorization_or_effect": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/desktop/Sync/synchronization-object-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/desktop/api/Aclapi/nf-aclapi-getsecurityinfo",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-type-read-and-wait-modes"
+  ]
+}
