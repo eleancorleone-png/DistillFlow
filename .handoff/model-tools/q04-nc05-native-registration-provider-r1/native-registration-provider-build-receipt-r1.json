@@ -1,0 +1,64 @@
+{
+  "id": "DF6-W07-Q04-NC05-NATIVE-REGISTRATION-PROVIDER-R1",
+  "scope": "one fixed ABI registration readback adapter; not a launch, approval, use or acceptance",
+  "base": "6ef3e96208caf4e5a303f3c2b31984009fe94cbd",
+  "pins": {
+    "pr16_header": "c265463afc5455ac7700edde6f52cbc4d75265f5",
+    "pr18_header": "f227e4b9a897115a9861cc0649e43ff39916e29d",
+    "pr21_native_syntax": "28b881753f8470802ce2fcb4a23e5b4388aed356"
+  },
+  "actual": {
+    "build_platform": "Cloud Linux x64 GCC strict C11 with public Windows declarations",
+    "compilation_kind": "assembly only, no link",
+    "exits": [
+      0,
+      0
+    ],
+    "assembly_lines": [
+      345,
+      792
+    ],
+    "production_required_declared": [
+      true,
+      true,
+      true
+    ],
+    "production_export": true,
+    "production_no_test_exports": true,
+    "test_export": true,
+    "test_no_real_provider_symbols": true,
+    "test_main": true,
+    "synthetic_c_harness_cases": {
+      "count": 7,
+      "case_execution": "not_run",
+      "repeat_rejection": "assertions in harness, not runtime evidence"
+    },
+    "windows_sdk_for_this_delta": "not_run",
+    "windows_abi_runtime": "not_run",
+    "native_effects": 0
+  },
+  "binding": {
+    "defined_abi": "df_nc05_native_read_registration_r1",
+    "actual_use_provider": "not defined in this change",
+    "dependencies_unqualified": [
+      "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+      "df_nc05_custody_confirm_current_registration_read_lease_r1",
+      "purpose-specific registrar public root and release-bound native Ed25519 closure"
+    ],
+    "no_runtime_key_or_path": true,
+    "no_fallback": true,
+    "acceptance": false
+  },
+  "next": "Review exact binding and produce a separately authorized original-host read-only lease backed by the actual enrolled roles, fixed protected original and independent current readback. Require real current source and qualified crypto release; no native registration, authorizing consumption or run until these are bound and separately approved.",
+  "scope_exclusions": [
+    "No WriteFile, account/ACL/SCM, Windows launch, Candidate, or actual one-shot dispatch",
+    "Process-local latch is not persistent once-use, authority or retry eligibility",
+    "Test names are distinct from native ABI, no test root is provided"
+  ],
+  "docs": {
+    "atomic_latch": "https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-interlockedcompareexchange"
+  },
+  "state": "SOURCE_READY_PROTECTED_CUSTODY_NOT_BOUND",
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
