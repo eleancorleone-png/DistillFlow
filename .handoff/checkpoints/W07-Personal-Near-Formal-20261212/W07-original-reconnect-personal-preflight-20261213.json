@@ -1,0 +1,37 @@
+{
+  "scope": "W07 personal_local_test reconnect preflight",
+  "baseline": "017b58a34cf684e0159a51d88d1c25e9b91b344d",
+  "actual_run": {
+    "platform": "Windows original host",
+    "host_attached": true,
+    "entry": "read-only ConstrainedLanguage",
+    "caller_integrity": "medium",
+    "q04_compile_directory_visible": true,
+    "compiler_visible": true,
+    "gate06_local_archive_and_receipt_readable_and_hashed": true,
+    "parent_inputs_mentioned_by_receipt": "not_found_in_exact_staging_directory",
+    "expanded_contract": "unverified",
+    "proposed_observer_and_custody": "no user record returned for two exact proposed role names; no proven active role",
+    "historical_effect": "unknown"
+  },
+  "other_lanes": {
+    "Q01": "HOLD_NO_LINK, protected storage five obligations not verified, reconcile existing attempt only",
+    "Q02": "no new native ETL/STOP proof",
+    "Q03_FILE": "no new native file-loss proof",
+    "Q03_RT": "no new native real-time-loss/natural-drain proof"
+  },
+  "not_run": [
+    "compilation",
+    "candidate",
+    "service deployment",
+    "ETW collection",
+    "effective rights testing"
+  ],
+  "next": [
+    "Q04 verify supported limited execution entry and separately reconcile original custody/provenance; no replay",
+    "Q01 isolate portable backend development from old-attempt reconciliation",
+    "Q02/Q03 keep ETW shared-slot serialization with confirmed terminal cleanup"
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance_changed": false
+}
