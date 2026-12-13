@@ -1,0 +1,39 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-ROLES-R1",
+  "tested_commit": "734cea873882910347da98289196c334b8087a54",
+  "run_id": 49144692415,
+  "job_id": 151177491503,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49144692415",
+  "conclusion": "bounded_cloud_native_role_separation_pass",
+  "receipt": {
+    "task": "MITA-CLOUD-WINDOWS-ROLES-R1",
+    "commit": "734cea873882910347da98289196c334b8087a54",
+    "run_id": "49144692415",
+    "attempt": "a31a778586984d64bbb01ef0f5ade6ee",
+    "executor_is_admin": false,
+    "executor_distinct_from_observer": true,
+    "executor_direct_read_win32": 5,
+    "executor_evidence_write_win32": 5,
+    "observer_is_also_custodian": true,
+    "source_read": "broker_mediated_live_ntfs",
+    "offset": 5,
+    "actual_bytes": 8,
+    "sha256": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "held_original_readback": true,
+    "independent_control_domain": false,
+    "formal_acceptance": false
+  },
+  "cleanup": {
+    "temporary_account_absent": true,
+    "fixture_absent": true
+  },
+  "records": [
+    "MITA_EXECUTOR_STANDARD_DISTINCT_AND_DENIED",
+    "MITA_TEST_ACCOUNT_ABSENT",
+    "MITA_ROLE_FIXTURE_ABSENT",
+    "MITA_ROLE_RESULT {\"task\":\"MITA-CLOUD-WINDOWS-ROLES-R1\",\"commit\":\"734cea873882910347da98289196c334b8087a54\",\"run_id\":\"49144692415\",\"attempt\":\"a31a778586984d64bbb01ef0f5ade6ee\",\"executor_is_admin\":false,\"executor_distinct_from_observer\":true,\"executor_direct_read_win32\":5,\"executor_evidence_write_win32\":5,\"observer_is_also_custodian\":true,\"source_read\":\"broker_mediated_live_ntfs\",\"offset\":5,\"actual_bytes\":8,\"sha256\":\"98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac\",\"held_original_readback\":true,\"independent_control_domain\":false,\"formal_acceptance\":false}"
+  ],
+  "scope": "One temporary non-admin executor launched under distinct local credentials. The runner account jointly operates the broker/observer and custody. The request is bound to the launcher PID, ephemeral user SID from the child report, and test nonce; no independent kernel primary-token query. The only intended protected read is broker-mediated and does not prove observation of arbitrary executor I/O. One synthetic file, no external identity, current checkpoint, custody or recovery authority. This does not establish organizational or administrator-level independence and is not a formal Q04 run.",
+  "formal_acceptance": false,
+  "w07_resumed": false
+}
