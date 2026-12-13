@@ -1,0 +1,127 @@
+name: DF personal Q02 Kernel-File schema map only R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-kernel-schema-r1.yml]
+permissions: {}
+jobs:
+  metadata:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Check three fixed schemas only; no sessions or filter enumeration
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='hosted_manifest_ordered_names_and_input_types_only'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            basis='49149985936'; os=[Environment]::OSVersion.Version.ToString()
+            provider='Microsoft-Windows-Kernel-File'; guid='EDD08927-9CC4-4E65-B970-C2560FB5C289'
+            gate='HOLD_SOURCE_SCOPE'; capture='not_run'; qualified=$false; original_host='not_run'
+            build='not_run'; metadata='not_run'; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq02meta-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link tdh.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // Metadata only. No event, session, trace, payload, file object, or filter enumeration.
+          // https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhgetmanifesteventinformation
+          // https://learn.microsoft.com/en-us/windows/win32/api/evntprov/ns-evntprov-event_descriptor
+          // https://github.com/microsoft/Tx/blob/master/Generated/Microsoft_Windows_Kernel_File.cs
+          // https://github.com/microsoft/perfview/blob/main/src/TraceEvent/Parsers/Microsoft-Windows-Kernel-File.cs
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <evntrace.h>
+          #include <tdh.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include <cstring>
+          #include <cwchar>
+          static_assert(sizeof(void*)==8 && sizeof(wchar_t)==2);
+          struct Field { const wchar_t* name; USHORT kind; };
+          constexpr USHORT p=TDH_INTYPE_POINTER,u=TDH_INTYPE_UINT32,q=TDH_INTYPE_UINT64;
+          constexpr Field v0[]={{L"ByteOffset",q},{L"Irp",p},{L"ThreadId",p},{L"FileObject",p},
+                                {L"FileKey",p},{L"IOSize",u},{L"IOFlags",u}};
+          constexpr Field v1[]={{L"ByteOffset",q},{L"Irp",p},{L"FileObject",p},{L"FileKey",p},
+                                {L"IssuingThreadId",u},{L"IOSize",u},{L"IOFlags",u},{L"ExtraFlags",u}};
+          constexpr Field end0[]={{L"Irp",p},{L"ExtraInformation",p},{L"Status",u}};
+          constexpr GUID source={0xedd08927,0x9cc4,0x4e65,{0xb9,0x70,0xc2,0x56,0x0f,0xb5,0xc2,0x89}};
+
+          template<size_t N>
+          bool inspect(const USHORT id,const UCHAR version,const ULONGLONG words,const Field (&expected)[N]) {
+            // Provider, ID and version select the manifest schema; do not derive a
+            // descriptor dynamically from the host. Channel is not a trust signal.
+            GUID provider=source;
+            EVENT_DESCRIPTOR d{id,version,0,4,0,id,words};
+            alignas(16) BYTE bytes[65536]{};
+            ULONG size=sizeof bytes;
+            auto info=reinterpret_cast<PTRACE_EVENT_INFO>(bytes);
+            ULONG code=TdhGetManifestEventInformation(&provider,&d,info,&size);
+            std::printf("id=%u version=%u code=%lu size=%lu\n",unsigned(id),unsigned(version),code,size);
+            constexpr size_t base=offsetof(TRACE_EVENT_INFO,EventPropertyInfoArray);
+            if(code || size<base || size>sizeof bytes ||
+               !IsEqualGUID(info->ProviderGuid,source) || info->DecodingSource!=DecodingSourceXMLFile ||
+               info->PropertyCount>(size-base)/sizeof(EVENT_PROPERTY_INFO)) return false;
+            const EVENT_DESCRIPTOR& got=info->EventDescriptor;
+            std::printf("id=%u version=%u task=%u opcode=%u channel=%u level=%u keyword=%016llx count=%lu top=%lu\n",
+              unsigned(got.Id),unsigned(got.Version),unsigned(got.Task),unsigned(got.Opcode),unsigned(got.Channel),
+              unsigned(got.Level),static_cast<unsigned long long>(got.Keyword),info->PropertyCount,info->TopLevelPropertyCount);
+            if(got.Id!=id || got.Version!=version || info->PropertyCount!=N || info->TopLevelPropertyCount!=N) return false;
+            bool ok=true;
+            for(size_t i=0;i<N;++i) {
+              const auto& prop=info->EventPropertyInfoArray[i];
+              if(prop.Flags!=0 || prop.count!=1) return false;
+              const size_t offset=prop.NameOffset;
+              const size_t len=(std::wcslen(expected[i].name)+1)*sizeof(wchar_t);
+              if(offset%2 || offset<base+N*sizeof(EVENT_PROPERTY_INFO) || offset>size || len>size-offset) return false;
+              bool match=!std::memcmp(bytes+offset,expected[i].name,len);
+              // Never print strings supplied by the OS, even if a template differs.
+              std::printf("item=%zu name_matches=%d in=%u out=%u\n",i,int(match),
+                unsigned(prop.nonStructType.InType),unsigned(prop.nonStructType.OutType));
+              if(!match || prop.nonStructType.InType!=expected[i].kind) ok=false;
+            }
+            return ok;
+          }
+          int main() {
+            const bool a=inspect(15,0,0x120,v0);
+            const bool b=inspect(15,1,0x120,v1);
+            const bool c=inspect(24,0,0x60,end0);
+            std::printf("read_v0=%d read_v1=%d opend_v0=%d source_scope=HOLD capture=0 qualified=0\n",a,b,c);
+            return a&&b&&c ? 0 : 4;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $report.metadata='unknown'
+            $lines = @(& .\probe.exe)
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -eq 4) { $report.metadata='mismatch_or_unavailable'; throw 'TDH schema mismatch or unavailable; no retry' }
+            if ($code -ne 0) { $report.metadata='not_verified'; throw 'Metadata bounds or probe failure' }
+            $report.metadata='ordered_names_and_input_types_match'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q02_KERNEL_SCHEMA_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
+
