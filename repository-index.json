@@ -4,7 +4,7 @@
     {
       "boundary": "先读首页；默认分支不代表全部研发成果。",
       "branch": "main",
-      "commit": "ee9c0400303629ff078fe36f81c2cd0ed9e3fd86",
+      "commit": "bab605a7c25660636efacd92f9a3d0897465777e",
       "curated_paths": [],
       "object_counts": {
         "directories": 6,
@@ -13,7 +13,7 @@
         "symlinks": 0
       },
       "title": "默认分支",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/ee9c0400303629ff078fe36f81c2cd0ed9e3fd86"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/bab605a7c25660636efacd92f9a3d0897465777e"
     },
     {
       "boundary": "可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。",
