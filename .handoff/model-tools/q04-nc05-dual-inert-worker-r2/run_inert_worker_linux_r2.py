@@ -52,7 +52,8 @@ def main(args):
         assert expected in body
     for role in (s,c):
         assert "df_dual_inert_stage_wait_r2" in role and "df_dual_inert_stage_matches_plan_r2" in role
-    assert "inert_join_witness_test_only" in test and "df_dual_inert_stage_matches_plan_r2" not in test
+    assert re.search(r"\.globl\s+inert_join_witness_test_only\b",test)
+    assert not re.search(r"\.globl\s+df_dual_inert_stage_matches_plan_r2\b",test)
     print("INERT_WORKER_SOURCE_SHAPE 4/4; no Windows SDK or execution",flush=True)
     if args:
         with tempfile.TemporaryDirectory(prefix="nc05-inert-join-",dir="/tmp") as dst:
