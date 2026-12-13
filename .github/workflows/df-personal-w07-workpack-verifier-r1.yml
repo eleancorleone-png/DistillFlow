@@ -1,0 +1,81 @@
+name: DF W07 original workpack verifier controls
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-w07-workpack-verifier-r1.yml]
+permissions: {}
+jobs:
+  verify-read-only:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    steps:
+      - name: Read-only PowerShell verifier controls on synthetic files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'host' }
+          $root=Join-Path $env:RUNNER_TEMP ('w07workpack-'+[guid]::NewGuid().ToString('N'))
+          $null = New-Item -ItemType Directory -Path $root
+          try {
+            $code=@'
+          # Windows PowerShell 5.1+ / PowerShell 7; no admin, writes, network, or host probe.
+          $ErrorActionPreference = 'Stop'
+          try {
+              $root = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd([IO.Path]::DirectorySeparatorChar)
+              $m = Get-Content -LiteralPath (Join-Path $root 'SHA256SUMS.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+              $names = @{}
+              $count = 0
+              foreach ($row in $m.files) {
+                  $name = [string]$row.path
+                  if ($name -notmatch '^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$' -or
+                      $name -match '(^|/)\.\.?($|/)' -or $names.ContainsKey($name) -or
+                      $row.bytes -lt 0 -or $row.bytes -gt 2097152) { throw 'invalid manifest path' }
+                  $names[$name] = $true
+                  $path = $root
+                  foreach ($part in $name.Split('/')) {
+                      $path = Join-Path $path $part
+                      $item = Get-Item -LiteralPath $path -Force
+                      if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'reparse point' }
+                  }
+                  if ($item.PSIsContainer -or $item.Length -ne $row.bytes -or
+                     (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ine $row.sha256) { throw 'file mismatch' }
+                  $count++
+              }
+              if ($count -eq 0) { throw 'empty' }
+              [ordered]@{status='PACKAGE_BYTES_MATCH';files=$count;source_commit=$m.source_commit;
+                original_host_probed=$false;dispatch_authorized=$false;personal_acceptance=$false} | ConvertTo-Json -Compress
+          } catch {
+              Write-Output '{"status":"HOLD_PACKAGE_INTEGRITY","dispatch_authorized":false}'
+              exit 2
+          }
+          '@
+            $code=$code.Replace([string][char]13,'')+[char]10
+            $script=Join-Path $root 'Verify-Workpack.ps1'
+            [IO.File]::WriteAllText($script,$code,[Text.UTF8Encoding]::new($false))
+            $actual=(Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne '42321b2bccdfdb54e421d4e2c12caf0411f252cadad36f3a3301d1457c719c9c') { throw 'source drift' }
+            $example=Join-Path $root 'example.bin'
+            [IO.File]::WriteAllBytes($example,[byte[]](9,10,11))
+            $file=[ordered]@{path='example.bin';bytes=3;sha256=(Get-FileHash $example).Hash.ToLowerInvariant()}
+            $mfile=Join-Path $root 'SHA256SUMS.json'
+            $m=[ordered]@{source_commit='synthetic';files=@($file)}
+            function Stage { [IO.File]::WriteAllText($mfile,($m | ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false)) }
+            $pw=Join-Path $PSHOME 'pwsh.exe'
+            Stage
+            $good=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 0 -or $good.status -ne 'PACKAGE_BYTES_MATCH' -or $good.files -ne 1 -or $good.dispatch_authorized) { throw 'good' }
+            [IO.File]::WriteAllBytes($example,[byte[]](9,10,12))
+            $bad=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $bad.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'modified' }
+            [IO.File]::Delete($example)
+            $missing=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $missing.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'missing' }
+            $file.path='../outside.bin'; Stage
+            $outside=(& $pw -NoProfile -NonInteractive -File $script | ConvertFrom-Json)
+            if ($LASTEXITCODE -ne 2 -or $outside.status -ne 'HOLD_PACKAGE_INTEGRITY') { throw 'outside' }
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+            if (Test-Path -LiteralPath $root) { throw 'cleanup' }
+          }
+          Write-Host ('DF_W07_WORKPACK_VERIFY_RESULT '+([ordered]@{run=$env:GITHUB_RUN_ID;commit=$env:GITHUB_SHA;verifier_sha256=$actual;controls=4;synthetic_only=$true;original_host='not_run';dispatch_authorized=$false;cleanup='workdir_absent'}|ConvertTo-Json -Compress))
