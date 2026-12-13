@@ -1,0 +1,33 @@
+{
+  "id": "Q04-PERSONAL-CUSTODY-SAMPLE-R1",
+  "profile": "personal_local_test",
+  "status": "HOLD_NOT_PROVISIONED",
+  "baseline": "70a7daea69e458e04033769a000180c50d315fab",
+  "scope": "fresh disposable custody fixture only; old H1 and compiled artifact untouched",
+  "fixture": {
+    "name": "Q04-U1.txt",
+    "bytes": 33,
+    "sha256": "f6d25fc39734ec4b1f70e5fe5ff9a4d5acc885b0d3fa2ea9c25700160ef8e66f",
+    "sensitive_content": false
+  },
+  "before_mutation": [
+    "pin an existing authorized staging parent with no broad inherited write or parent delete-child access",
+    "verify separate effective custodian and local read-only observer identities",
+    "exact new leaf only and bounded approval; do not edit old paths or enable accounts as part of staging"
+  ],
+  "then": [
+    "new empty isolated leaf readback before input staging",
+    "custodian writes public fixture once and releases write handles",
+    "bound observer reads exact same held object once with pre/post identity and hash",
+    "do not infer held object identity from path or digest alone"
+  ],
+  "on_failure": "preserve evidence; no retries or automatic cleanup when outcome ambiguous",
+  "undo": "if separately admitted, remove exact unused staged objects only after independent no-effect verification; no recursive old path removal",
+  "automation_handoff": {
+    "event": "owner Q04 evidence PR merge",
+    "title_marker": "Q04-GATE-RECEIPT",
+    "admission": "only real bound evidence, no automatic native side effects; ordinary branch commits do not wake"
+  },
+  "test_status": "not_run",
+  "personal_acceptance": false
+}
