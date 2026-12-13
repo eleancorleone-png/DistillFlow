@@ -1,0 +1,66 @@
+{
+  "schema": "df.w07.q04.carrier-integration-checklist.v1",
+  "basis": "f6c757ee0e6283c56533a46a93b09ef764243b68",
+  "status": "NO_GO",
+  "production_ports_bound": 0,
+  "pr44_transport_bound": false,
+  "stages": [
+    {
+      "gate": "S0_READ_ONLY_SCOPE",
+      "requires": [
+        "scoped approval for registered metadata only",
+        "known current authenticated selectors",
+        "original host and pinned release"
+      ],
+      "deny": [
+        "sample read",
+        "grant consumption",
+        "execution",
+        "permissions or account changes"
+      ]
+    },
+    {
+      "gate": "S1_ORIGINAL_METADATA",
+      "groups": {
+        "R1": "current release/host/boot/attempt and authenticated authorization, expiry, revocation; exact prior outcome only, no retry",
+        "R2": "actual pre-enrolled ordinary E/K/W identities and effective rights, approved issuer and custodian",
+        "R3": "same held registered parent/source/stream, lease and zero cursor, no active writers or write/delete ability",
+        "R4": "approved private raw sink, independent observation, authoritative readback and retention"
+      }
+    },
+    {
+      "gate": "S2_PRIVATE_CARRIER",
+      "requires": [
+        "explicit same-attempt pin to retained fixed-address holder binding",
+        "source/ABI closure without fixtures",
+        "cold review of trusted caller, durable claim and actual read boundaries",
+        "live ports independently evidenced; never infer from release metadata"
+      ]
+    },
+    {
+      "gate": "S3_SEPARATE_SINGLE_TRIAL",
+      "requires": [
+        "explicit new attempt approval",
+        "real same-attempt authorization, terminal/EOF and private readback",
+        "known cleanup"
+      ],
+      "on_unknown": "HOLD; exact read-only reconciliation only"
+    }
+  ],
+  "ports": {
+    "df_q04_k_verify_capture_origin_r1": "Registered controller plus held same-attempt E/stream custody, original preregistered hash at ENTRY and AFTER.",
+    "df_q04_k_claim_capture_once_r1": "K-specific durable single spend under current at-use authority, actual writer closure, freshness and revocation.",
+    "df_q04_k_read_raw_eof_once_r1": "Private one-to-one K scope/holder seam around dormant R2; retained native byte stream, monotonic cutoff and true 33-byte EOF; preserve pending until known terminal and disposition.",
+    "df_q04_read33_acquire_verified_lease_r1": "Restricted registered W native primary identity and exact protected retained original, fresh read-only lease and independent zero cursor.",
+    "df_q04_read33_confirm_verified_lease_r1": "Same live W lease, rights, object and use boundaries; separate private preservation/readback; confirmation does not replace the pre-read check.",
+    "df_q04_ovl_claim_existing_transport_r1": "Conditional for PR44: same K scope, held byte-mode overlapped stream/event/context, one reader and all writers closed, stable event-only completion and protected pending retention."
+  },
+  "source_refs": {
+    "readiness": "e63eac10bff775d8dc34de01ae3db1388613ce76",
+    "original_contract": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "fixture_only_readback": "50a2f1608144106efb3581e48c516edb1deacebe"
+  },
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "original_host_accessed": false
+}
