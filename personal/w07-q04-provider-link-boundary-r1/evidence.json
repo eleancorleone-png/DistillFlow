@@ -1,0 +1,44 @@
+{
+  "schema": "df.w07.q04.no-provider-link.evidence.v1",
+  "build_commit": "641112ed2144fde8744ab9e29f6cc3075659d865",
+  "source_basis": "a71ad3d530223b07f367456cef8d6e783e240881",
+  "windows": {
+    "workflow": 49174643259,
+    "job": 151273212010,
+    "objects": 4,
+    "status": "expected_missing_providers",
+    "image_produced": false,
+    "executed": false,
+    "private_decoded_log": {
+      "bytes": 18647,
+      "sha256": "7ed0222149009087683dab7ee77c0278772834132d194dd7946f3748d85e2d2d",
+      "readback": true
+    },
+    "unresolved": [
+      "df_q04_k_claim_capture_once_context_r1",
+      "df_q04_k_verify_capture_origin_context_r1",
+      "df_q04_ovl_claim_existing_transport_r1",
+      "df_q04_read33_acquire_verified_lease_r1",
+      "df_q04_read33_confirm_verified_lease_r1"
+    ]
+  },
+  "initial_diagnostic": {
+    "workflow": 49174551843,
+    "job": 151272917135,
+    "result": "mixed runtime and provider imports",
+    "extra_symbols": [
+      "memcpy",
+      "memset",
+      "memcmp"
+    ],
+    "correction": "matching system static CRT libraries only; no provider or test stubs",
+    "private_decoded_log": {
+      "bytes": 18975,
+      "sha256": "47489fe5b6c97381daffb53d07b06e47ec2324e85f207753e180c5ace91a806a",
+      "readback": true
+    }
+  },
+  "original_accessed": false,
+  "production_ports_bound": 0,
+  "acceptance": false
+}
