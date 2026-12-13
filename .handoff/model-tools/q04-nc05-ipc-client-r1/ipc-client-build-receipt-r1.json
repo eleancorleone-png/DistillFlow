@@ -38,8 +38,12 @@
     "C_fixture_witness": {
       "authored": 22,
       "compiled_to_assembly": true,
-      "runtime": "not_run",
-      "reason": "read-only cloud mounts; no linked executable produced"
+      "runtime": "actual_linux_synthetic_pass",
+      "passed": "22/22",
+      "original_fixture_process_stdout": "SYNTHETIC_TEST_ONLY 22/22; no Windows IPC or controller",
+      "repeat_via_archived_runner": "22/22 (separate explicit approved offline witness entry verification)",
+      "first_compile_audit": "First Linux wrapper compilation failed -Wshadow; no executable and no fixture call. Renamed the standalone fake Interlocked parameter before successful mock runs.",
+      "limits": "Actual Linux C decision/serialization path with isolated synthetic messages, local single-thread atomic witness and fake Win32 calls. Outside original-host scope: no Windows IPC, timeout/cancel kernel behavior, endpoint provenance or controller verification."
     }
   },
   "release_build": {
