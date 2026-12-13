@@ -1,0 +1,40 @@
+name: DF personal Q01 journal Windows replay R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q01-journal-windows-r1.yml]
+permissions: {}
+jobs:
+  journal-replay:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Verify eight process restart and reconciliation controls without network dispatch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (-not $IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'Unexpected execution context' }
+          $root = Join-Path $env:RUNNER_TEMP ('dfjournal-' + [guid]::NewGuid().ToString('N'))
+          [void][IO.Directory]::CreateDirectory($root)
+          try {
+            & git -C $root init --quiet
+            if ($LASTEXITCODE) { throw 'git init' }
+            & git -C $root fetch --quiet --depth 1 https://github.com/eleancorleone-png/DistillFlow.git $env:GITHUB_SHA
+            if ($LASTEXITCODE) { throw 'git exact fetch' }
+            & git -c core.autocrlf=false -C $root checkout --quiet --detach FETCH_HEAD
+            if ($LASTEXITCODE -or ((& git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA)) { throw 'git verified checkout' }
+            $script = Join-Path $root 'personal/w07-cloud-q01-q04-r1/q01-attempt-journal-r1/test_journal.py'
+            $output = & python -B -S $script
+            if ($LASTEXITCODE) { throw 'Journal tests failed' }
+            $receipt = ($output -join "\n") | ConvertFrom-Json
+            if ($receipt.platform -cne 'Windows' -or $receipt.tests -ne 8 -or $receipt.passed -ne $true -or $receipt.network_sends -ne 0) { throw 'Receipt condition mismatch' }
+            $receipt.Windows_execution = $true
+            $receipt.workflow_dispatch = $true
+            $receipt | Add-Member -NotePropertyName 'commit' -NotePropertyValue $env:GITHUB_SHA
+            $receipt | Add-Member -NotePropertyName 'run_id' -NotePropertyValue $env:GITHUB_RUN_ID
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+            if (Test-Path -LiteralPath $root) { throw 'Temporary checkout still exists' }
+          }
+          $receipt | Add-Member -NotePropertyName 'cleanup' -NotePropertyValue 'verified'
+          Write-Output ('DF_Q01_JOURNAL_WINDOWS_RESULT ' + ($receipt | ConvertTo-Json -Depth 8 -Compress))
