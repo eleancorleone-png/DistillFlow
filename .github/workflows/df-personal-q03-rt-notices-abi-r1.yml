@@ -1,0 +1,155 @@
+name: DF personal Q03 RT notices SDK ABI R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q03-rt-notices-abi-r1.yml]
+permissions: {}
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  sdk-abi:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Windows SDK header layout with synthetic records only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='windows_sdk_synthetic_event_record'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            os=[Environment]::OSVersion.Version.ToString(); build='not_run'; capture='not_run'
+            abi='not_run'; synthetic=$true; original_host='not_run'
+            qualified=$false; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq03abi-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp
+          '@ | Set-Content build.cmd -Encoding ascii
+            $header = @'
+          #pragma once
+          // Q03 RT: call notice.observe(record->EventHeader) on the single serial
+          // consumer BEFORE the private test-provider filter. No provider enablement.
+          // Read the counters only after the ProcessTrace worker has joined.
+          // https://learn.microsoft.com/en-us/windows/win32/etw/lost-event
+          // https://learn.microsoft.com/en-us/windows/win32/etw/rt-lostevent
+          // https://learn.microsoft.com/en-us/windows/win32/api/evntcons/ns-evntcons-event_header
+          // A GUID/opcode match is a candidate notification, not a trusted origin.
+          // Never add notifications to STOP counters. One notification may describe
+          // several losses. The mapping on this host requires actual Windows evidence.
+          #include <cstdint>
+          #include <limits>
+          namespace df6::q03::rt {
+          enum class Kind { other, event_notice, buffer_notice, backing_notice, unknown_notice };
+          struct Notices {
+              std::uint32_t event{}, buffer{}, backing{}, unknown{};
+              bool saturated{};
+              static constexpr bool qualified=false;
+              static constexpr bool evidence_of_positive_delta=false;
+              template<class Header> Kind observe(const Header& h) noexcept {
+                  const auto& g=h.ProviderId;
+                  if(g.Data1!=0x6a399ae0u || g.Data2!=0x4bc6u || g.Data3!=0x4de9u) return Kind::other;
+                  constexpr std::uint8_t suffix[]={0x87,0x0b,0x36,0x57,0xf8,0x94,0x7e,0x7e};
+                  for(unsigned i=0;i<8;++i) if(g.Data4[i]!=suffix[i]) return Kind::other;
+                  const auto add=[this](std::uint32_t& n,Kind k) noexcept {
+                      if(n==(std::numeric_limits<std::uint32_t>::max)()) saturated=true;
+                      else ++n;
+                      return k;
+                  };
+                  switch(h.EventDescriptor.Opcode) {
+                      case 32:return add(event,Kind::event_notice);
+                      case 33:return add(buffer,Kind::buffer_notice);
+                      case 34:return add(backing,Kind::backing_notice);
+                      default:return add(unknown,Kind::unknown_notice);
+                  }
+              }
+              // One-way diagnostic veto only. False means "no discrepancy detected by
+              // this check", not "all evidence is available". Existing session binding,
+              // natural drain, original STOP delta, observer and readback gates still apply.
+              // Input counts are RealTimeBuffersLost, never EventsLost or LogBuffersLost.
+              bool investigate(std::uint32_t initial,std::uint32_t terminal) const noexcept {
+                  return saturated || unknown || backing || terminal<initial ||
+                      (buffer && terminal==initial);
+              }
+          };
+          } // namespace df6::q03::rt
+          '@
+            [IO.File]::WriteAllText((Join-Path $dir 'rt_notices.hpp'), ($header.Replace([string][char]13, '') + [char]10), [Text.Encoding]::ASCII)
+            $report.header_sha256 = (Get-FileHash rt_notices.hpp -Algorithm SHA256).Hash
+            if ($report.header_sha256 -ne 'e4b3471a4b118388dcf22009ccdb6d74046e285bda962c574e63369bce1fab40') { throw 'header pin mismatch' }
+            @'
+          // ABI and synthetic mappings. No ETW calls. 32/33/34 and the GUID are from
+          // Microsoft Learn RT_LostEvent and Lost_Event, not asserted SDK enum names.
+          #define NOMINMAX
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include "rt_notices.hpp"
+          using namespace df6::q03::rt;
+          static_assert(sizeof(void*)==8 && sizeof(EVENT_HEADER)==80 && sizeof(GUID)==16);
+          static_assert(offsetof(EVENT_RECORD,EventHeader)==0 && offsetof(EVENT_HEADER,ProviderId)==24);
+          static_assert(offsetof(EVENT_HEADER,EventDescriptor)==40 && offsetof(EVENT_DESCRIPTOR,Opcode)==5);
+          static_assert(sizeof(EVENT_DESCRIPTOR)==16 && sizeof(EVENT_DESCRIPTOR::Opcode)==1 && sizeof(EVENT_DESCRIPTOR::Id)==2);
+          static_assert(sizeof(GUID::Data1)==4 && sizeof(GUID::Data2)==2 && sizeof(GUID::Data3)==2 && sizeof(GUID::Data4)==8);
+          static_assert(EVENT_HEADER_FLAG_CLASSIC_HEADER==0x0100 && EVENT_TRACE_REAL_TIME_MODE==0x100);
+          static_assert(!Notices::qualified && !Notices::evidence_of_positive_delta);
+          int main(){
+            EVENT_RECORD r{};
+            EVENT_HEADER& h = r.EventHeader;
+            h.Size=sizeof(EVENT_HEADER);
+            h.Flags=EVENT_HEADER_FLAG_CLASSIC_HEADER;
+            h.ProviderId=GUID{0x6a399ae0,0x4bc6,0x4de9,{0x87,0x0b,0x36,0x57,0xf8,0x94,0x7e,0x7e}};
+            Notices n{};
+            h.EventDescriptor.Id=33;
+            h.EventDescriptor.Opcode=32;
+            if(n.observe(h)!=Kind::event_notice || n.buffer!=0) return 1;
+            h.EventDescriptor.Id=0;h.EventDescriptor.Opcode=33;
+            if(n.observe(h)!=Kind::buffer_notice || !n.investigate(0,0) || n.investigate(0,1)) return 2;
+            h.ProviderId.Data4[7]^=1;
+            if(n.observe(h)!=Kind::other) return 3;
+            h.ProviderId.Data4[7]^=1;
+            h.EventDescriptor.Opcode=34;
+            if(n.observe(h)!=Kind::backing_notice || !n.investigate(0,1)) return 4;
+            h.EventDescriptor.Opcode=35;
+            if(n.observe(h)!=Kind::unknown_notice) return 5;
+            if(n.event!=1 || n.buffer!=1 || n.backing!=1 || n.unknown!=1) return 6;
+            std::printf("x64_header=%zu guid_offset=%zu opcode_offset=%zu synthetic_checks=6 sdk_msvc=%d\n",
+              sizeof h,offsetof(EVENT_HEADER,ProviderId),offsetof(EVENT_HEADER,EventDescriptor)+offsetof(EVENT_DESCRIPTOR,Opcode),_MSC_VER);
+            return 0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $report.abi='unknown'
+            $lines = @(& .\probe.exe)
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -ne 0) { $report.abi='failed'; throw "native diagnostic code=$code" }
+            $report.abi='passed'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q03_RT_NOTICES_ABI_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
