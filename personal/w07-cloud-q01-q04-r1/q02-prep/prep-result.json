@@ -1,0 +1,19 @@
+{
+  "before_run": "register freshly staged file identity on the Windows host; value is not transferable",
+  "bundle_sha256": "146db6716e571e9370730de3f9219e85e10897d97d95ad2c2c4ddb2a253bf7c5",
+  "dispatcher": null,
+  "etw": "not_run",
+  "exact_input_readback": true,
+  "expected_short_read_bytes": 1024,
+  "fixture_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fixture_size": 4096,
+  "formal_acceptance": false,
+  "host_file_id": null,
+  "personal_acceptance": false,
+  "range_offset": 3072,
+  "request_bytes": 8192,
+  "scope": "synthetic_file_no_etw",
+  "source_sha256": "610597d91f6558b35754020cd07e0f2e62c9624802f0aaec882b5542705ec19d",
+  "task": "DF-Q02-CLOUD-PERSONAL-PREP-R1",
+  "windows": "not_run"
+}
