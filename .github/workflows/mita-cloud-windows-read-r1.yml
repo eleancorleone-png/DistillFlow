@@ -1,4 +1,4 @@
-name: MITA cloud Windows ACL restoration R2
+name: MITA cloud Windows icacls restoration R3
 on:
   push:
     branches: [research/mita-cloud-windows-read-r1]
@@ -25,6 +25,8 @@ jobs:
           $accessSection = [Security.AccessControl.AccessControlSections]::Access
           function HashText([string]$s) { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($s))).ToLowerInvariant() }
           $aclChanged = $false
+          $icacls = Join-Path ([Environment]::SystemDirectory) 'icacls.exe'
+          if (-not [IO.File]::Exists($icacls)) { throw 'Missing Windows inbox icacls' }
           try {
             $bytes = [Text.Encoding]::ASCII.GetBytes("MITA harmless source fixture" + [char]10)
             [IO.File]::WriteAllBytes($file, $bytes)
@@ -39,6 +41,14 @@ jobs:
             $original = Get-Acl -LiteralPath $file
             $savedSddl = $original.Sddl
             $savedDacl = $original.GetSecurityDescriptorSddlForm($accessSection)
+            Push-Location -LiteralPath $root
+            try {
+              & $icacls 'fixture.txt' '/save' 'baseline.dacl' | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw 'icacls save failed' }
+            } finally { Pop-Location }
+            $baselineExport = Join-Path $root 'baseline.dacl'
+            if ((Get-Item -LiteralPath $baselineExport).Length -le 0) { throw 'Empty DACL export' }
+            Write-Output 'MITA_ICACLS_SAVE_OK'
             Write-Output ('MITA_POSITIVE_RANGE_SHA256 ' + $rangeSha)
             $changed = Get-Acl -LiteralPath $file
             $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
@@ -62,15 +72,24 @@ jobs:
             }
             if ($denyCode -ne 5) { throw 'Expected Windows access denied (5) on fresh open' }
             Write-Output ('MITA_FRESH_OPEN_WIN32 ' + $denyCode)
-            $restoring = Get-Acl -LiteralPath $file
-            $restoring.SetSecurityDescriptorSddlForm($savedDacl, $accessSection)
-            Set-Acl -LiteralPath $file -AclObject $restoring
+            Push-Location -LiteralPath $root
+            try {
+              & $icacls '.' '/restore' 'baseline.dacl' | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw 'icacls restore failed' }
+              Write-Output 'MITA_ICACLS_RESTORE_OK'
+              & $icacls 'fixture.txt' '/save' 'after.dacl' | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw 'icacls verification export failed' }
+            } finally { Pop-Location }
+            $afterExport = Join-Path $root 'after.dacl'
+            $sameExport = [Convert]::ToHexString([IO.File]::ReadAllBytes($baselineExport)) -ceq [Convert]::ToHexString([IO.File]::ReadAllBytes($afterExport))
+            Write-Output ('MITA_ICACLS_EXPORT_EQUAL ' + $sameExport)
             $recovered = Get-Acl -LiteralPath $file
             $restoredDacl = $recovered.GetSecurityDescriptorSddlForm($accessSection)
             Write-Output ('MITA_ACL_DIGESTS ' + (@{
               original_dacl=(HashText $savedDacl); restored_dacl=(HashText $restoredDacl)
               original_sddl=(HashText $savedSddl); restored_sddl=(HashText $recovered.Sddl)
             } | ConvertTo-Json -Compress))
+            if (-not $sameExport) { throw 'Native DACL export restoration mismatch' }
             if ($restoredDacl -cne $savedDacl) { throw 'DACL restoration mismatch' }
             if ($recovered.Sddl -cne $savedSddl) { throw 'Full ACL restoration mismatch' }
             $aclChanged = $false
@@ -84,7 +103,7 @@ jobs:
             Write-Output 'MITA_RESTORED_READ_MATCH'
             $fixtureSha = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
             if ($fixtureSha -ne '9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f') { throw 'Fixture revision changed' }
-            $receipt = [ordered]@{ task='MITA-CLOUD-WINDOWS-READ-R2'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; os=[Environment]::OSVersion.VersionString; filesystem=$drive.DriveFormat; fixture_sha256=$fixtureSha; offset=5; actual_bytes=8; sha256=$rangeSha; explicit_deny_readback=$true; fresh_open_win32_error=$denyCode; dacl_restored=$true; full_acl_restored=$true; read_after_restore=$true; receipt_byte_readback=$true; distinct_observer=$false; independent_checkpoint=$false; formal_acceptance=$false }
+            $receipt = [ordered]@{ task='MITA-CLOUD-WINDOWS-READ-R3'; restore_method='icacls'; dacl_exports_match=$sameExport; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; os=[Environment]::OSVersion.VersionString; filesystem=$drive.DriveFormat; fixture_sha256=$fixtureSha; offset=5; actual_bytes=8; sha256=$rangeSha; explicit_deny_readback=$true; fresh_open_win32_error=$denyCode; dacl_restored=$true; full_acl_restored=$true; read_after_restore=$true; receipt_byte_readback=$true; distinct_observer=$false; independent_checkpoint=$false; formal_acceptance=$false }
             $json = $receipt | ConvertTo-Json -Compress
             $receiptBytes = [Text.Encoding]::UTF8.GetBytes($json)
             [IO.File]::WriteAllBytes($evidence,$receiptBytes)
