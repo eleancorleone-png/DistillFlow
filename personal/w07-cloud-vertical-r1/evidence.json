@@ -1,0 +1,96 @@
+{
+  "schema": "df.w07.cloud-vertical.v1",
+  "task_id": "DF6-W07-CLOUD-VERTICAL-001",
+  "baseline": "27e6076410da9767fa9cbf8561bb30c146528a59",
+  "original_host_operated": false,
+  "original_candidate_run": false,
+  "q02": "paused",
+  "capture_started": false,
+  "positive_etw_loss": "not_run",
+  "acceptance": false,
+  "dispatch_authorized": false,
+  "q04": {
+    "status": "PASS_BOUNDED_CLOUD_FIXTURE",
+    "commit": "64f9eb80da6811c2f4a340098fd2b36914560aeb",
+    "run": 49166816771,
+    "job": 151248156043,
+    "verified": [
+      "frozen E exit zero",
+      "K same-held terminal/pipe 33 bytes and real EOF",
+      "same file ID with W distinct seek cursor",
+      "successful-path zeroization and directory cleanup",
+      "K capture refused after inert E exit under fixture revocation"
+    ],
+    "not_proven": [
+      "live E/K/W enrollment and original permissions",
+      "at-use production authority",
+      "W revoke transition",
+      "durable restart or effect fence",
+      "general failure cleanup",
+      "late pending native branch"
+    ],
+    "distinct_original_ports_bound": 0,
+    "review": "non-author read actual exact native job; bounded component only",
+    "decision": "HOLD_UNCOMMISSIONED"
+  },
+  "q03_file": {
+    "status": "PASS_BOUNDED_CLOUD_FIXTURE",
+    "first_attempt": {
+      "commit": "b03b7f94a95f4e15a03b10197fd2564b2fcc3420",
+      "run": 49166914641,
+      "job": 151248480254,
+      "result": "MSVC compile failed: unescaped wide backslash, no fixture process or capture"
+    },
+    "verified_commit": "bdd274a062badce93a993c06f07a8b2a9c62635a",
+    "run": 49167028392,
+    "job": 151248835663,
+    "checks": 5,
+    "observations": [
+      "separate reader process same account",
+      "same held FileId bytes SHA-256 EOF",
+      "read-only access denies write",
+      "same bytes other file rejected",
+      "missing registration rejected",
+      "advanced cursor refused"
+    ],
+    "not_proven": [
+      "registered second identity positive path",
+      "independent custody",
+      "actual ETL",
+      "same-generation STOP",
+      "positive loss",
+      "durable reuse closure"
+    ],
+    "decision": "HOLD"
+  },
+  "q01": {
+    "scope": "historical Windows inventory bytes only",
+    "exact_matches": 23,
+    "total": 32,
+    "compiled": false,
+    "direct_missing_headers": 3,
+    "historical_grant_owner_unverified": true,
+    "production_ports_unbound": 9,
+    "decision": "HOLD_NO_LINK"
+  },
+  "private_decoded_connector_job_receipts": [
+    {
+      "bytes": 15954,
+      "job": 151248156043,
+      "readback": "verified_private_aem",
+      "sha256": "7d98585db135d340e7759c4cefc299edecf1f153646cbd8496447edbf4eff5a8"
+    },
+    {
+      "bytes": 14575,
+      "job": 151248480254,
+      "readback": "verified_private_aem",
+      "sha256": "d86c22e73ceac45a4df29065d429b457d11aeda06e4c9dc3cecd4da61e3410fe"
+    },
+    {
+      "bytes": 13218,
+      "job": 151248835663,
+      "readback": "verified_private_aem",
+      "sha256": "c0f34447d112caf86ddf4a9b418fe771077caeceefd83b00f254e1cfeaa3e569"
+    }
+  ]
+}
