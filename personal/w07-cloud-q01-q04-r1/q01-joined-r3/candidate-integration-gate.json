@@ -1,0 +1,47 @@
+{
+  "scope": "read_only_candidate_integration_mapping",
+  "tested_fixture": "q01-joined-r3",
+  "gate": "HOLD_NO_LINK",
+  "source_baseline": "734cecfc9c6afb19182db85d9bf79d916351d578",
+  "boundaries": {
+    "fixture_frame_bytes": 271,
+    "fixture_ack_bytes": 76,
+    "historical_frame_bytes": 410,
+    "historical_ack_bytes": 46,
+    "real_candidate": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false
+  },
+  "contracts": [
+    {
+      "path": ".handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc",
+      "blob": "9018e951000495e34f18aca03b206dba2bf9033a",
+      "required": [
+        "acquire",
+        "consume",
+        "read_current",
+        "terminal",
+        "finish"
+      ],
+      "reuse": "Fixture journal verifies only a local single-consumption transition. It is not an authenticated provenance or custody backend."
+    },
+    {
+      "path": ".handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py",
+      "blob": "6b95dec42aedf81e71bcf1805b1a5fc557d0388c",
+      "terminal_magic": "Q01END02",
+      "terminal_bytes": 116,
+      "preconditions": [
+        "raw sender ACK",
+        "same-attempt terminal object",
+        "independently supplied object fingerprint"
+      ],
+      "even_on_matching_pins": "caller_pins_match_only_not_provenance"
+    }
+  ],
+  "next_inputs": [
+    "registered authority and protected original evidence for a new commissioned attempt",
+    "exact admitted target binding",
+    "independent per-attempt terminal source"
+  ],
+  "retry_old_unknown_attempt": false
+}
