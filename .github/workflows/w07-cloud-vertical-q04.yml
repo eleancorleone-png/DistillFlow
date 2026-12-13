@@ -1,0 +1,51 @@
+name: W07 Q04 held vertical fixture
+on:
+  push:
+    branches: [personal/w07-cloud-vertical-r1]
+    paths:
+      - 'personal/w07-cloud-mainline-final-r1/q04-vertical-fixture/test_vertical_win.c'
+      - '.github/workflows/w07-cloud-vertical-q04.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-vertical-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: LF checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify executor and all frozen component blobs
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'Wrong version or executor' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_e_stdout33_r1.c') -cne '51ca86684e456fe35fc54730327207545d5fab4c') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c') -cne 'a44144defc0fc859a1910a742fd4a71aaf1278bd') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.c') -cne '87a5d0fb27641495713fffb0e64bb210f2ad36b9') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-custody-capture-k-r1/q04_k_capture_one_r1.h') -cne 'f63881631d1c7284e95dbe01d5015f00293accf8') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.c') -cne 'e87f605b26093f6360475261cc950b2704b02caa') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.h') -cne 'c80919151fc9efcc6e574c8e217fb4a2bba756a6') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters '.handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h') -cne '10e5fcee7f806ca171428560767b35f392cd0607') { throw 'Wrong frozen blob' }
+          if ((git hash-object --no-filters 'personal/w07-cloud-mainline-final-r1/q04-overlapped-native/test_overlapped_win.c') -cne '0bbef31c6ef4aed34f1ebec0075da3ca493948d9') { throw 'Wrong frozen blob' }
+      - name: Build exact native components and run two distinct disposable fixtures
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          set "K=.handoff\model-tools\q04-personal-custody-capture-k-r1"
+          set "EW=.handoff\model-tools\q04-personal-custody-fixtures-ew-r1"
+          set "O=.handoff\model-tools\q04-personal-overlapped-observer-r1"
+          set "T=.handoff\model-tools\q04-fresh-compile-rnew-01"
+          cl /nologo /W4 /TC /D_WIN32_WINNT=0x0A00 "%EW%\q04_e_stdout33_r1.c" /Fe:q04-e-exact.exe || exit /b 4
+          cl /nologo /W4 /TC /D_WIN32_WINNT=0x0A00 /I"%K%" /I"%EW%" /I"%O%" /I"%T%" "personal\w07-cloud-mainline-final-r1\q04-vertical-fixture\test_vertical_win.c" "%K%\q04_k_capture_one_r1.c" "%O%\q04_overlapped_eof_r1.c" /Fe:q04-vertical.exe /link bcrypt.lib advapi32.lib || exit /b 5
+          q04-vertical.exe || exit /b 6
+          q04-vertical.exe --revoked-fixture
