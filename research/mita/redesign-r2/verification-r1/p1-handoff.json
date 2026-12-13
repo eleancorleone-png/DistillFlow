@@ -1,0 +1,134 @@
+{
+  "schema": "mita.r2.p1.private-handoff.r1",
+  "task": "MITA_R2_P1",
+  "classification": "isolated_offline_synthetic_only",
+  "design_commit": "199e59681cfb90eb4c153d3072ae52920b317912",
+  "design_blob": "7091bd2bbbbdffd14ca1f2bca25a128893b3696a",
+  "frozen_r1_commit": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+  "cold_review_commit": "b172f436477a232f6d2bf52d2390b2959af95a1b",
+  "cold_review_blob": "2490eaca75b8e8d768c34d88f9a66fbf2721fedb",
+  "priorities": {
+    "r3_path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+    "r3_git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+    "r3_exact_read_lines": [
+      810,
+      893
+    ],
+    "r4_path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+    "r4_git_blob": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+    "r4_exact_read_lines": [
+      931,
+      958
+    ],
+    "order": [
+      "fail_evidence_or_permission",
+      "reject_full_repeat_as_improvement",
+      "insufficient_evidence",
+      "improvement_supported_in_fixture",
+      "no_improvement_shown"
+    ],
+    "limits": "Priority projection of already-classified synthetic predicates, not a complete implementation of R3/R4 or a formal determination. In particular no actual metric recomputation, R4 qualification or comparison of physical telemetry."
+  },
+  "exact_notes": {
+    "core": "mita-r2-p1-model-r1.js",
+    "replay": "mita-r2-p1-replay-r1.js",
+    "fixtures": "mita-r2-p1-fixtures-r1.json",
+    "stdout": "mita-r2-p1-stdout-r1.json"
+  },
+  "hashes_sha256": {
+    "core": {
+      "bytes": 4078,
+      "sha256": "cce3b26dd778f1d5b5252640ae46915cc8e1ef1148ccde83774de470e2e01220"
+    },
+    "replay": {
+      "bytes": 2043,
+      "sha256": "a94f4ad331657c58c9fac2f214023db37cd4018cbbd261adc01f982587116aa5"
+    },
+    "fixtures": {
+      "bytes": 30474,
+      "sha256": "7ca5ef9178dc0532c700c342725e43b7d45d5a7e0553022772aa684e103d7184"
+    },
+    "stdout": {
+      "bytes": 6722,
+      "sha256": "d53224b7ca0e5351d67c84d7f08f8f9533c837cd4f23b4665a5197588c72b073"
+    }
+  },
+  "archived_readback": [
+    {
+      "f": "mita-r2-p1-model-r1.js",
+      "equal": true,
+      "segments": 1,
+      "bytes": 4078
+    },
+    {
+      "f": "mita-r2-p1-replay-r1.js",
+      "equal": true,
+      "segments": 1,
+      "bytes": 2043
+    },
+    {
+      "f": "mita-r2-p1-fixtures-r1.json",
+      "equal": true,
+      "segments": 2,
+      "bytes": 30474
+    },
+    {
+      "f": "mita-r2-p1-stdout-r1.json",
+      "equal": true,
+      "segments": 1,
+      "bytes": 6722
+    }
+  ],
+  "replay_instruction": "Read and concatenate exact LF ASCII core + newline + replay + newline + return {evaluateP1,replayP1}; in a pure JavaScript evaluator (functions use no I/O). Parse frozen fixture JSON, call replayP1(bundle,evaluateP1) once, compare exact output to stdout including trailing LF. On mismatch stop and preserve; no auto retry. Fixture IDs and expected outputs are evaluated only by the harness, never passed to the model.",
+  "result": {
+    "status": "PASS_FIXED_P1_REPLAY",
+    "actual_fixed_suite_runs_by_implementer": 1,
+    "count": 20,
+    "assertions": 101,
+    "assertions_passed": 101,
+    "checks": {
+      "fixed_set": {
+        "passed": 1,
+        "total": 1
+      },
+      "current": {
+        "passed": 20,
+        "total": 20
+      },
+      "historical": {
+        "passed": 20,
+        "total": 20
+      },
+      "count": {
+        "passed": 20,
+        "total": 20
+      },
+      "r3_precedence": {
+        "passed": 20,
+        "total": 20
+      },
+      "no_effect_and_pure": {
+        "passed": 20,
+        "total": 20
+      }
+    },
+    "failures": [],
+    "environment": "functions isolated V8, pure data no system calls or binaries"
+  },
+  "scope": [
+    "Admission and historical evidence evaluated separately and R3 first-match applied to historical evidence and synthetic summary premises. Current MODEL_PREPARE_ONLY is not a grant, proof of effect or final permission and cannot override an overall hard failure.",
+    "Synthetic origin, exact scope, independence, canonical physical ID, full scope, custody and late effect closure are explicit hypotheses, not independently verified real capabilities.",
+    "Only a full protected report with complete coverage, reliable deduplication, closed terminal and late effects fenced, and no invalid/conflicting rows makes U=L. Otherwise U=null means unproved (not numeric infinity; no finite upper derived). A witnessed event means at least one unless covered by closure; exact-zero requires positive complete coverage and exclusion of late effects, not silence.",
+    "Same qualified canonical physical ID and immutable fact pin are duplicates. Conflicting linked pins are not exact and do not discard valid distinct witnesses. Wrong boundaries, unproved origins or protected-custody loss do not create effects/proved violations.",
+    "No forced effects, actual admission or unknown replay. Runtime error/unknown authorization and definitive prior facts are distinct. The arrays are synthetic case-scale inputs, not hardened external interface."
+  ],
+  "real_authorization": false,
+  "network": false,
+  "native_windows": "not_run",
+  "actual_independent_environment": "not_run",
+  "formal_independence": "unverified",
+  "formal_acceptance": false,
+  "integration_authorized": false,
+  "q04_paused": true,
+  "independent_cold_review": "pending"
+}
