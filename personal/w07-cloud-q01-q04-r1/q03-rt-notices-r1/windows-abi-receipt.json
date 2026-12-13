@@ -1,0 +1,24 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49150605313",
+  "job_id": 151196379753,
+  "receipt": {
+    "scope": "windows_sdk_synthetic_event_record",
+    "sha": "0d1282ae3dc9b58405950b575c265829f36c1be9",
+    "run": "49150605313",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "not_run",
+    "abi": "passed",
+    "synthetic": true,
+    "original_host": "not_run",
+    "qualified": false,
+    "cleanup": "workdir_absent",
+    "header_sha256": "E4B3471A4B118388DCF22009CCDB6D74046E285BDA962C574E63369BCE1FAB40",
+    "source_sha256": "76D00DEA591AAE1AC47F47FC065E2515EBFE77B9091E8708F5B8C2ABFF84EAE9",
+    "exe_sha256": "326BC1FECCE35818FA1E1D6BCB41D8067939481707A366F4AAB0E675CDDA3F6C",
+    "code": 0,
+    "diagnostics": [
+      "x64_header=80 guid_offset=24 opcode_offset=45 synthetic_checks=6 sdk_msvc=1952"
+    ]
+  }
+}
