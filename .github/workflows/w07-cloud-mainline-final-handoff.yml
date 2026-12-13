@@ -28,3 +28,5 @@ jobs:
         run: |
           if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong version' }
           python -B personal/w07-cloud-mainline-final-r1/handoff/test_workpack.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B personal/w07-cloud-mainline-final-r1/handoff/verify_public_inputs.py

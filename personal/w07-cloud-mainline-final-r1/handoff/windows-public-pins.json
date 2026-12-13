@@ -1,0 +1,11 @@
+{
+  ".handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.c": "44d9b8c89bd515ba4a2ffa479284b7c5751d771334829d3e51f7bd4a4eeaaf33",
+  ".handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.h": "0cebd3f264058d2b5d681b72a059e059c957e7d9feef2e33c30b64898ab2bd6a",
+  "personal/w07-cloud-dual-r1/q01/held_open_r3/held_open.hpp": "3fa0d51188a298ec187abe114e633fd36b7cf0c46a41e6e364ebbd451e8d88d0",
+  "personal/w07-cloud-dual-r1/q01/held_open_r3/held_test.cpp": "857bb7df350005f131c212de2fcb8aa7c763cfc6a13fe9cd04bfd584414725fc",
+  "personal/w07-cloud-dual-r1/q01/held_open_r3/run.py": "72b8c8762c950574454dd4ebf3fd25645b318a7547b4fb5fadb18045049034a7",
+  "personal/w07-cloud-mainline-final-r1/q03-rt-zero-input/probe.cpp": "a798a02afb59dea6643c37c5d0d4becb26a22b43972cee0eb0dc1764c934ce88",
+  "personal/w07-cloud-mainline-final-r1/q03/q03_counter_triage.py": "07265bfead7e72011a7e649414c7205df0840011de91784c7ae87c4559230880",
+  "personal/w07-cloud-mainline-final-r1/q03/test_q03_counter_triage.py": "3fb1e28fc1c6f41f6fdac46264ac81ad0f1a498c3ea52fd8521a06049080ead7",
+  "personal/w07-cloud-mainline-final-r1/q04-overlapped-native/test_overlapped_win.c": "f9a13fd2f843b4a60a58bac2ba3e7dc9248a90d396e72895d2d7819bf06b89fa"
+}

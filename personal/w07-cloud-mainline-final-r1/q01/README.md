@@ -1,0 +1,13 @@
+# Q01 held-open R3: continuity component only
+
+Baseline 4f3b60514305a410cb7611b74fee8e375af6739c. Run `python -I -B -S personal/w07-cloud-dual-r1/q01/held_open_r3/run.py` from a trusted LF checkout after vcvars64 on Windows or with GNU C++17, libsqlite3.so.0 and OpenSSL development files on Linux. The program creates isolated, synthetic databases in a fresh temporary directory. No original DB, account, task, credential, dispatch or file path is accepted.
+
+Placement: inside a commissioned sample_current implementation, only for a trusted dedicated read-only main SQLite connection. It is **not** the R1 writable escrow handle. A source providing a separate readback must authenticate and register that open in its own right; a new open cannot stand in for continuity of the original. D1/D2, the original provider and all nine original_port definitions remain untouched.
+
+The guard retains a statement, checks owner thread, open generation and actual main file pointer, refuses pre-existing transactions or extra statements, compares the frozen head to the complete bounded R1 event chain and checks data_version across the read. A drift on the owning thread poisons this instance. A foreign thread is rejected without reading mutable state. Lifetime is owner-thread only; requires exclusive connection ownership, no close_v2, no hostile callbacks or hidden blob readers. A fresh held_open cannot prove the previous generation survived. data_version is a same-connection drift detector, not a durable version or anti-rollback witness.
+
+Windows: file control 29 borrows the running VFS handle. The anchor is retained with FILE_READ_ATTRIBUTES, compared by kernel object, then by volume/FileId against a separate pinned reference, requiring a single regular link. A second open and an equal-byte twin are distinct negative controls. The lab reference itself is another local read-only open, **not** independent enrollment. Linux: no native Windows handle claim; the Unix VFS HAS_MOVED check is tested by renaming only the disposable lab file.
+
+A snapshot match is not authority: external lock, trusted enrollment, protected DB/VFS and pathname, original source authenticity, both clock cuts, revocation and independent disposition remain obligations. No production linkage or qualification.
+
+Sources: [SQLite file controls](https://www.sqlite.org/c3ref/c_fcntl_begin_atomic_write.html), [SQLite data_version](https://sqlite.org/pragma.html#pragma_data_version), [CompareObjectHandles](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-compareobjecthandles), [File information](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandleex).

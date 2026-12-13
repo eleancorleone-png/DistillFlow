@@ -13,7 +13,7 @@ distinguishes a reported delta from a failed observation. See Microsoft's
 [EVENT_TRACE_PROPERTIES](https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_properties)
 for the distinct counters; the exact modes are W07-specific, not general ETW rules.
 
-No new real test or positive load ran. Before any future positive run, obtain
+No positive load ran. The separate RT-only zero-input disambiguation is recorded in the top-level evidence. Before any future positive run, obtain
 explicit experimental scope for one lane, one session and one STOP, use
 an exclusive ETW resource slot and bounded termination, and preserve original
 controller and corroborating readback. FILE requires same held ETL across STOP
