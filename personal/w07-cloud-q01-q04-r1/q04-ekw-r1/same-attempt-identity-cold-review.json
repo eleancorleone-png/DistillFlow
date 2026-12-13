@@ -1,0 +1,25 @@
+{
+  "scope": "independent_read_only_failure_review",
+  "run": 49151842628,
+  "job": 151200278024,
+  "verdict": "HOLD",
+  "exact_failure": {
+    "line": 249,
+    "command": "Start-Process -Credential",
+    "detail": "The parameter is incorrect.",
+    "role": "not logged"
+  },
+  "guard_pipe_and_k_control_flow_precede_failure": true,
+  "terminal_positive_receipt": false,
+  "verified_observer": false,
+  "verified_cleanup": false,
+  "environment_investigation": {
+    "hypothesis": "credentialed PowerShell launch inherited a substantially larger process environment than the previously passing route",
+    "new_public_embedded_environment_utf16_units": 32266,
+    "api_limit_assumed": false,
+    "causality_verified": false,
+    "next": "fresh inert same-account-style preflight using only Windows system environment entries in the child; no emitter or custody effect"
+  },
+  "replay_old_attempt": false,
+  "personal_acceptance": false
+}
