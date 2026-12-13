@@ -1,0 +1,93 @@
+{
+  "schema": "df6-q04-formal-eight-domain-outcome/1",
+  "title": "Q04 formal feasibility eight independent research passes",
+  "baselines": {
+    "design": "199e59681cfb90eb4c153d3072ae52920b317912",
+    "measurement": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "offline_progress": "9966aaa7686a56b98f9301b7846ee3f87c2f94c8",
+    "proposal": "724b0f6864eafc490a47f6c82d66ce493db918f7"
+  },
+  "research_lanes": [
+    {
+      "id": 1,
+      "topic": "Windows 实际效果",
+      "result": "常规监控拼不出同次原文、授权时点和独立原件；受保护执行区只是受审对象，并非现成适配器。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 2,
+      "topic": "硬件与恢复治理",
+      "result": "TPM/硬件域可能保留不可共同回滚的事实；须核实所用硬件、重置与重登记权限，不能因密钥不可导出证明效果。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 3,
+      "topic": "独立运营和保管",
+      "result": "外部现有机构域或多方治理可以自动处理常规事务；域独立需核实实际管理员、恢复、删除与读回权，未找到合格实例。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 4,
+      "topic": "撤销、顺序和终态",
+      "result": "把授权/撤销约束绑定资源实际效果，而非前置查询；已发生效果与丢回执分开，未知只对账原尝试。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 5,
+      "topic": "原契约与角色资格",
+      "result": "V1 和 R3/R4 不以台数或自然人数直接定义独立；完整扩展签发原件、资格映射仍未证实，新提案未采纳。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 6,
+      "topic": "跨行业联锁与清算",
+      "result": "联锁须在实际路径生效且观察要从直接来源取得；独立清算终局仅证明结算，不证明原机发送次数。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 7,
+      "topic": "条件不可行与反例",
+      "result": "所有受信观察可共同回滚到同一可接受状态时，无法区分真实旧历史；独立固定头或受保护状态可破前提，但仍要证明效果与观察。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    },
+    {
+      "id": 8,
+      "topic": "合格预检与最小试验",
+      "result": "先凭读回的治理/恢复/效果路径剔除不合格候选；另外授权后的一次无敏感数据的原机试验，只验证该夹具，不升为正式。",
+      "status": "research_complete_no_real_execution",
+      "reasoning_requested": "high",
+      "reasoning_effective": "unverified"
+    }
+  ],
+  "decision": "CURRENT_CONFIG_HOLD__CONDITIONAL_ENGINEERING_ROUTE",
+  "current_qualified_existing_domain": "not_proven_in_scoped_records",
+  "real_windows_effect_and_original_coverage": "not_proven",
+  "formal_expanded_original": "unverified_historical_existence",
+  "new_proposal_adopted": false,
+  "minimum_candidate_proofs": [
+    "independent existing administration, authority and non-common recovery with current state pin",
+    "at-use and independently observed actual operation under preserved scope and threat model",
+    "protected original and independent raw readback",
+    "role and signing eligibility under an authoritative requirement version"
+  ],
+  "recommendation": "qualify an existing independent domain and one real native measurement boundary read-only before any requested benign pilot",
+  "native_or_service_tests": "not_run",
+  "formal_acceptance": false,
+  "expense_authorized": false,
+  "q04_resume_authorized": false,
+  "w07_paused": true
+}
