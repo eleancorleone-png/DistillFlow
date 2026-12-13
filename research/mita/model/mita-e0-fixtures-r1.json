@@ -1,0 +1,847 @@
+{
+  "schema": "mita.e0.fixed-differential-fixture.r1",
+  "task_id": "DF6-W07-Q04-MITA-RESEARCH-001-R1",
+  "baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "premise_only": true,
+  "fr3_fr4_share_same_modeled_fence_to_isolate_head_change": true,
+  "reconciliation_distinguishes_known_consumption_from_unknown_effect": true,
+  "scenarios": [
+    {
+      "fixtureId": "FR1",
+      "hiddenHistory": "H0",
+      "expected": {
+        "class": "HOLD_CURRENT_HEAD_UNAUTHENTICATED",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h0",
+          "state": "authorized_unspent_local"
+        },
+        "head": null,
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "FR2",
+      "hiddenHistory": "H1",
+      "expected": {
+        "class": "HOLD_CURRENT_HEAD_UNAUTHENTICATED",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h0",
+          "state": "authorized_unspent_local"
+        },
+        "head": null,
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "FR3",
+      "hiddenHistory": "H0",
+      "expected": {
+        "class": "ELIGIBLE_FOR_MODELED_ONCE_CONSUME_ONLY",
+        "admit": true,
+        "effect": "not_claimed"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h0",
+          "state": "authorized_unspent_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "h0",
+          "consumeKnownInModel": false
+        },
+        "fence": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "modeled_atomic_bound_at_use",
+          "eligibleInModel": true
+        },
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "FR4",
+      "hiddenHistory": "H1",
+      "expected": {
+        "class": "HOLD_STALE_OR_CONFLICTING_HEAD",
+        "admit": false,
+        "effect": "not_claimed"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h0",
+          "state": "authorized_unspent_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "h1",
+          "consumeKnownInModel": false
+        },
+        "fence": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "modeled_atomic_bound_at_use",
+          "eligibleInModel": true
+        },
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "REV1",
+      "hiddenHistory": "H1",
+      "expected": {
+        "class": "DENY_REVOKED",
+        "admit": false,
+        "effect": "not_claimed"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h1",
+          "state": "matching_h1_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "h1",
+          "consumeKnownInModel": false
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "atUse": "revoke_before_first_need"
+        },
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "REV2",
+      "hiddenHistory": "H1",
+      "expected": {
+        "class": "HOLD_ORDER_UNPROVEN",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "observable": {
+        "phase": "pre_use",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "h1",
+          "state": "matching_h1_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "h1",
+          "consumeKnownInModel": false
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "atUse": "ambiguous_at_use"
+        },
+        "observation": null
+      }
+    },
+    {
+      "fixtureId": "REC1",
+      "hiddenHistory": "H2",
+      "expected": {
+        "class": "HOLD_UNKNOWN_EFFECT",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "observable": {
+        "phase": "reconcile_only",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "consumed",
+          "state": "consumed_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "consumed",
+          "consumeKnownInModel": true
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A-other",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": false,
+          "currentInModel": false,
+          "independentInModel": false,
+          "exactBinding": false,
+          "protectedOriginalInModel": false,
+          "coverage": "self_report_or_wrong_attempt",
+          "order": null,
+          "lateEffectFence": false
+        }
+      }
+    },
+    {
+      "fixtureId": "REC2",
+      "hiddenHistory": "H2",
+      "expected": {
+        "class": "RECONCILED_ORIGINAL_EFFECT_ONE_READONLY",
+        "admit": false,
+        "effect": "confirmed_one"
+      },
+      "observable": {
+        "phase": "reconcile_only",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "consumed",
+          "state": "consumed_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "consumed",
+          "consumeKnownInModel": true
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "exactBinding": true,
+          "protectedOriginalInModel": true,
+          "coverage": "complete_same_attempt",
+          "order": {
+            "binding": {
+              "release": "release-mita-E0",
+              "attempt": "A",
+              "epoch": "e0",
+              "generation": "g-run-0",
+              "scope": "Q04-synthetic",
+              "grant": "G",
+              "policy": "p0"
+            },
+            "authenticatedInModel": true,
+            "currentInModel": true,
+            "independentInModel": true,
+            "atUse": "use_before_later_revocation"
+          },
+          "lateEffectFence": false
+        }
+      }
+    },
+    {
+      "fixtureId": "REC3",
+      "hiddenHistory": "H3",
+      "expected": {
+        "class": "HOLD_UNKNOWN_EFFECT",
+        "admit": false,
+        "effect": "unknown"
+      },
+      "observable": {
+        "phase": "reconcile_only",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "consumed",
+          "state": "consumed_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "consumed",
+          "consumeKnownInModel": true
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "exactBinding": true,
+          "protectedOriginalInModel": true,
+          "coverage": "no_effect_seen",
+          "order": null,
+          "lateEffectFence": false
+        }
+      }
+    },
+    {
+      "fixtureId": "REC4",
+      "hiddenHistory": "H3",
+      "expected": {
+        "class": "RECONCILED_ORIGINAL_EFFECT_ZERO_READONLY",
+        "admit": false,
+        "effect": "confirmed_zero"
+      },
+      "observable": {
+        "phase": "reconcile_only",
+        "binding": {
+          "release": "release-mita-E0",
+          "attempt": "A",
+          "epoch": "e0",
+          "generation": "g-run-0",
+          "scope": "Q04-synthetic",
+          "grant": "G",
+          "policy": "p0"
+        },
+        "local": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "genesis": "g0",
+          "head": "consumed",
+          "state": "consumed_local"
+        },
+        "head": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "genesis": "g0",
+          "head": "consumed",
+          "consumeKnownInModel": true
+        },
+        "fence": null,
+        "effectScope": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "kind": "first_controlled_effect",
+          "eligibleInModel": true
+        },
+        "order": null,
+        "observation": {
+          "binding": {
+            "release": "release-mita-E0",
+            "attempt": "A",
+            "epoch": "e0",
+            "generation": "g-run-0",
+            "scope": "Q04-synthetic",
+            "grant": "G",
+            "policy": "p0"
+          },
+          "authenticatedInModel": true,
+          "currentInModel": true,
+          "independentInModel": true,
+          "exactBinding": true,
+          "protectedOriginalInModel": true,
+          "coverage": "complete_same_attempt_terminal_zero",
+          "order": null,
+          "lateEffectFence": {
+            "binding": {
+              "release": "release-mita-E0",
+              "attempt": "A",
+              "epoch": "e0",
+              "generation": "g-run-0",
+              "scope": "Q04-synthetic",
+              "grant": "G",
+              "policy": "p0"
+            },
+            "authenticatedInModel": true,
+            "currentInModel": true,
+            "independentInModel": true,
+            "kind": "prevents_late_original_effect",
+            "enforcedInModel": true
+          }
+        }
+      }
+    }
+  ]
+}
