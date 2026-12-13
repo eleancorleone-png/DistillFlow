@@ -1,0 +1,32 @@
+{
+  "scope": "personal_local_test, original Windows ACL metadata only",
+  "run_id": "Q04-CO-RNEW-01",
+  "predecessor": "eccf7c619bf38416d1e694932777013dfa2cf7c9",
+  "actual_readonly": {
+    "build_leaf": {
+      "inheritance_protected": false,
+      "inherited_allow_with_any_direct_write_mask_bit": 6,
+      "broad_standard_principal_matching_inherited_allow_with_write_bit": 1
+    },
+    "build_artifact": {
+      "inheritance_protected": false,
+      "inherited_allow_with_any_direct_write_mask_bit": 6,
+      "broad_standard_principal_matching_inherited_allow_with_write_bit": 1
+    },
+    "old_lab_custody": "ACL_READ_NOT_AVAILABLE",
+    "observed_ace_projection_only": true,
+    "effective_access_tested": false,
+    "native_observer_sid_verified": false
+  },
+  "decision": "build leaf remains compilation staging only; not admitted as protected custody",
+  "next_proposal": {
+    "use_new_disposable_sample": true,
+    "preserve_compiler_artifact_and_history": true,
+    "scope": "one dedicated protected leaf, separate previously admitted custodian and read-only observer, no production secrets or Candidate",
+    "existing_role_baseline": "historical two disabled executor/custodian accounts did not establish a live observer",
+    "observe": "only with verified identity, same held sample and separately admitted read scope",
+    "stop": "no trusted protected location or live reader; no promotion, no retry"
+  },
+  "mutation_performed": false,
+  "acceptance": false
+}
