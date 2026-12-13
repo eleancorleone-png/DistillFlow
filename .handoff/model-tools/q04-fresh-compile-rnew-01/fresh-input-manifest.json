@@ -1,0 +1,109 @@
+{
+  "schema": "w07-q04-new-compile-input-v1",
+  "run_id": "Q04-CO-RNEW-01",
+  "profile": "personal_local_test",
+  "scope": "compile_only_no_execution",
+  "historical_original": false,
+  "old_attempt": "UNKNOWN_UNCHANGED",
+  "supersedes": [],
+  "source": {
+    "ref": "c06ecb202c4ec4b6243b81db879d718cdae92c36",
+    "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/Q04LeaseN1.cs",
+    "sha256": "b6e3dc1d13f262b08d103a5ecc1f2266a18119b0003200bc7e74b348cb6046c0",
+    "bytes": 1933,
+    "encoding": "ASCII/LF/no BOM"
+  },
+  "compiler": {
+    "version": "4.8.9363.0",
+    "original_host_readonly_sha256": "baef2676444878d5818628f46483f4e55241d6380ecff0bbb855c470852e1872",
+    "identity_verification": "recheck before use"
+  },
+  "args": [
+    "/nologo",
+    "/noconfig",
+    "/target:library",
+    "/platform:x64",
+    "/warn:4",
+    "/warnaserror+",
+    "/optimize+",
+    "/debug-",
+    "/out:Q04LeaseN1.dll",
+    "Q04LeaseN1.cs"
+  ],
+  "output": "Q04LeaseN1.dll",
+  "entry": {
+    "scope": "one unique new leaf under dedicated compile workspace, staged source plus named output only; no reuse/no overwrite/no launch",
+    "preflight": "parent exists, named leaf not observed, current connector read-only",
+    "permission": "not_requested_or_granted"
+  },
+  "archive": {
+    "after_only": [
+      "actual compile receipt",
+      "independent artifact readback record"
+    ],
+    "private_raw_receipts": true,
+    "metadata_classifier_source": "function classifyFreshQ04(x) {\n const result=status=>({status,permission:false,dispatch:false,retry:false,acceptance:false,old_attempt:\"UNKNOWN_UNCHANGED\"});\n const pin=x?.candidate_sha256;const digest=v=>typeof v===\"string\"&&/^[0-9a-f]{64}$/.test(v)&&/[1-9a-f]/.test(v);\n if(x?.profile!==\"personal_local_test\"||x?.scope!==\"compile_only_no_execution\"||x?.historical_original!==false||\n    x?.run_id!==\"Q04-CO-RNEW-01\"||!digest(pin))return result(\"HOLD_WRONG_LINEAGE\");\n const names=[\"fresh-input-manifest\",\"compile-receipt\",\"independent-artifact-readback\"];\n const rows=x.evidence;\n if(!Array.isArray(rows)||rows.length!==names.length)return result(\"HOLD_MISSING_EVIDENCE\");\n if(!names.every((name,i)=>rows[i]?.role===name&&rows[i].run_id===x.run_id&&rows[i].candidate_sha256===pin))return result(\"HOLD_WRONG_LINEAGE\");\n if(rows[0].state!==\"archived_and_read_back\"||!digest(rows[0].bytes_sha256))return result(\"HOLD_INPUT_ARCHIVE\");\n if(rows[1].state!==\"actual_compile_only\"||rows[1].execution!==false||!digest(rows[1].bytes_sha256)||!digest(rows[1].artifact_sha256))return result(\"HOLD_COMPILE_NOT_VERIFIED\");\n if(rows[2].state!==\"actual_independent_readback\"||!digest(rows[2].bytes_sha256)||rows[2].artifact_sha256!==rows[1].artifact_sha256||\n    rows[2].compile_receipt_sha256!==rows[1].bytes_sha256)return result(\"HOLD_ARTIFACT_READBACK\");\n return result(\"COMPILE_EVIDENCE_METADATA_MATCH_ONLY\");\n}",
+    "metadata_test_source": "function verify(classify) {\n const run_id=\"Q04-CO-RNEW-01\", h=n=>n.repeat(64), pin=h(\"a\");\n const fresh=()=>({run_id,profile:\"personal_local_test\",scope:\"compile_only_no_execution\",historical_original:false,candidate_sha256:pin,evidence:[\n {role:\"fresh-input-manifest\",run_id,candidate_sha256:pin,state:\"archived_and_read_back\",bytes_sha256:h(\"1\")},\n {role:\"compile-receipt\",run_id,candidate_sha256:pin,state:\"actual_compile_only\",bytes_sha256:h(\"2\"),artifact_sha256:h(\"3\"),execution:false},\n {role:\"independent-artifact-readback\",run_id,candidate_sha256:pin,state:\"actual_independent_readback\",bytes_sha256:h(\"4\"),artifact_sha256:h(\"3\"),compile_receipt_sha256:h(\"2\")}]});\n const cases=[\n [\"shape_only\",()=>{},\"COMPILE_EVIDENCE_METADATA_MATCH_ONLY\"],[\"legacy\",x=>x.historical_original=true,\"HOLD_WRONG_LINEAGE\"],\n [\"missing\",x=>x.evidence.pop(),\"HOLD_MISSING_EVIDENCE\"],[\"mixed_attempt\",x=>x.evidence[1].run_id=\"historic\",\"HOLD_WRONG_LINEAGE\"],\n [\"mixed_source\",x=>x.evidence[1].candidate_sha256=h(\"b\"),\"HOLD_WRONG_LINEAGE\"],\n [\"input_unverified\",x=>x.evidence[0].state=\"template\",\"HOLD_INPUT_ARCHIVE\"],[\"no_compile\",x=>x.evidence[1].state=\"not_run\",\"HOLD_COMPILE_NOT_VERIFIED\"],\n [\"compiled_and_ran\",x=>x.evidence[1].execution=true,\"HOLD_COMPILE_NOT_VERIFIED\"],[\"readback_pending\",x=>x.evidence[2].state=\"not_run\",\"HOLD_ARTIFACT_READBACK\"],\n [\"wrong_binary\",x=>x.evidence[2].artifact_sha256=h(\"f\"),\"HOLD_ARTIFACT_READBACK\"],[\"wrong_receipt\",x=>x.evidence[2].compile_receipt_sha256=h(\"f\"),\"HOLD_ARTIFACT_READBACK\"]];\n return cases.map(([test,mutate,expect])=>{const x=fresh();mutate(x);const r=classify(x);return {test,actual:r.status,pass:r.status===expect&&!r.permission&&!r.dispatch&&!r.retry&&!r.acceptance&&r.old_attempt===\"UNKNOWN_UNCHANGED\"}});\n}",
+    "metadata_tests": [
+      {
+        "test": "shape_only",
+        "actual": "COMPILE_EVIDENCE_METADATA_MATCH_ONLY",
+        "pass": true
+      },
+      {
+        "test": "legacy",
+        "actual": "HOLD_WRONG_LINEAGE",
+        "pass": true
+      },
+      {
+        "test": "missing",
+        "actual": "HOLD_MISSING_EVIDENCE",
+        "pass": true
+      },
+      {
+        "test": "mixed_attempt",
+        "actual": "HOLD_WRONG_LINEAGE",
+        "pass": true
+      },
+      {
+        "test": "mixed_source",
+        "actual": "HOLD_WRONG_LINEAGE",
+        "pass": true
+      },
+      {
+        "test": "input_unverified",
+        "actual": "HOLD_INPUT_ARCHIVE",
+        "pass": true
+      },
+      {
+        "test": "no_compile",
+        "actual": "HOLD_COMPILE_NOT_VERIFIED",
+        "pass": true
+      },
+      {
+        "test": "compiled_and_ran",
+        "actual": "HOLD_COMPILE_NOT_VERIFIED",
+        "pass": true
+      },
+      {
+        "test": "readback_pending",
+        "actual": "HOLD_ARTIFACT_READBACK",
+        "pass": true
+      },
+      {
+        "test": "wrong_binary",
+        "actual": "HOLD_ARTIFACT_READBACK",
+        "pass": true
+      },
+      {
+        "test": "wrong_receipt",
+        "actual": "HOLD_ARTIFACT_READBACK",
+        "pass": true
+      }
+    ],
+    "limits": "Classifier checks metadata only; no claim of actual AEM integration, native execution or authority."
+  },
+  "native_compile": "not_run",
+  "dispatch": false,
+  "acceptance": false
+}
