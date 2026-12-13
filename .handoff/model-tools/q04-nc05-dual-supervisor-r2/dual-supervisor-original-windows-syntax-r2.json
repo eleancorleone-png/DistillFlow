@@ -1,0 +1,62 @@
+{
+  "scope": "supervisor timing implementation syntax-only original Windows; no process startup",
+  "candidate": "1f40731d9826a68754d46d1d6b93cae9eaea04d8",
+  "worker": "86d5099cdfb96e0fcc4d4eb74174575ed7cd52e8",
+  "source_pins": [
+    {
+      "file": "nc05_dual_test_carrier_r1.c",
+      "git_blob": "7072e8ec2ded893f0a2e95bb4946343189dbd744"
+    },
+    {
+      "file": "nc05_dual_test_carrier_r1.h",
+      "git_blob": "32bd2df1f5f7105624a897a0dfd46a5243129340"
+    },
+    {
+      "file": "nc05_dual_witness_policy_r1.h",
+      "git_blob": "3730e63c3d292d1360328b7a7b41ffdb91ed79c0"
+    },
+    {
+      "file": "nc05_dual_witness_r1.h",
+      "git_blob": "dac0a98929f7b8248d2fb98c7d2dbb30f498ca59"
+    },
+    {
+      "file": "nc05_dual_inert_stage_r2.h",
+      "git_blob": "2ea69722b26035dba45e67554877d6a4d605bb66"
+    },
+    {
+      "file": "nc05_dual_supervisor_r2.c",
+      "git_blob": "0ff151c808bc1709e62c4624025ed57d6646896f"
+    },
+    {
+      "file": "nc05_dual_supervisor_r2.h",
+      "git_blob": "e61ebce1632862220cd156ad54351070fdcb709d"
+    },
+    {
+      "file": "nc05_ipc_wire_r1.h",
+      "git_blob": "ed49a75bbced2a7da7c69f2fccfbaf6fe6fadb7e"
+    },
+    {
+      "file": "nc05_native_fixed_port_r1.h",
+      "git_blob": "c265463afc5455ac7700edde6f52cbc4d75265f5"
+    }
+  ],
+  "compiler": {
+    "SDK": "10.0.22621.0",
+    "flags": [
+      "/TC",
+      "/std:c11",
+      "/W4",
+      "/WX",
+      "/Zs"
+    ],
+    "exit": 0,
+    "dummy_verifier_identifier_only": true
+  },
+  "actual_outputs": 0,
+  "scratch_cleaned": true,
+  "independent_linux_scope_tests": 25,
+  "native_supervision_or_roles": "not_run",
+  "missing": "true Owner-scoped launch/role source, verified direct process and primary-token association, protected custody and independent terminal/cleanup readback",
+  "release": "HOLD_NO_EFFECT",
+  "qualifies": false
+}
