@@ -51,7 +51,7 @@ def run():
             backup=Path(session,"fixture.db").read_bytes()
             children=[subprocess.Popen([str(exe),"race"],cwd=session) for _ in range(2)]
             codes=sorted(p.wait(timeout=8) for p in children)
-            require(codes==[0,79],"single winner")
+            require(codes==[0,79],"single winner: "+str(codes))
             result["two_contenders"]=codes
             call(session,"spent");call(session,"terminal");call(session,"finish");call(session,"closed")
             result["terminal_ack_restart_and_finish"]=True

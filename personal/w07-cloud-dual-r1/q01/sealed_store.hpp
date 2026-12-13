@@ -28,6 +28,7 @@ struct sqlite3;
 struct sqlite3_stmt;
 int sqlite3_open_v2(const char*,sqlite3**,int,const char*);
 int sqlite3_close(sqlite3*);
+int sqlite3_busy_timeout(sqlite3*,int);
 int sqlite3_exec(sqlite3*,const char*,int(*)(void*,int,char**,char**),void*,char**);
 int sqlite3_get_autocommit(sqlite3*);
 int sqlite3_changes(sqlite3*);

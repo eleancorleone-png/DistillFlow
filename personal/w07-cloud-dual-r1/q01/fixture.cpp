@@ -11,6 +11,7 @@ struct db {
  sqlite3* h{};
  db(bool create){
   need(sqlite3_open_v2("fixture.db",&h,create?6:2,nullptr)==0);
+  need(sqlite3_busy_timeout(h,2000)==0); // bounded wait for fixture lock acquisition; no attempt replay
   sql(h,"PRAGMA synchronous=EXTRA;PRAGMA trusted_schema=OFF;");
  }
  ~db(){sqlite3_close(h);}
