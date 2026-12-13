@@ -1,0 +1,596 @@
+name: DF personal Q01 joined journal + peers R3
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q01-joined-r3.yml]
+permissions: {}
+jobs:
+  bounded-synthetic:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Bind two disposable non-admin Windows peers, raw loopback and ACK
+        shell: pwsh
+        env:
+          HOST_ENV: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:HOST_ENV -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Requires first attempt on hosted Windows CI' }
+          $attempt = [guid]::NewGuid().ToString('N')
+          $root = Join-Path $env:ProgramData ('df-q01-' + $attempt)
+          $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $users = @{}; $secrets = @{}; $procs = @{}; $created = $false
+          $roles = @('rx','tx')
+          $stage = 'setup'
+          $outcome = $null
+          $contractSource = @'
+          """D2 v1 preliminary envelopes; shape only, never authorization."""
+          from dataclasses import dataclass
+          from typing import Mapping, Any, Protocol
+          
+          @dataclass(frozen=True)
+          class Command:
+              schema_version: str
+              command_id: str
+              principal_id: str
+              project_id: str
+              expected_revision: str
+              kind: str
+              payload: Mapping[str, Any]
+          
+          @dataclass(frozen=True)
+          class ErrorEnvelope:
+              code: str
+              retry_class: str
+              certainty: str
+              next_action: str
+              evidence_ref: str | None
+          
+          @dataclass(frozen=True)
+          class SyntheticRequest:
+              schema_version: str
+              fixture_id: str
+              text: str
+          
+          @dataclass(frozen=True)
+          class SyntheticResult:
+              fixture_id: str
+              text: str
+              evidence_kind: str = "synthetic_only"
+          
+          class SyntheticAdapter(Protocol):
+              def echo(self, request: SyntheticRequest) -> SyntheticResult: ...
+          '@
+          $producer = @'
+          """Post-W06 Q01 R2 request producer. No socket, model, provider or historical input."""
+          from dataclasses import asdict
+          from hashlib import sha256
+          from pathlib import Path
+          import json, re, sys
+          
+          ROOT = Path(__file__).resolve().parent
+          CONTRACT = '42f1d56ec7436effc4f62052362b2889389b5e240617273ab3b4306e09257153'
+          if sha256((ROOT/'contracts.py').read_bytes()).hexdigest() != CONTRACT:
+              raise RuntimeError('W06 contract mismatch')
+          sys.path.insert(0, str(ROOT))
+          from contracts import SyntheticRequest
+          
+          def serialize(req):
+              if (type(req) is not SyntheticRequest or req.schema_version != "1"
+                      or req.fixture_id != "DF-PERSONAL-Q01-CANDIDATE-R2"
+                      or req.text != "\u539f\u6587\nQ01-R2"):
+                  raise ValueError("unbound synthetic request")
+              obj = dict(request=asdict(req), model=None, provider=None, transport="loopback_only")
+              return json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("ascii")
+          
+          def envelope(attempt, req):
+              if type(attempt) is not str or not re.fullmatch("[0-9a-f]{32}", attempt):
+                  raise ValueError("bad attempt")
+              body = serialize(req)
+              return b"DFQ01R2:" + attempt.encode("ascii") + b":" + sha256(body).hexdigest().encode("ascii") + b":" + body
+          
+          if __name__ == "__main__":
+              req = SyntheticRequest("1","DF-PERSONAL-Q01-CANDIDATE-R2","\u539f\u6587\nQ01-R2")
+              frame = envelope(sys.argv[1], req)
+              with (ROOT/"request.bin").open("xb") as f:
+                  f.write(frame)
+              if (ROOT/"request.bin").read_bytes() != frame:
+                  raise RuntimeError("producer readback mismatch")
+          '@
+          $journalSource = @'
+          """One local SQLite file per new Q01 R2 synthetic attempt.
+          
+          Only claim()'s first successfully returned grant permits ONE bounded fixture write.
+          Exceptions, missing DB, or absent return are never grants. Inspect via readback();
+          after CLAIMED only a separately retained observation can close the attempt.
+          No sockets, provider, credentials, historical import, migration or auto-retry.
+          """
+          import argparse
+          from contextlib import closing
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import sqlite3
+          import uuid
+          
+          BODY = br'{"model":null,"provider":null,"request":{"fixture_id":"DF-PERSONAL-Q01-CANDIDATE-R2","schema_version":"1","text":"\u539f\u6587\nQ01-R2"},"transport":"loopback_only"}'
+          BODY_SHA = '31c3a340943e691fdcd1cb26bb5af42a5474d7123ff601f7ac594f6ed5ad7265'
+          SCHEMA = """CREATE TABLE attempt(
+            singleton INTEGER PRIMARY KEY CHECK(singleton=1),
+            nonce TEXT NOT NULL, frame BLOB NOT NULL,
+            state TEXT NOT NULL CHECK(state IN ('PREPARED','CLAIMED','ACKED')),
+            ack BLOB, CHECK((state='ACKED')=(ack IS NOT NULL))
+          ) STRICT"""
+          
+          
+          class Hold(Exception):
+              """No grant, even if a previous effect may have occurred."""
+          
+          
+          def r2_frame(nonce):
+              if type(nonce) is not str or not re.fullmatch('[0-9a-f]{32}', nonce):
+                  raise Hold('invalid_attempt')
+              if sha256(BODY).hexdigest() != BODY_SHA:
+                  raise Hold('fixture_changed')
+              return b'DFQ01R2:' + nonce.encode() + b':' + BODY_SHA.encode() + b':' + BODY
+          
+          
+          def _connect(path, mode):
+              # Neither a claim nor a read can create a missing store.
+              return sqlite3.connect(Path(path).resolve().as_uri() + '?mode=' + mode,
+                                     timeout=3, isolation_level=None, uri=True)
+          
+          
+          def initialize(path):
+              """Caller must explicitly allocate a fresh attempt; never reuse after failure."""
+              nonce = uuid.uuid4().hex
+              packet = r2_frame(nonce)
+              os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600))
+              with closing(_connect(path, 'rw')) as db:
+                  db.execute('PRAGMA synchronous=FULL')
+                  db.execute('BEGIN IMMEDIATE')
+                  db.execute(SCHEMA)
+                  db.execute("INSERT INTO attempt VALUES (1,?,?,'PREPARED',NULL)", (nonce, packet))
+                  db.execute('COMMIT')
+              if readback(path, nonce, packet) != ('PREPARED', None):
+                  raise Hold('initial_readback')
+              return nonce, packet
+          
+          
+          def _row(db, nonce, packet):
+              if type(packet) is not bytes or packet != r2_frame(nonce):
+                  raise Hold('frame_or_attempt_conflict')
+              rows = db.execute('SELECT singleton,nonce,frame,state,ack FROM attempt LIMIT 2').fetchall()
+              if len(rows) != 1 or rows[0][:3] != (1, nonce, packet):
+                  raise Hold('journal_binding_conflict')
+              state, raw = rows[0][3:]
+              if state == 'ACKED':
+                  _check_ack(packet, raw)
+              elif state not in ('PREPARED', 'CLAIMED') or raw is not None:
+                  raise Hold('invalid_state')
+              return state, raw
+          
+          
+          def _check_ack(packet, raw):
+              if type(raw) is not bytes or raw != b'DFQ01R2-ACK:' + sha256(packet).hexdigest().encode():
+                  raise Hold('ack_bytes_mismatch')
+          
+          
+          def readback(path, nonce, packet):
+              """Return state and exact stored bytes. CLAIMED is unresolved, not sent/failed."""
+              with closing(_connect(path, 'ro')) as db:
+                  return _row(db, nonce, packet)
+          
+          
+          def _move(path, nonce, packet, source, target, raw):
+              with closing(_connect(path, 'rw')) as db:
+                  db.execute('PRAGMA synchronous=FULL')
+                  db.execute('BEGIN IMMEDIATE')
+                  state, _ = _row(db, nonce, packet)
+                  if state != source:
+                      raise Hold('transition_denied:' + state)
+                  update = db.execute('UPDATE attempt SET state=?,ack=? WHERE singleton=1 '
+                                      'AND state=? AND nonce=? AND frame=?',
+                                      (target, raw, source, nonce, packet))
+                  if update.rowcount != 1:
+                      raise Hold('write_conflict')
+                  db.execute('COMMIT')
+              if readback(path, nonce, packet) != (target, raw):
+                  raise Hold('post_commit_uncertain')
+          
+          
+          def claim(path, nonce, packet):
+              """Never infer permission from readback, only a fresh successful CAS return."""
+              _move(path, nonce, packet, 'PREPARED', 'CLAIMED', None)
+              return 'ONE_FIXTURE_WRITE'
+          
+          
+          def record_observation(path, nonce, packet, raw_ack, *, clean_eof):
+              """Record exact caller-supplied synthetic ACK; not observer authentication."""
+              if clean_eof is not True:
+                  raise Hold('missing_eof')
+              _check_ack(packet, raw_ack)
+              _move(path, nonce, packet, 'CLAIMED', 'ACKED', raw_ack)
+          
+          
+          if __name__ == '__main__':
+              parser = argparse.ArgumentParser(description='Read-only R2 synthetic attempt status')
+              parser.add_argument('path')
+              parser.add_argument('nonce')
+              args = parser.parse_args()
+              status, ack = readback(args.path, args.nonce, r2_frame(args.nonce))
+              print(json.dumps({'state': status, 'grant': False,
+                                'ack_sha256': sha256(ack).hexdigest() if ack is not None else None,
+                                'retry': False, 'qualified': False}))
+          '@
+          $bridgeSource = @'
+          """Parent-only bridge for one ephemeral R2 synthetic exchange, no sockets."""
+          from hashlib import sha256
+          from pathlib import Path
+          import re
+          import sys
+          
+          root = Path(__file__).resolve().parent
+          if sha256((root/'journal.py').read_bytes()).hexdigest() != 'eddd7c334a2b3b7dc884598a204280286b8ddbd361bb75dd540e83df5e9319fa':
+              raise RuntimeError('unexpected journal bytes')
+          sys.path.insert(0, str(root))
+          import journal as j
+          
+          ledger = root/'ledger'
+          db = ledger/'attempt.db'
+          pins = ledger/'bound.bin'
+          
+          
+          def require(ok):
+              if not ok:
+                  raise j.Hold('bridge mismatch')
+          
+          
+          def inspect_raw(nonce, frame):
+              for role in ('tx', 'rx'):
+                  folder = root/role
+                  require((folder/'frame.bin').read_bytes() == frame)
+                  require((folder/'eof').read_text(encoding='ascii') == nonce)
+              raw = (root/'tx'/'ack.bin').read_bytes()
+              require(raw == (root/'rx'/'ack.bin').read_bytes())
+              return raw
+          
+          
+          def bridge(mode, nonce, pin):
+              require(re.fullmatch('[0-9a-f]{64}', pin))
+              frame = j.r2_frame(nonce)
+              require((root/'request.bin').read_bytes() == frame)
+              binding = bytes.fromhex(pin) + sha256(frame).digest()
+              if mode == 'claim':
+                  require(j.readback(db, nonce, frame) == ('PREPARED', None))
+                  with pins.open('xb') as fp:
+                      fp.write(binding)
+                  require(pins.read_bytes() == binding)
+                  require(j.claim(db, nonce, frame) == 'ONE_FIXTURE_WRITE')
+                  return 'GRANT:' + nonce
+              require(pins.read_bytes() == binding)
+              if mode == 'blocked':
+                  require(j.readback(db, nonce, frame) == ('CLAIMED', None))
+                  expect = 'CLAIMED'
+              elif mode in ('record', 'verify'):
+                  raw = inspect_raw(nonce, frame)
+                  if mode == 'record':
+                      j.record_observation(db, nonce, frame, raw, clean_eof=True)
+                      return 'RECORDED:' + nonce
+                  require(j.readback(db, nonce, frame) == ('ACKED', raw))
+                  expect = 'ACKED'
+              else:
+                  raise j.Hold('unknown operation')
+              try:
+                  j.claim(db, nonce, frame)
+              except j.Hold as exc:
+                  require(str(exc) == 'transition_denied:' + expect)
+              else:
+                  raise j.Hold('duplicate grant')
+              return expect + ':DENIED:' + nonce
+          
+          
+          if __name__ == '__main__':
+              if sys.argv[1:] == ['init']:
+                  print(j.initialize(db)[0])
+              else:
+                  print(bridge(*sys.argv[1:]))
+          '@
+          $common = @'
+          function CheckTime([long]$cutoff) {
+            if ([Environment]::TickCount64 -ge $cutoff) { throw 'Deadline reached' }
+          }
+          function WaitFile([string]$p,[long]$cutoff) {
+            while (-not [IO.File]::Exists($p)) {
+              CheckTime $cutoff
+              Start-Sleep -Milliseconds 25
+            }
+            CheckTime $cutoff
+            return [IO.File]::ReadAllText($p)
+          }
+          function Publish([string]$p,[string]$value) {
+            [IO.File]::WriteAllText($p+'.tmp',$value)
+            [IO.File]::Move($p+'.tmp',$p)
+          }
+          function Digest([byte[]]$b) {
+            return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($b)).ToLowerInvariant()
+          }
+          function EqualBytes([byte[]]$got,[byte[]]$expected) {
+            if (-not [Linq.Enumerable]::SequenceEqual[byte]($got,$expected)) { throw 'Raw bytes differ' }
+          }
+          function StoreRaw([string]$p,[byte[]]$data) {
+            $f = [IO.File]::Open($p,'CreateNew','Write','None')
+            try { $f.Write($data,0,$data.Length); $f.Flush($true) } finally { $f.Dispose() }
+            EqualBytes ([IO.File]::ReadAllBytes($p)) $data
+          }
+          function ReadExactEOF($stream,[int]$length) {
+            $raw = [byte[]]::new($length)
+            $stream.ReadExactly($raw,0,$length)
+            if ($stream.ReadByte() -ne -1) { throw 'Not clean EOF' }
+            return ,$raw
+          }
+          $ascii = [Text.Encoding]::ASCII
+          $body = $ascii.GetBytes('{"model":null,"provider":null,"request":{"fixture_id":"DF-PERSONAL-Q01-CANDIDATE-R2","schema_version":"1","text":"\u539f\u6587\nQ01-R2"},"transport":"loopback_only"}')
+          if ($body.Length -ne 165 -or (Digest $body) -cne '31c3a340943e691fdcd1cb26bb5af42a5474d7123ff601f7ac594f6ed5ad7265') { throw 'Unexpected new fixture' }
+          [byte[]]$frame = $ascii.GetBytes('DFQ01R2:' + $attempt + ':' + (Digest $body) + ':') + $body
+          [byte[]]$ack = $ascii.GetBytes('DFQ01R2-ACK:' + (Digest $frame))
+          '@
+          $worker = @'
+          param([string]$role,[string]$attempt,[long]$setupEnd)
+          $ErrorActionPreference = 'Stop'
+          $root = $PSScriptRoot
+          . (Join-Path $root 'common.ps1')
+          $who = [Security.Principal.WindowsIdentity]::GetCurrent()
+          if ([Security.Principal.WindowsPrincipal]::new($who).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Admin peer' }
+          $dir = Join-Path $root $role
+          $client = $null; $listener = $null
+          $ip = [Net.IPAddress]::Loopback
+          try {
+            # The parent's ledger must be inaccessible to either worker.
+            foreach ($access in @('Read','Write')) {
+              $denied = $false
+              try {
+                $f = [IO.File]::Open("$root\ledger\attempt.db",'Open',$access,'ReadWrite')
+                $f.Dispose()
+              } catch {
+                if ($_.Exception.GetBaseException() -isnot [UnauthorizedAccessException]) { throw }
+                $denied = $true
+              }
+              if (-not $denied) { throw 'Peer unexpectedly reached ledger' }
+            }
+            Publish "$dir\ready" $who.User.Value
+            $start = [long](WaitFile "$root\start" $setupEnd)
+            $bindEnd = $start + 15000L; $end = $start + 25000L
+            CheckTime $bindEnd
+            if ($role -eq 'rx') {
+              $listener = [Net.Sockets.TcpListener]::new($ip,0)
+              $listener.ExclusiveAddressUse = $true
+              $listener.Start(1)
+              Publish "$dir\port" ([string]$listener.LocalEndpoint.Port)
+              $accept = $listener.AcceptTcpClientAsync()
+              if (-not $accept.Wait(15000)) { throw 'Accept timeout' }
+              $client = $accept.Result
+              $listener.Stop()
+            } else {
+              $port = [int](WaitFile "$root\port" $bindEnd)
+              $client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
+              if (-not $client.ConnectAsync($ip,$port).Wait(10000)) { throw 'Connect timeout' }
+            }
+            $connected = [Environment]::TickCount64
+            CheckTime $bindEnd
+            $sock = $client.Client
+            if (-not $ip.Equals($sock.LocalEndPoint.Address) -or -not $ip.Equals($sock.RemoteEndPoint.Address)) { throw 'Non-loopback peer' }
+            Publish "$dir\connected" ("{0},{1},{2}" -f $sock.LocalEndPoint.Port,$sock.RemoteEndPoint.Port,$connected)
+            if ((WaitFile "$root\bound" $bindEnd) -cne $attempt) { throw 'Wrong attempt' }
+            CheckTime $bindEnd
+            $stream = $client.GetStream()
+            $stream.ReadTimeout = 5000; $stream.WriteTimeout = 5000
+            if ($role -eq 'rx') {
+              [byte[]]$got = ReadExactEOF $stream $frame.Length
+              CheckTime $end
+              EqualBytes $got $frame
+              StoreRaw "$dir\frame.bin" $got
+              StoreRaw "$dir\ack.bin" $ack
+              CheckTime $end
+              $stream.Write($ack,0,$ack.Length)
+              $sock.Shutdown([Net.Sockets.SocketShutdown]::Send)
+            } else {
+              function SendBound([byte[]]$packet,[string]$binding,[long]$deadline) {
+                if ($binding -cne $attempt -or $binding -cnotmatch '^[0-9a-f]{32}$') { return 'attempt' }
+                if ([Environment]::TickCount64 -ge $deadline) { return 'deadline' }
+                if (-not [Linq.Enumerable]::SequenceEqual[byte]($packet,$frame)) { return 'request' }
+                if ($script:sent -ne 0) { return 'consumed' }
+                if (-not $ip.Equals($sock.RemoteEndPoint.Address) -or $port -ne $sock.RemoteEndPoint.Port) { throw 'Endpoint mismatch' }
+                StoreRaw "$dir\one-shot.bin" ($ascii.GetBytes($binding + ':' + (Digest $packet)))
+                StoreRaw "$dir\frame.bin" $packet
+                CheckTime $deadline
+                $script:sent++
+                $stream.Write($packet,0,$packet.Length)
+                $sock.Shutdown([Net.Sockets.SocketShutdown]::Send)
+                return 'sent'
+              }
+              $script:sent = 0
+              $packet = [IO.File]::ReadAllBytes("$root\request.bin")
+              $bad = [byte[]]$packet.Clone()
+              $bad[-1] = $bad[-1] -bxor 1
+              if ((SendBound $bad $attempt $end) -cne 'request') { throw 'Changed body admitted' }
+              if ((SendBound $packet ($attempt+'0') $end) -cne 'attempt') { throw 'Foreign attempt admitted' }
+              if ((SendBound $packet $attempt ([Environment]::TickCount64)) -cne 'deadline') { throw 'Expired request admitted' }
+              if ($script:sent -ne 0 -or [IO.File]::Exists("$dir\one-shot.bin")) { throw 'Negative control wrote data' }
+              if ((SendBound $packet $attempt $end) -cne 'sent') { throw 'One-shot failed' }
+              if ((SendBound $packet $attempt $end) -cne 'consumed' -or $script:sent -ne 1) { throw 'Repeated send' }
+              Publish "$dir\gates" 'request,attempt,deadline,consumed;writes=1'
+              [byte[]]$reply = ReadExactEOF $stream $ack.Length
+              CheckTime $end
+              EqualBytes $reply $ack
+              StoreRaw "$dir\ack.bin" $reply
+            }
+            CheckTime $end
+            Publish "$dir\eof" $attempt
+            Publish "$dir\done" ([string][Environment]::TickCount64)
+          } finally {
+            if ($client) { $client.Dispose() }
+            if ($listener) { $listener.Stop() }
+          }
+          '@
+          function LockDir([string]$dir,[string]$writer) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            foreach ($id in @($owner,[Security.Principal.SecurityIdentifier]::new('S-1-5-18'))) {
+              $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,'FullControl','ContainerInherit,ObjectInherit','None','Allow'))
+            }
+            foreach ($r in $roles) {
+              if ($writer -and $writer -ne $r) { continue }
+              $rights = if ($writer) { 'Modify' } else { 'ReadAndExecute' }
+              $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($users[$r].SID,$rights,'ContainerInherit,ObjectInherit','None','Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'ACL not protected' }
+          }
+          try {
+            if ((Test-Path -LiteralPath $root) -or [IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require fresh NTFS workspace' }
+            foreach ($r in $roles) {
+              $name = 'dfq1' + $r + $attempt.Substring(0,10)
+              $secrets[$r] = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+              $users[$r] = New-LocalUser -Name $name -Password $secrets[$r] -Description 'Ephemeral Q01 synthetic loopback'
+            }
+            if ($users.rx.SID -eq $users.tx.SID) { throw 'SID collision' }
+            $null = New-Item -ItemType Directory -Path $root
+            $created = $true
+            LockDir $root ''
+            [IO.File]::WriteAllText("$root\common.ps1",$common)
+            [IO.File]::WriteAllText("$root\peer.ps1",$worker)
+            $stage = 'ledger_init'
+            $lf = [char]10
+            [IO.File]::WriteAllText("$root\journal.py",($journalSource.Replace([string][char]13,'') + $lf))
+            [IO.File]::WriteAllText("$root\bridge.py",($bridgeSource.Replace([string][char]13,'') + $lf))
+            $null = New-Item -ItemType Directory -Path "$root\ledger"
+            LockDir "$root\ledger" 'owner_only'
+            $attempt = & python -I -S -B "$root\bridge.py" init
+            if ($LASTEXITCODE -ne 0 -or $attempt -isnot [string] -or $attempt -cnotmatch '^[0-9a-f]{32}$') { throw 'Bad new attempt' }
+            . "$root\common.ps1"
+            function RequireJournal([string]$action,[string]$expected) {
+              $line = & python -I -S -B "$root\bridge.py" $action $attempt $peerPin
+              if ($LASTEXITCODE -ne 0 -or $line -isnot [string] -or $line -cne ($expected + ':' + $attempt)) { throw 'Journal HOLD' }
+            }
+            $stage = 'pinned_W06_producer'
+            # Normalize workflow line endings but retain the pinned final LF.
+            $lf = [char]10
+            [IO.File]::WriteAllText("$root\contracts.py",($contractSource.Replace([string][char]13,'') + $lf))
+            [IO.File]::WriteAllText("$root\producer.py",($producer.Replace([string][char]13,'') + $lf))
+            & python -I -S -B "$root\producer.py" $attempt
+            if ($LASTEXITCODE -ne 0) { throw 'W06 producer failure' }
+            EqualBytes ([IO.File]::ReadAllBytes("$root\request.bin")) $frame
+            $stage = 'launch'
+            $setupEnd = [Environment]::TickCount64 + 45000L
+            foreach ($r in $roles) {
+              $null = New-Item -ItemType Directory -Path "$root\$r"
+              LockDir "$root\$r" $r
+              $cred = [PSCredential]::new(('.\' + $users[$r].Name),$secrets[$r])
+              $arg = '-NoLogo -NoProfile -NonInteractive -File "{0}\peer.ps1" {1} {2} {3}' -f $root,$r,$attempt,$setupEnd
+              $procs[$r] = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $arg -Credential $cred -WorkingDirectory $root -PassThru
+            }
+            foreach ($r in $roles) {
+              if ((WaitFile "$root\$r\ready" $setupEnd) -cne $users[$r].SID.Value) { throw 'Unexpected peer SID' }
+            }
+            $stage = 'identity_before_claim'
+            foreach ($r in $roles) {
+              $peer = $procs[$r]
+              $proc = Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId=' + $peer.Id)
+              $token = Invoke-CimMethod -InputObject $proc -MethodName GetOwnerSid
+              if ($token.ReturnValue -ne 0 -or $token.Sid -cne $users[$r].SID.Value -or $peer.HasExited) { throw 'Preclaim identity mismatch' }
+            }
+            $peerPin = Digest ($ascii.GetBytes(('R3|{0}|tx:{1}:{2}|rx:{3}:{4}' -f $attempt,$users.tx.SID.Value,$procs.tx.Id,$users.rx.SID.Value,$procs.rx.Id)))
+            $stage = 'claim_may_be_consumed_no_retry'
+            RequireJournal 'claim' 'GRANT'
+            RequireJournal 'blocked' 'CLAIMED:DENIED'
+            CheckTime $setupEnd
+            $stage = 'connect'
+            $start = [Environment]::TickCount64
+            $bindEnd = $start + 15000L; $end = $start + 25000L
+            Publish "$root\start" ([string]$start)
+            $port = [int](WaitFile "$root\rx\port" $bindEnd)
+            if ($port -lt 1 -or $port -gt 65535) { throw 'Bad listener port' }
+            Publish "$root\port" ([string]$port)
+            $stage = 'identity'
+            $marks = @{}
+            foreach ($r in $roles) {
+              [long[]]$m = (WaitFile "$root\$r\connected" $bindEnd).Split(',')
+              if ($m.Count -ne 3 -or $m[2] -lt $start -or $m[2] -ge $bindEnd) { throw 'Invalid connection stamp' }
+              $marks[$r] = $m
+              $peer = $procs[$r]
+              $proc = Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId=' + $peer.Id)
+              $token = Invoke-CimMethod -InputObject $proc -MethodName GetOwnerSid
+              $tcp = @(Get-NetTCPConnection -State Established -LocalAddress '127.0.0.1' -LocalPort $m[0] -RemoteAddress '127.0.0.1' -RemotePort $m[1] -OwningProcess $peer.Id)
+              if ($token.ReturnValue -ne 0 -or $token.Sid -cne $users[$r].SID.Value -or $tcp.Count -ne 1 -or $peer.HasExited) { throw 'OS peer mismatch' }
+            }
+            if ($marks.rx[0] -ne $port -or $marks.tx[1] -ne $port -or $marks.rx[1] -ne $marks.tx[0] -or $procs.rx.Id -eq $procs.tx.Id) { throw 'Connection mismatch' }
+            $bound = [Environment]::TickCount64
+            CheckTime $bindEnd
+            $stage = 'exchange'
+            Publish "$root\bound" $attempt
+            foreach ($r in $roles) {
+              if (-not $procs[$r].WaitForExit(25000) -or $procs[$r].ExitCode -ne 0) { throw 'Peer did not finish successfully' }
+              $done = [long](WaitFile "$root\$r\done" $end)
+              if ($done -lt $bound -or $done -ge $end) { throw 'Bad terminal time' }
+              EqualBytes ([IO.File]::ReadAllBytes("$root\$r\frame.bin")) $frame
+              $captured = [IO.File]::ReadAllBytes("$root\$r\ack.bin")
+              EqualBytes $captured $ack
+            }
+            CheckTime $end
+            if ((WaitFile "$root\tx\gates" $end) -cne 'request,attempt,deadline,consumed;writes=1') { throw 'Missing sender controls' }
+            EqualBytes ([IO.File]::ReadAllBytes("$root\tx\one-shot.bin")) ($ascii.GetBytes($attempt + ':' + (Digest $frame)))
+            $rxRaw = [IO.File]::ReadAllBytes("$root\rx\frame.bin")
+            EqualBytes $rxRaw ([IO.File]::ReadAllBytes("$root\request.bin"))
+            CheckTime $end
+            $stage = 'commit_ack_no_retry'
+            RequireJournal 'record' 'RECORDED'
+            RequireJournal 'verify' 'ACKED:DENIED'
+            CheckTime $end
+            $stage = 'journal_readback'
+            $outcome = [ordered]@{
+              fixture_version='DF-PERSONAL-Q01-CANDIDATE-R2'; ledger='ACKED'; journal_sha256=(Digest ([IO.File]::ReadAllBytes("$root\journal.py")))
+              journal_claim_before_connect=$true; live_sid_pid_before_claim=$true; restricted_ledger_open_rejections=4
+              fresh_process_duplicate_denied=@('CLAIMED','ACKED'); journal_ack_raw_equal=$true; journal_persistent_after_cleanup=$false
+              task='DF-PERSONAL-Q01-JOINED-R3'; run_id=$env:GITHUB_RUN_ID; commit=$env:GITHUB_SHA; attempt=$attempt
+              environment='hosted_windows'; fixture='new_synthetic_only'; body_bytes=$body.Length; body_sha256=(Digest $body)
+              frame_bytes=$frame.Length; frame_sha256=(Digest $frame); ack_bytes=$ack.Length; ack_sha256=(Digest $ack)
+              ack_raw_base64=[Convert]::ToBase64String($captured); raw_files_matched=4; eof_both=$true
+              sender_pid=$procs.tx.Id; receiver_pid=$procs.rx.Id; os_sid_pid_tcp_bound=$true; distinct_nonadmin_peers=$true
+              sender_connect_ms=($marks.tx[2]-$start); receiver_connect_ms=($marks.rx[2]-$start); identity_ms=($bound-$start)
+              readback_ms=([Environment]::TickCount64-$start); strict_bind_ms=15000; strict_finish_ms=25000
+              sender='new_post_w06_adapter_r2'; contract_sha256=(Digest ([IO.File]::ReadAllBytes("$root\contracts.py")))
+              raw_rx_base64=[Convert]::ToBase64String($rxRaw); wire_writes=1; pre_send_rejections=3; duplicate_blocked=$true
+              retries=0; provider=$false; historical_candidate=$false; original_host=$false; protected_custody=$false
+              personal_acceptance=$false; formal_acceptance=$false
+            }
+            if ($outcome.readback_ms -ge 25000) { throw 'Readback late' }
+          } finally {
+            $clean = $true
+            foreach ($p in $procs.Values) {
+              try {
+                if (-not $p.HasExited) { $p.Kill(); $null = $p.WaitForExit(5000) }
+                if (-not $p.HasExited) { $clean = $false }
+                $p.Dispose()
+              } catch { $clean = $false }
+            }
+            if ($created) {
+              try {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { $clean = $false }
+              } catch { $clean = $false }
+            }
+            foreach ($u in $users.Values) {
+              try {
+                Remove-LocalUser -SID $u.SID
+                if (Get-LocalUser | Where-Object { $_.SID -eq $u.SID }) { $clean = $false }
+              } catch { $clean = $false }
+            }
+            foreach ($s in $secrets.Values) { $s.Dispose() }
+            Write-Host "Q01_STAGE=$stage CLEANUP=$clean"
+            if (-not $clean) { throw 'Bounded cleanup unverified' }
+          }
+          $outcome['cleanup_checked'] = $true
+          Write-Host ('DF_Q01_RESULT=' + ($outcome | ConvertTo-Json -Compress))
