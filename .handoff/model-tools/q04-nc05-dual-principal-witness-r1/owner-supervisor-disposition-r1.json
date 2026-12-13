@@ -1,0 +1,47 @@
+{
+  "task_id": "DF6-W07-Q04-NC05-DUAL-SUPERVISOR-DISPOSITION-R1",
+  "state": "HOLD_NO_VERIFIED_COOPERATIVE_NORMAL_LOGIN_START",
+  "scope": "test-only owned role processes; never CARE/TOKEN authority, Candidate, privileged global operation or deployment",
+  "inspected_baseline": "2a4df28fc20f47a8040c38bf3d857e9db8e69c9f",
+  "inspected_role_and_carrier": "d75fd6646aa1a6802731878fca77b3e0189565ba",
+  "documented_supported_mechanics": [
+    "CreateProcessWithLogonW normally starts precisely specified executable under independently entered ordinary credentials and returns directly owned process/thread handles. Use only already authorized desktop/session; no inheritance of access or implicit desktop ACL broadening.",
+    "OpenProcessToken across different accounts requires already enabled SeDebugPrivilege according to Microsoft. Do not enable it or use a generic privileged service.",
+    "An owned cooperative role can obtain its own real TOKEN_QUERY handle. DuplicateHandle supports real token handles; supervisor needs existing PROCESS_DUP_HANDLE on the exact directly returned source/target process handles, can request exact TOKEN_QUERY with bInheritHandle FALSE and no DUPLICATE_SAME_ACCESS or DUPLICATE_CLOSE_SOURCE.",
+    "CreateProcessWithTokenW and CreateProcessAsUserW have distinct privilege prerequisites; neither is treated as an automatic fallback."
+  ],
+  "exact_current_blocker": [
+    "Role wmain at pinned source calls begin immediately and stops if its read-only carrier isn't in place; no inert cooperative own-token publication exists.",
+    "Trusted carrier expects already held authentic peer process and token query references before begin, so a stand-alone owner wrapper cannot supply the required real handles from the existing component without an approved cooperative bootstrap or independently verified existing equivalent.",
+    "Existing Windows session/dual active accounts and ability to do supported, non-expanding authenticated handle handoff have not been observed for an authorized run.",
+    "Current event DACL grants EVENT_MODIFY_STATE, which permits SetEvent/ResetEvent in the owner-trusted test; not signal-only. Static mapping verification is not real-time primary-token association and not durable independent evidence."
+  ],
+  "next_owner_action_if_needed": "On the original Windows interactive session, identify two already enabled ordinary local test accounts; nominate an existing authorized normal-login launcher with an authenticated own-token return from the two owned fixture processes, or authorize separate bounded cooperative bootstrap development and its cold review. Enter credentials only into the local sanctioned sign-in UI if/when a later runtime approval is granted. Never submit passwords, handles, ACL dumps or ordinary-account private identifiers in chat.",
+  "must_preserve": [
+    "same Owner and both roles' actual interactive session",
+    "full exact descriptor verification before consuming authority plus independent continuity record",
+    "process birth/actual token association at least at cooperative export and per-role use",
+    "one shared 2s transport interval independently of any user prompt/bootstrap",
+    "exact role binaries/frozen paths",
+    "explicit actual per-role output, both exits, mapping/event lifetime and exact cleanup",
+    "one attempt, no retry on uncertainty"
+  ],
+  "source_added": false,
+  "windows_compiler": {
+    "scope": "baseline only",
+    "reported_by_parent": "reader and publisher /Zs each exit 0 at six pinned blobs; no output binaries"
+  },
+  "actual_new_supervisor_compile": false,
+  "actual_native_execution": false,
+  "permissions_changed": false,
+  "credentials_requested": false,
+  "formal_acceptance": false,
+  "personal_acceptance": false,
+  "docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithlogonw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocesstoken",
+    "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasusera"
+  ]
+}
