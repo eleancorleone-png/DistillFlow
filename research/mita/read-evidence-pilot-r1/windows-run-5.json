@@ -1,0 +1,159 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-READ-R5",
+  "tested_commit": "56c772e4fe67c8a35b95fd3da3500c88b5934ea8",
+  "run_id": 49144322323,
+  "job_id": 151176286699,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49144322323",
+  "conclusion": "bounded_cloud_native_pass",
+  "receipt": {
+    "task": "MITA-CLOUD-WINDOWS-READ-R5",
+    "preinitialized": true,
+    "setup_control_xor": 1024,
+    "baseline_sha256": "fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2",
+    "restore_method": "icacls",
+    "dacl_exports_match": true,
+    "commit": "56c772e4fe67c8a35b95fd3da3500c88b5934ea8",
+    "run_id": "49144322323",
+    "run_attempt": "1",
+    "os": "Microsoft Windows NT 10.0.26100.0",
+    "filesystem": "NTFS",
+    "fixture_sha256": "9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f",
+    "offset": 5,
+    "actual_bytes": 8,
+    "sha256": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "explicit_deny_readback": true,
+    "fresh_open_win32_error": 5,
+    "dacl_restored": true,
+    "full_acl_restored": true,
+    "read_after_restore": true,
+    "receipt_byte_readback": true,
+    "distinct_observer": false,
+    "independent_checkpoint": false,
+    "formal_acceptance": false
+  },
+  "structure": {
+    "before": {
+      "control": 33796,
+      "dacl_control": 1028,
+      "auto_inherited": true,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "denied": {
+      "control": 33796,
+      "dacl_control": 1028,
+      "auto_inherited": true,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 4,
+          "type": "AccessDenied",
+          "flags": 0,
+          "inherited": false,
+          "mask": 1
+        },
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "after": {
+      "control": 33796,
+      "dacl_control": 1028,
+      "auto_inherited": true,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "same_ordered_entries": true,
+    "same_acl_revision": true,
+    "dacl_control_xor": 0,
+    "full_control_xor": 0,
+    "strict_restore": true
+  },
+  "cleanup_verified": true,
+  "records": [
+    "MITA_SETUP_NORMALIZATION_CONTROL_XOR 1024",
+    "MITA_ICACLS_SAVE_OK",
+    "MITA_BASELINE_SEALED fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2",
+    "MITA_POSITIVE_RANGE_SHA256 98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "MITA_FRESH_OPEN_WIN32 5",
+    "MITA_ICACLS_RESTORE_OK",
+    "MITA_ICACLS_EXPORT_EQUAL True",
+    "MITA_ACL_DIGESTS {\"original_dacl\":\"4defc5837a382c85a7af7a9b15360dd7311c5626e5c985ff8fe2a61ae66eae20\",\"restored_sddl\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\",\"restored_dacl\":\"4defc5837a382c85a7af7a9b15360dd7311c5626e5c985ff8fe2a61ae66eae20\",\"original_sddl\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\"}",
+    "MITA_ACL_STRUCTURE {\"before\":{\"control\":33796,\"dacl_control\":1028,\"auto_inherited\":true,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"denied\":{\"control\":33796,\"dacl_control\":1028,\"auto_inherited\":true,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":4,\"type\":\"AccessDenied\",\"flags\":0,\"inherited\":false,\"mask\":1},{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"after\":{\"control\":33796,\"dacl_control\":1028,\"auto_inherited\":true,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"same_ordered_entries\":true,\"same_acl_revision\":true,\"dacl_control_xor\":0,\"full_control_xor\":0,\"strict_restore\":true}",
+    "MITA_RESTORED_READ_MATCH",
+    "MITA_CLEANUP_CONFIRMED",
+    "MITA_RESULT {\"task\":\"MITA-CLOUD-WINDOWS-READ-R5\",\"preinitialized\":true,\"setup_control_xor\":1024,\"baseline_sha256\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\",\"restore_method\":\"icacls\",\"dacl_exports_match\":true,\"commit\":\"56c772e4fe67c8a35b95fd3da3500c88b5934ea8\",\"run_id\":\"49144322323\",\"run_attempt\":\"1\",\"os\":\"Microsoft Windows NT 10.0.26100.0\",\"filesystem\":\"NTFS\",\"fixture_sha256\":\"9bcfacbcf724f23ed87e7550d1b05acd5943df54055eee751b3a8708607df47f\",\"offset\":5,\"actual_bytes\":8,\"sha256\":\"98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac\",\"explicit_deny_readback\":true,\"fresh_open_win32_error\":5,\"dacl_restored\":true,\"full_acl_restored\":true,\"read_after_restore\":true,\"receipt_byte_readback\":true,\"distinct_observer\":false,\"independent_checkpoint\":false,\"formal_acceptance\":false}"
+  ],
+  "prior_runs_not_reclassified": true,
+  "scope": "One synthetic NTFS file on hosted Windows Server 2025, one account with both ACL management and read rights; not a Q04 Candidate, role isolation, independently trustworthy observation, custody, or formal acceptance.",
+  "next_gate": "Independent registrar/observation/custody and control of current checkpoint and recovery, then a separately authorized end-to-end trial."
+}
