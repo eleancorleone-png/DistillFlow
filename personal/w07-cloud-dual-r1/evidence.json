@@ -1,0 +1,145 @@
+{
+  "schema": "distillflow.w07-dual-evidence.v1",
+  "task": "DF6-W07-CLOUD-DUAL-IMPLEMENTATION-001",
+  "personal_baseline": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+  "development_baseline": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+  "q01": {
+    "final_candidate": "03d879ce7efc3f6912cc09845521e7639f07fc48",
+    "scoped_native_run": 49160989569,
+    "scoped_native": {
+      "D1_text_signatures": 5,
+      "acceptance": false,
+      "architecture": "AMD64",
+      "authority": "fixture_only",
+      "baseline": {
+        "Q01-Commissioned-D1-20261212/commissioned_d1.inc": "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5",
+        "Q01-Commissioned-D2-20261212/read_window.inc": "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4"
+      },
+      "cases": {
+        "ack_change": [
+          0,
+          0,
+          0
+        ],
+        "commit_lost": [
+          71,
+          0
+        ],
+        "engine": "sqlite=3.53.4",
+        "guard_denials_and_pin_drift": true,
+        "partial": [
+          70,
+          0
+        ],
+        "stale_copy_rejected_against_separate_fixture_head": true,
+        "takeover": [
+          0
+        ],
+        "terminal_ack_restart_and_finish": true,
+        "two_contenders": [
+          0,
+          79
+        ]
+      },
+      "cleanup": "temp_absent",
+      "decision": "HOLD_NO_LINK",
+      "dispatch": false,
+      "executable_sha256": "00c4f01cf04624d1eb2176dbaf5272d8c2979922e9da02e7a2b249d6db591c9e",
+      "independent_custody": false,
+      "legacy_claim_sql": false,
+      "live_anti_rollback": false,
+      "original_host": false,
+      "platform": "Windows",
+      "private_adapter_linked": false,
+      "retry": false,
+      "scope": "Q01_DURABLE_CORE_ONLY",
+      "source_sha256": {
+        "fixture.cpp": "7349ab2d18b25520647050564e41dbbf4561d5c9dc709dbcf29afb5a0f1201b3",
+        "run.py": "7e673700f0c8b3b2c4a4470bb931b34b2b27faa823c8d8a063e6ab94aadba3c4",
+        "sealed_d1.inc": "932fb08b49e6eaeae4496364a9d4009a7cbad5c0ddcbc9c3b78b00c04ea9cbe6",
+        "sealed_store.hpp": "a270afa073e6857ba152d6808353049099aaf97e3e0bf41cf22e04fb308441b1"
+      },
+      "witness": "fixture_only"
+    },
+    "fixture_artifact": {
+      "id": 16695352761,
+      "archive_digest": "sha256:5b84a2d49f6d4c108f1f796976f5c8a96ac008a28dc6ac9216253961f6a9f5bd",
+      "expires_at": "2026-12-18T20:39:58Z"
+    },
+    "historical_fail": {
+      "run": 49160840343,
+      "phase": "fixture concurrency",
+      "exact_first_failure_root_cause": "not_confirmed"
+    },
+    "cold_review": "bounded scoped Linux process execution plus inert typed compile by a non-author; not production independence",
+    "private_source_pins_matched": 23,
+    "private_source_pins_total": 32,
+    "frozen_production_link": "not_run",
+    "unbound_original_authority_ports": 9,
+    "hold": "HOLD_NO_LINK"
+  },
+  "q04": {
+    "final_candidate": "1dddacdb48cd61600803a275bb68a09db0bc7c08",
+    "scoped_native_run": 49160840124,
+    "tests_passed": 13,
+    "tests_total": 13,
+    "native_object_verification": true,
+    "linux_tests_passed": 12,
+    "historical_fail": {
+      "run": 49160717645,
+      "case": "two test-only SQLite connections not closed; WinError 32 during cleanup",
+      "fixed_by": "explicit contextlib.closing in test code only"
+    },
+    "cold_review": "bounded store component and exact cleanup delta reviewed by non-author; not independent trust or real observation",
+    "windows_roles_provisioned": false,
+    "actual_effect_fence": false,
+    "registered_live_ports": 0,
+    "hold": "HOLD_UNCOMMISSIONED"
+  },
+  "aem": {
+    "state": "four exact decoded Actions job logs ingested via Dot connector and verified in local private AEM; actual upstream raw ZIP bytes not asserted",
+    "exact": {
+      "q01_failed": {
+        "archive": "aem_private_local",
+        "bytes": 13819,
+        "job": 151229102292,
+        "readback": "verified_local",
+        "sha256": "21cf46ac9700a44e64a7a6ec3f3d48d10ef129cb0f4b2537c020039a820a4a54",
+        "source_boundary": "exact decoded GitHub connector response text",
+        "task_closed": false
+      },
+      "q01_passed": {
+        "archive": "aem_private_local",
+        "bytes": 16435,
+        "job": 151229591856,
+        "readback": "verified_local",
+        "sha256": "d7440a0784f898d8cd499a4bd3e2a36826f238df5a1586d4525515eb0e9d06eb",
+        "source_boundary": "exact decoded GitHub connector response text",
+        "task_closed": false
+      },
+      "q04_failed": {
+        "archive": "aem_private_local",
+        "bytes": 18352,
+        "job": 151228709324,
+        "readback": "verified_local",
+        "sha256": "6279821aeaf321a09483ca6071882d32d404dcdf38911dc69e3a81a4df375b51",
+        "source_boundary": "exact decoded GitHub connector response text",
+        "task_closed": false
+      },
+      "q04_passed": {
+        "archive": "aem_private_local",
+        "bytes": 13576,
+        "job": 151229101556,
+        "readback": "verified_local",
+        "sha256": "befe980d55cf6090375a5f327b26b110bd095b97dff1cf6c03cc59cd43375fc5",
+        "source_boundary": "exact decoded GitHub connector response text",
+        "task_closed": false
+      }
+    }
+  },
+  "original_host_run": false,
+  "production_candidate_run": false,
+  "dispatch_authorized": false,
+  "formal_acceptance": false,
+  "personal_acceptance": false
+}
