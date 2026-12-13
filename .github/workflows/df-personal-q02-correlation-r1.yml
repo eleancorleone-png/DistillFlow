@@ -1,0 +1,246 @@
+name: DF personal Q02 short-read correlation R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-correlation-r1.yml]
+permissions: {}
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  short-read-file:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: One ReadFile and one user-mode private FILE event; no kernel or uploads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='windows_cloud_q02_user_instrumented_file'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            os=[Environment]::OSVersion.Version.ToString(); build='not_run'; capture='not_run'
+            kernel_file_io='not_run'; original_host='not_run'; independent_custody='not_run'
+            authenticated_producer='not_proven'; acceptance=$false; rt='not_run'
+            short_read_baseline='49148312630'; private_file_baseline='49148500119'
+            archive='84360a876ebf3eebe6b38ebeae28376be01a7cad'
+            qualified=$false; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq02-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" >nul
+          if errorlevel 1 exit /b 1
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib bcrypt.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // Instrumented user event; not an independent observer, not kernel FileIO. See Microsoft: Configuring and Starting a Private Logger Session;
+          // EVENT_TRACE_PROPERTIES.LogFileNameOffset (PID suffix); ControlTraceW; ProcessTrace.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #include <windows.h>
+          #include <objbase.h>
+          #include <bcrypt.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <evntprov.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include <cstring>
+          struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[1025]; wchar_t file[1025]; };
+          constexpr ULONG mode = EVENT_TRACE_PRIVATE_LOGGER_MODE | EVENT_TRACE_PRIVATE_IN_PROC | EVENT_TRACE_FILE_MODE_SEQUENTIAL;
+          static_assert(mode==0x20801);
+          GUID provider{}, session{};
+          struct Sample {
+            GUID nonce;
+            FILE_ID_INFO fileId;
+            DWORD sourceSize, offset, requested, returned;
+            BYTE sha256[32];
+          };
+          static_assert(sizeof(Sample)==88);
+          Sample marker{};
+          DWORD writerTid{};
+          ULONG calls{};
+          struct File {
+            HANDLE h=INVALID_HANDLE_VALUE;
+            bool close() {
+              if(h==INVALID_HANDLE_VALUE) return true;
+              const auto old=h;
+              h=INVALID_HANDLE_VALUE;
+              return !!CloseHandle(old);
+            }
+            ~File(){ close(); }
+          };
+          bool identify(HANDLE h,FILE_ID_INFO& id,LONGLONG& n) {
+            LARGE_INTEGER sz{};
+            FILE_ATTRIBUTE_TAG_INFO tag{};
+            if(GetFileType(h)!=FILE_TYPE_DISK ||
+               !GetFileInformationByHandleEx(h,FileAttributeTagInfo,&tag,sizeof tag) ||
+               (tag.FileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY)) ||
+               !GetFileInformationByHandleEx(h,FileIdInfo,&id,sizeof id) ||
+               !GetFileSizeEx(h,&sz)) return false;
+            n=sz.QuadPart;
+            return true;
+          }
+          bool same(HANDLE h) {
+            FILE_ID_INFO now{}; LONGLONG size{};
+            return identify(h,now,size) && size==4096 && !memcmp(&now,&marker.fileId,sizeof now);
+          }
+          // Position-dependent fixture so a correct length read at the wrong offset cannot pass.
+          BYTE fixture[4096]{};
+          bool prepare(File& input) {
+            for(unsigned i=0;i<sizeof fixture;++i) fixture[i]=static_cast<BYTE>((i*13+(i>>8))&255);
+            File out;
+            out.h=CreateFileW(L"fixture.bin",GENERIC_WRITE|FILE_READ_ATTRIBUTES,0,nullptr,CREATE_NEW,
+                              FILE_ATTRIBUTE_NORMAL,nullptr);
+            DWORD written{}; LONGLONG n{};
+            if(out.h==INVALID_HANDLE_VALUE || !WriteFile(out.h,fixture,sizeof fixture,&written,nullptr) ||
+               written!=sizeof fixture || !identify(out.h,marker.fileId,n) || n!=4096 || !out.close()) return false;
+            marker.sourceSize=static_cast<DWORD>(n);
+            input.h=CreateFileW(L"fixture.bin",GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,
+                                FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+            return input.h!=INVALID_HANDLE_VALUE && same(input.h);
+          }
+          bool measure(HANDLE h) {
+            LARGE_INTEGER offset{},actual{},delta{},end{}; offset.QuadPart=3072;
+            if(!same(h) || !SetFilePointerEx(h,offset,&actual,FILE_BEGIN) || actual.QuadPart!=3072) return false;
+            BYTE data[8192]{};
+            marker.offset=static_cast<DWORD>(actual.QuadPart);
+            marker.requested=sizeof data;
+            ++calls;
+            if(!ReadFile(h,data,marker.requested,&marker.returned,nullptr) || marker.returned!=1024 ||
+                !SetFilePointerEx(h,delta,&end,FILE_CURRENT) || end.QuadPart!=4096 ||
+                marker.offset+marker.returned!=marker.sourceSize || !same(h) ||
+                memcmp(data,fixture+marker.offset,marker.returned)) return false;
+            if(BCryptHash(BCRYPT_SHA256_ALG_HANDLE,nullptr,0,data,marker.returned,marker.sha256,32)!=0) return false;
+            char hex[65]{};
+            for(unsigned i=0;i<32;++i) sprintf_s(hex+2*i,3,"%02x",static_cast<unsigned>(marker.sha256[i]));
+            if(strcmp(hex,"038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068")) return false;
+            printf("offset=%lu requested=%lu returned=%lu calls=%lu sha256=%s\n",
+                   marker.offset,marker.requested,marker.returned,calls,hex);
+            return calls==1;
+          }
+          ULONG seen{}, exact{};
+          void WINAPI consume(PEVENT_RECORD r) {
+            const auto &h = r->EventHeader;
+            if (!IsEqualGUID(h.ProviderId,provider)) return;
+            ++seen;
+            if (h.ProcessId==GetCurrentProcessId() && h.ThreadId==writerTid && h.EventDescriptor.Id==1 && h.EventDescriptor.Version==1 &&
+                r->UserDataLength==sizeof marker && r->UserData && !memcmp(r->UserData,&marker,sizeof marker)) ++exact;
+          }
+          void init(Props& v) {
+            v.p.Wnode.BufferSize=sizeof v;
+            v.p.Wnode.Flags=WNODE_FLAG_TRACED_GUID;
+            v.p.Wnode.Guid=session;
+            v.p.LogFileMode=mode;
+            v.p.LoggerNameOffset=offsetof(Props,name);
+            v.p.LogFileNameOffset=offsetof(Props,file);
+          }
+          int wmain(int argc,wchar_t** argv) {
+            if (argc!=2 || wcslen(argv[1])>900 || FAILED(CoCreateGuid(&provider)) ||
+                FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker.nonce))) return 1;
+            wchar_t name[64]=L"DF-Q02-";
+            if (!StringFromGUID2(session,name+7,57)) return 2;
+            Props start{},stop{}; init(start); init(stop);
+            start.p.Wnode.ClientContext=1;
+            start.p.BufferSize=16; start.p.MaximumFileSize=2;
+            if (wcscpy_s(start.file,argv[1])) return 3;
+            File input;
+            if(!prepare(input)) return 14;
+            REGHANDLE reg{};
+            ULONG e=EventRegister(&provider,nullptr,nullptr,&reg);
+            printf("register=%lu\n",e); if(e) return 4;
+            TRACEHANDLE trace{};
+            e=StartTraceW(&trace,name,&start.p);
+            printf("start=%lu\n",e);
+            if(e) { printf("unregister=%lu\n",EventUnregister(reg)); return 5; }
+            e=EnableTraceEx2(trace,&provider,EVENT_CONTROL_CODE_ENABLE_PROVIDER,TRACE_LEVEL_INFORMATION,1,0,3000,nullptr);
+            printf("enable=%lu\n",e);
+            if(!e && !measure(input.h)) e=ERROR_INVALID_DATA;
+            if(!e) {
+              EVENT_DESCRIPTOR desc{}; desc.Id=1; desc.Version=1; writerTid=GetCurrentThreadId(); desc.Level=TRACE_LEVEL_INFORMATION; desc.Keyword=1;
+              EVENT_DATA_DESCRIPTOR data{};
+              EventDataDescCreate(&data,&marker,sizeof marker);
+              e=EventWrite(reg,&desc,1,&data); printf("write=%lu\n",e);
+            }
+            const ULONG stopped=ControlTraceW(trace,nullptr,&stop.p,EVENT_TRACE_CONTROL_STOP);
+            const ULONG removed=EventUnregister(reg);
+            printf("stop=%lu unregister=%lu\n",stopped,removed);
+            if(stopped || removed || e) return 6;
+            const auto& p=stop.p;
+            printf("stop_mode=%lu events_lost=%lu file_lost=%lu rt_lost=%lu buffers=%lu\n",p.LogFileMode,p.EventsLost,p.LogBuffersLost,p.RealTimeBuffersLost,p.BuffersWritten);
+            // Only the fresh, dedicated directory can contain the PID-suffixed ETL.
+            WIN32_FIND_DATAW d{}; HANDLE f=FindFirstFileW(L"trace\\*",&d);
+            if(f==INVALID_HANDLE_VALUE) return 7;
+            unsigned files=0; wchar_t actual[1024]{};
+            do {
+              if(!wcscmp(d.cFileName,L".") || !wcscmp(d.cFileName,L"..")) continue;
+              ++files;
+              if(d.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY) ||
+                 d.nFileSizeHigh || !d.nFileSizeLow || d.nFileSizeLow>2097152) { FindClose(f); return 8; }
+              swprintf_s(actual,L"trace\\%s",d.cFileName);
+            } while(FindNextFileW(f,&d));
+            const DWORD last=GetLastError();
+            if(!FindClose(f) || last!=ERROR_NO_MORE_FILES || files!=1) return 9;
+            wchar_t full[1024]{};
+            const DWORD len=GetFullPathNameW(actual,1024,full,nullptr);
+            if(!len || len>=1024) return 10;
+            File etl;
+            etl.h=CreateFileW(full,FILE_READ_ATTRIBUTES,FILE_SHARE_READ,nullptr,OPEN_EXISTING,
+                              FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+            FILE_ID_INFO tid{}; LONGLONG bytes{};
+            if(etl.h==INVALID_HANDLE_VALUE || !identify(etl.h,tid,bytes) || bytes<=0 || bytes>2097152 ||
+               !memcmp(&tid,&marker.fileId,sizeof tid) || !same(input.h)) return 15;
+            EVENT_TRACE_LOGFILEW log{};
+            log.LogFileName=full;
+            log.ProcessTraceMode=PROCESS_TRACE_MODE_EVENT_RECORD;
+            log.EventRecordCallback=consume;
+            TRACEHANDLE read=OpenTraceW(&log);
+            if(read==INVALID_PROCESSTRACE_HANDLE) { printf("open_error=%lu\n",GetLastError()); return 11; }
+            const ULONG processed=ProcessTrace(&read,1,nullptr,nullptr);
+            const ULONG closed=CloseTrace(read);
+            const auto& h=log.LogfileHeader;
+            printf("process=%lu close=%lu seen=%lu exact=%lu header_mode=%lu header_buffers=%lu header_events_lost=%lu header_buffers_lost=%lu\n",
+              processed,closed,seen,exact,h.LogFileMode,h.BuffersWritten,h.EventsLost,h.BuffersLost);
+            if(processed || closed || seen!=1 || exact!=1) return 12;
+            if(p.EventsLost || p.LogBuffersLost || p.RealTimeBuffersLost || h.EventsLost || h.BuffersLost ||
+                !p.BuffersWritten || p.BuffersWritten!=h.BuffersWritten) return 13;
+            FILE_ID_INFO after{}; LONGLONG afterSize{};
+            if(!identify(etl.h,after,afterSize) || afterSize!=bytes || memcmp(&after,&tid,sizeof tid) ||
+               !same(input.h) || !etl.close() || !input.close()) return 16;
+            printf("same_input=1 distinct_etl=1 bytes=%lld handles_closed=1\n",bytes);
+            return 0;
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $trace = (New-Item -ItemType Directory -Path trace).FullName
+            $report.capture='unknown'
+            $lines = @(& .\probe.exe (Join-Path $trace 'q02.etl'))
+            $code = $LASTEXITCODE
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -ne 0) { $report.capture='not_proven'; throw "native diagnostic code=$code" }
+            $report.capture='one_user_event_matched_short_read'
+            $report.readfile_calls=1; $report.event_matches=1; $report.same_held_input=$true
+            $report.offset=3072; $report.requested=8192; $report.returned=1024
+            $report.etl_access='path_based'; $report.distinct_etl=$true
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q02_CORRELATION_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
+
