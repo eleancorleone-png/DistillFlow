@@ -1,0 +1,54 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49151211511",
+  "job_id": 151198282392,
+  "receipt": {
+    "task": "DF6-W07-Q04-CLOUD-DUAL-LIVE-R1",
+    "commit": "2815d7af7f38bca2dd18f660c9d1750236ffe74e",
+    "run_id": "49151211511",
+    "attempt": "c49e0124d3c04a4982f1e307571e0920",
+    "result": "DUAL_ASSOCIATION_FIXTURE_ONLY",
+    "source_ref": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "sdk": "10.0.26100.0\\",
+    "import_lib": "onecore.lib",
+    "sources": {
+      "nc05_dual_primary_assoc_r1.c": "9e0f76986187276b2ac3ab5547f418204d09f146cda3c17fcf5faef9834b5aff",
+      "nc05_dual_primary_assoc_r1.h": "732be2164cbc004f8b859dfe04c429bcbc9e60286aff76d91389ffbbe1fce55b",
+      "nc05_dual_supervisor_r2.h": "52363864f3da0994a10164291bd3896505149ee3d4acab7452deebfa439b1c51",
+      "nc05_dual_inert_stage_r2.h": "f1d8231d0c30fd122f9c4387fbaf1edface332825ffbab8fa0da7b39444d964a",
+      "nc05_dual_witness_r1.h": "2ff7245030ae6be93781a5a9cdb071967f9ae1d5d2345fc857bff39ce407f5aa",
+      "nc05_ipc_wire_r1.h": "3ee61145af2659c6448549e704cf2ebfb36e77b28d1730b51d2cca4cbfd5d2df",
+      "nc05_native_fixed_port_r1.h": "dff6d4c0fbd5b8810ba20e7d608a5d5ab9a04d641c8afebf576bac91867b89e0",
+      "dual.c": "ea6fa10c12f2529d2868f6739a910657adf68c7e16a9ebe5defda2b38bb14d7b",
+      "idle.c": "f6f7716a39141777c54330062d89d368b03255ee81c68a12c57390822125907a"
+    },
+    "tools": {
+      "cl.exe": "87b094e4fb3c646247b8eb515b5daa4fd73f991fe7cc42e98c0c9e3d3805d6fb",
+      "link.exe": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51"
+    },
+    "images": {
+      "pair.dll": "7ce8c24cd3c7e95b1776a42f658dfb47f92fd79d2ac5691ed155f1d72ccc78d0",
+      "idle.exe": "41957ce3badb2de9222101354bd6d68cebbec42cb6173efe61e683630cf11ace"
+    },
+    "public_blob_pins": 7,
+    "ordinary_sids_matched": 2,
+    "admin_groups_absent": 2,
+    "live_roles": 2,
+    "retained_primary_query_tokens": 2,
+    "positive_associations": 4,
+    "swapped_no_match": 2,
+    "post_exit_classifications": 2,
+    "normal_exits": 2,
+    "elapsed_ms": 12177,
+    "privilege_adjustments": 0,
+    "privilege_baseline": "hosted_runner_not_independently_attested",
+    "real_registration": false,
+    "independent_control_domain": false,
+    "protected_supervisor_ports_bound": 0,
+    "k_w_production_ports_bound": 0,
+    "go_signaled": false,
+    "candidate_execution": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false,
+    "cleanup": "two_accounts_and_fixture_absent"
+  }
+}
