@@ -1,0 +1,30 @@
+{
+  "scope": "Cold technical review of portable comparison only",
+  "candidate_commit": "8ec0f2e6b3650a123f113c0fd4a5b2a1d8fb9d96",
+  "candidate_blob": "818e72f9",
+  "actual_cold_v8": {
+    "archived_cases_passed": 14,
+    "archived_cases_total": 14,
+    "new_missing_field_cases_rejected": 42,
+    "new_missing_field_cases_total": 42
+  },
+  "passed_scope": "three samples of one observe_sealed operation, not multiple commissioning stages",
+  "original_sources": {
+    "gate06_parent_inputs": "SEARCHED_NOT_FOUND_WITH_SCOPE; exact existing staging tree, verified archive index, named AEM indexes and limited archive lookup",
+    "h1_prior_effect": "UNKNOWN, distinct from Gate 06 archive"
+  },
+  "entry": {
+    "prior_per_action_admin_bootstrap": "historical only",
+    "prior_single_compile": "historical only",
+    "current_supported_writable_compile_entry": "unverified",
+    "next": "A fixed candidate can be separately submitted for an approved compile-only scope; no service, execution or frozen V3 command batch."
+  },
+  "residual": [
+    "real observer and original held-object custody",
+    "authoritative prior attempt receipt",
+    "use-time authorization and durable consumption"
+  ],
+  "native_compile_or_execution": "not_run",
+  "formal_acceptance_changed": false,
+  "personal_acceptance": false
+}
