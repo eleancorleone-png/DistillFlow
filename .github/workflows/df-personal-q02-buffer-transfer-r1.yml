@@ -1,0 +1,268 @@
+name: DF personal Q02 ordered callback transfer R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q02-buffer-transfer-r1.yml]
+permissions: {}
+concurrency:
+  group: df-personal-w07-etw
+  cancel-in-progress: false
+jobs:
+  buffer-transfer:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: One private FILE event to ordered callback copies; no kernel, RT or uploads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected host or attempt' }
+          $report = [ordered]@{
+            scope='windows_cloud_q02_buffer_transfer'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID
+            os=[Environment]::OSVersion.Version.ToString(); build='not_run'; capture='not_run'
+            sdk='10.0.26100.0'; kernel='not_run'; rt='not_run'; original_host='not_run'
+            initial_open='path'; internal_handle='unverified'; source_scope='HOLD_SOURCE_SCOPE'
+            independent_custody=$false; natural_drain_claim=$false; acceptance=$false
+            qualified=$false; cleanup='unknown'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP ('dfq02copy-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Push-Location -LiteralPath $dir
+          try {
+            $vc = & (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if (!$vc) { throw 'MSVC missing' }
+            $env:DFVC = Join-Path $vc 'VC\Auxiliary\Build\vcvars64.bat'
+            @'
+          @echo off
+          call "%DFVC%" 10.0.26100.0 >nul
+          if errorlevel 1 exit /b 1
+          if not "%WindowsSDKVersion%"=="10.0.26100.0\" exit /b 2
+          cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib bcrypt.lib
+          '@ | Set-Content build.cmd -Encoding ascii
+            @'
+          // E3 mode, diagnostic only. See Microsoft: Configuring and Starting a Private Logger Session;
+          // EVENT_TRACE_PROPERTIES.LogFileNameOffset (PID suffix); ControlTraceW; ProcessTrace.
+          #define WIN32_LEAN_AND_MEAN
+          #define _WIN32_WINNT 0x0A00
+          #define NTDDI_VERSION 0x0A00000C
+          #include <windows.h>
+          #include <bcrypt.h>
+          #include <atomic>
+          #include <objbase.h>
+          #include <evntrace.h>
+          #include <evntcons.h>
+          #include <evntprov.h>
+          #include <cstddef>
+          #include <cstdio>
+          #include <cstring>
+          struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[1025]; wchar_t file[1025]; };
+          constexpr ULONG mode = EVENT_TRACE_PRIVATE_LOGGER_MODE | EVENT_TRACE_PRIVATE_IN_PROC | EVENT_TRACE_FILE_MODE_SEQUENTIAL;
+          static_assert(mode==0x20801);
+          GUID provider{}, marker{}, session{};
+          // Microsoft Learn: PETW_BUFFER_CALLBACK, OpenTraceFromFile,
+          // OpenTraceFromBufferStream and ProcessTraceAddBufferToBufferStream.
+          // No parsing of raw ETL. Copy only inside callbacks. No retained source
+          // pointer or incremented refs. Owned destination bytes last until process exit.
+          static_assert(NTDDI_VERSION>=NTDDI_WIN10_NI);
+          decltype(&OpenTraceFromFile) openFile{};
+          decltype(&OpenTraceFromBufferStream) openStream{};
+          decltype(&ProcessTraceAddBufferToBufferStream) addBuffer{};
+          bool resolve() {
+            HMODULE m=LoadLibraryExW(L"sechost.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);
+            if(!m) return false;
+            openFile=reinterpret_cast<decltype(openFile)>(GetProcAddress(m,"OpenTraceFromFile"));
+            openStream=reinterpret_cast<decltype(openStream)>(GetProcAddress(m,"OpenTraceFromBufferStream"));
+            addBuffer=reinterpret_cast<decltype(addBuffer)>(GetProcAddress(m,"ProcessTraceAddBufferToBufferStream"));
+            return openFile && openStream && addBuffer;
+          }
+          struct Phase { ULONG seen{},exact{},count{}; bool bad{},stopped{}; };
+          static Phase src,dst;
+          constexpr ULONG cap=2*1024*1024, slots=128;
+          alignas(64) static BYTE arena[cap]{};
+          struct Slot { ULONG off{},size{}; BYTE hash[32]{}; std::atomic<bool> released{false}; };
+          static Slot list[slots];
+          static ULONG used{};
+          static std::atomic<bool> badCompletion{false};
+          bool hash(const void* p,ULONG n,BYTE *out){
+            return BCryptHash(BCRYPT_SHA256_ALG_HANDLE,nullptr,0,(PUCHAR)p,n,out,32)==0;
+          }
+          void WINAPI consume(PEVENT_RECORD r) {
+            const auto &h=r->EventHeader;
+            if(!IsEqualGUID(h.ProviderId,provider)) return;
+            auto* phase=static_cast<Phase*>(r->UserContext);
+            if(phase!=&src && phase!=&dst){badCompletion.store(true);return;}
+            ++phase->seen;
+            if(h.ProcessId==GetCurrentProcessId() && h.EventDescriptor.Id==1 &&
+               r->UserDataLength==sizeof marker && r->UserData && !memcmp(r->UserData,&marker,sizeof marker))
+                ++phase->exact;
+          }
+          BOOL WINAPI buffer(const ETW_BUFFER_HEADER* p,ULONG n,const ETW_BUFFER_CALLBACK_INFORMATION*,void* context) {
+            Phase& v=*static_cast<Phase*>(context);
+            if(!p || n<sizeof(*p) || n>cap || v.count>=slots){v.bad=true;return FALSE;}
+            auto &s=list[v.count];
+            if(&v==&src){
+              const ULONG off=(used+63u)&~63u;
+              if(n>cap-off || !hash(p,n,s.hash)){v.bad=true;return FALSE;}
+              s.off=off; s.size=n;
+              memcpy(arena+off,p,n); used=off+n;
+              ++v.count; return TRUE;
+            }
+            BYTE actual[32]{};
+            if(v.count>=src.count || n!=s.size || !hash(p,n,actual) || memcmp(actual,s.hash,32)){
+              v.bad=true;return FALSE;
+            }
+            ++v.count;
+            // This is deliberate consumer cancellation, not natural drain or a STOP.
+            if(v.count==src.count){v.stopped=true;return FALSE;}
+            return TRUE;
+          }
+          void WINAPI done(const ETW_BUFFER_HEADER* p,void*) {
+            for(ULONG i=0;i<src.count;++i) {
+              Slot& s=list[i];
+              if(static_cast<const void*>(p)==arena+s.off) {
+                if(s.released.exchange(true)) badCompletion.store(true);
+                return;
+              }
+            }
+            badCompletion.store(true);
+          }
+          ETW_OPEN_TRACE_OPTIONS options(Phase* p) {
+            ETW_OPEN_TRACE_OPTIONS o{};
+            o.ProcessTraceModes=ETW_PROCESS_TRACE_MODE_RAW_TIMESTAMP;
+            o.EventCallback=consume; o.EventCallbackContext=p;
+            o.BufferCallback=buffer; o.BufferCallbackContext=p; return o;
+          }
+          int transfer(const wchar_t* full,const EVENT_TRACE_PROPERTIES& stop) {
+            TRACE_LOGFILE_HEADER hdr{};
+            auto one=options(&src);
+            auto input=openFile(full,&one,&hdr);
+            if(input==INVALID_PROCESSTRACE_HANDLE){printf("open_file=%lu\n",GetLastError());return 11;}
+            const ULONG a=ProcessTrace(&input,1,nullptr,nullptr);
+            const ULONG b=CloseTrace(input);
+            printf("file_process=%lu file_close=%lu source_buffers=%lu source_seen=%lu source_exact=%lu header_buffers=%lu header_event_loss=%lu header_buffer_loss=%lu\n",
+                   a,b,src.count,src.seen,src.exact,hdr.BuffersWritten,hdr.EventsLost,hdr.BuffersLost);
+            if(a||b||src.bad||src.seen!=1||src.exact!=1||!src.count||src.count!=hdr.BuffersWritten||
+               hdr.BuffersWritten!=stop.BuffersWritten||hdr.EventsLost||hdr.BuffersLost||badCompletion.load()) return 12;
+            auto two=options(&dst);
+            auto output=openStream(&two,done,nullptr);
+            if(output==INVALID_PROCESSTRACE_HANDLE){printf("open_stream=%lu\n",GetLastError());return 13;}
+            ULONG sent=0,e=0;
+            for(;sent<src.count;++sent){
+              const Slot& s=list[sent];
+              BYTE sha[32]{};
+              if(!hash(arena+s.off,s.size,sha)||memcmp(sha,s.hash,32)){e=ERROR_INVALID_DATA;break;}
+              e=addBuffer(output,reinterpret_cast<const ETW_BUFFER_HEADER*>(arena+s.off),s.size);
+              if(e) break;
+            }
+            printf("submitted=%lu add_result=%lu\n",sent,e); fflush(stdout);
+            const ULONG streamStatus=e?ERROR_INVALID_DATA:ProcessTrace(&output,1,nullptr,nullptr);
+            const ULONG finalClose=CloseTrace(output);
+            ULONG completed=0;
+            for(ULONG i=0;i<sent;++i) if(list[i].released.load()) ++completed;
+            printf("stream_process=%lu stream_close=%lu stream_buffers=%lu stream_seen=%lu stream_exact=%lu completion=%lu explicit_callback_stop=%d bad_completion=%d mismatch=%d\n",
+                   streamStatus,finalClose,dst.count,dst.seen,dst.exact,completed,int(dst.stopped),int(badCompletion.load()),int(dst.bad));
+            if(e || finalClose || (streamStatus!=ERROR_SUCCESS && streamStatus!=ERROR_CANCELLED) ||
+               !dst.stopped || dst.bad || badCompletion.load() || src.count!=dst.count || completed!=sent ||
+               sent!=src.count || dst.seen!=1 || dst.exact!=1) return 14;
+            return 0;
+          }
+          void init(Props& v) {
+            v.p.Wnode.BufferSize=sizeof v;
+            v.p.Wnode.Flags=WNODE_FLAG_TRACED_GUID;
+            v.p.Wnode.Guid=session;
+            v.p.LogFileMode=mode;
+            v.p.LoggerNameOffset=offsetof(Props,name);
+            v.p.LogFileNameOffset=offsetof(Props,file);
+          }
+          int wmain(int argc,wchar_t** argv) {
+            if(!resolve()){printf("sdk_or_exports_unavailable=1\n");return 15;}
+            printf("sdk_exports_verified=3\n");
+            if (argc!=2 || wcslen(argv[1])>900 || FAILED(CoCreateGuid(&provider)) ||
+                FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker))) return 1;
+            wchar_t name[64]=L"DF-Q02-";
+            if (!StringFromGUID2(session,name+7,57)) return 2;
+            Props start{},stop{}; init(start); init(stop);
+            start.p.Wnode.ClientContext=1;
+            start.p.BufferSize=16; start.p.MaximumFileSize=2;
+            if (wcscpy_s(start.file,argv[1])) return 3;
+            REGHANDLE reg{};
+            ULONG e=EventRegister(&provider,nullptr,nullptr,&reg);
+            printf("register=%lu\n",e); if(e) return 4;
+            TRACEHANDLE trace{};
+            e=StartTraceW(&trace,name,&start.p);
+            printf("start=%lu\n",e);
+            if(e) { printf("unregister=%lu\n",EventUnregister(reg)); return 5; }
+            e=EnableTraceEx2(trace,&provider,EVENT_CONTROL_CODE_ENABLE_PROVIDER,TRACE_LEVEL_INFORMATION,1,0,3000,nullptr);
+            printf("enable=%lu\n",e);
+            if(!e) {
+              EVENT_DESCRIPTOR desc{}; desc.Id=1; desc.Level=TRACE_LEVEL_INFORMATION; desc.Keyword=1;
+              EVENT_DATA_DESCRIPTOR data{};
+              EventDataDescCreate(&data,&marker,sizeof marker);
+              e=EventWrite(reg,&desc,1,&data); printf("write=%lu\n",e);
+            }
+            const ULONG stopped=ControlTraceW(trace,nullptr,&stop.p,EVENT_TRACE_CONTROL_STOP);
+            const ULONG removed=EventUnregister(reg);
+            printf("stop=%lu unregister=%lu\n",stopped,removed);
+            if(stopped || removed || e) return 6;
+            const auto& p=stop.p;
+            printf("stop_mode=%lu events_lost=%lu file_lost=%lu rt_lost=%lu buffers=%lu\n",p.LogFileMode,p.EventsLost,p.LogBuffersLost,p.RealTimeBuffersLost,p.BuffersWritten);
+            if(p.EventsLost||p.LogBuffersLost||p.RealTimeBuffersLost||!p.BuffersWritten) return 16;
+            // Only the fresh, dedicated directory can contain the PID-suffixed ETL.
+            WIN32_FIND_DATAW d{}; HANDLE f=FindFirstFileW(L"trace\\*",&d);
+            if(f==INVALID_HANDLE_VALUE) return 7;
+            unsigned files=0; wchar_t actual[1024]{};
+            do {
+              if(!wcscmp(d.cFileName,L".") || !wcscmp(d.cFileName,L"..")) continue;
+              ++files;
+              if(d.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY) ||
+                 d.nFileSizeHigh || !d.nFileSizeLow || d.nFileSizeLow>2097152) { FindClose(f); return 8; }
+              swprintf_s(actual,L"trace\\%s",d.cFileName);
+            } while(FindNextFileW(f,&d));
+            const DWORD last=GetLastError();
+            if(!FindClose(f) || last!=ERROR_NO_MORE_FILES || files!=1) return 9;
+            wchar_t full[1024]{};
+            const DWORD len=GetFullPathNameW(actual,1024,full,nullptr);
+            if(!len || len>=1024) return 10;
+              return transfer(full,p);
+          }
+          '@ | Set-Content probe.cpp -Encoding ascii
+            $report.source_sha256 = (Get-FileHash probe.cpp -Algorithm SHA256).Hash
+            & cmd.exe /d /c build.cmd
+            if ($LASTEXITCODE -ne 0) { $report.build='failed'; throw 'build failed' }
+            $report.build='passed'
+            $report.exe_sha256 = (Get-FileHash probe.exe -Algorithm SHA256).Hash
+            $trace = (New-Item -ItemType Directory -Path trace).FullName
+                $report.capture='unknown'
+            $psi=[Diagnostics.ProcessStartInfo]::new((Join-Path $dir 'probe.exe'))
+            $psi.WorkingDirectory=$dir
+            $psi.ArgumentList.Add((Join-Path $trace 'q02.etl'))
+            $psi.UseShellExecute=$false
+            $psi.RedirectStandardOutput=$true
+            $pr=[Diagnostics.Process]::Start($psi)
+            try {
+              $read=$pr.StandardOutput.ReadToEndAsync()
+              if (-not $pr.WaitForExit(30000)) {
+                $pr.Kill()
+                if (!$pr.WaitForExit(5000)) { throw 'Probe terminal status unknown' }
+                if ($read.Wait(1000)) { $report.diagnostics=$read.Result.Trim() -split '\r?\n' }
+                $report.capture='timeout_not_proven'
+                throw 'Bounded synthetic transfer timeout; no retry'
+              }
+              if (!$read.Wait(1000)) { throw 'Probe output pending' }
+              $lines=$read.Result.Trim() -split '\r?\n'
+              $code=$pr.ExitCode
+            } finally { $pr.Dispose() }
+            $report.code = $code
+            $report.diagnostics = $lines
+            if ($code -ne 0) { $report.capture='not_proven'; throw "native diagnostic code=$code" }
+            $report.capture='one_provider_ordered_buffer_copy_verified'
+          } finally {
+            Pop-Location
+            try {
+              Remove-Item -LiteralPath $dir -Recurse -Force
+              if (Test-Path -LiteralPath $dir) { throw 'cleanup incomplete' }
+              $report.cleanup='workdir_absent'
+            } finally { Write-Host ('DF_Q02_BUFFER_TRANSFER_RESULT ' + ($report | ConvertTo-Json -Depth 4 -Compress)) }
+          }
+
