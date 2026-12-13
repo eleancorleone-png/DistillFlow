@@ -1,0 +1,67 @@
+{
+  "task_id": "DF-Q04-TEST-LEASE-R1",
+  "source": {
+    "path": ".handoff/model-tools/q04-issuer-fence-r2b/issuer_delta.py",
+    "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "blob": "c00ea1f9bdc6bac7f1da1d3f3ff8b1e7c0393974",
+    "sha256": "443d00052ba8e281eb84e7ad0a8a15c3b11e462552223f13d6defbb582beb407",
+    "reused": "exact DDL and STATE (6 states), verified by AST equality only; no original writer imported"
+  },
+  "sha256": {
+    "lease_core.py": "965aa5f498c70df1d907022485485fa3e6b2e3f9a1cb38c29282f1b8bb5f825e",
+    "test_lease.py": "9edce236fdcd2bc82428b36a0fbe5aeeb3a3a8da0e1067b98eb094cdd0b5d9cc"
+  },
+  "python": "3.12.16",
+  "sqlite": "3.53.1",
+  "environment": "Linux",
+  "profile": "offline_private_temporary_fixture",
+  "terminal": "TEST_MARKER_ONLY",
+  "command": "python3 -B -m unittest -v test_lease",
+  "attempts": 1,
+  "tests": 17,
+  "passed": 17,
+  "seconds_test_runner": 0.052,
+  "asserted_cases": [
+    "test_issue_not_effect",
+    "test_drift",
+    "test_exclusive_deadline",
+    "test_expired_after_intent",
+    "test_duplicate_known_outcome",
+    "test_two_workers_single_winner",
+    "test_revoked",
+    "test_revoked_after_intent",
+    "test_revoked_after_marker",
+    "test_lost_ack_read_only",
+    "test_interrupted",
+    "test_half_commit",
+    "test_missing_current",
+    "test_one_sided_rollback",
+    "test_one_sided_witness_rollback",
+    "test_marker_omission",
+    "test_same_controller_limit"
+  ],
+  "observations": {
+    "concurrent_threads": 2,
+    "connections": "separate SQLite connections",
+    "winner_count": 1,
+    "modeled_effects_per_winning_scope": 1,
+    "scope_fields_tested": 10,
+    "lost_ack": "HOLD -> read-only MARKER_ONLY count=1 twice, no replay",
+    "uncommitted_marker": "HOLD count=0, no replay",
+    "revoked_after_intent": "DENY_REVOKED count=0",
+    "expired_between_intent_and_marker": "HOLD count=0",
+    "missing_head": "HOLD count unknown, no recreation",
+    "journal_or_head_only_rollback": "HOLD count unknown",
+    "common_rollback": "COUNTEREXAMPLE: committed -> ISSUED_ONLY count=0 after restoring both files; not used again"
+  },
+  "limits": [
+    "No live authority, signature, service, private evidence retention or OS effect. Local monotonic time check immediately before inserting a marker under a write transaction is not Windows effect-time protection.",
+    "Trusted synthetic harness holds the immutable pin across connection reopen in one boot. No independent control, tamper-proof current head, power-loss or restart qualification. Isolation assumes an uncontested private scratch directory.",
+    "Fixed local worker simulation only. No execution callback, serialized production lease, old-attempt replay or use of Q04 Candidate."
+  ],
+  "actual_native": "not_run",
+  "live_ports_bound": 0,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "independent_review": "pending"
+}
