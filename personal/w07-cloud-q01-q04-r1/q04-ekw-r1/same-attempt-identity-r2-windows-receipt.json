@@ -1,0 +1,136 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49153526262",
+  "job_id": 151205659680,
+  "receipt": {
+    "task": "DF6-W07-Q04-CLOUD-EKW-IDENTITY-R2",
+    "commit": "66ae87f3689a2f559fed12b58fe678aedc52be4a",
+    "run_id": "49153526262",
+    "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+    "scope": "native_synthetic_held_file_after_real_pipe",
+    "result": "SAME_ATTEMPT_IDENTITY_FIXTURE_ONLY",
+    "plan_sha256": "074179a5dd1d8d849f422ba0150a278ad5fb0adbb7f66a59536d384678a07ae4",
+    "source_ref": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+    "source_sha256": "26f265a52a53930b4666b4503ae62d9145049f168c8f16968530c20dfecc59cb",
+    "image_sha256": "85b9a36530a7e31e6ab24255b8d7c17423bef219ca5767ed4b3876de495e415f",
+    "tools": {
+      "cl.exe": "87b094e4fb3c646247b8eb515b5daa4fd73f991fe7cc42e98c0c9e3d3805d6fb",
+      "link.exe": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51",
+      "dumpbin.exe": "34f2e3490499f92ac68870f198464bc0dcd662dca095bc2c41f035b96da6d134"
+    },
+    "direct_import_system_files": {
+      "kernel32.dll": "77e618cfe3bbeef3211655d1b0b0dad622a2cfe5405f1fc4d5e63e48b3c35283"
+    },
+    "loaded_image_closure_verified": false,
+    "starts": 1,
+    "exit_code": 0,
+    "read_count": 33,
+    "eof_read_count": 0,
+    "eof_observed": true,
+    "eof_win32": 109,
+    "eof_readfile_success": false,
+    "pipe_sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b",
+    "custody_sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b",
+    "observer_sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b",
+    "bytes": 33,
+    "exact_file_eof": true,
+    "registered_target_held_continuously": true,
+    "authority": "fixture_plan_not_live_grant",
+    "custody_identity": "runner",
+    "reader_and_holder_same_file_id_info": true,
+    "different_file_same_bytes": "HOLD_OBJECT",
+    "different_role": "HOLD_ROLE",
+    "distinct_fixture_sids": 3,
+    "role_check": "direct_E_held_primary_before_resume_W_separate_credentialed_reader",
+    "helper_blobs": 7,
+    "guard_sha256": "fa94ffe07b59567825067ca5cafc09e55071b18df9b968dd6d73cd901efd953e",
+    "guard_source_sha256": "b6f043404b240691b4e7b3ac5b8ca4f54f9f24bd06d1514f7ee13fc0dc9b0e6c",
+    "child_started_suspended": true,
+    "emitter_primary_token_match": true,
+    "emitter_sid_matched": true,
+    "admin_group_absent": true,
+    "resume_prior_count": 1,
+    "emitter_terminal_classified": true,
+    "observer_primary_token_attested": false,
+    "exclusive_pipe_writer_proved": false,
+    "inner_guard_inherited_handle_list_count": 3,
+    "child_full_runtime_handle_graph_verified": false,
+    "privilege_adjustments": 0,
+    "executor_direct_read_win32": 5,
+    "executor_write_win32": 5,
+    "observer_write_win32": 5,
+    "live_registration": false,
+    "independent_control_domain": false,
+    "k_w_production_ports_bound": 0,
+    "candidate_execution": "not_run",
+    "auxiliary_launch": "two_scoped_file_readers_12_env",
+    "auxiliary_readonly": true,
+    "durable_custody": false,
+    "personal_acceptance": false,
+    "formal_acceptance": false,
+    "cleanup": "two_accounts_and_fixture_absent"
+  },
+  "phases": [
+    {
+      "phase": "PLAN",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": "074179a5dd1d8d849f422ba0150a278ad5fb0adbb7f66a59536d384678a07ae4"
+    },
+    {
+      "phase": "E_PRIMARY_TOKEN_MATCH_RESUME1_EXIT0",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": "fa94ffe07b59567825067ca5cafc09e55071b18df9b968dd6d73cd901efd953e"
+    },
+    {
+      "phase": "EOF_33_109",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b"
+    },
+    {
+      "phase": "K_READBACK",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b"
+    },
+    {
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "role": "E",
+      "plan_sha256": "074179a5dd1d8d849f422ba0150a278ad5fb0adbb7f66a59536d384678a07ae4",
+      "phase": "complete",
+      "starts": 1,
+      "stdout_phase": "REPLY",
+      "stderr_category": "NONE",
+      "known_hresult": null,
+      "exit_code": 0,
+      "launch_win32": null,
+      "template_sha256": "38b2695ee80ef0a3010008430d3a91f58d17376ff7bcb77af57e0c762b6bb5cf",
+      "child_requested_utf16_bytes": 1270,
+      "child_requested_count": 12,
+      "released": true
+    },
+    {
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "role": "W",
+      "plan_sha256": "074179a5dd1d8d849f422ba0150a278ad5fb0adbb7f66a59536d384678a07ae4",
+      "phase": "complete",
+      "starts": 1,
+      "stdout_phase": "REPLY",
+      "stderr_category": "NONE",
+      "known_hresult": null,
+      "exit_code": 0,
+      "launch_win32": null,
+      "template_sha256": "38b2695ee80ef0a3010008430d3a91f58d17376ff7bcb77af57e0c762b6bb5cf",
+      "child_requested_utf16_bytes": 1270,
+      "child_requested_count": 12,
+      "released": true
+    },
+    {
+      "phase": "W_JOIN",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": "67e693640875c3e40b9ebe57b051633fef1a81969c024cffb21d71f268b4409b"
+    },
+    {
+      "phase": "CLEANUP_ERRORS_0",
+      "attempt": "0aec28ad8a644cada2eb51b51ec23414",
+      "sha256": ""
+    }
+  ]
+}

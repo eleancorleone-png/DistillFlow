@@ -1,0 +1,14 @@
+{
+  "scope": "independent_read_only_review",
+  "run": 49153234046,
+  "conclusion": "bounded_inert_file_pass",
+  "phase": "READONLY",
+  "ordinary_role_verified": true,
+  "script_write_denied": 5,
+  "requested_child_environment_utf16_bytes": 1306,
+  "actual_full_child_environment_measured": false,
+  "previous_error_causality_verified": false,
+  "emitter": "not_run",
+  "candidate": "not_run",
+  "cleanup": true
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "independent_Linux_cold_review",
+  "tests_passed": 24,
+  "exact_receipt": true,
+  "both_keys_changed_and_resigned": {
+    "r1": "fixture_signature_match",
+    "r2": "rejected_under_pinned_verifier"
+  },
+  "forged_label": "rejected",
+  "limits": [
+    "not independent enrollment",
+    "mutable or rolled-back verifier outside proof",
+    "not anti-replay or real authority"
+  ],
+  "decision": "HOLD_NO_LINK"
+}
