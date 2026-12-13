@@ -1,0 +1,359 @@
+name: DF personal Q04 single attempt E K W R1
+on:
+  push:
+    branches: [personal/w07-cloud-q01-q04-r1]
+    paths: [.github/workflows/df-personal-q04-ekw-r1.yml]
+permissions: {}
+jobs:
+  q04-ekw:
+    if: github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Emit once and verify the held captured file as a different local user
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true' -or
+              $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF -cne 'refs/heads/personal/w07-cloud-q01-q04-r1' -or
+              $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow') { throw 'Unexpected workflow provenance' }
+          # Exact public 44d42bdb4715061fc2e6781b1be38fd371aca6a0
+          # .handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_e_stdout33_r1.c
+          function Digest([byte[]]$data) {
+            return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data)).ToLowerInvariant()
+          }
+          $source = [Convert]::FromBase64String('LyogUTA0IGN1c3RvZHkgRTogZGlhZ25vc3RpYyBwYXlsb2FkIG9ubHk7IG5vIHRydXN0IG9yIGFjY2VwdGFuY2UgZGVjaXNpb24uCiAqIENvbnRyYWN0OiBhcmdjID09IDIsIGFyZ3ZbMV0gaXMgdGhlIHNpbmdsZSBwcmUtYm91bmQgcHVibGljIGZpeHR1cmUgbm9uY2UuCiAqIExhdW5jaGVyIHN1cHBsaWVzIG9uZSBwcm90ZWN0ZWQgbG9jYWwgc3luY2hyb25vdXMgc3Rkb3V0IGNhcHR1cmUgd3JpdGVyLgogKiBGSUxFX1RZUEVfUElQRSByZWplY3RzIGZpbGVzIGFuZCBjb25zb2xlcywgYnV0IGlzIG5vdCBlbmRwb2ludCBwcm92ZW5hbmNlLgogKiBUaGUgbGF1bmNoZXIgbXVzdCBpbmRlcGVuZGVudGx5IHBpbiBzb3VyY2UvaW1hZ2UsIHNjb3BlLCBhbmQgc3RyZWFtLgogKi8KI2luY2x1ZGUgPHdpbmRvd3MuaD4KI2luY2x1ZGUgPHN0ZGRlZi5oPgoKZW51bSB7IEVfQVJHUz0xMCwgRV9TVERPVVQ9MTEsIEVfV1JJVEVfQVBJPTEyLCBFX1dSSVRFX0NPVU5UPTEzIH07CgppbnQgd21haW4oaW50IGFyZ2Msd2NoYXJfdCAqKmFyZ3YpIHsKICAgIEJZVEUgcGF5bG9hZFszM107CiAgICBEV09SRCB3cm90ZT0wOwogICAgc2l6ZV90IGk7CiAgICBIQU5ETEUgb3V0OwogICAgY29uc3Qgd2NoYXJfdCAqbm9uY2U7CiAgICBpZihhcmdjIT0yIHx8ICFhcmd2IHx8ICEobm9uY2U9YXJndlsxXSkpIHJldHVybiBFX0FSR1M7CiAgICBwYXlsb2FkWzBdPSdFJzsKICAgIGZvcihpPTA7aTwzMjtpKyspIHsKICAgICAgICB3Y2hhcl90IGM9bm9uY2VbaV07CiAgICAgICAgaWYgKCEoKGM+PUwnMCcgJiYgYzw9TCc5JykgfHwgKGM+PUwnYScgJiYgYzw9TCdmJykpKQogICAgICAgICAgICByZXR1cm4gRV9BUkdTOwogICAgICAgIHBheWxvYWRbaSsxXT0oQllURSljOwogICAgfQogICAgaWYobm9uY2VbMzJdIT1MJ1wwJykgcmV0dXJuIEVfQVJHUzsKICAgIG91dD1HZXRTdGRIYW5kbGUoU1REX09VVFBVVF9IQU5ETEUpOwogICAgaWYoIW91dCB8fCBvdXQ9PUlOVkFMSURfSEFORExFX1ZBTFVFIHx8IEdldEZpbGVUeXBlKG91dCkhPUZJTEVfVFlQRV9QSVBFKQogICAgICAgIHJldHVybiBFX1NURE9VVDsKICAgIC8qIEJvcnJvd2VkIHN0ZG91dDogbm8gb3BlbmluZywgY2hhbmdpbmcsIGZsdXNoaW5nLCBvciBjbG9zaW5nIGEgaGFuZGxlLgogICAgICogQSBwYXJ0aWFsIG9yIGZhaWxlZCB3cml0ZSBpcyBuZXZlciByZXRyaWVkLiAqLwogICAgaWYoIVdyaXRlRmlsZShvdXQscGF5bG9hZCwoRFdPUkQpc2l6ZW9mKHBheWxvYWQpLCZ3cm90ZSxOVUxMKSkKICAgICAgICByZXR1cm4gRV9XUklURV9BUEk7CiAgICBpZih3cm90ZSE9KERXT1JEKXNpemVvZihwYXlsb2FkKSkgcmV0dXJuIEVfV1JJVEVfQ09VTlQ7CiAgICByZXR1cm4gMDsKfQo=')
+          $pin = '26f265a52a53930b4666b4503ae62d9145049f168c8f16968530c20dfecc59cb'
+          if ($source.Length -ne 1370 -or (Digest $source) -cne $pin) { throw 'Source bytes mismatch' }
+          $attempt = [guid]::NewGuid().ToString('N')
+          $programs = [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86)
+          $locator = Join-Path $programs 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $locator -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'No Visual Studio C++ tools' }
+          $dev = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
+          if (-not (Test-Path -LiteralPath $dev -PathType Leaf)) { throw 'Missing VS setup' }
+          # Only accept the fixed build environment fields, not a child-supplied command.
+          $setup = 'call "' + $dev + '" -no_logo -host_arch=x64 -arch=x64 >nul && set'
+          $build = & $env:ComSpec /d /c $setup | Where-Object { $_ -match '^(VCToolsInstallDir|WindowsSDKVersion|INCLUDE|LIB|Path)=' }
+          if ($LASTEXITCODE -ne 0) { throw 'VS x64 environment failed' }
+          $vars = @{}
+          foreach ($line in $build) { $k,$v = $line -split '=',2; $vars[$k]=$v }
+          foreach ($key in @('VCToolsInstallDir','WindowsSDKVersion','INCLUDE','LIB','Path')) {
+            if (-not $vars[$key]) { throw 'Incomplete tool environment' }
+          }
+          $tools = Join-Path $vars['VCToolsInstallDir'] 'bin\Hostx64\x64'
+          $cl = Join-Path $tools 'cl.exe'
+          $dumpbin = Join-Path $tools 'dumpbin.exe'
+          $toolPins = [ordered]@{}
+          foreach ($tool in @('cl.exe','link.exe','dumpbin.exe')) {
+            $toolPins[$tool] = (Get-FileHash -LiteralPath (Join-Path $tools $tool) -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $env:INCLUDE=$vars['INCLUDE']; $env:LIB=$vars['LIB']; $env:Path=$vars['Path']
+          $env:CL=$null; $env:_CL_=$null; $env:LINK=$null; $env:_LINK_=$null
+          $proc=$null; $image=$null; $started=$false; $pushed=$false
+          $nonce=$attempt
+          $writer=$null; $bridge=$null
+          # Three synthetic roles in one hosted admin domain. No ongoing registration.
+          # ACL and FileIdInfo controls: 9878deb8. Frozen E transport: 6e7589cd.
+          $root = Join-Path $env:ProgramData ('dfq04-ekw-' + $nonce)
+          if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveFormat -ne 'NTFS') { throw 'Require NTFS' }
+          $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $systemSid = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $createdRoot = $false
+          $users = @{}
+          $passwords = @{}
+          $held = @{}
+          $replies = @{}
+          $cleanupErrors = 0
+          function ProtectDir([string]$dir,[array]$actors,[string]$rights,[bool]$inherit) {
+            $acl = Get-Acl -LiteralPath $dir
+            $acl.SetAccessRuleProtection($true,$false)
+            $children = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            $none = [Security.AccessControl.PropagationFlags]::None
+            foreach ($id in @($ownerSid,$systemSid)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id,[Security.AccessControl.FileSystemRights]::FullControl,$children,$none,'Allow'))
+            }
+            foreach ($executor in $actors) {
+              $mask = [Security.AccessControl.FileSystemRights]$rights
+              $flags = if ($inherit) { $children } else { [Security.AccessControl.InheritanceFlags]::None }
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($executor,$mask,$flags,$none,'Allow'))
+            }
+            Set-Acl -LiteralPath $dir -AclObject $acl
+            if (-not (Get-Acl -LiteralPath $dir).AreAccessRulesProtected) { throw 'Unexpected inheritance setting' }
+          }
+          # FILE_ID_INFO: volume serial and 128-bit FileId, via FileIdInfo (18).
+          # Only fixed handles are queried. No externally selectable paths or commands.
+          $helper = @'
+          using System;
+          using System.IO;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+          public static class DfOriginId {
+              [DllImport("kernel32.dll", SetLastError=true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int kind,
+                  [Out] byte[] data, uint size);
+              [DllImport("kernel32.dll", SetLastError=true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool ReadFile(SafeHandle file, [Out] byte[] buffer, uint requested, out uint actual, IntPtr overlapped);
+              [DllImport("kernel32.dll", SetLastError=true)]
+              private static extern uint GetFileType(SafeHandle file);
+              public static System.Threading.Tasks.Task<byte[]> ReadFrame(SafeHandle pipe) {
+                  if (pipe == null || pipe.IsInvalid || pipe.IsClosed || GetFileType(pipe)!=3)
+                      throw new IOException("No live redirect pipe");
+                  return System.Threading.Tasks.Task.Run(() => {
+                      var b = new byte[34];
+                      uint n;
+                      if (!ReadFile(pipe,b,34,out n,IntPtr.Zero) || n!=33)
+                          throw new IOException("No exact frame");
+                      bool ok=ReadFile(pipe,new byte[1],1,out n,IntPtr.Zero);
+                      int error=Marshal.GetLastWin32Error();
+                      if (ok || error!=109 || n!=0) throw new IOException("No ERROR_BROKEN_PIPE EOF");
+                      Array.Resize(ref b,33);
+                      return b;
+                  });
+              }
+              public static string Of(FileStream f) {
+                  byte[] info = new byte[24];
+                  if (!GetFileInformationByHandleEx(f.SafeFileHandle,18,info,24))
+                      throw new IOException("FileIdInfo unavailable");
+                  if (BitConverter.ToUInt64(info,8)==0 && BitConverter.ToUInt64(info,16)==0)
+                      throw new IOException("No file identity");
+                  return BitConverter.ToString(info).Replace("-","");
+              }
+          }
+          '@
+          $child = @'
+          $ErrorActionPreference='Stop'
+          $role='__ROLE__'
+          $root = Split-Path -Parent $PSScriptRoot
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          if ($identity.User.Value -cne '__ROLE_SID__' -or $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Unexpected role token' }
+          $source = Join-Path $root 'source\frame.bin'
+          function RequireDenied([IO.FileAccess]$access) {
+            try {
+              $probe = [IO.File]::Open($source,[IO.FileMode]::Open,$access,[IO.FileShare]::ReadWrite)
+              $probe.Dispose()
+              throw 'Unexpected successful direct access'
+            } catch {
+              $e = $_.Exception.GetBaseException()
+              if ($e -isnot [UnauthorizedAccessException] -or ($e.HResult -band 65535) -ne 5) { throw }
+              return 5
+            }
+          }
+          $r = [ordered]@{ attempt='__ATTEMPT__'; role=$role; sid=$identity.User.Value; child_pid=$PID; write_denial=(RequireDenied ([IO.FileAccess]::Write)) }
+          if ($role -ceq 'E') {
+            $r['read_denial'] = RequireDenied ([IO.FileAccess]::Read)
+          } elseif ($role -ceq 'W') {
+            Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'id.cs')))
+            $reader = [IO.File]::Open($source,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            try {
+              $r['before'] = [DfOriginId]::Of($reader)
+              if ($r.before -cne '__REGISTERED_ID__' -or $reader.Length -ne 33 -or $reader.Position -ne 0 -or $reader.CanWrite) { throw 'Wrong object or lease' }
+              $buf = [byte[]]::new(33)
+              $reader.ReadExactly($buf,0,33)
+              if ($reader.ReadByte() -ne -1) { throw 'No exact EOF' }
+              $r['after']=[DfOriginId]::Of($reader)
+              if ($r.before -cne $r.after) { throw 'Held object changed' }
+              $r['count']=$buf.Length
+              $r['sha256']=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($buf)).ToLowerInvariant()
+            } finally { $reader.Dispose() }
+          } else { throw 'Unknown role' }
+          [IO.File]::WriteAllText((Join-Path $root ($role+'\reply.json')),($r | ConvertTo-Json -Compress))
+          '@
+          function CheckLink($report,[string]$authorizedSid,[string]$expectedID) {
+            if ($report.sid -cne $authorizedSid -or $report.role -cne 'W') { return 'HOLD_ROLE' }
+            if ($report.before -cne $expectedID -or $report.after -cne $expectedID) { return 'HOLD_OBJECT' }
+            if ($report.attempt -cne $nonce -or $report.count -ne 33 -or $report.sha256 -cne $expectedHash) { return 'HOLD_FRAME' }
+            return 'FIXTURE_LINK_ONLY'
+          }
+          try {
+            if (Test-Path -LiteralPath $root) { throw 'Unexpected root collision' }
+            Add-Type -TypeDefinition $helper
+            foreach ($role in @('E','W')) {
+              $name = 'dfj' + $role + $nonce.Substring(0,12)
+              if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'Unexpected identity collision' }
+              $passwords[$role] = ConvertTo-SecureString ('Aa9!' + [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+              $users[$role] = New-LocalUser -Name $name -Password $passwords[$role] -Description 'Ephemeral Q04 synthetic role'
+            }
+            $ids = @($users['E'].SID,$users['W'].SID)
+            if ($ids[0] -eq $ids[1] -or $ids -contains $ownerSid) { throw 'Role alias' }
+            $null = [IO.Directory]::CreateDirectory($root)
+            $createdRoot = $true
+            ProtectDir $root $ids 'ReadAndExecute' $false
+            $work = Join-Path $root 'work'
+            $src = Join-Path $root 'source'
+            foreach ($name in @('work','source','E','W')) { $null=[IO.Directory]::CreateDirectory((Join-Path $root $name)) }
+            ProtectDir $work $ids 'ReadAndExecute' $true
+            ProtectDir $src @($users['W'].SID) 'Read' $true
+            foreach ($role in @('E','W')) { ProtectDir (Join-Path $root $role) @($users[$role].SID) 'Modify' $true }
+            [IO.File]::WriteAllText((Join-Path $work 'id.cs'),$helper)
+            Push-Location -LiteralPath $work
+            $pushed=$true
+            $c = Join-Path $work 'q04_e_stdout33_r1.c'
+            $exe = Join-Path $work 'frame.exe'
+            [IO.File]::WriteAllBytes($c,$source)
+            if ((Get-FileHash -LiteralPath $c -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pin) { throw 'Staged source mismatch' }
+            & $cl /nologo /TC /W4 /WX /MT /O1 /GS /Fe:frame.exe q04_e_stdout33_r1.c /link /MACHINE:X64 /SUBSYSTEM:CONSOLE /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'E compile or link failed' }
+            # Keep the exact image open against replacement through the one child lifetime.
+            $image=[IO.File]::Open($exe,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            $exeHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant()
+            $imports = & $dumpbin /nologo /dependents frame.exe
+            if ($LASTEXITCODE -ne 0) { throw 'Dumpbin failed' }
+            $dlls = [ordered]@{}
+            foreach ($row in $imports) {
+              if ($row -match '^\s*([a-zA-Z0-9_.-]+\.dll)\s*$') {
+                $dll=$Matches[1].ToLowerInvariant()
+                if ($dll -notin @('kernel32.dll','advapi32.dll','user32.dll','ntdll.dll')) { throw 'Unapproved direct import' }
+                $dlls[$dll] = (Get-FileHash -LiteralPath (Join-Path ([Environment]::SystemDirectory) $dll) -Algorithm SHA256).Hash.ToLowerInvariant()
+              } elseif ($row -match '\.dll') { throw 'Unparsed DLL dependency' }
+            }
+            if (-not $dlls.Contains('kernel32.dll')) { throw 'Missing fixed runtime import' }
+            $want=[Text.Encoding]::ASCII.GetBytes('E'+$attempt)
+            $expected=Digest $want
+            Pop-Location
+            $pushed=$false
+            $expectedHash=$expected
+            # Register target file identity before the one child run. Keep continuous handles.
+            $target = Join-Path $src 'frame.bin'
+            $writer = [IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::ReadWrite,[IO.FileShare]::Read)
+            $sourceId = [DfOriginId]::Of($writer)
+            $bridge = [IO.File]::Open($target,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::ReadWrite)
+            if ([DfOriginId]::Of($bridge) -cne $sourceId -or $bridge.Length -ne 0) { throw 'Wrong custody target' }
+            $plan = @('E-K-W-R1',$env:GITHUB_SHA,$env:GITHUB_RUN_ID,$nonce,$pin,$exeHash,$expected,$ids[0].Value,$ownerSid.Value,$ids[1].Value,$sourceId) -join ':'
+            $planId = Digest ([Text.Encoding]::UTF8.GetBytes($plan))
+            # Use an ordinary, temporary E account. Its payload is the original compiled fixture,
+            # not a relay or a locally generated replacement. No fallback to runner identity.
+            $credUser = $users['E']
+            $start=[Diagnostics.ProcessStartInfo]::new()
+            $start.FileName=$exe
+            $start.WorkingDirectory=$work
+            $start.UserName=$credUser.Name
+            $start.Domain='.'
+            $start.Password=$passwords['E']
+            $start.UseShellExecute=$false
+            $start.RedirectStandardOutput=$true
+            $start.CreateNoWindow=$true
+            $start.ArgumentList.Add($attempt)
+            $start.Environment.Clear()
+            $start.Environment['SystemRoot']=$env:SystemRoot
+            $start.Environment['WINDIR']=$env:WINDIR
+            $proc=[Diagnostics.Process]::new()
+            $proc.StartInfo=$start
+            $timer=[Diagnostics.Stopwatch]::StartNew()
+            $started=$proc.Start()
+            if (-not $started) { throw 'E start failed' }
+            $pipe=$proc.StandardOutput.BaseStream
+            if ($pipe.CanSeek -or -not $pipe.CanRead) { throw 'Not a redirected pipe' }
+            # The 33-byte fixture is smaller than the pipe capacity. No line reader or managed EOF translation.
+            if (-not $proc.WaitForExit(5000) -or -not $proc.HasExited -or $proc.ExitCode -ne 0) { throw 'No terminal success' }
+            if ($pipe.IsAsync) { throw 'Require synchronous redirect' }
+            if ($pipe -is [IO.FileStream]) { $readerHandle=$pipe.SafeFileHandle }
+            elseif ($pipe -is [IO.Pipes.PipeStream]) { $readerHandle=$pipe.SafePipeHandle }
+            else { throw 'Unsupported redirection stream' }
+            $readTask=[DfOriginId]::ReadFrame($readerHandle)
+            if (-not $readTask.Wait(5000)) { throw 'Pipe terminal unknown, no retry' }
+            $timer.Stop()
+            $frame=$readTask.Result
+            if ((Digest $frame) -cne $expected -or [Convert]::ToHexString($frame) -cne [Convert]::ToHexString($want)) { throw 'Frame mismatch' }
+            $image.Position=0
+            if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant() -cne $exeHash) { throw 'Held image changed' }
+            $exitCode=$proc.ExitCode
+            $captureDigest=Digest $frame
+            $proc.Dispose()
+            $proc=$null
+            $started=$false
+            # Only the raw 33 pipe bytes enter K. Never substitute the predicted frame.
+            $writer.Write($frame,0,$frame.Length)
+            $writer.Flush($true)
+            if ([DfOriginId]::Of($writer) -cne $sourceId) { throw 'K writer drift' }
+            $writer.Dispose()
+            $writer=$null
+            $held['frame'] = [IO.File]::Open($target,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            if ([DfOriginId]::Of($bridge) -cne $sourceId -or [DfOriginId]::Of($held['frame']) -cne $sourceId) { throw 'K seal drift' }
+            $bridge.Dispose()
+            $bridge=$null
+            $observed = [byte[]]::new(33)
+            $held['frame'].ReadExactly($observed,0,33)
+            if ($held['frame'].ReadByte() -ne -1 -or (Digest $observed) -cne $captureDigest) { throw 'K readback failed' }
+            $sealDigest = Digest $observed
+            $twin = Join-Path $src 'twin.bin'
+            [IO.File]::WriteAllBytes($twin,$observed)
+            $held['twin'] = [IO.File]::Open($twin,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            # Scoped E account ACL control only, then W file observer; no second emitter launch.
+            $otherId = [DfOriginId]::Of($held['twin'])
+            if ($sourceId -ceq $otherId) { throw 'Need distinct object control' }
+            foreach ($role in @('E','W')) {
+              $actor = $users[$role]
+              $launch = Join-Path $work ($role+'.ps1')
+              $body = $child.Replace('__ATTEMPT__',$nonce).Replace('__ROLE__',$role).Replace('__ROLE_SID__',$actor.SID.Value).Replace('__REGISTERED_ID__',$sourceId)
+              [IO.File]::WriteAllText($launch,$body)
+              $cred = [PSCredential]::new(('.\' + $actor.Name),$passwords[$role])
+              $arg = '-NoLogo -NoProfile -NonInteractive -File "{0}"' -f $launch
+              $probe = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $arg -Credential $cred -WorkingDirectory $work -PassThru
+              try {
+                if (-not $probe.WaitForExit(30000)) { throw 'Fixture child timed out' }
+                if ($probe.ExitCode -ne 0) { throw ('Fixture child failed: ' + $role) }
+                $reply = Join-Path $root ($role+'\reply.json')
+                $obj = Get-Item -LiteralPath $reply
+                if ($obj.Length -gt 2048 -or ($obj.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected reply' }
+                $r = [IO.File]::ReadAllText($reply) | ConvertFrom-Json
+                if ($r.child_pid -ne $probe.Id -or $r.attempt -cne $nonce -or $r.role -cne $role -or $r.sid -cne $actor.SID.Value -or $r.write_denial -ne 5) { throw 'Role response mismatch' }
+                $replies[$role]=$r
+              } finally {
+                if (-not $probe.HasExited) { $probe.Kill(); if (-not $probe.WaitForExit(5000)) { throw 'Child termination unknown' } }
+                $probe.Dispose()
+              }
+            }
+            $w = $replies['W']
+            if ($replies['E'].read_denial -ne 5 -or [DfOriginId]::Of($held['frame']) -cne $sourceId -or [DfOriginId]::Of($held['twin']) -cne $otherId) { throw 'Missing denial or identity changed' }
+            $wrongRole = CheckLink $w ($ids[0].Value) $sourceId
+            $wrongObject = CheckLink $w ($ids[1].Value) $otherId
+            $joined = CheckLink $w ($ids[1].Value) $sourceId
+            if ($wrongRole -cne 'HOLD_ROLE' -or $wrongObject -cne 'HOLD_OBJECT' -or $joined -cne 'FIXTURE_LINK_ONLY') { throw 'Comparison error' }
+            if ($w.sha256 -cne $sealDigest -or $captureDigest -cne $sealDigest) { throw 'Broken E K W chain' }
+            $receipt = [ordered]@{
+              task='DF6-W07-Q04-CLOUD-EKW-R1'; commit=$env:GITHUB_SHA; run_id=$env:GITHUB_RUN_ID; attempt=$nonce
+              scope='native_synthetic_held_file_after_real_pipe'; result='SAME_ATTEMPT_FIXTURE_ONLY'; plan_sha256=$planId
+              source_ref='44d42bdb4715061fc2e6781b1be38fd371aca6a0'; source_sha256=$pin; image_sha256=$exeHash
+              tools=$toolPins; direct_import_system_files=$dlls; loaded_image_closure_verified=$false
+              starts=1; exit_code=$exitCode; read_count=$frame.Length; eof_read_count=0; eof_observed=$true; eof_win32=109; eof_readfile_success=$false
+              pipe_sha256=$captureDigest; custody_sha256=$sealDigest; observer_sha256=$w.sha256; bytes=$w.count; exact_file_eof=$true
+              registered_target_held_continuously=$true; authority='fixture_plan_not_live_grant'; custody_identity='runner'
+              reader_and_holder_same_file_id_info=$true; different_file_same_bytes=$wrongObject; different_role=$wrongRole
+              distinct_fixture_sids=3; role_check='credentialed_emitter_and_separate_acl_probe_not_process_token_attestation'
+              executor_direct_read_win32=$replies['E'].read_denial; executor_write_win32=$replies['E'].write_denial; observer_write_win32=$w.write_denial
+              live_registration=$false; independent_control_domain=$false; k_w_production_ports_bound=0; candidate_execution='not_run'
+              durable_custody=$false; personal_acceptance=$false; formal_acceptance=$false
+            }
+          } finally {
+            if ($proc) {
+              try {
+                if ($started -and -not $proc.HasExited) { $proc.Kill(); if (-not $proc.WaitForExit(3000)) { $cleanupErrors++ } }
+              } catch { $cleanupErrors++ } finally { $proc.Dispose() }
+            }
+            foreach ($s in @($writer,$bridge,$image)) {
+              if ($s) { try { $s.Dispose() } catch { $cleanupErrors++ } }
+            }
+            if ($pushed) { Pop-Location }
+            foreach ($file in $held.Values) { try { $file.Dispose() } catch { $cleanupErrors++ } }
+            foreach ($actor in $users.Values) {
+              try {
+                Remove-LocalUser -SID $actor.SID
+                try { $null = Get-LocalUser -Name $actor.Name -ErrorAction Stop; $cleanupErrors++ }
+                catch { if ($_.CategoryInfo.Category -ne 'ObjectNotFound' -and $_.FullyQualifiedErrorId -notmatch '^UserNotFound,') { throw } }
+              } catch { $cleanupErrors++ }
+            }
+            foreach ($key in $passwords.Values) { $key.Dispose() }
+            if ($createdRoot) {
+              try {
+                Remove-Item -LiteralPath $root -Recurse -Force
+                if (Test-Path -LiteralPath $root) { $cleanupErrors++ }
+              } catch { $cleanupErrors++ }
+            }
+            if ($cleanupErrors -ne 0) { throw 'Scoped cleanup not verified' }
+          }
+          $receipt['cleanup']='two_accounts_and_fixture_absent'
+          Write-Output ('DF_Q04_EKW_RESULT ' + ($receipt | ConvertTo-Json -Compress))
