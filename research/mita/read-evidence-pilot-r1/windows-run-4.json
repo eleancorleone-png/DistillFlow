@@ -1,0 +1,142 @@
+{
+  "task": "MITA-CLOUD-WINDOWS-READ-R4",
+  "tested_commit": "d79a11c707b494e041b199546408c87fcb90c0de",
+  "run_id": 49144155237,
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49144155237",
+  "job_id": 151175752520,
+  "conclusion": "failure",
+  "actual_windows": true,
+  "actual_findings": {
+    "single_temporary_deny_removed": true,
+    "ordered_acl_entries_byte_identical": true,
+    "dacl_revision_unchanged": true,
+    "descriptor_control_difference": "0x0400 SE_DACL_AUTO_INHERITED only in observed control flags",
+    "flag_first_set": "at deny write",
+    "fresh_read_after_restore_matched": true,
+    "cleanup_confirmed": true,
+    "strict_acl_restore": false
+  },
+  "structure": {
+    "before": {
+      "control": 32772,
+      "dacl_control": 4,
+      "auto_inherited": false,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "denied": {
+      "control": 33796,
+      "dacl_control": 1028,
+      "auto_inherited": true,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 4,
+          "type": "AccessDenied",
+          "flags": 0,
+          "inherited": false,
+          "mask": 1
+        },
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "after": {
+      "control": 33796,
+      "dacl_control": 1028,
+      "auto_inherited": true,
+      "auto_inherit_requested": false,
+      "protected": false,
+      "revision": 2,
+      "ordered_aces": [
+        {
+          "id": 1,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 2,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 2032127
+        },
+        {
+          "id": 3,
+          "type": "AccessAllowed",
+          "flags": 16,
+          "inherited": true,
+          "mask": 1179817
+        }
+      ]
+    },
+    "same_ordered_entries": true,
+    "same_acl_revision": true,
+    "dacl_control_xor": 1024,
+    "full_control_xor": 1024,
+    "strict_restore": false
+  },
+  "records": [
+    "MITA_ICACLS_SAVE_OK",
+    "MITA_POSITIVE_RANGE_SHA256 98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+    "MITA_FRESH_OPEN_WIN32 5",
+    "MITA_ICACLS_RESTORE_OK",
+    "MITA_ICACLS_EXPORT_EQUAL False",
+    "MITA_ACL_DIGESTS {\"original_dacl\":\"b4085a1cd09f12cc05fcf4bae6829d2509a0bed167ce7db55164231d7670ce17\",\"restored_dacl\":\"4defc5837a382c85a7af7a9b15360dd7311c5626e5c985ff8fe2a61ae66eae20\",\"original_sddl\":\"09d630d31e1dc7a8d1c63696d7c5415adb658eac5ec26dd3ec3df51ac7591f88\",\"restored_sddl\":\"fc38450f484deed7edaed9fbe2204a808d372d0d302d97b6e7b87cb873567bf2\"}",
+    "MITA_ACL_STRUCTURE {\"before\":{\"control\":32772,\"dacl_control\":4,\"auto_inherited\":false,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"denied\":{\"control\":33796,\"dacl_control\":1028,\"auto_inherited\":true,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":4,\"type\":\"AccessDenied\",\"flags\":0,\"inherited\":false,\"mask\":1},{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"after\":{\"control\":33796,\"dacl_control\":1028,\"auto_inherited\":true,\"auto_inherit_requested\":false,\"protected\":false,\"revision\":2,\"ordered_aces\":[{\"id\":1,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":2,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":2032127},{\"id\":3,\"type\":\"AccessAllowed\",\"flags\":16,\"inherited\":true,\"mask\":1179817}]},\"same_ordered_entries\":true,\"same_acl_revision\":true,\"dacl_control_xor\":1024,\"full_control_xor\":1024,\"strict_restore\":false}",
+    "MITA_RESTORED_READ_MATCH",
+    "MITA_CLEANUP_WITHOUT_VERIFIED_ACL_RESTORE",
+    "MITA_CLEANUP_CONFIRMED"
+  ],
+  "scope": "One synthetic NTFS file. ACE IDs are ephemeral equality tokens for raw ACE bytes; SIDs and raw blobs are not printed. One successful reopen is not a proof of general permission equivalence. No independent governance or evidence custody established.",
+  "next_unrun": "On a fresh test fixture only, establish the Windows-normalized inherited descriptor before sealing baseline. Capture it twice, preserving strict equality through new allow-deny-restore cycle, and require restored read and cleanup. No retroactive promotion of previous runs.",
+  "formal_acceptance": false,
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/secauthz/automatic-propagation-of-inheritable-aces"
+}
