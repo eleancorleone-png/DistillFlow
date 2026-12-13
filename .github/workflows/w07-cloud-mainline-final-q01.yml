@@ -1,0 +1,36 @@
+name: W07 final Q01 native SQLite handle
+on:
+  push:
+    branches: [personal/w07-cloud-mainline-final-r1]
+    paths:
+      - 'personal/w07-cloud-dual-r1/q01/held_open_r3/**'
+      - '.github/workflows/w07-cloud-mainline-final-q01.yml'
+permissions:
+  contents: read
+jobs:
+  native-fixture:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-mainline-final-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 9
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checkout
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong commit' }
+      - name: Build and test actual SQLite held-open identity
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          python -I -B -S personal/w07-cloud-dual-r1/q01/held_open_r3/run.py

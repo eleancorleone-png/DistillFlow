@@ -1,0 +1,42 @@
+name: W07 final Q04 native overlapped EOF
+on:
+  push:
+    branches: [personal/w07-cloud-mainline-final-r1]
+    paths:
+      - 'personal/w07-cloud-mainline-final-r1/q04-overlapped-native/**'
+      - '.github/workflows/w07-cloud-mainline-final-q04.yml'
+permissions:
+  contents: read
+jobs:
+  native-fixture:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-cloud-mainline-final-r1' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 9
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact frozen adapter inputs
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong commit' }
+          $root='.handoff/model-tools/q04-personal-overlapped-observer-r1'
+          if ((git hash-object --no-filters "$root/q04_overlapped_eof_r1.c") -cne 'e87f605b26093f6360475261cc950b2704b02caa') { throw 'Wrong adapter source' }
+          if ((git hash-object --no-filters "$root/q04_overlapped_eof_r1.h") -cne 'c80919151fc9efcc6e574c8e217fb4a2bba756a6') { throw 'Wrong adapter header' }
+      - name: Build and test the pinned adapter using a local fixture pipe
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          set "SRC=.handoff\model-tools\q04-personal-overlapped-observer-r1"
+          set "FIX=personal\w07-cloud-mainline-final-r1\q04-overlapped-native"
+          cl /nologo /W4 /WX /TC /D_WIN32_WINNT=0x0A00 /I"%SRC%" "%FIX%\test_overlapped_win.c" "%SRC%\q04_overlapped_eof_r1.c" bcrypt.lib advapi32.lib /Fe:q04-overlapped.exe || exit /b 4
+          q04-overlapped.exe
