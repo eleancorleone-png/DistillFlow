@@ -1,0 +1,40 @@
+{
+  "id": "DF-AEM-001-R4-AUTOMATION-ROUND",
+  "baseline": "c9c395ee61b27f76299cfdb389d2c940d6fa6ac7",
+  "verification": {
+    "combined_python": 182,
+    "r4_python_added": 21,
+    "car_node": 16,
+    "car_node_retained_r3": 8,
+    "cross_store_sqlite_joint": true,
+    "independent_r4_python": 21,
+    "independent_car_node": 16,
+    "root_cold_findings_closed": [
+      "read_only_action_binding",
+      "exact_fixed_receipt_digest",
+      "automatic_trigger_and_ack_evidence"
+    ]
+  },
+  "dot": {
+    "actual_registered_fixed_local_producer": true,
+    "independent_worker": true,
+    "readback_parts": 2,
+    "ack_persisted": true,
+    "restart_read_only": true,
+    "global_platform_subscription": false
+  },
+  "car": {
+    "scope": "synthetic SQLite with D1 interface shim, not live D1",
+    "same_transaction_outbox_exact_bytes_mapping": true,
+    "cross_store_private_aem_verified": true,
+    "new_car_site_deployment": false,
+    "ordinary_chat_trigger_test": "not_run",
+    "existing_private_app_inherits_ask_before_writes": true,
+    "app_specific_low_risk_available": true,
+    "changed_permissions": false,
+    "approval_free_source_action": "unverified"
+  },
+  "unattended_production": false,
+  "native_platform_restrictions_bypassed": false,
+  "formal_acceptance": false
+}
