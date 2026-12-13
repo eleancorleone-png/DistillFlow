@@ -31,7 +31,12 @@ BOOL df_q04_ovl_claim_existing_transport_r1(const struct df_q04_ovl_pin_r1 *pin,
         const DWORD error=info?0:GetLastError();
         printf("Q04_PIPE_INFO info=%u flags=%lu max_instances=%lu error=%lu\n",
             (unsigned)info,(unsigned long)flags,(unsigned long)instances,(unsigned long)error);
-        if(!info || flags!=PIPE_SERVER_END || instances!=1) return FALSE;
+        /* The hosted byte pipe reported the explicitly requested
+         * reject-remote mode bit along with server-end. Preserve the exact
+         * known mask; message mode or any unexpected bit is still rejected. */
+        if(!info || (flags!=PIPE_SERVER_END &&
+                     flags!=(PIPE_SERVER_END|PIPE_REJECT_REMOTE_CLIENTS)) ||
+           instances!=1) return FALSE;
     }
     f->consumed=TRUE;
     return TRUE;
