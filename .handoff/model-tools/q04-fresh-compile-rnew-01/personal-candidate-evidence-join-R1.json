@@ -1,0 +1,119 @@
+{
+  "id": "DF6-W07-Q04-PERSONAL-CANDIDATE-EVIDENCE-JOIN-R1",
+  "platform": "portable V8 metadata only",
+  "base": "054bd76cf7361cd8effd8d14ca23036b38e83a30",
+  "scope": "real personal Candidate receipt structure only; no authorization or execution path",
+  "r05_reuse": "Engineering preflight only. It did not run Candidate or bind denial-open objects to the subsequently held object's identity; it does not prove role or authority eligibility.",
+  "source": "function q04CandidateEvidenceJoin(x) {\n const status=kind=>({kind,dispatch:false,retry:false,native_run:false,qualified:false});\n const digest=v=>typeof v===\"string\"&&/^[0-9a-f]{64}$/.test(v)&&/[1-9a-f]/.test(v);\n const fields=[\"candidate\",\"argv\",\"treePolicy\",\"sourceEpoch\",\"attempt\",\"generation\",\"scope\",\"issuer\",\"executor\",\"custodian\",\"observer\",\"grant\",\"ledger\"];\n const required=[\"grant\",\"consume\",\"effect\",\"terminal\",\"seal\",\"observe\"];\n const role=[\"issuer\",\"issuer\",\"executor\",\"executor\",\"custodian\",\"observer\"];\n if(x?.profile!==\"personal_local_test\"||x.scope_type!==\"real_w07_candidate\"||\n    !x.pin||!fields.every(k=>Object.hasOwn(x.pin,k)&&digest(x.pin[k])))return status(\"HOLD_SCOPE\");\n if(new Set(role.filter((r,i,a)=>a.indexOf(r)===i).map(r=>x.pin[r])).size!==4)return status(\"HOLD_ROLES\");\n if(!x.enrollment||x.enrollment.source!==\"actual_native_enrollment\"||\n    !digest(x.enrollment.receipt)||!x.enrollment.bindings||\n    ![\"issuer\",\"executor\",\"custodian\",\"observer\",\"sourceEpoch\"].every(k=>x.enrollment.bindings[k]===x.pin[k]))return status(\"HOLD_ENROLLMENT\");\n if(!Array.isArray(x.events)||x.events.length!==required.length)return status(\"HOLD_INCOMPLETE\");\n const e=x.events;\n for(let i=0;i<required.length;i++){\n  const v=e[i];\n  if(v?.stage!==required[i]||v.actor!==x.pin[role[i]]||\n     !v.pin||!fields.every(k=>Object.hasOwn(v.pin,k)&&v.pin[k]===x.pin[k])||\n     !digest(v.receipt)||v.source!==\"actual_native_candidate\")return status(\"HOLD_BINDING\");\n  if(i===0 && v.predecessor!==x.enrollment.receipt)return status(\"HOLD_ORDER\");\n  if(!Number.isSafeInteger(v.sequence)||v.sequence<1||(i&&\n     (v.sequence<=e[i-1].sequence||v.predecessor!==e[i-1].receipt)))return status(\"HOLD_ORDER\");\n }\n if(new Set(e.map(v=>v.receipt)).size!==e.length)return status(\"HOLD_ORDER\");\n if(!digest(e[2].observedRevocationHead)||e[1].revocationHead!==e[2].observedRevocationHead||\n    e[2].authorizeAtUse!==\"source_bound_current\"||e[1].consumption!==\"one_durable_commit\"||\n    !Number.isSafeInteger(e[0].expiry)||!Number.isSafeInteger(e[2].effectTime)||\n    e[2].effectTime<1||e[2].effectTime>=e[0].expiry||e[2].boundConsume!==e[1].receipt)return status(\"HOLD_AUTHORITY\");\n if(e[3].terminal!==\"known_clean\"||e[3].boundEffect!==e[2].receipt)return status(\"HOLD_TERMINAL\");\n if(!digest(e[4].object)||e[5].object!==e[4].object||!digest(e[4].objectBytes)||\n    e[5].objectBytes!==e[4].objectBytes||e[5].boundSeal!==e[4].receipt||\n    e[5].heldLifetime!==\"source_bound_continuous\"||e[5].readOnly!==\"source_bound_verified\")return status(\"HOLD_CUSTODY\");\n if(!x.currentHead||x.currentHead.source!==\"separate_authoritative_readback\"||\n    x.currentHead.ledger!==x.pin.ledger||x.currentHead.attempt!==x.pin.attempt||\n    x.currentHead.latestReceipt!==e[5].receipt||x.currentHead.sequence!==e[5].sequence||\n    !digest(x.currentHead.readbackReceipt)||e.some(v=>v.receipt===x.currentHead.readbackReceipt))return status(\"HOLD_FRESH_HEAD\");\n return status(\"METADATA_JOIN_REVIEW_ONLY\");\n}",
+  "test_source": "function testQ04(fn) {\n const h=n=>n.repeat(64);\n const fields=[\"candidate\",\"argv\",\"treePolicy\",\"sourceEpoch\",\"attempt\",\"generation\",\"scope\",\"issuer\",\"executor\",\"custodian\",\"observer\",\"grant\",\"ledger\"];\n const pin=Object.fromEntries(fields.map((k,i)=>[k,h((i+1).toString(16))]));\n const stages=[\"grant\",\"consume\",\"effect\",\"terminal\",\"seal\",\"observe\"],actors=[\"issuer\",\"issuer\",\"executor\",\"executor\",\"custodian\",\"observer\"];\n const es=stages.map((stage,i)=>({stage,actor:pin[actors[i]],pin:{...pin},source:\"actual_native_candidate\",sequence:i+1,receipt:h((i+1).toString(16)),predecessor:i?h(i.toString(16)):null}));\n Object.assign(es[0],{expiry:20});\n Object.assign(es[1],{revocationHead:h(\"b\"),consumption:\"one_durable_commit\"});\n Object.assign(es[2],{observedRevocationHead:h(\"b\"),authorizeAtUse:\"source_bound_current\",effectTime:10,boundConsume:es[1].receipt});\n Object.assign(es[3],{terminal:\"known_clean\",boundEffect:es[2].receipt});\n Object.assign(es[4],{object:h(\"c\"),objectBytes:h(\"d\")});\n Object.assign(es[5],{object:h(\"c\"),objectBytes:h(\"d\"),boundSeal:es[4].receipt,heldLifetime:\"source_bound_continuous\",readOnly:\"source_bound_verified\"});\n es[0].predecessor=h(\"e\");\n const base={profile:\"personal_local_test\",scope_type:\"real_w07_candidate\",pin,events:es,\n enrollment:{source:\"actual_native_enrollment\",receipt:h(\"e\"),bindings:{...pin}},\n currentHead:{source:\"separate_authoritative_readback\",ledger:pin.ledger,attempt:pin.attempt,\n latestReceipt:es[5].receipt,sequence:es[5].sequence,readbackReceipt:h(\"f\")}};\n return [\n [\"shape\",()=>{},\"METADATA_JOIN_REVIEW_ONLY\"],[\"isolated\",x=>x.scope_type=\"r05_fixture\",\"HOLD_SCOPE\"],\n [\"non_distinct\",x=>x.pin.observer=x.pin.custodian,\"HOLD_ROLES\"],\n [\"missing\",x=>x.events.pop(),\"HOLD_INCOMPLETE\"],[\"actor\",x=>x.events[2].actor=h(\"f\"),\"HOLD_BINDING\"],\n [\"different_attempt\",x=>x.events[5].pin.attempt=h(\"f\"),\"HOLD_BINDING\"],\n [\"source\",x=>x.events[4].source=\"synthetic\",\"HOLD_BINDING\"],\n [\"no_predecessor\",x=>x.events[5].predecessor=null,\"HOLD_ORDER\"],\n [\"sequence\",x=>x.events[3].sequence=2,\"HOLD_ORDER\"],\n [\"expired\",x=>x.events[2].effectTime=20,\"HOLD_AUTHORITY\"],\n [\"revoked_or_unknown\",x=>x.events[2].authorizeAtUse=\"unknown\",\"HOLD_AUTHORITY\"],\n [\"wrong_current_head\",x=>x.events[2].observedRevocationHead=h(\"f\"),\"HOLD_AUTHORITY\"],\n [\"no_consume\",x=>x.events[1].consumption=\"unknown\",\"HOLD_AUTHORITY\"],\n [\"terminal_unknown\",x=>x.events[3].terminal=\"unknown\",\"HOLD_TERMINAL\"],\n [\"different_object\",x=>x.events[5].object=h(\"f\"),\"HOLD_CUSTODY\"],\n [\"different_bytes\",x=>x.events[5].objectBytes=h(\"e\"),\"HOLD_CUSTODY\"],\n [\"lifetime\",x=>x.events[5].heldLifetime=null,\"HOLD_CUSTODY\"],\n [\"unbound_enrollment\",x=>x.enrollment.bindings.observer=null,\"HOLD_ENROLLMENT\"],\n [\"wrong_argv\",x=>x.events[2].pin.argv=h(\"f\"),\"HOLD_BINDING\"],\n [\"missing_separate_head\",x=>x.currentHead=null,\"HOLD_FRESH_HEAD\"],\n [\"stale_head\",x=>x.currentHead.latestReceipt=x.events[4].receipt,\"HOLD_FRESH_HEAD\"]\n ].map(([name,modify,expect])=>{\n const x=JSON.parse(JSON.stringify(base));modify(x);const r=fn(x);return {name,verdict:r.kind,pass:r.kind===expect&&!r.dispatch&&!r.retry&&!r.native_run&&!r.qualified};\n });\n}",
+  "tests": [
+    {
+      "name": "shape",
+      "verdict": "METADATA_JOIN_REVIEW_ONLY",
+      "pass": true
+    },
+    {
+      "name": "isolated",
+      "verdict": "HOLD_SCOPE",
+      "pass": true
+    },
+    {
+      "name": "non_distinct",
+      "verdict": "HOLD_ROLES",
+      "pass": true
+    },
+    {
+      "name": "missing",
+      "verdict": "HOLD_INCOMPLETE",
+      "pass": true
+    },
+    {
+      "name": "actor",
+      "verdict": "HOLD_BINDING",
+      "pass": true
+    },
+    {
+      "name": "different_attempt",
+      "verdict": "HOLD_BINDING",
+      "pass": true
+    },
+    {
+      "name": "source",
+      "verdict": "HOLD_BINDING",
+      "pass": true
+    },
+    {
+      "name": "no_predecessor",
+      "verdict": "HOLD_ORDER",
+      "pass": true
+    },
+    {
+      "name": "sequence",
+      "verdict": "HOLD_ORDER",
+      "pass": true
+    },
+    {
+      "name": "expired",
+      "verdict": "HOLD_AUTHORITY",
+      "pass": true
+    },
+    {
+      "name": "revoked_or_unknown",
+      "verdict": "HOLD_AUTHORITY",
+      "pass": true
+    },
+    {
+      "name": "wrong_current_head",
+      "verdict": "HOLD_AUTHORITY",
+      "pass": true
+    },
+    {
+      "name": "no_consume",
+      "verdict": "HOLD_AUTHORITY",
+      "pass": true
+    },
+    {
+      "name": "terminal_unknown",
+      "verdict": "HOLD_TERMINAL",
+      "pass": true
+    },
+    {
+      "name": "different_object",
+      "verdict": "HOLD_CUSTODY",
+      "pass": true
+    },
+    {
+      "name": "different_bytes",
+      "verdict": "HOLD_CUSTODY",
+      "pass": true
+    },
+    {
+      "name": "lifetime",
+      "verdict": "HOLD_CUSTODY",
+      "pass": true
+    },
+    {
+      "name": "unbound_enrollment",
+      "verdict": "HOLD_ENROLLMENT",
+      "pass": true
+    },
+    {
+      "name": "wrong_argv",
+      "verdict": "HOLD_BINDING",
+      "pass": true
+    },
+    {
+      "name": "missing_separate_head",
+      "verdict": "HOLD_FRESH_HEAD",
+      "pass": true
+    },
+    {
+      "name": "stale_head",
+      "verdict": "HOLD_FRESH_HEAD",
+      "pass": true
+    }
+  ],
+  "boundary": "Even a match trusts source declarations only and is never a signature, authorization, actual Windows proof, or an acceptance. Later intake must authenticate original receipt bytes and identities, durable consumption, effective revocation at use and independently pinned latest head. Unknown attempts never reissued.",
+  "native": "not_run",
+  "qualified": false
+}
