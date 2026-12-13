@@ -1,0 +1,71 @@
+{
+  "schema": "df.w07.q04.original-readiness.v1",
+  "task": "DF6-W07-Q04-ORIGINAL-READINESS-001",
+  "baseline": "50a2f1608144106efb3581e48c516edb1deacebe",
+  "stage": "READY_TO_REQUEST_SCOPED_READONLY_PREFLIGHT",
+  "original_host": "offline_not_accessed",
+  "activation": "NO_GO",
+  "native_windows_object_audit": {
+    "source_commit": "1478cf91bdcd4addecf4d013d834dc3d6621b82e",
+    "run": 49171360042,
+    "job": 151262679993,
+    "compiled_objects": 3,
+    "top_level_external_missing": 5,
+    "additional_PR44_transport_missing": 1,
+    "linked": false,
+    "executed": false
+  },
+  "live_groups": {
+    "R1_current_registration": null,
+    "R2_enrolled_roles_and_rights": null,
+    "R3_protected_parent_and_source_lease": null,
+    "R4_protected_retention_and_readback": null
+  },
+  "ports": {
+    "df_q04_k_verify_capture_origin_r1": {
+      "provider": "admitted registry/controller and protected held same-attempt E/stream; ENTRY and AFTER",
+      "state": "unbound"
+    },
+    "df_q04_k_claim_capture_once_r1": {
+      "provider": "K-specific durable current-at-use authority and one-shot state",
+      "state": "unbound"
+    },
+    "df_q04_k_read_raw_eof_once_r1": {
+      "provider": "same held local overlapped source + bounded holder and verified writer closure",
+      "state": "unbound"
+    },
+    "df_q04_read33_acquire_verified_lease_r1": {
+      "provider": "independently authorized native W carrier and protected retained source",
+      "state": "unbound"
+    },
+    "df_q04_read33_confirm_verified_lease_r1": {
+      "provider": "current live same-scope read lease and separate private retention",
+      "state": "unbound"
+    },
+    "df_q04_ovl_claim_existing_transport_r1": {
+      "provider": "nested native one-time transport authorization over exact held provider objects",
+      "state": "unbound",
+      "only_if_PR44": true
+    }
+  },
+  "open_prior_attempt": "must be checked by exact authoritative read-only prior outcome; missing/stale/unknown is HOLD",
+  "preflight": {
+    "script": "personal/w07-cloud-mainline-final-r1/q04-original-readiness-r2/registered_preflight.py",
+    "offline_linux_cases": 7,
+    "empty_input_exit": 79,
+    "live_checks": 0,
+    "provider_bindings": 0
+  },
+  "private_decoded_coff_job_receipt": {
+    "job": 151262679993,
+    "sha256": "378578efa27797dac9038a78dbb67d40503bdbdc9417995ed2f0333a7981db34",
+    "bytes": 16176,
+    "readback": "verified_private_aem",
+    "original_host": false
+  },
+  "compile_on_original_authorized": false,
+  "provisioning_authorized": false,
+  "dispatch": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
