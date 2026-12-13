@@ -1,0 +1,21 @@
+{
+  "control_and_recovery_verified": false,
+  "formal_acceptance": false,
+  "fresh_current_w07_state_verified": false,
+  "http_method": "GET",
+  "inactive_shards_separated": true,
+  "independent_witness_verified": false,
+  "key_source": "pinned blob from sigstore/root-signing; no TUF bootstrap performed",
+  "log_key_spki_sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+  "merkle_root": "776b77a3db773a22c7a9241c9a110a1e523d86250d2ac7b9ef44a46fa0348080",
+  "mutated_size_with_same_signature_rejected": true,
+  "official_root_bytes_sha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+  "q04_private_original_custody_verified": false,
+  "response_sha256": "96febea3ecce0f98862e6b359ea89bea89414339b46f5413f1760aa9142e6af7",
+  "signature_verified": true,
+  "signed_checkpoint_sha256": "04d32d70d405c8d01ffbeb476a9d41e148f89039ccb2e06aef6963a2ce6774f5",
+  "task": "MITA-EXTERNAL-HEAD-REKOR-R1",
+  "transport": "public web retrieved JSON; reserialized response, crawler freshness unverified",
+  "tree_id": "4550998590437189948",
+  "tree_size": 23186583
+}

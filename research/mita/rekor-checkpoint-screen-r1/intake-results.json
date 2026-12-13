@@ -1,0 +1,39 @@
+{
+  "mode": "synthetic_decision_table_only",
+  "passed": 8,
+  "results": [
+    {
+      "case": "all_test_inputs_marked_verified",
+      "result": "BOUNDED_ONE_ATTEMPT_INTAKE_PASS"
+    },
+    {
+      "case": "public_inclusion_only",
+      "result": "HOLD_MISSING_ORIGINAL"
+    },
+    {
+      "case": "valid_historical_head",
+      "result": "HOLD_STALE"
+    },
+    {
+      "case": "developer_can_reset_root",
+      "result": "REJECT_SHARED_CONTROL"
+    },
+    {
+      "case": "matched_bytes_other_generation",
+      "result": "REJECT_BINDING"
+    },
+    {
+      "case": "observation_gap",
+      "result": "HOLD_UNKNOWN_NO_REPLAY"
+    },
+    {
+      "case": "resolution_not_checked",
+      "result": "HOLD_UNVERIFIED_RESOLUTION"
+    },
+    {
+      "case": "unknown_control_even_with_remaining_assertions",
+      "result": "HOLD_UNVERIFIED_ADMISSION"
+    }
+  ],
+  "formal_acceptance": false
+}

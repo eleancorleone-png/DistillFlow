@@ -1,0 +1,12 @@
+{
+  "scope": "read-only single attempt",
+  "prerequisites": {
+    "control": "External registrar, observer, custodian, reader and resolution roots; verify effective route to resets, recovery, deletion and re-binding",
+    "binding": "Task/pair/arm/attempt, boot or generation, grant, exact operation/object/revision/range",
+    "current": "Out-of-domain prior pin, fresh authenticated authority response, continuity, latest-head rules, withdrawal/consume state at use",
+    "observer": "Independently registered full window, raw source/sequence/coverage/terminal, same-attempt proof and no gap",
+    "custody": "Private original-byte version, independent seal and direct post-exit readback matching inventory",
+    "resolution": "Independent reviewer with direct source access and proven control boundaries"
+  },
+  "note": "The decision table takes hypothetical already-verified values, does not verify external sources, and never authorizes execution. Contradictions involving identity/binding are rejected; missing state or unknown effects hold for read-only reconciliation of original attempt. Even a passing fixture is not Q04 formal acceptance."
+}
