@@ -1,0 +1,53 @@
+{
+  "gate": "HOLD_SOURCE_SCOPE",
+  "qualified": false,
+  "authenticated": false,
+  "kernel_capture": false,
+  "actual_consumer_handle_verified": false,
+  "raw_etl_replayed": false,
+  "qualified_bytes": null,
+  "arm": false,
+  "retry": false,
+  "returned_interval": [
+    3072,
+    4096
+  ],
+  "observed_bytes": 1024,
+  "unreturned_requested_bytes": 7168,
+  "returned_sha256": "038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068",
+  "scope": "offline_recompute_fixture_slice_from_pinned_report",
+  "capture_commit": "c9cfb0250d3f7e8f77928989f6b4d2a12c282d5b",
+  "run": "49149590512",
+  "job": 151193174731,
+  "source_sha256": "2994002E23A1E8FC7B7AB26B3EC36623242971BEC87C0CED5484BFD3FD1B5E04",
+  "fixture_regenerated": true,
+  "real_raw_bytes_supplied": false,
+  "missing_originals": [
+    "raw_marker_88",
+    "nonce",
+    "input_FILE_ID_INFO",
+    "etl_FILE_ID_INFO",
+    "etl_sha256",
+    "raw_etl",
+    "independent_attempt_pin"
+  ],
+  "retroactive_join_allowed": false,
+  "archive_negative_controls": 4,
+  "synthetic_sidecar_positive": 1,
+  "synthetic_negative_controls": {
+    "marker_byte": 88,
+    "marker_truncated": 88,
+    "marker_extra": 1,
+    "event_header": 9,
+    "range_or_object": 14,
+    "opaque_same_changed": 1,
+    "alias": 1,
+    "seal_size": 1,
+    "zero_identity": 1
+  },
+  "synthetic_negative_total": 204,
+  "archive_receipt_sha256": "4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb",
+  "archive_workflow_sha256": "1d534fb834b6e0268f70503b473b550ba3e6b1affcdad3b1d58ae8cef5d49468",
+  "synthetic_fixture_unique_offset": 3072,
+  "host": "offline_no_native_reexecution"
+}

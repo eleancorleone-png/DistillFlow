@@ -1,0 +1,9 @@
+{
+  "scope": "independent_source_review_and_fresh_root_Linux_rerun",
+  "checks": 21,
+  "fresh_readers": 2,
+  "terminal_bytes": 116,
+  "pin_scope": "same UID surviving parent memory, not independent anchor",
+  "original_source_authenticated": false,
+  "decision": "HOLD_NO_LINK"
+}

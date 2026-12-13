@@ -1,0 +1,13 @@
+{
+  "scope": "independent_source_review_and_offline_rerun",
+  "historical_synthetic_range_bytes": 1024,
+  "byte_interval": [
+    3072,
+    4096
+  ],
+  "not_returned": 7168,
+  "extra_review_cases": 16,
+  "original_raw_etl_available": false,
+  "qualified_bytes": null,
+  "decision": "HOLD_SOURCE_SCOPE"
+}
