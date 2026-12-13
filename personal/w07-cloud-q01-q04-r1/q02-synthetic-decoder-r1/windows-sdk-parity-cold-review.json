@@ -1,0 +1,10 @@
+{
+  "scope": "independent_source_and_log_check",
+  "run": 49155278169,
+  "compiled_and_decoder_sources_pinned": true,
+  "native_abi_plus_synthetic_fields": 18,
+  "reconstructed_sample_hash_matches": true,
+  "tdh": "not_run",
+  "kernel": "not_run",
+  "qualification": false
+}

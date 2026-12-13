@@ -1,0 +1,34 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155412436",
+  "job_id": 151211682507,
+  "receipt": {
+    "scope": "windows_cloud_private_file_across_stop_fixture",
+    "sha": "b0304dbabc02e0f8bb572fe03866c35efd0344a9",
+    "run": "49155412436",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "not_proven",
+    "file_positive_loss": "unverified",
+    "rt": "not_run",
+    "original_host": "not_run",
+    "qualified": false,
+    "observer": "same_controller",
+    "independent_escrow": false,
+    "original_join": "HOLD",
+    "cleanup": "workdir_absent",
+    "source_sha256": "CAF37FE3646BA713B334A154156A4764A9DD45FFE0B3119DF390EE597B96BE83",
+    "exe_sha256": "900A38F171C9773C8C500FC2912AED5C8442D64C4593590F12ACEE8BD9B3A348",
+    "code": 6,
+    "diagnostics": [
+      "register=0",
+      "start=0",
+      "baseline status=0 qpc_begin=1735635540 qpc_end=1735635912 mode=133121 buffers=1 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "pre_stop_open_failed win32_error=2",
+      "pre_stop_gate=2 pid_suffix_decimal=1 qpc_begin=1735637193 qpc_end=1735638143 bytes=0",
+      "baseline_and_enable_gate=2",
+      "terminal status=0 qpc_begin=1735639296 qpc_end=1738651728 mode=133121 buffers=1 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "stop=0 unregister=0",
+      "HOLD before_read gate=2 anchor_close_ok=1 dir_close_ok=1"
+    ]
+  }
+}
