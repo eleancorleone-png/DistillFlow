@@ -1,0 +1,15 @@
+{
+  "scope": "independent_hosted_windows_source_and_log_review",
+  "run": 49154410146,
+  "verdict": "bounded_hardlink_identity_test_only",
+  "parser_exact_original": true,
+  "observed_eof_reads": 5,
+  "native_object_id_length": 24,
+  "same_bytes_different_object": "HOLD_OBJECT",
+  "exclusive_create_duplicate": 80,
+  "file_share_bridge": "allows writes and renames, not continuously sealed",
+  "source_provenance": "not supplied by parser",
+  "power_loss_durability": false,
+  "real_authority": false,
+  "decision": "HOLD_NO_LINK"
+}
