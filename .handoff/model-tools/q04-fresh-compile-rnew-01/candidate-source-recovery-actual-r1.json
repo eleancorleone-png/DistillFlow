@@ -1,0 +1,39 @@
+{
+  "title": "Q04 historical W07 R3 source-only reconstruction",
+  "scope": "Linux Git index only; no source execution, Windows changes, install, build or live connector",
+  "baseline": {
+    "blobs_byte_verified": 44,
+    "tree": "3e1853c615883903cfbd83a430e933c801635596"
+  },
+  "applied": [
+    {
+      "phase": "W06→MINIMAL",
+      "apply_check": "pass",
+      "tree": "44bb97a3044b23f72ae34c18c6dba8b2701ae421"
+    },
+    {
+      "phase": "MINIMAL→R3",
+      "apply_check": "pass",
+      "tree": "a21e5cb20d30725c846a30e5b6897934778453d9"
+    }
+  ],
+  "archive": {
+    "tracked_files": 54,
+    "bytes": 96400,
+    "sha256": "24a94f4413703d8467f30a4599c56b1bbd59297a444806f3bd685b1cd108528b",
+    "private_retention": true
+  },
+  "entry": {
+    "path": "distillflow/w07/__main__.py",
+    "sha256": "b3b5d6b2941c2c1c689bef593d90d23e26068394ee3f32325439751a24f2efb0",
+    "actions": [
+      "loopback",
+      "smoke",
+      "replay"
+    ],
+    "warning": "The historical smoke action also sends local loopback traffic. Source inspection only; this entry contains no Q04 commission/authority lifecycle. NativeAdmission and ExternalCustodyHandoff exact names not present in this tree under distillflow; lack of name is not absence of all equivalent behavior."
+  },
+  "next": "Design a bounded invocation manifest for exact recovered CLI and dependencies, and bind a separate approved Q04 personal launcher/custody/authorization provider before any Candidate execution.",
+  "native_candidate": "not_run",
+  "personal_acceptance": false
+}
