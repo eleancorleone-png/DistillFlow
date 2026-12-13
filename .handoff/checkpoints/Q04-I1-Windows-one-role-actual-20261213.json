@@ -1,0 +1,41 @@
+{
+  "scope": "owner_approved_single_temporary_ordinary_account_cross_account_query_on_original_windows",
+  "baseline": "d4621a33f2b383af6dfce372975e1916e78d71c9",
+  "source_pin": "95d033965afd3fddfd5ac0d9c49c57a0e8b9c4da7f747cd8b9569e6da8c01b10",
+  "source_release": "5c22a2b720f4ddb6f5ee4a5cd440f7eadd6afd09",
+  "image_pin_sha256": "574bc2a2995fe2b1f732ccd39f2d99460ace980af29efdf1eb0d3e888be7d6f0",
+  "image_signature_readback": "valid Microsoft Authenticode before attempt",
+  "original_host_sanitized_stdout": {
+    "account_created": true,
+    "account_creation_code": 0,
+    "account_remove_code": 0,
+    "account_retirement": "confirmed_absent",
+    "claim_of_qualification": false,
+    "cross_transport": "not_run",
+    "go": false,
+    "launched_suspended": true,
+    "probe": "sampled_association_match",
+    "probe_error": 0,
+    "probe_prior": "",
+    "probe_stage": "",
+    "process_handle_close_calls_ok": true,
+    "process_retirement": "signaled",
+    "provenance": "direct_returned_process_handle",
+    "scope": "single_temporary_role_suspended_no_code",
+    "terminate_requested": true
+  },
+  "scope_boundary": {
+    "direct_held_original_process_handle": true,
+    "samples": 2,
+    "never_resumed": true,
+    "account_cleanup": "same-run SAM readback, not independent custody",
+    "target_profile_loaded_by_request": false,
+    "existing_accounts_changed": false,
+    "system_policy_changed": false,
+    "dual_role": "not_run",
+    "nc05": "not_run",
+    "personal_acceptance": false,
+    "formal_acceptance": false
+  },
+  "outcome": "first role current primary token association positively sampled; no Go or deployment qualification"
+}
