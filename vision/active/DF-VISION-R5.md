@@ -51,6 +51,10 @@ external_cost_authorization: false
 
 与工具制造、资源编排、受控执行、独立验证、基础认知资产和数据迁移组成 L2 九项候选能力。统一工作闭环：任务 → 工具发现及原件检索 → CAR/普通程序 → 受控执行 → 独立验证 → AEM 归档 → 后续复用。优先复用现有候选，不重复建设，不将九项能力强制做成九个独立工程。详见 [L2 核心架构与固定证据](DF-VISION-R5-L2-FOUNDATION.md)。
 
+## 02B L2 工程治理增强与 EQGE 封存
+
+Owner 决策（DF-VISION-R5-EQGE-INTEGRATION-001）：封存独立 EQGE 项目，撤销其原 W07→W08 强制前置地位；不修改 V1 PRD、W07–W14 顺序、权限或验收条件。仅将可增强既有能力的差异部分纳入 L2 候选方向：确定性风险分级及硬规则、因果影响分析与选择性复验、架构假设及早期纵向验证、按风险选用形式化/独立验证、断言级证据资格与复用效率治理。依托 V1 的研究、验证及权限能力和 L2 的 CAR、AEM、工具注册表，避免重复建设。详见[L2 核心架构 §03A](DF-VISION-R5-L2-FOUNDATION.md)及[封存处置记录](https://github.com/eleancorleone-png/DistillFlow/blob/4f076e4c691290f53d7ac82e23304414a1d4f2e9/.handoff/checkpoints/DF6-EQGE-DEFER-TO-L2-001.md)。V1 原验收完成后另行批准具体范围；不设独立 EQGE 交付或新增 V1 放行门，不授权研发、实验或部署。
+
 ## 03 按阶段集中投入
 
 | 阶段 | 核心候选产物 | 证据方向 |
