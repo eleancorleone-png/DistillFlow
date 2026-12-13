@@ -1,0 +1,39 @@
+{
+  "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49151720078",
+  "job_id": 151199883672,
+  "receipt": {
+    "scope": "windows_cloud_q02_buffer_transfer",
+    "sha": "889999aa9630a0b2d43e19e57fbaf3bbe861a832",
+    "run": "49151720078",
+    "os": "10.0.26100.0",
+    "build": "passed",
+    "capture": "one_provider_ordered_buffer_copy_verified",
+    "sdk": "10.0.26100.0",
+    "kernel": "not_run",
+    "rt": "not_run",
+    "original_host": "not_run",
+    "initial_open": "path",
+    "internal_handle": "unverified",
+    "source_scope": "HOLD_SOURCE_SCOPE",
+    "independent_custody": false,
+    "natural_drain_claim": false,
+    "acceptance": false,
+    "qualified": false,
+    "cleanup": "workdir_absent",
+    "source_sha256": "F3F6E4D55FC20D9B447C510A0ACB606B77D56E7733AC57DC277AB4587E8ADB95",
+    "exe_sha256": "ED9A66D8EF61ACB43BAC49C21F8692848F69E806EC410850A7C0456F600110F4",
+    "code": 0,
+    "diagnostics": [
+      "sdk_exports_verified=3",
+      "register=0",
+      "start=0",
+      "enable=0",
+      "write=0",
+      "stop=0 unregister=0",
+      "stop_mode=133121 events_lost=0 file_lost=0 rt_lost=0 buffers=2",
+      "file_process=0 file_close=0 source_buffers=2 source_seen=1 source_exact=1 header_buffers=2 header_event_loss=0 header_buffer_loss=0",
+      "submitted=2 add_result=0",
+      "stream_process=0 stream_close=0 stream_buffers=2 stream_seen=1 stream_exact=1 completion=2 explicit_callback_stop=1 bad_completion=0 mismatch=0"
+    ]
+  }
+}
