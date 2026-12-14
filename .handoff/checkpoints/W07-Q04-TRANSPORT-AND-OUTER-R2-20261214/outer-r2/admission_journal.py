@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import subprocess
+import sys
 
 Fields = ("lineage", "attempt", "boot", "registration", "release", "request")
 Digest = re.compile(r"[0-9a-f]{64}\Z")
@@ -16,11 +18,68 @@ def _hold(reason: str, phase: str | None = None) -> dict:
 
 
 def _wire(pin: dict) -> str:
-    if (type(pin) is not dict or set(pin) != set(Fields)
+    if type(pin) is not dict:
+        raise ValueError("invalid pins")
+    pin = pin.copy()
+    if (set(pin) != set(Fields)
             or any(type(v) is not str or not Digest.fullmatch(v)
                    or not any(c != "0" for c in v) for v in pin.values())):
         raise ValueError("invalid pins")
     return json.dumps(pin, sort_keys=True, separators=(",", ":"))
+
+
+def _rollback_header(path: Path) -> bool:
+    """Reject static WAL fixtures before even a mode=ro open can create sidecars.
+
+    SQLite fileformat2 §1.3.3, wal §5, howtocorrupt §2.2: perform the raw
+    read in its own process so close() cannot drop this process's POSIX
+    locks. A format screen only, not a replacement for SQLite locking or
+    protection against concurrent file replacement or format conversion.
+    """
+    if not path.is_file():
+        return False
+    check = """
+import sys
+with open(sys.argv[1], 'rb', buffering=0) as f:
+    header = f.read(20)
+if header[:16] == b'SQLite format 3' + bytes(1) and header[18:20] == bytes((1, 1)):
+    print('rollback')
+"""
+    try:
+        proc = subprocess.run([sys.executable, "-B", "-I", "-S", "-c", check, str(path)],
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, timeout=10)
+        return proc.returncode == 0 and proc.stdout.strip() == b"rollback"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _scope_conflict(db, lineage, attempt):
+    # Check both stored keys and canonical bytes in the same transaction.
+    # An orphan or mismatched row cannot erase its original attempt by
+    # changing one indexed column; unrelated intact scopes remain usable.
+    def decode(raw):
+        if type(raw) is not str:
+            raise ValueError("invalid fixture record")
+        pin = json.loads(raw)
+        if _wire(pin) != raw:
+            raise ValueError("invalid fixture record")
+        return pin["lineage"], pin["attempt"]
+
+    for owner, key, wire in db.execute("SELECT lineage,attempt,wire FROM prearm"):
+        original, request = decode(wire)
+        if ((owner, key) != (original, request)
+                and (lineage in (owner, original) or attempt in (key, request))):
+            return _hold("LOCAL_MARKER_CONFLICT")
+    for owner, key, raw in db.execute(
+            "SELECT r.lineage,p.attempt,r.wire FROM received AS r "
+            "LEFT JOIN prearm AS p ON p.lineage=r.lineage "
+            "WHERE p.lineage IS NULL OR r.wire IS NOT p.wire"):
+        if owner != lineage and key != attempt:
+            original, request = decode(raw)
+            if original != lineage and request != attempt:
+                continue
+        return _hold("LOCAL_MARKER_CONFLICT" if key is None else "LOCAL_RECEIPT_CONFLICT")
 
 
 class SyntheticJournal:
@@ -63,14 +122,22 @@ class SyntheticJournal:
         # Derive lookup keys from the same canonical bytes being compared.
         frozen = json.loads(wire)
         lineage, attempt = frozen["lineage"], frozen["attempt"]
-        uri = self._path.resolve().as_uri() + "?mode=ro"
+        path = self._path.resolve(strict=True)
+        if not _rollback_header(path):
+            raise ValueError("unsupported fixture format")
+        uri = path.as_uri() + "?mode=ro"
         with contextlib.closing(sqlite3.connect(
                 uri, uri=True, isolation_level=None, timeout=0.0)) as db:
             db.execute("BEGIN")
-            # The paired read needs rollback-journal locking, not a WAL
-            # snapshot that can advance while the other store is sampled.
-            if paired and db.execute("PRAGMA journal_mode").fetchone() != ("delete",):
+            # Keep the paired keyword for the R2 adapter. Both read paths
+            # require rollback mode; a paired read must retain this lock.
+            if db.execute("PRAGMA journal_mode").fetchone() != ("delete",):
                 raise ValueError("unsupported fixture journal mode")
+            conflict = _scope_conflict(db, lineage, attempt)
+            if conflict:
+                yield conflict
+                db.execute("ROLLBACK")
+                return
             markers = db.execute(
                 "SELECT lineage, attempt, wire FROM prearm "
                 "WHERE lineage=? OR attempt=? LIMIT 2",
@@ -108,32 +175,40 @@ class SyntheticJournal:
     def record_prearm(self, pin: dict) -> dict:
         try:
             wire = _wire(pin)
-            lineage = pin["lineage"]
+            frozen = json.loads(wire)
+            lineage, attempt = frozen["lineage"], frozen["attempt"]
             with self._transaction() as db:
-                old = db.execute("SELECT wire FROM prearm WHERE lineage=?", (lineage,)).fetchone()
+                conflict = _scope_conflict(db, lineage, attempt)
+                if conflict:
+                    return conflict
+                old = db.execute("SELECT attempt,wire FROM prearm WHERE lineage=?", (lineage,)).fetchone()
                 if old is not None:
                     seen = db.execute("SELECT 1 FROM received WHERE lineage=?", (lineage,)).fetchone()
                     return _hold("LINEAGE_UNRESOLVED", "RECEIVED_UNRESOLVED" if seen else "PREARMED_UNRESOLVED")
-                moved = db.execute("SELECT lineage FROM prearm WHERE attempt=?", (pin["attempt"],)).fetchone()
+                moved = db.execute("SELECT lineage FROM prearm WHERE attempt=?", (attempt,)).fetchone()
                 if moved is not None:
                     return _hold("ATTEMPT_OTHER_LINEAGE")
-                db.execute("INSERT INTO prearm VALUES(?,?,?)", (lineage, pin["attempt"], wire))
+                db.execute("INSERT INTO prearm VALUES(?,?,?)", (lineage, attempt, wire))
             return _hold("LOCAL_MARKER_ONLY", "PREARMED_UNRESOLVED")
-        except (ValueError, sqlite3.Error):
+        except (ValueError, sqlite3.Error, OSError, RuntimeError):
             return _hold("BAD_OR_UNAVAILABLE_JOURNAL")
 
     def record_mock_receipt(self, pin: dict) -> dict:
         # The caller supplies an ordinary fixture. It proves no real receipt.
         try:
             wire = _wire(pin)
-            lineage = pin["lineage"]
+            frozen = json.loads(wire)
+            lineage, attempt = frozen["lineage"], frozen["attempt"]
             with self._transaction() as db:
-                old = db.execute("SELECT wire FROM prearm WHERE lineage=?", (lineage,)).fetchone()
-                if old != (wire,):
+                conflict = _scope_conflict(db, lineage, attempt)
+                if conflict:
+                    return conflict
+                old = db.execute("SELECT attempt,wire FROM prearm WHERE lineage=?", (lineage,)).fetchone()
+                if old != (attempt, wire):
                     return _hold("NOT_EXACT_PREARM")
                 if db.execute("SELECT 1 FROM received WHERE lineage=?", (lineage,)).fetchone():
                     return _hold("MOCK_RECEIPT_ALREADY_RECORDED", "RECEIVED_UNRESOLVED")
                 db.execute("INSERT INTO received VALUES(?,?)", (lineage, wire))
             return _hold("MOCK_RECEIPT_ONLY", "RECEIVED_UNRESOLVED")
-        except (ValueError, sqlite3.Error):
+        except (ValueError, sqlite3.Error, OSError, RuntimeError):
             return _hold("BAD_OR_UNAVAILABLE_JOURNAL")

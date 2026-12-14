@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import stat
 
-from admission_journal import SyntheticJournal, _wire
+from admission_journal import SyntheticJournal, _rollback_header, _wire
 import nc05_consume as issuer
 
 
@@ -68,6 +68,12 @@ def reconcile_pair(scratch, outer, store, pins, expected_reference):
             # #17 validates its pinned file identity, binding, generation
             # and receipt. This is its existing read-only operation, not
             # consume/revoke. The outer read lock is still held here.
+            try:
+                pinned_path = issuer._path(store)
+            except (ValueError, OSError, RuntimeError):
+                return _hold("ISSUER_UNRESOLVED", marker["phase"])
+            if not _rollback_header(pinned_path):
+                return _hold("ISSUER_UNRESOLVED", marker["phase"])
             status = issuer.reconcile(store, pins)
             state = status["state"]
             if state not in {"HOLD_READY", "HOLD_PENDING", "HOLD_CONSUMED",

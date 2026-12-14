@@ -81,6 +81,17 @@ class Reconcile(unittest.TestCase):
             db.commit()
             self.check("LOCAL_MARKER_CONFLICT")
 
+    def test_closed_wal_is_not_a_read_only_fixture(self):
+        self.j.provision_fixture()
+        self.j.record_prearm(self.pin)
+        with contextlib.closing(sqlite3.connect(self.dbfile)) as db:
+            self.assertEqual(db.execute("PRAGMA journal_mode=WAL").fetchone(), ("wal",))
+        self.assertEqual(list(self.root.iterdir()), [self.dbfile])
+        before = self.dbfile.read_bytes()
+        self.check("BAD_OR_UNAVAILABLE_JOURNAL")
+        self.assertEqual(list(self.root.iterdir()), [self.dbfile])
+        self.assertEqual(before, self.dbfile.read_bytes())
+
     def test_invalid_input_unavailable(self):
         self.j.provision_fixture()
         for value in ("0"*64, "A"*64, 3, True, "f"*64+"\n"):

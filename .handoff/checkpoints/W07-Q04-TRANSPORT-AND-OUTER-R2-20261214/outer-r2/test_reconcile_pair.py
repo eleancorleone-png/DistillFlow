@@ -156,6 +156,78 @@ class Pair(unittest.TestCase):
             self.assertEqual(db.execute("PRAGMA journal_mode=WAL").fetchone(), ("wal",))
             self.check("PAIR_UNAVAILABLE")
 
+    def test_closed_wal_fixture_does_not_create_sidecars(self):
+        self.prearm()
+        for path, why, phase in (
+                (self.journal._path, "PAIR_UNAVAILABLE", None),
+                (Path(self.store.path), "ISSUER_UNRESOLVED", "PREARMED_UNRESOLVED")):
+            with self.subTest(store=path.name):
+                with closing(sqlite3.connect(path)) as db:
+                    self.assertEqual(db.execute("PRAGMA journal_mode=WAL").fetchone(), ("wal",))
+                before = {p.name: p.read_bytes() for p in self.root.iterdir()}
+                self.assertEqual(set(before), {self.journal._path.name, Path(self.store.path).name})
+                try:
+                    self.check(why, phase)
+                    self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir()})
+                finally:
+                    with closing(sqlite3.connect(path)) as db:
+                        self.assertEqual(db.execute("PRAGMA journal_mode=DELETE").fetchone(), ("delete",))
+
+    def test_receipt_cannot_fill_a_lost_marker_on_reopen(self):
+        self.prearm()
+        self.assertEqual(self.journal.record_mock_receipt(self.pin)["reason"], "MOCK_RECEIPT_ONLY")
+        with closing(sqlite3.connect(self.journal._path)) as db:
+            db.execute("DELETE FROM prearm")
+            db.commit()
+        before = {p.name: p.read_bytes() for p in self.root.iterdir()}
+        self.check("LOCAL_MARKER_CONFLICT")
+        for pin in (self.pin, self.pin | {"lineage": fixture.digest("other").hex()}):
+            result = SyntheticJournal(self.root).record_prearm(pin)
+            self.assertEqual(result["reason"], "LOCAL_MARKER_CONFLICT")
+            self.assertIsNone(result["phase"])
+            self.assertFalse(result["retry"])
+        with patch.object(issuer, "reconcile") as read:
+            self.check("LOCAL_MARKER_CONFLICT")
+            read.assert_not_called()
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir()})
+
+    def test_unrelated_orphan_does_not_block_distinct_scope(self):
+        other = self.pin | {"lineage": fixture.digest("other").hex(),
+                            "attempt": fixture.digest("other attempt").hex()}
+        self.assertEqual(self.journal.record_prearm(other)["reason"], "LOCAL_MARKER_ONLY")
+        self.assertEqual(self.journal.record_mock_receipt(other)["reason"], "MOCK_RECEIPT_ONLY")
+        with closing(sqlite3.connect(self.journal._path)) as db:
+            db.execute("DELETE FROM prearm")
+            db.commit()
+        self.prearm()
+        self.assertEqual(self.journal.record_mock_receipt(self.pin)["reason"], "MOCK_RECEIPT_ONLY")
+        self.check("LOCAL_PAIR_READBACK_ONLY", "RECEIVED_UNRESOLVED", "HOLD_READY")
+        self.assertEqual(self.journal.reconcile_attempt(other)["reason"], "LOCAL_MARKER_CONFLICT")
+
+    def test_conflicting_receipt_not_reported_as_recorded(self):
+        self.prearm()
+        self.journal.record_mock_receipt(self.pin)
+        with closing(sqlite3.connect(self.journal._path)) as db:
+            db.execute("UPDATE received SET wire='inconsistent'")
+            db.commit()
+        for op in (self.journal.record_prearm, self.journal.record_mock_receipt):
+            row = op(self.pin)
+            self.assertEqual(row["reason"], "LOCAL_RECEIPT_CONFLICT")
+            self.assertIsNone(row["phase"])
+        self.check("LOCAL_RECEIPT_CONFLICT")
+
+    def test_wrong_attempt_column_is_not_exact_prearm(self):
+        self.prearm()
+        with closing(sqlite3.connect(self.journal._path)) as db:
+            db.execute("UPDATE prearm SET attempt=?", (fixture.digest("wrong").hex(),))
+            db.commit()
+        before = self.journal._path.read_bytes()
+        other = self.pin | {"lineage": fixture.digest("other").hex()}
+        self.assertEqual(self.journal.record_prearm(other)["reason"], "LOCAL_MARKER_CONFLICT")
+        self.assertEqual(self.journal.record_mock_receipt(self.pin)["reason"], "LOCAL_MARKER_CONFLICT")
+        self.assertEqual(before, self.journal._path.read_bytes())
+        self.check("LOCAL_MARKER_CONFLICT")
+
     def test_missing_ref_duplicated_fixture_not_valid(self):
         self.prearm()
         self.check("PAIR_INPUT", expected_reference=None)

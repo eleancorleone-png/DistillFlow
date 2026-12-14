@@ -73,7 +73,7 @@ class Processes(unittest.TestCase):
             db.close()
 
     def cmd(self, mode, pin):
-        return [sys.executable, "-B", str(Path(__file__).resolve()),
+        return [sys.executable, "-B", "-E", "-s", "-S", str(Path(__file__).resolve()),
                 "--child", str(self.p), mode, json.dumps(pin)]
 
     def hold(self, row):
