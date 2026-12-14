@@ -1,0 +1,127 @@
+{
+  "task_id": "DF6-W07-BLOCKER-RESOLUTION-004",
+  "schema": "df.w07.blocker_resolution.004.v1",
+  "input_commit": "9bd160b05eed2972bc1cbf49a705de9ed12f345b",
+  "status": "blocker_resolution_not_achieved",
+  "actual_core_blockers_closed": [],
+  "actual_real_endpoints_bound": [],
+  "frozen_gates_closed": [],
+  "actual_product_interface_integration": {
+    "native_runtime_verified": 1,
+    "readback": "BR004 ReadbackPort → exact loaded original BR002 ReadFile/SHA-256 DLL → BR003-compatible receipt object/digest fields; verified on original Windows medium/non-elevated with the pre-existing ordinary 400-byte sample. A different reserved object binding refused before a second read. No native writer or journal mutation executed.",
+    "archive_writer": "BR004 WriterPort → BR003 publish_once INTENT before callback → exact BR002 native seal DLL. Code/kit prepared, new Windows writer/close/child-read cycle NOT_RUN due read-only execution surface.",
+    "current": "BR004 CurrentPort wires BR003 exact-cut, pending challenge and prepared query to BR002 pinned Ed25519 verifier ABI, supplying an approved pin/time only as inputs. Status callback implemented, not executed against current authority or deployed.",
+    "keeper_carrier_observer": "BR001 native keeper→008 carrier→007 observer retained exact prior bound internal link. There is no configured native provider/custody authority behind that chain. DuplicateHandle preserves one kernel object but shares cursor; require exclusive cursor, not new open substituted for original ETL.",
+    "state_journal": "Reuse byte-exact BR003 local transactional layer. Writer uncertainty is HOLD; no repeat of the same attempt; only reconcile when independent reader proof has been verified. Local journal not independent of administrator or rollback."
+  },
+  "win_native_writer": {
+    "status": "NOT_EXECUTED",
+    "why": "Managed original Windows environment remains read-only; BR002 ordinary non-elevated CreateFileW returned 5 and elevated test was refused before effects. No change in environment authorization; never retried that write.",
+    "requirement": "Existing 64-bit Python and approved ordinary non-elevated Windows task with writable user TEMP; no admin, ACL change, protected sources or accounts.",
+    "owner_once": {
+      "kit_filename": "DF6-W07-BR004-Ordinary-Windows-Test.zip",
+      "kit_sha256": "45535eb05977074e096c463b35147d142b259eee818a07e224de888f5c5ea337",
+      "package_shape_and_digests_verified": true,
+      "commands": [
+        "Extract ZIP into a fresh ordinary folder",
+        "From that folder's ordinary PowerShell run python -I -B .\\run_file_test.py once"
+      ],
+      "expected": "JSON with \"BR004\":\"PASS\" only for ordinary synthetic file and actual native writer/reader; no production semantics",
+      "cleanup": "Test creates one directory named df-w07-br004-* inside the user's allowed TEMP. Success removes only its own known ordinary record and closed journal (then empty directory). On failure/unknown it preserves the directory; do not rerun or change ACL. User can delete the separate extracted kit after use."
+    }
+  },
+  "three_real_endpoints": {
+    "keeper": {
+      "deployment": "NOT_CONFIGURED",
+      "software": "IMPLEMENTED_NOT_DEPLOYED: retained keeper/carrier/observer linkage plus separate seal and local transaction writer port.",
+      "missing": "Independent approved holder, exclusive lending of same original, approved protected writer/root and ability to verify recovery control, at-use current source."
+    },
+    "authority": {
+      "deployment": "NOT_CONFIGURED",
+      "software": "IMPLEMENTED_NOT_DEPLOYED: detached signature verification, durable exact-current policy and native verifier adapter.",
+      "missing": "Actual independent issuer/key epoch, revocation/current ordinal/head source, continuously available challenge and independently protected recovery; BR002 frames do not sign an anchor."
+    },
+    "protected_readback": {
+      "deployment": "NOT_CONFIGURED",
+      "software": "IMPLEMENTED_NOT_DEPLOYED: exact native readback adapter exercised on ordinary read-only original host.",
+      "missing": "Actual separately approved reader role, bound protected receipt object, provenance and independent durable terminal readback. Original ETL same-open distinct from sealed receipt reread."
+    }
+  },
+  "same_host_decision": {
+    "outcome": "DESIGN_ALLOWED_NOT_APPROVED",
+    "actually_met": [
+      "Ordinary native readback path exact-object check from adapter",
+      "Previous ordinary cloud workflow closed only its fixture"
+    ],
+    "unproved": [
+      "Real effective roles and token ACL/owner, including which launcher/image/parent directory and previously held rights can be changed",
+      "Who can change or jointly recover current epoch/floor, protected original and readback witness",
+      "Original same-held-object and independently verified protected terminal; native positive LogBuffersLost after authorized STOP"
+    ],
+    "cannot_infer": [
+      "Different SID/process is not administrator isolation. If required protection must resist the same administrator or common restore point, a configuration under their joint control cannot prove it."
+    ],
+    "conditional_options": [
+      {
+        "route": "Separate same-host non-elevated roles with guarded launcher, actual protected roots, and verified recovery/control roles",
+        "decision": "preferred to evaluate only within frozen threat scope; maximum preflight INVENTORY_COMPLETE_NOT_ARMED"
+      },
+      {
+        "route": "Separate independenty controlled current/recovery state and other endpoints where common control defeats required boundaries",
+        "decision": "conditional only; C2SP witness can supplement monotonic checkpoint and consistency, not operator authority, current freshness, native counters or original ETL. No second-device assumption, paid service or upload."
+      }
+    ],
+    "sources": [
+      ".handoff/checkpoints/W07-personal-completion-and-commissioning-plan-20261212.md",
+      ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json#/Q03/prereg",
+      ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/privileges",
+      "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck",
+      "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle",
+      "https://c2sp.org/tlog-witness@v1.0.0",
+      "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview"
+    ],
+    "actions_not_authorized_or_taken": "No accounts, ACLs, protected roots, keys, endpoint config, real issuer, or ETW changes."
+  },
+  "other_work_lines": {
+    "q01": {
+      "acceptance": false,
+      "review": "D1 static five sealed entry points still require actual q15/q16 commissioned caller/factory/same-holder VFS and guarded original consumption. Reuse D2/008; no protected DB touched."
+    },
+    "q02": {
+      "acceptance": false,
+      "review": "C1/D3/S1 and bounded SQLite slot plan retained; only eligible independently pre-sealed held F0 for read-only checks, otherwise HOLD; current native same-generation producer/STOP/terminal not generated."
+    },
+    "q03_rt": {
+      "acceptance": false,
+      "review": "008 native passive callbacks still not bound to eligible same-generation controller/consumer. Need successful STOP, natural drain, both before CloseTrace and protected own counters/readback. Shared acquisition slot only, not FILE evidence."
+    },
+    "q04": {
+      "acceptance": false,
+      "review": "Approved registrar public root and protected Controller/executor/observer bindings not configured; original H UNKNOWN. No new signing, registration, historical search, deployment or NC05."
+    }
+  },
+  "next_actual_action": "Run packaged native ordinary writer test once in a normal user-owned Windows scratch environment; preserve failure and do not rerun. Then, independently of ordinary success, assess exact configured role/root/recovery boundaries before separately scoped commissioning; real endpoints remain NOT_CONFIGURED.",
+  "requirements_unchanged": true,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "aem_receipt": {
+    "private_only": true,
+    "status": "captured_fresh_restore_and_remote_readback_verified",
+    "archive_sha256": "05483fcf613845a636c1b0f31fc44c951190b94fa8b2b4687018d137faaaa314",
+    "items": 4,
+    "exact_fresh_restore": 4,
+    "kit_remote_byte_readback": true
+  },
+  "github_commit": null,
+  "github_commit_note": "Containing Git commit is given after exact GitHub readback in the private handoff.",
+  "next_resume_anchor": ".handoff/checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+  "source_and_kit_sha256": {
+    "file_workflow_r1.py": "6b132099ac3ccd3c751b8e222d811370c6db29fc0d9bc4dd904ad64e7f742a82",
+    "native_file_ports_r1.py": "c5bddf8a281aecbf8a5504c9232f76a6b1f0dbc7189124b478a6a0fcbc4cb1dc",
+    "run_file_test.py": "2451104982ae9e5ff617532f5353b2b956bc3bf0796ae13887008a2cdefaba3b",
+    "README.md": "668644012cffce456e6ebd94d9a5e9d89a7d0f4e2d4e37991baca2b4234a947a",
+    "file_archive_seal_r1.dll": "e34afc1a0994f1d0f6bb2a8801359223b344aae08baf862ec6f33ca88182ac3d",
+    "file_archive_readback_r1.dll": "a6f8a6d135c20e6acb00cd48cdb51113ec5258f6e97cce90cd8aebfe11a83a5c"
+  }
+}

@@ -84,3 +84,5 @@
 当前接续：[DF6-W07-BLOCKER-RESOLUTION-002](./DF6-W07-BLOCKER-RESOLUTION-002/engineering-receipt.json)。三项端点均未配置，已建设原生封存、只读回验和 Ed25519 当前响应验签部件；只读回验与验签通过限定实测，封存写入受原机隔离写权限阻塞、未运行。下阶段是角色与保护端部署预检，不是再找既有资源。无真实绑定或新增冻结项关闭。
 
 当前接续：[DF6-W07-BLOCKER-RESOLUTION-003](./DF6-W07-BLOCKER-RESOLUTION-003/engineering-receipt.json)。确认同机可做设计与只读预检，未批准部署、未证明独立性。新 FILE 本地事务状态层在非提权云端普通文件上验证保留原尝试、进程中断后不重写、独立进程回读与当前查询精确序号拒绝；不是 Windows 原生封存，也不是真实当前授权。原机仅只读预检，写入仍需已授权的普通 Windows 合成工作区。三个真实端点均 `NOT_CONFIGURED`，无冻结项关闭。
+
+当前接续：[DF6-W07-BLOCKER-RESOLUTION-004](./DF6-W07-BLOCKER-RESOLUTION-004/engineering-receipt.json)。FILE 原机只读适配已通过普通样本及错绑拒绝；封存器和当前响应验签已接入软件接口，未执行或部署真实依赖。Windows 原生封存写入待[一次性普通权限测试](./DF6-W07-BLOCKER-RESOLUTION-004/README.md)，不重复权限失败。三个端点仍 `NOT_CONFIGURED`；单机仅为可评估候选，无真实绑定或验收关闭。
