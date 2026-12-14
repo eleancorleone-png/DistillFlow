@@ -30,3 +30,5 @@
 最新：[Q03 微软文档定位及四线增量](./W07-Q03-DOCS-AND-FOUR-LANE-20261214/evidence.json)。离线检查 19/19；无新原机运行、无验收变更。
 
 最新：[Q02 原机编译及四线实现增量](./W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/evidence.json)。Q02 仅产一个 x64 对象；Q03 离线 29 项；Q04 实现回执摘要候选；Q01 仍缺真实底层实现。未放行运行或验收。
+
+最新：[Q02/Q04 原机链接及 Q03 历史时序复核](./W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/evidence.json)。两份隔离映像仅链接未运行；Q01 定位 G6a 和 q15 真实托管边界，仍未绑定。
