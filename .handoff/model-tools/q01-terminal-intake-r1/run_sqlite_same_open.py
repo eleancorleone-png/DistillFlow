@@ -94,6 +94,7 @@ def stage(root, archive):
         "q01_candidate_factory.hpp": lf(HERE / "q01_candidate_factory.hpp"),
         "test_q01_candidate_factory.cpp": lf(HERE / "test_q01_candidate_factory.cpp"),
         ORIGINAL.name: lf(ORIGINAL, "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22"),
+        "q01_read_vfs.hpp": lf(HERE / "q01_read_vfs.hpp"),
         "sqlite_same_open.hpp": lf(HERE / "sqlite_same_open.hpp"),
         "test_sqlite_same_open.cpp": lf(HERE / "test_sqlite_same_open.cpp"),
     }
@@ -142,9 +143,16 @@ def main(out):
         out["image_sha256"] = sha256(executable.read_bytes()).hexdigest()
         need(run("transaction", [str(executable)]).splitlines() == [
             expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY",
-            b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY"], "fixture_output")
+            b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY",
+            b"Q01_R9_REGISTERED_READER_D2_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               specialized_vfs_candidate=True, specialized_vfs_name="df-q01-held-ro-v1",
+               specialized_vfs_d2=True, specialized_vfs_removed=True,
+               stale_shared_lock_epoch_rejected=True, second_open_rejected=True,
+               scoped_write_rejected=True, default_vfs_unchanged=True,
+               visible_journal_rejected=True, wal_header_rejected=True,
+               sealed_store_lock=False, production_vfs_qualified=False,
                d2_held_window=True, sqlite_terminal_candidate=True, vfs_owner_binding=True,
                protected_terminal_source=False, commissioned_enrollment=False,
                d2_principal="test_field_projection_only", native_qpc=win,

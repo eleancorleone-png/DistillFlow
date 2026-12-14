@@ -70,3 +70,29 @@ trace control is inferred or acquired by the class. The existing
 take, and compares the real worker's same 272-byte frame in Node. The live
 caller must still provide its own retained context binding, STOP/terminal
 evidence, native drain and separately admitted observer.
+
+## Owned isolated listener and durable readback (R9)
+
+From the staged RT directory in the x64 MSVC developer prompt, run
+`python -B -I -S replay-compiled-frame.py --owner-fixture`. This is separate
+from R8's in-memory `--tail-fixture`. A private Win32 anonymous pipe supplies
+only bounded fixture bytes; its worker dispatches the existing callbacks.
+The controller retains both the exact worker and the pipe reader, ends the
+writer, observes EOF and joins the worker. The existing joined-tail gate
+runs before a one-shot read-end close or publication. HOLD teardown is not
+a successful closure receipt. The reusable pipe closer is not for trace handles.
+
+An independent Python process receives individual returns after dispatch
+(not a copy of the observer counters), writes an exclusive temporary log,
+flushes and fsyncs it. A fresh read-only process verifies the byte digest
+and recomputes the tail. Nine cases: two valid fixture projections, altered
+or missing log, wrong attempt, wrong worker, conflicting cut, queue drop,
+and a final event without a closing buffer. The last must fail before a
+readback is requested. The first projection also crosses the Node decoder.
+
+This tests process separation, not an independent protected authority:
+the same fixture supplies callback inputs and return notifications. Durable
+means a flushed local temporary file reopened during this run, not a claim
+of power-failure survival, trusted history, or rollback protection. No real
+listener registration, ETW calls, production STOP, natural drain proof,
+acceptance, or qualification. External results remain HOLD.

@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 
 int seed_terminal(sqlite3*);
 int test_factory(const df::q01::held_main&, sqlite3*);
@@ -41,6 +42,112 @@ struct retained_handle {
     ~retained_handle(){ if(value) CloseHandle(value); }
 };
 #endif
+// The earlier fixture setup closes all its connections before this new
+// generation. No D2 sample, handle, open pin or prior read crosses opens.
+int test_scoped_reader(){
+    static read_vfs reader;
+    auto* parent=sqlite3_vfs_find(name);
+    auto* original_default=sqlite3_vfs_find(nullptr);
+    constexpr auto path="q01-disposable/probe.db";
+    constexpr std::uint64_t generation=12;
+    if(!reader.install(parent,path,generation)) return 51;
+    auto* registered=sqlite3_vfs_find(read_vfs::label);
+    if(!registered || registered==parent || original_default!=sqlite3_vfs_find(nullptr)) return 52;
+    const auto try_open=[](connection& c,const char* target,int mode){
+        return sqlite3_open_v2(target,&c.db,mode|SQLITE_OPEN_FULLMUTEX|SQLITE_OPEN_PRIVATECACHE,
+                               read_vfs::label);
+    };
+    const auto rejected=[&](const char* target,int mode){
+        connection c;
+        return try_open(c,target,mode)==SQLITE_CANTOPEN && c.close();
+    };
+    if(!rejected("q01-disposable/other.db",SQLITE_OPEN_READONLY) ||
+       !rejected(path,SQLITE_OPEN_READWRITE)) return 53;
+    connection owner;
+    if(try_open(owner,path,SQLITE_OPEN_READONLY)!=SQLITE_OK ||
+       !rejected(path,SQLITE_OPEN_READONLY) || reader.uninstall()) return 54;
+    sqlite3* db=owner.db;
+    sqlite3_file* file=nullptr;
+    if(sqlite3_db_readonly(db,"main")!=1 ||
+       sqlite3_file_control(db,"main",SQLITE_FCNTL_FILE_POINTER,&file)!=SQLITE_OK || !file ||
+       sqlite3_exec(db,"UPDATE main.probe SET tag=0",nullptr,nullptr,nullptr)!=SQLITE_READONLY ||
+       !owner.exec("PRAGMA temp_store=MEMORY;"
+                   "CREATE TEMP TABLE terminal_fixture AS SELECT * FROM main.terminal_fixture WHERE id=1;"
+                   "BEGIN; SELECT tag FROM main.probe;")) return 55;
+    held_main pin{};
+    pin.connection=db; pin.named_vfs=registered; pin.main_file=file;
+    pin.open_generation=generation; pin.owner=std::this_thread::get_id();
+    pin.scope=&reader; pin.read_epoch=reader.read_epoch();
+#ifdef _WIN32
+    HANDLE raw=nullptr;
+    retained_handle retained;
+    const auto process=GetCurrentProcess();
+    if(sqlite3_file_control(db,"main",SQLITE_FCNTL_WIN32_GET_HANDLE,&raw)!=SQLITE_OK ||
+       !DuplicateHandle(process,raw,process,&retained.value,FILE_READ_ATTRIBUTES,FALSE,0) ||
+       !GetFileInformationByHandleEx(retained.value,FileIdInfo,&pin.expected,sizeof(pin.expected)))
+        return 56;
+    pin.retained=retained.value;
+#endif
+    if(!pin.read_epoch || observe_held_main(pin,db,generation)!=wanted) return 57;
+    auto bad=pin;
+    bad.scope=nullptr;
+    bad.read_epoch=0;
+    if(observe_held_main(bad,db,generation)!=hold) return 58;
+    bad=pin; ++bad.open_generation;
+    if(observe_held_main(bad,db,bad.open_generation)!=hold) return 59;
+    const int lifecycle=test_factory(pin,nullptr);
+    if(lifecycle) return lifecycle;
+    // Same live VFS, open and DB object, but a different SHARED lock cut.
+    if(observe_held_main(pin,db,generation)!=wanted ||
+       !owner.exec("ROLLBACK; BEGIN; SELECT tag FROM main.probe;") ||
+       reader.read_epoch()<=pin.read_epoch ||
+       observe_held_main(pin,db,generation)!=hold) return 60;
+    pin.read_epoch=reader.read_epoch();
+    if(observe_held_main(pin,db,generation)!=wanted || !owner.exec("ROLLBACK") ||
+       reader.read_epoch()!=0 || !owner.close() || !reader.fixture_closed()) return 61;
+#ifdef _WIN32
+    const auto duplicate=retained.value;
+    retained.value=nullptr;
+    if(!CloseHandle(duplicate)) return 62;
+#endif
+    if(!rejected(path,SQLITE_OPEN_READONLY) || !reader.uninstall() ||
+       sqlite3_vfs_find(read_vfs::label) || sqlite3_vfs_find(nullptr)!=original_default) return 63;
+    return 0;
+}
+
+// Independent disposable negative controls. A rollback-mode DB with
+// a visible journal and a checkpointed WAL-mode DB without any WAL file
+// must both fail before a qualifying snapshot can be produced.
+int test_storage_refusals(){
+    constexpr auto journal_db="q01-disposable/journal.db";
+    constexpr auto wal_db="q01-disposable/wal.db";
+    if(!std::filesystem::copy_file("q01-disposable/probe.db",journal_db)) return 64;
+    {
+        std::ofstream marker("q01-disposable/journal.db-journal",std::ios::binary);
+        marker.put('J');
+        marker.close();
+        if(!marker) return 65;
+        connection writer;
+        if(sqlite3_open_v2(wal_db,&writer.db,SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE,name)!=SQLITE_OK ||
+           !writer.exec("PRAGMA journal_mode=WAL; CREATE TABLE probe(tag INTEGER);"
+                        "INSERT INTO probe VALUES(17);") || !writer.close() ||
+           std::filesystem::exists("q01-disposable/wal.db-wal")) return 66;
+    }
+    const auto refuses=[](read_vfs& scope,const char* target,int expected){
+        if(!scope.install(sqlite3_vfs_find(name),target,13)) return false;
+        connection reader;
+        if(sqlite3_open_v2(target,&reader.db,SQLITE_OPEN_READONLY|SQLITE_OPEN_FULLMUTEX,
+                           read_vfs::label)!=SQLITE_OK ||
+           reader.exec("BEGIN; SELECT tag FROM main.probe;") ||
+           sqlite3_extended_errcode(reader.db)!=expected || scope.read_epoch()!=0) return false;
+        return reader.close() && scope.uninstall();
+    };
+    static read_vfs pending_journal, unsupported_wal;
+    if(!refuses(pending_journal,journal_db,SQLITE_IOERR_ACCESS)) return 67;
+    if(!refuses(unsupported_wal,wal_db,SQLITE_IOERR_LOCK)) return 68;
+    return 0;
+}
+
 int test(){
     if(sqlite3_libversion_number()!=3050004 || sqlite3_threadsafe()!=1 ||
        !std::filesystem::create_directory("q01-disposable")) return 1;
@@ -127,6 +234,10 @@ int main(int argc,char**){
     try{
         const int rc=test();
         if(rc) return rc;
+        const int scoped=test_scoped_reader();
+        if(scoped) return scoped;
+        const int denied=test_storage_refusals();
+        if(denied) return denied;
 #ifdef _WIN32
         std::puts("SQLITE_WIN32_008_HELD_OBJECT_ONLY");
 #else
@@ -134,6 +245,7 @@ int main(int argc,char**){
 #endif
         std::puts("Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY");
         std::puts("Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY");
+        std::puts("Q01_R9_REGISTERED_READER_D2_ONLY");
         return 0;
     }catch(...){return 17;}
 }

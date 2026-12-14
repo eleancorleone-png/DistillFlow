@@ -13,6 +13,7 @@
 #include <sqlite3.h>
 #include <cstdint>
 #include <thread>
+#include "q01_read_vfs.hpp"
 
 #ifdef _WIN32
 extern "C" int df_q01_same_open_win32_008(
@@ -32,6 +33,8 @@ struct held_main {
     HANDLE retained;  // independent handle value, same open file object
     FILE_ID_INFO expected;
 #endif
+    const read_vfs* scope=nullptr;
+    std::uint64_t read_epoch=0;
 };
 
 // Only an explicit, already active main transaction. A path, a database
@@ -51,7 +54,13 @@ struct held_main {
     if (sqlite3_file_control(db,"main",SQLITE_FCNTL_VFS_POINTER,&vfs)!=SQLITE_OK ||
         vfs!=pin.named_vfs ||
         sqlite3_file_control(db,"main",SQLITE_FCNTL_FILE_POINTER,&file)!=SQLITE_OK ||
-        file!=pin.main_file || !file->pMethods) return hold;
+        file!=pin.main_file || !file->pMethods || !vfs->zName) return hold;
+    // Never treat the dedicated reader as the legacy native VFS. Recheck
+    // its own generation and live SHARED-lock epoch on *every* observation.
+    if (pin.scope) {
+        if (!pin.scope->observes(vfs,file,current_generation,pin.read_epoch) ||
+            txn!=SQLITE_TXN_READ || sqlite3_db_readonly(db,"main")!=1) return hold;
+    } else if (pin.read_epoch || std::strcmp(vfs->zName,read_vfs::label)==0) return hold;
 #ifdef _WIN32
     HANDLE borrowed=INVALID_HANDLE_VALUE;
     if (sqlite3_file_control(db,"main",SQLITE_FCNTL_WIN32_GET_HANDLE,&borrowed)!=SQLITE_OK ||

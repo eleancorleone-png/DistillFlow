@@ -22,8 +22,12 @@ from q02_intake import MAX_BYTES, digest
 
 # Fixed wire offsets, not pointers to SDK EVENT_RECORD memory.
 _BUFFER = Struct("<I12xQ18xH4xIHH16x")  # size, timestamp, logger, filled, flags, type
-_HEADER = Struct("<HHHH4xIQ16sHBBBBHQ24x")  # no extended data or transformed payload
+_HEADER = Struct("<HHHH4xIQ16sHBBBBHQ24x")  # base header; extension checked separately
 _PROVIDER = UUID(kernel.GUID).bytes_le
+# Disk item size, type, link/reserved word and data size. NOT the SDK pointer.
+# https://github.com/fox-it/dissect.etl/blob/447821bb0431dcd6d637cf514ac8ee0c40741970/dissect/etl/c_etl.py
+# https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header_extended_data_item
+_ITEM = Struct("<HHHH")
 
 
 class Expectation(NamedTuple):
@@ -54,10 +58,17 @@ def _walk_buffer(raw, i, base, head, filled, remaining):
         start = base + pos
         length, marker, flags, prop, pid, tick, guid, *desc = _HEADER.unpack_from(raw, start)
         aligned = (length + 7) & ~7
-        if (marker != 0xC013 or flags != 0x40 or prop or guid != _PROVIDER
+        if (marker != 0xC013 or flags not in (0x40,0x41) or prop or guid != _PROVIDER
                 or length <= _HEADER.size or aligned > filled - pos):
             raise ValueError("EVENT_HEADER")
-        span = Event(i, pos, length, tick, _HEADER.size)
+        header = _HEADER.size
+        if flags & 1:
+            # Exactly one RelatedActivityId (GUID). Never chase a pointer,
+            # accept linked items, or treat an activity ID as source trust.
+            if (length <= header+24 or _ITEM.unpack_from(raw,start+header) != (24,1,0,16)):
+                raise ValueError("EVENT_HEADER")
+            header += 24
+        span = Event(i, pos, length, tick, header)
         yield span, tuple(desc), flags, pid, start
         pos += aligned
         remaining -= 1
@@ -74,7 +85,10 @@ def _records(raw, layout, events, plan, binding):
         for span, desc, flags, pid, start in _walk_buffer(raw, i, base, head, filled, 2-len(spans)):
             if not plan.first_tick <= span.qpc <= plan.last_tick:
                 raise ValueError("EVENT_HEADER")
-            spans[span] = (desc, flags, pid, raw[start + _HEADER.size:start + span.size])
+            # R1 receives only the flat x64 UserData projection. The exact
+            # extension bytes and extended header length remain in the
+            # independent R1 event commitments and the raw container hash.
+            spans[span] = (desc, flags & ~1, pid, raw[start + span.header:start + span.size])
     if len(events) != 2 or set(events) != spans.keys():
         raise ValueError("EVENT_COVERAGE")
     # Delivery order comes from the two compared projections. Neither a

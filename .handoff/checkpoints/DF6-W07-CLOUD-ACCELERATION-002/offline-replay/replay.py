@@ -41,7 +41,11 @@ FILE_NATIVE = group(FILE, """
 
 
 # The proof comparison is called directly by this launcher, not by the inner one.
-FILE_PROOF = group(FILE, "file_terminal_r1.py test_file_terminal_r1.py")
+FILE_PROOF = group(FILE, """
+    file_terminal_r1.py test_file_terminal_r1.py
+    file_authority_snapshot.py test_file_authority_snapshot.py
+    file_custody_readback.py test_file_custody_readback.py
+""")
 
 
 # Fixed allowlist, never execute or stage files selected by a received manifest.
@@ -72,6 +76,7 @@ FILES = {
         preregistration_join.py test_preregistration_join.py
         registration_readiness_join.py test_registration_readiness_join.py
         persistent_readback.py test_persistent_readback.py
+        signed_origins.py test_signed_origins.py public_origin_vectors.json
     """)
     + group(MT + "/q04-nc05-release-selector-r1", """
         nc05_release.py test_nc05_release.py nc05_readiness.py nc05_observer_snapshot.py
@@ -81,14 +86,14 @@ FILES = {
     + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + group(Q02, "kernel_decoder_r1.py source_join.py test_source_join.py")
-    + group(Q02, "buffer_stream.py test_buffer_stream.py etl_container.py test_etl_container.py")
+    + group(Q02, "buffer_stream.py test_buffer_stream.py etl_container.py test_etl_container.py signed_source.py test_signed_source.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
     # Include the native step entry points and their build inputs in the same
     # commit/tree/digest check. Portable replay never invokes those executables.
     + group(Q01, """
         run_windows_clock_window.py run_sqlite_same_open.py sqlite_same_open.hpp test_sqlite_same_open.cpp
-        q01_candidate_factory.hpp test_q01_candidate_factory.cpp q01_terminal_candidate.hpp
+        q01_candidate_factory.hpp test_q01_candidate_factory.cpp q01_terminal_candidate.hpp q01_read_vfs.hpp
     """)
     + group(CP + "/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02", """
         run_windows_metadata.py test_windows_range.py q02_synthetic_pair_r1.cpp
@@ -98,6 +103,7 @@ FILES = {
         test-passive-export.cxx native-frame-r3-receipt.json passive-native-frame.h
         terminal-lifecycle-win.h test-passive-lifecycle.cxx
         callback-tail-win.h test-passive-tail.cxx
+        owned-listener-win.h test-passive-owner.cxx tail-endpoint.py
     """)
     + group(CP + "/W07-Q04-BINDING-CODEC-OFFLINE-20261214", "replay_record.py codec.c")
     + group(CP + "/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/q04", """
@@ -308,17 +314,21 @@ def main(report):
                 report["file_detail"] = value
             else:
                 n = value["passed"]
-                if lane == "FILE:terminal-proof":
+                if lane in ("FILE:terminal-proof", "FILE:authority", "FILE:custody"):
                     require(value["scope"] == "synthetic_only" and value["status"] == "HOLD_UNCOMMISSIONED"
                             and value["protected_provider_bound"] is False
                             and value["accepted"] is False and value["retry"] is False,
                             "FILE terminal proof verdict")
-                if lane in ("Q04:prereg", "Q04:registration", "Q04:persistent"):
+                    if lane == "FILE:authority":
+                        require(value["ed25519_verified"] is True, "FILE signature test verdict")
+                if lane in ("Q04:prereg", "Q04:registration", "Q04:persistent", "Q04:signed"):
                     require(value["scope"] == "synthetic_only" and value["history"] == "UNKNOWN"
                             and value["decision"] == "HOLD" and value["registered"] is False
                             and value["accepted"] is False, "Q04 preregistration verdict")
-                    if lane in ("Q04:registration", "Q04:persistent"):
+                    if lane in ("Q04:registration", "Q04:persistent", "Q04:signed"):
                         require(value["retry"] is False, "Q04 registration retry")
+                    if lane == "Q04:signed":
+                        require(value["ed25519_verified"] is True, "Q04 signature test verdict")
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
                             and value["decision"] == "HOLD" and value["native"] == "not_run"
@@ -335,11 +345,14 @@ def main(report):
         file = root / "file" / FILE
         check("FILE", file, py + ["replay_file_offline.py"] + sys.argv[1:])
         check("FILE:terminal-proof", file, py + ["test_file_terminal_r1.py"])
+        check("FILE:authority", file, py + ["test_file_authority_snapshot.py"])
+        check("FILE:custody", file, py + ["test_file_custody_readback.py"])
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
         check("Q04:registration", dev, py + [PRE + "/test_registration_readiness_join.py"])
         check("Q04:persistent", dev, py + [PRE + "/test_persistent_readback.py"])
+        check("Q04:signed", dev, py + [PRE + "/test_signed_origins.py"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
         check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
         check("Q01:observation", dev, py + [Q01 + "/test_terminal_observation.py"])
@@ -348,6 +361,7 @@ def main(report):
         check("Q02:source", dev, py + [Q02 + "/test_source_join.py"])
         check("Q02:stream", dev, py + [Q02 + "/test_buffer_stream.py"])
         check("Q02:container", dev, py + [Q02 + "/test_etl_container.py"])
+        check("Q02:signed", dev, py + [Q02 + "/test_signed_source.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

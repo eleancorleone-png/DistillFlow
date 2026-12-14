@@ -14,6 +14,8 @@ SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
 LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280'}
 TAIL_PINS = {'callback-tail-win.h': '29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002', 'test-passive-tail.cxx': '682164fca04b66aaaa134aab73aa6a09b38fdf46ba480c70f03a489c7283844a'}
+OWNER_PINS = {'owned-listener-win.h': '5b6f8385dd16be775120b8e5e757dc0523457aad79fd6f68e6e0dc2dd9f8caa9', 'test-passive-owner.cxx': '70a904f7931e5544dbe42b8748e89e4ff211c9a5447947b74ec00fbd6d47dc1c', 'tail-endpoint.py': '21cbc33db0bd66cc60aeedabe5fdfd693accc55a5a59615a28b46ed9b1b2965d'}
+OWNER_TEST = HERE / "test-passive-owner.cxx"
 TAIL_TEST = HERE / "test-passive-tail.cxx"
 LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
 PASSIVE_CALLBACKS = HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.cpp"
@@ -22,7 +24,7 @@ TEST = HERE / "test-passive-snapshot.cjs"
 FRAME = "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a"
 
 
-def verify_inputs(worker=False, lifecycle=False, tail=False):
+def verify_inputs(worker=False, lifecycle=False, tail=False, owner=False):
     # Reuse the R3 exporter receipt, not its earlier README or build verdict.
     def checked(path, expected):
         data = path.read_bytes().replace(b"\r\n", b"\n")
@@ -46,6 +48,10 @@ def verify_inputs(worker=False, lifecycle=False, tail=False):
             if tail:
                 for name, digest in TAIL_PINS.items():
                     checked(HERE / name, digest)
+                if owner:
+                    for name, digest in OWNER_PINS.items():
+                        checked(HERE / name, digest)
+                    return OWNER_PINS[OWNER_TEST.name]
                 return TAIL_PINS[TAIL_TEST.name]
             return LIFECYCLE_PINS[LIFECYCLE_TEST.name]
         return WORKER_PINS[WORKER_TEST.name]
@@ -55,7 +61,8 @@ def verify_inputs(worker=False, lifecycle=False, tail=False):
 def main(report):
     win = sys.platform == "win32"
     lifecycle = win and sys.argv[1:] == ["--lifecycle-fixture"]
-    tail = win and sys.argv[1:] == ["--tail-fixture"]
+    owner = win and sys.argv[1:] == ["--owner-fixture"]
+    tail = owner or (win and sys.argv[1:] == ["--tail-fixture"])
     worker = tail or lifecycle or (win and sys.argv[1:] == ["--worker-fixture"])
     if not ((win and (not sys.argv[1:] or worker)) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"])):
@@ -63,7 +70,7 @@ def main(report):
     if win and os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64":
         raise ValueError("use the x64 MSVC developer command prompt")
     report["stage"] = "inputs"
-    report["source_lf_sha256"] = verify_inputs(worker, lifecycle, tail)
+    report["source_lf_sha256"] = verify_inputs(worker, lifecycle, tail, owner)
     compiler = shutil.which("cl.exe" if win else "g++")
     node = shutil.which("node.exe" if win else "node")
     if not compiler or not node:
@@ -86,11 +93,12 @@ def main(report):
                                   capture_output=True, check=True, timeout=90).stdout
 
         report["compiler"] = "msvc-x64" if win else "g++"
-        inputs = [TAIL_TEST if tail else LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
+        inputs = [OWNER_TEST if owner else TAIL_TEST if tail else LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
         run("compile", [compiler, *flags, *map(str, inputs)])
         report["binary_sha256"] = sha256(exe.read_bytes()).hexdigest()
         # No shell pipelines, text decoding, strip(), or newline normalization.
-        raw = run("export", [str(exe)])
+        raw = (run("owner-endpoint", [sys.executable, "-B", "-I", "-S", str(HERE/"tail-endpoint.py")])
+               if owner else run("export", [str(exe)]))
         report.update(frame_bytes=len(raw), frame_sha256=sha256(raw).hexdigest())
         if tail:
             expected = {"providerGuid":"12345678-1234-1234-1234-123456789abc",
@@ -117,7 +125,9 @@ if(!v||v.bufferCallbacks!=='1'||v.matchedEvents!=='1'||v.otherEvents!=='1'||v.ov
         report["stage"] = "cleanup"
     report.update(stage="complete", status="passed_synthetic_only",
                   windows_context_fixture=win, callback_worker_fixture=worker, terminal_lifecycle_fixture=lifecycle,
-                  lifecycle_cases=13 if lifecycle else None, tail_cases=8 if tail else None,
+                  lifecycle_cases=13 if lifecycle else None, tail_cases=8 if tail and not owner else None,
+                  owner_cases=9 if owner else None, isolated_pipe_listener=owner,
+                  independent_fixture_readback=owner, production_listener=False,
                   callback_tail_fixture=tail,
                   natural_drain_proven=False, protected_observer=False, comparison=result)
 
