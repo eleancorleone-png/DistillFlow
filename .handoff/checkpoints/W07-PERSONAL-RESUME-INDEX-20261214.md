@@ -68,3 +68,5 @@
 增量：[DF6-W07-CONTROLLED-PROGRESS-002](./DF6-W07-CONTROLLED-PROGRESS-002/integration-receipt.json)。摘要/登记结构/观察纯值接入、Q01 ABI、Q02 连续缓冲投影与 Q03 时间边界；均为受限离线成果，不代表真实提供方或原机实测。
 
 增量：[DF6-W07-CONTROLLED-PROGRESS-003](./DF6-W07-CONTROLLED-PROGRESS-003/engineering-receipt.json)。Q04 Guard 与观察私有缓冲接入、R2 及观察编译输入包；Q01 实际 Linux SQL 组件链接；Q02/Q03 源与构建路径固定。无原机运行或验收。
+
+增量：[DF6-W07-CONTROLLED-PROGRESS-004](./DF6-W07-CONTROLLED-PROGRESS-004/engineering-receipt.json)。已批准原机批次：观察端对象完成，Held-R2 C5287 未生成，修订仅离线，未再次编译。另有租约快照核对及 Q01 Windows 编译备料；没有部署、登记、链接或验收。

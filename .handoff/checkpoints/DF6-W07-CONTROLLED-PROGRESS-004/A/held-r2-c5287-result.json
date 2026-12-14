@@ -1,0 +1,13 @@
+{
+  "original_package_sha256": "d9ca8d95b39d3a040e7265240148060ccdb8b82775eb4700067df47df7a9d16a",
+  "source_sha256": "622fc7f1599398ec4cfdc397f5e08074deed2e9b041016055369ca11eb5ec1f9",
+  "byte_readback": 81,
+  "changed_entries": [
+    "src/q04-nc05-held-registration-review-r1/nc05_held_registration_review_r2_candidate.c",
+    "compile-plan.json"
+  ],
+  "output_sha256": "b644a8fae1d9f69e085c25d79d4c9a2b5b73ebed2e89582b9fce54cab6d25bad",
+  "native_recompile": false,
+  "linked": false,
+  "ran": false
+}
