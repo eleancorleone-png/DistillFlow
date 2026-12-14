@@ -77,7 +77,10 @@ class OriginalCustody(unittest.TestCase):
         orig = self.ref.original
         self.assertEqual(effect(self.a, orig, self.fd), 4)
         raw = committed_receipt(self.db, self.ref)
-        writer = self.receipt_path.open("xb", buffering=0)
+        # This disposable receipt writer also queries its own Win32 file
+        # attributes before close. The original and the independent receipt
+        # readback remain separate read-only opens.
+        writer = self.receipt_path.open("x+b", buffering=0)
         self.addCleanup(writer.close)
         art = ReceiptArtifact(*identity(writer.fileno()), len(raw), sha256(raw).digest())
         custody = receipt_binding(self.ref, raw, art, self.roles)
