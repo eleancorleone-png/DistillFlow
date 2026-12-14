@@ -1,0 +1,133 @@
+{
+  "action": "read_only",
+  "authority": false,
+  "link_verified": false,
+  "objects": 13,
+  "qualified": false,
+  "roles": {
+    "controller": {
+      "attempt_provider": "nc05_at_use_r1.obj",
+      "attempt_users": [],
+      "edges": {
+        "controller_transport_entry_r1.obj": [
+          "nc05_server_channel_r1.obj"
+        ],
+        "nc05_at_use_r1.obj": [
+          "nc05_control_hash_abi.obj",
+          "nc05_guard_r1.obj"
+        ],
+        "nc05_control_hash_abi.obj": [],
+        "nc05_controller_rx_r1.obj": [
+          "nc05_server_channel_r1.obj"
+        ],
+        "nc05_guard_r1.obj": [
+          "nc05_control_hash_abi.obj"
+        ],
+        "nc05_server_channel_r1.obj": [
+          "nc05_controller_rx_r1.obj",
+          "server_lifecycle.obj"
+        ],
+        "server_lifecycle.obj": []
+      },
+      "entries": {
+        "wmain": "controller_transport_entry_r1.obj"
+      },
+      "not_reached_from_entry": [
+        "nc05_at_use_r1.obj",
+        "nc05_control_hash_abi.obj",
+        "nc05_guard_r1.obj"
+      ],
+      "project_undef": {
+        "df_nc05_protected_acquire_slot_r1": [
+          "nc05_guard_r1.obj"
+        ],
+        "df_nc05_protected_nc05_only_at_use_r1": [
+          "nc05_guard_r1.obj"
+        ],
+        "df_nc05_protected_recheck_slot_r1": [
+          "nc05_guard_r1.obj"
+        ],
+        "df_nc05_protected_reject_slot_r1": [
+          "nc05_guard_r1.obj"
+        ],
+        "df_nc05_protected_retire_controller_r1": [
+          "nc05_guard_r1.obj"
+        ],
+        "df_nc05_protected_server_retire_r1": [
+          "server_lifecycle.obj"
+        ],
+        "df_nc05_protected_server_snapshot_r1": [
+          "server_lifecycle.obj"
+        ]
+      },
+      "project_undef_from_entry": [
+        "df_nc05_protected_server_retire_r1",
+        "df_nc05_protected_server_snapshot_r1"
+      ]
+    },
+    "executor": {
+      "attempt_provider": "nc05_ipc_client_byte_r2.obj",
+      "attempt_users": [
+        "executor_entry_r2.obj"
+      ],
+      "edges": {
+        "executor_entry_r2.obj": [
+          "nc05_ipc_client_byte_r2.obj",
+          "nc05_native_registration_provider_r1.obj"
+        ],
+        "nc05_held_registration_review_r1.obj": [],
+        "nc05_ipc_client_byte_r2.obj": [
+          "nc05_ipc_lender_byte_r2.obj"
+        ],
+        "nc05_ipc_lender_byte_r2.obj": [],
+        "nc05_native_registration_provider_r1.obj": [
+          "nc05_held_registration_review_r1.obj"
+        ]
+      },
+      "entries": {
+        "wmain": "executor_entry_r2.obj"
+      },
+      "not_reached_from_entry": [],
+      "project_undef": {
+        "df_nc05_custody_acquire_authenticated_registration_read_lease_r1": [
+          "nc05_native_registration_provider_r1.obj"
+        ],
+        "df_nc05_custody_confirm_current_registration_read_lease_r1": [
+          "nc05_native_registration_provider_r1.obj"
+        ],
+        "df_nc05_qualified_registrar_ed25519_root_r1": [
+          "nc05_held_registration_review_r1.obj"
+        ],
+        "df_nc05_trusted_borrow_controller_enrollment_byte_r2": [
+          "nc05_ipc_lender_byte_r2.obj"
+        ],
+        "df_nc05_trusted_confirm_controller_enrollment_byte_r2": [
+          "nc05_ipc_lender_byte_r2.obj"
+        ]
+      },
+      "project_undef_from_entry": [
+        "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+        "df_nc05_custody_confirm_current_registration_read_lease_r1",
+        "df_nc05_qualified_registrar_ed25519_root_r1",
+        "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+        "df_nc05_trusted_confirm_controller_enrollment_byte_r2"
+      ]
+    },
+    "observer": {
+      "attempt_provider": null,
+      "attempt_users": [],
+      "edges": {
+        "observer_inventory.obj": []
+      },
+      "entries": {},
+      "not_reached_from_entry": [
+        "observer_inventory.obj"
+      ],
+      "project_undef": {},
+      "project_undef_from_entry": []
+    }
+  },
+  "run": false,
+  "scope": "pinned_partial_coff_df_references_only",
+  "source": "658c78531c4141cb408dcdda5312d23930fa0f5f"
+}
