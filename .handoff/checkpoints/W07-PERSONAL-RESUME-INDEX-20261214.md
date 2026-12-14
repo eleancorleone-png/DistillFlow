@@ -74,3 +74,5 @@
 增量：[DF6-W07-CONTROLLED-PROGRESS-005](./DF6-W07-CONTROLLED-PROGRESS-005/engineering-receipt.json)。原机 Held-R2 保留 `/WX` 复编及 Q01 G3B/SQLite `/MD` 双对象成功；Q01 的 21 项 SQLite 符号名称静态匹配。无链接、运行、真实提供方闭合或新增验收关闭；私有 AEM 已回读。
 
 增量：[DF6-W07-CONTROLLED-PROGRESS-006](./DF6-W07-CONTROLLED-PROGRESS-006/engineering-receipt.json)。Q01 固定两对象原机组件链接成功，五个函数导出；未加载、未运行，真实 VFS/guard 和保护存储未绑定。Q03 FILE 新增非 fixture 调用接口补丁，未编译或采集。Q04 未补造提供方，冻结项未变化。
+
+增量：[DF6-W07-CONTROLLED-PROGRESS-007](./DF6-W07-CONTROLLED-PROGRESS-007/engineering-receipt.json)。Q01 原机非提权 DLL 装载、5 个导出和空句柄关闭调用通过，未打开数据库；Q03 FILE 非 fixture 原生对象构建通过，未连接真实载体或采集。无新增 Q04 提供方或冻结项关闭。
