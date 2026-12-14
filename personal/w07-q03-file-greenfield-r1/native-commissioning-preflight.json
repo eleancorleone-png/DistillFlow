@@ -1,0 +1,26 @@
+{
+  "task": "Q03-FILE-NATIVE-COMMISSIONING-PREFLIGHT",
+  "input": "e60de42ce1df10101397195bdcea242e2dbe9952",
+  "principals": {
+    "existing_standard_runner_available": true,
+    "old_runner_disabled": true,
+    "operating_token_administrator": true
+  },
+  "project_service_count": 0,
+  "old_slot_read_only": true,
+  "ordinary_kit_sha256": "45535EB05977074E096C463B35147D142B259EEE818A07E224DE888F5C5EA337",
+  "ordinary_kit_scope": "existing read/write/seal demonstration; no ETW broker",
+  "ordinary_kit_members": [
+    "file_workflow_r1.py",
+    "native_file_ports_r1.py",
+    "run_file_test.py",
+    "README.md",
+    "file_archive_seal_r1.dll",
+    "file_archive_readback_r1.dll"
+  ],
+  "broker_deployable": false,
+  "configured_live_authority_or_custody_claimed": false,
+  "decision": "REUSE_EXISTING_RUNNER_FOR_NONPRODUCTION_WHEN_NEEDED; NO_SERVICE_ARTIFACT_TO_DEPLOY; ACTUAL_AUTHORITY_READER_AND_CUSTODY_UNCOMMISSIONED",
+  "changed": false,
+  "etw_started": false
+}
