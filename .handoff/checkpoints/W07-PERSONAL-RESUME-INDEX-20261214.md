@@ -28,3 +28,5 @@
 最新增量：[四线真实依赖核对](./W07-FOUR-LANE-LINK-INPUTS-20261214/evidence.json)。Q01 找到并原机核验历史 `claim.obj` 和 SQLite 的动态 CRT 配对；Q02 确认 `OneCore.lib` 导入并保留双句柄元数据候选；Q03 查明额外模式位含义、未追认历史默认来源；Q04 核实同名入口不能混链。未放行链接、采集、登记或验收。
 
 最新：[Q03 微软文档定位及四线增量](./W07-Q03-DOCS-AND-FOUR-LANE-20261214/evidence.json)。离线检查 19/19；无新原机运行、无验收变更。
+
+最新：[Q02 原机编译及四线实现增量](./W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/evidence.json)。Q02 仅产一个 x64 对象；Q03 离线 29 项；Q04 实现回执摘要候选；Q01 仍缺真实底层实现。未放行运行或验收。
