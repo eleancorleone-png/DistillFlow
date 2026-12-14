@@ -60,3 +60,5 @@
 增量：[本次实查新原件和继续方案](./W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/continuation.json)。实查原件不是旧执行回执；独立新范围预检清单已备，尚未执行。归档区分未运行、已运行范围及原件状态未证实。
 
 最新：[Q04 个人版验收逐项核对、原机摘要实测与 AEM 判定](./W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json)。原机摘要 3 正向 / 5 拒绝；未接入真实提供方、未运行 NC05 或验收。
+
+最新：[Q04 R1 新入口及 ABI 证据](./W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/evidence.json)。新握手入口与执行端初始化原机对象、执行端五项声明原机检查；不替代真实提供方、历史、登记或运行证据。

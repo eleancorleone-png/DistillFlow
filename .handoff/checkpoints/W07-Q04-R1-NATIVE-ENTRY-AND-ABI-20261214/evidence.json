@@ -1,0 +1,61 @@
+{
+  "schema": "q04.personal.frozen-r1.partial-implementation",
+  "baseline": "d6d6a76a64a6f5be49a2706ceda5d8514e0f29f9",
+  "scope": "personal q04 build qualification only",
+  "checklist": "Q04-个人版验收缺口-冻结清单R1",
+  "stage": {
+    "H": "UNKNOWN_HOLD_NO_RETRY",
+    "B01": "seven declarations offline C syntax verified; protected definitions not supplied",
+    "B02": "five declarations and x64 layouts verified with native MSVC /Zs; no protected definitions",
+    "B03": "transport-only controller entry symbol in original Windows object; no integration link or execution",
+    "B04": "offline byte equality and role matching only; 13 cases pass; no actual release",
+    "B05": "no final linked dependency or real loader closure checked",
+    "B06": "executor initialization patched and produced original Windows COFF; no natural execution validation",
+    "P": "NOT_REGISTERED",
+    "N": "NOT_RUN",
+    "F": "NOT_RUN"
+  },
+  "native_objects": {
+    "controller": {
+      "sha256": "f1c68ad95f8ed654cdd3d778e40086e7303091a22bc1bf33f6d80811c881650e",
+      "source_sha256": "b818c701670a84758a647459e9933739bca5b7a81d8a275008001fd28350d992",
+      "exports": [
+        "wmain"
+      ],
+      "requires": [
+        "df_nc05_server_handshake_once_r1"
+      ],
+      "exit_rule": "79 is HOLD; no receipt, effect or terminal claim"
+    },
+    "executor": {
+      "sha256": "b48fdec22aa733eb11e663cec816eaeeacd3e2acd0ada348a7a9baf7cd2238b4",
+      "source_sha256": "f2188720ca21923aa5726c7ccb0c420159aa90293e78e53bc650e5b5a53b23b3",
+      "imports": [
+        "__imp_sodium_init",
+        "df_nc05_native_read_registration_r1"
+      ],
+      "status_76": "crypto initialization failed; no registration read"
+    }
+  },
+  "scope_notes": [
+    "No gates added to frozen R1. No old history rerun, enrollment, NC05, Candidate or acceptance.",
+    "Neither new object has an integrated link. Building wmain is not evidence for a fully admitted controller.",
+    "An independent reviewer checked the logic described; not a claim of runtime or formal independence."
+  ],
+  "native_pins": {
+    "cl": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+    "msvc": "14.44.35207",
+    "sdk": "10.0.22621.0",
+    "vendor_sodium_header": "69cf4a4b0aa92add50984e363ca2d9b454afd9472695d3b2462def505924f8b8",
+    "b02_source": "0fae4e8edc175b3572fd945455ce9c123244a6dc60ce2932807a98f5bdd3edc9"
+  },
+  "private_aem": {
+    "restored": 8,
+    "library_exact_readback": true
+  },
+  "links": {
+    "msvc_object_only": "https://learn.microsoft.com/en-us/cpp/build/reference/c-compile-without-linking",
+    "libsodium_init": "https://doc.libsodium.org/usage"
+  },
+  "acceptance": false
+}

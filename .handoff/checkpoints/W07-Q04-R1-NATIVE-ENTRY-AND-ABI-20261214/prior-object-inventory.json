@@ -1,0 +1,101 @@
+{
+  "original_object_pins_checked": 12,
+  "roles": {
+    "controller": {
+      "objects": 6,
+      "entries": {},
+      "protected_dependencies": {
+        "df_nc05_protected_acquire_slot_r1": {
+          "referenced_by": [
+            "nc05_guard_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_nc05_only_at_use_r1": {
+          "referenced_by": [
+            "nc05_guard_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_recheck_slot_r1": {
+          "referenced_by": [
+            "nc05_guard_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_reject_slot_r1": {
+          "referenced_by": [
+            "nc05_guard_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_retire_controller_r1": {
+          "referenced_by": [
+            "nc05_guard_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_server_retire_r1": {
+          "referenced_by": [
+            "server_lifecycle.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_protected_server_snapshot_r1": {
+          "referenced_by": [
+            "server_lifecycle.obj"
+          ],
+          "defined_by": []
+        }
+      }
+    },
+    "executor": {
+      "objects": 5,
+      "entries": {
+        "wmain": [
+          "nc05_native_fixed_entry_r1.obj"
+        ]
+      },
+      "protected_dependencies": {
+        "df_nc05_trusted_borrow_controller_enrollment_byte_r2": {
+          "referenced_by": [
+            "nc05_ipc_lender_byte_r2.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_trusted_confirm_controller_enrollment_byte_r2": {
+          "referenced_by": [
+            "nc05_ipc_lender_byte_r2.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_custody_acquire_authenticated_registration_read_lease_r1": {
+          "referenced_by": [
+            "nc05_native_registration_provider_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_custody_confirm_current_registration_read_lease_r1": {
+          "referenced_by": [
+            "nc05_native_registration_provider_r1.obj"
+          ],
+          "defined_by": []
+        },
+        "df_nc05_qualified_registrar_ed25519_root_r1": {
+          "referenced_by": [
+            "nc05_held_registration_review_r1.obj"
+          ],
+          "defined_by": []
+        }
+      }
+    },
+    "observer": {
+      "objects": 1,
+      "entries": {},
+      "protected_dependencies": {}
+    }
+  },
+  "separate_role_collision": "df_nc05_native_attempt_frozen_fixture_once_r1",
+  "scope": "original_windows_cached_coff_metadata_only",
+  "action": "no link; no load; no execution"
+}
