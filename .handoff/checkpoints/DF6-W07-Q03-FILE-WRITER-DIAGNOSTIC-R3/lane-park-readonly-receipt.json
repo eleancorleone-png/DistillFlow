@@ -1,0 +1,37 @@
+{
+  "task": "DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3-LANE-PARK",
+  "input_commit": "3fa48fd1c7e71f3e72e55531bad02bef2682b59d",
+  "native_snapshot": {
+    "utc_checked": "2026-12-14T18:32:21.3136469+00:00",
+    "scope": "known W07 project labels and paths only",
+    "session_query_exit": 0,
+    "project_session_matches": 0,
+    "task_query_complete": true,
+    "matching_tasks": 0,
+    "matching_not_disabled_tasks": 0,
+    "service_query_complete": true,
+    "matching_running_or_auto_services": 0,
+    "process_query_complete": true,
+    "matching_processes": 0,
+    "captures_started": 0,
+    "settings_changed": false
+  },
+  "host_queries": "session names; scheduled task, service, process identities matched against known project labels; no ETW event data",
+  "github_workflows": {
+    "running": 0,
+    "queued": 0
+  },
+  "dot_enabled_project_related": 3,
+  "dot_enabled_capture_tasks_found": 0,
+  "reviewed_dot_agent_jobs": "all visible worker agents completed at snapshot",
+  "current_result": "NO_PROJECT_CAPTURE_ACTIVITY_OBSERVED_IN_SCOPE",
+  "exclusive_future_window": "NOT_ESTABLISHED_BY_SNAPSHOT",
+  "remaining_before_diagnostic": [
+    "enforce disposition for other sanctioned project entrypoints for one scoped window, and recheck the original host just before dispatch while holding the shared reservation",
+    "obtain separate one-time approval for the brief audit transition and at most one bounded synthetic FILE capture"
+  ],
+  "writer_attribution": "UNVERIFIED",
+  "observed_file_write": "NOT_GENERATED",
+  "frozen_gates_closed": [],
+  "scope_notes": "No assertion about arbitrary future unregistered process launches. Neither this receipt nor a caller boolean can arm the candidate."
+}
