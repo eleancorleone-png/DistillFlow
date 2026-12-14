@@ -1,0 +1,21 @@
+{
+  "baseline": "b9127365a618fec84324e603f65fe72968795518",
+  "native_build_exit": 0,
+  "runtime_exit": 0,
+  "verified_cases": 7,
+  "toolchain": "MSVC 14.44.35207 AMD64 /WX",
+  "sdk": "10.0.22621.0",
+  "source_sha256": "C31F0F4D33EBEAE1C18EE7D822A5918DE26E2FBCEF70BB30E347E960318B5DD3",
+  "test_sha256": "63341AE54780C8589F80D9122138C26612744E363EC23BDA409FCB4D556BA657",
+  "image_sha256": "42FA2AEA1857A2347C8C6EADD5A0AAD2D4240E3A9467E6A5CA208AD1A9B8A439",
+  "tested_impersonation_runtime": false,
+  "actual_observer_enrollment_tested": false,
+  "capture_started": false,
+  "status": "component_verified_only",
+  "identity_bound_to_live_reader": false,
+  "scm_changed_or_installed": false,
+  "controller_integrated": false,
+  "requested_model": "gpt-6.3-astra",
+  "requested_reasoning": "high",
+  "actual_model_independently_verified": false
+}
