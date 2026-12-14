@@ -162,3 +162,5 @@
 - [Q03 FILE R3 entry slot binding](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/slot-binding-receipt.json): actual PowerShell entry tested through pinned no-capture probe; active Q02 lease and unknown RT state both blocked FILE. Live dispatch remains disabled pending verified shared entry control.
 
 - [Single FILE diagnostic preparation](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-preflight.json): exact package staged, process-lifetime and write-observation checks tested without capture. No shared production anchor was created, no audit was changed, and only the separately authorized diagnostic could be attempted after recheck.
+
+- [Q03 FILE last approved attempt](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-result.json): stopped at read-only scheduler preflight before obtaining the slot, turning on auditing or launching ETW. Non-executable Scheduled Task action handling corrected and verified read-only. No retry; writer unverified.

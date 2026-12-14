@@ -115,7 +115,13 @@ function Assert-ScopedProjectQuiet {
  $tasks=@(Get-ScheduledTask -ErrorAction Stop | Where-Object {
    $_.State -ne 'Disabled' -and (
       ($_.TaskPath+$_.TaskName) -match $flag -or
-      @($_.Actions|Where-Object { ($_.Execute+' '+$_.Arguments) -match $flag }).Count)
+      @($_.Actions|Where-Object {
+        $execProp=$_.PSObject.Properties['Execute']
+        $argProp=$_.PSObject.Properties['Arguments']
+        if($null -eq $execProp){return $false}
+        $argText=if($null -ne $argProp){[string]$argProp.Value}else{''}
+        (([string]$execProp.Value)+' '+$argText) -match $flag
+      }).Count)
  })
  $services=@(Get-CimInstance -ClassName Win32_Service -ErrorAction Stop | Where-Object {
   ($_.State -eq 'Running' -or $_.StartMode -eq 'Auto') -and ($_.Name+' '+$_.PathName) -match $flag
