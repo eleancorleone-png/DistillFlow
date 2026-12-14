@@ -87,6 +87,88 @@ class Pair(unittest.TestCase):
             self.check("LOCAL_PAIR_READBACK_ONLY", "PREARMED_UNRESOLVED", "HOLD_CONSUMED")
         self.assertEqual(before, {p.name:p.read_bytes() for p in self.root.iterdir()})
 
+    def test_retained_record_matches_cng_vector_and_survives_revocation(self):
+        # Known answer #5, W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/
+        # q04/test_nc05_control_hash_r1.c. This test does not invoke Windows.
+        ref = "9b568c354a17f36be78a086034c44a47ebd5ba3a2293554e1bbc0bc81c8b353a"
+        self.prearm()
+        self.assertEqual(fixture.use(self.store, self.p, 12)["record_sha256"], ref)
+        self.check("LOCAL_PAIR_RECORD_MATCH_ONLY", "PREARMED_UNRESOLVED", "HOLD_CONSUMED",
+                   expected_record_sha256=ref)
+        issuer.revoke(self.store, self.p)
+        self.journal.record_mock_receipt(self.pin)
+        before = {p.name: p.read_bytes() for p in self.root.iterdir()}
+        with patch.object(issuer, "consume") as consume, patch.object(issuer, "revoke") as revoke:
+            self.check("LOCAL_PAIR_RECORD_MATCH_ONLY", "RECEIVED_UNRESOLVED",
+                       "HOLD_CONSUMED_REVOKED", expected_record_sha256=ref)
+            consume.assert_not_called()
+            revoke.assert_not_called()
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir()})
+
+    def test_same_binding_different_commit_is_not_the_retained_record(self):
+        # A different fixture can have identical #17 inputs and state but
+        # a different in-window tick. Never retry on either store.
+        self.prearm()
+        other = self.root / "other"
+        other.mkdir()
+        store, pins = fixture.setup(other)
+        self.assertEqual(pins, self.p)
+        ref = fixture.use(store, pins, 11)["record_sha256"]
+        ack = fixture.use(self.store, self.p, 12)["record_sha256"]
+        self.assertNotEqual(ref, ack)
+        self.check("LOCAL_PAIR_READBACK_ONLY", "PREARMED_UNRESOLVED", "HOLD_CONSUMED")
+        self.check("ISSUER_RECORD_CONFLICT", "PREARMED_UNRESOLVED", "HOLD_CONSUMED",
+                   expected_record_sha256=ref)
+        # A matching column alone must not hide a broken tick/receipt join.
+        with closing(sqlite3.connect(self.store.path)) as db:
+            db.execute("UPDATE nc05 SET receipt=?", (bytes.fromhex(ref),))
+            db.commit()
+        self.check("ISSUER_UNRESOLVED", "PREARMED_UNRESOLVED", expected_record_sha256=ref)
+
+    def test_unconfirmed_record_does_not_fill_in_pending_or_ready(self):
+        self.prearm()
+        kw = dict(expected_record_sha256=fixture.digest("unconfirmed").hex())
+        self.check("ISSUER_RECORD_UNCONFIRMED", "PREARMED_UNRESOLVED", "HOLD_READY", **kw)
+        fixture.use(self.store, self.p, self.p.expires)
+        self.check("ISSUER_RECORD_UNCONFIRMED", "PREARMED_UNRESOLVED", "HOLD_PENDING", **kw)
+        issuer.revoke(self.store, self.p)
+        self.check("ISSUER_RECORD_UNCONFIRMED", "PREARMED_UNRESOLVED",
+                   "HOLD_PENDING_REVOKED", **kw)
+
+    def test_missing_or_noncanonical_receipt_cannot_downgrade_to_phase_only(self):
+        with patch.object(issuer, "reconcile") as read:
+            for bad in (None, False, b"a"*64, "", "a"*63, "A"*64, "0"*64, "a"*64+"\n"):
+                with self.subTest(value=bad):
+                    self.check("PAIR_RECORD_INPUT", expected_record_sha256=bad)
+            read.assert_not_called()
+
+    def test_record_comparison_holds_issuer_snapshot(self):
+        self.prearm()
+        ref = fixture.use(self.store, self.p)["record_sha256"]
+        read = issuer._read
+        tail = []
+
+        def while_held(db, pins, key):
+            observed = read(db, pins, key)
+            self.assertTrue(db.in_transaction)
+            # Check the receipt query follows _read on this connection
+            # before any COMMIT/ROLLBACK, not on a fresh snapshot.
+            db.set_trace_callback(tail.append)
+            with closing(sqlite3.connect(self.store.path, timeout=0.0)) as writer:
+                writer.execute("BEGIN IMMEDIATE")
+                writer.execute("UPDATE nc05 SET revoked=1, generation=generation+1")
+                with self.assertRaisesRegex(sqlite3.OperationalError, "database is locked"):
+                    writer.commit()
+                writer.rollback()
+            return observed
+
+        with patch.object(issuer, "_read", side_effect=while_held) as nested:
+            self.check("LOCAL_PAIR_RECORD_MATCH_ONLY", "PREARMED_UNRESOLVED", "HOLD_CONSUMED",
+                       expected_record_sha256=ref)
+            nested.assert_called_once()
+        self.assertRegex(tail[0].lower(), r"^select .*receipt")
+        self.assertEqual(issuer.revoke(self.store, self.p)["state"], "REVOKED_CONSUMED")
+
     def test_no_outer_history_never_inferred_from_ready(self):
         with patch.object(issuer, "reconcile") as read:
             self.check("LOCAL_NO_MATCH_NOT_ABSENCE")

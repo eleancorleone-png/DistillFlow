@@ -20,9 +20,8 @@ from hashlib import sha256
 import msvcrt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from terminal_intake import SIZE
-from terminal_pair import TerminalView
-from terminal_window import Cut, compare_windowed_pair
+from terminal_observation import HEADER, Observation, PacketPin, compare_observations
+from terminal_window import Cut
 from test_terminal_window import Window
 
 class FileId(Structure):
@@ -40,9 +39,12 @@ qpc = bind("QueryPerformanceCounter", BOOL, c_void_p)
 freq = bind("QueryPerformanceFrequency", BOOL, c_void_p)
 ticks = bind("GetTickCount64", c_uint64)
 
+class FixtureError(ValueError):
+    pass
+
 def need(ok, stage):
     if not ok:
-        raise ValueError(stage)
+        raise FixtureError(stage)
 
 def counter(fn):
     value = c_int64()
@@ -53,21 +55,25 @@ def file_id(fd):
     value = FileId()
     h = msvcrt.get_osfhandle(fd)
     need(get_file(h, 18, byref(value), sizeof(value)), "WIN32_FILE_ID")
-    raw = value.volume.to_bytes(8, "big") + bytes(value.file)
+    raw = bytes(value)  # preserve native FILE_ID_INFO layout
     need(value.volume and any(value.file), "MISSING_FILE_ID")
     return raw
 
-def read_held(fd, expected):
+def read_held(fd, n):
     fd.seek(0)
-    raw = fd.read(len(expected)+1)
-    need(raw == expected and fd.read(1) == b"", "HELD_BYTES")
+    raw = fd.read(n+1)
+    need(len(raw) == n and fd.read(1) == b"", "HELD_BYTES")
     return raw
 
 def main():
     fixture = Window()
     fixture.setUp()
     reference = fixture.args["first"]
-    packet = reference.terminal + reference.sender_ack
+    attempt = sha256(b"attempt-obj-r1").digest()[:16]
+    keyset = sha256(b"keyset-obj-r1").digest()
+    header = HEADER.pack(b"Q1WTEST1", attempt, reference.held.generation,
+                         keyset, len(reference.sender_ack))
+    packet = header + reference.terminal + reference.sender_ack
     result = {"scope":"Q01_DISPOSABLE_WINDOWS_CLOCK_AND_OBJECT_ONLY",
               "platform":sys.platform,"authority":False,"accepted":False,"linked":False}
     with TemporaryDirectory(prefix="df-q01-clock-") as tmp:
@@ -76,35 +82,41 @@ def main():
         (path/"twin.bin").write_bytes(packet)
         with (path/"held.bin").open("rb", buffering=0) as original, (path/"twin.bin").open("rb", buffering=0) as twin:
             origin_id, twin_id = file_id(original.fileno()), file_id(twin.fileno())
-            need(origin_id != twin_id and read_held(twin, packet)==packet, "DISTINCT_CONTROL")
+            need(origin_id != twin_id, "DISTINCT_CONTROL")
+            pin = PacketPin(attempt, keyset, origin_id, fixture.args["expected"])
             rate = counter(freq)
             n0,q0 = ticks(),counter(qpc)
-            stamp = fixture.open.frozen._replace(db_file=sha256(origin_id).digest(),
-                                                 until_tick=n0+60_000, until_qpc=q0+60*rate)
+            # Retain the fixture DB stamp: this terminal is not a database.
+            stamp = fixture.open.frozen._replace(until_tick=n0+60_000, until_qpc=q0+60*rate)
             held = fixture.open._replace(frozen=stamp,frequency=rate)
             # The ledger label is fixture-only. D2 or any real ledger is not called.
             floor = Cut(held,n0,q0,"consumed_here")
             before = Cut(held,ticks(),counter(qpc),"consumed_here")
-            data = read_held(original,packet)
-            f = TerminalView(stamp,reference.controller,data[:SIZE],data[SIZE:])
-            data = read_held(original,packet)
+            def observe(fd):
+                identity = file_id(fd.fileno())
+                raw = read_held(fd, len(packet))
+                need(file_id(fd.fileno()) == identity, "READ_OBJECT_CHANGED")
+                return Observation(identity, raw, reference.controller)
+            first = observe(original)
+            control = observe(twin)
+            last = observe(original)
             after = Cut(held,ticks(),counter(qpc),"consumed_here")
-            last = TerminalView(stamp,reference.controller,data[:SIZE],data[SIZE:])
+            need(control.packet == first.packet == packet, "DISTINCT_CONTROL_BYTES")
             need(file_id(original.fileno()) == origin_id and rate == counter(freq), "STABLE_CONTEXT")
-            args=(held,reference.controller,fixture.args["expected"],floor,before)
-            yes=compare_windowed_pair(*args,after,f,last)
-            other=held._replace(frozen=stamp._replace(db_file=sha256(twin_id).digest()))
-            no=compare_windowed_pair(*args,after._replace(held=other),f,last)
+            args=(held,reference.controller,pin,floor,before,after,first)
+            yes=compare_observations(*args,last)
+            no=compare_observations(*args,control)
             need(yes["reason"]=="window_and_pair_consistent_only" and not yes["authority"], "WINDOW")
-            need(no["reason"]=="after_open_changed" and not no["authority"], "TWIN")
+            need(no["reason"]=="after_terminal_object" and not no["authority"], "TWIN")
             result.update(status=yes["status"],native_clock_window=True,held_object_verified=True,
-                          same_bytes_distinct_object_rejected=True)
+                          same_bytes_distinct_object_rejected=True, envelope="Q1WTEST1",
+                          db_object_observed=False, product_same_open_proven=False)
     need(not path.exists(), "FIXTURE_CLEANUP")
     return dict(result,cleanup=True)
 
 try:
     print(json.dumps(main(),sort_keys=True))
 except (OSError, ValueError) as exc:
-    key = str(exc) if isinstance(exc, ValueError) else "WIN32_OR_IO"
+    key = str(exc) if type(exc) is FixtureError else "WIN32_OR_IO"
     print(json.dumps({"stage":key,"status":"failed_synthetic_only","accepted":False}))
     raise SystemExit(1)

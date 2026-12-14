@@ -1,6 +1,6 @@
-"""Hosted x64 Windows only; invoke the exact Q02 R1 fixture against R2.
+"""Hosted x64 Windows only; Q02 R1 lifecycle, R2 metadata and R3 short read.
 
-No parameters, original evidence, provider, trace, privilege or service.
+No parameters, original evidence, provider, trace, elevation request or service.
 Build and run inside a fresh per-job temporary directory. The owned test
 file is deleted by the R1 handle, then checked absent before cleanup.
 """
@@ -19,20 +19,25 @@ SOURCES = {
     HERE.parents[1] / "W07-Q03-DOCS-AND-FOUR-LANE-20261214/q02_fixture_pair_r2.cpp":
         "7ab60e756a1a5d6f5a16ff8de4365029cb131c589a4771f1e33705042088ff86",
     HERE / "q02_synthetic_pair_r1.cpp":
-        "e4d4c956b3352cef5977ce83f69e7ed3d35a4bd3cc6a9985c2a05e43aad5f7cf",
+        "1b462d7ac89b1e944930f04fa49da295d65c2ca1da36d26a8d6721fed2e20b2b",
 }
 DRIVER = b"""#include <windows.h>
 #ifndef _M_X64
 #error Windows x64 required
 #endif
 static_assert(sizeof(FILE_ID_INFO) == 24);
-int q02_synthetic_pair_r1(const wchar_t*) noexcept;
+int q02_synthetic_range_r3(const wchar_t*, unsigned char (&)[8192]) noexcept;
 int main() {
     const auto name=L"q02-owned-synthetic.bin";
-    int rc=q02_synthetic_pair_r1(name);
+    unsigned char output[8192]{};
+    int rc=q02_synthetic_range_r3(name,output);
     if(rc) return rc;
     if(GetFileAttributesW(name)!=INVALID_FILE_ATTRIBUTES ||
        GetLastError()!=ERROR_FILE_NOT_FOUND) return 17;
+    HANDLE channel=GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD sent=0;
+    if(GetFileType(channel)!=FILE_TYPE_PIPE||
+       !WriteFile(channel,output,1024,&sent,nullptr)||sent!=1024) return 34;
     return 0;
 }
 """
@@ -44,6 +49,35 @@ cl.exe /nologo /std:c++17 /W4 /WX /MD /Od /D_WIN32_WINNT=0x0A00 /Feq02.exe drive
 if errorlevel 1 exit /b 21
 exit /b 0
 """
+
+
+# Exact FIXTURE, need and bind_range subset of q02-range-adapter-r1/range_adapter.py
+# at 5bfeeab32aaeb9bc3cc8ec16f0706c16b236052f (source SHA-256
+# 879a66e7e4d256c9a166d3b657510fce2c278ff5baf7866cf433cadd7dc6cf94).
+# This new invocation does not reconstruct any prior attempt, marker or ETL.
+FIXTURE=bytes((i*13+(i>>8))&255 for i in range(4096))
+
+def need(ok,why):
+    if not ok: raise ValueError(why)
+
+def bind_range(source,returned_data,offset,requested,returned,digest):
+    """All offsets are byte offsets; result interval is half open and diagnostic."""
+    need(type(source) is bytes and source==FIXTURE,"fixture")
+    need(all(type(x) is int for x in (offset,requested,returned)) and
+         (offset,requested,returned)==(3072,8192,1024),"shape")
+    end=offset+returned
+    need(returned<requested and end==len(source),"not_short_eof")
+    need(type(returned_data) is bytes and len(returned_data)==returned and
+         source[offset:end]==returned_data,"read_range")
+    need(type(digest) is bytes and sha256(returned_data).digest()==digest,"digest")
+    return dict(returned_interval=[offset,end],observed_bytes=returned,
+                unreturned_requested_bytes=requested-returned,returned_sha256=digest.hex())
+
+def check_pipe(data):
+    # The native call already checks the actual start, returned count and
+    # shared final cursor; only the returned bytes cross the private pipe.
+    expected = bytes.fromhex("038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068")
+    return bind_range(FIXTURE, data, 3072, 8192, len(data), expected)
 
 
 def sources():
@@ -103,11 +137,13 @@ def run():
         call("compile_link", [cmd, "/d", "/c", "build.cmd"], d, env)
         image = d / "q02.exe"
         image_pin = sha256(image.read_bytes()).hexdigest()
-        call("owned_metadata_fixture", [image], d, env)
-    print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_ONLY", accepted=False,
+        observation = check_pipe(call("owned_range_fixture", [image], d, env))
+    print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ", accepted=False,
                           etw_started=False, original_host=False, same_object=True,
                           same_handle_rejected=True, wrong_id_rejected=True,
                           file_removed=True, image_sha256=image_pin,
+                          short_read=observation, read_calls=1, shared_cursor_at_eof=True,
+                          gate="HOLD_SOURCE_SCOPE", qualified=False, kernel_capture=False,
                           source_sha256={p.name: v for p,v in SOURCES.items()})))
 
 
@@ -115,7 +151,6 @@ if __name__ == "__main__":
     try:
         run()
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
-        print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_ONLY",
-                              error=type(exc).__name__, accepted=False,
-                              reason=str(exc) if type(exc) is ValueError else None)))
+        print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ",
+                              error=type(exc).__name__, accepted=False)))
         raise SystemExit(1)
