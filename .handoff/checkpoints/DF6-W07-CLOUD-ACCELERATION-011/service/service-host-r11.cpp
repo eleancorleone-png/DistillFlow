@@ -93,6 +93,7 @@ bool report(DWORD state,DWORD err=0,DWORD marker=0) {
 }
 DWORD WINAPI control(DWORD code,DWORD,LPVOID,LPVOID) {
     // Manual reset signal. Actual close and terminal status belong to service main.
+    if (code==SERVICE_CONTROL_INTERROGATE) return ERROR_SUCCESS;
     if (code==SERVICE_CONTROL_STOP) {
         AcquireSRWLockShared(&lock);
         const DWORD result=stop_event&&SetEvent(stop_event)?ERROR_SUCCESS:ERROR_INVALID_HANDLE;
@@ -173,7 +174,7 @@ int exercise(const wchar_t* name,const wchar_t* nonce,const wchar_t* digest,DWOR
     const auto binary=L"\""+exe+L"\" --service "+name+L" "+nonce+L" "+digest;
     Sc mgr{OpenSCManagerW(nullptr,nullptr,SC_MANAGER_CONNECT|SC_MANAGER_CREATE_SERVICE)};
     if(!mgr.h){std::printf("{\"scm_access\":false,\"win32_error\":%lu}\n",GetLastError());return 4;}
-    Sc svc{CreateServiceW(mgr.h,name,name,SERVICE_START|SERVICE_STOP|SERVICE_QUERY_STATUS|DELETE,
+    Sc svc{CreateServiceW(mgr.h,name,name,SERVICE_START|SERVICE_STOP|SERVICE_QUERY_STATUS|SERVICE_INTERROGATE|DELETE,
             SERVICE_WIN32_OWN_PROCESS,SERVICE_DEMAND_START,SERVICE_ERROR_NORMAL,binary.c_str(),
             nullptr,nullptr,nullptr,L"NT AUTHORITY\\LocalService",nullptr)};
     if(!svc.h){std::printf("{\"scm_created\":false,\"win32_error\":%lu}\n",GetLastError());return 5;}
@@ -181,11 +182,12 @@ int exercise(const wchar_t* name,const wchar_t* nonce,const wchar_t* digest,DWOR
     const bool installed_idle=query(svc.h,s)&&s.dwCurrentState==SERVICE_STOPPED;
     const bool requested=installed_idle&&StartServiceW(svc.h,0,nullptr);
     const DWORD start_error=requested?0:GetLastError();
-    bool ready=false, clean=false;
+    bool ready=false, clean=false, interrogated=false;
     if (expected_healthy) {
         ready=requested&&wait_for(svc.h,SERVICE_RUNNING,s,7000,true)&&s.dwProcessId!=0;
         SERVICE_STATUS ctl{};
-        if (ready&&ControlService(svc.h,SERVICE_CONTROL_STOP,&ctl))
+        interrogated=ready&&ControlService(svc.h,SERVICE_CONTROL_INTERROGATE,&ctl)&&ctl.dwCurrentState==SERVICE_RUNNING;
+        if (interrogated&&ControlService(svc.h,SERVICE_CONTROL_STOP,&ctl))
             clean=wait_for(svc.h,SERVICE_STOPPED,s,8000)&&s.dwWin32ExitCode==ERROR_SUCCESS;
     }else{
         clean=requested&&wait_for(svc.h,SERVICE_STOPPED,s,7000)&&
@@ -210,9 +212,9 @@ int exercise(const wchar_t* name,const wchar_t* nonce,const wchar_t* digest,DWOR
     }
     std::printf("{\"scm_installed\":true,\"expected_healthy\":%s,\"health\":%s,"
         "\"orderly_or_rejected\":%s,\"stopped\":%s,\"uninstalled\":%s,"
-        "\"terminal_win32\":%lu,\"terminal_service_specific\":%lu,\"start_win32\":%lu,\"accepted\":false}\n",
+        "\"interrogate_observed\":%s,\"terminal_win32\":%lu,\"terminal_service_specific\":%lu,\"start_win32\":%lu,\"accepted\":false}\n",
         expected_healthy?"true":"false",ready?"true":"false",clean?"true":"false",
-        stopped?"true":"false",absent?"true":"false",terminal,specific,start_error);
+        stopped?"true":"false",absent?"true":"false",interrogated?"true":"false",terminal,specific,start_error);
     return clean&&absent&&(!expected_healthy||ready)?0:6;
 }
 }
