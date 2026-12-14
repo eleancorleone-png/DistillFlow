@@ -11,11 +11,14 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "test-passive-export.cxx"
+WORKER_TEST = HERE / "test-passive-worker.cxx"
+PASSIVE_CALLBACKS = HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.cpp"
+WORKER_PINS = {'test-passive-worker.cxx': 'fe8d3053e929217c8f2a0c61e23bf8d1bf164efdd01a0fd18c89f06fe0a92e0f', 'joined-passive-export.h': 'b0f5d8a643ff3e63a76e183346744984cedc92f268be14b538f5c5be290305c1', 'q03_rt_passive_008.cpp': '685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd'}
 TEST = HERE / "test-passive-snapshot.cjs"
 FRAME = "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a"
 
 
-def verify_inputs():
+def verify_inputs(worker=False):
     # Reuse the R3 exporter receipt, not its earlier README or build verdict.
     def checked(path, expected):
         data = path.read_bytes().replace(b"\r\n", b"\n")
@@ -30,18 +33,23 @@ def verify_inputs():
         checked(path, pins[path.name])
     checked(HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.h",
             "7bb592c05ccf2e3c11c5280b152a9d43440ae9c597f0cfc99cb30d71b7039a49")
+    if worker:
+        for path in (WORKER_TEST, HERE / "joined-passive-export.h", PASSIVE_CALLBACKS):
+            checked(path, WORKER_PINS[path.name])
+        return WORKER_PINS[WORKER_TEST.name]
     return pins[SOURCE.name]
 
 
 def main(report):
     win = sys.platform == "win32"
-    if not ((win and not sys.argv[1:]) or
+    worker = win and sys.argv[1:] == ["--worker-fixture"]
+    if not ((win and (not sys.argv[1:] or worker)) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"])):
         raise ValueError("platform or arguments")
     if win and os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64":
         raise ValueError("use the x64 MSVC developer command prompt")
     report["stage"] = "inputs"
-    report["source_lf_sha256"] = verify_inputs()
+    report["source_lf_sha256"] = verify_inputs(worker)
     compiler = shutil.which("cl.exe" if win else "g++")
     node = shutil.which("node.exe" if win else "node")
     if not compiler or not node:
@@ -52,7 +60,9 @@ def main(report):
         exe = Path(tmp) / ("frame.exe" if win else "frame")
         if win:
             flags = ["/nologo", "/TP", "/std:c++17", "/EHsc", "/W4", "/WX",
-                     "/utf-8", "/DNOMINMAX", "/Feframe.exe"]
+                     "/utf-8", "/Feframe.exe"]
+            if not worker:
+                flags.append("/DNOMINMAX")
         else:
             flags = ["-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-o", "frame"]
 
@@ -62,7 +72,8 @@ def main(report):
                                   capture_output=True, check=True, timeout=90).stdout
 
         report["compiler"] = "msvc-x64" if win else "g++"
-        run("compile", [compiler, *flags, str(SOURCE)])
+        inputs = [WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
+        run("compile", [compiler, *flags, *map(str, inputs)])
         report["binary_sha256"] = sha256(exe.read_bytes()).hexdigest()
         # No shell pipelines, text decoding, strip(), or newline normalization.
         raw = run("export", [str(exe)])
@@ -76,7 +87,7 @@ def main(report):
             raise ValueError("unexpected RT verdict")
         report["stage"] = "cleanup"
     report.update(stage="complete", status="passed_synthetic_only",
-                  windows_context_fixture=win, comparison=result)
+                  windows_context_fixture=win, callback_worker_fixture=worker, comparison=result)
 
 
 if __name__ == "__main__":

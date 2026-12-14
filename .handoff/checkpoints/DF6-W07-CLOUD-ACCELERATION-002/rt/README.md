@@ -33,3 +33,26 @@ python -B -I -S replay-compiled-frame.py
 No compiler is required by the separate ordinary replay. This optional check verifies LF-normalized digests for the C++ probe, both headers, Node test and frame adapter before compiling the in-memory probe alone, not the callback implementation. Keep the full pinned tree for the Node suite’s other dependencies. It compares the Windows context shim with the portable exporter before handing **272 unchanged bytes** to the existing Node suite. A zero exit and `status=passed_synthetic_only` require `windows_context_fixture=true` on Windows and `comparison.crossLanguage=true`. Do not add these 50 cases to the ordinary suite count. No session, worker, ETW provider, or real terminal is opened or verified. The comparison remains `native=not_run`, `HOLD`, unqualified; only the synthetic executable ran. The compiler output is temporary; failure identifies the stage and, for child-process errors, returns the exit code and a diagnostic digest without publishing raw logs.
 
 On Linux, `python -B -I -S replay-compiled-frame.py --linux-fixtures` uses g++ and checks the same frame, without compiling or claiming the Windows context.
+
+## Retained callback worker to RT snapshot (R5)
+
+Windows x64, from the x64 MSVC Developer Command Prompt:
+
+```text
+python -B -I -S replay-compiled-frame.py --worker-fixture
+```
+
+The new worker seam observes the already retained thread handle (exact expected
+thread ID) and queries its result only when a zero-time wait reports it
+signaled. It never creates or controls a trace, waits on a trace session,
+kills a worker, or closes the caller's thread handle. No context snapshot is
+taken while the worker can still be writing or for an uncertain/failed thread
+outcome. The two temporary fixture workers call the existing passive event
+and buffer callbacks with in-memory records. No ETW API runs. The successful
+worker's frame is compared as raw bytes against the already pinned Node
+adapter. Still requires the product observer's own exact thread/context binding
+and independent native STOP/drain evidence; a successful thread exit is not
+proof of natural drain or real loss.
+
+Win32 contracts: [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
+and [GetExitCodeThread](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodethread).
