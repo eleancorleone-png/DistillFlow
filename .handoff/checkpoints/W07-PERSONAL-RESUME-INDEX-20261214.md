@@ -92,3 +92,8 @@
 当前接续：[DF6-W07-BLOCKER-RESOLUTION-004](./DF6-W07-BLOCKER-RESOLUTION-004/engineering-receipt.json)。FILE 原机只读适配已通过普通样本及错绑拒绝；封存器和当前响应验签已接入软件接口，未执行或部署真实依赖。Windows 原生封存写入待[一次性普通权限测试](./DF6-W07-BLOCKER-RESOLUTION-004/README.md)，不重复权限失败。三个端点仍 `NOT_CONFIGURED`；单机仅为可评估候选，无真实绑定或验收关闭。
 
 当前原机准备：[DF6-W07-RUNNER-PREFLIGHT-001](./DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json)。本机 `Get-LocalUser` 与 `net user`（2221）均未找到 W07Runner；预览型自动化准备及普通账户独立启动脚本已备。本轮未建账号、未改 ACL、未启测试。原生封存试验待最小准备专项批准，真实独立域和冻结项保持不变。
+
+
+### Q03 FILE: token-gate R2 (candidate, not deployed)
+
+[Candidate and diagnostic](DF6-W07-Q03-FILE-TOKEN-GATE-R2/): the native fixed-size TokenElevation/TokenType reads succeeded in an administrator diagnostic; the gate rejected that token. The old zero-length probe returned Win32 24 with four bytes required. No new ordinary-account run, seal, ETW or acceptance gate close. Preserve the prior failed batch; the next run requires fresh scope and an approved credential for the existing ordinary account.
