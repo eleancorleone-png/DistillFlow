@@ -30,7 +30,7 @@ class SyntheticJournal:
     Do not add these tables to the real #17 consumer database.
     """
     def __init__(self, scratch: Path):
-        if type(scratch).__module__ != "pathlib":
+        if not isinstance(scratch, Path):
             raise TypeError("scratch must be a pathlib path")
         self._path = scratch / "nc05-synthetic-outer.sqlite"
 
@@ -56,6 +56,42 @@ class SyntheticJournal:
         with self._transaction(create=True) as db:
             db.execute("CREATE TABLE prearm(lineage TEXT PRIMARY KEY, attempt TEXT NOT NULL UNIQUE, wire TEXT NOT NULL)")
             db.execute("CREATE TABLE received(lineage TEXT PRIMARY KEY, wire TEXT NOT NULL)")
+
+    def reconcile_attempt(self, pin: dict) -> dict:
+        """Read local markers for one exact synthetic request after a lost ACK.
+
+        Never insert a marker, acknowledge an effect, or infer absence from a
+        missing row. Use a single read-only snapshot of both existing tables.
+        Even a matching mock receipt has no external terminal meaning.
+        """
+        try:
+            wire = _wire(pin)
+            # Derive lookup keys from the same canonical bytes being compared.
+            frozen = json.loads(wire)
+            lineage, attempt = frozen["lineage"], frozen["attempt"]
+            uri = self._path.resolve().as_uri() + "?mode=ro"
+            with contextlib.closing(sqlite3.connect(
+                    uri, uri=True, isolation_level=None, timeout=0.0)) as db:
+                db.execute("BEGIN")
+                markers = db.execute(
+                    "SELECT lineage, attempt, wire FROM prearm "
+                    "WHERE lineage=? OR attempt=? LIMIT 2",
+                    (lineage, attempt)).fetchall()
+                receipts = db.execute(
+                    "SELECT wire FROM received WHERE lineage=? LIMIT 2",
+                    (lineage,)).fetchall()
+                db.execute("ROLLBACK")
+            if not markers and not receipts:
+                return _hold("LOCAL_NO_MATCH_NOT_ABSENCE")
+            if markers != [(lineage, attempt, wire)]:
+                return _hold("LOCAL_MARKER_CONFLICT")
+            if not receipts:
+                return _hold("LOCAL_PREARM_READBACK_ONLY", "PREARMED_UNRESOLVED")
+            if receipts != [(wire,)]:
+                return _hold("LOCAL_RECEIPT_CONFLICT")
+            return _hold("LOCAL_MOCK_RECEIPT_READBACK_ONLY", "RECEIVED_UNRESOLVED")
+        except (ValueError, sqlite3.Error, OSError, RuntimeError):
+            return _hold("BAD_OR_UNAVAILABLE_JOURNAL")
 
     def record_prearm(self, pin: dict) -> dict:
         try:

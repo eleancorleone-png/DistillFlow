@@ -2,7 +2,7 @@
 import json
 import os
 from pathlib import Path
-import selectors
+from concurrent.futures import ThreadPoolExecutor
 import sqlite3
 import subprocess
 import sys
@@ -17,9 +17,15 @@ def child(p, mode, pin):
         print("ready", flush=True)
         if sys.stdin.readline() != "go\n":
             raise SystemExit(40)
-    result = SyntheticJournal(Path(p)).record_prearm(json.loads(pin))
-    if mode == "commit_then_exit":
-        if result["reason"] != "LOCAL_MARKER_ONLY":
+    journal = SyntheticJournal(Path(p))
+    if mode == "mock_commit_then_exit":
+        result = journal.record_mock_receipt(json.loads(pin))
+        expected = "MOCK_RECEIPT_ONLY"
+    else:
+        result = journal.record_prearm(json.loads(pin))
+        expected = "LOCAL_MARKER_ONLY"
+    if mode in {"commit_then_exit", "mock_commit_then_exit"}:
+        if result["reason"] != expected:
             raise SystemExit(42)
         os._exit(73)
     print(json.dumps(result), flush=True)
@@ -69,28 +75,48 @@ class Processes(unittest.TestCase):
         r=subprocess.run(self.cmd("commit_then_exit",self.pin),capture_output=True,text=True,timeout=15)
         self.assertEqual(r.returncode,73)
         self.assertEqual(r.stdout,"")
+        readback = SyntheticJournal(self.p).reconcile_attempt(self.pin)
+        self.hold(readback)
+        self.assertEqual(readback["phase"], "PREARMED_UNRESOLVED")
         moved=self.pin|{"lineage":"a"*64,"boot":"b"*64}
         row=self.j.record_prearm(moved)
         self.hold(row)
         self.assertEqual(row["reason"],"ATTEMPT_OTHER_LINEAGE")
         self.assertEqual(self.rows(),[(self.pin["lineage"],self.pin["attempt"])])
 
+    def test_process_exit_after_mock_receipt_before_ack(self):
+        self.assertEqual(self.j.record_prearm(self.pin)["reason"], "LOCAL_MARKER_ONLY")
+        r = subprocess.run(self.cmd("mock_commit_then_exit", self.pin),
+                           capture_output=True, text=True, timeout=15)
+        self.assertEqual(r.returncode, 73, r.stderr)
+        self.assertEqual(r.stdout, "")
+        readback = SyntheticJournal(self.p).reconcile_attempt(self.pin)
+        self.hold(readback)
+        self.assertEqual(readback["phase"], "RECEIVED_UNRESOLVED")
+
     def test_distinct_processes_race_across_lineages(self):
         ps=[]
         pins=[self.pin|{"lineage":format(i,"x")*64} for i in range(7,13)]
         try:
-            with selectors.DefaultSelector() as sel:
-                for pin in pins:
-                    p=subprocess.Popen(self.cmd("race",pin),stdin=subprocess.PIPE,
-                                       stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-                    ps.append(p)
-                    sel.register(p.stdout,selectors.EVENT_READ)
-                while sel.get_map():
-                    ready=sel.select(timeout=10)
-                    self.assertTrue(ready, "child did not become ready")
-                    for key,_ in ready:
-                        self.assertEqual(key.fileobj.readline(),"ready\n")
-                        sel.unregister(key.fileobj)
+            # Windows selectors support sockets but not subprocess pipes.
+            # A single blocking reader per child preserves the all-ready
+            # barrier. Kill our own fixture children on timeout *before*
+            # waiting for executor shutdown, so no blocked read can hang it.
+            with ThreadPoolExecutor(max_workers=len(pins)) as pool:
+                try:
+                    readers=[]
+                    for pin in pins:
+                        p=subprocess.Popen(self.cmd("race",pin),stdin=subprocess.PIPE,
+                                           stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                        ps.append(p)
+                        readers.append(pool.submit(p.stdout.readline))
+                    for ready in readers:
+                        self.assertEqual(ready.result(timeout=15),"ready\n")
+                except BaseException:
+                    for p in ps:
+                        if p.poll() is None:
+                            p.kill()
+                    raise
             for p in ps:
                 p.stdin.write("go\n")
                 p.stdin.flush()
