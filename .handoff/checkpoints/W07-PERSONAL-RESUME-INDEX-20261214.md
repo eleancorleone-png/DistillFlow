@@ -44,3 +44,5 @@
 最新：[Q04 原机读件验签及个人版剩余验收门](./W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/evidence.json)。真实 Windows 公开样本 5 项通过，未改名读件产物仅编译；真实控制器、登记、NC05 与 Candidate 尚未验收。
 
 最新：[Q04 执行端负向链接、原生读件联测与首次登记准备](./W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/evidence.json)。执行端精确 5 项未绑定，控制端对象 7 项及入口缺失；真实登记仍未执行。
+
+最新：[Q04 七个控制与生命周期接口候选](./W07-Q04-SEVEN-PORT-CANDIDATES-20261214/evidence.json)。七个原接口候选均原机编译；真实受保护依赖、链接、运行和登记仍未成立。
