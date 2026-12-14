@@ -1,0 +1,52 @@
+--- a/personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/q03_file_observer.cpp
++++ b/personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/q03_file_observer.cpp
+@@ -6,7 +6,7 @@
+ #define WIN32_LEAN_AND_MEAN
+ #define NOMINMAX
+ #define _WIN32_WINNT 0x0A00
+-#include <windows.h>
++#include "q03_file_observer.h"
+ #include <bcrypt.h>
+ #include <cstdio>
+ #include <cstring>
+@@ -25,11 +25,6 @@
+   ~handle(){if(h && h!=INVALID_HANDLE_VALUE)CloseHandle(h);}
+   explicit operator bool() const {return h && h!=INVALID_HANDLE_VALUE;}
+ };
+-struct pin {
+-  FILE_ID_INFO id{};
+-  LONGLONG bytes{};
+-  std::array<BYTE,32> digest{};
+-};
+ bool identify(HANDLE h, FILE_ID_INFO& id, LONGLONG& n) {
+   LARGE_INTEGER sz{};
+   FILE_ATTRIBUTE_TAG_INFO tag{};
+--- /dev/null
++++ b/personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/q03_file_observer.h
+@@ -0,0 +1,26 @@
++#ifndef DF_Q03_FILE_OBSERVER_H
++#define DF_Q03_FILE_OBSERVER_H
++
++#include <windows.h>
++#include <array>
++
++namespace q03file {
++
++struct pin {
++  FILE_ID_INFO id{};
++  LONGLONG bytes{};
++  std::array<BYTE, 32> digest{};
++};
++
++// Synchronous, non-owning call. The caller must already have authenticated the
++// registered ordinary SID and pinned the same original disk object, current
++// attempt, protected ancestry and dedicated read cursor. Keep the SID, handle,
++// immutable pin and private scratch alive until return. The cursor is consumed;
++// do not invoke again on the same handle. This result is local read consistency,
++// not registration, capture, access authorization or terminal evidence.
++bool observe_registered_readonly(PSID expected_ordinary_sid, HANDLE already_held,
++                                const pin& expected, BYTE* private_scratch,
++                                DWORD capacity);
++
++} // namespace q03file
++#endif
