@@ -32,3 +32,5 @@
 最新：[Q02 原机编译及四线实现增量](./W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/evidence.json)。Q02 仅产一个 x64 对象；Q03 离线 29 项；Q04 实现回执摘要候选；Q01 仍缺真实底层实现。未放行运行或验收。
 
 最新：[Q02/Q04 原机链接及 Q03 历史时序复核](./W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/evidence.json)。两份隔离映像仅链接未运行；Q01 定位 G6a 和 q15 真实托管边界，仍未绑定。
+
+最新：[Q04 原机 CNG 运行与 at-use ABI 核对](./W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214/evidence.json)。CNG 20 项通过，两个原生对象已私存，登记适配器 7 项离线通过；真实控制器与登记仍未接通。
