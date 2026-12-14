@@ -1,0 +1,27 @@
+--- a/q03_file_seq_writer_r3.cpp
++++ b/q03_file_seq_writer_r3.cpp
+@@ -23,0 +24,2 @@
++#include "file_r3_bridge.h"
++namespace bridge = df::file_bridge;
+@@ -340 +342,5 @@
+-int wmain(int argc,wchar_t** argv) {
++// Build-only integration. No executable route to a writer or port.
++int wmain(int,wchar_t**) { return 29; }
++int r3_bound_candidate(int argc,wchar_t** argv,bridge::sink_v1 admitted) {
++  if(!admitted) return 29;
++  bridge::handoff retained(admitted);
+@@ -458,0 +465,3 @@
++  // Preserve sole owned STOP even when the before-STOP receiver refuses.
++  if(!e && !retained.before(reinterpret_cast<bridge::handle>(anchor.h),bridge::object(beforeStop.id),
++                            queried,queryIn,queryOut,&b)) e=ERROR_INVALID_DATA;
+@@ -524,0 +534,5 @@
++  // Last same-object check completed; both the anchor and the restrictive
++  // read handle are live. Do not lend from a path, stdout, or after close.
++  const bool handed=!expired() && verifiedReads==2 &&
++    retained.after(reinterpret_cast<bridge::handle>(anchor.h),bridge::object(finalAnchor.id),
++                   stopped,stopIn,stopOut,&p,&h,held.bytes,held.sha);
+@@ -527 +541 @@
+-  if(!fileClosed || !anchorClosed || !dirClosed || verifiedReads!=2 || verified<=reopenOut) return 24;
++  if(!handed || !fileClosed || !anchorClosed || !dirClosed || verifiedReads!=2 || verified<=reopenOut) return 24;
+@@ -564,0 +579 @@
++  if(!retained.confirm_closed()) return 29;
