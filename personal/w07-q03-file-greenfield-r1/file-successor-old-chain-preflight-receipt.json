@@ -1,0 +1,14 @@
+{
+  "baseline": "3d9e80e5bcd54945435af59715421de41735bd41",
+  "legacy_input_commit": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "successor_route_verified": true,
+  "reused_parent_and_writer_preflight": true,
+  "no_effect": true,
+  "start_trace_called": false,
+  "production_admission": false,
+  "repaired_image_sha256": "17BE0208BC59164F4979EE31E6EEF734DD02A077ACEB8CDB8DB325D52B1D12F0",
+  "first_staging_attempt": "nested PowerShell here-string parse error before any invocation; explicit line quoting fixed",
+  "actual_old_parity_achieved": false,
+  "distinct_native_experiment_approval_needed": true,
+  "successor_active": false
+}
