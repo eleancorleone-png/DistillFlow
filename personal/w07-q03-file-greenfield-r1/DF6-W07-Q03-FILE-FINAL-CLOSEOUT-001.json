@@ -1,0 +1,60 @@
+{
+  "task_id": "DF6-W07-Q03-FILE-FINAL-CLOSEOUT-001",
+  "verdict": "FILE_BLOCKED",
+  "dev_handoff": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "greenfield_input": "d30cff96b70cf81d2d304ad839c1f72f156d7a8a",
+  "primary_model_requested": "gpt-6.3-astra/high",
+  "primary_actual": "unverified",
+  "subagents_requested": "4x gpt-6.3-astra/high",
+  "subagents_actual": "unverified",
+  "prior_runtime": "830bc755e47df9ee639f2dd8b097542392c4e73a",
+  "prior_cooperative_fence": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "candidate_parked_receipt": "a67bb068d8697ede933efafcee702720e4f2f97b",
+  "old_state": "HELD_UNACCEPTED",
+  "original_readonly": true,
+  "old_bytes_match_snapshot_and_candidate_pin": true,
+  "new_candidate_active": false,
+  "new_candidate_capture_permitted": false,
+  "observed_route_document": "isolated PARKED_ALL trial, not production routing",
+  "scm_candidate_registered": false,
+  "old_same_generation_independent_terminal": "NOT_GENERATED",
+  "private_aem": {
+    "restored_zip_exact_sha256": true,
+    "members_crc_verified": 5,
+    "qualifying_terminal": false
+  },
+  "authority_race_fix": {
+    "actual_implementation": "sample authorized clock only after acquiring SQLite write lock",
+    "first_attempt_errors": [
+      "missing revoke callback argument",
+      "Windows test connection remained open"
+    ],
+    "rerun_exit": 0,
+    "native_tests": 9,
+    "source_sha256": "36AFC2C2E928075BD8A539E369AD794847D67B4DD7C3C31FB47740FE26E54C93",
+    "test_sha256": "78F5FC230AEB051C65A735C2BE1F83DE9E2E7AEE7F556D87A195809DF328A1CF",
+    "scope": "ordinary synthetic database only"
+  },
+  "forward_migration_independent_desk_review": "DRAFT_ONLY_NO_CUTOVER",
+  "actual_end_to_end": false,
+  "acceptance_cold_review": "NOT_RUN_MISSING_REAL_RUN",
+  "capture_started": false,
+  "requirements_changed": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "remaining": [
+    {
+      "type": "evidence_and_contract",
+      "item": "no qualifying old terminal; prospective migration required without rewriting old journal"
+    },
+    {
+      "type": "deployment_and_permission",
+      "item": "real scoped native fence and unified production atomic broker not installed or proved; candidate only"
+    },
+    {
+      "type": "external_conditions_and_permission",
+      "item": "approved current issuer with actual read/publication effect-order, original ETL custody and separately enrolled protected reader/unified independent recovery not deployed or qualified"
+    }
+  ],
+  "next": "Scoped prospective migration decision only; no authorization to cut over, change host security, or capture until enforcement and role bindings are independently evidenced."
+}

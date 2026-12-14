@@ -44,21 +44,28 @@ class Authority:
         return obj
 
     def _transition(self, apply, now, floor):
-        # 'now' and 'floor' are sampled at the authority boundary, not supplied
+        # 'now' is a trusted clock callback sampled under the write lock; 'floor'
+        # is authenticated outside this module. Neither is supplied
         # by the observer. A monotonic persisted floor is not cross-domain proof.
-        if not tick(now) or not tick(floor):
+        if not callable(now) or not tick(floor):
             return None
         try:
             with closing(sqlite3.connect(self.uri, uri=True, timeout=3)) as db:
                 db.execute("PRAGMA synchronous=FULL")
                 db.execute("BEGIN IMMEDIATE")
-                head = db.execute("SELECT epoch,ordinal,clock_floor FROM anchor WHERE id=1").fetchone()
-                if not head or head[0] != self.epoch or head[1] < floor or head[1] >= 2**63-2 or now < head[2]:
+                try:
+                    sampled = now()
+                except Exception:
                     return None
-                if not apply(db):
+                if not tick(sampled):
+                    return None
+                head = db.execute("SELECT epoch,ordinal,clock_floor FROM anchor WHERE id=1").fetchone()
+                if not head or head[0] != self.epoch or head[1] < floor or head[1] >= 2**63-2 or sampled < head[2]:
+                    return None
+                if not apply(db,sampled):
                     return None
                 ordinal = head[1] + 1
-                db.execute("UPDATE anchor SET ordinal=?,clock_floor=? WHERE id=1", (ordinal, now))
+                db.execute("UPDATE anchor SET ordinal=?,clock_floor=? WHERE id=1", (ordinal, sampled))
                 db.commit()
                 return ordinal
         except sqlite3.Error:
@@ -69,9 +76,11 @@ class Authority:
     def grant(self, ticket, binding, begin_ms, end_ms, *, now, floor):
         # The authenticated operator/issuer, not the observer, calls this.
         if (not pin(ticket) or not pin(binding) or not tick(begin_ms) or not tick(end_ms)
-                or not tick(now) or not begin_ms <= now < end_ms):
+                or begin_ms >= end_ms):
             return None
-        def apply(db):
+        def apply(db, sampled):
+            if not begin_ms <= sampled < end_ms:
+                return False
             return db.execute("INSERT OR IGNORE INTO grants VALUES(?,?,?,?,0)",
                               (ticket,binding,begin_ms,end_ms)).rowcount == 1
         return self._transition(apply, now, floor)
@@ -84,12 +93,12 @@ class Authority:
         if type(phase) is not str or phase not in phases or not all(map(pin,(ticket,binding,challenge))):
             return None
         before, after = phases[phase]
-        def apply(db):
+        def apply(db, sampled):
             if not db.execute("INSERT OR IGNORE INTO seen VALUES(?)",(challenge,)).rowcount:
                 return False
             return db.execute(
                 "UPDATE grants SET phase=? WHERE ticket=? AND binding=? AND phase=? AND begin_ms<=? AND end_ms>?",
-                (after,ticket,binding,before,now,now)).rowcount == 1
+                (after,ticket,binding,before,sampled,sampled)).rowcount == 1
         return self._transition(apply, now, floor)
 
     def revoke(self, ticket, binding, *, now, floor):
@@ -98,7 +107,7 @@ class Authority:
         # not revoke issued OS I/O or publish an external result atomically.
         if not pin(ticket) or not pin(binding):
             return None
-        def apply(db):
+        def apply(db, sampled):
             return db.execute("UPDATE grants SET phase=4 WHERE ticket=? AND binding=? AND phase<3",
                               (ticket,binding)).rowcount == 1
         return self._transition(apply, now, floor)
