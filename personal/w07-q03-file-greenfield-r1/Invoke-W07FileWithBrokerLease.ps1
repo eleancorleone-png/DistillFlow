@@ -1,6 +1,49 @@
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'Shared-W07LaneLease.ps1')
 
+# Invoke-WriterR3-Successor.ps1 reports several failures as JSON, not
+# exceptions. Only propagate a veto here: a diagnostic cannot authenticate
+# terminal evidence, qualify FILE, or discharge a retained R1 lease.
+function Assert-W07R3WriterReturned {
+ [CmdletBinding()]
+ param([AllowEmptyCollection()][AllowNull()][object[]]$Rows)
+ $ErrorActionPreference='Stop'
+ if($null -eq $Rows -or $Rows.Count -ne 1 -or $Rows[0] -isnot [string]){
+  throw 'R3_WRITER_OUTCOME_INVALID'
+ }
+ $doc=$null
+ try{
+  # Use the actual single JSON object, not ConvertFrom-Json's pipeline
+  # unwrapping or its last-write-wins treatment of duplicate fields.
+  $doc=[System.Text.Json.JsonDocument]::Parse($Rows[0])
+  $row=[Collections.Generic.Dictionary[string,System.Text.Json.JsonElement]]::new([StringComparer]::Ordinal)
+  foreach($property in $doc.RootElement.EnumerateObject()){
+   $row.Add($property.Name,$property.Value)
+  }
+  $keys=@('status','sibling_write_event_count','native_started','native_exit',
+          'etl_write_events','process_corroborated_write_events','writer_attribution',
+          'audit_restored','sacl_restored','qualification')
+  if($row.Count -ne $keys.Count){throw 'shape'}
+  foreach($k in $keys){if(!$row.ContainsKey($k)){throw 'shape'}}
+  # These fields are diagnostic only. Check wire types, not thresholds.
+  foreach($name in @('sibling_write_event_count','etl_write_events','process_corroborated_write_events')){
+   if($row[$name].ValueKind -ne [System.Text.Json.JsonValueKind]::Null){
+    $null=$row[$name].GetInt32()
+   }
+  }
+  if($row['writer_attribution'].ValueKind -ne [System.Text.Json.JsonValueKind]::String){throw 'shape'}
+  $status=$row['status'].GetString()
+  $returned=$status -cmatch '\A(?:CAPTURE_EXIT_ZERO_EVIDENCE_PENDING|NO_RECORD_IN_FIXED_WINDOW|EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED|OBSERVED_WRITE_ACTOR_CORROBORATED_NOT_EXCLUSIVE)\z' -and
+    $row['native_started'].GetBoolean() -and $row['native_exit'].GetInt32() -eq 0 -and
+    $row['audit_restored'].GetBoolean() -and $row['sacl_restored'].GetBoolean() -and
+    !$row['qualification'].GetBoolean()
+ }catch{
+  # Never echo raw diagnostics or paths into an exception receipt.
+  throw 'R3_WRITER_OUTCOME_INVALID'
+ }finally{if($null -ne $doc){$doc.Dispose()}}
+ if(!$returned){throw 'R3_WRITER_HOLD'}
+}
+
 function Invoke-W07FileWithBrokerLease {
  [CmdletBinding()]
  param([Parameter(Mandatory)][string]$Root,
@@ -59,6 +102,7 @@ function Invoke-W07FileWithBrokerLease {
   Assert-W07LaneLease -Lease $lease @binding
   $writer=@(& $InvokePinnedWriter $lease)
   Assert-W07LaneLease -Lease $lease @binding
+  Assert-W07R3WriterReturned -Rows $writer
   # Read terminal evidence from the independently commissioned endpoint.
   # The writer's stdout/exit and the caller's request are not authority.
   $terminal=@(& $ReadIndependentTerminal $scope)

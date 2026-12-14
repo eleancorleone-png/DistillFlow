@@ -99,7 +99,7 @@ try{
     $s=Read-W07SlotJournal $lease.stream $id
     if($s.active.attempt -cne $batch -or $s.active.boot_binding -cne $boot -or $s.active.lane -cne 'Q03_FILE'){throw 'WRONG_HELD'}
     $counts.writer++
-    'ONE_BORROWED_WRITER_CALL'
+    '{"status":"CAPTURE_EXIT_ZERO_EVIDENCE_PENDING","sibling_write_event_count":1,"native_started":true,"native_exit":0,"etl_write_events":null,"process_corroborated_write_events":null,"writer_attribution":"UNVERIFIED","audit_restored":true,"sacl_restored":true,"qualification":false}'
  }
  throw 'MISSING_TERMINAL_ACCEPTED'
 }catch{if($_.Exception.Message -cne 'INDEPENDENT_TERMINAL_UNAVAILABLE'){throw}}

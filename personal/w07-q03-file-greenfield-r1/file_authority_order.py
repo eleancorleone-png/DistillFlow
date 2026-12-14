@@ -134,7 +134,8 @@ class Authority:
             return db.execute("INSERT OR IGNORE INTO effect_intent VALUES(?,?)",(ticket,after)).rowcount == 1
         return self._transition(consume,now,floor)
 
-    def read_held_once(self, ticket, binding, before, after, fd, size, digest, *, now, floor, same_object=None):
+    def read_held_once(self, ticket, binding, before, after, fd, size, digest, *, now, floor, same_object=None,
+                       finish_read=None):
         """Read an already authenticated dedicated read-only file descriptor.
 
         Provision this capability only inside the effect owner. This accepts
@@ -181,6 +182,10 @@ class Authority:
                 if os.read(fd,1) or h.digest()!=digest:
                     return False
                 if same_object is not None and same_object(fd) is not True:
+                    return False
+                # The owned receiver must close its descriptor before a
+                # verified_read can commit. A failed close burns the intent.
+                if finish_read is not None and finish_read(fd) is not True:
                     return False
                 sampled_after=now()
             except Exception:

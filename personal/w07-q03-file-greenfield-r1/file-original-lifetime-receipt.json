@@ -1,0 +1,35 @@
+{
+  "baseline": "3edc283c0833ddb02412044d3dd52093a3a058ca",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "scope": "temporary ordinary files and injected API responses only",
+  "regression": {
+    "python_unittest_passed": 36,
+    "including_new_lifetime_cases": 5,
+    "same_custody_cases_repeated_with_synthetic_ed25519_keys": 9
+  },
+  "fault_injection": {
+    "lender_close_unknown_after_duplicate": {
+      "before": "FAIL: OSError not raised, returned receiver-local handle",
+      "after": "PASS: HOLD, no second close or re-delivery"
+    },
+    "crt_adoption_failure": "single raw close, no descriptor close",
+    "revoked": "owned descriptor closed without reading",
+    "lost_receiver_close_response": "read intent retained, no verified digest, no replay",
+    "receiver_close_order": "before completion clock and digest commit"
+  },
+  "windows_apis_exercised": false,
+  "original_host": false,
+  "etw_started": false,
+  "real_etl_read": false,
+  "authority_commissioned": false,
+  "slot_changed": false,
+  "acceptance": false,
+  "sha256": {
+    "file_authority_order.py": "1b7ea698cb85ac93a506f5822a185798f9f86150fab116c7673aa788a19fc5fa",
+    "file_original_effect.py": "8450d7cbc3151adb2b9c8b13a1139499e94a01c16d8f29f74bb015f5f87bbe32",
+    "native_original_handoff.py": "9fcbb807a153a8ba50e8d9fe4f8dbd8df5927b9feff1e7c439fde2ad9d62dbcf",
+    "test_file_original_effect.py": "9514b34cd34876db11c7cafc403cabf7bf30e947cc8018867745c46b48f11f92",
+    "test_native_original_handoff.py": "d2daa0c4b91f83ec04db31023508cdb4aa7be90d6a39ef5ae8422f02b7f0861f"
+  }
+}

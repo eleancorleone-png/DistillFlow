@@ -2,6 +2,9 @@
 from contextlib import closing
 from dataclasses import replace
 import hashlib
+import ctypes
+import importlib.util
+from unittest.mock import MagicMock, patch
 import json
 import os
 from pathlib import Path
@@ -12,7 +15,8 @@ import tempfile
 import unittest
 
 from file_authority_order import Authority
-from file_original_effect import OriginalReadPin, _read_bound, read_original_once
+from file_original_effect import (OriginalReadPin, _read_bound, read_original_once,
+                                  _receive_once, consume_original_once)
 
 
 def p(n):
@@ -45,17 +49,13 @@ def consume_fixture_child():
     d = json.loads(sys.stdin.readline())
     a = Authority(d["db"], p(1))
     orig = fixture_pin(d["vol"], bytes.fromhex(d["id"]), d["size"], bytes.fromhex(d["sha"]))
+    args = a, p(2), orig, p(5), p(6), d["reader"]
     if os.name == "nt":
-        import msvcrt
-        fd = msvcrt.open_osfhandle(d["reader"], os.O_RDONLY | os.O_BINARY)
+        result = consume_original_once(*args, now=lambda: 4, floor=2)
     else:
-        fd = d["reader"]
-    try:
-        result = effect(a, orig, fd)
-        offset = os.lseek(fd, 0, os.SEEK_CUR)
-    finally:
-        os.close(fd)
-    print(json.dumps([result, offset]))
+        result = _receive_once(*args, now=lambda: 4, floor=2, adopt=lambda fd: fd,
+                               close_raw=None, sample=identity, close_fd=os.close)
+    print(json.dumps(result))
 
 
 class OriginalEffect(unittest.TestCase):
@@ -138,11 +138,92 @@ class OriginalEffect(unittest.TestCase):
         self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
         self.assertEqual(self.rows(), [])
 
+
+    def receive_duplicate(self, close_fd, *, now=lambda:4):
+        fd = os.dup(self.fd)
+        return _receive_once(self.a, p(2), self.pin, p(5), p(6), fd, now=now, floor=2,
+                             adopt=lambda h:h, close_raw=self.fail, sample=identity,
+                             close_fd=close_fd)
+
+    def test_owned_close_precedes_completion_clock_and_commit(self):
+        events = []
+
+        def close(fd):
+            os.close(fd)
+            events.append("closed")
+
+        def clock():
+            events.append("clock")
+            return 4
+
+        self.assertEqual(self.receive_duplicate(close, now=clock), 4)
+        self.assertEqual(events, ["clock", "clock", "closed", "clock"])
+        self.assertEqual(self.rows(), [(self.pin.binding(), self.pin.size, self.pin.digest)])
+
+    def test_uncertain_close_preserves_intent_without_verified_read(self):
+        closes = []
+
+        def ambiguous(fd):
+            os.close(fd)
+            closes.append(fd)
+            raise OSError("synthetic lost close response")
+
+        with self.assertRaisesRegex(OSError, "RECEIVER_CLOSE_UNKNOWN"):
+            self.receive_duplicate(ambiguous)
+        self.assertEqual(len(closes), 1)
+        self.assertEqual(self.rows(), [])
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), self.pin.size)
+        os.lseek(self.fd, 0, os.SEEK_SET)
+        self.assertIsNone(effect(Authority(self.db, p(1)), self.pin, self.fd))
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_revocation_closes_owned_descriptor_without_io(self):
+        self.assertEqual(self.a.revoke(p(2), self.pin.binding(), now=lambda:3, floor=2), 3)
+        close = MagicMock(side_effect=os.close)
+        self.assertIsNone(self.receive_duplicate(close))
+        close.assert_called_once()
+        self.assertEqual(self.rows(), [])
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_adoption_failure_closes_raw_handle_only_once(self):
+        for known, reason in ((1, "ADOPTION_FAILED"), (0, "ADOPTION_CLOSE_UNKNOWN")):
+            with self.subTest(reason=reason):
+                close = MagicMock(return_value=known)
+                with self.assertRaisesRegex(OSError, reason):
+                    _receive_once(self.a, p(2), self.pin, p(5), p(6), 1234,
+                                  now=self.fail, floor=2, adopt=MagicMock(side_effect=OSError),
+                                  close_raw=close, sample=self.fail, close_fd=self.fail)
+                close.assert_called_once_with(1234)
+
+    def test_lender_refuses_uncertain_close_after_duplication(self):
+        # Isolate the actual Python lender's control flow with no Win32 calls.
+        spec = importlib.util.spec_from_file_location("isolated_lender",
+                Path(__file__).with_name("native_original_handoff.py"))
+        module = importlib.util.module_from_spec(spec)
+        with patch.object(ctypes, "WinDLL", create=True, return_value=MagicMock()):
+            spec.loader.exec_module(module)
+        expected = (1, bytes([7])*16)
+        module.process_id = lambda h: os.getpid()+1
+        module.inspect_original = lambda h: expected
+        module.reopen = lambda *args: 101
+        module.last_error = lambda: OSError("synthetic lender close")
+        module.close_handle = MagicMock(return_value=0)
+
+        def duplicate(source, original, target, out, rights, inherit, options):
+            ctypes.cast(out, ctypes.POINTER(ctypes.c_void_p))[0] = 202
+            return 1
+
+        module.duplicate = MagicMock(side_effect=duplicate)
+        with self.assertRaisesRegex(OSError, "LENDER_READER_CLOSE_UNKNOWN"):
+            module.lend_original_readonly(900, 901, expected)
+        module.duplicate.assert_called_once()
+        module.close_handle.assert_called_once_with(101)
+
     def test_separate_process_read_retains_producer_cursor(self):
         os.lseek(self.fd, 5, os.SEEK_SET)
         with self.original.open("rb", buffering=0) as posix_reader:
             kwargs = {} if os.name == "nt" else {"pass_fds": (posix_reader.fileno(),)}
-            with subprocess.Popen([sys.executable, "-B", __file__, "--fixture-child"],
+            with subprocess.Popen([sys.executable, "-B", "-E", "-s", "-S", __file__, "--fixture-child"],
                                   text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.PIPE, **kwargs) as child:
                 try:
@@ -161,7 +242,7 @@ class OriginalEffect(unittest.TestCase):
                         child.kill()
                         child.wait()
                 self.assertEqual(child.returncode, 0, err)
-                self.assertEqual(json.loads(out), [4, self.pin.size])
+                self.assertEqual(json.loads(out), 4)
         self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
         self.assertEqual(self.rows(), [(self.pin.binding(), self.pin.size, self.pin.digest)])
 

@@ -64,6 +64,11 @@ def lend_original_readonly(held_original,target_process,expected):
         out=w.HANDLE()
         if not duplicate(current_process(),read_handle,target_process,c.byref(out),FILE_GENERIC_READ,False,0):
             raise last_error()
+        if not out.value or out.value == INVALID:
+            raise OSError("RECEIVER_HANDLE_UNKNOWN_NO_RETRY")
         return out.value
     finally:
-        close_handle(read_handle)
+        # Even after duplication, never report success if producer cleanup
+        # is uncertain. The receiver-local value must not be closed here.
+        if not close_handle(read_handle):
+            raise OSError("LENDER_READER_CLOSE_UNKNOWN_NO_RETRY") from last_error()

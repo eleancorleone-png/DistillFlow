@@ -1,0 +1,68 @@
+{
+  "baseline": "3edc283c0833ddb02412044d3dd52093a3a058ca",
+  "environment": "Linux x64 PowerShell 7.6.8; isolated R1 portable opener",
+  "before": "R3_HOLD_REACHED_READER with the archived CANDIDATE_HOLD_NO_RETRY wrapper as inert input to the new fixture on the unpatched broker. No production result inferred.",
+  "source": "../../.handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/single-synthetic-attempt-result.json",
+  "historical_wrapper_data_matched": true,
+  "writer_status_literals_checked": [
+    "CAPTURE_EXIT_ZERO_EVIDENCE_PENDING",
+    "NO_RECORD_IN_FIXED_WINDOW",
+    "EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED",
+    "OBSERVED_WRITE_ACTOR_CORROBORATED_NOT_EXCLUSIVE"
+  ],
+  "terminal": {
+    "actual_etl_read": false,
+    "etw_started": false,
+    "fixture_only": true,
+    "immutable_scope_checked_at_three_ports": true,
+    "lease_drift_refused_before_read": true,
+    "malformed_pins_preserved_held": 5,
+    "matching_fixture_appended_settled": true,
+    "missing_terminal_preserved_held": true,
+    "production_terminal_bound": false,
+    "r3_cross_lane_holds": 54,
+    "r3_observations_not_terminal": 3,
+    "r3_vetoes": 18,
+    "unready_endpoint_prevented_reservation": true,
+    "verifier_denial_preserved_held": true,
+    "verifier_drift_preserved_held": true,
+    "wrong_attempt_preserved_held": true
+  },
+  "shared": {
+    "acceptance": false,
+    "cross_process_busy": 9,
+    "etw_started": false,
+    "fixture_only": true,
+    "lanes": 3,
+    "real_slot_touched": false,
+    "stale_scope": 9,
+    "synthetic_settlements": 2,
+    "unresolved_held_preserved": true,
+    "wrong_lane": 6
+  },
+  "outer": {
+    "blocked_contenders": 6,
+    "busy_before_endpoint": true,
+    "etw_started": false,
+    "held_preserved": true,
+    "invalid_bindings_refused": 3,
+    "parked_reads": 3,
+    "production_writer_invoked": false,
+    "real_slot_touched": false,
+    "repeat_rejected": true,
+    "scoped_fixture_only": true,
+    "single_borrowed_writer_call": true,
+    "unverified_grant_did_not_mutate": true,
+    "wrong_pins_refused": 3
+  },
+  "windows_run": false,
+  "real_writer_loaded": false,
+  "acceptance": false,
+  "sha256": {
+    "Invoke-WriterR3-Successor.ps1": "47cff21ff9c341ec159aa0813aa74bf614cdfde56edb378ea89dc870b2240dbb",
+    "Invoke-W07FileWithBrokerLease.ps1": "20a0711b89bc14c032cf038e03f334246de8de4103f52e14774c5e189e03794c",
+    "Test-W07FileTerminalSettlement.ps1": "0de0e7eb055395ec6852a6bba31d5423d8b40ec103b232c9a191913df9194954",
+    "Test-W07FileWithBrokerLease.ps1": "b212ed1749cc64c7c966852706663dc6d537d536488db35378fcaa54d4f8e9b1",
+    "replay_file_offline.py": "883a4911e377db7b4b972f843bd8fdd22b4544288ca36c6260612fa6b5ab55a6"
+  }
+}

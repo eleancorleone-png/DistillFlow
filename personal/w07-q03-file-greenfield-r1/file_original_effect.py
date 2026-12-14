@@ -41,7 +41,7 @@ class OriginalReadPin:
                       + self.attempt + self.generation + self.lease + fields).digest()
 
 
-def _read_bound(authority, ticket, admitted, before, after, fd, *, now, floor, sample):
+def _read_bound(authority, ticket, admitted, before, after, fd, *, now, floor, sample, finish_read=None):
     if type(admitted) is not OriginalReadPin or not callable(sample):
         return None
     try:
@@ -57,7 +57,7 @@ def _read_bound(authority, ticket, admitted, before, after, fd, *, now, floor, s
     # this invocation cannot be reissued for another object under that intent.
     return authority.read_held_once(ticket, binding, before, after, fd,
                                     admitted.size, admitted.digest, now=now, floor=floor,
-                                    same_object=same_original)
+                                    same_object=same_original, finish_read=finish_read)
 
 
 def read_original_once(authority, ticket, admitted, before, after, fd, *, now, floor):
@@ -77,3 +77,65 @@ def read_original_once(authority, ticket, admitted, before, after, fd, *, now, f
 
     return _read_bound(authority, ticket, admitted, before, after, fd,
                        now=now, floor=floor, sample=sample)
+
+
+def _receive_once(authority, ticket, admitted, before, after, handle, *,
+                  now, floor, adopt, close_raw, sample, close_fd):
+    """Internal lifetime seam; the approved receiver supplies all operations."""
+    if type(handle) is not int or not 0 < handle < 2**63:
+        raise ValueError("a transferred receiver-local handle is required")
+    try:
+        fd = adopt(handle)
+    except OSError as error:
+        # A reported CRT failure returned no descriptor. The raw handle
+        # remains ours. Never use this path after a successful conversion.
+        if not close_raw(handle):
+            raise OSError("ADOPTION_CLOSE_UNKNOWN_NO_RETRY") from error
+        raise OSError("ADOPTION_FAILED_NO_RETRY") from error
+
+    pending = True
+    confirmed = False
+
+    def finish(descriptor):
+        nonlocal pending, confirmed
+        if not pending or descriptor != fd:
+            return False
+        pending = False  # even an ambiguous close must never be repeated
+        confirmed = close_fd(fd) is None  # os.close returns None on success
+        return confirmed
+
+    try:
+        result = _read_bound(authority, ticket, admitted, before, after, fd,
+                             now=now, floor=floor, sample=sample, finish_read=finish)
+    finally:
+        # Revocation, mismatched delivery and errors before the final
+        # in-transaction barrier also consume the owned descriptor.
+        if pending:
+            finish(fd)
+    if not confirmed:
+        raise OSError("RECEIVER_CLOSE_UNKNOWN_NO_RETRY")
+    return result
+
+
+def consume_original_once(authority, ticket, admitted, before, after,
+                          receiver_handle, *, now, floor):
+    """Consume one authenticated dedicated Windows handle, not a caller PID.
+
+    Ownership transfers on entry for a valid Windows delivery. The caller
+    must never close or reuse it, even on HOLD or an exception. Do not call
+    this on a borrowed anchor. A returned ordinal is local only.
+    """
+    if os.name != "nt":
+        raise OSError("WINDOWS_RECEIVER_REQUIRED")
+    import msvcrt
+    from native_original_handoff import close_handle, inspect_original
+
+    def adopt(h):
+        return msvcrt.open_osfhandle(h, os.O_RDONLY | os.O_BINARY | os.O_NOINHERIT)
+
+    def sample(fd):
+        return inspect_original(msvcrt.get_osfhandle(fd))
+
+    return _receive_once(authority, ticket, admitted, before, after, receiver_handle,
+                         now=now, floor=floor, adopt=adopt, close_raw=close_handle,
+                         sample=sample, close_fd=os.close)

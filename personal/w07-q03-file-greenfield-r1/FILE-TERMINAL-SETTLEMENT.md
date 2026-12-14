@@ -5,3 +5,11 @@ Existing `CustodyAssembler`, BR004 native receipt readback, and R3 retained-orig
 The broker passes an immutable attempt scope to readiness, grant and terminal endpoints. Terminal proof/readback pins must be scalar 64-character nonzero hexadecimal strings, not coerced values. These checks shape the request and response; they do not authenticate an endpoint or its evidence.
 
 Run the isolated fixture with PowerShell 7: `pwsh -NoProfile -File ./Invoke-W07FileTerminalFixture.ps1` on Windows, or add `-PortableFixture` on Linux. The Linux fixture substitutes only the Windows slot opener and exercises the real parked admission checks and underlying R1 journal transitions. Its [receipt](./file-terminal-scope-fixture-receipt.json) does not certify Windows sharing, endpoint commissioning, capture, or acceptance.
+
+## R3 borrower outcome propagation
+
+The R3 successor catches some errors and emits its single JSON diagnostic rather than throwing. The broker now vetoes missing, multiple, malformed, held, unstarted, nonzero-exit, self-qualifying or cleanup-uncertain results after rechecking the same R1 loan and before requesting terminal evidence. Return the pinned writer's JSON line unchanged through the internal writer port. An unrecognized return shape cannot settle the slot.
+
+The only diagnostic states that can continue to **independent verification** are `CAPTURE_EXIT_ZERO_EVIDENCE_PENDING`, `NO_RECORD_IN_FIXED_WINDOW`, `EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED`, and `OBSERVED_WRITE_ACTOR_CORROBORATED_NOT_EXCLUSIVE`. No event count, attribution or diagnostic status is a substitute for independent evidence. A veto leaves durable HELD for the original attempt and bars new Q02, FILE and RT claims until separately reconciled. This is not authorization to retry or to run the native diagnostic.
+
+The terminal fixture reuses the public [historical R3 wrapper](../../.handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/single-synthetic-attempt-result.json) as data and constructs disposable synthetic outcomes. It never loads the R3 writer, edits audit policy, starts tracing or applies a production route. See [isolated test results](./file-r3-return-receipt.json).

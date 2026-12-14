@@ -32,7 +32,7 @@ def parent():
             exact=inspect_original(a)
             assert exact!=wrong_id
             assert os.lseek(anchor.fileno(),5,os.SEEK_SET)==5
-            with subprocess.Popen([sys.executable,"-B",__file__,"--child"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+            with subprocess.Popen([sys.executable,"-B","-E","-s","-S",__file__,"--child"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                    stderr=subprocess.PIPE,text=True,creationflags=subprocess.CREATE_NO_WINDOW) as proc:
                 try: lend_original_readonly(a,int(proc._handle),wrong_id)
                 except ValueError: pass

@@ -19,7 +19,9 @@ $before=(Get-FileHash -LiteralPath $slot).Hash
 try{Invoke-W07FileWithBrokerLease @p -ConfirmCommissionedTerminal {'NOT_BOUND'} -VerifyAndConsumeQualifiedGrant {throw 'must not consume'} -InvokePinnedWriter {throw 'must not run'} -ReadIndependentTerminal {} -VerifyProtectedSameRunTerminal {};throw 'unready endpoint was not refused'}catch{if($_.Exception.Message -cne 'TERMINAL_ENDPOINT_NOT_READY'){throw}}
 if((Get-FileHash -LiteralPath $slot).Hash -cne $before){throw 'unready endpoint changed slot'}
 $fakeGrant={ 'ADMITTED_AND_CONSUMED_FOR_EXACT_SCOPE' }
-$noEffectWriter={ param($lease) 'ordinary synthetic writer result' }
+# Synthetic wire examples only. No writer or ETW API is called.
+$pendingR3='{"status":"CAPTURE_EXIT_ZERO_EVIDENCE_PENDING","sibling_write_event_count":1,"native_started":true,"native_exit":0,"etl_write_events":null,"process_corroborated_write_events":null,"writer_attribution":"UNVERIFIED","audit_restored":true,"sacl_restored":true,"qualification":false}'
+$noEffectWriter={ param($lease) $pendingR3 }
 $verifier={param($lease,$terminal) $lease.attempt -ceq $terminal.attempt}
 try{Invoke-W07FileWithBrokerLease @p -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {} -VerifyProtectedSameRunTerminal {throw 'must not verify absent proof'};throw 'missing rejection'}catch{if($_.Exception.Message -cne 'INDEPENDENT_TERMINAL_UNAVAILABLE'){throw}}
 if(@(Get-Content -LiteralPath $slot).Count -ne 2){throw 'missing terminal changed HELD'}
@@ -36,6 +38,69 @@ function New-IsolatedCase {
 }
 $pinProof={ param($scope)
  $v=@{};foreach($k in $scope.Keys){$v[$k]=$scope[$k]};$v['terminal_proof']='C'*64;$v['protected_original_readback']='D'*64;return $v
+}
+# Exact public historical wrapper metadata from single-synthetic-attempt-result.json.
+# Use it as data only. A reported failure is a veto, not an alternate verifier.
+$heldR3='{"status":"CANDIDATE_HOLD_NO_RETRY","sibling_write_event_count":1,"native_started":true,"native_exit":6,"etl_write_events":null,"process_corroborated_write_events":null,"writer_attribution":"UNVERIFIED","audit_restored":true,"sacl_restored":true,"qualification":false}'
+$badWriters=@(
+ @{name='historic-hold';emit={ $heldR3 }},
+ @{name='restoration';emit={ $pendingR3.Replace('CAPTURE_EXIT_ZERO_EVIDENCE_PENDING','RESTORATION_UNCONFIRMED_NO_RETRY') }},
+ @{name='uncertain';emit={ $pendingR3.Replace('CAPTURE_EXIT_ZERO_EVIDENCE_PENDING','EXECUTION_HELD_NO_RETRY') }},
+ @{name='postcondition';emit={ $pendingR3.Replace('CAPTURE_EXIT_ZERO_EVIDENCE_PENDING','POSTCONDITION_EVIDENCE_HOLD') }},
+ @{name='unstarted';emit={ $pendingR3.Replace('"native_started":true','"native_started":false') }},
+ @{name='nonzero';emit={ $pendingR3.Replace('"native_exit":0','"native_exit":6') }},
+ @{name='coerced';emit={ $pendingR3.Replace('"native_exit":0','"native_exit":"0"') }},
+ @{name='coerced-bool';emit={ $pendingR3.Replace('"native_started":true','"native_started":"true"') }},
+ @{name='audit';emit={ $pendingR3.Replace('"audit_restored":true','"audit_restored":false') }},
+ @{name='sacl';emit={ $pendingR3.Replace('"sacl_restored":true','"sacl_restored":false') }},
+ @{name='self-certification';emit={ $pendingR3.Replace('"qualification":false','"qualification":true') }},
+ @{name='unexpected';emit={ $pendingR3.Replace('CAPTURE_EXIT_ZERO_EVIDENCE_PENDING','UNKNOWN') }},
+ @{name='missing';emit={ $pendingR3.Replace('"native_exit":0,','') }},
+ @{name='duplicate';emit={ $pendingR3.Replace('"native_exit":0','"native_exit":6,"native_exit":0') }},
+ @{name='array';emit={ '['+$pendingR3+']' }},
+ @{name='extra-row';emit={ $heldR3; $pendingR3 }},
+ @{name='malformed';emit={ 'broken' }},
+ @{name='empty';emit={}}
+)
+$heldDenials=0
+foreach($case in $badWriters){
+ $trial=New-IsolatedCase
+ try{
+  Invoke-W07FileWithBrokerLease @trial -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $case.emit -ReadIndependentTerminal {throw 'R3_HOLD_REACHED_READER'} -VerifyProtectedSameRunTerminal {throw 'R3_HOLD_REACHED_VERIFIER'}
+  throw ('R3_VETO_MISSING '+$case.name)
+ }catch{if($_.Exception.Message -cnotmatch '\AR3_WRITER_(HOLD|OUTCOME_INVALID)\z'){throw}}
+ $path=Join-Path $trial.Root 'w07-etw.slot'
+ foreach($lane in @('Q02','Q03_FILE','Q03_RT')){
+  $other=$null
+  try{
+   $other=Enter-W07CaptureSlot $path $id $lane ('6'*32) ('7'*32)
+   throw 'R3_FAILURE_DID_NOT_KEEP_HELD'
+  }catch{
+   if($_.Exception.Message -cne 'PREVIOUS_ATTEMPT_UNRESOLVED'){throw}
+   $heldDenials++
+  }finally{if($null -ne $other){Exit-W07CaptureSlot $other}}
+ }
+ $lines=@(Get-Content -LiteralPath $path)
+ if($lines.Count -ne 2 -or $lines[1] -cne "HELD Q03_FILE $boot $batch"){throw 'R3_VETO_CHANGED_JOURNAL'}
+}
+# No 4663 observation is needed to reach the independent terminal check.
+# Even a corroborated diagnostic cannot settle without independent evidence.
+$observations=@(
+ @{status='NO_RECORD_IN_FIXED_WINDOW';events=0;actors=0;attribution='UNVERIFIED'},
+ @{status='EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED';events=1;actors=0;attribution='UNVERIFIED'},
+ @{status='OBSERVED_WRITE_ACTOR_CORROBORATED_NOT_EXCLUSIVE';events=1;actors=1;attribution='OBSERVED_ACTOR_ONLY'}
+)
+foreach($observed in $observations){
+ $trial=New-IsolatedCase
+ $row=$pendingR3|ConvertFrom-Json -AsHashtable
+ $row.status=$observed.status;$row.etl_write_events=$observed.events
+ $row.process_corroborated_write_events=$observed.actors;$row.writer_attribution=$observed.attribution
+ $wire=$row|ConvertTo-Json -Compress
+ try{
+  Invoke-W07FileWithBrokerLease @trial -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter { $wire } -ReadIndependentTerminal {} -VerifyProtectedSameRunTerminal {throw 'R3_NOT_A_TERMINAL'}
+  throw 'R3_OBSERVATION_SETTLED'
+ }catch{if($_.Exception.Message -cne 'INDEPENDENT_TERMINAL_UNAVAILABLE'){throw}}
+ if(@(Get-Content -LiteralPath (Join-Path $trial.Root 'w07-etw.slot')).Count -ne 2){throw 'R3_OBSERVATION_CHANGED_JOURNAL'}
 }
 $wrong=New-IsolatedCase
 try{Invoke-W07FileWithBrokerLease @wrong -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {param($s) $v=& $pinProof $s;$v.attempt='4'*32;$v} -VerifyProtectedSameRunTerminal {throw 'cross-run should be refused before verifier'};throw 'mismatch was accepted'}catch{if($_.Exception.Message -cne 'TERMINAL_SCOPE_MISMATCH'){throw}}
@@ -101,4 +166,4 @@ $out=Invoke-W07FileWithBrokerLease @good -ConfirmCommissionedTerminal {
  param($s) & $assertPinned $s; & $pinProof $s
 } -VerifyProtectedSameRunTerminal $verifier
 if($out.terminal_disposition -cne 'SETTLED_BY_VERIFIED_TERMINAL' -or $out.acceptance -or @(Get-Content -LiteralPath (Join-Path $good.Root 'w07-etw.slot')).Count -ne 3){throw 'qualified fixture did not settle'}
-[ordered]@{fixture_only=$true;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
+[ordered]@{fixture_only=$true;r3_vetoes=$badWriters.Count;r3_cross_lane_holds=$heldDenials;r3_observations_not_terminal=$observations.Count;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress

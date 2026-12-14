@@ -135,7 +135,11 @@ print(json.dumps({'passed': r.testsRun}))
         if (outer["parked_reads"], outer["blocked_contenders"],
                 outer["invalid_bindings_refused"], outer["wrong_pins_refused"]) != (3, 6, 3, 3):
             raise RuntimeError("Incomplete interlock fixture")
-        if result["terminal"]["malformed_pins_preserved_held"] != 5:
+        terminal = result["terminal"]
+        if (terminal["r3_vetoes"], terminal["r3_cross_lane_holds"],
+                terminal["r3_observations_not_terminal"]) != (18, 54, 3):
+            raise RuntimeError("Incomplete R3 borrower outcome matrix")
+        if terminal["malformed_pins_preserved_held"] != 5:
             raise RuntimeError("Incomplete terminal fixture")
     # Emit only after all children and disposable-directory cleanup succeeded.
     print(json.dumps(result, sort_keys=True))
