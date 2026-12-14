@@ -1,0 +1,34 @@
+{
+  "task": "Q03-FILE-GREENFIELD-NATIVE-E2",
+  "input": "8833e82f6f23b46d23876fc15f7c71c8b3d8e1b5",
+  "requested_reviewers": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "actual": "unverified"
+  },
+  "frozen_e2_git_blob": "ec26f24503b26c1b858d85703ea12175e68f5edb",
+  "frozen_e2_sha256": "2aef0a4b1b10503e3dfa53e84a02cece20896b8d2e201360ac4ab9cbf9e23dad",
+  "native_windows_checks": {
+    "frozen_source_verified": true,
+    "amd64_abi_compiled": true,
+    "sdk": "10.0.22621.0",
+    "selftest_output": "synthetic_total=430 failures=0 native=not_run qualified=false",
+    "abi_object_hash": "FEDE5DEF0E5242C9364300D37E7293025B83FEBD394C0A675E0AEB63FF6A1F5D",
+    "fixture_hash": "2947FC339FAFA06D523A6AC76C39249A468B4CDBE04B8370626D3D629D88C7A3",
+    "no_etw_imports": true,
+    "etw_started": false
+  },
+  "metadata_gate_synthetic": {
+    "passed": 24,
+    "synthetic": true,
+    "native_etw": false,
+    "acceptance": false,
+    "release": false
+  },
+  "dispatch_authority": "UNBOUND",
+  "e1_integration": "UNBOUND",
+  "protected_custody_and_independent_original_reader": "UNBOUND",
+  "etw_started": false,
+  "old_slot_changed": false,
+  "acceptance": false
+}
