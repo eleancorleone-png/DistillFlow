@@ -1,0 +1,9 @@
+# FILE local authority ordering core
+
+This implements a transactional authority-side state machine, not a readback verifier. With sole ownership of an intact SQLite database it serializes one borrow, one read admission and one final decision per exact grant. If revocation wins against read admission, no admission is issued. If revocation wins against the final decision, no success decision is issued even though bytes might have been read. The record prevents a second read admission after process reopening. An unknown response is not retried; this module supplies no automatic reconciliation or replay.
+
+Reproduce in a fresh workspace: `python -B -m unittest -v test_file_authority_order`. The tests use temporary databases and no real credentials.
+
+The returned SQLite ordinal is an internal event number, **not** BR003 TrustedCut.ordinal. Do not change the authority head for BORROW/before/after by forwarding that number. Production still needs independently admitted signing custody, authenticated authority/operator calls, a stable trusted cut and external continuity pin, server-side canonical challenge recomputation and a fresh trusted clock sample at the effect boundary. Current `now` and `floor` are isolated-test inputs from the authority caller. The DB cannot detect a common rollback by itself. [SQLite transaction semantics](https://sqlite.org/lang_transaction.html).
+
+A local transaction does not wrap ReadFile or downstream publication. START can commit, then revocation can commit, then OS read can occur. Final decision can commit before external publication. The existing Ed25519 status verifier cannot close either gap. Keep BR004 as observation-only; the next product step is an authenticated owner of the read/publication effect that enforces revocation ordering and never hands unsupported grants to SCM. No service, key, authorization root, actual original read, or capture has been activated.

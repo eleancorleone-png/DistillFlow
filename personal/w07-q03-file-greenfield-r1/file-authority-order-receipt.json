@@ -1,0 +1,19 @@
+{
+  "baseline": "ef77e331564e962d140f4517cef4dc5204318c89",
+  "state": "EXECUTED_SOFTWARE_CORE_ONLY",
+  "windows_original": true,
+  "exit": 0,
+  "tests": 8,
+  "python": "3.11.9",
+  "sqlite": "3.45.1",
+  "source_sha256": "FC4B34A414C2ECB970657D933F2CBA921FD31CFD0473510E7EDF91D1A7AC5CB3",
+  "test_sha256": "946083D74CC6F3C4E52FF81E12CA18DF51D0872E3F20BD462487A01171EF6701",
+  "live_signer_enrolled": false,
+  "production_endpoint_deployed": false,
+  "effect_order_proven": false,
+  "capture_started": false,
+  "requested_review_model": "gpt-6.3-astra",
+  "requested_reasoning": "high",
+  "claimed_independent_control": false,
+  "stdout": "test_epoch_expiry_clock_and_missing_store (test_file_authority_order.Checks.test_epoch_expiry_clock_and_missing_store) ... ok\ntest_no_reprovision (test_file_authority_order.Checks.test_no_reprovision) ... ok\ntest_revoked_after_read_admission (test_file_authority_order.Checks.test_revoked_after_read_admission) ... ok\ntest_revoked_before_read (test_file_authority_order.Checks.test_revoked_before_read) ... ok\ntest_single_atomic_admission_and_revoke (test_file_authority_order.Checks.test_single_atomic_admission_and_revoke) ... ok\ntest_success_and_no_replay (test_file_authority_order.Checks.test_success_and_no_replay) ... ok\ntest_waiting_reads_do_not_start_again_after_reopen (test_file_authority_order.Checks.test_waiting_reads_do_not_start_again_after_reopen) ... ok\ntest_wrong_scope_and_replayed_challenge (test_file_authority_order.Checks.test_wrong_scope_and_replayed_challenge) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.375s\n\nOK\n3.11.9 3.45.1\nFC4B34A414C2ECB970657D933F2CBA921FD31CFD0473510E7EDF91D1A7AC5CB3\n946083D74CC6F3C4E52FF81E12CA18DF51D0872E3F20BD462487A01171EF6701\n"
+}
