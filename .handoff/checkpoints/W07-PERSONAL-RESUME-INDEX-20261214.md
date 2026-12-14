@@ -164,3 +164,5 @@
 - [Single FILE diagnostic preparation](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-preflight.json): exact package staged, process-lifetime and write-observation checks tested without capture. No shared production anchor was created, no audit was changed, and only the separately authorized diagnostic could be attempted after recheck.
 
 - [Q03 FILE last approved attempt](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-result.json): stopped at read-only scheduler preflight before obtaining the slot, turning on auditing or launching ETW. Non-executable Scheduled Task action handling corrected and verified read-only. No retry; writer unverified.
+
+- [Q03 FILE one approved retry](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/retry-result.json): inherited sibling 4663 matched; native process exited at the deadline guard before any ETW start because .NET 11 and Win32 clocks diverged. Original-host clock-only fix validated; no capture rerun. Audit restored, shared reservation preserved without settlement.

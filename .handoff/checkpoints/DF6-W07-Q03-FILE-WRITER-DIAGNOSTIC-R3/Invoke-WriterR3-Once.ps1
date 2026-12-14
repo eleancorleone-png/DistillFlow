@@ -66,6 +66,19 @@ $sha1=[Security.Cryptography.SHA1]::Create()
 try{$helperGit=[Convert]::ToHexString($sha1.ComputeHash([byte[]]($header+$helperBytes)))}finally{$sha1.Dispose()}
 if($helperGit -ne 'C7CDC0097FBC80AA44EEAA1E4E82945DF5331B4A'){throw 'Pinned lookup helper mismatch'}
 . ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($helperBytes)))
+# Win32 child uses GetTickCount64. On .NET 11 Environment.TickCount64
+# instead excludes suspended time; never mix it with the native deadline.
+if(-not ('DistillFlow.W07.NativeClockR3' -as [type])){
+ Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+namespace DistillFlow.W07 {
+  public static class NativeClockR3 {
+    [DllImport("kernel32.dll")] public static extern ulong GetTickCount64();
+  }
+}
+'@
+}
+function Get-W07NativeTick { return [DistillFlow.W07.NativeClockR3]::GetTickCount64() }
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
 if(!([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'Admitted diagnostic token required'}
 $img=Get-Item -LiteralPath $ImagePath -Force
@@ -204,8 +217,8 @@ try{
  $reauthAge=([DateTimeOffset]::UtcNow-$issue).TotalSeconds
  if($reauthAge -lt 0 -or $reauthAge -gt 180){throw 'Coordination receipt has expired before audit transition'}
  if((Read-Audit) -ne 'disabled'){throw 'Audit baseline changed immediately before transition'}
- $deadline=[Environment]::TickCount64+9000
- $auditDeadline=[Diagnostics.Stopwatch]::StartNew()
+ $auditStart=Get-W07NativeTick
+ $deadline=$auditStart+9000
  $auditAttempt=$true
  & $audit /set "/subcategory:$id" /success:enable | Out-Null
  if($LASTEXITCODE -ne 0 -or (Read-Audit) -ne 'success'){throw 'Success-only change ownership not confirmed'}
@@ -224,18 +237,18 @@ try{
    [IO.Path]::GetFileName($_.image) -eq [IO.Path]::GetFileName($proc.MainModule.FileName)
   })
   $pos=$matching.Count
-  if($pos -eq 0 -and $auditDeadline.ElapsedMilliseconds -lt 2500){Start-Sleep -Milliseconds 150}
- }while($pos -eq 0 -and $auditDeadline.ElapsedMilliseconds -lt 2500)
- if($pos -lt 1 -or $auditDeadline.ElapsedMilliseconds -ge 3000){throw 'Inherited sibling 4663 not validated in budget; no ETW start'}
+  if($pos -eq 0 -and ((Get-W07NativeTick)-$auditStart) -lt 2500){Start-Sleep -Milliseconds 150}
+ }while($pos -eq 0 -and ((Get-W07NativeTick)-$auditStart) -lt 2500)
+ if($pos -lt 1 -or ((Get-W07NativeTick)-$auditStart) -ge 3000){throw 'Inherited sibling 4663 not validated in budget; no ETW start'}
  ConvertTo-Json -InputObject @($matching|ForEach-Object xml) -Compress | Set-Content -LiteralPath (Join-Path $root 'sibling-event.private.json') -Encoding UTF8
  $imageHold=[IO.File]::Open($img.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
- if((Get-FileHash -InputStream $imageHold -Algorithm SHA256).Hash -ne $expected -or $auditDeadline.ElapsedMilliseconds -ge 3000){throw 'Prelaunch held-image hash or time budget failed'}
+ if((Get-FileHash -InputStream $imageHold -Algorithm SHA256).Hash -ne $expected -or ((Get-W07NativeTick)-$auditStart) -ge 3000){throw 'Prelaunch held-image hash or time budget failed'}
  $nativeOut=Join-Path $root 'native-stdout.private.txt'
  $nativeErr=Join-Path $root 'native-stderr.private.txt'
  $phase='start_attempt'
  $p=Start-Process -FilePath $img.FullName -WorkingDirectory $fixture -WindowStyle Hidden -PassThru -ArgumentList @('--explicit-synthetic-file-writer-r3',$ApprovedBatch,[string]$deadline) -RedirectStandardOutput $nativeOut -RedirectStandardError $nativeErr
  $started=$true
- $remaining=10000-[int]$auditDeadline.ElapsedMilliseconds
+ $remaining=10000-[int]((Get-W07NativeTick)-$auditStart)
  if($remaining -le 0 -or !$p.WaitForExit($remaining)){throw 'Runtime outcome unknown; preserve original output; do not kill, retry, or stop by name'}
  $runExit=$p.ExitCode
  $out=Get-Content -LiteralPath $nativeOut -Raw
