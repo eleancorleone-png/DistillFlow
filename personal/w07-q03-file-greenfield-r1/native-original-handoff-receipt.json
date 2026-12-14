@@ -1,0 +1,20 @@
+{
+  "baseline": "da0775b567b1aff53e923fd0174fd19a6e42b81f",
+  "native_windows_api": true,
+  "same_object": true,
+  "fresh_cursor": true,
+  "read_only": true,
+  "digest_matches": true,
+  "different_same_content_object_rejected": true,
+  "producer_cursor_unchanged": true,
+  "same_process_rejected": true,
+  "ordinary_file_only": true,
+  "observer_enrolled": false,
+  "etw_started": false,
+  "source_sha256": "71479DE6F8C7FA0C338A06B8E77D79AACEAB8045CC6C0B513376DB51F70C3C4F",
+  "test_sha256": "0F52FC01DDC41634E3D8474EF200556BAD8A6072B934F947767049380AD5C2B4",
+  "writer_r3_live_bound": false,
+  "actual_etl_handed_off": false,
+  "production_slot_touched": false,
+  "limited_diagnostic_consumed": false
+}
