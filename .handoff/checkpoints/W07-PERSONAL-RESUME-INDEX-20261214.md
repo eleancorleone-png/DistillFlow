@@ -16,3 +16,5 @@
 增量：[三路互斥持久化离线夹具 R3](./W07-Q03-DURABLE-INTERLOCK-OFFLINE-20261214/README.md) 15 项通过，有限静态冷审通过；不替代原机终态、授权或采集验证。
 
 更新：[Q01 五项构建原件恢复](./W07-Q01-FIVE-ORIGINAL-RECOVERY-20261214.json)。五项历史摘要全部匹配；原件仅进入私人 AEM。未编译或链接，实际后端资格仍待验证。
+
+本轮：[Q01 原机语法检查、Q02/Q04 登记进度、Q03 离线事务中断](./W07-FOUR-LANE-NATIVE-SYNTAX-AND-REGISTRATION-20261214.json)。未链接、未采集、未登记和未验收。
