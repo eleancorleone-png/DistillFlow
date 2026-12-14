@@ -1,0 +1,76 @@
+{
+  "task": "Q03-FILE-APPROVED-SINGLE-SYNTHETIC-ATTEMPT",
+  "input_commit": "f62266d322392168985095f30918311d060bcbcb",
+  "native_image_sha256": "CBC68A0157DB6067B33F2AD0216CDFE808BEEC0B6299E3BB892433ADBAA89A25",
+  "approved_batches_run": 1,
+  "actual_etw_start": 1,
+  "owned_stop_success": 1,
+  "provider_enabled": false,
+  "marker_written": false,
+  "gate": {
+    "before_marker": 1338,
+    "scope": "Native held-object inherited audit precheck; 1338 is the wrapper gate. Underlying SACL read/match failure mode was not distinguished."
+  },
+  "wrapper": {
+    "status": "CANDIDATE_HOLD_NO_RETRY",
+    "sibling_write_event_count": 1,
+    "native_started": true,
+    "native_exit": 6,
+    "etl_write_events": null,
+    "process_corroborated_write_events": null,
+    "writer_attribution": "UNVERIFIED",
+    "audit_restored": true,
+    "sacl_restored": true,
+    "qualification": false
+  },
+  "independent_postcheck": {
+    "trace_stdout": [
+      "register=0",
+      "before_start utc_filetime=134417482385028640",
+      "start=0",
+      "baseline status=0 qpc_begin=1608564344942 qpc_end=1608564345113 mode=4194305 buffers=1 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "pre_marker_verified_object_and_audit=0 logger_thread_hint=redacted",
+      "baseline_and_enable_gate=1338",
+      "pre_stop_gate_or_upstream_failure=1338 configured_base_only=1 qpc_begin=1608566731721 qpc_end=1608566731721 bytes=16384",
+      "after_stop utc_filetime=134417482387780429",
+      "terminal status=0 qpc_begin=1608566853921 qpc_end=1608566863829 mode=4194305 buffers=1 events_lost=0 file_lost=0 rt_lost=0 offset=2170 guid_agrees=1",
+      "stop=0 unregister=0",
+      "HOLD before_read gate=1338 anchor_close_ok=1 dir_close_ok=1"
+    ],
+    "alias_count": 3,
+    "stderr_bytes": 0,
+    "etl": {
+      "bytes": 16384,
+      "sha256": "CE1A272EE699AD3A8637099197D678AF3BFA45FA89CECE0CD6595870EF01E97C"
+    },
+    "audit_off": true,
+    "direct_audit_rules_after": 0,
+    "project_query_exit": 0,
+    "project_sessions": 0,
+    "current_attempt_held": 1,
+    "replayed": false
+  },
+  "exact_same_object_query": {
+    "aliases": 5,
+    "window_ms": 385.1789,
+    "result_bound_hit": false,
+    "exact_events": 0,
+    "exact_write_access_events": 0,
+    "write_events_with_current_process_lifetime": 0,
+    "etw_repeated": false,
+    "settings_changed": false
+  },
+  "writer_attribution": "UNVERIFIED",
+  "positive_loss_verified": false,
+  "private_archive": {
+    "sha256": "26E3DC0EA931763C3AD95FE040CDB2757610BAEEAFF331B1953EA2553038F17A",
+    "verified_members_from_local_pack": 5,
+    "private_library_upload_confirmed": true,
+    "remote_exact_byte_restore_not_performed": true
+  },
+  "shared_slot": "THIS ATTEMPT HELD; not cleared or treated as non-dispatched because StartTrace did succeed",
+  "new_recapture": false,
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
