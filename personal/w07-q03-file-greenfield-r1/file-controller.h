@@ -43,7 +43,9 @@ struct BrokerPorts {
   virtual StopReply stop_owned(const Scope&,std::uint64_t) noexcept=0;
   virtual bool retain_controller_terminal(const Scope&,const StopReply&) noexcept=0;
 };
-inline Outcome run_file_controller(BrokerPorts* p,const Scope& s) noexcept {
+// Freeze the caller's pins for the entire synchronous lifecycle. A port may
+// update caller-owned bookkeeping without changing which attempt is in flight.
+inline Outcome run_file_controller(BrokerPorts* p,const Scope s) noexcept {
   if(!p)return {Stage::not_bound};
   if(!valid(s))return {Stage::invalid_pins};
   if(!p->prepare_verified_endpoints(s))return {Stage::not_admitted};
@@ -51,7 +53,10 @@ inline Outcome run_file_controller(BrokerPorts* p,const Scope& s) noexcept {
   if(reservation==Res::denied_no_commit)return {Stage::reservation_denied};
   if(reservation!=Res::confirmed_held)return {Stage::reservation_unverified};
   const auto start=p->start_one(s);
-  if(start.state==Dispatch::rejected && start.opaque_handle==0)return {Stage::start_rejected_held,true};
+  // A rejection is known no-effect only for this exact attempt. An
+  // unbound/wrong-attempt rejection never triggers a STOP or releases HELD.
+  if(start.state==Dispatch::rejected && !start.opaque_handle && same(s,start.bound))
+    return {Stage::start_rejected_held,true};
   if(start.state!=Dispatch::confirmed_owned || !start.opaque_handle || !same(s,start.bound))
     return {Stage::start_unresolved_held,true};
   const bool complete_capture=p->observe_same_object(s,start.opaque_handle);
