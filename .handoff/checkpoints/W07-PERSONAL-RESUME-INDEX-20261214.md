@@ -97,3 +97,8 @@
 ### Q03 FILE: token-gate R2 (candidate, not deployed)
 
 [Candidate and diagnostic](DF6-W07-Q03-FILE-TOKEN-GATE-R2/): the native fixed-size TokenElevation/TokenType reads succeeded in an administrator diagnostic; the gate rejected that token. The old zero-length probe returned Win32 24 with four bytes required. No new ordinary-account run, seal, ETW or acceptance gate close. Preserve the prior failed batch; the next run requires fresh scope and an approved credential for the existing ordinary account.
+
+
+### Q03 FILE: ordinary native synthetic lifecycle PASS
+
+[Single-run receipt](DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json): exact ordinary medium token, write flushed, writer handle closed before separate reader, digest matched. Original Windows; synthetic data only. No ETW, real custody/authority or frozen gate close. Next substantive dependency: genuine FILE custody plus trusted current authority and protected readback bound to the same ETL and run.

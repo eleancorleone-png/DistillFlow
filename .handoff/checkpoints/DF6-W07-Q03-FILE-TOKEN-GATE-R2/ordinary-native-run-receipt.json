@@ -1,0 +1,56 @@
+{
+  "task": "W07-Q03-FILE-ORDINARY-NATIVE-R2",
+  "input_commit": "7801b9445e1b7991a5cc42bf2db8141098d294c0",
+  "scope": "ordinary synthetic Windows file only",
+  "original_windows_x64": true,
+  "run_count": 1,
+  "prior_attempt_replayed": false,
+  "real_capture": false,
+  "real_authority_or_independent_custody_verified": false,
+  "runner_password_reset_once": true,
+  "account_recreated": false,
+  "old_account_unchanged": true,
+  "gate_sha256": "9de407027137397988a1eeb1066cfd2501f8e99ad394d7821153e13a0caf35e7",
+  "worker_launcher_exit_code": null,
+  "worker_exit_code_note": "Alternate-credential launcher ExitCode was unavailable; the runner's bound stdout contains inner exit 0, validation flags and full suite PASS.",
+  "worker": {
+    "test_exit": 0,
+    "token": {
+      "exact_runner_sid": true,
+      "thread_impersonation": false,
+      "non_elevated": true,
+      "medium_integrity": true,
+      "admin_sid_present": false,
+      "sensitive_privilege_present": false
+    },
+    "result": {
+      "BR004": "PASS",
+      "digest_matches": true,
+      "real_independence_or_etw": false,
+      "scope": "ordinary synthetic Windows file only",
+      "separate_process_reader": true,
+      "writer_flush": true,
+      "writer_handle_closed_before_reader": true
+    },
+    "verified_kit_member_sha256": {
+      "file_workflow_r1.py": "6b132099ac3ccd3c751b8e222d811370c6db29fc0d9bc4dd904ad64e7f742a82",
+      "native_file_ports_r1.py": "c5bddf8a281aecbf8a5504c9232f76a6b1f0dbc7189124b478a6a0fcbc4cb1dc",
+      "run_file_test.py": "2451104982ae9e5ff617532f5353b2b956bc3bf0796ae13887008a2cdefaba3b",
+      "file_archive_seal_r1.dll": "e34afc1a0994f1d0f6bb2a8801359223b344aae08baf862ec6f33ca88182ac3d",
+      "file_archive_readback_r1.dll": "a6f8a6d135c20e6acb00cd48cdb51113ec5258f6e97cce90cd8aebfe11a83a5c"
+    },
+    "independent_domain_proven": false
+  },
+  "stdout_sha256": "43f57edab85afc175118156e85fe7621fff9a86a650e358bc346ae030a6a43cf",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_private_archive": {
+    "sha256": "5bb9c5bd459f5aa1cb2a73c74469d3291bea02c990bbd57a76c79437a5896539",
+    "size_bytes": 818,
+    "archive_member_readback_count": 2,
+    "library_uploaded": true,
+    "remote_exact_readback_not_claimed": true
+  },
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}
