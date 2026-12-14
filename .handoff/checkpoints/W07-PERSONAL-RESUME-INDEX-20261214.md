@@ -78,3 +78,5 @@
 增量：[DF6-W07-CONTROLLED-PROGRESS-007](./DF6-W07-CONTROLLED-PROGRESS-007/engineering-receipt.json)。Q01 原机非提权 DLL 装载、5 个导出和空句柄关闭调用通过，未打开数据库；Q03 FILE 非 fixture 原生对象构建通过，未连接真实载体或采集。无新增 Q04 提供方或冻结项关闭。
 
 增量：[DF6-W07-CONTROLLED-PROGRESS-008](./DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json)。Q03 FILE 载体与既有原机观察对象成功链接，隔离失败路径验证通过，无真实保管端、ETL 读取或采集；Q01 同开身份校验、Q03 RT 被动回调分别完成原生对象构建，未接入真实提供方。Q02/Q04 未关闭冻结项。
+
+接续：[DF6-W07-BLOCKER-RESOLUTION-001](./DF6-W07-BLOCKER-RESOLUTION-001/engineering-receipt.json)（[核心依赖图](./DF6-W07-BLOCKER-RESOLUTION-001/blocker-graph.json)）。FILE 同进程持有句柄接管层已链接，普通文件拒绝、关闭与转交已实测；独立保管、真实提供方和冻结项仍未闭合，状态 `blocker_resolution_not_achieved`。优先核验已有获准 FILE 保管端、现行授权核验源和受保护回读端的非秘密引用；无新采集或登记。
