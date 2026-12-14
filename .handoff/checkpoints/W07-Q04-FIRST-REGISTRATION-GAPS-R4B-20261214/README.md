@@ -19,3 +19,5 @@
 在只有本目录两个 Python 文件的临时空间运行 `python3 -B test_preparation.py`。测试只使用合成输入；即使结构齐全，CLI 仍返回 HOLD/79。不提供真实证据导入、权威身份核验、原生链接或执行能力。[机器回执](./result.json)。
 
 Windows 机制参考：[访问令牌](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens)、[文件对象身份](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info)、[文件权限](https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights)。同一控制域的本机证据不因此变成正式独立证明。
+
+附：[历史证据来源契约](./prior_source_contract.json)和[合成组合检查](./test_prior_source_contract.py)。在同一临时目录运行 `python3 -B -m unittest -v test_prior_source_contract`；3 个测试方法内共 13 个向量，仍不会核实真实历史或放行。
