@@ -1,0 +1,44 @@
+{
+  "schema": "df.w07.q01.original-recovery.public-index.v1",
+  "date": "2026-12-14",
+  "status": "five_exact_historical_artifacts_recovered",
+  "scope": "read-only original Windows source search and private evidence preservation; no executable transition",
+  "role_matrix": {
+    "historical_source_units": [
+      "claim_sql.c",
+      "adapter20.cpp",
+      "issuer20.cpp"
+    ],
+    "historical_compile_records": [
+      "compile-broker20.json",
+      "compile-broker20.log"
+    ]
+  },
+  "counts": {
+    "exact_files": 5,
+    "historical_source_units": 3,
+    "historical_compile_records": 2
+  },
+  "identity": {
+    "verifier": "SHA-256 against frozen R1.2 Windows-scope manifest",
+    "g20_container_sha256": "428ebab25f28f1cf1ec30387bdd39b9049eba1105f331c3c1bc5d588b6dcb345",
+    "g20_archive_cold_reference": "https://github.com/eleancorleone-png/DistillFlow/blob/c69ed867cf1a13c68d7edbe32515b7a17a58be20/.handoff/checkpoints/W07-Q01-G20-cold-review-428ebab2.json"
+  },
+  "found_at_stage_by_name": {
+    "four_items": "historical G20 workspace",
+    "claim_sql": "historical G3B authority build; exact original and nested same-byte copies"
+  },
+  "archive": {
+    "originals_public": false,
+    "storage": "private AEM/Library",
+    "destination_readback": "5/5 original Library objects verified; 6/6 entries recovered from AEM snapshot"
+  },
+  "execution": {
+    "compile": "not_run",
+    "link": "not_run",
+    "historical_script": "not_run",
+    "backend_qualification": "HOLD_NO_LINK",
+    "personal_acceptance": false
+  },
+  "next": "Reconcile the complete frozen build inputs and installed toolchain for a scoped, compile-only plan; independently qualify actual provider binding before any link or execution. Historical .log/.json are evidence, not compiler inputs."
+}
