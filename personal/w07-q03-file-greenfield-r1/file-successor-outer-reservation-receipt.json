@@ -1,0 +1,17 @@
+{
+  "baseline": "2382c228fd98e8646bfed8ecd560e29d618cdbdb",
+  "original_windows": true,
+  "scoped_fixture_only": true,
+  "unverified_grant_did_not_mutate": true,
+  "single_borrowed_writer_call": true,
+  "repeat_rejected": true,
+  "held_preserved": true,
+  "production_writer_invoked": false,
+  "real_slot_touched": false,
+  "etw_started": false,
+  "grant_port_production_bound": false,
+  "writer_port_production_bound": false,
+  "actual_start_stop_etl_milestone": false,
+  "old_slot_touched": false,
+  "production_acceptance": false
+}
