@@ -134,12 +134,14 @@ class Authority:
             return db.execute("INSERT OR IGNORE INTO effect_intent VALUES(?,?)",(ticket,after)).rowcount == 1
         return self._transition(consume,now,floor)
 
-    def read_held_once(self, ticket, binding, before, after, fd, size, digest, *, now, floor):
+    def read_held_once(self, ticket, binding, before, after, fd, size, digest, *, now, floor, same_object=None):
         """Read an already authenticated dedicated read-only file descriptor.
 
         Provision this capability only inside the effect owner. This accepts
         no filename and never returns bytes. Its success is a locally committed
         digest, not an independent receipt or an external publication.
+        The original-object adapter supplies a mandatory continuity check on
+        its path. Existing descriptor-only callers do not establish identity.
         """
         if (not all(map(pin,(ticket,binding,before,after,digest))) or before == after
                 or type(fd) is not int or fd < 0 or type(size) is not int
@@ -163,6 +165,8 @@ class Authority:
             # Actual I/O runs while holding the same writer serialization
             # boundary as revoke(). An earlier committed revoke wins.
             try:
+                if same_object is not None and same_object(fd) is not True:
+                    return False
                 meta=os.fstat(fd)
                 if not stat.S_ISREG(meta.st_mode) or meta.st_size != size or os.lseek(fd,0,os.SEEK_CUR) != 0:
                     return False
@@ -175,6 +179,8 @@ class Authority:
                     left-=len(chunk)
                     h.update(chunk)
                 if os.read(fd,1) or h.digest()!=digest:
+                    return False
+                if same_object is not None and same_object(fd) is not True:
                     return False
                 sampled_after=now()
             except Exception:

@@ -1,0 +1,133 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-001-A1",
+  "file_parent": "d0e2b1678d5a9caba1c488713591e305ef22a99a",
+  "q04_separate_branch_commit": "5df4d333d0d518e9d258196ad352782d1682caa2",
+  "requested_subagents": {
+    "A": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "B": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "C": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "D": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "medium",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "F": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "medium",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "G": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "E": {
+      "executor": "root",
+      "native_subagent_requested": false
+    }
+  },
+  "independent_review": {
+    "a_python_tests": 22,
+    "b_terminal_and_outer_replayed": true,
+    "c_python_tests": 22,
+    "portable_controller_cases": 15,
+    "frozen_e2_cases": 430,
+    "windows_runtime": false
+  },
+  "integrated_replay": {
+    "acceptance": false,
+    "manifest_sha256": "ab98b9b00c709ffc5d1ca7e4ba5431df10843fbfd9edb6e3799cce2c2e8d228c",
+    "ordinary_handoff": {
+      "status": "not_run_windows_only"
+    },
+    "outer": {
+      "blocked_contenders": 6,
+      "busy_before_endpoint": true,
+      "etw_started": false,
+      "held_preserved": true,
+      "invalid_bindings_refused": 3,
+      "parked_reads": 3,
+      "production_writer_invoked": false,
+      "real_slot_touched": false,
+      "repeat_rejected": true,
+      "scoped_fixture_only": true,
+      "single_borrowed_writer_call": true,
+      "unverified_grant_did_not_mutate": true,
+      "wrong_pins_refused": 3
+    },
+    "platform": "linux",
+    "pwsh": "7.6.8",
+    "python": "3.12.16",
+    "scope": "synthetic_only",
+    "terminal": {
+      "actual_etl_read": false,
+      "etw_started": false,
+      "fixture_only": true,
+      "immutable_scope_checked_at_three_ports": true,
+      "malformed_pins_preserved_held": 5,
+      "matching_fixture_appended_settled": true,
+      "missing_terminal_preserved_held": true,
+      "production_terminal_bound": false,
+      "unready_endpoint_prevented_reservation": true,
+      "verifier_denial_preserved_held": true,
+      "wrong_attempt_preserved_held": true
+    },
+    "unittest": {
+      "passed": 22
+    }
+  },
+  "metadata_only": {
+    "passed": 24,
+    "synthetic": true,
+    "native_etw": false,
+    "acceptance": false,
+    "release": false
+  },
+  "portable_controller": "cases=15 etw=0 production_ports=0",
+  "frozen_e2": "synthetic_total=430 failures=0 native=not_run qualified=false",
+  "frozen_e2_git_blob": "ec26f24503b26c1b858d85703ea12175e68f5edb",
+  "artifact_sha256": {
+    "personal/w07-q03-file-greenfield-r1/FILE-AUTHORITY-READ-EFFECT.md": "4483f0f7c29b4cb5f005c8accbd51ed77fbaa40f0debd8808bfc924daade3426",
+    "personal/w07-q03-file-greenfield-r1/FILE-OUTER-RESERVATION.md": "09c0830f7f09586f01cbf481c8e184eb9cbb0a5793020311fbd2607795fcf733",
+    "personal/w07-q03-file-greenfield-r1/Get-W07SuccessorParkedAdmission.ps1": "b488c37a41a79b3758a35e7491b542a486449c9f00fc72a1dc53fc455cf1687d",
+    "personal/w07-q03-file-greenfield-r1/Invoke-W07FileTerminalFixture.ps1": "776b3ec7429c44c5bb08d9b30ce5d56b2e2cf41c7bf2d8db4c71e46815524eba",
+    "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "b82c1774c4c0205a39a12aeb66cb630402360179318cc8013e7aaa0a42242491",
+    "personal/w07-q03-file-greenfield-r1/REPLAY-FILE-OFFLINE.md": "f2cf1f145c9fbe64a6a2f65fed4fa961d20735624921f8dee4eca8ecdda9e510",
+    "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1": "9125ee7f082d04e881b5d565fe4e93e431695848ea73d45eb2c0f29191da2648",
+    "personal/w07-q03-file-greenfield-r1/file-offline-replay.sha256.json": "ab98b9b00c709ffc5d1ca7e4ba5431df10843fbfd9edb6e3799cce2c2e8d228c",
+    "personal/w07-q03-file-greenfield-r1/file_authority_order.py": "c85d58afbc8fb36a4e15e625157c91c1abc8c33a2b9de37221415dd0ca1d7abe",
+    "personal/w07-q03-file-greenfield-r1/file_original_effect.py": "5d2d60fa1dfd39650e3000f6015bcae1a538c193a1636253a47dc4acb1c43274",
+    "personal/w07-q03-file-greenfield-r1/replay_file_offline.py": "cb16dfd2d25ab9cde58874d44b45d1faa51100d7a5d9a6afbff7b93803fab5a4",
+    "personal/w07-q03-file-greenfield-r1/shared-successor-interlock-receipt.json": "d94d2a2be1b15526b527c24ba089cabace9b98511da9092d05dd97cac44b4795",
+    "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "db822d8cec7ba464db6d6ab907b486efc1c37834089ba8de10bb4c41592c601b"
+  },
+  "production_writer_bound": false,
+  "real_authority_custody_observer_bound": false,
+  "win64_replay_executed_in_this_task": false,
+  "actual_etw_capture": false,
+  "personal_acceptance": false
+}

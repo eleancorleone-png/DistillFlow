@@ -1,0 +1,48 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-001-A1",
+  "component": "shared successor interlock",
+  "baseline": "11b024b3da7465668a1ccba80f0cd5c0aac17361",
+  "pinned_unchanged_slot_git_blob": "36aad1ef9132b0e48e69468327cccdb337cc237c",
+  "environment": "Linux x64 PowerShell 7.6.8, -PortableFixture only; nested cooperative calls on disposable scratch files, not Windows interprocess verification",
+  "before": "Updated outer fixture against baseline dispatcher: CONTENDER_OBTAINED_SLOT_DURING_ADMISSION",
+  "outer": {
+    "scoped_fixture_only": true,
+    "unverified_grant_did_not_mutate": true,
+    "single_borrowed_writer_call": true,
+    "repeat_rejected": true,
+    "held_preserved": true,
+    "parked_reads": 3,
+    "blocked_contenders": 6,
+    "busy_before_endpoint": true,
+    "invalid_bindings_refused": 3,
+    "wrong_pins_refused": 3,
+    "production_writer_invoked": false,
+    "real_slot_touched": false,
+    "etw_started": false
+  },
+  "terminal": {
+    "fixture_only": true,
+    "unready_endpoint_prevented_reservation": true,
+    "missing_terminal_preserved_held": true,
+    "wrong_attempt_preserved_held": true,
+    "verifier_denial_preserved_held": true,
+    "matching_fixture_appended_settled": true,
+    "immutable_scope_checked_at_three_ports": true,
+    "malformed_pins_preserved_held": 5,
+    "etw_started": false,
+    "production_terminal_bound": false,
+    "actual_etl_read": false
+  },
+  "original_windows_verified": false,
+  "real_slot_touched": false,
+  "capture_started": false,
+  "production_cutover": false,
+  "acceptance": false,
+  "sha256": {
+    "Get-W07SuccessorParkedAdmission.ps1": "b488c37a41a79b3758a35e7491b542a486449c9f00fc72a1dc53fc455cf1687d",
+    "Invoke-W07FileTerminalFixture.ps1": "776b3ec7429c44c5bb08d9b30ce5d56b2e2cf41c7bf2d8db4c71e46815524eba",
+    "Invoke-W07FileWithBrokerLease.ps1": "b82c1774c4c0205a39a12aeb66cb630402360179318cc8013e7aaa0a42242491",
+    "Test-W07FileWithBrokerLease.ps1": "9125ee7f082d04e881b5d565fe4e93e431695848ea73d45eb2c0f29191da2648",
+    "Test-W07FileTerminalSettlement.ps1": "c5aed76f2dcd682fe4ac05e0903b25bd0352342a8ac148c00ef8b5db60320005"
+  }
+}

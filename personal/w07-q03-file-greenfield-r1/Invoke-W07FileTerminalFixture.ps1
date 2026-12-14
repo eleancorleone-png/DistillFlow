@@ -1,6 +1,6 @@
 # Tests only. No live path or provider can be supplied.
 [CmdletBinding()]
-param([switch]$PortableFixture)
+param([switch]$PortableFixture,[switch]$OuterLeaseFixture)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 if ($IsWindows -eq [bool]$PortableFixture) { throw 'Select native Windows or explicitly pass -PortableFixture on Linux' }
@@ -24,7 +24,11 @@ try {
             [IO.FileStream]::new($full,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None,4096,[IO.FileOptions]::WriteThrough)
         }
     }
-    & (Join-Path $PSScriptRoot 'Test-W07FileTerminalSettlement.ps1')
+    if ($OuterLeaseFixture) {
+        & (Join-Path $PSScriptRoot 'Test-W07FileWithBrokerLease.ps1')
+    } else {
+        & (Join-Path $PSScriptRoot 'Test-W07FileTerminalSettlement.ps1')
+    }
 } finally {
     $env:USERPROFILE=$originalProfile
     Remove-Item -LiteralPath $fixtureProfile -Recurse -Force

@@ -17,22 +17,19 @@ function Invoke-W07FileWithBrokerLease {
        [Parameter(Mandatory)][scriptblock]$ReadIndependentTerminal,
        [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal)
  $ErrorActionPreference='Stop'
- # This is an internal service composition function. The two ports must be
- # resolved by the commissioned process, never from an external CLI request.
- # The parked route cannot authorize an effect; its held handle merely binds
- # the candidate, history, and exclusion of the other lanes for this operation.
- $routeFile=Join-Path $Root 'shared-entry.parked.json'
- $routeItem=Get-Item -LiteralPath $routeFile -Force
- if($routeItem.PSIsContainer -or ($routeItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'INVALID_ROUTE_OBJECT'}
- $routeHold=[IO.File]::Open($routeFile,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
- $lease=$null
+ # Endpoints are trusted installation dependencies, never CLI requests.
+ # Reject noncanonical boot/attempt IDs before querying any endpoint. The
+ # native R1 primitive requires lowercase IDs; PowerShell ValidatePattern
+ # defaults to case-insensitive matching and $ permits a trailing newline.
+ if($Boot -cnotmatch '\A[a-f0-9]{32}\z' -or $Batch -cnotmatch '\A[a-f0-9]{32}\z' -or
+    $WindowDigest -cnotmatch '\A[a-fA-F0-9]{64}\z' -or $ImageDigest -cnotmatch '\A[a-fA-F0-9]{64}\z'){
+    throw 'INVALID_BINDING'
+ }
+ # Hold the exact route, history, ticket and exclusive journal across
+ # readiness, grant, durable reservation, writer and settlement. This does
+ # not activate any parked lane or replace separately verified authority.
+ $snapshot=Open-W07SuccessorSnapshot -Root $Root -ExpectedAnchor $Anchor -ExpectedHistory $History -ExpectedTicketDigest $TicketDigest -ExpectedRouteDigest $RouteDigest -ExclusiveJournal
  try{
-  if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($routeHold)) -ine $RouteDigest){throw 'ROUTE_PIN_MISMATCH'}
-  $p=@{Root=$Root;ExpectedAnchor=$Anchor;ExpectedHistory=$History;ExpectedTicketDigest=$TicketDigest;ExpectedRouteDigest=$RouteDigest}
-  foreach($lane in @('Q02','Q03_FILE','Q03_RT')){
-   $r=Get-W07SuccessorParkedAdmission @p -Lane $lane
-   if($r.state -cne 'PARKED' -or $r.capture_permitted){throw 'EXCLUSION_NOT_VERIFIED'}
-  }
   # Keep one immutable scope from admission to terminal verification. The
   # callbacks receive values to bind, not a mutable copy of broker state.
   $scope=([System.Collections.Specialized.OrderedDictionary]([ordered]@{
@@ -50,9 +47,18 @@ function Invoke-W07FileWithBrokerLease {
   # must not be mapped to a grant by the authority adapter.
   if($verdict.Count -ne 1 -or $verdict[0] -isnot [string] -or
      $verdict[0] -cne 'ADMITTED_AND_CONSUMED_FOR_EXACT_SCOPE'){throw 'QUALIFIED_GRANT_NOT_CONSUMED'}
-  # The native slot revalidates its anchor and a durable unambiguous HELD.
-  # The grant is already consumed even if the reservation fails. Never retry.
-  $lease=Enter-W07CaptureSlot -Anchor (Join-Path $Root 'w07-etw.slot') -ExpectedAnchorId $Anchor -Lane 'Q03_FILE' -BootBinding $Boot -Attempt $Batch
+  # Reuse the R1 flush and readback primitives on this SAME stream.
+  # Enter-W07CaptureSlot would close/reopen the exclusion boundary here.
+  # Any failure after consumption is a hold, never an invitation to retry.
+  $journal=$snapshot.journal
+  Assert-W07PristineSuccessorJournal $journal $Anchor
+  Add-W07SlotJournalLine $journal ('HELD Q03_FILE '+$Boot+' '+$Batch)
+  $proof=Read-W07SlotJournal $journal $Anchor
+  if($null -eq $proof.active -or $proof.active.attempt -cne $Batch -or
+     $proof.active.boot_binding -cne $Boot -or $proof.active.lane -cne 'Q03_FILE'){
+     throw 'RESERVATION_READBACK_FAILED'
+  }
+  $lease=[pscustomobject]@{stream=$journal;lane='Q03_FILE';boot_binding=$Boot;attempt=$Batch;anchor_id=$Anchor;settled=$false}
   $writer=@(& $InvokePinnedWriter $lease)
   # Read terminal evidence from the independently commissioned endpoint.
   # The writer's stdout/exit and the caller's request are not authority.
@@ -73,7 +79,7 @@ function Invoke-W07FileWithBrokerLease {
   Complete-W07CaptureSlot -Lease $lease -VerifyTerminal $VerifyProtectedSameRunTerminal -Evidence $e
   [pscustomobject]@{terminal_disposition='SETTLED_BY_VERIFIED_TERMINAL';writer_result=$writer;acceptance=$false}
  } finally {
-  if($null -ne $lease){Exit-W07CaptureSlot $lease}
-  $routeHold.Dispose()
+  # As with Exit-W07CaptureSlot, disposal never clears a durable HELD.
+  foreach($stream in $snapshot.streams){$stream.Dispose()}
  }
 }
