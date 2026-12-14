@@ -12,3 +12,5 @@
 [机器可读检查点](./W07-PERSONAL-COLD-REVIEW-AND-ARCHIVE-20261214.json) · [Q04 最新链接边界](https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-cloud-boundary-r2/evidence.json) · [Q02 采集准入](https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/.handoff/checkpoints/W07-Formal-First-20261212/Q02-one-shot-admission-R1.json)
 
 三份复审回执及相关证据存入私有 AEM，五条归档记录已恢复回读。GitHub 仅保存脱敏索引，不放原件、系统日志、凭据或私人下载入口。候选 PR 触发已配置，首个事件尚未实跑；不自动合并、执行或验收。
+
+增量：[三路互斥持久化离线夹具 R3](./W07-Q03-DURABLE-INTERLOCK-OFFLINE-20261214/README.md) 15 项通过，有限静态冷审通过；不替代原机终态、授权或采集验证。
