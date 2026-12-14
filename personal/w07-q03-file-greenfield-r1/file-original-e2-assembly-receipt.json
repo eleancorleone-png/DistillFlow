@@ -1,0 +1,42 @@
+{
+  "baseline": "f0e5d9ec79067b40e160196c7d5cac5e09223c6f",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "ordinary_files_only": true,
+  "tests": {
+    "passed": 46,
+    "added": [
+      "test_assembly_changed_file_content_or_identity_never_returns_bundle",
+      "test_assembly_close_unknown_suppresses_result_without_second_close",
+      "test_assembly_missing_readback_does_not_use_the_original",
+      "test_assembly_rejects_wrong_object_cursor_and_write_mode_without_read",
+      "test_assembly_unmatched_or_invalid_statements_do_not_read",
+      "test_child_effect_to_exact_held_e2_bundle"
+    ],
+    "same_custody_cases_rerun_with_synthetic_libsodium_keys": 18
+  },
+  "E2_chain": [
+    "separate ordinary-file child read and close",
+    "committed local effect",
+    "distinct receipt flush and close to canonical close body",
+    "matching BR004 receipt proof in BR003",
+    "frozen E2 statements + held stream digest and EOF",
+    "successful dedicated stream close before digest return"
+  ],
+  "fixture_substitutions": [
+    "POSIX device/inode",
+    "synthetic authority, scope, roles and snapshots",
+    "ordinary receipt writer and reader",
+    "protected verifier loader"
+  ],
+  "production_verifier_loaded": false,
+  "live_tracing": false,
+  "slot_touched": false,
+  "live_authority": false,
+  "actual_original_accessed": false,
+  "formal_acceptance": false,
+  "sha256": {
+    "file_original_custody.py": "3d4ef7e5c0b08918e265b9c565d95dccc310cc92403606be57a631bd4700c05c",
+    "test_file_original_custody.py": "03f8a7da6593bbc3db26f3ea9f2dccaec00d93a94de0a63157ae70098e92adce"
+  }
+}

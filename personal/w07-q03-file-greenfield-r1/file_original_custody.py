@@ -2,12 +2,16 @@
 
 Load alongside the pinned BR003, BR004, same-run handoff and E2 custody
 modules. Supply only independently resolved stores, role pins, native
-snapshots and verifier. Only flush_committed_once sends an owned write;
-nothing here opens an ETL or establishes authority or acceptance.
+snapshots and verifier. No ETL path, capture, authority or release. The
+isolated E2 committer needs its OWN independently authorized read transfer;
+neither the effect read nor local reconciliation grants it one.
 """
 from dataclasses import dataclass
 from hashlib import sha256
+from io import FileIO
 from pathlib import Path
+import os
+import stat
 import sqlite3
 
 from file_authority_order import pin, tick
@@ -15,7 +19,8 @@ from file_original_effect import OriginalReadPin
 from file_workflow_r1 import Custody, Hold, _connection, _db
 from native_file_ports_r1 import ReceiptArtifact
 from readback_handoff_r1 import ReaderAdmission, _PROOF_DOMAIN
-from e2_custody_assembler_r1 import CaptureScope, HeldOriginal, RolePins, statement_bodies
+from e2_custody_assembler_r1 import (CaptureScope, CustodyAssembler, HeldOriginal, RolePins,
+                                     statement_bodies, writer_close_statement)
 
 
 @dataclass(frozen=True)
@@ -130,6 +135,48 @@ def flush_committed_once(owned_writer, authority_path, custody_path, ref,
     return binding, handoff
 
 
+def _terminal_inputs(ref, scope, roles, stop, header, binding, artifact, raw):
+    orig = ref.original
+    held = HeldOriginal(orig.volume, orig.file_id, orig.size, orig.digest)
+    return scope, held, binding, artifact, roles, stop, header, raw
+
+
+def close_for_attestation_once(owned_writer, authority_path, custody_path, ref,
+                               scope, roles, stop, header, artifact, raw):
+    """Writer role. Return the close signing input, not a signature or release.
+
+    The close handoff comes directly from this invocation, not a caller-
+    supplied status. A failure after dispatch never permits another write.
+    """
+    binding, handoff = flush_committed_once(owned_writer, authority_path, custody_path,
+                                           ref, scope, roles, stop, header, artifact, raw)
+    inputs = _terminal_inputs(ref, scope, roles, stop, header, binding, artifact, raw)
+    return binding, writer_close_statement(*inputs, handoff)
+
+
+def _matched_inputs(authority_path, custody_path, ref, scope, roles, stop, header,
+                    artifact, raw, reader_sig):
+    """Join the exact local rows. The caller must still verify all signatures."""
+    if type(raw) is not bytes or len(raw) > 4*1024*1024:
+        raise Hold("MISSING_RECEIPT_OR_VERIFIER")
+    if type(reader_sig) is not bytes or len(reader_sig) != 64:
+        raise Hold("UNVERIFIED_STATEMENT")
+    _require_separate_stores(authority_path, custody_path)
+    binding = receipt_binding(ref, raw, artifact, roles, authority_path=authority_path,
+                              scope=scope, stop=stop, header=header)
+    inputs = _terminal_inputs(ref, scope, roles, stop, header, binding, artifact, raw)
+    bodies = statement_bodies(*inputs)
+    proof = sha256(_PROOF_DOMAIN + bodies[2] + reader_sig).digest()
+    with _db(custody_path, "custody", ro=True) as db:
+        rows = db.execute("""
+            SELECT attempt,generation,object_pin,payload_pin,writer,reader,state,reread_receipt
+              FROM intent WHERE attempt=? LIMIT 2
+        """, (binding.attempt,)).fetchall()
+    if rows != [(*binding.fields(), "MATCHED_READBACK", proof)]:
+        raise Hold("NO_EXACT_CUSTODY_MATCH")
+    return inputs, bodies
+
+
 def reconcile_local(authority_path, custody_path, ref, scope, roles, stop, header,
                     artifact, raw, writer_sig, observer_sig, reader_sig, *, verify):
     """Read-only comparison; no retry, ETL read, signing, publication or release.
@@ -137,14 +184,10 @@ def reconcile_local(authority_path, custody_path, ref, scope, roles, stop, heade
     A match is not the E2 assembler's complete original-stream verification.
     The verifier and detached statements come from separately admitted roles.
     """
-    if not callable(verify) or type(raw) is not bytes or len(raw) > 4*1024*1024:
+    if not callable(verify):
         raise Hold("MISSING_RECEIPT_OR_VERIFIER")
-    _require_separate_stores(authority_path, custody_path)
-    binding = receipt_binding(ref, raw, artifact, roles, authority_path=authority_path,
-                              scope=scope, stop=stop, header=header)
-    orig = ref.original
-    original = HeldOriginal(orig.volume, orig.file_id, orig.size, orig.digest)
-    bodies = statement_bodies(scope, original, binding, artifact, roles, stop, header, raw)
+    _, bodies = _matched_inputs(authority_path, custody_path, ref, scope, roles, stop, header,
+                                artifact, raw, reader_sig)
     for body, sig, key in zip(bodies, (writer_sig, observer_sig, reader_sig),
                               (roles.writer_key, roles.observer_key, roles.receipt_reader.public_key)):
         try:
@@ -152,12 +195,53 @@ def reconcile_local(authority_path, custody_path, ref, scope, roles, stop, heade
                 raise Hold("UNVERIFIED_STATEMENT")
         except Exception as error:
             raise Hold("UNVERIFIED_STATEMENT") from error
-    proof = sha256(_PROOF_DOMAIN + bodies[2] + reader_sig).digest()
-    with _db(custody_path, "custody", ro=True) as db:
-        rows = db.execute("""
-            SELECT attempt,generation,object_pin,payload_pin,writer,reader,state,reread_receipt
-              FROM intent WHERE attempt=? LIMIT 2
-        """, (orig.attempt,)).fetchall()
-    if rows != [(*binding.fields(), "MATCHED_READBACK", proof)]:
-        raise Hold("NO_EXACT_CUSTODY_MATCH")
     return "LOCAL_CORRELATION_ONLY"
+
+
+def _native_identity(fd):
+    if os.name != "nt":
+        raise Hold("WINDOWS_COMMITTER_REQUIRED")
+    import msvcrt
+    from native_original_handoff import inspect_original
+    return inspect_original(msvcrt.get_osfhandle(fd))
+
+
+def assemble_held_once(owned_stream, protected_install, authority_path, custody_path, ref,
+                       scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
+                       reader_sig):
+    """Isolated E2 committer; consume a separately authorized FileIO transfer.
+
+    Never pass the effect owner's reader, a borrowed anchor, or a pathname.
+    The holder guarantees a dedicated read-only OS handle and current authority
+    throughout. Python mode is not an access-rights check. Once transferred,
+    even refusal or uncertain close must not prompt another read or close.
+    Only returns the archived assembler's bundle digest, never a slot verdict.
+    """
+    if type(owned_stream) is not FileIO or owned_stream.closed or not owned_stream.closefd:
+        raise Hold("OWNED_UNBUFFERED_ORIGINAL_REQUIRED")
+    try:
+        inputs, _ = _matched_inputs(authority_path, custody_path, ref, scope, roles, stop,
+                                    header, artifact, raw, reader_sig)
+        original = inputs[1]
+        fd = owned_stream.fileno()
+
+        def check(position):
+            meta = os.fstat(fd)
+            if (not stat.S_ISREG(meta.st_mode) or not owned_stream.readable()
+                    or owned_stream.writable() or owned_stream.fileno() != fd
+                    or meta.st_size != original.count or owned_stream.tell() != position
+                    or _native_identity(fd) != (original.volume, original.file_id)):
+                raise Hold("HELD_ORIGINAL_MISMATCH")
+
+        check(0)
+        # The pinned assembler checks all three statements BEFORE reading,
+        # then streams the exact count plus EOF and checks SHA-256.
+        bundle = CustodyAssembler(protected_install).assemble(
+            *inputs, writer_sig, observer_sig, reader_sig, owned_stream)
+        check(original.count)
+    finally:
+        try:
+            owned_stream.close()
+        except Exception as error:
+            raise Hold("ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY") from error
+    return bundle

@@ -1,5 +1,5 @@
 """Synthetic, temporary ordinary files only. No native ETW, identity or signing root."""
-from contextlib import closing
+from contextlib import closing, nullcontext
 from dataclasses import replace
 from hashlib import sha256, sha512
 import os
@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 # Test staging preserves the pinned repository layout. No installed packages.
 CHECKPOINTS = Path(__file__).resolve().parents[2] / ".handoff" / "checkpoints"
@@ -20,6 +21,7 @@ sys.path[:0] = [str(CHECKPOINTS / name) for name in (
 
 from file_authority_order import Authority
 from file_original_custody import (ReadReference, committed_receipt, original_context,
+                                   assemble_held_once, close_for_attestation_once,
                                    flush_committed_once, reconcile_local)
 from file_workflow_r1 import Hold, provision_empty, publish_once, observe_custody
 from test_file_original_effect import p, effect, fixture_pin, identity, deliver_fixture
@@ -27,7 +29,7 @@ from owned_writer_handoff import _OwnedOnce
 from native_file_ports_r1 import ReceiptArtifact
 from readback_handoff_r1 import ReaderAdmission, _commit
 from e2_custody_assembler_r1 import (CaptureScope, HeldOriginal, RolePins, statement_bodies,
-                                     writer_close_statement)
+                                     CustodyAssembler, _RESULT)
 
 
 def fixture_ports():
@@ -103,18 +105,21 @@ class OriginalCustody(unittest.TestCase):
             return not failed_close
 
         owned = _OwnedOnce(writer.fileno(), close, publish)
-        custody, handoff = flush_committed_once(owned, self.db, self.cdb, self.ref,
-                                                self.scope, self.roles, self.stop,
-                                                self.header, art, raw)
+        custody, closed = close_for_attestation_once(
+            owned, self.db, self.cdb, self.ref, self.scope, self.roles, self.stop,
+            self.header, art, raw)
         self.assertTrue(writer.closed)
         with self.receipt_path.open("rb", buffering=0) as reader:
             self.assertEqual(identity(reader.fileno()), (art.volume, art.file_id))
             observed = reader.read(len(raw)+1)
         original = HeldOriginal(orig.volume, orig.file_id, orig.size, orig.digest)
         args = self.scope, original, custody, art, self.roles, self.stop, self.header, observed
-        closed = writer_close_statement(*args, handoff)
-        _, ob, br = statement_bodies(*args)
+        expected_close, ob, br = statement_bodies(*args)
+        self.assertEqual(closed, expected_close)
         signatures = self.sign_w(closed), self.sign_o(ob), self.sign_r(br)
+        self.expected_bundle = sha256(_RESULT + b"".join(
+            sha256(body + sig).digest() for body, sig in zip((closed, ob, br), signatures)
+        )).digest()
         if commit:
             _commit(self.cdb, self.roles.receipt_reader, custody, art, br,
                     signatures[2], observed, self.verify)
@@ -129,6 +134,132 @@ class OriginalCustody(unittest.TestCase):
         self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
         self.assertEqual(observe_custody(self.cdb, self.ref.original.attempt)[0],
                          "MATCHED_READBACK")
+
+    def held_reader(self, path=None, mode="rb"):
+        f = (path or self.ordinary).open(mode, buffering=0)
+        self.addCleanup(f.close)
+        return f
+
+    def assemble(self, stream, args, *, sample=None):
+        # Synthetic dependency loading only: run the real frozen .assemble,
+        # canonical signature checks, exact byte loop and EOF. No installed DLL.
+        verify = args["verify"]
+
+        class FixtureAssembly:
+            assemble = CustodyAssembler.assemble
+
+            def __init__(self, protected_install):
+                if protected_install is not None:
+                    raise AssertionError("no installation allowed")
+                self._verify = verify
+
+        identity_port = (nullcontext() if os.name == "nt" and sample is None else
+                         patch("file_original_custody._native_identity", sample or identity))
+        with patch("file_original_custody.CustodyAssembler", FixtureAssembly), identity_port:
+            return assemble_held_once(stream, None, **{
+                key: value for key, value in args.items() if key != "verify"})
+
+    def test_child_effect_to_exact_held_e2_bundle(self):
+        # Independent cursor held across the separate effect read and writer.
+        stream = self.held_reader()
+        args = self.transact(separate_receiver=True)
+        before = tuple(path.read_bytes() for path in (self.db, self.cdb, self.receipt_path))
+        reads = []
+        read = stream.read
+
+        def measured(count):
+            start = stream.tell()
+            data = read(count)
+            reads.append((start, len(data)))
+            return data
+
+        with patch.object(stream, "read", measured):
+            self.assertEqual(self.assemble(stream, args), self.expected_bundle)
+        self.assertTrue(stream.closed)
+        self.assertEqual(reads[0][0], 0)
+        self.assertEqual(reads[-1], (self.ref.original.size, 0))
+        self.assertEqual(sum(size for _, size in reads), self.ref.original.size)
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
+        self.assertEqual(before, tuple(path.read_bytes() for path in (self.db, self.cdb, self.receipt_path)))
+        with self.assertRaisesRegex(Hold, "OWNED_UNBUFFERED"):
+            self.assemble(stream, args)
+
+    def test_assembly_rejects_wrong_object_cursor_and_write_mode_without_read(self):
+        args = self.transact()
+        other = self.ordinary.with_name("same-bytes.dat")
+        other.write_bytes(self.ordinary.read_bytes())
+        borrowed = self.held_reader()
+        with os.fdopen(borrowed.fileno(), "rb", buffering=0, closefd=False) as wrapper:
+            with self.assertRaisesRegex(Hold, "OWNED_UNBUFFERED_ORIGINAL_REQUIRED"):
+                self.assemble(wrapper, args)
+            self.assertFalse(wrapper.closed)
+        self.assertEqual(borrowed.tell(), 0)
+        displaced = self.held_reader()
+        displaced.seek(1)
+        for stream in (self.held_reader(other), displaced, self.held_reader(mode="r+b")):
+            with self.subTest(name=stream.name, mode=stream.mode), \
+                    patch.object(stream, "read", wraps=stream.read) as read:
+                with self.assertRaisesRegex(Hold, "HELD_ORIGINAL_MISMATCH"):
+                    self.assemble(stream, args)
+                read.assert_not_called()
+                self.assertTrue(stream.closed)
+
+    def test_assembly_unmatched_or_invalid_statements_do_not_read(self):
+        args = self.transact()
+        for field, value in (("writer_sig", args["observer_sig"]),
+                             ("observer_sig", args["writer_sig"]),
+                             ("reader_sig", args["writer_sig"]),
+                             ("scope", replace(self.scope, run=p(50))),
+                             ("stop", self.stop[:-1]+b"x"),
+                             ("header", self.header[:-1]+b"z")):
+            stream = self.held_reader()
+            with self.subTest(field=field), patch.object(stream, "read", wraps=stream.read) as read:
+                with self.assertRaises(Hold):
+                    self.assemble(stream, {**args, field:value})
+                read.assert_not_called()
+                self.assertTrue(stream.closed)
+
+    def test_assembly_missing_readback_does_not_use_the_original(self):
+        args = self.transact(commit=False)
+        stream = self.held_reader()
+        with patch.object(stream, "read", wraps=stream.read) as read:
+            with self.assertRaisesRegex(Hold, "NO_EXACT_CUSTODY_MATCH"):
+                self.assemble(stream, args)
+            read.assert_not_called()
+        self.assertTrue(stream.closed)
+
+    def test_assembly_changed_file_content_or_identity_never_returns_bundle(self):
+        args = self.transact()
+        stream = self.held_reader()
+
+        def changed(fd):
+            return identity(fd) if stream.tell() == 0 else (1, bytes(16))
+
+        with self.assertRaisesRegex(Hold, "HELD_ORIGINAL_MISMATCH"):
+            self.assemble(stream, args, sample=changed)
+        self.assertTrue(stream.closed)
+        # Same size and ID, different bytes. The frozen digest check still runs.
+        with self.ordinary.open("r+b", buffering=0) as writer:
+            writer.write(b"?")
+        other = self.held_reader()
+        with self.assertRaisesRegex(Hold, "E2_ORIGINAL_DIGEST_MISMATCH"):
+            self.assemble(other, args)
+        self.assertTrue(other.closed)
+
+    def test_assembly_close_unknown_suppresses_result_without_second_close(self):
+        args = self.transact()
+        stream = self.held_reader()
+        close = stream.close
+
+        def ambiguous():
+            close()
+            raise OSError("simulated lost close acknowledgement")
+
+        with patch.object(stream, "close", side_effect=ambiguous) as attempt:
+            with self.assertRaisesRegex(Hold, "ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY"):
+                self.assemble(stream, args)
+            attempt.assert_called_once_with()
+        self.assertTrue(stream.closed)
 
     def rejected_before_write(self, raw, reason, **changes):
         # A digest that agrees with the supplied bytes is deliberately not

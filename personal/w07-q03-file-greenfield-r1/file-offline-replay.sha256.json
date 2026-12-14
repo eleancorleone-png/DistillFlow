@@ -13,12 +13,12 @@
   "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1": "b212ed1749cc64c7c966852706663dc6d537d536488db35378fcaa54d4f8e9b1",
   "personal/w07-q03-file-greenfield-r1/Test-W07SharedLaneLease.ps1": "db586057e4ca5a488eb2ea58c4e55ded56e333983947fc3fbf503d9308dccf5f",
   "personal/w07-q03-file-greenfield-r1/file_authority_order.py": "1b7ea698cb85ac93a506f5822a185798f9f86150fab116c7673aa788a19fc5fa",
-  "personal/w07-q03-file-greenfield-r1/file_original_custody.py": "32122f1ced491f99ca494bb0beaa15b02256732b88f1cc0a74d1f9666b56ad1f",
+  "personal/w07-q03-file-greenfield-r1/file_original_custody.py": "3d4ef7e5c0b08918e265b9c565d95dccc310cc92403606be57a631bd4700c05c",
   "personal/w07-q03-file-greenfield-r1/file_original_effect.py": "8450d7cbc3151adb2b9c8b13a1139499e94a01c16d8f29f74bb015f5f87bbe32",
   "personal/w07-q03-file-greenfield-r1/native_original_handoff.py": "9fcbb807a153a8ba50e8d9fe4f8dbd8df5927b9feff1e7c439fde2ad9d62dbcf",
   "personal/w07-q03-file-greenfield-r1/test_file_authority_order.py": "78f5fc230aeb051c65a735c2be1f83de9e2e7aee7f556d87a195809df328a1cf",
   "personal/w07-q03-file-greenfield-r1/test_file_authority_read_effect.py": "9bb05722fde4538f2da43ef31b444c2127b737e03ca3fed28b07013b66c5bc4c",
-  "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "a43206713abc16e64f86152b8faca020e9a149733df9d925cd3986afc6699ae7",
+  "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "03f8a7da6593bbc3db26f3ea9f2dccaec00d93a94de0a63157ae70098e92adce",
   "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "e455ab084e91ce3e7c58719362246595db48fea4374625aeca2943d8b208944a",
   "personal/w07-q03-file-greenfield-r1/test_native_original_handoff.py": "d2daa0c4b91f83ec04db31023508cdb4aa7be90d6a39ef5ae8422f02b7f0861f"
 }
