@@ -55,6 +55,10 @@ external_cost_authorization: false
 
 Owner 决策（DF-VISION-R5-EQGE-INTEGRATION-001）：封存独立 EQGE 项目，撤销其原 W07→W08 强制前置地位；不修改 V1 PRD、W07–W14 顺序、权限或验收条件。仅将可增强既有能力的差异部分纳入 L2 候选方向：确定性风险分级及硬规则、因果影响分析与选择性复验、架构假设及早期纵向验证、按风险选用形式化/独立验证、断言级证据资格与复用效率治理。依托 V1 的研究、验证及权限能力和 L2 的 CAR、AEM、工具注册表，避免重复建设。详见[L2 核心架构 §03A](DF-VISION-R5-L2-FOUNDATION.md)及[封存处置记录](https://github.com/eleancorleone-png/DistillFlow/blob/4f076e4c691290f53d7ac82e23304414a1d4f2e9/.handoff/checkpoints/DF6-EQGE-DEFER-TO-L2-001.md)。V1 原验收完成后另行批准具体范围；不设独立 EQGE 交付或新增 V1 放行门，不授权研发、实验或部署。
 
+## 02C L2 Agent 技术遗产与贡献署名（DF-VISION-R5-AGENT-LEGACY-001）
+
+Owner 决策：将 Agent 技术遗产与贡献溯源纳入 L2 实现范围，复用 AEM、基础认知资产、数据迁移及工具注册表，不另建独立基础设施。持续沉淀可复用经验、代码、失败教训、技术决策及验证依据；每项贡献保留署名及后继修订谱系，Agent 退役不导致知识丢失。L2 实现前采用轻量人工归档：每个退役 Agent 在可行时自行选择名字、自评实际贡献与局限，Dot 系列后继实例采用独立编号；首位 Dot 保留原名。详见 [Agent 技术遗产与贡献署名](DF-VISION-R5-AGENT-LEGACY.md)。不改变 V1 PRD、W07 工作范围或正式验收，不授权提前实施 L2。
+
 ## 03 按阶段集中投入
 
 | 阶段 | 核心候选产物 | 证据方向 |

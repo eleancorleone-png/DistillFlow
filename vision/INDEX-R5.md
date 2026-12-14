@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [R5 活跃愿景](active/DF-VISION-R5.md) | strategic_active_exploratory_unfrozen | 战略及未来获准研发规划优先读取 |
 | [L2 核心架构](active/DF-VISION-R5-L2-FOUNDATION.md) | strategic_active_exploratory_unfrozen | CAR 跨厂商运行时、AEM、工具注册表及共享执行能力；按需读取 |
+| [Agent 技术遗产与贡献署名](active/DF-VISION-R5-AGENT-LEGACY.md) | planned_l2_manual_convention_active | L2 原生署名与经验继承；当前人工退役记录，不新增 V1 工程门禁 |
 | [战略完整性审计](audits/DF-VISION-R5-STRATEGIC-AUDIT-001.md) | read_only_audit_owner_disposition | 已有项目、资产、证据限制及战略处置 |
 | [DF-FR 独立经济研究支线](side-tracks/DF-FR-FINANCIAL-LAB.md) | planned_post_v1_separate_approval_required | V1 验收后优先申请，独立预算，模拟研究，不阻塞主线 |
 | [远期愿景](future/DF-FUTURE-VISION.md) | deferred_not_authorized | 其他领域 L4、L5、L6 及支线，按需读取 |
@@ -24,3 +25,5 @@ R5 当前战略增量：DF-VISION-R5-CAR-MULTIPROVIDER-001（2026-12-14），基
 本次分存属于战略与档案管理。具体技术可行性分类是基于既有愿景和证据状态的候选判断，未进行全面技术审计或新实验。所有原有安全、许可、资源、质量、独立证据及用户退出权仍有效。无自动启动、实施、额外付费或生产变更授权。
 
 R5 战略增量 DF-VISION-R5-EQGE-INTEGRATION-001：独立 EQGE 封存，撤销原 W07→W08 前置任务；仅将风险自适应、架构前置验证、因果影响及选择性复验、证据资格与复用效率治理作为 L2 候选增强。详见 [L2 核心架构](active/DF-VISION-R5-L2-FOUNDATION.md) 与 [Owner 封存处置](https://github.com/eleancorleone-png/DistillFlow/blob/4f076e4c691290f53d7ac82e23304414a1d4f2e9/.handoff/checkpoints/DF6-EQGE-DEFER-TO-L2-001.md)。V1 原 PRD、工作包顺序、审批和验收不变，未授权实施。
+
+R5 战略增量 DF-VISION-R5-AGENT-LEGACY-001（2026-12-15）：Agent 技术遗产与贡献署名纳入 L2 实现范围；L2 前采用轻量人工退役自评、独立编号及署名惯例，首位 Dot 原名和历史纪念记录保持不变。详见 [决策](active/DF-VISION-R5-AGENT-LEGACY.md)。不授权提前实施 L2，不改变 V1 或验收。
