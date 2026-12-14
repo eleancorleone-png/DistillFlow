@@ -17,6 +17,7 @@ MT = ".handoff/model-tools"
 Q01 = MT + "/q01-terminal-intake-r1"
 Q02 = CP + "/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02"
 Q04 = CP + "/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2"
+PRE = CP + "/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214"
 RT = CP + "/DF6-W07-CLOUD-ACCELERATION-002/rt"
 STAGE = "platform"
 
@@ -48,11 +49,36 @@ FILES = {
         admission_journal.py test_admission_journal.py test_cross_process.py
         test_reconcile_attempt.py reconcile_pair.py test_reconcile_pair.py
     """) + group(MT + "/q04-nc05-native-fixed-entry-r1", "nc05_consume.py test_nc05_consume.py")
+    + group(PRE, """
+        preparation.py source_compare_q04_r4b.py test_source_compare_q04_r4b.py
+        preregistration_join.py test_preregistration_join.py
+    """)
+    + group(MT + "/q04-nc05-release-selector-r1", "nc05_release.py test_nc05_release.py")
     + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
+    + group(Q02, "kernel_decoder_r1.py source_join.py test_source_join.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
+    # Include the native step entry points and their build inputs in the same
+    # commit/tree/digest check. Portable replay never invokes those executables.
+    + group(Q01, "run_windows_clock_window.py run_sqlite_same_open.py sqlite_same_open.hpp test_sqlite_same_open.cpp")
+    + group(CP + "/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02", """
+        run_windows_metadata.py test_windows_range.py q02_synthetic_pair_r1.cpp
+    """)
+    + group(RT, """
+        replay-compiled-frame.py joined-passive-export.h test-passive-worker.cxx
+        test-passive-export.cxx native-frame-r3-receipt.json passive-native-frame.h
+    """)
+    + group(CP + "/W07-Q04-BINDING-CODEC-OFFLINE-20261214", "replay_record.py codec.c")
+    + group(CP + "/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/q04", """
+        nc05_control_hash_r1.c run_synthetic_linux.py
+    """)
     + group(CP, """
+        DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json
+        DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp
+        DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.h
+        DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.cpp
+        W07-Q03-DOCS-AND-FOUR-LANE-20261214/q02_fixture_pair_r2.cpp
         W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs
         W07-Q03-RT-Ready-F2-20261212/ready.cjs
         W07-Q03-RT-Drain-R1-20261212/drain.cjs
@@ -158,8 +184,51 @@ def failure_summary(exc):
             "test_methods": sorted(set(names))[:20], "exception_hints": [n for n in hints if n in text]}
 
 
+def verified_snapshot(root, report):
+    global STAGE
+    STAGE = "manifest"
+    manifest = PINS.read_bytes().replace(b"\r\n", b"\n")
+    pins = json.loads(manifest.decode("utf-8"))
+    observed = snapshot(root, pins)
+    STAGE = "manifest"
+    require(observed == pins, "source revision or digest mismatch")
+    report["manifest_lf_sha256"] = sha256(manifest).hexdigest()
+    report["sources"] = {k: v["commit"] for k, v in observed.items()}
+
+
+def stage_hosted_native(report):
+    """Publish source bytes only. This step does not compile, run or grant access."""
+    global STAGE
+    STAGE = "hosted:platform"
+    expected = {
+        "GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted", "RUNNER_ARCH": "X64",
+        "GITHUB_REPOSITORY": "eleancorleone-png/DistillFlow", "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_REF": "refs/heads/personal/w07-r4-windows-replay", "GITHUB_EVENT_NAME": "push",
+    }
+    require(sys.platform == "win32" and sys.maxsize == 2**63-1
+            and all(os.environ.get(k) == v for k, v in expected.items())
+            and Path(os.environ.get("GITHUB_WORKSPACE", "")) == ROOT, "not hosted replay")
+    STAGE = "hosted:destination"
+    output = ROOT / "r6-native"
+    require(not os.path.lexists(output), "native source directory already exists")
+    # Same-volume rename on Windows: no partially verified tree, no overlay.
+    # Publish only DEV. The FILE launcher uses its own disposable copy.
+    with tempfile.TemporaryDirectory(prefix="df-stage-", dir=ROOT) as tmp:
+        scratch = Path(tmp)
+        verified_snapshot(scratch, report)
+        STAGE = "hosted:publish"
+        mirror = scratch / "mirror"
+        mirror.mkdir()
+        (scratch / "dev").rename(mirror / "dev")
+        mirror.rename(output)
+    report.update(status="staged_synthetic_sources_only", dev_inputs=len(FILES["dev"]),
+                  executed=False, etw_started=False)
+
+
 def main(report):
     global STAGE
+    if sys.argv[1:] == ["--stage-hosted-native"]:
+        return stage_hosted_native(report)
     native = sys.platform == "win32"
     require((native and not sys.argv[1:]) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"]), "wrong platform mode")
@@ -175,17 +244,12 @@ def main(report):
     match = re.fullmatch(r"v([0-9]+)\.[0-9]+\.[0-9]+", version)
     require(match and int(match[1]) >= 18, "Node.js 18+ required")
     report["node"] = version
-    STAGE = "manifest"
-    pins = json.loads(PINS.read_text(encoding="utf-8"))
     py = [sys.executable, "-B", "-I", "-S"]
     local = [sys.executable, "-B", "-E", "-s", "-S", "-c", TEST]
     STAGE = "scratch"
     with tempfile.TemporaryDirectory(prefix="df2-") as tmp:
         root = Path(tmp)
-        observed = snapshot(root, pins)
-        STAGE = "manifest"
-        require(observed == pins, "source revision or digest mismatch")
-        report["sources"] = {k: v["commit"] for k, v in observed.items()}
+        verified_snapshot(root, report)
         env.update(TMP=tmp, TEMP=tmp, TMPDIR=tmp, POWERSHELL_TELEMETRY_OPTOUT="1")
         def check(lane, cwd, cmd):
             global STAGE
@@ -209,6 +273,10 @@ def main(report):
                 report["file_detail"] = value
             else:
                 n = value["passed"]
+                if lane == "Q04:prereg":
+                    require(value["scope"] == "synthetic_only" and value["history"] == "UNKNOWN"
+                            and value["decision"] == "HOLD" and value["registered"] is False
+                            and value["accepted"] is False, "Q04 preregistration verdict")
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
                             and value["decision"] == "HOLD" and value["native"] == "not_run"
@@ -226,11 +294,13 @@ def main(report):
         check("FILE", file, py + ["replay_file_offline.py"] + sys.argv[1:])
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
+        check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
         check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
         check("Q01:observation", dev, py + [Q01 + "/test_terminal_observation.py"])
         check("Q02", dev, py + [Q02 + "/test_pair_join.py"])
         check("Q02:events", dev, py + [Q02 + "/test_event_join.py"])
+        check("Q02:source", dev, py + [Q02 + "/test_source_join.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

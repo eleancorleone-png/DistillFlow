@@ -1,4 +1,4 @@
-name: W07 R5 retained lane and native Windows integration
+name: W07 R6 fixed native execution-chain integrations
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -24,13 +24,13 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 7d45da41c5a780abc6612170872b3654de5b7d37
+          ref: 7d4e454091955c7d6e49790a5aef5fae65bfae56
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: f0e5d9ec79067b40e160196c7d5cac5e09223c6f
+          ref: a56be552ce14fc2be8f8a9f09b364993dfed620e
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -44,11 +44,13 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine 'baefd31cdff67b67286f64f4288249cf66a4e3132595aa9640bb90c69bedab76') {
+          if ($manifest -ine '6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
           [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
+          python -B -I -S ./offline-replay/replay.py --stage-hosted-native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the existing unified synthetic replay on Windows
         shell: pwsh
         run: |
@@ -60,16 +62,37 @@ jobs:
       - name: Exercise Q01 native clock and file identity
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
-        working-directory: dev
+        working-directory: r6-native/dev
         run: |
           $env:TMP = $env:RUNNER_TEMP
           $env:TEMP = $env:RUNNER_TEMP
           python -B -I -S ./.handoff/model-tools/q01-terminal-intake-r1/run_windows_clock_window.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Stage the official pinned SQLite amalgamation for the Q01 probe
+        id: sqlite_asset
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'sqlite-amalgamation-3500400.zip'
+          curl.exe --fail --silent --show-error --proto "=https" --tlsv1.2 --max-time 60 --output $zip https://sqlite.org/2025/sqlite-amalgamation-3500400.zip
+          if ($LASTEXITCODE -ne 0) { throw 'SQLITE_INPUT_DOWNLOAD_FAILED' }
+          $digest = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -cne '1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032') { throw 'SQLITE_ARCHIVE_MISMATCH' }
+          Write-Output "Q01_SQLITE_ARCHIVE_SHA256=$digest"
+      - name: Build and exercise Q01 same-open VFS in actual SQLite
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.sqlite_asset.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          python -B -I -S ".handoff\model-tools\q01-terminal-intake-r1\run_sqlite_same_open.py" "%RUNNER_TEMP%\sqlite-amalgamation-3500400.zip" || exit /b 5
       - name: Compile and execute the archived Q02 file metadata fixture
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
-        working-directory: dev
+        working-directory: r6-native/dev
         run: |
           python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/test_windows_range.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -82,7 +105,7 @@ jobs:
           for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
           if not defined VSROOT exit /b 2
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
-          cd /d "%GITHUB_WORKSPACE%\dev" || exit /b 4
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --worker-fixture || exit /b 5
       - name: Run native Q04 CNG codec and exact retained record comparison
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -91,5 +114,5 @@ jobs:
           for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
           if not defined VSROOT exit /b 2
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
-          cd /d "%GITHUB_WORKSPACE%\dev" || exit /b 4
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
           python -B -I -S ".handoff\checkpoints\W07-Q04-BINDING-CODEC-OFFLINE-20261214\replay_record.py" || exit /b 5
