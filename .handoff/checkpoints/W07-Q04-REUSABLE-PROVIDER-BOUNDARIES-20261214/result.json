@@ -1,0 +1,70 @@
+{
+  "schema": "df.w07.q04.offline-provider-companions-and-retention.v1",
+  "scope": "offline synthetic, never a production provider or authority",
+  "parent": "cb2100d8e0a177f48412ffc82f959f9436178100",
+  "previous_no_stub_boundary": "a34433175d88e36a6beffa329786fb4d271d53d7",
+  "pinned_r4b": {
+    "preparation_py": "49f334b69fcf726f4a953d44dd4991bafe40e2926dfabe82fabe379394748d4f",
+    "test_preparation_py": "b1db1b83df0d52a1d8e73f1156af348ae1af61f1551dbef83eecd55c720793e0"
+  },
+  "results": {
+    "k": {
+      "groups": 10,
+      "purpose": "fixed capture receipt and separate K/transport claims; never consume authority"
+    },
+    "w": {
+      "groups": 6,
+      "purpose": "trace for same attempt/object/cursor, 33 bytes, expiry, current revocation reference and one asserted effect"
+    },
+    "transport": {
+      "groups": 3,
+      "exact_frozen_source_blobs": 4,
+      "purpose": "pin sources and order evidence without cleanup permission"
+    },
+    "retention": {
+      "groups": 3,
+      "cli_vectors": 77,
+      "purpose": "classify versioned retention vs per-attempt closure; no action"
+    }
+  },
+  "requested_models": {
+    "k": "gpt-6.3-astra/high",
+    "w": "gpt-6.3-astra/high",
+    "transport": "gpt-6.3-astra/medium",
+    "retention": "gpt-6.3-astra/medium",
+    "combined_cold": "gpt-6.3-astra/high",
+    "actual_attribution": "unverified"
+  },
+  "provider_binding": {
+    "native_provider_definitions_added": 0,
+    "live_enrollments_added": 0,
+    "no_stub_native_link": "not_run",
+    "candidate_execution": "not_run",
+    "dispatch": false,
+    "eligible": false
+  },
+  "files": {
+    "k/k_projection.py": "ed77ba65cfe03ab2b81e1681db1d5154f755d5ec3351e707f768b9205d03daec",
+    "k/test_k_projection.py": "afb47c766e21ffc050af84ad0f4f6e81a3d607a5e18d26107b9f2c76383ad782",
+    "w/w_lease.py": "3c22da0a2e8690d096778c5ab8ec12c319f7c741b55b78b1f384e8b5889872ae",
+    "w/test_w_lease.py": "3b5015f1dafc78b6b7414024bc3aac23c763e80ee0a12b5f53cb4ae4ff000dae",
+    "transport/pr44_catalog.py": "d511858f02a659a97b44c07137cf03bd36def2653be3ce2b5e2c4a04707d7f34",
+    "transport/test_pr44_catalog.py": "8c73eee54947746df3864f0006bbd4c9661192fb68239dee9a8c4f2e881c392e",
+    "retention/retention.py": "0c27c104f6b1ad044ad09644abeec7fe65afe12e08d5a337e377ebf4f17a9db1",
+    "retention/test_retention.py": "c0e9672e1231ec1b3ce6b47faad470291a87a9e585de0c165784ed365a287162"
+  },
+  "combined_cold_review": {
+    "verdict": "BOUNDED_PASS_OFFLINE_METADATA_ONLY",
+    "independent_checked": [
+      "K and W complete synthetic projections",
+      "complete PR44 cleanup receipt index remains HOLD",
+      "all ten temporary-resource/stage lifecycle combinations"
+    ],
+    "limitations": [
+      "No real execution/cleanup",
+      "PR44 port name is text, no native definition",
+      "K raw EOF is a synthetic transport reference",
+      "No real cross-provider attempt closure"
+    ]
+  }
+}

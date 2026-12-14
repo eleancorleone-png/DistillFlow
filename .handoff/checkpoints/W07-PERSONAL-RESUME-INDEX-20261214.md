@@ -20,3 +20,5 @@
 本轮：[Q01 原机语法检查、Q02/Q04 登记进度、Q03 离线事务中断](./W07-FOUR-LANE-NATIVE-SYNTAX-AND-REGISTRATION-20261214.json)。未链接、未采集、未登记和未验收。
 
 更新：[Q04 首次登记与六接口闭合清单 R4b](./W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/README.md)。离线夹具 22 项冷审复跑通过；真实登记和提供方接入仍 HOLD。
+
+更新：[Q04 可复用边界与保留策略](./W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/README.md)。K/W/PR44/生命周期四组离线组件已归档，真实登记和提供方绑定仍未完成。
