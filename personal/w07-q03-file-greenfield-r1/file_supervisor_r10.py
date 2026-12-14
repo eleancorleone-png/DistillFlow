@@ -16,6 +16,7 @@ import tempfile
 from threading import Lock, Thread
 
 from file_terminal_r1 import FileAssembly, FileEnrollment, Hold, pin
+from file_role_identity import observe
 
 _WORKER = Path(__file__).resolve().with_name("test_file_custody_readback.py")
 _LIMIT = 4096
@@ -84,6 +85,9 @@ class FileSupervisor:
         self._process = self._reader = self._home = None
         self._mailbox = Queue()
         self._verified_signatures = 0
+        self._observed = None
+        self._compare_requests = 0
+        self._checks = 0
 
     def status(self):
         with self._lock:
@@ -93,9 +97,26 @@ class FileSupervisor:
                 self._abort()
             return {"state":self._phase, "pid":p.pid if p else None, "returncode":code,
                     "verified_signatures":self._verified_signatures,
+                    "identity_checks":self._checks, "compare_requests":self._compare_requests,
+                    "identity_backend":self._observed.backend if self._observed else None,
+                    "same_principal":self._observed.same_principal if self._observed else None,
                     "alive":p is not None and code is None, "reaped":code is not None}
 
+    def _check_worker(self):
+        pair = observe(self._process)
+        self._checks += 1
+        if self._observed is not None and pair != self._observed:
+            raise Hold("FILE_ROLE_ASSOCIATION_CHANGED")
+        self._observed = pair
+        if type(self) is not SyntheticFileSupervisor:
+            pair.require_independent()
+        elif not pair.same_principal:
+            raise Hold("FILE_ROLE_FIXTURE_IDENTITY_CHANGED")
+
     def _ask(self, op, payload=None):
+        self._check_worker()
+        if op == "compare":
+            self._compare_requests += 1
         p = self._process
         token = token_hex(16)
         data = _wire([token, op, payload])
@@ -211,3 +232,7 @@ class FileSupervisor:
     def __exit__(self, *_):
         with self._lock:
             self._abort()
+
+
+class SyntheticFileSupervisor(FileSupervisor):
+    """Fixture only: require the SAME principal; never protected or independent."""

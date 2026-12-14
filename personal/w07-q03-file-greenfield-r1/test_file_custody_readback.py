@@ -205,8 +205,8 @@ class HeldTests(unittest.TestCase):
 
 def isolated_comparison(assembly):
     """Native fixture parent sends only assembly labels. No paths, handles or keys."""
-    from file_supervisor_r10 import FileSupervisor
-    with FileSupervisor(assembly) as role:
+    from file_supervisor_r10 import SyntheticFileSupervisor
+    with SyntheticFileSupervisor(assembly) as role:
         role.health()
         return role.compare_once()
 

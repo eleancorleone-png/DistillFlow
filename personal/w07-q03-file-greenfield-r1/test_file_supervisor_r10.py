@@ -18,7 +18,7 @@ class SupervisorTests(unittest.TestCase):
         seed = TerminalTest()
         seed.setUp()
         self.a = seed.assembly
-        self.s = role.FileSupervisor(self.a)
+        self.s = role.SyntheticFileSupervisor(self.a)
 
     def check_closed(self, state="HELD"):
         status = self.s.status()
@@ -62,9 +62,9 @@ class SupervisorTests(unittest.TestCase):
         with patch.object(role.subprocess, "Popen") as run, \
                 patch.object(role.tempfile, "TemporaryDirectory") as scratch:
             with self.assertRaises(role.Hold):
-                role.FileSupervisor(replace(self.a, bundle=b"")).start()
+                role.SyntheticFileSupervisor(replace(self.a, bundle=b"")).start()
             with self.assertRaises(role.Hold):
-                role.FileSupervisor(replace(self.a, enrollment=replace(
+                role.SyntheticFileSupervisor(replace(self.a, enrollment=replace(
                     self.a.enrollment, begin=self.a.enrollment.end))).start()
             scratch.assert_not_called()
             run.assert_not_called()
@@ -136,7 +136,7 @@ def run_once():
     """Installed candidate: no test suite, injected faults or deliberate kills."""
     seed = TerminalTest()
     seed.setUp()
-    with role.FileSupervisor(seed.assembly) as supervisor:
+    with role.SyntheticFileSupervisor(seed.assembly) as supervisor:
         started = supervisor.status()
         health = supervisor.health()
         ready = supervisor.status()
