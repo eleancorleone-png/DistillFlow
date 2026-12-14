@@ -176,3 +176,5 @@
 - [Q03 FILE native SACL read-control correction](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/sacl-read-control-receipt.json): reproduced GetSecurityInfo Access Denied (5) and verified the read-only correction on exact retired ETL and ordinary control. Build and pinned no-effect rehearsal passed. Live reattempt withheld because prior dispatched slot lacks a qualifying return receipt.
 
 - [Shared-slot migration candidate R1](./DF6-W07-SHARED-SLOT-MIGRATION-CANDIDATE-R1/engineering-receipt.json): new isolated slot created and original private journal verified unchanged. No live routing change; the previous FILE attempt remains HELD and unaccepted.
+
+- [Shared-slot migration R2, offline fence and cutover evaluator](./DF6-W07-SHARED-SLOT-MIGRATION-R2/engineering-receipt.json): native offline-only image rejected explicit tracing; 20 pure cases passed. Legacy deployed identities, real three-lane broker and cutover remain unbound. Old slot unchanged.

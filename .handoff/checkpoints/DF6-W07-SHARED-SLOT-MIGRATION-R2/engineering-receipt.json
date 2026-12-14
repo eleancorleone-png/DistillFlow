@@ -1,0 +1,41 @@
+{
+  "task": "DF6-W07-SLOT-MIGRATION-R2-FENCE-PREPARATION",
+  "input_commit": "68115f7e82c8ce410dc5e864c47e5123ab63505f",
+  "requested_agents": {
+    "count": 2,
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "ultra",
+    "effective_model_and_quota": "unverified"
+  },
+  "cold_review_findings": [
+    "prior deployed/copy native executable can call StartTrace without any slot or epoch",
+    "old V1 parsing ignores candidate sidecar; a renamed or copied empty slot does not enforce migration",
+    "preserve old dispatched-but-stopped unresolved history; never settle or roll back into active legacy",
+    "unbound genuine Q02 and RT lanes remain parked"
+  ],
+  "candidate_native": {
+    "sha256": "076835F607A5ED902BDD83B6145A92A5914F2C2ACDC5AB1676F3745B7206F139",
+    "no_live_etw_imports": true,
+    "explicit_live_start_denied": true,
+    "actual_capture": false,
+    "old_binary_replaced": false,
+    "old_slot_modified": false
+  },
+  "candidate_protocol": {
+    "tests_passed": 20,
+    "actual_etw": false,
+    "live_routing_changed": false,
+    "synthetic_verifier_only": true
+  },
+  "actual_live_cutover": false,
+  "existing_binaries_replaced": false,
+  "old_slot_removed": false,
+  "old_attempt_disposition": "HELD_UNACCEPTED",
+  "remaining": [
+    "explicit reviewed prospective retirement rule",
+    "authoritatively forbid legacy direct-start by in-scope runtime identities including old executable copies; live OS enforcement not yet configured or verified",
+    "install single approved broker and durable compare-and-swap routing authority; bind or enforce park all three real lanes",
+    "review access and recovery preflight; deployment/permission change as separate narrow mandate; separate ETW approval"
+  ],
+  "frozen_gates_closed": []
+}
