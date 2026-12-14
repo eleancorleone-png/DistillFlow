@@ -44,6 +44,35 @@ function Assert-W07R3WriterReturned {
  if(!$returned){throw 'R3_WRITER_HOLD'}
 }
 
+# FILE assembly is an immutable scalar delivered to the protected verifier.
+# It is not authority. The verifier must resolve and authenticate the complete
+# native return, E2 enrollment, original effect, bundle and both proofs.
+function Get-W07FileAssemblyFrame {
+ param([Collections.IDictionary]$Scope,[Collections.IDictionary]$Evidence,[string]$Prior)
+ $frame=$Evidence['r3_e2']
+ $prefix='DF.W07.Q03.FILE.R3_E2.R1:'
+ foreach($key in @('anchor','boot','attempt','history','route_digest','candidate_ticket','image_digest','coordination_window')){
+    $prefix+=$Scope[$key].ToLowerInvariant()
+ }
+ # Seven nonzero native/assembly pins, then both *separate* protected pins.
+ if($frame -isnot [string] -or $frame.Length -ne $prefix.Length+576 -or
+    !$frame.StartsWith($prefix,[StringComparison]::Ordinal)){
+    throw 'R3_E2_FRAME_MISMATCH'
+ }
+ for($i=0;$i -lt 9;$i++){
+    $part=$frame.Substring($prefix.Length+64*$i,64)
+    if($part -cnotmatch '\A[a-f0-9]{64}\z' -or $part -cmatch '\A0+\z'){
+        throw 'R3_E2_FRAME_MISMATCH'
+    }
+ }
+ $refs=$Evidence['terminal_proof']+$Evidence['protected_original_readback']
+ if(!$frame.EndsWith($refs.ToLowerInvariant(),[StringComparison]::Ordinal) -or
+    ($Prior -and ![string]::Equals($frame,$Prior,[StringComparison]::Ordinal))){
+    throw 'R3_E2_FRAME_MISMATCH'
+ }
+ return $frame
+}
+
 function Invoke-W07FileWithBrokerLease {
  [CmdletBinding()]
  param([Parameter(Mandatory)][string]$Root,

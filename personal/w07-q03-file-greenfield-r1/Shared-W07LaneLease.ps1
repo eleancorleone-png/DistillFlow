@@ -150,6 +150,7 @@ function Invoke-W07RetainedLane {
     }
     $e=$terminal[0]
     Assert-W07HeldTerminal -Scope $Scope -Evidence $e
+    if($file){$fileFrame=Get-W07FileAssemblyFrame -Scope $Scope -Evidence $e}
     $pins=@{terminal_proof=$e['terminal_proof'];protected_original_readback=$e['protected_original_readback']}
     Assert-W07LaneLease -Lease $Lease @binding
     Complete-W07CaptureSlot -Lease $Lease -VerifyTerminal {
@@ -157,6 +158,7 @@ function Invoke-W07RetainedLane {
         $reply=@(& $VerifyProtectedSameRunTerminal $retained $evidence)
         Assert-W07LaneLease -Lease $retained @binding
         Assert-W07HeldTerminal -Scope $Scope -Evidence $evidence -OriginalPins $pins
+        if($file){$null=Get-W07FileAssemblyFrame -Scope $Scope -Evidence $evidence -Prior $fileFrame}
         if($reply.Count -ne 1 -or $reply[0] -isnot [bool]){return $false}
         return $reply[0]
     } -Evidence $e

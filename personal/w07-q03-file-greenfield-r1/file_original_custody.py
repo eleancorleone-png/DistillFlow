@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from io import FileIO
 from pathlib import Path
+from threading import Lock
 import os
 import stat
 import sqlite3
@@ -245,3 +246,208 @@ def assemble_held_once(owned_stream, protected_install, authority_path, custody_
         except Exception as error:
             raise Hold("ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY") from error
     return bundle
+
+
+# Same-run handoff. R1 uses 16-byte labels; E2 uses independent 32-byte
+# enrollment pins. Never zero-pad, hash or otherwise invent one from the other.
+_BROKER_FIELDS = ("anchor", "boot", "attempt", "history", "route_digest",
+                  "candidate_ticket", "image_digest", "coordination_window")
+
+
+@dataclass(frozen=True)
+class FileEnrollment:
+    broker: tuple[str, ...]
+    attempt: bytes
+    generation: bytes
+    lease: bytes
+    run: bytes
+    context: bytes
+    session: bytes
+    begin: int
+    end: int
+    volume: int
+    file_id: bytes
+
+    def check(self):
+        if (type(self.broker) is not tuple or len(self.broker) != len(_BROKER_FIELDS)
+                or not all(map(pin, (self.attempt, self.generation, self.lease, self.run, self.context)))
+                or type(self.session) is not bytes or len(self.session) != 16 or not any(self.session)
+                or type(self.begin) is not int or type(self.end) is not int
+                or not 0 < self.begin < self.end < 2**63):
+            raise Hold("INCOMPLETE_FILE_ENROLLMENT")
+        for i, field in enumerate(self.broker):
+            if (type(field) is not str or len(field) != (32 if i < 3 else 64)
+                    or any(ch not in ("0123456789abcdef" if i < 3 else "0123456789abcdefABCDEF")
+                           for ch in field)):
+                raise Hold("BAD_BROKER_SCOPE")
+        if (type(self.volume) is not int or not 0 < self.volume < 2**64
+                or type(self.file_id) is not bytes or len(self.file_id) != 16 or not any(self.file_id)):
+            raise Hold("BAD_RETAINED_ORIGINAL_ID")
+
+
+@dataclass(frozen=True)
+class ReturnedControl:
+    """Authenticated returned operation, not writer JSON or a counter report."""
+    operation: int
+    status: int
+    before: int
+    after: int
+    properties: bytes
+
+    def check(self, enrolled, operation):
+        raw = self.properties
+        if (type(self.operation) is not int or self.operation != operation
+                or type(self.status) is not int or self.status != 0
+                or type(self.before) is not int or type(self.after) is not int
+                or not enrolled.begin <= self.before < self.after <= enrolled.end
+                or (operation == 0 and self.after == enrolled.end)
+                or type(raw) is not bytes or len(raw) != 120 or _word(raw, 0) < 120
+                or raw[24:40] != enrolled.session or _word(raw, 64) != 1 or _word(raw, 100)):
+            raise Hold("R3_CONTROL_MISMATCH")
+
+
+def _word(raw, offset):
+    return int.from_bytes(raw[offset:offset+4], "little")
+
+
+def _inspect_anchor(handle):
+    if os.name != "nt":
+        raise Hold("WINDOWS_HOLDER_REQUIRED")
+    from native_original_handoff import inspect_original
+    return inspect_original(handle)
+
+
+@dataclass(frozen=True)
+class RetainedStop:
+    enrollment: FileEnrollment
+    query: ReturnedControl
+    stop: ReturnedControl
+    header: bytes
+
+    def capture(self):
+        """Check the returned R3 sequential notes before joining them to E2."""
+        e, q, s, h = self.enrollment, self.query, self.stop, self.header
+        if type(e) is not FileEnrollment or type(q) is not ReturnedControl or type(s) is not ReturnedControl:
+            raise Hold("MISSING_R3_EVIDENCE")
+        e.check()
+        q.check(e, 0)
+        s.check(e, 1)
+        scope = CaptureScope(e.run, e.context, e.session, e.begin, e.end, s.before, s.after, s.status)
+        scope.fields(s.properties, h)  # normalized header, no native pointers
+        # Same offsets and inclusive boundaries as sequential_join_once.
+        # Neither a zero delta nor a positive counter settles the slot.
+        if (q.after > s.before or _word(h, 32) != 1 or _word(h, 44) != 8
+                or not _word(s.properties, 92)
+                or any(_word(q.properties, i) > _word(s.properties, i)
+                       or _word(s.properties, i) != _word(h, j)
+                       for i, j in ((88, 48), (92, 36), (96, 276)))):
+            raise Hold("R3_RETURNED_PAIR_MISMATCH")
+        return scope
+
+    def returned_pin(self):
+        """Canonical reference for a separately authenticated holder record.
+
+        A receiver computing this digest locally does not authenticate it.
+        Both constant operation/status pairs are checked by capture().
+        """
+        scope = self.capture()
+        e, q = self.enrollment, self.query
+        return sha256(b"DF.W07.Q03.FILE.RETURNED.R1\0" + bytes.fromhex("".join(e.broker))
+                      + e.attempt + e.generation + e.lease
+                      + e.volume.to_bytes(8, "big") + e.file_id
+                      + q.properties + q.before.to_bytes(8, "big") + q.after.to_bytes(8, "big")
+                      + scope.fields(self.stop.properties, self.header)).digest()
+
+
+class RetainedR3:
+    """Serialized holder-side call at the existing R3 anchor before STOP.
+
+    Borrows the already admitted original metadata handle only. The owner
+    keeps it live and exclusively controlled until handoff; no path or PID.
+    """
+    def __init__(self, enrolled, query, borrowed_anchor):
+        if type(enrolled) is not FileEnrollment or type(query) is not ReturnedControl:
+            raise Hold("MISSING_R3_EVIDENCE")
+        enrolled.check()
+        query.check(enrolled, 0)
+        if (type(borrowed_anchor) is not int or not 0 < borrowed_anchor < 2**63
+                or _inspect_anchor(borrowed_anchor) != (enrolled.volume, enrolled.file_id)):
+            raise Hold("R3_PRESTOP_ANCHOR_MISMATCH")
+        self._pending = enrolled, query, borrowed_anchor
+        self._claim = Lock()
+
+    def finish_after_stop(self, stop, normalized_header):
+        with self._claim:
+            pending, self._pending = self._pending, None
+        if pending is None:
+            raise Hold("R3_ALREADY_CONSUMED")
+        enrolled, query, anchor = pending
+        result = RetainedStop(enrolled, query, stop, normalized_header)
+        result.capture()
+        if _inspect_anchor(anchor) != (enrolled.volume, enrolled.file_id):
+            raise Hold("R3_POSTSTOP_ANCHOR_MISMATCH")
+        return result
+
+
+@dataclass(frozen=True)
+class FileAssembly:
+    """Inputs for the protected verifier, NOT independently verified authority."""
+    enrollment: FileEnrollment
+    returned_pin: bytes
+    original_binding: bytes
+    bundle: bytes
+
+    def for_r1(self, terminal_proof, protected_original_readback):
+        # The two external attestations never come from the assembly digest.
+        e = self.enrollment
+        e.check()
+        pins = (e.attempt, e.generation, e.lease, e.run, self.returned_pin,
+                self.original_binding, self.bundle, terminal_proof, protected_original_readback)
+        if not all(map(pin, pins)):
+            raise Hold("MISSING_FILE_TERMINAL_INPUT")
+        result = dict(zip(_BROKER_FIELDS, e.broker))
+        result.update(lane="Q03_FILE", terminal_proof=terminal_proof.hex(),
+                      protected_original_readback=protected_original_readback.hex(),
+                      r3_e2="DF.W07.Q03.FILE.R3_E2.R1:" + "".join(e.broker).lower()
+                      + b"".join(pins).hex())
+        return result
+
+
+def assemble_retained_once(owned_stream, protected_install, authority_path, custody_path, ref,
+                           scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
+                           reader_sig, *, admitted, retained, authenticated_returned_pin):
+    """Isolated committer. Authenticate retained provenance and enrollment outside.
+
+    Consume one independent E2 stream. Require the same broker-to-E2 mapping,
+    handle identity, control pair and exact previously committed effect.
+    The pin MUST be independently resolved from the admitted holder's
+    authenticated record. Never derive it from the incoming note or wire.
+    """
+    if type(owned_stream) is not FileIO or owned_stream.closed or not owned_stream.closefd:
+        raise Hold("OWNED_UNBUFFERED_ORIGINAL_REQUIRED")
+    try:
+        if (type(admitted) is not FileEnrollment or type(retained) is not RetainedStop
+                or type(ref) is not ReadReference or type(ref.original) is not OriginalReadPin
+                or type(scope) is not CaptureScope or type(stop) is not bytes or type(header) is not bytes):
+            raise Hold("MISSING_R3_EVIDENCE")
+        admitted.check()
+        orig = ref.original
+        if (retained.capture() != scope or admitted != retained.enrollment
+                or retained.stop.properties != stop or retained.header != header
+                or (orig.attempt, orig.generation, orig.lease, orig.volume, orig.file_id) !=
+                   (admitted.attempt, admitted.generation, admitted.lease, admitted.volume, admitted.file_id)):
+            raise Hold("R3_E2_SCOPE_MISMATCH")
+        returned = retained.returned_pin()
+        if not pin(authenticated_returned_pin) or returned != authenticated_returned_pin:
+            raise Hold("NO_AUTHENTICATED_R3_RETURN")
+        effect = orig.binding()
+    except BaseException:
+        try:
+            owned_stream.close()
+        except Exception as error:
+            raise Hold("ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY") from error
+        raise
+    bundle = assemble_held_once(owned_stream, protected_install, authority_path, custody_path,
+                                ref, scope, roles, stop, header, artifact, raw,
+                                writer_sig, observer_sig, reader_sig)
+    return FileAssembly(admitted, returned, effect, bundle)

@@ -3,6 +3,7 @@ from contextlib import closing, nullcontext
 from dataclasses import replace
 from hashlib import sha256, sha512
 import os
+import json
 from pathlib import Path
 import sqlite3
 import sys
@@ -22,7 +23,8 @@ sys.path[:0] = [str(CHECKPOINTS / name) for name in (
 from file_authority_order import Authority
 from file_original_custody import (ReadReference, committed_receipt, original_context,
                                    assemble_held_once, close_for_attestation_once,
-                                   flush_committed_once, reconcile_local)
+                                   flush_committed_once, reconcile_local, FileEnrollment,
+                                   RetainedR3, ReturnedControl, assemble_retained_once, _BROKER_FIELDS)
 from file_workflow_r1 import Hold, provision_empty, publish_once, observe_custody
 from test_file_original_effect import p, effect, fixture_pin, identity, deliver_fixture
 from owned_writer_handoff import _OwnedOnce
@@ -59,8 +61,19 @@ class OriginalCustody(unittest.TestCase):
         rk, self.sign_r = pair(p(22))
         self.scope = CaptureScope(p(23), p(24), b"s"*16, 10, 50, 30, 40, 0)
         self.roles = RolePins(p(25), wk, p(26), ok, ReaderAdmission(p(27), rk, self.scope.context))
-        self.stop = bytes(24) + self.scope.session + bytes(80)
-        self.header = b"h"*56 + bytes(16) + b"x"*208
+        # Synthetic returned x64 QUERY/STOP/header fields only, no ETW.
+        props = bytearray(120)
+        props[0:4] = (120).to_bytes(4, "little")
+        props[24:40] = self.scope.session
+        props[64] = 1
+        self.query = ReturnedControl(0, 0, 11, 30, bytes(props))
+        props[92] = 2
+        self.stop = bytes(props)
+        self.stopped = ReturnedControl(1, 0, 30, 40, self.stop)
+        header = bytearray(280)
+        header[16], header[264] = 20, 10
+        header[32], header[36], header[44] = 1, 2, 8
+        self.header = bytes(header)
         context = original_context(self.scope, self.roles, self.stop, self.header)
         self.ordinary = ordinary = root / "ordinary.dat"
         payload = b"synthetic-not-etl" * 6000
@@ -140,7 +153,7 @@ class OriginalCustody(unittest.TestCase):
         self.addCleanup(f.close)
         return f
 
-    def assemble(self, stream, args, *, sample=None):
+    def assemble(self, stream, args, *, sample=None, retained=None, admitted=None, holder_pin=None):
         # Synthetic dependency loading only: run the real frozen .assemble,
         # canonical signature checks, exact byte loop and EOF. No installed DLL.
         verify = args["verify"]
@@ -156,8 +169,123 @@ class OriginalCustody(unittest.TestCase):
         identity_port = (nullcontext() if os.name == "nt" and sample is None else
                          patch("file_original_custody._native_identity", sample or identity))
         with patch("file_original_custody.CustodyAssembler", FixtureAssembly), identity_port:
-            return assemble_held_once(stream, None, **{
-                key: value for key, value in args.items() if key != "verify"})
+            values = {key: value for key, value in args.items() if key != "verify"}
+            if admitted is not None:
+                return assemble_retained_once(stream, None, **values, admitted=admitted,
+                                              retained=retained, authenticated_returned_pin=holder_pin)
+            return assemble_held_once(stream, None, **values)
+
+    def enrollment(self, broker=None):
+        values = (("1"*32, "2"*32, "3"*32) + ("A"*64,)*5 if broker is None
+                  else tuple(broker[k] for k in _BROKER_FIELDS))
+        return FileEnrollment(values, p(11), p(12), p(13), p(23), p(24), b"s"*16,
+                              10, 50, *identity(self.fd))
+
+    def anchor(self):
+        if os.name == "nt":
+            import msvcrt
+            return msvcrt.get_osfhandle(self.fd)
+        return self.fd
+
+    def holder_port(self):
+        return (nullcontext() if os.name == "nt" else
+                patch("file_original_custody._inspect_anchor", identity))
+
+    def broker_join(self, broker=None):
+        enrollment = self.enrollment(broker)
+        with self.holder_port():
+            holder = RetainedR3(enrollment, self.query, self.anchor())
+            note = holder.finish_after_stop(self.stopped, self.header)
+        stream = self.held_reader()
+        args = self.transact(separate_receiver=True)
+        # Synthetic independent pin computed from the original fixture inputs,
+        # not taken from the supplied note. No claim of a real protected holder.
+        recorded = sha256(b"DF.W07.Q03.FILE.RETURNED.R1\0" + bytes.fromhex("".join(enrollment.broker))
+                          + p(11) + p(12) + p(13) + self.ref.original.volume.to_bytes(8, "big")
+                          + self.ref.original.file_id + self.query.properties
+                          + (11).to_bytes(8, "big") + (30).to_bytes(8, "big")
+                          + self.scope.fields(self.stop, self.header)).digest()
+        assembly = self.assemble(stream, args, admitted=enrollment, retained=note, holder_pin=recorded)
+        self.assertTrue(stream.closed)
+        self.assertEqual(assembly.bundle, self.expected_bundle)
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
+        return assembly
+
+    def test_r3_to_e2_to_r1_preserves_separate_proof_pins(self):
+        assembly = self.broker_join()
+        wire = assembly.for_r1(p(60), p(61))
+        self.assertEqual(wire["attempt"], "3"*32)
+        self.assertTrue(wire["r3_e2"].endswith((self.expected_bundle + p(60) + p(61)).hex()))
+        with self.assertRaises(Hold):
+            assembly.for_r1(None, p(61))
+
+    def test_r3_no_rearm_after_invalid_pair_or_anchor_drift(self):
+        enrolled = self.enrollment()
+        with self.holder_port():
+            for bad in (replace(self.query, operation=1), replace(self.query, status=False),
+                        replace(self.query, after=50), replace(self.query, properties=self.stop[:80])):
+                with self.assertRaises(Hold):
+                    RetainedR3(enrolled, bad, self.anchor())
+            with self.assertRaisesRegex(Hold, "PRESTOP_ANCHOR"):
+                RetainedR3(replace(enrolled, file_id=b"?"*16), self.query, self.anchor())
+            for bad in (replace(self.stopped, operation=0), replace(self.stopped, status=1),
+                        replace(self.stopped, before=29), replace(self.stopped, after=51),
+                        replace(self.stopped, properties=self.stop[:92]+bytes(28))):
+                holder = RetainedR3(enrolled, self.query, self.anchor())
+                with self.assertRaises(Hold):
+                    holder.finish_after_stop(bad, self.header)
+                with self.assertRaisesRegex(Hold, "ALREADY_CONSUMED"):
+                    holder.finish_after_stop(self.stopped, self.header)
+            holder = RetainedR3(enrolled, self.query, self.anchor())
+            with patch("file_original_custody._inspect_anchor", return_value=(9, b"?"*16)):
+                with self.assertRaisesRegex(Hold, "POSTSTOP_ANCHOR"):
+                    holder.finish_after_stop(self.stopped, self.header)
+            with self.assertRaisesRegex(Hold, "ALREADY_CONSUMED"):
+                holder.finish_after_stop(self.stopped, self.header)
+            self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_r3_native_boundaries_and_counter_regression(self):
+        e = self.enrollment()
+        with self.holder_port():
+            holder = RetainedR3(e, self.query, self.anchor())
+            note = holder.finish_after_stop(replace(self.stopped, after=e.end), self.header)
+            self.assertEqual(note.capture().before_stop, self.query.after)
+            self.assertEqual(note.capture().after_stop, e.end)
+            # A zero delta is permitted. Do not use EventsLost as LogBuffersLost.
+            props = bytearray(self.query.properties)
+            props[96] = 1
+            holder = RetainedR3(e, replace(self.query, properties=bytes(props)), self.anchor())
+            with self.assertRaisesRegex(Hold, "R3_RETURNED_PAIR_MISMATCH"):
+                holder.finish_after_stop(self.stopped, self.header)
+
+    def test_r3_unattested_return_and_changed_query_cannot_read(self):
+        enrolled = self.enrollment()
+        with self.holder_port():
+            note = RetainedR3(enrolled, self.query, self.anchor()).finish_after_stop(self.stopped, self.header)
+        saved = note.returned_pin()
+        other = replace(note, query=replace(self.query, before=12))
+        args = self.transact()
+        for incoming, recorded in ((note, None), (note, p(90)), (other, saved)):
+            stream = self.held_reader()
+            with patch.object(stream, "read", wraps=stream.read) as read:
+                with self.assertRaisesRegex(Hold, "NO_AUTHENTICATED_R3_RETURN"):
+                    self.assemble(stream, args, admitted=enrolled, retained=incoming, holder_pin=recorded)
+                read.assert_not_called()
+                self.assertTrue(stream.closed)
+
+    def test_r3_mixed_attempt_refused_before_stream_read(self):
+        e = self.enrollment()
+        with self.holder_port():
+            note = RetainedR3(e, self.query, self.anchor()).finish_after_stop(self.stopped, self.header)
+        args = self.transact()
+        for field in ("attempt", "lease", "generation", "run", "broker"):
+            other = ("9"*32, *e.broker[1:]) if field == "broker" else p(90)
+            stream = self.held_reader()
+            with self.subTest(field=field), patch.object(stream, "read", wraps=stream.read) as read:
+                with self.assertRaisesRegex(Hold, "R3_E2_SCOPE_MISMATCH"):
+                    self.assemble(stream, args, retained=note, admitted=replace(e, **{field:other}))
+                read.assert_not_called()
+                self.assertTrue(stream.closed)
 
     def test_child_effect_to_exact_held_e2_bundle(self):
         # Independent cursor held across the separate effect read and writer.
@@ -390,4 +518,18 @@ class OriginalCustody(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    if sys.argv[1:] == ["--r3-e2-fixture"]:
+        # Only hexadecimal fixture labels, no path, handle, key or authority input.
+        broker = json.loads(sys.stdin.readline())
+        if set(broker) != {*_BROKER_FIELDS, "lane"} or broker["lane"] != "Q03_FILE":
+            raise SystemExit(2)
+        case = OriginalCustody()
+        try:
+            case.setUp()
+            evidence = case.broker_join(broker).for_r1(p(204), p(221))
+        finally:
+            if not case.doCleanups():
+                raise SystemExit(3)
+        print(json.dumps(evidence))
+    else:
+        unittest.main()

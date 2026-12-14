@@ -73,7 +73,8 @@ def run():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
         env = os.environ.copy()
-        env.update(TMP=d, TEMP=d, TMPDIR=d, POWERSHELL_TELEMETRY_OPTOUT="1")
+        env.update(TMP=d, TEMP=d, TMPDIR=d, POWERSHELL_TELEMETRY_OPTOUT="1",
+                   DF_W07_FIXTURE_PYTHON=sys.executable)
         for name in list(env):
             if name.upper().startswith("PYTHON"):
                 del env[name]
@@ -105,7 +106,7 @@ print(json.dumps({'passed': r.testsRun}))
             fixture.append("-PortableFixture")
             shared.append("-PortableFixture")
         for label, args, required, denied in [
-            ("terminal", fixture, ["fixture_only", "unready_endpoint_prevented_reservation",
+            ("terminal", fixture, ["fixture_only", "r3_e2_bound", "unready_endpoint_prevented_reservation",
              "missing_terminal_preserved_held", "wrong_attempt_preserved_held",
              "verifier_denial_preserved_held", "matching_fixture_appended_settled",
              "immutable_scope_checked_at_three_ports", "lease_drift_refused_before_read",
@@ -138,6 +139,8 @@ print(json.dumps({'passed': r.testsRun}))
                 outer["invalid_bindings_refused"], outer["wrong_pins_refused"]) != (3, 6, 3, 3):
             raise RuntimeError("Incomplete interlock fixture")
         terminal = result["terminal"]
+        if terminal["r3_e2_holds"] != 3:
+            raise RuntimeError("Incomplete FILE assembly-to-R1 controls")
         if (terminal["r3_vetoes"], terminal["r3_cross_lane_holds"],
                 terminal["r3_observations_not_terminal"]) != (18, 54, 3):
             raise RuntimeError("Incomplete R3 borrower outcome matrix")

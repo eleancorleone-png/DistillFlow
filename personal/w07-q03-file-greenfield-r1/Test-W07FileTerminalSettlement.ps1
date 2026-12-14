@@ -36,8 +36,19 @@ function New-IsolatedCase {
  $x=@{};foreach($k in $p.Keys){$x[$k]=$p[$k]};$x.Root=$dst
  return $x
 }
+# Execute the existing ordinary-file fixture under the actual retained loan.
+# Only immutable fixture labels enter Python. No real endpoint or slot path.
+$fixturePython=$env:DF_W07_FIXTURE_PYTHON
+if(!$fixturePython){
+ $exe=if($IsWindows){'python.exe'}else{'python3'}
+ $fixturePython=(Get-Command $exe -CommandType Application|Select-Object -First 1).Source
+}
+$fixtureSource=Join-Path $PSScriptRoot 'test_file_original_custody.py'
 $pinProof={ param($scope)
- $v=@{};foreach($k in $scope.Keys){$v[$k]=$scope[$k]};$v['terminal_proof']='C'*64;$v['protected_original_readback']='D'*64;return $v
+ $wire=$scope|ConvertTo-Json -Compress
+ $result=@($wire | & $fixturePython -B -E -s -S $fixtureSource --r3-e2-fixture)
+ if($LASTEXITCODE -ne 0 -or $result.Count -ne 1){throw 'R3_E2_FIXTURE_FAILED'}
+ return ($result[0]|ConvertFrom-Json -AsHashtable)
 }
 # Exact public historical wrapper metadata from single-synthetic-attempt-result.json.
 # Use it as data only. A reported failure is a veto, not an alternate verifier.
@@ -168,6 +179,33 @@ foreach($field in @('attempt','terminal_proof','protected_original_readback')){
 $deny=New-IsolatedCase
 try{Invoke-W07FileWithBrokerLease @deny -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal $pinProof -VerifyProtectedSameRunTerminal {$false};throw 'verifier denial ignored'}catch{if($_.Exception.Message -cne 'TERMINAL_UNVERIFIED'){throw}}
 if(@(Get-Content -LiteralPath (Join-Path $deny.Root 'w07-etw.slot')).Count -ne 2){throw 'denial changed HELD'}
+# A legacy bare pair of proof pins, a stale bridge or a changed assembly
+# must never settle, even when the fixture verifier replies affirmatively.
+$bridgeFailures=0
+foreach($variant in @('missing','foreign','drift')){
+ $trial=New-IsolatedCase
+ $calls=@{verify=0}
+ try{
+  Invoke-W07FileWithBrokerLease @trial -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {
+   param($s)
+   $v=& $pinProof $s
+   if($variant -ceq 'missing'){$v.Remove('r3_e2')}
+   if($variant -ceq 'foreign'){$v.r3_e2=$v.r3_e2.Replace($batch,('4'*32))}
+   return $v
+  } -VerifyProtectedSameRunTerminal {
+   param($borrowed,$evidence)
+   $calls.verify++
+   $i=$evidence.r3_e2.Length-192
+   $evidence.r3_e2=$evidence.r3_e2.Remove($i,64).Insert($i,('f'*64))
+   $true
+  }
+  throw 'R3_E2_INCONSISTENT_SETTLEMENT'
+ }catch{if($_.Exception.Message -cne 'R3_E2_FRAME_MISMATCH'){throw}}
+ $lines=@(Get-Content -LiteralPath (Join-Path $trial.Root 'w07-etw.slot'))
+ if($lines.Count -ne 2 -or $lines[1] -cne "HELD Q03_FILE $boot $batch" -or
+    $calls.verify -ne [int]($variant -ceq 'drift')){throw 'R3_E2_HOLD_CHANGED'}
+ $bridgeFailures++
+}
 $good=New-IsolatedCase
 $fixtureExpectedRouteDigest=$p.RouteDigest
 $assertPinned={param($s)
@@ -183,4 +221,4 @@ $out=Invoke-W07FileWithBrokerLease @good -ConfirmCommissionedTerminal {
  param($s) & $assertPinned $s; & $pinProof $s
 } -VerifyProtectedSameRunTerminal $verifier
 if($out.terminal_disposition -cne 'SETTLED_BY_VERIFIED_TERMINAL' -or $out.acceptance -or @(Get-Content -LiteralPath (Join-Path $good.Root 'w07-etw.slot')).Count -ne 3){throw 'qualified fixture did not settle'}
-[ordered]@{fixture_only=$true;verifier_evidence_drift_held=$evidenceDrift;r3_vetoes=$badWriters.Count;r3_cross_lane_holds=$heldDenials;r3_observations_not_terminal=$observations.Count;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
+[ordered]@{fixture_only=$true;r3_e2_bound=$true;r3_e2_holds=$bridgeFailures;verifier_evidence_drift_held=$evidenceDrift;r3_vetoes=$badWriters.Count;r3_cross_lane_holds=$heldDenials;r3_observations_not_terminal=$observations.Count;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress

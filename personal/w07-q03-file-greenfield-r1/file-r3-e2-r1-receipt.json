@@ -1,0 +1,83 @@
+{
+  "baseline": "a56be552ce14fc2be8f8a9f09b364993dfed620e",
+  "replay": {
+    "acceptance": false,
+    "manifest_sha256": "e9158cc6105a83e73b6d18a29957e894c33f5c151e0dec27f08608b9b2cb25f7",
+    "ordinary_handoff": {
+      "status": "not_run_windows_only"
+    },
+    "outer": {
+      "blocked_contenders": 6,
+      "busy_before_endpoint": true,
+      "etw_started": false,
+      "held_preserved": true,
+      "invalid_bindings_refused": 3,
+      "parked_reads": 3,
+      "production_writer_invoked": false,
+      "real_slot_touched": false,
+      "repeat_rejected": true,
+      "scoped_fixture_only": true,
+      "single_borrowed_writer_call": true,
+      "unverified_grant_did_not_mutate": true,
+      "wrong_pins_refused": 3
+    },
+    "platform": "linux",
+    "pwsh": "7.6.8",
+    "python": "3.12.16",
+    "scope": "synthetic_only",
+    "shared": {
+      "acceptance": false,
+      "cross_process_busy": 9,
+      "etw_started": false,
+      "fixture_only": true,
+      "lanes": 3,
+      "real_slot_touched": false,
+      "retained_lane_holds": 26,
+      "retained_lane_matches": 2,
+      "stale_scope": 9,
+      "synthetic_settlements": 2,
+      "unresolved_held_preserved": true,
+      "wrong_lane": 6
+    },
+    "terminal": {
+      "actual_etl_read": false,
+      "etw_started": false,
+      "fixture_only": true,
+      "immutable_scope_checked_at_three_ports": true,
+      "lease_drift_refused_before_read": true,
+      "malformed_pins_preserved_held": 5,
+      "matching_fixture_appended_settled": true,
+      "missing_terminal_preserved_held": true,
+      "production_terminal_bound": false,
+      "r3_cross_lane_holds": 54,
+      "r3_e2_bound": true,
+      "r3_e2_holds": 3,
+      "r3_observations_not_terminal": 3,
+      "r3_vetoes": 18,
+      "unready_endpoint_prevented_reservation": true,
+      "verifier_denial_preserved_held": true,
+      "verifier_drift_preserved_held": true,
+      "verifier_evidence_drift_held": 3,
+      "wrong_attempt_preserved_held": true
+    },
+    "unittest": {
+      "passed": 51
+    }
+  },
+  "same_custody_cases_repeated_with_synthetic_ed25519_keys": 23,
+  "holder_note": "Independently authenticated pin required. Synthetic labels, controls and per-role verification in fixture. No real authority.",
+  "existing_R3_cpp": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/q03_file_seq_writer_r3.cpp",
+  "integration_points": {
+    "pre_stop_anchor": "451-458",
+    "only_stop": 461,
+    "post_stop_identity": "486-489",
+    "header_and_final_anchor": "514-525",
+    "close": 526
+  },
+  "historical_native_writer_linked": false,
+  "real_terminal_or_observer": false,
+  "slot_activated": false,
+  "actual_windows_in_this_run": false,
+  "positive_loss_qualified": false,
+  "acceptance": false
+}
