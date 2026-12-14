@@ -202,3 +202,5 @@
 - [第七轮：产品候选接口接线与接续](./DF6-W07-CLOUD-ACCELERATION-007/README.md) · [结构化执行回执](./DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json) · [自评](./DF6-W07-CLOUD-ACCELERATION-007/self-assessment.md)。接通 FILE 同次 R3/E2/R1 候选、Q01 借用式工厂、Q02 分片投影、RT STOP/关闭/发布和 Q04 只读登记接线。真实产品端仍需绑定，不能只做原机复现；未部署，关闭冻结验收 0 项。
 
 - [第八轮：原生接口与保护候选接线](./DF6-W07-CLOUD-ACCELERATION-008/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-008/self-assessment.md)。固定 R3 候选调用点与独立终态核验，接入 Q01 D2、Q02 有界容器、RT 回调尾、Q04 持久只读回查。原机未执行、未部署，冻结项关闭 0；实际保护端和独立原机证据仍有边界。
+
+- [第九轮：保管、可信来源与生命周期](./DF6-W07-CLOUD-ACCELERATION-009/README.md) · [原日志摘要及固定回执](./DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-009/self-assessment.md)。FILE 独立保管与授权/撤销，Q01 专用只读 VFS，Q02 签名来源，RT 隔离持有与独立尾读，Q04 三端签名持久回查均有候选实现；未改真实槽、未部署、未验收。
