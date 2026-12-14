@@ -1,0 +1,177 @@
+{
+  "task": "DF6-W07-CONTROLLED-PROGRESS-003",
+  "scope": "Offline read-only metadata. Each target uses own output directory: three probe.cpp inputs plus observer and ABI driver must not share output names. Commands are quoted historic recipe fragments; do NOT invoke workflows, run.py, or binaries. No Windows SDK or binary or original rights verified. Q03 diagnostics not capture qualification. LF comparison does not prove staged PowerShell CRLF identity.",
+  "repo": "eleancorleone-png/DistillFlow",
+  "q02_receipt_refs": [
+    ".handoff/checkpoints/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/evidence.json",
+    ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/evidence.json"
+  ],
+  "targets": [
+    {
+      "id": "Q02-ABI",
+      "ref": "af9539bb21f7163aafa128a0425af49edafda482",
+      "files": [
+        {
+          "path": ".handoff/checkpoints/W07-Q03-DOCS-AND-FOUR-LANE-20261214/q02_fixture_pair_r2.cpp",
+          "git_blob_sha1": "cac4b3785f6251fa2e66167361a2c2e66809d126",
+          "bytes": 2088
+        },
+        {
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/q02_fixture_driver.cpp",
+          "git_blob_sha1": "08f19f69e98a9eba9fa860d0aeefdbf54d42cdde",
+          "bytes": 423
+        }
+      ],
+      "entry": "main",
+      "headers": [
+        "windows.h",
+        "cstring"
+      ],
+      "embedded_LF_equal": null,
+      "build": {
+        "source_flags": [
+          "/c",
+          "/std:c++17",
+          "/MD",
+          "/W4",
+          "/WX",
+          "/Od",
+          "_WIN32_WINNT=0x0A00"
+        ],
+        "driver_flags": "unknown",
+        "libs": [
+          "OneCore.lib",
+          "Kernel32.lib"
+        ],
+        "historical_object_binding": true
+      }
+    },
+    {
+      "id": "FILE-across-stop",
+      "ref": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "files": [
+        {
+          "path": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/probe.cpp",
+          "git_blob_sha1": "37f83f5e2ef3c64eec323440d0dae83fc49850f0",
+          "bytes": 14209
+        },
+        {
+          "path": ".github/workflows/df-personal-q03-file-across-stop-cloud-r2.yml",
+          "git_blob_sha1": "43d6cf9b8a8c0cede6221f98426f37c9e3a6330f",
+          "bytes": 20934
+        }
+      ],
+      "entry": "wmain",
+      "headers": [
+        "windows.h",
+        "objbase.h",
+        "bcrypt.h",
+        "evntrace.h",
+        "evntcons.h",
+        "evntprov.h",
+        "cstddef",
+        "cstdio",
+        "cstring",
+        "cwchar"
+      ],
+      "embedded_LF_equal": true,
+      "build": "cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib bcrypt.lib"
+    },
+    {
+      "id": "FILE-observer-fixture",
+      "ref": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "files": [
+        {
+          "path": "personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/q03_file_observer.cpp",
+          "git_blob_sha1": "acf53a31aa9775ec692e6068ef7b3b3c3875cb44",
+          "bytes": 13308
+        },
+        {
+          "path": "personal/w07-cloud-mainline-final-r1/q03-file-observer-prep/run.py",
+          "git_blob_sha1": "8a78732815cc01f260a2210a3b65a6b9adf0393b",
+          "bytes": 1779
+        }
+      ],
+      "entry": "wmain",
+      "headers": [
+        "windows.h",
+        "bcrypt.h",
+        "cstdio",
+        "cstring",
+        "array",
+        "cwchar",
+        "cstddef",
+        "cerrno",
+        "string",
+        "iterator",
+        "cstdlib"
+      ],
+      "embedded_LF_equal": null,
+      "build": "subprocess.run([\"cl\",\"/nologo\",\"/std:c++17\",\"/W4\",\"/EHsc\",\n            \"/DDF_Q03_FILE_OBSERVER_HOSTED_FIXTURE\",\"/Fe:probe.exe\",str(src),\n            \"/link\",\"bcrypt.lib\",\"advapi32.lib\"]"
+    },
+    {
+      "id": "RT-terminal",
+      "ref": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "files": [
+        {
+          "path": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/probe.cpp",
+          "git_blob_sha1": "86e857504471758f41cb0d7dd4bec4b41fb3fb54",
+          "bytes": 14798
+        },
+        {
+          "path": ".github/workflows/df-personal-q03-rt-terminal-observer-cloud-r1.yml",
+          "git_blob_sha1": "0f6f5557a63761b5029daeb375938a7ac00b7cd4",
+          "bytes": 30575
+        }
+      ],
+      "entry": "wmain",
+      "headers": [
+        "cstdint",
+        "cstdio",
+        "cstddef",
+        "atomic",
+        "windows.h",
+        "evntrace.h",
+        "evntcons.h",
+        "evntprov.h",
+        "objbase.h",
+        "cstring",
+        "cstdlib"
+      ],
+      "embedded_LF_equal": true,
+      "build": "cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE probe.cpp /link advapi32.lib ole32.lib"
+    },
+    {
+      "id": "RT-offset-zero",
+      "ref": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "files": [
+        {
+          "path": "personal/w07-cloud-mainline-final-r1/q03-rt-zero-input/probe.cpp",
+          "git_blob_sha1": "22cf09c4923169c1f5b299efff3f16f9cb2b7e93",
+          "bytes": 14959
+        },
+        {
+          "path": ".github/workflows/w07-cloud-mainline-final-q03-rt.yml",
+          "git_blob_sha1": "6bb9fb37d762798e5bfbc85eef23f0b0d1e8da0b",
+          "bytes": 2122
+        }
+      ],
+      "entry": "wmain",
+      "headers": [
+        "cstdint",
+        "cstdio",
+        "cstddef",
+        "atomic",
+        "windows.h",
+        "evntrace.h",
+        "evntcons.h",
+        "evntprov.h",
+        "objbase.h",
+        "cstring",
+        "cstdlib"
+      ],
+      "embedded_LF_equal": null,
+      "build": "cl /nologo /W4 /EHsc /std:c++17 /DUNICODE /D_UNICODE \"personal\\w07-cloud-mainline-final-r1\\q03-rt-zero-input\\probe.cpp\" /link advapi32.lib ole32.lib"
+    }
+  ]
+}

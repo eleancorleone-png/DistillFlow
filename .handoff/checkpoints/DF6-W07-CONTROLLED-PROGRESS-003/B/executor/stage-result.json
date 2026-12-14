@@ -1,0 +1,15 @@
+{
+  "accepted": false,
+  "byte_readback": 81,
+  "license_inputs": 1,
+  "linked_image": false,
+  "native_compile": false,
+  "project_inputs": 4,
+  "ran": false,
+  "recipe_inputs": 1,
+  "registered": false,
+  "scope": "private R2 Windows SDK input capsule, prior vendor bytes reused",
+  "sha256": "d9ca8d95b39d3a040e7265240148060ccdb8b82775eb4700067df47df7a9d16a",
+  "stale_source_rejected": true,
+  "vendor_inputs": 75
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "component_only_linux_no_load",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "upstream": "https://sqlite.org/2025/sqlite-amalgamation-3500400.zip",
+  "upstream_sha3_256": {
+    "sqlite3.c": "9145255e83da6529e70121ee4d7a4c88fe83ca4511da0c9ed13d10842df36782",
+    "sqlite3.h": "55dca1d1b53b0e1e3cdb8552157d404e67cae105cf615b67addda48bb9941269"
+  },
+  "sqlite_c_pin_source": "https://sqlite.org/releaselog/3_50_4.html",
+  "outputs": {
+    "claim_sql.o": "9d1c4c6eb85d2edb3eb491adf0cd0001b0ca2075c9a97f551f5bda0ce09181e0",
+    "sqlite3.o": "a25c7c003ae290ffc408972c04788d4ec6c714067f40742124e1759a5a02bd9f",
+    "q01_claim_component.so": "172ded6fb60c0555f5fa48fcb7b23bc43df5c933809805264c6f26b8749f6202"
+  },
+  "required_symbols": [
+    "q01_claim_change",
+    "q01_claim_change_bound",
+    "q01_sql_close_retained",
+    "q01g2_insert_original",
+    "q01g2_read_reserved",
+    "sqlite3_file_control",
+    "sqlite3_open_v2"
+  ],
+  "sqlite3_references_resolved": [
+    "sqlite3_bind_blob",
+    "sqlite3_bind_text",
+    "sqlite3_busy_handler",
+    "sqlite3_changes",
+    "sqlite3_close",
+    "sqlite3_column_blob",
+    "sqlite3_column_bytes",
+    "sqlite3_column_int",
+    "sqlite3_column_text",
+    "sqlite3_column_type",
+    "sqlite3_db_config",
+    "sqlite3_db_readonly",
+    "sqlite3_exec",
+    "sqlite3_file_control",
+    "sqlite3_finalize",
+    "sqlite3_open_v2",
+    "sqlite3_prepare_v2",
+    "sqlite3_progress_handler",
+    "sqlite3_sleep",
+    "sqlite3_step",
+    "sqlite3_vfs_find"
+  ],
+  "log": [
+    {
+      "command": "cc --version",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "command": "cc -I. -std=c11 -O0 -fPIC -c claim_sql.c -o claim_sql.o",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "command": "cc -I. -std=c11 -O0 -fPIC -DSQLITE_THREADSAFE=1 -c sqlite3.c -o sqlite3.o",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "command": "cc -shared -Wl,-z,defs -Wl,-Bsymbolic -o q01_claim_component.so claim_sql.o sqlite3.o -lpthread -ldl -lm",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "command": "nm -D --defined-only q01_claim_component.so",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "command": "nm -u claim_sql.o",
+      "rc": 0,
+      "stderr": ""
+    }
+  ],
+  "product_link": false,
+  "authority": false,
+  "native_windows": false,
+  "ran_target": false,
+  "qualified": false
+}
