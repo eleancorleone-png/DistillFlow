@@ -1,0 +1,43 @@
+{
+  "task": "DF6-W07-AGENT-TAKEOVER-001",
+  "baseline": "f5374d640cf323873756a56145f077bc40dbeefa",
+  "environment": {
+    "os": "Linux Debian 13",
+    "powershell": "7.6.8",
+    "original_windows_connected": false,
+    "windows_slot_opener_substituted_in_fixture_only": true
+  },
+  "terminal_fixture": {
+    "fixture_only": true,
+    "unready_endpoint_prevented_reservation": true,
+    "missing_terminal_preserved_held": true,
+    "wrong_attempt_preserved_held": true,
+    "verifier_denial_preserved_held": true,
+    "matching_fixture_appended_settled": true,
+    "immutable_scope_checked_at_three_ports": true,
+    "malformed_pins_preserved_held": 5,
+    "etw_started": false,
+    "production_terminal_bound": false,
+    "actual_etl_read": false
+  },
+  "regression": {
+    "evidence_intake": {
+      "passed": 24,
+      "synthetic": true,
+      "native_etw": false,
+      "acceptance": false,
+      "release": false
+    },
+    "authority_python_tests_passed": 15,
+    "portable_controller_cases_passed": 13
+  },
+  "artifact_sha256": {
+    "Invoke-W07FileWithBrokerLease.ps1": "300bdb80a273c8d2943609f745599bc298efdeaf4e8f9a78a4b1c39c67bd8473",
+    "Invoke-W07FileTerminalFixture.ps1": "a3f296d9d751aac62bf7a2a7799582ca67df1656f31370a2350316c1d04dd0cc",
+    "Test-W07FileTerminalSettlement.ps1": "c5aed76f2dcd682fe4ac05e0903b25bd0352342a8ac148c00ef8b5db60320005",
+    "FILE-TERMINAL-SETTLEMENT.md": "7aa3b9d6ed4f27a82f8610315f3946326b95f0d235644036556c5be1aca3c20a"
+  },
+  "production_slot_changed": false,
+  "actual_capture": false,
+  "personal_acceptance": false
+}

@@ -33,7 +33,13 @@ function Invoke-W07FileWithBrokerLease {
    $r=Get-W07SuccessorParkedAdmission @p -Lane $lane
    if($r.state -cne 'PARKED' -or $r.capture_permitted){throw 'EXCLUSION_NOT_VERIFIED'}
   }
-  $scope=[ordered]@{lane='Q03_FILE';anchor=$Anchor;boot=$Boot;attempt=$Batch;history=$History;route_digest=$RouteDigest;candidate_ticket=$TicketDigest;image_digest=$ImageDigest;coordination_window=$WindowDigest}
+  # Keep one immutable scope from admission to terminal verification. The
+  # callbacks receive values to bind, not a mutable copy of broker state.
+  $scope=([System.Collections.Specialized.OrderedDictionary]([ordered]@{
+    lane='Q03_FILE';anchor=$Anchor;boot=$Boot;attempt=$Batch;history=$History
+    route_digest=$RouteDigest;candidate_ticket=$TicketDigest;image_digest=$ImageDigest
+    coordination_window=$WindowDigest
+  })).AsReadOnly()
   $readiness=@(& $ConfirmCommissionedTerminal $scope)
   if($readiness.Count -ne 1 -or $readiness[0] -isnot [string] -or
      $readiness[0] -cne 'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT'){
@@ -56,10 +62,11 @@ function Invoke-W07FileWithBrokerLease {
   foreach($k in @('lane','anchor','boot','attempt','history','route_digest','candidate_ticket','image_digest','coordination_window')){
     if($e[$k] -isnot [string] -or $e[$k] -cne $scope[$k]){throw 'TERMINAL_SCOPE_MISMATCH'}
   }
-  if ($e['terminal_proof'] -cnotmatch '^[a-fA-F0-9]{64}$' -or
-      $e['protected_original_readback'] -cnotmatch '^[a-fA-F0-9]{64}$' -or
-      $e['terminal_proof'] -match '^0+$' -or $e['protected_original_readback'] -match '^0+$'){
-    throw 'TERMINAL_OR_READBACK_PIN_MISSING'
+  foreach($k in @('terminal_proof','protected_original_readback')){
+    $pin=$e[$k]
+    if($pin -isnot [string] -or $pin -cnotmatch '\A[a-fA-F0-9]{64}\z' -or $pin -match '\A0+\z'){
+      throw 'TERMINAL_OR_READBACK_PIN_MISSING'
+    }
   }
   # Pass only the authenticated terminal endpoint plus its verifier to R1.
   # Cryptographic and control-domain checks are in the commissioned verifier.

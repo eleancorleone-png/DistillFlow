@@ -31,7 +31,7 @@ function New-IsolatedCase {
  [void][IO.Directory]::CreateDirectory($dst)
  foreach($file in @($history,$ticket,$route)){Copy-Item -LiteralPath $file -Destination $dst}
  [IO.File]::WriteAllText((Join-Path $dst 'w07-etw.slot'),('DF-W07-LOCAL-SLOT-V1 '+$id+[char]10),[Text.Encoding]::ASCII)
- $x=$p.Clone();$x.Root=$dst
+ $x=@{};foreach($k in $p.Keys){$x[$k]=$p[$k]};$x.Root=$dst
  return $x
 }
 $pinProof={ param($scope)
@@ -40,10 +40,43 @@ $pinProof={ param($scope)
 $wrong=New-IsolatedCase
 try{Invoke-W07FileWithBrokerLease @wrong -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {param($s) $v=& $pinProof $s;$v.attempt='4'*32;$v} -VerifyProtectedSameRunTerminal {throw 'cross-run should be refused before verifier'};throw 'mismatch was accepted'}catch{if($_.Exception.Message -cne 'TERMINAL_SCOPE_MISMATCH'){throw}}
 if(@(Get-Content -LiteralPath (Join-Path $wrong.Root 'w07-etw.slot')).Count -ne 2){throw 'mismatched proof changed HELD'}
+# No malformed proof may reach the commissioned verifier, even when the
+# other binding fields are correct. Keep the durable record unmodified.
+$malformed=@(
+ @{pin='terminal_proof';value=$null},
+ @{pin='terminal_proof';value=('0'*64)},
+ @{pin='terminal_proof';value=(('C'*64)+[char]10)},
+ @{pin='protected_original_readback';value=[string[]]@(('D'*64))},
+ @{pin='protected_original_readback';value=42}
+)
+foreach($bad in $malformed){
+ $invalid=New-IsolatedCase
+ try{
+  Invoke-W07FileWithBrokerLease @invalid -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {
+   param($s)
+   $v=& $pinProof $s;$v[$bad.pin]=$bad.value;$v
+  } -VerifyProtectedSameRunTerminal {throw 'malformed pin reached verifier'}
+  throw 'malformed pin was accepted'
+ }catch{if($_.Exception.Message -cne 'TERMINAL_OR_READBACK_PIN_MISSING'){throw}}
+ $lines=@(Get-Content -LiteralPath (Join-Path $invalid.Root 'w07-etw.slot'))
+ if($lines.Count -ne 2 -or $lines[1] -cne "HELD Q03_FILE $boot $batch"){throw 'malformed proof changed HELD'}
+}
 $deny=New-IsolatedCase
 try{Invoke-W07FileWithBrokerLease @deny -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal $pinProof -VerifyProtectedSameRunTerminal {$false};throw 'verifier denial ignored'}catch{if($_.Exception.Message -cne 'TERMINAL_UNVERIFIED'){throw}}
 if(@(Get-Content -LiteralPath (Join-Path $deny.Root 'w07-etw.slot')).Count -ne 2){throw 'denial changed HELD'}
 $good=New-IsolatedCase
-$out=Invoke-W07FileWithBrokerLease @good -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal $pinProof -VerifyProtectedSameRunTerminal $verifier
+$fixtureExpectedRouteDigest=$p.RouteDigest
+$assertPinned={param($s)
+ if(!$s.IsReadOnly -or $s.attempt -cne $batch -or $s.route_digest -cne $fixtureExpectedRouteDigest){
+  throw 'callbacks must share the immutable attempt and route'
+ }
+}
+$out=Invoke-W07FileWithBrokerLease @good -ConfirmCommissionedTerminal {
+ param($s) & $assertPinned $s; & $ready
+} -VerifyAndConsumeQualifiedGrant {
+ param($s) & $assertPinned $s; & $fakeGrant
+} -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal {
+ param($s) & $assertPinned $s; & $pinProof $s
+} -VerifyProtectedSameRunTerminal $verifier
 if($out.terminal_disposition -cne 'SETTLED_BY_VERIFIED_TERMINAL' -or $out.acceptance -or @(Get-Content -LiteralPath (Join-Path $good.Root 'w07-etw.slot')).Count -ne 3){throw 'qualified fixture did not settle'}
-[ordered]@{fixture_only=$true;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
+[ordered]@{fixture_only=$true;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
