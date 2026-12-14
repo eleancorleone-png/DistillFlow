@@ -190,3 +190,5 @@
 - [A1 云端集成回执](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json) · [原机离线复现](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/REPLAY-FILE-OFFLINE.md)：保留同一共享流完成准入至终态，接收端读前后复核原件身份；合成回归与独立复审通过。Windows 重放、正式端点、真实采集及验收未运行。
 
 - [第二轮云端集成回执](./DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json) · [统一 Windows 离线复现入口](./DF6-W07-CLOUD-ACCELERATION-002/offline-replay/README.md)。按最终 Git 固定输入复跑：FILE 31 项 Python 与三组 PowerShell，Q01 6、Q02 7、RT 39、Q04 37。Q04 竞争测试已区分无等待下的全 BUSY 与排他性，不改变事务策略或允许重放。所有回执均为可公开的合成结果；未运行原机、未触碰真实槽、未新增冻结项关闭。
+
+- [第三轮源码、回执及既有 Windows 复现入口](./DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json) · [统一入口](./DF6-W07-CLOUD-ACCELERATION-002/offline-replay/README.md)。按最终固定源码完成 Linux 复跑：FILE 36 项及三组 PowerShell、Q01 6+6、Q02 7+7、RT 50、Q04 43。FILE 拒绝关闭不明和 R3 不确定回执，Q04 不补写孤儿记录；RT 探针交叉链接 Win64 但未运行。没有新增冻结关闭或读取真实原件。

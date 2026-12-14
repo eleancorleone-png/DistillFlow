@@ -4,8 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
-import sqlite3
 import subprocess as sp
 import sys
 import tempfile
@@ -50,10 +48,10 @@ FILES = {
         admission_journal.py test_admission_journal.py test_cross_process.py
         test_reconcile_attempt.py reconcile_pair.py test_reconcile_pair.py
     """) + group(MT + "/q04-nc05-native-fixed-entry-r1", "nc05_consume.py test_nc05_consume.py")
-    + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py")
-    + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py")
+    + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py")
+    + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
-    + group(RT, "passive-snapshot.cjs test-passive-snapshot.cjs")
+    + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
     + group(CP, """
         W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs
         W07-Q03-RT-Ready-F2-20261212/ready.cjs
@@ -71,33 +69,67 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def snapshot(stage=None):
+def program(name):
+    # shutil.which may prepend the current directory on older Windows Python.
     global STAGE
+    STAGE = "dependency:" + name
+    filename = name + (".exe" if sys.platform == "win32" else "")
+    for directory in os.get_exec_path():
+        path = Path(directory) / filename
+        if path.is_absolute() and path.is_file() and os.access(path, os.X_OK):
+            return str(path)
+    raise ValueError("missing dependency: " + name)
+
+
+def snapshot(stage=None, pins=None):
+    global STAGE
+    git_exe = program("git")
+    # Do not inherit a different checkout, follow replace refs or fetch missing
+    # trees. The protocol allowlist covers Git versions before NO_LAZY_FETCH.
+    git_env = {k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")}
+    git_env.update(GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="", GIT_TERMINAL_PROMPT="0")
     result = {}
     for label, names in FILES.items():
         STAGE = "identity:" + label
         base = ROOT / label
         require((base / ".git").exists() and base.resolve() == base, "missing checkout")
         def git(*args):
-            return sp.check_output(["git", "--no-replace-objects", "-C", str(base), *args],
-                                   timeout=15, stderr=sp.PIPE)
+            return sp.check_output([git_exe, "--no-replace-objects", "-C", str(base), *args],
+                                   env=git_env, timeout=15, stderr=sp.PIPE)
         head, tree = git("rev-parse", "HEAD", "HEAD^{tree}").decode("ascii").splitlines()
         require(all(re.fullmatch("[0-9a-f]{40}", s) for s in (head, tree)), "invalid revision")
+        if pins is not None:
+            require(pins[label]["commit"] == head and pins[label]["tree"] == tree,
+                    "source revision mismatch")
+        # One bounded tree query per checkout rather than one Git startup per file.
+        blobs = {}
+        for row in git("ls-tree", "-rz", "--full-tree", head, "--", *names).split(b"\0"):
+            if row:
+                meta, path = row.decode("ascii").split("\t", 1)
+                mode, kind, oid = meta.split()
+                require(kind == "blob" and mode in ("100644", "100755"), "invalid input type")
+                blobs[path] = oid
         digests = {}
+        file_manifest = FILE + "/file-offline-replay.sha256.json"
         for name in names:
             STAGE = "input:" + label + "/" + name
             source = base / name
             require(source.resolve() == source and source.is_file(), "invalid path")
             raw = source.read_bytes().replace(b"\r\n", b"\n")
-            # Read Git tree metadata, never request blobs from remote storage.
-            blob = git("rev-parse", head + ":" + name).decode("ascii").strip()
-            require(sha1(b"blob %d\0" % len(raw) + raw).hexdigest() == blob,
-                    "modified fixture")
+            require(sha1(b"blob %d\0" % len(raw) + raw).hexdigest() == blobs.get(name),
+                    "modified or untracked fixture")
+            if name == file_manifest:
+                inner = json.loads(raw)
             digests[name] = sha256(raw).hexdigest()
             if stage is not None:
                 dest = stage / label / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(raw)
+        if label == "file":
+            STAGE = "manifest:file"
+            wrappers = {file_manifest, FILE + "/replay_file_offline.py"}
+            require(inner == {k:v for k,v in digests.items() if k not in wrappers},
+                    "FILE dependency list or digest mismatch")
         result[label] = {"commit": head, "tree": tree, "sha256": digests}
     return result
 
@@ -131,26 +163,38 @@ def main(report):
     native = sys.platform == "win32"
     require((native and not sys.argv[1:]) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"]), "wrong platform mode")
+    STAGE = "dependency:python"
+    import sqlite3
     require(sys.version_info >= (3, 10) and sys.maxsize == 2**63-1 and
             sqlite3.sqlite_version_info >= (3, 37) and not sys.flags.optimize, "unsupported Python/SQLite")
-    for exe in ("git", "node", "pwsh"):
-        require(shutil.which(exe), "missing dependency: " + exe)
+    report["sqlite"] = sqlite3.sqlite_version
+    pwsh = program("pwsh")
+    node = program("node")
+    env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON", "NODE_"))}
+    version = sp.check_output([node, "--version"], env=env, timeout=15, stderr=sp.PIPE).decode("ascii").strip()
+    match = re.fullmatch(r"v([0-9]+)\.[0-9]+\.[0-9]+", version)
+    require(match and int(match[1]) >= 18, "Node.js 18+ required")
+    report["node"] = version
     STAGE = "manifest"
     pins = json.loads(PINS.read_text(encoding="utf-8"))
     py = [sys.executable, "-B", "-I", "-S"]
     local = [sys.executable, "-B", "-E", "-s", "-S", "-c", TEST]
+    STAGE = "scratch"
     with tempfile.TemporaryDirectory(prefix="df2-") as tmp:
         root = Path(tmp)
-        observed = snapshot(root)
+        observed = snapshot(root, pins)
         STAGE = "manifest"
         require(observed == pins, "source revision or digest mismatch")
         report["sources"] = {k: v["commit"] for k, v in observed.items()}
-        env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON", "NODE_"))}
         env.update(TMP=tmp, TEMP=tmp, TMPDIR=tmp, POWERSHELL_TELEMETRY_OPTOUT="1")
         def check(lane, cwd, cmd):
             global STAGE
             STAGE = lane
-            child = sp.run(cmd, cwd=cwd, env=env, capture_output=True, timeout=240, check=True)
+            # The inner FILE launcher looks up pwsh again in its isolated directory.
+            child_env = env
+            if lane == "FILE":
+                child_env = dict(env, PATH=os.pathsep.join([str(Path(pwsh).parent), *os.get_exec_path()]))
+            child = sp.run(cmd, cwd=cwd, env=child_env, capture_output=True, timeout=240, check=True)
             value = json.loads(child.stdout.decode("utf-8-sig"))
             if lane == "FILE":
                 require(value["platform"] == sys.platform and value["scope"] == "synthetic_only"
@@ -167,10 +211,13 @@ def main(report):
                 n = value["passed"]
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
-                            and value["decision"] == "HOLD" and value["native"] == "not_run", "RT verdict")
-                if lane in ("Q01", "Q02"):
+                            and value["decision"] == "HOLD" and value["native"] == "not_run"
+                            and value["crossLanguage"] is False, "RT verdict")
+                    report["rt_cross_language"] = value["crossLanguage"]
+                group_name = lane.partition(":")[0]
+                if group_name in ("Q01", "Q02"):
                     require(value["synthetic"] is True and value["accepted"] is False and
-                            value["status"] == {"Q01":"HOLD_NO_LINK", "Q02":"HOLD_NOT_ARMABLE"}[lane],
+                            value["status"] == {"Q01":"HOLD_NO_LINK", "Q02":"HOLD_NOT_ARMABLE"}[group_name],
                             "unexpected lane verdict")
             require(type(n) is int and n > 0, "empty suite")
             report["passed"][lane] = n
@@ -180,8 +227,10 @@ def main(report):
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
+        check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
         check("Q02", dev, py + [Q02 + "/test_pair_join.py"])
-        check("RT", dev, ["node", RT + "/test-passive-snapshot.cjs"])
+        check("Q02:events", dev, py + [Q02 + "/test_event_join.py"])
+        check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"
 
