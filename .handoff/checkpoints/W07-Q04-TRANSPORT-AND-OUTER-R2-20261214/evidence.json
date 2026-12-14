@@ -1,0 +1,71 @@
+{
+  "base": "731c703ff6d3e264818c49397f7faac1b534195f",
+  "scope": "Q04 personal only",
+  "state": "HOLD_NO_PROTECTED_PROVIDERS",
+  "acceptance": false,
+  "windows": {
+    "msvc": "14.44.35207",
+    "sdk": "10.0.22621.0",
+    "actual": "Three new original-Windows COFF objects; /c /TC /std:c11 /MD /Od /W4 /WX; not linked or executed.",
+    "objects": [
+      {
+        "name": "nc05_ipc_lender_byte_r2.obj",
+        "bytes": 9174,
+        "sha256": "43848cfd0f88e04c87e665e04606414de6ae5e169f0250374723d3ca29e8ee51"
+      },
+      {
+        "name": "nc05_controller_rx_r1.obj",
+        "bytes": 6752,
+        "sha256": "e049d73a1e20d7b7400b509de0fe739be60bb61a5245f9f7ff35211699c0c5e9"
+      },
+      {
+        "name": "nc05_server_channel_r1.obj",
+        "bytes": 11387,
+        "sha256": "3f5eef6130a02acf96d019b554ff744431f5b344123b2e883c8b499bd32df1d9"
+      }
+    ],
+    "client_edge": "COFF reference and definition matched for df_nc05_ipc_borrow_verified_controller_channel_r1",
+    "client_unbound": [
+      "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+      "df_nc05_trusted_confirm_controller_enrollment_byte_r2"
+    ],
+    "server_edges_matched": [
+      "df_nc05_controller_receive_once_r1",
+      "df_nc05_rx_claim_connected_r1",
+      "df_nc05_rx_read_current_r1",
+      "df_nc05_rx_retire_r1"
+    ],
+    "server_unbound": [
+      "df_nc05_server_begin_r1",
+      "df_nc05_server_still_current_r1",
+      "df_nc05_server_end_r1"
+    ],
+    "scope_guards": "No pipe opened, server launched, registration, ACK-based dispatch, or linking of duplicated byte-client and at-use entry. Four at-use control providers and two protected registration custody ports remain independently unresolved."
+  },
+  "outer": {
+    "original_issue": "First model permits a repeated attempt to be logged under a changed lineage. No original record ever granted authority.",
+    "correction": "Fixture R2 unique attempt across lineages, and unresolved lineage fence under BEGIN IMMEDIATE; same attempt cannot be recorded under another lineage; preserve historical HOLD. Existing R1 databases are not migrated, no real scope anchor and no rollback resistance.",
+    "tested": 13,
+    "cross_process": {
+      "workers": 6,
+      "successful_synthetic_markers": 1,
+      "child_exit_after_commit_before_ack": 73,
+      "readback_after_exit_preserved": 1,
+      "all_results_stay_hold": true
+    },
+    "independent_review": "13/13 rerun, original A-receipt then B-changed-lineage prearm and receipt both denied; each table remains 1 row.",
+    "limits": [
+      "local SQLite and process-exit only, not power-loss test",
+      "no Windows protected DB",
+      "no authority or migration",
+      "can not independently authenticate lineage/attempt pins or prevent whole-database rollback"
+    ]
+  },
+  "custody": "public-source-admission.json; only public metadata, no credentials or system changes; original historical authority and distinct held/current records still required.",
+  "private_aem": {
+    "objects": 3,
+    "receipt": 1,
+    "independent_byte_restore": 4,
+    "library_bundle_hash_verified": true
+  }
+}
