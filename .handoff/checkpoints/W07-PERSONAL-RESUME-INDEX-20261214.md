@@ -180,3 +180,5 @@
 - [Shared-slot migration R2, offline fence and cutover evaluator](./DF6-W07-SHARED-SLOT-MIGRATION-R2/engineering-receipt.json): native offline-only image rejected explicit tracing; 20 pure cases passed. Legacy deployed identities, real three-lane broker and cutover remain unbound. Old slot unchanged.
 
 - [Shared-slot migration R3 parked broker trial](DF6-W07-SHARED-SLOT-MIGRATION-R3/engineering-receipt.json): original Windows verified all-or-nothing parked routing and fail-closed pre-commit interruption. The old launch context is effectively Administrator and no effective AppLocker EXE collection exists. No system isolation or live cutover performed.
+
+- [Old shared slot fenced at its actual cooperative entry](DF6-W07-SHARED-SLOT-MIGRATION-R3/old-slot-fence-receipt.json): exact legacy anchor open returned Win32 5 on original Windows after setting read-only; preserved journal bytes verify unchanged. This is not OS-level direct-native fencing; new slot remains parked.
