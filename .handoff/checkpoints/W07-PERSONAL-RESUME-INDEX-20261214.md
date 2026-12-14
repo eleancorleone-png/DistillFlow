@@ -200,3 +200,5 @@
 - [第六轮：产品执行链、Windows 实跑与原机接续](./DF6-W07-CLOUD-ACCELERATION-006/README.md) · [自评](./DF6-W07-CLOUD-ACCELERATION-006/self-assessment.md)。托管 Windows 16/16；验证 FILE 普通原件/回执同次 E2 流、SQLite 真实临时库同对象事务、Q02 受限来源、RT 同上下文单次投影、Q04 登记前比对。仍有真实产品端口工程，不是只剩原机复现。未部署、未触碰原机，冻结验收关闭 0 项。
 
 - [第七轮：产品候选接口接线与接续](./DF6-W07-CLOUD-ACCELERATION-007/README.md) · [结构化执行回执](./DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json) · [自评](./DF6-W07-CLOUD-ACCELERATION-007/self-assessment.md)。接通 FILE 同次 R3/E2/R1 候选、Q01 借用式工厂、Q02 分片投影、RT STOP/关闭/发布和 Q04 只读登记接线。真实产品端仍需绑定，不能只做原机复现；未部署，关闭冻结验收 0 项。
+
+- [第八轮：原生接口与保护候选接线](./DF6-W07-CLOUD-ACCELERATION-008/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-008/self-assessment.md)。固定 R3 候选调用点与独立终态核验，接入 Q01 D2、Q02 有界容器、RT 回调尾、Q04 持久只读回查。原机未执行、未部署，冻结项关闭 0；实际保护端和独立原机证据仍有边界。
