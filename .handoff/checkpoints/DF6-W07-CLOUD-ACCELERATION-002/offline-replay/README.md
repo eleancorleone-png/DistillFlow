@@ -55,3 +55,11 @@
 - 安装不覆盖；依赖缺失及输入变化不发布。卸载只移除核验通过的受控镜像；不识别的文件、目录或链接不删除。删除失败时隔离目录标记为 QUARANTINED，需确认后才清理，不自动重试。
 
 Windows 差异：R9 源码 ZIP 的原工具、原暂存输入、原 SHA 在本轮独立步骤复验；这不是 R10 安装或正式原机部署。
+
+## 第十一轮入口
+
+使用最终归档同一目录的 candidate_lifecycle_r10.py、candidate_lifecycle_r11.py、candidate_pack_r11.py、replay.py 和 sources.json，以及固定 DEV/FILE 检出。普通可信临时工作区运行 `python -B -I -S .\candidate_lifecycle_r11.py --exercise`；也可单独用 --install、--status、--health、--start 与 --uninstall。启动为一次性前台流程，按拥有者进程停止，不跨 PID，也不在原机注册服务。
+
+用 `python -B -I -S .\candidate_pack_r11.py --export` 与 `--check` 离线重建候选输入包。包内无生产角色、第三方 ETL 或 Git 元数据，不能直接代替两个 Git 检出。需要可信、支持同卷硬链接的临时目录；失败检查目标，不覆盖已有包。
+
+SCM 只在精确托管 Windows 专项实跑。公开 PerfView 样本在托管 Windows 和独立 Linux 专项读取；普通 replay 只运行合成回归，不取网络样本、不操作 SCM。
