@@ -1,0 +1,173 @@
+{
+  "schema": "df.w07.controlled_progress.002.v1",
+  "task": "DF6-W07-CONTROLLED-PROGRESS-002",
+  "input_dev_handoff": "ea7b4313f63c10da4b22c5c8ad33e543106fe675",
+  "prior_frozen_gap_baseline": "d6d6a76a64a6f5be49a2706ceda5d8514e0f29f9",
+  "w06_product_baseline": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "lanes": {
+    "A": {
+      "outcome": "actual offline code integration",
+      "deliverable": "A/q04_join_offline.c + existing canonical codec and typed native registration/session structures",
+      "tests": {
+        "vectors": 3,
+        "checks": 96,
+        "passed": 96,
+        "environment": "Linux C11/OpenSSL"
+      },
+      "scope": "compares supplied values and digest, not authenticated origin, protected slot or execution",
+      "frozen": [
+        "B01",
+        "B03"
+      ],
+      "closed": [],
+      "next": "Bind actual registration and at-use protected source via verified non-test implementation; this join is reusable validation, not fulfillment of any provider."
+    },
+    "B": {
+      "held_registration": {
+        "deliverable": "B/nc05_held_registration_review_r2_candidate.c with B/registration_wire_view.h; replacement candidate, not link alongside R1",
+        "same_checks": [
+          "held identity before and after read",
+          "exact context",
+          "whole original SHA256",
+          "detached signature"
+        ],
+        "result": "HOLD_MATCHED_CANDIDATE_ONLY",
+        "tests": {
+          "new_shape": 21,
+          "affected_fixture_regression": 15,
+          "all_met": true,
+          "environment": "Linux; Windows I/O test shim, OpenSSL and libsodium; public synthetic only"
+        },
+        "replay_existing_fixture": {
+          "source_sha256": "12ae5cf2a8b48ef94e4643f618ed36f4d1312e7d5d2363ca7beb34a6041421db",
+          "headers_sha256": "0af9fe4f860a75b84a7ec1e0ff70abaff5003e9e7af2f79358a614791426eff9",
+          "note": "source pins are specified under artifact index; prior bundle not recopied"
+        }
+      },
+      "observer": {
+        "deliverable": "B/observer/ pure C projection wired to frozen Python pack_snapshot and fixed_entry",
+        "tests": 12,
+        "passed": 12,
+        "environment": "Linux C11/Python, synthetic",
+        "result": "HOLD_NO_EFFECT",
+        "not_native_entry": true
+      },
+      "frozen": [
+        "B02",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "closed": [],
+      "next": "The held-reader candidate can enter a scoped offline Windows SDK compile review; do not fabricate a registrar root, live custody or native observer input."
+    },
+    "C_Q01": {
+      "deliverable": "C/Q01/check_claim_signature.py",
+      "actual": "compiled C11 and C++17 syntax against previously recovered R4d claim_sql.h and deadline.h; two originals match, eight deliberate type mismatches rejected",
+      "tests": 10,
+      "link": false,
+      "scope": "type contract only; no repeated six-input recovery",
+      "next": "Keep exact runtime artifact lineage separate; actual held-backend provider and integration link remain."
+    },
+    "C_Q02": {
+      "deliverable": "C/Q02/q02_buffer_join.py uses existing inspect and stream commitment",
+      "tests": {
+        "positive_synthetic": 3,
+        "rejected_variants": 12
+      },
+      "case_sizes": [
+        1,
+        2,
+        256
+      ],
+      "reuse": {
+        "intake": ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py",
+        "commitment": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-stream-and-custody-progress-R1.json#stream_commitment.source"
+      },
+      "scope": "does not decode ETL or prove native capture or admission",
+      "next": "Only authenticated native source and actual same-run acquisition complete the positive evidence gate."
+    },
+    "C_Q03": {
+      "deliverable": "C/Q03/window_edges.py",
+      "tests": {
+        "file": 23,
+        "rt": 27,
+        "total": 50,
+        "synthetic_edge_match": 3,
+        "expected_rejections": 47
+      },
+      "loss": "UNKNOWN",
+      "scope": "OPTIONAL strict diagnostic projection, not a new acceptance constraint; one-tick caution used because cross-thread origin is unqualified",
+      "official_qpc_reference": "https://learn.microsoft.com/en-us/windows/desktop/SysInfo/acquiring-high-resolution-time-stamps",
+      "next": "Frozen actual positive experiment and full-window evidence still require separate authority and original environment."
+    }
+  },
+  "review": {
+    "A": "independent static equivalence confirmed; no real origin validation",
+    "B_held": "independent static equivalence confirmed order and bytes; native validation not performed",
+    "B_observer": "implementation tool result summarized, no independent native review or execution claim"
+  },
+  "open_frozen": {
+    "H": {
+      "state": "existence_unverified",
+      "scope": "original historical proof only; no suppression of other offline work",
+      "basis": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json"
+    },
+    "B": {
+      "state": "partial_implementation_not_linked",
+      "scope": "B01–B06 still open as milestones; no additional acceptance requirements",
+      "basis": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/split-result.json",
+      "root_ctrl_at_use": "5 protected at-use definitions not implemented; 2 other transport hooks also remain as earlier",
+      "executor": "5 live definitions remain",
+      "observer": "no native release entry or actual source"
+    },
+    "P_N_F": {
+      "state": "not_generated",
+      "scope": "no new registration, NC05, frozen Candidate or disposition",
+      "basis": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/pnf-preflight-map.json"
+    }
+  },
+  "regressions": "Only newly changed held-registration candidate replayed the 15 directly affected synthetic cases. No rerun of 001 Q01 file verification, Q02 negatives, Q03 historical replay, Q04 link inventory, WREAD, NC05 or previous AEM restore.",
+  "no_original_host": true,
+  "no_new_real_authority": true,
+  "no_privilege_change": true,
+  "no_v1_change": true,
+  "acceptance": false,
+  "owner_separate_authority": [
+    "Actual Windows integration run when inputs are ready",
+    "Authenticated live registration and protected resources",
+    "NC05 then separately frozen Candidate",
+    "Any Q02 live capture or Q03 positive load/capture"
+  ],
+  "aem": {
+    "new_files": 22,
+    "exact_fresh_restore": 22,
+    "library_exact_readback": true,
+    "observer_result_is_execution_summary_not_raw_stdout": true,
+    "previous_archive_not_repeated": true
+  },
+  "artifact_sha256": {
+    "A/q04_join_offline.c": "89eefad8e1740f223010e65b85bb1bc35ee5798a827714c459aba8af4c12d495",
+    "A/q04_join_offline.h": "ed1f46e511d0b6c5a0d53751bcc040e67dd8cd9efba44b0d0be232feadca6a32",
+    "A/test_join.c": "9a1738b784f1577b59f8837cd402fdc715fed4fcb5607776187b14437d5412cc",
+    "A/test_join.py": "e5318f6d8af5743641a55ce64fc4aeebb7943c524ad4960a5c180e97c15627d1",
+    "A/local-result.json": "09b92d46eb6633825057eb5bde507ef3f3b50f3ca3721f72170868d4a2d91557",
+    "B/registration_wire_view.h": "980c2fd1a0ed3a16b3483a74ecb5e91ad0d68a485a109c3d84cb551ef72d3e0a",
+    "B/nc05_held_registration_review_r2_candidate.c": "6a68b8a10761ad68b578b244a655616bcca33eb2de3a24388c445dc819404db8",
+    "B/test_wire_view.c": "596a8efa3e300efc693f69a9dce4dbd607b693efd9c642ca0ec35c8dc09d4114",
+    "B/fixture-result.txt": "2dc1a2a11c47fd032e71f9e3c7611bdcde969831756a71f12c80541af98f293d",
+    "C/Q01/check_claim_signature.py": "c24e553829ec3442a855eaddcc3b122da64d74ce8345839ae581e9909d055df7",
+    "C/Q01/compiler-receipt.json": "ad82b423537afd2ebfe3e427cbb273f6948fd979e8fc00abf2d24b915143df8d",
+    "C/Q02/q02_buffer_join.py": "773e02926b93aabb49aeeb6be350708ca5c8876732d6eb35aec6c535cc10ec48",
+    "C/Q02/test_buffer_join.py": "d45cba93ec1e3052153c1f7a801955bde2e148baa45b37987128cf7bc6ac08be",
+    "C/Q02/result.json": "6ee9f2ae1189849b4bfa44658fa5f27ae3997ca37e899f688d034fc24f96e591",
+    "C/Q03/window_edges.py": "0c5e0748921ba9f64dbff204e98b5c5863cf29649dcbd677f7af6d45020a42ea",
+    "C/Q03/test_edges.py": "d57ee0b4c3af71569e62adbda5e160e584ea8087a5ff087bf2ad79f11ab8c763",
+    "C/Q03/result.json": "36dbfa66e49849b09fc843b6aa5b94032e7f8d42a55041827cd7edbd1983e927",
+    "B/observer/q04_cut_bytes_r1.h": "c025a9dad56c08f35279459e613afc84b7f40bcfe104fb18c52d6c7d5815a5d5",
+    "B/observer/cut_fixture.c": "48d852c3f4c8653096dec645643d1e6e2ab553c56eed336f7661445d89ad54b2",
+    "B/observer/observer_join.py": "25c7b1743c689aaa2ad455654c0a63839b534fce057335c0f6a55d971fbc7328",
+    "B/observer/test_observer_join.py": "5aa5b392ff9ef989344fc353f2a0acb10e00244b4f57475be562457997456042",
+    "B/observer/result.json": "58575cb61b0233273e3f6b6692b994c59e55ff346d76208028ee903c3b922918"
+  }
+}

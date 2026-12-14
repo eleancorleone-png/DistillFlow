@@ -1,0 +1,11 @@
+{
+  "compiler": "Linux cc C11 -pedantic -Wall -Wextra -Werror",
+  "build_exit": 0,
+  "unittest_exit": 0,
+  "tests": 12,
+  "expected_raw_sha256": "17b48bb395ad6524fc0991e582d987a3d551e48d664856d88bcbf1d598879a10",
+  "effect": "HOLD_NO_EFFECT",
+  "source": "implementation agent tool result summary; not raw stdout",
+  "windows_native": false,
+  "qualification": false
+}

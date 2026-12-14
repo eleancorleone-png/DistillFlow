@@ -1,0 +1,16 @@
+case=0 held_review_status=5 reads=1
+case=1 held_review_status=1 reads=0
+case=2 held_review_status=1 reads=0
+case=3 held_review_status=1 reads=0
+case=4 held_review_status=1 reads=0
+case=5 held_review_status=1 reads=0
+case=6 held_review_status=1 reads=0
+case=7 held_review_status=1 reads=1
+case=8 held_review_status=1 reads=1
+case=9 held_review_status=2 reads=1
+case=10 held_review_status=2 reads=1
+case=11 held_review_status=3 reads=1
+case=12 held_review_status=4 reads=1
+case=13 held_review_status=3 reads=1
+case=14 held_review_status=3 reads=1
+PASS: 15 bounded synthetic cases; matches remain HOLD; no authority.

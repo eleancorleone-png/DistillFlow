@@ -64,3 +64,5 @@
 最新：[Q04 R1 新入口及 ABI 证据](./W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/evidence.json)。新握手入口与执行端初始化原机对象、执行端五项声明原机检查；不替代真实提供方、历史、登记或运行证据。
 
 增量：[DF6-W07-CONTROLLED-PROGRESS-001](./DF6-W07-CONTROLLED-PROGRESS-001/engineering-receipt.json)。五线离线制品与实际运行回执，Q01 三头/三源实际回读，Q04 分端链接图、Q02 与 Q03 只读；无原机操作或验收。
+
+增量：[DF6-W07-CONTROLLED-PROGRESS-002](./DF6-W07-CONTROLLED-PROGRESS-002/integration-receipt.json)。摘要/登记结构/观察纯值接入、Q01 ABI、Q02 连续缓冲投影与 Q03 时间边界；均为受限离线成果，不代表真实提供方或原机实测。
