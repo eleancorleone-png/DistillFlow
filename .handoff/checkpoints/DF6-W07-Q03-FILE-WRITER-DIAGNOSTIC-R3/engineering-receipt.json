@@ -1,19 +1,19 @@
 {
-  "input_commit": "70283832f8741b9606b96cfba8caefbe78cad856",
-  "status": "COMPONENT_LINKED_NOT_LAUNCHED",
+  "input_commit": "ed0929d1965f206c68345a0cfa689337ff2c3b44",
+  "status": "BUILT_COORDINATOR_PLAN_ONLY_NOT_RUN",
   "compiler": "MSVC 14.44.35207 AMD64 /W4 /WX /MD",
   "sdk": "10.0.22621.0",
   "native_build": [
     {
       "file": "writer-r3.obj",
-      "size": 124979,
-      "sha256": "BBBE0725B067D1200CB4E68BB7DDF1CEAA906BC5105015DD87A94D6F99527508",
+      "size": 129892,
+      "sha256": "3710C41690F43413B81AD909626CC83C1494E267F431FB761D42A72817DABFBD",
       "launched": false
     },
     {
       "file": "writer-r3.exe",
-      "size": 40960,
-      "sha256": "96FF78F38A4ED5D5DA6597E43EE90C8CB3EBC814D2C881EBD24339222FC7C732",
+      "size": 41984,
+      "sha256": "210212D74443ADD712E990F1FB59C4BB21C7C3BA4DE56BCB4DB59661A251172A",
       "launched": false
     }
   ],
@@ -26,15 +26,25 @@
     "record handle-resolved DOS/GUID/NT names, UTC boundaries, and logger thread hint",
     "recognize only previously observed hybrid-shutdown annotation in diagnostic path, E2 gate unchanged"
   ],
-  "design_cold_review": "independent design review complete, implementation review not complete",
+  "design_cold_review": "independent design review complete; end-to-end implementation review pending",
   "armable": false,
   "next_preconditions": [
-    "same-window sibling positive signal from same inherited audit rule before StartTrace",
-    "same-object SACL read supported by admitted existing token; fail closed if unavailable",
-    "bounded runner and restoration reviewed with frozen image and exclusive capture slot",
-    "separate owner approval for audit and one isolated capture"
+    "independent exact implementation review",
+    "existing wrapper token, exclusive project ETW capture slot confirmed at run",
+    "one separate Owner approval for short system File System success auditing and one isolated synthetic capture, including transient own-process privilege use"
   ],
   "personal_acceptance": false,
   "formal_acceptance": false,
-  "frozen_gates_closed": []
+  "frozen_gates_closed": [],
+  "existing_diagnostic_token_security_privilege": "PRESENT_DISABLED",
+  "native_same_object_audit_read": "enable only already-granted process-local SeSecurityPrivilege briefly, restore before marker; production rights unchanged; not executed",
+  "coordinator_plan_only": {
+    "mode": "PLAN_ONLY",
+    "image_sha256": "210212D74443ADD712E990F1FB59C4BB21C7C3BA4DE56BCB4DB59661A251172A",
+    "effects": false,
+    "armed": false,
+    "etw_starts_max": 1,
+    "requires": "separate approval, exclusive slot, inherited sibling positive control"
+  },
+  "missing_apply_preconditions_rejected": true
 }

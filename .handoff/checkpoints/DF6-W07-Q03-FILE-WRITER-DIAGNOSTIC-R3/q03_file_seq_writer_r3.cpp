@@ -70,9 +70,41 @@ bool identify(HANDLE h,FILE_ID_INFO& id,LONGLONG& n) {
   n=sz.QuadPart;
   return true;
 }
-// Read the effective inherited rule without enabling or changing privileges.
+// Separate run approval must cover this temporary, process-local use of
+// an already granted privilege. No account, group, or system right is changed.
+struct AuditReadPrivilege {
+  File token;
+  TOKEN_PRIVILEGES previous{};
+  bool changed{};
+  bool enable(){
+    token.h=INVALID_HANDLE_VALUE;
+    HANDLE found{};
+    if(!OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY|TOKEN_ADJUST_PRIVILEGES,&found))return false;
+    token.h=found;
+    TOKEN_PRIVILEGES requested{};requested.PrivilegeCount=1;
+    if(!LookupPrivilegeValueW(nullptr,L"SeSecurityPrivilege",&requested.Privileges[0].Luid))return false;
+    requested.Privileges[0].Attributes=SE_PRIVILEGE_ENABLED;
+    DWORD stored{};
+    SetLastError(ERROR_SUCCESS);
+    if(!AdjustTokenPrivileges(token.h,FALSE,&requested,sizeof previous,&previous,&stored))return false;
+    const DWORD result=GetLastError();
+    changed=previous.PrivilegeCount==1;
+    return result==ERROR_SUCCESS && previous.PrivilegeCount<=1;
+  }
+  bool restore(){
+    if(!changed)return true;
+    SetLastError(ERROR_SUCCESS);
+    if(!AdjustTokenPrivileges(token.h,FALSE,&previous,0,nullptr,nullptr) || GetLastError()!=ERROR_SUCCESS)
+      return false;
+    changed=false;
+    return true;
+  }
+  ~AuditReadPrivilege(){ if(changed) restore(); }
+};
 // A separate SACL handle must resolve to the exact FileId we already hold.
 bool inheritedWriteAudit(const std::wstring& path,const FILE_ID_INFO& expected) {
+  AuditReadPrivilege privilege;
+  if(!privilege.enable())return false;
   File audit;
   audit.h=CreateFileW(path.c_str(),ACCESS_SYSTEM_SECURITY|FILE_READ_ATTRIBUTES,
     FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
@@ -104,7 +136,9 @@ bool inheritedWriteAudit(const std::wstring& path,const FILE_ID_INFO& expected) 
     }
   }
   if(sd) LocalFree(sd);
-  return valid && audit.close();
+  const bool closed=audit.close();
+  const bool restored=privilege.restore();
+  return valid && closed && restored;
 }
 // Microsoft CreateFileW: withholding FILE_SHARE_DELETE excludes DELETE access
 // (also used for rename). A private hosted workspace is assumed; OpenTraceW
