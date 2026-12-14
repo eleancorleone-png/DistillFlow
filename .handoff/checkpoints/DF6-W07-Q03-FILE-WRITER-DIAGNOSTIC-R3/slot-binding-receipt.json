@@ -1,0 +1,32 @@
+{
+  "task": "DF6-W07-Q03-FILE-ENTRY-SLOT-BINDING-R1",
+  "input_commit": "4239d45aefe0d93e018164b7f88f37b59bb48058",
+  "pinned_slot_git_blob": "36aad1ef9132b0e48e69468327cccdb337cc237c",
+  "slot_duration": "before fixture or audit effects, through owned cleanup; disposing never settles real HELD",
+  "native_runner_probe": {
+    "actual_guard": true,
+    "file_probe_settled": true,
+    "unknown_rt_prevents_file": true,
+    "probe_cannot_reuse_generation": true,
+    "no_capture_process_started": true,
+    "busy_prevents_file": true,
+    "bad_scope": true,
+    "audit_changed": false
+  },
+  "production_dispatch_attempted": false,
+  "production_slot_configured": false,
+  "candidate_code_integrated": [
+    "Q03_FILE writer R3 PowerShell entry"
+  ],
+  "unbound_real_entries": [
+    "Q02 actual admitted capture/terminal entry",
+    "Q03_RT same-generation controller and observer with qualified natural drain"
+  ],
+  "not_proven": [
+    "direct historical or separately launched images cannot bypass the cooperative slot",
+    "approved local shared anchor and real lane authority",
+    "real terminal settlement and writer attribution"
+  ],
+  "next": "Bind every eligible capture start to the same authority, or separately review and verify both other project lanes parked with no sanctioned start during the single FILE diagnostic. Neither an operator flag nor the tested synthetic journal authorizes capture.",
+  "frozen_gates_closed": []
+}

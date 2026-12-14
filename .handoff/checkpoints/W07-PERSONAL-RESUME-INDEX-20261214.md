@@ -158,3 +158,5 @@
 - Q03 FILE writer R3: [native build and preparation boundary](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/engineering-receipt.json). Native candidate linked, not launched. Before-marker held object and inherited rule checks added; cold-review fixes rebuilt and no-effect refusal verified; Q02/FILE/RT shared capture reservation remains unbound, so the run is blocked before effects. No writer attribution, capture or gate closure.
 
 - [W07 native shared-slot primitive](DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/engineering-receipt.json): three real Windows contenders yielded one reservation; dropped holder, replay and torn journal fail closed. No production anchor, lane binding, audit change or ETW run.
+
+- [Q03 FILE R3 entry slot binding](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/slot-binding-receipt.json): actual PowerShell entry tested through pinned no-capture probe; active Q02 lease and unknown RT state both blocked FILE. Live dispatch remains disabled pending verified shared entry control.

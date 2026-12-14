@@ -1,22 +1,49 @@
 [CmdletBinding()]
 param(
  [switch]$ApplyOne,[string]$ApprovedBatch,[string]$ImagePath,
- [switch]$ExclusiveSlotConfirmed
+ [switch]$ExclusiveSlotConfirmed,[switch]$ProbeSlot,
+ [string]$SlotAnchor,[string]$SlotAnchorId,[string]$SlotBootBinding
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $expected='616FCBA0A1933CD53D0EEAEC50AD9BDDFA6BC864E920BF4691358E6C90F8DD7B'
-if(!$ApplyOne){
+if(!$ApplyOne -and !$ProbeSlot){
  [ordered]@{mode='PLAN_ONLY';image_sha256=$expected;effects=$false;armed=$false;etw_starts_max=1;requires='separate approval, exclusive slot, inherited sibling positive control'} | ConvertTo-Json -Compress
  return
 }
-if(!$ExclusiveSlotConfirmed -or $ApprovedBatch -notmatch '^[0-9a-f]{32}$'){throw 'Exact separately approved batch and exclusive slot required'}
-# An operator switch is not evidence of the Q02/FILE/RT shared reservation.
-# Intentionally unarmable until that authority is bound and reviewed.
-$sharedInterlockBound=$false
-if(!$sharedInterlockBound){throw 'Shared Q02/FILE/RT capture interlock not bound; no state changed'}
+
 if($PSVersionTable.PSVersion.Major -lt 7){throw 'PowerShell 7 required'}
+if($ApplyOne -and $ProbeSlot){throw 'Probe and actual application are mutually exclusive'}
+if($ApprovedBatch -cnotmatch '^[0-9a-f]{32}$'){throw 'Exact batch token required'}
+if($ApplyOne){
+ if(!$ExclusiveSlotConfirmed){throw 'Approved actual slot required'}
+ # A command-line assertion is not evidence that the real controller entries
+ # share a provisioned anchor. Hard HOLD until the live authority is configured.
+ $sharedInterlockBound=$false
+ if(!$sharedInterlockBound){throw 'Shared Q02/FILE/RT live entry interlock not bound; no state changed'}
+}
+if($SlotAnchorId -cnotmatch '^[0-9a-f]{32}$' -or $SlotBootBinding -cnotmatch '^[0-9a-f]{32}$' -or !$SlotAnchor){throw 'Exact slot inputs required'}
 $here=Split-Path -LiteralPath $PSCommandPath
+$slotModule=Join-Path (Split-Path -LiteralPath $here) 'DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1\Shared-CaptureSlot.ps1'
+$moduleBytes=[IO.File]::ReadAllBytes($slotModule)
+$moduleHead=[Text.Encoding]::ASCII.GetBytes(('blob '+$moduleBytes.Length+[char]0))
+$moduleHash=[Security.Cryptography.SHA1]::Create()
+try{$moduleGit=[Convert]::ToHexString($moduleHash.ComputeHash([byte[]]($moduleHead+$moduleBytes)))}finally{$moduleHash.Dispose()}
+if($moduleGit -ne '36AAD1EF9132B0E48E69468327CCCDB337CC237C'){throw 'Pinned capture slot module mismatch'}
+. ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($moduleBytes)))
+if($ProbeSlot){
+ # The synthetic terminal is confined to an explicit one-off fixture root.
+ # Do not allow this path to settle an actual journal or an arbitrary path.
+ $isolated=Join-Path $env:USERPROFILE ('DF-W07-FileSlotProbe-'+$SlotAnchorId)
+ $onlyPath=Join-Path $isolated 'w07-etw.slot'
+ if($SlotAnchor -cne $onlyPath){throw 'Probe requires exact synthetic anchor'}
+ $lease=Enter-W07CaptureSlot -Anchor $SlotAnchor -ExpectedAnchorId $SlotAnchorId -Lane 'Q03_FILE' -BootBinding $SlotBootBinding -Attempt $ApprovedBatch
+ try{
+  Complete-W07CaptureSlot $lease {param($heldSlot,$signal) $heldSlot.lane -ceq 'Q03_FILE' -and $heldSlot.attempt -ceq $signal.attempt -and $signal.kind -ceq 'SYNTHETIC_NO_EFFECT_ONLY'} @{attempt=$ApprovedBatch;kind='SYNTHETIC_NO_EFFECT_ONLY'}
+  [ordered]@{mode='SLOT_PROBE_ONLY';slot_acquired=$true;slot_settled=$lease.settled;effects=$false;etw_starts=0;audit_changed=$false} | ConvertTo-Json -Compress
+ }finally{Exit-W07CaptureSlot $lease}
+ return
+}
 $helper=Join-Path (Split-Path -LiteralPath $here) 'DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2\Exact-FileAuditObservation.ps1'
 $helperBytes=[IO.File]::ReadAllBytes($helper)
 $header=[Text.Encoding]::ASCII.GetBytes(('blob '+$helperBytes.Length+[char]0))
@@ -92,10 +119,13 @@ function Exact-Events([string[]]$Names,[DateTimeOffset]$Lo,[DateTimeOffset]$Hi){
 $lock=[Threading.Mutex]::new($false,'Global\DistillFlow-W07-FileAuditChange-R1')
 $held=$false;$auditAttempt=$false;$auditOwned=$false;$saclAttempt=$false;$started=$false
 $policyRestored=$true;$saclRestored=$true;$pos=0;$eventCount=$null;$runExit=$null;$status='PREFLIGHT_HOLD'
-$orig=$null;$daclBefore=$null;$p=$null;$out=$null;$stderr=$null;$imageHold=$null;$phase='preflight'
+$liveLease=$null;$orig=$null;$daclBefore=$null;$p=$null;$out=$null;$stderr=$null;$imageHold=$null;$phase='preflight'
 try{
  try{$held=$lock.WaitOne(0)}catch [Threading.AbandonedMutexException]{$held=$true;throw 'Audit mutex orphaned: no replay'}
  if(!$held -or (Read-Audit) -ne 'disabled' -or (Test-Path -LiteralPath $root)){throw 'Audit busy, nonbaseline, or nonce already attempted'}
+ # Actual entry: the authoritative shared lease would precede every fixture,
+ # audit and capture effect. On any uncertain outcome, disposal leaves it HELD.
+ $liveLease=Enter-W07CaptureSlot -Anchor $SlotAnchor -ExpectedAnchorId $SlotAnchorId -Lane 'Q03_FILE' -BootBinding $SlotBootBinding -Attempt $ApprovedBatch
  $null=New-Item -Path $root -ItemType Directory
  $null=New-Item -Path $fixture -ItemType Directory
  $orig=Get-Acl -LiteralPath $fixture -Audit
@@ -180,6 +210,7 @@ try{
  }
  if($null -ne $p){$p.Dispose()}
  if($null -ne $imageHold){$imageHold.Dispose()}
+ if($null -ne $liveLease){Exit-W07CaptureSlot $liveLease}
  if($held){$lock.ReleaseMutex()}
  $lock.Dispose()
 }
