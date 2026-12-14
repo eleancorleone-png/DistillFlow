@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {comparePassiveSnapshots}=require('./passive-snapshot.cjs');
+const {attachFrame}=require('./passive-native-frame.cjs');
 const h1=require('../../W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs');
 const interlock=require('../../W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs');
 const f2=require('../../W07-Q03-RT-Ready-F2-20261212/ready.cjs');
@@ -86,8 +87,49 @@ for(const role of ['collector','observer']) {
  check('CALLBACK_JOURNAL_DISAGREEMENT',x=>{x.samples[role].matchedEvents='0';});
  check('CALLBACK_JOURNAL_DISAGREEMENT',x=>{x.samples[role].bufferCallbacks='0';});
 }
+const fixtureFrame=JSON.stringify({providerGuid:'12345678-1234-1234-1234-123456789abc',
+ sessionGuid:'22345678-1234-1234-1234-123456789abc',generationU64:'18446744073709551615',
+ eventId:1,eventVersion:1,matchedEvents:'1',otherEvents:'18446744073709551615',bufferCallbacks:'1',overflow:false});
+const args=process.argv.slice(2);
+const crossLanguage=args.length!==0;
+if(crossLanguage) {
+ assert.deepEqual(args,['--compiled-frame']);
+ // Optional developer-only comparison with stdout of the synthetic C++ probe.
+ assert.equal(require('node:fs').readFileSync(0,'utf8'),fixtureFrame);
+}
+const observation=({mapping,matchedEvents,otherEvents,bufferCallbacks,overflow,...o})=>o;
+check('PASSIVE_CALLBACK_CONSISTENCY_ONLY',x=>{
+ for(const role of ['collector','observer']) {
+  x.samples[role]=attachFrame(observation(x.samples[role]),fixtureFrame);
+  assert.equal(x.samples[role]?.otherEvents,'18446744073709551615');
+ }
+});
+check('NATIVE_MAPPING_MISMATCH',x=>{
+ const f=fixtureFrame.replace('22345678','33345678');
+ x.samples.observer=attachFrame(observation(x.samples.observer),f);
+});
+check('CALLBACK_COUNTER_INVALID',x=>{
+ const f=fixtureFrame.replace('false','true');
+ x.samples.observer=attachFrame(observation(x.samples.observer),f);
+});
+for(const malformed of [fixtureFrame+String.fromCharCode(10),fixtureFrame+'{}',
+ fixtureFrame.replace('18446744073709551615','18446744073709551616'),
+ fixtureFrame.replace('"matchedEvents":"1"','"matchedEvents":1'),
+ fixtureFrame.replace('"eventId":1','"eventId":65536'),
+ fixtureFrame.replace('"eventId":1','"eventId":1,"eventId":1'),
+ fixtureFrame.replace('"eventVersion":1','"state":"WORKER_JOINED","eventVersion":1')]) {
+ const {samples:{collector}}=fixture();
+ assert.equal(attachFrame(observation(collector),malformed),null);
+ passed++;
+}
+{
+ const {samples:{collector}}=fixture();
+ const o=observation(collector); delete o.state;
+ assert.equal(attachFrame(o,fixtureFrame),null);
+ passed++;
+}
 const regressions={
  composition:compose.test(h1,f2,interlock,drain,join,terminal),
  joined:join.run(h1,f2,interlock,drain), drain:drain.run(), terminal:terminal.test(),
 };
-console.log(JSON.stringify({passed,scope:'synthetic',decision:'HOLD',qualified:false,native:'not_run',regressions}));
+console.log(JSON.stringify({passed,scope:'synthetic',decision:'HOLD',qualified:false,native:'not_run',crossLanguage,regressions}));

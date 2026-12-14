@@ -1,0 +1,47 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-003",
+  "base": "cf57bffb7799782c42df0eac986320797ed5ec27",
+  "platform": "linux",
+  "python": "3.12.16",
+  "runs": {
+    ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_window.py": {
+      "passed": 6,
+      "synthetic": true,
+      "status": "HOLD_NO_LINK",
+      "accepted": false
+    },
+    ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_event_join.py": {
+      "passed": 7,
+      "synthetic": true,
+      "status": "HOLD_NOT_ARMABLE",
+      "accepted": false
+    },
+    ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_pair.py": {
+      "passed": 6,
+      "synthetic": true,
+      "status": "HOLD_NO_LINK",
+      "accepted": false
+    },
+    ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_pair_join.py": {
+      "passed": 7,
+      "synthetic": true,
+      "status": "HOLD_NOT_ARMABLE",
+      "accepted": false
+    }
+  },
+  "sources": {
+    ".handoff/model-tools/q01-terminal-intake-r1/terminal_window.py": "133ba5dde6f2d23a8e4867a7e198cf3aa7ede793c6184d152caa24fef8069c7d",
+    ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/event_join.py": "89cba7e09e8b8362bc1a268ff510e3cad511b8a7c1b809e3b28b414c5e51243f",
+    ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_window.py": "8c3c22b2aeae77c227c88f5ffbcc6b69d10a4e75caccbe6791f0f6296d5f885c",
+    ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_event_join.py": "f3ed6e88185d39440f673ecaaba2bf074919ea0e8a47d1e878e2c71775812f6b",
+    ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_pair.py": "d8f29f5c628876ab7877ff4e2b912238f6648dc5d745943d72fbe89ddaa303e9",
+    ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_pair_join.py": "2fbb210f56a3e63148c9d0e2c136d88e204e971581a144c3dd7244b7847c0c39"
+  },
+  "q01_reference": "Q01-Commissioned-D2-20261212/read_window.inc",
+  "q01_limit": "D2 same-open, 64-bit bracket and local state projection only. No principal verification, signed enrollment, VFS proof, live ledger, trusted clock, custody, or authenticated original terminal.",
+  "q02_reference": "W07-Q01-Q02-pinned-source-addendum-20261212.md",
+  "q02_limit": "Checks only supplied contiguous synthetic event descriptors and commitments. No ETL parsing, coverage, F0 profile qualification, native generation, STOP or custody proof.",
+  "production_effects": false,
+  "windows_run": false,
+  "frozen_acceptance_closed": 0
+}
