@@ -52,28 +52,39 @@ FILES = {
     + group(PRE, """
         preparation.py source_compare_q04_r4b.py test_source_compare_q04_r4b.py
         preregistration_join.py test_preregistration_join.py
+        registration_readiness_join.py test_registration_readiness_join.py
     """)
-    + group(MT + "/q04-nc05-release-selector-r1", "nc05_release.py test_nc05_release.py")
+    + group(MT + "/q04-nc05-release-selector-r1", """
+        nc05_release.py test_nc05_release.py nc05_readiness.py nc05_observer_snapshot.py
+        test_nc05_readiness.py
+    """)
+    + group(MT + "/df-aem-001/r1", "q04_private_original.py locate.py registry.py storage.py")
     + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + group(Q02, "kernel_decoder_r1.py source_join.py test_source_join.py")
+    + group(Q02, "buffer_stream.py test_buffer_stream.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
     # Include the native step entry points and their build inputs in the same
     # commit/tree/digest check. Portable replay never invokes those executables.
-    + group(Q01, "run_windows_clock_window.py run_sqlite_same_open.py sqlite_same_open.hpp test_sqlite_same_open.cpp")
+    + group(Q01, """
+        run_windows_clock_window.py run_sqlite_same_open.py sqlite_same_open.hpp test_sqlite_same_open.cpp
+        q01_candidate_factory.hpp test_q01_candidate_factory.cpp
+    """)
     + group(CP + "/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02", """
         run_windows_metadata.py test_windows_range.py q02_synthetic_pair_r1.cpp
     """)
     + group(RT, """
         replay-compiled-frame.py joined-passive-export.h test-passive-worker.cxx
         test-passive-export.cxx native-frame-r3-receipt.json passive-native-frame.h
+        terminal-lifecycle-win.h test-passive-lifecycle.cxx
     """)
     + group(CP + "/W07-Q04-BINDING-CODEC-OFFLINE-20261214", "replay_record.py codec.c")
     + group(CP + "/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/q04", """
         nc05_control_hash_r1.c run_synthetic_linux.py
     """)
     + group(CP, """
+        Q01-Commissioned-D1-20261212/commissioned_d1.inc
         DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json
         DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp
         DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.h
@@ -270,13 +281,20 @@ def main(report):
                         and (shared["lanes"], shared["cross_process_busy"], shared["wrong_lane"],
                              shared["stale_scope"], shared["synthetic_settlements"]) == (3, 9, 6, 9, 2),
                         "shared fixture verdict")
+                terminal = value["terminal"]
+                require(terminal["r3_e2_bound"] is True and terminal["r3_e2_holds"] == 3
+                        and all(terminal[k] is False for k in
+                                ("production_terminal_bound", "actual_etl_read", "etw_started")),
+                        "FILE synthetic E2 terminal verdict")
                 report["file_detail"] = value
             else:
                 n = value["passed"]
-                if lane == "Q04:prereg":
+                if lane in ("Q04:prereg", "Q04:registration"):
                     require(value["scope"] == "synthetic_only" and value["history"] == "UNKNOWN"
                             and value["decision"] == "HOLD" and value["registered"] is False
                             and value["accepted"] is False, "Q04 preregistration verdict")
+                    if lane == "Q04:registration":
+                        require(value["retry"] is False, "Q04 registration retry")
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
                             and value["decision"] == "HOLD" and value["native"] == "not_run"
@@ -295,12 +313,14 @@ def main(report):
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
+        check("Q04:registration", dev, py + [PRE + "/test_registration_readiness_join.py"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
         check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
         check("Q01:observation", dev, py + [Q01 + "/test_terminal_observation.py"])
         check("Q02", dev, py + [Q02 + "/test_pair_join.py"])
         check("Q02:events", dev, py + [Q02 + "/test_event_join.py"])
         check("Q02:source", dev, py + [Q02 + "/test_source_join.py"])
+        check("Q02:stream", dev, py + [Q02 + "/test_buffer_stream.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

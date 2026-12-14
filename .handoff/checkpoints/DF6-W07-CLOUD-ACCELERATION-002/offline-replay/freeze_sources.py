@@ -15,4 +15,5 @@ if __name__ == "__main__":
     except Exception:
         print(replay.STAGE, file=sys.stderr)
         raise
-    replay.PINS.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Keep the published digest identical across Windows and Linux generators.
+    replay.PINS.write_bytes((json.dumps(data, indent=2, sort_keys=True) + "\n").encode("utf-8"))
