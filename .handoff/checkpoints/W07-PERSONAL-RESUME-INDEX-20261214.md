@@ -38,3 +38,5 @@
 最新：[Q04 Byte R2 原机对象、外层受理与登记读件进展](./W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/evidence.json)。执行端编译通过；三个离线验证不授予任何真实权限，未登记、未接驳控制器。
 
 最新：[Q04 传输对象与外层受理 R2](./W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/evidence.json)。三份原机对象已产出但未链接；跨进程合成去重通过，真实登记与受保护依赖未放行。
+
+最新：[Q04 原生登记适配器、主令牌自测与验签依赖](./W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214/evidence.json)。登记适配器仅编译；当前进程的主令牌关联三项实测通过；已找回并核验动态库候选；真实控制器及登记未放行。
