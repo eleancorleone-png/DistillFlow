@@ -208,3 +208,5 @@
 - [第十轮：干净隔离安装、监督与退出](./DF6-W07-CLOUD-ACCELERATION-010/README.md) · [固定回执](./DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-010/self-assessment.md)。R9 原包及原工具在 Windows 复验；修正 R9 统一回放为 19 个 passed 分组，保留原日志。R10 新增前台监督、安装回滚、独立健康、原生兼容性与处置验证。未操作原机，正式验收关闭 0。
 
 - [第十一轮：Windows 原生 SCM、角色与公开 ETL](./DF6-W07-CLOUD-ACCELERATION-011/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json) · [依赖及许可](./DF6-W07-CLOUD-ACCELERATION-011/DEPENDENCIES.md) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-011/self-assessment.md)。实际隔离 SCM 与前台装卸，公开 PerfView 仅结构处理，Q04 九库共同持锁窗口。保留首次 RT 失败及其定向复验记录。未接生产角色或原机，关闭冻结项 0。
+
+- [第十二轮：实际 SCM 业务托管与完整回归](./DF6-W07-CLOUD-ACCELERATION-012/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json) · [依赖及许可](./DF6-W07-CLOUD-ACCELERATION-012/DEPENDENCIES.md) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-012/self-assessment.md)。FILE/RT 隔离子进程和程序/写入路径分离，Q01 固定选行、Q02 公共 CLR 及 Q04 封存丢回复回查；保留 R11 原失败且不补造根因。未操作原机，正式关闭 0 项。

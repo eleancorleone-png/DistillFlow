@@ -63,3 +63,9 @@ Windows 差异：R9 源码 ZIP 的原工具、原暂存输入、原 SHA 在本�
 用 `python -B -I -S .\candidate_pack_r11.py --export` 与 `--check` 离线重建候选输入包。包内无生产角色、第三方 ETL 或 Git 元数据，不能直接代替两个 Git 检出。需要可信、支持同卷硬链接的临时目录；失败检查目标，不覆盖已有包。
 
 SCM 只在精确托管 Windows 专项实跑。公开 PerfView 样本在托管 Windows 和独立 Linux 专项读取；普通 replay 只运行合成回归，不取网络样本、不操作 SCM。
+
+## 第十二轮入口
+
+同一可信临时根下保留固定 DEV 和 FILE 的 Git 检出与统一回放目录三个兄弟。把本轮同目录的 candidate_lifecycle_r10.py、candidate_lifecycle_r12.py、candidate_pack_r12.py、replay.py、sources.json 一起复制。R12 生命周期 `--exercise` 是本地前台演练，不装生产服务；源码包 `--export` / `--check` 仅用于重建与校验，不替代原 Git 检出。普通 replay 不取公开原始 ETL、不操作 SCM。
+
+原生业务托管与编译后的测试包使用精确 GitHub Actions 工作流。该 Windows 服务仅在标准公开托管隔离环境中由 runner 创建、操作和回收；不把 CLI 当作原机生产安装授权。测试包用实际 bundle-manifest.json 绑定来源与每个输入，并需要外部 x64 Python、Node 和 Microsoft VC++ 运行时；测试数据与源码不含真实凭据。
