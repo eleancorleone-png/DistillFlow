@@ -1,0 +1,14 @@
+# W07 个人版原机接续索引 · 2026-12-14
+
+**只读预检和规划复审已完成，未放行实测或验收。** 本索引不改变 V1、历史基线或任何授权。
+
+| 工作线 | 已核对 | 尚缺 |
+| --- | --- | --- |
+| Q01 | 四份历史头文件经原机和私人库回读，最新补回 grant_section.h。两组 claim_sql.c 都不匹配 | 精确构建输入和真实后端，未链接 |
+| Q02 | 原机系统 DLL 导出 8/8，未调用采集 API | 真实来源、采集边界、同代次终态和受保护原件 |
+| Q03 | FILE / RT 分开完成复核，未启动 ETW | 各自真实正向丢失及独立证据。与 Q02 共享单一采集槽 |
+| Q04 | 首次登记规划冷审有界通过，未登记 | 旧尝试权威终态、实际角色和对象、私有回读与六个真实接口 |
+
+[机器可读检查点](./W07-PERSONAL-COLD-REVIEW-AND-ARCHIVE-20261214.json) · [Q04 最新链接边界](https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-cloud-boundary-r2/evidence.json) · [Q02 采集准入](https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/.handoff/checkpoints/W07-Formal-First-20261212/Q02-one-shot-admission-R1.json)
+
+三份复审回执及相关证据存入私有 AEM，五条归档记录已恢复回读。GitHub 仅保存脱敏索引，不放原件、系统日志、凭据或私人下载入口。候选 PR 触发已配置，首个事件尚未实跑；不自动合并、执行或验收。
