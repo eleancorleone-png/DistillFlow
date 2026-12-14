@@ -112,3 +112,8 @@
 ### Q03 FILE: native sharing probe and R3 admission
 
 [Verification receipt](DF6-W07-Q03-FILE-VERIFY-R2/engineering-receipt.json). Found the R2 same-numeric-handle gate conflicts with a retained metadata anchor plus a new restrictive read handle. Corrected additive R3 compiled on original Windows; native synthetic Win32 probe verified same-file sharing transition. No ETW/STOP or R3 execution. Live authority, custody and protected readback still not configured; no frozen gate close.
+
+
+### Q03 FILE: strict sequential capture preparation
+
+[Exporter and receipt](DF6-W07-Q03-FILE-CAPTURE-BIND-R1/engineering-receipt.json): native object-only Windows SDK layout verified; 11 offline assertions. Existing cloud controller source located but requires strict sequential mode, a properly admitted controller, authenticated STOP and independently bound roles. Nothing armed or captured.

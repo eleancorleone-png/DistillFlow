@@ -1,0 +1,30 @@
+{
+  "task": "DF6-W07-Q03-FILE-CAPTURE-BIND-R1",
+  "input": "e87ab09432292c5068f749c7990d3f23116dcc6a",
+  "collector_source_reused_for_next_integration": {
+    "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+    "path": "personal/w07-cloud-q01-q04-r1/q03-file-across-stop-cloud-r2/probe.cpp",
+    "blob": "37f83f5e2ef3c64eec323440d0dae83fc49850f0",
+    "historical_mode": "0x20801",
+    "required_mode": "0x1",
+    "historical_not_e2_qualified": true
+  },
+  "added": "Object-only export of raw STOP prefix and pointer-normalized header for E2; takes already paired controller inputs. Not a controller or signer.",
+  "msvc": {
+    "version": "14.44.35207",
+    "sdk": "10.0.22621.0",
+    "exit": 0,
+    "amd64_coff": true,
+    "sha256": "25618025b1ef4852a2b647c37e1d4cf99542e8e969ac0d0654b21668d7bd7846",
+    "linked": false,
+    "run": false
+  },
+  "linux_fixture_assertions": 11,
+  "authority": "NOT_CONFIGURED",
+  "independent_custody": "NOT_CONFIGURED",
+  "protected_readback": "NOT_CONFIGURED",
+  "capture": "HOLD_NOT_ARMED",
+  "live_etw": false,
+  "frozen_gates_closed": [],
+  "personal_acceptance": false
+}
