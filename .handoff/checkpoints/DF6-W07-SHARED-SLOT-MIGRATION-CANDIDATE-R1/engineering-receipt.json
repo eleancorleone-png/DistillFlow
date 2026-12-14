@@ -1,0 +1,25 @@
+{
+  "task": "DF6-W07-SHARED-SLOT-MIGRATION-CANDIDATE-R1",
+  "input_commit": "be98db7c79c0d24ca69518834fa1baaa03d9c87c",
+  "native": {
+    "status": "CANDIDATE_ONLY",
+    "old_journal_unchanged": true,
+    "old_held_attempt_preserved": true,
+    "private_snapshot_byte_verified": true,
+    "fresh_distinct_anchor_verified": true,
+    "production_routing_changed": false,
+    "capture_permitted": false,
+    "etw_started": false,
+    "remaining": [
+      "PROSPECTIVE_RULE_REVIEW",
+      "VERIFIED_FENCING_OF_OLD_DISPATCHERS",
+      "ATOMIC_ROUTING_ALL_THREE_LANES",
+      "SEPARATE_AUTHORIZED_ACTIVATION"
+    ]
+  },
+  "attempts_to_capture": 0,
+  "policy_changed": false,
+  "old_dispatched_batch": "HELD_UNACCEPTED",
+  "current_migration": "CANDIDATE_CREATED_NO_CUTOVER",
+  "note": "Candidate and exact private snapshot were created; initial manifest serialization was completed after native readback. No production authority configured."
+}
