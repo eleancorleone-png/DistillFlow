@@ -1,4 +1,4 @@
-name: W07 R4 isolated Windows replay and native probes
+name: W07 R5 retained lane and native Windows integration
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -24,13 +24,13 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 37e30937915c738b448510ffaaccee402859d934
+          ref: 7d45da41c5a780abc6612170872b3654de5b7d37
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 880e7ad66e650f5e247d7d83c8589c723e4959b6
+          ref: f0e5d9ec79067b40e160196c7d5cac5e09223c6f
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -44,7 +44,7 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine '7b48538e18bb867897d231a30f8acb5b74ee314477317e4874e182fd66bd8eb7') {
+          if ($manifest -ine 'baefd31cdff67b67286f64f4288249cf66a4e3132595aa9640bb90c69bedab76') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
@@ -71,6 +71,8 @@ jobs:
         shell: pwsh
         working-directory: dev
         run: |
+          python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/test_windows_range.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build and execute the passive RT C++ to Node fixture on Windows
@@ -81,4 +83,13 @@ jobs:
           if not defined VSROOT exit /b 2
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
           cd /d "%GITHUB_WORKSPACE%\dev" || exit /b 4
-          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --worker-fixture || exit /b 5
+      - name: Run native Q04 CNG codec and exact retained record comparison
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\dev" || exit /b 4
+          python -B -I -S ".handoff\checkpoints\W07-Q04-BINDING-CODEC-OFFLINE-20261214\replay_record.py" || exit /b 5

@@ -1,6 +1,6 @@
 {
   "dev": {
-    "commit": "37e30937915c738b448510ffaaccee402859d934",
+    "commit": "7d45da41c5a780abc6612170872b3654de5b7d37",
     "sha256": {
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-native-frame.cjs": "d71c583e6ebc6af3ae4b4480ad673e0961d1f09f8e58fd7a28a9fe3b70d1ed69",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-snapshot.cjs": "0ee4514515c447a9c3791ff3a9fc2bf59389d85a6bf00ff9bb87480d3ca7093f",
@@ -18,25 +18,27 @@
       ".handoff/checkpoints/W07-Q03-RT-Ready-F2-20261212/ready.cjs": "96283d5b48fccb9f7699ceb48350dd0770b92424b30d0b108e15e466839ba3eb",
       ".handoff/checkpoints/W07-Q03-RT-Terminal-Envelope-R1-20261212/terminal.cjs": "e66d84db34cf2fdfb7097e229b3af8b61effe5467ff1c1c94831cb61151ca2bc",
       ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/admission_journal.py": "d52d18d401c189ee53ba130f8bbade04d5603df79b8052c03cf8f4dc4c12ca49",
-      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py": "851b62a788826bd7b83bb1b4dea228df27b0579c9b357a29002493b72bf892e8",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py": "c218c4963f2feae664093aec5c044b8136dae6f8f1c467326da18cd110af0947",
       ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_admission_journal.py": "a9e5144ba42a5cd677f6e76cdd2e26ac9c8380e1add42772b5e66f13ea376b13",
       ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_cross_process.py": "c4339f052286a05de9e01febf24d52aa1ca468afe69655f8dc35e7724c748e57",
       ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_attempt.py": "49aabfd11acfeaf3bb098ecd5ff3503cae192d71c2eb71b8f74e48e9e3c0c66b",
-      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_pair.py": "e3b595dc84a7387a30a1b28487943d797dae2667c680fee183b1f6e081a8bd37",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_pair.py": "e53a66822d70d994d221694cb2cedc409ebefc9db26bef9f93b7446241f0cabb",
       ".handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs": "fcb3bd83e9b0030fba57da5902565acf2953a6bb5db4455f727607235845fbd2",
       ".handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py": "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa",
+      ".handoff/model-tools/q01-terminal-intake-r1/terminal_observation.py": "9d0157c4aa39765f455047dc0715ffdd2348b33cb8deab8bf5b6841167cf75b3",
       ".handoff/model-tools/q01-terminal-intake-r1/terminal_pair.py": "3ed0a47b1df46904c6eb13a04a43475fcdb906c8332dee786845978520fe6135",
       ".handoff/model-tools/q01-terminal-intake-r1/terminal_window.py": "133ba5dde6f2d23a8e4867a7e198cf3aa7ede793c6184d152caa24fef8069c7d",
+      ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_observation.py": "6618ffebeec6694cba83939ad54eb65b6974a200847d12cf8c87e807dc7e2536",
       ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_pair.py": "d8f29f5c628876ab7877ff4e2b912238f6648dc5d745943d72fbe89ddaa303e9",
       ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_window.py": "8c3c22b2aeae77c227c88f5ffbcc6b69d10a4e75caccbe6791f0f6296d5f885c",
       ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py": "3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00",
       ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/test_nc05_consume.py": "6574ecb2d249d50ed57ba0f41ac72214c5a21a55c8dd11386f3b5b4a68f51eae",
       ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
     },
-    "tree": "25979d5654e47dbd7bacdb9e1dd2563ba52570b5"
+    "tree": "e9749e915aa2199a95d46047920b08fce9799630"
   },
   "file": {
-    "commit": "880e7ad66e650f5e247d7d83c8589c723e4959b6",
+    "commit": "f0e5d9ec79067b40e160196c7d5cac5e09223c6f",
     "sha256": {
       ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-003/file_workflow_r1.py": "6b132099ac3ccd3c751b8e222d811370c6db29fc0d9bc4dd904ad64e7f742a82",
       ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/native_file_ports_r1.py": "c5bddf8a281aecbf8a5504c9232f76a6b1f0dbc7189124b478a6a0fcbc4cb1dc",
@@ -46,23 +48,23 @@
       ".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/Shared-CaptureSlot.ps1": "252e4cac67cad7400809108c0bab48493e3e8698ba28c99e1061b9a87c5c4b9c",
       "personal/w07-q03-file-greenfield-r1/Get-W07SuccessorParkedAdmission.ps1": "b488c37a41a79b3758a35e7491b542a486449c9f00fc72a1dc53fc455cf1687d",
       "personal/w07-q03-file-greenfield-r1/Invoke-W07FileTerminalFixture.ps1": "776b3ec7429c44c5bb08d9b30ce5d56b2e2cf41c7bf2d8db4c71e46815524eba",
-      "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "20a0711b89bc14c032cf038e03f334246de8de4103f52e14774c5e189e03794c",
-      "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1": "371b6c8632f7547fcbadb68a7ebcc9aaac54400505c395ee29be4b54f7733ab5",
-      "personal/w07-q03-file-greenfield-r1/Test-W07FileTerminalSettlement.ps1": "0de0e7eb055395ec6852a6bba31d5423d8b40ec103b232c9a191913df9194954",
+      "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "f86ea67a453601888ba7ba129dc2999498c9baefafc7482315b96a63f9fd640b",
+      "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1": "d317d633dc8049fab19b9a213f061095b4b3ef18efd2d865177d7d6ff7d7cb1a",
+      "personal/w07-q03-file-greenfield-r1/Test-W07FileTerminalSettlement.ps1": "a03f0090de52ca13e7442d3d721ca45ea0e3fd59d7d5de5ce3efb1f09a3c8517",
       "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1": "b212ed1749cc64c7c966852706663dc6d537d536488db35378fcaa54d4f8e9b1",
-      "personal/w07-q03-file-greenfield-r1/Test-W07SharedLaneLease.ps1": "eb7e67381e7401bb6a3d2970f17d722caf1db70613fadedabf84a7824da3d886",
-      "personal/w07-q03-file-greenfield-r1/file-offline-replay.sha256.json": "bc6e1eeb1ea4ff792715746c0f94288aee96594e219120e709aefbcb588eca09",
+      "personal/w07-q03-file-greenfield-r1/Test-W07SharedLaneLease.ps1": "db586057e4ca5a488eb2ea58c4e55ded56e333983947fc3fbf503d9308dccf5f",
+      "personal/w07-q03-file-greenfield-r1/file-offline-replay.sha256.json": "24f13cec31e7753bf038a57d8724aeb85d5d769cd32f4b6f3feb38bf32914c95",
       "personal/w07-q03-file-greenfield-r1/file_authority_order.py": "1b7ea698cb85ac93a506f5822a185798f9f86150fab116c7673aa788a19fc5fa",
-      "personal/w07-q03-file-greenfield-r1/file_original_custody.py": "a641a04edfea86dff45496e5ccbafdf521361d9822900e31e0ec5354ac6eb44d",
+      "personal/w07-q03-file-greenfield-r1/file_original_custody.py": "32122f1ced491f99ca494bb0beaa15b02256732b88f1cc0a74d1f9666b56ad1f",
       "personal/w07-q03-file-greenfield-r1/file_original_effect.py": "8450d7cbc3151adb2b9c8b13a1139499e94a01c16d8f29f74bb015f5f87bbe32",
       "personal/w07-q03-file-greenfield-r1/native_original_handoff.py": "9fcbb807a153a8ba50e8d9fe4f8dbd8df5927b9feff1e7c439fde2ad9d62dbcf",
-      "personal/w07-q03-file-greenfield-r1/replay_file_offline.py": "883a4911e377db7b4b972f843bd8fdd22b4544288ca36c6260612fa6b5ab55a6",
+      "personal/w07-q03-file-greenfield-r1/replay_file_offline.py": "e7290fc7c3cae26aac1308c19a6c294d6ff172324e1f51af2ff350983e55a606",
       "personal/w07-q03-file-greenfield-r1/test_file_authority_order.py": "78f5fc230aeb051c65a735c2be1f83de9e2e7aee7f556d87a195809df328a1cf",
       "personal/w07-q03-file-greenfield-r1/test_file_authority_read_effect.py": "9bb05722fde4538f2da43ef31b444c2127b737e03ca3fed28b07013b66c5bc4c",
-      "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "d9d21a70d0fed42de4de209d59f3903a927acb5895795a4c879d7cb2d7c3123a",
-      "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "d5927e94e9a374faa99f195b4ab4263a8c9219aa2b4491efdb2255aea42e9929",
+      "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "a43206713abc16e64f86152b8faca020e9a149733df9d925cd3986afc6699ae7",
+      "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "e455ab084e91ce3e7c58719362246595db48fea4374625aeca2943d8b208944a",
       "personal/w07-q03-file-greenfield-r1/test_native_original_handoff.py": "d2daa0c4b91f83ec04db31023508cdb4aa7be90d6a39ef5ae8422f02b7f0861f"
     },
-    "tree": "cbcbdd4ba33ec43ef959637ea840cb7ab5c9e13c"
+    "tree": "7899951a7f1df61a27b3789c84151ba60782fe4c"
   }
 }
