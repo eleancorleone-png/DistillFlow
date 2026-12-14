@@ -18,6 +18,7 @@ from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 CP = HERE.parents[1] / "checkpoints"
+D1 = CP / "Q01-Commissioned-D1-20261212/commissioned_d1.inc"
 PINS = CP / "DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json"
 ORIGINAL = CP / "DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp"
 ZIP_SHA = "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032"
@@ -52,7 +53,15 @@ def stage(root, archive):
             need(len(data) == length and
                  sha3_256(data).hexdigest() == pins["upstream_sha3_256"][name], "entry_hash")
             (root / name).write_bytes(data)
+    # Compile the actual D1 stamp, comparisons and five declarations. No
+    # placeholders for private object layouts or definitions of sealed ports.
+    d1 = lf(D1, "7cdeeb0bd368e37b4f0245666af09744c921eb5a7239dfe99a3d46dc5e91f7a5")
+    declarations, marker, _ = d1.partition(b"enum class stage {")
+    need(marker, "D1_declaration_boundary")
     inputs = {
+        "d1_contract.inc": declarations + b"}}\n",
+        "q01_candidate_factory.hpp": lf(HERE / "q01_candidate_factory.hpp"),
+        "test_q01_candidate_factory.cpp": lf(HERE / "test_q01_candidate_factory.cpp"),
         ORIGINAL.name: lf(ORIGINAL, "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22"),
         "sqlite_same_open.hpp": lf(HERE / "sqlite_same_open.hpp"),
         "test_sqlite_same_open.cpp": lf(HERE / "test_sqlite_same_open.cpp"),
@@ -87,7 +96,7 @@ def main(out):
                  "/DSQLITE_THREADSAFE=1", "/D_CRT_SECURE_NO_WARNINGS", "sqlite3.c"])
             run("owner_link", [cxx, "/nologo", "/std:c++17", "/EHsc", "/MD", "/Od",
                  "/W4", "/WX", "/utf-8", "/I.", "/Feq01.exe", "test_sqlite_same_open.cpp",
-                 ORIGINAL.name, "sqlite3.obj", "/link", "/incremental:no", "/MACHINE:X64",
+                 "test_q01_candidate_factory.cpp", ORIGINAL.name, "sqlite3.obj", "/link", "/incremental:no", "/MACHINE:X64",
                  "OneCore.lib", "Kernel32.lib", "Advapi32.lib"])
             executable = root / "q01.exe"
             expected = b"SQLITE_WIN32_008_HELD_OBJECT_ONLY"
@@ -95,14 +104,20 @@ def main(out):
             run("sqlite_compile", [cc, "-I.", "-std=c11", "-O0", "-DSQLITE_THREADSAFE=1",
                  "-c", "sqlite3.c", "-o", "sqlite3.o"])
             run("owner_link", [cxx, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                 "-I.", "test_sqlite_same_open.cpp", "sqlite3.o", "-pthread", "-ldl", "-lm",
+                 "-I.", "test_sqlite_same_open.cpp", "test_q01_candidate_factory.cpp", "sqlite3.o", "-pthread", "-ldl", "-lm",
                  "-o", "q01"])
             executable = root / "q01"
             expected = b"SQLITE_UNIX_TRANSACTION_ONLY"
         out["image_sha256"] = sha256(executable.read_bytes()).hexdigest()
-        need(run("transaction", [str(executable)]).splitlines() == [expected], "fixture_output")
+        need(run("transaction", [str(executable)]).splitlines() == [
+            expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               factory_lifecycle=True, factory_scope="borrowed_candidate_only",
+               commissioned_provider=False, product_factory_linked=False,
+               d1_declaration_types_checked=5, private_abi_verified=False,
+               custody_drift_rejected=True, statement_reexecution_rejected=True,
+               partial_acquisition_preserved=True, equal_next_row_rejected=True, terminal_release=False,
                sqlite_transaction=True, explicit_vfs="win32" if win else "unix",
                same_image_008=win, same_open_object_compared=win,
                same_file_separate_open_rejected=win, raw_handle_alias_rejected=win,

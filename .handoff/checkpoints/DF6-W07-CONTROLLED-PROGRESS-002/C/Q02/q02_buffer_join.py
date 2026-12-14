@@ -23,6 +23,10 @@ def bridge(inspect, commitment, manifest, pin, sealed, readback, layout, seal_di
     if pos!=len(sealed):
         return dict(base,reason="COVERAGE")
     digest=commitment(context,rows)
-    if not (type(seal_digest) is type(read_digest) is str and digest==seal_digest==read_digest):
+    if type(seal_digest) is not str or digest != seal_digest:
         return dict(base,reason="STREAM")
+    # This bridge compares both digests even on the initial seal-side pass.
+    # Report a divergent read commitment, not the side of the current layout.
+    if type(read_digest) is not str or digest != read_digest:
+        return dict(base,reason="STREAM",side="READBACK")
     return dict(base,reason="SYNTHETIC_BUFFER_JOIN_ONLY",stream=digest,count=len(rows))

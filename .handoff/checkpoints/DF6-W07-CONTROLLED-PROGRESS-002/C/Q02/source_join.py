@@ -45,6 +45,24 @@ class Observation(NamedTuple):
     returned_data: bytes  # exact completed bytes only; never the ETW payload
 
 
+def _walk_buffer(raw, i, base, head, filled, remaining):
+    """The same bounded wire walk backs both streaming and projected intake."""
+    pos = head
+    while pos < filled:
+        if not remaining or filled - pos < _HEADER.size:
+            raise ValueError("EVENT_COVERAGE")
+        start = base + pos
+        length, marker, flags, prop, pid, tick, guid, *desc = _HEADER.unpack_from(raw, start)
+        aligned = (length + 7) & ~7
+        if (marker != 0xC013 or flags != 0x40 or prop or guid != _PROVIDER
+                or length <= _HEADER.size or aligned > filled - pos):
+            raise ValueError("EVENT_HEADER")
+        span = Event(i, pos, length, tick, _HEADER.size)
+        yield span, tuple(desc), flags, pid, start
+        pos += aligned
+        remaining -= 1
+
+
 def _records(raw, layout, events, plan, binding):
     """Check the complete filled extents, not just two caller-picked slices."""
     spans = {}
@@ -53,20 +71,10 @@ def _records(raw, layout, events, plan, binding):
             raise ValueError("BUFFER_SHAPE")
         if _BUFFER.unpack_from(raw, base) != (size, stamp, plan.logger, filled, 0, 0):
             raise ValueError("BUFFER_HEADER")
-        pos = head
-        while pos < filled:
-            if len(spans) >= 2 or filled - pos < _HEADER.size:
-                raise ValueError("EVENT_COVERAGE")
-            start = base + pos
-            length, marker, flags, prop, pid, tick, guid, *desc = _HEADER.unpack_from(raw, start)
-            aligned = (length + 7) & ~7
-            if (marker != 0xC013 or flags != 0x40 or prop or guid != _PROVIDER
-                    or length <= _HEADER.size or aligned > filled - pos
-                    or not plan.first_tick <= tick <= plan.last_tick):
+        for span, desc, flags, pid, start in _walk_buffer(raw, i, base, head, filled, 2-len(spans)):
+            if not plan.first_tick <= span.qpc <= plan.last_tick:
                 raise ValueError("EVENT_HEADER")
-            span = Event(i, pos, length, tick, _HEADER.size)
-            spans[span] = (tuple(desc), flags, pid, raw[start + _HEADER.size:start + length])
-            pos += aligned
+            spans[span] = (desc, flags, pid, raw[start + _HEADER.size:start + span.size])
     if len(events) != 2 or set(events) != spans.keys():
         raise ValueError("EVENT_COVERAGE")
     # Delivery order comes from the two compared projections. Neither a

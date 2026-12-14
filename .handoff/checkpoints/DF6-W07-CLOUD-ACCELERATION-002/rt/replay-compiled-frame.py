@@ -12,13 +12,15 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
+LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '4175fc7fad7ebfd7913471e910cd70cf1cdb56be081af31070dc0d245b2a0333'}
+LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
 PASSIVE_CALLBACKS = HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.cpp"
 WORKER_PINS = {'test-passive-worker.cxx': '42abd94c604b0471b371a5ef51ac5254292d3c2b5b2786d3ecdd7ce39ab8cbf3', 'joined-passive-export.h': '4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004', 'q03_rt_passive_008.cpp': '685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd'}
 TEST = HERE / "test-passive-snapshot.cjs"
 FRAME = "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a"
 
 
-def verify_inputs(worker=False):
+def verify_inputs(worker=False, lifecycle=False):
     # Reuse the R3 exporter receipt, not its earlier README or build verdict.
     def checked(path, expected):
         data = path.read_bytes().replace(b"\r\n", b"\n")
@@ -36,20 +38,25 @@ def verify_inputs(worker=False):
     if worker:
         for path in (WORKER_TEST, HERE / "joined-passive-export.h", PASSIVE_CALLBACKS):
             checked(path, WORKER_PINS[path.name])
+        if lifecycle:
+            for name, digest in LIFECYCLE_PINS.items():
+                checked(HERE / name, digest)
+            return LIFECYCLE_PINS[LIFECYCLE_TEST.name]
         return WORKER_PINS[WORKER_TEST.name]
     return pins[SOURCE.name]
 
 
 def main(report):
     win = sys.platform == "win32"
-    worker = win and sys.argv[1:] == ["--worker-fixture"]
+    lifecycle = win and sys.argv[1:] == ["--lifecycle-fixture"]
+    worker = lifecycle or (win and sys.argv[1:] == ["--worker-fixture"])
     if not ((win and (not sys.argv[1:] or worker)) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"])):
         raise ValueError("platform or arguments")
     if win and os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64":
         raise ValueError("use the x64 MSVC developer command prompt")
     report["stage"] = "inputs"
-    report["source_lf_sha256"] = verify_inputs(worker)
+    report["source_lf_sha256"] = verify_inputs(worker, lifecycle)
     compiler = shutil.which("cl.exe" if win else "g++")
     node = shutil.which("node.exe" if win else "node")
     if not compiler or not node:
@@ -72,7 +79,7 @@ def main(report):
                                   capture_output=True, check=True, timeout=90).stdout
 
         report["compiler"] = "msvc-x64" if win else "g++"
-        inputs = [WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
+        inputs = [LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
         run("compile", [compiler, *flags, *map(str, inputs)])
         report["binary_sha256"] = sha256(exe.read_bytes()).hexdigest()
         # No shell pipelines, text decoding, strip(), or newline normalization.
@@ -87,7 +94,9 @@ def main(report):
             raise ValueError("unexpected RT verdict")
         report["stage"] = "cleanup"
     report.update(stage="complete", status="passed_synthetic_only",
-                  windows_context_fixture=win, callback_worker_fixture=worker, comparison=result)
+                  windows_context_fixture=win, callback_worker_fixture=worker, terminal_lifecycle_fixture=lifecycle,
+                  lifecycle_cases=13 if lifecycle else None,
+                  natural_drain_proven=False, protected_observer=False, comparison=result)
 
 
 if __name__ == "__main__":

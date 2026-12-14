@@ -19,16 +19,18 @@
 
 成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。`Q01:window` 和 `Q02:events` 分别是时钟窗口、事件投影增量，保留原 `Q01`、`Q02` 两组回归；`Q01:observation` 检查既有 Q1WTEST1 观测封套和终态对象约束。`Q02:source` 检查合成读事件与返回区间，`Q04:prereg` 只做登记前比对，必须保留 `UNKNOWN/HOLD` 且未登记。RT 运行固定 JS 适配器夹具（`rt_cross_language=false`）；不要求安装编译器，也不代表完成 C++ 跨语言检查。不同组的测试方法、断言与夹具不要相加。
 
+第七轮保留原分组。新增 `Q02:stream` 从合成缓冲流核对来源，不声称解析了完整 ETL。`Q04:registration` 只核对合成就绪读件，要求 `UNKNOWN/HOLD`、未登记、不重试，不打开 AEM 私有库。FILE 终态组必须实际通过 E2 合成绑定和保留未决状态的反例；不代表真实保管端注册。
+
 失败时查看 `failed_stage`：`dependency:*` 指向已有运行工具或版本，`scratch` 指向临时目录，`manifest:file` 表示内层 FILE 清单与外层固定输入不一致，`identity` 指向检出，`input` 指向固定文件，`manifest` 指向清单或版本，具体组名指向首次失败的测试。停止并排查该组，不能自动重放。输出仅用于现有私有 AEM。源文件均按 LF 核验，固定输入字节被复制到一次性目录执行。正常结束或异常时尝试清除本次临时目录；强制退出后，确认无子进程残留再清理本次 `df2-*` 目录。不会修改两个源码检出，无需生产回滚。
 
 ## GitHub 托管 Windows 专项
 
 现有 `w07-r4-windows-replay.yml` 的 stage 步骤在核验清单后调用 `python -B -I -S ./offline-replay/replay.py --stage-hosted-native`。此模式仅供该仓库指定分支首次 push 运行的 GitHub 托管 Windows x64 作业使用，不是原机命令。它核对两个检出的提交、树、文件及 FILE 内层摘要，将验证过的 DEV 字节一次性放到新目录 `r6-native/dev`。已有目标、文件变动或摘要不符时退出失败，不覆盖、不降级为从原检出启动。输出 `staged_synthetic_sources_only` 只说明源码已就绪，`executed=false`。
 
-工作流接着在该目录单独执行 Q01 时钟与 SQLite、Q02 元数据与短读、RT 跨语言和 Q04 CNG。专项使用托管环境已有的 x64 MSVC、Windows SDK；Q01 SQLite 另需 CI 在独立步骤提供 `sqlite-amalgamation-3500400.zip`（SHA256 `1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032`）。其入口还校验两份源码的 SHA3-256。复现器本身不下载、不安装；普通离线入口不需要该 ZIP 或编译器。专项失败查对应步骤的退出码和 JSON，不得将普通复现或源码就绪当作专项已通过。镜像随一次性 runner 清除，不向原机复制托管构建目录。
+工作流接着在该目录单独执行 Q01 时钟与 SQLite、Q02 元数据与短读、RT 跨语言和 Q04 CNG。专项使用托管环境已有的 x64 MSVC、Windows SDK；Q01 SQLite 另需 CI 在独立步骤提供 `sqlite-amalgamation-3500400.zip`（SHA256 `1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032`）。其入口还校验两份源码的 SHA3-256。复现器本身不下载、不安装；普通离线入口不需要该 ZIP 或编译器。Q01 同一 SQLite 入口还检查候选工厂生命周期，不是已部署工厂。RT 在原 `replay-compiled-frame.py --worker-fixture` 之外增加同一入口的 `--lifecycle-fixture`，只在托管 Windows 的 x64 MSVC 开发环境执行合成控制器测试，不监听生产会话。专项失败查对应步骤的退出码和 JSON，不得将普通复现或源码就绪当作专项已通过。镜像随一次性 runner 清除，不向原机复制托管构建目录。
 
 ## 仅集成人员使用
 
-完成两个分支的源码评审和提交后，按上面布局，先核对两个 HEAD，再在包目录运行 `python -B -I -S freeze_sources.py`，将生成的 `sources.json` 连同启动器一并发布到后续交付提交。生成器核对 FILE 内层清单列出的每个依赖及其摘要，不自动重写内层清单；缺项或摘要变化时须先在 FILE 分支确认并提交。生成器不运行测试；原机不要用它消除版本不匹配。清单锁定的是复现输入，不是运行授权或签名信任根。
+完成两个分支的源码评审和提交后，按上面布局，先核对两个 HEAD，再在包目录运行 `python -B -I -S freeze_sources.py`，将生成的 `sources.json` 连同启动器一并发布到后续交付提交。生成器按 UTF-8、LF 写出清单；如 Git 检出转换为 CRLF，先还原 LF 再与 `manifest_lf_sha256` 比对。生成器核对 FILE 内层清单列出的每个依赖及其摘要，不自动重写内层清单；缺项或摘要变化时须先在 FILE 分支确认并提交。生成器不运行测试；原机不要用它消除版本不匹配。清单锁定的是复现输入，不是运行授权或签名信任根。
 
 失败日志：将首次输出 JSON 与进程退出码保留在私有 AEM，不发布本机路径或完整栈。子进程非零退出或超时时，`diagnostics` 保留两路输出的字节数、SHA-256、已识别的 unittest 方法名和异常类别提示；不输出原始 stderr/stdout、运行命令或任意异常消息。提示不是根因结论。若需要进一步排查，先审查失败组对应的固定源码，不自动重跑。FILE 组已在内部运行共享租约和原件托管测试，不重复计数。

@@ -64,8 +64,8 @@ class Pair(unittest.TestCase):
         self.check("BYTE_MISMATCH", readback=self.raw[:-1]+b"Q")
 
     def test_both_digests_required(self):
-        self.check("STREAM", seal_digest=None)
-        self.check("STREAM", read_digest=digest(b"other"))
+        self.assertEqual(self.check("STREAM", seal_digest=None)["side"], "SEAL")
+        self.assertEqual(self.check("STREAM", read_digest=digest(b"other"))["side"], "READBACK")
 
     def test_rejects_bool_and_oversized_layout(self):
         self.check("LAYOUT", read_layout=[(False, 4, self.t, 1, 3), self.layout[1]])

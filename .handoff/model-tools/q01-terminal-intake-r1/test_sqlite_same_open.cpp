@@ -5,6 +5,8 @@
 #include <cstring>
 #include <filesystem>
 
+int test_factory(const df::q01::held_main&, sqlite3*);
+
 namespace {
 using namespace df::q01;
 constexpr auto hold=observation::hold;
@@ -105,6 +107,8 @@ int test(){
         sqlite3_step(stmt)==SQLITE_ROW && sqlite3_column_int(stmt,0)==17 &&
         sqlite3_step(stmt)==SQLITE_DONE && observe_held_main(pin,db,generation)==wanted;
     if(sqlite3_finalize(stmt)!=SQLITE_OK || !ok) return 13;
+    const int lifecycle=test_factory(pin,peer.db);
+    if(lifecycle) return lifecycle;
     if(!owner.exec("ROLLBACK") || observe_held_main(pin,db,generation)!=hold) return 14;
     if(!peer.close() || !owner.close()) return 15;
 #ifdef _WIN32
@@ -126,6 +130,7 @@ int main(int argc,char**){
 #else
         std::puts("SQLITE_UNIX_TRANSACTION_ONLY");
 #endif
+        std::puts("Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY");
         return 0;
     }catch(...){return 17;}
 }

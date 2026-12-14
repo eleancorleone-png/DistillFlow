@@ -20,7 +20,7 @@ def compare_projections(manifest, pin, sealed, readback, seal_layout,
         result = bridge(inspect, commitment, manifest, pin, sealed, readback,
                         rows, seal_digest, read_digest)
         if result["reason"] != "SYNTHETIC_BUFFER_JOIN_ONLY":
-            return dict(result, side=side)
+            return dict(result, side=result.get("side", side))
     # Header/fill and committed portions do not encode the length of an
     # unfilled tail. Equal bytes/digests alone cannot pin all buffer bounds.
     if a != b:
