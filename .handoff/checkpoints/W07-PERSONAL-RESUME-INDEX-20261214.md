@@ -122,3 +122,8 @@
 ### Q03 FILE: R3 phase binding candidate
 
 [Integration receipt](DF6-W07-Q03-FILE-ENDPOINT-BIND-R1/engineering-receipt.json) and [deployment gates](DF6-W07-Q03-FILE-ENDPOINT-BIND-R1/DEPLOYMENT-GATES.md). Local R3 composition keeps exact lease/original/observer and orders borrow, before-read and after-read. No real authority, custody, or reader was configured; no launch or capture.
+
+
+### Q03 FILE: read-only commissioning preflight and strict QUERY–STOP join
+
+[Receipt](DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json). Existing synthetic Runner was not an admitted ETW controller. Added one-shot strict sequential QUERY–STOP value join using the existing E2 exporter, no ETW calls. Personal and formal trust scopes unchanged; live endpoints still not bound.
