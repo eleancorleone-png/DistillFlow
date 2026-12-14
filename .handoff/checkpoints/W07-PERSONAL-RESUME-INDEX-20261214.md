@@ -156,3 +156,5 @@
 - Q03 FILE writer R2: [read-only diagnostic](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2/read-only-receipt.json). On original Windows, four exact aliases within 3.438 s found no matching 4663 for the pinned old ETL; bytes unchanged. Writer remains unverified; no capture, audit change or E2 gate closure.
 
 - Q03 FILE writer R3: [native build and preparation boundary](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/engineering-receipt.json). Native candidate linked, not launched. Before-marker held object and inherited rule checks added; cold-review fixes rebuilt and no-effect refusal verified; Q02/FILE/RT shared capture reservation remains unbound, so the run is blocked before effects. No writer attribution, capture or gate closure.
+
+- [W07 native shared-slot primitive](DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/engineering-receipt.json): three real Windows contenders yielded one reservation; dropped holder, replay and torn journal fail closed. No production anchor, lane binding, audit change or ETW run.

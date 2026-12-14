@@ -1,0 +1,30 @@
+{
+  "task": "DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1",
+  "input_commit": "ef76beb9532b366186a8e04b97bb736652b86990",
+  "level": "NATIVE_LOCAL_COORDINATION_SEMANTICS_VERIFIED_WITH_SYNTHETIC_ATTEMPTS",
+  "native_test": {
+    "independent_windows_processes": 3,
+    "simultaneous_winners": 1,
+    "simultaneous_denied": 2,
+    "prior_attempt_blocks_new_boot": true,
+    "wrong_terminal_denied": true,
+    "settle_then_other_lane": true,
+    "replay_denied": true,
+    "torn_journal_denied": true,
+    "etw_api_calls": 0,
+    "policy_changes": 0,
+    "production_anchor_provisioned": false
+  },
+  "frozen_semantics_preserved": true,
+  "reused": "Frozen one-slot and unknown-no-retry contract; existing offline fixture retained unchanged",
+  "production_entry_bindings_verified": [],
+  "remaining": [
+    "one approved shared anchor and actual caller identity bindings",
+    "real Q02 producer/terminal entry, Q03 FILE end-to-end R3 and RT same-generation controller admissions",
+    "lane-specific qualified terminal verifier and recovery path; no force release",
+    "separate approval for any capture or temporary audit"
+  ],
+  "capture_authorized": false,
+  "writer_attribution": "UNVERIFIED",
+  "frozen_gates_closed": []
+}
