@@ -1,5 +1,7 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
+**无人值守接续 002：** 当前只读复核确认普通 Runner 仍在；当前权限无权重读清单及 ACL。历史准备成功与后续登录拦截不是同一次结果，旧批次不重试。R2 启动器及 Q04 离线比较器均为候选，未新增冻结验收关闭项。[机器回执](./DF6-W07-AUTONOMOUS-CONTINUATION-002/engineering-receipt.json)
+
 **原机 W07Runner 准备已核验（未运行测试）：** 普通账户已启用，隔离输入只读、scratch 可写。需确认 Runner 可用的 Windows x64 Python，并另行放行单次合成测试。[准备回执](./DF6-W07-RUNNER-PROVISION-001/provision.json)
 
 **只读预检和规划复审已完成，未放行实测或验收。** 本索引不改变 V1、历史基线或任何授权。

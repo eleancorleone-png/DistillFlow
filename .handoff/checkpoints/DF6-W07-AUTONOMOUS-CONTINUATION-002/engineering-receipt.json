@@ -1,0 +1,67 @@
+{
+  "task_id": "DF6-W07-AUTONOMOUS-CONTINUATION-002",
+  "input_commit": "ebb2c5c9d2a06f3ce04a6e68981789beac759c3a",
+  "runner": {
+    "current_evidence": {
+      "exists": true,
+      "enabled": true,
+      "users_member": true,
+      "direct_admin_member": false,
+      "unique_nonreparse_root_observed": true,
+      "current_manifest_sid_acl_hash": "UNVERIFIED_ACCESS_DENIED_WITH_EXISTING_TOKEN"
+    },
+    "previous_attempt": {
+      "status": "HOLD_LOGON_ACCOUNT_RESTRICTION",
+      "windows_status": "0xc000006e",
+      "launch_marker_present": true,
+      "worker_output_bytes": 0,
+      "synthetic_pass": false
+    },
+    "changes": "Noninteractive candidate; refuses missing/empty/wrong account credential and prior evidence before reserving a new attempt",
+    "source_sha256": "c02586d783cad8448add582d33e02724950ac862aa342c18c68652a85b4f9c2a",
+    "native_checks": [
+      "script_literal_parsed",
+      "missing_inputs_refused_without_prompt",
+      "missing_credential_refused_before_attempt"
+    ],
+    "native_worker_run": false,
+    "account_or_policy_modified": false,
+    "blocking_input": "NO_APPROVED_NONINTERACTIVE_CREDENTIAL_OR_RUNNER_TOKEN_AVAILABLE",
+    "old_attempt_kept": true
+  },
+  "q01": "Existing G3B linkage not a product binding; sealed storage 0/5; q15/q16 holder and protected VFS not bound",
+  "q02": "No live capture; eligible F0 and same-generation producer/STOP/readback unverified",
+  "q03": {
+    "file": "No admission of actual holder/current source/protected readback; software components already exist",
+    "rt": "No same-generation STOP plus natural drain and protected positive-loss evidence",
+    "later_successful_bounded_ci": [
+      49167028392,
+      49155635471,
+      49163920090,
+      49156248948
+    ]
+  },
+  "q04": {
+    "source": "Offline synthetic digest/cut/coverage/terminal projection comparison candidate",
+    "tests": {
+      "environment": "cloud-linux-python",
+      "exit": 0,
+      "passed": 8
+    },
+    "historical_disposition": "UNKNOWN",
+    "authenticated_source_verified": false,
+    "protected_provider_bound": false,
+    "freezes_unchanged": true
+  },
+  "aem": {
+    "runner_fresh_restore": 3,
+    "q04_fresh_restore": 3,
+    "both_private_library_rereads_exact": true,
+    "old_private_native_logs_not_recaptured": true
+  },
+  "owner_computer_actions_required": false,
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "next": "Keep existing evidence; no automatic rerun. Advance only with independently reviewable source inputs or already-authorized unattended execution path."
+}
