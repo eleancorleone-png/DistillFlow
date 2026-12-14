@@ -152,3 +152,5 @@
 ### Q03 FILE: distinguish controller annotation from exact ETL file mode
 
 [Receipt](DF6-W07-Q03-FILE-MODE-REVIEW-R1/engineering-receipt.json). On original Windows the sealed diagnostic ETL headers opened offline with exact sequential 0x1; native QUERY/STOP raw remain 0x00400001. Microsoft documents the automatic hybrid-shutdown default. Diagnostic classification only; E2 unchanged. Known-writer ordinary-file audit control parsed and verified plan-only; not applied.
+
+- Q03 FILE writer R2: [read-only diagnostic](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2/read-only-receipt.json). On original Windows, four exact aliases within 3.438 s found no matching 4663 for the pinned old ETL; bytes unchanged. Writer remains unverified; no capture, audit change or E2 gate closure.
