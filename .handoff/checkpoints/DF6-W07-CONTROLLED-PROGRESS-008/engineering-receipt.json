@@ -1,0 +1,272 @@
+{
+  "task_id": "DF6-W07-CONTROLLED-PROGRESS-008",
+  "schema": "df.w07.controlled_progress.008.v1",
+  "input_commit": "1ad2c62b3417d3ffd938d7c65b729e3eef9af885",
+  "known_product_baseline": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "q04_frozen_gap_baseline": "d6d6a76a64a6f5be49a2706ceda5d8514e0f29f9",
+  "actual_source_delta": {
+    "q03_file": [
+      "q03_file_carrier_008.h",
+      "q03_file_carrier_008.cpp",
+      "carrier_negative_008.cpp"
+    ],
+    "q01": [
+      "q01_same_open_win32_008.cpp"
+    ],
+    "q03_rt": [
+      "q03_rt_passive_008.h",
+      "q03_rt_passive_008.cpp"
+    ],
+    "q02": [],
+    "q04": []
+  },
+  "reused_components": {
+    "q03_file": {
+      "source": "Exact 007 non-fixture observer object and existing carrier-facing header",
+      "observer_sha256": "dcf858e85f88070882f6506ecb95b4724430a63fefd51394d74a6fce9bb0bf36",
+      "header_sha256": "ed9b149326e0ba6d79fc1e6e0e4371ab495d5eb03694bf8d923932eaa7180301",
+      "recompiled": false
+    },
+    "q01": {
+      "sqlite_header": "Exact 005 SQLite 3.50.4 header",
+      "vfs_api": "https://www.sqlite.org/c3ref/c_fcntl_begin_atomic_write.html",
+      "compare_api": "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-compareobjecthandles",
+      "prior_dll_unchanged": true,
+      "reran_007_abi": false,
+      "source_boundary": ".handoff/checkpoints/W07-Q01-Q02-pinned-source-addendum-20261212.md",
+      "d1": ".handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc"
+    },
+    "rt": {
+      "original_commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "original_path": "personal/w07-cloud-q01-q04-r1/q03-rt-terminal-observer-cloud-r1/probe.cpp",
+      "original_git_blob_sha1": "86e857504471758f41cb0d7dd4bec4b41fb3fb54",
+      "api": "https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_logfilew",
+      "adaptation": "Per-reader native callbacks with provider/id/version filtering and saturating counters; no fixture PID, marker, signal, payload collection or session control."
+    },
+    "q04": "Reuse Held-R2 and passive observer unchanged; production registration consumer preserved."
+  },
+  "progress_levels": {
+    "q03_file": [
+      "SOURCE_IMPLEMENTED",
+      "NATIVE_COMPILED",
+      "COMPONENT_LINKED",
+      "ISOLATED_RUNTIME_VERIFIED"
+    ],
+    "q01": [
+      "SOURCE_IMPLEMENTED",
+      "NATIVE_COMPILED"
+    ],
+    "q03_rt": [
+      "SOURCE_IMPLEMENTED",
+      "NATIVE_COMPILED"
+    ],
+    "q02": [],
+    "q04": [],
+    "REAL_DEPENDENCY_BOUND": [],
+    "AUTHORIZED_RUNTIME_VERIFIED": [],
+    "FROZEN_GATE_CLOSED": []
+  },
+  "dependency_classification": {
+    "q03_file": {
+      "observer_and_008_carrier": "EXISTING_LOCATED",
+      "qualified_custody_port": "NOT_IMPLEMENTED in active assembly",
+      "current_capture_and_protected_terminal": "NOT_GENERATED"
+    },
+    "q01": {
+      "g6a": "EXISTING_UNLOCATED: bounded source review evidence; no renewed search",
+      "g20_wrappers": "EXISTING_LOCATED",
+      "sealed_five_operations": "NOT_IMPLEMENTED in active D1 assembly",
+      "qualified_q15_q16": "UNKNOWN: no qualified open/guard bound to active candidate; no assertion of external absence"
+    },
+    "q04": {
+      "at_use_and_transport": "NOT_IMPLEMENTED in active assembly",
+      "enrollment_and_custody": "NOT_IMPLEMENTED in active assembly",
+      "authenticated_observer_carrier_and_publish": "NOT_IMPLEMENTED in active assembly",
+      "registrar_public_root": {
+        "classification": "OWNER_INPUT_REQUIRED",
+        "current_candidate_configuration": "NOT_CONFIGURED",
+        "external_existence": "UNKNOWN",
+        "blocked_scope": "Real registration signature admission, not independent implementation"
+      },
+      "new_registration_and_run_receipts": "NOT_GENERATED"
+    },
+    "q02": {
+      "prior_null_fixture": "EXISTING_LOCATED",
+      "production_producer_and_terminal_handoff": "NOT_IMPLEMENTED in active candidate",
+      "new_capture": "NOT_GENERATED"
+    },
+    "q03_rt": {
+      "passive_reader_callbacks": "EXISTING_LOCATED",
+      "qualified_same_generation_terminal_join": "NOT_IMPLEMENTED in active candidate",
+      "live_capture_and_drain": "NOT_GENERATED"
+    }
+  },
+  "native_build_results": {
+    "toolchain": "MSVC 14.44.35207",
+    "sdk": "10.0.22621.0",
+    "target": "AMD64",
+    "q03_file": {
+      "file": "q03_file_carrier_008.obj",
+      "sha256": "369ac6213c27a93909088a0e781eddfc1800084abaf9c287a45675f6b8a85bcb",
+      "bytes": 8783,
+      "compile_exit": 0
+    },
+    "q01": {
+      "file": "q01_same_open_win32_008.obj",
+      "sha256": "d21e07911b7d890aa398338898fb1e1cf1eda5125c5774910b7e2504569c0c3f",
+      "bytes": 3054,
+      "compile_exit": 0,
+      "unresolved_imports": [
+        "sqlite3_file_control",
+        "CompareObjectHandles"
+      ],
+      "linked": false,
+      "launched": false
+    },
+    "q03_rt": {
+      "file": "q03_rt_passive_008.obj",
+      "sha256": "1e344b85bd5d622907241557e8cf09d2b77f441f08dfd4ad58037937591cf493",
+      "bytes": 3446,
+      "compile_exit": 0,
+      "external_symbols": [
+        "df_q03_rt_on_record_008",
+        "df_q03_rt_on_buffer_008",
+        "df_q03_rt_configure_callbacks_008"
+      ],
+      "session_control_imports_present": false,
+      "linked": false,
+      "launched": false
+    },
+    "negative_test": {
+      "file": "carrier_negative_008.exe",
+      "sha256": "99abc0212fad2cc5c78cc11599c537713f4da9eff1606377fcf7c39c53cc24c2",
+      "build_exit": 0
+    }
+  },
+  "component_link_results": {
+    "q03_file": {
+      "exit": 0,
+      "file": "q03_file_component_008.dll",
+      "bytes": 17920,
+      "sha256": "7edb6edb14d99e665f556df5fd0e8a5d17f72ff1ca4085998e2017c7262cdc8d",
+      "public_export": "q03_file_carrier_observe_008",
+      "linked_observer": "q03file::observe_registered_readonly from exact 007 object",
+      "native_imports_checked": [
+        "ReadFile",
+        "BCryptHash"
+      ],
+      "qualified_custody_port_bound": false
+    },
+    "q01": "No link. Helper must be built into the SQLite-owning module, never linked against another copy to use 006's private sqlite3*.",
+    "q03_rt": "Object only."
+  },
+  "runtime_verification_results": {
+    "q03_file_negative": {
+      "exit": 0,
+      "non_elevated": true,
+      "component_loaded_and_unloaded": true,
+      "only_synthetic_failing_port": true,
+      "covered": [
+        "invalid input before acquire",
+        "acquire failure transfers no borrow",
+        "inconsistent lease releases once",
+        "pre-read confirmation refusal releases once",
+        "release failure is explicit"
+      ],
+      "observer_read_performed": false,
+      "scratch_untouched": true
+    },
+    "actual_registered_etl": false,
+    "authorized_etw": false,
+    "protected_database_opened": false,
+    "enrollment_or_issued_authority": false
+  },
+  "real_dependencies_resolved": {
+    "intra_component": "FILE carrier's actual native call to the existing observer is linked.",
+    "qualified_external_authority": []
+  },
+  "remaining_real_dependencies": {
+    "q03_file": {
+      "entry": "q03_file_carrier_008.h::custody_port",
+      "missing": "Qualified acquire, confirm and release; authenticated same-attempt original, exclusive synchronous cursor, same-generation STOP and protected independent counter/readback.",
+      "next": "Implement that provider against the admitted holder; do not reinterpret negative tests as available custody."
+    },
+    "q01": {
+      "entry": "commissioned_d1.inc sealed::{acquire,consume,read_current,terminal,finish}",
+      "missing": "Actual q15/q16 secure held source/consumption floor and commissioned VFS/guard and product caller. G3B retained is failed-close retention, not the q15 holder.",
+      "next": "Wire the supplemental handle comparator within the SQLite-owning q15 module using exact owner-retained handles; no second SQLite or default VFS-as-authority."
+    },
+    "q04": {
+      "entry": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c and corrected 006 role graph",
+      "missing": "Actual five at-use and two transport definitions, four enrollment/custody definitions, approved public root, authenticated observer and protected publish. None supplied by FILE adapter.",
+      "next": "Implement authority adapters only against provable slot, scope and genuine holders; no new registration or test root."
+    },
+    "q02": {
+      "entry": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/q02_fixture_driver.cpp (prior negative ABI only)",
+      "missing": "Real producer and same-generation independently held ETL, protected STOP, terminal handoff. No new producer source or link in 008.",
+      "next": "Pin actual provider and handoff inputs before wiring it into the terminal path."
+    },
+    "q03_rt": {
+      "entry": "df_q03_rt_configure_callbacks_008",
+      "missing": "Qualified real same-generation Controller/Observer and session, actual STOP, natural drain, RealTimeBuffersLost and independent protected readback.",
+      "next": "Wire callbacks to admitted reader; callback count or force-close is not a terminal result."
+    },
+    "collection_slot": "Q02/FILE/RT mutually exclusive, none exercised."
+  },
+  "frozen_gates_closed": [],
+  "frozen_gates_remaining": {
+    "q04": "H/B/P/N/F freeze unchanged; no newly closed milestone",
+    "q01": "real protected storage binding and live authorized integration remain",
+    "q02": "source and terminal admission",
+    "q03": "FILE and RT qualified result absent"
+  },
+  "historical_evidence_satisfiability": {
+    "state": "UNKNOWN",
+    "structural_impossibility_proven": false,
+    "claim_prior_file_missing": false,
+    "scoped_component_originals": "existing and located but do not satisfy whole lineage",
+    "current_specific_registration_and_run_originals": "not_generated",
+    "same_cut_common": [
+      "outer intake from first possible request across lineage",
+      "fresh authoritative latest head with continuity",
+      "issuer revocation head for same cut"
+    ],
+    "branch_A": "authenticated complete scope with no previous attempt, effect or unresolved state; not established",
+    "branch_B": "exact earlier attempt and independently joined OS terminal/outcome/custody/readback with no other unresolved attempts; not established",
+    "basis": [
+      ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json",
+      ".handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/original-recovery-receipt.json"
+    ],
+    "blocked_scope": "old-lineage enrollment/retry/dispatch only; not other engineering",
+    "authority": "if later proven unrecoverable coverage gap with no equivalent legitimate source, submit conflict to Owner; no scope substitution or silent gate change"
+  },
+  "material_engineering_progress": true,
+  "material_basis": "New original-host FILE component integration and negative lifecycle runtime; new Q01 and RT native objects.",
+  "remaining_owner_operations": [
+    {
+      "if_proceeding": "For actual Q04 registration, confirm the approved public-root reference or leave the active candidate NOT_CONFIGURED; do not send a private key. Confirm separate scope before any real FILE custody/acquisition or ETW run."
+    }
+  ],
+  "aem_receipt": {
+    "private_only": true,
+    "originals_sha256": "7ecf2c6f1ef1c3e96ee0fedf251912854e3f32dc7d6ea016184b94bf4b01edbc",
+    "status": "captured_fresh_restore_and_remote_readback_verified",
+    "archive_sha256": "5deb9bec50a896cd632ccc8c636a301ae025c89b99d9e989317af9eeb82a2d30",
+    "items": 22,
+    "exact_fresh_restore": 22
+  },
+  "github_commit": null,
+  "github_commit_note": "Containing commit is verified in the owner handoff after readback.",
+  "requirements_unchanged": true,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "public_source_sha256": {
+    "q03_file_carrier_008.cpp": "c44f69ede31ed37b24b454834dbb8a8a79dc31b18b8b72112c9b31d00e6c79b6",
+    "q03_file_carrier_008.h": "add1fb94f7dfd531d1eca82aa0b64804d263a9cc9bf5e1bd4e17ef4f0fd47973",
+    "carrier_negative_008.cpp": "28ccdda0ab6a4d95a012af0b8c7d41598b8932291f4b5a6d854760e9533da902",
+    "q01_same_open_win32_008.cpp": "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22",
+    "q03_rt_passive_008.cpp": "685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd",
+    "q03_rt_passive_008.h": "7bb592c05ccf2e3c11c5280b152a9d43440ae9c597f0cfc99cb30d71b7039a49"
+  }
+}
