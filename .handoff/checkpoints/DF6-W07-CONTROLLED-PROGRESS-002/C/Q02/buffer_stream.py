@@ -61,7 +61,7 @@ def _decode(chunks, witness):
                 break
             # The whole declared buffer, including unfilled tail, must exist.
             rows = _walk_buffer(raw, len(layout), pos, _BUFFER.size, filled, 2-len(by_offset))
-            for span, descriptor, _, _, start in rows:
+            for span, descriptor, _, _, start, _ in rows:
                 if descriptor not in LAYOUT:
                     raise ValueError("UNSUPPORTED_EVENT")
                 if span.size != span.header + sum(WIDTH64[t] for t in LAYOUT[descriptor][1]):
@@ -78,7 +78,7 @@ def _decode(chunks, witness):
 
 
 def join_buffer_streams(plan, read, *, manifest, pin, sealed_chunks, readback_chunks,
-                        seal_witness, read_witness):
+                        seal_witness, read_witness, lifetime=None):
     """Derive both projections, then apply the R6 byte, stream and source checks."""
     try:
         side = "SEAL"
@@ -93,7 +93,8 @@ def join_buffer_streams(plan, read, *, manifest, pin, sealed_chunks, readback_ch
     out = join_short_read(plan, read, manifest=manifest, pin=pin, sealed=a, readback=b,
                           seal_layout=la, read_layout=lb, seal_events=ea, read_events=eb,
                           seal_digest=seal_witness.buffer_sha256, read_digest=read_witness.buffer_sha256,
-                          seal_event_digest=seal_witness.event_sha256, read_event_digest=read_witness.event_sha256)
+                          seal_event_digest=seal_witness.event_sha256, read_event_digest=read_witness.event_sha256,
+                          lifetime=lifetime)
     if out["reason"] == "SYNTHETIC_READ_PAIR_ONLY":
         out.update(projection="two_chunk_streams", buffer_count=len(la), stream_bytes=len(a))
     return out

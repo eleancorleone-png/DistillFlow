@@ -29,6 +29,7 @@ class read_vfs final {
     const std::thread::id owner=std::this_thread::get_id();
     std::string input, path, journal, wal;
     std::uint64_t generation=0, epoch=0;
+    bool close_uncertain=false;
     bool registered=false, attempted=false, shared=false, failed=false, closed=false;
 
     bool here() const noexcept {return owner==std::this_thread::get_id();}
@@ -40,7 +41,8 @@ class read_vfs final {
         auto& f=rec(p);
         auto& s=*f.scope;
         const int rc=f.inner->pMethods->xClose(f.inner);
-        s.failed=s.failed || !s.here() || s.live!=&f || rc!=SQLITE_OK;
+        s.close_uncertain=!s.here() || s.live!=&f || rc!=SQLITE_OK;
+        s.failed=s.failed || s.close_uncertain;
         s.shared=false;
         s.live=nullptr;
         s.closed=true;
@@ -62,7 +64,8 @@ class read_vfs final {
         if(rc!=SQLITE_OK || !f->inner->pMethods || !(actual&SQLITE_OPEN_READONLY) ||
            (actual&(SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE))){
             s.failed=true;
-            if(f->inner->pMethods) f->inner->pMethods->xClose(f->inner);
+            if(f->inner->pMethods)
+                s.close_uncertain=f->inner->pMethods->xClose(f->inner)!=SQLITE_OK;
             return rc==SQLITE_OK ? SQLITE_CANTOPEN : rc;
         }
         if(out) *out=actual;
@@ -229,6 +232,9 @@ public:
         registered=false;
         return true; // registration only, not proof of a successful close
     }
+    // SQLite close can discard xClose's status. Do not infer success from
+    // an absent live file or from unregistering a still-referenced VFS.
+    [[nodiscard]] bool unresolved_close() const noexcept {return close_uncertain || live;}
     [[nodiscard]] bool fixture_closed() const noexcept {return closed && !failed;}
 };
 } // namespace df::q01

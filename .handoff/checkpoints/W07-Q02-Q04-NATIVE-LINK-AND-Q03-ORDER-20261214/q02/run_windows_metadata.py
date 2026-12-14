@@ -145,14 +145,16 @@ def run():
         from test_buffer_stream import verify_stream_projection
         from test_etl_container import verify_container_projection
         from test_signed_source import verify_signed_projection
+        from test_process_lifetime import verify_process_projection
         joined = verify_pipe_projection(data)
         streamed = verify_stream_projection(data)
         plain = verify_container_projection(data, False)
         xpress = verify_container_projection(data, True)
         signed = verify_signed_projection(data)
-        if signed["signature_backend"] != "CNG":
+        process = verify_process_projection(data, check_xpress=True)
+        if signed["signature_backend"] != "CNG" or process["signature_backend"] != "CNG":
             raise ValueError("native_source_verification")
-        if any(x[k] != v for x in (joined, streamed, plain, xpress, signed) for k, v in observation.items()):
+        if any(x[k] != v for x in (joined, streamed, plain, xpress, signed, process) for k, v in observation.items()):
             raise ValueError("returned_data_mismatch")
         if (plain["stream"], plain["event_stream"]) != (xpress["stream"], xpress["event_stream"]):
             raise ValueError("projection_difference")
@@ -162,7 +164,8 @@ def run():
                           file_removed=True, image_sha256=image_pin,
                           short_read=observation, source_join=joined, buffer_stream=streamed,
                           etl_projection=plain, xpress_projection=xpress,
-                          signed_source=signed, read_calls=1, shared_cursor_at_eof=True,
+                          signed_source=signed, process_lifetime=process,
+                          read_calls=1, shared_cursor_at_eof=True,
                           gate="HOLD_SOURCE_SCOPE", qualified=False, kernel_capture=False,
                           source_sha256={p.name: v for p,v in SOURCES.items()})))
 

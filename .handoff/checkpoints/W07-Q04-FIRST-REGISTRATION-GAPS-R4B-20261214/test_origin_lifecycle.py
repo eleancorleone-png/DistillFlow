@@ -1,0 +1,207 @@
+"""Isolated synthetic producer and detached-head fixtures. No private key."""
+from contextlib import closing
+from dataclasses import asdict, replace
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import test_signed_origins as kat
+import origin_lifecycle as api
+from storage import Store
+
+
+def append(store, raw):
+    digest = sha256(raw).hexdigest()
+    store.put(raw,digest,len(raw))
+    info = store.file.stat()
+    cp = store.checkpoint()
+    return api.Head(info.st_dev,info.st_ino,cp["store"],cp["generation"],cp["head"],digest)
+
+
+class Host:
+    """Two test-only publications. R9 known answers do not prove live freshness."""
+    def __init__(self, root, *, change=None, last="confirm"):
+        self.inputs = kat.previous.reopen(root, kat.previous.provision(root))
+        prior = self.inputs.pop("history").start
+        self.inputs.pop("authority")
+        self.inputs.pop("revocation")
+        clock_id = dict(zip(api.r8.join.ready.FIELDS,self.inputs["readiness"]))["clock"]
+        self.clock = kat.Clock(clock_id)
+        self.config = Store.create(root / "config")
+        self.channels = tuple(Store.create(root / r) for r in api.r9.ROLES)
+        self.raw = [kat.pair(self.inputs,prior,r,clock_id,last if r=="revocation" else "confirm")
+                    for r in api.r9.ROLES]
+        self.change, self.pin = change, None
+        self.reads = self.challenges = 0
+        self.publish(0)
+        host = self
+        class Delayed:
+            def read(self):
+                host.challenges += 1
+                host.publish(1)
+                return kat.CONFIRM
+        self.fixed = dict(config=Store(self.config.root), latest=self,
+                          channels=tuple(Store(s.root) for s in self.channels),
+                          trust=replace(kat.TRUST,confirm_challenge=Delayed()),clock=self.clock)
+
+    def publish(self, phase):
+        cut = self.inputs["current"]
+        entries = {}
+        for role,key,store,pair in zip(api.r9.ROLES,kat.KEYS,self.channels,self.raw):
+            entries[role] = dict(key_sha256=sha256(key).hexdigest(),
+                                 record=asdict(append(store,pair[phase])))
+        cfg = dict(schema="DF6/W07/Q04/synthetic-origin-config/v1",
+                   phase="confirm" if phase else "before",
+                   cut=[cut.context,cut.challenge,cut.authority_head,cut.revocation_head],
+                   challenge=kat.CONFIRM if phase else cut.challenge,
+                   prior=self.pin.digest if phase else None,
+                   clock=self.clock.ref,not_before=2,expires=7,sources=entries)
+        if self.change:
+            self.change(cfg)
+        self.pin = append(self.config,kat.canonical(cfg))
+
+    def read(self):
+        self.reads += 1
+        return self.pin
+
+
+class Lifecycle(unittest.TestCase):
+    def sample(self, **kwargs):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name).resolve() / "隔离 %23 #"
+        root.mkdir()
+        return Host(root,**kwargs)
+
+    def check(self, host, reason):
+        observed_writes = []
+        orig = Store._db
+        def observe(store, write=False):
+            if write and store not in (*host.channels,host.config):
+                observed_writes.append(store)
+            return orig(store,write)
+        run = api.Supervisor(**host.fixed)
+        with patch.object(Store,"_db",observe), patch.object(api.r8.join.issuer,"consume") as effect:
+            self.assertEqual(run.compare(**host.inputs),api.held(reason))
+            self.assertEqual(run.compare(**host.inputs),api.held("HOLD_SESSION_CLOSED"))
+            effect.assert_not_called()
+        self.assertFalse(observed_writes)
+
+    def test_delayed_sources_close_and_release_all_leases(self):
+        host = self.sample()
+        with patch.object(api.r9,"_verify",wraps=api.r9._verify) as verified:
+            self.check(host,"HOLD_SYNTHETIC_LIFECYCLE_MATCH_ONLY")
+        self.assertEqual((host.reads,host.challenges,verified.call_count),(3,1,6))
+        for store in (*host.channels, host.config,host.inputs["archive"].store,
+                      *(o.archive.store for o in host.inputs["originals"])):
+            with closing(sqlite3.connect(store.file,timeout=0)) as db:
+                db.execute("BEGIN EXCLUSIVE")
+                db.execute("ROLLBACK")
+
+    def test_missing_store_or_static_challenge_never_recreates_or_falls_back(self):
+        host = self.sample()
+        host.fixed["trust"] = kat.TRUST
+        self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+        self.assertEqual(host.reads,0)
+        host = self.sample()
+        path = host.channels[-1].file
+        path.rename(path.with_name("offline"))
+        self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+        self.assertFalse(path.exists())
+        self.assertEqual(host.challenges,0)
+
+    def test_expired_or_conflicting_configuration_stops_before_verification(self):
+        for change in (lambda c:c.update(expires=5),lambda c:c.update(clock="e"*64),
+                       lambda c:c.update(path="not-a-selector"),
+                       lambda c:c["sources"].pop("history"),
+                       lambda c:c["sources"]["authority"].update(key_sha256="b"*64),
+                       lambda c:c["sources"]["authority"].update(record=c["sources"]["history"]["record"])):
+            with self.subTest(change=change):
+                host = self.sample(change=change)
+                with patch.object(api.r9,"_runtime") as launched:
+                    self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+                    launched.assert_not_called()
+                self.assertEqual(host.challenges,0)
+
+    def test_late_conflict_cannot_switch_predecessor_or_extend_window(self):
+        for override in ({"prior":"c"*64},{"expires":8},{"challenge":"e"*64}):
+            def change(c):
+                if c["phase"] == "confirm":
+                    c.update(override)
+            host = self.sample(change=change)
+            self.check(host,"HOLD_READ_PORT")
+            self.assertEqual((host.reads,host.challenges),(2,1))
+
+    def test_revoked_signed_source_is_not_healthy(self):
+        host = self.sample(last="revoked")
+        self.check(host,"HOLD_READ_PORT")
+        self.assertEqual((host.reads,host.challenges),(2,1))
+
+    def test_final_lease_revoked_or_clock_expired(self):
+        for mode in ("missing","conflict","expired"):
+            host = self.sample()
+            original = host.read
+            def latest():
+                pin = original()
+                if host.reads == 3:
+                    if mode == "missing":
+                        return None
+                    if mode == "conflict":
+                        return replace(pin,digest="c"*64)
+                    host.clock.sample = lambda:(host.clock.ref,7)
+                return pin
+            host.read = latest
+            self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+            self.assertEqual(host.reads,3)
+
+    def test_authority_advanced_after_its_confirmation(self):
+        host = self.sample()
+        original = host.clock.sample
+        changes = []
+        def sample():
+            value = original()
+            # At the last history reading R9 has released the authority lock.
+            if host.reads == 2 and len(host.clock.samples) == 10:
+                changes.append(append(host.channels[1],b"synthetic-new-generation"))
+            return value
+        host.clock.sample = sample
+        self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+        self.assertEqual([p.generation for p in changes],[3])
+
+    def test_unknown_never_starts_host(self):
+        host = self.sample()
+        host.inputs["expected"] = replace(host.inputs["expected"],history_state="UNKNOWN")
+        self.check(host,"HOLD_ORIGINAL_READBACK_ONLY")
+        self.assertEqual((host.reads,host.challenges,host.clock.samples),(0,0,[]))
+
+
+def run_once():
+    """Exercise the isolated positive join only, never the rejection suite."""
+    with tempfile.TemporaryDirectory() as tmp:
+        host = Host(Path(tmp).resolve())
+        row = api.Supervisor(**host.fixed).compare(**host.inputs)
+        matched = (row == api.held("HOLD_SYNTHETIC_LIFECYCLE_MATCH_ONLY")
+                   and host.reads == 3 and host.challenges == 1)
+        report = {k:row[k] for k in ("decision","reason","history","registered","accepted","retry")}
+        report.update(scope="synthetic_only",passed=int(matched),
+                      ed25519_verified=matched,lifecycle_verified=matched)
+    print(json.dumps(report))
+    return 0 if matched else 1
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--run-once"]:
+        raise SystemExit(run_once())
+    result = unittest.main(exit=False).result
+    if not result.wasSuccessful() or not result.testsRun or result.skipped or result.expectedFailures:
+        raise SystemExit(1)
+    print(json.dumps(dict(passed=result.testsRun,scope="synthetic_only",history="UNKNOWN",
+                          decision="HOLD",registered=False,accepted=False,retry=False,
+                          ed25519_verified=True,lifecycle_verified=True)))

@@ -94,6 +94,7 @@ def stage(root, archive):
         "q01_candidate_factory.hpp": lf(HERE / "q01_candidate_factory.hpp"),
         "test_q01_candidate_factory.cpp": lf(HERE / "test_q01_candidate_factory.cpp"),
         ORIGINAL.name: lf(ORIGINAL, "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22"),
+        "q01_reader_owner.hpp": lf(HERE / "q01_reader_owner.hpp"),
         "q01_read_vfs.hpp": lf(HERE / "q01_read_vfs.hpp"),
         "sqlite_same_open.hpp": lf(HERE / "sqlite_same_open.hpp"),
         "test_sqlite_same_open.cpp": lf(HERE / "test_sqlite_same_open.cpp"),
@@ -144,9 +145,14 @@ def main(out):
         need(run("transaction", [str(executable)]).splitlines() == [
             expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY",
             b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY",
-            b"Q01_R9_REGISTERED_READER_D2_ONLY"], "fixture_output")
+            b"Q01_R9_REGISTERED_READER_D2_ONLY",
+            b"Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               custody_swap_before_inspection_rejected=True,
+               reader_owner_lifecycle=True, busy_close_retained=True, local_disposal_only=True,
+               wrong_thread_disposal_rejected=True, reentrant_disposal_rejected=True,
+               duplicate_terminal_row_rejected=True, partial_owner_drained=True,
                specialized_vfs_candidate=True, specialized_vfs_name="df-q01-held-ro-v1",
                specialized_vfs_d2=True, specialized_vfs_removed=True,
                stale_shared_lock_epoch_rejected=True, second_open_rejected=True,

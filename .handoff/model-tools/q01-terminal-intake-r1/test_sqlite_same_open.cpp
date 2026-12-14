@@ -7,6 +7,7 @@
 #include <fstream>
 
 int seed_terminal(sqlite3*);
+int test_reader_owner();
 int test_factory(const df::q01::held_main&, sqlite3*);
 
 namespace {
@@ -238,6 +239,8 @@ int main(int argc,char**){
         if(scoped) return scoped;
         const int denied=test_storage_refusals();
         if(denied) return denied;
+        const int caller=test_reader_owner();
+        if(caller) return caller;
 #ifdef _WIN32
         std::puts("SQLITE_WIN32_008_HELD_OBJECT_ONLY");
 #else
@@ -246,6 +249,7 @@ int main(int argc,char**){
         std::puts("Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY");
         std::puts("Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY");
         std::puts("Q01_R9_REGISTERED_READER_D2_ONLY");
+        std::puts("Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY");
         return 0;
     }catch(...){return 17;}
 }

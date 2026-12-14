@@ -38,6 +38,7 @@ template<class T> bool nonzero(const T& bytes) noexcept {
 }
 #include "read_window.inc"
 #include "q01_terminal_candidate.hpp"
+#include "q01_reader_owner.hpp"
 
 namespace {
 using namespace df::q01;
@@ -195,16 +196,13 @@ int seed_terminal(sqlite3* db) {
         nullptr,nullptr,nullptr)!=SQLITE_OK;
 }
 
-int test_terminal(const df::q01::held_main& held) {
-    auto* mutex=sqlite3_db_mutex(held.connection);
-    if(!mutex || !sqlite3_compileoption_used("ENABLE_COLUMN_METADATA")) return 35;
-    db_lock guard(mutex); // SQLite connection lock, NOT a commissioned store lock
-    d2::sample floor{};
+namespace {
+bool make_floor(d2::sample& floor,std::uint64_t generation){
     if(!sample_clock(floor) || floor.held.frequency>(INT64_MAX-floor.qpc)/60 ||
-       floor.tick>UINT64_MAX-60000) return 36;
+       floor.tick>UINT64_MAX-60000) return false;
     floor.held={{ {1},{2},{3},{4},{5},{6},7,8,floor.tick+60000,
                    static_cast<std::uint64_t>(floor.qpc+60*floor.held.frequency)},
-                {9},{10},{11},{12},{13},{14},{15},held.open_generation,floor.held.frequency};
+                {9},{10},{11},{12},{13},{14},{15},generation,floor.held.frequency};
     auto& principal=floor.principal;
     principal.mode=2;
     principal.until=floor.held.frozen.until_tick;
@@ -212,10 +210,24 @@ int test_terminal(const df::q01::held_main& held) {
     principal.boot[0]=1; principal.plan[0]=2; principal.policy[0]=3;
     principal.observer_image[0]=4; principal.observer_sid[0]=5; principal.observer_point[0]=4;
     floor.status=d2::sample::ledger_state::consumed_here;
-    terminal_pin originals{held.named_vfs->zName,"terminal_fixture",
+    return true;
+}
+terminal_pin terminal_bytes(const char* vfs_name){
+    terminal_pin originals{vfs_name,"terminal_fixture",
         {"attempt","keyset","generation","terminal","ack"},{},
         {raw_terminal,sizeof raw_terminal},{raw_ack,sizeof raw_ack}};
     std::copy(std::begin(raw_nonce),std::end(raw_nonce),originals.nonce.begin());
+    return originals;
+}
+}
+int test_terminal(const df::q01::held_main& held) {
+    auto* mutex=sqlite3_db_mutex(held.connection);
+    if(!mutex || !sqlite3_compileoption_used("ENABLE_COLUMN_METADATA")) return 35;
+    db_lock guard(mutex); // SQLite connection lock, NOT a commissioned store lock
+    d2::sample floor{};
+    if(!make_floor(floor,held.open_generation)) return 36;
+    auto& principal=floor.principal;
+    const auto originals=terminal_bytes(held.named_vfs->zName);
     fixture_holder first{};
     fixture_lease lease{{&first}};
     controller_token controller{};
@@ -270,5 +282,112 @@ int test_terminal(const df::q01::held_main& held) {
     --principal.attempt[0];
     ++floor.held.frozen.generation;
     if(!check(sql_read,originals,fault::none,2)) return 47;
+    return 0;
+}
+
+namespace {
+enum class action {normal, outstanding, reenter, custody_swap};
+struct caller_source : source_fixture {
+    reader_owner** stable;
+    action mode;
+    statement& outside;
+    disposal nested=disposal::absent;
+    d2::sample sample_locked() noexcept {
+        if(reads==0){
+            if(mode==action::reenter) nested=reader_owner::dispose(*stable);
+            if(mode==action::outstanding &&
+               !outside.prepare(sqlite3_db_handle(row),"SELECT tag FROM main.probe")) return {};
+        }
+        return source_fixture::sample_locked();
+    }
+};
+}
+
+int test_reader_owner(){
+    read_request req{};
+    req.approved_path="q01-disposable/probe.db";
+    req.generation=20;
+    req.projection=sql_read;
+#ifdef _WIN32
+    req.parent=sqlite3_vfs_find("win32");
+    // Closed fixture metadata only, not an independent commissioning pin.
+    auto h=CreateFileW(L"q01-disposable\\probe.db",FILE_READ_ATTRIBUTES,
+                       FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,
+                       OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(h==INVALID_HANDLE_VALUE) return 70;
+    const auto ok=GetFileInformationByHandleEx(h,FileIdInfo,&req.expected,sizeof(req.expected));
+    if(!CloseHandle(h) || !ok) return 71;
+#else
+    req.parent=sqlite3_vfs_find("unix");
+#endif
+    auto* default_vfs=sqlite3_vfs_find(nullptr);
+    fixture_holder first{},alternate{};
+    fixture_lease lease{{&first}};
+    controller_token controller{};
+    reader_owner* slot=nullptr;
+    const auto drain_partial=[&](read_request invalid){
+        return !reader_owner::acquire(slot,invalid,lease,&controller) && slot &&
+               reader_owner::dispose(slot)==disposal::local_closed_after_hold &&
+               !slot && !sqlite3_vfs_find(read_vfs::label);
+    };
+    auto bad=req;
+    bad.projection="SELECT missing FROM main.probe";
+    if(!drain_partial(bad)) return 72;
+    bad.projection="SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=0";
+    if(!drain_partial(bad)) return 73;
+#ifdef _WIN32
+    bad=req;
+    bad.expected.FileId.Identifier[0]^=1;
+    if(!drain_partial(bad)) return 74;
+#endif
+    const auto originals=terminal_bytes(read_vfs::label);
+    using result=d2::result;
+    const auto check=[&](const char* sql,action mode,fault inject,result expected){
+        ++req.generation;
+        req.projection=sql;
+        if(!reader_owner::acquire(slot,req,lease,&controller) || !slot || reader_owner::acquire(slot,req,lease,&controller)) return false;
+        const auto* identity=slot;
+        auto* vfs=sqlite3_vfs_find(read_vfs::label);
+        auto* alias=slot;
+        if(!vfs || reader_owner::dispose(alias)!=disposal::wrong_owner || alias!=identity) return false;
+        disposal moved=disposal::absent;
+        std::thread worker([&]{moved=reader_owner::dispose(slot);});
+        worker.join();
+        if(moved!=disposal::wrong_owner || slot!=identity) return false;
+        d2::sample prior{};
+        if(!make_floor(prior,req.generation)) return false;
+        statement outside;
+        caller_source source{{&lease,&controller,nullptr,prior,inject},&slot,mode,outside};
+        const auto inspect=[&]{
+            return slot->inspect(lease,&controller,source,originals,prior.held,prior.principal,prior);
+        };
+        if(mode==action::custody_swap) lease.source.custody=&alternate;
+        const auto actual=inspect();
+        lease.source.custody=&first;
+        if(actual!=expected || source.row || slot!=identity ||
+           inspect()!=result::hold || source.reads!=(mode==action::custody_swap ? 0 : 2)) return false;
+        if(mode==action::reenter && source.nested!=disposal::reentrant) return false;
+        if(mode==action::outstanding){
+            // Genuine SQLITE_BUSY. The external borrower still owns this
+            // statement and can step it; the original registration remains.
+            if(!outside.value || reader_owner::dispose(slot)!=disposal::busy_retained ||
+               slot!=identity || sqlite3_vfs_find(read_vfs::label)!=vfs ||
+               sqlite3_step(outside.value)!=SQLITE_ROW || sqlite3_column_int(outside.value,0)!=17 ||
+               inspect()!=result::hold || source.reads!=2 || !outside.close()) return false;
+        }
+        auto wanted=(expected==result::consistent_only && mode==action::normal)
+                    ? disposal::local_closed : disposal::local_closed_after_hold;
+        return reader_owner::dispose(slot)==wanted && !slot &&
+               reader_owner::dispose(slot)==disposal::absent &&
+               !sqlite3_vfs_find(read_vfs::label) && sqlite3_vfs_find(nullptr)==default_vfs;
+    };
+    if(!check(sql_read,action::custody_swap,fault::none,result::hold)) return 80;
+    if(!check(sql_read,action::normal,fault::none,result::consistent_only)) return 75;
+    if(!check(sql_read,action::outstanding,fault::none,result::consistent_only)) return 76;
+    if(!check(sql_read,action::reenter,fault::none,result::hold)) return 77;
+    if(!check(sql_read,action::normal,fault::after_revoked,result::hold)) return 78;
+    if(!check("SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=1"
+              " UNION ALL SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=1",
+              action::normal,fault::none,result::hold)) return 79;
     return 0;
 }

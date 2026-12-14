@@ -19,7 +19,7 @@ import kernel_decoder_r1 as kernel
 from buffer_stream import Witness
 from etl_container import Scope, join_container
 from q02_intake import MAX_BYTES, digest
-from source_join import Expectation, Observation
+from source_join import Expectation, Observation, ProcessLifetime
 
 
 class Current(NamedTuple):
@@ -98,8 +98,8 @@ def _valid(authority, proof):
             and type(authority.key_sha256) is str and authority.key_sha256 == digest(proof.public_xy))
 
 
-def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, read_witness):
-    """Canonical positional schema v1. Byte strings commit by SHA256, not raw output."""
+def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, read_witness, lifetime=None):
+    """Canonical v1 or domain-separated process v2. Byte strings commit by SHA256, not raw output."""
     remaining = 1024
     def encode(x, depth=0):
         nonlocal remaining
@@ -115,11 +115,17 @@ def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, rea
         raise ValueError("claim_type")
     fields = (authority.key_sha256, authority.revision, authority.challenge, proof.start, proof.end,
               plan,read,scope,manifest,pin,seal_witness,read_witness)
-    return b"DistillFlow/Q02/offline-source/v1\0"+json.dumps(encode(fields),separators=(",",":")).encode("ascii")
+    domain = b"DistillFlow/Q02/offline-source/v1\0"
+    if lifetime is not None:
+        if type(lifetime) is not ProcessLifetime:
+            raise ValueError("process_scope")
+        domain = b"DistillFlow/Q02/offline-source/process/v2\0"
+        fields += (tuple(lifetime),)
+    return domain+json.dumps(encode(fields),separators=(",",":")).encode("ascii")
 
 
 def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chunks,
-                readback_chunks, seal_witness, read_witness):
+                readback_chunks, seal_witness, read_witness, lifetime=None):
     def hold(reason):
         return dict(reason=reason,gate="HOLD_NOT_ARMABLE",accepted=False,source_proven=False,
                     qualified=False,qualified_bytes=None,arm=False,retry=False,authenticated=False,
@@ -129,7 +135,7 @@ def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chun
         before = current()
         if not _valid(before,proof):
             return hold("NO_CURRENT_SOURCE")
-        claim = _claim(before,proof,plan,read,scope,manifest,pin,seal_witness,read_witness)
+        claim = _claim(before,proof,plan,read,scope,manifest,pin,seal_witness,read_witness,lifetime)
         if sys.platform not in ("win32","linux"):
             return hold("NO_BACKEND")
         verify = _cng if sys.platform=="win32" else _openssl
@@ -137,7 +143,7 @@ def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chun
             return hold("SIGNATURE")
         result = join_container(plan,read,scope=scope,manifest=manifest,pin=pin,
                                 sealed_chunks=sealed_chunks,readback_chunks=readback_chunks,
-                                seal_witness=seal_witness,read_witness=read_witness)
+                                seal_witness=seal_witness,read_witness=read_witness,lifetime=lifetime)
         if result["reason"] != "SYNTHETIC_READ_PAIR_ONLY":
             return result
         after = current()
@@ -147,4 +153,5 @@ def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chun
         # Do not serialize port diagnostics, paths, or partial measurements.
         return hold("SOURCE_UNAVAILABLE")
     return dict(result,signature_verified=True,authority_proven=False,
+                source_profile="process_v2" if lifetime is not None else "v1",
                 signature_backend="CNG" if sys.platform=="win32" else "OpenSSL")

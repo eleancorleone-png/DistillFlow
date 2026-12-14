@@ -140,7 +140,7 @@ def _normalize(raw, plan, scope):
 
 
 def join_container(plan, read, *, scope, manifest, pin, sealed_chunks, readback_chunks,
-                   seal_witness, read_witness):
+                   seal_witness, read_witness, lifetime=None):
     side = "SCOPE"
     try:
         _require(type(scope) is Scope and type(plan) is Expectation
@@ -172,7 +172,7 @@ def join_container(plan, read, *, scope, manifest, pin, sealed_chunks, readback_
                     qualified=False, qualified_bytes=None)
     result = join_buffer_streams(plan, read, manifest=manifest, pin=pin,
                                  sealed_chunks=left, readback_chunks=right,
-                                 seal_witness=seal_witness, read_witness=read_witness)
+                                 seal_witness=seal_witness, read_witness=read_witness, lifetime=lifetime)
     if result["reason"] == "SYNTHETIC_READ_PAIR_ONLY":
         result.update(container="bounded_system64_generic", file_bytes=len(a),
                       compressed_blocks=sum(x is not None for x in scope.expanded),

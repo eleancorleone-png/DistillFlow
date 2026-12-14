@@ -14,7 +14,7 @@ SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
 LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280'}
 TAIL_PINS = {'callback-tail-win.h': '29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002', 'test-passive-tail.cxx': '682164fca04b66aaaa134aab73aa6a09b38fdf46ba480c70f03a489c7283844a'}
-OWNER_PINS = {'owned-listener-win.h': '5b6f8385dd16be775120b8e5e757dc0523457aad79fd6f68e6e0dc2dd9f8caa9', 'test-passive-owner.cxx': '70a904f7931e5544dbe42b8748e89e4ff211c9a5447947b74ec00fbd6d47dc1c', 'tail-endpoint.py': '21cbc33db0bd66cc60aeedabe5fdfd693accc55a5a59615a28b46ed9b1b2965d'}
+OWNER_PINS = {'owned-listener-win.h': 'e4ee300d2f02c6fcaa61b9e3f70b3f40924b31f54a3ab4b070acbde8b82dfe20', 'test-passive-owner.cxx': '27bf292298a3ae0ca30785502926546fdfdd331c0cc313f3b7420394c6dac0d3', 'tail-endpoint.py': '334ab6762eadf93df0a7aa241a9f19bbd273523ac44653f1967c001ae0db369f'}
 OWNER_TEST = HERE / "test-passive-owner.cxx"
 TAIL_TEST = HERE / "test-passive-tail.cxx"
 LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
@@ -127,6 +127,8 @@ if(!v||v.bufferCallbacks!=='1'||v.matchedEvents!=='1'||v.otherEvents!=='1'||v.ov
                   windows_context_fixture=win, callback_worker_fixture=worker, terminal_lifecycle_fixture=lifecycle,
                   lifecycle_cases=13 if lifecycle else None, tail_cases=8 if tail and not owner else None,
                   owner_cases=9 if owner else None, isolated_pipe_listener=owner,
+                  supervisor_cases=8 if owner else None, checked_status_readback=owner,
+                  cooperative_fixture_cancel=owner, installed_service=False,
                   independent_fixture_readback=owner, production_listener=False,
                   callback_tail_fixture=tail,
                   natural_drain_proven=False, protected_observer=False, comparison=result)

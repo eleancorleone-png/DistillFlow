@@ -96,3 +96,29 @@ means a flushed local temporary file reopened during this run, not a claim
 of power-failure survival, trusted history, or rollback protection. No real
 listener registration, ETW calls, production STOP, natural drain proof,
 acceptance, or qualification. External results remain HOLD.
+
+### Supervised owner lifecycle (R10)
+
+The same `--owner-fixture` command now runs the nine callback scenarios
+through a scoped control exchange and adds eight supervisor scenarios. The
+existing endpoint supervises a single temporary child; no additional service
+or installer is involved. READY does not release the private pipe. Only the
+matching RELEASE permits dispatch. HEALTH checks both observed buffer
+progress and the retained worker's pending state. The normal DRAIN instruction
+ends the fixture input, joins, passes R8's independent tail gate and closes
+before the candidate is returned. It does not call a tracing control API.
+
+A scoped CANCEL closes only the fixture writer and joins without terminal
+publication. Tests exercise cancellation before release and after progress,
+a stale release, a duplicate release, early worker failure, zero owner exit
+without drain acknowledgement, late nonzero owner exit after a complete
+frame, and a stale drain. None may return a usable candidate. A test timeout
+kills only the private fixture child and fails the suite, not an orderly cancel.
+
+Per-attempt status is exclusively created in scratch and flushed with fsync
+at each transition, including intent before sending a command. A fresh Python
+reader checks its digest, owner PID, scope, worker ID, transition order,
+candidate hash and exit result before the parent releases any frame. Additional
+negative controls alter the expected frame hash, identity and status bytes.
+This is an in-run, same-account fixture status, not a protected terminal,
+permanent service, restart guarantee, authenticated authority or acceptance.

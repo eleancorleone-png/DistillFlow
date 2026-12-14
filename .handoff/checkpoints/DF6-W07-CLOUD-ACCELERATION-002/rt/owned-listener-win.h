@@ -59,7 +59,8 @@ class OwnedFixtureListener final : public ConsumerClose {
     RetainedPipeEnd input_;
     HANDLE output_{}, progress_{}, worker_{};
     DWORD id_{};
-    bool started_{},finished_{};
+    enum class Phase { cold, waiting, running, drained, cancelled, failed };
+    Phase phase_{Phase::cold};
     unsigned sent_{};
 
     static DWORD WINAPI run(void* raw) noexcept {
@@ -106,8 +107,8 @@ public:
         if (progress_ && !release(progress_)) std::terminate();
     }
     bool start(const GUID& provider) noexcept {
-        if (started_) return false;
-        started_=true;
+        if (phase_!=Phase::cold) return false;
+        phase_=Phase::failed;
         if (!binding_.configure(log_,name_,provider,pin_,1,1)) return false;
         progress_=CreateEventW(nullptr,TRUE,FALSE,nullptr);
         HANDLE read_end{},write_end{};
@@ -115,24 +116,49 @@ public:
         output_=write_end;
         if (!input_.adopt(read_end)) std::terminate();
         worker_=CreateThread(nullptr,0,run,this,0,&id_);
-        return worker_ && input_.bind_worker(worker_,id_);
+        if (!worker_ || !input_.bind_worker(worker_,id_)) return false;
+        phase_=Phase::waiting;
+        return true;
+    }
+    // Serialized owner only. Binding the pipe is not permission to dispatch.
+    bool resume(const ListenerPin& scope) noexcept {
+        if (phase_!=Phase::waiting || !same_listener(pin_,scope) ||
+            worker_completion(worker_,id_)!=WorkerSnapshot::worker_pending) return false;
+        phase_=Phase::running;
+        return true;
     }
     bool put(char token) noexcept {
-        if (!worker_ || !output_ || sent_>=16) return false;
+        if (phase_!=Phase::running || !output_ || sent_>=16) return false;
         ++sent_;
         DWORD n{};
-        return WriteFile(output_,&token,1,&n,nullptr)!=FALSE && n==1;
+        if (WriteFile(output_,&token,1,&n,nullptr)!=FALSE && n==1) return true;
+        phase_=Phase::failed;
+        return false;
     }
     bool progress() const noexcept {
         return progress_ && WaitForSingleObject(progress_,5000)==WAIT_OBJECT_0;
     }
-    bool finish() noexcept {
-        if (!worker_ || !release(output_) || WaitForSingleObject(worker_,5000)!=WAIT_OBJECT_0) return false;
-        finished_=true;
+    bool healthy(const ListenerPin& scope) const noexcept {
+        return phase_==Phase::running && same_listener(pin_,scope) &&
+            WaitForSingleObject(progress_,0)==WAIT_OBJECT_0 &&
+            worker_completion(worker_,id_)==WorkerSnapshot::worker_pending;
+    }
+    // Cancellation also joins, but can never admit close or publication.
+    // A signaled thread before drain intent is an unexpected exit, even with
+    // exit code zero. A failed/uncertain transition is never retried.
+    bool finish(const ListenerPin& scope,bool cancel=false) noexcept {
+        if (!same_listener(pin_,scope) ||
+            (phase_!=Phase::running && !(cancel && phase_==Phase::waiting))) return false;
+        const bool pending=cancel ?
+            worker_completion(worker_,id_)==WorkerSnapshot::worker_pending : healthy(scope);
+        phase_=Phase::failed;
+        if (!pending || !release(output_) || WaitForSingleObject(worker_,5000)!=WAIT_OBJECT_0 ||
+            worker_completion(worker_,id_)!=WorkerSnapshot::ready) return false;
+        phase_=cancel ? Phase::cancelled : Phase::drained;
         return true;
     }
     DWORD close(const ListenerPin& observed) noexcept override {
-        return finished_ ? input_.close(observed) : ERROR_INVALID_HANDLE;
+        return phase_==Phase::drained ? input_.close(observed) : ERROR_INVALID_HANDLE;
     }
     bool closed() const noexcept { return input_.closed(); }
     HANDLE worker() const noexcept { return worker_; }

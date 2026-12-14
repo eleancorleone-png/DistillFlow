@@ -38,29 +38,39 @@ def _compress_windows(payload):
             raise ValueError("close_compressor")
 
 
-def packet(data, compress=False, *, related_item=b""):
+def packet(data, compress=False, *, related_item=b"", process_items=None):
     f = sample(data)
     block = bytearray(STRIDE)
     block[:512] = f["sealed_chunks"][0]
     pack_into("<I",block,0,STRIDE)
-    extra = len(related_item)
-    if extra:
-        if extra != 24:
+    if process_items is None:
+        if len(related_item) not in (0,24):
             raise ValueError("related_item_length")
-        block[176:328] = block[152:304]
-        block[152:176] = related_item
-        pack_into("<H",block,72,152)
-        pack_into("<H",block,76,0x41)
-        pack_into("<I",block,48,328)
+        items = (related_item,b"")
+    else:
+        items = process_items
+        if related_item or len(items) != 2 or any(len(x) not in (0,16) for x in items):
+            raise ValueError("process_item_length")
+    extra, tail = map(len,items)
+    # Retain the historical payloads; insert wire items before UserData.
+    for pos,item in ((200,items[1]), (72,items[0])):
+        if item:
+            end = 304 + (tail if pos == 72 else 0)
+            block[pos+80+len(item):end+len(item)] = block[pos+80:end]
+            block[pos+80:pos+80+len(item)] = item
+            pack_into("<H",block,pos,(128 if pos == 72 else 100)+len(item))
+            pack_into("<H",block,pos+4,0x41)
+    filled = 304 + extra + tail
+    pack_into("<I",block,48,filled)
     projected = bytes(block)
     refs = json.loads(f["pin"])
     refs["payload"] = digest(projected)
     pin = json.dumps(refs,sort_keys=True,separators=(",",":")).encode()
     ctx = dict(attempt=refs["attempt"], generation=refs["generation"],
                original_sha256=refs["payload"], intent_sha256=digest(pin))
-    b = commitment(ctx,[("buffer",0,TICK-1,72,304+extra,projected)])
+    b = commitment(ctx,[("buffer",0,TICK-1,72,filled,projected)])
     e = commitment(ctx,[("event",0,TICK,80+extra,128+extra,projected[72:200+extra]),
-                        ("event",1,TICK+2,80,100,projected[200+extra:300+extra])])
+                        ("event",1,TICK+2,80+tail,100+tail,projected[200+extra:300+extra+tail])])
     head = bytearray(STRIDE)
     names = NAME + b"\0\0" + "sample.etl\0".encode("utf-16-le")
     size = 32+280+len(names)
@@ -75,11 +85,11 @@ def packet(data, compress=False, *, related_item=b""):
     head[384:384+len(names)] = names
     spec = None
     if compress:
-        encoded = _compress_windows(projected[72:304+extra])
+        encoded = _compress_windows(projected[72:filled])
         block[72:] = bytes(STRIDE-72)
         pack_into("<IH",block,48,72+len(encoded),64)
         block[72:72+len(encoded)] = encoded
-        spec = (232+extra,digest(projected[72:304+extra]))
+        spec = (filled-72,digest(projected[72:filled]))
     raw = bytes(head+block)
     scope = Scope(digest(raw),digest(pin),f["read"].binding,digest(NAME),TICK-100,START,10_000_000,(spec,))
     return dict(plan=f["plan"]._replace(refs_sha256=digest(pin)),read=f["read"],scope=scope,

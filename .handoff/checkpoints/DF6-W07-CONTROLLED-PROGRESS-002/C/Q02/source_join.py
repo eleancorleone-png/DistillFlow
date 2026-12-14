@@ -12,6 +12,7 @@ Layout references (no third-party code imported):
 https://github.com/fox-it/dissect.etl/blob/main/dissect/etl/c_etl.py
 https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header
 """
+import json
 from struct import Struct
 from typing import NamedTuple
 from uuid import UUID
@@ -28,6 +29,7 @@ _PROVIDER = UUID(kernel.GUID).bytes_le
 # https://github.com/fox-it/dissect.etl/blob/447821bb0431dcd6d637cf514ac8ee0c40741970/dissect/etl/c_etl.py
 # https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header_extended_data_item
 _ITEM = Struct("<HHHH")
+_KEY = Struct("<Q")
 
 
 class Expectation(NamedTuple):
@@ -39,6 +41,20 @@ class Expectation(NamedTuple):
     logger: int
     first_tick: int
     last_tick: int
+
+
+class ProcessLifetime(NamedTuple):
+    """Narrow same-process profile, not a claim about arbitrary async completion.
+
+    Start keys are opaque within one boot. The independently supplied QPC
+    interval is half-open in that boot; neither a PID nor a key is a clock.
+    https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_process_start_key
+    """
+    boot_sha256: str
+    pid: int
+    start_key: int
+    first_tick: int
+    until_tick: int
 
 
 class Observation(NamedTuple):
@@ -61,20 +77,28 @@ def _walk_buffer(raw, i, base, head, filled, remaining):
         if (marker != 0xC013 or flags not in (0x40,0x41) or prop or guid != _PROVIDER
                 or length <= _HEADER.size or aligned > filled - pos):
             raise ValueError("EVENT_HEADER")
-        header = _HEADER.size
+        header, key = _HEADER.size, None
         if flags & 1:
-            # Exactly one RelatedActivityId (GUID). Never chase a pointer,
-            # accept linked items, or treat an activity ID as source trust.
-            if (length <= header+24 or _ITEM.unpack_from(raw,start+header) != (24,1,0,16)):
+            # A single disk item: no links, reserved bits or pointer fields.
+            if length <= header + _ITEM.size:
                 raise ValueError("EVENT_HEADER")
-            header += 24
+            item = _ITEM.unpack_from(raw, start+header)
+            if item == (24,1,0,16) and length > header+24:
+                header += 24  # RelatedActivityId is not an identity.
+            elif item == (16,0x0D,0,8) and length > header+16:
+                key, = _KEY.unpack_from(raw, start+header+_ITEM.size)
+                if key == 0:
+                    raise ValueError("EMPTY_PROCESS_KEY")
+                header += 16
+            else:
+                raise ValueError("EVENT_HEADER")
         span = Event(i, pos, length, tick, header)
-        yield span, tuple(desc), flags, pid, start
+        yield span, tuple(desc), flags, pid, start, key
         pos += aligned
         remaining -= 1
 
 
-def _records(raw, layout, events, plan, binding):
+def _records(raw, layout, events, plan, binding, lifetime):
     """Check the complete filled extents, not just two caller-picked slices."""
     spans = {}
     for i, (base, size, stamp, head, filled) in enumerate(layout):
@@ -82,9 +106,16 @@ def _records(raw, layout, events, plan, binding):
             raise ValueError("BUFFER_SHAPE")
         if _BUFFER.unpack_from(raw, base) != (size, stamp, plan.logger, filled, 0, 0):
             raise ValueError("BUFFER_HEADER")
-        for span, desc, flags, pid, start in _walk_buffer(raw, i, base, head, filled, 2-len(spans)):
+        for span, desc, flags, pid, start, key in _walk_buffer(raw, i, base, head, filled, 2-len(spans)):
             if not plan.first_tick <= span.qpc <= plan.last_tick:
                 raise ValueError("EVENT_HEADER")
+            if lifetime is not None:
+                if key != lifetime.start_key or pid != lifetime.pid:
+                    raise ValueError("PROCESS_IDENTITY")
+                if not lifetime.first_tick <= span.qpc < lifetime.until_tick:
+                    raise ValueError("PROCESS_WINDOW")
+            elif key is not None:
+                raise ValueError("UNBOUND_PROCESS")
             # R1 receives only the flat x64 UserData projection. The exact
             # extension bytes and extended header length remain in the
             # independent R1 event commitments and the raw container hash.
@@ -100,7 +131,8 @@ def _records(raw, layout, events, plan, binding):
 
 def join_short_read(plan, read, *, manifest, pin, sealed, readback,
                     seal_layout, read_layout, seal_digest, read_digest,
-                    seal_events, read_events, seal_event_digest, read_event_digest):
+                    seal_events, read_events, seal_event_digest, read_event_digest,
+                    lifetime=None):
     """Correlate exactly one EOF short read with a Read and OpEnd projection."""
     def snapshot(rows):
         return list(rows) if type(rows) is list and 1 <= len(rows) <= 256 else []
@@ -127,11 +159,19 @@ def join_short_read(plan, read, *, manifest, pin, sealed, readback,
             or read.offset + len(read.returned_data) != len(read.source)
             or read.returned_data != read.source[read.offset:]):
         return dict(base, reason="RETURNED_RANGE")
+    if lifetime is not None:
+        if (type(lifetime) is not ProcessLifetime or type(lifetime.boot_sha256) is not str
+                or lifetime.boot_sha256 != json.loads(manifest)["boot"]
+                or not kernel.uint(lifetime.pid,32) or lifetime.pid != plan.request.pid
+                or not kernel.uint(lifetime.start_key,64)
+                or not kernel.uint(lifetime.first_tick,64,0)
+                or not kernel.uint(lifetime.until_tick,64,lifetime.first_tick+1)):
+            return dict(base,reason="PROCESS_SCOPE")
     # Both immutable byte streams, layouts and all event locations are equal
     # at this point. Decode once. The historical decoder compares the observed
     # binding against the plan; no identity is inferred from kernel pointers.
     try:
-        pair = tuple(_records(sealed, layout, events, plan, read.binding))
+        pair = tuple(_records(sealed, layout, events, plan, read.binding, lifetime))
     except ValueError as exc:
         return dict(base, reason=str(exc))
     if (not kernel.check(plan.request, pair)["fixture_match"]
@@ -139,6 +179,7 @@ def join_short_read(plan, read, *, manifest, pin, sealed, readback,
         return dict(base, reason="READ_PAIR")
     count = len(read.returned_data)  # not IOSize, not OpEnd.ExtraInformation
     return dict(base, reason="SYNTHETIC_READ_PAIR_ONLY", observed_bytes=count,
+                process_window_matched=lifetime is not None,
                 returned_interval=[read.offset, read.offset + count],
                 unreturned_requested_bytes=read.requested-count,
                 returned_sha256=digest(read.returned_data))
