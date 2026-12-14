@@ -50,7 +50,9 @@ df::rt::JoinedSnapshot test_one(DWORD result) {
     DWORD id{};
     HANDLE thread=CreateThread(nullptr,0,run,&w,0,&id);
     if (!thread) { CloseHandle(w.gate); std::exit(3); }
-    auto p=try_worker_snapshot(thread,id,w.ctx);
+    const RetainedWorkerPin plan{provider,session,max64,1,1,w.log.Context};
+    RetainedWorkerProjection projection(thread,id,plan,w.ctx);
+    auto p=projection.take();
     auto self=try_worker_snapshot(thread,GetCurrentThreadId(),w.ctx);
     DWORD other_id=1;
     while (other_id==id || other_id==GetCurrentThreadId()) ++other_id;
@@ -61,7 +63,22 @@ df::rt::JoinedSnapshot test_one(DWORD result) {
         self.outcome!=WorkerSnapshot::worker_identity_unknown||self.frame||
         wrong.outcome!=WorkerSnapshot::worker_identity_unknown||wrong.frame||
         event.outcome!=WorkerSnapshot::worker_identity_unknown||event.frame) std::exit(5);
-    auto joined=try_worker_snapshot(thread,id,w.ctx);
+    auto joined=projection.take();
+    auto again=projection.take();
+    if (again.outcome!=WorkerSnapshot::projection_consumed||again.frame) std::exit(8);
+    if (result==ERROR_SUCCESS) {
+        auto swapped=plan;
+        swapped.generation=max64-1;
+        RetainedWorkerProjection other(thread,id,swapped,w.ctx);
+        auto mismatch=other.take();
+        if (mismatch.outcome!=WorkerSnapshot::worker_scope_mismatch||mismatch.frame)
+            std::exit(9);
+        const auto copy=w.ctx;
+        RetainedWorkerProjection equal_fields(thread,id,plan,copy);
+        auto wrong_context=equal_fields.take();
+        if (wrong_context.outcome!=WorkerSnapshot::worker_scope_mismatch||wrong_context.frame)
+            std::exit(10);
+    }
     if (!CloseHandle(thread)||!CloseHandle(w.gate)) std::exit(6);
     return joined;
 }

@@ -56,3 +56,17 @@ proof of natural drain or real loss.
 
 Win32 contracts: [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
 and [GetExitCodeThread](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodethread).
+
+## One-shot retained-worker projection (R6)
+
+The observer-side `RetainedWorkerProjection` binds one exact retained thread
+and callback context to its pre-dispatch provider, session, generation and
+descriptor pins plus the configured callback-context address (not a persisted
+identity). The controller retains lifetime ownership. Pending is non-consuming; a terminal readback, refusal or
+unknown worker outcome is not re-entered on this observation object. A different context cannot supply a
+successful word just because the correct thread terminated. No ownership or
+trace control is inferred or acquired by the class. The existing
+`--worker-fixture` uses this entry, tests a changed generation, an equal-fields different context and duplicate
+take, and compares the real worker's same 272-byte frame in Node. The live
+caller must still provide its own retained context binding, STOP/terminal
+evidence, native drain and separately admitted observer.

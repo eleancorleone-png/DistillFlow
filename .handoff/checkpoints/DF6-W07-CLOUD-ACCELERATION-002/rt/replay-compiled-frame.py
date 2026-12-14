@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
 PASSIVE_CALLBACKS = HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.cpp"
-WORKER_PINS = {'test-passive-worker.cxx': 'fe8d3053e929217c8f2a0c61e23bf8d1bf164efdd01a0fd18c89f06fe0a92e0f', 'joined-passive-export.h': 'b0f5d8a643ff3e63a76e183346744984cedc92f268be14b538f5c5be290305c1', 'q03_rt_passive_008.cpp': '685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd'}
+WORKER_PINS = {'test-passive-worker.cxx': '42abd94c604b0471b371a5ef51ac5254292d3c2b5b2786d3ecdd7ce39ab8cbf3', 'joined-passive-export.h': '4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004', 'q03_rt_passive_008.cpp': '685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd'}
 TEST = HERE / "test-passive-snapshot.cjs"
 FRAME = "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a"
 
