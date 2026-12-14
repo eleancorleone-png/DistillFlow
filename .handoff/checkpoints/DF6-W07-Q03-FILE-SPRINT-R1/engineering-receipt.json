@@ -1,0 +1,39 @@
+{
+  "task": "DF6-W07-Q03-FILE-SPRINT-R1",
+  "source_pin": "4fda820f9165ed26b3679da589ddba0729720289",
+  "native_access_probe": {
+    "exit": 0,
+    "scope": "read-only effective token AccessCheck on existing prior synthetic scratch; not admission",
+    "allowed": [
+      "FILE_ADD_FILE",
+      "FILE_ADD_SUBDIRECTORY",
+      "FILE_DELETE_CHILD",
+      "DELETE",
+      "WRITE_DAC",
+      "WRITE_OWNER",
+      "READ_CONTROL"
+    ],
+    "no_effect_attempt": true
+  },
+  "native_closed_inspection_link": {
+    "architecture": "AMD64",
+    "initial_link_failed_due_to_missing_imports": true,
+    "final_link_exit": 0,
+    "image_sha256": "96fd2488c8d8318c44e96b2a94c3c1905ec273934eaa923879517ac7983c8606",
+    "entrypoint_zero": true,
+    "loaded": false,
+    "launched": false
+  },
+  "authorization_join_fixture_assertions": 31,
+  "custody_assembler_libsodium_fixture_tests": 8,
+  "authorized_live_endpoints_new": 0,
+  "real_etw_controller_or_writer_bound": false,
+  "live_etw_started": false,
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "aem": {
+    "fresh_restore_exact": 4,
+    "sha256": "788081b20f02facd52b1c61b7e300a2fda4a403948254e0bf870d7aa76a3f931",
+    "library_uploaded": true
+  }
+}

@@ -1,0 +1,7 @@
+changed_link_inputs=kernel32.lib,ucrt.lib,vcruntime.lib,msvcprt.lib
+link_exit=0
+amd64_pe=True
+entrypoint_zero=True
+image_sha=96FD2488C8D8318C44E96B2A94C3C1905EC273934EAA923879517AC7983C8606
+image_bytes=33280
+launched=false loaded=false etw=false

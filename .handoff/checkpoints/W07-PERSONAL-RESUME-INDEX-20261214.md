@@ -132,3 +132,8 @@
 ### Q03 FILE: single-host custody fixture negative control
 
 [Read-only observation](DF6-W07-Q03-FILE-SINGLEHOST-R1/engineering-receipt.json). Synthetic ACL limits the named runner to scratch writes; Administrators own the directories and Administrators/SYSTEM have full control. The fixture is not a commissioned evidence root. Actual writer and independent endpoints unbound, no ETW; personal single-host design remains subject to E1/E2 readback.
+
+
+### Q03 FILE: original-Windows closure link and endpoint preflight
+
+[Engineering receipt](DF6-W07-Q03-FILE-SPRINT-R1/engineering-receipt.json). Exact observer/keeper/carrier plus the new composition linked to an AMD64 inspection image with no entry point on original Windows, not loaded or run. Read-only AccessCheck rejects the existing synthetic scratch as a production custody boundary. Post-verification E1 continuity join and dual-object E2 custody assembler were tested with offline fixtures; no live roles bound, no ETW, no frozen gate close.
