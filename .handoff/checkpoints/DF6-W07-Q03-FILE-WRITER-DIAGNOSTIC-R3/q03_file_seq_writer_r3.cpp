@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cwchar>
+#include <cwctype>
 #include <string>
 #include "../DF6-W07-Q03-FILE-COMMISSION-PREP-R1/e2_sequential_controller_r1.h"
 #include "../DF6-W07-Q03-FILE-MODE-REVIEW-R1/diagnostic_mode_projection.h"
@@ -73,73 +74,126 @@ bool identify(HANDLE h,FILE_ID_INFO& id,LONGLONG& n) {
 }
 // Separate run approval must cover this temporary, process-local use of
 // an already granted privilege. No account, group, or system right is changed.
+struct AuditDetail {
+  const char* stage="not_checked";
+  DWORD code=ERROR_SUCCESS;
+  DWORD closeError=ERROR_SUCCESS;
+  DWORD restoreError=ERROR_SUCCESS;
+  DWORD aceCount=0;
+  DWORD descriptorControl=0;
+  bool ok=false;
+  void fail(const char* at,DWORD value){stage=at;code=value;}
+};
+void printAuditDetail(const AuditDetail& d) {
+  printf("audit_stage=%s win32=%lu close_error=%lu restore_error=%lu ace_count=%lu descriptor_control=%lu audit_match=%d\n",
+      d.stage,d.code,d.closeError,d.restoreError,d.aceCount,d.descriptorControl,d.ok);
+}
 struct AuditReadPrivilege {
   File token;
   TOKEN_PRIVILEGES previous{};
   bool changed{};
-  bool enable(){
-    token.h=INVALID_HANDLE_VALUE;
+  bool enable(AuditDetail& d){
+    HANDLE effective{};
+    if(OpenThreadToken(GetCurrentThread(),TOKEN_QUERY,TRUE,&effective)){
+      CloseHandle(effective);
+      d.fail("unexpected_effective_thread_token",ERROR_BAD_IMPERSONATION_LEVEL);return false;
+    }
+    const auto threadStatus=GetLastError();
+    if(threadStatus!=ERROR_NO_TOKEN){d.fail("open_effective_thread_token",threadStatus);return false;}
     HANDLE found{};
-    if(!OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY|TOKEN_ADJUST_PRIVILEGES,&found))return false;
+    if(!OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY|TOKEN_ADJUST_PRIVILEGES,&found)){
+      d.fail("open_process_token",GetLastError());return false;
+    }
     token.h=found;
     TOKEN_PRIVILEGES requested{};requested.PrivilegeCount=1;
-    if(!LookupPrivilegeValueW(nullptr,L"SeSecurityPrivilege",&requested.Privileges[0].Luid))return false;
-    requested.Privileges[0].Attributes=SE_PRIVILEGE_ENABLED;
-    DWORD stored{};
+    if(!LookupPrivilegeValueW(nullptr,L"SeSecurityPrivilege",&requested.Privileges[0].Luid)){
+      d.fail("lookup_privilege",GetLastError());return false;
+    }
+    requested.Privileges[0].Attributes=SE_PRIVILEGE_ENABLED;DWORD stored{};
     SetLastError(ERROR_SUCCESS);
-    if(!AdjustTokenPrivileges(token.h,FALSE,&requested,sizeof previous,&previous,&stored))return false;
-    const DWORD result=GetLastError();
-    changed=previous.PrivilegeCount==1;
-    return result==ERROR_SUCCESS && previous.PrivilegeCount<=1;
-  }
-  bool restore(){
-    if(!changed)return true;
-    SetLastError(ERROR_SUCCESS);
-    if(!AdjustTokenPrivileges(token.h,FALSE,&previous,0,nullptr,nullptr) || GetLastError()!=ERROR_SUCCESS)
-      return false;
-    changed=false;
+    const BOOL ok=AdjustTokenPrivileges(token.h,FALSE,&requested,sizeof previous,&previous,&stored);
+    const auto code=GetLastError();
+    changed=ok && previous.PrivilegeCount==1;
+    if(!ok||code!=ERROR_SUCCESS){d.fail("enable_privilege",code);return false;}
+    if(previous.PrivilegeCount>1){d.fail("privilege_response_invalid",ERROR_INVALID_DATA);return false;}
     return true;
+  }
+  DWORD restore(){
+    if(!changed)return ERROR_SUCCESS;
+    SetLastError(ERROR_SUCCESS);
+    if(!AdjustTokenPrivileges(token.h,FALSE,&previous,0,nullptr,nullptr)){
+      const auto code=GetLastError();return code?code:ERROR_INVALID_DATA;
+    }
+    const auto code=GetLastError();
+    if(code==ERROR_SUCCESS)changed=false;
+    return code;
   }
   ~AuditReadPrivilege(){ if(changed) restore(); }
 };
-// A separate SACL handle must resolve to the exact FileId we already hold.
-bool inheritedWriteAudit(const std::wstring& path,const FILE_ID_INFO& expected) {
+AuditDetail inheritedWriteAudit(HANDLE anchor,const FILE_ID_INFO& expected) {
+  AuditDetail d{};
   AuditReadPrivilege privilege;
-  if(!privilege.enable())return false;
+  if(!privilege.enable(d))return d;
   File audit;
-  audit.h=CreateFileW(path.c_str(),ACCESS_SYSTEM_SECURITY|FILE_READ_ATTRIBUTES,
-    FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
-  FILE_ID_INFO id{};LONGLONG size{};
-  if(audit.h==INVALID_HANDLE_VALUE || !identify(audit.h,id,size) || memcmp(&id,&expected,sizeof id))
-    return false;
-  PACL sacl{};PSECURITY_DESCRIPTOR sd{};
-  const auto status=GetSecurityInfo(audit.h,SE_FILE_OBJECT,SACL_SECURITY_INFORMATION,
-    nullptr,nullptr,nullptr,&sacl,&sd);
-  bool valid=false;
-  if(status==ERROR_SUCCESS && sacl){
+  // On the target Windows build, GetSecurityInfo on this handle returned
+  // ERROR_ACCESS_DENIED without READ_CONTROL even when SACL access opened.
+  // READ_CONTROL grants descriptor read only; no write or ownership changes.
+  audit.h=ReOpenFile(anchor,ACCESS_SYSTEM_SECURITY|READ_CONTROL|FILE_READ_ATTRIBUTES,
+    FILE_SHARE_READ|FILE_SHARE_WRITE,FILE_FLAG_OPEN_REPARSE_POINT);
+  const auto openError=audit.h==INVALID_HANDLE_VALUE?GetLastError():ERROR_SUCCESS;
+  // This short-lived privilege is needed when acquiring the handle, not
+  // for later SACL reads through that authorized handle.
+  d.restoreError=privilege.restore();
+  if(openError!=ERROR_SUCCESS){d.fail("reopen_held_for_sacl",openError);return d;}
+  if(d.restoreError!=ERROR_SUCCESS){d.fail("restore_privilege",d.restoreError);return d;}
+  do{
+    FILE_ID_INFO id{};LONGLONG size{};
+    SetLastError(ERROR_SUCCESS);
+    if(!identify(audit.h,id,size)){
+      const auto code=GetLastError();
+      d.fail("identify_audit_handle",code?code:ERROR_INVALID_DATA);break;
+    }
+    if(memcmp(&id,&expected,sizeof id)){d.fail("file_identity_mismatch",ERROR_INVALID_DATA);break;}
+    PACL acl{};PSECURITY_DESCRIPTOR raw{};
+    const auto rc=GetSecurityInfo(audit.h,SE_FILE_OBJECT,SACL_SECURITY_INFORMATION,
+      nullptr,nullptr,nullptr,&acl,&raw);
+    // LocalFree must occur after the ACL/descriptor have been examined.
+    struct SD {PSECURITY_DESCRIPTOR p;~SD(){if(p)LocalFree(p);}} guard{raw};
+    if(rc!=ERROR_SUCCESS){d.fail("get_security_info",rc);break;}
+    if(!raw){d.fail("security_descriptor_null",ERROR_INVALID_SECURITY_DESCR);break;}
+    SECURITY_DESCRIPTOR_CONTROL control{};DWORD revision{};
+    if(!GetSecurityDescriptorControl(raw,&control,&revision)){d.fail("descriptor_control_read",GetLastError());break;}
+    d.descriptorControl=control;
+    BOOL present{},defaulted{};PACL verified{};
+    if(!GetSecurityDescriptorSacl(raw,&present,&verified,&defaulted)){d.fail("sacl_descriptor_read",GetLastError());break;}
+    if(!present){d.fail("sacl_absent",ERROR_SUCCESS);break;}
+    if(!verified){d.fail("sacl_null",ERROR_SUCCESS);break;}
+    if(verified!=acl||!IsValidAcl(verified)){d.fail("sacl_structure_invalid",ERROR_INVALID_ACL);break;}
+    d.aceCount=verified->AceCount;
+    if(!d.aceCount){d.fail("sacl_empty",ERROR_SUCCESS);break;}
     BYTE world[SECURITY_MAX_SID_SIZE]{};DWORD worldSize=sizeof world;
-    if(CreateWellKnownSid(WinWorldSid,nullptr,world,&worldSize)){
-      for(DWORD i=0;i<sacl->AceCount;++i){
-        void* raw{};
-        if(!GetAce(sacl,i,&raw)) break;
-        const auto h=static_cast<ACE_HEADER*>(raw);
-        if(h->AceType!=SYSTEM_AUDIT_ACE_TYPE ||
-           (h->AceFlags&(INHERITED_ACE|SUCCESSFUL_ACCESS_ACE_FLAG))!=(INHERITED_ACE|SUCCESSFUL_ACCESS_ACE_FLAG) ||
-           (h->AceFlags&INHERIT_ONLY_ACE) || h->AceSize<offsetof(SYSTEM_AUDIT_ACE,SidStart)+worldSize)
-          continue;
-        const auto ace=static_cast<SYSTEM_AUDIT_ACE*>(raw);
-        PSID sid=&ace->SidStart;
-        if(IsValidSid(sid) && GetLengthSid(sid)==worldSize && EqualSid(sid,world) &&
-           (ace->Mask & (FILE_WRITE_DATA|FILE_APPEND_DATA))==(FILE_WRITE_DATA|FILE_APPEND_DATA)){
-          valid=true;break;
-        }
+    if(!CreateWellKnownSid(WinWorldSid,nullptr,world,&worldSize)){d.fail("world_sid_construct",GetLastError());break;}
+    d.stage="no_matching_inherited_success_ace";
+    for(DWORD i=0;i<d.aceCount;++i){
+      void* rawAce{};
+      if(!GetAce(verified,i,&rawAce)){d.fail("get_ace",GetLastError());break;}
+      const auto h=static_cast<const ACE_HEADER*>(rawAce);
+      if(h->AceType!=SYSTEM_AUDIT_ACE_TYPE ||
+         (h->AceFlags&(INHERITED_ACE|SUCCESSFUL_ACCESS_ACE_FLAG))!=(INHERITED_ACE|SUCCESSFUL_ACCESS_ACE_FLAG) ||
+         (h->AceFlags&INHERIT_ONLY_ACE) || h->AceSize<offsetof(SYSTEM_AUDIT_ACE,SidStart)+worldSize)continue;
+      const auto ace=static_cast<SYSTEM_AUDIT_ACE*>(rawAce);
+      PSID sid=&ace->SidStart;
+      if(IsValidSid(sid) && GetLengthSid(sid)==worldSize && EqualSid(sid,world) &&
+         (ace->Mask & (FILE_WRITE_DATA|FILE_APPEND_DATA))==(FILE_WRITE_DATA|FILE_APPEND_DATA)){
+        d.stage="matched";d.ok=true;break;
       }
     }
+  }while(false);
+  if(!audit.close()){
+    d.closeError=GetLastError();
+    if(d.ok){d.ok=false;d.fail("close_audit_handle",d.closeError);}
   }
-  if(sd) LocalFree(sd);
-  const bool closed=audit.close();
-  const bool restored=privilege.restore();
-  return valid && closed && restored;
+  return d;
 }
 // Microsoft CreateFileW: withholding FILE_SHARE_DELETE excludes DELETE access
 // (also used for rename). A private hosted workspace is assumed; OpenTraceW
@@ -262,7 +316,29 @@ bool checked_deadline(const wchar_t* text, ULONGLONG& expiry) {
   const auto n=GetTickCount64();
   return end && !*end && expiry!=ULLONG_MAX && expiry>n && expiry-n<=10000;
 }
+int auditReadProbe(const wchar_t* leaf,const wchar_t* expected) {
+  if(!leaf || (!expected || wcslen(expected)!=64) ||
+      (wcscmp(leaf,L"probe.etl") && wcscmp(leaf,L"known-control.etl")))return 40;
+  File f;
+  f.h=CreateFileW(leaf,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,
+     FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+  if(f.h==INVALID_HANDLE_VALUE){printf("probe_open_error=%lu\n",GetLastError());return 41;}
+  Pin pin{};
+  if(!describe(f.h,pin)){printf("probe_file_pin_failed=1\n");return 42;}
+  constexpr wchar_t hex[]=L"0123456789abcdef";
+  for(size_t i=0;i<32;++i){
+    if(towlower(expected[2*i])!=hex[pin.sha[i]>>4] ||
+       towlower(expected[2*i+1])!=hex[pin.sha[i]&15])return 43;
+  }
+  printf("probe_exact_bytes_verified=1 etw_calls=0\n");
+  const auto r=inheritedWriteAudit(f.h,pin.id);
+  printAuditDetail(r);
+  return (r.stage && (!strcmp(r.stage,"matched") || !strcmp(r.stage,"sacl_absent") ||
+                      !strcmp(r.stage,"sacl_null") || !strcmp(r.stage,"sacl_empty") ||
+                      !strcmp(r.stage,"no_matching_inherited_success_ace")) && !r.closeError && !r.restoreError)?0:44;
+}
 int wmain(int argc,wchar_t** argv) {
+  if(argc==4 && !wcscmp(argv[1],L"--audit-read-probe"))return auditReadProbe(argv[2],argv[3]);
   if(argc!=4)return 1;
   const bool inspect=wcscmp(argv[1],L"--no-effect-preflight")==0;
   if(!inspect && wcscmp(argv[1],L"--explicit-synthetic-file-writer-r3"))return 1;
@@ -321,8 +397,11 @@ int wmain(int argc,wchar_t** argv) {
     if(anchor.h==INVALID_HANDLE_VALUE || pinIdentity(anchor.h,before) || !printHeldNames(anchor.h))
       e=ERROR_INVALID_DATA;
   }
-  const bool inheritedAudit=!e && inheritedWriteAudit(target,before.id);
-  if(!e && !inheritedAudit) e=ERROR_INVALID_SECURITY_DESCR;
+  if(!e){
+    const auto detail=inheritedWriteAudit(anchor.h,before.id);
+    printAuditDetail(detail);
+    if(!detail.ok)e=ERROR_INVALID_SECURITY_DESCR; // aggregate legacy hold; see audit_stage above
+  }
   printf("pre_marker_verified_object_and_audit=%d logger_thread_hint=%llu\n",!e,
          static_cast<unsigned long long>(reinterpret_cast<ULONG_PTR>(b.LoggerThreadId)));
   // Never broaden or retry enable if PID-filter support/configuration fails.

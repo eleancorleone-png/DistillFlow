@@ -7,7 +7,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
-$expected='CBC68A0157DB6067B33F2AD0216CDFE808BEEC0B6299E3BB892433ADBAA89A25'
+$expected='17BE0208BC59164F4979EE31E6EEF734DD02A077ACEB8CDB8DB325D52B1D12F0'
 if(!$ApplyOne -and !$ProbeSlot -and !$ProbeNative){
  [ordered]@{mode='PLAN_ONLY';image_sha256=$expected;effects=$false;armed=$false;etw_starts_max=1;requires='separate approval, exclusive slot, inherited sibling positive control'} | ConvertTo-Json -Compress
  return
