@@ -54,3 +54,5 @@
 冷审修订：[首次采集卡 R2](./W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214/source-intake.json)。区分 W 观察者与 E 执行者，将首次登记、暂存封存和单次运行分开；替代 R1 工作单，不改变证据或验收状态。
 
 最新：[Q04 #17 摘要离线兼容见证](./W07-Q04-BINDING-CODEC-OFFLINE-20261214/evidence.json)。C/Python Linux 对照 226 项；无 Windows 执行或真实登记绑定。
+
+增量：[Q04 历史原始记录回溯](./W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json)。部分真实原机探针及回滚已有 GitHub 记录，仍未核验为同范围 NC05 历史原件。
