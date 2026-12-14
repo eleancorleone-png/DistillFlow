@@ -188,3 +188,5 @@
 - [Q04 原尝试只读对账](./W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-attempt-receipt.json)：同一 SQLite 快照核对本地合成提交标记；不会重写或推断真实终态。跨进程测试入口已去除 Windows 不支持的管道 selector，Linux 22 项通过；Windows 未运行。
 
 - [A1 云端集成回执](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json) · [原机离线复现](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/REPLAY-FILE-OFFLINE.md)：保留同一共享流完成准入至终态，接收端读前后复核原件身份；合成回归与独立复审通过。Windows 重放、正式端点、真实采集及验收未运行。
+
+- [第二轮云端集成回执](./DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json) · [统一 Windows 离线复现入口](./DF6-W07-CLOUD-ACCELERATION-002/offline-replay/README.md)。按最终 Git 固定输入复跑：FILE 31 项 Python 与三组 PowerShell，Q01 6、Q02 7、RT 39、Q04 37。Q04 竞争测试已区分无等待下的全 BUSY 与排他性，不改变事务策略或允许重放。所有回执均为可公开的合成结果；未运行原机、未触碰真实槽、未新增冻结项关闭。

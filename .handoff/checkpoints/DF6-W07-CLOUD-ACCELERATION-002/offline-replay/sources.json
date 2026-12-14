@@ -1,0 +1,63 @@
+{
+  "dev": {
+    "commit": "10766d3f268549b42914586ed4bfa2324c552331",
+    "sha256": {
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-snapshot.cjs": "0ee4514515c447a9c3791ff3a9fc2bf59389d85a6bf00ff9bb87480d3ca7093f",
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-passive-snapshot.cjs": "569abe7e63a0127dc288b1af6b83219c623a12e3d911a1a5f1d065cc457e4bef",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/pair_join.py": "3461e228c0a1acc297d7ba910295976b8462bf9d221b52592f4b51fa2cf24bff",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/q02_buffer_join.py": "773e02926b93aabb49aeeb6be350708ca5c8876732d6eb35aec6c535cc10ec48",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/stream_r1.py": "863ccb9359e60dd19188d218e98f8ef3a6a12a967c7f26f58f43b9742cd1d442",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_pair_join.py": "2fbb210f56a3e63148c9d0e2c136d88e204e971581a144c3dd7244b7847c0c39",
+      ".handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212/readiness.cjs": "ed49729f9786eaf61e80e90e2a822b12530fa5a2950072f1bae173124f22f7ee",
+      ".handoff/checkpoints/W07-Q03-RT-Composed-R1-20261212/compose.cjs": "77af5773871dfaf1b48644a07471b6e62aa4828801f5b297698630f313a49c6c",
+      ".handoff/checkpoints/W07-Q03-RT-Drain-R1-20261212/drain.cjs": "8e3d725f5f62c2a56ce8823cf66f464afcd2c1a6b9a5f885293777f5a9093142",
+      ".handoff/checkpoints/W07-Q03-RT-Joined-Shape-R1-20261212/join.cjs": "6c5c6aa9fe754707b264c1a562463ea2f6153b60b2cb79b03ecce359a8cdde98",
+      ".handoff/checkpoints/W07-Q03-RT-Ready-F2-20261212/ready.cjs": "96283d5b48fccb9f7699ceb48350dd0770b92424b30d0b108e15e466839ba3eb",
+      ".handoff/checkpoints/W07-Q03-RT-Terminal-Envelope-R1-20261212/terminal.cjs": "e66d84db34cf2fdfb7097e229b3af8b61effe5467ff1c1c94831cb61151ca2bc",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/admission_journal.py": "a52bca0cb419b906087b52b0755971c3f1f12987fdb3da217994afdd07f9ff6b",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py": "b1f3aa5aa5b685a24ab5a62bec22db689d953439d7e8e13f621f6f3704909d29",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_admission_journal.py": "a9e5144ba42a5cd677f6e76cdd2e26ac9c8380e1add42772b5e66f13ea376b13",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_cross_process.py": "fa846bb5eabd78c2aa4449e2e399b03d540283d0d16eb5eba6dbf2e19e0fb94a",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_attempt.py": "78eadeb5fddadddcc0946c8c17c2206d0193f2d56a12d25fee2e1f70f7107bf6",
+      ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_pair.py": "98cde6619aae76a96e08a48ec4eda4a3d4c42a994c03b2afb5ef6b24f0f09b8d",
+      ".handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs": "fcb3bd83e9b0030fba57da5902565acf2953a6bb5db4455f727607235845fbd2",
+      ".handoff/model-tools/q01-terminal-intake-r1/terminal_intake.py": "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa",
+      ".handoff/model-tools/q01-terminal-intake-r1/terminal_pair.py": "3ed0a47b1df46904c6eb13a04a43475fcdb906c8332dee786845978520fe6135",
+      ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_pair.py": "d8f29f5c628876ab7877ff4e2b912238f6648dc5d745943d72fbe89ddaa303e9",
+      ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py": "3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00",
+      ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/test_nc05_consume.py": "6574ecb2d249d50ed57ba0f41ac72214c5a21a55c8dd11386f3b5b4a68f51eae",
+      ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
+    },
+    "tree": "a330a444c932bc3aa52d1be6cc4446ca3d5a65a1"
+  },
+  "file": {
+    "commit": "3edc283c0833ddb02412044d3dd52093a3a058ca",
+    "sha256": {
+      ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-003/file_workflow_r1.py": "6b132099ac3ccd3c751b8e222d811370c6db29fc0d9bc4dd904ad64e7f742a82",
+      ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/native_file_ports_r1.py": "c5bddf8a281aecbf8a5504c9232f76a6b1f0dbc7189124b478a6a0fcbc4cb1dc",
+      ".handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/owned_writer_handoff.py": "15e44b38287d3f02044d9b8d47aceed81d8182da01dcba4684fcc0fe772ea5e7",
+      ".handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/readback_handoff_r1.py": "89e6712bb32d66972b808d5961e5ceecd56aaac773fd501a9279f011875dce12",
+      ".handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1/custody/e2_custody_assembler_r1.py": "916d5e1f778f9cddd40cd1ccad7ac2c7a2b9170149fc9b2e47cc80f8c38f5b9d",
+      ".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/Shared-CaptureSlot.ps1": "252e4cac67cad7400809108c0bab48493e3e8698ba28c99e1061b9a87c5c4b9c",
+      "personal/w07-q03-file-greenfield-r1/Get-W07SuccessorParkedAdmission.ps1": "b488c37a41a79b3758a35e7491b542a486449c9f00fc72a1dc53fc455cf1687d",
+      "personal/w07-q03-file-greenfield-r1/Invoke-W07FileTerminalFixture.ps1": "776b3ec7429c44c5bb08d9b30ce5d56b2e2cf41c7bf2d8db4c71e46815524eba",
+      "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "4712c8168707324b62f453cd08f0671bdc0819a11b9fc83bf907c31079e73c37",
+      "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1": "371b6c8632f7547fcbadb68a7ebcc9aaac54400505c395ee29be4b54f7733ab5",
+      "personal/w07-q03-file-greenfield-r1/Test-W07FileTerminalSettlement.ps1": "542503ec304e8e0a4e2e6d637765c544defd2f0c39d46ced8b99c5ff08bd3cc5",
+      "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1": "9125ee7f082d04e881b5d565fe4e93e431695848ea73d45eb2c0f29191da2648",
+      "personal/w07-q03-file-greenfield-r1/Test-W07SharedLaneLease.ps1": "eb7e67381e7401bb6a3d2970f17d722caf1db70613fadedabf84a7824da3d886",
+      "personal/w07-q03-file-greenfield-r1/file-offline-replay.sha256.json": "bbf7cf39895bda3ae573c62463274058e6b641ac99c799b48dd6c9873178b2a6",
+      "personal/w07-q03-file-greenfield-r1/file_authority_order.py": "c85d58afbc8fb36a4e15e625157c91c1abc8c33a2b9de37221415dd0ca1d7abe",
+      "personal/w07-q03-file-greenfield-r1/file_original_custody.py": "a641a04edfea86dff45496e5ccbafdf521361d9822900e31e0ec5354ac6eb44d",
+      "personal/w07-q03-file-greenfield-r1/file_original_effect.py": "5d2d60fa1dfd39650e3000f6015bcae1a538c193a1636253a47dc4acb1c43274",
+      "personal/w07-q03-file-greenfield-r1/native_original_handoff.py": "71479de6f8c7fa0c338a06b8e77d79aaceab8045cc6c0b513376db51f70c3c4f",
+      "personal/w07-q03-file-greenfield-r1/replay_file_offline.py": "356598951c39fdb2ce355c2ffc22ae489fd9f5609c270c890186faa07a7af708",
+      "personal/w07-q03-file-greenfield-r1/test_file_authority_order.py": "78f5fc230aeb051c65a735c2be1f83de9e2e7aee7f556d87a195809df328a1cf",
+      "personal/w07-q03-file-greenfield-r1/test_file_authority_read_effect.py": "9bb05722fde4538f2da43ef31b444c2127b737e03ca3fed28b07013b66c5bc4c",
+      "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "d9d21a70d0fed42de4de209d59f3903a927acb5895795a4c879d7cb2d7c3123a",
+      "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "db822d8cec7ba464db6d6ab907b486efc1c37834089ba8de10bb4c41592c601b",
+      "personal/w07-q03-file-greenfield-r1/test_native_original_handoff.py": "0f52fc01ddc41634e3d8474ef200556bad8a6072b934f947767049380ad5c2b4"
+    },
+    "tree": "8b87c4ba4152910d2046a235e72d780fe234aa3e"
+  }
+}

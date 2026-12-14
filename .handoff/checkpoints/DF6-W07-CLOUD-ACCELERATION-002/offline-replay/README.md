@@ -1,0 +1,26 @@
+# W07 · 两个固定源码版本，一次离线复现
+
+本目录是启动器，不是生产部署。它运行合成文件、账本和对账夹具，不接受用户数据、真实原件、槽、授权或 ETW 参数。既不安装工具，也不修改系统配置。
+
+## Windows 原机
+
+1. 读取本目录同提交的 `sources.json`。在已授权的本地普通账户和短路径工作目录内放置三个同级目录：
+   - `offline-replay/`：从经核对的交付提交完整复制本目录，保留清单。
+   - `file/`：DistillFlow 的独立干净 Git 检出，HEAD 精确对应清单的 `file.commit`。
+   - `dev/`：另一个独立干净 Git 检出，HEAD 精确对应清单的 `dev.commit`，**不是后续发布清单的提交**。不要把两个分支合并或覆盖原工作区。
+2. 已有 Git、x64 CPython 3.10+（标准库 SQLite 3.37+）、x64 PowerShell 7.3+ 和 Node.js 18+，均在受信 PATH。沿用 FILE 复现说明 中的普通本地 ASCII 临时目录条件；完整说明以 `file/personal/w07-q03-file-greenfield-r1/REPLAY-FILE-OFFLINE.md` 为准。
+3. 从 `offline-replay` 目录运行：
+
+   ```powershell
+   python -B -I -S .\replay.py
+   ```
+
+只在 Linux 上使用 `python3 -B -I -S replay.py --linux-fixtures`。Linux 不运行原生 Windows 句柄交接，不能替代原机测试。两个平台都不会调用生产采集入口。Q04 仅执行既有临时 SQLite 合成事务和本地对账，Q01/Q02/RT 仅验证合成输入。
+
+成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。不同组的测试方法、断言与夹具不要相加。失败时查看 `failed_stage`：`identity` 指向检出，`input` 指向固定文件，`manifest` 指向清单或版本，具体组名指向首次失败的测试。停止并排查该组，不能自动重放。输出仅用于现有私有 AEM。源文件均按 LF 核验，固定输入字节被复制到一次性目录执行。正常结束或异常时尝试清除本次临时目录；强制退出后，确认无子进程残留再清理本次 `df2-*` 目录。不会修改两个源码检出，无需生产回滚。
+
+## 仅集成人员使用
+
+完成两个分支的源码评审和提交后，按上面布局，先核对两个 HEAD，再在包目录运行 `python -B -I -S freeze_sources.py`，将生成的 `sources.json` 连同启动器一并发布到后续交付提交。生成器不运行测试；原机不要用它消除版本不匹配。清单锁定的是复现输入，不是运行授权或签名信任根。
+
+失败日志：将首次输出 JSON 与进程退出码保留在私有 AEM，不发布本机路径或完整栈。子进程非零退出或超时时，`diagnostics` 保留两路输出的字节数、SHA-256、已识别的 unittest 方法名和异常类别提示；不输出原始 stderr/stdout、运行命令或任意异常消息。提示不是根因结论。若需要进一步排查，先审查失败组对应的固定源码，不自动重跑。FILE 组已在内部运行共享租约和原件托管测试，不重复计数。
