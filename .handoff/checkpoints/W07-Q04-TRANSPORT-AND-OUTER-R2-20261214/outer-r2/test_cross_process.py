@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import sqlite3
 import subprocess
 import sys
@@ -18,12 +19,36 @@ def child(p, mode, pin):
         if sys.stdin.readline() != "go\n":
             raise SystemExit(40)
     journal = SyntheticJournal(Path(p))
+    if mode == "race":
+        # Observe, never retry or replace, the real zero-wait transaction.
+        # Only verified SQLITE_BUSY is an admissible fail-fast race outcome.
+        transaction = journal._transaction
+        busy = False
+
+        @contextmanager
+        def observed():
+            nonlocal busy
+            try:
+                with transaction() as db:
+                    yield db
+            except sqlite3.OperationalError as exc:
+                code = getattr(exc, "sqlite_errorcode", None)
+                # Python 3.10 does not expose SQLite result codes.
+                busy = (str(exc) == "database is locked" if code is None else
+                        (code & 0xff) == sqlite3.SQLITE_BUSY)
+                raise
+
+        journal._transaction = observed
     if mode == "mock_commit_then_exit":
         result = journal.record_mock_receipt(json.loads(pin))
         expected = "MOCK_RECEIPT_ONLY"
     else:
         result = journal.record_prearm(json.loads(pin))
         expected = "LOCAL_MARKER_ONLY"
+    if mode == "race" and result["reason"] == "BAD_OR_UNAVAILABLE_JOURNAL":
+        if not busy:
+            raise AssertionError("non-contention journal failure")
+        result["reason"] = "FIXTURE_OBSERVED_BUSY"
     if mode in {"commit_then_exit", "mock_commit_then_exit"}:
         if result["reason"] != expected:
             raise SystemExit(42)
@@ -56,11 +81,17 @@ class Processes(unittest.TestCase):
         self.assertFalse(any(row[k] for k in ("listener_allowed","dispatch","retry","qualification")))
 
     def test_wrong_lineage_for_same_attempt(self):
-        self.j.record_prearm(self.pin)
+        # Independent positive and duplicate controls in a fresh, uncontended
+        # fixture. A fully denied concurrent wave cannot satisfy this test.
         moved=self.pin|{"lineage":"a"*64}
-        row=self.j.record_prearm(moved)
-        self.hold(row)
-        self.assertEqual(row["reason"],"ATTEMPT_OTHER_LINEAGE")
+        for pin, expected in ((self.pin, "LOCAL_MARKER_ONLY"),
+                              (moved, "ATTEMPT_OTHER_LINEAGE")):
+            r = subprocess.run(self.cmd("single", pin), capture_output=True,
+                               text=True, timeout=15)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            row = json.loads(r.stdout)
+            self.hold(row)
+            self.assertEqual(row["reason"], expected)
         self.assertEqual(self.j.record_mock_receipt(moved)["reason"],"NOT_EXACT_PREARM")
         self.assertEqual(self.rows(),[(self.pin["lineage"],self.pin["attempt"])])
 
@@ -95,6 +126,20 @@ class Processes(unittest.TestCase):
         self.assertEqual(readback["phase"], "RECEIVED_UNRESOLVED")
 
     def test_distinct_processes_race_across_lineages(self):
+        self._race()
+
+    def test_shared_reader_forces_all_busy(self):
+        # A held rollback-journal read lock prevents every zero-wait COMMIT.
+        db = sqlite3.connect(self.p / "nc05-synthetic-outer.sqlite", timeout=0.0)
+        try:
+            db.execute("BEGIN")
+            self.assertEqual(db.execute("SELECT count(*) FROM prearm").fetchone(), (0,))
+            self.assertEqual(self._race(), ["FIXTURE_OBSERVED_BUSY"] * 6)
+        finally:
+            db.close()
+        self.assertEqual(self.rows(), [])
+
+    def _race(self):
         ps=[]
         pins=[self.pin|{"lineage":format(i,"x")*64} for i in range(7,13)]
         try:
@@ -127,11 +172,19 @@ class Processes(unittest.TestCase):
                 row=json.loads(out)
                 self.hold(row)
                 rows.append(row["reason"])
-            self.assertEqual(rows.count("LOCAL_MARKER_ONLY"),1)
-            self.assertTrue(set(rows)<={"LOCAL_MARKER_ONLY","ATTEMPT_OTHER_LINEAGE",
-                                      "BAD_OR_UNAVAILABLE_JOURNAL"})
-            self.assertEqual(len(self.rows()),1)
-            self.assertEqual(self.rows()[0][1],self.pin["attempt"])
+            # timeout=0 guarantees exclusion, not progress: even the first
+            # writer can encounter a busy commit. Match its durable identity,
+            # or require every contender to have seen busy and no row at all.
+            self.assertLessEqual(rows.count("LOCAL_MARKER_ONLY"), 1)
+            self.assertTrue(set(rows) <= {"LOCAL_MARKER_ONLY", "ATTEMPT_OTHER_LINEAGE",
+                                          "FIXTURE_OBSERVED_BUSY"})
+            if "LOCAL_MARKER_ONLY" in rows:
+                winner = pins[rows.index("LOCAL_MARKER_ONLY")]
+                self.assertEqual(self.rows(), [(winner["lineage"], winner["attempt"])])
+            else:
+                self.assertEqual(rows, ["FIXTURE_OBSERVED_BUSY"] * len(pins))
+                self.assertEqual(self.rows(), [])
+            return rows
         finally:
             for p in ps:
                 if p.poll() is None:
