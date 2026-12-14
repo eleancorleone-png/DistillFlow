@@ -1,4 +1,4 @@
-name: W07 R7 fixed product candidate execution chains
+name: W07 R8 fixed native interface candidates
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -24,13 +24,13 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 8260a7458496c989a9abf99f9b25c4ff089f68a9
+          ref: ec7d6d578fb2a208690bd12383a58b7103694404
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: db75a9c4a0af3098a09d2c62334d27bc6572da2b
+          ref: eea40f864947a328486a52564aca1445d08fd52f
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -44,7 +44,7 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine 'c89f7655cadbd5810989475f11dbe837956e51b17e9e612fb0e3aa9552fb027b') {
+          if ($manifest -ine 'f1d51374e90519a6fca60cedc16a1414d627f6121fb6b9d30da10f4b4f787411') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
@@ -59,6 +59,15 @@ jobs:
           $env:TMPDIR = $env:RUNNER_TEMP
           python -B -I -S ./offline-replay/replay.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build R3 writer without executing it and exercise FILE native bridge
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\file" || exit /b 4
+          python -B -I -S "personal\w07-q03-file-greenfield-r1\run_file_native_bridge.py" || exit /b 5
       - name: Stage the official pinned SQLite amalgamation for the Q01 probe
         id: sqlite_asset
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -89,7 +98,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build and execute RT STOP, consumer-close and terminal publication candidate
+      - name: Build and execute RT callback-tail and independent readback candidate
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: cmd
         run: |
@@ -98,3 +107,4 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
           cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --lifecycle-fixture || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --tail-fixture || exit /b 5
