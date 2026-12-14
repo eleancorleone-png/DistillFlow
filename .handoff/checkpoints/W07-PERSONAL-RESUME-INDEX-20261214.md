@@ -127,3 +127,8 @@
 ### Q03 FILE: read-only commissioning preflight and strict QUERY–STOP join
 
 [Receipt](DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json). Existing synthetic Runner was not an admitted ETW controller. Added one-shot strict sequential QUERY–STOP value join using the existing E2 exporter, no ETW calls. Personal and formal trust scopes unchanged; live endpoints still not bound.
+
+
+### Q03 FILE: single-host custody fixture negative control
+
+[Read-only observation](DF6-W07-Q03-FILE-SINGLEHOST-R1/engineering-receipt.json). Synthetic ACL limits the named runner to scratch writes; Administrators own the directories and Administrators/SYSTEM have full control. The fixture is not a commissioned evidence root. Actual writer and independent endpoints unbound, no ETW; personal single-host design remains subject to E1/E2 readback.
