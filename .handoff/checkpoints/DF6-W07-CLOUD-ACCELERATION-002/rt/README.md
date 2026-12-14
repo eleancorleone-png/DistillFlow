@@ -151,3 +151,35 @@ two CANCEL, two DISCONNECTED, one STALE_OR_INVALID and one TIMEOUT, with
 `joined=true`, `status=HOLD` and `accepted=false`. This tests a private
 process boundary, not an installed service, authenticated control domain,
 post-DRAIN revocation, production STOP or natural drain.
+
+### Read-only runtime staging (R12)
+
+The existing compiled owner can also be exercised without the compiler or
+Node in the runtime account. Build the pinned pair in a separate x64 MSVC
+developer environment with the same flags as the Windows replay:
+
+```text
+cl.exe /nologo /TP /std:c++17 /EHsc /W4 /WX /utf-8 /Feframe.exe test-passive-owner.cxx ../../DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.cpp
+```
+
+Use absolute source paths and a fresh build directory. The host must verify
+and retain the deployed image and Python source, supply the expected binary
+digest from that build, and provide an ordinary, private, writable temporary
+directory outside the program directories. This endpoint does not enroll an
+identity, write a service configuration, grant access or confer authority.
+
+* Set cwd to the read-only directory containing `frame.exe`; invoke the fixed
+  `python.exe -B -I -S <staged>/tail-endpoint.py --supervised-owner`.
+* Set TMP and TEMP to the same absolute scratch directory. TMP wins if set;
+  never fall back from a bad assignment to another workspace or cwd.
+* Send the 64 lowercase ASCII hex characters of the expected binary SHA-256
+  to stdin without a newline and close the pipe. Verify exit 0 and the exact
+  seven-case JSON described in R11: `cases`, `joined:true`, `accepted:false`
+  and `status:"HOLD"` (the inner report only).
+* Each run writes only short-lived status and return logs in a freshly
+  created attempt directory under scratch. Failure or missing readback never
+  implies successful shutdown. This remains private synthetic traffic.
+
+The ordinary `replay-compiled-frame.py --supervised-owner` command uses the
+same endpoint with separate temporary build and work directories and checks
+that the latter is empty after a successful run.

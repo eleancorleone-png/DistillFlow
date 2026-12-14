@@ -47,6 +47,7 @@ FILE_PROOF = group(FILE, """
     file_custody_readback.py test_file_custody_readback.py
     file_supervisor_r10.py test_file_supervisor_r10.py
     file_role_identity.py test_file_role_identity.py
+    run_file_localservice.py test_file_localservice.py
 """) + group(MT+"/q04-nc05-held-primary-probe-r1","q04_held_primary_probe.py")
 
 
@@ -89,7 +90,7 @@ FILES = {
     + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + group(Q02, "kernel_decoder_r1.py source_join.py test_source_join.py")
-    + group(Q02, "buffer_stream.py test_buffer_stream.py etl_container.py test_etl_container.py signed_source.py test_signed_source.py test_process_lifetime.py public_etl.py test_public_etl.py")
+    + group(Q02, "buffer_stream.py test_buffer_stream.py etl_container.py test_etl_container.py signed_source.py test_signed_source.py test_process_lifetime.py public_etl.py test_public_etl.py manifest_etl.py test_manifest_etl.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
     # Include the native step entry points and their build inputs in the same
@@ -113,6 +114,9 @@ FILES = {
         nc05_control_hash_r1.c run_synthetic_linux.py
     """)
     + group(CP, """
+        DF6-W07-CLOUD-ACCELERATION-012/service/business_service_r12.cpp
+        DF6-W07-CLOUD-ACCELERATION-012/service/business_role_r12.py
+        DF6-W07-CLOUD-ACCELERATION-012/service/run_business_bundle_r12.py
         DF6-W07-CLOUD-ACCELERATION-011/service/service-host-r11.cpp
         DF6-W07-CLOUD-ACCELERATION-011/service/run_native_service_r11.py
         Q01-Commissioned-D1-20261212/commissioned_d1.inc
@@ -319,7 +323,7 @@ def main(report):
                 report["file_detail"] = value
             else:
                 n = value["passed"]
-                if lane in ("FILE:terminal-proof", "FILE:authority", "FILE:custody", "FILE:supervisor", "FILE:role-identity", "FILE:role-gate"):
+                if lane in ("FILE:terminal-proof", "FILE:authority", "FILE:custody", "FILE:supervisor", "FILE:role-identity", "FILE:role-gate", "FILE:localservice-guard"):
                     require(value["scope"] == "synthetic_only" and value["status"] == "HOLD_UNCOMMISSIONED"
                             and value["protected_provider_bound"] is False
                             and value["accepted"] is False and value["retry"] is False,
@@ -366,6 +370,7 @@ def main(report):
         check("FILE:supervisor", file, py + ["test_file_supervisor_r10.py"])
         check("FILE:role-identity", file, py + ["test_file_role_identity.py"])
         check("FILE:role-gate", file, py + ["test_file_role_identity.py","--run-once"])
+        check("FILE:localservice-guard", file, py + ["test_file_localservice.py"])
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
@@ -384,6 +389,7 @@ def main(report):
         check("Q02:signed", dev, py + [Q02 + "/test_signed_source.py"])
         check("Q02:identity", dev, py + [Q02 + "/test_process_lifetime.py"])
         check("Q02:public-parser", dev, py + [Q02 + "/test_public_etl.py"])
+        check("Q02:manifest-parser", dev, py + [Q02 + "/test_manifest_etl.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

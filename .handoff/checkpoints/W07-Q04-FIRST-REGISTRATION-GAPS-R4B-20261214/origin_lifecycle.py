@@ -82,6 +82,10 @@ class _Session:
         inventory = {pin.digest} if old is None else {old.digest,pin.digest}
         with r8._snapshot(archive, inventory, p.SIZE) as rows:
             raw = rows[pin.digest]
+        return self.decode(archive, raw, challenge)
+
+    def decode(self, archive, raw, challenge):
+        old, generation = self.first, archive.generation
         cfg = json.loads(raw.decode("ascii"), object_pairs_hook=p.duplicate_free)
         _require(canonical(cfg) == raw and p.exact(cfg, (
             "schema","phase","cut","challenge","prior","clock","not_before","expires","sources")))
@@ -117,6 +121,25 @@ class _Session:
         self.first = pin
         return tuple(r9.Origin(a,d,later=_Later(self,i)) for i,(a,d) in enumerate(self.initial))
 
+    def sealed(self, first):
+        # Lost response after an external publisher appended both phases.
+        # Read the already sealed pair, never ask it for another challenge.
+        challenge = self.trust.confirm_challenge
+        _require(p.pin(challenge) and challenge != self.current.challenge)
+        before = _pin(self.config,first,1)
+        self.sample()
+        second = self.latest.read()
+        after = _pin(self.config,second,2)
+        with r8._snapshot(after,{first.digest,second.digest},p.SIZE,
+                          retained=(before,first.digest)) as rows:
+            self.initial = self.decode(before,rows[first.digest],self.current.challenge)
+            self.first = first
+            self.final = self.decode(after,rows[second.digest],challenge)
+            self.second = second
+        # R9 verifies all six original signatures; close_cut also checks
+        # all three retained prefixes in the final nine-store read window.
+        return tuple(r9.Origin(a,d,last) for (_,d),(a,last) in zip(self.initial,self.final))
+
     def read(self):
         # R9 invokes this once after all three authenticated initial reads.
         _require(self.first is not None and self.second is None)
@@ -135,9 +158,12 @@ class _Session:
         # interval. Not an atomic history, clock, or cross-store commit.
         with ExitStack() as stack:
             cfg = _pin(self.config, self.second, 2)
-            stack.enter_context(r8._snapshot(cfg, {self.first.digest,self.second.digest}, p.SIZE))
-            for (_,first),(archive,last) in zip(self.initial,self.final):
-                stack.enter_context(r8._snapshot(archive, {first,last}, r9.LIMIT))
+            before = _pin(self.config,self.first,1)
+            stack.enter_context(r8._snapshot(cfg, {self.first.digest,self.second.digest}, p.SIZE,
+                                             retained=(before,self.first.digest)))
+            for (old,first),(archive,last) in zip(self.initial,self.final):
+                stack.enter_context(r8._snapshot(archive, {first,last}, r9.LIMIT,
+                                                 retained=(old,first)))
             self.sample()
             pin = self.latest.read()
             _pin(self.config, pin, 2)
@@ -154,6 +180,23 @@ class Supervisor:
 
     def compare(self, packet, common, descriptor, expected, *, pins, readiness,
                 records, current, archive, originals):
+        return self._compare(False,None,packet,common,descriptor,expected,pins,readiness,
+                             records,current,archive,originals)
+
+    def inspect_sealed(self, packet, common, descriptor, expected, *, pins, readiness,
+                       records, current, archive, originals, first: Head):
+        """Read-only restart diagnostic, not current health or resolution.
+
+        The caller must independently retain the first configuration Head
+        and original confirmation challenge (Trust.confirm_challenge string).
+        This bounded check still requires the original valid clock window.
+        No missing or unknown attempt is retried, repaired, or promoted.
+        """
+        return self._compare(True,first,packet,common,descriptor,expected,pins,readiness,
+                             records,current,archive,originals)
+
+    def _compare(self, restart, first, packet, common, descriptor, expected, pins,
+                 readiness, records, current, archive, originals):
         if not self._once.acquire(blocking=False):
             return held("HOLD_SESSION_CLOSED")
         try:
@@ -165,13 +208,17 @@ class Supervisor:
             if reason != "HOLD_SYNTHETIC_STRUCTURE_ONLY":
                 return held(reason)
             config,latest,channels,trust,clock = self._fixed
-            _require(type(trust) is r9.Trust and callable(getattr(trust.confirm_challenge,"read",None))
-                     and type(channels) is tuple and len(channels) == len(r9.ROLES)
+            _require(type(trust) is r9.Trust and type(channels) is tuple and len(channels) == len(r9.ROLES)
                      and r8.join._valid(current)
                      and current.context == r8.join.fixture_context(packet,pins,readiness,records))
             clock_id = dict(zip(r8.join.ready.FIELDS,readiness))["clock"]
             run = _Session(config,latest,channels,trust,clock,clock_id,current,(pins.not_before,pins.expires))
-            origins = run.open()
+            if restart:
+                origins = run.sealed(first)
+            else:
+                _require(callable(getattr(trust.confirm_challenge,"read",None)))
+                origins = run.open()
+                trust = replace(trust,confirm_challenge=run)
             _require(type(originals) is tuple and len(originals) == 4)
             # R9 requires the same physical objects and store identities
             # on append. Reject aliases across both groups at admission.
@@ -181,11 +228,13 @@ class Supervisor:
             with ExitStack() as reads:
                 result = r9.compare(packet,common,descriptor,expected,pins=pins,readiness=readiness,
                                     records=records,current=current,archive=archive,originals=originals,
-                                    trust=replace(trust,confirm_challenge=run),origins=origins,
+                                    trust=trust,origins=origins,
                                     clock=run,_reads=reads)
                 if result["reason"] != "HOLD_SYNTHETIC_SIGNED_INPUTS_ONLY":
                     return result
                 run.close_cut()
+            if restart:
+                return held("HOLD_SEALED_READBACK_ONLY")
             return held("HOLD_SYNTHETIC_LIFECYCLE_MATCH_ONLY")
         except Exception:
             return held("HOLD_ORIGIN_LIFECYCLE")

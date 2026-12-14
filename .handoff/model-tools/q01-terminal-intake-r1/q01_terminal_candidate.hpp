@@ -32,6 +32,14 @@ inline bool registered(const held_main& pin, const char* name) noexcept {
     return name && *name && pin.named_vfs && sqlite3_vfs_find(name)==pin.named_vfs &&
            named(pin.named_vfs->zName,name);
 }
+inline std::array<unsigned char,8> generation_bytes(std::uint64_t generation) noexcept {
+    std::array<unsigned char,8> be{};
+    for (std::size_t i=be.size(); i>0; --i) {
+        be[i-1]=static_cast<unsigned char>(generation & 255u);
+        generation>>=8;
+    }
+    return be;
+}
 inline bool matches_row(sqlite3_stmt* row, const terminal_pin& pin,
                         const principal_type& principal, std::uint64_t generation) noexcept {
     if (sqlite3_data_count(row)!=5 || !pin.terminal.data || pin.terminal.size!=116 ||
@@ -39,11 +47,7 @@ inline bool matches_row(sqlite3_stmt* row, const terminal_pin& pin,
         pin.nonce==std::array<unsigned char,16>{} ||
         std::memcmp(pin.terminal.data,"Q01END02",8) ||
         std::memcmp(pin.terminal.data+8,pin.nonce.data(),pin.nonce.size())) return false;
-    std::array<unsigned char,8> be{};
-    for (std::size_t i=be.size(); i>0; --i) {
-        be[i-1]=static_cast<unsigned char>(generation & 255u);
-        generation>>=8;
-    }
+    const auto be=generation_bytes(generation);
     const octets expected[]={{std::data(principal.attempt),std::size(principal.attempt)},
                              {std::data(principal.keyset_id),std::size(principal.keyset_id)},
                              {be.data(),be.size()},pin.terminal,pin.sender_ack};

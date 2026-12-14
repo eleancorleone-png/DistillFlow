@@ -16,6 +16,15 @@ struct read_request {
 #endif
 };
 
+// Local five-column projection already used by the terminal comparator;
+// NOT a product table schema. The caller must keep all referenced names and
+// preverified original byte ranges immutable and alive through disposal.
+struct terminal_selection {
+    terminal_pin originals;
+    d2::binding binding;
+    principal_type principal;
+};
+
 enum class disposal {
     absent, wrong_owner, reentrant, busy_retained, unresolved_retained,
     local_closed, local_closed_after_hold, drain_only
@@ -44,6 +53,8 @@ class reader_owner final {
     sqlite3_stmt* row=nullptr;
     const void* original_source=nullptr;
     d2::sample observed_end{};
+    bool selected=false;
+    terminal_selection selection{};
     bool installed=false, interrupted=false;
     reader_owner(reader_owner** stable,const void* lease,const void* custody,
                  const void* controller) noexcept
@@ -51,8 +62,55 @@ class reader_owner final {
           original_controller(controller) {}
     ~reader_owner()=default; // only after confirmed local disposal
 
-    bool start(const read_request& req) {
-        if(!req.projection || !vfs.install(req.parent,req.approved_path,req.generation)) return false;
+    bool prepare_selected() noexcept {
+        const auto& source=selection.originals;
+        const auto& c=source.columns;
+        if(!source.table || !*source.table ||
+           !detail::named(source.vfs_name,read_vfs::label)) return false;
+        for(std::size_t i=0;i<c.size();++i){
+            if(!c[i] || !*c[i]) return false;
+            for(std::size_t j=0;j<i;++j) if(!sqlite3_stricmp(c[i],c[j])) return false;
+        }
+        // SQLite %w escapes embedded identifier quotes. Only identifiers
+        // come from the map. No caller SQL, substitute values or row id.
+        // Keep the second row: even identical duplicate evidence is ambiguous.
+        char* sql=sqlite3_mprintf(
+            R"(SELECT t."%w",t."%w",t."%w",t."%w",t."%w" FROM main."%w" AS t )"
+            R"(WHERE t."%w"=?1 AND t."%w"=?2 AND t."%w"=?3 LIMIT 2)",
+            c[0],c[1],c[2],c[3],c[4],source.table,c[0],c[1],c[2]);
+        if(!sql) return false;
+        const char* tail=nullptr;
+        const bool ok=sqlite3_prepare_v3(pin.connection,sql,-1,SQLITE_PREPARE_NO_VTAB,
+                                         &row,&tail)==SQLITE_OK && row && tail && !*tail;
+        sqlite3_free(sql);
+        if(!ok || sqlite3_bind_parameter_count(row)!=3) return false;
+        const auto bind=[&](int index,const auto& value){
+            return sqlite3_bind_blob64(row,index,std::data(value),std::size(value),
+                                       SQLITE_TRANSIENT)==SQLITE_OK;
+        };
+        const auto be=detail::generation_bytes(selection.binding.frozen.generation);
+        return bind(1,selection.principal.attempt) &&
+               bind(2,selection.principal.keyset_id) && bind(3,be);
+    }
+
+    bool start(const read_request& req,const terminal_selection* target) {
+        if(target){
+            // Reject incomplete selector fields before even registering the
+            // reader. These vetoes never substitute for independent enrollment
+            // or the full same-open D2 check during observation and closure.
+            const auto has_bytes=[](const auto& bytes){
+                for(auto b:bytes) if(b) return true;
+                return false;
+            };
+            const auto& e=target->principal;
+            if(req.projection || req.generation!=target->binding.open_generation ||
+               !d2::matches(target->binding,target->binding) || e.mode!=2 ||
+               !has_bytes(e.attempt) || !has_bytes(e.keyset_id) ||
+               target->binding.frozen.until_tick>e.until) return false;
+            selection=*target;
+            selected=true;
+        }else if(!req.projection) return false;
+        if(!vfs.install(req.parent,req.approved_path,req.generation)) return false;
         installed=true;
         auto*& db=pin.connection;
         pin.owner=thread;
@@ -77,11 +135,15 @@ class reader_owner final {
         pin.retained=duplicate;
         if(df_q01_same_open_win32_008(db,pin.named_vfs,duplicate,&pin.expected)!=1) return false;
 #endif
-        const char* tail=nullptr;
-        if(sqlite3_exec(db,"BEGIN",nullptr,nullptr,nullptr)!=SQLITE_OK ||
-           sqlite3_prepare_v3(db,req.projection,-1,SQLITE_PREPARE_NO_VTAB,&row,&tail)!=SQLITE_OK ||
-           !row || !tail || *tail || sqlite3_bind_parameter_count(row)!=0 ||
-           !sqlite3_stmt_readonly(row) || sqlite3_column_count(row)!=5 ||
+        if(sqlite3_exec(db,"BEGIN",nullptr,nullptr,nullptr)!=SQLITE_OK) return false;
+        if(selected){
+            if(!prepare_selected()) return false;
+        }else{
+            const char* tail=nullptr;
+            if(sqlite3_prepare_v3(db,req.projection,-1,SQLITE_PREPARE_NO_VTAB,&row,&tail)!=SQLITE_OK ||
+               !row || !tail || *tail || sqlite3_bind_parameter_count(row)!=0) return false;
+        }
+        if(!sqlite3_stmt_readonly(row) || sqlite3_column_count(row)!=5 ||
            sqlite3_step(row)!=SQLITE_ROW) return false;
         pin.read_epoch=vfs.read_epoch();
         return observe_held_main(pin,db,pin.open_generation)!=observation::hold;
@@ -96,22 +158,49 @@ public:
     template<class Lease,class Controller>
     [[nodiscard]] static bool acquire(reader_owner*& into,const read_request& req,
                                       Lease& lease,Controller* controller) noexcept {
+        return open_local(into,req,lease,controller,nullptr); // diagnostic SQL only
+    }
+    template<class Lease,class Controller>
+    [[nodiscard]] static bool acquire_selected(reader_owner*& into,const read_request& req,
+            Lease& lease,Controller* controller,const terminal_selection& target) noexcept {
+        return open_local(into,req,lease,controller,&target);
+    }
+private:
+    template<class Lease,class Controller>
+    static bool open_local(reader_owner*& into,const read_request& req,Lease& lease,
+                           Controller* controller,const terminal_selection* target) noexcept {
         if(into || !controller || !lease.source.custody) return false;
         auto* value=new(std::nothrow) reader_owner(&into,&lease,lease.source.custody,controller);
         if(!value) return false;
         into=value; // retain even partial acquisition before touching SQLite
         bool ok=false;
-        try {ok=value->start(req);} catch(...) {ok=false;}
+        try {ok=value->start(req,target);} catch(...) {ok=false;}
         ok=ok && !value->interrupted;
         value->status=ok ? stage::ready : stage::partial;
         return ok;
     }
 
+public:
     // One observation, including on ambiguity. The caller supplies its prior
     // independently retained floor, its holder and the same controller.
     // The source borrows row for this call only. It may not finalize it.
     template<class Lease,class Controller,class Source>
     [[nodiscard]] d2::result inspect(Lease& lease,Controller* controller,Source& source,
+            const terminal_pin& originals,const d2::binding& binding,
+            const principal_type& principal,const d2::sample& prior) noexcept {
+        if(selected) return d2::result::hold; // never switch to diagnostic SQL
+        return inspect_row(lease,controller,source,originals,binding,principal,prior);
+    }
+    template<class Lease,class Controller,class Source>
+    [[nodiscard]] d2::result inspect_selected(Lease& lease,Controller* controller,Source& source,
+                                              const d2::sample& prior) noexcept {
+        if(!selected) return d2::result::hold;
+        return inspect_row(lease,controller,source,selection.originals,selection.binding,
+                           selection.principal,prior);
+    }
+private:
+    template<class Lease,class Controller,class Source>
+    d2::result inspect_row(Lease& lease,Controller* controller,Source& source,
             const terminal_pin& originals,const d2::binding& binding,
             const principal_type& principal,const d2::sample& prior) noexcept {
         constexpr auto hold=d2::result::hold;
@@ -143,6 +232,7 @@ public:
         return verdict;
     }
 
+public:
     // Final local consistency check. The exact holder, source and controller
     // must remain alive and serialized through return. The source supplies
     // fresh cuts with no row borrowed. The DB object/epoch can be checked

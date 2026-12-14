@@ -147,10 +147,15 @@ def main(out):
             b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY",
             b"Q01_R9_REGISTERED_READER_D2_ONLY",
             b"Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY",
-            b"Q01_R11_FINAL_WINDOW_LOCAL_ONLY"], "fixture_output")
+            b"Q01_R11_FINAL_WINDOW_LOCAL_ONLY",
+            b"Q01_R12_BOUND_SELECTION_LOCAL_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
                custody_swap_before_inspection_rejected=True,
+               invalid_principal_before_registration=True,
+               selected_factory=True, three_blob_parameters=True, selection_pin_retained=True,
+               selected_duplicate_refused=True, selected_sql_override_refused=True,
+               high_generation_blob=True, production_schema_bound=False,
                local_close_window=True, final_cut_floor_retained=True,
                close_hook_drift_rejected=True, busy_close_drain_only=True,
                final_epoch_change_rejected=True, protected_disposition=False,

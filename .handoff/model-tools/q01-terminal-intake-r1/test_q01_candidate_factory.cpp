@@ -192,6 +192,15 @@ int seed_terminal(sqlite3* db) {
     return sqlite3_exec(db,
         "INSERT INTO terminal_fixture SELECT 2,attempt,keyset,generation,terminal,CAST(ack AS TEXT)"
         " FROM terminal_fixture WHERE id=1;"
+        // More than one attempt, keyset and generation coexist. No
+        // product table or serialized evidence is implied by this fixture.
+        "CREATE TABLE picked AS SELECT attempt,keyset,generation,terminal,ack"
+        " FROM terminal_fixture WHERE id=1;"
+        "INSERT INTO picked SELECT zeroblob(16),keyset,generation,terminal,ack FROM terminal_fixture WHERE id=1;"
+        "INSERT INTO picked SELECT attempt,zeroblob(32),generation,terminal,ack FROM terminal_fixture WHERE id=1;"
+        "INSERT INTO picked SELECT attempt,keyset,x'8000000000000102',terminal,ack"
+        " FROM terminal_fixture WHERE id=1;"
+        "CREATE TABLE duplicate_pick AS SELECT * FROM picked UNION ALL SELECT * FROM picked;"
         "CREATE TEMP TABLE terminal_fixture AS SELECT * FROM main.terminal_fixture WHERE id=1;",
         nullptr,nullptr,nullptr)!=SQLITE_OK;
 }
@@ -455,5 +464,74 @@ int test_reader_owner(){
     if(!close_check(action::custody_swap,2)) return 87;
     if(!close_check(action::outstanding,4)) return 88;
     if(!close_check(action::close_slot,4)) return 89;
+    enum class sample_case {single, high, duplicate, changed_fence, changed_boot,
+                            absent, mixed, wrong_generation, busy, zero_attempt, zero_keyset, mode_one};
+    const auto exercise=[&](sample_case which){
+        req.projection=which==sample_case::mixed ? sql_read : nullptr;
+        ++req.generation;
+        d2::sample prior{};
+        if(!make_floor(prior,req.generation)) return false;
+        auto layout=originals;
+        layout.table=which==sample_case::duplicate ? "duplicate_pick" : "picked";
+        if(which==sample_case::high) prior.held.frozen.generation=UINT64_C(0x8000000000000102);
+        if(which==sample_case::absent) ++prior.principal.attempt[0];
+        terminal_selection target{layout,prior.held,prior.principal};
+        if(which==sample_case::wrong_generation) ++target.binding.open_generation;
+        if(which==sample_case::zero_attempt) target.principal.attempt.fill(0);
+        if(which==sample_case::zero_keyset) target.principal.keyset_id.fill(0);
+        if(which==sample_case::mode_one) target.principal.mode=1;
+        const bool acquired=reader_owner::acquire_selected(slot,req,lease,&controller,target);
+        if(!slot) return false;
+        const bool veto=which==sample_case::mixed || which==sample_case::wrong_generation ||
+                        which==sample_case::zero_attempt || which==sample_case::zero_keyset ||
+                        which==sample_case::mode_one;
+        if(which==sample_case::absent || veto){
+            return !acquired && (!veto || !sqlite3_vfs_find(read_vfs::label)) &&
+                   reader_owner::dispose(slot)==disposal::local_closed_after_hold &&
+                   !slot && !sqlite3_vfs_find(read_vfs::label);
+        }
+        // Retain the fixture's prior cut on this open. Changes made to
+        // caller-owned descriptors must not rewrite any already fixed pin.
+        if(!acquired || !sample_clock(prior)) return false;
+        if(which==sample_case::changed_fence) ++prior.held.frozen.fence;
+        if(which==sample_case::changed_boot) ++prior.principal.boot[0];
+        target.binding=prior.held;
+        target.principal=prior.principal;
+        target.originals.table="different";
+        statement outside;
+        const auto mode=which==sample_case::busy ? action::outstanding : action::normal;
+        caller_source source{{&lease,&controller,nullptr,prior,fault::none},&slot,mode,outside};
+        const auto observed=slot->inspect_selected(lease,&controller,source,prior);
+        if(slot->inspect_selected(lease,&controller,source,prior)!=result::hold ||
+           source.row || slot->inspect(lease,&controller,source,layout,prior.held,prior.principal,prior)
+                           !=result::hold) return false;
+        if(which==sample_case::duplicate || which==sample_case::changed_fence ||
+           which==sample_case::changed_boot){
+            return observed==result::hold && source.reads==(which==sample_case::duplicate ? 2 : 1) &&
+                   reader_owner::dispose(slot)==disposal::local_closed_after_hold && !slot;
+        }
+        if(observed!=result::consistent_only || source.reads!=2) return false;
+        const auto end=reader_owner::finish_local(slot,lease,&controller,source);
+        if(source.reads!=4) return false;
+        if(which==sample_case::busy){
+            return end.resources==disposal::busy_retained && end.through_close==result::hold &&
+                   slot && outside.value && outside.close() &&
+                   reader_owner::dispose(slot)==disposal::local_closed_after_hold && !slot;
+        }
+        return end.resources==disposal::local_closed && end.through_close==result::consistent_only &&
+               !slot && !sqlite3_vfs_find(read_vfs::label) && sqlite3_vfs_find(nullptr)==default_vfs;
+    };
+    if(!exercise(sample_case::single)) return 90;
+    if(!exercise(sample_case::high)) return 91;
+    if(!exercise(sample_case::duplicate)) return 92;
+    if(!exercise(sample_case::changed_fence)) return 93;
+    if(!exercise(sample_case::changed_boot)) return 94;
+    if(!exercise(sample_case::absent)) return 95;
+    if(!exercise(sample_case::mixed)) return 96;
+    if(!exercise(sample_case::wrong_generation)) return 97;
+    if(!exercise(sample_case::busy)) return 98;
+    if(!exercise(sample_case::zero_attempt)) return 99;
+    if(!exercise(sample_case::zero_keyset)) return 100;
+    if(!exercise(sample_case::mode_one)) return 101;
     return 0;
 }

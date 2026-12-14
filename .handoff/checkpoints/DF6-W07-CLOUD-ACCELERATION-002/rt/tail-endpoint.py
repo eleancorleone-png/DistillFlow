@@ -348,6 +348,19 @@ class RootControl:
         return True
 
 
+def supervised_scratch():
+    # The service host pins read-only code and binary directories. Never let
+    # tempfile search other locations (notably cwd) when the assigned TMP
+    # directory is missing or unwritable. Ignore an unrelated TMPDIR.
+    assigned = Path(os.environ.get("TMP") or os.environ.get("TEMP") or "")
+    require(assigned.is_absolute())
+    scratch = assigned.resolve(strict=True)
+    require(scratch.is_dir() and scratch.samefile(assigned))
+    for source in (Path.cwd().resolve(strict=True), Path(__file__).resolve(strict=True).parent):
+        require(not scratch.is_relative_to(source))
+    return scratch
+
+
 def supervised_process():
     # Private fixed script entry, with a separate output pipe that survives
     # control EOF. Use the canonical scratch parent (Windows short temp names).
@@ -357,8 +370,11 @@ def supervised_process():
     require(exe.resolve(strict=True) == exe and
             sha256(exe.read_bytes()).hexdigest().encode() == binary_digest[:-1])
     control = RootControl()
-    with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
-        frame = exchange(exe, "1", Path(tmp), control)
+    scratch = supervised_scratch()
+    with tempfile.TemporaryDirectory(prefix="rt-owner-", dir=scratch) as tmp:
+        attempt = Path(tmp)
+        require(attempt.resolve(strict=True) == attempt and attempt.parent == scratch)
+        frame = exchange(exe, "1", attempt, control)
     require((frame != b"HOLD") == control.draining)
     receipt = dict(status="DRAINED" if control.draining else "CANCELLED",
                    reason=control.reason, exit_checked=True, acceptance=False,
@@ -420,6 +436,8 @@ def root_case(mode, binary_digest):
 
 def supervised(binary_digest):
     global MODE, STEP
+    STEP = "scratch"
+    supervised_scratch()
     expected = {"normal":"DRAIN", "early_cancel":"CANCEL", "late_cancel":"CANCEL",
                 "early_eof":"DISCONNECTED", "late_eof":"DISCONNECTED",
                 "stale":"STALE_OR_INVALID", "silent":"TIMEOUT"}

@@ -251,6 +251,7 @@ int main(int argc,char**){
         std::puts("Q01_R9_REGISTERED_READER_D2_ONLY");
         std::puts("Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY");
         std::puts("Q01_R11_FINAL_WINDOW_LOCAL_ONLY");
+        std::puts("Q01_R12_BOUND_SELECTION_LOCAL_ONLY");
         return 0;
     }catch(...){return 17;}
 }

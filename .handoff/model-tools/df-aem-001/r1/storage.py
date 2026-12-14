@@ -147,8 +147,17 @@ class Store:
             raise Hold('OUTCOME_UNKNOWN_VERIFY_ONLY')
         return dict(self.verify(sha256, size, tier), inserted=prior is None)
 
-    def checkpoint(self):
-        """Full integrity scan in a consistent snapshot, not a signature."""
+    def checkpoint(self, *, retained=None):
+        """Full scan, optionally require a retained (sequence, digest, head).
+
+        A previous nonempty prefix is checked in order during this same
+        scan. Does not authenticate the caller's pins or confer freshness.
+        """
+        if retained is not None and not (
+                type(retained) is tuple and len(retained) == 3 and
+                type(retained[0]) is int and retained[0] > 0 and
+                all(type(v) is str and re.fullmatch('[0-9a-f]{64}', v) for v in retained[1:])):
+            raise Hold('BAD_PREFIX_PIN')
         with self._db() as db:
             db.execute('BEGIN')
             if db.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
@@ -167,6 +176,11 @@ class Store:
                 _validate(digest, size, tier)
                 _check(data, digest, size)
                 h.update(f'{seq}:{digest}:{size}:{tier}\n'.encode('ascii'))
+                if retained is not None and count == retained[0]:
+                    if retained[1:] != (digest, h.hexdigest()):
+                        raise Hold('PREFIX_MISMATCH')
+            if retained is not None and count < retained[0]:
+                raise Hold('PREFIX_MISSING')
             return dict(store=identity, generation=count, head=h.hexdigest())
 
     def backup(self, destination):

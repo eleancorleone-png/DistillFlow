@@ -75,7 +75,7 @@ def _identity(a):
 
 
 @contextmanager
-def _snapshot(a, digests, limit):
+def _snapshot(a, digests, limit, *, retained=None):
     """Retain a shared rollback lock across AEM's separate read connections."""
     _identity(a)
     if (a.generation != len(digests) or not all(map(p.pin, digests))
@@ -91,7 +91,16 @@ def _snapshot(a, digests, limit):
                        for _, n, tier in rows)):
             raise Hold("inventory")
         _identity(a)
-        if a.store.checkpoint() != dict(store=a.identity, generation=a.generation, head=a.head):
+        prefix = None
+        if retained is not None:
+            old, first = retained
+            _identity(old)
+            if (old.store.file != a.store.file or old.identity != a.identity
+                    or (old.device,old.inode) != (a.device,a.inode)
+                    or old.generation + 1 != a.generation or first not in digests):
+                raise Hold("archive predecessor")
+            prefix = (old.generation, first, old.head)
+        if a.store.checkpoint(retained=prefix) != dict(store=a.identity, generation=a.generation, head=a.head):
             raise Hold("checkpoint")
         yield {digest:a.store.read_bytes(digest, size) for digest, size, _ in rows}
         _identity(a)

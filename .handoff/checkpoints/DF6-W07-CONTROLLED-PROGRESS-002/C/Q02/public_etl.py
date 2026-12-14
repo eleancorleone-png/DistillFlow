@@ -68,7 +68,7 @@ def metadata(raw, pos, end):
     return pos, (traits,info)
 
 
-def header(raw, filled, stride):
+def header(raw, filled, stride, *, expected_mode=0):
     p = _BUFFER.size
     need(p+_SYS.size <= filled <= stride, "HEADER_EXTENT")
     version, marker, size, hook, origin = _SYS.unpack_from(raw,p)
@@ -76,7 +76,7 @@ def header(raw, filled, stride):
          and _SYS.size+_TRACE64+4 <= size <= filled-p, "SYSTEM_HEADER")
     base = p+_SYS.size
     nominal,end,mode,written,ptr,lost,freq,start,clock,dropped = _TRACE.unpack_from(raw,base)
-    need((nominal,mode,written,ptr,clock)==(stride,0,len(raw)//stride,8,1)
+    need((nominal,mode,written,ptr,clock)==(stride,expected_mode,len(raw)//stride,8,1)
          and not lost and not dropped and freq and start <= end, "TRACE_HEADER")
     # Validate the two terminated wide strings without decoding names or paths.
     names = 0

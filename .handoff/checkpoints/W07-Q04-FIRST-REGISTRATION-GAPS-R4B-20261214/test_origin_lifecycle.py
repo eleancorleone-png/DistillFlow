@@ -3,6 +3,7 @@ from contextlib import closing
 from dataclasses import asdict, replace
 from hashlib import sha256
 import json
+import multiprocessing as mp
 from pathlib import Path
 import sqlite3
 import sys
@@ -70,6 +71,24 @@ class Host:
     def read(self):
         self.reads += 1
         return self.pin
+
+
+def inspect_in_new_process(first, second, inputs, config, channels, clock_id, tx):
+    """Only parent-generated test metadata, not a path or network intake."""
+    class Detached:
+        reads = 0
+        def read(self):
+            self.reads += 1
+            return second
+
+    latest = Detached()
+    supervisor = api.Supervisor(config=config, latest=latest, channels=channels,
+                                clock=kat.Clock(clock_id), trust=kat.TRUST)
+    with tx, patch.object(Store,"put") as write, patch.object(api.r8.join.issuer,"consume") as effect, \
+            patch.object(api.r9,"_verify",wraps=api.r9._verify) as checked:
+        result = supervisor.inspect_sealed(**inputs,first=first)
+        tx.send((result,latest.reads,checked.call_count,write.call_count,effect.call_count,
+                 supervisor.compare(**inputs)))
 
 
 class Lifecycle(unittest.TestCase):
@@ -235,6 +254,105 @@ class Lifecycle(unittest.TestCase):
             host.inputs["archive"] = replace(host.inputs["archive"],**delta)
             self.check(host,"HOLD_ORIGIN_LIFECYCLE")
             self.assertEqual((host.reads,host.challenges),(1,0))
+
+    def test_lost_final_reply_sealed_restart_in_another_process_not_live(self):
+        host = self.sample()
+        first = host.pin
+        delayed = host.fixed["trust"].confirm_challenge
+        publish = delayed.read
+        def lost():
+            publish()
+            raise OSError("synthetic reply lost after all durable appends")
+        delayed.read = lost
+        self.check(host,"HOLD_READ_PORT")
+        self.assertEqual((host.challenges,host.pin.generation),(1,2))
+        root = host.config.root.parent
+        def snapshot():
+            return {path:sha256(path.read_bytes()).digest() for path in root.rglob("*") if path.is_file()}
+        before = snapshot()
+        # A new regular supervisor must never fall back to a sealed pair.
+        self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+        self.assertEqual(host.challenges,1)
+        ctx = mp.get_context("spawn")
+        rx,tx = ctx.Pipe(False)
+        child = ctx.Process(target=inspect_in_new_process,
+                            args=(first,host.pin,host.inputs,host.fixed["config"],
+                                  host.fixed["channels"],host.clock.ref,tx))
+        child.start()
+        tx.close()
+        try:
+            self.assertTrue(rx.poll(30))
+            self.assertEqual(rx.recv(),(api.held("HOLD_SEALED_READBACK_ONLY"),2,6,0,0,
+                                        api.held("HOLD_SESSION_CLOSED")))
+            child.join(20)
+            self.assertEqual(child.exitcode,0)
+        finally:
+            rx.close()
+            if child.is_alive():
+                child.kill()
+                child.join(5)
+            child.close()
+        self.assertEqual(snapshot(),before)
+
+    def test_no_new_challenge_or_repair_of_partial_publication(self):
+        host = self.sample()
+        first = host.pin
+        append(host.channels[0],host.raw[0][1])
+        for trust in (host.fixed["trust"],kat.TRUST):
+            check = api.Supervisor(**dict(host.fixed,trust=trust))
+            with patch.object(Store,"put") as write:
+                self.assertEqual(check.inspect_sealed(**host.inputs,first=first),
+                                 api.held("HOLD_ORIGIN_LIFECYCLE"))
+                write.assert_not_called()
+        self.assertEqual(host.challenges,0)
+
+    def test_prefix_mismatch_or_different_retained_challenge_is_held(self):
+        host = self.sample()
+        first = host.pin
+        host.publish(1)
+        for pin,trust in ((replace(first,head="d"*64),kat.TRUST),
+                          (None,kat.TRUST),
+                          (first,replace(kat.TRUST,confirm_challenge="e"*64))):
+            check = api.Supervisor(**dict(host.fixed,trust=trust))
+            with patch.object(api.r9,"_runtime") as launched:
+                self.assertEqual(check.inspect_sealed(**host.inputs,first=pin),
+                                 api.held("HOLD_ORIGIN_LIFECYCLE"))
+                launched.assert_not_called()
+
+        host.clock.sample = lambda:(host.clock.ref,7)  # original configuration expired
+        check = api.Supervisor(**dict(host.fixed,trust=kat.TRUST))
+        with patch.object(api.r9,"_runtime") as launched:
+            self.assertEqual(check.inspect_sealed(**host.inputs,first=first),
+                             api.held("HOLD_ORIGIN_LIFECYCLE"))
+            launched.assert_not_called()
+
+    def test_intact_signatures_do_not_override_wrong_archive_prefix(self):
+        def conflict(c):
+            if c["phase"] == "before":
+                c["sources"]["authority"]["record"]["head"] = "e"*64
+        host = self.sample(change=conflict)
+        first = host.pin
+        host.publish(1)
+        check = api.Supervisor(**dict(host.fixed,trust=kat.TRUST))
+        with patch.object(api.r9,"_verify",wraps=api.r9._verify) as verified:
+            self.assertEqual(check.inspect_sealed(**host.inputs,first=first),
+                             api.held("HOLD_ORIGIN_LIFECYCLE"))
+            self.assertEqual(verified.call_count,6)
+        self.assertEqual(host.reads,1)
+
+    def test_no_promotion_after_revocation_or_unresolved_history(self):
+        host = self.sample(last="revoked")
+        first = host.pin
+        host.publish(1)
+        def inspect():
+            check = api.Supervisor(**dict(host.fixed,trust=kat.TRUST))
+            return check.inspect_sealed(**host.inputs,first=first)
+        self.assertEqual(inspect(),api.held("HOLD_READ_PORT"))
+        host.inputs["expected"] = replace(host.inputs["expected"],history_state="UNKNOWN")
+        with patch.object(Store,"_db") as db:
+            self.assertEqual(inspect(),api.held("HOLD_ORIGINAL_READBACK_ONLY"))
+            db.assert_not_called()
+        self.assertEqual((host.reads,host.challenges),(1,0))
 
     def test_unknown_never_starts_host(self):
         host = self.sample()

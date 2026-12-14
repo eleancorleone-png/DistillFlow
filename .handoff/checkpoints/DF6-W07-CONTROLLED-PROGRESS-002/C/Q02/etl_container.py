@@ -141,6 +141,13 @@ def _normalize(raw, plan, scope):
 
 def join_container(plan, read, *, scope, manifest, pin, sealed_chunks, readback_chunks,
                    seal_witness, read_witness, lifetime=None):
+    return _join(_normalize,plan,read,scope=scope,manifest=manifest,pin=pin,
+                 sealed_chunks=sealed_chunks,readback_chunks=readback_chunks,
+                 seal_witness=seal_witness,read_witness=read_witness,lifetime=lifetime)
+
+
+def _join(normalize, plan, read, *, scope, manifest, pin, sealed_chunks, readback_chunks,
+          seal_witness, read_witness, lifetime=None):
     side = "SCOPE"
     try:
         _require(type(scope) is Scope and type(plan) is Expectation
@@ -162,9 +169,9 @@ def join_container(plan, read, *, scope, manifest, pin, sealed_chunks, readback_
         b = _read(readback_chunks)
         _require(a == b, "FILE_MISMATCH")
         side = "SEAL"
-        left = _normalize(a, plan, scope)
+        left = normalize(a, plan, scope)
         side = "READBACK"
-        right = _normalize(b, plan, scope)
+        right = normalize(b, plan, scope)
     except ValueError as exc:
         return dict(reason=str(exc), side=side, gate="HOLD_NOT_ARMABLE", accepted=False,
                     stopEffect="UNVERIFIED", authenticated=False, retry=False, arm=False,
