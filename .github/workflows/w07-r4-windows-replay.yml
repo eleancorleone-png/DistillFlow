@@ -1,4 +1,4 @@
-name: W07 R10 isolation installation and managed lifecycle
+name: W07 R11 native service and fixed public ETL qualification
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -24,32 +24,14 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 4e3f52bf42eb5937e1ce83a6a65053f67e905704
+          ref: c78316f125848cb6bb3398e0942e05bec3cae666
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 6aef190d8f832f229b231334d44ac149b7f9cd1c
+          ref: b030c717e62d0ffa2e43b6eb7264013f210aa19e
           path: file
-          persist-credentials: false
-      - name: Check out R9 archive tooling without credentials
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 4779c04111b7f3296586b7b809059d9cfbc4f3e0
-          path: r9-tools
-          persist-credentials: false
-      - name: Check out the exact R9 DEV package input
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: dc9e76bc1daecd262c61eb3bbaa733dd9f6b80ea
-          path: r9-pack/dev
-          persist-credentials: false
-      - name: Check out the exact R9 FILE package input
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 270e35ca7eb280f1813a1a493eba8580269ead03
-          path: r9-pack/file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
         id: stage
@@ -62,42 +44,36 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine 'a836dbb588c6dde4e53854dca00566f5bf09bd8e8c81468f10969761f57011dc') {
+          if ($manifest -ine '045110ecb9d8825c2fec86b97b82ef87dca93bc7c2cd7fd5f3385f78c76a305c') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
           [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
           python -B -I -S ./offline-replay/replay.py --stage-hosted-native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Rebuild and reread R9 fixed source ZIP on native Windows
+      - name: Build and recheck deterministic R11 source-only package
+        id: source_pack
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $from = 'r9-tools/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
-          $target = 'r9-pack/offline-replay'
-          New-Item -ItemType Directory -Path $target | Out-Null
-          foreach ($name in 'replay.py','sources.json','candidate_pack_r9.py') {
-            Copy-Item -LiteralPath (Join-Path $from $name) -Destination $target
-          }
-          $builder = Join-Path $target 'candidate_pack_r9.py'
-          python -B -I -S $builder --export
+          python -B -I -S ./offline-replay/candidate_pack_r11.py --export
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B -I -S $builder --check
+          python -B -I -S ./offline-replay/candidate_pack_r11.py --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # Fixed output may not overwrite on a second export.
-          python -B -I -S $builder --export
-          if ($LASTEXITCODE -ne 1) { throw 'R9_PACKAGE_OVERWRITE_GUARD' }
-          $zip = (Get-FileHash -LiteralPath 'r9-pack/w07-r9-candidate-sources.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($zip -cne '2d7ab74a2da07554d48a0b39ba8a93d2aba1adc190c87a16d2671b14acfa27ec') {
-            throw 'R9_PACKAGE_DIGEST'
-          }
-          exit 0
+      - name: Publish only the verified R11 source ZIP
+        if: ${{ !cancelled() && steps.source_pack.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W07-R11-verified-source-zip
+          path: w07-r11-candidate-sources.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
       - name: Exercise isolated install, live FILE supervision, health and uninstall
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
-          python -B -I -S ./offline-replay/candidate_lifecycle_r10.py --exercise
+          python -B -I -S ./offline-replay/candidate_lifecycle_r11.py --exercise
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the existing unified synthetic replay on Windows
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -117,6 +93,15 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
           cd /d "%GITHUB_WORKSPACE%\r6-native\file" || exit /b 4
           python -B -I -S "personal\w07-q03-file-greenfield-r1\run_file_native_bridge.py" || exit /b 5
+      - name: Exercise native isolated SCM with live FILE readiness and LocalService ACL denial
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-011\service\run_native_service_r11.py" || exit /b 5
       - name: Stage the official pinned SQLite amalgamation for the Q01 probe
         id: sqlite_asset
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -147,6 +132,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Read checksum-pinned MIT PerfView public ETL structure without capture
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        working-directory: r6-native/dev
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fixture = Join-Path $env:RUNNER_TEMP 'w07-public-perfview-primitive-types.zip'
+          curl.exe --fail --silent --show-error --proto "=https" --tlsv1.2 --max-time 45 --output $fixture 'https://raw.githubusercontent.com/microsoft/perfview/60db56b23ebf8995fcd202012c5ff070f1fb52ef/src/TraceEvent/TraceEvent.Tests/inputs/primitive-types.etl.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash.ToLowerInvariant() -cne '7e1f6e04e23ba0fefa555cffa4142777b9f8c160c3ccd62cd8287b99c87838b7') { throw 'PUBLIC_ETL_ZIP_PIN' }
+          python -B -I -S ./.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_public_etl.py --perfview $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run RT callback tail and owned listener candidates
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: cmd
@@ -158,3 +155,4 @@ jobs:
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --lifecycle-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --tail-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --owner-fixture || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --supervised-owner || exit /b 5
