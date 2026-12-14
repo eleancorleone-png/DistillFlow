@@ -52,3 +52,5 @@
 最新：[Q04 真实来源首次采集卡](./W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R1-20261214/source-intake.json)。新建采集工作单，不是历史原件或授权；真实登记未执行，旧尝试状态仍未知。
 
 冷审修订：[首次采集卡 R2](./W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214/source-intake.json)。区分 W 观察者与 E 执行者，将首次登记、暂存封存和单次运行分开；替代 R1 工作单，不改变证据或验收状态。
+
+最新：[Q04 #17 摘要离线兼容见证](./W07-Q04-BINDING-CODEC-OFFLINE-20261214/evidence.json)。C/Python Linux 对照 226 项；无 Windows 执行或真实登记绑定。

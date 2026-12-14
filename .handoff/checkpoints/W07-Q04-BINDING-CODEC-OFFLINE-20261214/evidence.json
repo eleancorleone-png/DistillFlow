@@ -1,0 +1,28 @@
+{
+  "base": "689a746d8fc8c993ecb6a626fd13a5877cdcfcd0",
+  "oracle": {
+    "path": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py",
+    "blob": "3e05cf3ed589b87ca78363007eacb7c93dbb4874",
+    "sha256": "3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00"
+  },
+  "sha256": {
+    "codec.c": "7903fa59f479cee898a9a91f2a6b67fb039a38875e2a82b2c928b85d936a1c9b",
+    "test_codec.py": "f6fa03cf4aaa03666392d81034e394aac63529468d1183db617e42fe37329408"
+  },
+  "compiler": "GCC 14.2.0 Debian",
+  "result": {
+    "fixed": 3,
+    "generated": 192,
+    "paired_reject": 30,
+    "capacity_reject": 1,
+    "os": "Linux",
+    "scope": "offline_codec_only",
+    "production_binding": false,
+    "windows_run": false
+  },
+  "independent_vectors": 3,
+  "cold_review": "pending",
+  "native_provider": false,
+  "authority": false,
+  "acceptance": false
+}
