@@ -117,3 +117,8 @@
 ### Q03 FILE: strict sequential capture preparation
 
 [Exporter and receipt](DF6-W07-Q03-FILE-CAPTURE-BIND-R1/engineering-receipt.json): native object-only Windows SDK layout verified; 11 offline assertions. Existing cloud controller source located but requires strict sequential mode, a properly admitted controller, authenticated STOP and independently bound roles. Nothing armed or captured.
+
+
+### Q03 FILE: R3 phase binding candidate
+
+[Integration receipt](DF6-W07-Q03-FILE-ENDPOINT-BIND-R1/engineering-receipt.json) and [deployment gates](DF6-W07-Q03-FILE-ENDPOINT-BIND-R1/DEPLOYMENT-GATES.md). Local R3 composition keeps exact lease/original/observer and orders borrow, before-read and after-read. No real authority, custody, or reader was configured; no launch or capture.
