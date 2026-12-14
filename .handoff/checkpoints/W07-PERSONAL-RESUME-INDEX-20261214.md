@@ -196,3 +196,5 @@
 - [第四轮托管 Windows 实测与原机接入](./DF6-W07-CLOUD-ACCELERATION-004/README.md)：两次实际托管 Windows 成功，最终统一回放 FILE 37（另三组 PowerShell）、Q01 6+6、Q02 7+7、Q04 44、RT 50，另有 Q01/Q02 Win32 专项、RT MSVC 实际输出与 Node 一致。更新固定源码清单，没有读取真实原件、切槽或采集，关闭冻结项 0。
 
 - [第五轮组件集成、托管 Windows 实跑及原机接续](./DF6-W07-CLOUD-ACCELERATION-005/README.md)：同次 FILE 预写绑定、借出共享锁、Q01 诊断封套、Q02 一次短读、RT 回调 worker 与 Q04 原回执摘要均通过固定源码 Windows 验证。仍未触碰实际槽、启动 ETW 或改变正式角色；冻结验收关闭 0。
+
+- [第六轮：产品执行链、Windows 实跑与原机接续](./DF6-W07-CLOUD-ACCELERATION-006/README.md) · [自评](./DF6-W07-CLOUD-ACCELERATION-006/self-assessment.md)。托管 Windows 16/16；验证 FILE 普通原件/回执同次 E2 流、SQLite 真实临时库同对象事务、Q02 受限来源、RT 同上下文单次投影、Q04 登记前比对。仍有真实产品端口工程，不是只剩原机复现。未部署、未触碰原机，冻结验收关闭 0 项。

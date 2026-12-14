@@ -1,0 +1,543 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-006",
+  "predecessor_archive": "3bdd79047b08879aca2e72248c7c600cc2acf863",
+  "source_refs": {
+    "dev": "7d4e454091955c7d6e49790a5aef5fae65bfae56",
+    "file": "a56be552ce14fc2be8f8a9f09b364993dfed620e",
+    "rt_source": "dcef9c3af161355ba98f24e0c7f17dc9a0a20363"
+  },
+  "workflow": {
+    "sha": "21f8c96abd628a3ea5db9860eb2ece433c79f012",
+    "run_id": 49404784046,
+    "job_id": 152063923062,
+    "conclusion": "success",
+    "successful_steps": 16,
+    "native_mirror_dev_inputs": 64,
+    "portable_file_inputs": 24,
+    "manifest_sha256": "6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d"
+  },
+  "platform": {
+    "os": "Windows Server 2025",
+    "standard_public_hosted": true,
+    "original_host": false,
+    "image_lines": [
+      "2026-12-14T22:06:51.5173488Z Version: 20261207.648",
+      "2026-12-14T22:06:51.5183263Z Microsoft Windows Server 2025",
+      "2026-12-14T22:06:51.5188433Z Image: windows-2025-vs2026",
+      "2026-12-14T22:06:51.5189505Z Version: 20261207.335.1"
+    ]
+  },
+  "verification_by_lane": {
+    "FILE": {
+      "compiled": "no new native object; Python candidate executed",
+      "linked": "not a new native link",
+      "scope": "same fixture attempt: receive-close, E2 assembly reading independently held ordinary original, verified digest; no trusted settlement",
+      "implemented": true,
+      "executed": true,
+      "synthetic_verified": true,
+      "native_windows_hosted_verified": true,
+      "original_windows_verified": false,
+      "deployed": false,
+      "accepted": false
+    },
+    "Q01": {
+      "compiled": true,
+      "linked": true,
+      "scope": "SQLite 3.50.4 and 008 in one MSVC image with default Win32 VFS, transaction in disposable DB; no product protected VFS",
+      "implemented": true,
+      "executed": true,
+      "synthetic_verified": true,
+      "native_windows_hosted_verified": true,
+      "original_windows_verified": false,
+      "deployed": false,
+      "accepted": false
+    },
+    "Q02": {
+      "compiled": true,
+      "linked": true,
+      "scope": "MSVC read fixture and Python bounded x64 decoder/join; ordinary short read plus synthetic event buffers",
+      "implemented": true,
+      "executed": true,
+      "synthetic_verified": true,
+      "native_windows_hosted_verified": true,
+      "original_windows_verified": false,
+      "deployed": false,
+      "accepted": false
+    },
+    "RT": {
+      "compiled": true,
+      "linked": true,
+      "scope": "MSVC real worker, exact callback context and one-shot projection to Node; not STOP or natural drain",
+      "implemented": true,
+      "executed": true,
+      "synthetic_verified": true,
+      "native_windows_hosted_verified": true,
+      "original_windows_verified": false,
+      "deployed": false,
+      "accepted": false
+    },
+    "Q04": {
+      "compiled": "prior CNG codec compiled; new preregistration adapter interpreted",
+      "linked": "prior CNG codec linked",
+      "scope": "preregistration comparison only; CNG is regression and does not validate real enrollment",
+      "implemented": true,
+      "executed": true,
+      "synthetic_verified": true,
+      "native_windows_hosted_verified": true,
+      "original_windows_verified": false,
+      "deployed": false,
+      "accepted": false
+    }
+  },
+  "acceptance_items_closed": 0,
+  "original_resources_accessed": false,
+  "actual_etw_started": false,
+  "production_slots_changed": false,
+  "windows_synthetic_log_json": [
+    {
+      "platform": "Win32NT",
+      "runner": "github-hosted",
+      "arch": "X64",
+      "manifest": "6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d",
+      "acceptance": false,
+      "live_capture": false
+    },
+    {
+      "acceptance": false,
+      "dev_inputs": 64,
+      "etw_started": false,
+      "executed": false,
+      "manifest_lf_sha256": "6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d",
+      "passed": {},
+      "platform": "win32",
+      "scope": "synthetic_only",
+      "sources": {
+        "dev": "7d4e454091955c7d6e49790a5aef5fae65bfae56",
+        "file": "a56be552ce14fc2be8f8a9f09b364993dfed620e"
+      },
+      "status": "staged_synthetic_sources_only"
+    },
+    {
+      "acceptance": false,
+      "file_detail": {
+        "acceptance": false,
+        "manifest_sha256": "cf5775daa665322039257fea7465a0fc3c271dbb1afd61c3f555639f3ee5f955",
+        "ordinary_handoff": {
+          "different_same_content_object_rejected": true,
+          "digest_matches": true,
+          "etw_started": false,
+          "fresh_cursor": true,
+          "observer_enrolled": false,
+          "ordinary_file_only": true,
+          "producer_cursor_unchanged": true,
+          "read_only": true,
+          "same_object": true,
+          "same_process_rejected": true
+        },
+        "outer": {
+          "blocked_contenders": 6,
+          "busy_before_endpoint": true,
+          "etw_started": false,
+          "held_preserved": true,
+          "invalid_bindings_refused": 3,
+          "parked_reads": 3,
+          "production_writer_invoked": false,
+          "real_slot_touched": false,
+          "repeat_rejected": true,
+          "scoped_fixture_only": true,
+          "single_borrowed_writer_call": true,
+          "unverified_grant_did_not_mutate": true,
+          "wrong_pins_refused": 3
+        },
+        "platform": "win32",
+        "pwsh": "7.6.10",
+        "python": "3.12.10",
+        "scope": "synthetic_only",
+        "shared": {
+          "acceptance": false,
+          "cross_process_busy": 9,
+          "etw_started": false,
+          "fixture_only": true,
+          "lanes": 3,
+          "real_slot_touched": false,
+          "retained_lane_holds": 26,
+          "retained_lane_matches": 2,
+          "stale_scope": 9,
+          "synthetic_settlements": 2,
+          "unresolved_held_preserved": true,
+          "wrong_lane": 6
+        },
+        "terminal": {
+          "actual_etl_read": false,
+          "etw_started": false,
+          "fixture_only": true,
+          "immutable_scope_checked_at_three_ports": true,
+          "lease_drift_refused_before_read": true,
+          "malformed_pins_preserved_held": 5,
+          "matching_fixture_appended_settled": true,
+          "missing_terminal_preserved_held": true,
+          "production_terminal_bound": false,
+          "r3_cross_lane_holds": 54,
+          "r3_observations_not_terminal": 3,
+          "r3_vetoes": 18,
+          "unready_endpoint_prevented_reservation": true,
+          "verifier_denial_preserved_held": true,
+          "verifier_drift_preserved_held": true,
+          "verifier_evidence_drift_held": 3,
+          "wrong_attempt_preserved_held": true
+        },
+        "unittest": {
+          "passed": 46
+        }
+      },
+      "manifest_lf_sha256": "6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d",
+      "node": "v22.23.5",
+      "passed": {
+        "FILE": 46,
+        "Q01": 6,
+        "Q01:observation": 3,
+        "Q01:window": 6,
+        "Q02": 7,
+        "Q02:events": 7,
+        "Q02:source": 8,
+        "Q04": 49,
+        "Q04:prereg": 7,
+        "RT": 50
+      },
+      "platform": "win32",
+      "rt_cross_language": false,
+      "scope": "synthetic_only",
+      "sources": {
+        "dev": "7d4e454091955c7d6e49790a5aef5fae65bfae56",
+        "file": "a56be552ce14fc2be8f8a9f09b364993dfed620e"
+      },
+      "sqlite": "3.49.1",
+      "status": "passed_synthetic_only"
+    },
+    {
+      "accepted": false,
+      "authority": false,
+      "cleanup": true,
+      "db_object_observed": false,
+      "envelope": "Q1WTEST1",
+      "held_object_verified": true,
+      "linked": false,
+      "native_clock_window": true,
+      "platform": "win32",
+      "product_same_open_proven": false,
+      "same_bytes_distinct_object_rejected": true,
+      "scope": "Q01_DISPOSABLE_WINDOWS_CLOCK_AND_OBJECT_ONLY",
+      "status": "HOLD_NO_LINK"
+    },
+    {
+      "acceptance": false,
+      "archive_sha256": "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032",
+      "authority": false,
+      "cleanup": true,
+      "decision": "HOLD_NO_LINK",
+      "dispatch": false,
+      "explicit_vfs": "win32",
+      "file_id_drift_rejected": true,
+      "generation_drift_rejected": true,
+      "image_sha256": "d6bb040cfa870a4d03143e1d4eb7b6ec883bc78da98f50c4273558128cc5ded8",
+      "platform": "win32",
+      "product_same_open_proven": false,
+      "product_vfs": false,
+      "raw_handle_alias_rejected": true,
+      "retry": false,
+      "same_file_separate_open_rejected": true,
+      "same_image_008": true,
+      "same_open_object_compared": true,
+      "scope": "synthetic_only",
+      "source_lf_sha256": {
+        "q01_same_open_win32_008.cpp": "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22",
+        "sqlite_same_open.hpp": "b9b00ae53fecb377e35ebec05677c7ff4988f5def9b9c9a15862be3b42fd399b",
+        "test_sqlite_same_open.cpp": "e5d77bbe285aafd75520e7ebb4185085d29ebb181903a1024f274ed0f9247457"
+      },
+      "sqlite": "3.50.4",
+      "sqlite_transaction": true,
+      "stage": "complete",
+      "status": "passed_synthetic_only",
+      "terminal_proven": false,
+      "unheld_transaction_rejected": true,
+      "vfs_drift_rejected": true,
+      "wrong_owner_rejected": true
+    },
+    {
+      "passed": 2,
+      "synthetic": true,
+      "status": "HOLD_SOURCE_SCOPE",
+      "accepted": false
+    },
+    {
+      "scope": "Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ",
+      "accepted": false,
+      "etw_started": false,
+      "original_host": false,
+      "same_object": true,
+      "same_handle_rejected": true,
+      "wrong_id_rejected": true,
+      "file_removed": true,
+      "image_sha256": "ba633c3dc99c47b4b6974e4891884e1d8191098618e386d037a6fcb39d7d2a5c",
+      "short_read": {
+        "returned_interval": [
+          3072,
+          4096
+        ],
+        "observed_bytes": 1024,
+        "unreturned_requested_bytes": 7168,
+        "returned_sha256": "038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068"
+      },
+      "source_join": {
+        "reason": "SYNTHETIC_READ_PAIR_ONLY",
+        "gate": "HOLD_NOT_ARMABLE",
+        "authenticated": false,
+        "accepted": false,
+        "retry": false,
+        "arm": false,
+        "stopEffect": "UNVERIFIED",
+        "stream": "eb2721b446154f7643d0eb4a3353e73f7f397d8516675f9d4e6057fb66dfd60f",
+        "count": 1,
+        "event_stream": "0387e6ac11b93e03fee12acd04dbc79ea575c02683e44cb30829d267a0d3406c",
+        "event_count": 2,
+        "actual_etl_read": false,
+        "source_proven": false,
+        "qualified": false,
+        "kernel_capture": false,
+        "qualified_bytes": null,
+        "observed_bytes": 1024,
+        "returned_interval": [
+          3072,
+          4096
+        ],
+        "unreturned_requested_bytes": 7168,
+        "returned_sha256": "038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068",
+        "event_source": "synthetic_wire_buffers",
+        "binding_source": "synthetic_sidecar"
+      },
+      "read_calls": 1,
+      "shared_cursor_at_eof": true,
+      "gate": "HOLD_SOURCE_SCOPE",
+      "qualified": false,
+      "kernel_capture": false,
+      "source_sha256": {
+        "q02_fixture_pair_r2.cpp": "7ab60e756a1a5d6f5a16ff8de4365029cb131c589a4771f1e33705042088ff86",
+        "q02_synthetic_pair_r1.cpp": "1b462d7ac89b1e944930f04fa49da295d65c2ca1da36d26a8d6721fed2e20b2b"
+      }
+    },
+    {
+      "acceptance": false,
+      "binary_sha256": "4d8c149edf625f37164ad90a8f07d5a5204857aad0056d3345872e0fc847cfda",
+      "callback_worker_fixture": true,
+      "comparison": {
+        "crossLanguage": true,
+        "decision": "HOLD",
+        "native": "not_run",
+        "passed": 50,
+        "qualified": false,
+        "regressions": {
+          "composition": {
+            "decision": "HOLD",
+            "native": "not_run",
+            "passed": 23,
+            "qualified": false,
+            "total": 23
+          },
+          "drain": {
+            "assertions": 216,
+            "matched": 10,
+            "rejected": 206,
+            "schedules": 120
+          },
+          "joined": {
+            "decision": "HOLD",
+            "native": "not_run",
+            "passed": 70,
+            "qualified": false,
+            "total": 70
+          },
+          "terminal": {
+            "decision": "HOLD",
+            "native": "not_run",
+            "passed": 59,
+            "qualified": false,
+            "total": 59
+          }
+        },
+        "scope": "synthetic"
+      },
+      "compiler": "msvc-x64",
+      "etw_started": false,
+      "frame_bytes": 272,
+      "frame_sha256": "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a",
+      "platform": "win32",
+      "scope": "synthetic_only",
+      "source_lf_sha256": "42abd94c604b0471b371a5ef51ac5254292d3c2b5b2786d3ecdd7ce39ab8cbf3",
+      "stage": "complete",
+      "status": "passed_synthetic_only",
+      "windows_context_fixture": true
+    },
+    {
+      "acceptance": false,
+      "binding_match": true,
+      "hash_engine": "Windows_CNG",
+      "history": "UNKNOWN",
+      "other_tick_rejected": true,
+      "platform": "win32",
+      "record_match": true,
+      "retry": false,
+      "scope": "synthetic_only",
+      "stage": "complete",
+      "state": "HOLD"
+    }
+  ],
+  "linux_synthetic_replay": {
+    "acceptance": false,
+    "file_detail": {
+      "acceptance": false,
+      "manifest_sha256": "cf5775daa665322039257fea7465a0fc3c271dbb1afd61c3f555639f3ee5f955",
+      "ordinary_handoff": {
+        "status": "not_run_windows_only"
+      },
+      "outer": {
+        "blocked_contenders": 6,
+        "busy_before_endpoint": true,
+        "etw_started": false,
+        "held_preserved": true,
+        "invalid_bindings_refused": 3,
+        "parked_reads": 3,
+        "production_writer_invoked": false,
+        "real_slot_touched": false,
+        "repeat_rejected": true,
+        "scoped_fixture_only": true,
+        "single_borrowed_writer_call": true,
+        "unverified_grant_did_not_mutate": true,
+        "wrong_pins_refused": 3
+      },
+      "platform": "linux",
+      "pwsh": "7.6.8",
+      "python": "3.12.16",
+      "scope": "synthetic_only",
+      "shared": {
+        "acceptance": false,
+        "cross_process_busy": 9,
+        "etw_started": false,
+        "fixture_only": true,
+        "lanes": 3,
+        "real_slot_touched": false,
+        "retained_lane_holds": 26,
+        "retained_lane_matches": 2,
+        "stale_scope": 9,
+        "synthetic_settlements": 2,
+        "unresolved_held_preserved": true,
+        "wrong_lane": 6
+      },
+      "terminal": {
+        "actual_etl_read": false,
+        "etw_started": false,
+        "fixture_only": true,
+        "immutable_scope_checked_at_three_ports": true,
+        "lease_drift_refused_before_read": true,
+        "malformed_pins_preserved_held": 5,
+        "matching_fixture_appended_settled": true,
+        "missing_terminal_preserved_held": true,
+        "production_terminal_bound": false,
+        "r3_cross_lane_holds": 54,
+        "r3_observations_not_terminal": 3,
+        "r3_vetoes": 18,
+        "unready_endpoint_prevented_reservation": true,
+        "verifier_denial_preserved_held": true,
+        "verifier_drift_preserved_held": true,
+        "verifier_evidence_drift_held": 3,
+        "wrong_attempt_preserved_held": true
+      },
+      "unittest": {
+        "passed": 46
+      }
+    },
+    "manifest_lf_sha256": "6cf790cb000a406b8fa72d0ffafdf2575e30bc3a091a40be662d963d2a1c7b0d",
+    "node": "v24.24.0",
+    "passed": {
+      "FILE": 46,
+      "Q01": 6,
+      "Q01:observation": 3,
+      "Q01:window": 6,
+      "Q02": 7,
+      "Q02:events": 7,
+      "Q02:source": 8,
+      "Q04": 49,
+      "Q04:prereg": 7,
+      "RT": 50
+    },
+    "platform": "linux",
+    "rt_cross_language": false,
+    "scope": "synthetic_only",
+    "sources": {
+      "dev": "7d4e454091955c7d6e49790a5aef5fae65bfae56",
+      "file": "a56be552ce14fc2be8f8a9f09b364993dfed620e"
+    },
+    "sqlite": "3.55.0",
+    "status": "passed_synthetic_only"
+  },
+  "independent_review": {
+    "result": "pass_in_synthetic_scope",
+    "reviewed": "Windows job, fixed source trees/manifest, 9 log JSON, dependencies and all production/acceptance false flags",
+    "defects_corrected": [
+      "RT context address separately pinned",
+      "Q04 isolated script import initialization",
+      "native probes now require verified DEV mirror"
+    ],
+    "no_pending_ci_regression": true
+  },
+  "subagents": {
+    "A": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "B": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "C": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "E": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "F": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "G": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model": "unverified",
+      "actual_effort": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "D": {
+      "executor": "root",
+      "subagent": false
+    }
+  },
+  "decision": "CONTINUE",
+  "product_fully_ready": false,
+  "product_next": "Wire R3 typed source and terminal interface to existing E2/R1 without commissioning test trust; continue q15/q16 and source/controller/provider wiring separately from protected original validation."
+}

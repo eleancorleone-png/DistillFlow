@@ -17,9 +17,15 @@
 
 只在 Linux 上使用 `python3 -B -I -S replay.py --linux-fixtures`。Linux 不运行原生 Windows 句柄交接，不能替代原机测试。两个平台都不会调用生产采集入口。Q04 仅执行既有临时 SQLite 合成事务和本地对账，Q01/Q02/RT 仅验证合成输入。
 
-成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。`Q01:window` 和 `Q02:events` 分别是时钟窗口、事件投影增量，保留原 `Q01`、`Q02` 两组回归；`Q01:observation` 检查既有 Q1WTEST1 观测封套和终态对象约束。RT 运行固定 JS 适配器夹具（`rt_cross_language=false`）；不要求安装编译器，也不代表完成 C++ 跨语言检查。不同组的测试方法、断言与夹具不要相加。
+成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。`Q01:window` 和 `Q02:events` 分别是时钟窗口、事件投影增量，保留原 `Q01`、`Q02` 两组回归；`Q01:observation` 检查既有 Q1WTEST1 观测封套和终态对象约束。`Q02:source` 检查合成读事件与返回区间，`Q04:prereg` 只做登记前比对，必须保留 `UNKNOWN/HOLD` 且未登记。RT 运行固定 JS 适配器夹具（`rt_cross_language=false`）；不要求安装编译器，也不代表完成 C++ 跨语言检查。不同组的测试方法、断言与夹具不要相加。
 
 失败时查看 `failed_stage`：`dependency:*` 指向已有运行工具或版本，`scratch` 指向临时目录，`manifest:file` 表示内层 FILE 清单与外层固定输入不一致，`identity` 指向检出，`input` 指向固定文件，`manifest` 指向清单或版本，具体组名指向首次失败的测试。停止并排查该组，不能自动重放。输出仅用于现有私有 AEM。源文件均按 LF 核验，固定输入字节被复制到一次性目录执行。正常结束或异常时尝试清除本次临时目录；强制退出后，确认无子进程残留再清理本次 `df2-*` 目录。不会修改两个源码检出，无需生产回滚。
+
+## GitHub 托管 Windows 专项
+
+现有 `w07-r4-windows-replay.yml` 的 stage 步骤在核验清单后调用 `python -B -I -S ./offline-replay/replay.py --stage-hosted-native`。此模式仅供该仓库指定分支首次 push 运行的 GitHub 托管 Windows x64 作业使用，不是原机命令。它核对两个检出的提交、树、文件及 FILE 内层摘要，将验证过的 DEV 字节一次性放到新目录 `r6-native/dev`。已有目标、文件变动或摘要不符时退出失败，不覆盖、不降级为从原检出启动。输出 `staged_synthetic_sources_only` 只说明源码已就绪，`executed=false`。
+
+工作流接着在该目录单独执行 Q01 时钟与 SQLite、Q02 元数据与短读、RT 跨语言和 Q04 CNG。专项使用托管环境已有的 x64 MSVC、Windows SDK；Q01 SQLite 另需 CI 在独立步骤提供 `sqlite-amalgamation-3500400.zip`（SHA256 `1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032`）。其入口还校验两份源码的 SHA3-256。复现器本身不下载、不安装；普通离线入口不需要该 ZIP 或编译器。专项失败查对应步骤的退出码和 JSON，不得将普通复现或源码就绪当作专项已通过。镜像随一次性 runner 清除，不向原机复制托管构建目录。
 
 ## 仅集成人员使用
 
