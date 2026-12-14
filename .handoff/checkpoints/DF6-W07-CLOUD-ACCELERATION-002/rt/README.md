@@ -21,3 +21,15 @@ g++ -std=c++17 -Wall -Wextra -Werror -pedantic test-passive-export.cxx -o /tmp/d
 ```
 
 The optional Windows C++ build additionally exercises the shim against an in-memory native structure; it neither opens a session nor collects events. The unified Windows replay does not require a C++ compiler. GUID field order follows the [Windows GUID definition](https://learn.microsoft.com/en-us/windows/win32/api/guiddef/ns-guiddef-guid).
+
+### Windows synthetic C++ → Node check (R4)
+
+In an [x64 MSVC developer prompt](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) with a Windows SDK, Python 3.10+ and the replay's Node runtime available, run from this directory in the full pinned dev tree:
+
+```text
+python -B -I -S replay-compiled-frame.py
+```
+
+No compiler is required by the separate ordinary replay. This optional check verifies LF-normalized digests for the C++ probe, both headers, Node test and frame adapter before compiling the in-memory probe alone, not the callback implementation. Keep the full pinned tree for the Node suite’s other dependencies. It compares the Windows context shim with the portable exporter before handing **272 unchanged bytes** to the existing Node suite. A zero exit and `status=passed_synthetic_only` require `windows_context_fixture=true` on Windows and `comparison.crossLanguage=true`. Do not add these 50 cases to the ordinary suite count. No session, worker, ETW provider, or real terminal is opened or verified. The comparison remains `native=not_run`, `HOLD`, unqualified; only the synthetic executable ran. The compiler output is temporary; failure identifies the stage and, for child-process errors, returns the exit code and a diagnostic digest without publishing raw logs.
+
+On Linux, `python -B -I -S replay-compiled-frame.py --linux-fixtures` uses g++ and checks the same frame, without compiling or claiming the Windows context.

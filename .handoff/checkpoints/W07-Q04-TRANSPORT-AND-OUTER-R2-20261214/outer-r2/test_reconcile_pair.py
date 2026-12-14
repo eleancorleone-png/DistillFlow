@@ -18,6 +18,24 @@ from admission_journal import SyntheticJournal
 from reconcile_pair import fixture_pair_reference, reconcile_pair
 
 
+def outer_commit_probe(path):
+    """Exercise the OS lock, not the parent's in-process SQLite lock table."""
+    with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0.0)) as db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("INSERT INTO received SELECT lineage, wire FROM prearm").rowcount != 1:
+            raise AssertionError("missing synthetic prearm")
+        try:
+            db.commit()
+        except sqlite3.OperationalError as exc:
+            code = getattr(exc, "sqlite_errorcode", None)
+            # Keep the existing Python 3.10 fallback for SQLITE_BUSY only.
+            if not (str(exc) == "database is locked" if code is None else
+                    (code & 0xff) == sqlite3.SQLITE_BUSY):
+                raise
+            db.rollback()
+            raise SystemExit(43)
+
+
 class Pair(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -44,8 +62,8 @@ class Pair(unittest.TestCase):
             issuer_state=inner, authority=False, dispatch=False, retry=False,
             qualification=False, permits_registration=False, listener_allowed=False))
 
-    def child(self, target, code):
-        child = mp.get_context("spawn").Process(target=target, args=(self.store, self.p))
+    def child(self, target, code, *args):
+        child = mp.get_context("spawn").Process(target=target, args=args or (self.store, self.p))
         try:
             child.start()
             child.join(15)
@@ -149,6 +167,40 @@ class Pair(unittest.TestCase):
             self.check("LOCAL_PAIR_READBACK_ONLY", "PREARMED_UNRESOLVED", "HOLD_READY")
         self.assertEqual(attempted, [True])
         self.assertEqual(self.journal.record_mock_receipt(self.pin)["reason"], "MOCK_RECEIPT_ONLY")
+
+    def test_spawned_writer_blocked_only_during_unicode_pair_read(self):
+        # Preserve the ordinary fixture as a separate negative control. The
+        # nested directory exercises URI escaping and Windows wide paths.
+        root = self.root / "合成 # %23"
+        root.mkdir()
+        store, pins = fixture.setup(root)
+        self.assertEqual(pins, self.p)
+        journal = SyntheticJournal(root)
+        journal.provision_fixture()
+        self.assertEqual(journal.record_prearm(self.pin)["reason"], "LOCAL_MARKER_ONLY")
+        before = {p.name: p.read_bytes() for p in root.iterdir()}
+        self.assertEqual(set(before), {journal._path.name, Path(store.path).name})
+        read = issuer.reconcile
+
+        def while_held(s, p):
+            self.child(outer_commit_probe, 43, journal._path)
+            return read(s, p)
+
+        with patch.object(issuer, "reconcile", side_effect=while_held) as nested:
+            self.check("LOCAL_PAIR_READBACK_ONLY", "PREARMED_UNRESOLVED", "HOLD_READY",
+                       scratch=root, store=store)
+            nested.assert_called_once_with(store, pins)
+        self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir()})
+
+        # A fresh positive control distinguishes exclusion from a permanently
+        # unwritable fixture. This writes a mock receipt, never a real effect.
+        self.child(outer_commit_probe, 0, journal._path)
+        self.check("LOCAL_PAIR_READBACK_ONLY", "RECEIVED_UNRESOLVED", "HOLD_READY",
+                   scratch=root, store=store)
+        self.check("LOCAL_NO_MATCH_NOT_ABSENCE")
+        # Windows normally refuses rename while a SQLite handle is still open.
+        for path in (journal._path, Path(store.path)):
+            path.rename(path.with_suffix(".closed")).rename(path)
 
     def test_outer_wal_cannot_guarantee_shared_rollback_lock(self):
         self.prearm()
