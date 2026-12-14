@@ -9,7 +9,7 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 R10="daae82d0119e702f6a9d6d195bc06dd5c5f6aa6d1131c24ee39b7cff30a4f565"
-MANIFEST="045110ecb9d8825c2fec86b97b82ef87dca93bc7c2cd7fd5f3385f78c76a305c"
+MANIFEST="e48402563cfbdf612d3be8c54650c1abd888eb676a13f14d658e2a038e85ea88"
 REPLAY="072b52a74ff366d10dade670386d60dfea27ab6a672f9bb599b6e3e5eb4d9f44"
 
 def load():

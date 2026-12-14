@@ -1,6 +1,6 @@
 {
   "dev": {
-    "commit": "c78316f125848cb6bb3398e0942e05bec3cae666",
+    "commit": "ed90baaa0ed29be6557236329e76bf74f9d1056c",
     "sha256": {
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/callback-tail-win.h": "29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/joined-passive-export.h": "4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004",
@@ -9,8 +9,8 @@
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-native-frame.cjs": "d71c583e6ebc6af3ae4b4480ad673e0961d1f09f8e58fd7a28a9fe3b70d1ed69",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-native-frame.h": "0cc9f049c2ed17d8bac4598285b82b91892d8352da65fa31f107653b67ae0963",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-snapshot.cjs": "0ee4514515c447a9c3791ff3a9fc2bf59389d85a6bf00ff9bb87480d3ca7093f",
-      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/replay-compiled-frame.py": "d0b213f0c627af97384cc325d674645e6fe66be8e8fc6acfeb83ee003b3c68bc",
-      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/tail-endpoint.py": "351076812d0162e4d3e9711a14d85dd1ce04677a7b87138349e11d5776593d2b",
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/replay-compiled-frame.py": "e9fca37640e66bd32b4eccfceb0e97305b89857e14468de03c3abc309112927f",
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/tail-endpoint.py": "e8543673dff31bb5eeba979e4e971d63be96838ce906459cc07b4fedf7d3fbe2",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/terminal-lifecycle-win.h": "11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-passive-export.cxx": "8a6b8bcfa68318467f7ad79a97941afa2f2bb487127ba23cee587039e0801a4a",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-passive-lifecycle.cxx": "6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482",
@@ -108,7 +108,7 @@
       ".handoff/model-tools/q04-nc05-release-selector-r1/test_nc05_release.py": "2e6180ec9605e5b77c01d3b2b26fc4f551074139417c630e4930bfa50ce017c4",
       ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
     },
-    "tree": "e6c04087784f51dc0e46a964557287a6dd7dfea4"
+    "tree": "b2d14a358d9753fff72d7ebfdf6c4ca563e23159"
   },
   "file": {
     "commit": "b030c717e62d0ffa2e43b6eb7264013f210aa19e",

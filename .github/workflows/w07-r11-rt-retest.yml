@@ -1,0 +1,83 @@
+name: W07 R11 targeted RT fix and rebuilt fixed sources
+on:
+  push:
+    branches: [personal/w07-r4-windows-replay]
+    paths: ['.github/workflows/w07-r11-rt-retest.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-r4-windows-replay' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact archived replay entry
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: archive
+          persist-credentials: false
+      - name: Check out exact DEV inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ed90baaa0ed29be6557236329e76bf74f9d1056c
+          path: dev
+          persist-credentials: false
+      - name: Check out exact FILE inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b030c717e62d0ffa2e43b6eb7264013f210aa19e
+          path: file
+          persist-credentials: false
+      - name: Verify standard Windows host and replay inputs
+        id: stage
+        shell: pwsh
+        run: |
+          if (!$IsWindows -or $env:RUNNER_ARCH -cne 'X64' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') {
+            throw 'NOT_STANDARD_HOSTED_WINDOWS_X64'
+          }
+          $ErrorActionPreference = 'Stop'
+          $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
+          $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
+          if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
+          if ($manifest -ine 'e48402563cfbdf612d3be8c54650c1abd888eb676a13f14d658e2a038e85ea88') {
+            throw 'REPLAY_MANIFEST_HASH_MISMATCH'
+          }
+          Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
+          [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
+          python -B -I -S ./offline-replay/replay.py --stage-hosted-native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and recheck deterministic R11 source-only package
+        id: source_pack
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python -B -I -S ./offline-replay/candidate_pack_r11.py --export
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -I -S ./offline-replay/candidate_pack_r11.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish only the verified R11 source ZIP
+        if: ${{ !cancelled() && steps.source_pack.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W07-R11-RT-fixed-source-zip
+          path: w07-r11-candidate-sources.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Run RT callback tail and owned listener candidates
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --lifecycle-fixture || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --tail-fixture || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --owner-fixture || exit /b 5
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --supervised-owner || exit /b 5

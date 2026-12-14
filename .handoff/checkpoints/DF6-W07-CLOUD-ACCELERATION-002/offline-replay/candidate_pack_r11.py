@@ -11,12 +11,12 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 HERE=Path(__file__).resolve().parent
 DEST=HERE.parent/"w07-r11-candidate-sources.zip"
-MANIFEST="045110ecb9d8825c2fec86b97b82ef87dca93bc7c2cd7fd5f3385f78c76a305c"
+MANIFEST="e48402563cfbdf612d3be8c54650c1abd888eb676a13f14d658e2a038e85ea88"
 REPLAY="072b52a74ff366d10dade670386d60dfea27ab6a672f9bb599b6e3e5eb4d9f44"
-ARCHIVE="dcf3615e5495bcce1cdf8d3a4fddfb581446ba71e83b63bc861abcb99283b805"
+ARCHIVE="751c710e0487c181c4f1cf11a364da4a9eb0f677f6d26d4d269fda741ef16b93"
 EXTRAS={
     "candidate_lifecycle_r10.py": "daae82d0119e702f6a9d6d195bc06dd5c5f6aa6d1131c24ee39b7cff30a4f565",
-    "candidate_lifecycle_r11.py": "9d2dc837c45d1cece7beead5fdabe4b852c85f30e1c106cc25b842d9b3371acc",
+    "candidate_lifecycle_r11.py": "163ee0cea9e554946837502a807e6b107b331f947c3923e47389a0e63dc9d503",
 }
 MAX_ITEM=1024*1024
 MAX_ZIP=16*1024*1024
