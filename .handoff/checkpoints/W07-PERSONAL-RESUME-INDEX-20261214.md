@@ -168,3 +168,5 @@
 - [Q03 FILE one approved retry](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/retry-result.json): inherited sibling 4663 matched; native process exited at the deadline guard before any ETW start because .NET 11 and Win32 clocks diverged. Original-host clock-only fix validated; no capture rerun. Audit restored, shared reservation preserved without settlement.
 
 - [Q03 FILE real parent-to-native no-effect rehearsal](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/native-no-effect-receipt.json): accepted same-clock valid deadline, rejected expired/oversized/malformed inputs on original Windows, and left the previous held project slot and audit state unchanged; no capture.
+
+- [Q03 FILE prior lease reconciled as verified non-dispatch](./DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/no-dispatch-settlement-receipt.json): same journal kept both reservation and settlement; current next image passed staged no-effect preflight. No new attempt authorized or started.
