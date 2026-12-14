@@ -182,3 +182,5 @@
 - [Shared-slot migration R3 parked broker trial](DF6-W07-SHARED-SLOT-MIGRATION-R3/engineering-receipt.json): original Windows verified all-or-nothing parked routing and fail-closed pre-commit interruption. The old launch context is effectively Administrator and no effective AppLocker EXE collection exists. No system isolation or live cutover performed.
 
 - [Old shared slot fenced at its actual cooperative entry](DF6-W07-SHARED-SLOT-MIGRATION-R3/old-slot-fence-receipt.json): exact legacy anchor open returned Win32 5 on original Windows after setting read-only; preserved journal bytes verify unchanged. This is not OS-level direct-native fencing; new slot remains parked.
+
+- [Q03 FILE 终态作用域与证明字段回归](https://github.com/eleancorleone-png/DistillFlow/blob/11b024b3da7465668a1ccba80f0cd5c0aac17361/personal/w07-q03-file-greenfield-r1/file-terminal-scope-fixture-receipt.json)：三个端口共用不可变作用域，五个无效证明字段用例均保留原 HELD。Linux 夹具使用现有 R1 日志逻辑，仅替换 Windows 打开函数；没有原机实测、真实端点绑定、切槽、采集或验收。
