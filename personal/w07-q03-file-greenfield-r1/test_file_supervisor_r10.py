@@ -132,11 +132,11 @@ class SupervisorTests(unittest.TestCase):
         self.check_closed()
 
 
-def run_once():
+def run_once(*, expected_owner=None):
     """Installed candidate: no test suite, injected faults or deliberate kills."""
     seed = TerminalTest()
     seed.setUp()
-    with role.SyntheticFileSupervisor(seed.assembly) as supervisor:
+    with role.SyntheticFileSupervisor(seed.assembly, expected_owner=expected_owner) as supervisor:
         started = supervisor.status()
         health = supervisor.health()
         ready = supervisor.status()
@@ -150,10 +150,14 @@ def run_once():
     if not (supervised and healthy and stopped and final["reaped"]
             and final["verified_signatures"] == 12):
         raise role.Hold("FILE_ROLE_CYCLE_INCOMPLETE")
-    return {"passed":1, "scope":"synthetic_only", "status":"HOLD_UNCOMMISSIONED",
+    report = {"passed":1, "scope":"synthetic_only", "status":"HOLD_UNCOMMISSIONED",
             "supervised":supervised, "health":healthy, "stopped":stopped,
             "reaped":final["reaped"], "verified_signatures":final["verified_signatures"],
             "accepted":False, "protected_provider_bound":False, "retry":False}
+    if expected_owner is not None:
+        report.update({k:final[k] for k in ("identity_backend","same_principal",
+                                            "identity_checks","compare_requests")})
+    return report
 
 
 if __name__ == "__main__":

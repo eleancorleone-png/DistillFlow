@@ -236,3 +236,15 @@ class FileSupervisor:
 
 class SyntheticFileSupervisor(FileSupervisor):
     """Fixture only: require the SAME principal; never protected or independent."""
+
+    def __init__(self, assembly, *, expected_owner=None):
+        super().__init__(assembly)
+        self._expected_owner = expected_owner
+
+    def _check_worker(self):
+        super()._check_worker()
+        if self._expected_owner is not None and (
+                self._observed.backend != "win32_token_user"
+                or self._observed.owner != self._expected_owner
+                or self._observed.worker.instance[2] != self._expected_owner.instance[2]):
+            raise Hold("FILE_ROLE_SERVICE_OWNER_CHANGED")
