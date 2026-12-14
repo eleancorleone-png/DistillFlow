@@ -21,7 +21,7 @@ def probe():
     from test_file_original_custody import OriginalCustody, Hold, p, patch, nullcontext
     from file_original_custody import RetainedStop, HeldOriginal
     from file_r3_bridge import ControllerTransfer, Sink
-    from test_file_terminal_r1 import TerminalTest, Ports, Cut, Role
+    from test_file_custody_readback import isolated_comparison
     from dataclasses import replace
 
     lib = c.CDLL(str(Path.cwd() / LIB))
@@ -116,17 +116,12 @@ def probe():
                                holder_pin=recorded)
         case.assertEqual(result.bundle, case.expected_bundle)
         case.assertTrue(assembly_reader.closed)
-        # Reuse the isolated test ports; never load a real signer, verifier
-        # install, enrollment or proof source. R1 still refuses settlement.
-        verifier = TerminalTest()
-        verifier.cut = Cut(p(50), p(51), Role(p(52), p(53), p(54), p(55)),
-                           Role(p(56), p(57), p(58), p(59)))
-        verifier.ports = Ports(result, verifier.cut)
-        envelope = verifier.make().verify_once(result)
-        case.assertEqual(verifier.ports.log, ["current", "terminal", "readback", "current"])
-        verifier.ports.log.clear()
-        case.assertIs(verifier.make().confirm_once(result, envelope), True)
-        case.assertEqual(verifier.ports.log, ["current", "terminal", "readback", "current"])
+        # A separate fixture process receives the actual E2 assembly and
+        # exercises independently held raw role records and both current files.
+        # Public test seeds only. A comparison is not authority to settle R1.
+        envelope = isolated_comparison(result)
+        case.assertEqual(envelope, result.for_r1(bytes.fromhex(envelope["terminal_proof"]),
+                                                 bytes.fromhex(envelope["protected_original_readback"])))
     finally:
         if not case.doCleanups():
             raise RuntimeError("ordinary-file cleanup failed")
@@ -231,6 +226,7 @@ def main():
     report.update(source_sha256=BASE, candidate_sha256=changed, platform=sys.platform,
                   writer_linked=os.name=="nt", writer_started=False, ordinary_only=True,
                   e2_assembled=True, synthetic_terminal_compared=True, protected_provider_bound=False,
+                  isolated_proof_worker=True, held_role_records=2, held_current_records=2,
                   etw_started=False, acceptance=False)
     print(json.dumps(report, sort_keys=True))
 
