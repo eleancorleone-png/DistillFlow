@@ -18,3 +18,5 @@
 更新：[Q01 五项构建原件恢复](./W07-Q01-FIVE-ORIGINAL-RECOVERY-20261214.json)。五项历史摘要全部匹配；原件仅进入私人 AEM。未编译或链接，实际后端资格仍待验证。
 
 本轮：[Q01 原机语法检查、Q02/Q04 登记进度、Q03 离线事务中断](./W07-FOUR-LANE-NATIVE-SYNTAX-AND-REGISTRATION-20261214.json)。未链接、未采集、未登记和未验收。
+
+更新：[Q04 首次登记与六接口闭合清单 R4b](./W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/README.md)。离线夹具 22 项冷审复跑通过；真实登记和提供方接入仍 HOLD。

@@ -1,0 +1,91 @@
+{
+  "schema": "df.w07.q04.gap-closure.preparation.r4b",
+  "scope": "personal edition, offline synthetic only",
+  "fixture_artifact_sha256": {
+    "preparation.py": "49f334b69fcf726f4a953d44dd4991bafe40e2926dfabe82fabe379394748d4f",
+    "test_preparation.py": "b1db1b83df0d52a1d8e73f1156af348ae1af61f1551dbef83eecd55c720793e0"
+  },
+  "classification": "not a live import packet, no native calls",
+  "baseline": "a34433175d88e36a6beffa329786fb4d271d53d7",
+  "test_count": 22,
+  "tests": "implementation run and independent cold rerun pass",
+  "live": {
+    "enrollment_bound": 0,
+    "enrollment_required": 5,
+    "production_provider_bound": 0,
+    "production_provider_required": 6,
+    "original_prior_state": "unknown",
+    "build": "not_run",
+    "provisioned": false,
+    "started": false,
+    "personal_acceptance": false
+  },
+  "obligations": {
+    "STAGE": [
+      "provider_origin_and_operation",
+      "executor_primary_user_and_restricting_sid",
+      "issuer_identity_and_trust_anchor",
+      "observer_principal_and_sink_owner",
+      "stager_identity_and_provision_scope"
+    ],
+    "REVIEWS": [
+      "token_job_handle_and_image_policy",
+      "closed_binary_and_loader_manifest",
+      "independent_review_native_provider"
+    ],
+    "PORTS": [
+      "df_q04_k_claim_capture_once_context_r1",
+      "df_q04_k_verify_capture_origin_context_r1",
+      "df_q04_ovl_claim_existing_transport_r1",
+      "df_q04_read33_acquire_verified_lease_r1",
+      "df_q04_read33_confirm_verified_lease_r1",
+      "df_q04_read33_consume_and_read_r2"
+    ]
+  },
+  "history": {
+    "caller_status_does_not_establish_authoritative_terminal": true,
+    "expected_origin": "outer durable intake with explicit covered scope, latest independently known reference, revocation reference, exact original attempt or authenticated no-prior decision",
+    "fixture_check": "local structural digest binds scope, named obligation and literal reference; explicit revocation-head reference required; no authentication"
+  },
+  "stages": [
+    "read_authoritative_scope_and_original_history",
+    "freeze_and_review_exact_release",
+    "prepare_exact_identity_and_provider_registration",
+    "separate_provision_of_new_isolated_objects",
+    "independent_seal_of_created_objects",
+    "bind_and_verify_real_ports_without_stubs",
+    "separate_scoped_run_decision"
+  ],
+  "references": {
+    "original_registered_metadata": "personal/w07-cloud-mainline-final-r1/q04-original-readiness-r2/registered_preflight.py",
+    "enrollment_template": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05-personal-enrollment-request-r1.json",
+    "native_last_boundary": "personal/w07-q04-cloud-boundary-r2/evidence.json"
+  },
+  "provider_inventory": {
+    "files_checked": 39,
+    "k": 2,
+    "transport": 1,
+    "w": 3,
+    "native_provider_bound": 0,
+    "existing_future_audit": "personal/w07-q04-cloud-boundary-r2/release-inventory/release_inventory.py"
+  },
+  "reuse": {
+    "provider": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_release.py",
+    "executor": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_native_fixed_port_r1.h",
+    "issuer": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_trusted_registration_read_lease_r1.h",
+    "observer_custody": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_readiness.py",
+    "stager": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05-personal-enrollment-request-r1.json",
+    "history_reconcile": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py"
+  },
+  "next_real_dependencies": [
+    "Authorized authoritative outer intake coverage and current trusted registry/revocation readback; never infer no prior from an empty local ledger",
+    "Exact reviewed installation-free release/controller/loader catalog and explicit NC05-only scope",
+    "Five current enrollment identity/provider bindings from issued private evidence; roles and rights evidenced by actual holders; no retired role reuse",
+    "After separate provisioning and the independent same-object seal, real K(2), transport(1), W(3) slots; exact no-stub link and separately scoped trial only after such records exist"
+  ],
+  "native_api_docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights"
+  ]
+}
