@@ -137,3 +137,8 @@
 ### Q03 FILE: original-Windows closure link and endpoint preflight
 
 [Engineering receipt](DF6-W07-Q03-FILE-SPRINT-R1/engineering-receipt.json). Exact observer/keeper/carrier plus the new composition linked to an AMD64 inspection image with no entry point on original Windows, not loaded or run. Read-only AccessCheck rejects the existing synthetic scratch as a production custody boundary. Post-verification E1 continuity join and dual-object E2 custody assembler were tested with offline fixtures; no live roles bound, no ETW, no frozen gate close.
+
+
+### Q03 FILE: isolated writer diagnostic ready to review
+
+[Build and audit preflight](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1/engineering-receipt.json). Strict sequential single-marker candidate compiled/linked on original Windows but never started. Original host machine-wide File System success auditing was off. No actual 4663 consulted, no writer identity or frozen acceptance; any audit/SACL changes and diagnostic launch require specifically bounded approval.

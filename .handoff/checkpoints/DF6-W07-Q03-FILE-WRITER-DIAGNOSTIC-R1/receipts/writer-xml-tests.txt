@@ -1,0 +1,11 @@
+test_expected_observation_dedup (test_writer_event_projection.Probe.test_expected_observation_dedup) ... ok
+test_no_event (test_writer_event_projection.Probe.test_no_event) ... ok
+test_same_record_conflicts (test_writer_event_projection.Probe.test_same_record_conflicts) ... ok
+test_scope_and_fields (test_writer_event_projection.Probe.test_scope_and_fields) ... ok
+test_two_principals_never_certifies_one (test_writer_event_projection.Probe.test_two_principals_never_certifies_one) ... ok
+test_unmatched_lifetime (test_writer_event_projection.Probe.test_unmatched_lifetime) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

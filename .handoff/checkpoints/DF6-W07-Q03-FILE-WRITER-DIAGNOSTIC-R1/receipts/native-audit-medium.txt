@@ -1,0 +1,5 @@
+audit_query_exit=1314
+security_log_metadata_readable=false
+security_events_read=false
+capture_started=false
+audit_or_acl_changed=false

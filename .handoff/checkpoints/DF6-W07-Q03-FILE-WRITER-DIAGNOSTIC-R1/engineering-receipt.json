@@ -1,0 +1,16 @@
+{
+  "task":"DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1",
+  "source_tip":"8ecf1ae5558038e0ec605bc3178f7c587e2c1b04",
+  "diagnostic_recipe":"One strict sequential FILE session; one process-scoped project provider and one synthetic marker only, STOP once on the exact returned handle, no authority promotion.",
+  "strict_candidate_native":{"sdk":"10.0.22621.0","amd64_pe":true,"compile_link_exit":0,"image_bytes":53248,"image_sha256":"dbdee9198d6042f7c88933669e78f7e3812e6942c4c0ae0d9a79923504f0fe31","executed":false},
+  "file_system_machine_success_audit":false,
+  "security_channel_enabled":true,
+  "per_user_or_leaf_override_verified":false,
+  "actual_security_events_read":false,
+  "projection_tests":6,
+  "actual_writer":"WRITER_UNVERIFIED",
+  "test_acl_or_audit_policy_changed":false,
+  "live_etw":false,
+  "personal_acceptance":false,
+  "frozen_gates_closed":[]
+}
