@@ -48,7 +48,7 @@ FILES = {
         admission_journal.py test_admission_journal.py test_cross_process.py
         test_reconcile_attempt.py reconcile_pair.py test_reconcile_pair.py
     """) + group(MT + "/q04-nc05-native-fixed-entry-r1", "nc05_consume.py test_nc05_consume.py")
-    + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py")
+    + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
@@ -228,6 +228,7 @@ def main(report):
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
         check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
+        check("Q01:observation", dev, py + [Q01 + "/test_terminal_observation.py"])
         check("Q02", dev, py + [Q02 + "/test_pair_join.py"])
         check("Q02:events", dev, py + [Q02 + "/test_event_join.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])

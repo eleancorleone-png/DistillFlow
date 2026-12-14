@@ -1,0 +1,334 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-005",
+  "baseline_archive": "85f48ce20a658c6bf264201d22c3769a9f045e8e",
+  "source_refs": {
+    "dev": "7d45da41c5a780abc6612170872b3654de5b7d37",
+    "file": "f0e5d9ec79067b40e160196c7d5cac5e09223c6f",
+    "rt_initial": "f730c30bd51e458b1afe039778ff880b8add87bb"
+  },
+  "run": {
+    "workflow_sha": "d56fadc41d1d2405f03d1402d1a17d45165233b6",
+    "run_id": 49402044180,
+    "job_id": 152054205114,
+    "status": "completed",
+    "conclusion": "success",
+    "observations": [
+      {
+        "platform": "Win32NT",
+        "runner": "github-hosted",
+        "arch": "X64",
+        "manifest": "baefd31cdff67b67286f64f4288249cf66a4e3132595aa9640bb90c69bedab76",
+        "acceptance": false,
+        "live_capture": false
+      },
+      {
+        "acceptance": false,
+        "file_detail": {
+          "acceptance": false,
+          "manifest_sha256": "24f13cec31e7753bf038a57d8724aeb85d5d769cd32f4b6f3feb38bf32914c95",
+          "ordinary_handoff": {
+            "different_same_content_object_rejected": true,
+            "digest_matches": true,
+            "etw_started": false,
+            "fresh_cursor": true,
+            "observer_enrolled": false,
+            "ordinary_file_only": true,
+            "producer_cursor_unchanged": true,
+            "read_only": true,
+            "same_object": true,
+            "same_process_rejected": true
+          },
+          "outer": {
+            "blocked_contenders": 6,
+            "busy_before_endpoint": true,
+            "etw_started": false,
+            "held_preserved": true,
+            "invalid_bindings_refused": 3,
+            "parked_reads": 3,
+            "production_writer_invoked": false,
+            "real_slot_touched": false,
+            "repeat_rejected": true,
+            "scoped_fixture_only": true,
+            "single_borrowed_writer_call": true,
+            "unverified_grant_did_not_mutate": true,
+            "wrong_pins_refused": 3
+          },
+          "platform": "win32",
+          "pwsh": "7.6.10",
+          "python": "3.12.10",
+          "scope": "synthetic_only",
+          "shared": {
+            "acceptance": false,
+            "cross_process_busy": 9,
+            "etw_started": false,
+            "fixture_only": true,
+            "lanes": 3,
+            "real_slot_touched": false,
+            "retained_lane_holds": 26,
+            "retained_lane_matches": 2,
+            "stale_scope": 9,
+            "synthetic_settlements": 2,
+            "unresolved_held_preserved": true,
+            "wrong_lane": 6
+          },
+          "terminal": {
+            "actual_etl_read": false,
+            "etw_started": false,
+            "fixture_only": true,
+            "immutable_scope_checked_at_three_ports": true,
+            "lease_drift_refused_before_read": true,
+            "malformed_pins_preserved_held": 5,
+            "matching_fixture_appended_settled": true,
+            "missing_terminal_preserved_held": true,
+            "production_terminal_bound": false,
+            "r3_cross_lane_holds": 54,
+            "r3_observations_not_terminal": 3,
+            "r3_vetoes": 18,
+            "unready_endpoint_prevented_reservation": true,
+            "verifier_denial_preserved_held": true,
+            "verifier_drift_preserved_held": true,
+            "verifier_evidence_drift_held": 3,
+            "wrong_attempt_preserved_held": true
+          },
+          "unittest": {
+            "passed": 40
+          }
+        },
+        "node": "v22.23.5",
+        "passed": {
+          "FILE": 40,
+          "Q01": 6,
+          "Q01:observation": 3,
+          "Q01:window": 6,
+          "Q02": 7,
+          "Q02:events": 7,
+          "Q04": 49,
+          "RT": 50
+        },
+        "platform": "win32",
+        "rt_cross_language": false,
+        "scope": "synthetic_only",
+        "sources": {
+          "dev": "7d45da41c5a780abc6612170872b3654de5b7d37",
+          "file": "f0e5d9ec79067b40e160196c7d5cac5e09223c6f"
+        },
+        "sqlite": "3.49.1",
+        "status": "passed_synthetic_only"
+      },
+      {
+        "accepted": false,
+        "authority": false,
+        "cleanup": true,
+        "db_object_observed": false,
+        "envelope": "Q1WTEST1",
+        "held_object_verified": true,
+        "linked": false,
+        "native_clock_window": true,
+        "platform": "win32",
+        "product_same_open_proven": false,
+        "same_bytes_distinct_object_rejected": true,
+        "scope": "Q01_DISPOSABLE_WINDOWS_CLOCK_AND_OBJECT_ONLY",
+        "status": "HOLD_NO_LINK"
+      },
+      {
+        "passed": 2,
+        "synthetic": true,
+        "status": "HOLD_SOURCE_SCOPE",
+        "accepted": false
+      },
+      {
+        "scope": "Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ",
+        "accepted": false,
+        "etw_started": false,
+        "original_host": false,
+        "same_object": true,
+        "same_handle_rejected": true,
+        "wrong_id_rejected": true,
+        "file_removed": true,
+        "image_sha256": "3e6a0df7d5d703a71d8d0748da54a18c568d4b6832c9ce7c62178fc309c4e3e5",
+        "short_read": {
+          "returned_interval": [
+            3072,
+            4096
+          ],
+          "observed_bytes": 1024,
+          "unreturned_requested_bytes": 7168,
+          "returned_sha256": "038943d86a76c5d1eb5c21082cba5b650913b270560565a5900c6673ddaea068"
+        },
+        "read_calls": 1,
+        "shared_cursor_at_eof": true,
+        "gate": "HOLD_SOURCE_SCOPE",
+        "qualified": false,
+        "kernel_capture": false,
+        "source_sha256": {
+          "q02_fixture_pair_r2.cpp": "7ab60e756a1a5d6f5a16ff8de4365029cb131c589a4771f1e33705042088ff86",
+          "q02_synthetic_pair_r1.cpp": "1b462d7ac89b1e944930f04fa49da295d65c2ca1da36d26a8d6721fed2e20b2b"
+        }
+      },
+      {
+        "acceptance": false,
+        "binary_sha256": "758fc75bda225d5332e29176003c69160f039460134509f5cb8199d3f3bb3e76",
+        "callback_worker_fixture": true,
+        "comparison": {
+          "crossLanguage": true,
+          "decision": "HOLD",
+          "native": "not_run",
+          "passed": 50,
+          "qualified": false,
+          "regressions": {
+            "composition": {
+              "decision": "HOLD",
+              "native": "not_run",
+              "passed": 23,
+              "qualified": false,
+              "total": 23
+            },
+            "drain": {
+              "assertions": 216,
+              "matched": 10,
+              "rejected": 206,
+              "schedules": 120
+            },
+            "joined": {
+              "decision": "HOLD",
+              "native": "not_run",
+              "passed": 70,
+              "qualified": false,
+              "total": 70
+            },
+            "terminal": {
+              "decision": "HOLD",
+              "native": "not_run",
+              "passed": 59,
+              "qualified": false,
+              "total": 59
+            }
+          },
+          "scope": "synthetic"
+        },
+        "compiler": "msvc-x64",
+        "etw_started": false,
+        "frame_bytes": 272,
+        "frame_sha256": "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a",
+        "platform": "win32",
+        "scope": "synthetic_only",
+        "source_lf_sha256": "fe8d3053e929217c8f2a0c61e23bf8d1bf164efdd01a0fd18c89f06fe0a92e0f",
+        "stage": "complete",
+        "status": "passed_synthetic_only",
+        "windows_context_fixture": true
+      },
+      {
+        "acceptance": false,
+        "binding_match": true,
+        "hash_engine": "Windows_CNG",
+        "history": "UNKNOWN",
+        "other_tick_rejected": true,
+        "platform": "win32",
+        "record_match": true,
+        "retry": false,
+        "scope": "synthetic_only",
+        "stage": "complete",
+        "state": "HOLD"
+      }
+    ]
+  },
+  "platform": {
+    "description": "GitHub standard hosted Windows Server 2025 x64",
+    "image_lines": [
+      "﻿2026-12-14T21:52:42.4095818Z Current runner version: '2.338.2'\r",
+      "2026-12-14T21:52:42.4132909Z Version: 20261207.648\r",
+      "2026-12-14T21:52:42.4141443Z Microsoft Windows Server 2025\r",
+      "2026-12-14T21:52:42.4144943Z Image: windows-2025-vs2026\r",
+      "2026-12-14T21:52:42.4145964Z Version: 20261207.335.1\r"
+    ]
+  },
+  "fixed_source_manifest_sha256": "baefd31cdff67b67286f64f4288249cf66a4e3132595aa9640bb90c69bedab76",
+  "source_probe_lf_sha256": {
+    ".handoff/model-tools/q01-terminal-intake-r1/run_windows_clock_window.py": "1e202b145c680dc0bb2f854e36b3a32b6e9accec4631d78cf442618c5431cae0",
+    ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py": "157c132a93c7610833e27e118f9609324b758a1baef2439027d099b32722a79a",
+    ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/replay-compiled-frame.py": "531fb4951004f43ed55c14e6b7efd4f33af3fa4601932094a8fcc7925d4e61b3",
+    ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/joined-passive-export.h": "b0f5d8a643ff3e63a76e183346744984cedc92f268be14b538f5c5be290305c1",
+    ".handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/replay_record.py": "3d0e8d4258c794936ae4a6ece5a5fc30c929e2d2d48204be5134d7b4dfb95469"
+  },
+  "linux_isolated_replay": {
+    "FILE": 40,
+    "Q01_existing": 6,
+    "Q01_window": 6,
+    "Q01_observation": 3,
+    "Q02_existing": 7,
+    "Q02_events": 7,
+    "Q02_range": 2,
+    "Q04": 49,
+    "RT": 50,
+    "Q04_codec": "Linux OpenSSL shim, not CNG"
+  },
+  "status": {
+    "implemented": true,
+    "synthetic_verified": true,
+    "native_windows_hosted_verified": true,
+    "original_windows_verified": false,
+    "accepted": false,
+    "acceptance_items_closed": 0,
+    "etw_started": false,
+    "original_artifacts_accessed": false,
+    "real_slot_touched": false
+  },
+  "increment": {
+    "FILE": "Exact committed read, scope, roles, STOP and header pinned before any synthetic receipt writing; wrong input consumes no BR003 intent and writes no bytes. Same attempt includes actual owned child read and separate local ordinary receipt write/close/readback.",
+    "shared": "Common existing retained R1 flow for all lanes; no PARKED activation or new production callbacks. Independent terminal mutation veto preserves HELD.",
+    "Q01": "Historical Q1WTEST1 envelope on a true Win32 held terminal file plus native clock cuts, with observed terminal object distinguished from unobserved DB identity.",
+    "Q02": "Real read of 1024 bytes through same file object read-only handle and 7168 bytes not returned by fixed EOF fixture; not ETL or events.",
+    "RT": "Native passive callbacks in disposable Windows worker. Validate exact thread and wait without blocking before reading context, refuse running/wrong thread/failed exit, then RT frame through MSVC to Node.",
+    "Q04": "Read-only #17 exact retained receipt digest with same transaction and freeze semantics; Windows CNG codec confirms same recorded value and rejects another tick."
+  },
+  "subagents": {
+    "A": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning": "xhigh",
+      "actual_model": "unverified",
+      "actual_reasoning": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "B": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning": "xhigh",
+      "actual_model": "unverified",
+      "actual_reasoning": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "C": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning": "high",
+      "actual_model": "unverified",
+      "actual_reasoning": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "E": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning": "xhigh",
+      "actual_model": "unverified",
+      "actual_reasoning": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "F": {
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning": "xhigh",
+      "actual_model": "unverified",
+      "actual_reasoning": "unverified",
+      "quota_attribution": "unverified"
+    },
+    "D": {
+      "executor": "root",
+      "subagent": false
+    }
+  },
+  "independent_scope": "Separate reviewer checked Windows inputs, source/workflow identity, native logs and all false acceptance/trust flags. Scope: hosted synthetic only.",
+  "remaining_original_or_separate_authority": {
+    "FILE": "Trusted caller, authorized allowlisted real writer and STOP, exact real protected original and independent receipt/readback, positive LogBuffersLost.",
+    "shared": "Original slot and deployment/activation, trusted ports. Borrowed fixture successes never authorize PARKED.",
+    "Q01": "Actual product VFS, DB identity, independent provider and terminal authentication.",
+    "Q02": "Authorized real ETL, independent native source alignment and original STOP; synthetic short read cannot replace these.",
+    "RT": "Live commissioned controller/consumer, expected existing original trace, independent marker and natural drain, authentic RealTimeBuffersLost.",
+    "Q04": "Actual protected registration providers, roles, original historical decision and independent observation."
+  }
+}

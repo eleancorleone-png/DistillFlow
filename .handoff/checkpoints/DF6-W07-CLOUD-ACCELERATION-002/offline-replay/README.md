@@ -17,7 +17,7 @@
 
 只在 Linux 上使用 `python3 -B -I -S replay.py --linux-fixtures`。Linux 不运行原生 Windows 句柄交接，不能替代原机测试。两个平台都不会调用生产采集入口。Q04 仅执行既有临时 SQLite 合成事务和本地对账，Q01/Q02/RT 仅验证合成输入。
 
-成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。`Q01:window` 和 `Q02:events` 分别是时钟窗口、事件投影增量，保留原 `Q01`、`Q02` 两组回归。RT 运行固定 JS 适配器夹具（`rt_cross_language=false`）；不要求安装编译器，也不代表完成 C++ 跨语言检查。不同组的测试方法、断言与夹具不要相加。
+成功要求退出码为 0，标准输出 JSON 为 `status=passed_synthetic_only`、`acceptance=false`，并逐项给出通过数量及源码提交。`Q01:window` 和 `Q02:events` 分别是时钟窗口、事件投影增量，保留原 `Q01`、`Q02` 两组回归；`Q01:observation` 检查既有 Q1WTEST1 观测封套和终态对象约束。RT 运行固定 JS 适配器夹具（`rt_cross_language=false`）；不要求安装编译器，也不代表完成 C++ 跨语言检查。不同组的测试方法、断言与夹具不要相加。
 
 失败时查看 `failed_stage`：`dependency:*` 指向已有运行工具或版本，`scratch` 指向临时目录，`manifest:file` 表示内层 FILE 清单与外层固定输入不一致，`identity` 指向检出，`input` 指向固定文件，`manifest` 指向清单或版本，具体组名指向首次失败的测试。停止并排查该组，不能自动重放。输出仅用于现有私有 AEM。源文件均按 LF 核验，固定输入字节被复制到一次性目录执行。正常结束或异常时尝试清除本次临时目录；强制退出后，确认无子进程残留再清理本次 `df2-*` 目录。不会修改两个源码检出，无需生产回滚。
 
