@@ -1,0 +1,29 @@
+{
+  "baseline": "460873c51deefcc8d2036f54105598a33c8d99d9",
+  "native_toolchain": "MSVC 14.44.35207 / SDK 10.0.22621.0 / AMD64",
+  "status": "COMPONENT_LINKED_INSPECTION_ONLY",
+  "no_entry_link": true,
+  "original_objects_recompiled": false,
+  "compile_exit": 0,
+  "link_exit": 0,
+  "exact_original_objects": {
+    "composition.obj": "E1220E60B2F7A78C6227714C12AF1117A6588C0CF35D023743C4B2599656221C",
+    "source\\obj\\q03_file_carrier_008.obj": "369AC6213C27A93909088A0E781EDDFC1800084ABAF9C287A45675F6B8A85BCB",
+    "source\\obj\\q03_file_keeper_once_r1.obj": "426DCEA024A130C66CFFC36DB84ACE9011E3C90F9EC16CE0FC107686E809C66E",
+    "source\\obj\\q03_file_observer_007.obj": "DCF858E85F88070882F6506ECB95B4724430A63FEFD51394D74A6FCE9BB0BF36"
+  },
+  "wrapper_sha256": "147B7E42CB3862CB5856BA7C2916643006129E1B1F065948544DB6CBC01A5821",
+  "dll_sha256": "A4BE69A001B5CFE9878A98AF9305867F862CDC9C18073C0CFF05D4D74C4E0E1A",
+  "dll_bytes": 38912,
+  "link_witness_export_verified": true,
+  "token_and_reopen_imports_confirmed": true,
+  "etw_and_service_registration_imports_absent": true,
+  "image_loaded": false,
+  "observer_deployed": false,
+  "capture_started": false,
+  "production_authority_bound": false,
+  "production_custody_bound": false,
+  "production_reader_bound": false,
+  "old_slot_touched": false,
+  "personal_acceptance": false
+}
