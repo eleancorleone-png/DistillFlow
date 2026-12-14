@@ -1,0 +1,29 @@
+{
+  "task": "Q03-FILE-GREENFIELD-CONTROLLER-CORE",
+  "parent": "0039b274b8b1c90e73408705cd3e7d11b7be8a96",
+  "requested_parallel_subagents": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "actual": "UNVERIFIED"
+  },
+  "native_selftest": {
+    "native_amd64": true,
+    "fixture_cases": 13,
+    "fixture_hash": "89A9F106BEBB575208D0096E12ADB379586863E28608179F8FAFAB030E3C1577",
+    "no_etw_imports": true,
+    "etw_started": false,
+    "real_ports_bound": 0
+  },
+  "scope": "Policy/controller library tested only with in-memory ports; no CLI or ETW dispatch adapter",
+  "exact_blockers": [
+    "qualified current authority and at-use consumption",
+    "single authoritative shared lease and native controller broker",
+    "completion_ports_r1.verify_stop",
+    "completion_ports_r1.bind_fresh_reader_lease",
+    "completion_ports_r1.current",
+    "authenticated continuous original custody"
+  ],
+  "etw_started": false,
+  "old_slot_changed": false,
+  "acceptance": false
+}

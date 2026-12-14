@@ -10,3 +10,5 @@ Practical lessons carried forward:
 - Any eventual live implementation needs one authenticated start authority for Q02/FILE/RT, same-generation readback, and the frozen E1/E2 evidence path. This branch does not create a second production slot and does not remove or reclassify historical artifacts.
 
 Update: [native E2 read-only verifier and test report](./native-e2-receipt.json), [future start and same-handle stop boundary](./START-BOUNDARY.md). The metadata evaluator requires literal synchronous true and immutable inputs; it cannot substitute for native E2 bytes.
+
+Controller update: [native fail-closed controller tests](./controller-receipt.json) and [exact reuse/authority gaps](./CONTROLLER-PORTS.md). No production port bound.
