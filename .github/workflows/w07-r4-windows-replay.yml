@@ -1,0 +1,72 @@
+name: W07 R4 isolated Windows replay
+on:
+  push:
+    branches: [personal/w07-r4-windows-replay]
+    paths: ['.github/workflows/w07-r4-windows-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-r4-windows-replay' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact archived replay entry
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1a1b16be7c71da2ed614941518c9195bfca3f297
+          path: archive
+          persist-credentials: false
+      - name: Check out exact DEV inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c1d0810401e725057a1f5938396addd4890fd56d
+          path: dev
+          persist-credentials: false
+      - name: Check out exact FILE inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 24bbdd28c1202648631caca7f083483e01f35a8a
+          path: file
+          persist-credentials: false
+      - name: Verify standard Windows host and replay inputs
+        id: stage
+        shell: pwsh
+        run: |
+          if (!$IsWindows -or $env:RUNNER_ARCH -cne 'X64' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') {
+            throw 'NOT_STANDARD_HOSTED_WINDOWS_X64'
+          }
+          $ErrorActionPreference = 'Stop'
+          $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
+          $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
+          if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
+          if ($manifest -ine 'e811b3297a626091d0bd77d463085e9eb8262c45fca8b205ae9b6ae882e8870b') {
+            throw 'REPLAY_MANIFEST_HASH_MISMATCH'
+          }
+          Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
+          [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
+      - name: Run the existing unified synthetic replay on Windows
+        shell: pwsh
+        run: |
+          $env:TMP = $env:RUNNER_TEMP
+          $env:TEMP = $env:RUNNER_TEMP
+          $env:TMPDIR = $env:RUNNER_TEMP
+          python -B -I -S ./offline-replay/replay.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and execute the passive RT C++ to Node fixture on Windows
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
+          set "RT=dev\.handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt"
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /DNOMINMAX "%RT%\test-passive-export.cxx" /Fo:"%RUNNER_TEMP%\w07-rt-export.obj" /Fe:"%RUNNER_TEMP%\w07-rt-export.exe" || exit /b 4
+          dumpbin /nologo /imports "%RUNNER_TEMP%\w07-rt-export.exe" > "%RUNNER_TEMP%\w07-rt-imports.txt" || exit /b 5
+          findstr /i /r /c:"OpenTrace[AW]" /c:"StartTrace[AW]" /c:"ControlTrace[AW]" /c:"ProcessTrace" /c:"CloseTrace" /c:"EnableTraceEx" "%RUNNER_TEMP%\w07-rt-imports.txt" > nul
+          if not "%ERRORLEVEL%"=="1" exit /b 6
+          python -B -I -S -c "import subprocess,sys; from hashlib import sha256; p=subprocess.check_output([sys.argv[1]],timeout=20); print('RT_FRAME_SHA256='+sha256(p).hexdigest(),flush=True); subprocess.run(['node',sys.argv[2],'--compiled-frame'],input=p,check=True,timeout=35)" "%RUNNER_TEMP%\w07-rt-export.exe" "%RT%\test-passive-snapshot.cjs" || exit /b 7
