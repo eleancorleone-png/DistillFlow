@@ -38,7 +38,7 @@
       "prepare_v2",
       "step"
     ],
-    "sqlite_symbol_source_obj_sha256": "763ccaf811e90e16e5e6469847ced2f057a218a1547f541373cbbbe1ee769f2cb",
+    "sqlite_symbol_source_obj_sha256": "763ccaf811e90e16e5e6469847ced2f057a218a1547f541373cbbe1ee769f2cb",
     "sqlite_header_current_sha256": "abd1514e0351f79393d1be882830afdb40a8099e8257f311f0bfdf8486f11bea",
     "sqlite_provenance": "Original host read: current SQLite 3.50.4 source/header source-id agree; historical builder path confirmed, historical header byte identity with old build and source-to-G18-object binding unproven. Symbol inventory is not a complete link.",
     "control_runtime_ports_unbound": [
