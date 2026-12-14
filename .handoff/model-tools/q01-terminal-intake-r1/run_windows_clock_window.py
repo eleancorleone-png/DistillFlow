@@ -6,10 +6,12 @@ This is not the product VFS, enrollment, independent witness, or a terminal.
 from ctypes import Structure, byref, c_ubyte, c_uint64, c_int64, c_int, c_void_p, sizeof
 import json
 from pathlib import Path
+import platform
 import sys
 from tempfile import TemporaryDirectory
 
-if __name__ != "__main__" or sys.platform != "win32" or sizeof(c_void_p) != 8 or sys.argv[1:]:
+if (__name__ != "__main__" or sys.platform != "win32" or sizeof(c_void_p) != 8
+        or platform.machine().upper() not in {"AMD64", "X86_64"} or sys.argv[1:]):
     raise SystemExit("Windows x64 disposable fixture only; no inputs")
 
 import ctypes
@@ -18,6 +20,7 @@ from hashlib import sha256
 import msvcrt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from terminal_intake import SIZE
 from terminal_pair import TerminalView
 from terminal_window import Cut, compare_windowed_pair
 from test_terminal_window import Window
@@ -81,12 +84,12 @@ def main():
             held = fixture.open._replace(frozen=stamp,frequency=rate)
             # The ledger label is fixture-only. D2 or any real ledger is not called.
             floor = Cut(held,n0,q0,"consumed_here")
-            data = read_held(original,packet)
             before = Cut(held,ticks(),counter(qpc),"consumed_here")
-            f = TerminalView(stamp,reference.controller,data[:116],data[116:])
+            data = read_held(original,packet)
+            f = TerminalView(stamp,reference.controller,data[:SIZE],data[SIZE:])
             data = read_held(original,packet)
             after = Cut(held,ticks(),counter(qpc),"consumed_here")
-            last = TerminalView(stamp,reference.controller,data[:116],data[116:])
+            last = TerminalView(stamp,reference.controller,data[:SIZE],data[SIZE:])
             need(file_id(original.fileno()) == origin_id and rate == counter(freq), "STABLE_CONTEXT")
             args=(held,reference.controller,fixture.args["expected"],floor,before)
             yes=compare_windowed_pair(*args,after,f,last)
