@@ -1,0 +1,29 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-002",
+  "input_commit": "0c34dc5645a005a28bfa6e750ab5e78d92e67861",
+  "platform": "linux",
+  "python": "3.12.16",
+  "Q01": {
+    "passed": 6,
+    "synthetic": true,
+    "status": "HOLD_NO_LINK",
+    "accepted": false,
+    "entry": ".handoff/model-tools/q01-terminal-intake-r1/test_terminal_pair.py",
+    "binding_source": ".handoff/checkpoints/Q01-Commissioned-D1-20261212/commissioned_d1.inc",
+    "limits": "Opaque local controller token and before/after pair bytes only. No D2 live freshness, commissioned terminal, raw original or cleanup proof."
+  },
+  "Q02": {
+    "passed": 7,
+    "synthetic": true,
+    "status": "HOLD_NOT_ARMABLE",
+    "accepted": false,
+    "entry": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_pair_join.py",
+    "exact_source": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-stream-and-custody-progress-R1.json#stream_commitment.source",
+    "stream_r1_sha256": "863ccb9359e60dd19188d218e98f8ef3a6a12a967c7f26f58f43b9742cd1d442",
+    "stream_replay_matches_archived": 18,
+    "buffer_replay_matches_archived": 15,
+    "limits": "Contiguous buffer descriptors compared on both sides, including unfilled extents. No ETL decoding, provider identity, capture, authenticated STOP or actual independent custody."
+  },
+  "windows_run": false,
+  "frozen_acceptance_closed": 0
+}
