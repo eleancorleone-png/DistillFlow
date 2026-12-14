@@ -1,0 +1,22 @@
+{
+  "baseline": "96ea82fe34c12246fab647f57db024d580550097",
+  "native_compile": 0,
+  "native_link": 0,
+  "callback_runtime": 0,
+  "synthetic_callbacks": true,
+  "actual_file_read": false,
+  "capture_started": false,
+  "observer_deployed": false,
+  "sha": "AF52DC44282460F7BEEE46E9268D2FB5C7146730BFDB3D19D6E978BE05926AA9",
+  "test_sha": "7FFDFD84B4094871A86CCCA7DCD127E92402D000C50A785B0ADFBBFD018507A0",
+  "exe_sha": "5DD9733FAE1D3D9EC7F4F1A9FBBFEF1963F6DC1F958113009F235F44078D742B",
+  "scope": "original-Windows callback executable only; no end-to-end file read",
+  "callback_checks": 11,
+  "first_build_failed": "C1083 missing recovered observer header",
+  "recovered_observer_header_sha256": "ed9b149326e0ba6d79fc1e6e0e4371ab495d5eb03694bf8d923932eaa7180301",
+  "production_caller_bound": false,
+  "registered_observer_verified": false,
+  "requested_model": "gpt-6.3-astra",
+  "requested_reasoning": "high",
+  "actual_model_independently_verified": false
+}

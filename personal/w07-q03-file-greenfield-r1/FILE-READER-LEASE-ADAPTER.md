@@ -1,0 +1,5 @@
+# Observer-side identity and lease integration
+
+`finish_after_stop_with_reader_identity` is the adapter into the existing FILE composition. It pins signed-enrollment-derived observer and controller identities by value, checks local identity around STOP verification before reopening an original, checks lease identity/handle before accepting it, and checks local identity around each current-authority phase. It does not mint or authenticate the underlying STOP or lease. Original enrolled ordinary-role, immutable object, and single-use checks are still mandatory. No service may call this on behalf of another identity. The private scratch buffer must not be published; a denied after-read phase does not imply that reading never occurred.
+
+The native executable exercised callbacks against the actual phase state machine with synthetic upstream responses and the local test token. It did not exercise the actual held-file read, acquire authorization, install a service, or prove process separation or acceptance. The next integration requires the real observer to call the adapter with authenticated providers rather than the test callbacks.
