@@ -1,0 +1,36 @@
+name: W07 R11 disposable native SCM lifecycle
+on:
+  push:
+    branches: [personal/w07-r4-windows-replay]
+    paths: ['.github/workflows/w07-r11-native-scm.yml']
+permissions:
+  contents: read
+jobs:
+  native-scm:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.ref == 'refs/heads/personal/w07-r4-windows-replay' &&
+      github.run_attempt == 1
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - name: Check out exact SCM candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: archive
+          persist-credentials: false
+      - name: Check out exact unchanged FILE dependency
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6aef190d8f832f229b231334d44ac149b7f9cd1c
+          path: r6-native/file
+          persist-credentials: false
+      - name: Exercise LocalService health, missing dependency and removal
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          python -B -I -S "archive\.handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-011\service\run_native_service_r11.py" || exit /b 4
