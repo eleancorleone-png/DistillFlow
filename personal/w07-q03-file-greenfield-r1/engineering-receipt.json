@@ -1,0 +1,27 @@
+{
+  "task": "Q03-FILE-GREENFIELD-R1",
+  "base": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "scope": "new independent source lineage; no old slot, authorization, binary or ETL reused as live input",
+  "requested_subagents": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "count": 2,
+    "actual": "unverified"
+  },
+  "offline_test": {
+    "passed": 18,
+    "synthetic": true,
+    "native_etw": false,
+    "acceptance": false,
+    "release": false
+  },
+  "inherited_rules": [
+    "E1 independent role/root/custody/authority prerequisites",
+    "E2 raw Win64 sequential mode 1, original STOP LogBuffersLost, continuous original custody and separated same-generation readback",
+    "Q02/FILE/RT shared single authoritative reservation"
+  ],
+  "old_attempt": "HELD_UNACCEPTED preserved",
+  "old_files_deleted": [],
+  "live_effects": [],
+  "frozen_gates_closed": []
+}
