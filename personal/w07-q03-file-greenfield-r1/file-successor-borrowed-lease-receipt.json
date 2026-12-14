@@ -1,0 +1,28 @@
+{
+  "baseline": "180f52647f54ff1aa0bdeac6eca027dae46d2fc2",
+  "original_runner_commit": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "change": "receive and verify outer broker-owned successor lease instead of opening a second slot; scope coordination receipt to successor and pinned image; original audit/ETW/cleanup code retained",
+  "native": {
+    "parser_errors": 0,
+    "native_no_effect": true,
+    "apply_without_broker_refused": true,
+    "source_sha256": "47CFF21FF9C341EC159AA0813AA74BF614CDFDE56EDB378EA89DC870B2240DBB",
+    "candidate_slot_touched": false,
+    "old_slot_touched": false,
+    "etw_started": false
+  },
+  "fixture": {
+    "exact_borrowed_handle_accepted": true,
+    "wrong_batch_rejected": true,
+    "wrong_anchor_rejected": true,
+    "no_second_held_or_settlement": true,
+    "ordinary_fresh_fixture_only": true,
+    "real_candidate_untouched": true,
+    "etw_started": false
+  },
+  "production_broker_configured": false,
+  "actual_successor_reserved": false,
+  "production_role_bindings_configured": false,
+  "old_live_milestone_reached": false,
+  "formal_acceptance": false
+}
