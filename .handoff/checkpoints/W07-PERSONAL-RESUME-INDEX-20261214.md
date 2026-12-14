@@ -56,3 +56,5 @@
 最新：[Q04 #17 摘要离线兼容见证](./W07-Q04-BINDING-CODEC-OFFLINE-20261214/evidence.json)。C/Python Linux 对照 226 项；无 Windows 执行或真实登记绑定。
 
 增量：[Q04 历史原始记录回溯](./W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json)。部分真实原机探针及回滚已有 GitHub 记录，仍未核验为同范围 NC05 历史原件。
+
+增量：[本次实查新原件和继续方案](./W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/continuation.json)。实查原件不是旧执行回执；独立新范围预检清单已备，尚未执行。归档区分未运行、已运行范围及原件状态未证实。
