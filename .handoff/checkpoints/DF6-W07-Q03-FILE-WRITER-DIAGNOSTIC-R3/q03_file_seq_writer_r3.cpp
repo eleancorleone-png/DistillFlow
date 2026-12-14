@@ -12,6 +12,7 @@
 #include <evntrace.h>
 #include <evntcons.h>
 #include <evntprov.h>
+#include <climits>
 #include <cstddef>
 #include <cstdio>
 #include <cstring>
@@ -216,7 +217,7 @@ void init(Props& v) {
 }
 // Only drive-letter paths on a fixed local volume, with no reparse ancestors.
 // The enclosing fixture must be access-controlled independently of this check.
-bool fixture_path(const wchar_t* token,std::wstring& file) {
+bool fixture_directory_valid(const wchar_t* token,std::wstring& dir) {
   if(!token || wcslen(token)!=32) return false;
   for(unsigned i=0;i<32;++i){
     const wchar_t c=token[i];
@@ -238,22 +239,43 @@ bool fixture_path(const wchar_t* token,std::wstring& file) {
     if(end==std::wstring::npos) break;
     at=end+1;
   }
-  leaf_directory=current+L"\\q03-seq-"+token;
-  // Atomic creation and no cleanup: an attempted token cannot be silently reused.
-  if(!CreateDirectoryW(leaf_directory.c_str(),nullptr)) return false;
+  dir=current+L"\\q03-seq-"+token;
+  SetLastError(ERROR_SUCCESS);
+  const DWORD attrs=GetFileAttributesW(dir.c_str());
+  return attrs==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND;
+}
+bool fixture_path(const wchar_t* token,std::wstring& file) {
+  if(!fixture_directory_valid(token,leaf_directory))return false;
+  // Atomic creation; a nonce never becomes reusable.
+  if(!CreateDirectoryW(leaf_directory.c_str(),nullptr))return false;
   file=leaf_directory+L"\\probe.etl";
   SetLastError(ERROR_SUCCESS);
   const DWORD a=GetFileAttributesW(file.c_str());
   return a==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND;
 }
+bool checked_deadline(const wchar_t* text, ULONGLONG& expiry) {
+  if(!text || !*text || wcslen(text)>20)return false;
+  for(const wchar_t* p=text;*p;++p){if(*p<L'0'||*p>L'9')return false;}
+  wchar_t* end{};
+  SetLastError(ERROR_SUCCESS);
+  expiry=wcstoull(text,&end,10);
+  const auto n=GetTickCount64();
+  return end && !*end && expiry!=ULLONG_MAX && expiry>n && expiry-n<=10000;
+}
 int wmain(int argc,wchar_t** argv) {
-  // The switch is a guard, not authorization. This binary is build-only.
-  if (argc!=4 || wcscmp(argv[1],L"--explicit-synthetic-file-writer-r3") ||
-      FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker))) return 1;
-  wchar_t* limitEnd{};
-  const auto deadline=wcstoull(argv[3],&limitEnd,10);
-  const auto now=GetTickCount64();
-  if(!argv[3][0] || !limitEnd || *limitEnd || deadline<=now || deadline-now>10000) return 27;
+  if(argc!=4)return 1;
+  const bool inspect=wcscmp(argv[1],L"--no-effect-preflight")==0;
+  if(!inspect && wcscmp(argv[1],L"--explicit-synthetic-file-writer-r3"))return 1;
+  ULONGLONG deadline{};
+  if(!checked_deadline(argv[3],deadline)){fprintf(stderr,"deadline_rejected_before_effects=1\n");return 27;}
+  if(inspect){
+    std::wstring candidate;
+    if(!fixture_directory_valid(argv[2],candidate)){fprintf(stderr,"fixture_rejected_before_effects=1\n");return 3;}
+    printf("preflight_only=1 deadline_domain=GetTickCount64 fixture_path_valid=1 etw_calls=0 file_effects=0\n");
+    return 0;
+  }
+  // The switch is a guard, not authorization. Actual activation needs a separate approval.
+  if(FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker)))return 1;
   const auto expired=[deadline]() { return GetTickCount64()>=deadline; };
   wchar_t name[64]=L"DF-Q03-";
   if (!StringFromGUID2(session,name+7,57)) return 2;

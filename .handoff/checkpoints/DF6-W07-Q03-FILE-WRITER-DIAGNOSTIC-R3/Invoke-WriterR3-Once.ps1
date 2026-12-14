@@ -1,20 +1,51 @@
 [CmdletBinding()]
 param(
  [switch]$ApplyOne,[string]$ApprovedBatch,[string]$ImagePath,
- [switch]$ExclusiveSlotConfirmed,[switch]$ProbeSlot,
+ [switch]$ExclusiveSlotConfirmed,[switch]$ProbeSlot,[switch]$ProbeNative,
  [string]$SlotAnchor,[string]$SlotAnchorId,[string]$SlotBootBinding,
  [string]$WindowContextPath,[string]$WindowContextSha256
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
-$expected='616FCBA0A1933CD53D0EEAEC50AD9BDDFA6BC864E920BF4691358E6C90F8DD7B'
-if(!$ApplyOne -and !$ProbeSlot){
+$expected='CBC68A0157DB6067B33F2AD0216CDFE808BEEC0B6299E3BB892433ADBAA89A25'
+if(!$ApplyOne -and !$ProbeSlot -and !$ProbeNative){
  [ordered]@{mode='PLAN_ONLY';image_sha256=$expected;effects=$false;armed=$false;etw_starts_max=1;requires='separate approval, exclusive slot, inherited sibling positive control'} | ConvertTo-Json -Compress
  return
 }
 
 if($PSVersionTable.PSVersion -lt [version]'7.5'){throw 'PowerShell 7.5+ required'}
-if($ApplyOne -and $ProbeSlot){throw 'Probe and actual application are mutually exclusive'}
+if(@(@($ApplyOne.IsPresent,$ProbeSlot.IsPresent,$ProbeNative.IsPresent)|Where-Object {$_}).Count -ne 1){throw 'One mode at a time'}
+function Invoke-W07BinaryPreflight([string]$Path,[string]$ExpectedDigest){
+ if(-not ('DistillFlow.W07.NativeClockR3' -as [type])){
+ Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+namespace DistillFlow.W07 {
+  public static class NativeClockR3 {
+    [DllImport("kernel32.dll")] public static extern ulong GetTickCount64();
+  }
+}
+'@
+}
+function Get-W07NativeTick { return [DistillFlow.W07.NativeClockR3]::GetTickCount64() }
+
+ if(!$Path){throw 'Exact image required for native preflight'}
+ $f=Get-Item -LiteralPath $Path -Force
+ if($f.PSIsContainer -or ($f.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Native preflight requires regular image'}
+ $lockImage=[IO.File]::Open($f.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+ try{
+  if((Get-FileHash -InputStream $lockImage -Algorithm SHA256).Hash -ne $ExpectedDigest){throw 'Native preflight image mismatch'}
+  $token=[Guid]::NewGuid().ToString('N')
+  $deadline=[DistillFlow.W07.NativeClockR3]::GetTickCount64()+9000
+  $exact=[string](& $f.FullName '--no-effect-preflight' $token ([string]$deadline))
+  if($LASTEXITCODE -ne 0 -or $exact -cne 'preflight_only=1 deadline_domain=GetTickCount64 fixture_path_valid=1 etw_calls=0 file_effects=0'){throw 'Native preflight did not confirm effect-free readiness'}
+ }finally{$lockImage.Dispose()}
+}
+if($ProbeNative){
+ Invoke-W07BinaryPreflight $ImagePath $expected
+ [ordered]@{mode='NATIVE_PROBE_ONLY';effects=$false;etw_started=$false;slot_touched=$false}|ConvertTo-Json -Compress
+ return
+}
+
 if($ApprovedBatch -cnotmatch '^[0-9a-f]{32}$'){throw 'Exact batch token required'}
 if($ApplyOne){
  if(!$ExclusiveSlotConfirmed){throw 'Approved actual slot required'}
@@ -68,17 +99,6 @@ if($helperGit -ne 'C7CDC0097FBC80AA44EEAA1E4E82945DF5331B4A'){throw 'Pinned look
 . ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($helperBytes)))
 # Win32 child uses GetTickCount64. On .NET 11 Environment.TickCount64
 # instead excludes suspended time; never mix it with the native deadline.
-if(-not ('DistillFlow.W07.NativeClockR3' -as [type])){
- Add-Type -TypeDefinition @'
-using System.Runtime.InteropServices;
-namespace DistillFlow.W07 {
-  public static class NativeClockR3 {
-    [DllImport("kernel32.dll")] public static extern ulong GetTickCount64();
-  }
-}
-'@
-}
-function Get-W07NativeTick { return [DistillFlow.W07.NativeClockR3]::GetTickCount64() }
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
 if(!([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'Admitted diagnostic token required'}
 $img=Get-Item -LiteralPath $ImagePath -Force
@@ -195,6 +215,7 @@ try{
  Assert-ScopedProjectQuiet
  # Retain local reservation through restoration. Diagnostic evidence does
  # not automatically settle the authoritative slot on success or failure.
+ Invoke-W07BinaryPreflight $img.FullName $expected
  $liveLease=Enter-W07CaptureSlot -Anchor $SlotAnchor -ExpectedAnchorId $SlotAnchorId -Lane 'Q03_FILE' -BootBinding $SlotBootBinding -Attempt $ApprovedBatch
  $null=New-Item -Path $root -ItemType Directory
  $null=New-Item -Path $fixture -ItemType Directory
@@ -217,7 +238,7 @@ try{
  $reauthAge=([DateTimeOffset]::UtcNow-$issue).TotalSeconds
  if($reauthAge -lt 0 -or $reauthAge -gt 180){throw 'Coordination receipt has expired before audit transition'}
  if((Read-Audit) -ne 'disabled'){throw 'Audit baseline changed immediately before transition'}
- $auditStart=Get-W07NativeTick
+ $auditStart=[DistillFlow.W07.NativeClockR3]::GetTickCount64()
  $deadline=$auditStart+9000
  $auditAttempt=$true
  & $audit /set "/subcategory:$id" /success:enable | Out-Null
@@ -237,18 +258,18 @@ try{
    [IO.Path]::GetFileName($_.image) -eq [IO.Path]::GetFileName($proc.MainModule.FileName)
   })
   $pos=$matching.Count
-  if($pos -eq 0 -and ((Get-W07NativeTick)-$auditStart) -lt 2500){Start-Sleep -Milliseconds 150}
- }while($pos -eq 0 -and ((Get-W07NativeTick)-$auditStart) -lt 2500)
- if($pos -lt 1 -or ((Get-W07NativeTick)-$auditStart) -ge 3000){throw 'Inherited sibling 4663 not validated in budget; no ETW start'}
+  if($pos -eq 0 -and (([DistillFlow.W07.NativeClockR3]::GetTickCount64())-$auditStart) -lt 2500){Start-Sleep -Milliseconds 150}
+ }while($pos -eq 0 -and (([DistillFlow.W07.NativeClockR3]::GetTickCount64())-$auditStart) -lt 2500)
+ if($pos -lt 1 -or (([DistillFlow.W07.NativeClockR3]::GetTickCount64())-$auditStart) -ge 3000){throw 'Inherited sibling 4663 not validated in budget; no ETW start'}
  ConvertTo-Json -InputObject @($matching|ForEach-Object xml) -Compress | Set-Content -LiteralPath (Join-Path $root 'sibling-event.private.json') -Encoding UTF8
  $imageHold=[IO.File]::Open($img.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
- if((Get-FileHash -InputStream $imageHold -Algorithm SHA256).Hash -ne $expected -or ((Get-W07NativeTick)-$auditStart) -ge 3000){throw 'Prelaunch held-image hash or time budget failed'}
+ if((Get-FileHash -InputStream $imageHold -Algorithm SHA256).Hash -ne $expected -or (([DistillFlow.W07.NativeClockR3]::GetTickCount64())-$auditStart) -ge 3000){throw 'Prelaunch held-image hash or time budget failed'}
  $nativeOut=Join-Path $root 'native-stdout.private.txt'
  $nativeErr=Join-Path $root 'native-stderr.private.txt'
  $phase='start_attempt'
  $p=Start-Process -FilePath $img.FullName -WorkingDirectory $fixture -WindowStyle Hidden -PassThru -ArgumentList @('--explicit-synthetic-file-writer-r3',$ApprovedBatch,[string]$deadline) -RedirectStandardOutput $nativeOut -RedirectStandardError $nativeErr
  $started=$true
- $remaining=10000-[int]((Get-W07NativeTick)-$auditStart)
+ $remaining=10000-[int](([DistillFlow.W07.NativeClockR3]::GetTickCount64())-$auditStart)
  if($remaining -le 0 -or !$p.WaitForExit($remaining)){throw 'Runtime outcome unknown; preserve original output; do not kill, retry, or stop by name'}
  $runExit=$p.ExitCode
  $out=Get-Content -LiteralPath $nativeOut -Raw
