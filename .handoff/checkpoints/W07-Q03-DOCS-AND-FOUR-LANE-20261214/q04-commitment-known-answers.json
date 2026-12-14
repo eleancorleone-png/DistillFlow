@@ -1,0 +1,24 @@
+{
+  "vectors": [
+    {
+      "binding": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "tick_be_hex": "0000000000000001",
+      "sha256": "fb8479543b02a67e83a2db6c58ac451a53f0bbc445b11169872aafdf0d8000ca"
+    },
+    {
+      "binding": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "tick_be_hex": "0102030405060708",
+      "sha256": "c76adeb04613680d4007fed13e3a6576e2f54df2817576b70de61aa3a67f370d"
+    },
+    {
+      "binding": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "tick_be_hex": "7ffffffffffffffe",
+      "sha256": "33f6bc41d32965ef6b39e641acaf822caae72b59bd93a9041b957d988835f2d0"
+    },
+    {
+      "binding": "0101010101010101010101010101010101010101010101010101010101010101",
+      "tick_be_hex": "000000000000000c",
+      "sha256": "19705ee0b581751796af069703f37cf4d924a7a30a42bb294d5d22993ca10c0c"
+    }
+  ]
+}
