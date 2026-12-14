@@ -1,0 +1,49 @@
+{
+  "base": "0c34dc5645a005a28bfa6e750ab5e78d92e67861",
+  "scope": "Q04 NC05 personal, local synthetic outer and #17 fixture readback only",
+  "contract": "../../W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json",
+  "environment": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "cwd": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2",
+  "command": "python -B -m unittest -v test_reconcile_pair",
+  "passed": 14,
+  "tests": [
+    "test_lost_consumed_ack_never_resubmits",
+    "test_mismatched_store_identity",
+    "test_missing_ref_duplicated_fixture_not_valid",
+    "test_missing_store_not_recreated",
+    "test_no_outer_history_never_inferred_from_ready",
+    "test_outer_wal_cannot_guarantee_shared_rollback_lock",
+    "test_outer_writer_cannot_commit_during_nested_read",
+    "test_pending_process_exit",
+    "test_prearm_and_mock_not_os_terminals",
+    "test_revocation_does_not_erase_consumed",
+    "test_revocation_does_not_erase_pending",
+    "test_revocation_does_not_erase_prearm",
+    "test_unshared_grant_digest_is_bound",
+    "test_wrong_outer_inputs_remain_mismatched_even_with_recomputed_pair"
+  ],
+  "source_sha256": {
+    ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/admission_journal.py": "a52bca0cb419b906087b52b0755971c3f1f12987fdb3da217994afdd07f9ff6b",
+    ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py": "b1f3aa5aa5b685a24ab5a62bec22db689d953439d7e8e13f621f6f3704909d29",
+    ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/test_reconcile_pair.py": "98cde6619aae76a96e08a48ec4eda4a3d4c42a994c03b2afb5ef6b24f0f09b8d",
+    ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py": "3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00",
+    ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/test_nc05_consume.py": "6574ecb2d249d50ed57ba0f41ac72214c5a21a55c8dd11386f3b5b4a68f51eae"
+  },
+  "checks": [
+    "Original synthetic attempt, boot/host epoch, release and registration must match the #17 pins. A detached digest checks the canonical outer and issuer fixture inputs together; it is not proof of authority.",
+    "The read-only outer transaction spans the existing #17 read. A concurrent outer writer cannot commit during that read in the tested local rollback-journal mode. This does not guarantee an authenticated cross-store cut, file custody or rollback resistance.",
+    "Fresh children stop after PENDING commit or lose a CONSUMED acknowledgment. READY, PENDING, CONSUMED and revoked variants are observations, not permission or OS terminal proof."
+  ],
+  "prior_receipt_scope": "The prior 22-test single-store receipt refers to commit 5df4d33, not the paired-reader changes.",
+  "actual_history": "UNKNOWN",
+  "live_inputs": false,
+  "native_windows_run": false,
+  "authority_verified": false,
+  "dispatch": false,
+  "retry": false,
+  "acceptance": false
+}

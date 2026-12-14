@@ -57,6 +57,40 @@ class SyntheticJournal:
             db.execute("CREATE TABLE prearm(lineage TEXT PRIMARY KEY, attempt TEXT NOT NULL UNIQUE, wire TEXT NOT NULL)")
             db.execute("CREATE TABLE received(lineage TEXT PRIMARY KEY, wire TEXT NOT NULL)")
 
+    @contextlib.contextmanager
+    def _read_marker(self, wire: str, *, paired=False):
+        """Keep the outer SQLite read transaction alive across a nested read."""
+        # Derive lookup keys from the same canonical bytes being compared.
+        frozen = json.loads(wire)
+        lineage, attempt = frozen["lineage"], frozen["attempt"]
+        uri = self._path.resolve().as_uri() + "?mode=ro"
+        with contextlib.closing(sqlite3.connect(
+                uri, uri=True, isolation_level=None, timeout=0.0)) as db:
+            db.execute("BEGIN")
+            # The paired read needs rollback-journal locking, not a WAL
+            # snapshot that can advance while the other store is sampled.
+            if paired and db.execute("PRAGMA journal_mode").fetchone() != ("delete",):
+                raise ValueError("unsupported fixture journal mode")
+            markers = db.execute(
+                "SELECT lineage, attempt, wire FROM prearm "
+                "WHERE lineage=? OR attempt=? LIMIT 2",
+                (lineage, attempt)).fetchall()
+            receipts = db.execute(
+                "SELECT wire FROM received WHERE lineage=? LIMIT 2",
+                (lineage,)).fetchall()
+            if not markers and not receipts:
+                result = _hold("LOCAL_NO_MATCH_NOT_ABSENCE")
+            elif markers != [(lineage, attempt, wire)]:
+                result = _hold("LOCAL_MARKER_CONFLICT")
+            elif not receipts:
+                result = _hold("LOCAL_PREARM_READBACK_ONLY", "PREARMED_UNRESOLVED")
+            elif receipts != [(wire,)]:
+                result = _hold("LOCAL_RECEIPT_CONFLICT")
+            else:
+                result = _hold("LOCAL_MOCK_RECEIPT_READBACK_ONLY", "RECEIVED_UNRESOLVED")
+            yield result
+            db.execute("ROLLBACK")
+
     def reconcile_attempt(self, pin: dict) -> dict:
         """Read local markers for one exact synthetic request after a lost ACK.
 
@@ -66,30 +100,8 @@ class SyntheticJournal:
         """
         try:
             wire = _wire(pin)
-            # Derive lookup keys from the same canonical bytes being compared.
-            frozen = json.loads(wire)
-            lineage, attempt = frozen["lineage"], frozen["attempt"]
-            uri = self._path.resolve().as_uri() + "?mode=ro"
-            with contextlib.closing(sqlite3.connect(
-                    uri, uri=True, isolation_level=None, timeout=0.0)) as db:
-                db.execute("BEGIN")
-                markers = db.execute(
-                    "SELECT lineage, attempt, wire FROM prearm "
-                    "WHERE lineage=? OR attempt=? LIMIT 2",
-                    (lineage, attempt)).fetchall()
-                receipts = db.execute(
-                    "SELECT wire FROM received WHERE lineage=? LIMIT 2",
-                    (lineage,)).fetchall()
-                db.execute("ROLLBACK")
-            if not markers and not receipts:
-                return _hold("LOCAL_NO_MATCH_NOT_ABSENCE")
-            if markers != [(lineage, attempt, wire)]:
-                return _hold("LOCAL_MARKER_CONFLICT")
-            if not receipts:
-                return _hold("LOCAL_PREARM_READBACK_ONLY", "PREARMED_UNRESOLVED")
-            if receipts != [(wire,)]:
-                return _hold("LOCAL_RECEIPT_CONFLICT")
-            return _hold("LOCAL_MOCK_RECEIPT_READBACK_ONLY", "RECEIVED_UNRESOLVED")
+            with self._read_marker(wire) as result:
+                return result
         except (ValueError, sqlite3.Error, OSError, RuntimeError):
             return _hold("BAD_OR_UNAVAILABLE_JOURNAL")
 
