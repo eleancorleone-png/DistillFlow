@@ -132,7 +132,34 @@ class SupervisorTests(unittest.TestCase):
         self.check_closed()
 
 
+def run_once():
+    """Installed candidate: no test suite, injected faults or deliberate kills."""
+    seed = TerminalTest()
+    seed.setUp()
+    with role.FileSupervisor(seed.assembly) as supervisor:
+        started = supervisor.status()
+        health = supervisor.health()
+        ready = supervisor.status()
+        supervisor.compare_once()
+    final = supervisor.status()
+    supervised = (started["alive"] and started["state"] == "STARTED"
+                  and started["pid"] != os.getpid()
+                  and started["pid"] == ready["pid"] == final["pid"])
+    healthy = health is True and ready["alive"] and ready["state"] == "READY"
+    stopped = final["state"] == "STOPPED" and final["returncode"] == 0 and not final["alive"]
+    if not (supervised and healthy and stopped and final["reaped"]
+            and final["verified_signatures"] == 12):
+        raise role.Hold("FILE_ROLE_CYCLE_INCOMPLETE")
+    return {"passed":1, "scope":"synthetic_only", "status":"HOLD_UNCOMMISSIONED",
+            "supervised":supervised, "health":healthy, "stopped":stopped,
+            "reaped":final["reaped"], "verified_signatures":final["verified_signatures"],
+            "accepted":False, "protected_provider_bound":False, "retry":False}
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--run-once"]:
+        print(json.dumps(run_once()))
+        raise SystemExit(0)
     if sys.argv[1:]:
         raise SystemExit(2)
     result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(SupervisorTests))

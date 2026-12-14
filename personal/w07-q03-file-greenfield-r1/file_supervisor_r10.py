@@ -83,6 +83,7 @@ class FileSupervisor:
         self._phase = "NEW"
         self._process = self._reader = self._home = None
         self._mailbox = Queue()
+        self._verified_signatures = 0
 
     def status(self):
         with self._lock:
@@ -91,6 +92,7 @@ class FileSupervisor:
             if self._phase in ("STARTED", "READY") and code is not None:
                 self._abort()
             return {"state":self._phase, "pid":p.pid if p else None, "returncode":code,
+                    "verified_signatures":self._verified_signatures,
                     "alive":p is not None and code is None, "reaped":code is not None}
 
     def _ask(self, op, payload=None):
@@ -199,6 +201,7 @@ class FileSupervisor:
             if t == r or self._assembly.for_r1(t, r) != evidence:
                 raise Hold("FILE_ROLE_ASSEMBLY_MISMATCH")
             self._stop()
+            self._verified_signatures = row[0]
             return evidence
 
     def __enter__(self):
