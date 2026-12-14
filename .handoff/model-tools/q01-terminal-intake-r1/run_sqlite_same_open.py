@@ -1,0 +1,133 @@
+"""Q01 isolated database/VFS replay; no download, credentials or live DB input.
+
+Pass only the fixed sqlite-amalgamation-3500400.zip (SHA256 below). Windows:
+use an x64 MSVC developer prompt. Linux requires --linux-fixtures after the
+archive and exercises SQLite, not the Windows object guard or a real VFS pin.
+"""
+from hashlib import sha256, sha3_256
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+HERE = Path(__file__).resolve().parent
+CP = HERE.parents[1] / "checkpoints"
+PINS = CP / "DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json"
+ORIGINAL = CP / "DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp"
+ZIP_SHA = "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032"
+
+
+class Refusal(Exception):
+    pass
+
+
+def need(ok, why):
+    if not ok:
+        raise Refusal(why)
+
+
+def lf(path, digest=None):
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    need(not digest or sha256(data).hexdigest() == digest, "historical_source_mismatch")
+    return data
+
+
+def stage(root, archive):
+    need(archive.is_file() and archive.stat().st_size == 2845716, "archive_size")
+    raw = archive.read_bytes()
+    need(sha256(raw).hexdigest() == ZIP_SHA, "archive_hash")
+    pins = json.loads(lf(PINS, "3008625653d2da9da3941fffc87c80b6a9f190aed0aef8563ad45ab92f2ede6c"))
+    with ZipFile(BytesIO(raw)) as zipped:
+        for name, length, crc in (("sqlite3.c", 9282866, 0x054fd04e),
+                                  ("sqlite3.h", 661968, 0x8f16f2ad)):
+            info = zipped.getinfo("sqlite-amalgamation-3500400/" + name)
+            need(info.file_size == length and info.CRC == crc, "entry_metadata")
+            data = zipped.read(info)  # verifies actual member CRC too
+            need(len(data) == length and
+                 sha3_256(data).hexdigest() == pins["upstream_sha3_256"][name], "entry_hash")
+            (root / name).write_bytes(data)
+    inputs = {
+        ORIGINAL.name: lf(ORIGINAL, "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22"),
+        "sqlite_same_open.hpp": lf(HERE / "sqlite_same_open.hpp"),
+        "test_sqlite_same_open.cpp": lf(HERE / "test_sqlite_same_open.cpp"),
+    }
+    for name, data in inputs.items():
+        (root / name).write_bytes(data)
+    return {name: sha256(data).hexdigest() for name, data in inputs.items()}
+
+
+def main(out):
+    win = sys.platform == "win32"
+    need(len(sys.argv) >= 2 and ((win and len(sys.argv) == 2) or
+         (sys.platform == "linux" and sys.argv[2:] == ["--linux-fixtures"])), "platform_arguments")
+    need(sys.maxsize == 2**63 - 1, "x64_required")
+    cc = shutil.which("cl.exe" if win else "cc")
+    cxx = cc if win else shutil.which("g++")
+    need(cc and cxx, "compiler")
+    env = {k:v for k,v in os.environ.items() if k.upper() not in {"CL","_CL_","LINK","_LINK_"}}
+    with TemporaryDirectory(prefix="df-q01-") as tmp:
+        root = Path(tmp)
+        out["stage"] = "inputs"
+        out["source_lf_sha256"] = stage(root, Path(sys.argv[1]))
+        out.update(archive_sha256=ZIP_SHA, sqlite="3.50.4")
+
+        def run(label, args):
+            out["stage"] = label
+            return subprocess.run(args, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                                  capture_output=True, timeout=120, check=True).stdout
+
+        if win:
+            run("sqlite_compile", [cc, "/nologo", "/TC", "/MD", "/Od", "/c", "/I.",
+                 "/DSQLITE_THREADSAFE=1", "/D_CRT_SECURE_NO_WARNINGS", "sqlite3.c"])
+            run("owner_link", [cxx, "/nologo", "/std:c++17", "/EHsc", "/MD", "/Od",
+                 "/W4", "/WX", "/utf-8", "/I.", "/Feq01.exe", "test_sqlite_same_open.cpp",
+                 ORIGINAL.name, "sqlite3.obj", "/link", "/incremental:no", "/MACHINE:X64",
+                 "OneCore.lib", "Kernel32.lib", "Advapi32.lib"])
+            executable = root / "q01.exe"
+            expected = b"SQLITE_WIN32_008_HELD_OBJECT_ONLY"
+        else:
+            run("sqlite_compile", [cc, "-I.", "-std=c11", "-O0", "-DSQLITE_THREADSAFE=1",
+                 "-c", "sqlite3.c", "-o", "sqlite3.o"])
+            run("owner_link", [cxx, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
+                 "-I.", "test_sqlite_same_open.cpp", "sqlite3.o", "-pthread", "-ldl", "-lm",
+                 "-o", "q01"])
+            executable = root / "q01"
+            expected = b"SQLITE_UNIX_TRANSACTION_ONLY"
+        out["image_sha256"] = sha256(executable.read_bytes()).hexdigest()
+        need(run("transaction", [str(executable)]).splitlines() == [expected], "fixture_output")
+        out["stage"] = "cleanup"
+    out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               sqlite_transaction=True, explicit_vfs="win32" if win else "unix",
+               same_image_008=win, same_open_object_compared=win,
+               same_file_separate_open_rejected=win, raw_handle_alias_rejected=win,
+               file_id_drift_rejected=win, vfs_drift_rejected=True,
+               generation_drift_rejected=True, wrong_owner_rejected=True,
+               unheld_transaction_rejected=True)
+    need(out["cleanup"], "cleanup")
+
+
+if __name__ == "__main__":
+    report = dict(scope="synthetic_only", platform=sys.platform, status="failed",
+                  stage="platform", decision="HOLD_NO_LINK", acceptance=False,
+                  authority=False, product_vfs=False, product_same_open_proven=False,
+                  terminal_proven=False, dispatch=False, retry=False)
+    try:
+        main(report)
+    except Exception as exc:
+        report.update(status="failed", error=type(exc).__name__)
+        if type(exc) is Refusal:
+            report["reason"] = str(exc)
+        if isinstance(exc, subprocess.CalledProcessError):
+            combined = (exc.stdout or b"") + (exc.stderr or b"")
+            report.update(exit_code=exc.returncode, diagnostic_sha256=sha256(combined).hexdigest(),
+                          codes=sorted(set(re.findall(r"\b(?:C|D|LNK)[0-9]{4}\b",
+                                                     combined.decode("ascii", "ignore"))))[:10])
+        print(json.dumps(report, sort_keys=True))
+        raise SystemExit(1)
+    print(json.dumps(report, sort_keys=True))

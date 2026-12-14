@@ -137,12 +137,19 @@ def run():
         call("compile_link", [cmd, "/d", "/c", "build.cmd"], d, env)
         image = d / "q02.exe"
         image_pin = sha256(image.read_bytes()).hexdigest()
-        observation = check_pipe(call("owned_range_fixture", [image], d, env))
+        data = call("owned_range_fixture", [image], d, env)
+        observation = check_pipe(data)
+        # Real bytes from this one disposable ReadFile; *not* real event data.
+        sys.path.insert(0, str(HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-002/C/Q02"))
+        from test_source_join import verify_pipe_projection
+        joined = verify_pipe_projection(data)
+        if any(joined[k] != v for k, v in observation.items()):
+            raise ValueError("returned_data_mismatch")
     print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ", accepted=False,
                           etw_started=False, original_host=False, same_object=True,
                           same_handle_rejected=True, wrong_id_rejected=True,
                           file_removed=True, image_sha256=image_pin,
-                          short_read=observation, read_calls=1, shared_cursor_at_eof=True,
+                          short_read=observation, source_join=joined, read_calls=1, shared_cursor_at_eof=True,
                           gate="HOLD_SOURCE_SCOPE", qualified=False, kernel_capture=False,
                           source_sha256={p.name: v for p,v in SOURCES.items()})))
 
