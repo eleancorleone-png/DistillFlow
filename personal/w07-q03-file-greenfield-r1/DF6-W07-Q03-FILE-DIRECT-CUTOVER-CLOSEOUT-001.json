@@ -1,0 +1,62 @@
+{
+  "task_id": "DF6-W07-Q03-FILE-DIRECT-CUTOVER-CLOSEOUT-001",
+  "verdict": "FILE_BLOCKED",
+  "dev_handoff": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
+  "personal_input": "6b9e5bf53584c01724cdd640a1ec98c948c71a40",
+  "owner_route": "Direct retirement of identified obsolete project production runtime only, not historical evidence",
+  "actual_original_windows_readonly_inventory": {
+    "services": [],
+    "service_registry_checked": true,
+    "tasks": [],
+    "tasks_checked": true,
+    "autostart_keys_checked": 5,
+    "autostart_matches": [],
+    "startup_matches": [],
+    "process_image_matches": [],
+    "old_slot_readonly": true,
+    "history_digest_matches": true,
+    "new_candidate_active": false,
+    "capture_permitted": false
+  },
+  "inventory_scope": "Project markers in service names and ImagePath, task names/paths/actions, five current/default startup registry keys, startup filenames, and visible running image names and paths; not exhaustive discovery of arbitrary executables or renamed startup links",
+  "retirement_result": "NO_CONFIRMED_LEGACY_PRODUCTION_OBJECT_IN_CHECKED_SCOPE_NO_DELETE",
+  "known_experiment_images": "Explicit caller-selected diagnostic builds differ across receipts; not deployed service or registration evidence",
+  "old_attempt": "HELD_UNACCEPTED",
+  "old_effect": "START_AND_STOP_CONFIRMED",
+  "old_same_generation_qualified_terminal": "NOT_GENERATED",
+  "prior_aem_exact_restore": "6b9e5bf53584c01724cdd640a1ec98c948c71a40",
+  "contract_sources": [
+    {
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "lines": "1461-1470"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "lines": "109-137"
+    },
+    {
+      "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+      "lines": "62-78"
+    }
+  ],
+  "contract_finding": "No inspected original clause makes obsolete binaries or special OS fencing mandatory. Retiring registered entries does not qualify prior evidence or demonstrate actual shared production routing/terminal admission. Native-R1 release rule is the current implementation contract, not evidence that a new generation is categorically forbidden.",
+  "current_missing": [
+    "A real production binding of the shared route/authority—with only FILE eligible and Q02/RT parked—rather than the existing synthetic parked trial",
+    "Commissioned live FILE authority controlling actual read/publish order, approved protected custody of the original ETL, and actual enrolled independent observer",
+    "A separately authorized and qualifying same-attempt original-host run, followed by independent acceptance review"
+  ],
+  "not_attempted": [
+    "deletion without a confirmed deployed legacy target",
+    "production route switch",
+    "service installation",
+    "trust root registration",
+    "ETW execution",
+    "acceptance cold review"
+  ],
+  "next": "Use only the existing candidate slot; build and pin the actual unified project runtime scope and real role bindings. Bring one concrete deployment/experiment decision only after exact identity, permissions, isolation effect, and rollback are verified; no new approval of the strategic retirement direction required.",
+  "actual_models": "unverified",
+  "subagent_request": "gpt-6.3-astra/high x2",
+  "requirements_changed": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}

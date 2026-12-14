@@ -182,3 +182,5 @@
 - [Shared-slot migration R3 parked broker trial](DF6-W07-SHARED-SLOT-MIGRATION-R3/engineering-receipt.json): original Windows verified all-or-nothing parked routing and fail-closed pre-commit interruption. The old launch context is effectively Administrator and no effective AppLocker EXE collection exists. No system isolation or live cutover performed.
 
 - [Old shared slot fenced at its actual cooperative entry](DF6-W07-SHARED-SLOT-MIGRATION-R3/old-slot-fence-receipt.json): exact legacy anchor open returned Win32 5 on original Windows after setting read-only; preserved journal bytes verify unchanged. This is not OS-level direct-native fencing; new slot remains parked.
+
+- [FILE direct retirement / cutover status](../../personal/w07-q03-file-greenfield-r1/DF6-W07-Q03-FILE-DIRECT-CUTOVER-CLOSEOUT-001.json): original Windows scoped inventory found no confirmed legacy production service, scheduled task, startup entry or active image to remove; old slot digest unchanged, successor remains unarmed. Exact retirement scope and outstanding runtime admission are separate from historical terminal qualification. FILE_BLOCKED; no capture or deployed changes.
