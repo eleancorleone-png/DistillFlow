@@ -1,0 +1,59 @@
+{
+  "baseline": "0034bf386b3c6774bb5ac50e98689e551030f949",
+  "contract_reference": "0c34dc5645a005a28bfa6e750ab5e78d92e67861",
+  "shared_r1_git_blob": "36aad1ef9132b0e48e69468327cccdb337cc237c",
+  "environment": "Linux x64; PowerShell 7.6.8; test-only portable slot opener",
+  "baseline_result": "Changed writer lease reached the reader (LEASE_DRIFT_REACHED_READER) in the isolated new test before the broker patch. No evidence of a real dispatch or settlement.",
+  "shared": {
+    "acceptance": false,
+    "cross_process_busy": 9,
+    "etw_started": false,
+    "fixture_only": true,
+    "lanes": 3,
+    "real_slot_touched": false,
+    "stale_scope": 9,
+    "synthetic_settlements": 2,
+    "unresolved_held_preserved": true,
+    "wrong_lane": 6
+  },
+  "terminal": {
+    "actual_etl_read": false,
+    "etw_started": false,
+    "fixture_only": true,
+    "immutable_scope_checked_at_three_ports": true,
+    "lease_drift_refused_before_read": true,
+    "malformed_pins_preserved_held": 5,
+    "matching_fixture_appended_settled": true,
+    "missing_terminal_preserved_held": true,
+    "production_terminal_bound": false,
+    "unready_endpoint_prevented_reservation": true,
+    "verifier_denial_preserved_held": true,
+    "verifier_drift_preserved_held": true,
+    "wrong_attempt_preserved_held": true
+  },
+  "outer": {
+    "blocked_contenders": 6,
+    "busy_before_endpoint": true,
+    "etw_started": false,
+    "held_preserved": true,
+    "invalid_bindings_refused": 3,
+    "parked_reads": 3,
+    "production_writer_invoked": false,
+    "real_slot_touched": false,
+    "repeat_rejected": true,
+    "scoped_fixture_only": true,
+    "single_borrowed_writer_call": true,
+    "unverified_grant_did_not_mutate": true,
+    "wrong_pins_refused": 3
+  },
+  "windows_run": false,
+  "live_producers_bound": false,
+  "personal_acceptance": false,
+  "sha256": {
+    "Shared-W07LaneLease.ps1": "371b6c8632f7547fcbadb68a7ebcc9aaac54400505c395ee29be4b54f7733ab5",
+    "Test-W07SharedLaneLease.ps1": "eb7e67381e7401bb6a3d2970f17d722caf1db70613fadedabf84a7824da3d886",
+    "Invoke-W07FileWithBrokerLease.ps1": "4712c8168707324b62f453cd08f0671bdc0819a11b9fc83bf907c31079e73c37",
+    "Test-W07FileTerminalSettlement.ps1": "542503ec304e8e0a4e2e6d637765c544defd2f0c39d46ced8b99c5ff08bd3cc5",
+    "replay_file_offline.py": "356598951c39fdb2ce355c2ffc22ae489fd9f5609c270c890186faa07a7af708"
+  }
+}

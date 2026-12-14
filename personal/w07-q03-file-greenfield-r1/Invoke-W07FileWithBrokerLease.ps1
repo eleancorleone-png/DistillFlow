@@ -1,4 +1,5 @@
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot 'Shared-W07LaneLease.ps1')
 
 function Invoke-W07FileWithBrokerLease {
  [CmdletBinding()]
@@ -53,13 +54,11 @@ function Invoke-W07FileWithBrokerLease {
   $journal=$snapshot.journal
   Assert-W07PristineSuccessorJournal $journal $Anchor
   Add-W07SlotJournalLine $journal ('HELD Q03_FILE '+$Boot+' '+$Batch)
-  $proof=Read-W07SlotJournal $journal $Anchor
-  if($null -eq $proof.active -or $proof.active.attempt -cne $Batch -or
-     $proof.active.boot_binding -cne $Boot -or $proof.active.lane -cne 'Q03_FILE'){
-     throw 'RESERVATION_READBACK_FAILED'
-  }
   $lease=[pscustomobject]@{stream=$journal;lane='Q03_FILE';boot_binding=$Boot;attempt=$Batch;anchor_id=$Anchor;settled=$false}
+  $binding=@{Scope=$scope;AnchorPath=(Join-Path $Root 'w07-etw.slot');ExpectedStream=$journal}
+  Assert-W07LaneLease -Lease $lease @binding
   $writer=@(& $InvokePinnedWriter $lease)
+  Assert-W07LaneLease -Lease $lease @binding
   # Read terminal evidence from the independently commissioned endpoint.
   # The writer's stdout/exit and the caller's request are not authority.
   $terminal=@(& $ReadIndependentTerminal $scope)
@@ -76,7 +75,15 @@ function Invoke-W07FileWithBrokerLease {
   }
   # Pass only the authenticated terminal endpoint plus its verifier to R1.
   # Cryptographic and control-domain checks are in the commissioned verifier.
-  Complete-W07CaptureSlot -Lease $lease -VerifyTerminal $VerifyProtectedSameRunTerminal -Evidence $e
+  Assert-W07LaneLease -Lease $lease @binding
+  Complete-W07CaptureSlot -Lease $lease -VerifyTerminal {
+    param($retained,$evidence)
+    $reply=@(& $VerifyProtectedSameRunTerminal $retained $evidence)
+    Assert-W07LaneLease -Lease $retained @binding
+    # Preserve R1's strict one-boolean contract, including array rejection.
+    if($reply.Count -ne 1 -or $reply[0] -isnot [bool]){return $false}
+    return $reply[0]
+  } -Evidence $e
   [pscustomobject]@{terminal_disposition='SETTLED_BY_VERIFIED_TERMINAL';writer_result=$writer;acceptance=$false}
  } finally {
   # As with Exit-W07CaptureSlot, disposal never clears a durable HELD.

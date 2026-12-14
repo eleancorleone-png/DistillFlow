@@ -14,7 +14,16 @@ HERE = Path(__file__).resolve().parent
 LANE = Path("personal/w07-q03-file-greenfield-r1")
 PINS = HERE / "file-offline-replay.sha256.json"
 SHARED = Path(".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/Shared-CaptureSlot.ps1")
-FILES = [SHARED, *(LANE / name for name in (
+CHECKPOINTS = Path(".handoff/checkpoints")
+FILES = [SHARED, *(CHECKPOINTS / name for name in (
+    "DF6-W07-BLOCKER-RESOLUTION-003/file_workflow_r1.py",
+    "DF6-W07-BLOCKER-RESOLUTION-004/native_file_ports_r1.py",
+    "DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/owned_writer_handoff.py",
+    "DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/readback_handoff_r1.py",
+    "DF6-W07-Q03-FILE-SPRINT-R1/custody/e2_custody_assembler_r1.py",
+)), *(LANE / name for name in (
+    "Shared-W07LaneLease.ps1", "Test-W07SharedLaneLease.ps1",
+    "file_original_custody.py", "test_file_original_custody.py",
     "Invoke-W07FileTerminalFixture.ps1", "Get-W07SuccessorParkedAdmission.ps1",
     "Invoke-W07FileWithBrokerLease.ps1", "Test-W07FileTerminalSettlement.ps1",
     "Test-W07FileWithBrokerLease.ps1", "file_authority_order.py",
@@ -83,20 +92,26 @@ def run():
         result["unittest"] = call(*py, "-c", """
 import json, unittest
 suite = unittest.defaultTestLoader.loadTestsFromNames([
-    'test_file_authority_order', 'test_file_authority_read_effect', 'test_file_original_effect'])
+    'test_file_authority_order', 'test_file_authority_read_effect', 'test_file_original_effect',
+    'test_file_original_custody'])
 if any(t.countTestCases() == 0 for t in suite): raise SystemExit(1)
 r = unittest.TextTestRunner(verbosity=1).run(suite)
 if not r.wasSuccessful() or r.skipped or r.expectedFailures: raise SystemExit(1)
 print(json.dumps({'passed': r.testsRun}))
 """)
         fixture = pwsh + ["-File", "./Invoke-W07FileTerminalFixture.ps1"]
+        shared = pwsh + ["-File", "./Test-W07SharedLaneLease.ps1"]
         if not native:
             fixture.append("-PortableFixture")
+            shared.append("-PortableFixture")
         for label, args, required, denied in [
             ("terminal", fixture, ["fixture_only", "unready_endpoint_prevented_reservation",
              "missing_terminal_preserved_held", "wrong_attempt_preserved_held",
              "verifier_denial_preserved_held", "matching_fixture_appended_settled",
-             "immutable_scope_checked_at_three_ports"], ["production_terminal_bound", "actual_etl_read"]),
+             "immutable_scope_checked_at_three_ports", "lease_drift_refused_before_read",
+             "verifier_drift_preserved_held"], ["production_terminal_bound", "actual_etl_read"]),
+            ("shared", shared, ["fixture_only", "unresolved_held_preserved"],
+             ["real_slot_touched", "acceptance"]),
             ("outer", fixture + ["-OuterLeaseFixture"], ["scoped_fixture_only",
              "unverified_grant_did_not_mutate", "single_borrowed_writer_call", "repeat_rejected",
              "held_preserved", "busy_before_endpoint"], ["production_writer_invoked", "real_slot_touched"]),
@@ -112,6 +127,10 @@ print(json.dumps({'passed': r.testsRun}))
             result[label] = value
         if not native:
             result["ordinary_handoff"] = {"status": "not_run_windows_only"}
+        matrix = result["shared"]
+        if (matrix["lanes"], matrix["cross_process_busy"], matrix["wrong_lane"],
+                matrix["stale_scope"], matrix["synthetic_settlements"]) != (3, 9, 6, 9, 2):
+            raise RuntimeError("Incomplete cross-process lane matrix")
         outer = result["outer"]
         if (outer["parked_reads"], outer["blocked_contenders"],
                 outer["invalid_bindings_refused"], outer["wrong_pins_refused"]) != (3, 6, 3, 3):

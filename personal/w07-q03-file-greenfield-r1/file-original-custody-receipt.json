@@ -1,0 +1,35 @@
+{
+  "baseline": "0034bf386b3c6774bb5ac50e98689e551030f949",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "ordinary_files_only": true,
+  "local_sqlite_only": true,
+  "regression": {
+    "existing_passed": 22,
+    "new_test_cases_passed": 9,
+    "total_passed": 31,
+    "repeat_same_9_cases_with_synthetic_ed25519_keys": 9,
+    "linux_fixture_library": "libsodium.so.23"
+  },
+  "observations": [
+    "one committed read, separate receipt write, fsync and close",
+    "read-only same-attempt match with unchanged DB and receipt bytes after lost ACK",
+    "unknown intent, ambiguous close and missing readback remain unresolved",
+    "epoch, lease, original, ticket, role, header, STOP, signature and proof mismatches refused"
+  ],
+  "limits": {
+    "windows_original_host": false,
+    "production_writer": false,
+    "live_issuer": false,
+    "independent_roles_commissioned": false,
+    "etw_started": false,
+    "real_etl_read": false,
+    "slot_changed": false,
+    "acceptance": false
+  },
+  "sha256": {
+    "file_original_custody.py": "a641a04edfea86dff45496e5ccbafdf521361d9822900e31e0ec5354ac6eb44d",
+    "test_file_original_custody.py": "dfd793afe6b38376ebf43518027a2a5916d339b8dcb79fc31b902c0427a90590",
+    "check_file_custody_ed25519.py": "d9aab2ac4719a60b3bc9313d7f6c238311d5df549808d8e1dd3bcece7880ae45"
+  }
+}
