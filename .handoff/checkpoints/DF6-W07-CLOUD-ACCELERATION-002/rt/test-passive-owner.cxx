@@ -100,7 +100,7 @@ int main(int argc,char** argv) {
         check(owner.put('!') && WaitForSingleObject(owner.worker(),5000)==WAIT_OBJECT_0 &&
               worker_completion(owner.worker(),owner.id())==WorkerSnapshot::worker_failed,17);
     }
-    if (!owner.healthy(pin)) {
+    if (!owner.probe(pin)) {
         check(!owner.finish(pin) && !owner.closed() && !sink.publications && !endpoint.reads,18);
         reply("WORKER_EXIT");
         return 0;
@@ -108,7 +108,7 @@ int main(int argc,char** argv) {
     reply("HEALTHY");
     if (!receive() || command!="DRAIN "+scope) return cancel();
     if (mode==15) return 0; // zero process exit alone is not orderly drain
-    check(owner.healthy(pin) && life.stop_enter(pin,true)==TerminalState::awaiting_stop &&
+    check(!owner.put('P') && owner.probe(pin) && life.stop_enter(pin,true)==TerminalState::awaiting_stop &&
           life.stop_return(pin,ERROR_SUCCESS,{3,0,1})==TerminalState::awaiting_worker &&
           life.poll()==TerminalState::awaiting_worker && endpoint.reads==0,5);
     if (mode==2 || mode==9) check(owner.put('O'),6);

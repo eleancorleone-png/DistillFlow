@@ -7,7 +7,7 @@ signing, effect, credentials, arbitrary file selectors or live authority here.
 The external host must protect the directories, sources and clock. SQLite
 locks and a local checkpoint prove none of those properties or freshness.
 """
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import dataclass
 from hashlib import sha256
 import stat
@@ -141,7 +141,7 @@ class _Ports:
 
 def compare(packet, common, descriptor, expected, *, pins, readiness, records, current,
             archive: Archive, originals: tuple[Original, ...], history: HistorySource,
-            authority: AuthoritySource, revocation: RevocationSource):
+            authority: AuthoritySource, revocation: RevocationSource, _reads: ExitStack | None = None):
     """Verify one exact archived scope. No historical status can grant current use."""
     held = prior._hold
     try:
@@ -163,7 +163,12 @@ def compare(packet, common, descriptor, expected, *, pins, readiness, records, c
         if (type(latest) is not bytes or not 0 < len(latest) <= p.SIZE
                 or sha256(latest).hexdigest() != refs["latest_head"]):
             return held("HOLD_PRIOR_HEAD")
-        with ExitStack() as stack:
+        # The supervisor may already own an outer read scope spanning
+        # post-confirmation checks. Do not reopen these five snapshots
+        # in that case. Standalone R8 retains its original local lifetime.
+        if _reads is not None and type(_reads) is not ExitStack:
+            return held("HOLD_SOURCE_SCOPE")
+        with (ExitStack() if _reads is None else nullcontext(_reads)) as stack:
             data = stack.enter_context(_snapshot(archive, set(refs.values()), p.SIZE))
             projections = {name:data[digest] for name,digest in refs.items()}
             ports = _Ports(stack, originals, records, pins, current, authority, revocation)

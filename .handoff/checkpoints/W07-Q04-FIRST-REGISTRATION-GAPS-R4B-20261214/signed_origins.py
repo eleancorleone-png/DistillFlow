@@ -186,7 +186,7 @@ class _Port:
 
 
 def compare(packet, common, descriptor, expected, *, pins, readiness, records, current,
-            archive, originals, trust: Trust, origins: tuple[Origin, ...], clock: Clock):
+            archive, originals, trust: Trust, origins: tuple[Origin, ...], clock: Clock, _reads=None):
     """Origin order: historical head, current authority, independent revocation."""
     held = r8.prior._hold
     try:
@@ -198,7 +198,7 @@ def compare(packet, common, descriptor, expected, *, pins, readiness, records, c
         ports = {role:_Port(session,role) for role in ROLES}
         result = r8.compare(packet, common, descriptor, expected, pins=pins, readiness=readiness,
                             records=records, current=current, archive=archive,
-                            originals=originals, **ports)
+                            originals=originals, _reads=_reads, **ports)
         if result["reason"] != "HOLD_SYNTHETIC_PERSISTED_MATCH_ONLY":
             return result
         _require(session.index == len(ORDER))

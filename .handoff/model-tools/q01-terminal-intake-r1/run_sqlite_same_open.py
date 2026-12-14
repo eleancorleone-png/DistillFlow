@@ -146,10 +146,14 @@ def main(out):
             expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY",
             b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY",
             b"Q01_R9_REGISTERED_READER_D2_ONLY",
-            b"Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY"], "fixture_output")
+            b"Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY",
+            b"Q01_R11_FINAL_WINDOW_LOCAL_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
                custody_swap_before_inspection_rejected=True,
+               local_close_window=True, final_cut_floor_retained=True,
+               close_hook_drift_rejected=True, busy_close_drain_only=True,
+               final_epoch_change_rejected=True, protected_disposition=False,
                reader_owner_lifecycle=True, busy_close_retained=True, local_disposal_only=True,
                wrong_thread_disposal_rejected=True, reentrant_disposal_rejected=True,
                duplicate_terminal_row_rejected=True, partial_owner_drained=True,

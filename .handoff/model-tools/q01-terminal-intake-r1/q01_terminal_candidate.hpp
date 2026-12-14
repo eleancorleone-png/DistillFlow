@@ -73,7 +73,8 @@ template<class Lease, class Controller, class Source>
 [[nodiscard]] d2::result compare_held_terminal(
         const held_main& main, Lease& lease, Controller* controller, Source& source,
         const terminal_pin originals, const d2::binding& frozen,
-        const principal_type& enrolled, const d2::sample& previous) noexcept {
+        const principal_type& enrolled, const d2::sample& previous,
+        d2::sample* observed_end=nullptr) noexcept {
     constexpr auto hold=d2::result::hold;
     if (!controller || main.owner!=std::this_thread::get_id() ||
         !main.connection || !detail::registered(main,originals.vfs_name) ||
@@ -99,6 +100,10 @@ template<class Lease, class Controller, class Source>
     if (view.after(lease,after.held.frozen,source.row,after.held.open_generation)!=phase::observed_only ||
         !detail::registered(pin,originals.vfs_name) || source.controller!=controller ||
         source.lease!=&lease || !bytes_match) return hold;
-    return d2::compare_held_window(binding,principal,floor,before,after);
+    const auto verdict=d2::compare_held_window(binding,principal,floor,before,after);
+    // Retain the observed cut, never reconstruct it from the original floor
+    // or a fresh clock after returning. Only usable when verdict matches.
+    if(observed_end && verdict==d2::result::consistent_only) *observed_end=after;
+    return verdict;
 }
 } // namespace df::q01::candidate

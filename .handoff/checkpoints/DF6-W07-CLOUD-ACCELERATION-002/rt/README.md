@@ -122,3 +122,32 @@ candidate hash and exit result before the parent releases any frame. Additional
 negative controls alter the expected frame hash, identity and status bytes.
 This is an in-run, same-account fixture status, not a protected terminal,
 permanent service, restart guarantee, authenticated authority or acceptance.
+
+### Root coordination and worker liveness (R11)
+
+In the same staged x64 MSVC developer environment, run
+`python -B -I -S replay-compiled-frame.py --supervised-owner`. This separate
+command exercises seven bounded control exchanges, not another count of the
+17 earlier cases. No installation, service registration or ETW API is needed.
+
+The existing owner now checks a fresh acknowledgement from its own pipe
+worker before reporting health and again before taking the drain path. An
+old signaled progress event is insufficient. A control byte stays out of the
+callback log, cannot enter via the public event input and cannot satisfy
+another probe after timeout.
+
+The root fixture and the supervising endpoint are separate processes using
+private, bounded JSON byte messages. BOUND allows only a matching RELEASE
+or CANCEL. READY follows the worker's current acknowledgement. DRAIN must
+match a fresh READY challenge and the same binding; the challenge correlates
+responses, it is not authentication. Explicit cancellation, stale command,
+control EOF or a silent controller at the tested decision boundaries all lead
+to cooperative cancellation of this same child, not an admitted close or a
+restart. The endpoint checks the R10 status readback and exit before reporting
+through a separate result channel. The parent also checks the endpoint exit.
+
+Expect `supervised_cases=7` and `root_coordination` reporting one DRAIN,
+two CANCEL, two DISCONNECTED, one STALE_OR_INVALID and one TIMEOUT, with
+`joined=true`, `status=HOLD` and `accepted=false`. This tests a private
+process boundary, not an installed service, authenticated control domain,
+post-DRAIN revocation, production STOP or natural drain.

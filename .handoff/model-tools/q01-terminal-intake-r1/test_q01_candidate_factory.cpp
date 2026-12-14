@@ -286,19 +286,45 @@ int test_terminal(const df::q01::held_main& held) {
 }
 
 namespace {
-enum class action {normal, outstanding, reenter, custody_swap};
+enum class action {normal, outstanding, reenter, custody_swap, final_clock, final_revoked,
+                   final_epoch, final_reenter, close_hook, close_slot};
 struct caller_source : source_fixture {
     reader_owner** stable;
     action mode;
     statement& outside;
     disposal nested=disposal::absent;
+    sqlite3* db=nullptr;
+    static int during_close(unsigned type,void* arg,void*,void*) noexcept {
+        auto* src=static_cast<caller_source*>(arg);
+        if(type==SQLITE_TRACE_CLOSE){
+            if(src->mode==action::close_slot) *src->stable=nullptr;
+            else src->controller=nullptr;
+        }
+        return 0;
+    }
     d2::sample sample_locked() noexcept {
         if(reads==0){
+            db=sqlite3_db_handle(row);
+            if((mode==action::close_hook || mode==action::close_slot) &&
+               sqlite3_trace_v2(db,SQLITE_TRACE_CLOSE,during_close,this)!=SQLITE_OK) return {};
             if(mode==action::reenter) nested=reader_owner::dispose(*stable);
             if(mode==action::outstanding &&
                !outside.prepare(sqlite3_db_handle(row),"SELECT tag FROM main.probe")) return {};
         }
-        return source_fixture::sample_locked();
+        auto next=source_fixture::sample_locked();
+        if(mode==action::final_clock){
+            // Cut 3 is newer than the original floor but older than cut 2.
+            next.qpc=prior.qpc+(reads==3 ? 1 : reads);
+        }
+        if(reads==3){
+            if(mode==action::final_reenter) nested=reader_owner::dispose(*stable);
+            if(mode==action::final_epoch &&
+                sqlite3_exec(db,"ROLLBACK; BEGIN; SELECT tag FROM main.probe",
+                             nullptr,nullptr,nullptr)!=SQLITE_OK) return {};
+        }
+        if(mode==action::final_revoked && reads==4)
+            next.status=d2::sample::ledger_state::revoked;
+        return next;
     }
 };
 }
@@ -389,5 +415,45 @@ int test_reader_owner(){
     if(!check("SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=1"
               " UNION ALL SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=1",
               action::normal,fault::none,result::hold)) return 79;
+    const auto close_check=[&](action mode,int expected_reads){
+        ++req.generation;
+        req.projection=sql_read;
+        if(!reader_owner::acquire(slot,req,lease,&controller)) return false;
+        d2::sample prior{};
+        if(!make_floor(prior,req.generation)) return false;
+        statement outside;
+        caller_source source{{&lease,&controller,nullptr,prior,fault::none},&slot,mode,outside};
+        if(slot->inspect(lease,&controller,source,originals,prior.held,prior.principal,prior)
+                !=result::consistent_only || source.row || source.reads!=2) return false;
+        if(mode==action::custody_swap) lease.source.custody=&alternate;
+        auto end=reader_owner::finish_local(slot,lease,&controller,source);
+        lease.source.custody=&first;
+        const auto want=mode==action::normal ? result::consistent_only : result::hold;
+        if(end.through_close!=want || source.reads!=expected_reads) return false;
+        if(mode==action::outstanding){
+            if(end.resources!=disposal::busy_retained || !slot || !outside.value ||
+               reader_owner::finish_local(slot,lease,&controller,source).resources!=disposal::drain_only ||
+               source.reads!=4 || !outside.close() ||
+               reader_owner::dispose(slot)!=disposal::local_closed_after_hold) return false;
+        }else if(mode==action::close_hook){
+            // Actual SQLite CLOSE notification, after the last clock sample.
+            if(source.controller || end.resources!=disposal::local_closed) return false;
+        }else{
+            if(mode==action::final_reenter && source.nested!=disposal::reentrant) return false;
+            if(end.resources!=(mode==action::normal ? disposal::local_closed :
+                                disposal::local_closed_after_hold)) return false;
+        }
+        return !slot && !sqlite3_vfs_find(read_vfs::label) &&
+               sqlite3_vfs_find(nullptr)==default_vfs;
+    };
+    if(!close_check(action::normal,4)) return 81;
+    if(!close_check(action::final_clock,3)) return 82;
+    if(!close_check(action::final_revoked,4)) return 83;
+    if(!close_check(action::final_epoch,3)) return 84;
+    if(!close_check(action::final_reenter,3)) return 85;
+    if(!close_check(action::close_hook,4)) return 86;
+    if(!close_check(action::custody_swap,2)) return 87;
+    if(!close_check(action::outstanding,4)) return 88;
+    if(!close_check(action::close_slot,4)) return 89;
     return 0;
 }

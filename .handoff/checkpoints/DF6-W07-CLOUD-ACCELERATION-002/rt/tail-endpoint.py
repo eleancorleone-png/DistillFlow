@@ -103,7 +103,7 @@ def reopen(root, action, key):
                   cwd=root, input=key+b"\n", capture_output=True, check=True, timeout=10).stdout
 
 
-def exchange(exe, case, root):
+def exchange(exe, case, root, control=None):
     # Only private fixed fixture subprocesses, not a service or a live listener.
     with sp.Popen([exe, case], cwd=root, stdin=sp.PIPE, stdout=sp.PIPE) as proc:
         timer = Timer(30, proc.kill)
@@ -147,7 +147,7 @@ def exchange(exe, case, root):
                 mark(b"READY")
                 frame = None
                 result = b"-"
-                if case == "10":
+                if case == "10" or (control and not control.permit("BOUND", identity)):
                     send(b"CANCEL")
                     expect(b"CANCELLED")
                 elif case == "12":
@@ -167,7 +167,7 @@ def exchange(exe, case, root):
                             expect(b"WORKER_EXIT")
                         else:
                             expect(b"HEALTHY")
-                            if case == "11":
+                            if case == "11" or (control and not control.permit("READY", identity)):
                                 send(b"CANCEL")
                                 expect(b"CANCELLED")
                             elif case == "17":
@@ -189,8 +189,11 @@ def exchange(exe, case, root):
                 mark(b"EXIT " + str(code).encode())
             request = b" ".join((digest.hexdigest().encode(), result, identity))
             verdict = reopen(root, "--status", request)
-            require(verdict == EXPECTED.get(case, b"HELD"))
-            if case == "1":
+            if control:
+                require(verdict == (b"DRAINED" if control.draining else b"CANCELLED"))
+            else:
+                require(verdict == EXPECTED.get(case, b"HELD"))
+            if case == "1" and not control:
                 require(reopen(root, "--status", request.replace(result, b"0"*64)) == b"HOLD")
             if case == "10":
                 require(reopen(root, "--status", request+b" stale") == b"HOLD")
@@ -266,12 +269,135 @@ def run():
     return first
 
 
+def wire(stage, binding, challenge):
+    return json.dumps(dict(stage=stage, binding=binding, challenge=challenge),
+                      sort_keys=True, separators=(",", ":")).encode("ascii")
+
+
+class RootControl:
+    """Fixed, bounded byte messages. No unpickling received commands."""
+    def __init__(self, channel):
+        self.channel = channel
+        self.draining = False
+        self.reason = "CANCEL"
+
+    def permit(self, stage, identity):
+        binding = sha256(identity).hexdigest()
+        challenge = os.urandom(16).hex()
+        try:
+            self.channel.send_bytes(wire(stage, binding, challenge))
+            if not self.channel.poll(2):
+                self.reason = "TIMEOUT"
+                return False
+            received = self.channel.recv_bytes(256)
+        except (EOFError, OSError):
+            self.reason = "DISCONNECTED"
+            return False
+        if received == wire("CANCEL", binding, challenge):
+            return False
+        action = "RELEASE" if stage == "BOUND" else "DRAIN"
+        if received != wire(action, binding, challenge):
+            self.reason = "STALE_OR_INVALID"
+            return False
+        if action == "DRAIN":
+            self.draining = True
+            self.reason = "DRAIN"
+        return True
+
+
+def supervised_process(channel, final, binary_digest):
+    # The report channel is separate so a closed command pipe does not make
+    # disappearance of the child indistinguishable from cooperative shutdown.
+    with channel, final:
+        control = RootControl(channel)
+        exe = Path.cwd() / "frame.exe"
+        require(exe.resolve(strict=True) == exe and sha256(exe.read_bytes()).digest() == binary_digest)
+        with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
+            frame = exchange(exe, "1", Path(tmp), control)
+        require((frame != b"HOLD") == control.draining)
+        receipt = dict(status="DRAINED" if control.draining else "CANCELLED",
+                       reason=control.reason, exit_checked=True, acceptance=False,
+                       frame_sha256=sha256(frame).hexdigest() if control.draining else None)
+        final.send_bytes(json.dumps(receipt, sort_keys=True).encode("ascii"))
+
+
+def root_case(ctx, mode, binary_digest):
+    root, child = ctx.Pipe()
+    final, writer = ctx.Pipe(duplex=False)
+    job = ctx.Process(target=supervised_process, args=(child, writer, binary_digest))
+    with root, child, final, writer:
+        job.start()
+        child.close()
+        writer.close()
+        try:
+            def observe(stage):
+                require(root.poll(10))
+                data = root.recv_bytes(256)
+                row = json.loads(data)
+                binding, nonce = row["binding"], row["challenge"]
+                require(re.fullmatch("[a-f0-9]{64}",binding) and re.fullmatch("[a-f0-9]{32}",nonce)
+                        and data == wire(stage,binding,nonce))
+                return binding, nonce
+
+            identity, first = observe("BOUND")
+            if mode == "early_cancel":
+                root.send_bytes(wire("CANCEL", identity, first))
+            elif mode == "early_eof":
+                root.close()
+            else:
+                root.send_bytes(wire("RELEASE", identity, first))
+                binding, second = observe("READY")
+                require(binding == identity and first != second)
+                if mode == "late_eof":
+                    root.close()
+                elif mode == "stale":
+                    root.send_bytes(wire("DRAIN", binding, first))
+                elif mode != "silent":
+                    root.send_bytes(wire("DRAIN" if mode == "normal" else "CANCEL", binding, second))
+            require(final.poll(15))
+            report = json.loads(final.recv_bytes(512))
+            job.join(5)
+            require(job.exitcode == 0 and report["exit_checked"] is True and
+                    report["acceptance"] is False)
+            return report
+        finally:
+            if job.is_alive():
+                root.close()
+                job.join(6)
+            if job.is_alive():
+                job.kill()  # timeout of this isolated fixture only, never success
+                job.join(5)
+            job.close()
+
+
+def supervised(binary_digest):
+    from multiprocessing import get_context
+    ctx = get_context("spawn")
+    expected = {"normal":"DRAIN", "early_cancel":"CANCEL", "late_cancel":"CANCEL",
+                "early_eof":"DISCONNECTED", "late_eof":"DISCONNECTED",
+                "stale":"STALE_OR_INVALID", "silent":"TIMEOUT"}
+    results = {}
+    for mode, reason in expected.items():
+        r = root_case(ctx, mode, binary_digest)
+        good = mode == "normal"
+        require(r["status"] == ("DRAINED" if good else "CANCELLED") and r["reason"] == reason)
+        require(r["frame_sha256"] == ("e2efc5ccdda995efc68403c52d89234406e47833f697931d20662c4f26ac1a08"
+                                     if good else None))
+        results[mode] = r["reason"]
+    return json.dumps(dict(cases=results, joined=True, accepted=False, status="HOLD"),
+                      sort_keys=True).encode("ascii")
+
+
 if __name__ == "__main__":
     if sys.argv[1:] in (["--read"], ["--status"]):
         try:
             result = readback() if sys.argv[1] == "--read" else status_readback()
         except (ValueError, OSError):
             result = b"HOLD"
+    elif sys.argv[1:] == ["--supervised-owner"]:
+        binary_digest = sys.stdin.buffer.read(33)
+        require(len(binary_digest) == 32)
+        result = supervised(binary_digest)
     else:
         require(not sys.argv[1:])
         result = run()

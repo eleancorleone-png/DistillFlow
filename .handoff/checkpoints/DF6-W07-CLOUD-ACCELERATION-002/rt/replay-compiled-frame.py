@@ -14,7 +14,7 @@ SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
 LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280'}
 TAIL_PINS = {'callback-tail-win.h': '29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002', 'test-passive-tail.cxx': '682164fca04b66aaaa134aab73aa6a09b38fdf46ba480c70f03a489c7283844a'}
-OWNER_PINS = {'owned-listener-win.h': 'e4ee300d2f02c6fcaa61b9e3f70b3f40924b31f54a3ab4b070acbde8b82dfe20', 'test-passive-owner.cxx': '27bf292298a3ae0ca30785502926546fdfdd331c0cc313f3b7420394c6dac0d3', 'tail-endpoint.py': '334ab6762eadf93df0a7aa241a9f19bbd273523ac44653f1967c001ae0db369f'}
+OWNER_PINS = {'owned-listener-win.h': '459efad9553293c9bef5c48bd91fac9affe707e5d34073eaea7c7d2e820ff5e8', 'test-passive-owner.cxx': 'af1b6a3bfaa60888c35bbf9a836363c4831c8b1e39748204f9d08472f0209b5b', 'tail-endpoint.py': '351076812d0162e4d3e9711a14d85dd1ce04677a7b87138349e11d5776593d2b'}
 OWNER_TEST = HERE / "test-passive-owner.cxx"
 TAIL_TEST = HERE / "test-passive-tail.cxx"
 LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
@@ -61,7 +61,8 @@ def verify_inputs(worker=False, lifecycle=False, tail=False, owner=False):
 def main(report):
     win = sys.platform == "win32"
     lifecycle = win and sys.argv[1:] == ["--lifecycle-fixture"]
-    owner = win and sys.argv[1:] == ["--owner-fixture"]
+    supervised = win and sys.argv[1:] == ["--supervised-owner"]
+    owner = supervised or (win and sys.argv[1:] == ["--owner-fixture"])
     tail = owner or (win and sys.argv[1:] == ["--tail-fixture"])
     worker = tail or lifecycle or (win and sys.argv[1:] == ["--worker-fixture"])
     if not ((win and (not sys.argv[1:] or worker)) or
@@ -96,6 +97,18 @@ def main(report):
         inputs = [OWNER_TEST if owner else TAIL_TEST if tail else LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
         run("compile", [compiler, *flags, *map(str, inputs)])
         report["binary_sha256"] = sha256(exe.read_bytes()).hexdigest()
+        if supervised:
+            status = json.loads(run("supervised-owner", [sys.executable, "-B", "-I", "-S",
+                                     str(HERE/"tail-endpoint.py"), "--supervised-owner"],
+                                    bytes.fromhex(report["binary_sha256"])))
+            if not (status["joined"] is True and status["accepted"] is False and
+                    status["status"] == "HOLD" and len(status["cases"]) == 7):
+                raise ValueError("unexpected RT service coordination result")
+            report.update(stage="complete", status="passed_synthetic_only",
+                          supervised_cases=7, root_coordination=status, worker_probe=True,
+                          production_listener=False, installed_service=False,
+                          natural_drain_proven=False, protected_observer=False)
+            return
         # No shell pipelines, text decoding, strip(), or newline normalization.
         raw = (run("owner-endpoint", [sys.executable, "-B", "-I", "-S", str(HERE/"tail-endpoint.py")])
                if owner else run("export", [str(exe)]))

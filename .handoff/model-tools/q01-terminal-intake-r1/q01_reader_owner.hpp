@@ -18,7 +18,12 @@ struct read_request {
 
 enum class disposal {
     absent, wrong_owner, reentrant, busy_retained, unresolved_retained,
-    local_closed, local_closed_after_hold
+    local_closed, local_closed_after_hold, drain_only
+};
+
+struct local_closure {
+    disposal resources;
+    d2::result through_close; // local context comparison, never a release
 };
 
 // The owner supplies one stable local pointer variable, initially null.
@@ -37,6 +42,8 @@ class reader_owner final {
     read_vfs vfs;
     held_main pin{};
     sqlite3_stmt* row=nullptr;
+    const void* original_source=nullptr;
+    d2::sample observed_end{};
     bool installed=false, interrupted=false;
     reader_owner(reader_owner** stable,const void* lease,const void* custody,
                  const void* controller) noexcept
@@ -115,8 +122,10 @@ public:
         auto verdict=hold;
         if(!source.row && &lease==original_lease && lease.source.custody==original_custody &&
            controller==original_controller){
+            original_source=&source;
             source.row=row;
-            verdict=compare_held_terminal(pin,lease,controller,source,originals,binding,principal,prior);
+            verdict=compare_held_terminal(pin,lease,controller,source,originals,binding,
+                                          principal,prior,&observed_end);
             if(source.row==row) source.row=nullptr;
             else verdict=hold;
             // No second candidate for this projection. SQLITE_BUSY, errors,
@@ -134,6 +143,68 @@ public:
         return verdict;
     }
 
+    // Final local consistency check. The exact holder, source and controller
+    // must remain alive and serialized through return. The source supplies
+    // fresh cuts with no row borrowed. The DB object/epoch can be checked
+    // only before SQLite closes it, never by reopening after disposal.
+    // A failed check still drains our own resources. BUSY admits only
+    // explicit dispose() after the borrower drains; never repeat the read.
+    template<class Lease,class Controller,class Source>
+    [[nodiscard]] static local_closure finish_local(reader_owner*& from,Lease& lease,
+                                                    Controller* controller,Source& source) noexcept {
+        constexpr auto hold=d2::result::hold;
+        auto* p=from;
+        if(!p) return {disposal::absent,hold};
+        if(p->thread!=std::this_thread::get_id() || p->slot!=&from)
+            return {disposal::wrong_owner,hold};
+        if(p->status==stage::unresolved) return {disposal::unresolved_retained,hold};
+        if(p->status==stage::closing || p->status==stage::reading || p->status==stage::acquiring){
+            p->interrupted=true;
+            return {disposal::reentrant,hold};
+        }
+        if(p->status!=stage::observed) return {disposal::drain_only,hold};
+        if(p->original_source!=&source || p->original_lease!=&lease ||
+           p->original_controller!=controller){
+            p->status=stage::held;
+            return {disposal::wrong_owner,hold};
+        }
+        p->status=stage::closing;
+        const auto* custody=p->original_custody;
+        const auto same_holder=[&]{
+            return !source.row && source.lease==&lease && source.controller==controller &&
+                   lease.source.custody==custody;
+        };
+        const auto continuous=[&]{
+            return from==p && !p->interrupted && same_holder() &&
+                   observe_held_main(p->pin,p->pin.connection,p->pin.open_generation)!=observation::hold;
+        };
+        auto result=hold;
+        auto* mutex=sqlite3_db_mutex(p->pin.connection);
+        sqlite3_mutex_enter(mutex);
+        if(continuous()){
+            const auto& floor=p->observed_end;
+            const auto before=source.sample_locked();
+            if(continuous() && d2::compare_held_window(floor.held,floor.principal,floor,before,before)
+                    ==d2::result::consistent_only){
+                const auto after=source.sample_locked();
+                if(continuous())
+                    result=d2::compare_held_window(floor.held,floor.principal,floor,before,after);
+            }
+        }
+        sqlite3_mutex_leave(mutex);
+        p->status=result==hold ? stage::held : stage::observed;
+        if(from!=p){
+            // A cleared local slot cannot strand its live transaction.
+            if(!from) from=p;
+            p->status=stage::held;
+            return {disposal::wrong_owner,hold};
+        }
+        const auto outcome=dispose(from); // may delete p
+        if(outcome!=disposal::local_closed || !same_holder()) result=hold;
+        return {outcome,result};
+    }
+
+    // Plain disposal reports ONLY resource state, never a D2 closure.
     [[nodiscard]] static disposal dispose(reader_owner*& from) noexcept {
         auto* p=from;
         if(!p) return disposal::absent;
@@ -153,6 +224,10 @@ public:
         // close_v2(): its zombie success can outlive this VFS and guard.
         if(p->pin.connection){
             const int rc=sqlite3_close(p->pin.connection);
+            if(from!=p){
+                observed=false; // e.g. a CLOSE hook cleared the caller's variable
+                if(!from) from=p;
+            }
             if(rc==SQLITE_BUSY){
                 p->status=stage::held; // original slot, VFS and duplicate stay
                 return disposal::busy_retained; // external owner must drain
@@ -167,7 +242,7 @@ public:
 #endif
         if(p->installed && !p->vfs.uninstall()) return p->uncertain();
         observed=observed && !p->interrupted && p->vfs.fixture_closed();
-        from=nullptr;
+        if(from==p) from=nullptr; // never overwrite a replacement owner
         delete p;
         return observed ? disposal::local_closed : disposal::local_closed_after_hold;
     }

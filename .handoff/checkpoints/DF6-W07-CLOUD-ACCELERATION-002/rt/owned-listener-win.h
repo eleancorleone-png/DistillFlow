@@ -57,7 +57,7 @@ class OwnedFixtureListener final : public ConsumerClose {
     EVENT_TRACE_LOGFILEW log_{};
     wchar_t name_[32]=L"DF_W07_RT_PIPE_FIXTURE";
     RetainedPipeEnd input_;
-    HANDLE output_{}, progress_{}, worker_{};
+    HANDLE output_{}, progress_{}, pulse_{}, worker_{};
     DWORD id_{};
     enum class Phase { cold, waiting, running, drained, cancelled, failed };
     Phase phase_{Phase::cold};
@@ -75,6 +75,12 @@ class OwnedFixtureListener final : public ConsumerClose {
                 return error==ERROR_BROKEN_PIPE ? ERROR_SUCCESS : ERROR_READ_FAULT;
             }
             if (n!=1) return ERROR_INVALID_DATA;
+            // Control bytes prove a fresh turn of this exact worker, without
+            // incrementing event/buffer totals or the independent return log.
+            if (kind=='P') {
+                if (!SetEvent(pulse_)) return ERROR_INVALID_DATA;
+                continue;
+            }
             if (kind=='B') {
                 if (!log_.BufferCallback(&log_)) return ERROR_CANCELLED;
             } else if (kind=='M' || kind=='O') {
@@ -104,6 +110,7 @@ public:
         if (output_ && !release(output_)) std::terminate();
         if (worker_ && (WaitForSingleObject(worker_,5000)!=WAIT_OBJECT_0 ||
                         !release(worker_))) std::terminate();
+        if (pulse_ && !release(pulse_)) std::terminate();
         if (progress_ && !release(progress_)) std::terminate();
     }
     bool start(const GUID& provider) noexcept {
@@ -111,8 +118,9 @@ public:
         phase_=Phase::failed;
         if (!binding_.configure(log_,name_,provider,pin_,1,1)) return false;
         progress_=CreateEventW(nullptr,TRUE,FALSE,nullptr);
+        pulse_=CreateEventW(nullptr,FALSE,FALSE,nullptr); // auto-reset; one in-flight probe
         HANDLE read_end{},write_end{};
-        if (!progress_ || !CreatePipe(&read_end,&write_end,nullptr,4096)) return false;
+        if (!progress_ || !pulse_ || !CreatePipe(&read_end,&write_end,nullptr,4096)) return false;
         output_=write_end;
         if (!input_.adopt(read_end)) std::terminate();
         worker_=CreateThread(nullptr,0,run,this,0,&id_);
@@ -127,12 +135,23 @@ public:
         phase_=Phase::running;
         return true;
     }
-    bool put(char token) noexcept {
+private:
+    bool write_byte(char token) noexcept {
         if (phase_!=Phase::running || !output_ || sent_>=16) return false;
         ++sent_;
         DWORD n{};
         if (WriteFile(output_,&token,1,&n,nullptr)!=FALSE && n==1) return true;
         phase_=Phase::failed;
+        return false;
+    }
+public:
+    bool put(char token) noexcept { return token!='P' && write_byte(token); }
+
+    bool probe(const ListenerPin& scope) noexcept {
+        if (!healthy(scope)) return false;
+        if (write_byte('P') && WaitForSingleObject(pulse_,2500)==WAIT_OBJECT_0 &&
+            healthy(scope)) return true;
+        phase_=Phase::failed; // a late answer may not satisfy a later request
         return false;
     }
     bool progress() const noexcept {

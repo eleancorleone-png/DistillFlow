@@ -175,6 +175,67 @@ class Lifecycle(unittest.TestCase):
         self.check(host,"HOLD_ORIGIN_LIFECYCLE")
         self.assertEqual([p.generation for p in changes],[3])
 
+    def test_nine_distinct_reads_overlap_at_detached_head_and_unwind(self):
+        # Each private fixture contender gets its own SQLite connection.
+        # An unrelated I/O error is not BUSY; no rows are modified.
+        for abort in (False,True):
+            host = self.sample()
+            stores = (host.inputs["archive"].store,
+                      *(o.archive.store for o in host.inputs["originals"]),
+                      host.config,*host.channels)
+            self.assertEqual(len({s.file for s in stores}),9)
+
+            def busy():
+                outcomes = []
+                for store in stores:
+                    with closing(sqlite3.connect(store.file,timeout=0)) as db:
+                        try:
+                            db.execute("BEGIN EXCLUSIVE")
+                        except sqlite3.OperationalError as exc:
+                            if (getattr(exc,"sqlite_errorcode",None) != getattr(sqlite3,"SQLITE_BUSY",5)
+                                    and str(exc) != "database is locked"):
+                                raise
+                            outcomes.append(True)
+                        else:
+                            db.execute("ROLLBACK")
+                            outcomes.append(False)
+                return outcomes
+
+            current = host.read
+            states = []
+            def latest():
+                pin = current()
+                if host.reads == 3:
+                    states.append(busy())
+                    if abort:
+                        raise OSError("synthetic detached source unavailable")
+                return pin
+            host.read = latest
+            self.check(host,"HOLD_ORIGIN_LIFECYCLE" if abort else "HOLD_SYNTHETIC_LIFECYCLE_MATCH_ONLY")
+            self.assertEqual(states,[[True]*9])
+            self.assertEqual(busy(),[False]*9)
+
+    def test_clock_expires_before_joint_observation(self):
+        host = self.sample()
+        original = host.clock.sample
+        def sample():
+            ref, now = original()
+            # R9 completes at the tenth sample. No external current read
+            # after the bound closes, even when all static pins match.
+            return ref, 7 if len(host.clock.samples) > 10 else now
+        host.clock.sample = sample
+        self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+        self.assertEqual(host.reads,2)
+
+    def test_cross_group_store_alias_is_not_an_independent_observation(self):
+        for mode in ("identity","physical"):
+            host = self.sample()
+            delta = ({"identity":host.pin.identity} if mode == "identity" else
+                     {"device":host.pin.device,"inode":host.pin.inode})
+            host.inputs["archive"] = replace(host.inputs["archive"],**delta)
+            self.check(host,"HOLD_ORIGIN_LIFECYCLE")
+            self.assertEqual((host.reads,host.challenges),(1,0))
+
     def test_unknown_never_starts_host(self):
         host = self.sample()
         host.inputs["expected"] = replace(host.inputs["expected"],history_state="UNKNOWN")

@@ -130,13 +130,15 @@ class _Session:
 
     def close_cut(self):
         # R9 deliberately releases each authority lock between observations.
-        # At shutdown check all four heads together; a source advancing after
-        # its own confirmation cannot silently stay "healthy" at disclosure.
+        # Five R8 snapshots are still borrowed. Only the detached head
+        # observation below is bracketed inside a common nine-store lock
+        # interval. Not an atomic history, clock, or cross-store commit.
         with ExitStack() as stack:
             cfg = _pin(self.config, self.second, 2)
             stack.enter_context(r8._snapshot(cfg, {self.first.digest,self.second.digest}, p.SIZE))
             for (_,first),(archive,last) in zip(self.initial,self.final):
                 stack.enter_context(r8._snapshot(archive, {first,last}, r9.LIMIT))
+            self.sample()
             pin = self.latest.read()
             _pin(self.config, pin, 2)
             _require(pin == self.second)
@@ -170,12 +172,20 @@ class Supervisor:
             clock_id = dict(zip(r8.join.ready.FIELDS,readiness))["clock"]
             run = _Session(config,latest,channels,trust,clock,clock_id,current,(pins.not_before,pins.expires))
             origins = run.open()
-            result = r9.compare(packet,common,descriptor,expected,pins=pins,readiness=readiness,
-                                records=records,current=current,archive=archive,originals=originals,
-                                trust=replace(trust,confirm_challenge=run),origins=origins,clock=run)
-            if result["reason"] != "HOLD_SYNTHETIC_SIGNED_INPUTS_ONLY":
-                return result
-            run.close_cut()
+            _require(type(originals) is tuple and len(originals) == 4)
+            # R9 requires the same physical objects and store identities
+            # on append. Reject aliases across both groups at admission.
+            stores = (archive,*(o.archive for o in originals),run.first,*(o.archive for o in origins))
+            _require(len({a.identity for a in stores}) == 9
+                     and len({(a.device,a.inode) for a in stores}) == 9)
+            with ExitStack() as reads:
+                result = r9.compare(packet,common,descriptor,expected,pins=pins,readiness=readiness,
+                                    records=records,current=current,archive=archive,originals=originals,
+                                    trust=replace(trust,confirm_challenge=run),origins=origins,
+                                    clock=run,_reads=reads)
+                if result["reason"] != "HOLD_SYNTHETIC_SIGNED_INPUTS_ONLY":
+                    return result
+                run.close_cut()
             return held("HOLD_SYNTHETIC_LIFECYCLE_MATCH_ONLY")
         except Exception:
             return held("HOLD_ORIGIN_LIFECYCLE")
