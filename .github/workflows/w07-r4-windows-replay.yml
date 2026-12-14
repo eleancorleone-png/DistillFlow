@@ -1,4 +1,4 @@
-name: W07 R11 native service and fixed public ETL qualification
+name: W07 R12 full Windows service and independently installed binary candidate
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -13,7 +13,9 @@ jobs:
       github.ref == 'refs/heads/personal/w07-r4-windows-replay' &&
       github.run_attempt == 1
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      bundle_sha: ${{ steps.business_pin.outputs.sha }}
     steps:
       - name: Check out the exact archived replay entry
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -24,13 +26,13 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c78316f125848cb6bb3398e0942e05bec3cae666
+          ref: cff37bc00d90eb866a9590f0b9cc4f5248ff1f7d
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b030c717e62d0ffa2e43b6eb7264013f210aa19e
+          ref: 5b4bfbca136686f23b2526ea75027f7aecf08025
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -44,28 +46,28 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine '045110ecb9d8825c2fec86b97b82ef87dca93bc7c2cd7fd5f3385f78c76a305c') {
+          if ($manifest -ine '33aa64adaa60ec749a9852a0f3a4cd5ba5afbecb1a1a4451329fd47781277dd9') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
           [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
           python -B -I -S ./offline-replay/replay.py --stage-hosted-native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build and recheck deterministic R11 source-only package
+      - name: Build and recheck deterministic R12 source-only package
         id: source_pack
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
-          python -B -I -S ./offline-replay/candidate_pack_r11.py --export
+          python -B -I -S ./offline-replay/candidate_pack_r12.py --export
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B -I -S ./offline-replay/candidate_pack_r11.py --check
+          python -B -I -S ./offline-replay/candidate_pack_r12.py --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Publish only the verified R11 source ZIP
+      - name: Publish only the verified R12 source ZIP
         if: ${{ !cancelled() && steps.source_pack.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: W07-R11-verified-source-zip
-          path: w07-r11-candidate-sources.zip
+          name: W07-R12-verified-source-zip
+          path: w07-r12-candidate-sources.zip
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
@@ -73,7 +75,7 @@ jobs:
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
-          python -B -I -S ./offline-replay/candidate_lifecycle_r11.py --exercise
+          python -B -I -S ./offline-replay/candidate_lifecycle_r12.py --exercise
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the existing unified synthetic replay on Windows
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -102,6 +104,33 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
           cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-011\service\run_native_service_r11.py" || exit /b 5
+      - name: Build isolated executable bundle and run SCM business roles from clean installation
+        id: business
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-012\service\run_business_bundle_r12.py" || exit /b 5
+      - name: Fix the generated binary bundle digest for independent deployment
+        id: business_pin
+        if: ${{ !cancelled() && steps.business.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $sha = (Get-FileHash -LiteralPath 'w07-r12-windows-fixture.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha -cnotmatch '^[a-f0-9]{64}$') { throw 'BAD_BUSINESS_DIGEST' }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+      - name: Publish tested isolated Windows binary bundle
+        if: ${{ !cancelled() && steps.business_pin.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W07-R12-Windows-test-bundle
+          path: w07-r12-windows-fixture.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
       - name: Stage the official pinned SQLite amalgamation for the Q01 probe
         id: sqlite_asset
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -144,6 +173,18 @@ jobs:
           if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash.ToLowerInvariant() -cne '7e1f6e04e23ba0fefa555cffa4142777b9f8c160c3ccd62cd8287b99c87838b7') { throw 'PUBLIC_ETL_ZIP_PIN' }
           python -B -I -S ./.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_public_etl.py --perfview $fixture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Read checksum-pinned MIT PerfView manifest ETL and GC pairs without capture
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        working-directory: r6-native/dev
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fixture = Join-Path $env:RUNNER_TEMP 'w07-public-perfview-gcevents.zip'
+          curl.exe --fail --silent --show-error --proto "=https" --tlsv1.2 --max-time 45 --output $fixture 'https://raw.githubusercontent.com/microsoft/perfview/60db56b23ebf8995fcd202012c5ff070f1fb52ef/src/TraceEvent/TraceEvent.Tests/inputs/gcevents.etl.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'f6edadb2aebc6ed2fc7a2adae4e6fc3f322c89df7acde97c626a95d8ff4dc6a9') { throw 'PUBLIC_ETL_ZIP_PIN' }
+          python -B -I -S ./.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_manifest_etl.py --perfview $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run RT callback tail and owned listener candidates
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: cmd
@@ -156,3 +197,30 @@ jobs:
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --tail-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --owner-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --supervised-owner || exit /b 5
+  independent-deploy:
+    needs: replay
+    if: ${{ !cancelled() && needs.replay.outputs.bundle_sha != '' }}
+    runs-on: windows-2025
+    timeout-minutes: 9
+    steps:
+      - name: Check out only the fixed deployment verifier
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: archive
+          persist-credentials: false
+          sparse-checkout: .handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service
+      - name: Fetch candidate artifact without a DEV or FILE checkout
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: W07-R12-Windows-test-bundle
+          path: incoming
+      - name: Verify and independently operate the exact deployed bundle
+        env:
+          W07_R12_BUNDLE_SHA: ${{ needs.replay.outputs.bundle_sha }}
+          W07_R12_DEV: cff37bc00d90eb866a9590f0b9cc4f5248ff1f7d
+          W07_R12_FILE: 5b4bfbca136686f23b2526ea75027f7aecf08025
+        shell: pwsh
+        run: |
+          python -B -I -S ./archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service/run_business_bundle_r12.py --deploy-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
