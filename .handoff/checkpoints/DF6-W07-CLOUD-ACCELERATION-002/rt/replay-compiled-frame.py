@@ -14,7 +14,7 @@ SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
 LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280'}
 TAIL_PINS = {'callback-tail-win.h': '29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002', 'test-passive-tail.cxx': '682164fca04b66aaaa134aab73aa6a09b38fdf46ba480c70f03a489c7283844a'}
-OWNER_PINS = {'owned-listener-win.h': '459efad9553293c9bef5c48bd91fac9affe707e5d34073eaea7c7d2e820ff5e8', 'test-passive-owner.cxx': 'af1b6a3bfaa60888c35bbf9a836363c4831c8b1e39748204f9d08472f0209b5b', 'tail-endpoint.py': '351076812d0162e4d3e9711a14d85dd1ce04677a7b87138349e11d5776593d2b'}
+OWNER_PINS = {'owned-listener-win.h': '459efad9553293c9bef5c48bd91fac9affe707e5d34073eaea7c7d2e820ff5e8', 'test-passive-owner.cxx': 'af1b6a3bfaa60888c35bbf9a836363c4831c8b1e39748204f9d08472f0209b5b', 'tail-endpoint.py': 'e8543673dff31bb5eeba979e4e971d63be96838ce906459cc07b4fedf7d3fbe2'}
 OWNER_TEST = HERE / "test-passive-owner.cxx"
 TAIL_TEST = HERE / "test-passive-tail.cxx"
 LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
@@ -79,6 +79,11 @@ def main(report):
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("NODE_")
            and k.upper() not in {"CL", "_CL_", "LINK", "_LINK_"}}
     with tempfile.TemporaryDirectory(prefix="df-rt-") as tmp:
+        if supervised:
+            resolved = Path(tmp).resolve(strict=True)
+            if not resolved.samefile(tmp):
+                raise ValueError("RT scratch identity mismatch")
+            tmp = str(resolved)
         exe = Path(tmp) / ("frame.exe" if win else "frame")
         if win:
             flags = ["/nologo", "/TP", "/std:c++17", "/EHsc", "/W4", "/WX",
@@ -100,7 +105,7 @@ def main(report):
         if supervised:
             status = json.loads(run("supervised-owner", [sys.executable, "-B", "-I", "-S",
                                      str(HERE/"tail-endpoint.py"), "--supervised-owner"],
-                                    bytes.fromhex(report["binary_sha256"])))
+                                    report["binary_sha256"].encode("ascii")))
             if not (status["joined"] is True and status["accepted"] is False and
                     status["status"] == "HOLD" and len(status["cases"]) == 7):
                 raise ValueError("unexpected RT service coordination result")
@@ -156,6 +161,11 @@ if __name__ == "__main__":
         out["error"] = type(exc).__name__
         if isinstance(exc, subprocess.CalledProcessError):
             diagnostics = (exc.stdout or b"") + (exc.stderr or b"")
+            if out["stage"] == "supervised-owner":
+                hint = re.fullmatch(rb"RT_FAIL (init|normal|early_cancel|late_cancel|early_eof|late_eof|stale|silent) "
+                                    rb"(digest|start|BOUND|READY|final|exit|check)\r?\n", exc.stderr or b"")
+                if hint:
+                    out.update(mode=hint[1].decode("ascii"), supervisor_stage=hint[2].decode("ascii"))
             out.update(exit_code=exc.returncode, diagnostics_sha256=sha256(diagnostics).hexdigest(),
                        codes=sorted(set(re.findall(r"\b(?:C|D|LNK)[0-9]{4}\b",
                                                    diagnostics.decode("ascii", "ignore"))))[:12])

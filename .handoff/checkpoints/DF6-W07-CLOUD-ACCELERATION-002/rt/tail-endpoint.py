@@ -8,6 +8,7 @@ import subprocess as sp
 import sys
 import tempfile
 from threading import Timer
+import time
 
 SCOPE = b"22345678-1234-1234-1234-123456789abc 18446744073709551615 "
 LOG = "fixture.returns"
@@ -274,10 +275,52 @@ def wire(stage, binding, challenge):
                       sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
+MODE, STEP = "init", "digest"
+
+
+def send_line(stream, data):
+    require(len(data) <= 256 and b"\n" not in data)
+    require(stream.write(data+b"\n") == len(data)+1)
+    stream.flush()
+
+
+def receive_command():
+    # Windows selectors cannot poll subprocess pipes. Read only available
+    # bytes on the private inherited stdin, including partial-frame deadlines.
+    if sys.platform == "win32":
+        import _winapi
+        import msvcrt
+        handle = msvcrt.get_osfhandle(0)
+        msvcrt.setmode(0, os.O_BINARY)
+
+        def available():
+            return _winapi.PeekNamedPipe(handle)[0]
+    else:
+        import select
+
+        def available():
+            return int(bool(select.select([0], [], [], 0)[0]))
+
+    data = bytearray()
+    deadline = time.monotonic()+2.5
+    while time.monotonic() < deadline:
+        if not available():
+            time.sleep(0.01)
+            continue
+        byte = os.read(0, 1)
+        if not byte:
+            raise EOFError
+        if byte == b"\n":
+            return bytes(data)
+        data.extend(byte)
+        if len(data) > 256:
+            return b""
+    return None
+
+
 class RootControl:
     """Fixed, bounded byte messages. No unpickling received commands."""
-    def __init__(self, channel):
-        self.channel = channel
+    def __init__(self):
         self.draining = False
         self.reason = "CANCEL"
 
@@ -285,11 +328,11 @@ class RootControl:
         binding = sha256(identity).hexdigest()
         challenge = os.urandom(16).hex()
         try:
-            self.channel.send_bytes(wire(stage, binding, challenge))
-            if not self.channel.poll(2):
+            send_line(sys.stdout.buffer, wire(stage, binding, challenge))
+            received = receive_command()
+            if received is None:
                 self.reason = "TIMEOUT"
                 return False
-            received = self.channel.recv_bytes(256)
         except (EOFError, OSError):
             self.reason = "DISCONNECTED"
             return False
@@ -305,80 +348,86 @@ class RootControl:
         return True
 
 
-def supervised_process(channel, final, binary_digest):
-    # The report channel is separate so a closed command pipe does not make
-    # disappearance of the child indistinguishable from cooperative shutdown.
-    with channel, final:
-        control = RootControl(channel)
-        exe = Path.cwd() / "frame.exe"
-        require(exe.resolve(strict=True) == exe and sha256(exe.read_bytes()).digest() == binary_digest)
-        with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
-            frame = exchange(exe, "1", Path(tmp), control)
-        require((frame != b"HOLD") == control.draining)
-        receipt = dict(status="DRAINED" if control.draining else "CANCELLED",
-                       reason=control.reason, exit_checked=True, acceptance=False,
-                       frame_sha256=sha256(frame).hexdigest() if control.draining else None)
-        final.send_bytes(json.dumps(receipt, sort_keys=True).encode("ascii"))
+def supervised_process():
+    # Private fixed script entry, with a separate output pipe that survives
+    # control EOF. Use the canonical scratch parent (Windows short temp names).
+    binary_digest = sys.stdin.buffer.readline(66)
+    require(re.fullmatch(rb"[0-9a-f]{64}\n", binary_digest))
+    exe = Path.cwd().resolve(strict=True) / "frame.exe"
+    require(exe.resolve(strict=True) == exe and
+            sha256(exe.read_bytes()).hexdigest().encode() == binary_digest[:-1])
+    control = RootControl()
+    with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
+        frame = exchange(exe, "1", Path(tmp), control)
+    require((frame != b"HOLD") == control.draining)
+    receipt = dict(status="DRAINED" if control.draining else "CANCELLED",
+                   reason=control.reason, exit_checked=True, acceptance=False,
+                   frame_sha256=sha256(frame).hexdigest() if control.draining else None)
+    return json.dumps(receipt, sort_keys=True).encode("ascii")+b"\n"
 
 
-def root_case(ctx, mode, binary_digest):
-    root, child = ctx.Pipe()
-    final, writer = ctx.Pipe(duplex=False)
-    job = ctx.Process(target=supervised_process, args=(child, writer, binary_digest))
-    with root, child, final, writer:
-        job.start()
-        child.close()
-        writer.close()
+def root_case(mode, binary_digest):
+    global STEP
+    STEP = "start"
+    cmd = [sys.executable, "-B", "-I", "-S", str(Path(__file__).resolve()), "--control"]
+    with sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.DEVNULL) as job:
+        timer = Timer(30, job.kill)
+        timer.start()
         try:
             def observe(stage):
-                require(root.poll(10))
-                data = root.recv_bytes(256)
+                global STEP
+                STEP = stage
+                data = job.stdout.readline(258)
+                require(data.endswith(b"\n"))
                 row = json.loads(data)
                 binding, nonce = row["binding"], row["challenge"]
                 require(re.fullmatch("[a-f0-9]{64}",binding) and re.fullmatch("[a-f0-9]{32}",nonce)
-                        and data == wire(stage,binding,nonce))
+                        and data == wire(stage,binding,nonce)+b"\n")
                 return binding, nonce
 
+            send_line(job.stdin, binary_digest)
             identity, first = observe("BOUND")
             if mode == "early_cancel":
-                root.send_bytes(wire("CANCEL", identity, first))
+                send_line(job.stdin, wire("CANCEL", identity, first))
             elif mode == "early_eof":
-                root.close()
+                job.stdin.close()
             else:
-                root.send_bytes(wire("RELEASE", identity, first))
+                send_line(job.stdin, wire("RELEASE", identity, first))
                 binding, second = observe("READY")
                 require(binding == identity and first != second)
                 if mode == "late_eof":
-                    root.close()
+                    job.stdin.close()
                 elif mode == "stale":
-                    root.send_bytes(wire("DRAIN", binding, first))
+                    send_line(job.stdin, wire("DRAIN", binding, first))
                 elif mode != "silent":
-                    root.send_bytes(wire("DRAIN" if mode == "normal" else "CANCEL", binding, second))
-            require(final.poll(15))
-            report = json.loads(final.recv_bytes(512))
-            job.join(5)
-            require(job.exitcode == 0 and report["exit_checked"] is True and
-                    report["acceptance"] is False)
+                    send_line(job.stdin, wire("DRAIN" if mode == "normal" else "CANCEL", binding, second))
+            STEP = "final"
+            report = json.loads(job.stdout.readline(512))
+            STEP = "exit"
+            require(job.wait(timeout=5) == 0 and job.stdout.read(1) == b"" and
+                    report["exit_checked"] is True and report["acceptance"] is False)
             return report
         finally:
-            if job.is_alive():
-                root.close()
-                job.join(6)
-            if job.is_alive():
-                job.kill()  # timeout of this isolated fixture only, never success
-                job.join(5)
-            job.close()
+            timer.cancel()
+            if job.poll() is None:
+                job.stdin.close()
+                try:
+                    job.wait(timeout=6)
+                except sp.TimeoutExpired:
+                    job.kill()
+                    job.wait(timeout=5)
 
 
 def supervised(binary_digest):
-    from multiprocessing import get_context
-    ctx = get_context("spawn")
+    global MODE, STEP
     expected = {"normal":"DRAIN", "early_cancel":"CANCEL", "late_cancel":"CANCEL",
                 "early_eof":"DISCONNECTED", "late_eof":"DISCONNECTED",
                 "stale":"STALE_OR_INVALID", "silent":"TIMEOUT"}
     results = {}
     for mode, reason in expected.items():
-        r = root_case(ctx, mode, binary_digest)
+        MODE = mode
+        r = root_case(mode, binary_digest)
+        STEP = "check"
         good = mode == "normal"
         require(r["status"] == ("DRAINED" if good else "CANCELLED") and r["reason"] == reason)
         require(r["frame_sha256"] == ("e2efc5ccdda995efc68403c52d89234406e47833f697931d20662c4f26ac1a08"
@@ -395,9 +444,15 @@ if __name__ == "__main__":
         except (ValueError, OSError):
             result = b"HOLD"
     elif sys.argv[1:] == ["--supervised-owner"]:
-        binary_digest = sys.stdin.buffer.read(33)
-        require(len(binary_digest) == 32)
-        result = supervised(binary_digest)
+        try:
+            binary_digest = sys.stdin.buffer.read(65)
+            require(re.fullmatch(rb"[0-9a-f]{64}", binary_digest))
+            result = supervised(binary_digest)
+        except Exception:
+            print("RT_FAIL", MODE, STEP, file=sys.stderr)
+            sys.exit(1)
+    elif sys.argv[1:] == ["--control"]:
+        result = supervised_process()
     else:
         require(not sys.argv[1:])
         result = run()
