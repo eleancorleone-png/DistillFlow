@@ -4,7 +4,7 @@
 
 | 工作线 | 已核对 | 尚缺 |
 | --- | --- | --- |
-| Q01 | 四份历史头文件经原机和私人库回读，最新补回 grant_section.h。两组 claim_sql.c 都不匹配 | 精确构建输入和真实后端，未链接 |
+| Q01 | 四份历史头文件已回读，含 grant_section.h；006 组件原机链接、007 有限 ABI 已通过 | 真实产品调用方、q15/q16 工厂和受保护后端未绑定 |
 | Q02 | 原机系统 DLL 导出 8/8，未调用采集 API | 真实来源、采集边界、同代次终态和受保护原件 |
 | Q03 | FILE / RT 分开完成复核，未启动 ETW | 各自真实正向丢失及独立证据。与 Q02 共享单一采集槽 |
 | Q04 | 首次登记规划冷审有界通过，未登记 | 旧尝试权威终态、实际角色和对象、私有回读与六个真实接口 |
@@ -79,4 +79,6 @@
 
 增量：[DF6-W07-CONTROLLED-PROGRESS-008](./DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json)。Q03 FILE 载体与既有原机观察对象成功链接，隔离失败路径验证通过，无真实保管端、ETL 读取或采集；Q01 同开身份校验、Q03 RT 被动回调分别完成原生对象构建，未接入真实提供方。Q02/Q04 未关闭冻结项。
 
-接续：[DF6-W07-BLOCKER-RESOLUTION-001](./DF6-W07-BLOCKER-RESOLUTION-001/engineering-receipt.json)（[核心依赖图](./DF6-W07-BLOCKER-RESOLUTION-001/blocker-graph.json)）。FILE 同进程持有句柄接管层已链接，普通文件拒绝、关闭与转交已实测；独立保管、真实提供方和冻结项仍未闭合，状态 `blocker_resolution_not_achieved`。优先核验已有获准 FILE 保管端、现行授权核验源和受保护回读端的非秘密引用；无新采集或登记。
+接续：[DF6-W07-BLOCKER-RESOLUTION-001](./DF6-W07-BLOCKER-RESOLUTION-001/engineering-receipt.json)（[核心依赖图](./DF6-W07-BLOCKER-RESOLUTION-001/blocker-graph.json)）。FILE 同进程持有句柄接管层已链接，普通文件拒绝、关闭与转交已实测；独立保管、真实提供方和冻结项仍未闭合，状态 `blocker_resolution_not_achieved`。当时的既有引用查找建议已被 002 的 Owner 确认替代：这三项均 `NOT_CONFIGURED`，不再查历史件。
+
+当前接续：[DF6-W07-BLOCKER-RESOLUTION-002](./DF6-W07-BLOCKER-RESOLUTION-002/engineering-receipt.json)。三项端点均未配置，已建设原生封存、只读回验和 Ed25519 当前响应验签部件；只读回验与验签通过限定实测，封存写入受原机隔离写权限阻塞、未运行。下阶段是角色与保护端部署预检，不是再找既有资源。无真实绑定或新增冻结项关闭。
