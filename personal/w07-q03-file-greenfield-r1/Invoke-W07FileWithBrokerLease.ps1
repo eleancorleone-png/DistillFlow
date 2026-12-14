@@ -12,7 +12,10 @@ function Invoke-W07FileWithBrokerLease {
        [Parameter(Mandatory)][ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$WindowDigest,
        [Parameter(Mandatory)][ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$ImageDigest,
        [Parameter(Mandatory)][scriptblock]$VerifyAndConsumeQualifiedGrant,
-       [Parameter(Mandatory)][scriptblock]$InvokePinnedWriter)
+       [Parameter(Mandatory)][scriptblock]$InvokePinnedWriter,
+       [Parameter(Mandatory)][scriptblock]$ConfirmCommissionedTerminal,
+       [Parameter(Mandatory)][scriptblock]$ReadIndependentTerminal,
+       [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal)
  $ErrorActionPreference='Stop'
  # This is an internal service composition function. The two ports must be
  # resolved by the commissioned process, never from an external CLI request.
@@ -31,6 +34,11 @@ function Invoke-W07FileWithBrokerLease {
    if($r.state -cne 'PARKED' -or $r.capture_permitted){throw 'EXCLUSION_NOT_VERIFIED'}
   }
   $scope=[ordered]@{lane='Q03_FILE';anchor=$Anchor;boot=$Boot;attempt=$Batch;history=$History;route_digest=$RouteDigest;candidate_ticket=$TicketDigest;image_digest=$ImageDigest;coordination_window=$WindowDigest}
+  $readiness=@(& $ConfirmCommissionedTerminal $scope)
+  if($readiness.Count -ne 1 -or $readiness[0] -isnot [string] -or
+     $readiness[0] -cne 'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT'){
+    throw 'TERMINAL_ENDPOINT_NOT_READY'
+  }
   $verdict=@(& $VerifyAndConsumeQualifiedGrant $scope)
   # No configured default. A signed observation, fixture or missing response
   # must not be mapped to a grant by the authority adapter.
@@ -39,7 +47,24 @@ function Invoke-W07FileWithBrokerLease {
   # The native slot revalidates its anchor and a durable unambiguous HELD.
   # The grant is already consumed even if the reservation fails. Never retry.
   $lease=Enter-W07CaptureSlot -Anchor (Join-Path $Root 'w07-etw.slot') -ExpectedAnchorId $Anchor -Lane 'Q03_FILE' -BootBinding $Boot -Attempt $Batch
-  & $InvokePinnedWriter $lease
+  $writer=@(& $InvokePinnedWriter $lease)
+  # Read terminal evidence from the independently commissioned endpoint.
+  # The writer's stdout/exit and the caller's request are not authority.
+  $terminal=@(& $ReadIndependentTerminal $scope)
+  if($terminal.Count -ne 1 -or $terminal[0] -isnot [System.Collections.IDictionary]){throw 'INDEPENDENT_TERMINAL_UNAVAILABLE'}
+  $e=$terminal[0]
+  foreach($k in @('lane','anchor','boot','attempt','history','route_digest','candidate_ticket','image_digest','coordination_window')){
+    if($e[$k] -isnot [string] -or $e[$k] -cne $scope[$k]){throw 'TERMINAL_SCOPE_MISMATCH'}
+  }
+  if ($e['terminal_proof'] -cnotmatch '^[a-fA-F0-9]{64}$' -or
+      $e['protected_original_readback'] -cnotmatch '^[a-fA-F0-9]{64}$' -or
+      $e['terminal_proof'] -match '^0+$' -or $e['protected_original_readback'] -match '^0+$'){
+    throw 'TERMINAL_OR_READBACK_PIN_MISSING'
+  }
+  # Pass only the authenticated terminal endpoint plus its verifier to R1.
+  # Cryptographic and control-domain checks are in the commissioned verifier.
+  Complete-W07CaptureSlot -Lease $lease -VerifyTerminal $VerifyProtectedSameRunTerminal -Evidence $e
+  [pscustomobject]@{terminal_disposition='SETTLED_BY_VERIFIED_TERMINAL';writer_result=$writer;acceptance=$false}
  } finally {
   if($null -ne $lease){Exit-W07CaptureSlot $lease}
   $routeHold.Dispose()

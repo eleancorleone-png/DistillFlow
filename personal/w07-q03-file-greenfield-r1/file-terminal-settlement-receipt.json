@@ -1,0 +1,20 @@
+{
+  "baseline": "9183ba367a2bc57d120fae1d13b9071d02a892b3",
+  "original_windows": true,
+  "fixture_only": true,
+  "unready_endpoint_prevented_reservation": true,
+  "missing_terminal_preserved_held": true,
+  "wrong_attempt_preserved_held": true,
+  "verifier_denial_preserved_held": true,
+  "matching_fixture_appended_settled": true,
+  "etw_started": false,
+  "production_terminal_bound": false,
+  "actual_etl_read": false,
+  "first_fixture_error": "OrderedDictionary has no Clone; fixture corrected to copy keys in a fresh run",
+  "authoritative_issuer_commissioned": false,
+  "protected_reader_enrolled": false,
+  "no_capture_approval_consumed": true,
+  "old_and_new_live_slots_unmodified": true,
+  "personal_acceptance": false,
+  "shared_slot_release_rule": "existing R1 Complete under original open lease, no successful settlement without exact verified terminal"
+}
