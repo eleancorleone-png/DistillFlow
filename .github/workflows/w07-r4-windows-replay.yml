@@ -1,4 +1,4 @@
-name: W07 R4 isolated Windows replay
+name: W07 R4 isolated Windows replay and native probes
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -18,19 +18,19 @@ jobs:
       - name: Check out the exact archived replay entry
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 1a1b16be7c71da2ed614941518c9195bfca3f297
+          ref: ${{ github.sha }}
           path: archive
           persist-credentials: false
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c1d0810401e725057a1f5938396addd4890fd56d
+          ref: 37e30937915c738b448510ffaaccee402859d934
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 24bbdd28c1202648631caca7f083483e01f35a8a
+          ref: 880e7ad66e650f5e247d7d83c8589c723e4959b6
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -44,7 +44,7 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine 'e811b3297a626091d0bd77d463085e9eb8262c45fca8b205ae9b6ae882e8870b') {
+          if ($manifest -ine '7b48538e18bb867897d231a30f8acb5b74ee314477317e4874e182fd66bd8eb7') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
@@ -57,16 +57,28 @@ jobs:
           $env:TMPDIR = $env:RUNNER_TEMP
           python -B -I -S ./offline-replay/replay.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exercise Q01 native clock and file identity
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        working-directory: dev
+        run: |
+          $env:TMP = $env:RUNNER_TEMP
+          $env:TEMP = $env:RUNNER_TEMP
+          python -B -I -S ./.handoff/model-tools/q01-terminal-intake-r1/run_windows_clock_window.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile and execute the archived Q02 file metadata fixture
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        working-directory: dev
+        run: |
+          python -B -I -S ./.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build and execute the passive RT C++ to Node fixture on Windows
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: cmd
         run: |
           for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
           if not defined VSROOT exit /b 2
-          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 3
-          set "RT=dev\.handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt"
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /DNOMINMAX "%RT%\test-passive-export.cxx" /Fo:"%RUNNER_TEMP%\w07-rt-export.obj" /Fe:"%RUNNER_TEMP%\w07-rt-export.exe" || exit /b 4
-          dumpbin /nologo /imports "%RUNNER_TEMP%\w07-rt-export.exe" > "%RUNNER_TEMP%\w07-rt-imports.txt" || exit /b 5
-          findstr /i /r /c:"OpenTrace[AW]" /c:"StartTrace[AW]" /c:"ControlTrace[AW]" /c:"ProcessTrace" /c:"CloseTrace" /c:"EnableTraceEx" "%RUNNER_TEMP%\w07-rt-imports.txt" > nul
-          if not "%ERRORLEVEL%"=="1" exit /b 6
-          python -B -I -S -c "import subprocess,sys; from hashlib import sha256; p=subprocess.check_output([sys.argv[1]],timeout=20); print('RT_FRAME_SHA256='+sha256(p).hexdigest(),flush=True); subprocess.run(['node',sys.argv[2],'--compiled-frame'],input=p,check=True,timeout=35)" "%RUNNER_TEMP%\w07-rt-export.exe" "%RT%\test-passive-snapshot.cjs" || exit /b 7
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\dev" || exit /b 4
+          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" || exit /b 5
