@@ -160,3 +160,5 @@
 - [W07 native shared-slot primitive](DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/engineering-receipt.json): three real Windows contenders yielded one reservation; dropped holder, replay and torn journal fail closed. No production anchor, lane binding, audit change or ETW run.
 
 - [Q03 FILE R3 entry slot binding](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/slot-binding-receipt.json): actual PowerShell entry tested through pinned no-capture probe; active Q02 lease and unknown RT state both blocked FILE. Live dispatch remains disabled pending verified shared entry control.
+
+- [Single FILE diagnostic preparation](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-preflight.json): exact package staged, process-lifetime and write-observation checks tested without capture. No shared production anchor was created, no audit was changed, and only the separately authorized diagnostic could be attempted after recheck.
