@@ -34,3 +34,5 @@
 最新：[Q02/Q04 原机链接及 Q03 历史时序复核](./W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/evidence.json)。两份隔离映像仅链接未运行；Q01 定位 G6a 和 q15 真实托管边界，仍未绑定。
 
 最新：[Q04 原机 CNG 运行与 at-use ABI 核对](./W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214/evidence.json)。CNG 20 项通过，两个原生对象已私存，登记适配器 7 项离线通过；真实控制器与登记仍未接通。
+
+最新：[Q04 Byte R2 原机对象、外层受理与登记读件进展](./W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/evidence.json)。执行端编译通过；三个离线验证不授予任何真实权限，未登记、未接驳控制器。
