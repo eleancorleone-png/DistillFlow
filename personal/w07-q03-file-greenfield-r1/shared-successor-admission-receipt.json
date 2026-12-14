@@ -1,0 +1,48 @@
+{
+  "input_commit": "aaf5430391d9d9ab13c2e0ef9f1db0c71657051e",
+  "actual_original_windows": true,
+  "configuration_only": {
+    "added_parked_route": true,
+    "route_sha256": "3A16B305485C761033F8BC0516F38B893D4408697885F09F6893F64F0124FC0A",
+    "existing_candidate_bytes_unchanged": true,
+    "wrong_history_rejected": true
+  },
+  "shared_entry_verification": {
+    "source_sha256": "0E097D42A5905970CB6603E9722C8CC2A454FB0416C373C5D8A9DAA01281D5AA",
+    "verified_lanes": [
+      {
+        "lane": "Q02",
+        "state": "PARKED",
+        "real_successor_pin_verified": true,
+        "capture_permitted": false
+      },
+      {
+        "lane": "Q03_FILE",
+        "state": "PARKED",
+        "real_successor_pin_verified": true,
+        "capture_permitted": false
+      },
+      {
+        "lane": "Q03_RT",
+        "state": "PARKED",
+        "real_successor_pin_verified": true,
+        "capture_permitted": false
+      }
+    ],
+    "rejected_pins": [
+      "ExpectedTicketDigest",
+      "ExpectedRouteDigest"
+    ],
+    "production_cutover": false,
+    "capture_started": false
+  },
+  "intermediate_failure": "PowerShell parser rejected a malformed generated validation line in temporary workspace; corrected before final read-only verification",
+  "production_broker_bound": false,
+  "native_producers_bound": false,
+  "file_authority_bound": false,
+  "file_custody_bound": false,
+  "file_protected_readback_bound": false,
+  "old_slot_opened": false,
+  "provisioned_new_candidate": false,
+  "personal_acceptance": false
+}
