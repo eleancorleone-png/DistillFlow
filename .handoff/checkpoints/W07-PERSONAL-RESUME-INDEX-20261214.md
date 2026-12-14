@@ -186,3 +186,5 @@
 - [Q03 FILE 终态作用域与证明字段回归](https://github.com/eleancorleone-png/DistillFlow/blob/11b024b3da7465668a1ccba80f0cd5c0aac17361/personal/w07-q03-file-greenfield-r1/file-terminal-scope-fixture-receipt.json)：三个端口共用不可变作用域，五个无效证明字段用例均保留原 HELD。Linux 夹具使用现有 R1 日志逻辑，仅替换 Windows 打开函数；没有原机实测、真实端点绑定、切槽、采集或验收。
 
 - [Q04 原尝试只读对账](./W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-attempt-receipt.json)：同一 SQLite 快照核对本地合成提交标记；不会重写或推断真实终态。跨进程测试入口已去除 Windows 不支持的管道 selector，Linux 22 项通过；Windows 未运行。
+
+- [A1 云端集成回执](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json) · [原机离线复现](https://github.com/eleancorleone-png/DistillFlow/blob/0034bf386b3c6774bb5ac50e98689e551030f949/personal/w07-q03-file-greenfield-r1/REPLAY-FILE-OFFLINE.md)：保留同一共享流完成准入至终态，接收端读前后复核原件身份；合成回归与独立复审通过。Windows 重放、正式端点、真实采集及验收未运行。
