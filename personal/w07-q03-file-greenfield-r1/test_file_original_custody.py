@@ -20,9 +20,9 @@ sys.path[:0] = [str(CHECKPOINTS / name) for name in (
 
 from file_authority_order import Authority
 from file_original_custody import (ReadReference, committed_receipt, original_context,
-                                   receipt_binding, reconcile_local)
+                                   flush_committed_once, reconcile_local)
 from file_workflow_r1 import Hold, provision_empty, publish_once, observe_custody
-from test_file_original_effect import p, effect, fixture_pin, identity
+from test_file_original_effect import p, effect, fixture_pin, identity, deliver_fixture
 from owned_writer_handoff import _OwnedOnce
 from native_file_ports_r1 import ReceiptArtifact
 from readback_handoff_r1 import ReaderAdmission, _commit
@@ -60,7 +60,7 @@ class OriginalCustody(unittest.TestCase):
         self.stop = bytes(24) + self.scope.session + bytes(80)
         self.header = b"h"*56 + bytes(16) + b"x"*208
         context = original_context(self.scope, self.roles, self.stop, self.header)
-        ordinary = root / "ordinary.dat"
+        self.ordinary = ordinary = root / "ordinary.dat"
         payload = b"synthetic-not-etl" * 6000
         ordinary.write_bytes(payload)
         f = ordinary.open("rb", buffering=0)
@@ -73,9 +73,12 @@ class OriginalCustody(unittest.TestCase):
         self.assertEqual(self.a.step("borrow", p(2), orig.binding(), p(4), now=lambda: 2, floor=1), 2)
         self.receipt_path = root / "distinct-receipt.dat"
 
-    def transact(self, *, commit=True, failed_close=False):
+    def transact(self, *, commit=True, failed_close=False, separate_receiver=False):
         orig = self.ref.original
-        self.assertEqual(effect(self.a, orig, self.fd), 4)
+        if separate_receiver:
+            deliver_fixture(self, self.ordinary, self.ordinary, self.fd, self.db, orig, 4)
+        else:
+            self.assertEqual(effect(self.a, orig, self.fd), 4)
         raw = committed_receipt(self.db, self.ref)
         # This disposable receipt writer also queries its own Win32 file
         # attributes before close. The original and the independent receipt
@@ -83,7 +86,6 @@ class OriginalCustody(unittest.TestCase):
         writer = self.receipt_path.open("x+b", buffering=0)
         self.addCleanup(writer.close)
         art = ReceiptArtifact(*identity(writer.fileno()), len(raw), sha256(raw).digest())
-        custody = receipt_binding(self.ref, raw, art, self.roles)
 
         def publish(journal, binding, artifact, fd, data):
             self.assertEqual(identity(fd), (artifact.volume, artifact.file_id))
@@ -101,7 +103,9 @@ class OriginalCustody(unittest.TestCase):
             return not failed_close
 
         owned = _OwnedOnce(writer.fileno(), close, publish)
-        handoff = owned.flush_and_close(self.cdb, custody, art, raw)
+        custody, handoff = flush_committed_once(owned, self.db, self.cdb, self.ref,
+                                                self.scope, self.roles, self.stop,
+                                                self.header, art, raw)
         self.assertTrue(writer.closed)
         with self.receipt_path.open("rb", buffering=0) as reader:
             self.assertEqual(identity(reader.fileno()), (art.volume, art.file_id))
@@ -118,6 +122,63 @@ class OriginalCustody(unittest.TestCase):
                     scope=self.scope, roles=self.roles, stop=self.stop, header=self.header,
                     artifact=art, raw=observed, writer_sig=signatures[0],
                     observer_sig=signatures[1], reader_sig=signatures[2], verify=self.verify)
+
+    def test_owned_receiver_through_distinct_receipt_readback(self):
+        args = self.transact(separate_receiver=True)
+        self.assertEqual(reconcile_local(**args), "LOCAL_CORRELATION_ONLY")
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
+        self.assertEqual(observe_custody(self.cdb, self.ref.original.attempt)[0],
+                         "MATCHED_READBACK")
+
+    def rejected_before_write(self, raw, reason, **changes):
+        # A digest that agrees with the supplied bytes is deliberately not
+        # enough: the read effect and authenticated context must also agree.
+        original_db = self.cdb.read_bytes()
+        with tempfile.TemporaryFile(mode="w+b", buffering=0,
+                                    dir=self.receipt_path.parent) as writer:
+            art = ReceiptArtifact(*identity(writer.fileno()), len(raw), sha256(raw).digest())
+            closed = []
+
+            def close(fd):
+                self.assertEqual(writer.fileno(), fd)
+                closed.append(os.fstat(fd).st_size)
+                writer.close()
+                return True
+
+            def no_dispatch(*_):
+                self.fail("mismatched receipt reached the writer")
+
+            owned = _OwnedOnce(writer.fileno(), close, no_dispatch)
+            args = dict(authority_path=self.db, custody_path=self.cdb, ref=self.ref,
+                        scope=self.scope, roles=self.roles, stop=self.stop, header=self.header,
+                        artifact=art, raw=raw)
+            with self.assertRaisesRegex(Hold, reason):
+                flush_committed_once(owned, **{**args, **changes})
+            self.assertTrue(writer.closed)
+            self.assertEqual(closed, [0])
+        self.assertEqual(self.cdb.read_bytes(), original_db)
+        self.assertIsNone(observe_custody(self.cdb, self.ref.original.attempt))
+
+    def test_uncommitted_read_cannot_consume_custody(self):
+        self.rejected_before_write(b"unrelated ordinary synthetic payload", "NO_EXACT_COMMITTED_READ")
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_wrong_body_or_terminal_context_never_consumes_custody(self):
+        self.assertEqual(effect(self.a, self.ref.original, self.fd), 4)
+        raw = committed_receipt(self.db, self.ref)
+        self.rejected_before_write(raw[:-1]+bytes([raw[-1]^1]), "WRONG_EFFECT_RECEIPT")
+        for field, value in (("roles", replace(self.roles, observer=p(31))),
+                             ("scope", replace(self.scope, run=p(32))),
+                             ("header", self.header[:-1]+b"z"), ("stop", self.stop[:-1]+b"z")):
+            with self.subTest(field=field):
+                self.rejected_before_write(raw, "WRONG_READ_CONTEXT", **{field:value})
+        self.rejected_before_write(raw, "NO_EXACT_COMMITTED_READ",
+                                   ref=replace(self.ref, ticket=p(33)))
+        self.rejected_before_write(raw, "STORE_ALIAS", custody_path=self.db)
+        missing = self.db.with_name("missing-effect.sqlite")
+        self.rejected_before_write(raw, "STORE_UNAVAILABLE", authority_path=missing)
+        self.assertFalse(missing.exists())
+        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), self.ref.original.size)
 
     def test_lost_ack_readonly_match_no_replay(self):
         args = self.transact()

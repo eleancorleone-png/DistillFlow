@@ -1,8 +1,9 @@
-"""Read-only Q03 FILE effect / BR003 custody correlation, not acceptance.
+"""Q03 FILE effect / BR003 receipt handoff and read-only correlation.
 
 Load alongside the pinned BR003, BR004, same-run handoff and E2 custody
 modules. Supply only independently resolved stores, role pins, native
-snapshots and verifier. This module opens neither original nor receipt.
+snapshots and verifier. Only flush_committed_once sends an owned write;
+nothing here opens an ETL or establishes authority or acceptance.
 """
 from dataclasses import dataclass
 from hashlib import sha256
@@ -13,7 +14,7 @@ from file_authority_order import pin, tick
 from file_original_effect import OriginalReadPin
 from file_workflow_r1 import Custody, Hold, _connection, _db
 from native_file_ports_r1 import ReceiptArtifact
-from readback_handoff_r1 import _PROOF_DOMAIN
+from readback_handoff_r1 import ReaderAdmission, _PROOF_DOMAIN
 from e2_custody_assembler_r1 import CaptureScope, HeldOriginal, RolePins, statement_bodies
 
 
@@ -31,7 +32,8 @@ def original_context(scope, roles, stop, header):
 
     The caller still authenticates the inputs and checks the frozen E2 profile.
     """
-    if type(scope) is not CaptureScope or type(roles) is not RolePins:
+    if (type(scope) is not CaptureScope or type(roles) is not RolePins
+            or type(roles.receipt_reader) is not ReaderAdmission):
         raise Hold("MISSING_CAPTURE_OR_ROLES")
     reader, key, context = roles.receipt_reader.fields()
     role_pins = (roles.writer, roles.writer_key, roles.observer, roles.observer_key, reader, key)
@@ -79,10 +81,19 @@ def committed_receipt(authority_path, ref):
     return b"DF.W07.Q03.FILE.LOCAL_READ.R1\0" + ref.epoch + ref.ticket + ref.followup + binding
 
 
-def receipt_binding(ref, raw, artifact, roles):
-    """Prepare the existing BR003 binding for a distinct admitted receipt."""
+def receipt_binding(ref, raw, artifact, roles, *, authority_path, scope, stop, header):
+    """Bind only the exact local effect and independently admitted context.
+
+    This check must run *before* BR003 reserves its one-shot writer intent,
+    and again for read-only reconciliation. A self-consistent payload and
+    artifact hash alone do not establish a committed read.
+    """
+    if type(raw) is not bytes or committed_receipt(authority_path, ref) != raw:
+        raise Hold("WRONG_EFFECT_RECEIPT")
     orig = ref.original
-    if (type(artifact) is not ReceiptArtifact or type(raw) is not bytes
+    if orig.context != original_context(scope, roles, stop, header):
+        raise Hold("WRONG_READ_CONTEXT")
+    if (type(artifact) is not ReceiptArtifact
             or artifact.count != len(raw) or artifact.digest != sha256(raw).digest()
             or (artifact.volume, artifact.file_id) == (orig.volume, orig.file_id)):
         raise Hold("RECEIPT_MISMATCH_OR_ORIGINAL_ALIAS")
@@ -90,6 +101,33 @@ def receipt_binding(ref, raw, artifact, roles):
                       artifact.digest, roles.writer, roles.receipt_reader.reader)
     custody.fields()
     return custody
+
+
+def _require_separate_stores(authority_path, custody_path):
+    try:
+        if Path(authority_path).samefile(custody_path):
+            raise Hold("STORE_ALIAS")
+    except OSError as error:
+        raise Hold("STORE_UNAVAILABLE") from error
+
+
+def flush_committed_once(owned_writer, authority_path, custody_path, ref,
+                         scope, roles, stop, header, artifact, raw):
+    """Take an admitted exclusive WriterHandoffPort transfer, never a path to an ETL.
+
+    Failed preparation abandons that transfer once without touching the
+    custody intent. After dispatch the existing owned writer closes it, even
+    on failure. Never reinterpret an ambiguous write/close as a retry.
+    """
+    try:
+        _require_separate_stores(authority_path, custody_path)
+        binding = receipt_binding(ref, raw, artifact, roles, authority_path=authority_path,
+                                  scope=scope, stop=stop, header=header)
+    except BaseException:
+        owned_writer.abandon()
+        raise
+    handoff = owned_writer.flush_and_close(custody_path, binding, artifact, raw)
+    return binding, handoff
 
 
 def reconcile_local(authority_path, custody_path, ref, scope, roles, stop, header,
@@ -101,17 +139,10 @@ def reconcile_local(authority_path, custody_path, ref, scope, roles, stop, heade
     """
     if not callable(verify) or type(raw) is not bytes or len(raw) > 4*1024*1024:
         raise Hold("MISSING_RECEIPT_OR_VERIFIER")
-    try:
-        if Path(authority_path).samefile(custody_path):
-            raise Hold("STORE_ALIAS")
-    except OSError as error:
-        raise Hold("STORE_UNAVAILABLE") from error
-    if committed_receipt(authority_path, ref) != raw:
-        raise Hold("WRONG_EFFECT_RECEIPT")
+    _require_separate_stores(authority_path, custody_path)
+    binding = receipt_binding(ref, raw, artifact, roles, authority_path=authority_path,
+                              scope=scope, stop=stop, header=header)
     orig = ref.original
-    if orig.context != original_context(scope, roles, stop, header):
-        raise Hold("WRONG_READ_CONTEXT")
-    binding = receipt_binding(ref, raw, artifact, roles)
     original = HeldOriginal(orig.volume, orig.file_id, orig.size, orig.digest)
     bodies = statement_bodies(scope, original, binding, artifact, roles, stop, header, raw)
     for body, sig, key in zip(bodies, (writer_sig, observer_sig, reader_sig),

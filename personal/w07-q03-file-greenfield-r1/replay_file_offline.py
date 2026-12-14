@@ -131,6 +131,8 @@ print(json.dumps({'passed': r.testsRun}))
         if (matrix["lanes"], matrix["cross_process_busy"], matrix["wrong_lane"],
                 matrix["stale_scope"], matrix["synthetic_settlements"]) != (3, 9, 6, 9, 2):
             raise RuntimeError("Incomplete cross-process lane matrix")
+        if (matrix["retained_lane_matches"], matrix["retained_lane_holds"]) != (2, 26):
+            raise RuntimeError("Incomplete retained-lane terminal matrix")
         outer = result["outer"]
         if (outer["parked_reads"], outer["blocked_contenders"],
                 outer["invalid_bindings_refused"], outer["wrong_pins_refused"]) != (3, 6, 3, 3):
@@ -139,7 +141,7 @@ print(json.dumps({'passed': r.testsRun}))
         if (terminal["r3_vetoes"], terminal["r3_cross_lane_holds"],
                 terminal["r3_observations_not_terminal"]) != (18, 54, 3):
             raise RuntimeError("Incomplete R3 borrower outcome matrix")
-        if terminal["malformed_pins_preserved_held"] != 5:
+        if (terminal["malformed_pins_preserved_held"], terminal["verifier_evidence_drift_held"]) != (5, 3):
             raise RuntimeError("Incomplete terminal fixture")
     # Emit only after all children and disposable-directory cleanup succeeded.
     print(json.dumps(result, sort_keys=True))

@@ -49,7 +49,9 @@ def consume_fixture_child():
     # Test-only local pipe; production must not use it for enrollment or pins.
     d = json.loads(sys.stdin.readline())
     a = Authority(d["db"], p(1))
-    orig = fixture_pin(d["vol"], bytes.fromhex(d["id"]), d["size"], bytes.fromhex(d["sha"]))
+    orig = OriginalReadPin(bytes.fromhex(d["context"]), bytes.fromhex(d["attempt"]),
+                           bytes.fromhex(d["generation"]), bytes.fromhex(d["lease"]),
+                           d["vol"], bytes.fromhex(d["id"]), d["size"], bytes.fromhex(d["sha"]))
     args = a, p(2), orig, p(5), p(6), d["reader"]
     # Check the receiver-local value before process teardown can hide a leak.
     # Query only; never close or reuse the numeric value after ownership transfer.
@@ -75,6 +77,38 @@ def consume_fixture_child():
         else:
             closed = False
     print(json.dumps({"ordinal": result, "closed_before_exit": closed}))
+
+
+def deliver_fixture(case, source, original, producer_fd, db, pin, expected_ordinal):
+    os.lseek(producer_fd, 5, os.SEEK_SET)
+    with source.open("rb", buffering=0) as posix_reader:
+        kwargs = {} if os.name == "nt" else {"pass_fds": (posix_reader.fileno(),)}
+        with subprocess.Popen([sys.executable, "-B", "-E", "-s", "-S", __file__, "--fixture-child"],
+                              text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, **kwargs) as child:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    from native_original_handoff import lend_original_readonly
+                    producer = producer_fd if source == original else posix_reader.fileno()
+                    reader = lend_original_readonly(msvcrt.get_osfhandle(producer),
+                                                    int(child._handle), identity(producer))
+                else:
+                    reader = posix_reader.fileno()
+                msg = dict(db=str(db), vol=pin.volume, id=pin.file_id.hex(),
+                           size=pin.size, sha=pin.digest.hex(), reader=reader,
+                           context=pin.context.hex(), attempt=pin.attempt.hex(),
+                           generation=pin.generation.hex(), lease=pin.lease.hex())
+                out, err = child.communicate(json.dumps(msg)+"\n", timeout=15)
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait()
+            case.assertEqual(child.returncode, 0, err)
+            report = json.loads(out)
+            case.assertIs(report["closed_before_exit"], True)
+            case.assertEqual(report["ordinal"], expected_ordinal)
+    case.assertEqual(os.lseek(producer_fd, 0, os.SEEK_CUR), 5)
 
 
 class OriginalEffect(unittest.TestCase):
@@ -239,33 +273,7 @@ class OriginalEffect(unittest.TestCase):
         module.close_handle.assert_called_once_with(101)
 
     def delivery(self, source, expected_ordinal):
-        os.lseek(self.fd, 5, os.SEEK_SET)
-        with source.open("rb", buffering=0) as posix_reader:
-            kwargs = {} if os.name == "nt" else {"pass_fds": (posix_reader.fileno(),)}
-            with subprocess.Popen([sys.executable, "-B", "-E", "-s", "-S", __file__, "--fixture-child"],
-                                  text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.PIPE, **kwargs) as child:
-                try:
-                    if os.name == "nt":
-                        import msvcrt
-                        from native_original_handoff import lend_original_readonly
-                        producer = self.fd if source == self.original else posix_reader.fileno()
-                        reader = lend_original_readonly(msvcrt.get_osfhandle(producer),
-                                                        int(child._handle), identity(producer))
-                    else:
-                        reader = posix_reader.fileno()
-                    msg = dict(db=str(self.db), vol=self.pin.volume, id=self.pin.file_id.hex(),
-                               size=self.pin.size, sha=self.pin.digest.hex(), reader=reader)
-                    out, err = child.communicate(json.dumps(msg)+"\n", timeout=15)
-                finally:
-                    if child.poll() is None:
-                        child.kill()
-                        child.wait()
-                self.assertEqual(child.returncode, 0, err)
-                report = json.loads(out)
-                self.assertIs(report["closed_before_exit"], True)
-                self.assertEqual(report["ordinal"], expected_ordinal)
-        self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
+        deliver_fixture(self, source, self.original, self.fd, self.db, self.pin, expected_ordinal)
 
     def test_separate_process_read_retains_producer_cursor(self):
         self.delivery(self.original, 4)

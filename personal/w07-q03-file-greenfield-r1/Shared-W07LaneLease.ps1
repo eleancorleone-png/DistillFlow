@@ -45,3 +45,120 @@ function Assert-W07LaneLease {
         $ExpectedStream.Position=$cursor
     }
 }
+
+# Shape vetoes only. FILE retains its original flattened broker scope.
+# Q02/RT use the existing interlock.cjs terminal binding, plus the R1
+# anchor/attempt and proof references. Neither the shape nor a local
+# diagnostic replaces a commissioned, lane-specific terminal verifier.
+function Assert-W07HeldTerminal {
+    param([Collections.IDictionary]$Scope,[Collections.IDictionary]$Evidence,
+          [Collections.IDictionary]$OriginalPins)
+    $ErrorActionPreference='Stop'
+    $file=$Scope['lane'] -ceq 'Q03_FILE'
+    $bound=@('host','boot','lane','lease','generation')
+    if(!$file -and $Evidence['binding'] -isnot [Collections.IDictionary]){
+        throw 'TERMINAL_SCOPE_MISMATCH'
+    }
+    foreach($k in $Scope.Keys){
+        $src=$Evidence
+        if(!$file -and $k -cin $bound){$src=$Evidence['binding']}
+        if($src[$k] -isnot [string] -or
+           ![string]::Equals($src[$k],$Scope[$k],[StringComparison]::Ordinal)){
+            throw 'TERMINAL_SCOPE_MISMATCH'
+        }
+    }
+    if(!$file){
+        foreach($k in @('original_controller','independent_reader','protected_readback',
+                         'controller_is_reader','original_effect_unknown')){
+            if($Evidence[$k] -isnot [bool] -or
+               $Evidence[$k] -ne ($k -cnotin @('controller_is_reader','original_effect_unknown'))){
+                throw 'TERMINAL_UNVERIFIED'
+            }
+        }
+        $drain=if($Scope['lane'] -ceq 'Q03_RT'){'natural'}else{'not_applicable'}
+        foreach($pair in @(@('kind','terminal'),@('stop_semantics','confirmed_same_generation'),@('drain',$drain))){
+            $v=$Evidence[$pair[0]]
+            if($v -isnot [string] -or ![string]::Equals($v,$pair[1],[StringComparison]::Ordinal)){
+                throw 'TERMINAL_UNVERIFIED'
+            }
+        }
+    }
+    foreach($k in @('terminal_proof','protected_original_readback')){
+        $pin=$Evidence[$k]
+        if($pin -isnot [string] -or $pin -cnotmatch '\A[a-fA-F0-9]{64}\z' -or $pin -match '\A0+\z'){
+            throw 'TERMINAL_OR_READBACK_PIN_MISSING'
+        }
+        if($null -ne $OriginalPins -and ![string]::Equals($pin,$OriginalPins[$k],[StringComparison]::Ordinal)){
+            throw 'TERMINAL_PIN_CHANGED'
+        }
+    }
+}
+
+# Broker internal. No open, reservation, authority acquisition or disposal.
+# The owner must supply its exact R1 lease/stream and a frozen admission
+# scope. The owner retains disposal; failure leaves durable HELD. This is
+# not a route from PARKED. No Q02 or RT production callback is installed.
+function Invoke-W07RetainedLane {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)]$Lease,
+          [Parameter(Mandatory)][Collections.IDictionary]$Scope,
+          [Parameter(Mandatory)][string]$AnchorPath,
+          [Parameter(Mandatory)][IO.FileStream]$ExpectedStream,
+          [Parameter(Mandatory)][scriptblock]$InvokeBorrower,
+          [Parameter(Mandatory)][scriptblock]$ReadIndependentTerminal,
+          [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal)
+    $ErrorActionPreference='Stop'
+    if(!$Scope.IsReadOnly){throw 'R1_MUTABLE_SCOPE'}
+    $file=$Scope['lane'] -ceq 'Q03_FILE'
+    if(!$file){
+        # AsReadOnly() alone is a view. Unlike FILE's broker-local map,
+        # a borrowed scope can still have an alias to its mutable backing.
+        $frozenValues=[ordered]@{}
+        foreach($k in $Scope.Keys){
+            if($k -isnot [string] -or $Scope[$k] -isnot [string]){throw 'R1_INCOMPLETE_SCOPE'}
+            $frozenValues.Add($k,$Scope[$k])
+        }
+        $Scope=$frozenValues.AsReadOnly()
+    }
+    $binding=@{Scope=$Scope;AnchorPath=$AnchorPath;ExpectedStream=$ExpectedStream}
+    Assert-W07LaneLease -Lease $Lease @binding
+    $required=if($file){
+        @('history','route_digest','candidate_ticket','image_digest','coordination_window')
+    }else{@('host','lease','generation')}
+    foreach($k in $required){
+        if($Scope[$k] -isnot [string] -or
+           ($file -and $Scope[$k] -cnotmatch '\A[a-fA-F0-9]{64}\z') -or
+           (!$file -and $Scope[$k] -cnotmatch '\A[A-Za-z0-9_.:-]{1,80}\z')){
+            throw 'R1_INCOMPLETE_SCOPE'
+        }
+    }
+    # A borrower may not be re-entered on the same lease after uncertainty.
+    if($null -ne $Lease.PSObject.Properties['W07Borrowed']){throw 'R1_ALREADY_BORROWED'}
+    $Lease | Add-Member -NotePropertyName W07Borrowed -NotePropertyValue $true
+    $writer=@(& $InvokeBorrower $Lease)
+    Assert-W07LaneLease -Lease $Lease @binding
+    if($file){
+        Assert-W07R3WriterReturned -Rows $writer
+    }elseif($writer.Count -ne 0){
+        # Q02/RT adapters must throw on uncertainty and return no pipeline
+        # output. Never reinterpret a diagnostic or a local HOLD as success.
+        throw 'R1_BORROWER_DIAGNOSTIC_HOLD'
+    }
+    $terminal=@(& $ReadIndependentTerminal $Scope)
+    if($terminal.Count -ne 1 -or $terminal[0] -isnot [Collections.IDictionary]){
+        throw 'INDEPENDENT_TERMINAL_UNAVAILABLE'
+    }
+    $e=$terminal[0]
+    Assert-W07HeldTerminal -Scope $Scope -Evidence $e
+    $pins=@{terminal_proof=$e['terminal_proof'];protected_original_readback=$e['protected_original_readback']}
+    Assert-W07LaneLease -Lease $Lease @binding
+    Complete-W07CaptureSlot -Lease $Lease -VerifyTerminal {
+        param($retained,$evidence)
+        $reply=@(& $VerifyProtectedSameRunTerminal $retained $evidence)
+        Assert-W07LaneLease -Lease $retained @binding
+        Assert-W07HeldTerminal -Scope $Scope -Evidence $evidence -OriginalPins $pins
+        if($reply.Count -ne 1 -or $reply[0] -isnot [bool]){return $false}
+        return $reply[0]
+    } -Evidence $e
+    [pscustomobject]@{terminal_disposition='SETTLED_BY_VERIFIED_TERMINAL';writer_result=$writer;acceptance=$false}
+}

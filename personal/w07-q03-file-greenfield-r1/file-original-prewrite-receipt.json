@@ -1,0 +1,36 @@
+{
+  "baseline": "880e7ad66e650f5e247d7d83c8589c723e4959b6",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "before": {
+    "read_state": "NO_EXACT_COMMITTED_READ",
+    "writer_state": "FLUSHED_NOT_PUBLISHED",
+    "unrelated_synthetic_bytes_written": 36
+  },
+  "after": {
+    "preparation_rejected": true,
+    "bytes_written": 0,
+    "new_custody_intent": false,
+    "owned_unused_writer_closed_once": true
+  },
+  "tests": {
+    "python_passed": 40,
+    "including_new_cases": 3,
+    "same_custody_cases_repeated_with_synthetic_ed25519_keys": 12
+  },
+  "same_attempt": "owned child read, local SQL digest, distinct receipt writer flush and close, readback correlation",
+  "limits": {
+    "ordinary_files_only": true,
+    "windows_verified_in_this_run": false,
+    "live_authority": false,
+    "real_original_accessed": false,
+    "production_slot_changed": false,
+    "etw_started": false,
+    "acceptance": false
+  },
+  "sha256": {
+    "file_original_custody.py": "32122f1ced491f99ca494bb0beaa15b02256732b88f1cc0a74d1f9666b56ad1f",
+    "test_file_original_custody.py": "a43206713abc16e64f86152b8faca020e9a149733df9d925cd3986afc6699ae7",
+    "test_file_original_effect.py": "e455ab084e91ce3e7c58719362246595db48fea4374625aeca2943d8b208944a"
+  }
+}

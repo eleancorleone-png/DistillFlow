@@ -65,6 +65,83 @@ function Assert-Refused([scriptblock]$Check,[string]$Reason) {
     try{& $Check;throw 'EXPECTED_REFUSAL'}
     catch{if($_.Exception.Message -cne $Reason){throw}}
 }
+# Each uncertainty gets its own disposable journal, never a reset/retry.
+# FILE traverses this same hook via Invoke-W07FileWithBrokerLease in the
+# terminal fixture. Here the two non-FILE lanes start with actual R1 HELD.
+function Test-RetainedLaneCase([string]$wanted,[string]$variant,[string]$expected){
+    $caseDir=(New-Item -ItemType Directory -Path (Join-Path $dir ([guid]::NewGuid().ToString('N')))).FullName
+    $slot=Join-Path $caseDir 'w07-etw.slot'
+    $header='DF-W07-LOCAL-SLOT-V1 '+$anchor+[char]10
+    [IO.File]::WriteAllText($slot,$header,[Text.Encoding]::ASCII)
+    $token=[guid]::NewGuid().ToString('N')
+    $backing=[ordered]@{
+        lane=$wanted;anchor=$anchor;boot=$boot;attempt=$token
+        host='fixture-host';generation='fixture-generation';lease='fixture-lease'
+    }
+    $frozen=$backing.AsReadOnly()
+    $fixtureHeld=Enter-W07CaptureSlot $slot $anchor $wanted $boot $token
+    $calls=@{borrow=0;read=0;verify=0}
+    $ports=@{
+        Lease=$fixtureHeld;Scope=$frozen;ExpectedStream=$fixtureHeld.stream;AnchorPath=$slot
+        InvokeBorrower={
+            param($given)
+            if(![object]::ReferenceEquals($fixtureHeld,$given)){throw 'LOST_ORIGINAL_LEASE'}
+            $calls.borrow++
+            if($variant -ceq 'diagnostic'){'HOLD'}
+            if($variant -ceq 'backing'){$backing.generation='changed'}
+        }
+        ReadIndependentTerminal={
+            param($given)
+            if(!$given.IsReadOnly -or $calls.borrow -ne 1){throw 'BROKER_ORDER'}
+            $calls.read++
+            if($variant -ceq 'missing'){return}
+            $record=@{
+                binding=@{host=$given.host;boot=$given.boot;lane=$given.lane;generation=$given.generation;lease=$given.lease}
+                anchor=$given.anchor;attempt=$given.attempt;kind='terminal'
+                original_controller=$true;independent_reader=$true;controller_is_reader=$false
+                original_effect_unknown=$false;stop_semantics='confirmed_same_generation'
+                drain=$(if($wanted -ceq 'Q03_RT'){'natural'}else{'not_applicable'})
+                protected_readback=$true;terminal_proof='a'*64;protected_original_readback='b'*64
+            }
+            switch($variant){
+                'lane' {$record.binding.lane='Q03_FILE'}
+                'generation' {$record.binding.generation='wrong'}
+                'backing' {$record.binding.generation=$backing.generation}
+                'drain' {$record.drain=if($wanted -ceq 'Q03_RT'){'close_trace'}else{'natural'}}
+                'stop' {$record.stop_semantics='active_connections'}
+                'local' {$record.independent_reader=$false}
+                'role' {$record.controller_is_reader=$true}
+                'unknown' {$record.original_effect_unknown=$true}
+                'custody' {$record.protected_readback='true'}
+            }
+            $record
+        }
+        VerifyProtectedSameRunTerminal={
+            param($given,$proof)
+            $calls.verify++
+            if(![object]::ReferenceEquals($fixtureHeld,$given) -or $calls.read -ne 1){throw 'BROKER_ORDER'}
+            if($variant -ceq 'drift'){$proof.binding.lease='different'}
+            if($variant -ceq 'deny'){return $false}
+            return $true
+        }
+    }
+    try{
+        if($expected){
+            Assert-Refused {Invoke-W07RetainedLane @ports} $expected
+            if($fixtureHeld.settled){throw 'RELEASED_UNVERIFIED'}
+            Assert-Refused {Invoke-W07RetainedLane @ports} 'R1_ALREADY_BORROWED'
+        }else{
+            $answer=Invoke-W07RetainedLane @ports
+            if(!$fixtureHeld.settled -or $answer.acceptance -or
+               $answer.terminal_disposition -cne 'SETTLED_BY_VERIFIED_TERMINAL'){throw 'MISSED_MATCH'}
+        }
+        if($calls.borrow -ne 1 -or $calls.read -ne [int]($variant -cne 'diagnostic') -or
+           $calls.verify -ne [int]($variant -cin @('match','drift','deny'))){throw 'WRONG_PORT_COUNTS'}
+    }finally{Exit-W07CaptureSlot $fixtureHeld}
+    $body=$header+"HELD $wanted $boot $token"+[char]10
+    if(!$expected){$body+="SETTLED $wanted $boot $token"+[char]10}
+    if([IO.File]::ReadAllText($slot) -cne $body){throw 'WRONG_RETAINED_DISPOSITION'}
+}
 $blocked=0
 $wrongLane=0
 $stale=0
@@ -122,8 +199,17 @@ try{
     }
     if((Get-FileHash -LiteralPath $slot).Hash -cne $before){throw 'HOLD_CHANGED'}
     if($blocked -ne 9 -or $wrongLane -ne 6 -or $stale -ne 9 -or $settled -ne 2){throw 'INCOMPLETE_SHARED_MATRIX'}
+    $retainedCases=@{
+        match='';diagnostic='R1_BORROWER_DIAGNOSTIC_HOLD';missing='INDEPENDENT_TERMINAL_UNAVAILABLE'
+        backing='TERMINAL_SCOPE_MISMATCH';lane='TERMINAL_SCOPE_MISMATCH';generation='TERMINAL_SCOPE_MISMATCH';drift='TERMINAL_SCOPE_MISMATCH'
+        stop='TERMINAL_UNVERIFIED';drain='TERMINAL_UNVERIFIED';deny='TERMINAL_UNVERIFIED'
+        local='TERMINAL_UNVERIFIED';role='TERMINAL_UNVERIFIED';unknown='TERMINAL_UNVERIFIED';custody='TERMINAL_UNVERIFIED'
+    }
+    foreach($target in @('Q02','Q03_RT')){
+        foreach($case in $retainedCases.Keys){Test-RetainedLaneCase $target $case $retainedCases[$case]}
+    }
     $result=[ordered]@{fixture_only=$true;lanes=3;cross_process_busy=$blocked;wrong_lane=$wrongLane;
-        stale_scope=$stale;synthetic_settlements=$settled;unresolved_held_preserved=$true;
+        stale_scope=$stale;synthetic_settlements=$settled;retained_lane_matches=2;retained_lane_holds=(2*($retainedCases.Count-1));unresolved_held_preserved=$true;
         etw_started=$false;real_slot_touched=$false;acceptance=$false}
 }finally{Remove-Item -LiteralPath $dir -Recurse -Force}
 $result | ConvertTo-Json -Compress

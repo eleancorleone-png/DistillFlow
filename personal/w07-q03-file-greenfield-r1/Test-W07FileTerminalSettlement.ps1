@@ -148,6 +148,23 @@ try{
 }catch{if($_.Exception.Message -cne 'R1_LEASE_SCOPE_MISMATCH'){throw}}
 $changedLines=@(Get-Content -LiteralPath (Join-Path $changed.Root 'w07-etw.slot'))
 if($changedLines.Count -ne 2 -or $changedLines[1] -cne "HELD Q03_FILE $boot $batch"){throw 'VERIFIER_LEASE_DRIFT_CHANGED_JOURNAL'}
+# A verifier's affirmative return cannot switch the independently read
+# terminal or alter its original proof while the R1 lease remains intact.
+$evidenceDrift=0
+foreach($field in @('attempt','terminal_proof','protected_original_readback')){
+ $trial=New-IsolatedCase
+ try{
+  Invoke-W07FileWithBrokerLease @trial -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal $pinProof -VerifyProtectedSameRunTerminal {
+   param($borrowed,$evidence)
+   $evidence[$field]='9' * $evidence[$field].Length
+   $true
+  }
+  throw 'CHANGED_VERIFIER_TERMINAL_ACCEPTED'
+ }catch{if($_.Exception.Message -cnotin @('TERMINAL_SCOPE_MISMATCH','TERMINAL_PIN_CHANGED')){throw}}
+ $lines=@(Get-Content -LiteralPath (Join-Path $trial.Root 'w07-etw.slot'))
+ if($lines.Count -ne 2 -or $lines[1] -cne "HELD Q03_FILE $boot $batch"){throw 'VERIFIER_EVIDENCE_DRIFT_CHANGED_JOURNAL'}
+ $evidenceDrift++
+}
 $deny=New-IsolatedCase
 try{Invoke-W07FileWithBrokerLease @deny -ConfirmCommissionedTerminal $ready -VerifyAndConsumeQualifiedGrant $fakeGrant -InvokePinnedWriter $noEffectWriter -ReadIndependentTerminal $pinProof -VerifyProtectedSameRunTerminal {$false};throw 'verifier denial ignored'}catch{if($_.Exception.Message -cne 'TERMINAL_UNVERIFIED'){throw}}
 if(@(Get-Content -LiteralPath (Join-Path $deny.Root 'w07-etw.slot')).Count -ne 2){throw 'denial changed HELD'}
@@ -166,4 +183,4 @@ $out=Invoke-W07FileWithBrokerLease @good -ConfirmCommissionedTerminal {
  param($s) & $assertPinned $s; & $pinProof $s
 } -VerifyProtectedSameRunTerminal $verifier
 if($out.terminal_disposition -cne 'SETTLED_BY_VERIFIED_TERMINAL' -or $out.acceptance -or @(Get-Content -LiteralPath (Join-Path $good.Root 'w07-etw.slot')).Count -ne 3){throw 'qualified fixture did not settle'}
-[ordered]@{fixture_only=$true;r3_vetoes=$badWriters.Count;r3_cross_lane_holds=$heldDenials;r3_observations_not_terminal=$observations.Count;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
+[ordered]@{fixture_only=$true;verifier_evidence_drift_held=$evidenceDrift;r3_vetoes=$badWriters.Count;r3_cross_lane_holds=$heldDenials;r3_observations_not_terminal=$observations.Count;unready_endpoint_prevented_reservation=$true;missing_terminal_preserved_held=$true;wrong_attempt_preserved_held=$true;verifier_denial_preserved_held=$true;matching_fixture_appended_settled=$true;immutable_scope_checked_at_three_ports=$true;lease_drift_refused_before_read=$true;verifier_drift_preserved_held=$true;malformed_pins_preserved_held=$malformed.Count;etw_started=$false;production_terminal_bound=$false;actual_etl_read=$false}|ConvertTo-Json -Compress
