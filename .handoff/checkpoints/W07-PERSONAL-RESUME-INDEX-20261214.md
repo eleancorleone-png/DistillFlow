@@ -58,3 +58,5 @@
 增量：[Q04 历史原始记录回溯](./W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json)。部分真实原机探针及回滚已有 GitHub 记录，仍未核验为同范围 NC05 历史原件。
 
 增量：[本次实查新原件和继续方案](./W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/continuation.json)。实查原件不是旧执行回执；独立新范围预检清单已备，尚未执行。归档区分未运行、已运行范围及原件状态未证实。
+
+最新：[Q04 个人版验收逐项核对、原机摘要实测与 AEM 判定](./W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json)。原机摘要 3 正向 / 5 拒绝；未接入真实提供方、未运行 NC05 或验收。

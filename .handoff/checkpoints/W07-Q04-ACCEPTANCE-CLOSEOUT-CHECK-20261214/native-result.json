@@ -1,0 +1,22 @@
+{
+  "schema": "q04.binding-codec.original-windows.kat.r1",
+  "scope": "component_only_public_fixtures",
+  "host": "original_windows",
+  "exit": 0,
+  "compiled_with": "MSVC 14.44.35207 /TC /std:c11 /MD /Od /W4 /WX; SDK 10.0.22621.0",
+  "binding_source_sha256": "7903fa59f479cee898a9a91f2a6b67fb039a38875e2a82b2c928b85d936a1c9b",
+  "result_lines": [
+    "REJECTION_CASES=5;NO_WRITE_ON_REJECTION=1",
+    "VECTOR_1=C9BB1CDF6136C02E0B26C6963FFCD648B13FC2AFF0A725744AFA99C1810BD5D4; BYTES=965",
+    "VECTOR_2=8B2966DC93668103309FDD88C47DFFB6F34CC6B16B4B2FF2F270765AFACF2A81; BYTES=1019",
+    "VECTOR_3=7F4EC1B52B9BBC66F83610AA66E949F8437CFE318201E3FC1F7A7BC48D7C89C5; BYTES=966",
+    "WITNESS_SHA256=0B7C9678E022DF449E0267449982AA6AB4AB116B3F9C9645FA586326EDED5EF0",
+    "PE_SHA256=98C86394C77F0585A8D1E4CFDA4156D9D3529C8CE27D5180153FAF6D2CCB02EF"
+  ],
+  "matching_vectors": 3,
+  "rejection_vectors": 5,
+  "authority_or_registry_access": false,
+  "candidate_launched": false,
+  "old_lineage_run": false,
+  "acceptance": false
+}
