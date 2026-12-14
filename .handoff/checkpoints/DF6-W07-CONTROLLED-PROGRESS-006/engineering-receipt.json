@@ -81,15 +81,15 @@
           "df_nc05_protected_acquire_slot_r1",
           "df_nc05_protected_reject_slot_r1",
           "df_nc05_protected_recheck_slot_r1",
-          "df_nc05_nc05_only_at_use_r1",
-          "df_nc05_retire_controller_r1"
+          "df_nc05_protected_nc05_only_at_use_r1",
+          "df_nc05_protected_retire_controller_r1"
         ],
         "unbound_input": "Authority-owned current admissible slot/registration source and revoke/consume/terminal disposition protected against races. Existing Guard/at-use code delegates to these functions rather than supplying the source."
       },
       "controller_transport": {
         "symbols": [
-          "df_nc05_server_snapshot_r1",
-          "df_nc05_server_retire_r1"
+          "df_nc05_protected_server_snapshot_r1",
+          "df_nc05_protected_server_retire_r1"
         ],
         "unbound_input": "Authenticated, role-scoped snapshot and retirement on the same real protected connection/lease. Named-pipe PID or local token observation alone cannot assert authorized disposition."
       },
