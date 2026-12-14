@@ -5,7 +5,6 @@ from hashlib import sha256
 from io import FileIO
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -206,21 +205,28 @@ class HeldTests(unittest.TestCase):
 
 def isolated_comparison(assembly):
     """Native fixture parent sends only assembly labels. No paths, handles or keys."""
-    e = assembly.enrollment
-    labels = [e.broker, e.begin, e.end, e.volume, *(value.hex() for value in
-              (e.attempt, e.generation, e.lease, e.run, e.context, e.session, e.file_id,
-               assembly.returned_pin, assembly.original_binding, assembly.bundle))]
-    child = subprocess.run([sys.executable, "-B", "-I", "-S", __file__, "--synthetic-worker"],
-                           input=json.dumps(labels), text=True, stdout=subprocess.PIPE,
-                           check=True, timeout=40)
-    row = json.loads(child.stdout)
-    if row["scope"] != "synthetic_only" or row["verified_signatures"] != 12:
-        raise RuntimeError("fixture proof worker failed")
-    return row["evidence"]
+    from file_supervisor_r10 import FileSupervisor
+    with FileSupervisor(assembly) as role:
+        role.health()
+        return role.compare_once()
 
 
-def worker():
-    broker, begin, end, volume, *pins = json.loads(sys.stdin.readline(4096))
+def health(challenge):
+    # Exercise the actual synthetic verifier dependency and file identity port.
+    with tempfile.TemporaryDirectory() as root:
+        name = Path(root) / "ordinary"
+        name.write_bytes(challenge)
+        with FileIO(name, "rb") as reader:
+            identity = object_identity(reader)
+            data = reader.read()
+            if data != challenge or object_identity(reader) != identity:
+                return False
+    key, sig = map(bytes.fromhex, crypto(seed=p(87), body=data))
+    return crypto(key=key, body=data, sig=sig) is True
+
+
+def worker(labels):
+    broker, begin, end, volume, *pins = labels
     a, g, lease, run, context, session, ident, returned, original, bundle = map(bytes.fromhex, pins)
     enrollment = FileEnrollment(tuple(broker), a, g, lease, run, context, session,
                                 begin, end, volume, ident)
@@ -229,13 +235,13 @@ def worker():
     with ExitStack() as stack:
         fixture = Fixture(stack, assembly)
         result = fixture.compare()
-    print(json.dumps({"evidence":result, "scope":"synthetic_only",
-                      "verified_signatures":len(fixture.checked)}))
+    return [len(fixture.checked), result]
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--synthetic-worker"]:
-        worker()
+        from file_supervisor_r10 import serve_fixture
+        serve_fixture(health, worker)
     elif sys.argv[1:]:
         raise SystemExit(2)
     else:
