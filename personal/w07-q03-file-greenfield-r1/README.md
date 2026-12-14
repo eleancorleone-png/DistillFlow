@@ -12,3 +12,5 @@ Practical lessons carried forward:
 Update: [native E2 read-only verifier and test report](./native-e2-receipt.json), [future start and same-handle stop boundary](./START-BOUNDARY.md). The metadata evaluator requires literal synchronous true and immutable inputs; it cannot substitute for native E2 bytes.
 
 Controller update: [native fail-closed controller tests](./controller-receipt.json) and [exact reuse/authority gaps](./CONTROLLER-PORTS.md). No production port bound.
+
+[Bounded closeout](./bounded-closeout.json) · [Real endpoint commissioning boundary](./COMMISSIONING-BOUNDARY.md). No rerun or simulated substitution for unavailable endpoints.
