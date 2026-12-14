@@ -233,6 +233,23 @@
       "status": "passed_synthetic_only"
     }
   },
+  "linux_source_package_supplement": {
+    "byte_identical_rebuild": true,
+    "dirty_source_rejected_no_publish": true,
+    "entry": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/candidate_pack_r9.py",
+    "extra_archive_entry_rejected": true,
+    "hosted_windows_run_for_supplement": false,
+    "overwrite_rejected": true,
+    "result": {
+      "accepted": false,
+      "archive_sha256": "2d7ab74a2da07554d48a0b39ba8a93d2aba1adc190c87a16d2671b14acfa27ec",
+      "executed": false,
+      "installed": false,
+      "manifest_sha256": "bc8e22babdbe2c30a7eadbe5dad5b5188753f6caba7d530ee36cd0b01be5e8af",
+      "source_inputs": 136,
+      "status": "verified_source_only"
+    }
+  },
   "manifest_sha256": "bc8e22babdbe2c30a7eadbe5dad5b5188753f6caba7d530ee36cd0b01be5e8af",
   "r8_inherited": "909f75d19dc4b1401b400a388626678fe732bbd9",
   "source_revisions": {

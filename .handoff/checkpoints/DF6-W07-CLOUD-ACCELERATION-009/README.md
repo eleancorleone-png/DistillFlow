@@ -31,3 +31,9 @@
 - 统一清单 SHA256 `bc8e22babdbe2c30a7eadbe5dad5b5188753f6caba7d530ee36cd0b01be5e8af`，DEV 97、FILE 39。Linux 与 [Windows 托管运行 49412526964](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49412526964) 的 20 组一致，Windows 作业 15/15 步成功。
 - FILE 旧组 51+9、新双来源 11 和保管回读 10，另执行原生桥（12 个拒绝分支）；Q01 专用 VFS 同事务；Q02 Windows CNG、XPRESS、一次 1024 字节普通文件短读；RT 13+8 受影响回归及新 9 个隔离监听场景；Q04 新增签名来源 9。详细原始 JSON 在机器回执中。
 - 独立交叉复核核对 19 DEV、5 FILE 与 5 CI 文件，Windows 日志 10 条结构化原始结果及本地关键复跑一致。未发生现场采集或上线。
+
+### 隔离接续包
+
+新增 [candidate_pack_r9.py](../DF6-W07-CLOUD-ACCELERATION-002/offline-replay/candidate_pack_r9.py)：在两份**固定提交**的干净兄弟检出旁、按原目录布局，通过 `python -B -I -S .\offline-replay\candidate_pack_r9.py --export` 生成 `w07-r9-candidate-sources.zip`，用同一入口 `--check` 复核。适用于固定源码迁移，不安装账户、保护端、生产信任或依赖；不执行包内文件。要求父目录可信且支持同卷硬链接，已有包时拒绝覆盖；若导出报错先核对目标路径，回退只丢弃已确认的本次产物，不改任何检出。统一回放仍需固定 Git 工作树，单独源码包不是替代品。
+
+Linux 对两次导出做字节一致性检查，并实测拒绝覆盖、修改已固定源文件及 ZIP 多余条目。生成包 SHA256 `2d7ab74a2da07554d48a0b39ba8a93d2aba1adc190c87a16d2671b14acfa27ec`，涵盖 136 个源输入。该补充工具在已归档 Windows 验证之后新增，在此未声明 Windows 运行；Windows 15/15 对应上文固定 CI 和源树。
