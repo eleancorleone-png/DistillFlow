@@ -1,0 +1,45 @@
+{
+  "task": "DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-RUN-R1",
+  "input_commit": "31691980281b3777c479600ab6b4fe1d5551fc25",
+  "execution_count": 1,
+  "no_retry": true,
+  "scope": "owner-approved original Windows isolated diagnostic only / synthetic file",
+  "controller_scope": "existing elevated diagnostic token, no account/group or access DACL changes",
+  "requested_mode": "0x00000001",
+  "query_status": 0,
+  "stop_status": 0,
+  "returned_query_mode": "0x00400001",
+  "returned_stop_mode": "0x00400001",
+  "extra_mode_bit": {
+    "value": "0x00400000",
+    "sdk": "10.0.22621.0 shared/evntrace.h",
+    "log_file_mode_name": "EVENT_TRACE_STOP_ON_HYBRID_SHUTDOWN"
+  },
+  "provider_enabled": false,
+  "synthetic_marker_written": false,
+  "guard": "REJECT_NONEXACT_MODE_BEFORE_ENABLE / ERROR_INVALID_DATA(13)",
+  "session_start_status": 0,
+  "independent_project_session_check_after": "no project-named sessions observed",
+  "audit_baseline_after": "No Auditing (success disabled)",
+  "temporary_explicit_fixture_write_audit_rules_after": 0,
+  "security_4663_exact_path_matches": 0,
+  "security_4663_held_handle_alias_count": 2,
+  "security_4663_exact_held_alias_matches": 0,
+  "actual_writer": "WRITER_UNVERIFIED",
+  "reporting_wrapper": "PowerShell final result-object formatting failed after the native effects and cleanup; status reconstructed from preserved stdout, pinned file bytes and independent postcondition reads. No reinvocation.",
+  "synthetic_etl": {
+    "size": 16384,
+    "sha256": "7a743a878e97a67559f7fe85a208b5bfd56046b122026ce9475d97d18ae7271f"
+  },
+  "aem": {
+    "archive_sha256": "2ce47e013a0b8f4f9b1f878ab70ae7e23c7cec03d17750126bdf48b3751453b0",
+    "fresh_exact_restores": 3,
+    "verified_original_empty_stderr_member": 1,
+    "library_uploaded": true
+  },
+  "positive_file_loss_verified": false,
+  "real_endpoints_bound": 0,
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "formal_acceptance": false
+}

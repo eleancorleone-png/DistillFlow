@@ -142,3 +142,8 @@
 ### Q03 FILE: isolated writer diagnostic ready to review
 
 [Build and audit preflight](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1/engineering-receipt.json). Strict sequential single-marker candidate compiled/linked on original Windows but never started. Original host machine-wide File System success auditing was off. No actual 4663 consulted, no writer identity or frozen acceptance; any audit/SACL changes and diagnostic launch require specifically bounded approval.
+
+
+### Q03 FILE: single authorized writer diagnostic stopped at strict mode gate
+
+[Native run receipt](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1/authorized-single-run-receipt.json). Requested sequential mode 0x1; original Windows QUERY/STOP returned 0x00400001. Rejected before provider enable or marker write, STOP succeeded, audit restored. Exact path and native alias audit reads yielded no 4663; writer unknown. Do not mask the bit or rerun without review and a new scope.
