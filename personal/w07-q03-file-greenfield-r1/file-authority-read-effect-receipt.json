@@ -1,0 +1,23 @@
+{
+  "baseline": "fbafb8eadb68b27b9ff5bdaed2e2287f2e935748",
+  "original_windows": true,
+  "tests_passed": 15,
+  "read_actual_ordinary_synthetic_file": true,
+  "live_original_etl_read": false,
+  "revocation_before_effect_left_cursor_zero": true,
+  "ordinary_generic_after_cannot_close_effect_intent": true,
+  "durable_result_record_after_exact_eof_sha256": true,
+  "no_raw_bytes_returned": true,
+  "authority_source_sha256": "533DC2F8343CA7C016C065996522F3922C9A9B2632A7F25BADAEFB9869CDA36F",
+  "test_sha256": "9BB05722FDE4538F2DA43EF31B444C2127B737E03CA3FED28B07013B66C5BC4C",
+  "no_migration_of_existing_db": true,
+  "requested_subagent_model": "gpt-6.3-astra/high",
+  "actual_unverified": true,
+  "production_scm_provider_bound": false,
+  "approved_authority_endpoint_bound": false,
+  "protected_custody_bound": false,
+  "protected_observer_bound": false,
+  "existing_shared_route_still_parked": true,
+  "etw_started": false,
+  "personal_acceptance": false
+}

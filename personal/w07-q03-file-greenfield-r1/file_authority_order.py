@@ -3,7 +3,9 @@
 An ALLOW here is local ordering, not a signed response, remote attestation, or
 proof that ReadFile happened. Never map it directly to an E1/current verdict.
 """
+import hashlib
 import os
+import stat
 import sqlite3
 from contextlib import closing
 
@@ -14,6 +16,9 @@ CREATE TABLE grants(ticket BLOB PRIMARY KEY, binding BLOB NOT NULL,
                     begin_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL,
                     phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 4));
 CREATE TABLE seen(challenge BLOB PRIMARY KEY);
+CREATE TABLE effect_intent(ticket BLOB PRIMARY KEY, followup BLOB NOT NULL);
+CREATE TABLE verified_read(ticket BLOB PRIMARY KEY, binding BLOB NOT NULL,
+                           size INTEGER NOT NULL, sha256 BLOB NOT NULL);
 """
 
 def pin(x):
@@ -62,7 +67,12 @@ class Authority:
                 head = db.execute("SELECT epoch,ordinal,clock_floor FROM anchor WHERE id=1").fetchone()
                 if not head or head[0] != self.epoch or head[1] < floor or head[1] >= 2**63-2 or sampled < head[2]:
                     return None
-                if not apply(db,sampled):
+                decision=apply(db,sampled)
+                if decision is False or decision is None:
+                    return None
+                if type(decision) is int:
+                    sampled=decision
+                elif decision is not True:
                     return None
                 ordinal = head[1] + 1
                 db.execute("UPDATE anchor SET ordinal=?,clock_floor=? WHERE id=1", (ordinal, sampled))
@@ -97,8 +107,9 @@ class Authority:
             if not db.execute("INSERT OR IGNORE INTO seen VALUES(?)",(challenge,)).rowcount:
                 return False
             return db.execute(
-                "UPDATE grants SET phase=? WHERE ticket=? AND binding=? AND phase=? AND begin_ms<=? AND end_ms>?",
-                (after,ticket,binding,before,sampled,sampled)).rowcount == 1
+                "UPDATE grants SET phase=? WHERE ticket=? AND binding=? AND phase=? AND begin_ms<=? AND end_ms>? "
+                "AND NOT EXISTS (SELECT 1 FROM effect_intent WHERE ticket=?)",
+                (after,ticket,binding,before,sampled,sampled,ticket)).rowcount == 1
         return self._transition(apply, now, floor)
 
     def revoke(self, ticket, binding, *, now, floor):
@@ -111,3 +122,67 @@ class Authority:
             return db.execute("UPDATE grants SET phase=4 WHERE ticket=? AND binding=? AND phase<3",
                               (ticket,binding)).rowcount == 1
         return self._transition(apply, now, floor)
+
+    def _begin_read_effect(self,ticket,binding,before,after,now,floor):
+        def consume(db,sampled):
+            if not db.execute("INSERT OR IGNORE INTO seen VALUES(?)",(before,)).rowcount:
+                return False
+            if not db.execute(
+                "UPDATE grants SET phase=2 WHERE ticket=? AND binding=? AND phase=1 AND begin_ms<=? AND end_ms>?",
+                (ticket,binding,sampled,sampled)).rowcount:
+                return False
+            return db.execute("INSERT OR IGNORE INTO effect_intent VALUES(?,?)",(ticket,after)).rowcount == 1
+        return self._transition(consume,now,floor)
+
+    def read_held_once(self, ticket, binding, before, after, fd, size, digest, *, now, floor):
+        """Read an already authenticated dedicated read-only file descriptor.
+
+        Provision this capability only inside the effect owner. This accepts
+        no filename and never returns bytes. Its success is a locally committed
+        digest, not an independent receipt or an external publication.
+        """
+        if (not all(map(pin,(ticket,binding,before,after,digest))) or before == after
+                or type(fd) is not int or fd < 0 or type(size) is not int
+                or not 0 < size <= 64*1024*1024):
+            return None
+        # Burn the one-shot slot durably before attempting any file I/O. A
+        # crash, exception, lost commit ACK or denial never permits a retry.
+        ordinal = self._begin_read_effect(ticket,binding,before,after,now,floor)
+        if ordinal is None:
+            return None
+
+        def read_and_commit(db, sampled):
+            record = db.execute(
+                "SELECT g.begin_ms,g.end_ms FROM grants g JOIN effect_intent i ON g.ticket=i.ticket "
+                "WHERE g.ticket=? AND g.binding=? AND g.phase=2 AND i.followup=?",
+                (ticket,binding,after)).fetchone()
+            if not record or not record[0] <= sampled < record[1]:
+                return False
+            if not db.execute("INSERT OR IGNORE INTO seen VALUES(?)",(after,)).rowcount:
+                return False
+            # Actual I/O runs while holding the same writer serialization
+            # boundary as revoke(). An earlier committed revoke wins.
+            try:
+                meta=os.fstat(fd)
+                if not stat.S_ISREG(meta.st_mode) or meta.st_size != size or os.lseek(fd,0,os.SEEK_CUR) != 0:
+                    return False
+                h=hashlib.sha256()
+                left=size
+                while left:
+                    chunk=os.read(fd,min(left,65536))
+                    if not chunk:
+                        return False
+                    left-=len(chunk)
+                    h.update(chunk)
+                if os.read(fd,1) or h.digest()!=digest:
+                    return False
+                sampled_after=now()
+            except Exception:
+                return False
+            if not tick(sampled_after) or not sampled <= sampled_after < record[1]:
+                return False
+            db.execute("INSERT INTO verified_read VALUES(?,?,?,?)",(ticket,binding,size,digest))
+            db.execute("UPDATE grants SET phase=3 WHERE ticket=?",(ticket,))
+            # Carry the last in-effect sample into the persisted clock floor.
+            return sampled_after
+        return self._transition(read_and_commit,now,max(floor,ordinal))
