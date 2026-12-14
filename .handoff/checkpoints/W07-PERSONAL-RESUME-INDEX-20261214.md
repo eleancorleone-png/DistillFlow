@@ -24,3 +24,5 @@
 更新：[Q04 可复用边界与保留策略](./W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/README.md)。K/W/PR44/生命周期四组离线组件已归档，真实登记和提供方绑定仍未完成。
 
 更新：[Q01 原机对象编译与四线实际边界](./W07-FOUR-LANE-OBJECT-COMPILE-AND-TDH-20261214.json)。三件对象编译退出 0，批次目录检查因额外目录未过，CRT 不一致禁止直接链接；Q02 过滤器只读核对为 0，Q03/Q04 未启动原机操作。
+
+最新增量：[四线真实依赖核对](./W07-FOUR-LANE-LINK-INPUTS-20261214/evidence.json)。Q01 找到并原机核验历史 `claim.obj` 和 SQLite 的动态 CRT 配对；Q02 确认 `OneCore.lib` 导入并保留双句柄元数据候选；Q03 查明额外模式位含义、未追认历史默认来源；Q04 核实同名入口不能混链。未放行链接、采集、登记或验收。
