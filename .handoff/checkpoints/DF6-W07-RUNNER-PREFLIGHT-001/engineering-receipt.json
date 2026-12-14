@@ -1,0 +1,73 @@
+{
+  "task_id": "DF6-W07-RUNNER-PREFLIGHT-001",
+  "input_commit": "da2b5afab8dd7e56ecadc880da03a724ae1a7a92",
+  "scope": "Original Windows named account read-only preflight plus unexecuted review scripts",
+  "result": "WAITING_OWNER_PROVISION_ONLY_APPROVAL",
+  "actual_preflight": {
+    "environment": "original Windows, read-only managed path",
+    "target": "W07Runner",
+    "local_account": "NOT_FOUND_CURRENT_HOST",
+    "bases": [
+      {
+        "GetLocalUser": "UserNotFound"
+      },
+      {
+        "NetUser": 2221
+      }
+    ],
+    "cim_first_query": "ACCESS_DENIED_NOT_USED_AS_ABSENCE_EVIDENCE",
+    "current_process_is_target": false,
+    "interactive_session": "NOT_OBSERVED_OR_QUERY_LIMITED",
+    "scheduler_cmdlets_present": true,
+    "runner_python_and_own_writable_workspace": "NOT_VERIFIABLE_NO_RUNNER",
+    "runner_token_verified": false
+  },
+  "actual_host_mutations": [],
+  "synthetic_test_launched": false,
+  "protected_run_performed": false,
+  "implementation": {
+    "preparation": "Prepare-W07Runner.ps1 Plan default; Apply only after separately authorized switch and scope code. Create only when exact user absent, not recreate or reenable existing. Add newly created account to built-in Users only and set only new dedicated ProgramData directory ACL: distinct admin/system preparation vs Runner read-only input and modifiable synthetic scratch.",
+    "runtime": "Invoke-W07RunnerSynthetic.ps1 Plan default; separate one-shot Run scope; Start-Process Credential + LoadUserProfile + UseNewEnvironment under same exact local SID, in its controlled scratch; secure local credential prompt, no stored password, no RunAs, no scheduled task registration. Current egress/no cloud runtime not changed.",
+    "child_gate": "Actual in-child exact SID, primary, medium, not elevated, no thread impersonation, no Administrators SID, absence of specified sensitive token privileges; verify kit member hashes and enforce dedicated scratch. Wrapper awaits BR004 actual exit and positive result, emits evidence only for synthetic scope.",
+    "evidence_and_cleanup": "Exclusive one-shot marker; ambiguous outcomes preserve logs and no retry. Confirmed test success permits its known temporary files cleanup only; potential provision rollback uses exact newly created SID and verified new root, after no in-flight test and separate approval. Existing user/profile/ACL/policy unchanged.",
+    "checks": "Prep and launcher grammar parsed as uninvoked script blocks on Windows, preceding a documented final UseNewEnvironment option. Python guard syntax parsed, kit ZIP and both public scripts digest-checked. No script apply or run on Windows."
+  },
+  "alternatives": {
+    "preferred": "Approved ordinary existing local identity if independently identified and verified, or create only one confirmed absent W07Runner. Use native alternate credentials with protected local prompt after separate run approval.",
+    "task_scheduler": "Cmdlets exist, not used. InteractiveToken requires already logged on, no evidence of eligible session, no task or batch right created.",
+    "no_local_inclusion": "If later no approved 64-bit Python accessible to Runner, choose a native probe or approved existing runtime; do not silently install or weaken access."
+  },
+  "requested_owner_scope": {
+    "action": "Approve provision only",
+    "changes": "One W07Runner standard local account only if absent (Users group); one new scoped synthetic test directory and only its ACL (readonly input, writable scratch). Reversible by exact created account SID and generated directory after confirm.",
+    "not_included": "No run, capture, accounts beyond one, existing ACL or rights mutation, trust, protected resource, or system policy changes. Password entered at PC only, never sent to Dot."
+  },
+  "native_benchmark_status": "NOT_RUN",
+  "independent_control_domain_proven": false,
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "frozen_gates_closed": [],
+  "requirements_unchanged": true,
+  "automation_package_sha256": "9072054afd4e1b3788d48af129ccb467ecc961a4338fc20d8449e4f6225f4058",
+  "public_source_hashes": {
+    "Prepare-W07Runner.ps1": "48023aff2672c15af07f4517d4dd6267abda21f641e2eb91659783e37708d4e1",
+    "Invoke-W07RunnerSynthetic.ps1": "bffd6e41b3593eacdac2ce103a7d6cacde47f2c68a8f2b7f27f865271a20c92c",
+    "runner_token_gate.py": "c1a82dc951c8f2dc573c317e36eceb02fa46d42864ec570fc1bdd20d5752b93e",
+    "README.md": "f473221df26c7fee7b5b5e03a254b110783bd263e765a4e97ffa5fcdb6777821"
+  },
+  "aem_receipt": {
+    "private_only": true,
+    "status": "captured_fresh_restore_and_remote_readback_verified",
+    "sha256": "e9c1ebc2d03fec172cb458a3431e7093a5869d32a59ea86b8d1e65a0d7fb2112",
+    "items": 2,
+    "exact_fresh_restore": 2
+  },
+  "references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-5.1",
+    "https://learn.microsoft.com/en-us/windows/win32/taskschd/taskschedulerschema-logontype-principaltype-element",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation"
+  ],
+  "next_resume_anchor": ".handoff/checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+  "github_commit": null,
+  "github_commit_note": "Reported by actual remote readback in the attached receipt."
+}
