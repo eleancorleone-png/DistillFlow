@@ -1,0 +1,40 @@
+{
+  "input_commit": "70283832f8741b9606b96cfba8caefbe78cad856",
+  "status": "COMPONENT_LINKED_NOT_LAUNCHED",
+  "compiler": "MSVC 14.44.35207 AMD64 /W4 /WX /MD",
+  "sdk": "10.0.22621.0",
+  "native_build": [
+    {
+      "file": "writer-r3.obj",
+      "size": 124979,
+      "sha256": "BBBE0725B067D1200CB4E68BB7DDF1CEAA906BC5105015DD87A94D6F99527508",
+      "launched": false
+    },
+    {
+      "file": "writer-r3.exe",
+      "size": 40960,
+      "sha256": "96FF78F38A4ED5D5DA6597E43EE90C8CB3EBC814D2C881EBD24339222FC7C732",
+      "launched": false
+    }
+  ],
+  "new_capture_count": 0,
+  "audit_changes": 0,
+  "writer_attribution": "UNVERIFIED",
+  "source_delta": [
+    "pin same FileId before provider enable and retain through STOP",
+    "verify inherited successful WriteData/AppendData ACE on same object before marker",
+    "record handle-resolved DOS/GUID/NT names, UTC boundaries, and logger thread hint",
+    "recognize only previously observed hybrid-shutdown annotation in diagnostic path, E2 gate unchanged"
+  ],
+  "design_cold_review": "independent design review complete, implementation review not complete",
+  "armable": false,
+  "next_preconditions": [
+    "same-window sibling positive signal from same inherited audit rule before StartTrace",
+    "same-object SACL read supported by admitted existing token; fail closed if unavailable",
+    "bounded runner and restoration reviewed with frozen image and exclusive capture slot",
+    "separate owner approval for audit and one isolated capture"
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "frozen_gates_closed": []
+}
