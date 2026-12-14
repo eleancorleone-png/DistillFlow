@@ -1,4 +1,4 @@
-name: W07 R9 fixed custody, trusted source and worker lifecycle candidates
+name: W07 R10 isolation installation and managed lifecycle
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -24,14 +24,32 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: dc9e76bc1daecd262c61eb3bbaa733dd9f6b80ea
+          ref: 4e3f52bf42eb5937e1ce83a6a65053f67e905704
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 270e35ca7eb280f1813a1a493eba8580269ead03
+          ref: 6aef190d8f832f229b231334d44ac149b7f9cd1c
           path: file
+          persist-credentials: false
+      - name: Check out R9 archive tooling without credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4779c04111b7f3296586b7b809059d9cfbc4f3e0
+          path: r9-tools
+          persist-credentials: false
+      - name: Check out the exact R9 DEV package input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: dc9e76bc1daecd262c61eb3bbaa733dd9f6b80ea
+          path: r9-pack/dev
+          persist-credentials: false
+      - name: Check out the exact R9 FILE package input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 270e35ca7eb280f1813a1a493eba8580269ead03
+          path: r9-pack/file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
         id: stage
@@ -44,14 +62,45 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine 'bc8e22babdbe2c30a7eadbe5dad5b5188753f6caba7d530ee36cd0b01be5e8af') {
+          if ($manifest -ine 'a836dbb588c6dde4e53854dca00566f5bf09bd8e8c81468f10969761f57011dc') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
           [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
           python -B -I -S ./offline-replay/replay.py --stage-hosted-native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Rebuild and reread R9 fixed source ZIP on native Windows
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $from = 'r9-tools/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
+          $target = 'r9-pack/offline-replay'
+          New-Item -ItemType Directory -Path $target | Out-Null
+          foreach ($name in 'replay.py','sources.json','candidate_pack_r9.py') {
+            Copy-Item -LiteralPath (Join-Path $from $name) -Destination $target
+          }
+          $builder = Join-Path $target 'candidate_pack_r9.py'
+          python -B -I -S $builder --export
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -I -S $builder --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Fixed output may not overwrite on a second export.
+          python -B -I -S $builder --export
+          if ($LASTEXITCODE -ne 1) { throw 'R9_PACKAGE_OVERWRITE_GUARD' }
+          $zip = (Get-FileHash -LiteralPath 'r9-pack/w07-r9-candidate-sources.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($zip -cne '2d7ab74a2da07554d48a0b39ba8a93d2aba1adc190c87a16d2671b14acfa27ec') {
+            throw 'R9_PACKAGE_DIGEST'
+          }
+          exit 0
+      - name: Exercise isolated install, live FILE supervision, health and uninstall
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python -B -I -S ./offline-replay/candidate_lifecycle_r10.py --exercise
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the existing unified synthetic replay on Windows
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
           $env:TMP = $env:RUNNER_TEMP
