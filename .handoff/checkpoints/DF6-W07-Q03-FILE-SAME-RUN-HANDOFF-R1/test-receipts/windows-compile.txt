@@ -1,0 +1,6 @@
+compile_exit=0
+amd64_coff=True
+object_sha=AB2FBAB546FD84E8E3613BFCFACE2C2BEA95338BFCE50DA2A966499B5003C7E0
+object_size=16559
+compiler=19.44.35230.0
+no_link_or_execution=true

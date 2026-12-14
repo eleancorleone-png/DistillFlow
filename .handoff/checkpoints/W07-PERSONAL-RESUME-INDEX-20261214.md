@@ -102,3 +102,8 @@
 ### Q03 FILE: ordinary native synthetic lifecycle PASS
 
 [Single-run receipt](DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json): exact ordinary medium token, write flushed, writer handle closed before separate reader, digest matched. Original Windows; synthetic data only. No ETW, real custody/authority or frozen gate close. Next substantive dependency: genuine FILE custody plus trusted current authority and protected readback bound to the same ETL and run.
+
+
+### Q03 FILE: same-run handoff candidate
+
+[Engineering receipt](DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/engineering-receipt.json). Held-object wrapper compiled as AMD64 on original Windows. Writer close ordering, terminal current-verifier refusal and signed receipt verification tested offline. No real ETW/STOP, no provider deployment or frozen gate closure. Next: independent current/custody/reader binding and actual same-object STOP evidence.

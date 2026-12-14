@@ -1,0 +1,1 @@
+{"baseline_PREPARED_reproduced": true, "verifier_error_terminal": true, "old_challenge_callback_not_reinvoked": true, "unchanged_prior_outcomes": 3, "sqlite": "3.55.0", "journal_mode": "delete", "real_authority_granted": false}

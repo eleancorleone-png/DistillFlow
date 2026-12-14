@@ -1,0 +1,23 @@
+--- a/file_workflow_r1.py
++++ b/file_workflow_r1.py
+@@ -262,10 +262,16 @@
+             outcome="HOLD_MISMATCH"
+             proof=None
+         else:
+-            verdict=native_verify(q,body,signature)
+-            outcome=("OBSERVED_ALLOWED_NOT_A_GRANT" if type(verdict) is int and verdict==6 and body[8]==1 else
+-                     "OBSERVED_SIGNED_DENIAL" if type(verdict) is int and verdict==5 and body[8]==0 else "HOLD_UNVERIFIED")
+-            proof=sha256(body+signature).digest()
++            try:
++                verdict=native_verify(q,body,signature)
++            except Exception:
++                # Do not roll back to PREPARED and permit reuse of the
++                # challenge when the verifier itself failed to return.
++                outcome,proof="HOLD_UNVERIFIED",None
++            else:
++                outcome=("OBSERVED_ALLOWED_NOT_A_GRANT" if type(verdict) is int and verdict==6 and body[8]==1 else
++                         "OBSERVED_SIGNED_DENIAL" if type(verdict) is int and verdict==5 and body[8]==0 else "HOLD_UNVERIFIED")
++                proof=sha256(body+signature).digest()
+         db.execute("UPDATE request SET state=?,response_pin=? WHERE challenge=?",
+                    (outcome,proof,q.challenge))
+     return outcome
