@@ -1,0 +1,45 @@
+{
+  "task": "DF6-W07-Q03-FILE-VERIFY-R2",
+  "input_dev_handoff": "a0c583a3f0003f472fb6b4b3fc7248e28ff1c6f4",
+  "historical_native_continuity": {
+    "windows_actions_run": 49155635471,
+    "job": 151212396475,
+    "source": "1f72b86b16c20f840f95fe2a936a7bac5a620061",
+    "file_loss_initial": 0,
+    "file_loss_final": 0,
+    "capture_mode": 133121,
+    "strict_e2_qualified": false
+  },
+  "original_host_synthetic_share_probe": {
+    "exit": 0,
+    "raw_result_sha256": "e27b74ea7281132a9b20a5a701c78eee4c2f131a936570df13d3a394b2972d1e",
+    "ordinary_account_test": false,
+    "capture": false
+  },
+  "r3_windows_object_compile": {
+    "exit": 0,
+    "coff": "AMD64",
+    "object_bytes": 23222,
+    "object_sha256": "84db7c2c4ad1ef50a2777c1d6abf72e8829116d16d7823f8b4832aaa63254955",
+    "compiler": "19.44.35230.0",
+    "sdk": "10.0.22621.0",
+    "linked": false,
+    "launched": false
+  },
+  "r3_linux_shim_assertions_passed": 62,
+  "old_ordinary_suite_repeated": false,
+  "prior_ordinary_archive_remote_readback_matches": 2,
+  "prior_handoff_aem_remote_readback_matches": 4,
+  "live_etw_started": false,
+  "capture_slot_acquired": false,
+  "authority_live": "NOT_CONFIGURED",
+  "independent_custody": "NOT_CONFIGURED",
+  "protected_readback": "NOT_CONFIGURED",
+  "frozen_gates_closed": [],
+  "personal_acceptance": false,
+  "private_aem": {
+    "fresh_exact_restored_objects": 4,
+    "zip_sha256": "93e3876d7c452c128cd295b9fc255886c693e126b8390dbf57b9cec3311d0bce",
+    "library_upload_verified": true
+  }
+}

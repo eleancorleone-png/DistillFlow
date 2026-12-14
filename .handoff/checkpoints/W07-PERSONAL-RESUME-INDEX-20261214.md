@@ -107,3 +107,8 @@
 ### Q03 FILE: same-run handoff candidate
 
 [Engineering receipt](DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/engineering-receipt.json). Held-object wrapper compiled as AMD64 on original Windows. Writer close ordering, terminal current-verifier refusal and signed receipt verification tested offline. No real ETW/STOP, no provider deployment or frozen gate closure. Next: independent current/custody/reader binding and actual same-object STOP evidence.
+
+
+### Q03 FILE: native sharing probe and R3 admission
+
+[Verification receipt](DF6-W07-Q03-FILE-VERIFY-R2/engineering-receipt.json). Found the R2 same-numeric-handle gate conflicts with a retained metadata anchor plus a new restrictive read handle. Corrected additive R3 compiled on original Windows; native synthetic Win32 probe verified same-file sharing transition. No ETW/STOP or R3 execution. Live authority, custody and protected readback still not configured; no frozen gate close.

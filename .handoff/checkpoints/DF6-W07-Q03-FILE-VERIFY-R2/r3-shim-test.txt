@@ -1,0 +1,1 @@
+r3_shim_assertions=62 native_runtime=false etw=false trust=false
