@@ -1,19 +1,19 @@
 {
-  "input_commit": "ed0929d1965f206c68345a0cfa689337ff2c3b44",
-  "status": "BUILT_COORDINATOR_PLAN_ONLY_NOT_RUN",
+  "input_commit": "0c1db5c944c32a3d258cd0b4343cf206fab96207",
+  "status": "BUILD_AND_REFUSAL_TESTS_PASS_NOT_ARMABLE",
   "compiler": "MSVC 14.44.35207 AMD64 /W4 /WX /MD",
   "sdk": "10.0.22621.0",
   "native_build": [
     {
       "file": "writer-r3.obj",
-      "size": 129892,
-      "sha256": "3710C41690F43413B81AD909626CC83C1494E267F431FB761D42A72817DABFBD",
+      "size": 131378,
+      "sha256": "B06ED5826B5C1469C155656057585361755609129E3EB15BF170580EF8E5A6CB",
       "launched": false
     },
     {
       "file": "writer-r3.exe",
-      "size": 41984,
-      "sha256": "210212D74443ADD712E990F1FB59C4BB21C7C3BA4DE56BCB4DB59661A251172A",
+      "size": 42496,
+      "sha256": "616FCBA0A1933CD53D0EEAEC50AD9BDDFA6BC864E920BF4691358E6C90F8DD7B",
       "launched": false
     }
   ],
@@ -29,9 +29,9 @@
   "design_cold_review": "independent design review complete; end-to-end implementation review pending",
   "armable": false,
   "next_preconditions": [
-    "independent exact implementation review",
-    "existing wrapper token, exclusive project ETW capture slot confirmed at run",
-    "one separate Owner approval for short system File System success auditing and one isolated synthetic capture, including transient own-process privilege use"
+    "bind proven shared Q02/FILE/RT reservation or establish and review an equivalent exclusion preflight",
+    "review remaining timeout/reconciliation limits on corrected candidate",
+    "separate owner approval for short File System success auditing and at most one synthetic capture"
   ],
   "personal_acceptance": false,
   "formal_acceptance": false,
@@ -40,11 +40,21 @@
   "native_same_object_audit_read": "enable only already-granted process-local SeSecurityPrivilege briefly, restore before marker; production rights unchanged; not executed",
   "coordinator_plan_only": {
     "mode": "PLAN_ONLY",
-    "image_sha256": "210212D74443ADD712E990F1FB59C4BB21C7C3BA4DE56BCB4DB59661A251172A",
+    "image_sha256": "616FCBA0A1933CD53D0EEAEC50AD9BDDFA6BC864E920BF4691358E6C90F8DD7B",
     "effects": false,
     "armed": false,
     "etw_starts_max": 1,
     "requires": "separate approval, exclusive slot, inherited sibling positive control"
   },
-  "missing_apply_preconditions_rejected": true
+  "missing_apply_preconditions_rejected": true,
+  "operator_flag_alone_rejected": true,
+  "cold_review_fix": [
+    "child uses monotonic deadline checked before effect calls; unknown blocking calls remain possible and not retried",
+    "native stdout redirected to exact private files from launch",
+    "global audit restoration only when the successful transition was confirmed and observed state is still expected",
+    "pinned R2 lookup helper verified before evaluating exact bytes",
+    "known slot requirement is a hard refusal, not a CLI flag"
+  ],
+  "capture_count": 0,
+  "audit_changed": false
 }

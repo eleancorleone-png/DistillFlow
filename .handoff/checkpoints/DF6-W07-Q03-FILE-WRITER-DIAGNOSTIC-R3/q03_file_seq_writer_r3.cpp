@@ -248,8 +248,13 @@ bool fixture_path(const wchar_t* token,std::wstring& file) {
 }
 int wmain(int argc,wchar_t** argv) {
   // The switch is a guard, not authorization. This binary is build-only.
-  if (argc!=3 || wcscmp(argv[1],L"--explicit-synthetic-file-writer-r3") ||
+  if (argc!=4 || wcscmp(argv[1],L"--explicit-synthetic-file-writer-r3") ||
       FAILED(CoCreateGuid(&session)) || FAILED(CoCreateGuid(&marker))) return 1;
+  wchar_t* limitEnd{};
+  const auto deadline=wcstoull(argv[3],&limitEnd,10);
+  const auto now=GetTickCount64();
+  if(!argv[3][0] || !limitEnd || *limitEnd || deadline<=now || deadline-now>10000) return 27;
+  const auto expired=[deadline]() { return GetTickCount64()>=deadline; };
   wchar_t name[64]=L"DF-Q03-";
   if (!StringFromGUID2(session,name+7,57)) return 2;
   Props start{},baseline{},stop{}; init(start); init(baseline); init(stop);
@@ -258,14 +263,17 @@ int wmain(int argc,wchar_t** argv) {
   start.p.BufferSize=16; start.p.MinimumBuffers=2; start.p.MaximumBuffers=4;
   start.p.MaximumFileSize=2;
   std::wstring target;
-  if(!fixture_path(argv[2],target) || wcscpy_s(start.file,1025,target.c_str())) return 3;
+  if(expired() || !fixture_path(argv[2],target) || wcscpy_s(start.file,1025,target.c_str())) return 3;
   setvbuf(stdout,nullptr,_IONBF,0);
   File dir;
   if(!pinDirectory(dir)) { printf("HOLD directory last_error_snapshot=%lu\n",GetLastError()); return 17; }
   REGHANDLE reg{};
+  if(expired()) return 27;
   ULONG e=EventRegister(&provider,nullptr,nullptr,&reg);
   printf("register=%lu\n",e); if(e) return 4;
   TRACEHANDLE trace{};
+  if(expired()){ printf("unregister=%lu\n",EventUnregister(reg)); return 27; }
+  printf("reserved_session_name=%ls\n",name);
   const auto startUtc=utcFileTime();
   printClock("before_start",startUtc);
   e=StartTraceW(&trace,name,&start.p);
@@ -305,8 +313,10 @@ int wmain(int argc,wchar_t** argv) {
   enable.Version=ENABLE_TRACE_PARAMETERS_VERSION_2;
   enable.EnableFilterDesc=&pid_filter;
   enable.FilterDescCount=1;
+  if(!e && expired()) e=ERROR_TIMEOUT;
   if(!e) e=EnableTraceEx2(trace,&provider,EVENT_CONTROL_CODE_ENABLE_PROVIDER,TRACE_LEVEL_INFORMATION,1,0,3000,&enable);
   printf("baseline_and_enable_gate=%lu\n",e);
+  if(!e && expired()) e=ERROR_TIMEOUT;
   LONGLONG wrote{};
   if(!e) {
     EVENT_DESCRIPTOR desc{}; desc.Id=1; desc.Level=TRACE_LEVEL_INFORMATION; desc.Keyword=1;
@@ -318,6 +328,7 @@ int wmain(int argc,wchar_t** argv) {
   // update, redirection or enum. A successful FLUSH is not custody evidence.
   Props flush{}; init(flush);
   LONGLONG flushIn{},flushOut{};
+  if(!e && expired()) e=ERROR_TIMEOUT;
   if(!e && wrote<queryOut) e=ERROR_INVALID_DATA;
   if(!e) {
     flushIn=stamp();
@@ -342,6 +353,7 @@ int wmain(int argc,wchar_t** argv) {
   const auto pinOut=stamp();
   printf("pre_stop_gate_or_upstream_failure=%lu configured_base_only=1 qpc_begin=%lld qpc_end=%lld bytes=%lld\n",
          e,pinIn,pinOut,before.bytes);
+  if(!e && expired()) e=ERROR_TIMEOUT;
   if(!e && (pinIn<flushOut || pinOut<pinIn)) e=ERROR_INVALID_DATA;
   const auto stopIn=stamp();
   // Sole STOP call site. Session name is deliberately not accepted as a fallback.

@@ -5,16 +5,25 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
-$expected='210212D74443ADD712E990F1FB59C4BB21C7C3BA4DE56BCB4DB59661A251172A'
+$expected='616FCBA0A1933CD53D0EEAEC50AD9BDDFA6BC864E920BF4691358E6C90F8DD7B'
 if(!$ApplyOne){
  [ordered]@{mode='PLAN_ONLY';image_sha256=$expected;effects=$false;armed=$false;etw_starts_max=1;requires='separate approval, exclusive slot, inherited sibling positive control'} | ConvertTo-Json -Compress
  return
 }
 if(!$ExclusiveSlotConfirmed -or $ApprovedBatch -notmatch '^[0-9a-f]{32}$'){throw 'Exact separately approved batch and exclusive slot required'}
+# An operator switch is not evidence of the Q02/FILE/RT shared reservation.
+# Intentionally unarmable until that authority is bound and reviewed.
+$sharedInterlockBound=$false
+if(!$sharedInterlockBound){throw 'Shared Q02/FILE/RT capture interlock not bound; no state changed'}
 if($PSVersionTable.PSVersion.Major -lt 7){throw 'PowerShell 7 required'}
 $here=Split-Path -LiteralPath $PSCommandPath
 $helper=Join-Path (Split-Path -LiteralPath $here) 'DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2\Exact-FileAuditObservation.ps1'
-. $helper
+$helperBytes=[IO.File]::ReadAllBytes($helper)
+$header=[Text.Encoding]::ASCII.GetBytes(('blob '+$helperBytes.Length+[char]0))
+$sha1=[Security.Cryptography.SHA1]::Create()
+try{$helperGit=[Convert]::ToHexString($sha1.ComputeHash([byte[]]($header+$helperBytes)))}finally{$sha1.Dispose()}
+if($helperGit -ne 'C7CDC0097FBC80AA44EEAA1E4E82945DF5331B4A'){throw 'Pinned lookup helper mismatch'}
+. ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($helperBytes)))
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
 if(!([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'Admitted diagnostic token required'}
 $img=Get-Item -LiteralPath $ImagePath -Force
@@ -81,7 +90,7 @@ function Exact-Events([string[]]$Names,[DateTimeOffset]$Lo,[DateTimeOffset]$Hi){
  }
 }
 $lock=[Threading.Mutex]::new($false,'Global\DistillFlow-W07-FileAuditChange-R1')
-$held=$false;$auditAttempt=$false;$saclAttempt=$false;$started=$false
+$held=$false;$auditAttempt=$false;$auditOwned=$false;$saclAttempt=$false;$started=$false
 $policyRestored=$true;$saclRestored=$true;$pos=0;$eventCount=$null;$runExit=$null;$status='PREFLIGHT_HOLD'
 $orig=$null;$daclBefore=$null;$p=$null;$out=$null;$stderr=$null;$imageHold=$null;$phase='preflight'
 try{
@@ -104,10 +113,14 @@ try{
  $proc=[Diagnostics.Process]::GetCurrentProcess()
  $pidHex='0x{0:x}' -f $PID
  $phase='short_audit'
+ [ordered]@{baseline='disabled';expected='success';image_sha256=$expected;diagnostic_scope='one sibling and one owned synthetic ETL'}|ConvertTo-Json -Compress|Set-Content -LiteralPath (Join-Path $root 'policy-pretransition.private.json') -Encoding UTF8
+ if((Read-Audit) -ne 'disabled'){throw 'Audit baseline changed immediately before transition'}
+ $deadline=[Environment]::TickCount64+9000
  $auditDeadline=[Diagnostics.Stopwatch]::StartNew()
  $auditAttempt=$true
  & $audit /set "/subcategory:$id" /success:enable | Out-Null
- if($LASTEXITCODE -ne 0 -or (Read-Audit) -ne 'success'){throw 'Success-only audit not confirmed'}
+ if($LASTEXITCODE -ne 0 -or (Read-Audit) -ne 'success'){throw 'Success-only change ownership not confirmed'}
+ $auditOwned=$true
  $cLo=[DateTimeOffset]::UtcNow
  $file=[IO.File]::Open($bin,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
  try{
@@ -128,20 +141,16 @@ try{
  ConvertTo-Json -InputObject @($matching|ForEach-Object xml) -Compress | Set-Content -LiteralPath (Join-Path $root 'sibling-event.private.json') -Encoding UTF8
  $imageHold=[IO.File]::Open($img.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
  if((Get-FileHash -InputStream $imageHold -Algorithm SHA256).Hash -ne $expected -or $auditDeadline.ElapsedMilliseconds -ge 3000){throw 'Prelaunch held-image hash or time budget failed'}
- $psi=[Diagnostics.ProcessStartInfo]::new()
- $psi.FileName=$img.FullName;$psi.WorkingDirectory=$fixture
- $psi.UseShellExecute=$false;$psi.CreateNoWindow=$true
- $psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true
- $psi.ArgumentList.Add('--explicit-synthetic-file-writer-r3');$psi.ArgumentList.Add($ApprovedBatch)
+ $nativeOut=Join-Path $root 'native-stdout.private.txt'
+ $nativeErr=Join-Path $root 'native-stderr.private.txt'
  $phase='start_attempt'
- $p=[Diagnostics.Process]::Start($psi)
+ $p=Start-Process -FilePath $img.FullName -WorkingDirectory $fixture -WindowStyle Hidden -PassThru -ArgumentList @('--explicit-synthetic-file-writer-r3',$ApprovedBatch,[string]$deadline) -RedirectStandardOutput $nativeOut -RedirectStandardError $nativeErr
  $started=$true
- $ot=$p.StandardOutput.ReadToEndAsync();$et=$p.StandardError.ReadToEndAsync()
  $remaining=10000-[int]$auditDeadline.ElapsedMilliseconds
- if($remaining -le 0 -or !$p.WaitForExit($remaining)){throw 'Runtime outcome unknown; do not kill, retry, or stop by name'}
+ if($remaining -le 0 -or !$p.WaitForExit($remaining)){throw 'Runtime outcome unknown; preserve original output; do not kill, retry, or stop by name'}
  $runExit=$p.ExitCode
- if(!$ot.Wait(250) -or !$et.Wait(250)){throw 'Candidate reporting outcome unknown; do not retry'}
- $out=$ot.Result;$stderr=$et.Result
+ $out=Get-Content -LiteralPath $nativeOut -Raw
+ $stderr=Get-Content -LiteralPath $nativeErr -Raw
  $status=if($runExit -eq 0){'CAPTURE_EXIT_ZERO_EVIDENCE_PENDING'}else{'CANDIDATE_HOLD_NO_RETRY'}
 }catch{
  $status=if($phase -eq 'start_attempt'){'EXECUTION_HELD_NO_RETRY'}elseif($phase -eq 'short_audit'){'INHERITED_CONTROL_OR_ARM_HOLD'}else{'PREFLIGHT_HOLD'}
@@ -149,7 +158,8 @@ try{
  if($auditAttempt){
   $policyRestored=$false
   try{
-   if((Read-Audit) -in @('success','both')){
+   $seenAudit=Read-Audit
+   if($auditOwned -and $seenAudit -eq 'success'){
     & $audit /set "/subcategory:$id" /success:disable | Out-Null
     if($LASTEXITCODE -ne 0){throw 'Audit cleanup failed'}
    }
@@ -174,8 +184,6 @@ try{
  $lock.Dispose()
 }
 if($null -ne $out){
- Set-Content -LiteralPath (Join-Path $root 'native-stdout.private.txt') -Value $out -NoNewline -Encoding UTF8
- Set-Content -LiteralPath (Join-Path $root 'native-stderr.private.txt') -Value $stderr -NoNewline -Encoding UTF8
  if($runExit -eq 0 -and $policyRestored -and $saclRestored){
   try{
    $g=[regex]::Matches($out,'(?m)^held_object_alias_style=\d+ name=([^\r\n]+)\r?$')
@@ -188,13 +196,19 @@ if($null -ne $out){
     if($path -match '^\\\\\?\\[A-Za-z]:\\'){ $path.Substring(4) }else{$path}
    })
    if($etl -notin $names){throw 'Expected fixture path not confirmed'}
-   $names=@(($names+@($etl,('\??\'+$etl)))|Select-Object -Unique)
+   $guidAlias=@($names|Where-Object {$_ -match '^\\\\\?\\Volume\{'})
+   if($guidAlias.Count -ne 1){throw 'Bound volume alias unavailable'}
+   $names=@(($names+@($etl,('\??\'+$etl),('\??\'+$guidAlias[0].Substring(4))))|Select-Object -Unique)
    $lo=[DateTimeOffset][DateTime]::FromFileTimeUtc([long]$beg[0].Groups[1].Value)
    $hi=[DateTimeOffset][DateTime]::FromFileTimeUtc([long]$end[0].Groups[1].Value)
-   $observed=@(Exact-Events $names $lo $hi)
+   $lookupBudget=[Diagnostics.Stopwatch]::StartNew()
+   do {
+    $observed=@(Exact-Events $names $lo $hi)
+    if(!$observed.Count -and $lookupBudget.ElapsedMilliseconds -lt 750){Start-Sleep -Milliseconds 150}
+   }while(!$observed.Count -and $lookupBudget.ElapsedMilliseconds -lt 750)
    $eventCount=$observed.Count
    if($eventCount){ConvertTo-Json -InputObject @($observed|ForEach-Object xml) -Compress | Set-Content -LiteralPath (Join-Path $root 'etl-events.private.json') -Encoding UTF8}
-   $status=if($eventCount){'EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED'}else{'NO_EXACT_WRITE_EVENT'}
+   $status=if($eventCount){'EXACT_WRITE_ACCESS_OBSERVED_ATTRIBUTION_UNVERIFIED'}else{'NO_RECORD_IN_FIXED_WINDOW'}
   }catch{$status='POSTCONDITION_EVIDENCE_HOLD'}
  }
 }
