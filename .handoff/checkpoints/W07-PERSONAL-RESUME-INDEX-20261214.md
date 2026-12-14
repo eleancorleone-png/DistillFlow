@@ -50,3 +50,5 @@
 最新：[Q04 控制器真实负向链接与终态观察对象](./W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/evidence.json)。只剩 7 项受保护接口未闭合；终态观察仅编译，不是实际观察或验收。
 
 最新：[Q04 真实来源首次采集卡](./W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R1-20261214/source-intake.json)。新建采集工作单，不是历史原件或授权；真实登记未执行，旧尝试状态仍未知。
+
+冷审修订：[首次采集卡 R2](./W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214/source-intake.json)。区分 W 观察者与 E 执行者，将首次登记、暂存封存和单次运行分开；替代 R1 工作单，不改变证据或验收状态。
