@@ -147,3 +147,8 @@
 ### Q03 FILE: single authorized writer diagnostic stopped at strict mode gate
 
 [Native run receipt](DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1/authorized-single-run-receipt.json). Requested sequential mode 0x1; original Windows QUERY/STOP returned 0x00400001. Rejected before provider enable or marker write, STOP succeeded, audit restored. Exact path and native alias audit reads yielded no 4663; writer unknown. Do not mask the bit or rerun without review and a new scope.
+
+
+### Q03 FILE: distinguish controller annotation from exact ETL file mode
+
+[Receipt](DF6-W07-Q03-FILE-MODE-REVIEW-R1/engineering-receipt.json). On original Windows the sealed diagnostic ETL headers opened offline with exact sequential 0x1; native QUERY/STOP raw remain 0x00400001. Microsoft documents the automatic hybrid-shutdown default. Diagnostic classification only; E2 unchanged. Known-writer ordinary-file audit control parsed and verified plan-only; not applied.

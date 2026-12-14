@@ -1,0 +1,6 @@
+inspect_header.cpp
+inspection_build_exit=0
+inspection_exit=0
+header_mode=0x00000001 pointer_size=8 buffers_written=1 header_events_lost=0 header_buffers_lost=0
+close_status=0 started_session=false process_trace_called=false
+original_sha_unchanged=True
