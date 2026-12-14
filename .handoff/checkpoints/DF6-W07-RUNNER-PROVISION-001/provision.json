@@ -1,0 +1,31 @@
+{
+  "task_id": "DF6-W07-RUNNER-PROVISION-001",
+  "status": "PROVISIONED_NOT_RUN",
+  "preflight_commit": "96fbd765a812e9410f92cd8f1a7c1fb47eae1776",
+  "source_sha256": "05955f516227b20724bf9e2ee07f7e02a4c8320c39cbde54c27710eda6f56aef",
+  "account": {
+    "name": "W07Runner",
+    "enabled": true,
+    "users_member": true,
+    "direct_admin_member": false
+  },
+  "isolated_directory": {
+    "verified": true,
+    "manifest_readback": true,
+    "runner_input_read_only": true,
+    "runner_scratch_modify": true,
+    "scratch_empty": true,
+    "guard_hash_matches": true
+  },
+  "preflight_corrections": [
+    "Inspect hidden ProgramData with Get-Item -Force; retain reparse refusal",
+    "Use signed Windows native account command with local concealed password prompt after module compatibility failure"
+  ],
+  "execution_policy_changed": false,
+  "test_launched": false,
+  "ordinary_role_runtime_verified": false,
+  "independent_control_domain_verified": false,
+  "protected_resource_accessed": false,
+  "personal_acceptance": false,
+  "next": "Identify approved Runner-readable x64 Python and obtain separate explicit one-test authorization."
+}
