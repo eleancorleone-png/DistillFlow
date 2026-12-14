@@ -1,0 +1,68 @@
+{
+  "base": "a3871fec6a579790c77e9b98341b8f1d06193d3f",
+  "scope": "Q04 personal only",
+  "acceptance": false,
+  "critical_gate": "HOLD_NO_PROTECTED_PROVIDER_AND_CONTROLLER_ENTRY",
+  "executor": {
+    "original_windows_fixed_entry_compile_exit": 0,
+    "obj_sha256": "243350cb7ab0db97f4883f1199ab1ea0997f4a79a53e3020cf47a2f5d3a6bf83",
+    "obj_size": 7585,
+    "entry": "wmain",
+    "real_link_attempt": "Five exact executor objects, published dynamic Ed25519 import library with system SDK, no fixture provider.",
+    "link_exit": 1120,
+    "unresolved_project_symbols": [
+      "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+      "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+      "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+      "df_nc05_custody_confirm_current_registration_read_lease_r1",
+      "df_nc05_qualified_registrar_ed25519_root_r1"
+    ],
+    "image_produced": false,
+    "run": false
+  },
+  "controller": {
+    "inspected_original_windows_coff_objects": 4,
+    "remaining_project_symbols": [
+      "df_nc05_control_current_r1",
+      "df_nc05_control_enter_r1",
+      "df_nc05_control_fixed_fixture_only_r1",
+      "df_nc05_control_leave_r1",
+      "df_nc05_server_begin_r1",
+      "df_nc05_server_end_r1",
+      "df_nc05_server_still_current_r1"
+    ],
+    "controller_entry_is_present": false,
+    "logical_group_only": "Read-only symbol relationship check. No controller link, start, or effect."
+  },
+  "joined_native_read": {
+    "actual": "Original Windows real existing C matcher and adapter in explicit test-only symbols; public signed input and mock lease acquisition and confirmation.",
+    "compile_exits": [
+      0,
+      0
+    ],
+    "link_exit": 0,
+    "run_exit": 0,
+    "fixture_cases": 2,
+    "outcomes": [
+      "post-read confirm denial: cleared output; second call denied without reacquisition, cursor 480",
+      "post-read confirm success: exact original digest separate from registration generation; second call still clears output, cursor unchanged"
+    ],
+    "exec_sha256": "10bb975a40f3baf6e35c049c7a4ca451732803a964aeca6e31d35975758b9f69",
+    "src_sha256": "9ffa748a458efba61e33b753e9555fb5dae4653e976b0a623eb00a8b23629e7e",
+    "registrar_or_custody_authority": false,
+    "pipe_created": false
+  },
+  "enrollment": {
+    "card": "owner-action-card.json",
+    "owner_action_now": false,
+    "first_registration_executed": false,
+    "prerequisite": "Read-only original historical/current/revocation authority at one consistent cut and protected release with three distinct reviewed roles. State not proven empty by Owner statement or a new local DB."
+  },
+  "next": "Build protected outer controller ownership and lifecycle seam, with original current-history source and durable prearm before opening listener. An ACK does not qualify as execution authority; do not let old attempt uncertainty authorize a new one.",
+  "private_aem": {
+    "native_bytes": 2,
+    "result_receipt": 1,
+    "fresh_restore_exact": 3,
+    "library_archive_readback": true
+  }
+}

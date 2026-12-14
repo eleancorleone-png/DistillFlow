@@ -1,0 +1,146 @@
+{
+  "schema": "q04.nc05.personal.first_enrollment.action_card.v1",
+  "base": "a3871fec6a579790c77e9b98341b8f1d06193d3f",
+  "operation": "Q04-PERSONAL-CARRIER-CHAR-NC05-v1",
+  "profile": "personal_local_test",
+  "classification": "public_metadata_guidance_not_a_request_or_authority",
+  "status": "HOLD_BEFORE_FIRST_INTEGRATED_NC05",
+  "authority": "NONE",
+  "owner_input": {
+    "mode": "prepare_first_enrollment",
+    "evidentiary_limit": "No known existing enrollment is not proof of no prior effect.",
+    "now": "None. Do not ask for historical credentials or future receipts.",
+    "later": "Confirm exact reviewed operation and five binding sources against a fixed digest. Enrollment, provisioning, run and disposition require disjoint scope and evidence; none granted here."
+  },
+  "engineering_parallel": {
+    "release": [
+      "Link separately fenced non-test images; freeze controller/helper/observer digests plus actual loader closure and token/job/handle policy; independent review pinned to candidate digest.",
+      "Separate registrar bootstrap from reading an already-enrolled registration. Authenticate registrar public root and purpose independently, then acquire and confirm current protected read lease. Do not use the public fixture key.",
+      "Protected durable prearm before listening. Hold same controller session to terminal. Receipt or ACK is not authority and not proof of effect.",
+      "No-argument reviewed ordinary-account entry only; no services, scheduled tasks or inherited approvals."
+    ],
+    "history": {
+      "mode": "read_only_original_authoritative_metadata_no_sample",
+      "bind": [
+        "scope_binding_ref",
+        "lineage_ref",
+        "cut_ref",
+        "challenge_ref",
+        "authority_head_ref",
+        "revocation_head_ref"
+      ],
+      "order": [
+        "outer_intake",
+        "latest_head",
+        "revocation_head",
+        "authority_no_prior_scope OR authority_terminal"
+      ],
+      "rules": {
+        "outer_intake": "Authorized original durable request intake spanning the first possible request, including before NC05 PENDING. Cover historical boots, releases, registration epochs and all stores in the owner/host/operation lineage. A fresh host boot, empty local store or absent enrollment is not a negative finding.",
+        "latest_head": "Authenticated current history authority with non-co-restorable latest checkpoint, monotonic generation, coverage fence and fresh read challenge. Do not use the packet itself as latest head. Unavailable, conflicting, stale or incomplete -> UNKNOWN.",
+        "revocation_head": "Current authenticated issuer revocation snapshot at the same fenced cut. Never infer a grant or permission at use; historical reconciliation is not current authorization.",
+        "authority_no_prior_scope": "Authenticated scoped absence proof covering every in-scope request and all possible effects, under the same frozen checkpoint, with zero unresolved entries. An attempted-but-failed operation is not an empty scope.",
+        "authority_terminal": "Exact historical attempt only; reconcile the original persisted outcome, same held-object identity and generation, independent observer readback, protected custody and actual OS terminal. Require complete lineage with no other unresolved attempts. No new attempt or replay. R1 evidence terminal is not OS completion."
+      },
+      "branches": {
+        "NO_PRIOR_REFERENCE_ONLY": "No attempt, zero unresolved, zero effects, complete scoped coverage and detached source-verified absence required.",
+        "TERMINAL_REFERENCE_ONLY": "At least one attempt, zero unresolved, exact selected prior attempt and distinct mandatory readback references. observation_join_ref must resolve to the same attempt, object, generation, final disposition and witnessed receipt under the protected source, never be inferred from matching hashes alone.",
+        "UNKNOWN": "Any missing or contradictory evidence, unknown status, lack of authenticated current source or inability to reconcile earlier attempts. Read-only original reconciliation only; never retry."
+      },
+      "guard": "The checks must resolve to one externally fixed consistent cut. No new local database, no reconstructed past, no registration reset. Pinned digest or joined projection is not source verification. If mandatory historical evidence cannot exist, escalate the scope conflict; do not invent a genesis exception."
+    }
+  },
+  "enrollment_prerequisites": "Both reviewed closure and authoritative history required. No real input to synthetic tools.",
+  "bindings": [
+    [
+      "provider_origin_and_operation",
+      "owner-origin provider + registrar"
+    ],
+    [
+      "executor_primary_user_and_restricting_sid",
+      "executor + observer"
+    ],
+    [
+      "issuer_identity_and_trust_anchor",
+      "independent issuer + registrar"
+    ],
+    [
+      "observer_principal_and_sink_owner",
+      "observer + custodian"
+    ],
+    [
+      "stager_identity_and_provision_scope",
+      "stager + issuer"
+    ]
+  ],
+  "private_outputs_in_order": [
+    [
+      "enroll",
+      "Authenticated scoped registrar original with externally anchored root, protected held original and independent current-lease confirmation; separate identity readback. Not a run grant."
+    ],
+    [
+      "provision",
+      "Separate provisioning consumption, new isolated objects only; seal held ancestry, IDs, initial security and content before any run grant."
+    ],
+    [
+      "pre_dispatch_grant",
+      "Separate single-use grant for sealed objects, exact operation, release, host/boot/session/generation, lease, slot commitments, nonce, trusted expiry, revocation and stop reserve."
+    ],
+    [
+      "pre_dispatch_readiness",
+      "Four distinct canonical roles: issuer, executor, custodian, observer. K.ready then W.arm binds K digest; start <= K.tick < W.tick <= now < deadline. Preserve both private originals. Readiness match alone is not authority."
+    ],
+    [
+      "run",
+      "Check current revocation and scope at use, durable one-shot consumption before dispatch; freeze original per-slot observations and same-object readback. Next generations only after independent seals. No compiler, Candidate or ETW."
+    ],
+    [
+      "disposition",
+      "Prove OS termination, quiescence, closure, actual postimages and independent protected readback. Separate exact ownership-bound disposition and cleanup receipt. Preserve originals."
+    ]
+  ],
+  "limits": {
+    "starts": 3,
+    "generations": 3,
+    "slots": 12,
+    "successor_after_independent_seal": [
+      4,
+      8
+    ],
+    "objects": 9,
+    "max_read_bytes": 192,
+    "max_write_bytes": 192,
+    "expected_write_open_denials": 6,
+    "total_cap_seconds": 30,
+    "shutdown_reserve_seconds": 10,
+    "retries": 0
+  },
+  "withdrawal": {
+    "before_reservation": "Revoke scoped claims at issuing ledger; verify fresh revocation before any effect. No implied authority to delete.",
+    "after_reservation": "Stop new effects. Only separately pre-authorized stop/reap and independent terminal custody; preserve prefix. Unknown outcome: HOLD_UNKNOWN_NO_RETRY_NO_REENROLL.",
+    "retirement": "Retire the exact registration in the authoritative registry; retain immutable originals. No automatic cleanup or changes to existing accounts, ACLs or host policy."
+  },
+  "recovery": "Unknown -> HOLD_UNKNOWN_NO_RETRY_NO_REENROLL. Only reconcile original attempt read-only; no new grant, replay, cleanup or implicit rotation. Already authorized emergency stop/reap and preservation only within exact prior scope.",
+  "sources": [
+    ".handoff/checkpoints/Q04-NC05-Windows-entry-route-decision-R1-20261213.md",
+    ".handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json",
+    ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/README.md",
+    ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json",
+    ".handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/evidence.json",
+    ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+    ".handoff/model-tools/q04-nc05-release-selector-r1/nc05-personal-enrollment-request-r1.json",
+    ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/evidence.json",
+    ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_trusted_registration_read_lease_r1.h",
+    ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_readiness.py",
+    ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_release.py"
+  ],
+  "personal_acceptance": false,
+  "formal_acceptance": false,
+  "registration_performed": false,
+  "dispatch": false,
+  "order_limit": "Grant and readiness are both prerequisites of dispatch; no additional order between them asserted. Only binding-specific ordering shown.",
+  "requires_runtime_observation": "At every generation authenticate the actual ordinary non-admin medium primary identity and dedicated restriction SID. Do not infer this from a label or self-probe.",
+  "history_verified": false,
+  "live_verified": false,
+  "source_limit": "Public pinned project contracts only, no host, no authentication or enrollment performed."
+}
