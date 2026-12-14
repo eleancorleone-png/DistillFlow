@@ -46,3 +46,5 @@
 最新：[Q04 执行端负向链接、原生读件联测与首次登记准备](./W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/evidence.json)。执行端精确 5 项未绑定，控制端对象 7 项及入口缺失；真实登记仍未执行。
 
 最新：[Q04 七个控制与生命周期接口候选](./W07-Q04-SEVEN-PORT-CANDIDATES-20261214/evidence.json)。七个原接口候选均原机编译；真实受保护依赖、链接、运行和登记仍未成立。
+
+最新：[Q04 控制器真实负向链接与终态观察对象](./W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/evidence.json)。只剩 7 项受保护接口未闭合；终态观察仅编译，不是实际观察或验收。
