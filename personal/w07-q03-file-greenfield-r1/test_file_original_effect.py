@@ -1,6 +1,7 @@
 """Synthetic original only. Never enrolls a role, runs ETW or reads an ETL."""
 from contextlib import closing
 from dataclasses import replace
+import errno
 import hashlib
 import ctypes
 import importlib.util
@@ -50,12 +51,30 @@ def consume_fixture_child():
     a = Authority(d["db"], p(1))
     orig = fixture_pin(d["vol"], bytes.fromhex(d["id"]), d["size"], bytes.fromhex(d["sha"]))
     args = a, p(2), orig, p(5), p(6), d["reader"]
+    # Check the receiver-local value before process teardown can hide a leak.
+    # Query only; never close or reuse the numeric value after ownership transfer.
+    h = d["reader"]
     if os.name == "nt":
+        from ctypes import wintypes as w
+        from native_original_handoff import api
+        info = api("GetHandleInformation", w.BOOL, w.HANDLE, ctypes.POINTER(w.DWORD))
+        flags = w.DWORD()
+        if not info(h, ctypes.byref(flags)):
+            raise ctypes.WinError(ctypes.get_last_error())
         result = consume_original_once(*args, now=lambda: 4, floor=2)
+        ctypes.set_last_error(0)
+        closed = not info(h, ctypes.byref(flags)) and ctypes.get_last_error() == 6
     else:
+        os.fstat(h)
         result = _receive_once(*args, now=lambda: 4, floor=2, adopt=lambda fd: fd,
                                close_raw=None, sample=identity, close_fd=os.close)
-    print(json.dumps(result))
+        try:
+            os.fstat(h)
+        except OSError as error:
+            closed = error.errno == errno.EBADF
+        else:
+            closed = False
+    print(json.dumps({"ordinal": result, "closed_before_exit": closed}))
 
 
 class OriginalEffect(unittest.TestCase):
@@ -219,9 +238,9 @@ class OriginalEffect(unittest.TestCase):
         module.duplicate.assert_called_once()
         module.close_handle.assert_called_once_with(101)
 
-    def test_separate_process_read_retains_producer_cursor(self):
+    def delivery(self, source, expected_ordinal):
         os.lseek(self.fd, 5, os.SEEK_SET)
-        with self.original.open("rb", buffering=0) as posix_reader:
+        with source.open("rb", buffering=0) as posix_reader:
             kwargs = {} if os.name == "nt" else {"pass_fds": (posix_reader.fileno(),)}
             with subprocess.Popen([sys.executable, "-B", "-E", "-s", "-S", __file__, "--fixture-child"],
                                   text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -230,8 +249,9 @@ class OriginalEffect(unittest.TestCase):
                     if os.name == "nt":
                         import msvcrt
                         from native_original_handoff import lend_original_readonly
-                        reader = lend_original_readonly(msvcrt.get_osfhandle(self.fd),
-                                                        int(child._handle), identity(self.fd))
+                        producer = self.fd if source == self.original else posix_reader.fileno()
+                        reader = lend_original_readonly(msvcrt.get_osfhandle(producer),
+                                                        int(child._handle), identity(producer))
                     else:
                         reader = posix_reader.fileno()
                     msg = dict(db=str(self.db), vol=self.pin.volume, id=self.pin.file_id.hex(),
@@ -242,9 +262,25 @@ class OriginalEffect(unittest.TestCase):
                         child.kill()
                         child.wait()
                 self.assertEqual(child.returncode, 0, err)
-                self.assertEqual(json.loads(out), 4)
+                report = json.loads(out)
+                self.assertIs(report["closed_before_exit"], True)
+                self.assertEqual(report["ordinal"], expected_ordinal)
         self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 5)
+
+    def test_separate_process_read_retains_producer_cursor(self):
+        self.delivery(self.original, 4)
         self.assertEqual(self.rows(), [(self.pin.binding(), self.pin.size, self.pin.digest)])
+
+    def test_receiver_rejects_and_closes_different_same_content_object(self):
+        # Delivery is real; the synthetic receiver is pinned to the first file.
+        # A distinct second file with equal bytes must burn the original intent.
+        other = self.root / "second.dat"
+        other.write_bytes(self.payload)
+        self.delivery(other, None)
+        self.assertEqual(self.rows(), [])
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(db.execute("SELECT ticket,followup FROM effect_intent").fetchall(),
+                             [(p(2), p(6))])
 
 
 if __name__ == "__main__":
