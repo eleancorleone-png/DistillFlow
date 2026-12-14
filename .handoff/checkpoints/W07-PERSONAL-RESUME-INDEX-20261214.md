@@ -22,3 +22,5 @@
 更新：[Q04 首次登记与六接口闭合清单 R4b](./W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/README.md)。离线夹具 22 项冷审复跑通过；真实登记和提供方接入仍 HOLD。
 
 更新：[Q04 可复用边界与保留策略](./W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/README.md)。K/W/PR44/生命周期四组离线组件已归档，真实登记和提供方绑定仍未完成。
+
+更新：[Q01 原机对象编译与四线实际边界](./W07-FOUR-LANE-OBJECT-COMPILE-AND-TDH-20261214.json)。三件对象编译退出 0，批次目录检查因额外目录未过，CRT 不一致禁止直接链接；Q02 过滤器只读核对为 0，Q03/Q04 未启动原机操作。
