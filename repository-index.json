@@ -41,7 +41,7 @@
     {
       "boundary": "含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。",
       "branch": "dev-handoff",
-      "commit": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "commit": "ba1de63df97daadabea585d3f563c3f0d6c48d76",
       "curated_paths": [
         {
           "expected_curated_blob": "98904def4bc755061973f816e01df171677f9d96",
@@ -49,7 +49,7 @@
           "observed_object": "98904def4bc755061973f816e01df171677f9d96",
           "path": ".handoff/MAINLINE-AUDIT-NAVIGATION-20261212.md",
           "status": "matches_curated_git_blob",
-          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/MAINLINE-AUDIT-NAVIGATION-20261212.md"
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/ba1de63df97daadabea585d3f563c3f0d6c48d76/.handoff/MAINLINE-AUDIT-NAVIGATION-20261212.md"
         },
         {
           "expected_curated_blob": "e4ef1eb2604733bab5e6387bc66654ae48f6d24b",
@@ -57,7 +57,7 @@
           "observed_object": "e4ef1eb2604733bab5e6387bc66654ae48f6d24b",
           "path": ".handoff/model-tools/df-aem-001/r1/README.md",
           "status": "matches_curated_git_blob",
-          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/df-aem-001/r1/README.md"
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/ba1de63df97daadabea585d3f563c3f0d6c48d76/.handoff/model-tools/df-aem-001/r1/README.md"
         },
         {
           "expected_curated_blob": "75c095677226bb338f05e12c8bd1a35aa39e085b",
@@ -65,17 +65,17 @@
           "observed_object": "75c095677226bb338f05e12c8bd1a35aa39e085b",
           "path": ".handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json",
           "status": "matches_curated_git_blob",
-          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/44d42bdb4715061fc2e6781b1be38fd371aca6a0/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json"
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/ba1de63df97daadabea585d3f563c3f0d6c48d76/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json"
         }
       ],
       "object_counts": {
-        "directories": 117,
-        "regular_files": 755,
+        "directories": 216,
+        "regular_files": 1105,
         "submodules": 0,
         "symlinks": 0
       },
       "title": "工程交接与 AEM",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/44d42bdb4715061fc2e6781b1be38fd371aca6a0"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/ba1de63df97daadabea585d3f563c3f0d6c48d76"
     },
     {
       "boundary": "云端 Windows 受控实验与原机复现包；不代替原机实测或验收。",
