@@ -31,6 +31,13 @@ struct TerminalSink {
     virtual bool publish(TerminalCandidate) noexcept = 0;
 };
 
+// Optional terminal port for stronger evidence on top of the R7 diagnostic.
+struct ConsumerTailGate {
+    virtual ~ConsumerTailGate() = default;
+    virtual bool verify(const ListenerPin&, HANDLE, DWORD,
+                        const df_q03_rt_passive_context_008&) noexcept = 0;
+};
+
 // Serialized controller event loop only (no calls from callback threads).
 // Borrow the original worker/context until its owner observes close or handles
 // a HOLD out of band. The adapter never replays an uncertain STOP/close/publish.
@@ -43,6 +50,7 @@ class TerminalLifecycle {
     RetainedWorkerProjection projection_;
     ConsumerClose& consumer_;
     TerminalSink& sink_;
+    ConsumerTailGate* const tail_gate_;
     std::optional<RtCounters> stop_;
     bool stop_entered_{}, process_returned_{}, closed_path_{};
     bool configuration_ok_;
@@ -53,17 +61,19 @@ public:
     TerminalLifecycle(const ListenerPin& listener, RtCounters initial, HANDLE worker,
             DWORD worker_id, const RetainedWorkerPin& worker_pin,
             const df_q03_rt_passive_context_008& context, ConsumerClose& consumer,
-            TerminalSink& sink) noexcept
+            TerminalSink& sink, ConsumerTailGate* tail_gate=nullptr) noexcept
         : listener_(listener), initial_(initial), worker_(worker), worker_id_(worker_id),
           context_(context),
           projection_(worker,worker_id,worker_pin,context), consumer_(consumer), sink_(sink),
+          tail_gate_(tail_gate),
           configuration_ok_(listener.generation && listener.attempt && !initial.file_lost &&
              nonzero(copy_guid(listener.session)) &&
              IsEqualGUID(listener.session,worker_pin.session) &&
              listener.generation==worker_pin.generation &&
              worker_pin.configured_context== &context) {}
     TerminalLifecycle(const ListenerPin&,RtCounters,HANDLE,DWORD,const RetainedWorkerPin&,
-                      const df_q03_rt_passive_context_008&&,ConsumerClose&,TerminalSink&) = delete;
+                      const df_q03_rt_passive_context_008&&,ConsumerClose&,TerminalSink&,
+                      ConsumerTailGate* = nullptr) = delete;
     TerminalLifecycle(const TerminalLifecycle&) = delete;
     TerminalLifecycle& operator=(const TerminalLifecycle&) = delete;
 
@@ -114,6 +124,8 @@ public:
             // Latch before calling either external port, including uncertain
             // acknowledgement. No publication if closing the consumer failed.
             closed_path_=true;
+            if (tail_gate_ && !tail_gate_->verify(listener_,worker_,worker_id_,context_))
+                return TerminalState::held;
             if (consumer_.close(listener_)!=ERROR_SUCCESS) return TerminalState::held;
             if (!sink_.publish({listener_,initial_,*stop_,std::move(*joined.frame)})) return TerminalState::held;
             return TerminalState::published_candidate;

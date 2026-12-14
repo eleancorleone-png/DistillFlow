@@ -9,6 +9,35 @@ struct q01_controller;
 using std::size_t;
 #include "d1_contract.inc"
 #include "q01_candidate_factory.hpp"
+#include <algorithm>
+#include <chrono>
+#include <tuple>
+
+// Give only the isolated D2 comparison its required named fields. This
+// test projection intentionally has a separate type/namespace, not the
+// private global q18::enrollment or a proposed binary representation.
+namespace fixture {
+struct projection {
+    std::array<unsigned char,16> attempt{};
+    std::array<unsigned char,1> boot{},plan{},policy{},observer_image{},observer_sid{},observer_point{};
+    std::array<unsigned char,32> keyset_id{};
+    std::uint64_t until{};
+    int mode{};
+    auto fields() const noexcept {
+        return std::tie(attempt,boot,plan,policy,observer_image,observer_sid,observer_point,
+                        keyset_id,until,mode);
+    }
+};
+bool exact(const projection& a, const projection& b) noexcept {return a.fields()==b.fields();}
+}
+namespace q01_commissioned::d2 {
+namespace q18 {using enrollment=fixture::projection;}
+template<class T> bool nonzero(const T& bytes) noexcept {
+    return std::any_of(bytes.begin(),bytes.end(),[](unsigned char b){return b!=0;});
+}
+}
+#include "read_window.inc"
+#include "q01_terminal_candidate.hpp"
 
 namespace {
 using namespace df::q01;
@@ -32,6 +61,7 @@ struct statement {
 };
 }
 
+int test_terminal(const df::q01::held_main&);
 int test_factory(const df::q01::held_main& held, sqlite3* peer) {
     auto* db=held.connection;
     const auto generation=held.open_generation;
@@ -85,5 +115,160 @@ int test_factory(const df::q01::held_main& held, sqlite3* peer) {
            next_row.after(owner,stamp,row,generation)!=phase::unresolved) return 33;
     } // all borrowed candidate views have ended; only the owner finalizes
     if(!query.close() || !alternate.close() || !unused_write.close()) return 32;
+    return test_terminal(held);
+}
+
+namespace {
+#include "terminal_fixture.inc"
+constexpr unsigned char attempt[16]={'A'},keyset[32]={'K'},generation_be[8]={0,0,0,0,0,0,0,7};
+constexpr auto sql_read="SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=1";
+struct controller_token {};
+struct db_lock {
+    sqlite3_mutex* mutex;
+    explicit db_lock(sqlite3_mutex* m) : mutex(m) {sqlite3_mutex_enter(mutex);}
+    ~db_lock(){sqlite3_mutex_leave(mutex);}
+};
+// Each cut samples frequency, tick and counter while the test holder retains
+// the lock. All ledger/principal and other identity fields remain fixtures.
+bool sample_clock(d2::sample& value) noexcept {
+#ifdef _WIN32
+    LARGE_INTEGER rate{},counter{};
+    value.tick=GetTickCount64();
+    if(!QueryPerformanceFrequency(&rate) || !QueryPerformanceCounter(&counter)) return false;
+    value.qpc=counter.QuadPart;
+    value.held.frequency=rate.QuadPart;
+#else
+    using namespace std::chrono;
+    const auto t=steady_clock::now().time_since_epoch();
+    value.tick=static_cast<std::uint64_t>(duration_cast<milliseconds>(t).count());
+    value.qpc=duration_cast<nanoseconds>(t).count();
+    value.held.frequency=1000000000;
+#endif
+    return value.tick!=0 && value.qpc>0 && value.held.frequency>0;
+}
+enum class fault {none, controller_changed, floor_revoked, after_revoked, principal_changed,
+                  expired, vfs_changed, statement_restart, generation_changed};
+struct source_fixture {
+    fixture_lease* lease;
+    controller_token* controller;
+    sqlite3_stmt* row;
+    const d2::sample& prior;
+    fault inject;
+    int reads=0;
+    d2::sample sample_locked() noexcept {
+        auto current=prior;
+        if(!sample_clock(current)) return {};
+        if(++reads==2) switch(inject) {
+            case fault::controller_changed: controller=nullptr; break;
+            case fault::after_revoked: current.status=d2::sample::ledger_state::revoked; break;
+            case fault::principal_changed: ++current.principal.attempt[0]; break;
+            case fault::expired: current.tick=current.held.frozen.until_tick; break;
+            case fault::vfs_changed: ++current.held.vfs_object[0]; break;
+            case fault::generation_changed: ++current.held.open_generation; break;
+            case fault::statement_restart:
+                if(sqlite3_reset(row)!=SQLITE_OK || sqlite3_step(row)!=SQLITE_ROW) return {};
+                break;
+            default: break;
+        }
+        return current;
+    }
+};
+} // namespace
+
+int seed_terminal(sqlite3* db) {
+    // Synthetic table only. The second row stores byte-identical ACK as
+    // TEXT, exposing any accidental SQLite coercion at the native seam.
+    if(sqlite3_exec(db,"CREATE TABLE terminal_fixture(id INTEGER PRIMARY KEY,attempt,keyset,"
+                       "generation,terminal,ack)",nullptr,nullptr,nullptr)!=SQLITE_OK) return 1;
+    statement insert;
+    auto bind=[&](int n,const auto& bytes){
+        return sqlite3_bind_blob(insert.value,n,bytes,static_cast<int>(sizeof bytes),SQLITE_STATIC)==SQLITE_OK;
+    };
+    if(!insert.prepare(db,"INSERT INTO terminal_fixture VALUES(1,?,?,?,?,?)") ||
+       !bind(1,attempt) || !bind(2,keyset) || !bind(3,generation_be) ||
+       !bind(4,raw_terminal) || !bind(5,raw_ack) || sqlite3_step(insert.value)!=SQLITE_DONE ||
+       !insert.close()) return 1;
+    return sqlite3_exec(db,
+        "INSERT INTO terminal_fixture SELECT 2,attempt,keyset,generation,terminal,CAST(ack AS TEXT)"
+        " FROM terminal_fixture WHERE id=1;"
+        "CREATE TEMP TABLE terminal_fixture AS SELECT * FROM main.terminal_fixture WHERE id=1;",
+        nullptr,nullptr,nullptr)!=SQLITE_OK;
+}
+
+int test_terminal(const df::q01::held_main& held) {
+    auto* mutex=sqlite3_db_mutex(held.connection);
+    if(!mutex || !sqlite3_compileoption_used("ENABLE_COLUMN_METADATA")) return 35;
+    db_lock guard(mutex); // SQLite connection lock, NOT a commissioned store lock
+    d2::sample floor{};
+    if(!sample_clock(floor) || floor.held.frequency>(INT64_MAX-floor.qpc)/60 ||
+       floor.tick>UINT64_MAX-60000) return 36;
+    floor.held={{ {1},{2},{3},{4},{5},{6},7,8,floor.tick+60000,
+                   static_cast<std::uint64_t>(floor.qpc+60*floor.held.frequency)},
+                {9},{10},{11},{12},{13},{14},{15},held.open_generation,floor.held.frequency};
+    auto& principal=floor.principal;
+    principal.mode=2;
+    principal.until=floor.held.frozen.until_tick;
+    principal.attempt[0]=attempt[0]; principal.keyset_id[0]=keyset[0];
+    principal.boot[0]=1; principal.plan[0]=2; principal.policy[0]=3;
+    principal.observer_image[0]=4; principal.observer_sid[0]=5; principal.observer_point[0]=4;
+    floor.status=d2::sample::ledger_state::consumed_here;
+    terminal_pin originals{held.named_vfs->zName,"terminal_fixture",
+        {"attempt","keyset","generation","terminal","ack"},{},
+        {raw_terminal,sizeof raw_terminal},{raw_ack,sizeof raw_ack}};
+    std::copy(std::begin(raw_nonce),std::end(raw_nonce),originals.nonce.begin());
+    fixture_holder first{};
+    fixture_lease lease{{&first}};
+    controller_token controller{};
+    using result=d2::result;
+    const auto check=[&](const char* sql,const terminal_pin& expected, fault inject,
+                         int reads,result wanted=result::hold) {
+        statement query;
+        if(!query.prepare(held.connection,sql) || sqlite3_step(query.value)!=SQLITE_ROW) return false;
+        auto prior=floor;
+        if(inject==fault::floor_revoked) prior.status=d2::sample::ledger_state::revoked;
+        source_fixture source{&lease,&controller,query.value,floor,inject};
+        const auto observed=compare_held_terminal(held,lease,&controller,source,
+                                                  expected,floor.held,principal,prior);
+        return query.close() && observed==wanted && source.reads==reads;
+    };
+    if(!check(sql_read,originals,fault::none,2,result::consistent_only)) return 37;
+    if(!check("SELECT attempt,keyset,generation,terminal,ack FROM main.terminal_fixture WHERE id=2",
+              originals,fault::none,2) ||
+       !check("SELECT attempt,keyset,generation,terminal,CAST(ack AS BLOB) AS ack "
+              "FROM main.terminal_fixture WHERE id=1", originals,fault::none,2) ||
+       !check("SELECT attempt,keyset,generation,terminal,ack FROM temp.terminal_fixture",
+              originals,fault::none,2)) return 38;
+    if(!check(sql_read,originals,fault::floor_revoked,1)) return 39;
+    for(auto f:{fault::after_revoked,fault::principal_changed,fault::controller_changed,
+                fault::expired,fault::vfs_changed,fault::statement_restart,fault::generation_changed})
+        if(!check(sql_read,originals,f,2)) return 40;
+    auto wrong=originals;
+    wrong.vfs_name="q01-unregistered";
+    if(!check(sql_read,wrong,fault::none,0)) return 41;
+    unsigned char ack[sizeof raw_ack]{};
+    std::copy(std::begin(raw_ack),std::end(raw_ack),ack);
+    ++ack[sizeof raw_ack-1];
+    wrong=originals;
+    wrong.sender_ack={ack,sizeof ack};
+    if(!check(sql_read,wrong,fault::none,2)) return 42;
+    wrong=originals;
+    ++wrong.nonce[0];
+    if(!check(sql_read,wrong,fault::none,2)) return 43;
+    unsigned char altered[sizeof raw_terminal]{};
+    std::copy(std::begin(raw_terminal),std::end(raw_terminal),altered);
+    ++altered[sizeof raw_terminal-1];
+    wrong=originals;
+    wrong.terminal={altered,sizeof altered};
+    if(!check(sql_read,wrong,fault::none,2)) return 44;
+    // Individually valid, internally consistent D2 windows for another
+    // principal/generation still cannot consume this row as a match.
+    ++principal.keyset_id[0];
+    if(!check(sql_read,originals,fault::none,2)) return 45;
+    --principal.keyset_id[0];
+    ++principal.attempt[0];
+    if(!check(sql_read,originals,fault::none,2)) return 46;
+    --principal.attempt[0];
+    ++floor.held.frozen.generation;
+    if(!check(sql_read,originals,fault::none,2)) return 47;
     return 0;
 }

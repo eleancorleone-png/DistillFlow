@@ -19,6 +19,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 CP = HERE.parents[1] / "checkpoints"
 D1 = CP / "Q01-Commissioned-D1-20261212/commissioned_d1.inc"
+D2 = CP / "Q01-Commissioned-D2-20261212/read_window.inc"
 PINS = CP / "DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json"
 ORIGINAL = CP / "DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp"
 ZIP_SHA = "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032"
@@ -37,6 +38,33 @@ def lf(path, digest=None):
     data = path.read_bytes().replace(b"\r\n", b"\n")
     need(not digest or sha256(data).hexdigest() == digest, "historical_source_mismatch")
     return data
+
+
+def terminal_fixture(root):
+    # Reuse the same synthetic byte vector and raw pair checker. No inputs
+    # from the caller, live database, production provider or user files.
+    # Stage only the pinned sources in the new directory, never an
+    # adjacent bytecode cache or another same-name module from the checkout.
+    for name, pin in (
+        ("test_terminal_pair.py", "d8f29f5c628876ab7877ff4e2b912238f6648dc5d745943d72fbe89ddaa303e9"),
+        ("terminal_pair.py", "3ed0a47b1df46904c6eb13a04a43475fcdb906c8332dee786845978520fe6135"),
+        ("terminal_intake.py", "2389db6d4391bb79a7d97916153e4f0911acb8fe26d6780fe95472d37ae39efa"),
+    ):
+        (root / name).write_bytes(lf(HERE / name, pin))
+    sys.path.insert(0, str(root))
+    from test_terminal_pair import Pair
+    from terminal_intake import inspect
+    pair = Pair()
+    pair.setUp()
+    v = pair.v
+    check = inspect(v.terminal, v.sender_ack, pair.expected)
+    need(check["reason"] == "caller_pins_match_only_not_provenance" and
+         not check["authority"], "terminal_fixture")
+    def array(name, data):
+        return ("constexpr unsigned char " + name + "[]={" +
+                ",".join(map(str, data)) + "};\n").encode("ascii")
+    return (array("raw_terminal", v.terminal) + array("raw_ack", v.sender_ack) +
+            array("raw_nonce", pair.expected.attempt_nonce))
 
 
 def stage(root, archive):
@@ -60,6 +88,9 @@ def stage(root, archive):
     need(marker, "D1_declaration_boundary")
     inputs = {
         "d1_contract.inc": declarations + b"}}\n",
+        "read_window.inc": lf(D2, "1ba650fc8d85a5f850e8e1dfeda72bc74a5627146d6f737e4243d4ebb8985bb4"),
+        "q01_terminal_candidate.hpp": lf(HERE / "q01_terminal_candidate.hpp"),
+        "terminal_fixture.inc": terminal_fixture(root),
         "q01_candidate_factory.hpp": lf(HERE / "q01_candidate_factory.hpp"),
         "test_q01_candidate_factory.cpp": lf(HERE / "test_q01_candidate_factory.cpp"),
         ORIGINAL.name: lf(ORIGINAL, "ff935516e44793ace851d5fa4444819fdc9bcd2c76eef4c54435a5527a55fd22"),
@@ -93,7 +124,7 @@ def main(out):
 
         if win:
             run("sqlite_compile", [cc, "/nologo", "/TC", "/MD", "/Od", "/c", "/I.",
-                 "/DSQLITE_THREADSAFE=1", "/D_CRT_SECURE_NO_WARNINGS", "sqlite3.c"])
+                 "/DSQLITE_THREADSAFE=1", "/DSQLITE_ENABLE_COLUMN_METADATA", "/D_CRT_SECURE_NO_WARNINGS", "sqlite3.c"])
             run("owner_link", [cxx, "/nologo", "/std:c++17", "/EHsc", "/MD", "/Od",
                  "/W4", "/WX", "/utf-8", "/I.", "/Feq01.exe", "test_sqlite_same_open.cpp",
                  "test_q01_candidate_factory.cpp", ORIGINAL.name, "sqlite3.obj", "/link", "/incremental:no", "/MACHINE:X64",
@@ -101,7 +132,7 @@ def main(out):
             executable = root / "q01.exe"
             expected = b"SQLITE_WIN32_008_HELD_OBJECT_ONLY"
         else:
-            run("sqlite_compile", [cc, "-I.", "-std=c11", "-O0", "-DSQLITE_THREADSAFE=1",
+            run("sqlite_compile", [cc, "-I.", "-std=c11", "-O0", "-DSQLITE_THREADSAFE=1", "-DSQLITE_ENABLE_COLUMN_METADATA",
                  "-c", "sqlite3.c", "-o", "sqlite3.o"])
             run("owner_link", [cxx, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                  "-I.", "test_sqlite_same_open.cpp", "test_q01_candidate_factory.cpp", "sqlite3.o", "-pthread", "-ldl", "-lm",
@@ -110,9 +141,14 @@ def main(out):
             expected = b"SQLITE_UNIX_TRANSACTION_ONLY"
         out["image_sha256"] = sha256(executable.read_bytes()).hexdigest()
         need(run("transaction", [str(executable)]).splitlines() == [
-            expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY"], "fixture_output")
+            expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY",
+            b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               d2_held_window=True, sqlite_terminal_candidate=True, vfs_owner_binding=True,
+               protected_terminal_source=False, commissioned_enrollment=False,
+               d2_principal="test_field_projection_only", native_qpc=win,
+               sql_expression_rejected=True, text_for_blob_rejected=True,
                factory_lifecycle=True, factory_scope="borrowed_candidate_only",
                commissioned_provider=False, product_factory_linked=False,
                d1_declaration_types_checked=5, private_abi_verified=False,

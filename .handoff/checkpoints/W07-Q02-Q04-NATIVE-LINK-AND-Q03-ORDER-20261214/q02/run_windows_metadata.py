@@ -143,15 +143,21 @@ def run():
         sys.path.insert(0, str(HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-002/C/Q02"))
         from test_source_join import verify_pipe_projection
         from test_buffer_stream import verify_stream_projection
+        from test_etl_container import verify_container_projection
         joined = verify_pipe_projection(data)
         streamed = verify_stream_projection(data)
-        if any(x[k] != v for x in (joined, streamed) for k, v in observation.items()):
+        plain = verify_container_projection(data, False)
+        xpress = verify_container_projection(data, True)
+        if any(x[k] != v for x in (joined, streamed, plain, xpress) for k, v in observation.items()):
             raise ValueError("returned_data_mismatch")
+        if (plain["stream"], plain["event_stream"]) != (xpress["stream"], xpress["event_stream"]):
+            raise ValueError("projection_difference")
     print(json.dumps(dict(scope="Q02_SYNTHETIC_WINDOWS_METADATA_AND_SHORT_READ", accepted=False,
                           etw_started=False, original_host=False, same_object=True,
                           same_handle_rejected=True, wrong_id_rejected=True,
                           file_removed=True, image_sha256=image_pin,
                           short_read=observation, source_join=joined, buffer_stream=streamed,
+                          etl_projection=plain, xpress_projection=xpress,
                           read_calls=1, shared_cursor_at_eof=True,
                           gate="HOLD_SOURCE_SCOPE", qualified=False, kernel_capture=False,
                           source_sha256={p.name: v for p,v in SOURCES.items()})))

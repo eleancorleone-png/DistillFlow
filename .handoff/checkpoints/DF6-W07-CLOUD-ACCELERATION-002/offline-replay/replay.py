@@ -26,6 +26,24 @@ def group(root, names):
     return [root + "/" + name for name in names.split()]
 
 
+# The bridge build is a separate native step, not a portable FILE launch.
+# These inputs are checked against the enclosing Git objects and LF SHA256
+# manifest; do not treat them as executable entries of the inner launcher.
+FILE_NATIVE = group(FILE, """
+    file_r3_bridge.h file_r3_bridge.py file_r3_bridge_fixture.cpp
+    run_file_native_bridge.py r3-held-callsite.patch
+""") + group(CP, """
+    DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/q03_file_seq_writer_r3.cpp
+    DF6-W07-Q03-FILE-COMMISSION-PREP-R1/e2_sequential_controller_r1.h
+    DF6-W07-Q03-FILE-CAPTURE-BIND-R1/e2_stop_export_r1.h
+    DF6-W07-Q03-FILE-MODE-REVIEW-R1/diagnostic_mode_projection.h
+""")
+
+
+# The proof comparison is called directly by this launcher, not by the inner one.
+FILE_PROOF = group(FILE, "file_terminal_r1.py test_file_terminal_r1.py")
+
+
 # Fixed allowlist, never execute or stage files selected by a received manifest.
 FILES = {
     "file": group(FILE, """
@@ -44,7 +62,7 @@ FILES = {
         DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/owned_writer_handoff.py
         DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/readback_handoff_r1.py
         DF6-W07-Q03-FILE-SPRINT-R1/custody/e2_custody_assembler_r1.py
-    """),
+    """) + FILE_NATIVE + FILE_PROOF,
     "dev": group(Q04, """
         admission_journal.py test_admission_journal.py test_cross_process.py
         test_reconcile_attempt.py reconcile_pair.py test_reconcile_pair.py
@@ -53,6 +71,7 @@ FILES = {
         preparation.py source_compare_q04_r4b.py test_source_compare_q04_r4b.py
         preregistration_join.py test_preregistration_join.py
         registration_readiness_join.py test_registration_readiness_join.py
+        persistent_readback.py test_persistent_readback.py
     """)
     + group(MT + "/q04-nc05-release-selector-r1", """
         nc05_release.py test_nc05_release.py nc05_readiness.py nc05_observer_snapshot.py
@@ -62,14 +81,14 @@ FILES = {
     + group(Q01, "terminal_intake.py terminal_pair.py test_terminal_pair.py terminal_window.py test_terminal_window.py terminal_observation.py test_terminal_observation.py")
     + group(Q02, "q02_buffer_join.py stream_r1.py pair_join.py test_pair_join.py event_join.py test_event_join.py")
     + group(Q02, "kernel_decoder_r1.py source_join.py test_source_join.py")
-    + group(Q02, "buffer_stream.py test_buffer_stream.py")
+    + group(Q02, "buffer_stream.py test_buffer_stream.py etl_container.py test_etl_container.py")
     + [MT + "/w07-offline-parallel-20261212-r1/q02/q02_intake.py"]
     + group(RT, "passive-snapshot.cjs passive-native-frame.cjs test-passive-snapshot.cjs")
     # Include the native step entry points and their build inputs in the same
     # commit/tree/digest check. Portable replay never invokes those executables.
     + group(Q01, """
         run_windows_clock_window.py run_sqlite_same_open.py sqlite_same_open.hpp test_sqlite_same_open.cpp
-        q01_candidate_factory.hpp test_q01_candidate_factory.cpp
+        q01_candidate_factory.hpp test_q01_candidate_factory.cpp q01_terminal_candidate.hpp
     """)
     + group(CP + "/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02", """
         run_windows_metadata.py test_windows_range.py q02_synthetic_pair_r1.cpp
@@ -78,6 +97,7 @@ FILES = {
         replay-compiled-frame.py joined-passive-export.h test-passive-worker.cxx
         test-passive-export.cxx native-frame-r3-receipt.json passive-native-frame.h
         terminal-lifecycle-win.h test-passive-lifecycle.cxx
+        callback-tail-win.h test-passive-tail.cxx
     """)
     + group(CP + "/W07-Q04-BINDING-CODEC-OFFLINE-20261214", "replay_record.py codec.c")
     + group(CP + "/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/q04", """
@@ -85,6 +105,7 @@ FILES = {
     """)
     + group(CP, """
         Q01-Commissioned-D1-20261212/commissioned_d1.inc
+        Q01-Commissioned-D2-20261212/read_window.inc
         DF6-W07-CONTROLLED-PROGRESS-003/C/Q01/linux-component-link.json
         DF6-W07-CONTROLLED-PROGRESS-008/q01_same_open_win32_008.cpp
         DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.h
@@ -128,6 +149,7 @@ def snapshot(stage=None, pins=None):
     result = {}
     for label, names in FILES.items():
         STAGE = "identity:" + label
+        require(len(names) == len(set(names)), "duplicate fixed input")
         base = ROOT / label
         require((base / ".git").exists() and base.resolve() == base, "missing checkout")
         def git(*args):
@@ -164,8 +186,8 @@ def snapshot(stage=None, pins=None):
                 dest.write_bytes(raw)
         if label == "file":
             STAGE = "manifest:file"
-            wrappers = {file_manifest, FILE + "/replay_file_offline.py"}
-            require(inner == {k:v for k,v in digests.items() if k not in wrappers},
+            outer_only = {file_manifest, FILE + "/replay_file_offline.py", *FILE_NATIVE, *FILE_PROOF}
+            require(inner == {k:v for k,v in digests.items() if k not in outer_only},
                     "FILE dependency list or digest mismatch")
         result[label] = {"commit": head, "tree": tree, "sha256": digests}
     return result
@@ -223,17 +245,14 @@ def stage_hosted_native(report):
     output = ROOT / "r6-native"
     require(not os.path.lexists(output), "native source directory already exists")
     # Same-volume rename on Windows: no partially verified tree, no overlay.
-    # Publish only DEV. The FILE launcher uses its own disposable copy.
+    # Publish both trees together. The portable FILE run still uses a fresh copy.
     with tempfile.TemporaryDirectory(prefix="df-stage-", dir=ROOT) as tmp:
-        scratch = Path(tmp)
-        verified_snapshot(scratch, report)
+        mirror = Path(tmp) / "mirror"
+        verified_snapshot(mirror, report)
         STAGE = "hosted:publish"
-        mirror = scratch / "mirror"
-        mirror.mkdir()
-        (scratch / "dev").rename(mirror / "dev")
         mirror.rename(output)
     report.update(status="staged_synthetic_sources_only", dev_inputs=len(FILES["dev"]),
-                  executed=False, etw_started=False)
+                  file_inputs=len(FILES["file"]), executed=False, etw_started=False)
 
 
 def main(report):
@@ -289,11 +308,16 @@ def main(report):
                 report["file_detail"] = value
             else:
                 n = value["passed"]
-                if lane in ("Q04:prereg", "Q04:registration"):
+                if lane == "FILE:terminal-proof":
+                    require(value["scope"] == "synthetic_only" and value["status"] == "HOLD_UNCOMMISSIONED"
+                            and value["protected_provider_bound"] is False
+                            and value["accepted"] is False and value["retry"] is False,
+                            "FILE terminal proof verdict")
+                if lane in ("Q04:prereg", "Q04:registration", "Q04:persistent"):
                     require(value["scope"] == "synthetic_only" and value["history"] == "UNKNOWN"
                             and value["decision"] == "HOLD" and value["registered"] is False
                             and value["accepted"] is False, "Q04 preregistration verdict")
-                    if lane == "Q04:registration":
+                    if lane in ("Q04:registration", "Q04:persistent"):
                         require(value["retry"] is False, "Q04 registration retry")
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
@@ -310,10 +334,12 @@ def main(report):
         dev = root / "dev"
         file = root / "file" / FILE
         check("FILE", file, py + ["replay_file_offline.py"] + sys.argv[1:])
+        check("FILE:terminal-proof", file, py + ["test_file_terminal_r1.py"])
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
         check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
         check("Q04:registration", dev, py + [PRE + "/test_registration_readiness_join.py"])
+        check("Q04:persistent", dev, py + [PRE + "/test_persistent_readback.py"])
         check("Q01", dev, py + [Q01 + "/test_terminal_pair.py"])
         check("Q01:window", dev, py + [Q01 + "/test_terminal_window.py"])
         check("Q01:observation", dev, py + [Q01 + "/test_terminal_observation.py"])
@@ -321,6 +347,7 @@ def main(report):
         check("Q02:events", dev, py + [Q02 + "/test_event_join.py"])
         check("Q02:source", dev, py + [Q02 + "/test_source_join.py"])
         check("Q02:stream", dev, py + [Q02 + "/test_buffer_stream.py"])
+        check("Q02:container", dev, py + [Q02 + "/test_etl_container.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

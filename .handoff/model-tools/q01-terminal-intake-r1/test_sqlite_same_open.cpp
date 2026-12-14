@@ -5,6 +5,7 @@
 #include <cstring>
 #include <filesystem>
 
+int seed_terminal(sqlite3*);
 int test_factory(const df::q01::held_main&, sqlite3*);
 
 namespace {
@@ -49,6 +50,7 @@ int test(){
         "CREATE TABLE probe(tag INTEGER NOT NULL);INSERT INTO probe VALUES(17);") ||
         !peer.open()) return 2;
     sqlite3* db=owner.db;
+    if(seed_terminal(db)) return 34;
     sqlite3_file *file=nullptr,*other=nullptr;
     if(sqlite3_file_control(db,"main",SQLITE_FCNTL_FILE_POINTER,&file)!=SQLITE_OK ||
        sqlite3_file_control(peer.db,"main",SQLITE_FCNTL_FILE_POINTER,&other)!=SQLITE_OK ||
@@ -131,6 +133,7 @@ int main(int argc,char**){
         std::puts("SQLITE_UNIX_TRANSACTION_ONLY");
 #endif
         std::puts("Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY");
+        std::puts("Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY");
         return 0;
     }catch(...){return 17;}
 }

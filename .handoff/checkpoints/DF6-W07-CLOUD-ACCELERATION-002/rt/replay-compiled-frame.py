@@ -12,7 +12,9 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "test-passive-export.cxx"
 WORKER_TEST = HERE / "test-passive-worker.cxx"
-LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '4175fc7fad7ebfd7913471e910cd70cf1cdb56be081af31070dc0d245b2a0333'}
+LIFECYCLE_PINS = {'test-passive-lifecycle.cxx': '6c3bcf65bbde9dd25467eff800d85b70d56cad6ebca81ec6c222d113907f0482', 'terminal-lifecycle-win.h': '11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280'}
+TAIL_PINS = {'callback-tail-win.h': '29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002', 'test-passive-tail.cxx': '682164fca04b66aaaa134aab73aa6a09b38fdf46ba480c70f03a489c7283844a'}
+TAIL_TEST = HERE / "test-passive-tail.cxx"
 LIFECYCLE_TEST = HERE / "test-passive-lifecycle.cxx"
 PASSIVE_CALLBACKS = HERE.parents[1] / "DF6-W07-CONTROLLED-PROGRESS-008" / "q03_rt_passive_008.cpp"
 WORKER_PINS = {'test-passive-worker.cxx': '42abd94c604b0471b371a5ef51ac5254292d3c2b5b2786d3ecdd7ce39ab8cbf3', 'joined-passive-export.h': '4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004', 'q03_rt_passive_008.cpp': '685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd'}
@@ -20,7 +22,7 @@ TEST = HERE / "test-passive-snapshot.cjs"
 FRAME = "42f8f56e3ed5d8638835741343f5ece616207d0983ba788b4f64408d89befe9a"
 
 
-def verify_inputs(worker=False, lifecycle=False):
+def verify_inputs(worker=False, lifecycle=False, tail=False):
     # Reuse the R3 exporter receipt, not its earlier README or build verdict.
     def checked(path, expected):
         data = path.read_bytes().replace(b"\r\n", b"\n")
@@ -38,9 +40,13 @@ def verify_inputs(worker=False, lifecycle=False):
     if worker:
         for path in (WORKER_TEST, HERE / "joined-passive-export.h", PASSIVE_CALLBACKS):
             checked(path, WORKER_PINS[path.name])
-        if lifecycle:
+        if tail or lifecycle:
             for name, digest in LIFECYCLE_PINS.items():
                 checked(HERE / name, digest)
+            if tail:
+                for name, digest in TAIL_PINS.items():
+                    checked(HERE / name, digest)
+                return TAIL_PINS[TAIL_TEST.name]
             return LIFECYCLE_PINS[LIFECYCLE_TEST.name]
         return WORKER_PINS[WORKER_TEST.name]
     return pins[SOURCE.name]
@@ -49,14 +55,15 @@ def verify_inputs(worker=False, lifecycle=False):
 def main(report):
     win = sys.platform == "win32"
     lifecycle = win and sys.argv[1:] == ["--lifecycle-fixture"]
-    worker = lifecycle or (win and sys.argv[1:] == ["--worker-fixture"])
+    tail = win and sys.argv[1:] == ["--tail-fixture"]
+    worker = tail or lifecycle or (win and sys.argv[1:] == ["--worker-fixture"])
     if not ((win and (not sys.argv[1:] or worker)) or
             (sys.platform == "linux" and sys.argv[1:] == ["--linux-fixtures"])):
         raise ValueError("platform or arguments")
     if win and os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64":
         raise ValueError("use the x64 MSVC developer command prompt")
     report["stage"] = "inputs"
-    report["source_lf_sha256"] = verify_inputs(worker, lifecycle)
+    report["source_lf_sha256"] = verify_inputs(worker, lifecycle, tail)
     compiler = shutil.which("cl.exe" if win else "g++")
     node = shutil.which("node.exe" if win else "node")
     if not compiler or not node:
@@ -79,23 +86,39 @@ def main(report):
                                   capture_output=True, check=True, timeout=90).stdout
 
         report["compiler"] = "msvc-x64" if win else "g++"
-        inputs = [LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
+        inputs = [TAIL_TEST if tail else LIFECYCLE_TEST if lifecycle else WORKER_TEST, PASSIVE_CALLBACKS] if worker else [SOURCE]
         run("compile", [compiler, *flags, *map(str, inputs)])
         report["binary_sha256"] = sha256(exe.read_bytes()).hexdigest()
         # No shell pipelines, text decoding, strip(), or newline normalization.
         raw = run("export", [str(exe)])
         report.update(frame_bytes=len(raw), frame_sha256=sha256(raw).hexdigest())
-        if len(raw) != 272 or report["frame_sha256"] != FRAME:
-            raise ValueError("unexpected frame")
-        result = json.loads(run("compare", [node, str(TEST), "--compiled-frame"], raw))
-        if not (result["passed"] == 50 and result["crossLanguage"] is True
-                and result["scope"] == "synthetic" and result["decision"] == "HOLD"
-                and result["qualified"] is False and result["native"] == "not_run"):
-            raise ValueError("unexpected RT verdict")
+        if tail:
+            expected = {"providerGuid":"12345678-1234-1234-1234-123456789abc",
+                        "sessionGuid":"22345678-1234-1234-1234-123456789abc",
+                        "generationU64":"18446744073709551615","eventId":1,"eventVersion":1,
+                        "matchedEvents":"1","otherEvents":"1","bufferCallbacks":"1","overflow":False}
+            if raw != json.dumps(expected,separators=(",",":")).encode("ascii"):
+                raise ValueError("unexpected RT tail projection")
+            # Reuse the actual Node decoder; do not count the legacy 50 cases
+            # a second time for this direct roundtrip.
+            node_check = """const a=require(process.argv[1]);const fs=require('node:fs');
+const v=a.attachFrame({binding:null,actor:null,streamHandle:null,marker:null,state:null,sampledAt:null},fs.readFileSync(0,'utf8'));
+if(!v||v.bufferCallbacks!=='1'||v.matchedEvents!=='1'||v.otherEvents!=='1'||v.overflow)process.exit(7);"""
+            run("compare", [node,"-e",node_check,str(HERE/"passive-native-frame.cjs")],raw)
+            result = {"crossLanguage":True,"scope":"synthetic","decision":"HOLD","qualified":False}
+        else:
+            if len(raw) != 272 or report["frame_sha256"] != FRAME:
+                raise ValueError("unexpected frame")
+            result = json.loads(run("compare", [node, str(TEST), "--compiled-frame"], raw))
+            if not (result["passed"] == 50 and result["crossLanguage"] is True
+                    and result["scope"] == "synthetic" and result["decision"] == "HOLD"
+                    and result["qualified"] is False and result["native"] == "not_run"):
+                raise ValueError("unexpected RT verdict")
         report["stage"] = "cleanup"
     report.update(stage="complete", status="passed_synthetic_only",
                   windows_context_fixture=win, callback_worker_fixture=worker, terminal_lifecycle_fixture=lifecycle,
-                  lifecycle_cases=13 if lifecycle else None,
+                  lifecycle_cases=13 if lifecycle else None, tail_cases=8 if tail else None,
+                  callback_tail_fixture=tail,
                   natural_drain_proven=False, protected_observer=False, comparison=result)
 
 
