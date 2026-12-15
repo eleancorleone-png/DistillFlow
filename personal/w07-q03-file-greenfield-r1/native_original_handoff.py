@@ -46,6 +46,41 @@ def inspect_original(handle):
         raise ValueError("file identity unavailable")
     return identity.volume,bytes(identity.identifier)
 
+class BasicObject(c.Structure):
+    # PUBLIC_OBJECT_BASIC_INFORMATION from winternl.h.
+    _fields_=[("attributes",w.ULONG),("granted_access",w.ULONG),
+              ("handle_count",w.ULONG),("pointer_count",w.ULONG),("reserved",w.ULONG*10)]
+
+handle_info=api("GetHandleInformation",w.BOOL,w.HANDLE,c.POINTER(w.DWORD))
+
+def inspect_receiving_readonly_original(handle):
+    """Require kernel-granted read-only rights on this loan, not the Python mode.
+
+    Never reopens, reads, duplicates or closes the supplied handle. It is a
+    veto, not custody, authorization, independent role proof, or lease issuance.
+    """
+    if type(handle) is not int or not 0 < handle < INVALID:
+        raise ValueError("ORIGINAL_LOAN_HANDLE_REQUIRED")
+    before=inspect_original(handle)
+    try:
+        query=c.WinDLL("ntdll.dll",winmode=0x800).NtQueryObject
+    except (OSError,AttributeError) as err:
+        raise ValueError("ORIGINAL_LOAN_GRANTED_RIGHTS_UNKNOWN") from err
+    query.restype=c.c_long
+    query.argtypes=(w.HANDLE,c.c_int,w.LPVOID,w.ULONG,c.POINTER(w.ULONG))
+    obj=BasicObject()
+    length=w.ULONG()
+    flags=w.DWORD()
+    if (query(handle,0,c.byref(obj),c.sizeof(obj),c.byref(length))!=0
+            or length.value!=c.sizeof(obj) or not handle_info(handle,c.byref(flags))):
+        raise ValueError("ORIGINAL_LOAN_GRANTED_RIGHTS_UNKNOWN")
+    mask=obj.granted_access
+    if mask & ~FILE_GENERIC_READ or mask & 0x81 != 0x81 or flags.value & 1:
+        raise ValueError("ORIGINAL_LOAN_NOT_READONLY")
+    if inspect_original(handle)!=before:
+        raise ValueError("ORIGINAL_LOAN_IDENTITY_CHANGED")
+    return before
+
 def lend_original_readonly(held_original,target_process,expected):
     """Returns a receiver-local handle number; never usable in the broker."""
     pid=process_id(target_process)
@@ -59,7 +94,7 @@ def lend_original_readonly(held_original,target_process,expected):
     if not read_handle or read_handle==INVALID:
         raise last_error()
     try:
-        if inspect_original(read_handle)!=expected or inspect_original(held_original)!=expected:
+        if inspect_receiving_readonly_original(read_handle)!=expected or inspect_original(held_original)!=expected:
             raise ValueError("reopened handle did not retain original identity")
         out=w.HANDLE()
         if not duplicate(current_process(),read_handle,target_process,c.byref(out),FILE_GENERIC_READ,False,0):

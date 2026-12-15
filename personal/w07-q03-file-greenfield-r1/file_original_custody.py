@@ -203,8 +203,8 @@ def _native_identity(fd):
     if os.name != "nt":
         raise Hold("WINDOWS_COMMITTER_REQUIRED")
     import msvcrt
-    from native_original_handoff import inspect_original
-    return inspect_original(msvcrt.get_osfhandle(fd))
+    from native_original_handoff import inspect_receiving_readonly_original
+    return inspect_receiving_readonly_original(msvcrt.get_osfhandle(fd))
 
 
 def assemble_held_once(owned_stream, protected_install, authority_path, custody_path, ref,
