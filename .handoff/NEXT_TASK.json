@@ -155,5 +155,37 @@
     "formal_acceptance": "HOLD",
     "formal_gate_delta": 0,
     "required": "One same-occurrence record with independently qualified observation and current authorization/revocation; explicit later version adoption decision. No effect on other W07 lanes or W08."
+  },
+  "runner_reuse": {
+    "status": "reuse_historical_verified_runner_provision_and_token_gate",
+    "current": "disabled / current executor not elevated",
+    "records": [
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001/provision.json",
+        "git_blob": "70cdeb620051bbe670813c948c04f22f7cfa1af9",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json",
+        "git_blob": "622cde350c906b77fc569828bc07c58ee1a55d47",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
+        "git_blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/token-query-results.json",
+        "git_blob": "063c0daa065624a02b13846809b59a8bbc95ee8c",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json",
+        "git_blob": "1a26a89570985e3ccf6595e09fe80be42563409a",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      }
+    ],
+    "not_granted": "no new provision, credential reset, reenabling, ETW or substituted Q01 approval"
   }
 }

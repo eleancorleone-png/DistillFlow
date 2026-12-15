@@ -153,5 +153,53 @@
     "CodeX": false,
     "Work": false,
     "actual_models_reasoning_billing": "UNVERIFIED"
+  },
+  "first_generation_runner_inheritance": {
+    "fixed_history": [
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001/provision.json",
+        "git_blob": "70cdeb620051bbe670813c948c04f22f7cfa1af9",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json",
+        "git_blob": "622cde350c906b77fc569828bc07c58ee1a55d47",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
+        "git_blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/token-query-results.json",
+        "git_blob": "063c0daa065624a02b13846809b59a8bbc95ee8c",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json",
+        "git_blob": "1a26a89570985e3ccf6595e09fe80be42563409a",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/Prepare-W07Runner.ps1",
+        "git_blob": "27fdcabd1ce23908a53585da8cacda146f74af98",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/Invoke-W07RunnerSynthetic.ps1",
+        "git_blob": "281f16df320fe74d551ec668ee89b3f920ec213b",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/runner_token_gate.py",
+        "git_blob": "e7cb7172b2062c385c8f87c691ebbd8fe3cf187e",
+        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+      }
+    ],
+    "historical_verified": "The ordinary Windows account was enabled and verified as Users/no direct admin at provisioning, scoped input read-only, scratch writable; a separate genuine original host ordinary-account run then verified exact SID, primary medium non-elevated token, no impersonation/admin/sensitive privileges and passed synthetic BR004 with flush, close and separate reader.",
+    "current_delta": "The known exact account still exists but is disabled, and current agent token is non-elevated/medium with no effective listed Administrators membership; SCM create-access-only handle returned 5. Historical protected provisioning/alternate login conditions are not available to current executor. A later or reset last-logon field cannot contradict the pinned historical run or establish why the state changed.",
+    "correction": "Reuse fixed preparation/launcher/runner-token gate, exact SID, guarded dedicated paths/ACLs, and corrected native fixed-size DWORD query with fail-closed handling. Prior password reset was separately authorized once; do not replay it, re-enable accounts, retune ACLs or start an ordinary test as a stand-in for Q01 authority.",
+    "remaining": "Ordinary synthetic single-user FILE run is not independent signing/revocation or raw observation custody; historical commissioning confirms no real controller/ETL writer and zero live authority/custody/readback binding. Q01 remains HOLD, no new role deployment or model run. Minimal route unchanged: correctly authorized separate runtime control, then one same-attempt native evidence and Owner contract decision."
   }
 }

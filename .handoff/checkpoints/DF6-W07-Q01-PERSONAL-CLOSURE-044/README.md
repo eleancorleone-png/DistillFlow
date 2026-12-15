@@ -19,3 +19,9 @@ Q01 在可信单用户产品的“独立”指真正的控制权：候选拿不�
 实际请求 SHA 相同，369 B。无模型调用及费用；这里不是物理 I/O、耗时或整体成本较低的证明。虽然 FILE 会话是新开的，索引仍在同一可信进程，不支持重启后恢复或导入不受信图；首次登记加一轮不声称总成本下降。
 
 Windows **331/331、311 个唯一 ID**，R43 328 次无遗漏；独立原机定向 3/3。自评及冷评 **87.5/100，CONTINUE**，与 R43 持平，低于 R42 的真实模型同次实证轮。保持实际权限结论与工程成果分开；不启动 W08/E03。
+
+## Owner 补充：初代普通 Runner 资产已核实继承
+
+先前已在原机实际建成普通账户、验证隔离 ACL，并完成**一次真实普通用户运行**。准备回执只证明准备；随后独立的运行回执才证明精确 W07Runner SID、主令牌、中完整性、非提升、无模拟/管理员 SID/敏感特权及普通合成 BR004 通过。原件：[`provision.json`](https://github.com/eleancorleone-png/DistillFlow/blob/c3bde7e56244ac705e833169186b2d200252f00f/.handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001/provision.json) · [`engineering-receipt.json`](https://github.com/eleancorleone-png/DistillFlow/blob/c3bde7e56244ac705e833169186b2d200252f00f/.handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json) · [`ordinary-native-run-receipt.json`](https://github.com/eleancorleone-png/DistillFlow/blob/c3bde7e56244ac705e833169186b2d200252f00f/.handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json) · [`token-query-results.json`](https://github.com/eleancorleone-png/DistillFlow/blob/c3bde7e56244ac705e833169186b2d200252f00f/.handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/token-query-results.json) · [`engineering-receipt.json`](https://github.com/eleancorleone-png/DistillFlow/blob/c3bde7e56244ac705e833169186b2d200252f00f/.handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json)。
+
+直接继承固定仓库中的准备脚本、另凭据启动器及子进程令牌核验；保留固定 4 字节查询曾修复旧探测的经验，不能把管理员诊断读成普通 Runner 实跑。**不重新建账户或重做令牌组件，不复用旧凭据重置授权。** 当前同名测试账户停用，与历史可用的普通启动上下文不同；不能从当前状态反推历史未运行或推测停用原因。历史原件明确未证明真实签发、撤销及独立保管；观察/作业控制权仍需一次合法实证。Q01 HOLD，不扩大验收。
