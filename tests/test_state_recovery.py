@@ -1,4 +1,5 @@
 import copy
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -110,7 +111,8 @@ class TestW02(unittest.TestCase):
         with self.assertRaises(StateError): v.preview(self.s,'user_data')
     def test_fence_clone_and_stale_physical_copy(self):
         self.put(); clone=Path(self.tmp.name)/'clone.db'
-        with sqlite3.connect(clone) as c: self.db._db.backup(c)
+        with closing(sqlite3.connect(clone)) as c, c:
+            self.db._db.backup(c)
         with self.assertRaisesRegex(StateError,'writer_fenced_or_restricted'): State(clone,self.a)
         with self.assertRaisesRegex(StateError,'writer_already_open'): State(self.path,self.a)
         self.obs('operation','unknown_effect'); self.db.close()

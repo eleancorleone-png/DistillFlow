@@ -1,4 +1,5 @@
 import copy
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -145,7 +146,8 @@ class RecoveryR1(unittest.TestCase):
         b=self.db.backup_project(self.s); self.restore(b)
         clone=self.root/'clone'; clone.write_bytes(self.path.read_bytes())
         with self.assertRaises(StateError): State(clone,self.a,restricted=True)
-        with sqlite3.connect(self.path) as db: db.execute('UPDATE project SET revision=999')
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute('UPDATE project SET revision=999')
         with self.assertRaises(StateError): State(self.path,self.a,restricted=True)
 
 if __name__=='__main__': unittest.main()

@@ -13,6 +13,8 @@ from threading import RLock
 from functools import wraps
 import uuid
 
+from .contracts import Command
+
 SCHEMA = 1
 CATEGORIES = ('user_data', 'configuration', 'memory', 'history')
 LEDGERS = ('operation', 'cost', 'acceptance')
@@ -422,6 +424,60 @@ class State:
             raise StateError('artifact_corrupt')
         self._check(session,'read')
         return row[1]
+
+    @staticmethod
+    def _validate_personal_scope(session, files, expected_revision):
+        from .file_personal import FilePersonal
+        if (type(files) is not FilePersonal or type(session) is not Session
+                or not valid_session(session)
+                or session.principal_id != files.installation.principal_id
+                or session.project_id != files.installation.project_id):
+            raise StateError('personal_scope_mismatch')
+        if type(expected_revision) is not int or expected_revision < 0:
+            raise StateError('invalid_revision')
+
+    def _personal_artifact(self, session, files, delivery, expected_revision):
+        # Only the audited store is consulted here. No path or live approval
+        # crosses into the State transaction or its replay/reconciliation path.
+        proof = dict(delivery)
+        data = files.read(proof)
+        if len(data) > 1024 * 1024:
+            raise StateError('synthetic_size_limit')
+        ref = 'file-personal:' + proof['receipt_sha256']
+        command = Command('1', ref, session.principal_id, session.project_id,
+                          str(expected_revision), 'put_artifact',
+                          dict(id=ref, bytes_hex=data.hex(), content_type='application/octet-stream',
+                               source=ref, retention_class='synthetic_local_only'))
+        return command, data
+
+    def copy_personal_file(self, session, files, delivery, *, expected_revision):
+        """Explicit second commit. Exact replay uses the original State revision."""
+        with self.authority._lock:
+            self._validate_personal_scope(session, files, expected_revision)
+            self._check(session, 'read')
+            self._check(session, 'write')
+            files._require_current()
+            command, data = self._personal_artifact(session, files, delivery, expected_revision)
+            result = self.submit(session, command)
+            if self.read_artifact(session, command.command_id) != data:
+                raise StateError('personal_copy_mismatch')
+            return dict(result, artifact_id=command.command_id)
+
+    def reconcile_personal_file(self, session, files, delivery, *, expected_revision):
+        """Read-only confirmation of the exact State command and complete Artifact."""
+        with self.authority._lock:
+            self._validate_personal_scope(session, files, expected_revision)
+            self._check(session, 'read')
+            command, data = self._personal_artifact(session, files, delivery, expected_revision)
+            request_hash = digest(canonical(dict(kind=command.kind, payload=command.payload,
+                                                 expected_revision=command.expected_revision)))
+            for row in self.read_command_history(session):
+                if row['principal'] == session.principal_id and row['id'] == command.command_id:
+                    if (row['request_hash'] != request_hash
+                            or self.read_artifact(session, command.command_id) != data):
+                        raise StateError('personal_copy_mismatch')
+                    return dict(row['result'], artifact_id=command.command_id)
+            raise StateError('personal_copy_unconfirmed')
 
     def _project_data(self, session, *, exporting=False):
         self._check(session,'read')
