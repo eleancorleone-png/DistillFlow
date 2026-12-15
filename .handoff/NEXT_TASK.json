@@ -2,16 +2,16 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "AWAITING_NEXT_OWNER_TASK_AFTER_R40",
+  "status": "Q01_AWAITING_SCOPE_ROUTE_DECISION_R41",
   "current_w07_personal": {
-    "task_id": "DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040",
-    "status": "W07_EVIDENCE_CHAIN_NARROWED_FORMAL_GATES_OPEN",
-    "checkpoint": "checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/README.md",
-    "receipt": "checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/integration-receipt.json",
-    "product_commit": "d6ad98dfa89eb5d959201c9b8d4649ff54649414",
-    "product_branch": "personal/w07-acceptance-evidence-r40-product",
+    "task_id": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
+    "status": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD",
+    "checkpoint": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md",
+    "receipt": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
+    "product_commit": "192ef0fa6a7359e7172ea19cfa5578972c197325",
+    "product_branch": "personal/w07-q01-held-observation-r41-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q01 and Q03-RT bounded evidence convergence; R31/R32 scoped pass retained, no new formal release",
+    "scope": "Q01 only: pinned Windows read-only campaign and separate actual Ollama sample; proposed contract remains ineffective",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -19,10 +19,10 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
-  "recommended_next": "Resolve scoped authentic enrollment, independent observation and Q01 real DB/guard first, then RT and Q04 only with exact runtime qualifications; or review a versioned Personal alternative without retroactive passes. E03 still requires W07 and W11; no new execution authority.",
+  "recommended_next": "Decide whether to pursue the bounded Q01 Personal proposed contract or retain the native route. Do not adopt/accept without qualifying same-attempt evidence. No authorization for other lanes or W08.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {

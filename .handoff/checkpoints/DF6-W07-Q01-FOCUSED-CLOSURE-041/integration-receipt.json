@@ -1,0 +1,68 @@
+{
+  "task": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
+  "product": "192ef0fa6a7359e7172ea19cfa5578972c197325",
+  "branch": "personal/w07-q01-held-observation-r41-product",
+  "product_tree": "7e6c920a235f89a40dcf8efe176054ae05c3a6ed",
+  "parent_archive": "d1194be4cf618e14b8a0cede365e68a115a07662",
+  "source": {
+    "distillflow/r41_held_campaign.py": {
+      "sha256": "e6c80781ba623f4a8a8b106695eb0ec58cc4d6a984c9e4928c568cfb5b03a9e7",
+      "blob": "68464c9aaac3662245b9bf3379a07f0a597af14f"
+    },
+    "tests/test_r41_held_campaign.py": {
+      "sha256": "2f36a02550931c4e9d0030df59353732b50360fc4539398bbd3fbaab6f062fd6",
+      "blob": "9460c1a5ee8919921abadfabcdf980217dda82fa"
+    },
+    "benchmarks/r41_observe_ollama.py": {
+      "sha256": "2759105077e3604e3125a65bd8b86480c90c042818976ac62ecab4f74a872763",
+      "blob": "5ce7ab9f6a94917c9b83b83a562a60be75bbbf6e"
+    }
+  },
+  "status": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD",
+  "adoption": "NOT_ADOPTED",
+  "formal_q01_delta": 0,
+  "formal_w07_delta": 0,
+  "native_gates_closed": 0,
+  "qualified_independent_observer": false,
+  "personal_main_blocker": "no effective qualification route with same-attempt independent trust and observation evidence",
+  "no_w08": true,
+  "paused": [
+    "Q02",
+    "Q03-FILE",
+    "Q03-RT",
+    "Q04"
+  ],
+  "e03_unchanged": [
+    "W07",
+    "W11"
+  ],
+  "legacy_q01": {
+    "Q01-L01": "OPEN: actual approved q15/q16/G16 guard and native connection generation not bound; FILE-handle read window is bounded alternative evidence.",
+    "Q01-L02": "OPEN: independent current enrollment, revocation/custody not qualified; LocalTurnAuthority is trusted process only.",
+    "Q01-L03": "OPEN: original independently observed same sender/ACK not produced; a separately running local receiver received the approved R33 body in a different experiment.",
+    "Q01-L04": "OPEN: independent physical tokenizer/renderer and physical payload/reference/wrapper partition not proved; actual Ollama provider total is not that partition.",
+    "Q01-L05": "OPEN: qualifying same-attempt independent receipt and retransmission/duplicate accounting remain pending; R40 tested read-only dedup/HOLD is inherited."
+  },
+  "live_observation": {
+    "platform": "original Windows",
+    "model": "Ollama qwen3:4b",
+    "local_generations": 1,
+    "paid_calls": 0,
+    "quality_pass": false,
+    "logical_source_bytes": 332,
+    "actually_received_application_body_bytes": 1063,
+    "request_sha256": "f4c51baee7c16f048a92017156818c0bf9c4cea1a6daf0510e3a2315b8c64fa4",
+    "provider": {
+      "input": 231,
+      "output": 33,
+      "total": 264,
+      "cached_input": 0,
+      "reasoning": null
+    },
+    "observer": "separate loopback process in the same controlled project; not enrolled or independently protected",
+    "actual_billing": null,
+    "physical_tokens": null,
+    "energy": null,
+    "r41_deepseek_held_campaign_used": false
+  }
+}

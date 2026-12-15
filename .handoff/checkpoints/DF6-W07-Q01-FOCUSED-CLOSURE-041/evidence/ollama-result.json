@@ -1,0 +1,47 @@
+{
+  "quality_pass": false,
+  "readonly_exact": true,
+  "receipt": {
+    "artifact_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "attempt_id": "r33-f3c683c451a6929adf2323ed31fe4511",
+    "context_bytes": 332,
+    "estimate": null,
+    "finish": "stop",
+    "generate_requests": 1,
+    "manifest_sha256": "5fe5223cc1c96f55d8779c8a0a8eb65e72aefafef5670a3eaf77398c06ef14ea",
+    "model": "qwen3:4b",
+    "port": 19442,
+    "project_sha256": "e37c136a5476642c476e341ba126720d193fbe12856545aa52231a71d52c2f78",
+    "prompt_bytes": 825,
+    "prompt_sha256": "72b7518515a2077d2f390c0e4a748f498ef67381c3ccb459e403b032a6cd29c5",
+    "provider_ns": {
+      "eval_duration": 1362069000,
+      "load_duration": 6895344100,
+      "prompt_eval_duration": 335365000,
+      "total_duration": 8620711800
+    },
+    "request_bytes": 1063,
+    "request_sha256": "f4c51baee7c16f048a92017156818c0bf9c4cea1a6daf0510e3a2315b8c64fa4",
+    "response_sha256": "55650683c0301d443937b9ee3fcffc75c789797bceefc25f32d74a995e9c615b",
+    "result_sha256": "9386a561fbb30ba3f31023edb96f51afd825f78b6de460bf6d90156fe1926195",
+    "selection_sha256": "da62b2dd096b114ef9e71217757539701605f9c8ba19f045138745fe461a2937",
+    "semantics": "ollama.generate.native-template/v1",
+    "settings_sha256": "ddd0131174443b4cb9ea6ab5684c67e84977b30afa65315031293fc65d31ccf8",
+    "status": "COMPLETE",
+    "synthetic": false,
+    "task_sha256": "87beeac172af938a283c846f75c189fd319209faa18790e93e36328a672e9447",
+    "timeout": 200,
+    "timing": {
+      "generate_ns": 8636606700,
+      "preflight_ns": 162609300,
+      "prepare_ns": 412100
+    },
+    "usage": {
+      "cached_input": 0,
+      "input": 231,
+      "output": 33,
+      "reasoning": null,
+      "total": 264
+    }
+  }
+}

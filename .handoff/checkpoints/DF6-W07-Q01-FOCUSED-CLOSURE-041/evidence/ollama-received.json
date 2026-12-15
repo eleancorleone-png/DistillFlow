@@ -1,0 +1,6 @@
+{
+  "body_bytes": 1063,
+  "body_sha256": "f4c51baee7c16f048a92017156818c0bf9c4cea1a6daf0510e3a2315b8c64fa4",
+  "exact_utf8_body": "{\"format\":\"json\",\"keep_alive\":0,\"model\":\"qwen3:4b\",\"options\":{\"num_ctx\":4096,\"num_predict\":160,\"seed\":42,\"temperature\":0,\"top_k\":1},\"prompt\":\"--- orders.py (current, byte 0) ---\\nfrom inventory import available\\n\\n\\ndef can_fulfil(on_hand, held, quantity):\\n    return quantity > 0 and available(on_hand, held) > quantity\\n\\n--- inventory.py (current, byte 0) ---\\n\\\"\\\"\\\"Only stock above the two display units may be sold; selling all free stock is allowed.\\\"\\\"\\\"\\nDISPLAY_UNITS = 2\\n\\n\\ndef available(on_hand, held):\\n    return max(0, on_hand - held - DISPLAY_UNITS)\\n\\n--- Task ---\\nFix the boundary bug in can_fulfil using only one replacement for the > operator on available(...). Keep the positive quantity rule and honor the stock policy. Return ONLY a JSON object with exactly two keys: operator (one of >, >=, <, <=, ==, !=) and results (array of JSON booleans after the fix). Evaluate can_fulfil for positional arguments (6,1,3), (6,1,4), (2,1,0), (3,4,1), (8,0,1) in that order.\",\"raw\":false,\"shift\":false,\"stream\":false,\"think\":false,\"truncate\":false}",
+  "scope": "R41 synthetic inventory task only"
+}

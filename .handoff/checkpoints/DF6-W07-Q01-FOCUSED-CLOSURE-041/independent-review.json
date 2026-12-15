@@ -1,0 +1,23 @@
+{
+  "reviewer": "independent native Dot child",
+  "reviewed_product": "192ef0fa6a7359e7172ea19cfa5578972c197325",
+  "eight_dimensions": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "score": 87.5,
+  "disposition": "CONTINUE",
+  "actual_model_reasoning_quota": "UNVERIFIED",
+  "findings": [
+    "Required rejection of WAL/SHM/journal sidecars before SQLite open; satisfied in final source and negative test.",
+    "Same-host read-window nonce does not replace a native factory/connection identity.",
+    "Rehashed public synthetic raw Ollama request and response; no evidence splice/authority qualification; fixed grading failed.",
+    "Independently ran final Windows 6/6 and checked full log R40 subset plus 6."
+  ]
+}

@@ -286,3 +286,7 @@ Q04：已有实际控制对象绑定和无入口观察组件；三角色无桩�
 - [第十四轮：W07 全历史工程资产审计与 R15 最短关键路径](./DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/README.md) · [冻结逐条映射](./DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/frozen-acceptance-matrix.json) · [不得重建](./DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/no-rebuild-list.json) · [原机接续](./DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/original-host-resume-plan.md)。保留 R13 产品版本未改；FILE 三端口已有不同验证深度，余正式正计数交接、真实角色和同次原证；Q04 不重造七个上层 ABI，不将不同旧负链接符号相加，权威谱系未知时不登记或重试。无原机动作、未增冻结验收关闭项。
 
 - [第十五轮：冻结最短路径的实际整改](./DF6-W07-CLOUD-ACCELERATION-015/README.md) · [源码增量](./DF6-W07-CLOUD-ACCELERATION-015/engineering-delta.json) · [原机接续](./DF6-W07-CLOUD-ACCELERATION-015/original-host-resume-plan.md)。最终固定 DEV `b0463459e1d58c4a827aaae78fa08f6f7125cd1f`，FILE `0a609e5611d34e38864b020a61e65300d221607a`。Windows 最终 24/24，Linux 同版 28 组；FILE 正值候选、Q04 握手合链与隔离提供、Q02 事前隔离预算、Q01 精确 VFS、RT 原始属性及共享只读接续已验证相应范围。Q04 历史仍 UNKNOWN，原机和正式权限未动，关闭冻结验收 0。
+
+## R41 · Q01 单点验证
+
+[现行接续](./DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md) · 产品 `192ef0fa6a7359e7172ea19cfa5578972c197325`。原机账本读窗与真实本地用量均为限定证据，不是同次独立计量。Q01 HOLD；备选契约未生效，正式验收新增 0。其他线路暂停且状态不动，不启动 W08。

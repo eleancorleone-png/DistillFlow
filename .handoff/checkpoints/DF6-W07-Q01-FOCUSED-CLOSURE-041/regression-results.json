@@ -1,0 +1,33 @@
+{
+  "native_windows": true,
+  "python_pass": 318,
+  "python_total": 318,
+  "unique_ids": 298,
+  "r40_coverage": [
+    312,
+    292
+  ],
+  "r40_multiset_missing": 0,
+  "new_executions": 6,
+  "cold_targeted_pass": 6,
+  "r37_to_r40_overlay_blob_verified": 33,
+  "historical_rt": "R40 retained evidence; unchanged and not re-executed this Q01-only round",
+  "first_failures": {
+    "sqlite_cleanup": "6305a384f6254a8a72d234b2143681c4b46895a948bb299315b86356499dbccc",
+    "same_process_test": "cc6c695e0bbcfeeb6cf54831053543ef6b27f1f85b728fd89a2acd1d748fdec0",
+    "ollama_predispatch": "2f2fa68778dbdb8720de6f72b73304bdd17e0a5e8e44f01a2e6debb90aa21a84",
+    "explanations": [
+      "Windows cleanup WinError 32: Python connection context did not close; explicitly closed.",
+      "Initial same-process probe could not establish interprocess denial; corrected to independent process attempting actual transaction/update, blocked with OperationalError; no precise first lock attribution.",
+      "Ollama observer HTTPConnection needed closing() before request. Initial admitted body had no model dispatch (REJECTED/0); corrected isolated invocation completed exactly once."
+    ]
+  },
+  "files": {
+    "evidence/ollama-approved.json": "152b562faa1cc8244bdfcf3ff030f8b075d164e190976269574c63cf92cb8396",
+    "evidence/ollama-received.json": "63f9dc480e52c3cf4d39f9a53062fca5599a9b7fd29c1d7c1e476f8c473349a7",
+    "evidence/ollama-upstream.json": "85149f0a7cd0e2922da95c0d88cbbc3df248f3eb3347bccbceef9539fef912fd",
+    "evidence/ollama-result.json": "3b47c71c07225a13bee84125d3ae64b371521367b104795061c8506bed0a7d04",
+    "evidence/r41-targeted.txt": "fd912672a1426d33e517bcf3374c006be7f77ad0e486e31a29171e2e083967b8",
+    "evidence/r41-full.txt": "588147256e68051dec82d4e4154a554897c5bd0e21bc69ec5ab1153e9e80286b"
+  }
+}
