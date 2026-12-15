@@ -1,0 +1,74 @@
+{
+  "exact_r18_replayed_now": true,
+  "exact_r18_groups": 31,
+  "final_unique_source_pair": {
+    "dev": "c94b1f563f46c1103775b8c38c8d9a8ea67769e5",
+    "file": "eea2a294b13fe58408961512c99c6a9ccff0d460",
+    "manifest_sha256": "d4c1710badff05433c8bf487b19937bbf4aba9fb99ea1118e1dbc1fd0b3527d4",
+    "dev_files": 191,
+    "file_files": 61,
+    "w06_commit": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "w06_tree": "3e1853c615883903cfbd83a430e933c801635596"
+  },
+  "actual_original_windows_final": {
+    "status": "passed_synthetic_only",
+    "matched_group_names_and_counts": true,
+    "base_groups": 31,
+    "additional_groups": [
+      "FILE_B23_E2",
+      "FILE_R22_B16",
+      "FILE_R22_loan",
+      "test_context_state_r23.py",
+      "test_held_read_r20.py",
+      "test_observe_finished_fixture_r20.py",
+      "test_personal_read_r19.py",
+      "test_selected_native_context_r22.py",
+      "test_workspace_selection_r21.py"
+    ],
+    "receipt": "combined-final.json",
+    "strict_verifier": "combined-receipt-verified.json",
+    "B23_dll_sha256": "4b236cedda364e3587b2a4633cecd756b483f023219dde1b3b52eece07818fc7"
+  },
+  "failures_and_corrections": [
+    {
+      "stage": "direct retained E2",
+      "result": "six-case first run one assertion failed",
+      "reason": "fixture used local transactor, which moved producer cursor; the assertion expected the separate receiver fixture cursor",
+      "fix": "use actual separate ordinary receiver and re-run 7 cases; no production behavior relaxed"
+    },
+    {
+      "stage": "combined-first",
+      "receipt": "combined-first-fail.json",
+      "reason": "original close-only fixture did not model new granted-read check on synthetic handle",
+      "fix": "mock the exact read-only check and assert it was invoked before duplicated-handle close; retain live R22 rights group"
+    },
+    {
+      "stage": "combined-second",
+      "receipt": "combined-second-partial.json",
+      "reason": "runner typed W06 revision with 39 hex digits, rejected real exact checkout after 31 plus FILE extras",
+      "underlying_groups": 31,
+      "fix": "pin full exact W06 revision and exact tree; rerun instead of treating partial envelope as pass"
+    },
+    {
+      "stage": "Q02 direct",
+      "reason": "cold review found ambiguous early close exception/cancellation; original fixture results kept at their actual scope",
+      "fix": "structured HOLD for unknown early close while leaving in-flight cancellation visible; final actual fixture included"
+    }
+  ],
+  "not_run": [
+    {
+      "item": "Old FILE C++ full release build",
+      "reason": "legacy fixed private header absent; R23 validates new opt-in B23 custody path only"
+    },
+    {
+      "item": "Q04 R21 standalone native cursor rebuild or actual NC05/Candidate",
+      "reason": "no new candidate source/authority in that lane; unchanged pure synthetic Q04 groups in the full suite ran"
+    },
+    {
+      "item": "Genuine production role commissioning, real capture and final acceptance",
+      "reason": "independent real inputs and roles not verified, no effects authorized by fixture replies"
+    }
+  ],
+  "count_is_groups_not_unique_cases": true,
+  "formal_closed": 0
+}

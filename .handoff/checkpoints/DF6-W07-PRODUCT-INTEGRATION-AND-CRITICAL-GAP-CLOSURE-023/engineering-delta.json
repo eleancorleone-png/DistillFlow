@@ -1,0 +1,33 @@
+{
+  "baseline": "50960c032316fb6c6b6e44405953fbaae2754c13",
+  "final_source_pair": {
+    "dev": "c94b1f563f46c1103775b8c38c8d9a8ea67769e5",
+    "file": "eea2a294b13fe58408961512c99c6a9ccff0d460"
+  },
+  "manifest_sha256": "d4c1710badff05433c8bf487b19937bbf4aba9fb99ea1118e1dbc1fd0b3527d4",
+  "new_source_pins": {
+    "file_E2_core": [
+      "c9f86a72ea20a01d51ec085d2d966ba497ac350d379d42f5ac089316713bcc40",
+      "570bd304b80907b9abd140084315f9f8a012174f83fd0cf572871b55214db53f",
+      "09c4e35987da3cebcfb0fb4d2976cbca9700501a34d6ea6e780eef9d3882a861",
+      "d8af45d9d7c5b6b640d218cd9bbc75c36fbf1e1bd1101d749d143bfde5eaa463"
+    ],
+    "file_native_DLL_combination": "4b236cedda364e3587b2a4633cecd756b483f023219dde1b3b52eece07818fc7"
+  },
+  "integration_keys": [
+    "FILE_B23_into_retained_E2",
+    "Q02_into_W06_State_attachment"
+  ],
+  "what_was_resolved": [
+    "code seam B23 to existing E2 (only one reader)",
+    "W06 selected content data consumer",
+    "combined replay manifests/old fixture and W06 exact gate corrected"
+  ],
+  "what_remains": [
+    "real FILE three-port commissioning and positive post-STOP evidence",
+    "actual protected Q04 provider/release, new trust roots and recovery, historical UNKNOWN remains",
+    "live Q02 independent protection and full product context outside one explicit selected range, Personal draft adoption",
+    "current same-version Q01/RT prerequisites and real acceptance evidence"
+  ],
+  "none_of_tracked_26_closed": true
+}

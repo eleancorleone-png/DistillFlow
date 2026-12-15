@@ -1,6 +1,10 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前接续：R22，分支 personal/w07-r22-critical-path** · [固定结果](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/README.md) · [原机接续](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/original-host-resume.md) · [21+5 项状态](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/remaining-engineering-gaps.json)。
+**当前接续：R23，分支 personal/w07-r23-product-integration** · [固定结果](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/README.md) · [原机复现](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/original-host-resume.md) · [21+5 项状态](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/remaining-engineering-gaps.json)。
+
+FILE B23 接入已有 E2 保管并在签名夹具下验证同摘要；Q02 进入 W06 既有 State CAS 附加。原机固定组合 31+9 分组通过，未部署真角色。Q04 历史保持 UNKNOWN/HOLD，旧 Q02 未变，正式验收新增 0。
+
+**历史接续：R22，分支 personal/w07-r22-critical-path** · [固定结果](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/README.md) · [原机接续](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/original-host-resume.md) · [21+5 项状态](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/remaining-engineering-gaps.json)。
 
 R22 核对真实 Windows 借柄授予权并接入 FILE 原件保管，原机普通夹具与现有跨进程回归已验证。真实部署、独立资格及正式验收以 R22 台账为准，不可从测试结果直接升级。
 

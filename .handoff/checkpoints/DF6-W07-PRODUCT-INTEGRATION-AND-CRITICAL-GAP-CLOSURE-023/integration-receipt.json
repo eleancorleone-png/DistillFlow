@@ -1,0 +1,44 @@
+{
+  "task": "DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023",
+  "prior": "50960c032316fb6c6b6e44405953fbaae2754c13",
+  "integrated_source_pair": {
+    "dev": "c94b1f563f46c1103775b8c38c8d9a8ea67769e5",
+    "file": "eea2a294b13fe58408961512c99c6a9ccff0d460"
+  },
+  "manifest_sha256": "d4c1710badff05433c8bf487b19937bbf4aba9fb99ea1118e1dbc1fd0b3527d4",
+  "newly_connected_product_software_paths": 2,
+  "newly_installed_genuine_production_paths": 0,
+  "paths": [
+    {
+      "id": "FILE_B23_into_retained_E2",
+      "status": "INTEGRATED_VERIFIED_ORIGINAL_ISOLATED",
+      "code_subgap_closed": "existing custody can run its one original read via native original decoder with full 32-byte pins and current phases",
+      "role_truth_not_claimed": true
+    },
+    {
+      "id": "Q02_into_W06_State_attachment",
+      "status": "INTEGRATED_VERIFIED_ORIGINAL_ISOLATED",
+      "code_subgap_closed": "selected ordinary context now enters actual W06 project fixture CAS artifact command",
+      "old_scope_unchanged": true
+    }
+  ],
+  "independently_qualified": 0,
+  "visible_tracked_gaps_closed": 0,
+  "formal_closed": 0,
+  "current_role_provider": "NOT_COMMISSIONED",
+  "old_Q02": "HOLD_NOT_ARMABLE",
+  "old_Q04": "UNKNOWN/HOLD",
+  "personal_drafts": "not adopted",
+  "legacy_FILE_C1083": "not closed",
+  "real_etw_or_send_or_slot_action": false,
+  "source_docs": "product-integration.md",
+  "final_receipt": "combined-final.json",
+  "strict_receipt_guard": "combined-receipt-verified.json",
+  "native_agents": {
+    "request": "GPT-6.3 Astra Extra High (reused seats)",
+    "actual_model": "UNVERIFIED",
+    "actual_reasoning": "UNVERIFIED",
+    "backend": "UNVERIFIED",
+    "billing": "UNVERIFIED"
+  }
+}

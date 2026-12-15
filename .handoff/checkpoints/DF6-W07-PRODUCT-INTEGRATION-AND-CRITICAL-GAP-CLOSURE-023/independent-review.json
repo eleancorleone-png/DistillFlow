@@ -1,0 +1,31 @@
+{
+  "reviewer": "code-independent native cold review",
+  "status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SOFTWARE_INTEGRATION_AND_COMBINED_FIXTURES",
+  "r18_current_receipt_sha256": "33271c3e02750e682d7164e44297e847c08f93bdd13cdba3d2e2d5638f836fd6",
+  "combined_receipt_sha256": "de864c3e92413567896187b195a48a41970b8e8207662d23d533a4a621a8fdea",
+  "manifest": "d4c1710badff05433c8bf487b19937bbf4aba9fb99ea1118e1dbc1fd0b3527d4",
+  "cold_review_scores": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "verdict": "CONTINUE",
+  "independently_qualified": 0,
+  "formal_closed": 0,
+  "caveats": [
+    "B23 phase-guard provider and protected signing roots must be externally authenticated; fixture callback is not a genuine role. Instance-only gating does not prove persistent no-replay.",
+    "Q02 actual State CAS artifact path is a fixture application consumer; a stale epoch prevents attachment, not a retroactive undo of already-read ordinary bytes.",
+    "Two failures preserved and security checks retained. Supplemental actual receipt validator applies strictly before conclusions."
+  ],
+  "owner_external": {
+    "R20": 83.75,
+    "R21": 76.25,
+    "R22": 78.75,
+    "R23": "not observed"
+  }
+}

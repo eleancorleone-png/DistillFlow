@@ -1,0 +1,214 @@
+{
+  "task": "DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023",
+  "baseline": "50960c032316fb6c6b6e44405953fbaae2754c13",
+  "tracked21_plus_draft5": 26,
+  "closed_tracked": 0,
+  "formal_closed": 0,
+  "original_21": [
+    {
+      "id": "D-COMMON-ROLE",
+      "scope": "COMMON",
+      "r22": "PRODUCT_COMPONENT_INTEGRATED_NO_DEPLOYMENT",
+      "r23": "PRODUCT_INTERFACE_IMPLEMENTED_NOT_ROLE_DEPLOYMENT",
+      "remaining": "B23 原件读的受许可固定 DLL 和三阶段回调完成，供实际已有独立端对接。真实独立身份、认可权威及受保护恢复仍缺。无需重请 Owner 工程许可。",
+      "closed": false
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "scope": "COMMON",
+      "r22": "OPEN_UNCHANGED",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "既有三路 slot、租约串行和 UNKNOWN 保留；R22 未启动捕获或修改实际槽。",
+      "closed": false
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "scope": "COMMON",
+      "r22": "CANDIDATE_VERIFIED_ONLY",
+      "r23": "PRODUCT_SEAM_REVIEWED_GENUINE_EVIDENCE_OPEN",
+      "remaining": "原机隔离实际 E2 和程序调用链、严格已验证复审；真实独立原件、权威源和恢复证据未具备。",
+      "closed": false
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "scope": "COMMON",
+      "r22": "NOT_FORMALLY_ACCEPTED",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "工程授权已获得；正式技术条件与合格证据不足，不是等待重复批准。",
+      "closed": false
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "scope": "Q01",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "缺合法同版 q16/q15 现场工厂、guard、G16，历史分层不混用。",
+      "closed": false
+    },
+    {
+      "id": "F-Q01-SEND",
+      "scope": "Q01",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "无合法新独立计量和正式执行入口，不发包。",
+      "closed": false
+    },
+    {
+      "id": "H-Q02-F0",
+      "scope": "Q02",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "没有新旧范围 F0 合格源，不用 Personal 证据替代。",
+      "closed": false
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "scope": "Q02",
+      "r22": "CANDIDATE_ENTRY_INTEGRATED",
+      "r23": "PERSONAL_PRODUCT_CONSUMER_FIXTURE_ONLY",
+      "remaining": "真实 W06 State CAS 附加端工作，前后核项目权限；旧 Q02 原生准入仍 HOLD_NOT_ARMABLE，0.2/后继草案未生效。",
+      "closed": false
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "scope": "Q02",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "没有旧 Kernel-File/ETL 同次原始来源和独立终态。",
+      "closed": false
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "scope": "FILE",
+      "r22": "NOT_DEPLOYED",
+      "r23": "PARTIAL_PRODUCT_INTEGRATION_NOT_DEPLOYED",
+      "remaining": "B23 可接已有 E2 非孤立模块且完成版本化构建；实际三端口真实授权、保管、独立回读没有生产部署。",
+      "closed": false
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "scope": "FILE",
+      "r22": "INTEGRATED_PYTHON_SEAM_AND_NATIVE_B_VERIFIED",
+      "r23": "PARTIAL_PRODUCT_INTEGRATION_B23_E2",
+      "remaining": "旧 R3/STOP 绑定及 E2 三签不改；原机 B23→现有保管入口单读且同 bundle；真实同次租约/终态/正丢失和全程资格尚缺。",
+      "closed": false
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "scope": "FILE",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "没有同次独立正 LogBuffersLost，不追认旧零或合成正值。",
+      "closed": false
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "scope": "RT",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "原模式和真实控制/消费时间边界保留；没有新的合法可绑定入口。",
+      "closed": false
+    },
+    {
+      "id": "F-RT-LOSS",
+      "scope": "RT",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "没有合格自然排空与真实独立正 RealTimeBuffersLost。",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "无新增权威同谱系记录，A/B/C 分开；不追认、不重试。",
+      "closed": false
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "历史原机负链和原始 SDK 继续有效；未取得三角色无桩正链。 改动的独立读取组件完成 cl /c，历史正链状态不变。",
+      "closed": false
+    },
+    {
+      "id": "E-Q04-NC05",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "保护、发布、登记及当前授权真实条件不足未运行。",
+      "closed": false
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "没有前置的 NC05 与独立实际发布/执行身份。",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-V3",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "未取得经授权的实配 V3 保护和原件新证据。",
+      "closed": false
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "scope": "Q02",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "INHERITED_UNCHANGED",
+      "remaining": "旧原生边界不变；新 Personal 不能外推物理 I/O。",
+      "closed": false
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "scope": "Q04",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "r23": "NOT_DEPLOYED_SOFTWARE_AND_EXTERNAL_TRUST_OPEN",
+      "remaining": "需实现实际保护服务与完整发布接线；独立控制登记、保管、当前权威及有资格的发布根不可由测试代码制造。",
+      "closed": false
+    }
+  ],
+  "personal_5": [
+    {
+      "id": "Q02P-SCOPE",
+      "r22": "PARTIAL_ACTUAL_ENTRY_CANDIDATE",
+      "r23": "W06_ATTACHMENT_CONSUMER_INTEGRATED_CANDIDATE",
+      "remaining": "明确选定的一段原机返回内容进入同项目既有 State 命令；实际依赖索引、全工作区覆盖仍未证明，不替换任何已有整对象。",
+      "closed": false
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "r22": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r23": "CURRENT_W06_FIXTURE_CHECKS_ONLY",
+      "remaining": "原机验证错项目不读、换授权时代不入库，仍需真权限保护、独立观察、跨恢复持久防重以及新范围必要预算证明。",
+      "closed": false
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "r23": "DRAFT_UNADOPTED",
+      "remaining": "实际产品范围、正式 PRD 对照、独立复审及批准版本记录，旧案不追认",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "r23": "DRAFT_UNADOPTED",
+      "remaining": "真实全面作用图、无共享不可围栏副作用、每个接收点原子效应围栏与跨恢复持久",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "r23": "DRAFT_UNADOPTED",
+      "remaining": "B 合格后才提出激活精确 C 附款；旧未知和现有运行各门不更改",
+      "closed": false
+    }
+  ]
+}
