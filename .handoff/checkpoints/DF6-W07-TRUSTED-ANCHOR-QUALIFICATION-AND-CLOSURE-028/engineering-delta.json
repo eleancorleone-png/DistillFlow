@@ -1,0 +1,30 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+  "baseline": "2c087e571b08d80991686b13209c5bc191aa3b38",
+  "source": {
+    "DEV": "cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+    "FILE": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+    "W06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "manifest_sha256": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3",
+    "inputs": 291,
+    "no_source_delta": true
+  },
+  "revalidated": [
+    "Target dev-handoff tip; exact R27 entry file at pinned DEV; R27 dependency and scope records",
+    "First scoped read access failed; permitted read-only platform/TPM metadata obtained from original Windows",
+    "Compared TPM, separately administered state service and equivalent immature generic mechanisms against restore, identity and failure boundaries"
+  ],
+  "not_changed": [
+    "Product source or deployment",
+    "W07 contract or Personal adoption",
+    "Q01",
+    "Q02",
+    "Q04",
+    "RT"
+  ],
+  "gaps_tracked": 26,
+  "gaps_newly_closed": 0,
+  "formal_newly_accepted": 0,
+  "new_deployments": 0,
+  "new_independent_qualifications": 0
+}

@@ -1,0 +1,40 @@
+{
+  "native_Dot": [
+    {
+      "task": "TPM/Windows official evidence",
+      "request_model": "gpt-6.3-astra",
+      "request_effort": "xhigh",
+      "actual_model": "UNVERIFIED",
+      "actual_effort": "UNVERIFIED",
+      "backend_details": "UNVERIFIED",
+      "quota": "UNVERIFIED"
+    },
+    {
+      "task": "external alternatives and fail-closed scope",
+      "request_model": "gpt-6.3-astra",
+      "request_effort": "high",
+      "actual_model": "UNVERIFIED",
+      "actual_effort": "UNVERIFIED",
+      "backend_details": "UNVERIFIED",
+      "quota": "UNVERIFIED"
+    },
+    {
+      "task": "independent cold review",
+      "request_model": "gpt-6.3-astra",
+      "request_effort": "xhigh",
+      "actual_model": "UNVERIFIED",
+      "actual_effort": "UNVERIFIED",
+      "backend_details": "UNVERIFIED",
+      "quota": "UNVERIFIED"
+    }
+  ],
+  "Codex": {
+    "used": false,
+    "reason": "No qualified target or material software delta to implement; R27 real product entry remains reusable."
+  },
+  "Work": {
+    "used": false,
+    "reason": "Native research covered A/B/C; no separate incremental task."
+  },
+  "paid_service_provisioned": false
+}

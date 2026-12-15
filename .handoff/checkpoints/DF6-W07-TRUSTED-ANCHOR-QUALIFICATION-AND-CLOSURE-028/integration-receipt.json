@@ -1,0 +1,25 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+  "baseline": "2c087e571b08d80991686b13209c5bc191aa3b38",
+  "source": {
+    "DEV": "cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+    "FILE": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+    "W06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "manifest_sha256": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3",
+    "inputs": 291,
+    "no_source_delta": true
+  },
+  "disposition": "EXTERNAL_PREREQUISITE_PRECISELY_ESTABLISHED",
+  "real_original_windows_metadata_only": true,
+  "new_product_code": false,
+  "new_r27_adapter": false,
+  "real_qualified_integration": false,
+  "prototype_recovery_positive_not_performed": true,
+  "live_memory_unproven": true,
+  "gaps_tracked": 26,
+  "gaps_newly_closed": 0,
+  "formal_newly_accepted": 0,
+  "new_deployments": 0,
+  "new_independent_qualifications": 0,
+  "acceptance_note": "No real enrollment, approved project state allocation, live R27 qualification or restore run was performed."
+}

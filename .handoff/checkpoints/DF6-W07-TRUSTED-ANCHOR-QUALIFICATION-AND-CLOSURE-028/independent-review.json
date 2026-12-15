@@ -1,0 +1,39 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "xhigh"
+  },
+  "actual": {
+    "model": "UNVERIFIED",
+    "reasoning": "UNVERIFIED",
+    "quota": "UNVERIFIED"
+  },
+  "implemented_by_reviewer": false,
+  "result": "B_ONLY_BLOCKER_OPEN",
+  "scores": [
+    9,
+    9,
+    6,
+    8,
+    8,
+    7,
+    9,
+    9
+  ],
+  "total_100": 81.25,
+  "lifecycle": "WATCH",
+  "evidence": [
+    "Pinned R27 witness, channel and FILE entry; R26 signed reserve before delivered FILE",
+    "Pinned 224+67 manifest and combined-final: negative control two signed reservations, reads=0",
+    "TCG Part 1 37.2.6.5 non-ORDERLY/proper lineage; qualified metadata cannot distinguish physical/firmware/virtual separation",
+    "R28 original Windows public metadata only; no real co-restore, tests or writes; on-chain title indicates artifact was supported, not qualified"
+  ],
+  "conditions": [
+    "Reject re-created and uninitialized roots; enforce at independently governed witness before signing, not in client metadata",
+    "A local device does not by itself meet R27 role/topology boundaries",
+    "Personal read-only disables effects, including from legacy entrances; does not solve availability or qualify the anchor",
+    "The cold reviewer assessed the evidence and staged conclusions; final remote byte readback is separate."
+  ],
+  "comparison": "R28 more focused qualification; less product increment than R26/R27. No evidence attributing external constraints to model quality."
+}

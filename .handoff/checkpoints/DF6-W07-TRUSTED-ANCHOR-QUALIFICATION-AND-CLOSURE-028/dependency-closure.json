@@ -1,0 +1,18 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+  "disposition": "EXTERNAL_PREREQUISITE_PRECISELY_ESTABLISHED",
+  "main_blocker_closed": false,
+  "missing": "An actually provisioned project anchor whose current lineage and reservation state survive the defined application+witness rollback and whose reset/re-enrollment authority cannot be shared by that recovery.",
+  "ways": [
+    "Approved isolated project NV plus proof of Windows-supported roles, authentic enrollment and recovery/lifecycle boundaries",
+    "Or an independently administered existing durable service that can provide the same contract and truly pinned current authority"
+  ],
+  "deliver_next": [
+    "On first qualified input use R27 protected entry and live transport as-is",
+    "Run G4–G6 on disposable project state, retain failures and successes, cold-review",
+    "No speculative anchor adapter, extra fixture, system TPM setup, paid resource or Owner manual operation"
+  ],
+  "historical_unknown": "preserved",
+  "fallback": "R27 HOLD before effects while no live authority; Personal restricted scope only as unadopted alternative",
+  "potential_race": "An authenticated live witness is necessary but is not the independent anchor; R27 negative control still defines the open condition."
+}
