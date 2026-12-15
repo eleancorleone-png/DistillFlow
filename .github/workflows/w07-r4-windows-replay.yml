@@ -24,7 +24,7 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: bd7492da65e0e8e76cc8eea6bcb14d43e5475ef8
+          ref: b0463459e1d58c4a827aaae78fa08f6f7125cd1f
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
@@ -44,7 +44,7 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine '6c86b0a48c8bf4c4e9cad00ee80933c603036abe888dfb33c1c12f1917bb4128') {
+          if ($manifest -ine 'b9be62eb7b6ae7608743124e5090ba87ac481f90d70bcef4dd7795eb0276f51c') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse

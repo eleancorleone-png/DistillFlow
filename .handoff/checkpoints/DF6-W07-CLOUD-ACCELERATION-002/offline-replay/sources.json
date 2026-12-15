@@ -1,6 +1,6 @@
 {
   "dev": {
-    "commit": "bd7492da65e0e8e76cc8eea6bcb14d43e5475ef8",
+    "commit": "b0463459e1d58c4a827aaae78fa08f6f7125cd1f",
     "sha256": {
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/callback-tail-win.h": "29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h": "85c802143282c91d72d18524912567668fce39323c1b2c7f53f0c98c00e54008",
@@ -133,7 +133,7 @@
       ".handoff/model-tools/q04-controller-r15/channel_join_r15.inc": "73c324557c27aedc7984eebf4b41127ad7da9ff12003d7c041805769c03b5c94",
       ".handoff/model-tools/q04-controller-r15/inputs.json": "bff9d62a6f35c685ebe3a06b97f0eb8c0591c26b1d82d1d2f8c1bd39ea408565",
       ".handoff/model-tools/q04-controller-r15/peer_hold_r15.inc": "20a53c80ef6948f029b5ea8c5b3de6f7904c1707c4a63484831471503633b413",
-      ".handoff/model-tools/q04-controller-r15/run.py": "2684e7b0794f97871c122387d15c6877704c30ecc9458ca6e952c0442f20b752",
+      ".handoff/model-tools/q04-controller-r15/run.py": "68c34982ef609759c44645bba259a216bb1347916d023b66e1bda3239bcbf77c",
       ".handoff/model-tools/q04-controller-r15/slot_r15.c": "e71ff6b07bc9c5de127c1f566b8988f902558a6b09a4a6509c79793aaaf7f567",
       ".handoff/model-tools/q04-controller-r15/slot_r15.h": "d83cb20e7a862791dbb287f1c63296bc2cccd1592a73391450860bfc8132a2c2",
       ".handoff/model-tools/q04-controller-r15/synthetic.c": "4b8ea64d6be6b25202aed89db94b46211d98e968aef739e4a0a5e1d680b3654f",
@@ -163,7 +163,7 @@
       ".handoff/model-tools/q04-nc05-release-selector-r1/test_nc05_release.py": "2e6180ec9605e5b77c01d3b2b26fc4f551074139417c630e4930bfa50ce017c4",
       ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
     },
-    "tree": "d12d40ad7fbc2761dfae1c59f09c4ffa3cf69f6c"
+    "tree": "687b98b75a9fafa2c96dac8500c5699a62520dea"
   },
   "file": {
     "commit": "0a609e5611d34e38864b020a61e65300d221607a",
