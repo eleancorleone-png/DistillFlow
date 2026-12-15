@@ -1,0 +1,40 @@
+{
+  "task": "DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024",
+  "prior_archive": "1a1da5cb2b0fc6160cbb261f30a7761564ded867",
+  "fixed": {
+    "dev": "ded76d970e82a6ff8af6571ef9a2df34059cc29c",
+    "dev_tree": "2d6d389bb52460a5861d245b38ed861af13a134f",
+    "file": "66bd3c10e5f7c687abfb05e1e1d301a0041fa614",
+    "file_tree": "021c18837c5805dd4092f99ddf457e394382ff8a",
+    "w06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "manifest_sha256": "957aee456cee8fdd77669cd01766c3a5c071e5b676959e9f1e22256837128eec",
+    "preserved_prior_inputs": 252,
+    "dev_inputs": 201,
+    "file_inputs": 63
+  },
+  "outcome": {
+    "stage": "complete",
+    "original_windows_isolated_verified": true,
+    "python_sqlite": "3.45.1",
+    "artifact_sha256": {
+      "b23_dll": "f0075ccc6b10cd23eeb55354db3d1869edf575214da29bd0d8c25c5b83064f2c",
+      "q04_static": "fd4d2aad6edde70e9df5bfe2d0eb545615da69d6361f2dd4e28c8fe79b533cf1"
+    },
+    "historical_groups": 31,
+    "targeted_groups": 13,
+    "pin_unit_tests": 3,
+    "supplemental_strict_receipt_exit": 0,
+    "new_production_deployments": 0,
+    "new_independent_qualifications": 0,
+    "tracked_gaps_closed": 0,
+    "formal_acceptance_closed": 0
+  },
+  "qualifiers": {
+    "q02_personal": "P07-R24_DRAFT_UNADOPTED",
+    "q04_old": "UNKNOWN/HOLD",
+    "q04_release": "PARTIAL_SOFTWARE_ISOLATED",
+    "file": "SOFTWARE_READY_FOR_PROTECTED_BINDING_NOT_COMMISSIONED",
+    "real_etw_nc05_service_slot_or_send": false
+  },
+  "final_receipt_sha256": "89836b908a7c293de5d8748c68d6fa2a400cd0ebbde05912a0d663f5ad4602ed"
+}

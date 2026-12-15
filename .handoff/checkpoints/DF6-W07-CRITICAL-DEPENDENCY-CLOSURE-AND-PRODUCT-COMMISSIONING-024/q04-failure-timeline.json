@@ -1,0 +1,18 @@
+{
+  "first": {
+    "exception": "ValueError: include path",
+    "source": "run.py",
+    "cause": "Noncanonical temporary root compared against resolved include paths.",
+    "remedy": "Resolve temporary root before enforcing containment."
+  },
+  "second": {
+    "exception": "'fixture check 85 failed\\r\\n')",
+    "source": "test_custody_r24.c",
+    "cause": "Two test constants disagreed with pinned CP004 and R21 profile[28]/schedule[21] bytes; registration was refused as required.",
+    "remedy": "Corrected only fixture pins, no production changes."
+  },
+  "third": {
+    "status": "passed_synthetic_only",
+    "evidence": "q04-direct.json"
+  }
+}

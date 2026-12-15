@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R23 接续：personal/w07-r23-product-integration。** [固定结果](./checkpoints/DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。FILE B23→E2、Q02→W06 CAS 原机隔离组合验证；真实资格和验收不升格。
+**当前 W07 R24 接续：** [固定归档](./checkpoints/DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/README.md) · [26 项对账](./checkpoints/DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/remaining-engineering-gaps.json)。FILE 防重交接、Q04 两个保管端口、共享权限否决与 Q02 只读恢复均限已核实的隔离证据；正式验收未变。
+
+**历史 W07 R23 接续：personal/w07-r23-product-integration。** [固定结果](./checkpoints/DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。FILE B23→E2、Q02→W06 CAS 原机隔离组合验证；真实资格和验收不升格。
 
 **历史 W07 R22 接续：personal/w07-r22-critical-path。** [固定结果](./checkpoints/DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机实际只读借柄已接 FILE 保管路径，角色和正式验收状态以 R22 原件为准。
 

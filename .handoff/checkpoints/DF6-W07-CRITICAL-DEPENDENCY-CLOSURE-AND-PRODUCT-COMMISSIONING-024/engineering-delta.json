@@ -1,0 +1,29 @@
+{
+  "task": "DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024",
+  "software": {
+    "FILE": {
+      "entry": "file_delivery_r24.deliver_positive_once",
+      "change": "B23→E2 现有原生链加入预提交持久 SPENT；阶段拒绝/读后退出均不可在同一完整 journal 重做。真验证用原生 Ed25519，夹具签名与角色只在隔离环境。",
+      "remaining": "真实有时序当前授权与撤销、独立签发/原件保管/观察、防独立存储回滚、固定发布环境及同次正式证据。"
+    },
+    "Q04": {
+      "entry": "两个冻结 custody 读租借获得/复核符号",
+      "change": "签名绑定一次挑战、阶段、主体、对象、发布、wire、当前租借；保持现有 CP004/R21 核验链，使用固定 Sodium；实际 MSVC 编译、静态库及隔离链接。",
+      "remaining": "真实 broker、发布策略、registrar 核准公钥及控制端借用/当前复核；完整三角色无桩发布链；旧历史 UNKNOWN/HOLD。"
+    },
+    "Q02": {
+      "entry": "context_reconcile_r24.reconcile_attachment",
+      "change": "片段提交丢回复时绑定活动代次、历史授权 epoch、精确命令/CAS、同次终态与字节；只读核实，不重读源、不重发。",
+      "remaining": "可信恢复与外部态、防回滚、完整入口覆盖和 Personal 版本决议。"
+    },
+    "COMMON": {
+      "entry": "held_policy_r24.project_held_policy/veto_mutation",
+      "change": "在同一持有对象现行 owner/DACL 和实际 TokenPin 上使用 Authz 库投影描述符可授予权，作为支持选择的单向拒绝步骤；与真实句柄当前授予权分列。",
+      "remaining": "不创建或登记真实独立角色，不把负向 veto 当合格正向授权。"
+    }
+  },
+  "new_production_deployments": 0,
+  "new_independent_qualifications": 0,
+  "tracked_gaps_closed": 0,
+  "formal_acceptances_closed": 0
+}

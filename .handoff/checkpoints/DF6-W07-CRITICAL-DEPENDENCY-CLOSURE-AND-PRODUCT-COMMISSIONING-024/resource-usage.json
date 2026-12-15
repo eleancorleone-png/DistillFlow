@@ -1,0 +1,65 @@
+{
+  "round": "R24",
+  "codex": {
+    "project_discovery": true,
+    "engineering_tasks_started": 0,
+    "engineering_contribution": "none"
+  },
+  "work": {
+    "engineering_tasks_started": 0,
+    "engineering_contribution": "none"
+  },
+  "standalone_paid_tasks": 0,
+  "native_dot": [
+    {
+      "seat": "S01",
+      "actual_work": "FILE native delivery & recovery",
+      "requested": [
+        "gpt-6.3-astra",
+        "xhigh"
+      ]
+    },
+    {
+      "seat": "S02",
+      "actual_work": "Windows Authz evidence projection",
+      "requested": [
+        "gpt-6.3-astra",
+        "xhigh"
+      ]
+    },
+    {
+      "seat": "S03",
+      "actual_work": "Q04 custody ABI code and native isolated link",
+      "requested": [
+        "gpt-6.3-astra",
+        "xhigh"
+      ]
+    },
+    {
+      "seat": "S04",
+      "actual_work": "Q02 W06 read-only recovery and draft",
+      "requested": [
+        "gpt-6.3-astra",
+        "xhigh"
+      ]
+    },
+    {
+      "seat": "S05",
+      "actual_work": "same-version evidence review",
+      "requested": [
+        "reused native seat",
+        "UNVERIFIED"
+      ]
+    },
+    {
+      "seat": "S06/IR",
+      "actual_work": "Independent code and evidence cold review",
+      "requested": [
+        "gpt-6.3-astra",
+        "xhigh"
+      ]
+    }
+  ],
+  "actual_native_model_reasoning_backend_quota": "UNVERIFIED",
+  "method": "Native seats delivered pinned code and Windows tests; no independently measurable Codex/Work implementation effect."
+}
