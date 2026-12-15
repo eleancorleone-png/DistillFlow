@@ -9,7 +9,7 @@ def arm(idx, name, total, count, quality=True):
              "cached_input": count, "uncached_input":total-count}
     return {"sequence":idx,"id":"test","arm":name,"quality_pass":quality,
             "started_utc":"2026-12-15T19:00:00+00:00","finished_utc":"2026-12-15T19:00:02+00:00",
-            "receipt":{"status":"COMPLETE","usage":usage,"priced_cny":{
+            "receipt":{"status":"COMPLETE","finish":"stop","usage":usage,"priced_cny":{
                 "off_peak":format(_price("deepseek-v4-pro",usage)/2_000_000_000,".9f")}}}
 
 PLAN={"public_tasks":[{"id":"test","order":["original","optimized"]}]}
@@ -32,6 +32,13 @@ class Report(unittest.TestCase):
         self.assertEqual(result["equal_quality_pairs"],0)
         self.assertIsNone(result["pairs"][0]["saved_tokens"])
         self.assertIsNone(result["pairs"][0]["saved_by_offpeak_tariff_estimate_cny"])
+
+    def test_stop_required_even_if_quality_claimed_true(self):
+        truncated=arm(2,"optimized",1000,0)
+        truncated["receipt"]["finish"]="length"
+        result=evaluate(PLAN,[arm(1,"original",2000,1900),truncated])
+        self.assertFalse(result["pairs"][0]["equal_quality_gate"])
+        self.assertIsNone(result["pairs"][0]["saved_tokens"])
 
     def test_keeps_missing_arm_and_rejects_wrong_order(self):
         result=evaluate(PLAN,[arm(1,"original",2000,1900)])

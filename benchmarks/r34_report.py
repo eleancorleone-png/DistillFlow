@@ -39,7 +39,8 @@ def evaluate(plan, rows):
     for case in plan["public_tasks"]:
         arms = [index.get((case["id"], arm), {}) for arm in ("original","optimized")]
         use = [_exact_usage(row) for row in arms]
-        eligible = all(u is not None and row.get("quality_pass") is True for u,row in zip(use,arms))
+        eligible = all(u is not None and row.get("quality_pass") is True
+                       and row["receipt"].get("finish") == "stop" for u,row in zip(use,arms))
         delta = (dict((k,use[0][k]-use[1][k]) for k in use[0]) if eligible else None)
         cost = None
         if eligible:
