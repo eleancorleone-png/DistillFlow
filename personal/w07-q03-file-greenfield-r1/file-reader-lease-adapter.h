@@ -33,7 +33,8 @@ class IdentityBoundFilePorts {
     static bool bind(void* ctx,HANDLE h,const Req& r,Lease& l) noexcept {
         auto& s=*static_cast<IdentityBoundFilePorts*>(ctx);
         Lease proposed{};
-        if(!s.local() || !s.upstream_.bind_fresh_reader_lease(s.upstream_.context,h,r,proposed) ||
+        if(!h || h==INVALID_HANDLE_VALUE || !s.local() ||
+           !s.upstream_.bind_fresh_reader_lease(s.upstream_.context,h,r,proposed) ||
            proposed.original!=h || !s.on_lease(proposed)) return false;
         l=proposed;
         return true;

@@ -40,7 +40,12 @@ int main(){
     if(g.bind_fresh_reader_lease(g.context,tag,r,l)) return 4;
     u.l.observer_sid_bytes=static_cast<DWORD>(own.size);
     std::memcpy(u.l.observer_sid,own.data,own.size);
-    if(g.bind_fresh_reader_lease(g.context,nullptr,r,l) || !g.bind_fresh_reader_lease(g.context,tag,r,l)) return 5;
+    const auto before_invalid=u.calls;
+    const auto original_before=l.original;
+    if(g.bind_fresh_reader_lease(g.context,nullptr,r,l) ||
+       g.bind_fresh_reader_lease(g.context,INVALID_HANDLE_VALUE,r,l) ||
+       u.calls!=before_invalid || l.original!=original_before) return 5;
+    if(!g.bind_fresh_reader_lease(g.context,tag,r,l) || u.calls!=before_invalid+1) return 13;
     r.attempt[0]=1; r.session_generation[0]=2;
     r.expected_original.id.VolumeSerialNumber=7; r.expected_original.id.FileId.Identifier[0]=8;
     r.expected_original.bytes=9; r.expected_original.digest[0]=3;
