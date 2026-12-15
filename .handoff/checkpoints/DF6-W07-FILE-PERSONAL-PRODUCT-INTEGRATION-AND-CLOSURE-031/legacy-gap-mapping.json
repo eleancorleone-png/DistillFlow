@@ -1,0 +1,165 @@
+{
+  "task": "DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031",
+  "base": "c52cba1dc9ccb43d22d9704efc57815237b2a17b",
+  "tracked": 26,
+  "historical_closed_delta": 0,
+  "scope_rule": "History preserved, not a denominator of current Personal FILE acceptance.",
+  "items": [
+    {
+      "id": "D-COMMON-ROLE",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "legacy_closed": false,
+      "current_file_scope": "ENHANCED_ONLY_FOR_INDEPENDENT_FILE_AUTHORITY_OTHER_LANES_UNCHANGED"
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "legacy_closed": false,
+      "current_file_scope": "INDEPENDENT_PRODUCT_REVIEW_REQUIRED_ENHANCED_RESTORE_REMAINS_OPEN"
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "F-Q01-SEND",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "H-Q02-F0",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "legacy_closed": false,
+      "current_file_scope": "ENHANCED_RETAINED_FOR_NATIVE_ROLES"
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "legacy_closed": false,
+      "current_file_scope": "SUPERSEDED_FOR_PERSONAL_CUSTODY_NOT_NATIVE"
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "legacy_closed": false,
+      "current_file_scope": "ENHANCED_NATIVE_MEASUREMENT_RETAINED_NOT_APPLICABLE_TO_FILE_DELIVERY"
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "F-RT-LOSS",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "E-Q04-NC05",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "H-Q04-V3",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "Q02P-SCOPE",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "r30": "INHERITED_UNCHANGED",
+      "legacy_closed": false,
+      "current_file_scope": "INHERITED_NO_R31_SCOPE_CHANGE"
+    }
+  ]
+}

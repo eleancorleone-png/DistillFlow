@@ -1,0 +1,42 @@
+{
+  "result": "PASS_CURRENT_FILE_PERSONAL_SDK_CONTRACT",
+  "target_product_commit": "c3bf6b7d7e2dbf9c2c5d3753a4774e6247f8150c",
+  "actual_package_sha256": "31af9bd0677b5985a68ad4dcacfa016c913717ef5b70484978f261de02895d78",
+  "requested_model": "gpt-6.3-astra",
+  "requested_effort": "xhigh",
+  "actual_model_effort_quota": "UNVERIFIED",
+  "role_in_implementation": false,
+  "raw": {
+    "first": {
+      "path": "cold/result-01.jsonl",
+      "sha256": "6bedf3e1d9d6a1973654eed38901560ec68e132d705900779e29637eb7a57cea"
+    },
+    "final": {
+      "path": "cold/result-03.jsonl",
+      "sha256": "522e06a4d1660a8e1ade81da55c6414e7b9e4751bb26964a8c7ef9d1f206496d"
+    },
+    "script": {
+      "path": "cold/review-02.py",
+      "sha256": "516e4c20f7733bdbbc0c607e34db41395a43d796c6d5e3bd4a5d3fa5b67b5ce5"
+    }
+  },
+  "evidence": [
+    "Package-only original Windows deployment of SDK bits; no .handoff/import fallback",
+    "Three concurrent calls one successful effect; exact 1,050,373 B verified independently after origin removed and lost reply",
+    "Isolated W06 State projection 126,092 B and exact one CAS; intended backup visibility vs ordinary export",
+    "After correction, read-only, authorization and topology rejection cases zero unauthorized BLOB or source reads; invalid Unicode alias rejected",
+    "Native ETW / Token / W07 whole qualification not reached"
+  ],
+  "cold_eight": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "total_100": 88.75,
+  "status": "CONTINUE"
+}

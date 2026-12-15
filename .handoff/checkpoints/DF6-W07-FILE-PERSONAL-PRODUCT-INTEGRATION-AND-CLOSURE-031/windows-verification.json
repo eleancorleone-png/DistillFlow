@@ -1,0 +1,49 @@
+{
+  "windows_build": 22631,
+  "python": "3.11.9",
+  "sqlite": "3.45.1",
+  "compileall_exit": 0,
+  "actual_native_calls": "unchanged R30 Win32 via ctypes; not a native executable link",
+  "baseline": {
+    "full_tests": 140,
+    "passed": 138,
+    "error": "Two W02 SQLite handles not closed at teardown WinError32"
+  },
+  "isolated_codex_product_first": {
+    "tests": 13,
+    "passed": 13,
+    "not_covering_cold_approval_flaw": true
+  },
+  "first_combined": {
+    "tests": 159,
+    "passed": 158,
+    "failure": "Expected personal_scope_mismatch; safe scope validation restored without reading custody bytes"
+  },
+  "fixed": {
+    "full_tests": 159,
+    "pass": 159,
+    "exit": 0,
+    "native_notes": [
+      "Ran 159 tests in 9.182s",
+      "OK",
+      "PIN tests\\test_personal_state_grant_order.py e94327f5c6f51acec5118ee3fde9f24f4a954e6198867ec7bae890530757a489",
+      "PIN distillflow\\state.py 9df36aadb9d38ec1cf777c5e7fa2071e53508fcfefbea9f6de572675de16932d"
+    ]
+  },
+  "original_windows_root_smoke": {
+    "build": 22631,
+    "sqlite": "3.45.1",
+    "verified_bytes": 182205,
+    "sha256": "5b8a26605628c75ca4a4807c8c19f9475ec92f79f9a6adf2a1f6730c560c4e3b",
+    "status": "DELIVERED",
+    "measurement_qualified": false,
+    "coverage": "UNKNOWN",
+    "LogBuffersLost": null,
+    "origin_removed": true,
+    "state_revision": 1,
+    "copy_authority": "synthetic_fixture_only",
+    "reconciled": true
+  },
+  "cold_final": "cold/result-03.jsonl",
+  "unrelated_dev_historical_not_rerun": "31+24+3 preserved and distinct from actually run W06 suite"
+}

@@ -1,0 +1,20 @@
+{
+  "w06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "windows_build": 22631,
+  "interpreted_exit": 1,
+  "tests": 140,
+  "passed": 138,
+  "errors": [
+    {
+      "test": "test_W02_remediation.RecoveryR1.test_tampered_materialized_and_unregistered_clone",
+      "phase": "tearDown",
+      "error": "WinError 32"
+    },
+    {
+      "test": "test_state_recovery.TestW02.test_fence_clone_and_stale_physical_copy",
+      "phase": "tearDown",
+      "error": "WinError 32"
+    }
+  ],
+  "receipt_scope": "fresh baseline original Windows process, not inherited DEV 31+24+3"
+}
