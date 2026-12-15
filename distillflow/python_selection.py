@@ -10,7 +10,7 @@ import builtins
 import re
 import symtable
 
-from .context_selection import select_context
+from .context_selection import _select_from_rows
 from .local_context import LocalContext
 
 
@@ -109,7 +109,14 @@ def select_python_context(view, *, allowed, roots, required=(), task=""):
     Uncertainty returns the authorized original; invalid scope is refused.
     Results retain caller order for stable prompt prefixes, not cache claims.
     """
-    if (type(view) is not LocalContext or type(allowed) is not tuple
+    if type(view) is not LocalContext:
+        raise ValueError("SELECTION_SCOPE")
+    _validate_plan(allowed, roots, required, task)
+    return _plan_catalog(_catalog_index(view, allowed), allowed, roots, required, task)
+
+
+def _validate_plan(allowed, roots, required, task):
+    if (type(allowed) is not tuple
             or not 1 <= len(allowed) <= 8 or any(type(x) is not str for x in allowed)
             or len(set(allowed)) != len(allowed) or type(roots) is not tuple
             or not 1 <= len(roots) <= 64 or type(required) is not tuple
@@ -119,31 +126,44 @@ def select_python_context(view, *, allowed, roots, required=(), task=""):
     if any(type(r) is not tuple or len(r) != 2 or type(r[0]) is not str
            or r[0] not in allowed or type(r[1]) is not str or not r[1] for r in roots):
         raise ValueError("ROOT_SCOPE")
+
+
+def _catalog_index(view, allowed):
     rows = {label: view.find(label=label)["rows"][0] for label in allowed}
     full = tuple((n, 0, rows[n]["current"]["snapshot_bytes"]) for n in allowed)
     if any(not n for _, _, n in full):
         raise ValueError("EMPTY_SNAPSHOT")
 
-    def fallback(reason):
-        return dict(original=full, optimized=full, fallback_reason=reason, dependencies={})
-
     if any("/" in n or n == "__init__.py" for n in allowed):
-        return fallback("PACKAGE_SCOPE")
+        return dict(rows=rows, reason="PACKAGE_SCOPE")
     if any(row["syntax"] != "TOP_LEVEL_SYNTAX_ONLY" for row in rows.values()):
-        return fallback("INCOMPLETE_SYNTAX")
+        return dict(rows=rows, reason="INCOMPLETE_SYNTAX")
     try:
         graph = {label: _analyze(view.read(label, offset=0, length=length)["data"])
                  for label, _, length in full}
     except _Uncertain as e:
-        return fallback(str(e))
+        return dict(rows=rows, reason=str(e))
     except (SyntaxError, ValueError, RecursionError, OverflowError):
-        return fallback("UNSUPPORTED_SYNTAX")
+        return dict(rows=rows, reason="UNSUPPORTED_SYNTAX")
     dependencies = {}
     for label, (_, imports) in graph.items():
         for dep, symbol in imports:
             if dep not in graph or (symbol is not None and symbol not in graph[dep][0]):
-                return fallback("UNRESOLVED_IMPORT")
+                return dict(rows=rows, reason="UNRESOLVED_IMPORT")
         dependencies[label] = tuple(n for n in allowed if any(d == n for d, _ in imports))
+    return dict(rows=rows, reason=None, dependencies=dependencies)
+
+
+def _plan_catalog(index, allowed, roots, required, task):
+    rows = index["rows"]
+    full = tuple((n, 0, rows[n]["current"]["snapshot_bytes"]) for n in allowed)
+
+    def fallback(reason):
+        return dict(original=full, optimized=full, fallback_reason=reason, dependencies={})
+
+    if index["reason"]:
+        return fallback(index["reason"])
+    dependencies = index["dependencies"]
     # Recognize whole explicit paths using ASCII boundaries. Unicode word
     # boundaries miss e.g. CJK prose directly adjacent to an approved label.
     path_ref = (r"(?<![A-Za-z0-9_./\\-])(?:[A-Za-z]:)?[/\\]?"
@@ -156,6 +176,6 @@ def select_python_context(view, *, allowed, roots, required=(), task=""):
     expanded = dict(dependencies)
     for root, _ in roots:
         expanded[root] = tuple(n for n in allowed if n in keep or n in dependencies[root])
-    result = select_context(view, allowed=allowed, roots=roots, dependencies=expanded)
+    result = _select_from_rows(rows, allowed, roots, expanded)
     result["dependencies"] = dependencies
     return result

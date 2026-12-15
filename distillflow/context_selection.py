@@ -21,6 +21,10 @@ def select_context(view, *, allowed, roots, dependencies):
             or not roots or type(dependencies) is not dict):
         raise ValueError("SELECTION_SCOPE")
     rows = {name: view.find(label=name)["rows"][0] for name in allowed}
+    return _select_from_rows(rows, allowed, roots, dependencies)
+
+
+def _select_from_rows(rows, allowed, roots, dependencies):
     full = tuple((name, 0, rows[name]["current"]["snapshot_bytes"]) for name in allowed)
     if any(length == 0 for _, _, length in full):
         raise ValueError("EMPTY_SNAPSHOT")
