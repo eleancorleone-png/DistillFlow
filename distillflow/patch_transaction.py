@@ -1,0 +1,295 @@
+"""Personal Windows transaction: one approved edit, one fixed two-pass test.
+
+Private, current, operator-owned local sandbox, SDK and interpreter are trusted.
+No deployment to the source tree. Transactions are consumed by exclusive mkdir;
+never delete, restore or clone this journal to issue a second execution. Digests
+pin exact choices, not the identity of the human making them. Process crashes,
+not whole-machine rollback or malicious same-user state replacement, are covered.
+"""
+from contextlib import contextmanager
+import ctypes
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import stat
+
+from ._ollama import _invalid, _unique, digest, is_digest, require, wire
+from .code_edit import _display_diff, _scope
+from .file_personal import _engine
+from .local_context import _label, _MAX_VERSION
+from .patch_test_policy import policy_sha256, run_policy
+
+_PROFILE = "DF.W07.PATCH.ISOLATED/1"
+_TERMINAL = {"VERIFIED", "RESTORED", "HOLD"}
+
+
+def _local(arg, *, directory=False):
+    raw = os.fspath(arg)
+    require(type(raw) is str and re.match(r"^[A-Za-z]:[\\/]", raw), "ABSOLUTE_PATH")
+    path = _engine().local_path(raw)
+    _engine().require_long_path(path)
+    if directory:
+        st = path.lstat()
+        require(stat.S_ISDIR(st.st_mode) and not st.st_file_attributes & 0x400,
+                "PRIVATE_DIRECTORY")
+    else:
+        _engine().check_regular(path)
+    return path
+
+
+def _folder(root, transaction_id):
+    require(type(transaction_id) is str and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", transaction_id),
+            "TRANSACTION_ID")
+    return _local(root, directory=True) / ("tx-" + transaction_id)
+
+
+def _read(path, maximum=_MAX_VERSION):
+    with _engine().held(_local(path)):
+        with path.open("rb") as stream:
+            data = stream.read(maximum + 1)
+            require(len(data) <= maximum, "FILE_LIMIT")
+            return data
+
+
+def _review(body, source, candidate, target, symbol):
+    require(type(body) is bytes and 0 < len(body) <= 1048576 and type(candidate) is bytes
+            and 0 < len(candidate) <= _MAX_VERSION and source != candidate, "PROPOSAL")
+    try:
+        proposal = json.loads(body.decode(), object_pairs_hook=_unique, parse_constant=_invalid)
+        i, j, outside = _scope(source, symbol)
+        a, b, changed = _scope(candidate, symbol)
+        require(source[:i] == candidate[:a] and source[j:] == candidate[b:] and outside == changed,
+                "OUTSIDE_FUNCTION")
+        fields = dict(status="PROPOSAL_READY", decision="SEMANTIC_REVIEW_REQUIRED",
+                      target=target, symbol=symbol, source_sha256=digest(source),
+                      proposed_sha256=digest(candidate), proposed_utf8=candidate.decode(),
+                      diff=_display_diff(source, candidate, target))
+        require(type(proposal) is dict and all(proposal.get(k) == v for k, v in fields.items()),
+                "PROPOSAL_CHANGED")
+    except (SyntaxError, OverflowError, RecursionError) as exc:
+        raise ValueError("INVALID_PROPOSAL") from exc
+
+
+def preview(*, root, transaction_id, source_root, source, target, symbol, source_sha256, proposal,
+            candidate, policy, scope):
+    """Review-only. proposal is the exact R36 JSON artifact; scope binds its caller."""
+    folder = _folder(root, transaction_id)
+    source = _local(source)
+    project = _local(source_root, directory=True)
+    sandbox = folder.parent.resolve(strict=True)
+    physical = project.resolve(strict=True)
+    require(source.is_relative_to(project) and source.resolve(strict=True).is_relative_to(physical)
+            and not sandbox.is_relative_to(physical) and not physical.is_relative_to(sandbox),
+            "SEPARATE_SANDBOX")
+    require(type(scope) is str and 0 < len(scope) <= 1024 and scope.strip() and
+            _label(target) and type(symbol) is str and symbol.isidentifier(), "EDIT_SCOPE")
+    policy_pin = policy_sha256(policy)
+    require(policy["symbol"] == symbol and len(policy["cases"]) >= 2, "POLICY_TARGET")
+    original = _read(source)
+    require(is_digest(source_sha256) and digest(original) == source_sha256, "SOURCE_CHANGED")
+    _review(proposal, original, candidate, target, symbol)
+    intent = dict(profile=_PROFILE, root=str(folder.parent), transaction_id=transaction_id,
+                  scope=scope, source_root=str(project), source=str(source), target=target, symbol=symbol,
+                  source_sha256=source_sha256, proposal_sha256=digest(proposal),
+                  candidate_sha256=digest(candidate), policy_sha256=policy_pin,
+                  case_count=len(policy["cases"]), release=False)
+    pin = digest(wire(intent))
+    return dict(intent=intent, intent_sha256=pin,
+                apply_sha256=digest(wire(["apply-isolated", pin])),
+                test_sha256=digest(wire(["test-before-and-after", pin])))
+
+
+@contextmanager
+def _lock(folder, *, fresh=False):
+    # Kernel handle released on process death. No stale lock eviction.
+    _local(folder, directory=True)
+    e = _engine()
+    path = folder / "active.lock"
+    if not fresh:
+        _local(path)
+    h = e.create_file(str(path), 0x80000000, 0, None, 1 if fresh else 3, 0x00200000, None)
+    if h == e.w.HANDLE(-1).value:
+        raise OSError(ctypes.get_last_error(), "LOCK")
+    try:
+        e.match_path(path, e.snapshot(h)[0])
+        yield
+    finally:
+        require(e.close_file(h), "LOCK_CLOSE")
+
+
+def _persist(folder, name, data, *, replace=False):
+    _local(folder, directory=True)
+    temporary = folder / ("new-" + secrets.token_hex(12))
+    with temporary.open("xb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    # Windows rename is no-replace. Only the private journal is replaceable.
+    if replace:
+        os.replace(temporary, folder / name)
+    else:
+        os.rename(temporary, folder / name)
+
+
+def _save(folder, state, phase, **updates):
+    next_state = dict(state, phase=phase, **updates)
+    _persist(folder, "state.json", wire([next_state, digest(wire(next_state))]),
+             replace="phase" in state)
+    state.update(next_state)
+
+
+def _report(state):
+    phase = state["phase"]
+    intent = state["intent"]
+    return dict(status=phase if phase in _TERMINAL else "IN_PROGRESS", reason=state["reason"],
+                transaction_id=intent["transaction_id"], intent_sha256=digest(wire(intent)),
+                baseline=state["baseline"], result=state["result"], restored=state["restored"],
+                delivery=(str(Path(intent["root"]) / ("tx-" + intent["transaction_id"]) / "work.py")
+                          if phase == "VERIFIED" else None), release=False)
+
+
+def _hold(transaction_id, pin, reason):
+    return dict(status="HOLD", reason=reason, transaction_id=transaction_id, intent_sha256=pin,
+                baseline=None, result=None, delivery=None, restored=False, release=False)
+
+
+def _verify(path, expected):
+    data = _read(path)
+    require(digest(data) == expected, "CONTROLLED_FILE_CHANGED")
+    return data
+
+
+def _move(folder, origin, destination, expected):
+    # Do not clobber an operator edit. The original contents remain available
+    # under either origin or destination, even across a process crash.
+    src, dst = folder / origin, folder / destination
+    _verify(src, expected)
+    os.rename(src, dst)
+    _verify(dst, expected)
+
+
+def _restore(folder, s, reason, *, uncertain):
+    i = s["intent"]
+    work, base = folder / "work.py", folder / "before.bin"
+    _save(folder, s, "RESTORING", reason=reason, uncertain=uncertain)
+    if os.path.lexists(base):
+        _verify(base, i["source_sha256"])
+        if os.path.lexists(work):
+            _move(folder, "work.py", "rejected.bin", i["candidate_sha256"])
+        _move(folder, "before.bin", "work.py", i["source_sha256"])
+    _verify(work, i["source_sha256"])
+    _save(folder, s, "HOLD" if uncertain else "RESTORED", restored=True)
+    return _report(s)
+
+
+def _verdict(row, intent, *, baseline):
+    count = intent["case_count"]
+    require(row["policy_sha256"] == intent["policy_sha256"]
+            and row["source_sha256"] == intent["source_sha256" if baseline else "candidate_sha256"]
+            and row["case_count"] == count, "TEST_SCOPE")
+    if row["status"] not in ("PASS", "FAIL"):
+        return False
+    results = row["results"]
+    require(len(results) == count and all(type(v["passed"]) is bool for v in results)
+            and row["passed"] == sum(v["passed"] for v in results)
+            and row["failed"] == count - row["passed"]
+            and (row["status"] == "PASS") == (row["failed"] == 0), "TEST_COUNTS")
+    return (0 < row["failed"] < count) if baseline else row["failed"] == 0
+
+
+def _run(folder, state, original, candidate, policy):
+    i = state["intent"]
+    work = folder / "work.py"
+    _save(folder, state, "STAGING")
+    _persist(folder, "work.py", original)
+    _save(folder, state, "BASELINE")
+    before = run_policy(_verify(work, i["source_sha256"]), policy,
+                        expected_policy_sha256=i["policy_sha256"])
+    state["baseline"] = before
+    if not _verdict(before, i, baseline=True):
+        return _restore(folder, state, "BASELINE_" + before["status"], uncertain=True)
+    _save(folder, state, "APPLYING")
+    _move(folder, "work.py", "before.bin", i["source_sha256"])
+    _persist(folder, "work.py", candidate)
+    _save(folder, state, "TESTING")
+    after = run_policy(_verify(work, i["candidate_sha256"]), policy,
+                       expected_policy_sha256=i["policy_sha256"])
+    state["result"] = after
+    if not _verdict(after, i, baseline=False):
+        return _restore(folder, state, "TEST_" + after["status"],
+                        uncertain=after["status"] not in ("FAIL", "REJECTED"))
+    _verify(work, i["candidate_sha256"])
+    _verify(folder / "before.bin", i["source_sha256"])
+    _save(folder, state, "VERIFIED", reason="FIXED_POLICY_PASS")
+    return _report(state)
+
+
+def execute(*, approve_apply, approve_test, **inputs):
+    """Consume both explicit approvals once. Existing transactions are read-only."""
+    plan = preview(**inputs)
+    i, pin = plan["intent"], plan["intent_sha256"]
+    require(is_digest(approve_apply) and approve_apply == plan["apply_sha256"]
+            and is_digest(approve_test) and approve_test == plan["test_sha256"], "APPROVAL")
+    source = Path(i["source"])
+    folder = _folder(i["root"], i["transaction_id"])
+    try:
+        # Deny writes and deletes for the entire transaction, including baseline.
+        with _engine().held(source):
+            original = _verify(source, i["source_sha256"])
+            try:
+                folder.mkdir()
+            except FileExistsError:
+                return status(root=i["root"], transaction_id=i["transaction_id"], intent_sha256=pin)
+            with _lock(folder, fresh=True):
+                state = dict(intent=i, baseline=None, result=None, restored=False, reason=None)
+                try:
+                    return _run(folder, state, original, inputs["candidate"], inputs["policy"])
+                except (Exception, KeyboardInterrupt) as exc:
+                    if "phase" not in state or state["phase"] in _TERMINAL:
+                        raise
+                    return _restore(folder, state, "INTERRUPTED_" + type(exc).__name__,
+                                    uncertain=True)
+    except (Exception, KeyboardInterrupt):
+        return _hold(i["transaction_id"], pin, "CHECK_STATE_AND_RECOVER")
+
+
+def _inspect(root, transaction_id, pin, *, recover):
+    require(is_digest(pin), "INTENT_SHA256")
+    try:
+        folder = _folder(root, transaction_id)
+        with _lock(folder):
+            s, checksum = json.loads(_read(folder / "state.json", 524288).decode(),
+                                     object_pairs_hook=_unique, parse_constant=_invalid)
+            i = s["intent"]
+            require(digest(wire(s)) == checksum and digest(wire(i)) == pin and
+                    i["profile"] == _PROFILE and i["transaction_id"] == transaction_id
+                    and i["root"] == str(folder.parent), "STATE_DRIFT")
+            if s["phase"] == "VERIFIED":
+                _verify(folder / "work.py", i["candidate_sha256"])
+                _verify(folder / "before.bin", i["source_sha256"])
+                require(_verdict(s["baseline"], i, baseline=True)
+                        and _verdict(s["result"], i, baseline=False), "VERDICT")
+            elif s["phase"] in ("RESTORED", "HOLD"):
+                require(s["restored"] is True, "RESTORATION")
+                _verify(folder / "work.py", i["source_sha256"])
+            elif s["phase"] in ("STAGING", "BASELINE", "APPLYING", "TESTING", "RESTORING"):
+                if recover:
+                    if s["phase"] == "RESTORING":
+                        return _restore(folder, s, s["reason"], uncertain=s["uncertain"])
+                    return _restore(folder, s, "INTERRUPTED_" + s["phase"], uncertain=True)
+            else:
+                raise ValueError("STATE")
+            return _report(s)
+    except (Exception, KeyboardInterrupt):
+        return _hold(transaction_id, pin, "BUSY_MISSING_OR_CONFLICT")
+
+
+def recover(*, root, transaction_id, intent_sha256):
+    """Never run tests, apply again, or resend. Unknown results remain HOLD."""
+    return _inspect(root, transaction_id, intent_sha256, recover=True)
+
+
+def status(*, root, transaction_id, intent_sha256):
+    return _inspect(root, transaction_id, intent_sha256, recover=False)
