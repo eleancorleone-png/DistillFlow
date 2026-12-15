@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R28 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028/README.md) · 已精确界定独立状态锚外部条件；主卡点及正式验收未关闭。
+**当前 W07 R29 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029/README.md) · FILE 受限版候选只复核、不执行；真实独立状态锚及正式验收仍未关闭。
+
+**历史 W07 R28 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028/README.md) · 已精确界定独立状态锚外部条件；主卡点及正式验收未关闭。
 
 **历史 W07 R27 接续：** [固定归档](./DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027/README.md) · FILE 独立见证条件化入口与共同回滚拒绝边界，当前仍无已合格的独立锚。
 

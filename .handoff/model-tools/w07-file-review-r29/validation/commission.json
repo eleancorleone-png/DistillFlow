@@ -1,0 +1,1 @@
+{"argv": ["commission", "@MISSING@"], "stdin": "{\"simulated_intent\":\"NEW\"}\n", "exit": 77, "stdout": "{\"decision\":\"HOLD\",\"state\":\"UNKNOWN\",\"retry\":false,\"effect\":false,\"finding\":\"EFFECTS_DISABLED\"}\n", "stderr": ""}

@@ -1,0 +1,34 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029",
+  "classification": "IMPLEMENTATION_ADVANCED",
+  "base": "f1fa0b663c7cd4c6c3de1464ee7b14c302a1d3a3",
+  "scope": "Restricted REVIEW release candidate only; never a normal-execution anchor.",
+  "source": [
+    {
+      "path": ".handoff/model-tools/w07-file-review-r29/file_review_r29.py",
+      "sha256": "32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437",
+      "distribute": true
+    },
+    {
+      "path": ".handoff/model-tools/w07-file-review-r29/test_file_review_r29.py",
+      "sha256": "7cbe4106fb17fd9132e3a42666460ec17af7397c1ace81464ef4b67d2acd8bb6",
+      "distribute": false
+    }
+  ],
+  "technical_delta": [
+    "Bounded stdin parser for paired, sanitized snapshot projections using exact R27 schema and constant R26 task identity; reports potential rollback or inconsistency without authorizing retry.",
+    "Disconnected entrypoint with no effect imports/branches, no stdout authority, non-review commands denied before stdin.",
+    "Actual original Windows TPM capability command and checked accessible service inventory; no qualified NV or witness acquired."
+  ],
+  "inherited": {
+    "DEV": "cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+    "FILE": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+    "W06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "source_files": 291,
+    "manifest_sha256": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3",
+    "changed": false
+  },
+  "main_blocker_closed": false,
+  "gaps_newly_closed": 0,
+  "formal_newly_accepted": 0
+}

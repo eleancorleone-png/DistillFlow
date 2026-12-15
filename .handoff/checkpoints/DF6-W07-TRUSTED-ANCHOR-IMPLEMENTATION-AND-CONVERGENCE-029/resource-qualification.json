@@ -1,0 +1,68 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029",
+  "A": {
+    "first": {
+      "process_exit": 0,
+      "tbs_context": "0x80284001",
+      "queries": [],
+      "scope": "restricted executor"
+    },
+    "retry": {
+      "process_exit": 0,
+      "tbs_context": "0x0",
+      "queries": [
+        {
+          "capability": "NV_Extend",
+          "request": "8001000000160000017a000000020000013600000001",
+          "response": "8001000000170000000001000000020000000104400136",
+          "tbs_status": 0,
+          "tpm_status": 0,
+          "advertised": true
+        },
+        {
+          "capability": "NV_ReadPublic",
+          "request": "8001000000160000017a000000020000016900000001",
+          "response": "8001000000170000000001000000020000000102000169",
+          "tbs_status": 0,
+          "tpm_status": 0,
+          "advertised": true
+        },
+        {
+          "capability": "NV_Certify",
+          "request": "8001000000160000017a000000020000018400000001",
+          "response": "8001000000170000000001000000020000000106000184",
+          "tbs_status": 0,
+          "tpm_status": 0,
+          "advertised": true
+        }
+      ],
+      "tbs_close": 0
+    },
+    "transport": "Original Windows TBS; only TPM2_GetCapability / TPM_CAP_COMMANDS",
+    "provisioned": false,
+    "nv_operations": 0,
+    "qualification": false,
+    "limitations": "Capability advertisement is not Windows permission to execute these three operations, access to a project index, enrolled AK, or restore-domain independence.",
+    "windows_build": 22631,
+    "readonly_probe_source_sha256": "259ad1f56b20dc09e64a062017bc0b86571ae9d1dd967ba25b42c30ef2630150",
+    "project_scope": "Five exact R26/R27 runtime files, canonical LF verified to pinned manifest; none identifies a project-specific NV index or AK enrollment. No unrelated NV/keys, device handles, stores or configuration enumerated."
+  },
+  "B": {
+    "resources_reported": 87,
+    "visible_deployable_witness_verified": false,
+    "coverage": [
+      "Environment list: original desktop online and managed cloud offline at check",
+      "Installed MCP registered resources; owner/editor Sites listing",
+      "GitHub installed repository and targeted branch metadata"
+    ],
+    "exclusions": [
+      "Owner-only synthetic CAR not eligible for real data and not invoked",
+      "GitHub/AEM archives not state authorities",
+      "D1/R2 hosting capability is not independently governed authority; restore/redirect control and actual qualified mTLS bridge not established"
+    ],
+    "provisioned": false,
+    "cost_incurred": false,
+    "scope": "No qualified endpoint found in checked accessible surfaces; not global absence."
+  },
+  "real_external_resource_acquired": false
+}

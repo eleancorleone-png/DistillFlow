@@ -1,0 +1,23 @@
+{
+  "task": "DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029",
+  "validator": {
+    "path": ".handoff/model-tools/w07-file-review-r29/validation/verify_r29.py",
+    "sha256": "d665c9d9937397f55c2e0860346198ec02e6e831d54ea5c073c8e88c9fdfb087",
+    "source": "Codex CLI; test-only"
+  },
+  "first": {
+    "exit": 1,
+    "output": "{\"name\": \"commission\", \"exit\": 1, \"stdout\": \"\", \"stderr\": \"FAIL invalid or empty transcript\\n\"}\r\n{\"name\": \"co-restore\", \"exit\": 0, \"stdout\": \"PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\\n\", \"stderr\": \"\"}\r\n{\"name\": \"apparently-new\", \"exit\": 0, \"stdout\": \"PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\\n\", \"stderr\": \"\"}\r\n"
+  },
+  "fix": "Supply a non-empty synthetic transcript for the commission case to satisfy the verifier's input contract. Product bytes unchanged. Leading failure was verifier case intake; not product acceptance or failure.",
+  "corrected": {
+    "exit": 0,
+    "output": "{\"name\": \"commission\", \"exit\": 0, \"stdout\": \"PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\\n\", \"stderr\": \"\"}\r\n{\"name\": \"co-restore\", \"exit\": 0, \"stdout\": \"PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\\n\", \"stderr\": \"\"}\r\n{\"name\": \"apparently-new\", \"exit\": 0, \"stdout\": \"PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\\n\", \"stderr\": \"\"}\r\n"
+  },
+  "final_fixed_recheck": {
+    "initial_verifier_sha": "d665c9d9937397f55c2e0860346198ec02e6e831d54ea5c073c8e88c9fdfb087",
+    "exit": 0,
+    "output": "PASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\r\nPASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\r\nPASS audited + direct; unchanged tree; SHA256 32fcf4b23778618f462c862661faaaf44045766c1fb7b6bd3cfe7e0d4b11c437\r\nD665C9D9937397F55C2E0860346198EC02E6E831D54EA5C073C8E88C9FDFB087\r\n"
+  },
+  "scope": "Python audited and direct isolated invocations and temp workspace checks, not a production sandbox, host-wide enforcement, or real FILE effects."
+}
