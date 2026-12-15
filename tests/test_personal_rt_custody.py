@@ -87,7 +87,19 @@ class CustodyTests(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute('DELETE FROM log WHERE seq=2')
             db.rollback()
-            db.execute("INSERT INTO log VALUES (3, ?, 'stop', 'invalid')", (b'{}',))
+            db.execute("INSERT INTO log VALUES (3, ?, 'stop', 'invalid', '{}')", (b'{}',))
+            db.commit()
+        with self.assertRaises(CustodyError):
+            self.reopen().read()
+
+    def test_transport_metadata_is_bound_to_terminal(self):
+        self.store.reserve(self.request)
+        meta = dict(http_status=200, json_media_type=True, framing='content-length', within_deadline=True)
+        self.store.finish(b'{}', 'stop', transport=meta)
+        self.assertEqual(self.reopen().read()['transport'], meta)
+        with closing(sqlite3.connect(self.path)) as db:
+            db.execute('DROP TRIGGER deny_UPDATE')
+            db.execute("UPDATE log SET meta = '{}' WHERE seq=3")
             db.commit()
         with self.assertRaises(CustodyError):
             self.reopen().read()

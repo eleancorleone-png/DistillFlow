@@ -104,10 +104,13 @@ def _exchange(body):
                              {'Content-Type': 'application/json', 'Connection': 'close'})
                 with conn.getresponse() as response:
                     raw = _framed(response)
-                    valid = (response.status == 200 and monotonic() < deadline
-                             and len(response.headers.get_all('Content-Type', [])) == 1
-                             and response.headers.get_content_type() == 'application/json')
-                    return valid, raw
+                    meta = dict(http_status=response.status,
+                                within_deadline=monotonic() < deadline,
+                                json_media_type=len(response.headers.get_all('Content-Type', [])) == 1
+                                and response.headers.get_content_type() == 'application/json',
+                                framing='chunked' if response.chunked else 'content-length')
+                    valid = meta['http_status'] == 200 and meta['within_deadline'] and meta['json_media_type']
+                    return valid, raw, meta
             finally:
                 alarm.cancel()
 
@@ -134,18 +137,19 @@ def observe_once(custody, *, project, attempt_id, event, body):
         model = validate_request(row['registration'], project=project, attempt_id=attempt_id,
                                  event=event, body=body)
         custody.reserve(body)  # sole durable send gate; no retry, even on timeout
-        valid, raw = _exchange(body)
+        valid, raw, meta = _exchange(body)
         try:
             _check(valid)
             terminal = _terminal(raw, model)
         except Exception:
-            custody.finish(raw, 'unknown')  # retain even a framed terminal rejection
+            custody.finish(raw, 'unknown', transport=meta)  # retain even a framed terminal rejection
             raise
-        custody.finish(raw, terminal)
+        custody.finish(raw, terminal, transport=meta)
         saved = custody.read()
         _check(saved['status'] == 'OBSERVED' and saved['terminal'] == terminal
                and saved['registration'] == row['registration']
-               and saved['request'] == body and saved['response'] == raw)
+               and saved['request'] == body and saved['response'] == raw
+               and saved['transport'] == meta)
         return raw
     except Exception:
         raise ObserverError('UNKNOWN_HOLD') from None

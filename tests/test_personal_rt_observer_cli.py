@@ -88,6 +88,8 @@ class ObserverConsole(unittest.TestCase):
         self.assertEqual((report['status'], report['terminal']), ('OBSERVED', 'length'))
         self.assertEqual((report['provider_input_tokens'], report['provider_output_tokens']), (17, 4))
         self.assertEqual((report['request_bytes'], report['response_bytes']), (len(self.body), len(raw)))
+        self.assertEqual(report['transport'], dict(http_status=200, json_media_type=True,
+                                                  framing='content-length', within_deadline=True))
         self.assertEqual(self.invoke('read', code=3), report)
         private = Custody(self.db, self.pin).read()
         self.assertEqual((private['request'], private['response']), (self.body, raw))

@@ -88,6 +88,9 @@ class TestRTObserver(unittest.TestCase):
             self.assertEqual(body, self.body)
             row = self._reopen().read()
             self.assertEqual((row['terminal'], row['response']), (reason, raw))
+            self.assertEqual(row['transport'], dict(http_status=200, json_media_type=True,
+                                                    framing='chunked' if i else 'content-length',
+                                                    within_deadline=True))
             with self.assertRaises(rt.ObserverError):
                 self._run(self._reopen(), sock)
             self.assertEqual(sock.opens, [('127.0.0.1', 11434, 'UNKNOWN')])
@@ -124,6 +127,11 @@ class TestRTObserver(unittest.TestCase):
             self.assertEqual(saved['status'], 'UNKNOWN')
             if data == _frame(bad_usage):
                 self.assertEqual(saved['response'], bad_usage)
+                self.assertEqual(saved['transport']['http_status'], 200)
+            if i == 0:
+                self.assertEqual(saved['transport']['http_status'], 307)
+            if i in (1, 2, 3, 4):
+                self.assertIsNone(saved['transport'])
             with self.assertRaises(rt.ObserverError):
                 self._run(self._reopen(), sock)
             self.assertEqual(len(sock.opens), 1)

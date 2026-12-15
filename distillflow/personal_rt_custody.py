@@ -7,6 +7,7 @@ Loss, restore or uncertain provisioning requires external reconciliation, not
 another create. This is an observer library, not a candidate-side interface.
 """
 import hashlib
+import json
 import os
 import re
 import sqlite3
@@ -48,6 +49,18 @@ def _safe_path(path, creating=False):
         _check(not getattr(info, 'st_file_attributes', 0) & 1024)
 
 
+def _metadata(value):
+    if value is None:
+        return '{}'
+    _check(type(value) is dict and set(value) ==
+           {'http_status', 'json_media_type', 'framing', 'within_deadline'})
+    _check(type(value['http_status']) is int and 100 <= value['http_status'] <= 599
+           and type(value['json_media_type']) is bool
+           and value['framing'] in ('content-length', 'chunked')
+           and type(value['within_deadline']) is bool)
+    return json.dumps(value, sort_keys=True, separators=(',', ':'))
+
+
 class Custody:
     @classmethod
     def create(cls, db_path, registration, expected_request_sha256):
@@ -62,7 +75,7 @@ class Custody:
             raise CustodyError('provision HOLD') from exc
         store = cls(db_path, pin)
         with store._tx(True) as db:
-            db.execute('CREATE TABLE log (seq INTEGER PRIMARY KEY CHECK(seq BETWEEN 1 AND 3), raw BLOB NOT NULL, tag TEXT NOT NULL, seal TEXT NOT NULL)')
+            db.execute('CREATE TABLE log (seq INTEGER PRIMARY KEY CHECK(seq BETWEEN 1 AND 3), raw BLOB NOT NULL, tag TEXT NOT NULL, seal TEXT NOT NULL, meta TEXT NOT NULL)')
             for op in ('DELETE', 'UPDATE'):
                 db.execute(f"CREATE TRIGGER deny_{op} BEFORE {op} ON log BEGIN SELECT RAISE(ABORT,'immutable'); END")
             store._append(db, 1, registration, expected, pin)
@@ -90,17 +103,23 @@ class Custody:
             raise CustodyError('storage HOLD') from exc
 
     @staticmethod
-    def _seal(seq, raw, tag, previous):
-        return hashlib.sha256(f'{seq}:{previous}:{_hash(raw)}:{tag}'.encode('ascii')).hexdigest()
+    def _seal(seq, raw, tag, previous, meta='{}'):
+        return hashlib.sha256(f'{seq}:{previous}:{_hash(raw)}:{tag}:{meta}'.encode('ascii')).hexdigest()
 
-    def _append(self, db, seq, raw, tag, previous):
-        db.execute('INSERT INTO log VALUES (?,?,?,?)', (seq, raw, tag, self._seal(seq, raw, tag, previous)))
+    def _append(self, db, seq, raw, tag, previous, meta='{}'):
+        db.execute('INSERT INTO log VALUES (?,?,?,?,?)',
+                   (seq, raw, tag, self._seal(seq, raw, tag, previous, meta), meta))
 
     def _snapshot(self, db):
-        rows = db.execute('SELECT seq,raw,tag,seal FROM log ORDER BY seq LIMIT 4').fetchall()
+        rows = db.execute('SELECT seq,raw,tag,seal,meta FROM log ORDER BY seq LIMIT 4').fetchall()
         _check(1 <= len(rows) <= 3)
         previous = self._pin
-        for i, (seq, raw, tag, seal) in enumerate(rows, 1):
+        transport = None
+        for i, (seq, raw, tag, seal, meta) in enumerate(rows, 1):
+            _check(type(meta) is str and len(meta) <= 256 and (i == 3 or meta == '{}'))
+            if i == 3 and meta != '{}':
+                transport = json.loads(meta)
+                _check(_metadata(transport) == meta)
             _check(seq == i)
             if i == 1:
                 _check(_hash(raw, 16384) == self._pin)
@@ -110,7 +129,7 @@ class Custody:
                 _digest(tag)
             else:
                 _check(tag in ('stop', 'length', 'unknown'))
-            _check(seal == self._seal(i, raw, tag, previous))
+            _check(seal == self._seal(i, raw, tag, previous, meta))
             previous = seal
         terminal = rows[2][2] if len(rows) == 3 else None
         status = 'READY' if len(rows) == 1 else ('OBSERVED' if terminal in ('stop', 'length') else 'UNKNOWN')
@@ -119,7 +138,8 @@ class Custody:
                     request_sha256=expected if len(rows) >= 2 else None,
                     response=rows[2][1] if terminal else None,
                     response_sha256=_hash(rows[2][1]) if terminal else None,
-                    terminal=terminal, independent_qualified=False, formal_accepted=False), previous
+                    terminal=terminal, transport=transport,
+                    independent_qualified=False, formal_accepted=False), previous
 
     def read(self):
         """Owner-private receipt, never return originals to the candidate."""
@@ -137,7 +157,7 @@ class Custody:
             seal = self._seal(2, request, nonce, previous)
         self._owner = (os.getpid(), threading.current_thread(), seal)
 
-    def finish(self, response, terminal):
+    def finish(self, response, terminal, *, transport=None):
         """Only the reserving instance/process/thread may append an observation.
 
         The observer classifies terminal, not the caller of its public API.
@@ -148,4 +168,8 @@ class Custody:
             self._owner = None
             _check(receipt['request'] is not None and receipt['response'] is None)
             _check(type(terminal) is str and terminal in ('stop', 'length', 'unknown'))
-            self._append(db, 3, response, terminal, previous)
+            meta = _metadata(transport)
+            if transport is not None and terminal in ('stop', 'length'):
+                _check(transport['http_status'] == 200 and transport['json_media_type']
+                       and transport['within_deadline'])
+            self._append(db, 3, response, terminal, previous, meta)

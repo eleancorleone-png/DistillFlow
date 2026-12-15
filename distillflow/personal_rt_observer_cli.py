@@ -99,6 +99,10 @@ def main(argv=None):
                 raise ValueError('digest')
             report[key] = value
         if status == 'OBSERVED':
+            transport = row['transport']
+            if (transport is None or transport['http_status'] != 200 or
+                not transport['json_media_type'] or not transport['within_deadline']):
+                raise ValueError('transport mismatch')
             binding = _binding(_parse(row['registration']))
             model = validate_request(row['registration'], body=row['request'], **binding)
             if _terminal(row['response'], model) != terminal:
@@ -106,7 +110,7 @@ def main(argv=None):
             resp = _parse(row['response'])
             report.update(provider_input_tokens=resp['prompt_eval_count'],
                           provider_output_tokens=resp['eval_count'])
-        report.update(status=status, terminal=terminal,
+        report.update(status=status, terminal=terminal, transport=row['transport'],
                       request_bytes=len(row['request']) if row['request'] is not None else None,
                       response_bytes=len(row['response']) if row['response'] is not None else None)
         if status == 'OBSERVED':
