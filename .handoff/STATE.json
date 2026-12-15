@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
   "schema_version": 1,
@@ -91,14 +91,14 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
-    "status": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD",
-    "checkpoint": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md",
-    "receipt": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
-    "product_commit": "192ef0fa6a7359e7172ea19cfa5578972c197325",
-    "product_branch": "personal/w07-q01-held-observation-r41-product",
+    "task_id": "DF6-W07-Q01-PERSONAL-CLOSURE-042",
+    "status": "Q01_PERSONAL_SAME_OCCURRENCE_VERIFIED_FORMAL_HOLD",
+    "checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/README.md",
+    "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
+    "product_commit": "348689cf0059befdfc46025b406d692f5a0475ef",
+    "product_branch": "personal/w07-q01-local-occurrence-r42-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q01 only: pinned Windows read-only campaign and separate actual Ollama sample; proposed contract remains ineffective",
+    "scope": "Q01 only; real same-attempt local model with separate process, no qualified independent runtime role or adoption",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -483,7 +483,18 @@
         "clause": "F",
         "commit": "14b5107602c3ad91adf74be96a518248536fc7f2",
         "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
-        "concurrent_preserved_E15": "ab4e397abec96264133ae95fa394a814278a68ee"
+        "concurrent_preserved_E15": "ab4e397abec96264133ae95fa394a814278a68ee",
+        "unified_entry": ".handoff/AGENTS.md#统一治理入口--af-与-df-philosophy-001",
+        "current_clause_C": {
+          "version": "2.2",
+          "ref": "1f4896a5e58e57109bed3dbbf313bc1cafbee845",
+          "path": ".handoff/governance/prompt-generation-policy.md"
+        },
+        "current_clause_F": {
+          "version": "F.1–F.9",
+          "ref": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+          "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md"
+        }
       }
     },
     "work_packages": {
@@ -667,9 +678,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "Q01 Personal route selected for validation only; admissible evidence is missing for same-attempt independently qualified observation and current authorization/revocation.",
+      "chosen_blocker": "Q01 Personal same-attempt integration achieved; outside-of-candidate current authority and protected qualified observer must be proven.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Validate Q01 Personal only. Existing native gates and HOLD remain unchanged; a later version adoption decision requires admissible evidence. Q02/Q03/Q04 unchanged, W08 not started.",
+      "remaining": "Qualify current grant/revocation and independent observation/custody, then decide exact scoped contract version. Q02/Q03/Q04 unchanged; W08 not started.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -701,6 +712,12 @@
           "formal_gate_delta": 0,
           "required": "One same-occurrence record with independently qualified observation and current authorization/revocation; explicit later version adoption decision. No effect on other W07 lanes or W08."
         }
+      },
+      "R42": {
+        "state": "Q01_PERSONAL_SAME_OCCURRENCE_VERIFIED_FORMAL_HOLD",
+        "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
+        "formal_gate_delta": 0,
+        "contract_adopted": false
       }
     },
     "v1": {
