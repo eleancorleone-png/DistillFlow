@@ -2,27 +2,27 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "AWAITING_NEXT_OWNER_TASK_AFTER_R37",
+  "status": "AWAITING_NEXT_OWNER_TASK_AFTER_R38",
   "current_w07_personal": {
-    "task_id": "DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037",
-    "status": "CONTROLLED_PATCH_VERIFIED_ISOLATED_DELIVERY_ONLY",
-    "checkpoint": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md",
-    "receipt": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/integration-receipt.json",
-    "product_commit": "1f6141495c3d0e8138536c4136807903fcac3968",
-    "product_branch": "personal/w07-controlled-patch-r37-product",
-    "scoped_acceptance": "DF.W07.PATCH.ISOLATED/1",
-    "test_profile": "DF.W07.PATCH.INTEGER-TEST/1",
-    "real_model_generated_and_isolated_applied": true,
-    "production_worktree_delivery": false,
-    "verified_actual_bill": false,
+    "task_id": "DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038",
+    "status": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
+    "checkpoint": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md",
+    "receipt": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/integration-receipt.json",
+    "product_commit": "edcacd1edc0bebe4a7519aa1604a90a5097b5b69",
+    "product_branch": "personal/w07-context-evidence-r38-product",
+    "global_state_ref": ".handoff/STATE.json#/global_state",
+    "scope": "DF.W07.LOGICAL-READ-SEND-BINDING/1.0",
+    "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
+    "whole_V1_delivered": false,
     "automatic_transition": false
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md"
+    "latest_checkpoint": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md",
+    "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
-  "recommended_next": "Build OS-isolated real project test execution and separate operator-authorized release from the verified private candidate. This is not automatic execution authority.",
+  "recommended_next": "Validate actual same-task reuse, current scope/version invalidation and minimal supplementary reads under FR-05/DEV-01; E03 remains downstream of W07/W11. Navigation grants no execution authority.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {

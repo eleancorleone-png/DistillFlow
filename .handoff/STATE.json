@@ -6,7 +6,8 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md",
+    "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -90,18 +91,17 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037",
-    "status": "CONTROLLED_PATCH_VERIFIED_ISOLATED_DELIVERY_ONLY",
-    "checkpoint": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md",
-    "receipt": "checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/integration-receipt.json",
-    "product_commit": "1f6141495c3d0e8138536c4136807903fcac3968",
-    "product_branch": "personal/w07-controlled-patch-r37-product",
-    "scoped_acceptance": "DF.W07.PATCH.ISOLATED/1",
-    "test_profile": "DF.W07.PATCH.INTEGER-TEST/1",
-    "real_model_generated_and_isolated_applied": true,
-    "production_worktree_delivery": false,
-    "verified_actual_bill": false,
+    "task_id": "DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038",
+    "status": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
+    "checkpoint": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md",
+    "receipt": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/integration-receipt.json",
+    "product_commit": "edcacd1edc0bebe4a7519aa1604a90a5097b5b69",
+    "product_branch": "personal/w07-context-evidence-r38-product",
+    "global_state_ref": ".handoff/STATE.json#/global_state",
+    "scope": "DF.W07.LOGICAL-READ-SEND-BINDING/1.0",
+    "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
+    "whole_V1_delivered": false,
     "automatic_transition": false
   },
   "authority_record": {
@@ -462,5 +462,226 @@
     "deployed": false,
     "legacy_history_reclassified": false,
     "automatic_transition": false
+  },
+  "global_state": {
+    "id": "DF-GLOBAL-STATE-001",
+    "profile": "in_existing_STATE_only",
+    "authority": "navigation_and_evidence_not_execution_authority",
+    "baseline": {
+      "prd": {
+        "id": "DistillFlow PRD V1.0",
+        "file": "DistillFlow_PRD_V1.0.md",
+        "sha256": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472"
+      },
+      "plan": {
+        "id": "DF6-PLAN-001-2026-12-04",
+        "file": "DF6_PLAN_001_013-P1.json",
+        "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+        "scope": "plan dependencies, not historical state"
+      },
+      "governance": {
+        "clause": "F",
+        "commit": "14b5107602c3ad91adf74be96a518248536fc7f2",
+        "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+        "concurrent_preserved_E15": "ab4e397abec96264133ae95fa394a814278a68ee"
+      }
+    },
+    "work_packages": {
+      "W01": {
+        "title": "本地骨架",
+        "depends_on": [],
+        "state": "SCOPED_ACCEPTED",
+        "evidence": "历史状态载明本地骨架验收"
+      },
+      "W02": {
+        "title": "权威状态与恢复",
+        "depends_on": [
+          "W01"
+        ],
+        "state": "ACCEPTED_AS_RECORDED",
+        "evidence": "保留既有验收，不扩大恢复/抗回滚范围"
+      },
+      "W03": {
+        "title": "授权与执行",
+        "depends_on": [
+          "W02"
+        ],
+        "state": "BOUNDED_SYNTHETIC_ACCEPTED",
+        "evidence": "R37 的隔离补丁是额外限定实证，不是正式发布或 W03 全范围晋级"
+      },
+      "W04": {
+        "title": "调度与计量",
+        "depends_on": [
+          "W02",
+          "W03"
+        ],
+        "state": "BOUNDED_SYNTHETIC_ACCEPTED",
+        "evidence": "真实模型用量、预算与回执另有个人版实证；真实结算和成功任务经济性未证"
+      },
+      "W05": {
+        "title": "模型通道与路由",
+        "depends_on": [
+          "W04"
+        ],
+        "state": "BOUNDED_OFFLINE_REREVIEW_PASS_FORMAL_PENDING",
+        "evidence": "已有离线复审和模型运行切片，不代替工作包正式裁决"
+      },
+      "W06": {
+        "title": "意图 IR 与渲染",
+        "depends_on": [
+          "W02",
+          "W03",
+          "W04"
+        ],
+        "state": "BOUNDED_OFFLINE_REREVIEW_PASS_FORMAL_PENDING",
+        "evidence": "历史审批为限定离线复审，固定 W06 R1 可复用，不推定正式关闭"
+      },
+      "W07": {
+        "title": "上下文索引、预取与增量证据",
+        "depends_on": [
+          "W02",
+          "W03",
+          "W04",
+          "W06"
+        ],
+        "state": "PARTIAL_NOT_CLOSED",
+        "evidence": "FILE/Q02 个人版 SDK 已验收；旧原生测量、真实运行资格、整体集成/独立验收另待证据"
+      },
+      "W08": {
+        "title": "共享记忆发布与撤销",
+        "depends_on": [
+          "W02",
+          "W03",
+          "W07"
+        ],
+        "state": "HISTORICAL_DESIGN_CHANGES_REQUIRED_CURRENT_UNKNOWN",
+        "evidence": "W08-A IR-002 是历史静态设计复审，不是执行或正式验收"
+      },
+      "W09": {
+        "title": "跨模型交接",
+        "depends_on": [
+          "W04",
+          "W05",
+          "W06",
+          "W08"
+        ],
+        "state": "UNKNOWN",
+        "evidence": "无足以确认现行范围验收的证据"
+      },
+      "W10": {
+        "title": "研究复用",
+        "depends_on": [
+          "W03",
+          "W06",
+          "W07"
+        ],
+        "state": "HISTORICAL_INTAKE_INSUFFICIENT_CURRENT_UNKNOWN",
+        "evidence": "W10-A IR-001 历史 intake 缺证，不推定当前未开发或通过"
+      },
+      "W11": {
+        "title": "独立验证、证据与回退",
+        "depends_on": [
+          "W04",
+          "W06",
+          "W07",
+          "W09"
+        ],
+        "state": "UNKNOWN",
+        "evidence": "R36/R37 能力可复用而不替代整个 W11"
+      },
+      "W12": {
+        "title": "本地工作台",
+        "depends_on": [
+          "W03",
+          "W04",
+          "W05",
+          "W08",
+          "W09",
+          "W10",
+          "W11"
+        ],
+        "state": "UNKNOWN",
+        "evidence": "无足以确认现行范围验收的证据"
+      },
+      "W13": {
+        "title": "反馈与条件扩展",
+        "depends_on": [
+          "W11",
+          "W12"
+        ],
+        "state": "UNKNOWN",
+        "evidence": "无足以确认现行范围验收的证据"
+      },
+      "W14": {
+        "title": "总体集成与阶段七准入准备",
+        "depends_on": [
+          "W10",
+          "W12",
+          "W13",
+          "E03",
+          "E04"
+        ],
+        "state": "UNKNOWN_NOT_AUTHORIZED_BY_INDEX",
+        "evidence": "准备不等于阶段七放行；V1 不由当前局部验收推出"
+      }
+    },
+    "integration_experiments": {
+      "E03": {
+        "depends_on": [
+          "W07",
+          "W11"
+        ],
+        "state": "OPEN_OR_ACTUAL_FORMAL_NOT_EVIDENCED"
+      },
+      "E04": {
+        "depends_on": [
+          "W08",
+          "W09",
+          "W11"
+        ],
+        "state": "OPEN_OR_ACTUAL_FORMAL_NOT_EVIDENCED"
+      }
+    },
+    "w07": {
+      "requirements": [
+        "FR-05",
+        "DEV-01"
+      ],
+      "supports": [
+        "FR-04"
+      ],
+      "goal": "project-bound context index, selective read/prefetch and incremental evidence",
+      "legacy": {
+        "Q01": "Same-version private q15/q16 guard/G16, authorized observed sender and independent physical metering not proved.",
+        "Q02": "Legacy native ETW / physical read profile is not covered by R32 scoped acceptance.",
+        "Q03_FILE": "Legacy native ETW positive loss and independent sealed evidence are not covered by R31.",
+        "Q03_RT": "Legacy genuine START–QUERY–STOP, natural drain and independent positive RealTimeBuffersLost not proved.",
+        "Q04": "Real authority/provider/registration roots and protected release linkage unresolved; legacy UNKNOWN/HOLD preserved."
+      },
+      "personal": {
+        "R31": "FILE fixed retained ordinary-file custody and verified retrieval accepted",
+        "R32": "Q02 trusted, approved, limited Python local context accepted",
+        "R33": "Local Ollama scoped counters, not energy/actual cost",
+        "R34": "DeepSeek scoped reports and persistent reconciliation, not verified invoice",
+        "R35": "Static selected Python context and scoped quality/cost advice, not physical or general rate/savings",
+        "R36": "Approved, reviewable patch proposal, no effects",
+        "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
+      },
+      "chosen_blocker": "Recoverable logical read/send/source coordinate and receipt verification on the retained approved Personal snapshot; current-file drift must not be mistaken for current matching source.",
+      "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
+      "remaining": "Integrate true cross-turn reuse, ACL/authorization lifecycle and minimal supplementary reads with independently scoped physical evidence where still applicable; final W07 integrated independent review then coordinated W08/W09/W10/W11 and downstream W14/E03/E04.",
+      "closure": false,
+      "R38": {
+        "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
+        "receipt": "checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/integration-receipt.json",
+        "formal_gate_delta": 0
+      }
+    },
+    "v1": {
+      "delivered": false,
+      "closed_workflow_scope_does_not_imply_release": true,
+      "unknown_is_not_not_started": true
+    },
+    "as_of": "DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038"
   }
 }

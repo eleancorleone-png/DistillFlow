@@ -1,0 +1,131 @@
+{
+  "profile": "DF.W07.LOGICAL-READ-SEND-BINDING/1.0",
+  "status": "BOUND_TO_PROVIDER_COMPLETION",
+  "complete": true,
+  "state": "COMPLETE",
+  "provider_requests": 1,
+  "attempt_id": "r33-90598531010be4fe6ddb435e99a2899d",
+  "binding": {
+    "task_sha256": "9c8997542faf6f8f88bf5a9d5bc9b510817bd132bd0fab190cbfab579e3b3746",
+    "manifest_sha256": "c3c5504c227e2addc0eae56db0d24f22dad38cbeb26b6e637fd5fb1957287ba2",
+    "selection_sha256": "342726880328f4a450a2cfdb0d86dfc60cb308f538b4c6b6c3f9ba7a6c8b4640",
+    "context_bytes": 179,
+    "prompt_sha256": "9a2e4bc08a515364dac77c208d65eba0b267b0cb717075a8a9017bfd437bc42d",
+    "prompt_bytes": 888,
+    "request_sha256": "9c900cea15f4c9eaed0f6fa3410c34cc2c730d9a5baf5201ed11e3aa3f7afe58",
+    "request_bytes": 1074,
+    "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba"
+  },
+  "coordinate_sha256": "f277d7e3fa9d04926aa7454ec7686130d8cd2fa216c13af9cdea2d82e8a8db9c",
+  "logical_reads": [
+    {
+      "ordinal": 0,
+      "label_sha256": "50c5834b425078c9e26e57b2e00fdddebab2a76f1ec761e79de819892565de8f",
+      "snapshot_sha256": "b11a3641b07d4f85f834e511c263f43a682006fcb381f800ab4d78b14819becc",
+      "version": "current",
+      "source_start": 0,
+      "source_end": 179,
+      "prompt_byte_start": 40,
+      "prompt_byte_end": 219,
+      "piece_sha256": "c989f03dd17b10fd728111d2956fa1fbae13a884b48157c643bcb7f7362eedd9",
+      "repeated_logical_bytes_within_request": 0,
+      "first_logical_bytes_within_request": 179
+    }
+  ],
+  "logical_bytes": 179,
+  "repeated_logical_bytes_within_request": 0,
+  "observed_read_kind": "RECONSTRUCTED_FROM_RETAINED_Q02_VIEW",
+  "provider_finish": "stop",
+  "provider_raw_result_sha256": "2a9be8229fdef238788efb7237ef8797fe74af42246f343e3400a40eb10401a9",
+  "independent_physical_io": null,
+  "source_token_allocation": null,
+  "actual_bill_cny": null,
+  "authorized_dispatch": false,
+  "unselected_sources": "UNKNOWN",
+  "review_sha256": "647e4c6ffb7e592756193ccb818c7edc400fe67a84b1bac9768e494627bb9fb4",
+  "current_source_evidence": {
+    "status": "MATCHED_CURRENT_SELECTION",
+    "manifest_sha256": "c3c5504c227e2addc0eae56db0d24f22dad38cbeb26b6e637fd5fb1957287ba2",
+    "sources": [
+      {
+        "label_sha256": "50c5834b425078c9e26e57b2e00fdddebab2a76f1ec761e79de819892565de8f",
+        "status": "MATCH"
+      }
+    ],
+    "historical_only": [],
+    "physical_io": "UNKNOWN",
+    "authorized_dispatch": false
+  },
+  "context_evidence_status": "BOUND_TO_PROVIDER_COMPLETION",
+  "context_evidence_complete": true,
+  "usage_evidence": {
+    "scope": "PINNED_PROJECT_ATTEMPTS_ONLY",
+    "project_sha256": "412571881a23f04e6d7cb9232d671a841f70677ec2b87c0366dc1667a3f6cf03",
+    "attempt_set_sha256": "ec8bdfb3d91f8edf32b70a149117550e84ea6041c87e38d01919a40f948a6370",
+    "status": "COMPLETE",
+    "complete": true,
+    "attempts": [
+      {
+        "attempt_id": "r33-90598531010be4fe6ddb435e99a2899d",
+        "status": "COMPLETE",
+        "project_sha256": "412571881a23f04e6d7cb9232d671a841f70677ec2b87c0366dc1667a3f6cf03",
+        "task_sha256": "9c8997542faf6f8f88bf5a9d5bc9b510817bd132bd0fab190cbfab579e3b3746",
+        "manifest_sha256": "c3c5504c227e2addc0eae56db0d24f22dad38cbeb26b6e637fd5fb1957287ba2",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "prompt_sha256": "9a2e4bc08a515364dac77c208d65eba0b267b0cb717075a8a9017bfd437bc42d",
+        "request_sha256": "9c900cea15f4c9eaed0f6fa3410c34cc2c730d9a5baf5201ed11e3aa3f7afe58",
+        "selection_sha256": "342726880328f4a450a2cfdb0d86dfc60cb308f538b4c6b6c3f9ba7a6c8b4640",
+        "provider_id_sha256": "9db4250ceba0d93ec41ea80c8a4d221c1e9e539f7c43e7bb878946f39d2fb130",
+        "response_sha256": "71021d85cbf12aab769f0dff6df051c5104a5103acb1df75b9f414e6b75a950e",
+        "result_sha256": "2a9be8229fdef238788efb7237ef8797fe74af42246f343e3400a40eb10401a9",
+        "model": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "cached_input": 0,
+          "input": 240,
+          "output": 127,
+          "reasoning": 101,
+          "safety": null,
+          "total": 367,
+          "uncached_input": 240
+        },
+        "tariff_cny": {
+          "peak": "0.001496000",
+          "off_peak": "0.000748000"
+        }
+      }
+    ],
+    "known_subtotal": {
+      "input": 240,
+      "output": 127,
+      "total": 367,
+      "cached_input": 0,
+      "uncached_input": 240,
+      "generate_requests": 1,
+      "reasoning": 101,
+      "safety": null
+    },
+    "totals": {
+      "input": 240,
+      "output": 127,
+      "total": 367,
+      "cached_input": 0,
+      "uncached_input": 240,
+      "generate_requests": 1,
+      "reasoning": 101,
+      "safety": null
+    },
+    "tariff": "CNY-2026-12-16/text-1",
+    "known_tariff_cny": {
+      "peak": "0.001496000",
+      "off_peak": "0.000748000"
+    },
+    "tariff_cny": {
+      "peak": "0.001496000",
+      "off_peak": "0.000748000"
+    },
+    "actual_bill_cny": null,
+    "authorized_dispatch": false
+  },
+  "usage_receipt_binding": true
+}

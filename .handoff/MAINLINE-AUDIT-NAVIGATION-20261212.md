@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R37 接续：** [固定归档](./checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md) · 原机限定隔离应用、受控测试及恢复通过；正式项目发布、通用测试隔离与 W07 整体未关闭。
+**当前 W07 R38 接续：** [固定归档](./checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md) · 逻辑读发回执原机验证；F 全局索引已进入 STATE；旧门、跨轮与整个项目未关闭。
+
+**历史 W07 R37 接续：** [固定归档](./checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md) · 原机限定隔离应用、受控测试及恢复通过；正式项目发布、通用测试隔离与 W07 整体未关闭。
 
 **历史 W07 R36 接续：** [固定归档](./checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md) · 已批准 Python 快照到可审阅补丁和只读对账限定验收；应用/回滚、实际用量经济性及 W07 整体仍开放。
 

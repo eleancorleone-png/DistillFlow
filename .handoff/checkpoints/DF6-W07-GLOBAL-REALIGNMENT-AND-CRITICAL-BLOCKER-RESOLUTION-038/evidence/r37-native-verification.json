@@ -1,0 +1,27 @@
+{
+  "actual_bill_cny": null,
+  "actual_model_calls_this_round": 0,
+  "checked_source_slices": 1,
+  "current_file_comparison": "MATCHED_CURRENT_SELECTION",
+  "current_public_source_sha256": "c989f03dd17b10fd728111d2956fa1fbae13a884b48157c643bcb7f7362eedd9",
+  "fixed_r37_archive": "7a6988f6b4c0ec6af537253d6f759d78238f889c",
+  "logical_source_bytes": 179,
+  "no_credentials_in_cli_environment": true,
+  "physical_io": null,
+  "pinned_review_sha256": "647e4c6ffb7e592756193ccb818c7edc400fe67a84b1bac9768e494627bb9fb4",
+  "private_catalog_unchanged": true,
+  "retained_wire_sha256": "9c900cea15f4c9eaed0f6fa3410c34cc2c730d9a5baf5201ed11e3aa3f7afe58",
+  "source_and_ledger_unchanged": true,
+  "source_scope": "Owner original Windows, retained public R37 fixture and R34 ledger only",
+  "source_token_allocation": null,
+  "usage": {
+    "cached_input": 0,
+    "generate_requests": 1,
+    "input": 240,
+    "output": 127,
+    "reasoning": 101,
+    "safety": null,
+    "total": 367,
+    "uncached_input": 240
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "independent": true,
+  "original_Windows_targeted": 21,
+  "real_scope": "fixed true R37 request/review/source rehash; 179 bytes of prompt [40,219), 367 provider Tokens, current actual selected match and HOLD on equal-length drift",
+  "historical_oracles_restored": true,
+  "paid_calls_for_review": 0,
+  "formal_delta": 0,
+  "limit": "not physical, current ACL, cross-turn, billing, Q-lanes or W07/V1",
+  "score": 87.5,
+  "eight": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "decision": "CONTINUE"
+}

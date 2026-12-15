@@ -1,0 +1,41 @@
+{
+  "platform": "original Windows",
+  "first_all": {
+    "executed": 288,
+    "errors": 2,
+    "reason": "R34 recovery and selection_and_scope / R33_PIN_MISMATCH; old adapter hashes",
+    "private_log_sha256": "818e279d684bfbc851a8d9d09c85bafadd2dce8b0cea6f8b29e5671a2f87a579"
+  },
+  "corrected": "both legacy adapter files and original R34 corpus pins retained; exact evidence layer validates inner UTF-8 payload",
+  "earlier_targeted": "overlap tuple/list fixed",
+  "final": {
+    "inherited": 269,
+    "executions": 288,
+    "unique": 268,
+    "missing": 0,
+    "new": 19,
+    "log_sha256": "1efc7873c349b7bb053532b9b65b685f0fdaa9b64a70c33a30740a90e9f05790"
+  },
+  "replay": {
+    "recoverable_outputs": [
+      {
+        "case": "final-matched-replay.json",
+        "prior_output_sha256": "17c6f7a5e3e89a5da0800700320945f1d2157225be4c6a70bfdb81c98d5bf74a",
+        "byte_identical": true,
+        "exit_code": 0
+      },
+      {
+        "case": "final-drift-replay.json",
+        "prior_output_sha256": "4a6a5c41763741817d755c0b5396a1e72f9e6ae10d32025aee78c6a399c0b033",
+        "byte_identical": true,
+        "exit_code": 2
+      }
+    ],
+    "legacy_adapter_changed": false,
+    "existing_input_bytes_preserved": true,
+    "paid_calls": 0,
+    "independent_physical_io": null,
+    "actual_bill_cny": null
+  },
+  "independent_targeted": 21
+}
