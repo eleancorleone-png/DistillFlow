@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DF-PROMPT-WORKFLOW-001 v1.0 output",
+  "type": "object",
+  "required": [
+    "workflow_id",
+    "caller_role",
+    "stage",
+    "baseline_commit",
+    "task_id",
+    "facts",
+    "evaluation",
+    "next",
+    "review",
+    "unverified",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "workflow_id": {
+      "const": "DF-PROMPT-WORKFLOW-001"
+    },
+    "caller_role": {
+      "enum": [
+        "chat",
+        "dot",
+        "external",
+        "delegated"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "all",
+        "facts",
+        "draft",
+        "review"
+      ]
+    },
+    "baseline_commit": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "statement",
+          "status",
+          "refs"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "reported",
+              "inferred",
+              "unverified",
+              "hold"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "status",
+            "dimensions",
+            "total",
+            "comparison",
+            "disposition"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "external",
+                "self",
+                "independent_cold"
+              ]
+            },
+            "status": {
+              "enum": [
+                "complete",
+                "partial",
+                "unverified",
+                "not_completed"
+              ]
+            },
+            "dimensions": {
+              "type": "object",
+              "required": [
+                "instruction",
+                "continuity",
+                "progress",
+                "problem_solving",
+                "delegation",
+                "implementation",
+                "evidence",
+                "sustained_execution"
+              ],
+              "properties": {
+                "instruction": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "continuity": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "progress": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "problem_solving": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "delegation": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "implementation": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "evidence": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "sustained_execution": {
+                  "type": "object",
+                  "required": [
+                    "score",
+                    "basis"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "total": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "comparison": {
+              "type": "string"
+            },
+            "disposition": {
+              "enum": [
+                "CONTINUE",
+                "WATCH",
+                "ROTATE_RECOMMENDED",
+                "RETIRE_RECOMMENDED",
+                null
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "next": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "goal",
+            "prompt",
+            "wait_condition",
+            "start_condition"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "proposed",
+                "wait"
+              ]
+            },
+            "goal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "prompt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "wait_condition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "start_condition": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "wait"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "prompt": {
+                    "type": "null"
+                  },
+                  "wait_condition": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "goal": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "drafter",
+        "reviewer",
+        "changes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "self_checked",
+            "independently_revised",
+            "prompt_draft_pending",
+            "prompt_review_pending"
+          ]
+        },
+        "drafter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unverified": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "path",
+          "scope"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "facts"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

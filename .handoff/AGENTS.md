@@ -90,3 +90,7 @@ Generated for the intentionally empty replacement repository on 2026-12-04 from 
 
 - Every incoming model or agent must read [DF-PHILOSOPHY-001: high autonomy, high trustworthiness, high completion](./governance/core-design-philosophy.md) alongside the applicable governance rules. Convey the relevant principles and boundaries to delegated contributors without adding routine reporting or approval gates.
 - DistillFlow's product design and engineering governance share these principles: release model capabilities through bounded autonomy, establish trust through real evidence and verification, and measure value through actual usable delivery. Models are professional contributors expected to exercise independent judgment and constructive dissent, not merely mechanical executors. This philosophy does not expand authorization, override safety boundaries, change acceptance state, or supersede formal contracts.
+
+## Reusable prompt workflow navigation
+
+- [DF-PROMPT-WORKFLOW-001](./governance/prompt-workflow/README.md) packages existing C for Chat, Dot and other models; it adds no authority or governance layer. Use AEM ref `aem/repository-index`, root `AEM-INDEX.md`, or authorized fallback. Current governance originals and Owner decisions control.
