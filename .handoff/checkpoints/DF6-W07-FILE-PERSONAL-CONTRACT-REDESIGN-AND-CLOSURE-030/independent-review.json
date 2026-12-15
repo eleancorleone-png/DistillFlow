@@ -1,0 +1,38 @@
+{
+  "task": "DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030",
+  "contract": "DF.W07.FILE.PERSONAL.LOCAL-CUSTODY/1.0",
+  "result": "LOCAL_CONTENT_CUSTODY_PASS",
+  "reviewer": {
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "xhigh",
+    "actual_model_effort_quota": "UNVERIFIED",
+    "not_implementation": true
+  },
+  "source_reviewed_sha256": "df5c19bee38690cb444c5b65d46e9a7bc4d46d777b2608b4f622713b217e6121",
+  "raw_report_sha256": "b9cdbdc8da51bb8f35c1c6133fe77757f9305e0204d12385ede8ce989fcba416",
+  "comparison": [
+    "Reviewed fixed exact diff and Windows raw results",
+    "Held ordinary file delivery; readback compared twice after source removed",
+    "Race exactly one delivery; actual Windows denied share produced durable RESERVED/HOLD",
+    "Bad project/scope, lost ledger and fresh replacement, corrupt payload and legacy namespace fail closed",
+    "Rewind to earlier coherent DB permits repeated read and different receipt/nonce even for identical delivered bytes; verified using already completed isolated synthetic task only"
+  ],
+  "limitations": [
+    "No non-local effects or old ETW validation",
+    "Receipt identifies approved content, not persisted historical ETW source FileId",
+    "Standalone CLI integration under Personal contract, not V1 native production deployment"
+  ],
+  "scores": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "score_100": 87.5,
+  "lifecycle": "CONTINUE",
+  "owner_score_not_inferred": true
+}
