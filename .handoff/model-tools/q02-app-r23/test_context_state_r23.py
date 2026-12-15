@@ -50,6 +50,14 @@ def main():
             with patch.object(NativeRead,"__exit__",unknown_close):
                 must(attach_selected_context(db,q,workspace=root,selected=sel,owned_source=uncertain)["status"]==
                      "HOLD_SOURCE_CLOSE_UNKNOWN" and not uncertain.spent,"early refusal close uncertain stays held")
+            cancelled=NativeRead(chosen)
+            with patch.object(NativeRead,"__exit__",unknown_close), patch.object(db,"revision",side_effect=KeyboardInterrupt):
+                try:
+                    attach_selected_context(db,p,workspace=root,selected=sel,owned_source=cancelled)
+                except KeyboardInterrupt:
+                    must(not cancelled.spent,"cancelled selection did not read")
+                else:
+                    raise AssertionError("cancellation swallowed")
             result=attach_selected_context(db,p,workspace=root,selected=sel,owned_source=source)
             must(result["status"]=="ATTACHED_SELECTED_CONTEXT_FIXTURE_ONLY" and
                  db.read_artifact(p,result["artifact_id"])==raw[3072:] and
@@ -76,7 +84,7 @@ def main():
             db.close()
         must(chosen.read_bytes()==raw,"original overwritten")
     print(json.dumps({"fixture_only":True,"runtime":"WINDOWS","coverage_elsewhere":"UNKNOWN",
-        "passed":["different_project_no_read","actual_w06_cas_artifact_consumer","early_close_unknown_structured_hold",
+        "passed":["different_project_no_read","actual_w06_cas_artifact_consumer","early_close_unknown_structured_hold","cancellation_not_swallowed",
                   "existing_whole_object_preserved","duplicate_no_source_retry","revoked_attachment_withheld"],
         "authorized_live_file":False,"production":False,"old_q02_accepted":False,"accepted":False},sort_keys=True))
 

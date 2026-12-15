@@ -4,6 +4,7 @@ W06's fixture authority applies to the journal, not to filesystem selection.
 The upstream caller still owns and vets the original scope and open object.
 """
 import sqlite3
+import sys
 from distillflow.contracts import Command
 from distillflow.state import Session, State, StateError
 from personal_read_r19 import NativeRead
@@ -15,8 +16,19 @@ def _held(status):
     return dict(status=status, acceptance=False, dispatched=False, retry=False,
                 coverage_elsewhere="UNKNOWN")
 
+class _EarlyCloseUnknown(Exception):
+    pass
+
+
 def attach_selected_context(state, session, *, workspace, selected, owned_source):
     """Transfer the source and attach to the exact W06 project via its CAS command."""
+    try:
+        return _attach(state,session,workspace=workspace,selected=selected,owned_source=owned_source)
+    except _EarlyCloseUnknown:
+        return _held("HOLD_SOURCE_CLOSE_UNKNOWN")
+
+
+def _attach(state, session, *, workspace, selected, owned_source):
     transferred=False
     try:
         if (type(state) is not State or type(session) is not Session or
@@ -53,8 +65,10 @@ def attach_selected_context(state, session, *, workspace, selected, owned_source
     finally:
         if not transferred and type(owned_source) is NativeRead and owned_source.h:
             # Fail closed on uncertain cleanup instead of exposing any bytes.
+            unwinding = sys.exc_info()[0] is not None
             try:
                 with owned_source:
                     pass
-            except (OSError,ValueError):
-                return _held("HOLD_SOURCE_CLOSE_UNKNOWN")
+            except (OSError,ValueError) as exc:
+                if not unwinding:
+                    raise _EarlyCloseUnknown() from exc
