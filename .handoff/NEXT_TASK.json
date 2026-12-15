@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "Q01_AWAITING_SCOPE_ROUTE_DECISION_R41",
+  "status": "Q01_PERSONAL_ROUTE_SELECTED_VALIDATION_PENDING",
   "current_w07_personal": {
     "task_id": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
     "status": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD",
@@ -22,7 +22,7 @@
     "latest_checkpoint": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
-  "recommended_next": "Decide whether to pursue the bounded Q01 Personal proposed contract or retain the native route. Do not adopt/accept without qualifying same-attempt evidence. No authorization for other lanes or W08.",
+  "recommended_next": "Validate the selected Q01 Personal proposal against one same-attempt independently qualified observation record with current authorization/revocation. Present evidence before a separate formal contract adoption decision. No automatic acceptance or phase transition.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -145,5 +145,15 @@
     "deployed": false,
     "legacy_history_reclassified": false,
     "automatic_transition": false
+  },
+  "owner_route_choice": {
+    "selected": "VALIDATE_PERSONAL_ALTERNATIVE",
+    "approved_scope": "Q01 verification of the proposed Personal route only",
+    "proposal": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/personal-contract-proposal.md",
+    "proposal_archive": "3fed3542b9f4c72552a2e3b8d25ebdc0e5c284f3",
+    "contract_adopted": false,
+    "formal_acceptance": "HOLD",
+    "formal_gate_delta": 0,
+    "required": "One same-occurrence record with independently qualified observation and current authorization/revocation; explicit later version adoption decision. No effect on other W07 lanes or W08."
   }
 }

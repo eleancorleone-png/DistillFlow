@@ -667,9 +667,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "Q01 scoped evidence route is not admitted: current independently qualified authority and observer with same-attempt proof, or an evidenced versioned replacement and explicit Owner decision.",
+      "chosen_blocker": "Q01 Personal route selected for validation only; admissible evidence is missing for same-attempt independently qualified observation and current authorization/revocation.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Q01 only in R41. Current native gates remain; proposed Personal route requires Owner decision on exact 013-P1 scope and admissible evidence. Q02/Q03/Q04 unchanged, W08 not started.",
+      "remaining": "Validate Q01 Personal only. Existing native gates and HOLD remain unchanged; a later version adoption decision requires admissible evidence. Q02/Q03/Q04 unchanged, W08 not started.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -690,7 +690,17 @@
         "state": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD",
         "receipt": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
         "formal_gate_delta": 0,
-        "contract_adopted": false
+        "contract_adopted": false,
+        "owner_route_choice": {
+          "selected": "VALIDATE_PERSONAL_ALTERNATIVE",
+          "approved_scope": "Q01 verification of the proposed Personal route only",
+          "proposal": "checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/personal-contract-proposal.md",
+          "proposal_archive": "3fed3542b9f4c72552a2e3b8d25ebdc0e5c284f3",
+          "contract_adopted": false,
+          "formal_acceptance": "HOLD",
+          "formal_gate_delta": 0,
+          "required": "One same-occurrence record with independently qualified observation and current authorization/revocation; explicit later version adoption decision. No effect on other W07 lanes or W08."
+        }
       }
     },
     "v1": {
