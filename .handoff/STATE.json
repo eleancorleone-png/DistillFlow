@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
   "schema_version": 1,
@@ -91,14 +91,14 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
-    "status": "Q01_EXTERNAL_GATE_INTEGRATED_QUALIFICATION_HOLD",
-    "checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/README.md",
-    "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
-    "product_commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
-    "product_branch": "personal/w07-q01-external-role-gate-r43-product",
+    "task_id": "DF6-W07-Q01-PERSONAL-CLOSURE-044",
+    "status": "Q01_DEPLOYMENT_HOLD_Q02_SCOPED_COLD_READS_ADVANCED",
+    "checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/README.md",
+    "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+    "product_commit": "d82b719738146d39f0bb1ec3c1ad5139f64a5695",
+    "product_branch": "personal/w07-q02-dependency-first-r44-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q01 only: external-signature product path integrated, independent operational roles not established",
+    "scope": "Q01 deployment blocked; under D/F advanced only Q02 approved retained-snapshot cold reads",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -678,9 +678,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "Qualified candidate-external live grant/revocation plus independently controlled observer custody, on one real occurrence.",
+      "chosen_blocker": "Q01 external operational control requires a legitimate independently controlled deployment; not cleared by more local tests.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Q01 adapter ready but not actual qualified: confirm existing externally governed roles, prove least privilege and raw custody, then replay a fresh authorized same-occurence scope, independent verification, and submit Owner version decision. Other lanes unchanged; no W08 or E03.",
+      "remaining": "Re-enter Q01 only when legitimate external authorization/revocation and independent custody can be established; otherwise continue bounded Q02 selectivity when independently trusted enrollment can be re-used, not native contract or release.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -724,6 +724,12 @@
         "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
         "formal_gate_delta": 0,
         "contract_adopted": false
+      },
+      "R44": {
+        "state": "Q01_DEPLOYMENT_HOLD_Q02_SCOPED_COLD_READS_ADVANCED",
+        "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+        "formal_gate_delta": 0,
+        "q01_contract_adopted": false
       }
     },
     "v1": {

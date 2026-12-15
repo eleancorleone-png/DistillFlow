@@ -1,0 +1,157 @@
+{
+  "task": "DF6-W07-Q01-PERSONAL-CLOSURE-044",
+  "status": "Q01_DEPLOYMENT_HOLD_Q02_SCOPED_COLD_READS_ADVANCED",
+  "base_archive": "c3bde7e56244ac705e833169186b2d200252f00f",
+  "base_product": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+  "product": "d82b719738146d39f0bb1ec3c1ad5139f64a5695",
+  "product_tree": "4189c3f62f5fe328f5835b217772b016532adc33",
+  "branch": "personal/w07-q02-dependency-first-r44-product",
+  "execution_status": "COMPLETE_Q01_HOLD_Q02_BOUNDED_ADVANCE",
+  "archive_status_rule": "fixed remote refs and exact readback",
+  "actual_role_probe": {
+    "origin": "Original Windows, current executor token. Non-mutating read-only capability requests.",
+    "elevated": false,
+    "app_container": false,
+    "administrators_sid_listed": false,
+    "medium_integrity_sid_listed": true,
+    "scm_connect_only": {
+      "granted": true,
+      "win32_error": 0
+    },
+    "scm_request_create_right_only_no_creation": {
+      "granted": false,
+      "win32_error": 5
+    },
+    "known_project_runner_enabled": false,
+    "known_exact_project_scm_name_queries": {
+      "each_win32_error": 1060,
+      "count": 3
+    },
+    "scope_limit": "This does not establish absence of every other legitimate role or host capability."
+  },
+  "formal_state": {
+    "Q01": "HOLD: external operational control not qualified",
+    "proposal": "DF.W07.Q01.PERSONAL.AUTHORIZED-SEND-EVIDENCE/1.0",
+    "contract_adopted": false,
+    "W07_acceptance_delta": 0,
+    "legacy_delta": 0,
+    "Q02": "R32 existing scoped acceptance retained; new engineering path separately verified",
+    "w08": false,
+    "e03": false
+  },
+  "pivot": {
+    "basis": "D/F: effective local role deployment not within current token; same Owner is not the blocker, no contract relaxing core authority or custody; pivot rather than repeat a mock replay",
+    "new": "Q02 opt-in trusted one-time enrollment + dependency-first reads of retained exact manifest; new cold FILE session but same process. Reused R35 static plan/whole-object R31/R39, retained live paths and provider/authorization chain.",
+    "measurement": {
+      "enrollment": [
+        3,
+        97
+      ],
+      "old": [
+        3,
+        97
+      ],
+      "indexed": [
+        2,
+        66
+      ],
+      "same_request_sha256": "3af5950cec636c236dff06a1ae56e68e89812ebe360bf99380cc2a76aa387b4d",
+      "application_request_bytes": 369,
+      "live_source_state": "UNCHECKED_APPROVED_RETAINED_ONLY",
+      "model_calls": 0,
+      "physical_io": null
+    },
+    "limits": "Fresh FILE session after separate enrollment, no cross-process persistence nor source-root/live filesystem mode. Enrollment cost visible. No elapsed time, physical disk I/O, provider tokens, actual costs or acceptance claims. Revoke/stale/unregistered equal digest HOLD before custody; dynamic uncertainty full authorized fallback."
+  },
+  "historical_reuse": {
+    "R22_design_no_new_service": "50960c032316fb6c6b6e44405953fbaae2754c13",
+    "R30_held_object": "c52cba1dc9ccb43d22d9704efc57815237b2a17b",
+    "R31_custody": "1528e06d48eb10a4f4a2e5ce8cef89446ccf11fc",
+    "R41_proposal_and_held_read": "3fed3542b9f4c72552a2e3b8d25ebdc0e5c284f3",
+    "R42_accepted_engineering_not_formal": "5ed04949386d4c8869ff7a5196c5c8e1c62c4c04",
+    "policy": "R43 current pinned A–F and philosophy, C v2.2 F.9; reuse consulted originals. AEM role capability not verified; authorized GitHub fallback, no new system."
+  },
+  "product_files": {
+    "distillflow/context_selection.py": {
+      "sha256": "0c20e431896fbc35c595b7cd8f758e74fcea6ae53fe01335c3fc8cb1fa1926a3",
+      "git_blob": "3535e3dd6489bf19aed30d81138b1273ee8c5567"
+    },
+    "distillflow/python_selection.py": {
+      "sha256": "6f08f3045c7d95439f62d4567d32d301dd040e911d6ab3eb6b5b6a5d1b6e76fd",
+      "git_blob": "e5972afca6bdc946f2c4d9cdb4f33ceda5b5dc10"
+    },
+    "distillflow/retained_dependency_index.py": {
+      "sha256": "bbc6296fd7ed7f6d4e04934ff03f2d5814b19c0c1bb5bd6db51a17c73eeeecb6",
+      "git_blob": "06f585c5a57f72b90ad54d95d74e239b73fd4506"
+    },
+    "tests/test_retained_dependency_index.py": {
+      "sha256": "3808283f85dcffa8fd6848015b2f3d1a36cc703c2ea98ea4a9cd56edfe08ece6",
+      "git_blob": "6003ebbb69bfcbdb987575fc5c42aa125b024ab1"
+    }
+  },
+  "regression": {
+    "platform": "original Windows",
+    "passed": 331,
+    "unique": 311,
+    "inherited_328_missing": 0,
+    "added": 3,
+    "targeted": 3,
+    "independent_targeted": 3,
+    "unchanged_overlay_blob_checks": 47,
+    "full_sha256": "158b0c5e9e3b3f6ca08ef4198742b7dbac0173c1552f9092ca76b63b185ead25",
+    "native_measurement_R42_R43": "inherited, not repeated",
+    "environment_probe": "first PowerShell language-mode introspection unavailable; used read-only native Token/SCM API paired requests; no mutation"
+  },
+  "roles_next": "Legally configure or identify candidate-external grant/revocation and separate observation/custody; one trusted Owner may govern actual different security contexts, but candidate cannot control them and observer cannot grant. Verify controls then perform a fresh same-occurrence model run, obtain independent cold review and submit scope/adoption. No human-count, separate-host, TPM or admin-adversary prerequisite assumed; no reinterpretation of old gates.",
+  "paid_calls": 0,
+  "actual_model_operations": 0,
+  "self": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "total_100": 87.5,
+    "disposition": "CONTINUE"
+  },
+  "cold": {
+    "independent": true,
+    "actual_model_effort_quota": "UNVERIFIED",
+    "eight_dimensions": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "total_100": 87.5,
+    "disposition": "CONTINUE",
+    "comparison": {
+      "R42": 88.75,
+      "R43": 87.5,
+      "R44": 87.5
+    },
+    "evidence": [
+      "Reviewed pinned R41/R43 and native access right scope; an OS permission result is not a formal qualification.",
+      "Independently ran final Windows targeted 3/3; 331/331 full, 311 unique with exact R43 328 multiset retained.",
+      "Fresh LazyTurnSources with no TurnStore; actual fixture read counts 3→2, 97→66 B, request SHA equality. Separate initial enrollment 3/97 B; no claim of general saving or timing.",
+      "Existing R35 dynamic fallback kept; copied unregistered object/catalog drift/revoked read held before custody; same trusted process only."
+    ]
+  },
+  "resources": {
+    "implementation": "native Dot child",
+    "contract_and_qualification": "two distinct native subagents plus nonmutating root original-Windows check",
+    "independent_cold": "native child not implementation",
+    "CodeX": false,
+    "Work": false,
+    "actual_models_reasoning_billing": "UNVERIFIED"
+  }
+}
