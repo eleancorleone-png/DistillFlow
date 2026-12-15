@@ -32,7 +32,7 @@ BOOL df_q04_assertion_r24(DWORD phase,const BYTE nonce[32],
     const struct df_nc05_registration_read_lease_r1 *lease,BYTE out[Q04_ASSERTION_R24]) {
     const struct df_nc05_reg_original_pins_r1 *p;
     const struct df_nc05_native_identity_r1 *id;
-    if(!lease || !out || !present(nonce,32) || (phase!=Q04_ACQUIRE_R24 && phase!=Q04_CONFIRM_R24) ||
+    if(sodium_init()<0 || !lease || !out || !present(nonce,32) || (phase!=Q04_ACQUIRE_R24 && phase!=Q04_CONFIRM_R24) ||
         lease->abi!=DF_NC05_NATIVE_ABI_R1) return FALSE;
     p=&lease->pins; id=&p->executor;
     if(!id->process_id || !id->session_id || id->sid_size<8 || id->sid_size>sizeof id->sid ||
@@ -115,7 +115,7 @@ BOOL df_nc05_custody_acquire_authenticated_registration_read_lease_r1(
     memset(out,0,sizeof *out);
     if(InterlockedCompareExchange(&state,1,0)!=0)return FALSE;
     started=GetTickCount64();owner=GetCurrentThreadId();
-    if(!observed || !policy_ok() || !check_current(Q04_ACQUIRE_R24,observed,&saved))return FALSE;
+    if(!observed || sodium_init()<0 || !policy_ok() || !check_current(Q04_ACQUIRE_R24,observed,&saved))return FALSE;
     *out=saved;
     InterlockedExchange(&state,2);
     return TRUE;
