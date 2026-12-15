@@ -165,8 +165,12 @@ def fixture(w,rec):
     defs=["DF_R15_SYNTHETIC_ONLY"]+[s+"=synthetic_"+s for s in PROVIDER]
     if WIN:
         exe=w/"synthetic.exe"
-        invoke(w,CL+["/Fesynthetic.exe",*["/D"+s for s in defs],"synthetic.c",
-                     *COMMON,"nc05_control_hash_r1.c","sqlite3.obj","bcrypt.lib"])
+        sources=["synthetic.c",*COMMON,"nc05_control_hash_r1.c"]
+        # /TC applies to every compiler input. Keep COFF and import libraries
+        # out of the C compiler command, and link only this synthetic image.
+        invoke(w,CL+["/c",*["/D"+s for s in defs],*sources])
+        invoke(w,["link.exe","/nologo","/subsystem:console","/out:synthetic.exe",
+                  *[name[:-2]+".obj" for name in sources],"sqlite3.obj","bcrypt.lib"])
     else:
         exe=w/"synthetic"
         invoke(w,["cc","-std=c11","-pedantic","-Wall","-Wextra","-Werror","-I.",
