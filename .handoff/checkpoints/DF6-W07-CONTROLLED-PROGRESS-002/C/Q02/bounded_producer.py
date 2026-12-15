@@ -1,10 +1,14 @@
 """Q02 R15: closed-output synthetic producer, NOT a native capture provider.
 
+Default R15 profile; R16 opt-in reserves two more records and a clock pin
+(see stop_recovery_r16.py) under the SAME non-reusable namespace.
 One protected-by-caller, disposable directory per synthetic experiment.
-The only producer outputs are a finite immutable raw image and three
-fixed-size records. Budget counts all four file payloads, including padding;
+Producer outputs are a finite immutable raw image and three (R16: five)
+fixed-size records. Budget counts all file payloads, including padding;
 it is not a bound on filesystem metadata, verifier scratch, peer I/O, ETW,
 or elapsed time. A caller callback never receives the output stream.
+For the R16 native harness a trusted writer transport can additionally
+restrict the payloads; its sidecar is prepaid separately by that entry.
 Directory retention and no outside mutation are prerequisites, NOT proofs of
 durability against power loss or rollback. Do not resume a failed producer.
 
@@ -83,7 +87,7 @@ def _physical_index(raw):
     return rows
 
 
-def _prepare(limit, index, current, proof, packet):
+def _prepare(limit, index, current, proof, packet, *, recovery=False):
     """No writes to the experiment tree. No unbounded iterator or mutable input."""
     _check(type(limit) is int and 0 < limit < 2**64)
     for key in ("sealed_chunks", "readback_chunks"):
@@ -95,6 +99,10 @@ def _prepare(limit, index, current, proof, packet):
     # One full trace (not just its final filled extents), one prior-intent,
     # one STOP intention and one terminal. No retries, overwrites or appends.
     required = len(raw) + 3 * (1 + sha256().digest_size)
+    _check(type(recovery) is bool)
+    if recovery:
+        # Opened object, local close return, and 8-byte clock in stop-intent.
+        required += 2 * (1 + sha256().digest_size) + 8
     _check(required <= limit)
     rows = _physical_index(raw)
     _check(type(index) is tuple and len(index) == 2
@@ -110,15 +118,22 @@ def _prepare(limit, index, current, proof, packet):
                         *linked["returned_interval"], 1, True)
     # Signature covers R13 refs, attempt/session/binding, raw and projected
     # digests, process interval, read observation and BOTH delivery witnesses.
-    key = sha256(b"Q02/nonactivating/v15\0" + proof.signature_rs
+    domain = b"Q02/recovery/v16\0" if recovery else b"Q02/nonactivating/v15\0"
+    key = sha256(domain + proof.signature_rs
                  + json.dumps([limit, required, rows, expected],
                               separators=(",", ":")).encode("ascii")).digest()
     return raw, required, key, expected
 
 
-def _record(folder, name, value):
+def _once(stream, data, native_writer):
+    # Never expose the stream to observe_read() or accept partial writes.
+    n = stream.write(data) if native_writer is None else native_writer.write(stream, data)
+    _check(type(n) is int and n == len(data))
+
+
+def _record(folder, name, value, native_writer=None):
     with (folder / name).open("xb", buffering=0) as fp:
-        _check(fp.write(value) == len(value))
+        _once(fp, value, native_writer)
         os.fsync(fp.fileno())
 
 
@@ -134,11 +149,25 @@ def _evidence(root):
     return Path(root) / "q02-synthetic-once-v15"
 
 
-def produce(root, *, limit, index, current, proof, observe_read, **packet):
+def _generation_key(key, info):
+    # For an ordinary disposable file only. st_dev/st_ino do NOT identify
+    # an ETW session, protect a directory, or prevent file ID reuse.
+    _check(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_ino > 0)
+    return sha256(b"opened\0" + key + info.st_dev.to_bytes(16, "little")
+                  + info.st_ino.to_bytes(16, "little")).digest()
+
+
+def _stop_key(bound, clock):
+    return sha256(b"close\0" + bound + clock).digest()
+
+
+def produce(root, *, limit, index, current, proof, observe_read, recovery=False,
+            native_writer=None, **packet):
     """Single supervising owner. The peer returns an R13 Observation or fails.
 
     The peer can fail without owning STOP. Supervisor death may leave ZERO
-    manual closes. After a crash only inspect_closed() is allowed; NEVER
+    manual closes. Only read-only inspection after crash: inspect_closed()
+    for R15; stop_recovery_r16.reconcile_after_exit() for recovery=True. NEVER
     auto-close by name or retry a possibly effective operation.
     """
     # R13 enforces monotonicity within each pair of samples. Preserve the
@@ -154,8 +183,14 @@ def produce(root, *, limit, index, current, proof, observe_read, **packet):
         return now
 
     try:
-        raw, required, key, _ = _prepare(limit, index, continuous, proof, packet)
+        raw, required, key, _ = _prepare(limit, index, continuous, proof, packet, recovery=recovery)
+        verified_cut = last.now
         _check(callable(observe_read))
+        if native_writer is not None:
+            # Trusted native transport only. Remaining budget and any separate
+            # sidecar are the responsibility of its own admission entry.
+            from output_r16 import NativeWriter
+            _check(type(native_writer) is NativeWriter)
         folder = _evidence(root)
     except Exception:
         return _hold("PREFLIGHT_REFUSED")
@@ -163,10 +198,21 @@ def produce(root, *, limit, index, current, proof, observe_read, **packet):
         folder.mkdir()
     except OSError:
         return _hold("RETAIN_OR_UNAVAILABLE")
+    def record(name, value):
+        if native_writer is None:
+            _record(folder, name, value)
+        else:
+            _record(folder, name, value, native_writer)
+
     try:
-        _record(folder, "intent", b"I"+key)
+        record("intent", (b"R" if recovery else b"I")+key)
         target = folder / "capture.bin"
         with target.open("xb", buffering=0) as writer:
+            if recovery:
+                info = os.fstat(writer.fileno())
+                _check(os.path.samestat(info, target.lstat()))
+                bound = _generation_key(key, info)
+                record("opened", b"G"+bound)
             try:
                 # Never accept unscoped bytes, even when the length and hash
                 # are correct. Recheck both current authority and signed data
@@ -176,24 +222,34 @@ def produce(root, *, limit, index, current, proof, observe_read, **packet):
                 ok = (_same_tuple(expected, seen)
                       and _same_tuple(expected.binding, seen.binding)
                       and _prepare(limit, index, continuous, proof,
-                                   packet | {"read": seen})[2] == key)
+                                   packet | {"read": seen}, recovery=recovery)[2] == key)
             except Exception:
                 ok = False
             if ok:
+                verified_cut = last.now
                 # Non-seekable policy: an exact prepaid sequence, no append,
                 # no rewrite and no partial-write retry, even on failure.
                 remaining = len(raw)
                 for part in packet["sealed_chunks"]:
                     _check(len(part) <= remaining)
                     remaining -= len(part)
-                    _check(writer.write(part) == len(part))
+                    _once(writer, part, native_writer)
                 _check(remaining == 0)
             os.fsync(writer.fileno())
             _check(os.path.samestat(os.fstat(writer.fileno()), target.stat()))
-            _record(folder, "stop-intent", b"S"+key)
+            clock = b""
+            if recovery:
+                _check(_generation_key(key, os.fstat(writer.fileno())) == bound)
+                # Last verified source-clock window, not an elapsed-time bound.
+                clock = verified_cut.to_bytes(8, "little")
+                key = _stop_key(bound, clock)
+            record("stop-intent", b"S"+clock+key)
             _manual_close(writer)
             _check(writer.closed)
-        _record(folder, "terminal", (b"T" if ok else b"F")+key)
+        if recovery:
+            # Never infer this record from process exit or the absence of a file lock.
+            record("closed", b"C"+key)
+        record("terminal", (b"T" if ok else b"F")+key)
     except Exception:
         return _hold("INCOMPLETE_RETAIN")
     return _hold("CLOSED_SYNTHETIC" if ok else "PEER_FAILED_RETAIN",

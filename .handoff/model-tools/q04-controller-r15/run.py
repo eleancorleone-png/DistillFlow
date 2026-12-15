@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+CHECK = runpy.run_path(str(HERE/"closure_r16.py"))
 WIN = sys.platform == "win32"
 ROOT = HERE.parents[2]
 SQL = "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032"
@@ -92,6 +93,10 @@ def stage(w):
         (w/name).write_bytes(b)
     for name in ["slot_r15.h","slot_r15.c","synthetic.c","channel_join_r15.inc","peer_hold_r15.inc","test_peer_hold.c"]:
         (w/name).write_bytes((HERE/name).read_bytes())
+    if WIN:
+        for name in ("observer_r16.h","observer_r16.c","test_observer_r16.c",
+                     "protected_r16.h","protected_r16.c","test_protected_r16.c"):
+            (w/name).write_bytes((HERE/name).read_bytes())
     data=Path(sys.argv[1]).read_bytes()
     require(sha(data)==SQL,"sqlite_pin")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -115,8 +120,9 @@ def negative(w,role,objs,expected,libs):
     missing=[s for s in errors if re.search(r"LNK(?:2001|2019):",s)]
     require(not (w/(role+".exe")).exists() and
             any("LNK1120:" in s for s in errors) and len(missing)+1==len(errors) and
-            all(any(sym in line for line in missing) for sym in expected) and
-            all(any(sym in line.split(" referenced in function")[0] for sym in expected)
+            all(any(re.search(r"\b"+sym+r"\b",line.split(" referenced in function")[0])
+                    for line in missing) for sym in expected) and
+            all(any(re.search(r"\b"+sym+r"\b",line.split(" referenced in function")[0]) for sym in expected)
                 for line in missing),errors)
     return {"expected_unbound":expected,"negative_link_confirmed":True,
             "link_diagnostics":[s.replace(str(w),"<temp>") for s in errors],
@@ -127,9 +133,8 @@ def native(w,rec):
     invoke(w,CL+["/c",*sources])
     objs=[s[:-2]+".obj" for s in sources]
     rec["controller"]=negative(w,"controller",objs,PROVIDER,["sqlite3.obj","bcrypt.lib","advapi32.lib"])
-    invoke(w,CL+["/c","observer_private_cut_r1.c"])
-    rec["observer"]={"compiled_private_cut":True,"standalone_entry":False,
-                     "object_sha256":sha((w/"observer_private_cut_r1.obj").read_bytes())}
+    CHECK["controller"](w,rec,invoke,CL,negative,objs,PROVIDER)
+    CHECK["observer"](w,rec,invoke,CL)
     if len(sys.argv)!=3:
         return
     vendor=json.loads((w/"libsodium-msvc-vendor-package-pin-r1.json").read_text())["actual"]
@@ -151,6 +156,7 @@ def native(w,rec):
     invoke(w,CL+["/c","/Iq04-nc05-native-registration-provider-r1","/Iq04-nc05-held-registration-review-r1",*sources])
     rec["executor"]=negative(w,"executor",[s[:-2]+".obj" for s in sources],EXEC,
                              ["libsodium.lib","bcrypt.lib","advapi32.lib"])
+    CHECK["executor"](w,rec,[s[:-2]+".obj" for s in sources],EXEC)
 
 def fixture(w,rec):
     ref=runpy.run_path(str(w/"nc05_consume.py"))
@@ -214,6 +220,8 @@ def main():
     rec={"lane":"Q04","platform":sys.platform,"history":"UNKNOWN","decision":"HOLD",
          "executor":"not_compiled","controller":"not_compiled","observer":"not_compiled",
          "sqlite_sha256":SQL,"nc05_run":False,"production_bound":False,"accepted":False}
+    rec["graph_vetoes"]=CHECK["negatives"]()
+    rec["release_roles_linked"]=False
     with tempfile.TemporaryDirectory(prefix="q04r15-") as tmp:
         w=Path(tmp).resolve()
         rec["projected_sha256"]=stage(w)

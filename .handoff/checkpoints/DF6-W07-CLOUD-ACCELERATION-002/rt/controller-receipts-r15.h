@@ -29,6 +29,7 @@ struct Window {
     // Observed serial instrumentation positions, NOT ETW timestamps.
     Seq stop_enter{}, stop_return{}, process_return{};
     U process_status{unknown};
+    Seq start_return{}, query_enter{}, query_return{};
 };
 
 enum class Check { incomplete, raw_mode, file_offset, order, counters, disagree, matched };
@@ -53,13 +54,15 @@ inline Check compare(const Window& a,const Window& b,
     if (!equal(a.start,b.start) || !equal(a.query_in,b.query_in) ||
         !equal(a.stop_in,b.stop_in) || !equal(a.query,b.query) || !equal(a.stop,b.stop) ||
         a.stop_enter!=b.stop_enter || a.stop_return!=b.stop_return ||
-        a.process_return!=b.process_return || a.process_status!=b.process_status)
+        a.process_return!=b.process_return || a.process_status!=b.process_status ||
+        a.start_return!=b.start_return || a.query_enter!=b.query_enter || a.query_return!=b.query_return)
         return Check::disagree;
     const auto q=profile(a.start,a.query_in,a.query);
     if (q!=Check::matched) return q;
     const auto s=profile(a.start,a.stop_in,a.stop);
     if (s!=Check::matched) return s;
-    if (a.process_status || prior_closes || !a.stop_enter ||
+    if (a.process_status || prior_closes || !a.start_return ||
+        a.start_return>=a.query_enter || a.query_enter>=a.query_return || a.query_return>=a.stop_enter ||
         a.stop_enter>=a.stop_return || a.stop_enter>=a.process_return ||
         a.stop_return==a.process_return) return Check::order;
     if (a.query.file || a.stop.file || a.stop.events<a.query.events ||
@@ -101,6 +104,7 @@ inline bool same(const Route& a,const Route& b) noexcept {
     return same_listener(a.listener,b.listener) && a.controller && a.reader && a.controller!=a.reader && a.worker &&
         a.controller==b.controller && a.reader==b.reader && a.worker==b.worker;
 }
+struct OpeningOrder { Seq start_return{},query_enter{},query_return{}; };
 struct Observation {
     Route route;
     Window window;
@@ -141,16 +145,17 @@ class ControllerBridge final : private ConsumerTailGate {
 public:
     // start/query_in must be retained pre-call copies, not overwritten outputs.
     ControllerBridge(Route route,const Block& start,const Block& query_in,ULONG query_status,
-            const Block& query_out,HANDLE worker,const RetainedWorkerPin& worker_pin,
+            const Block& query_out,OpeningOrder opening,HANDLE worker,const RetainedWorkerPin& worker_pin,
             const BoundTailCallbacks& callbacks,IndependentTailReader& tail,
             IndependentControllerReader& observer,ConsumerClose& consumer,TerminalSink& sink) noexcept
         : route_(route),
           w_{before(start,route.listener),before(query_in,route.listener),{},
-             after(query_out,route.listener,query_status),{}},
+             after(query_out,route.listener,query_status),{},0,0,0,unknown,
+             opening.start_return,opening.query_enter,opening.query_return},
           tail_(callbacks,tail),observer_(observer),
           life_(route.listener,counters(w_.query),worker,route.worker,worker_pin,
                 callbacks.context(),consumer,sink,this) {}
-    ControllerBridge(Route,const Block&,const Block&,ULONG,const Block&,HANDLE,
+    ControllerBridge(Route,const Block&,const Block&,ULONG,const Block&,OpeningOrder,HANDLE,
         const RetainedWorkerPin&,const BoundTailCallbacks&&,IndependentTailReader&,
         IndependentControllerReader&,ConsumerClose&,TerminalSink&)=delete;
     ControllerBridge(const ControllerBridge&)=delete;
@@ -161,7 +166,8 @@ public:
     TerminalState stop_enter(const Route& observed,Seq ordinal,const Block& input,
                              bool progress) noexcept {
         if (done_) return TerminalState::consumed;
-        if (w_.stop_enter || !ordinal || !same(route_,observed)) return latch();
+        if (w_.stop_enter || !w_.start_return || w_.start_return>=w_.query_enter ||
+            w_.query_enter>=w_.query_return || w_.query_return>=ordinal || !same(route_,observed)) return latch();
         w_.stop_enter=ordinal;
         w_.stop_in=before(input,route_.listener);
         if (profile(w_.start,w_.query_in,w_.query)!=Check::matched ||

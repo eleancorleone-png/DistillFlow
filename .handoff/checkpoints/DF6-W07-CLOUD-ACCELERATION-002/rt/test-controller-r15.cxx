@@ -16,7 +16,7 @@ void require(bool ok,int rc) {
 Window fixture(bool overlap=false) {
     return {{realtime,0,true},{0,0,true},{0,0,true},
             {0,realtime,0,2,0,1,true},{0,realtime,0,3,0,4,true},
-            10,overlap?30u:20u,overlap?20u:30u,0};
+            10,overlap?30u:20u,overlap?20u:30u,0,1,2,3};
 }
 unsigned portable() {
     unsigned n{};
@@ -47,6 +47,12 @@ unsigned portable() {
     test(Check::counters,[](auto& b){ b.stop.events=0; });
     test(Check::counters,[](auto& b){ b.query.rt=0xffffffffu; });
     test(Check::counters,[](auto& b){ b.stop.rt=4; });
+    test(Check::order,[](auto& b){ b.start_return=0; });
+    test(Check::order,[](auto& b){ b.query_enter=b.start_return; });
+    test(Check::order,[](auto& b){ b.query_return=b.query_enter; });
+    test(Check::order,[](auto& b){ b.query_return=b.stop_enter; });
+    auto stale_query=a; ++stale_query.query_return;
+    require(compare(a,stale_query,1,0)==Check::disagree,5); ++n;
     test(Check::order,[](auto& b){ b.process_return=b.stop_enter; });
     test(Check::order,[](auto& b){ b.process_return=b.stop_return; });
     test(Check::order,[](auto& b){ b.process_status=1223; });
@@ -64,13 +70,13 @@ unsigned portable() {
 #ifdef _WIN32
 using namespace df::rt;
 static_assert(!std::is_constructible_v<ControllerBridge,Route,const Block&,const Block&,ULONG,
-              const Block&,HANDLE,const RetainedWorkerPin&,BoundTailCallbacks&&,IndependentTailReader&,
+              const Block&,OpeningOrder,HANDLE,const RetainedWorkerPin&,BoundTailCallbacks&&,IndependentTailReader&,
               IndependentControllerReader&,ConsumerClose&,TerminalSink&>);
 constexpr GUID provider{0x12345678,0x1234,0x1234,{0x12,0x34,0x12,0x34,0x56,0x78,0x9a,0xbc}};
 constexpr GUID session{0x22345678,0x1234,0x1234,{0x12,0x34,0x12,0x34,0x56,0x78,0x9a,0xbc}};
 constexpr ListenerPin pin{session,31,42};
 enum class Case { regular, overlap, same_reader, query_mode, stop_mode, offset, input_guid, stop_guid,
-                  incomplete_stop, process_cancel, missing_process, foreign_reader,
+                  incomplete_stop, process_cancel, stale_query, missing_process, foreign_reader,
                   queue_drop, missing_copy, other_window, prior_close, repeated_stop };
 
 Block block(U mode,U rt,U events) {
@@ -140,11 +146,11 @@ void run(Case c) {
     if (c==Case::offset) query.p.LogFileNameOffset=2170;
     if (c==Case::input_guid) query_in.p.Wnode.Guid=provider;
     Sink sink(pipe);
-    ControllerBridge bridge(route,start,query_in,0,query,pipe.worker(),wp,
+    ControllerBridge bridge(route,start,query_in,0,query,OpeningOrder{1,2,c==Case::stale_query?10u:3u},pipe.worker(),wp,
                             cb,witness,witness,pipe,sink);
     require(pipe.put('M') && pipe.put('O') && pipe.put('B') && pipe.progress(),11);
     const bool early=c==Case::query_mode || c==Case::offset || c==Case::input_guid ||
-                     c==Case::same_reader;
+                     c==Case::same_reader || c==Case::stale_query;
     require(bridge.stop_enter(route,10,stop,pipe.healthy(pin))==
             (early?TerminalState::held:TerminalState::awaiting_stop),12);
     if (c==Case::query_mode) require(bridge.raw().query.mode==0x400100,13);
