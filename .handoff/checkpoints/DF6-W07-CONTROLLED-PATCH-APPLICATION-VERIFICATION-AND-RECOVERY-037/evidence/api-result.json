@@ -1,0 +1,26 @@
+{
+  "actual_bill_cny": null,
+  "exact_preapproved_one_line": true,
+  "final_budget": {
+    "actual": null,
+    "available_under_policy_cny": "99.858065800",
+    "ceiling_cny": "100.000000000",
+    "complete": 20,
+    "peak_plus_holds_cny": "0.141934200",
+    "unresolved": 0
+  },
+  "finished_utc": "2026-12-15T19:39:31.278016+00:00",
+  "prior_budget": {
+    "actual": null,
+    "available_under_policy_cny": "99.859561800",
+    "ceiling_cny": "100.000000000",
+    "complete": 19,
+    "peak_plus_holds_cny": "0.140438200",
+    "unresolved": 0
+  },
+  "proposal_sha256": "83356074eb83b33fe3d0e99c9fcd8c4767ff9d0544835cee5dd74a3d815f50be",
+  "read_only_reconciled": true,
+  "source_unchanged": true,
+  "started_utc": "2026-12-15T19:39:30.334147+00:00",
+  "status": "PROPOSAL_READY"
+}

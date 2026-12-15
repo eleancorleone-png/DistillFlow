@@ -1,0 +1,6 @@
+def pages_needed(items, page_size):
+    if items < 0:
+        raise ValueError("items")
+    if page_size <= 0:
+        raise ValueError("page_size")
+    return (items + page_size - 1) // page_size

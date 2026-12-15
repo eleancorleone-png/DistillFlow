@@ -1,0 +1,37 @@
+{
+  "platform": "Owner original Windows",
+  "historical": 247,
+  "retained_all": true,
+  "final_executions": 269,
+  "unique": 249,
+  "added": 22,
+  "early_integration": {
+    "passed": 17,
+    "log": "evidence/patch-integration-first.txt"
+  },
+  "final_log": "evidence/windows-final.txt",
+  "sha256": "6971895140f00bbfb80bc25af834c3ede257d721784304d378fdeb8c6317f3d5",
+  "fault_results": [
+    {
+      "kind": "syntactically valid logical wrong patch",
+      "expected": "RESTORED, actual file source hash"
+    },
+    {
+      "kind": "partially applied or interrupted",
+      "expected": "six real process-exit windows; safe restoration or HOLD, no repeat",
+      "test": "test_real_process_exit"
+    },
+    {
+      "kind": "operator changed copy, malformed journal or concurrency",
+      "expected": "do not overwrite; HOLD when unverifiable"
+    },
+    {
+      "kind": "stale source, different target/proposal, swapped consent,",
+      "expected": "no action; exact digest guard and disjoint project root"
+    },
+    {
+      "kind": "test runtime premature timeout or unavailable",
+      "expected": "no success declaration, remain HOLD or restore as appropriate"
+    }
+  ]
+}

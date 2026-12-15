@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R36 接续：** [固定归档](./DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md) · 已批准 Python 快照到可审阅补丁和只读对账限定验收；应用/回滚、实际用量经济性及 W07 整体仍开放。
+**当前 W07 R37 接续：** [固定归档](./DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md) · 原机限定隔离应用、受控测试及恢复通过；正式项目发布、通用测试隔离与 W07 整体未关闭。
+
+**历史 W07 R36 接续：** [固定归档](./DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md) · 已批准 Python 快照到可审阅补丁和只读对账限定验收；应用/回滚、实际用量经济性及 W07 整体仍开放。
 
 **历史 W07 R35 接续：** [固定归档](./DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/README.md) · 受限 Python 选择、保守建议及 4/4 留出质量对照通过；实际账单及经济收益未知。
 

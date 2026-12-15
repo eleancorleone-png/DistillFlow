@@ -1,0 +1,37 @@
+{
+  "resource_use": {
+    "native": [
+      "transaction and real crash matrix",
+      "bounded integer test policy",
+      "operator CLI",
+      "independent cold review"
+    ],
+    "root": "actual authorized SDK/API, operator consent binding, Windows CLI, regression, archive",
+    "codex": "NOT_USED",
+    "work": "NOT_USED",
+    "requested_native": "inherited available configuration; independent xhigh",
+    "actual_native_model_effort_quota": "UNVERIFIED"
+  },
+  "api": {
+    "official_rate_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "requests": 1,
+    "provider_input": 240,
+    "provider_output": 127,
+    "provider_total": 367,
+    "cached_input": 0,
+    "reasoning_output_subset": 101,
+    "offpeak_rate_estimate_cny": "0.000748000",
+    "cumulative_peak_prior_cny": "0.140438200",
+    "cumulative_peak_after_cny": "0.141934200",
+    "increment_peak_cny": "0.001496000",
+    "completed_before": 19,
+    "completed_after": 20,
+    "unknown_after": 0,
+    "topup": false,
+    "bill_actual_cny": null,
+    "net_economics": null
+  },
+  "actual_authority": "a direct human selection for fixed sample approved before generation; no signed or public user account metadata",
+  "no_external_private_source": true,
+  "no_autostart_next": true
+}

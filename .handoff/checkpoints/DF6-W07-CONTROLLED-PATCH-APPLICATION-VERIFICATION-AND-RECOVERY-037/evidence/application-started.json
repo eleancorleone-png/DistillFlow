@@ -1,0 +1,19 @@
+{
+  "apply_sha256": "887e41e918d0b39d74304a2ceb6e03441c029294093e9d5e8b631acae71d3cb5",
+  "at_utc": "2026-12-15T19:43:38.841515+00:00",
+  "intent_sha256": "473dc647bb9d357845cecdddb458d9986800c48e333c21d5e376aa7f64eead1d",
+  "scope": {
+    "apply_isolated": true,
+    "authorization_kind": "OPERATOR_EXPLICIT_MATCH_ONLY",
+    "formal_workspace_delivery": false,
+    "policy_file_sha256": "d0c279065afb1ca86e522fec6339bbeae9dbbaec794fac0dceec396e70f87e4a",
+    "proposal_sha256": "83356074eb83b33fe3d0e99c9fcd8c4767ff9d0544835cee5dd74a3d815f50be",
+    "run_fixed_tests": true,
+    "source_sha256": "c989f03dd17b10fd728111d2956fa1fbae13a884b48157c643bcb7f7362eedd9"
+  },
+  "source_and_unrelated_before": {
+    "operator-notes.txt": "94240f90415a25a5937cff4a56f3385717dbd4952fb99de8c919682f72b6d4ac",
+    "pagination.py": "c989f03dd17b10fd728111d2956fa1fbae13a884b48157c643bcb7f7362eedd9"
+  },
+  "test_sha256": "a33f109dbed4f894671ea9e9e6d1ca56fc9a2d84e2ccf807394c2c3e54454c55"
+}
