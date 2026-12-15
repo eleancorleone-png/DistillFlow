@@ -63,7 +63,8 @@ class CustodyTests(unittest.TestCase):
                 store.reserve(self.request)
             except CustodyError:
                 return 0
-            store.finish(reply, 'stop')
+            store.finish(reply, 'stop', transport=dict(http_status=200, json_media_type=True,
+                                                       framing='content-length', within_deadline=True))
             return 1
 
         with ThreadPoolExecutor(2) as pool:
@@ -103,3 +104,12 @@ class CustodyTests(unittest.TestCase):
             db.commit()
         with self.assertRaises(CustodyError):
             self.reopen().read()
+
+    def test_no_transport_never_creates_a_terminal_observation(self):
+        self.store.reserve(self.request)
+        with self.assertRaises(CustodyError):
+            self.store.finish(b'{}', 'stop')
+        row = self.reopen().read()
+        self.assertEqual(row['status'], 'UNKNOWN')
+        self.assertIsNone(row['terminal'])
+        self.assertIsNone(row['transport'])

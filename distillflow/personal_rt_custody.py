@@ -61,6 +61,12 @@ def _metadata(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'))
 
 
+def _check_terminal_transport(terminal, transport):
+    if terminal in ('stop', 'length'):
+        _check(transport is not None and transport['http_status'] == 200
+               and transport['json_media_type'] and transport['within_deadline'])
+
+
 class Custody:
     @classmethod
     def create(cls, db_path, registration, expected_request_sha256):
@@ -132,6 +138,7 @@ class Custody:
             _check(seal == self._seal(i, raw, tag, previous, meta))
             previous = seal
         terminal = rows[2][2] if len(rows) == 3 else None
+        _check_terminal_transport(terminal, transport)
         status = 'READY' if len(rows) == 1 else ('OBSERVED' if terminal in ('stop', 'length') else 'UNKNOWN')
         return dict(status=status, registration=rows[0][1], registration_sha256=self._pin,
                     expected_request_sha256=expected, request=rows[1][1] if len(rows) >= 2 else None,
@@ -169,7 +176,5 @@ class Custody:
             _check(receipt['request'] is not None and receipt['response'] is None)
             _check(type(terminal) is str and terminal in ('stop', 'length', 'unknown'))
             meta = _metadata(transport)
-            if transport is not None and terminal in ('stop', 'length'):
-                _check(transport['http_status'] == 200 and transport['json_media_type']
-                       and transport['within_deadline'])
+            _check_terminal_transport(terminal, transport)
             self._append(db, 3, response, terminal, previous, meta)
