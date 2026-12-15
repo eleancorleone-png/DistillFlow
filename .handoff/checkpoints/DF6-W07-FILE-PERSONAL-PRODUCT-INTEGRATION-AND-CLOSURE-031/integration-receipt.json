@@ -1,0 +1,62 @@
+{
+  "task": "DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031",
+  "base": "c52cba1dc9ccb43d22d9704efc57815237b2a17b",
+  "w06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+  "product_commit": "c3bf6b7d7e2dbf9c2c5d3753a4774e6247f8150c",
+  "product_branch": "personal/w07-file-r31-product",
+  "contract": "DF.W07.FILE.PERSONAL.LOCAL-CUSTODY/1.1",
+  "decision": "FILE_PERSONAL_FORMALLY_CLOSED",
+  "scope": "Supported DistillFlow package API on Windows for trusted-operator local content custody, status and verified byte retrieval; optional explicit W06 isolated State artifact projection.",
+  "production_deployment": "NOT_RUN",
+  "new_personal_capabilities_accepted": 1,
+  "historical_26_newly_closed": 0,
+  "legacy_q03_etw_closed": false,
+  "w07_whole_accepted": false,
+  "actual_provider_token_acceptance": "OPEN_SEPARATE_V1_REQUIREMENT",
+  "for_this_local_operation_token": "NOT_APPLICABLE_NO_MODEL_CALL",
+  "measurement": {
+    "native_ETW": "NOT_RUN_ENHANCED_SCOPE",
+    "measurement_qualified": false,
+    "coverage": "UNKNOWN",
+    "LogBuffersLost": null
+  },
+  "known_recovery": "RECOVERY read only; no trust of undeclared coherent rollback; preexisting UNKNOWN/HOLD not imported or re-executed",
+  "sources": [
+    {
+      "path": ".gitattributes",
+      "sha256": "0c501c8e000516fe4c4d7ecf8a0af5c4cafbaac13490c9976e5e1f4da924a371"
+    },
+    {
+      "path": "distillflow/__init__.py",
+      "sha256": "9efa21e6f9b222a39ba595473027f47e2a2191019bfbba960be3970fe0e01d80"
+    },
+    {
+      "path": "distillflow/_file_personal_r30.py",
+      "sha256": "df5c19bee38690cb444c5b65d46e9a7bc4d46d777b2608b4f622713b217e6121"
+    },
+    {
+      "path": "distillflow/state.py",
+      "sha256": "9df36aadb9d38ec1cf777c5e7fa2071e53508fcfefbea9f6de572675de16932d"
+    },
+    {
+      "path": "distillflow/file_personal.py",
+      "sha256": "8d92ac26bd3950aabe7136e5458261720cc0cb1683c1741ce3770d5998e88d6e"
+    },
+    {
+      "path": "tests/test_file_personal.py",
+      "sha256": "e7b6d3bd6ba59744ffacad75024cad0366da927412023d821d4024521e5e2246"
+    },
+    {
+      "path": "tests/test_personal_state_grant_order.py",
+      "sha256": "e94327f5c6f51acec5118ee3fde9f24f4a954e6198867ec7bae890530757a489"
+    },
+    {
+      "path": "tests/test_state_recovery.py",
+      "sha256": "c0a12675b74584c10f22309369b2508a84dac1b1917092863dca3cb51107a33e"
+    },
+    {
+      "path": "tests/test_W02_remediation.py",
+      "sha256": "aeaa5a641ed3d9b8af6590e9e25aed402ac3de053ce1a39d8f764c4a608f9c46"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R30 接续：** [固定归档](./DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030/README.md) · FILE Personal 1.0 本地普通文件正常保管与取回已实跑；旧 FILE/Q03 测量未关闭。
+**当前 W07 R31 接续：** [固定归档](./DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031/README.md) · FILE 个人版正式在本机 SDK 范围闭合；旧 ETW 不升格，真实 Token 仍单独验收。
+
+**历史 W07 R30 接续：** [固定归档](./DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030/README.md) · FILE Personal 1.0 本地普通文件正常保管与取回已实跑；旧 FILE/Q03 测量未关闭。
 
 **历史 W07 R29 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029/README.md) · FILE 受限版候选只复核、不执行；真实独立状态锚及正式验收仍未关闭。
 

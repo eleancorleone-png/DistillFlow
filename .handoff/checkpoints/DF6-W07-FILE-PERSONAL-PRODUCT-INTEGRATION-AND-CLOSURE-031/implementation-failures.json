@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "scope": "fixed W06, actual original Windows",
+    "result": "138/140; WinError 32 in two W02 test tearDown functions",
+    "fix": "close both owned sqlite3 connections explicitly while retaining original transaction context and assertions"
+  },
+  "independence": {
+    "first": "State proxy read 1,050,373 already-custodied bytes before checking a denied or read-only session; the sandbox proof did not involve real originals.",
+    "fix": "validate scope, current mode for copy and State read/write grants under authority lock before reading custody data; reconcile requires read; same lock is kept through State copy/verify."
+  },
+  "identity": {
+    "first": "Two Python strings (a real supplementary scalar and an explicit surrogate pair) produced the same project key under JSON ensure_ascii.",
+    "fix": "validate all interpreted scope strings as strict UTF-8 before deriving the stable project pin; valid identifiers unaffected."
+  },
+  "first_combined": {
+    "result": "158/159, expected personal_scope_mismatch but ACL-first ordering produced denied; no unauthorized read.",
+    "fix": "separate pure type/scope/revision validation from custody read, preserve scope rejection before permission checks, both remain before BLOB access."
+  }
+}
