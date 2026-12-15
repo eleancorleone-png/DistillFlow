@@ -147,6 +147,10 @@ R15_FILE_OUTER = ['.handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1/authority/e1_
 R15_FILE_INNER = []
 FILES["dev"] += [p for p in R15_DEV if p not in FILES["dev"]]
 FILES["file"] += [p for p in R15_FILE_OUTER + R15_FILE_INNER if p not in FILES["file"]]
+R16_DEV = ['.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h', '.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-r15.cxx', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/build-pins.json', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/split_inventory.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/bounded_producer.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/output_r16.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/q02_output_r16.cpp', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/stop_recovery_r16.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_output_r16.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_stop_recovery_r16.py', '.handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212/route.cjs', '.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/future_isolation_r16.py', '.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/test_future_isolation_r16.py', '.handoff/model-tools/q04-controller-r15/closure_r16.py', '.handoff/model-tools/q04-controller-r15/observer_r16.c', '.handoff/model-tools/q04-controller-r15/observer_r16.h', '.handoff/model-tools/q04-controller-r15/protected_r16.c', '.handoff/model-tools/q04-controller-r15/protected_r16.h', '.handoff/model-tools/q04-controller-r15/run.py', '.handoff/model-tools/q04-controller-r15/test_observer_r16.c', '.handoff/model-tools/q04-controller-r15/test_protected_r16.c']
+R16_FILE_OUTER = ['personal/w07-q03-file-greenfield-r1/file_positive_e1_r15.cjs', 'personal/w07-q03-file-greenfield-r1/file_role_join_r16.py', 'personal/w07-q03-file-greenfield-r1/test_file_positive_e1_r15.cjs', 'personal/w07-q03-file-greenfield-r1/test_file_role_join_r16.py']
+FILES["dev"] += [p for p in R16_DEV if p not in FILES["dev"]]
+FILES["file"] += [p for p in R16_FILE_OUTER if p not in FILES["file"]]
 
 
 def require(ok, reason):
@@ -213,7 +217,7 @@ def snapshot(stage=None, pins=None):
                 dest.write_bytes(raw)
         if label == "file":
             STAGE = "manifest:file"
-            outer_only = {file_manifest, FILE + "/replay_file_offline.py", *FILE_NATIVE, *FILE_PROOF, *R15_FILE_OUTER}
+            outer_only = {file_manifest, FILE + "/replay_file_offline.py", *FILE_NATIVE, *FILE_PROOF, *R15_FILE_OUTER, *R16_FILE_OUTER}
             require(inner == {k:v for k,v in digests.items() if k not in outer_only},
                     "FILE dependency list or digest mismatch")
         result[label] = {"commit": head, "tree": tree, "sha256": digests}
@@ -335,7 +339,7 @@ def main(report):
                 report["file_detail"] = value
             else:
                 n = value["passed"]
-                if lane in ("FILE:terminal-proof", "FILE:authority", "FILE:custody", "FILE:supervisor", "FILE:role-identity", "FILE:role-gate", "FILE:localservice-guard"):
+                if lane in ("FILE:terminal-proof", "FILE:authority", "FILE:custody", "FILE:supervisor", "FILE:role-identity", "FILE:role-gate", "FILE:localservice-guard", "FILE:role-join"):
                     require(value["scope"] == "synthetic_only" and value["status"] == "HOLD_UNCOMMISSIONED"
                             and value["protected_provider_bound"] is False
                             and value["accepted"] is False and value["retry"] is False,
@@ -351,16 +355,20 @@ def main(report):
                     if lane == "FILE:supervisor":
                         require(all(value[k] is True for k in ("supervised","health","stopped","reaped"))
                                 and value["verified_signatures"]==12,"FILE supervisor verdict")
-                if lane in ("Q04:prereg", "Q04:registration", "Q04:persistent", "Q04:signed", "Q04:lifecycle"):
+                if lane == "FILE:role-join":
+                    require(value["etw_started"] is False and value["role_join"] is True, "FILE role join verdict")
+                if lane in ("Q04:prereg", "Q04:registration", "Q04:persistent", "Q04:signed", "Q04:lifecycle", "Q04:future"):
                     require(value["scope"] == "synthetic_only" and value["history"] == "UNKNOWN"
                             and value["decision"] == "HOLD" and value["registered"] is False
                             and value["accepted"] is False, "Q04 preregistration verdict")
-                    if lane in ("Q04:registration", "Q04:persistent", "Q04:signed", "Q04:lifecycle"):
+                    if lane in ("Q04:registration", "Q04:persistent", "Q04:signed", "Q04:lifecycle", "Q04:future"):
                         require(value["retry"] is False, "Q04 registration retry")
                     if lane in ("Q04:signed","Q04:lifecycle"):
                         require(value["ed25519_verified"] is True, "Q04 signature test verdict")
                     if lane == "Q04:lifecycle":
                         require(value["lifecycle_verified"] is True, "Q04 lifecycle test verdict")
+                if lane == "Q04:future":
+                    require(value["future_qualified"] is False and value["retry"] is False, "future research verdict")
                 if lane == "RT":
                     require(value["qualified"] is False and value["scope"] == "synthetic"
                             and value["decision"] == "HOLD" and value["native"] == "not_run"
@@ -371,11 +379,14 @@ def main(report):
                     require(value["synthetic"] is True and value["accepted"] is False and
                             value["status"] == {"Q01":"HOLD_NO_LINK", "Q02":"HOLD_NOT_ARMABLE"}[group_name],
                             "unexpected lane verdict")
+            if lane == "Q02:stop-recovery":
+                require(all(value[k] is False for k in ("retry", "etw_started", "native_bound_proven")) and value["stopEffect"] == "UNVERIFIED", "recovery-only verdict")
             require(type(n) is int and n > 0, "empty suite")
             report["passed"][lane] = n
         dev = root / "dev"
         file = root / "file" / FILE
         check("FILE", file, py + ["replay_file_offline.py"] + sys.argv[1:])
+        check("FILE:role-join", file, py + ["test_file_role_join_r16.py"])
         check("FILE:terminal-proof", file, py + ["test_file_terminal_r1.py"])
         check("FILE:authority", file, py + ["test_file_authority_snapshot.py"])
         check("FILE:custody", file, py + ["test_file_custody_readback.py"])
@@ -385,6 +396,7 @@ def main(report):
         check("FILE:localservice-guard", file, py + ["test_file_localservice.py"])
         check("Q04", dev/Q04, local + ["test_admission_journal", "test_cross_process",
                                       "test_reconcile_attempt", "test_reconcile_pair"])
+        check("Q04:future", dev, py + [PRE + "/test_future_isolation_r16.py"])
         check("Q04:prereg", dev, py + [PRE + "/test_preregistration_join.py"])
         check("Q04:registration", dev, py + [PRE + "/test_registration_readiness_join.py"])
         check("Q04:persistent", dev, py + [PRE + "/test_persistent_readback.py"])
@@ -402,6 +414,7 @@ def main(report):
         check("Q02:identity", dev, py + [Q02 + "/test_process_lifetime.py"])
         check("Q02:public-parser", dev, py + [Q02 + "/test_public_etl.py"])
         check("Q02:manifest-parser", dev, py + [Q02 + "/test_manifest_etl.py"])
+        check("Q02:stop-recovery", dev, py + [Q02 + "/test_stop_recovery_r16.py"])
         check("Q02:bounded-producer", dev, py + [Q02 + "/test_bounded_producer.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"

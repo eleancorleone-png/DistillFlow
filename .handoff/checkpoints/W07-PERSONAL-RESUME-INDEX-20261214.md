@@ -1,5 +1,11 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
+**当前接续：R16** [固定工程交付](./DF6-W07-CLOUD-ACCELERATION-016/README.md) · [逐项缺口](./DF6-W07-CLOUD-ACCELERATION-016/remaining-engineering-gaps.json) · [原机最短接续](./DF6-W07-CLOUD-ACCELERATION-016/original-host-resume-plan.md)。
+
+Q04：已有实际控制对象绑定和无入口观察组件；三角色无桩完整链接、真实信任及保护提供方未成立，不以历史符号数量替代缺口。旧范围 UNKNOWN/HOLD；有合格旧谱系新原件走原 A，若无则只讨论未来独立资格 B＋最小 Owner 附款 C，未获批准。Q02：实际普通输出受控写预算和 owner 崩溃后只读回验候选完成，真实 ETW 总作用硬上限和真实同代独立 STOP 仍未证。FILE 已有角色关联接入候选，未部署；Q01 承接真实 ABI 与计量仍需证据；RT 保留严格原始模式和独立资格。正式关闭新增 **0**。连接电脑不授权这些动作。
+
+以下为历次历史索引，不是现行授权或当前状态；与本节冲突时以固定 R16 台账及冻结原件为准。
+
 **无人值守接续 002：** 当前只读复核确认普通 Runner 仍在；当前权限无权重读清单及 ACL。历史准备成功与后续登录拦截不是同一次结果，旧批次不重试。R2 启动器及 Q04 离线比较器均为候选，未新增冻结验收关闭项。[机器回执](./DF6-W07-AUTONOMOUS-CONTINUATION-002/engineering-receipt.json)
 
 **原机 W07Runner 准备已核验（未运行测试）：** 普通账户已启用，隔离输入只读、scratch 可写。需确认 Runner 可用的 Windows x64 Python，并另行放行单次合成测试。[准备回执](./DF6-W07-RUNNER-PROVISION-001/provision.json)

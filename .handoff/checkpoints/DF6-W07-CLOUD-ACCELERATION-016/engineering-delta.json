@@ -1,0 +1,89 @@
+{
+  "schema": "W07-R16-engineering-delta/1",
+  "in_scope": true,
+  "accepted_delta": 0,
+  "baseline_R15": "8b01a05e38f56a9e2c9c1f19b3f63ec66f5c97dc",
+  "refs": {
+    "dev": {
+      "commit": "8c1985083a6890fe8b27f048388d29a4e90cb73b",
+      "tree": "664994f2ecdb3cdcff1831525c1c48275500e627",
+      "inputs": 177
+    },
+    "file": {
+      "commit": "9614e958635f96224b3afe80d98f85e420347082",
+      "tree": "7a653b39beaab95dcb6dc0c2aed5df54b39d6247",
+      "inputs": 55
+    }
+  },
+  "new_or_modified_source": {
+    "dev": [
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h",
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-r15.cxx",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/bounded_producer.py",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/output_r16.py",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/q02_output_r16.cpp",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/stop_recovery_r16.py",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_output_r16.py",
+      ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_stop_recovery_r16.py",
+      ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/future_isolation_r16.py",
+      ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/test_future_isolation_r16.py",
+      ".handoff/model-tools/q04-controller-r15/closure_r16.py",
+      ".handoff/model-tools/q04-controller-r15/observer_r16.c",
+      ".handoff/model-tools/q04-controller-r15/observer_r16.h",
+      ".handoff/model-tools/q04-controller-r15/protected_r16.c",
+      ".handoff/model-tools/q04-controller-r15/protected_r16.h",
+      ".handoff/model-tools/q04-controller-r15/run.py",
+      ".handoff/model-tools/q04-controller-r15/test_observer_r16.c",
+      ".handoff/model-tools/q04-controller-r15/test_protected_r16.c"
+    ],
+    "file": [
+      "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1",
+      "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1",
+      "personal/w07-q03-file-greenfield-r1/file-offline-replay.sha256.json",
+      "personal/w07-q03-file-greenfield-r1/file_positive_e1_r15.cjs",
+      "personal/w07-q03-file-greenfield-r1/file_role_join_r16.py",
+      "personal/w07-q03-file-greenfield-r1/test_file_positive_e1_r15.cjs",
+      "personal/w07-q03-file-greenfield-r1/test_file_role_join_r16.py"
+    ]
+  },
+  "lanes": {
+    "Q04": {
+      "history": "UNKNOWN/HOLD",
+      "provider": "independent authority native-object adapter (partially implemented)",
+      "release_roles_positive_link": false,
+      "observer_noentry_component_verified": true,
+      "hosted_isolated": true,
+      "holder_and_history_are_distinct": true
+    },
+    "Q02": {
+      "pre_effect_native_candidate": true,
+      "native_ETW_hard_bound": false,
+      "controlled_budget": "q02-budget-scope.json",
+      "recovery_after_owner_process_exit_tested": true,
+      "actual_STOP": false
+    },
+    "FILE": {
+      "role_connection_candidate": true,
+      "execution_on_original": false,
+      "protected_roles_commissioned": false,
+      "disposition": "HELD"
+    },
+    "Q01": {
+      "existing_interfaces_cross_checked": true,
+      "q15_q16_factory_actual_abi": "evidence_insufficient",
+      "real_send": false
+    },
+    "RT": {
+      "paired_start_return_query_order": true,
+      "raw_modes_preserved": true,
+      "physical_collection": false,
+      "qualification": false
+    },
+    "HISTORY": {
+      "reference": "q04-history-resolution.json",
+      "A": "evidence_insufficient",
+      "B": "conditional_prospective_only",
+      "C": "not_approved"
+    }
+  }
+}
