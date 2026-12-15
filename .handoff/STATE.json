@@ -151,6 +151,11 @@
         "commit": "077afd628fb006a3fe11f6dbdb7dee27acc96f42",
         "readback_verified": true
       }
+    },
+    "conditional_handoff": {
+      "path": "checkpoints/DF6-W07-RETAINED-RECEIPT-RECONCILIATION-052/conditional-handoff.md",
+      "state": "REVIEWED_WAITING_FOR_NEW_EVIDENCE",
+      "automatic_dispatch": false
     }
   },
   "authority_record": {
