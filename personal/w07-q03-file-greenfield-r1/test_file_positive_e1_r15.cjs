@@ -27,4 +27,10 @@ assert.equal(comparePositive(plan,refs,ports,{...approved,attempt:hex(401)},carr
 assert.equal(comparePositive(plan,refs,{...ports,after:null},approved,carrier),false);
 assert.equal(comparePositive(plan,refs,{...ports,current:()=>new VerifiedProjection('current',
  {...ports.current().claims,state:'revoked'})},approved,carrier),false);
+// Retained approved E1 -> E2 mapping and projections cannot name different
+// principals or different current/installation cuts under matching labels.
+for (const key of Object.keys(plan)) {
+  const drift=typeof plan[key]==='number' ? plan[key]+1 : hex(600);
+  assert.equal(comparePositive(plan,refs,ports,{...approved,[key]:drift},carrier),false,key);
+}
 console.log('E1_COMPARISON_ONLY');

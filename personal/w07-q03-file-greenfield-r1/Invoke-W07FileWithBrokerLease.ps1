@@ -113,14 +113,14 @@ function Invoke-W07FileWithBrokerLease {
   })).AsReadOnly()
   $readiness=@(& $ConfirmCommissionedTerminal $scope)
   if($readiness.Count -ne 1 -or $readiness[0] -isnot [string] -or
-     $readiness[0] -cne 'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT'){
+     ![string]::Equals($readiness[0],'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT',[StringComparison]::Ordinal)){
     throw 'TERMINAL_ENDPOINT_NOT_READY'
   }
   $verdict=@(& $VerifyAndConsumeQualifiedGrant $scope)
   # No configured default. A signed observation, fixture or missing response
   # must not be mapped to a grant by the authority adapter.
   if($verdict.Count -ne 1 -or $verdict[0] -isnot [string] -or
-     $verdict[0] -cne 'ADMITTED_AND_CONSUMED_FOR_EXACT_SCOPE'){throw 'QUALIFIED_GRANT_NOT_CONSUMED'}
+     ![string]::Equals($verdict[0],'ADMITTED_AND_CONSUMED_FOR_EXACT_SCOPE',[StringComparison]::Ordinal)){throw 'QUALIFIED_GRANT_NOT_CONSUMED'}
   # Reuse the R1 flush and readback primitives on this SAME stream.
   # Enter-W07CaptureSlot would close/reopen the exclusion boundary here.
   # Any failure after consumption is a hold, never an invitation to retry.

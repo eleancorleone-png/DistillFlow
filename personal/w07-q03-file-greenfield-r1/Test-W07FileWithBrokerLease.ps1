@@ -85,6 +85,21 @@ foreach($pin in @('RouteDigest','TicketDigest','History')){
  }
 }
 if($counts.ready -ne 1 -or (Get-FileHash -LiteralPath $slot).Hash -cne $before){throw 'PRECONDITION_REACHED_ENDPOINT_OR_MUTATED_JOURNAL'}
+# Role replies are protocol values, not text for a linguistic comparison.
+# A malformed readiness must not spend a grant. A malformed grant reply
+# may already represent a consumed grant: do not reserve, write, or retry.
+$badPorts=$ports.Clone()
+$badPorts.ConfirmCommissionedTerminal={ 'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT'+[char]0 }
+try{
+ Invoke-W07FileWithBrokerLease @p @badPorts -VerifyAndConsumeQualifiedGrant {throw 'UNEXPECTED_GRANT'} -InvokePinnedWriter {throw 'UNEXPECTED_WRITER'}
+ throw 'MALFORMED_READINESS_ACCEPTED'
+}catch{if($_.Exception.Message -cne 'TERMINAL_ENDPOINT_NOT_READY'){throw}}
+$badPorts.ConfirmCommissionedTerminal={ 'COMMISSIONED_TERMINAL_AND_PROTECTED_READER_CURRENT' }
+try{
+ Invoke-W07FileWithBrokerLease @p @badPorts -VerifyAndConsumeQualifiedGrant {'ADMITTED_AND_CONSUMED_FOR_EXACT_SCOPE'+[char]0} -InvokePinnedWriter {throw 'UNEXPECTED_WRITER'}
+ throw 'MALFORMED_GRANT_ACCEPTED'
+}catch{if($_.Exception.Message -cne 'QUALIFIED_GRANT_NOT_CONSUMED'){throw}}
+if((Get-FileHash -LiteralPath $slot).Hash -cne $before){throw 'MALFORMED_REPLY_MUTATED_JOURNAL'}
 # A synthetic grant is test data only; stop at a missing terminal.
 $ports.ReadIndependentTerminal={}
 try{
@@ -107,4 +122,4 @@ try{Invoke-W07FileWithBrokerLease @p @ports -VerifyAndConsumeQualifiedGrant {thr
 $lines=@(Get-Content -LiteralPath $slot)
 if($lines.Count -ne 2 -or $lines[1] -cne ('HELD Q03_FILE '+$boot+' '+$batch)){throw 'UNEXPECTED_SETTLEMENT'}
 if($counts.ready -ne 2 -or $counts.grant -ne 1 -or $counts.writer -ne 1 -or $counts.busy -ne 6){throw 'UNEXPECTED_ENDPOINT_COUNT'}
-[ordered]@{scoped_fixture_only=$true;unverified_grant_did_not_mutate=$true;single_borrowed_writer_call=$true;repeat_rejected=$true;held_preserved=$true;parked_reads=3;blocked_contenders=$counts.busy;busy_before_endpoint=$true;invalid_bindings_refused=3;wrong_pins_refused=3;production_writer_invoked=$false;real_slot_touched=$false;etw_started=$false}|ConvertTo-Json -Compress
+[ordered]@{scoped_fixture_only=$true;unverified_grant_did_not_mutate=$true;single_borrowed_writer_call=$true;repeat_rejected=$true;held_preserved=$true;parked_reads=3;noncanonical_role_replies_refused=2;blocked_contenders=$counts.busy;busy_before_endpoint=$true;invalid_bindings_refused=3;wrong_pins_refused=3;production_writer_invoked=$false;real_slot_touched=$false;etw_started=$false}|ConvertTo-Json -Compress
