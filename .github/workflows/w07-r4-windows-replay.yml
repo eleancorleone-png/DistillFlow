@@ -186,7 +186,7 @@ jobs:
         shell: pwsh
         working-directory: r6-native/dev
         run: |
-          pwsh -NoProfile -NonInteractive -File ./.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Test-W07RetainedSlotR16.ps1
+          pwsh -NoProfile -NonInteractive -File ./.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Test-W07RetainedSlotR15.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Exercise R16 Q02 native approved-output boundary without ETW
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
