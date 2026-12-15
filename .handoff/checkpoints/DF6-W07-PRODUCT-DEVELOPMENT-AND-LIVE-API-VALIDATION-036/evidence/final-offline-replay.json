@@ -1,0 +1,25 @@
+{
+  "actual_invoice_cny": null,
+  "checks": [
+    {
+      "arm": "original",
+      "diff_exact": true,
+      "estimate_cny": "0.000837",
+      "fixture_quality_pass": true,
+      "proposal_exact": true,
+      "wire_exact": true
+    },
+    {
+      "arm": "candidate",
+      "diff_exact": true,
+      "estimate_cny": "0.000886",
+      "fixture_quality_pass": true,
+      "proposal_exact": true,
+      "wire_exact": true
+    }
+  ],
+  "final_code_edit_sha256": "09f2fe71853f9ab8af637f70d63ce7a52b2faac2362d8d99cac380516256fece",
+  "live_code_edit_sha256": "e958ae1fb681a868eb57373095660d0900d626949ba36ae40b7bd371e403bdf5",
+  "model_code_executed": false,
+  "paid_requests_in_offline_replay": 0
+}

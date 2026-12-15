@@ -1,0 +1,43 @@
+{
+  "arms": [
+    {
+      "arm": "original",
+      "request_sha256": "f3e6bbd585d72ca76f7b1fcb295076c3f0bde498b791e9ce4589b3c50c58f502"
+    },
+    {
+      "arm": "candidate",
+      "request_sha256": "9218d183e9867a3da477d7b2f4ff3ed71dcee54e8d8aff0a570a7535fadfe304"
+    }
+  ],
+  "base_sha256": "390fac7dd50e3e700c93b1bc289f3d298da8de7ad414538ae43b779f18a593f9",
+  "baseline": "c427d8ae28d679c74471da2d895625ffeecea28b",
+  "created_utc": "2026-12-15T19:22:09.109970+00:00",
+  "execution_scope": "NON_APPLY_REVIEW_PROPOSAL_ONLY",
+  "files": {
+    "archive.py": "7d6a58ae1fb2600613296954ac900e7cc4f55b089f8c51814821458c34da9d8a",
+    "formatting.py": "cf7a5dfa4888cbad4e6012cff52d73b0c0d0dc320f04cbcdc9e7a9c803fd6af9",
+    "intervals.py": "390fac7dd50e3e700c93b1bc289f3d298da8de7ad414538ae43b779f18a593f9",
+    "policy.py": "27d2922f19268a05f5a5dc81f5bb1e9a10ae0798c49d5872dadb2be369a90127"
+  },
+  "kind": "FIXED_PUBLIC_PATCH_COMPARISON",
+  "oracle": "single final return delegates to approved policy; exact unchanged non-target bytes",
+  "payload_settings": {
+    "max_tokens": 1200,
+    "model": "deepseek-flash",
+    "thinking": true
+  },
+  "required": [
+    "policy.py"
+  ],
+  "retry": false,
+  "source_sha256": {
+    "distillflow/code_edit.py": "e958ae1fb681a868eb57373095660d0900d626949ba36ae40b7bd371e403bdf5",
+    "distillflow/deepseek.py": "63ba92539f3f0a2b28c56b6c874346e232cbb855f8b816e0f487558929849901",
+    "distillflow/python_workflow.py": "a7b9e1353ed70fa49d72dac3cd0bbf4f6b02e59b0f9478e24ebc28f8fc7da87d",
+    "examples/r36_interval_case.py": "db5e5e79725ca2defd6af9f229c37d4cfe303fa99559c2483d17fcf93d268bc4",
+    "examples/r36_windows_pair.py": "3ac0d7be482ef6b3938393341ebb02f95fabf22618b866b0e66f7dc40bfc6b52"
+  },
+  "symbol": "span_units",
+  "target": "intervals.py",
+  "task_sha256": "b2f1f72e0f50594b204ef7a78089fb30c5ef22b401986bd73d26aee26017d894"
+}

@@ -2,29 +2,30 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "AWAITING_NEXT_OWNER_TASK_AFTER_R35",
+  "status": "AWAITING_NEXT_OWNER_TASK_AFTER_R36",
   "current_w07_personal": {
-    "task_id": "DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035",
-    "status": "BOUNDED_PYTHON_CONTEXT_ADVICE_AND_QUALITY_ACCEPTED_ECONOMICS_OPEN",
-    "checkpoint": "checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/README.md",
-    "receipt": "checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/integration-receipt.json",
-    "product_commit": "c427d8ae28d679c74471da2d895625ffeecea28b",
-    "product_branch": "personal/w07-python-economics-r35-product",
+    "task_id": "DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036",
+    "status": "REVIEWABLE_PYTHON_EDIT_ACCEPTED_APPLICATION_AND_ECONOMICS_OPEN",
+    "checkpoint": "checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md",
+    "receipt": "checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/integration-receipt.json",
+    "product_commit": "b55b44b0f0968c61b22ef9939d4c64318fdf6a17",
+    "product_branch": "personal/w07-reviewable-python-edit-r36-product",
     "FILE": "FILE_PERSONAL_FORMALLY_CLOSED_1.1",
     "Q02": "Q02_PERSONAL_LOCAL_CONTEXT_FORMALLY_CLOSED_1.0",
     "real_local_tokens": true,
     "real_cloud_tokens": true,
-    "quality_gated_benefit": "4/4_BOUNDED_HOLDOUT_TOKEN_ONLY",
+    "quality_gated_benefit": "ONE_EXACT_PUBLIC_PATCH_COMPARISON_TOKEN_ONLY",
     "actual_fees_verified": false,
     "net_economics_verified": false,
+    "automation": "NO_PATCH_APPLY_OR_NEW_DISPATCH",
     "whole_W07_closed": false,
     "automatic_transition": false
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/README.md"
+    "latest_checkpoint": "checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md"
   },
-  "recommended_next": "Validate normal repository maintenance and measurable dollars under a controlled or independently attributable fee scenario, with stable source prefixes and conservative gates. This entry does not authorize automatic execution.",
+  "recommended_next": "Build operator-approved application to a scoped worktree, then verify tests, recovery and rollback; use more real task fixtures for broad quality and separately attributable billing for actual economics. No automatic execution authority.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {

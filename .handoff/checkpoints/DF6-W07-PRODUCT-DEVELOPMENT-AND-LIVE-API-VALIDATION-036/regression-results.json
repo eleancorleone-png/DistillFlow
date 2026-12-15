@@ -1,0 +1,28 @@
+{
+  "original_windows": true,
+  "compiled_files": 67,
+  "old_executions": 234,
+  "missing": 0,
+  "new_executions": 13,
+  "executions": 247,
+  "unique_ids": 227,
+  "log": "evidence/windows-final.txt",
+  "sha256": "e88d5c260242152f29ec9d3e84eae0529f21cdbad34a091869050128f119c9d4",
+  "first_negative": [
+    {
+      "stage": "cold boundary review",
+      "issue": "new span might add escaped body comment",
+      "fix": "validate new span in altered AST scope"
+    },
+    {
+      "stage": "cold display review",
+      "issue": "CRLF-only could render empty; control/Bidi could render unsafely",
+      "fix": "show newline differences and safely escape control/Bidi; keep bytes exact"
+    },
+    {
+      "stage": "new targeted fixture",
+      "issue": "leading standalone comment before first AST statement was correctly rejected",
+      "fix": "put control test within function body; no gate relaxed"
+    }
+  ]
+}

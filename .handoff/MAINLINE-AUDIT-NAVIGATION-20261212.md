@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R35 接续：** [固定归档](./checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/README.md) · 受限 Python 选择、保守建议及 4/4 留出质量对照通过；实际账单及经济收益未知。
+**当前 W07 R36 接续：** [固定归档](./checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036/README.md) · 已批准 Python 快照到可审阅补丁和只读对账限定验收；应用/回滚、实际用量经济性及 W07 整体仍开放。
+
+**历史 W07 R35 接续：** [固定归档](./checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035/README.md) · 受限 Python 选择、保守建议及 4/4 留出质量对照通过；实际账单及经济收益未知。
 
 **历史 W07 R34 接续：** [固定归档](./checkpoints/DF6-W07-QUALITY-GATED-TOKEN-OPTIMIZATION-AND-PAID-API-RD-034/README.md) · DeepSeek 接入及云端用量、只读对账限定验收；四组中三组保持质量门槛，真实账单和净收益仍开放。
 

@@ -1,0 +1,63 @@
+{
+  "all_originals_unchanged": true,
+  "arm": "candidate",
+  "finished_utc": "2026-12-15T19:22:33.323880+00:00",
+  "proposed_sha256": "474e1da7454e64b0c4dcc01e08e27509f70aa4d6b21c733d18428190bdaeafad",
+  "quality": {
+    "guards_preserved_bytewise": true,
+    "model_code_executed": false,
+    "non_target_preserved_bytewise": true,
+    "oracle": "single final return delegates to approved policy; exact unchanged non-target bytes",
+    "passed": true,
+    "same_point_inclusive": true,
+    "valid_spans": 190
+  },
+  "read_only_reconcile": true,
+  "reason": "SEMANTIC_REVIEW_REQUIRED",
+  "receipt": {
+    "attempt_id": "r33-f46eed8de8c7d1ca0fdbb3d331ef51c7",
+    "context_bytes": 377,
+    "estimate": null,
+    "finish": "stop",
+    "generate_requests": 1,
+    "manifest_sha256": "49af7b954fc334ff6fe241ad58805174f88945235f732124ab47a4262fd0ed61",
+    "max_tokens": 1200,
+    "model": "deepseek-flash",
+    "priced_cny": {
+      "actual": null,
+      "off_peak": "0.000886000",
+      "peak": "0.001772000"
+    },
+    "project_sha256": "dc4afba13a4ca4cdc8073f8b6d6c2b2ab111337039bbf5d9ddd34d9a05357dab",
+    "prompt_bytes": 1140,
+    "prompt_sha256": "8c09c8131a3045da8b8dd70171a86f3e690357789bf79db0e242a9ffe8e7e1ab",
+    "provider_id_sha256": "8e71dd366d3692dc8b016b848de389c3113cd27b8e5e8a71f7534c68b939a030",
+    "request_bytes": 1337,
+    "request_sha256": "9218d183e9867a3da477d7b2f4ff3ed71dcee54e8d8aff0a570a7535fadfe304",
+    "response_sha256": "46a75982ab4959a71a7fc8c20da4941c93db9d4ee66a50aa1dd94fed682f7083",
+    "result_sha256": "d6853f8e91851be36dd4f239003fa0cb6b9f837b0040135386f3e5b63cecb6fb",
+    "selection_sha256": "91931399496e392b90c92b4e1bb1b8e49af79c9537b85901362c2ce9f5518cc0",
+    "semantics": "deepseek.chat.completions/v1",
+    "settings_sha256": "25f2e9cc59879116f8e8e5a2b9bb695b95febfaa7915eb1ff3a82dee93dde406",
+    "status": "COMPLETE",
+    "tariff": "CNY-2026-12-16/text-1",
+    "task_sha256": "42f28d2bc236228c2eaa5af7a1d2da8eb9b5a39b29da7f2e0ce4d88b89291a91",
+    "timing": {
+      "generate_ns": 738833600,
+      "prepare_ns": 190600
+    },
+    "usage": {
+      "cached_input": 0,
+      "input": 302,
+      "output": 146,
+      "reasoning": 127,
+      "safety": null,
+      "total": 448,
+      "uncached_input": 302
+    }
+  },
+  "request_sha256": "9218d183e9867a3da477d7b2f4ff3ed71dcee54e8d8aff0a570a7535fadfe304",
+  "source_sha256": "390fac7dd50e3e700c93b1bc289f3d298da8de7ad414538ae43b779f18a593f9",
+  "started_utc": "2026-12-15T19:22:32.425945+00:00",
+  "status": "PROPOSAL_READY"
+}

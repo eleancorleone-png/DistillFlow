@@ -1,0 +1,11 @@
+from policy import closed_width
+
+def span_units(start, end):
+    if type(start) is not int or type(end) is not int:
+        raise TypeError("integer endpoints required")
+    if end < start:
+        raise ValueError("reversed interval")
+    return closed_width(start, end)
+
+def ticket_label(amount):
+    return "units=" + str(amount)

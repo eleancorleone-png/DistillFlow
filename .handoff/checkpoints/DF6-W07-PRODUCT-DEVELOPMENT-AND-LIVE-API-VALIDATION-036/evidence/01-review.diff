@@ -1,0 +1,11 @@
+--- a/intervals.py
++++ b/intervals.py
+@@ -5,7 +5,7 @@
+         raise TypeError("integer endpoints required")
+     if end < start:
+         raise ValueError("reversed interval")
+-    return end - start
++    return closed_width(start, end)
+ 
+ def ticket_label(amount):
+     return "units=" + str(amount)
