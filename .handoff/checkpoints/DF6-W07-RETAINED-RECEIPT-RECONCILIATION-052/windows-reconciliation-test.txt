@@ -1,0 +1,95 @@
+R52 original Windows Python 3.11.9; 50 Python modules verified against parent Git blob inputs, focused fixture suites only. DEEPSEEK_API_KEY removed in final test process; provider transport and credential lookup in synthetic send fixtures replaced. No real provider or formal runtime.
+
+BASELINE RED (two new consumer regressions against parent sources):
+test_duplicate_provider_receipt_holds_after_reopen_without_retry (test_cross_turn.CrossTurnTests.test_duplicate_provider_receipt_holds_after_reopen_without_retry) ... FAIL
+test_lost_review_does_not_use_duplicate_provider_receipt (test_edit_cli.EditCLI.test_lost_review_does_not_use_duplicate_provider_receipt) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_provider_receipt_holds_after_reopen_without_retry (test_cross_turn.CrossTurnTests.test_duplicate_provider_receipt_holds_after_reopen_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-test-root>\tests\test_cross_turn.py", line 172, in test_duplicate_provider_receipt_holds_after_reopen_without_retry
+    self.assertFalse(report["complete"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_lost_review_does_not_use_duplicate_provider_receipt (test_edit_cli.EditCLI.test_lost_review_does_not_use_duplicate_provider_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-test-root>\tests\test_edit_cli.py", line 142, in test_lost_review_does_not_use_duplicate_provider_receipt
+    self.assertIsNone(state["usage"])
+AssertionError: {'cached_input': 0, 'input': 70, 'output': 20, 'reasoning': None, 'safety': None, 'total': 90, 'uncached_input': 70} is not None
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.612s
+
+FAILED (failures=2)
+
+INTERMEDIATE SETUP: first broad run exited 1, 53 tests with 12 error reports (from untouched test_python_selection.py and its subtests); exact product FILE validator rejected the host's default TEMP spelling as DB_ALIAS. Isolated canonical TEMP/TMP corrected the fixture environment without changing the Windows FILE guard. Intermediate rerun 53/53 before price check.
+
+FINAL EXACT CANDIDATE b5c3948a2af7824984431b279b92c91fbb073ecd (53/53, including 3 new regressions):
+Python 3.11.9
+test_advised_quality_fallback_and_reconciled_settings (test_code_edit.EditWorkflow.test_advised_quality_fallback_and_reconciled_settings) ... ok
+test_incomplete_and_unknown_are_not_proposals (test_code_edit.EditWorkflow.test_incomplete_and_unknown_are_not_proposals) ... ok
+test_line_ending_only_edit_has_visible_diff (test_code_edit.EditWorkflow.test_line_ending_only_edit_has_visible_diff) ... ok
+test_preview_to_review_only_with_exact_payload_and_bound_snapshot (test_code_edit.EditWorkflow.test_preview_to_review_only_with_exact_payload_and_bound_snapshot) ... ok
+test_review_diff_escapes_raw_terminal_controls_but_preserves_bytes (test_code_edit.EditWorkflow.test_review_diff_escapes_raw_terminal_controls_but_preserves_bytes) ... ok
+test_review_rejects_ambiguous_malformed_out_of_scope_uncompilable (test_code_edit.EditWorkflow.test_review_rejects_ambiguous_malformed_out_of_scope_uncompilable) ... ok
+test_scope_approval_and_preview_change (test_code_edit.EditWorkflow.test_scope_approval_and_preview_change) ... ok
+test_unsupported_target_fails_before_dispatch (test_code_edit.EditWorkflow.test_unsupported_target_fails_before_dispatch) ... ok
+test_different_task_selection_or_receipt_cannot_bind (test_context_evidence.Evidence.test_different_task_selection_or_receipt_cannot_bind) ... ok
+test_multibyte_coordinates_overlap_and_no_transport_during_audit (test_context_evidence.Evidence.test_multibyte_coordinates_overlap_and_no_transport_during_audit) ... ok
+test_unknown_and_unsent_not_promoted (test_context_evidence.Evidence.test_unknown_and_unsent_not_promoted) ... ok
+test_complete_report_links_review_without_export_and_cannot_be_overwritten (test_context_evidence_cli.ContextEvidenceCLI.test_complete_report_links_review_without_export_and_cannot_be_overwritten) ... ok
+test_duplicate_provider_id_holds_even_when_context_is_bound (test_context_evidence_cli.ContextEvidenceCLI.test_duplicate_provider_id_holds_even_when_context_is_bound) ... ok
+test_optional_current_source_is_redacted_and_drift_holds (test_context_evidence_cli.ContextEvidenceCLI.test_optional_current_source_is_redacted_and_drift_holds) ... ok
+test_retained_unknown_does_not_report_complete (test_context_evidence_cli.ContextEvidenceCLI.test_retained_unknown_does_not_report_complete) ... ok
+test_review_and_spec_drift_rejected_without_report (test_context_evidence_cli.ContextEvidenceCLI.test_review_and_spec_drift_rejected_without_report) ... ok
+test_complete_campaign_read_with_different_receipt_redacts_counters (test_cross_turn.CrossTurnTests.test_complete_campaign_read_with_different_receipt_redacts_counters) ... ok
+test_duplicate_provider_receipt_holds_after_reopen_without_retry (test_cross_turn.CrossTurnTests.test_duplicate_provider_receipt_holds_after_reopen_without_retry) ... ok
+test_full_wire_is_unchanged_but_selected_smaller (test_cross_turn.CrossTurnTests.test_full_wire_is_unchanged_but_selected_smaller) ... ok
+test_live_checkout_drift_refuses_prepare_and_dispatch (test_cross_turn.CrossTurnTests.test_live_checkout_drift_refuses_prepare_and_dispatch) ... ok
+test_reopen_exact_reuse_and_same_length_new_version (test_cross_turn.CrossTurnTests.test_reopen_exact_reuse_and_same_length_new_version) ... ok
+test_revoke_manifest_change_and_unknown_not_reused (test_cross_turn.CrossTurnTests.test_revoke_manifest_change_and_unknown_not_reused) ... ok
+test_valid_authority_binds_exact_wire_to_r38_after_dispatch (test_cross_turn.CrossTurnTests.test_valid_authority_binds_exact_wire_to_r38_after_dispatch) ... ok
+test_wrong_recipient_refuses_before_custody_or_ledger (test_cross_turn.CrossTurnTests.test_wrong_recipient_refuses_before_custody_or_ledger) ... ok
+test_bad_root_absent_and_hardlink_fail_closed (test_current_source_evidence.CurrentSources.test_bad_root_absent_and_hardlink_fail_closed) ... ok
+test_changed_size_rejected_before_file_content (test_current_source_evidence.CurrentSources.test_changed_size_rejected_before_file_content) ... ok
+test_full_file_not_just_selected_span_and_only_exact_path (test_current_source_evidence.CurrentSources.test_full_file_not_just_selected_span_and_only_exact_path) ... ok
+test_historical_only_does_not_access_root (test_current_source_evidence.CurrentSources.test_historical_only_does_not_access_root) ... ok
+test_preflight_denies_outside_catalog_and_unsigned_slice (test_current_source_evidence.CurrentSources.test_preflight_denies_outside_catalog_and_unsigned_slice) ... ok
+test_reparse_root_refused_even_for_matching_bytes (test_current_source_evidence.CurrentSources.test_reparse_root_refused_even_for_matching_bytes) ... ok
+test_lost_review_does_not_use_duplicate_provider_receipt (test_edit_cli.EditCLI.test_lost_review_does_not_use_duplicate_provider_receipt) ... ok
+test_plan_subprocess (test_edit_cli.EditCLI.test_plan_subprocess) ... ok
+test_refuse_overwrite_and_changed_request_before_approval (test_edit_cli.EditCLI.test_refuse_overwrite_and_changed_request_before_approval) ... ok
+test_review_no_replay_and_readonly_accounting (test_edit_cli.EditCLI.test_review_no_replay_and_readonly_accounting) ... ok
+test_unknown_remains_hold (test_edit_cli.EditCLI.test_unknown_remains_hold) ... ok
+test_wrong_pin_alias_duplicate_json_key_and_hard_link (test_edit_cli.EditCLI.test_wrong_pin_alias_duplicate_json_key_and_hard_link) ... ok
+test_concatenated_cjk_and_unapproved_full_path_are_not_pruned (test_python_selection.PythonSelection.test_concatenated_cjk_and_unapproved_full_path_are_not_pruned) ... ok
+test_forward_closure_and_required (test_python_selection.PythonSelection.test_forward_closure_and_required) ... ok
+test_mutual_imports_terminate_and_preserve_order (test_python_selection.PythonSelection.test_mutual_imports_terminate_and_preserve_order) ... ok
+test_uncertainty_returns_review_set_without_running_source (test_python_selection.PythonSelection.test_uncertainty_returns_review_set_without_running_source) ... ok
+test_changed_catalog_rejected_before_custody_read (test_retained_dependency_index.ColdDependencyTests.test_changed_catalog_rejected_before_custody_read) ... ok
+test_cold_prunes_one_native_custody_read_and_preserves_wire (test_retained_dependency_index.ColdDependencyTests.test_cold_prunes_one_native_custody_read_and_preserves_wire) ... ok
+test_unrelated_dynamic_body_preindexed_keeps_full_fallback (test_retained_dependency_index.ColdDependencyTests.test_unrelated_dynamic_body_preindexed_keeps_full_fallback) ... ok
+test_all_requests_validate_before_any_read (test_turn_reuse.TurnReuseTests.test_all_requests_validate_before_any_read) ... ok
+test_restart_partial_and_covered (test_turn_reuse.TurnReuseTests.test_restart_partial_and_covered) ... ok
+test_revoked_during_acquisition_rollback (test_turn_reuse.TurnReuseTests.test_revoked_during_acquisition_rollback) ... ok
+test_same_length_store_corruption_denied (test_turn_reuse.TurnReuseTests.test_same_length_store_corruption_denied) ... ok
+test_scope_and_same_size_source_change (test_turn_reuse.TurnReuseTests.test_scope_and_same_size_source_change) ... ok
+test_all_finishes_included_and_read_only (test_usage_reconciliation.UsageReconciliation.test_all_finishes_included_and_read_only) ... ok
+test_attempt_set_must_be_explicit_and_unique (test_usage_reconciliation.UsageReconciliation.test_attempt_set_must_be_explicit_and_unique) ... ok
+test_cross_project_conflict_excludes_all_ambiguous_rows (test_usage_reconciliation.UsageReconciliation.test_cross_project_conflict_excludes_all_ambiguous_rows) ... ok
+test_inconsistent_rows_hold_even_if_checksum_recomputed (test_usage_reconciliation.UsageReconciliation.test_inconsistent_rows_hold_even_if_checksum_recomputed) ... ok
+test_uncertainty_is_not_zero (test_usage_reconciliation.UsageReconciliation.test_uncertainty_is_not_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 15.077s
+
+OK
+distillflow/context_evidence.py 59ade9eb9724a38423151ca759089c18e0143d80722b64fbfba58e64ba922b3d
+distillflow/context_evidence_cli.py a507dff6d8ce89fce4cafb3abc641fe7a98702867e9f7b93781a427d526ceae8
+distillflow/cross_turn.py 8885b91e38b369d952970ee5d7e24fe242f6d7f03176f7d961df22ae47bcbd62
+distillflow/edit_cli.py 3767289e3866e76cf100907a3013731465e5c1389f2f74b20b077704702a27d5
+tests/test_cross_turn.py 9510df5720049022d7391b01a36ded9da5645e4209136dc8e4a80c618724c744
+tests/test_edit_cli.py 204d52664107be0f505050e78d4a0edccffd964982956d0b3db27b52e6482eec

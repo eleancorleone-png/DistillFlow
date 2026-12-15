@@ -15,3 +15,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - 可复用入口示例（尚非工具注册表已登记项）：[Q03-RT 离线复核 CLI 及固定运行说明](https://github.com/eleancorleone-png/DistillFlow/blob/32216c73b6a85b33ffafb045a9e184012ba43123/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json)。它只读已导出的可信本地证据，不启动模型或正式验收，不证明独立保管。
 
 - **Q03-RT Personal 观察与原件保管候选**：[固定源码 5089b8ff5eba](https://github.com/eleancorleone-png/DistillFlow/tree/5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e)；[部署与命令](../../../../checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/observer-deployment.md)。由候选不能控制的观察账户对一个外部固定登记执行 `init` / `observe` / `read`；仅合法保护目录及固定本地 SDK 公开样本。经原机 Windows 合成验证，尚未作为合格采集端安装或完成正式验收，不是通用监听器、可放行凭证或工具 manifest。R48 离线 CLI 仍独立处理旧格式，不得冒充新候选独立证据。
+
+- **W07 Personal 保管原件的读发与用量对账（R52）**：[固定产品候选 b5c3948a2af7](https://github.com/eleancorleone-png/DistillFlow/commit/b5c3948a2af7824984431b279b92c91fbb073ecd)。复用现有 R38 `context_evidence_cli`、R36 `edit_cli reconcile` 与 R39 `PreparedTurn.reconcile_context`；不需新增工具或账本。对账回执冲突时不得显示可用总额，丢失审阅件不得据此重发；受控只读历史对账不是正式物理计量或账单。
