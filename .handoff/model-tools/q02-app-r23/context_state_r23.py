@@ -53,5 +53,8 @@ def attach_selected_context(state, session, *, workspace, selected, owned_source
     finally:
         if not transferred and type(owned_source) is NativeRead and owned_source.h:
             # Fail closed on uncertain cleanup instead of exposing any bytes.
-            with owned_source:
-                pass
+            try:
+                with owned_source:
+                    pass
+            except (OSError,ValueError):
+                return _held("HOLD_SOURCE_CLOSE_UNKNOWN")

@@ -42,6 +42,14 @@ def main():
             wrong=NativeRead(chosen)
             must(attach_selected_context(db,q,workspace=root,selected=sel,owned_source=wrong)["status"]==
                  "HOLD_PROJECT_SCOPE" and not wrong.spent and not wrong.h,"wrong project no source read")
+            uncertain=NativeRead(chosen)
+            close=NativeRead.__exit__
+            def unknown_close(src,*exc):
+                close(src,*exc)
+                raise ValueError("fixture close return unknown")
+            with patch.object(NativeRead,"__exit__",unknown_close):
+                must(attach_selected_context(db,q,workspace=root,selected=sel,owned_source=uncertain)["status"]==
+                     "HOLD_SOURCE_CLOSE_UNKNOWN" and not uncertain.spent,"early refusal close uncertain stays held")
             result=attach_selected_context(db,p,workspace=root,selected=sel,owned_source=source)
             must(result["status"]=="ATTACHED_SELECTED_CONTEXT_FIXTURE_ONLY" and
                  db.read_artifact(p,result["artifact_id"])==raw[3072:] and
@@ -68,7 +76,7 @@ def main():
             db.close()
         must(chosen.read_bytes()==raw,"original overwritten")
     print(json.dumps({"fixture_only":True,"runtime":"WINDOWS","coverage_elsewhere":"UNKNOWN",
-        "passed":["different_project_no_read","actual_w06_cas_artifact_consumer",
+        "passed":["different_project_no_read","actual_w06_cas_artifact_consumer","early_close_unknown_structured_hold",
                   "existing_whole_object_preserved","duplicate_no_source_retry","revoked_attachment_withheld"],
         "authorized_live_file":False,"production":False,"old_q02_accepted":False,"accepted":False},sort_keys=True))
 
