@@ -1,0 +1,728 @@
+{
+  "schema": "R18-original-q04-and-integration/1",
+  "scope": "original Windows isolated fixtures and compile diagnostics only",
+  "formal_acceptance_delta": 0,
+  "baseline": {
+    "accepted": false,
+    "bounded_peer_hold_logic_synthetic": true,
+    "case_final_phases": {
+      "already_consumed": "CONSUMED",
+      "bad_binding": "READY",
+      "bad_request": "READY",
+      "exclusive_expiry": "CONSUMED",
+      "issuer_drift": "READY",
+      "matched": "CONSUMED",
+      "no_cut": "READY",
+      "peer_lost": "READY",
+      "pending": "PENDING",
+      "post_drift": "READY",
+      "revoked_after_pending": "PENDING",
+      "short_ack": "READY",
+      "tick_rollback": "CONSUMED",
+      "ticket_drift": "CONSUMED",
+      "uncertain_io": "READY",
+      "unknown_disposition": "CONSUMED",
+      "wrong_endpoint": "READY",
+      "wrong_process": "READY"
+    },
+    "cleanup": true,
+    "controller": {
+      "coff": {
+        "attempt_owner": "nc05_at_use_r1.obj",
+        "entry": {
+          "wmain": "controller_transport_entry_r1.obj"
+        },
+        "project_undefined": {
+          "df_nc05_authenticated_held_cut_r15": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_nc05_only_at_use_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_reject_slot_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_retire_controller_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_server_retire_r1": [
+            "server_lifecycle.obj"
+          ],
+          "df_nc05_protected_server_snapshot_r1": [
+            "server_lifecycle.obj"
+          ]
+        },
+        "sha256": {
+          "codec.obj": "e55cabac28817cdf7dd4eb65463db9716a1085e1c0dbc1c4ec67dcf81d4240ed",
+          "controller_transport_entry_r1.obj": "74ef4a3cc700ae929d8fad3c3865a2aad84c6a4765320c9572b60d109efc6c72",
+          "nc05_at_use_r1.obj": "e14e9c26979b0ba0acbac1918b4d092909a3dc6f80a5090931be0e3e7fcf9272",
+          "nc05_control_hash_r1.obj": "fb37fa321567a9056c303479502460d3289b1e00d5d69492ace6f7c56cd3add8",
+          "rx_r15.obj": "7695b0fa2757ebf604aaafefccf5eb08cbc47e70e3572a1251e283d7fe1a091d",
+          "server_lifecycle.obj": "68dcbea34432030589a219ed98d291a7176b8558cf8145cdf7c9d86554277067",
+          "server_r15.obj": "7b2710b8c5565121252064a40d9f42bcd7149f6538be2c23b154d9bbc1db9609",
+          "slot_r15.obj": "7a1ac53c759f05ed0ac25d84082ed9d0293dd3edc549ede888801afd347fca38"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_authenticated_held_cut_r15",
+        "df_nc05_protected_reject_slot_r1",
+        "df_nc05_protected_nc05_only_at_use_r1",
+        "df_nc05_protected_retire_controller_r1",
+        "df_nc05_protected_server_snapshot_r1",
+        "df_nc05_protected_server_retire_r1"
+      ],
+      "link_diagnostics": [
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1������ df_nc05_control_enter_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_authenticated_held_cut_r15������ df_nc05_protected_acquire_slot_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_nc05_only_at_use_r1������ df_nc05_control_fixed_fixture_only_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_retire_controller_r1������ df_nc05_control_leave_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_snapshot_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_retire_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "controller.exe : fatal error LNK1120: 6 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true
+    },
+    "controller16": {
+      "coff": {
+        "attempt_owner": "nc05_at_use_r1.obj",
+        "entry": {
+          "wmain": "controller_transport_entry_r1.obj"
+        },
+        "project_undefined": {
+          "df_nc05_authority_read_lease_r16": [
+            "protected_r16.obj"
+          ],
+          "df_nc05_protected_nc05_only_at_use_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_reject_slot_r1": [
+            "protected_r16.obj",
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_retire_controller_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_server_retire_r1": [
+            "server_lifecycle.obj"
+          ],
+          "df_nc05_protected_server_snapshot_r1": [
+            "server_lifecycle.obj"
+          ]
+        },
+        "sha256": {
+          "codec.obj": "e55cabac28817cdf7dd4eb65463db9716a1085e1c0dbc1c4ec67dcf81d4240ed",
+          "controller_transport_entry_r1.obj": "74ef4a3cc700ae929d8fad3c3865a2aad84c6a4765320c9572b60d109efc6c72",
+          "nc05_at_use_r1.obj": "e14e9c26979b0ba0acbac1918b4d092909a3dc6f80a5090931be0e3e7fcf9272",
+          "nc05_control_hash_r1.obj": "fb37fa321567a9056c303479502460d3289b1e00d5d69492ace6f7c56cd3add8",
+          "protected_r16.obj": "f14363098439d52433dfc2dc9458259e9761d23aac162d5462feb75b7ea04a3f",
+          "rx_r15.obj": "7695b0fa2757ebf604aaafefccf5eb08cbc47e70e3572a1251e283d7fe1a091d",
+          "server_lifecycle.obj": "68dcbea34432030589a219ed98d291a7176b8558cf8145cdf7c9d86554277067",
+          "server_r15.obj": "7b2710b8c5565121252064a40d9f42bcd7149f6538be2c23b154d9bbc1db9609",
+          "slot_r15.obj": "7a1ac53c759f05ed0ac25d84082ed9d0293dd3edc549ede888801afd347fca38"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_protected_reject_slot_r1",
+        "df_nc05_protected_nc05_only_at_use_r1",
+        "df_nc05_protected_retire_controller_r1",
+        "df_nc05_protected_server_snapshot_r1",
+        "df_nc05_protected_server_retire_r1",
+        "df_nc05_authority_read_lease_r16"
+      ],
+      "link_diagnostics": [
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1������ df_nc05_control_enter_r1 �������˸÷���",
+        "protected_r16.obj : error LNK2001: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_nc05_only_at_use_r1������ df_nc05_control_fixed_fixture_only_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_retire_controller_r1������ df_nc05_control_leave_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_snapshot_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_retire_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "protected_r16.obj : error LNK2019: �޷��������ⲿ���� df_nc05_authority_read_lease_r16������ df_nc05_authenticated_held_cut_r15 �������˸÷���",
+        "controller16.exe : fatal error LNK1120: 6 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true,
+      "test_loan_only": [
+        "same_open_6",
+        "no_source",
+        "wrong_thread",
+        "wrong_process",
+        "inheritable",
+        "alias",
+        "same_file_reopened",
+        "file_id",
+        "volume",
+        "statement",
+        "attachment",
+        "early_write",
+        "authority_lost",
+        "rotated_handle",
+        "no_write_fence",
+        "connection_swap"
+      ]
+    },
+    "decision": "HOLD",
+    "executor": {
+      "coff": {
+        "attempt_owner": "nc05_ipc_client_byte_r2.obj",
+        "entry": {
+          "wmain": "executor_r15.obj"
+        },
+        "project_undefined": {
+          "df_nc05_custody_acquire_authenticated_registration_read_lease_r1": [
+            "nc05_registration_cut_r1.obj"
+          ],
+          "df_nc05_custody_confirm_current_registration_read_lease_r1": [
+            "nc05_registration_cut_r1.obj"
+          ],
+          "df_nc05_qualified_registrar_ed25519_root_r1": [
+            "nc05_held_registration_review_r2_c5287_candidate.obj"
+          ],
+          "df_nc05_trusted_borrow_controller_enrollment_byte_r2": [
+            "lender_r15.obj"
+          ],
+          "df_nc05_trusted_confirm_controller_enrollment_byte_r2": [
+            "lender_r15.obj"
+          ]
+        },
+        "sha256": {
+          "executor_r15.obj": "1416664f114846df90ff47ae03da6f878a865543fe52445742484557ace40db7",
+          "lender_r15.obj": "8dbc32d8ec8b3abf9ac33e8245f3ea159c94feffa9dcfab293c949d1aa1c900c",
+          "nc05_held_registration_review_r2_c5287_candidate.obj": "00945caac7e7ccfd4a83d7d7922a41111923c45a20d8ba766b09f2e692054cb6",
+          "nc05_ipc_client_byte_r2.obj": "51783667346fab9ef331064402020e483d333864b026b1771cf292479932fb08",
+          "nc05_registration_cut_r1.obj": "533ced2bed4204b09e701ee0a2eaee43a89a2a5fbcc4c6d3c0b4e30f548d0c2b"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+        "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+        "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+        "df_nc05_custody_confirm_current_registration_read_lease_r1",
+        "df_nc05_qualified_registrar_ed25519_root_r1"
+      ],
+      "link_diagnostics": [
+        "lender_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_trusted_borrow_controller_enrollment_byte_r2������ df_nc05_ipc_borrow_verified_controller_channel_r1 �������˸÷���",
+        "lender_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_trusted_confirm_controller_enrollment_byte_r2������ df_nc05_ipc_borrow_verified_controller_channel_r1 �������˸÷���",
+        "nc05_held_registration_review_r2_c5287_candidate.obj : error LNK2019: �޷��������ⲿ���� df_nc05_qualified_registrar_ed25519_root_r1������ df_nc05_review_held_registration_candidate_r1 �������˸÷���",
+        "nc05_registration_cut_r1.obj : error LNK2019: �޷��������ⲿ���� df_nc05_custody_acquire_authenticated_registration_read_lease_r1������ read_once �������˸÷���",
+        "nc05_registration_cut_r1.obj : error LNK2019: �޷��������ⲿ���� df_nc05_custody_confirm_current_registration_read_lease_r1������ read_once �������˸÷���",
+        "executor.exe : fatal error LNK1120: 5 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true,
+      "vendor_import_sha256": "c7bdcb0a9185ad5108e13ab6bd2801a5baad3e1c5a4a868e5bfbb37d009ec195"
+    },
+    "graph_vetoes": [
+      "entry_mix",
+      "multiple_owners",
+      "missing_owner",
+      "no_edge",
+      "unexpected_root"
+    ],
+    "history": "UNKNOWN",
+    "lane": "Q04",
+    "nc05_run": false,
+    "observer": {
+      "coff": {
+        "attempt_owner": null,
+        "entry": {},
+        "project_undefined": {},
+        "sha256": {
+          "observer_private_cut_r1.obj": "4f9356ee13e9b8d3f998da816a7e46ad8e41613513b72a6afa99cc72cfb8ec1f",
+          "observer_r16.obj": "f3ad46ed20ef8de1f34ec5bf62d14ee6b1b2702952270e966dbb0374c3864d73"
+        }
+      },
+      "compiled_private_cut": true,
+      "loaded": false,
+      "noentry_component_link": true,
+      "noentry_sha256": "15e4432154bf7185244997f753e8a08097e790af6640b478f6e22d454d11061b",
+      "object_sha256": "4f9356ee13e9b8d3f998da816a7e46ad8e41613513b72a6afa99cc72cfb8ec1f",
+      "ordinary_child_fixture_only": [
+        "three_signaled_259",
+        "not_in_job",
+        "wrong_birth",
+        "expired",
+        "early_finish",
+        "source_drift"
+      ],
+      "required_imports": [
+        "IsProcessInJob",
+        "GetProcessId",
+        "GetProcessTimes",
+        "WaitForSingleObject",
+        "GetExitCodeProcess",
+        "QueryInformationJobObject",
+        "GetHandleInformation"
+      ],
+      "standalone_entry": false
+    },
+    "platform": "win32",
+    "production_bound": false,
+    "projected_sha256": {
+      "executor_r15.c": "230f821994d63b1acca41da8a707abb2cc41d6b2736056d67287111ce4b32841",
+      "lender_r15.c": "bd73ac8dc05fb5caa5d0776c4f5dced3ec97f8eff6578775ef270253b91b6729",
+      "rx_r15.c": "ab3956013aab9538a65d6fc0933eaa7d022a2a2a260d5eac5f60138897d58ee0",
+      "server_r15.c": "129e20162250d8b5a9de6efff498d1693d2cae2060f6c25681cbef146dcb8764"
+    },
+    "release_roles_linked": false,
+    "sqlite_sha256": "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032",
+    "status": "passed_synthetic_only",
+    "synthetic_image_sha256": "5389c253e9966dbafc5b80a65202333fa197e386b2097e8f29b0ed7cc2add74f"
+  },
+  "patched": {
+    "accepted": false,
+    "bounded_peer_hold_logic_synthetic": true,
+    "case_final_phases": {
+      "already_consumed": "CONSUMED",
+      "bad_binding": "READY",
+      "bad_request": "READY",
+      "exclusive_expiry": "CONSUMED",
+      "issuer_drift": "READY",
+      "matched": "CONSUMED",
+      "no_cut": "READY",
+      "peer_lost": "READY",
+      "pending": "PENDING",
+      "post_drift": "READY",
+      "retire_outcome_unknown": "CONSUMED",
+      "revoked_after_pending": "PENDING",
+      "short_ack": "READY",
+      "tick_rollback": "CONSUMED",
+      "ticket_drift": "CONSUMED",
+      "uncertain_io": "READY",
+      "unknown_disposition": "CONSUMED",
+      "wrong_endpoint": "READY",
+      "wrong_process": "READY"
+    },
+    "case_server_retire_fixture": {
+      "already_consumed": "quarantine",
+      "bad_binding": "quarantine",
+      "bad_request": "ordinary_retire",
+      "exclusive_expiry": "quarantine",
+      "issuer_drift": "quarantine",
+      "matched": "ordinary_retire",
+      "no_cut": "quarantine",
+      "peer_lost": "quarantine",
+      "pending": "quarantine",
+      "post_drift": "ordinary_retire",
+      "retire_outcome_unknown": "quarantine",
+      "revoked_after_pending": "quarantine",
+      "short_ack": "ordinary_retire",
+      "tick_rollback": "quarantine",
+      "ticket_drift": "quarantine",
+      "uncertain_io": "quarantine",
+      "unknown_disposition": "quarantine",
+      "wrong_endpoint": "quarantine",
+      "wrong_process": "quarantine"
+    },
+    "cleanup": true,
+    "controller": {
+      "coff": {
+        "attempt_owner": "nc05_at_use_r1.obj",
+        "entry": {
+          "wmain": "controller_transport_entry_r1.obj"
+        },
+        "project_undefined": {
+          "df_nc05_authenticated_held_cut_r15": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_nc05_only_at_use_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_reject_slot_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_retire_controller_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_server_retire_r1": [
+            "server_lifecycle.obj"
+          ],
+          "df_nc05_protected_server_snapshot_r1": [
+            "server_lifecycle.obj"
+          ]
+        },
+        "sha256": {
+          "codec.obj": "e0d3ea163402642a5c8ec380bd16f20600ae99b31d6f4ff85d55bb35b808eb19",
+          "controller_transport_entry_r1.obj": "47cb7613cdf11f04c44d561b7fe5c1c8fa7ad685d2770a7d25927e778e56ed32",
+          "nc05_at_use_r1.obj": "dc1989dcea7bc74c5041b082098ceff00eac82d4d2477391e78aaa54d9eb6bca",
+          "nc05_control_hash_r1.obj": "965979cf1c6c55f3d4efb3684a4a2eca0d022c2673b625b8070cbd98c3d09ed7",
+          "rx_r15.obj": "3efb4d166b06f010bd6add06d732218795b3c14f50215e0d2c05a80ade5e9ceb",
+          "server_lifecycle.obj": "bbac016a82f6d682d20a35b5c995a722dbbd0579bc96aa706da4522f6a663943",
+          "server_r15.obj": "bd8cbadbdbb49399284f98321f49639d637e6d444cd1a2be5b45f9b9a3754135",
+          "slot_r15.obj": "ca082c994ea6ae833f562246d93e5fdeeb0678afab754fa0e7a91668adec93ee"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_authenticated_held_cut_r15",
+        "df_nc05_protected_reject_slot_r1",
+        "df_nc05_protected_nc05_only_at_use_r1",
+        "df_nc05_protected_retire_controller_r1",
+        "df_nc05_protected_server_snapshot_r1",
+        "df_nc05_protected_server_retire_r1"
+      ],
+      "link_diagnostics": [
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1������ df_nc05_control_enter_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_authenticated_held_cut_r15������ df_nc05_protected_acquire_slot_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_nc05_only_at_use_r1������ df_nc05_control_fixed_fixture_only_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_retire_controller_r1������ df_nc05_control_leave_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_snapshot_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_retire_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "controller.exe : fatal error LNK1120: 6 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true
+    },
+    "controller16": {
+      "coff": {
+        "attempt_owner": "nc05_at_use_r1.obj",
+        "entry": {
+          "wmain": "controller_transport_entry_r1.obj"
+        },
+        "project_undefined": {
+          "df_nc05_authority_read_lease_r16": [
+            "protected_r16.obj"
+          ],
+          "df_nc05_protected_nc05_only_at_use_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_reject_slot_r1": [
+            "protected_r16.obj",
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_retire_controller_r1": [
+            "slot_r15.obj"
+          ],
+          "df_nc05_protected_server_retire_r1": [
+            "server_lifecycle.obj"
+          ],
+          "df_nc05_protected_server_snapshot_r1": [
+            "server_lifecycle.obj"
+          ]
+        },
+        "sha256": {
+          "codec.obj": "e0d3ea163402642a5c8ec380bd16f20600ae99b31d6f4ff85d55bb35b808eb19",
+          "controller_transport_entry_r1.obj": "47cb7613cdf11f04c44d561b7fe5c1c8fa7ad685d2770a7d25927e778e56ed32",
+          "nc05_at_use_r1.obj": "dc1989dcea7bc74c5041b082098ceff00eac82d4d2477391e78aaa54d9eb6bca",
+          "nc05_control_hash_r1.obj": "965979cf1c6c55f3d4efb3684a4a2eca0d022c2673b625b8070cbd98c3d09ed7",
+          "protected_r16.obj": "0729f0dceafe1d3bf761b42bc1ab72b90148d063cdf181884943367a5105b8fd",
+          "rx_r15.obj": "3efb4d166b06f010bd6add06d732218795b3c14f50215e0d2c05a80ade5e9ceb",
+          "server_lifecycle.obj": "bbac016a82f6d682d20a35b5c995a722dbbd0579bc96aa706da4522f6a663943",
+          "server_r15.obj": "bd8cbadbdbb49399284f98321f49639d637e6d444cd1a2be5b45f9b9a3754135",
+          "slot_r15.obj": "ca082c994ea6ae833f562246d93e5fdeeb0678afab754fa0e7a91668adec93ee"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_protected_reject_slot_r1",
+        "df_nc05_protected_nc05_only_at_use_r1",
+        "df_nc05_protected_retire_controller_r1",
+        "df_nc05_protected_server_snapshot_r1",
+        "df_nc05_protected_server_retire_r1",
+        "df_nc05_authority_read_lease_r16"
+      ],
+      "link_diagnostics": [
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1������ df_nc05_control_enter_r1 �������˸÷���",
+        "protected_r16.obj : error LNK2001: �޷��������ⲿ���� df_nc05_protected_reject_slot_r1",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_nc05_only_at_use_r1������ df_nc05_control_fixed_fixture_only_r1 �������˸÷���",
+        "slot_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_retire_controller_r1������ df_nc05_control_leave_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_snapshot_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "server_lifecycle.obj : error LNK2019: �޷��������ⲿ���� df_nc05_protected_server_retire_r1������ df_nc05_server_begin_r1 �������˸÷���",
+        "protected_r16.obj : error LNK2019: �޷��������ⲿ���� df_nc05_authority_read_lease_r16������ df_nc05_authenticated_held_cut_r15 �������˸÷���",
+        "controller16.exe : fatal error LNK1120: 6 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true,
+      "test_loan_only": [
+        "same_open_6",
+        "no_source",
+        "wrong_thread",
+        "wrong_process",
+        "inheritable",
+        "alias",
+        "same_file_reopened",
+        "file_id",
+        "volume",
+        "statement",
+        "attachment",
+        "early_write",
+        "authority_lost",
+        "rotated_handle",
+        "no_write_fence",
+        "connection_swap"
+      ]
+    },
+    "decision": "HOLD",
+    "executor": {
+      "coff": {
+        "attempt_owner": "nc05_ipc_client_byte_r2.obj",
+        "entry": {
+          "wmain": "executor_r15.obj"
+        },
+        "project_undefined": {
+          "df_nc05_custody_acquire_authenticated_registration_read_lease_r1": [
+            "nc05_registration_cut_r1.obj"
+          ],
+          "df_nc05_custody_confirm_current_registration_read_lease_r1": [
+            "nc05_registration_cut_r1.obj"
+          ],
+          "df_nc05_qualified_registrar_ed25519_root_r1": [
+            "nc05_held_registration_review_r2_c5287_candidate.obj"
+          ],
+          "df_nc05_trusted_borrow_controller_enrollment_byte_r2": [
+            "lender_r15.obj"
+          ],
+          "df_nc05_trusted_confirm_controller_enrollment_byte_r2": [
+            "lender_r15.obj"
+          ]
+        },
+        "sha256": {
+          "executor_r15.obj": "b64428a0e4c7d9d04fb8afe2142d5278bfff8b48e1d144a81ee4062bfaee4af0",
+          "lender_r15.obj": "4898aa84fb17b21d13968a3c4ebd2058421769c45e6c8724462516fb7d2fd9eb",
+          "nc05_held_registration_review_r2_c5287_candidate.obj": "6dde64ee7b787a220d77d1580abc44b7b330df6c18151d93c0e8081844c9bb64",
+          "nc05_ipc_client_byte_r2.obj": "7ecd1a3ace9e47238dbdcdd5ab06587055375889b144a2562da593b9dd10432a",
+          "nc05_registration_cut_r1.obj": "b28400a8975f7053168cd1a31653b9f0c53a8a848b3f7390e0cfc2923288e03d"
+        }
+      },
+      "expected_unbound": [
+        "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+        "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+        "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+        "df_nc05_custody_confirm_current_registration_read_lease_r1",
+        "df_nc05_qualified_registrar_ed25519_root_r1"
+      ],
+      "link_diagnostics": [
+        "lender_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_trusted_borrow_controller_enrollment_byte_r2������ df_nc05_ipc_borrow_verified_controller_channel_r1 �������˸÷���",
+        "lender_r15.obj : error LNK2019: �޷��������ⲿ���� df_nc05_trusted_confirm_controller_enrollment_byte_r2������ df_nc05_ipc_borrow_verified_controller_channel_r1 �������˸÷���",
+        "nc05_held_registration_review_r2_c5287_candidate.obj : error LNK2019: �޷��������ⲿ���� df_nc05_qualified_registrar_ed25519_root_r1������ df_nc05_review_held_registration_candidate_r1 �������˸÷���",
+        "nc05_registration_cut_r1.obj : error LNK2019: �޷��������ⲿ���� df_nc05_custody_acquire_authenticated_registration_read_lease_r1������ read_once �������˸÷���",
+        "nc05_registration_cut_r1.obj : error LNK2019: �޷��������ⲿ���� df_nc05_custody_confirm_current_registration_read_lease_r1������ read_once �������˸÷���",
+        "executor.exe : fatal error LNK1120: 5 ���޷��������ⲿ����"
+      ],
+      "loaded": false,
+      "negative_link_confirmed": true,
+      "vendor_import_sha256": "c7bdcb0a9185ad5108e13ab6bd2801a5baad3e1c5a4a868e5bfbb37d009ec195"
+    },
+    "graph_vetoes": [
+      "entry_mix",
+      "multiple_owners",
+      "missing_owner",
+      "no_edge",
+      "unexpected_root"
+    ],
+    "history": "UNKNOWN",
+    "lane": "Q04",
+    "nc05_run": false,
+    "observer": {
+      "coff": {
+        "attempt_owner": null,
+        "entry": {},
+        "project_undefined": {},
+        "sha256": {
+          "observer_private_cut_r1.obj": "abb73822867b9ab5af4b8912b0e6c279c414fb3aa90e68b70a35f28793fdd2db",
+          "observer_r16.obj": "9018b9731fb68ffb323b760c86d40d53eb34ff3b786d0dfd385c91c4201f5936"
+        }
+      },
+      "compiled_private_cut": true,
+      "loaded": false,
+      "noentry_component_link": true,
+      "noentry_sha256": "7dcde94a91a72439100f906d6c7ed193bd3e1daa43d0a0d1cf7c592294461fc0",
+      "object_sha256": "abb73822867b9ab5af4b8912b0e6c279c414fb3aa90e68b70a35f28793fdd2db",
+      "ordinary_child_fixture_only": [
+        "three_signaled_259",
+        "not_in_job",
+        "wrong_birth",
+        "expired",
+        "early_finish",
+        "source_drift"
+      ],
+      "required_imports": [
+        "IsProcessInJob",
+        "GetProcessId",
+        "GetProcessTimes",
+        "WaitForSingleObject",
+        "GetExitCodeProcess",
+        "QueryInformationJobObject",
+        "GetHandleInformation"
+      ],
+      "standalone_entry": false
+    },
+    "platform": "win32",
+    "production_bound": false,
+    "projected_sha256": {
+      "executor_r15.c": "230f821994d63b1acca41da8a707abb2cc41d6b2736056d67287111ce4b32841",
+      "lender_r15.c": "bd73ac8dc05fb5caa5d0776c4f5dced3ec97f8eff6578775ef270253b91b6729",
+      "rx_r15.c": "ab3956013aab9538a65d6fc0933eaa7d022a2a2a260d5eac5f60138897d58ee0",
+      "server_r15.c": "129e20162250d8b5a9de6efff498d1693d2cae2060f6c25681cbef146dcb8764"
+    },
+    "release_roles_linked": false,
+    "sqlite_sha256": "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032",
+    "status": "passed_synthetic_only",
+    "synthetic_image_sha256": "35bc634342b1a7b9bdafc622b2b6a0ddfc8d580dcba9b0c79e05a2eb02becd76"
+  },
+  "exact_compare": {
+    "five_base_source_pins_match": true,
+    "all_18_prior_final_phases_unchanged": true,
+    "guarded": true,
+    "projected": {
+      "executor_r15.c": {
+        "before": "230f821994d63b1acca41da8a707abb2cc41d6b2736056d67287111ce4b32841",
+        "after": "230f821994d63b1acca41da8a707abb2cc41d6b2736056d67287111ce4b32841"
+      },
+      "lender_r15.c": {
+        "before": "bd73ac8dc05fb5caa5d0776c4f5dced3ec97f8eff6578775ef270253b91b6729",
+        "after": "bd73ac8dc05fb5caa5d0776c4f5dced3ec97f8eff6578775ef270253b91b6729"
+      },
+      "rx_r15.c": {
+        "before": "ab3956013aab9538a65d6fc0933eaa7d022a2a2a260d5eac5f60138897d58ee0",
+        "after": "ab3956013aab9538a65d6fc0933eaa7d022a2a2a260d5eac5f60138897d58ee0"
+      },
+      "server_r15.c": {
+        "before": "129e20162250d8b5a9de6efff498d1693d2cae2060f6c25681cbef146dcb8764",
+        "after": "129e20162250d8b5a9de6efff498d1693d2cae2060f6c25681cbef146dcb8764"
+      }
+    }
+  },
+  "source_logic_semantically_same_between_validated_CRLF_and_canonical_LF": true,
+  "prior_R17_fixed_replay_retained": true,
+  "r18_original_integrated": {
+    "acceptance": false,
+    "file_detail": {
+      "acceptance": false,
+      "manifest_sha256": "dddb25dcb3cf17f947a6a2fc356878608c72d425f86c70369a5b2f4761a10610",
+      "ordinary_handoff": {
+        "different_same_content_object_rejected": true,
+        "digest_matches": true,
+        "etw_started": false,
+        "fresh_cursor": true,
+        "observer_enrolled": false,
+        "ordinary_file_only": true,
+        "producer_cursor_unchanged": true,
+        "read_only": true,
+        "same_object": true,
+        "same_process_rejected": true
+      },
+      "outer": {
+        "blocked_contenders": 6,
+        "busy_before_endpoint": true,
+        "etw_started": false,
+        "held_preserved": true,
+        "invalid_bindings_refused": 3,
+        "noncanonical_role_replies_refused": 2,
+        "parked_reads": 3,
+        "production_writer_invoked": false,
+        "real_slot_touched": false,
+        "repeat_rejected": true,
+        "scoped_fixture_only": true,
+        "single_borrowed_writer_call": true,
+        "unverified_grant_did_not_mutate": true,
+        "wrong_pins_refused": 3
+      },
+      "platform": "win32",
+      "pwsh": "7.7.0",
+      "python": "3.11.9",
+      "scope": "synthetic_only",
+      "shared": {
+        "acceptance": false,
+        "cross_process_busy": 9,
+        "etw_started": false,
+        "fixture_only": true,
+        "lanes": 3,
+        "real_slot_touched": false,
+        "retained_lane_holds": 26,
+        "retained_lane_matches": 2,
+        "stale_scope": 9,
+        "synthetic_settlements": 2,
+        "unresolved_held_preserved": true,
+        "wrong_lane": 6
+      },
+      "terminal": {
+        "actual_etl_read": false,
+        "etw_started": false,
+        "fixture_only": true,
+        "immutable_scope_checked_at_three_ports": true,
+        "lease_drift_refused_before_read": true,
+        "malformed_pins_preserved_held": 5,
+        "matching_fixture_appended_settled": true,
+        "missing_terminal_preserved_held": true,
+        "production_terminal_bound": false,
+        "r3_cross_lane_holds": 54,
+        "r3_e2_bound": true,
+        "r3_e2_holds": 3,
+        "r3_observations_not_terminal": 3,
+        "r3_vetoes": 18,
+        "unready_endpoint_prevented_reservation": true,
+        "verifier_denial_preserved_held": true,
+        "verifier_drift_preserved_held": true,
+        "verifier_evidence_drift_held": 3,
+        "wrong_attempt_preserved_held": true
+      },
+      "unittest": {
+        "passed": 51
+      }
+    },
+    "file_role_gate": {
+      "accepted": false,
+      "compare_requests": 0,
+      "identity_backend": "win32_token_user",
+      "identity_checks": 1,
+      "passed": 1,
+      "protected_provider_bound": false,
+      "reaped": true,
+      "retry": false,
+      "same_principal": true,
+      "scope": "synthetic_only",
+      "status": "HOLD_UNCOMMISSIONED"
+    },
+    "manifest_lf_sha256": "ba2369d760b3e8b17cba8ef55af03b20ce391430eb6b1215a6f733a26b28298d",
+    "node": "v24.24.0",
+    "passed": {
+      "FILE": 51,
+      "FILE:authority": 11,
+      "FILE:custody": 10,
+      "FILE:localservice-guard": 6,
+      "FILE:role-gate": 1,
+      "FILE:role-identity": 7,
+      "FILE:role-join": 6,
+      "FILE:supervisor": 10,
+      "FILE:terminal-proof": 9,
+      "Q01": 6,
+      "Q01:observation": 3,
+      "Q01:window": 6,
+      "Q02": 7,
+      "Q02:bounded-producer": 10,
+      "Q02:container": 8,
+      "Q02:events": 7,
+      "Q02:identity": 8,
+      "Q02:manifest-parser": 12,
+      "Q02:public-parser": 8,
+      "Q02:signed": 8,
+      "Q02:source": 8,
+      "Q02:stop-recovery": 7,
+      "Q02:stream": 8,
+      "Q04": 49,
+      "Q04:future": 10,
+      "Q04:lifecycle": 20,
+      "Q04:persistent": 9,
+      "Q04:prereg": 7,
+      "Q04:registration": 9,
+      "Q04:signed": 9,
+      "RT": 50
+    },
+    "platform": "win32",
+    "rt_cross_language": false,
+    "scope": "synthetic_only",
+    "sources": {
+      "dev": "2b76bb2e22b281d92be19f7ffc0250b3395ac062",
+      "file": "9614e958635f96224b3afe80d98f85e420347082"
+    },
+    "sqlite": "3.45.1",
+    "status": "passed_synthetic_only"
+  },
+  "original_integrated_31_match_r17": true,
+  "first_integration_pre_execution_failure": {
+    "cause_proven": "five CRLF Git source blobs do not match LF normalized staging hashes",
+    "provisional_commit": "4eb8fbf50224bd37e16eb6ebeadfc2ff28878a49",
+    "refused_before_original_unified_tests": true,
+    "corrected_commit": "2b76bb2e22b281d92be19f7ffc0250b3395ac062",
+    "canonical_logic_unchanged": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task": "DF6-W07-REAL-INTEGRATION-ACCELERATION-018",
+  "new_original_engineering": [
+    {
+      "item": "Q04 fixed vendor resolved",
+      "previous": "R17 original executor could not be compiled",
+      "now": "official 26,809,465-byte zip + exact import library reproduced; native x64 executor COFF + expected 5 missing protected definitions reviewed; not production release"
+    },
+    {
+      "item": "Q04 transport-guard handoff",
+      "changed": [
+        {
+          "path": ".handoff/model-tools/q04-controller-r15/slot_r15.h",
+          "proven_original_sha": "d4fd805640bf48f6cb77cca903a6cd7c76969d72f840ade7cd97b69d96e87df5",
+          "canonical_lf_sha": "37122d04586772affca950a6711b6dad3d944b56f2fc447be14aa80376f88a78"
+        },
+        {
+          "path": ".handoff/model-tools/q04-controller-r15/slot_r15.c",
+          "proven_original_sha": "4e6e2e43acbf5a75b5eed34e144a6c23d2d9c9f30fa2406589a0aceee02e0676",
+          "canonical_lf_sha": "ca914029a9643b0c48e127c945b4afbc4e75eefcd79b73d0701e556a3ecace27"
+        },
+        {
+          "path": ".handoff/model-tools/q04-controller-r15/channel_join_r15.inc",
+          "proven_original_sha": "42687d90674339391c967da3c520fbefcf11f6a970de666b6fd9bf6f14520cc7",
+          "canonical_lf_sha": "e8ec907aadd78b5b169f6eeb254367ffe1b7a3c71eae1074191d9d0aab48ccda"
+        },
+        {
+          "path": ".handoff/model-tools/q04-controller-r15/synthetic.c",
+          "proven_original_sha": "9b85cdcf294dbc2e8ec21a9be64587a465a50fde24b16c690ab4edb8670099e8",
+          "canonical_lf_sha": "894539cb87670dd480a4d138f612de5341052abead940ef680875f9da08df8da"
+        },
+        {
+          "path": ".handoff/model-tools/q04-controller-r15/run.py",
+          "proven_original_sha": "f77e4b7b9a42543082a9bbedf07592dc2e5cf72d3ec2b98e2c1f3400fa419ae5",
+          "canonical_lf_sha": "d217aae32467faef50660e91a4ea12ddc30f0b4e2e50770085ac84949ace6221"
+        }
+      ],
+      "mechanism": "matched ACK with uncertain/denied protected close or retire sets existing protected server quarantine; retains occupied durable phase, no retry"
+    },
+    {
+      "item": "FILE original evidence",
+      "current": {
+        "scope": "known_ordinary_runner_metadata_only",
+        "found": true,
+        "enabled": false,
+        "direct_groups": {
+          "administrators": false,
+          "performance_log_users": false,
+          "users": true
+        },
+        "token_effective_roles_proven": false,
+        "issuer_or_custody_trust_proven": false,
+        "role_or_acl_changed": false,
+        "run_started": false
+      },
+      "scope": "ABI and real qualification differ; disabled ordinary account is not commissionable signer/keeper/observer by itself. No global role absence claim."
+    },
+    {
+      "item": "Q01 exact earlier native link incompatibility",
+      "old_diagnostic_DLL_sha256": "57b28d60711d583be9562247712599d261584c0fbef51b7d6b93933e838f2340",
+      "old_claim_sql_obj_sha256": "63aed3a09bcec6c7ef21149af824541b366084e34c25783ee3c6727ecc83be5f",
+      "newer_bridge_obj_sha256": "b07d06424d66f7c25c6b66c1c49799d9659e45b87b6a8ca23857b4892d92ff15",
+      "old_exact_symbols_present": "2/5",
+      "bridge_exact_symbols_present": "3/5",
+      "not_global_absence": true,
+      "mixing_with_R12_checked_declarations_rejected": true,
+      "loaded": false,
+      "current_protected_provider_found": false
+    },
+    {
+      "item": "RT reusable source boundary",
+      "commit": "2d088d671d724c81184bea60a385149722e4a229",
+      "original_candidate_source": "personal/w07-cloud-mainline-final-r1/q03-rt-zero-input/probe.cpp",
+      "blob": "22cf09c4923169c1f5b299efff3f16f9cb2b7e93",
+      "scope": "retained controller/OpenTraceW/STOP and CloseTrace sequence; historically hosted zero-loss carrier, no real original protected witness or qualification"
+    }
+  ],
+  "real_products_commissioned": 0,
+  "accepted_delta": 0
+}

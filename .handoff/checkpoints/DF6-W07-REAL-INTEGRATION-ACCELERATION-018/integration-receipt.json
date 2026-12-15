@@ -1,0 +1,107 @@
+{
+  "task": "DF6-W07-REAL-INTEGRATION-ACCELERATION-018",
+  "based_on_R17": "15b0363013ebb1615f3df79cdc0b342a7e972a29",
+  "baseline_sources": {
+    "dev": "8c1985083a6890fe8b27f048388d29a4e90cb73b",
+    "file": "9614e958635f96224b3afe80d98f85e420347082",
+    "baseline_unified_original_groups": 31
+  },
+  "fixed_R18_source": {
+    "sha": "2b76bb2e22b281d92be19f7ffc0250b3395ac062",
+    "tree": "14f78242f1517318a5e7550a6558fd0d4e72e921",
+    "branch": "personal/w07-r18-real-integration"
+  },
+  "no_overwrite_of_dev_handoff": true,
+  "owner_execution_approved": true,
+  "technical_qualification_requires_independent_proofs": true,
+  "original_host_q04": {
+    "vendor": {
+      "release": "https://github.com/jedisct1/libsodium/releases/1.0.21-RELEASE",
+      "transport": "standard official release HTTPS redirect followed, verified on original Windows",
+      "bytes": 26809465,
+      "archive_sha256": "0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b",
+      "v143_import_sha256": "c7bdcb0a9185ad5108e13ab6bd2801a5baad3e1c5a4a868e5bfbb37d009ec195",
+      "installed": false,
+      "runtime_loaded": false
+    },
+    "baseline_original_receipt_sha256": "a291b9cf90bfc54e573bbb9232df2165c0ca28eacc03bac99da8af2bd2f85d0b",
+    "patched_original_receipt_sha256": "d08913ea47bd5c6091bdb03c0e502d62c184797c8f16cca318c6b09897c853f8",
+    "original_patch_sha256": "69c102bde512767a90b52736cb45ebcd1567ec5ce722cb27c6437a506c39adee",
+    "all_18_predecessor_final_phases_match": true,
+    "fixture_cases": 19,
+    "new_case": "retire_outcome_unknown",
+    "effect_evidence_independently_proven": false,
+    "real_provider_bound": false,
+    "executor_negative_link": true,
+    "release_roles_linked": false
+  },
+  "original_patch_bytes_and_canonical_LF_source": [
+    {
+      "name": "slot_r15.h",
+      "windows_raw_sha256": "d4fd805640bf48f6cb77cca903a6cd7c76969d72f840ade7cd97b69d96e87df5",
+      "canonical_lf_sha256": "37122d04586772affca950a6711b6dad3d944b56f2fc447be14aa80376f88a78",
+      "source_rows_with_CRLF": 33
+    },
+    {
+      "name": "slot_r15.c",
+      "windows_raw_sha256": "4e6e2e43acbf5a75b5eed34e144a6c23d2d9c9f30fa2406589a0aceee02e0676",
+      "canonical_lf_sha256": "ca914029a9643b0c48e127c945b4afbc4e75eefcd79b73d0701e556a3ecace27",
+      "source_rows_with_CRLF": 126
+    },
+    {
+      "name": "channel_join_r15.inc",
+      "windows_raw_sha256": "42687d90674339391c967da3c520fbefcf11f6a970de666b6fd9bf6f14520cc7",
+      "canonical_lf_sha256": "e8ec907aadd78b5b169f6eeb254367ffe1b7a3c71eae1074191d9d0aab48ccda",
+      "source_rows_with_CRLF": 25
+    },
+    {
+      "name": "synthetic.c",
+      "windows_raw_sha256": "9b85cdcf294dbc2e8ec21a9be64587a465a50fde24b16c690ab4edb8670099e8",
+      "canonical_lf_sha256": "894539cb87670dd480a4d138f612de5341052abead940ef680875f9da08df8da",
+      "source_rows_with_CRLF": 184
+    },
+    {
+      "name": "run.py",
+      "windows_raw_sha256": "f77e4b7b9a42543082a9bbedf07592dc2e5cf72d3ec2b98e2c1f3400fa419ae5",
+      "canonical_lf_sha256": "d217aae32467faef50660e91a4ea12ddc30f0b4e2e50770085ac84949ace6221",
+      "source_rows_with_CRLF": 241
+    }
+  ],
+  "first_integration_instantiation": {
+    "result": "not_run_manifest_generation_failed",
+    "evidence": "Windows git apply emitted CRLF; first Git tree stored CRLF. Staged immutable replay hashes canonical LF. No replay executed from provisional branch revision.",
+    "fix": "LF-only fast forward in dedicated R18 project branch; no business logic delta",
+    "provisional_commit": "4eb8fbf50224bd37e16eb6ebeadfc2ff28878a49"
+  },
+  "real_role_edits": false,
+  "actual_release_deployed": false,
+  "actual_capture_started": false,
+  "actual_old_retry": false,
+  "actual_slot_changed": false,
+  "freeze_changed": false,
+  "formal_acceptance_delta": 0,
+  "agent_config": {
+    "requested": "GPT-6.3 Astra Extra High inherited seats",
+    "actual_model": "UNVERIFIED",
+    "actual_reasoning": "UNVERIFIED",
+    "backend": "UNVERIFIED",
+    "quota": "UNVERIFIED"
+  },
+  "r18_original_integrated_replay": {
+    "manifest_sha256": "ba2369d760b3e8b17cba8ef55af03b20ce391430eb6b1215a6f733a26b28298d",
+    "source_inputs": {
+      "DEV": 177,
+      "FILE": 55,
+      "total": 232
+    },
+    "source_commit": "2b76bb2e22b281d92be19f7ffc0250b3395ac062",
+    "git_tree": "14f78242f1517318a5e7550a6558fd0d4e72e921",
+    "groups": 31,
+    "same_names_and_counts_as_R17": true,
+    "state": "passed_synthetic_only",
+    "scope_inherited": true,
+    "accepted": false
+  },
+  "actual_NC05_started": false,
+  "independent_full_replay_receipt_sha256": "c364def80397000e8908318c19baee30b9c8cf63f74c998ffc3a0400e5b7efd3"
+}

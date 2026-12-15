@@ -1,0 +1,53 @@
+{
+  "task": "DF6-W07-REAL-INTEGRATION-ACCELERATION-018",
+  "scope": "current_original_host_bounded_readonly_and_existing_public_evidence",
+  "owner_execution_approved": true,
+  "technical_qualification_established": false,
+  "lanes": {
+    "FILE": {
+      "status": "HELD",
+      "ordinary_runner": {
+        "scope": "known_ordinary_runner_metadata_only",
+        "found": true,
+        "enabled": false,
+        "direct_groups": {
+          "administrators": false,
+          "performance_log_users": false,
+          "users": true
+        },
+        "token_effective_roles_proven": false,
+        "issuer_or_custody_trust_proven": false,
+        "role_or_acl_changed": false,
+        "run_started": false
+      },
+      "protected_project_metadata_access": "PermissionDenied in ordinary desktop view; no bypass",
+      "actual_controller_writer_issuer_revocation_custody_protected_observer": "unverified on visible approved surfaces, no global absence inferred",
+      "independent_same_host_roles_possible": true,
+      "real_effect_started": false,
+      "remaining": "exact qualified role/runtime, current authority, retained custody, protected readback and qualifying same-generation evidence"
+    },
+    "Q04": {
+      "roles": "controller/adaptor and observer candidate; executor compiled and predictably negative-linked",
+      "formal_image_loaded": false,
+      "independent_authority": "not proved"
+    },
+    "Q02": {
+      "status": "HOLD_NOT_ARMABLE",
+      "native_total_bound_proven": false,
+      "terminal_proof": false
+    },
+    "Q01": {
+      "status": "same-build protected backend not linked",
+      "historical_images_are_not_factory": true
+    },
+    "RT": {
+      "status": "HOLD",
+      "exact_historical_carrier_identified": true,
+      "active_production_endpoint_qualified": false
+    }
+  },
+  "actual_roles_deployed": false,
+  "actual_slot_changed": false,
+  "old_action_retried": false,
+  "accepted_delta": 0
+}

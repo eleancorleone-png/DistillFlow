@@ -1,5 +1,9 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
+**R18 现行接续（固定工程分支）**：[真实集成进度](./DF6-W07-REAL-INTEGRATION-ACCELERATION-018/README.md) · [逐项缺口](./DF6-W07-REAL-INTEGRATION-ACCELERATION-018/remaining-engineering-gaps.json)。
+
+Q04 的固定依赖和原机执行端编译诊断缺项已处理；真实保护提供端、正式发布与旧历史分别仍未闭合。匹配后退休结果不明时通知保护端保留隔离，保持既有 CONSUMED 数据，不重试旧案。FILE 当前普通测试账号停用，真实角色和采集前置资格未取得。Q02 真实原生硬边界依旧未证。固定原机 31 组与 R17 一致，新增 Q04 专项第 19 例。Owner 已批准本轮执行，正式验收新增关闭 **0**。
+
 **当前接续：R17 原机集成** [固定成果](./DF6-W07-ORIGINAL-HOST-INTEGRATION-017/README.md) · [接入和角色](./DF6-W07-ORIGINAL-HOST-INTEGRATION-017/role-binding-status.json) · [工程缺口](./DF6-W07-ORIGINAL-HOST-INTEGRATION-017/remaining-engineering-gaps.json)。
 
 原机固定包已重现，31 组隔离回归与 R16 逐项一致。FILE 和其它原生候选已原机运行但仍无实际资格；历史 q15/q16 声明完成同机静态核对，不等于后端绑定。Q04 保护提供方与 Q02 真实原生硬边界仍未闭合。旧历史 UNKNOWN；附款只有在独立风险/隔离证明成立后才提交。Owner 已授权项目内执行，不替代技术门或正式验收；正式关闭新增 0。
