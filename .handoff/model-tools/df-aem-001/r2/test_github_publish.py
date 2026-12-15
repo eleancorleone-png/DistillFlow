@@ -149,6 +149,38 @@ class TestInventory(unittest.TestCase):
             with self.assertRaises(ValueError):
                 i['_tree'](raw, ['README.md'])
 
+    def test_chat_navigation_does_not_claim_missing_or_nonregular_snapshot(self):
+        heads = {b[0]: BASE for b in i['BRANCHES']}
+        heads['dev-handoff'] = T2
+        data = (b"100644 blob " + b"7"*40 + b"\t.handoff/STATE.json\0"
+                + b"120000 blob " + b"8"*40 + b"\t.handoff/NEXT_TASK.json\0"
+                + b"100644 blob " + b"9"*40 + b"\tprivate-test-path\0")
+        report = i['_inventory'](heads, lambda sha: data if sha == T2 else b"")
+        nav = report['navigation']
+        by_id = {r['id']:r for r in nav['refs']}
+        self.assertEqual(nav['snapshot_commit'], T2)
+        self.assertEqual(by_id['state']['snapshot_blob'], '7'*40)
+        self.assertEqual(by_id['next_task']['snapshot_status'], 'wrong_object_type')
+        self.assertIsNone(by_id['next_task']['snapshot_url'])
+        self.assertEqual(by_id['governance']['snapshot_status'], 'absent_at_pin')
+        self.assertNotIn('history_census', by_id)
+        self.assertTrue(by_id['state']['live_url'].endswith('/dev-handoff/.handoff/STATE.json'))
+        output = i['_files'](report)
+        self.assertLess(output[FILES[0]].index(b'Chat Instant'), output[FILES[0]].index(b'|'))
+        self.assertFalse(any(b'private-test-path' in x for x in output.values()))
+        self.assertFalse(report['payload_bytes_read'])
+        self.assertFalse(report['acceptance_evaluated'])
+
+    def test_archive_census_is_optional_observed_metadata(self):
+        heads = {b[0]: BASE for b in i['BRANCHES']}
+        path = '.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md'
+        raw = b"100644 blob " + b"7"*40 + b"\t" + path.encode() + b"\0"
+        report = i['_inventory'](heads, lambda _: raw)
+        census = report['navigation']['refs'][-1]
+        self.assertEqual(census['id'], 'history_census')
+        self.assertIsNone(census['live_url'])
+        self.assertTrue(census['snapshot_url'].endswith('/' + BASE + '/' + path))
+
     def test_required_ref_absent(self):
         with self.assertRaises(ValueError):
             i['_heads'](b"refs/remotes/origin/main\0" + b"1"*40)

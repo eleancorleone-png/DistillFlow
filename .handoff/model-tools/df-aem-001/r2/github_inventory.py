@@ -125,11 +125,38 @@ def _tree(raw, selected):
     return dict(counts), hits
 
 
+CHAT_PATHS = (
+    ("state", ".handoff/STATE.json", "当前状态 STATE"),
+    ("next_task", ".handoff/NEXT_TASK.json", "接续 NEXT_TASK"),
+    ("governance", ".handoff/AGENTS.md", "治理 AGENTS"),
+    ("history_census", ".handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md", "历史树普查"),
+)
+
+
 def _inventory(heads, read_tree):
     rows = []
+    navigation = None
     for branch, title, boundary, selected in BRANCHES:
         sha = _oid(heads[branch].encode("ascii"))
-        counts, found = _tree(read_tree(sha), [v[1] for v in selected])
+        wanted = [v[1] for v in selected]
+        if branch == "dev-handoff":
+            wanted.extend(path for _, path, _ in CHAT_PATHS)
+        counts, found = _tree(read_tree(sha), wanted)
+        if branch == "dev-handoff":
+            refs = []
+            for key, path, label in CHAT_PATHS:
+                hit = found.get(path)
+                regular = hit is not None and hit[0] == "regular_files"
+                if key == "history_census" and not regular:
+                    continue
+                refs.append(dict(id=key, path=path, label=label,
+                    live_url=BASE + "/blob/dev-handoff/" + path if key != "history_census" else None,
+                    snapshot_url=BASE + "/blob/" + sha + "/" + path if regular else None,
+                    snapshot_blob=hit[1] if regular else None,
+                    snapshot_status=("observed_regular_blob" if regular else
+                                     "wrong_object_type" if hit else "absent_at_pin")))
+            navigation = dict(live_ref="dev-handoff", snapshot_commit=sha, refs=refs,
+                              execution_authority=False, private_originals="authorized_library_only")
         entries = []
         for label, path, prior_oid in selected:
             hit = found.get(path)
@@ -149,12 +176,27 @@ def _inventory(heads, read_tree):
         "schema": "distillflow.aem.public-repository-index.v1",
         "repository": REPO, "scope": SCOPE, "branches": rows,
         "payload_bytes_read": False, "acceptance_evaluated": False,
+        "navigation": navigation,
     }
 
 
 def _files(report):
     md = [
         "# DistillFlow 仓库导览",
+        "",
+        "## Chat Instant · 先读当前入口",
+        "",
+        "先读 dev-handoff 的现行入口；以下固定快照只作复核，不以索引生成时间推定当前状态。",
+        "",
+        *[f'- [{v["label"]}]({v["live_url"]})' +
+          (f' · [索引构建时固定快照]({v["snapshot_url"]})' if v["snapshot_url"] else " · 未验证固定快照")
+          for v in report["navigation"]["refs"] if v["live_url"]],
+        "",
+        "取回顺序：固定当前 dev-handoff 提交 → 在该提交读 STATE.current_task、NEXT_TASK 与 AGENTS "
+        "→ 按 STATE 的 checkpoint、receipt、product_commit 及 AGENTS 固定治理原文取证。"
+        "若入口不一致或缺失，标记未核实；不要扫全仓或把导航当授权。PRD V1.0 和 013-P1 原件仅从获授权 Library 读取。",
+        *[f'- [{v["label"]}]({v["snapshot_url"]})（历史定位，不代表最新状态）'
+          for v in report["navigation"]["refs"] if v["id"] == "history_census"],
         "",
         "[项目首页](" + BASE + "#readme) · [手动刷新与运行记录](" + BASE + "/actions/workflows/aem-repository-index.yml)",
         "",
