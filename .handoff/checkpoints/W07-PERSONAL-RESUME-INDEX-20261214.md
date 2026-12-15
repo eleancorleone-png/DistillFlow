@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R38 接续：** [固定归档](./DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md) · 逻辑读发回执原机验证；F 全局索引已进入 STATE；旧门、跨轮与整个项目未关闭。
+**当前 W07 R39 接续：** [固定归档](./DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039/README.md) · 同任务跨轮复用原机实证；真实对照 5/6，W07 整体仍未关闭。
+
+**历史 W07 R38 接续：** [固定归档](./DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md) · 逻辑读发回执原机验证；F 全局索引已进入 STATE；旧门、跨轮与整个项目未关闭。
 
 **历史 W07 R37 接续：** [固定归档](./DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037/README.md) · 原机限定隔离应用、受控测试及恢复通过；正式项目发布、通用测试隔离与 W07 整体未关闭。
 

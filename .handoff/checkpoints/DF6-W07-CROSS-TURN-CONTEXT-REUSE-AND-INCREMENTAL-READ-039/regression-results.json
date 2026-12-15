@@ -1,0 +1,44 @@
+{
+  "platform": "Owner native Windows",
+  "final_ran": 303,
+  "unique_ids": 283,
+  "baseline_r38_ran": 288,
+  "matched_r38_multiset": true,
+  "added": [
+    "test_full_wire_is_unchanged_but_selected_smaller (test_cross_turn.CrossTurnTests.test_full_wire_is_unchanged_but_selected_smaller)",
+    "test_live_checkout_drift_refuses_prepare_and_dispatch (test_cross_turn.CrossTurnTests.test_live_checkout_drift_refuses_prepare_and_dispatch)",
+    "test_reopen_exact_reuse_and_same_length_new_version (test_cross_turn.CrossTurnTests.test_reopen_exact_reuse_and_same_length_new_version)",
+    "test_revoke_manifest_change_and_unknown_not_reused (test_cross_turn.CrossTurnTests.test_revoke_manifest_change_and_unknown_not_reused)",
+    "test_valid_authority_binds_exact_wire_to_r38_after_dispatch (test_cross_turn.CrossTurnTests.test_valid_authority_binds_exact_wire_to_r38_after_dispatch)",
+    "test_wrong_recipient_refuses_before_custody_or_ledger (test_cross_turn.CrossTurnTests.test_wrong_recipient_refuses_before_custody_or_ledger)",
+    "test_all_requests_validate_before_any_read (test_turn_reuse.TurnReuseTests.test_all_requests_validate_before_any_read)",
+    "test_restart_partial_and_covered (test_turn_reuse.TurnReuseTests.test_restart_partial_and_covered)",
+    "test_revoked_during_acquisition_rollback (test_turn_reuse.TurnReuseTests.test_revoked_during_acquisition_rollback)",
+    "test_same_length_store_corruption_denied (test_turn_reuse.TurnReuseTests.test_same_length_store_corruption_denied)",
+    "test_scope_and_same_size_source_change (test_turn_reuse.TurnReuseTests.test_scope_and_same_size_source_change)",
+    "test_invalid_second_label_precedes_live_comparison (test_turn_sources.TurnSourceTests.test_invalid_second_label_precedes_live_comparison)",
+    "test_lazy_reopen_checks_pin_without_body_then_reads_full_once (test_turn_sources.TurnSourceTests.test_lazy_reopen_checks_pin_without_body_then_reads_full_once)",
+    "test_live_mode_rejects_same_length_drift_and_deletion (test_turn_sources.TurnSourceTests.test_live_mode_rejects_same_length_drift_and_deletion)",
+    "test_retained_mode_does_not_assert_live (test_turn_sources.TurnSourceTests.test_retained_mode_does_not_assert_live)"
+  ],
+  "windows_log_sha256": "e2c8510b1b5b246f9bff8fab40d1fc0e91661d6e0a6d86a2e794248e99cba703",
+  "baseline_log_sha256": "1efc7873c349b7bb053532b9b65b685f0fdaa9b64a70c33a30740a90e9f05790",
+  "exit_code": 0,
+  "failures_preserved": [
+    {
+      "attempt": "core focused development",
+      "finding": "WinError32 during fixture teardown of corruption test; test SQLite handle was still open",
+      "correction": "explicit fixture handle close; candidate already used closing"
+    },
+    {
+      "attempt": "first SDK targeted",
+      "finding": "new dependency fixture used import-time PRICE=VALUE; R35 correctly fell back to full, contradicted test expectation",
+      "correction": "use supported static assignment and a function reading the dependency; leave R35 full fallback unchanged"
+    },
+    {
+      "attempt": "live quality 2/A",
+      "finding": "below 1197 vs expected 1647 despite byte-identical B request; COMPLETE not quality pass",
+      "correction": "retained in denominator; no retries; cannot attribute to context removal"
+    }
+  ]
+}

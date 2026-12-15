@@ -1,0 +1,78 @@
+{
+  "id": "DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039",
+  "status": "W07_CROSS_TURN_SNAPSHOT_REUSE_VERIFIED_FORMAL_GATES_OPEN",
+  "schema": 1,
+  "phase": "W07",
+  "parent_R38": {
+    "archive": "9f71d14235a41f9badfcd796efbb26ee973d66e3",
+    "product": "edcacd1edc0bebe4a7519aa1604a90a5097b5b69"
+  },
+  "product": "98a0544ae98cccd8088987f4dfe789c5b889c569",
+  "branch": "personal/w07-cross-turn-context-r39-product",
+  "scoped_profile": "DF.W07.PERSONAL.CROSS-TURN-SNAPSHOT/1.0",
+  "formal_contract_change": false,
+  "formal_W07_acceptance_delta": 0,
+  "legacy_26_gap_delta": 0,
+  "open_legacy": [
+    "Q01",
+    "Q02 native physical",
+    "Q03-FILE old ETW",
+    "Q03-RT",
+    "Q04"
+  ],
+  "affected_requirements": [
+    "FR-05",
+    "DEV-01"
+  ],
+  "supports": [
+    "FR-04"
+  ],
+  "E03_prerequisites": [
+    "W07",
+    "W11"
+  ],
+  "production_deployed": false,
+  "automatic_transition": false,
+  "real_calls": 6,
+  "quality": {
+    "passed": 5,
+    "total": 6
+  },
+  "settled_bill_cny": null,
+  "cache_state_controlled": false,
+  "next": "Take scoped independent W07 integration and formal-gate evidence seriously before extending optimization; align OS-authority and independent physical/usage requirements to the effective contract.",
+  "files": {
+    "R39_CROSS_TURN.md": {
+      "sha256": "fb75946057248b7298cb7892dc7dd769873dba877911f0c2c126698e71bea413",
+      "git_blob": "07b54ceb9f1c8c1603eb3c7ac34c3330ec529910"
+    },
+    "benchmarks/r39_live.py": {
+      "sha256": "8e7e990ca0aa86dc555e328a12ee3efe14ce62ca41c822363db9d8901e0c7439",
+      "git_blob": "dc34fac85570c9ce1681c2c32469ed90802c7e33"
+    },
+    "distillflow/cross_turn.py": {
+      "sha256": "40928ac139a4f0ab0ee09b8471e73466bc0fdbcf2e3ee7663c3a8a80e370fc24",
+      "git_blob": "27669388d95f2ad7b3a9e7b3f12192a434d5de6f"
+    },
+    "distillflow/turn_reuse.py": {
+      "sha256": "10714fa527575ee53fce4714edd788c058d14d0eb90756fcb4138939e12efb1c",
+      "git_blob": "abf231961ef053201a9a5eb7cd7029baf7006c10"
+    },
+    "distillflow/turn_sources.py": {
+      "sha256": "01614472b09ca660777a2fdda96bd0e88f6f4e7d61bcddd26eaf0af078455946",
+      "git_blob": "91a4c012b04d6a87ea7ede6e475e093a42ff0873"
+    },
+    "tests/test_cross_turn.py": {
+      "sha256": "81624424abfd61d56cd0b8e4bc80a7c21b5848b1d6af8e1f1bc0150353be26f1",
+      "git_blob": "1544d56bb792434e015f0bb415f4d6663cbf045e"
+    },
+    "tests/test_turn_reuse.py": {
+      "sha256": "3d5602dcffbc799996a624b027532edd1ce93e7d707b3e1a790738acc733814c",
+      "git_blob": "fa948be7d1c6097dec310c30b5306f2a213a180b"
+    },
+    "tests/test_turn_sources.py": {
+      "sha256": "cbc39848c78720499980f38aec176e52ff665161dc3587266506cc48b31adcb9",
+      "git_blob": "22721730277a00dcd13045907cbf6a1cc232e8bc"
+    }
+  }
+}
