@@ -1,0 +1,18 @@
+--- a/q03_file_seq_writer_r3.cpp
++++ b/q03_file_seq_writer_r3.cpp
+@@ -24 +24 @@
+-#include "file_r3_bridge.h"
++#include "file_positive_r15.h"
+@@ -344,2 +344,4 @@
+-int r3_bound_candidate(int argc,wchar_t** argv,bridge::sink_v1 admitted) {
+-  if(!admitted) return 29;
++int r3_positive_candidate(int argc,wchar_t** argv,bridge::sink_v1 admitted,
++                          df::file_positive::reply& reply) {
++  if(!admitted || reply!=df::file_positive::reply{}) return 29;
++  // The unmodified diagnostic and held-only builds remain separate.
+@@ -578,2 +580,3 @@
+-  if(p.EventsLost || p.LogBuffersLost) return 22; // preserve unexpected-loss diagnostic only
+-  if(!retained.confirm_closed()) return 29;
++  if(p.LogBuffersLost)
++    return df::file_positive::publish(retained,observed,reply);
++  if(p.EventsLost || p.LogBuffersLost) return 22; // preserve unexpected-loss diagnostic only

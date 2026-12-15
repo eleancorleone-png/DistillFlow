@@ -88,7 +88,8 @@ function Invoke-W07FileWithBrokerLease {
        [Parameter(Mandatory)][scriptblock]$InvokePinnedWriter,
        [Parameter(Mandatory)][scriptblock]$ConfirmCommissionedTerminal,
        [Parameter(Mandatory)][scriptblock]$ReadIndependentTerminal,
-       [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal)
+       [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal,
+       [ValidateNotNull()][scriptblock]$VerifyPositiveHandoff)
  $ErrorActionPreference='Stop'
  # Endpoints are trusted installation dependencies, never CLI requests.
  # Reject noncanonical boot/attempt IDs before querying any endpoint. The
@@ -128,6 +129,9 @@ function Invoke-W07FileWithBrokerLease {
   Add-W07SlotJournalLine $journal ('HELD Q03_FILE '+$Boot+' '+$Batch)
   $lease=[pscustomobject]@{stream=$journal;lane='Q03_FILE';boot_binding=$Boot;attempt=$Batch;anchor_id=$Anchor;settled=$false}
   $binding=@{Scope=$scope;AnchorPath=(Join-Path $Root 'w07-etw.slot');ExpectedStream=$journal}
+  if($PSBoundParameters.ContainsKey('VerifyPositiveHandoff')){
+    $binding.VerifyPositiveHandoff=$VerifyPositiveHandoff
+  }
   Invoke-W07RetainedLane -Lease $lease @binding -InvokeBorrower $InvokePinnedWriter `
       -ReadIndependentTerminal $ReadIndependentTerminal `
       -VerifyProtectedSameRunTerminal $VerifyProtectedSameRunTerminal

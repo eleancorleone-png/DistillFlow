@@ -47,6 +47,7 @@ def fixture_ports():
 
 class OriginalCustody(unittest.TestCase):
     ports = staticmethod(fixture_ports)
+    synthetic_file_lost = 0
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -68,11 +69,13 @@ class OriginalCustody(unittest.TestCase):
         props[64] = 1
         self.query = ReturnedControl(0, 0, 11, 30, bytes(props))
         props[92] = 2
+        props[96:100] = self.synthetic_file_lost.to_bytes(4, "little")
         self.stop = bytes(props)
         self.stopped = ReturnedControl(1, 0, 30, 40, self.stop)
         header = bytearray(280)
         header[16], header[264] = 20, 10
         header[32], header[36], header[44] = 1, 2, 8
+        header[276:280] = self.synthetic_file_lost.to_bytes(4, "little")
         self.header = bytes(header)
         context = original_context(self.scope, self.roles, self.stop, self.header)
         self.ordinary = ordinary = root / "ordinary.dat"

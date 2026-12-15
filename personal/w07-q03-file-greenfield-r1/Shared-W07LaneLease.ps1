@@ -94,6 +94,32 @@ function Assert-W07HeldTerminal {
     }
 }
 
+# Separate candidate route. The pinned borrower supplies an internal immutable
+# outcome, NOT the diagnostic JSON or a translated exit. Preserve the existing
+# cleanup veto even when a controller required neither policy nor SACL changes.
+function Get-W07PositiveCarrier {
+    param([AllowEmptyCollection()][AllowNull()][object[]]$Rows)
+    if($null -eq $Rows -or $Rows.Count -ne 1 -or
+       $Rows[0] -isnot [Collections.Specialized.OrderedDictionary] -or
+       !$Rows[0].IsReadOnly -or $Rows[0].Count -ne 5){throw 'FILE_POSITIVE_CARRIER_INVALID'}
+    $o=$Rows[0]
+    foreach($name in $o.Keys){
+        if($name -isnot [string] -or $name -cnotmatch '\A(?:status|audit_restored|sacl_restored|qualification|carrier)\z'){
+            throw 'FILE_POSITIVE_CARRIER_INVALID'
+        }
+    }
+    if($o['status'] -isnot [string] -or
+       ![string]::Equals($o['status'],'POSITIVE_CANDIDATE_ONLY',[StringComparison]::Ordinal) -or
+       $o['audit_restored'] -isnot [bool] -or !$o['audit_restored'] -or
+       $o['sacl_restored'] -isnot [bool] -or !$o['sacl_restored'] -or
+       $o['qualification'] -isnot [bool] -or $o['qualification'] -or
+       $o['carrier'] -isnot [string] -or
+       $o['carrier'] -cnotmatch '\ADF\.W07\.Q03\.FILE\.POSITIVE\.R15:(?!00000000)[0-9a-f]{8}(?:(?!0{64})[0-9a-f]{64}){8}\z'){
+        throw 'FILE_POSITIVE_CARRIER_INVALID'
+    }
+    return $o['carrier']
+}
+
 # Broker internal. No open, reservation, authority acquisition or disposal.
 # The owner must supply its exact R1 lease/stream and a frozen admission
 # scope. The owner retains disposal; failure leaves durable HELD. This is
@@ -106,8 +132,12 @@ function Invoke-W07RetainedLane {
           [Parameter(Mandatory)][IO.FileStream]$ExpectedStream,
           [Parameter(Mandatory)][scriptblock]$InvokeBorrower,
           [Parameter(Mandatory)][scriptblock]$ReadIndependentTerminal,
-          [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal)
+          [Parameter(Mandatory)][scriptblock]$VerifyProtectedSameRunTerminal,
+          [ValidateNotNull()][scriptblock]$VerifyPositiveHandoff)
     $ErrorActionPreference='Stop'
+    # Mode is selected at protected composition, never inferred from writer output.
+    $positive=$PSBoundParameters.ContainsKey('VerifyPositiveHandoff')
+    if($positive -and $Scope['lane'] -cne 'Q03_FILE'){throw 'R1_WRONG_POSITIVE_LANE'}
     if(!$Scope.IsReadOnly){throw 'R1_MUTABLE_SCOPE'}
     $file=$Scope['lane'] -ceq 'Q03_FILE'
     if(!$file){
@@ -137,7 +167,9 @@ function Invoke-W07RetainedLane {
     $Lease | Add-Member -NotePropertyName W07Borrowed -NotePropertyValue $true
     $writer=@(& $InvokeBorrower $Lease)
     Assert-W07LaneLease -Lease $Lease @binding
-    if($file){
+    if($positive){
+        $carrier=Get-W07PositiveCarrier -Rows $writer
+    }elseif($file){
         Assert-W07R3WriterReturned -Rows $writer
     }elseif($writer.Count -ne 0){
         # Q02/RT adapters must throw on uncertainty and return no pipeline
@@ -151,10 +183,26 @@ function Invoke-W07RetainedLane {
     $e=$terminal[0]
     Assert-W07HeldTerminal -Scope $Scope -Evidence $e
     if($file){$fileFrame=Get-W07FileAssemblyFrame -Scope $Scope -Evidence $e}
+    if($positive){
+        # Seven R3/E2 pins (including the signed returned-control digest)
+        # must match before a separately commissioned verifier can inspect
+        # the raw loss, current E1 cut and retained holder attestation.
+        if(!$fileFrame.Substring($fileFrame.Length-576,448).Equals(
+               $carrier.Substring($carrier.Length-448),[StringComparison]::Ordinal)){
+            throw 'FILE_POSITIVE_ASSEMBLY_MISMATCH'
+        }
+    }
     $pins=@{terminal_proof=$e['terminal_proof'];protected_original_readback=$e['protected_original_readback']}
     Assert-W07LaneLease -Lease $Lease @binding
     Complete-W07CaptureSlot -Lease $Lease -VerifyTerminal {
         param($retained,$evidence)
+        if($positive){
+            $veto=@(& $VerifyPositiveHandoff $Scope $carrier)
+            if($veto.Count -ne 1 -or $veto[0] -isnot [bool] -or !$veto[0]){return $false}
+            Assert-W07LaneLease -Lease $retained @binding
+            Assert-W07HeldTerminal -Scope $Scope -Evidence $evidence -OriginalPins $pins
+            $null=Get-W07FileAssemblyFrame -Scope $Scope -Evidence $evidence -Prior $fileFrame
+        }
         $reply=@(& $VerifyProtectedSameRunTerminal $retained $evidence)
         Assert-W07LaneLease -Lease $retained @binding
         Assert-W07HeldTerminal -Scope $Scope -Evidence $evidence -OriginalPins $pins

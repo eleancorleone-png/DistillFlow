@@ -7,8 +7,8 @@
   ".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/Shared-CaptureSlot.ps1": "252e4cac67cad7400809108c0bab48493e3e8698ba28c99e1061b9a87c5c4b9c",
   "personal/w07-q03-file-greenfield-r1/Get-W07SuccessorParkedAdmission.ps1": "b488c37a41a79b3758a35e7491b542a486449c9f00fc72a1dc53fc455cf1687d",
   "personal/w07-q03-file-greenfield-r1/Invoke-W07FileTerminalFixture.ps1": "776b3ec7429c44c5bb08d9b30ce5d56b2e2cf41c7bf2d8db4c71e46815524eba",
-  "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "128d455f321e80848dc95a859babbbf40f525eefc8eb07d0bcc860480bbce7b0",
-  "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1": "cd34bd45cea63f51d98c4043a0c1ca80c0bdd698069c6cc90b5b0a3c825b3a29",
+  "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1": "9bd5b771afdb36a9d52f11018a0b5f6905a8cc62d7152cee39691e97a8758ef2",
+  "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1": "095470a5c80e0401139b6955699c4a451cb07d4fb2fccbfbfc961b832fc35968",
   "personal/w07-q03-file-greenfield-r1/Test-W07FileTerminalSettlement.ps1": "ce6bd8da5ad862ce4064aa121a6172ab9d6d6c09054f11e4ffc612a6ef45e35a",
   "personal/w07-q03-file-greenfield-r1/Test-W07FileWithBrokerLease.ps1": "b212ed1749cc64c7c966852706663dc6d537d536488db35378fcaa54d4f8e9b1",
   "personal/w07-q03-file-greenfield-r1/Test-W07SharedLaneLease.ps1": "db586057e4ca5a488eb2ea58c4e55ded56e333983947fc3fbf503d9308dccf5f",
@@ -18,7 +18,7 @@
   "personal/w07-q03-file-greenfield-r1/native_original_handoff.py": "9fcbb807a153a8ba50e8d9fe4f8dbd8df5927b9feff1e7c439fde2ad9d62dbcf",
   "personal/w07-q03-file-greenfield-r1/test_file_authority_order.py": "78f5fc230aeb051c65a735c2be1f83de9e2e7aee7f556d87a195809df328a1cf",
   "personal/w07-q03-file-greenfield-r1/test_file_authority_read_effect.py": "9bb05722fde4538f2da43ef31b444c2127b737e03ca3fed28b07013b66c5bc4c",
-  "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "5afa61661094a41681713d3609d182fef121756d2eee87da826d25ef9c0cac9f",
+  "personal/w07-q03-file-greenfield-r1/test_file_original_custody.py": "0a826739b768edaf21e1168c74fa69428a8f7a1de2518becdf7f176aeb4d06bd",
   "personal/w07-q03-file-greenfield-r1/test_file_original_effect.py": "e455ab084e91ce3e7c58719362246595db48fea4374625aeca2943d8b208944a",
   "personal/w07-q03-file-greenfield-r1/test_native_original_handoff.py": "d2daa0c4b91f83ec04db31023508cdb4aa7be90d6a39ef5ae8422f02b7f0861f"
 }

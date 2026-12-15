@@ -94,10 +94,12 @@ class ControllerTransfer:
         Compare the independently pinned effect, then pass the result to
         assemble_retained_once with the separately authenticated return pin.
         """
+        return self._consume_closed(type(producer_exit) is int and producer_exit == 0, expected)
+
+    def _consume_closed(self, valid_return, expected):
         with self._lock:
             previous, self._stage = self._stage, -1
-        if (previous != 3 or type(producer_exit) is not int or producer_exit != 0
-                or type(expected) is not OriginalReadPin):
+        if previous != 3 or valid_return is not True or type(expected) is not OriginalReadPin:
             raise Hold("R3_TRANSFER_UNRESOLVED")
         expected.binding()
         e = self._admitted
