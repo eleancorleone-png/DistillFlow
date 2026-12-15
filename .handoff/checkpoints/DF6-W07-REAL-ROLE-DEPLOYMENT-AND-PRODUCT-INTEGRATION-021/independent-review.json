@@ -1,0 +1,46 @@
+{
+  "state": "PASS_ORIGINAL_HOST_BOUNDED_ROLE_AND_SELECTED_READ_ONLY_PLUS_SOURCE_REVIEW",
+  "independent_from_primary_implementation": true,
+  "original_windows_receipts": [
+    "role-rights-original.json",
+    "q02-selection-original.json"
+  ],
+  "tested_cases_by_group": [
+    8,
+    6
+  ],
+  "cold_checked": "actual primary-token stats sample, real rights and ACL on own fixture, no independent enrolled role; Q02 scoped input denied before effect or actual short read and scoped Meter observation, no settlement; no PRD completeness or cross-recovery proof",
+  "file": {
+    "source_commit": "adf15074b56809c2e2e9c7670a9a8d7798abe7d6",
+    "verified": "reviewed two sentinel branches and output/callback count regression source",
+    "native": false
+  },
+  "q04": {
+    "verified": "original /c x64 compile and cold source comparison",
+    "native_runtime": false,
+    "closed_release": false
+  },
+  "scm": "original output attach and source reviewed; denial applies to this token only",
+  "eight_dim": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "r19_r20_cold": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "verdict": "CONTINUE",
+  "formal_delta": 0
+}

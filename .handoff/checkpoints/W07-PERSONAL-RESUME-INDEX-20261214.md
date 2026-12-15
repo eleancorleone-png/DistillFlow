@@ -1,6 +1,10 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前接续：R20，分支 personal/w07-r20-personal-integration** · [固定成果](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [共享角色](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/shared-role-integration.md) · [Q02 0.2 草案](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/Q02-PERSONAL-0.2-DRAFT.md) · [剩余缺口](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/remaining-engineering-gaps.json)。
+**当前接续：R21，分支 personal/w07-r21-product-integration** · [固定结果](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [原机接续](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/original-host-resume.md) · [21+5 项状态](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/remaining-engineering-gaps.json)。
+
+原机核实当前 SCM 创建服务访问被拒；真实三端口仍未部署。FILE 提供固定入口早拒改动；Q02 实际选择读到 W06 观察只属隔离验证，草案未生效；Q04 读取光标整改仅编译，真实提供方和旧案均未改变。正式验收新增 0。
+
+**历史接续：R20，分支 personal/w07-r20-personal-integration** · [固定成果](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [共享角色](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/shared-role-integration.md) · [Q02 0.2 草案](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/Q02-PERSONAL-0.2-DRAFT.md) · [剩余缺口](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/remaining-engineering-gaps.json)。
 
 原机候选新增共享权限描述符和 FILE 同一借持对象比对，未部署正式角色或启动 ETW。Q02 0.2 与 Q04 未来资格附款未生效，不追认旧案。正式验收新增 0。继承 R19 `60a182bc72db8411d64463e9760b95e514124987`。
 

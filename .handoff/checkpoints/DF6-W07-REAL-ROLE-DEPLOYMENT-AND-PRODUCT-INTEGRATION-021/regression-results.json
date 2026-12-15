@@ -1,0 +1,64 @@
+{
+  "base": "f8bc713a7f0a2104f3ce1130b738720153881fe5",
+  "original_windows_attribution": "selected original desktop executor, independently attributable outside JSON runtime label",
+  "runs": [
+    {
+      "module": "role_rights_r21.py",
+      "tests": 8,
+      "result": "VERIFIED_CANDIDATE_ONLY",
+      "receipt": "role-rights-original.json",
+      "formerly": "six and seven checked candidate iterations, final only counted",
+      "scopes": "only ordinary scratch objects; real temporary WD/AD denial; covering all mutation rights in real role not proven"
+    },
+    {
+      "module": "scm_install_capability_r21.py",
+      "result": "CURRENT_TOKEN_INSTALL_ACCESS_DENIED",
+      "receipt": "scm-access-original.json",
+      "side_effects": "opened and closed SCM query handles only"
+    },
+    {
+      "lane": "Q02",
+      "new_cases": 6,
+      "original_windows": true,
+      "status": "VERIFIED_CANDIDATE_ONLY",
+      "receipt": "q02-selection-original.json"
+    },
+    {
+      "lane": "FILE",
+      "status": "IMPLEMENTED",
+      "source_commit": "adf15074b56809c2e2e9c7670a9a8d7798abe7d6",
+      "attempt": "MSVC failed before reaching changed assertion",
+      "exit": 2,
+      "error": "C1083 missing privately pinned q03_file_observer.h",
+      "substitution": false
+    },
+    {
+      "lane": "Q04",
+      "status": "IMPLEMENTED_COMPILED_OBJECT_ONLY",
+      "original_windows": true,
+      "exit": 0,
+      "invocation": "MSVC /TC /std:c11 /c on fixed source with pinned SDK headers",
+      "source_sha256": "78a5c0ed66224d491cd3eeb0289f8613ca125bd94b7372e41c2383ca8f4360cc",
+      "object_sha256": "a9954a37e6c4807d8d86d55f1fdd1e65f411b211271041467899e20be1e4817f",
+      "linked": false,
+      "executed": false,
+      "authoritative_provider": false
+    }
+  ],
+  "original_logs": {
+    "functional_scope": "all published R21 runs attributable to original or separately marked",
+    "historical_full_31": "inherited fixed R18 only, not R21 new full baseline"
+  },
+  "finally_new_roles": 0,
+  "formally_closed": 0,
+  "first_failed_runs": [
+    "FILE C1083 retained; unchanged private original requirement, no forced link."
+  ],
+  "file_private_header_recovery": {
+    "cp008_archive_verified": true,
+    "cp007_archive_verified": true,
+    "target_header_exact_match_count_in_both": 0,
+    "cp007_object_recovered_readonly": true,
+    "old_object_does_not_replace_header": true
+  }
+}

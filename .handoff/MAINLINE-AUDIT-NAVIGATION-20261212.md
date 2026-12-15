@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R20 接续：personal/w07-r20-personal-integration。** [R20 固定目录](./checkpoints/DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [W07 最新个人版索引](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机隔离新增共享描述符与 FILE 持有对象对照；真实三端口尚未部署。Q02 0.2 和 Q04 未来资格均未生效，不改变旧状态。
+**当前 W07 R21 接续：personal/w07-r21-product-integration。** [固定结果](./checkpoints/DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机获得有效权限与 Q02 单项选择读候选证据；真实角色及正式验收新增 0。
+
+**历史 W07 R20 接续：personal/w07-r20-personal-integration。** [R20 固定目录](./checkpoints/DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [W07 最新个人版索引](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机隔离新增共享描述符与 FILE 持有对象对照；真实三端口尚未部署。Q02 0.2 和 Q04 未来资格均未生效，不改变旧状态。
 
 **历史 W07 R19 接续：personal/w07-r19-contract-integration。** 见 [R19 固定目录](./checkpoints/DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/README.md) 和 [W07 最新个人版索引](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。它继承 R18 固定归档 f74c584bed15b6259b030a6570d183619418c433，不改变任何旧测量或验收语义。Q02 Personal 0.1 仍是草案。
 

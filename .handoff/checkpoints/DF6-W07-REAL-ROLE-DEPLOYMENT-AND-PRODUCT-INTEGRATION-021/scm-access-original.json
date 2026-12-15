@@ -1,0 +1,1 @@
+{"accepted": false, "access": {"connect": "GRANTED", "create_service_access": "ACCESS_DENIED"}, "created_service": false, "host": "WINDOWS_RUNTIME", "role_enrollment": false, "scope": "CURRENT_TOKEN_LOCAL_SCM", "status": "OBSERVED"}
