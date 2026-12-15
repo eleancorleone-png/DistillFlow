@@ -1,0 +1,150 @@
+{
+  "id": "DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040",
+  "status": "W07_EVIDENCE_CHAIN_NARROWED_FORMAL_GATES_OPEN",
+  "parent": "7cec4271d8ce689d8ade2f22e0759dcc81f986e6",
+  "product": "d6ad98dfa89eb5d959201c9b8d4649ff54649414",
+  "branch": "personal/w07-acceptance-evidence-r40-product",
+  "ancestors": [
+    "98a0544ae98cccd8088987f4dfe789c5b889c569"
+  ],
+  "governance_preserved": "A–F, no adopted alternatives",
+  "plan_requirements": [
+    "FR-05",
+    "DEV-01"
+  ],
+  "supports": [
+    "FR-04"
+  ],
+  "lanes": {
+    "Q01": {
+      "current": "HOLD_NOT_FORMALLY_ACCEPTED",
+      "r40": "Product R39 transport replay matched a second native Windows receiver by attempt, event, exact wire SHA, provider ID and observer pin. Identical-body distinct attempts, reused provider ID, revocation and UNKNOWN reject.",
+      "still_required": [
+        "Q01-L01/L02 exact supported q15/q16 factory/G16 guard for a real DB/connection generation with enrolled issuer, custody and revocation",
+        "Q01-L03–L05 same-event real authorized independent plaintext observation, trusted approved tokenizer/renderer and independent physical token taxonomy including gaps/retries"
+      ],
+      "native_gate_accepted": false
+    },
+    "Q02": {
+      "current": "SCOPED_FORMALLY_ACCEPTED_R32",
+      "profile": "DF.W07.Q02.PERSONAL.LOCAL-CONTEXT/1.0",
+      "scope": "Trusted approved/pinned native Windows Python snapshots, 1–8 labels and 8192 bytes per version. R39 application receipt and reuse are engineering evidence only.",
+      "legacy": "Native F0, physical admission, event association and hard bound remain open; not a precondition for the accepted SDK. No stage-wide disapplication adopted."
+    },
+    "Q03-FILE": {
+      "current": "SCOPED_FORMALLY_ACCEPTED_R31",
+      "profile": "DF.W07.FILE.PERSONAL.LOCAL-CUSTODY/1.1",
+      "scope": "Ordinary-file custody and verified complete retrieval.",
+      "legacy": "The old STOP/positive LogBuffersLost and protected ETL gate is not applicable to file delivery under the adopted custody contract; not passed or removed from native/enhanced history. No stage-wide exemption inferred."
+    },
+    "Q03-RT": {
+      "current": "HOLD_NO_EFFECT",
+      "r40": "Passive x64 ABI session logger binding, exact argument form, raw START returned 0x100 and zero file offset; existing matching, temporal and counter checks inherited.",
+      "still_required": [
+        "Scoped signed current enrollment with independent revocation and protected observer, same host/boot/session/generation",
+        "Real controller readiness and callbacks, exactly one successful STOP and natural ProcessTrace return before close, true independently witnessed positive RealTimeBuffersLost distinguished from app/FILE/EventsLost"
+      ],
+      "formal_trace_run": false
+    },
+    "Q04": {
+      "current": "HOLD_PROTECTED_AUTHORITY_UNBOUND",
+      "history": "UNKNOWN/HOLD",
+      "r40": "Independent raw native .lib hash readback matched R26 for all three component images, not a release link/load/qualification.",
+      "still_required": [
+        "Controller six protected imports; executor five bindings including registrar root/current enrollment and custody brokers and release policy",
+        "Protected role-specific publication and independent observation/custody; actual same-lineage authority and original cut or separately adopted prospective treatment; then scoped NC05 eligibility and exact same-run evidence"
+      ],
+      "nc05_run": false
+    }
+  },
+  "formal_W07_acceptance_delta": 0,
+  "legacy_gap_delta": 0,
+  "whole_W07_closed": false,
+  "W08_started": false,
+  "E03_prerequisites": [
+    "W07",
+    "W11"
+  ],
+  "production": false,
+  "paid_API_calls": 0,
+  "source_sha": {
+    "R40_ACCEPTANCE_EVIDENCE.md": {
+      "sha256": "a149ed87af6900cbcd53fd09feea28da66c3b0b8df811c52927ecb4ed202fa73",
+      "blob": "ab21af0d9c4a748cd5abf7a9502ca48e12f8002d"
+    },
+    "distillflow/r40_q01_observation.py": {
+      "sha256": "c5c784b08175faec00c15aac6aa2042cbf850379dd22f19f9cfc1c6580e6c530",
+      "blob": "5e15b1fb913b24a6a8029706792259794cba66d1"
+    },
+    "distillflow/r40_request_binding.py": {
+      "sha256": "39ac3f75531a11a5d232e717ccf87dd3d5836d2bfda82d183b941e5516b4984e",
+      "blob": "cdb2972d76876b9f5725135ac42e21a3e44addd2"
+    },
+    "tests/test_r40_q01_observation.py": {
+      "sha256": "b8a192cf25b9efd000afcd34533758bcdf4a5b601033463ac56ba449e2c4b5f4",
+      "blob": "ab3079a37cf5c6897a3df61f833c3b34407f652c"
+    },
+    "tests/test_r40_request_binding.py": {
+      "sha256": "33ded0771bbccb11fc1a4a56515f80d4b226e7134cbb65f778274b43ec1257a4",
+      "blob": "bb581a42ac1aa2ba5bcddfaf6461a81162ae37e9"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/callback-tail-win.h": {
+      "sha256": "29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002",
+      "blob": "50815f2e663c4b0759bb86f0b1c2cc49056e07b3"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-logger-binding-r40.h": {
+      "sha256": "58db1f94b9dbf532239e2732e0ec0cc2b49562dc8cd3b6fd4dd1fc83634b9750",
+      "blob": "3ab1b2263204097353fb336cb5a594a1a87a1bf2"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h": {
+      "sha256": "85c802143282c91d72d18524912567668fce39323c1b2c7f53f0c98c00e54008",
+      "blob": "a87464480932a6aa6f6c9ac73c291d5d019c02a5"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/joined-passive-export.h": {
+      "sha256": "4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004",
+      "blob": "e07c792b6041ed0f5d1bf212933f22e4f5c4ca53"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/owned-listener-win.h": {
+      "sha256": "459efad9553293c9bef5c48bd91fac9affe707e5d34073eaea7c7d2e820ff5e8",
+      "blob": "4a065c6c30952b46fa0feec5381a2d4eaac4838d"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/passive-native-frame.h": {
+      "sha256": "0cc9f049c2ed17d8bac4598285b82b91892d8352da65fa31f107653b67ae0963",
+      "blob": "72678049a13d6bdbbe87330214bd81cb159d6aea"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/terminal-lifecycle-win.h": {
+      "sha256": "11129c7e494b394a2ab4c3d76f03bb34483d7f5d721c69e9578a478d59678280",
+      "blob": "cab9f3b44eeffb63d2c7ba15ccbbffa69649b77f"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-logger-r40.cxx": {
+      "sha256": "afbe5a5f3d522dec7628cd41de8a42e35b9ad09ddf54db56b40d4267575ef3ee",
+      "blob": "5104a315d685c6840408c0567263318fc008c82c"
+    },
+    "native/w07-rt-r40/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-r15.cxx": {
+      "sha256": "84b2c63a061776e4e5249b4ee5373b3fd2ab7ace582937511a128300c50fb99b",
+      "blob": "74746e424b4880eea4f165aedc925610074dae9e"
+    },
+    "native/w07-rt-r40/DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.cpp": {
+      "sha256": "685565cd76e95d2509099f463b5fc22901814aa2aba6821deccea60a4df9cecd",
+      "blob": "4e29ae8b2ba2f09114988d3a54b5fae37d2cc0c2"
+    },
+    "native/w07-rt-r40/DF6-W07-CONTROLLED-PROGRESS-008/q03_rt_passive_008.h": {
+      "sha256": "7bb592c05ccf2e3c11c5280b152a9d43440ae9c597f0cfc99cb30d71b7039a49",
+      "blob": "48e2aa08102ed369c78f2ae27558dfc54fd33139"
+    }
+  },
+  "references": {
+    "original_native": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+    "frozen_matrix": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/frozen-acceptance-matrix.json",
+    "R31_archive": "DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031",
+    "R32_archive": "DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
+    "RT_source_commit": "b0463459e1d58c4a827aaae78fa08f6f7125cd1f"
+  },
+  "excluded_from_R40_L2_candidates": [
+    "API cost optimization",
+    "cost-weighted context selection",
+    "cross-version fragment reuse",
+    "broad Token optimization experiments",
+    "general security expansion"
+  ]
+}

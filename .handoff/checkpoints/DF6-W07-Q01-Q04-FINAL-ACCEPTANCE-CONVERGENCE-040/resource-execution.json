@@ -1,0 +1,19 @@
+{
+  "native_seats": [
+    "Q01",
+    "Q03-RT",
+    "Q04",
+    "Q02/FILE contract applicability",
+    "independent cold review"
+  ],
+  "root": "Native Python integration with exact R39 bytes, full regression, MSVC rebuild and archiving",
+  "original_windows": true,
+  "codex": false,
+  "work": false,
+  "deepseek": false,
+  "model_effort_quota": "UNVERIFIED",
+  "no_ETW": true,
+  "no_NC05": true,
+  "Q04_protected_inputs_accessed": false,
+  "old_unknown_slot_changed": false
+}

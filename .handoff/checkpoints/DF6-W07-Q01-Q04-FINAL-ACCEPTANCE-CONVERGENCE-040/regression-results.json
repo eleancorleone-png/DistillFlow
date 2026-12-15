@@ -1,0 +1,58 @@
+{
+  "platform": "Owner Windows original",
+  "python": {
+    "total": 312,
+    "unique": 292,
+    "R39_multiset": 303,
+    "R39_retained": true,
+    "new": [
+      "test_actual_loopback_join (test_r40_q01_observation.Observe.test_actual_loopback_join)",
+      "test_gap_and_bool_counts (test_r40_q01_observation.Observe.test_gap_and_bool_counts)",
+      "test_inexact_binding_and_duplicate (test_r40_q01_observation.Observe.test_inexact_binding_and_duplicate)",
+      "test_missing_or_unordered (test_r40_q01_observation.Observe.test_missing_or_unordered)",
+      "test_tamper_or_unpinned (test_r40_q01_observation.Observe.test_tamper_or_unpinned)",
+      "test_duplicate_provider_id_is_quarantined_not_counted (test_r40_request_binding.Bridge.test_duplicate_provider_id_is_quarantined_not_counted)",
+      "test_exact_r39_body_received_by_second_windows_process (test_r40_request_binding.Bridge.test_exact_r39_body_received_by_second_windows_process)",
+      "test_identical_body_does_not_reuse_another_attempts_occurrence (test_r40_request_binding.Bridge.test_identical_body_does_not_reuse_another_attempts_occurrence)",
+      "test_received_bytes_do_not_promote_unknown (test_r40_request_binding.Bridge.test_received_bytes_do_not_promote_unknown)"
+    ],
+    "status": "PASS",
+    "raw_log_sha256": "1e2a74e635905881f6abf2cfa16d3c2a5f51a374f9bfc571a313f4b31938945f",
+    "baseline_log_sha256": "e2c8510b1b5b246f9bff8fab40d1fc0e91661d6e0a6d86a2e794248e99cba703"
+  },
+  "RT": {
+    "abi": "Windows x64 MSVC /std:c++17 /EHsc /W4 /WX",
+    "results": [
+      {
+        "checks": 28,
+        "native_windows_abi": true,
+        "synthetic_only": true,
+        "trace_calls": 0,
+        "trusted_independent_evidence": false,
+        "formal_acceptance": false
+      },
+      {
+        "status": "passed_synthetic_only",
+        "decision": "HOLD",
+        "qualified": false,
+        "etw_started": false,
+        "natural_drain_proven": false,
+        "portable_checks": 32,
+        "native_bridge_cases": 17,
+        "native_bridge": true
+      }
+    ],
+    "raw_log_sha256": "612b81d73111b4230094f740e2f73cc8a0400fa1274545409c99dd1944c4b47f",
+    "local_exe_sha256": {
+      "r40_rt.exe": "e009b7ab0a4aa332a65f621dcd991e7287abb64a208676c14f135cd5df0c13da",
+      "r15_rt.exe": "f25658fbd8785c46106ed0309c32e66bc3b09cd5a4042af704d1112d6b981b20"
+    },
+    "no_native_capture": true
+  },
+  "review_findings_and_fixes": [
+    "Q01 prior bridge did not bind event occurrence to a single attempt or reject provider-ID ambiguity. Now both bound and false joins negatively tested.",
+    "Current read authority precedes the first receipt read and is checked at validated usage read.",
+    "RT prior validator did not retain START return raw mode/offset or compare exact QUERY/STOP argument forms. Both now fail closed and tested."
+  ],
+  "regressions_or_build_failures_observed": false
+}

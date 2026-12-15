@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R39 接续：** [固定归档](./DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039/README.md) · 同任务跨轮复用原机实证；真实对照 5/6，W07 整体仍未关闭。
+**当前 W07 R40 接续：** [固定归档](./DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/README.md) · Q01/RT 原机候选证据收敛，正式门不变；R31/R32 限定验收继承。
+
+**历史 W07 R39 接续：** [固定归档](./DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039/README.md) · 同任务跨轮复用原机实证；真实对照 5/6，W07 整体仍未关闭。
 
 **历史 W07 R38 接续：** [固定归档](./DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038/README.md) · 逻辑读发回执原机验证；F 全局索引已进入 STATE；旧门、跨轮与整个项目未关闭。
 
