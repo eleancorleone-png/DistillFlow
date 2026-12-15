@@ -141,6 +141,14 @@ FILES = {
 }
 
 
+# R15 key-path components are fixed build inputs; no production entry point.
+R15_DEV = ['.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h', '.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-r15.cxx', '.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Read-W07RetainedSlotR15.ps1', '.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Test-W07RetainedSlotR15.ps1', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/B/observer/q04_cut_bytes_r1.h', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/B/registration_wire_view.h', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/bounded_producer.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_bounded_producer.py', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_projection_r1.h', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.c', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.h', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_lease_continuity_r1.h', '.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c', '.handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/Shared-CaptureSlot.ps1', '.handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/codec.c', '.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/controller_transport_entry_r1.c', '.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/executor_entry_r2.c', '.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_ports_r1.h', '.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c', '.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/testonly/windows.h', '.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc', '.handoff/checkpoints/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/q04/nc05_control_hash_r1.c', '.handoff/model-tools/q04-controller-r15/channel_join_r15.inc', '.handoff/model-tools/q04-controller-r15/inputs.json', '.handoff/model-tools/q04-controller-r15/peer_hold_r15.inc', '.handoff/model-tools/q04-controller-r15/run.py', '.handoff/model-tools/q04-controller-r15/slot_r15.c', '.handoff/model-tools/q04-controller-r15/slot_r15.h', '.handoff/model-tools/q04-controller-r15/synthetic.c', '.handoff/model-tools/q04-controller-r15/test_peer_hold.c', '.handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h', '.handoff/model-tools/q04-nc05-held-registration-review-r1/libsodium-msvc-vendor-package-pin-r1.json', '.handoff/model-tools/q04-nc05-held-registration-review-r1/nc05_held_registration_review_r1.h', '.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_controller_enrollment_byte_r2.h', '.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_client_byte_r2.c', '.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_client_byte_r2.h', '.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_lender_byte_r2.c', '.handoff/model-tools/q04-nc05-ipc-client-r1/nc05_ipc_wire_r1.h', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.c', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.h', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.c', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.h', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_native_fixed_port_r1.h', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.c', '.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.h', '.handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_trusted_registration_read_lease_r1.h']
+R15_FILE_OUTER = ['.handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1/authority/e1_verified_endpoint_join.cjs', 'personal/w07-q03-file-greenfield-r1/file_positive_e1_r15.cjs', 'personal/w07-q03-file-greenfield-r1/file_positive_r15.h', 'personal/w07-q03-file-greenfield-r1/file_positive_r15.py', 'personal/w07-q03-file-greenfield-r1/r3-positive-callsite.patch', 'personal/w07-q03-file-greenfield-r1/run_file_positive_r15.py', 'personal/w07-q03-file-greenfield-r1/test_file_positive_e1_r15.cjs']
+R15_FILE_INNER = []
+FILES["dev"] += [p for p in R15_DEV if p not in FILES["dev"]]
+FILES["file"] += [p for p in R15_FILE_OUTER + R15_FILE_INNER if p not in FILES["file"]]
+
+
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -205,7 +213,7 @@ def snapshot(stage=None, pins=None):
                 dest.write_bytes(raw)
         if label == "file":
             STAGE = "manifest:file"
-            outer_only = {file_manifest, FILE + "/replay_file_offline.py", *FILE_NATIVE, *FILE_PROOF}
+            outer_only = {file_manifest, FILE + "/replay_file_offline.py", *FILE_NATIVE, *FILE_PROOF, *R15_FILE_OUTER}
             require(inner == {k:v for k,v in digests.items() if k not in outer_only},
                     "FILE dependency list or digest mismatch")
         result[label] = {"commit": head, "tree": tree, "sha256": digests}
@@ -394,6 +402,7 @@ def main(report):
         check("Q02:identity", dev, py + [Q02 + "/test_process_lifetime.py"])
         check("Q02:public-parser", dev, py + [Q02 + "/test_public_etl.py"])
         check("Q02:manifest-parser", dev, py + [Q02 + "/test_manifest_etl.py"])
+        check("Q02:bounded-producer", dev, py + [Q02 + "/test_bounded_producer.py"])
         check("RT", dev, [node, RT + "/test-passive-snapshot.cjs"])
         STAGE = "cleanup"
     report["status"] = "passed_synthetic_only"

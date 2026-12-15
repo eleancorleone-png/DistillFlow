@@ -1,0 +1,852 @@
+{
+  "schema": "w07.asset_audit.remaining.v1",
+  "categories": {
+    "A": "未实现",
+    "B": "已有待修",
+    "C": "已有待集成",
+    "D": "已有待真实部署",
+    "E": "已有待原机验证",
+    "F": "待独立合格证据",
+    "G": "待独立复审及 Owner 形式关闭",
+    "H": "证据不足"
+  },
+  "items": [
+    {
+      "id": "D-COMMON-ROLE",
+      "scope": "COMMON",
+      "category": "D",
+      "name": "共享真实角色与保护域",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": true,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "按实际冻结的用途绑定既有或另批的签发/撤销、最小权限执行、独立观察和保管身份；只记一项共用基础设施，但各路线分别授权、验证",
+      "scope_constraints": "云端可做清单和否决检查；真实配置、对象和资格必须原机或已认可来源；无泛化新角色许可",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-04",
+          "evidence": [
+            "Q01-E-PERSON",
+            "Q01-E-DEC",
+            "Q01-E-DUALP",
+            "Q01-E-FIELD"
+          ]
+        },
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-DEPLOY",
+          "evidence": [
+            "E-Q04-capture",
+            "E-Q04-entry3",
+            "E-Q04-r4b1",
+            "E-Q04-nc05"
+          ]
+        },
+        {
+          "ref": "lanes/INFRA.json",
+          "local_gap_id": "D-COMMON-ROLE",
+          "evidence": [
+            "FX-ADMIT",
+            "FX-GATE",
+            "FX-ROLE",
+            "FX-LOCAL",
+            "FX-R13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_real_deployment",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "scope": "COMMON",
+      "category": "C",
+      "name": "三路真实持有和接线",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": true,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "复用已存在的后继槽、持久互斥和 PARKED 守卫，把已核验的 Q02/FILE/RT 入口接现有借用并保持同一代次；只接受空起始日志的预检不能用于既有可信结清代次的后续接续；对未知原租约只读对账，不切槽不补建",
+      "scope_constraints": "云端可做固定入口差异检查；实际借用、生产接线和迁移需原机、专项批准",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/INFRA.json",
+          "local_gap_id": "C-COMMON-SLOT",
+          "evidence": [
+            "FX-ADMIT",
+            "FX-SLOT",
+            "FX-PARKED",
+            "FX-LEASE",
+            "FX-ENTRY",
+            "FX-HOLD",
+            "FX-FENCE",
+            "FX-ADMISSION",
+            "FX-ONCE",
+            "FX-R13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "readonly_candidate_corrected_and_tested",
+        "delta": "复用现有 R1 解析器，检查带外摘要、最后真实本地结算形状、竞争/未知不放行；修正本地化比较可忽略 NUL 的合成拒绝。",
+        "remaining": "只读可复用；不产生授权、持久作业或真实租借。真实三路绑定和原槽未知必须保持。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "scope": "COMMON",
+      "category": "F",
+      "name": "同次原件、受保护保管及独立复审",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": true,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "只承诺有资格的情况下读取固定原件和独立结论；同一托管身份、历史别范围、合成成功不补正式证据；复审可并行准备",
+      "scope_constraints": "独立证据需目标环境和角色；复审可云端分开进行",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/INFRA.json",
+          "local_gap_id": "F-COMMON-REVIEW",
+          "evidence": [
+            "FX-ADMIT",
+            "FX-GATE",
+            "FX-INDEX",
+            "FX-OBSERVER",
+            "FX-R13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "scope": "COMMON",
+      "category": "G",
+      "name": "Owner 正式裁决",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": true,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "只在适用冻结证据由独立审查认可后逐路提交，候选验收不升格；现有任何正式关闭均未核实",
+      "scope_constraints": "无需本轮行动；最终单独决定，不先触发动作",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/INFRA.json",
+          "local_gap_id": "G-COMMON-OWNER",
+          "evidence": [
+            "FX-IR",
+            "FX-INDEX",
+            "FX-R13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_formal_acceptance",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "scope": "Q01",
+      "category": "C",
+      "name": "真实 q15/q16 同开工厂、VFS/guard 和已实现 D1/G20 接口合链",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "只核合法现行入口的精确 ABI、真实持有者及同一次连接/DB 对象，接入现有适配/锁读组件；不要重写五项上层 D1 或将候选 SQLite 当真实工厂",
+      "scope_constraints": "离线符号比较可做，真实私有 ABI/签发来源不可访问时该子项 H；原机实接需授权",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-01",
+          "evidence": [
+            "Q01-E-Q15",
+            "Q01-E-CP7",
+            "Q01-E-CP8",
+            "Q01-E-FIX",
+            "Q01-E-R13",
+            "Q01-E-run_sqlite_same_open"
+          ]
+        },
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-02",
+          "evidence": [
+            "Q01-E-D1",
+            "Q01-E-D2",
+            "Q01-E-FIX",
+            "Q01-E-PORT",
+            "Q01-E-SEAL",
+            "Q01-E-DB1",
+            "Q01-E-DUALP",
+            "Q01-E-CP6",
+            "Q01-E-FIELD"
+          ]
+        },
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-03",
+          "evidence": [
+            "Q01-E-R4a",
+            "Q01-E-R4b",
+            "Q01-E-q01_read_vfs",
+            "Q01-E-q01_reader_owner",
+            "Q01-E-R13"
+          ]
+        },
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-05",
+          "evidence": [
+            "Q01-E-PERSON",
+            "Q01-E-FIELD",
+            "Q01-E-CP6",
+            "Q01-E-CP8",
+            "Q01-E-HELDR",
+            "Q01-E-R13"
+          ]
+        },
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-06",
+          "evidence": [
+            "Q01-E-G18",
+            "Q01-E-GATED",
+            "Q01-E-GIR",
+            "Q01-E-MISSING",
+            "Q01-E-DB2W"
+          ]
+        },
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-07",
+          "evidence": [
+            "Q01-E-G14",
+            "Q01-E-TR2",
+            "Q01-E-JOINB",
+            "Q01-E-JOINW",
+            "Q01-E-FIELD",
+            "Q01-E-GATED",
+            "Q01-E-q01_terminal_candidate"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_vfs_corrected_and_integrated",
+        "delta": "显式选择 win32 / win32-longpath 父 VFS，禁止隐式回退；保持精确 DB 文件对象、连接世代、授权拒绝和 BUSY 清理。",
+        "remaining": "仍缺可合法核实的私有 q15/q16 工厂/真实 guard、G16 实际配置、原机完整已授权 sender 和独立计量。没有发包。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-Q01-SEND",
+      "scope": "Q01",
+      "category": "F",
+      "name": "当前路线的同次授权明文计量与独立计量读回",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "复用历史 G13–G15 和 loopback 的协议与判定，不复用为当前合格凭据；绑定请求与 tokenizer/renderer、载荷/引用/包装、实际重试与重复观察",
+      "scope_constraints": "实际原机的受保护运行和合格证据；无真实模型调用或泛授权",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q01.json",
+          "local_gap_id": "Q01-G-08",
+          "evidence": [
+            "Q01-E-R3",
+            "Q01-E-R4",
+            "Q01-E-PERSON",
+            "Q01-E-QUAL",
+            "Q01-E-VECTOR",
+            "Q01-E-JOINW"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "H-Q02-F0",
+      "scope": "Q02",
+      "category": "H",
+      "name": "F0 资格接受范围内的合法已封存目标样本",
+      "required_by_frozen_scope": "conditional",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "只核已经授权的已存原件及独立期望回执；不声称不存在或等待已知文件。F0 是校准，不是正式 Q02；若另提新前瞻批次，须先证明准入并另批，不能替换旧原件",
+      "scope_constraints": "候选格式可在云端，只能在可信来源核实资格，暂停泛搜及无授权新采集",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q02.json",
+          "local_gap_id": "H-Q02-F0",
+          "evidence": [
+            "E-Q02-F0",
+            "E-Q02-OLDROUTE",
+            "E-Q02-HOST",
+            "E-Q02-BR",
+            "E-Q02-CAP"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_evidence_insufficient",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "scope": "Q02",
+      "category": "C",
+      "name": "可信全索引到同代目标对及作用前边界",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "接现有全索引候选、v3 两事件投影、producer/短读、同代 STOP 和独立发布。负责接线与全索引发现、关联；前效果总量和崩溃窗口的实质函数独立只记 A-Q02-BOUND",
+      "scope_constraints": "云端可做候选对接及原件为空的否决；实输入和采集要另批，同一资源串行",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q02.json",
+          "local_gap_id": "C-Q02-ADMISSION",
+          "evidence": [
+            "E-Q02-FROZEN",
+            "E-Q02-HOST",
+            "E-Q02-F0",
+            "E-Q02-BR",
+            "E-Q02-SRC",
+            "E-Q02-SLOT",
+            "E-Q02-OLDROUTE"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_integrated_public_two_event_only",
+        "delta": "复用 R13 v3 双事件、同原 Scope 签名、已返回字节与终态关联。对端崩溃数据使用隔离件。",
+        "remaining": "私有 P2/C1/D3/S1 原件与公开 candidate 的完整集成、实际全索引、可信 producer/STOP 与独立目标回执未核。F0 仍仅校准。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "scope": "Q02",
+      "category": "F",
+      "name": "原生同代 Kernel-File 目标 Read/OpEnd、读取返回量、原始对象与时钟",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "取当前授权整套原始容器、生命周期、真正返回字节与独立观测；旧 13 回调非目标，8192→1024 普通夹具证明原生一次短读能力而非正式 ETL 融合；公开 PerfView 结构不替代",
+      "scope_constraints": "正式原机观察；不允许先补空白证据后追授",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q02.json",
+          "local_gap_id": "F-Q02-EVENT",
+          "evidence": [
+            "E-Q02-FROZEN",
+            "E-Q02-EARLY",
+            "E-Q02-HOST",
+            "E-Q02-F0",
+            "E-Q02-SRC",
+            "E-Q02-J152409411563"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "scope": "FILE",
+      "category": "D",
+      "name": "把既有三端口部署到各自真实信任角色",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "封存、授权验签、保护读回/持久化和 BR004 已实现并有测试；真实资格配置、独立签发/撤销来源（非验签者）与保管关系不足",
+      "scope_constraints": "云端可核接口/复用输入；部署和正式角色必须分范围专项批准",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/FILE.json",
+          "local_gap_id": "D-FILE-PORTS",
+          "evidence": [
+            "FE-B2",
+            "FE-B4",
+            "FE-RUN",
+            "FE-SINGLE",
+            "FE-END",
+            "FE-GATES",
+            "FE-SIGN",
+            "FE-REREAD",
+            "FE-CL13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_real_deployment",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "scope": "FILE",
+      "category": "C",
+      "name": "明确诊断退出与正式正损失交接不相容",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "yes",
+      "needs_separate_owner_authorization": false,
+      "minimal_next_action": "保持旧诊断 R3 与退出 22 的语义；只设计并审核正式强类型传递路径，核对真实正计数、成功 STOP、持有阶段闭合、签名与未知分流，不把旧 exit 22 翻译成成功、不降低此前的真实同次失败闭合",
+      "scope_constraints": "仅在后续工程授权可云端用合成输入做拒绝/接线，本轮只读；本项不要求访问真实原件",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/FILE.json",
+          "local_gap_id": "C-FILE-CARRIER",
+          "evidence": [
+            "FE-PATCH",
+            "FE-CPP",
+            "FE-BRIDGE",
+            "FE-BROKER",
+            "FE-RUNNER",
+            "FE-E2S",
+            "FE-MODE",
+            "FE-CL08",
+            "FE-CL09"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_implemented_corrected_and_integrated",
+        "delta": "独立正计数类型保留原值，接普通对象持有、E2 签名、独立回读、E1 对照和现有 R1 守卫；历史诊断退出 22 未改；终态读件来自隔离 fixture，跨进程读回不是独立信任资格。",
+        "remaining": "正式签发、生产原件来源/关联、角色部署及同次正向原机证据仍需证明；隔离候选保持 HELD。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "scope": "FILE",
+      "category": "F",
+      "name": "真实同次正 LogBuffersLost 与独立回读",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "在上游已闭合后验证同授权/STOP/持有/写关闭且身份连续的真实 ETL，独立读至 EOF、封存，正 FILE counter 已签原件；旧实际诊断计数 0，不使用 EventsLost",
+      "scope_constraints": "原机、串行共享槽、独立保护观察与专项采集批准",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/FILE.json",
+          "local_gap_id": "F-FILE-LOSS",
+          "evidence": [
+            "FE-R3",
+            "FE-PERSONAL",
+            "FE-GATES",
+            "FE-H15",
+            "FE-QUAL",
+            "FE-W1",
+            "FE-ETW",
+            "FE-REC",
+            "FE-DOC",
+            "FE-ASM",
+            "FE-IR"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "scope": "RT",
+      "category": "C",
+      "name": "接真实 RT 控制与消费者、止损、callbacks、独立读回",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "复用早期 native RT 工程与已实跑 ETW 同主体探针；核定 raw mode/LogFileNameOffset 的来源与精确冻结预期。模式和计数不满足仍 HOLD，不用归一化掩盖 0x100/0x400100 差异，不把 STOP 期间自然返回误拒或把 CloseTrace 诱发收束认作自然 drain",
+      "scope_constraints": "云端可做源头差异及假输入对接，本轮不运行 ETW；真实 listener/STOP 需原机、专项授权",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/RT.json",
+          "local_gap_id": "C-RT-CARRIER",
+          "evidence": [
+            "RT-E-FR-01",
+            "RT-E-FR-02",
+            "RT-E-FR-03",
+            "RT-E-FR-04",
+            "RT-E-FR-05",
+            "RT-E-FR-06",
+            "RT-E-FR-07",
+            "RT-E-C-01",
+            "RT-E-C-02",
+            "RT-E-C-03",
+            "RT-E-C-04",
+            "RT-E-C-05",
+            "RT-E-C-06",
+            "RT-E-C-07",
+            "RT-E-C-08",
+            "RT-E-C-09",
+            "RT-E-008-01",
+            "RT-E-008-02",
+            "RT-E-008-03",
+            "RT-E-008-04",
+            "RT-E-008-05",
+            "RT-E-SLOT-01",
+            "RT-E-SLOT-02",
+            "RT-E-SLOT-03",
+            "RT-E-SLOT-04",
+            "RT-E-EDGE-01",
+            "RT-E-EDGE-02",
+            "RT-E-EDGE-03",
+            "RT-E-EDGE-04",
+            "RT-E-EDGE-05",
+            "RT-E-EDGE-06",
+            "RT-E-EDGE-07",
+            "RT-E-EDGE-08",
+            "RT-E-EDGE-09",
+            "RT-E-DRAIN-01",
+            "RT-E-DRAIN-02",
+            "RT-E-DRAIN-03",
+            "RT-E-DRAIN-04",
+            "RT-E-DRAIN-05",
+            "RT-E-LIFE-01",
+            "RT-E-LIFE-02",
+            "RT-E-LIFE-03",
+            "RT-E-LIFE-04",
+            "RT-E-LIFE-05",
+            "RT-E-LIFE-06",
+            "RT-E-PAIR-01",
+            "RT-E-PAIR-02",
+            "RT-E-PAIR-03",
+            "RT-E-PAIR-04",
+            "RT-E-PAIR-05",
+            "RT-E-PAIR-06",
+            "RT-E-PAIR-07",
+            "RT-E-ZERO-01",
+            "RT-E-ZERO-02",
+            "RT-E-ZERO-03",
+            "RT-E-ZERO-04",
+            "RT-E-W7",
+            "RT-E-CI13"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_integrated_strict_raw_profile",
+        "delta": "原始属性、独立读回、已保留上下文与尾部回调、既有终态组件接线；保留模式/偏移及两个合法时序，测试读端共用 Witness；拒绝非自然 CloseTrace、错误类计数、相同观察关联和悬空回调绑定。",
+        "remaining": "0x400100 的混合关机位不是 0x100；真实控制器/消费者、合格原始正计数、独立观察与自然 drain 尚未证明。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-RT-LOSS",
+      "scope": "RT",
+      "category": "F",
+      "name": "真实正 RealTimeBuffersLost、应用损失分离和自然排空",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "一次真实控制链保留 READY、同代原始记录、独立 STOP/ProcessTrace/CloseTrace 关系与覆盖；Application queue、FILE、EventsLost 都不代替",
+      "scope_constraints": "独立原机正证，不重放未知尝试",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/RT.json",
+          "local_gap_id": "F-RT-LOSS",
+          "evidence": [
+            "RT-E-FR-01",
+            "RT-E-FR-02",
+            "RT-E-FR-03",
+            "RT-E-FR-04",
+            "RT-E-FR-05",
+            "RT-E-FR-06",
+            "RT-E-FR-07",
+            "RT-E-O-01",
+            "RT-E-O-02",
+            "RT-E-O-03",
+            "RT-E-O-04",
+            "RT-E-O-05",
+            "RT-E-O-06",
+            "RT-E-O-07",
+            "RT-E-DRAIN-01",
+            "RT-E-DRAIN-02",
+            "RT-E-DRAIN-03",
+            "RT-E-DRAIN-04",
+            "RT-E-DRAIN-05",
+            "RT-E-WIN-01",
+            "RT-E-WIN-02",
+            "RT-E-WIN-03",
+            "RT-E-WIN-04",
+            "RT-E-PAIR-01",
+            "RT-E-PAIR-02",
+            "RT-E-PAIR-03",
+            "RT-E-PAIR-04",
+            "RT-E-PAIR-05",
+            "RT-E-PAIR-06",
+            "RT-E-PAIR-07",
+            "RT-E-ZERO-01",
+            "RT-E-ZERO-02",
+            "RT-E-ZERO-03",
+            "RT-E-ZERO-04",
+            "RT-E-W1",
+            "RT-E-W2",
+            "RT-E-W5",
+            "RT-E-W6",
+            "RT-E-W7",
+            "RT-E-CI13_deploy"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "scope": "Q04",
+      "category": "H",
+      "name": "权威同谱系历史切面 UNKNOWN",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "只核合法已存在的独立记录，需有覆盖的 scoped absence，或同范围权威原终态且无待处理；Guard05、C1a、I1、隔离仓和回读功能不能补出权威历史",
+      "scope_constraints": "云端只能清点公开回执与声明证据不足。真实读取受独立授权；在未知时不登记不装载不重试，不冻结其他路线",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-H",
+          "evidence": [
+            "E-Q04-commission",
+            "E-Q04-cut",
+            "E-Q04-r4b",
+            "E-Q04-hist",
+            "E-Q04-history"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "evidence_insufficient_UNKNOWN",
+        "delta": "按 R14 以后固定分支与已获准公开索引做有界只读复核。",
+        "remaining": "权威同谱系 cut、完整覆盖、明确无旧效果或准确原终态仍均未核；有合法新源才重查，不登记不重试。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "scope": "Q04",
+      "category": "C",
+      "name": "真实 controller/executor/observer 三端接线和无桩闭包",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "控制握手尚不能到达 guard/hash/at-use；接已建上层 ABI、底层真实身份/租约/观察保护提供方。按确切现代产物做逐镜像未解析检查，不合并同名入口、不叠加旧 7/5 计数",
+      "scope_constraints": "云端可逐角色查定义与构建候选，无真实提供方时不宣称完成实链；实际权限见专项许可",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-CTRL",
+          "evidence": [
+            "E-Q04-entry1",
+            "E-Q04-rx",
+            "E-Q04-channel",
+            "E-Q04-graph",
+            "E-Q04-atuse",
+            "E-Q04-seven",
+            "E-Q04-CP6"
+          ]
+        },
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-RELEASE",
+          "evidence": [
+            "E-Q04-entry",
+            "E-Q04-graph",
+            "E-Q04-CP5",
+            "E-Q04-CP6",
+            "E-Q04-close"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_corrected_and_integrated",
+        "delta": "同一连接完成握手后进入既有 guard 及 #17 摘要、使用时复核；ACK 后同一保留进程、原截止内只等一次。",
+        "remaining": "没有可加载的真实发布图；真实 controller/executor/observer、保护依赖与 NC05 分别另验；负链证明缺边界而非发布。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "E-Q04-NC05",
+      "scope": "Q04",
+      "category": "E",
+      "name": "固定个人 no-compiler NC05 入场与原机正向验证",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "先有 H 的权威解决、实际角色/保护端、支持普通入口和独立只读 terminal；只有另批后可进行一次该范围运行；隔离新谱系不能闭合旧范围",
+      "scope_constraints": "Owner 原机、固定普通身份，禁止把通用 SCM/计划任务等放进必需项",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-NC",
+          "evidence": [
+            "E-Q04-route",
+            "E-Q04-nc05",
+            "E-Q04-entry3",
+            "E-Q04-close2"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_host",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "scope": "Q04",
+      "category": "F",
+      "name": "NC05 之后原冻结合同要求的 Candidate 证据",
+      "required_by_frozen_scope": "required_for_applicable_frozen_candidate_scope_after_nc05",
+      "shared_upstream": false,
+      "cloud_eligible": "no",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "另行具体验明冻结 11 命令 Candidate、原机集成试验、独立审查和 Owner 裁决；先核合法原件，不将 NC05 或托管构件判成正式 Candidate",
+      "scope_constraints": "等 NC05 和合同合法版本复核，再有明示许可；不直接运行、不越权公开有界静态复核给出后续 11 命令顺序；不得视为 NC05 当前先决或既有授权，完整 V3 的适用版本待核。",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-F",
+          "evidence": [
+            "E-Q04-commission",
+            "E-Q04-entry3",
+            "E-Q04-close2",
+            "E-Q04-join"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_await_original_independent_evidence",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "H-Q04-V3",
+      "scope": "Q04",
+      "category": "H",
+      "name": "完整 V3 原件与个人版适用性复核",
+      "required_by_frozen_scope": "conditional",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "公开证据仅保留固定原包 SHA/已核验摘录；首步 NC05 不改 V3 规则，也不把正式版和新容器架构强塞给个人版。若当轮范围确实要编译，核实精确 write-leaf 全树能力及固定原契约",
+      "scope_constraints": "现仅公开证据足以区分、不足以称逐条读取私有 V3；禁止扩建绕过权限或新规当冻结",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-V3",
+          "evidence": [
+            "E-Q04-route",
+            "E-Q04-commission",
+            "E-Q04-entry3"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "unchanged_evidence_insufficient",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "scope": "Q02",
+      "category": "A",
+      "name": "生产者作用前可证的硬总量与崩溃到一次 STOP 连续性",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "历史 blocker-graph 明列未实现；当前 R13 固定清单仍没有 Q02 实槽生产回调或合体证明。限于这个非空缺的功能链，不重做产物读取、签名或已有 producer/STOP 部件；先找受支持的可执行方案，并为不可实现条件保留 HOLD",
+      "scope_constraints": "云端可做边界设计和候选测试；真实目标与作用前保证需独立复审、原机和另批。未查看私有实现，不作全局绝对不存在断言",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q02.json",
+          "local_gap_id": "A-Q02-BOUND",
+          "evidence": [
+            "E-Q02-CTL",
+            "E-Q02-CAP",
+            "E-Q02-BR",
+            "E-Q02-F0",
+            "E-Q02-SLOT",
+            "E-Q02-SRC"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "candidate_implemented_synthetic_only",
+        "delta": "一次性候选先验证有限四项输出预算：8,192 字节容器和 3×33 字节控制记录，8,290 字节事前拒绝；持久意图、跨两次验签的合成来源时钟回拨拒绝，监督方仍在时有界收尾。",
+        "remaining": "这不是原生 ETW 总量或生产前置控制，不包括验证工具暂存/文件系统元数据/peer 输出；监督方自身崩溃保留 UNKNOWN，不能承诺恰好一次真实 STOP。",
+        "production_or_formal_closed": false
+      }
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "scope": "Q04",
+      "category": "A",
+      "name": "真实保护提供层的非测试适配",
+      "required_by_frozen_scope": "yes",
+      "shared_upstream": false,
+      "cloud_eligible": "part",
+      "needs_separate_owner_authorization": true,
+      "minimal_next_action": "按已核当前公开源码，真实受保护的下层用途/租约与独立观察托管发布尚无该目标下非测试可交付实现；复用已存在的上层 ABI、K/W/PR44、实际协议、独立回查和日志。不把测试映射、未绑定外部库或不同拓扑当完成。只合并算一项",
+      "scope_constraints": "可离线核目标 ABI 和受支持边界；私有实现状态未核。部署/真实身份是 D 类，真实受保护来源需专项许可；不从符号数估算工作量",
+      "lane_specific_support": [
+        {
+          "ref": "lanes/Q04.json",
+          "local_gap_id": "Q04-G-PROVIDER",
+          "evidence": [
+            "E-Q04-K",
+            "E-Q04-seven",
+            "E-Q04-negative",
+            "E-Q04-graph",
+            "E-Q04-entry6",
+            "E-Q04-lease",
+            "E-Q04-bridge",
+            "E-Q04-CP6",
+            "E-Q04-r4b1"
+          ]
+        }
+      ],
+      "r15": {
+        "status": "partial_candidate_implemented",
+        "delta": "补 acquire/recheck 两个已有语义边界的隔离候选，比较可信切面、作用前和使用时状态。",
+        "remaining": "真正独立持有的 cut 源、剩余受保护作用/账户/存储实现与生产资格尚缺，不将测试封套或伪造签名当真正提供层。",
+        "production_or_formal_closed": false
+      }
+    }
+  ],
+  "note": "按可操作的首要缺口归一项目；不代表其他类别无需完成。不按项数推算完成率。在范围内无证据证明需重新建设 FILE 三端口或 Q04 上层 ABI。",
+  "unmapped_supplemental_gaps_not_counted": [],
+  "r15_against": "ac3ace5b2202d36663d77ad1d16fce7c73a5636f",
+  "counts_not_completion": true
+}

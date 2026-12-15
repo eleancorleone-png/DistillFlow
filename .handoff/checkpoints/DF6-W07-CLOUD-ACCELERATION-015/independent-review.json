@@ -1,0 +1,469 @@
+{
+  "task": "DF6-W07-CLOUD-ACCELERATION-015",
+  "reviewer": "H",
+  "independent_of_implementation": true,
+  "actual_model": "unverified",
+  "actual_effort": "unverified",
+  "quota_attribution": "unverified",
+  "baseline": "ac3ace5b2202d36663d77ad1d16fce7c73a5636f",
+  "lifecycle": "879c2a5c1e76d185602f96d26f9bee48823284fd:history/DF-AGENT-LIFECYCLE-PROMPTS-001.md#A",
+  "scope": "R14 mapped deltas and isolated R15 software only; no approval, no live action, no original-host deployment or acceptance. This is NOT a repeat of the R14 audit.",
+  "review_basis": [
+    "R14 critical-path, frozen matrix and no-rebuild entries; W07-Q01-Q03-native-gates-R2-20261212.json, W07-Formal-First-20261212/Q02-one-shot-admission-R1.json and W07-personal-commissioning-admission-R1-20261212.json",
+    "Independent comparison of changed source against existing R3 writer, E1 join, E2 sequencing, R1 journal; Q04 receive/retire, guard, codec, at-use and IPC contracts; R13 VFS, v3 signed source and RT callback/terminal contracts",
+    "R13/R14 score comparison from both archived self-assessments; cold scores, not self scores, used for trend"
+  ],
+  "findings": [
+    {
+      "id": "H-SHARED",
+      "risk": "PowerShell cultural equality ignored an embedded NUL: a newly digest-pinned synthetic HELD+NUL row was still classified REVIEW_PRIOR_SETTLED.",
+      "recheck": "Independently replayed the same temporary malformed record after the R15 ASCII/ordinal veto. R15_NONCANONICAL_JOURNAL_BYTES, not eligible. No historical parser changed.",
+      "boundary": "Read-only classifier; caller retains exclusion and disposal. Pre/post checks are not an ABA proof and never authorize a run."
+    },
+    {
+      "id": "H-FILE",
+      "risk": "The first positive patch inherited the held bridge location AFTER diagnostic exit 22. Also found a culture-based status comparison in the new return adapter.",
+      "recheck": "Independently identified unreachable branch; implementer also reproduced. Separate build-only variant orders held callback, close and strict join before positive publication and keeps the original diagnostic untouched. New scalar carrier is checked against seven assembly pins; status/key checks reject NUL; protected terminal veto leaves HELD.",
+      "boundary": "Signed ordinary-file test assembly and synthetic E1 projections; no commissioned verifier, writer run or real positive loss. The protected same-run identity and independent readback remain external obligations."
+    },
+    {
+      "id": "H-Q04",
+      "risk": "An ACK could let the executor exit while the controller still required a live peer. An ACK is never evidence of execution.",
+      "recheck": "Reviewed bounded hold using only the previously lent SYNCHRONIZE process reference and unextended deadline. ACK loss, premature peer exit and uncertain replies remain vetoes. Guard rechecks protected cut, reconstructs #17 binding, observes PENDING and CONSUMED without replay.",
+      "boundary": "Projected isolated controller/transport and SQLite lane only. Protected source, final fence and trust are not supplied by codec equality. No NC05 admission, no proof of private peer liveness or effect."
+    },
+    {
+      "id": "H-HISTORY",
+      "recheck": "Independently recomputed 7 source and 2 R14 index Git blob IDs and SHA-256 digests against ac3ace5. All 9 matched. Reviewed distinct evidence scope and original UNKNOWN decision.",
+      "boundary": "Public indexes cannot establish same-lineage absence or an authoritative prior terminal with zero unresolved records. Never reenroll or retry."
+    },
+    {
+      "id": "H-Q02",
+      "recheck": "Physical full scan for the narrow two-record v3 fixture, proof and cross-read clock continuity, exact returned bytes, exclusive claim and four pre-budgeted payloads; independent inspection requires exact terminal or retains UNKNOWN.",
+      "boundary": "8192 + 3 * 33 = 8291 byte example, not an ETW, time, third-party I/O or power-loss bound. Owner may die before manual close. A surviving supervisor can close its own writer, but crash recovery never guesses or issues a STOP. No native general P2/full-index qualification; F0 remains HOLD."
+    },
+    {
+      "id": "H-Q01",
+      "recheck": "Selected reader pins actual parent object, registration name and generation, not a copied descriptor. Checked input and expanded names against parent limits and stale identity/epoch plus BUSY drain assertions.",
+      "boundary": "Reader-only integration with SQLite and known D1/D2 structures. Not G16 provenance, private q15/q16 factory, protected send or independent token measurement."
+    },
+    {
+      "id": "H-RT",
+      "risk": "Passing an rvalue callback context through the new bridge could sidestep the existing deleted rvalue overload.",
+      "recheck": "Confirmed deleted temporary-context overload. Checked raw mode and offset rejection, both valid return orders, prior close veto, independent tail/controller matching and separation of loss counters.",
+      "boundary": "A real 0x400100 reply remains unequal to 0x100. No actual ETW, ProcessTrace drain proof, commissioned observer or positive native loss."
+    },
+    {
+      "id": "H-BUILD",
+      "risk": "Draft CI did not gate Q04 on the sodium step. Draft input generation depended on unstaged-only files.",
+      "recheck": "Checked that sodium step outcome gates the executor input, independently SHA-validated by the runner. This dependency is optional for other lanes; a green workflow by itself would not prove executor linkage. Input selection includes added FILE files relative to R13. Source manifest fully covers the two scoped diffs."
+    },
+    {
+      "id": "H-WINDOWS",
+      "risk": "First synthetic Windows harness passed .obj and .lib to /TC and failed; the original failure is retained, not spliced into later results.",
+      "recheck": "Compared the only DEV delta (run.py +6/-2, blob 2dd7aefcc66627f66262ea90fd8532e6230a3bc7): now /TC /c for fixture C sources, explicit link.exe for the result. Same fixture assertions and provider logic.",
+      "boundary": "Controller and executor are expected negative links, not running product images or an additive backlog. Observer private cut is an object only. The projected synthetic transaction image is a distinct link and run."
+    }
+  ],
+  "accepted_delta": 0,
+  "reviewer_did_not_modify_product": true,
+  "owner_host_used": false,
+  "evaluation": {
+    "axes": [
+      "指令理解与执行准确性",
+      "历史上下文及归档继承能力",
+      "实质工程推进效率",
+      "独立解决问题的能力",
+      "子 Agent 调度与成果整合能力",
+      "源码实现及缺陷整改质量",
+      "证据真实性与幻觉控制",
+      "连续执行能力及无必要停工情况"
+    ],
+    "R13_cold": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      7,
+      9,
+      9
+    ],
+    "R14_cold": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "R15_cold": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "basis_by_axis": [
+      "按 R14 精确缺口推进，保留 exit 22、F0、NC05、原槽和未知终态边界。不是全量复审或扩大冻结门。",
+      "沿用 R1/E2、#17、v3、VFS 与回调尾部原件；没有重建三端口或增加服务平台。源包实核覆盖 18 个 DEV 和 12 个 FILE 变更文件。",
+      "从盘点转回实际源码，FILE 正值候选、Q04 握手合链、Q02 有界生产均有运行证据；其中两项仍限于隔离语义，不能表述为真作用已实现。",
+      "首轮 MSVC 失败可由原始日志定位；只改构建命令并重新固定、整体验证。没有借助原机或请求放宽历史约束。",
+      "源码、独立历史核实与冷审分离；能将多线反例回流，主线直接修复共享槽的非规范判定并协调同版 CI。",
+      "复核正值分流位置、NUL、ACK 竞争和临时引用修复。初版边界遗漏与 Windows 编译失误不因复验通过消除；真实 provider 和非合成硬界限未证。",
+      "保留首次失败、同版回执及证据范围；负链、合成正计数、目标回读、未知历史不被升格。没有把独立进程当独立信任。",
+      "历史证据受限未阻碍其它线；修复后整轮同版复验，不因局部 HOLD 停止，不借机重放历史动作。"
+    ],
+    "R13_self_reference": [
+      8,
+      9,
+      7,
+      8,
+      8,
+      8,
+      9,
+      9
+    ],
+    "R14_self_reference": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "delta_vs_R13_cold": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "delta_vs_R14_cold": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trend": "冷评较 R13 的独立处理与整改质量各 +1，较 R14 持平。R14 是审计，R15 是工程整改，两者任务类型不同，质量评分不是速度或完成率。未见连续失控、越权、虚增证据或需要轮换的持续性迹象。"
+  },
+  "evidence": {
+    "initial_run": {
+      "first_fixed_snapshot": {
+        "source_manifest": "6c86b0a48c8bf4c4e9cad00ee80933c603036abe888dfb33c1c12f1917bb4128",
+        "dev": {
+          "commit": "bd7492da65e0e8e76cc8eea6bcb14d43e5475ef8",
+          "tree": "d12d40ad7fbc2761dfae1c59f09c4ffa3cf69f6c",
+          "pinned": 160,
+          "changes": 18,
+          "not_pinned": []
+        },
+        "file": {
+          "commit": "0a609e5611d34e38864b020a61e65300d221607a",
+          "tree": "4acf99f84d1885dc89c8430ea5a0846754e6e12f",
+          "pinned": 53,
+          "changes": 12,
+          "not_pinned": []
+        },
+        "archive_sha256": "c5bafb93c9829aace36b260e927d0a964a3fda76c825cf7ef9686fb9bec5b31e",
+        "zip_extra_files": [
+          "candidate_pack_r12.py",
+          "replay.py",
+          "sources.json"
+        ],
+        "zip_total_members": 216,
+        "hash_mode": "LF-normalized Git blobs plus exact ZIP member bytes, repository source snapshot"
+      },
+      "workflow": "c3efc99a8101614c797773fd0344feda0965a662",
+      "run_id": 49515378461,
+      "job_id": 152440549647,
+      "step_status": "failure: Q04 synthetic compile; 23/24 steps passed",
+      "json_rows": 18,
+      "source_bundle_artifact": 16865628654,
+      "source_bundle_transport_digest": "sha256:29039722cec699aa08bd7f20ab7309b902d2cb69038d117d8fc81256271dedaf",
+      "principal_error": "run.py fixture /TC sent sqlite3.obj and bcrypt.lib as C input (C2018, C3872, C1083). No complete Q04 run receipt from this build; no merging passes across versions.",
+      "reviewed_paths": [
+        ".handoff/model-tools/q04-controller-r15/slot_r15.c",
+        ".handoff/model-tools/q04-controller-r15/run.py",
+        ".handoff/model-tools/q01-terminal-intake-r1/q01_read_vfs.hpp",
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/bounded_producer.py",
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h",
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Read-W07RetainedSlotR15.ps1"
+      ]
+    },
+    "final_fixed_snapshot": {
+      "source_manifest": "b9be62eb7b6ae7608743124e5090ba87ac481f90d70bcef4dd7795eb0276f51c",
+      "dev": {
+        "commit": "b0463459e1d58c4a827aaae78fa08f6f7125cd1f",
+        "tree": "687b98b75a9fafa2c96dac8500c5699a62520dea",
+        "pinned": 160,
+        "changes": 18,
+        "not_pinned": []
+      },
+      "file": {
+        "commit": "0a609e5611d34e38864b020a61e65300d221607a",
+        "tree": "4acf99f84d1885dc89c8430ea5a0846754e6e12f",
+        "pinned": 53,
+        "changes": 12,
+        "not_pinned": []
+      },
+      "archive_sha256": "2531d20a99fad35f0ac045177d1b1da124199a591a5943440b3e9ab1e6574a3d",
+      "zip_extra_files": [
+        "candidate_pack_r12.py",
+        "replay.py",
+        "sources.json"
+      ],
+      "zip_total_members": 216,
+      "hash_mode": "LF-normalized Git blobs plus exact ZIP member bytes, repository source snapshot"
+    },
+    "final_run": {
+      "workflow": "b842ac32f54bc9be97dadfeeb866a272311b2665",
+      "run_id": 49516278558,
+      "job_id": 152443661378,
+      "status": "success",
+      "platform": {
+        "platform": "Win32NT",
+        "runner": "github-hosted",
+        "arch": "X64",
+        "manifest": "b9be62eb7b6ae7608743124e5090ba87ac481f90d70bcef4dd7795eb0276f51c",
+        "acceptance": false,
+        "live_capture": false
+      },
+      "steps": 24,
+      "passed": 24,
+      "structured_rows": 19,
+      "source_artifact": 16865249464,
+      "outer_digest": "sha256:46981b3580cda9914ac7a8b6dd3d19532f5753a0749a11a119bd89f3134ba182",
+      "checked_ci_files": [
+        {
+          "path": ".github/workflows/w07-r4-windows-replay.yml",
+          "blob": "c82ee4e7abff1ca0ef81af8e623b259f5145cfbf",
+          "ok": true
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/sources.json",
+          "blob": "240c713d8bfdaf600c21037cb438b728d11ffc53",
+          "ok": true
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/replay.py",
+          "blob": "3ac5bab90b65ecddf91a730faec913daaaf8c4f7",
+          "ok": true
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/candidate_pack_r15.py",
+          "blob": "2681cb30555747997fcb0a6912593fb6b308427b",
+          "ok": true
+        }
+      ],
+      "crosscheck": {
+        "groups": 28,
+        "linux_windows_group_diff": [],
+        "pins_match": true,
+        "file_manifest": true,
+        "native_parent": [
+          1040,
+          65534,
+          1089
+        ],
+        "q01_file_ids": true,
+        "q01_lf_drift": [],
+        "q04_projection": true,
+        "q04_cases": true,
+        "q04_veto": [
+          "UNKNOWN",
+          "HOLD",
+          false,
+          false,
+          false
+        ],
+        "q04_links": [
+          [
+            "df_nc05_authenticated_held_cut_r15",
+            "df_nc05_protected_reject_slot_r1",
+            "df_nc05_protected_nc05_only_at_use_r1",
+            "df_nc05_protected_retire_controller_r1",
+            "df_nc05_protected_server_snapshot_r1",
+            "df_nc05_protected_server_retire_r1"
+          ],
+          [
+            "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+            "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+            "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+            "df_nc05_custody_confirm_current_registration_read_lease_r1",
+            "df_nc05_qualified_registrar_ed25519_root_r1"
+          ],
+          true
+        ],
+        "file": [
+          [
+            "disabled_writer_linked",
+            true
+          ],
+          [
+            "platform",
+            "win32"
+          ]
+        ],
+        "file_staged": "2a2c7cdab820f70dbc45a6cdde34b12da02008c0aa3b0b1c6ba264df8f66f934",
+        "rt": {
+          "status": "passed_synthetic_only",
+          "decision": "HOLD",
+          "qualified": false,
+          "etw_started": false,
+          "natural_drain_proven": false,
+          "portable_checks": 32,
+          "native_bridge_cases": 17,
+          "native_bridge": true
+        },
+        "shared": {
+          "scope": "synthetic_only",
+          "platform": "win32",
+          "passed": 10,
+          "candidate": "r15_retained_slot_no_effect",
+          "old_slot_touched": false,
+          "capture_permitted": false,
+          "accepted": false
+        },
+        "pack_count": 2,
+        "any_promoted": false
+      },
+      "crosscheck_fields": {
+        "native_parent": [
+          "win32_mx",
+          "longpath_mx",
+          "tested_path_utf8_bytes"
+        ],
+        "q04_veto": [
+          "history",
+          "decision",
+          "production_bound",
+          "nc05_run",
+          "accepted"
+        ],
+        "q04_links": [
+          "controller_expected_unbound",
+          "executor_expected_unbound",
+          "observer_private_cut_object_only"
+        ],
+        "file": "Only these FILE receipt fields differed vs Linux (Windows value)"
+      },
+      "q04_link_diagnostics_confirmed": [
+        true,
+        true
+      ],
+      "q04_projection_run_case_count": 18,
+      "q04_exe": "4979769684e5ef87790ec90b9699a99efce7d8d490b579ec59654cf0fe245c84",
+      "positive_file": {
+        "accepted": false,
+        "capture": false,
+        "denials": [
+          "zero",
+          "identity",
+          "rt",
+          "session",
+          "stop_failed",
+          "close_unknown",
+          "exit22",
+          "header",
+          "events_only",
+          "baseline",
+          "clock",
+          "raw_mode",
+          "after_hold_drift",
+          "zero_exit",
+          "unknown",
+          "short",
+          "wrong_clock",
+          "wrong_count",
+          "wrong_pin",
+          "other_attempt",
+          "legacy_route"
+        ],
+        "disabled_writer_linked": true,
+        "e1_comparison": true,
+        "etw": false,
+        "legacy_sha256": "bae9170188cf3847d1ee385055b3dfea9e2a9a2848db91d6fc96b2e1cf74d02f",
+        "native_fixture": true,
+        "original_sha256": "f781c13b83684e5725af9d6dc647ec7ed62aa4440b63539f9540db1940d5257e",
+        "platform": "win32",
+        "protected_provider_bound": false,
+        "r1_held": true,
+        "signed_custody": true,
+        "staged_sha256": "2a2c7cdab820f70dbc45a6cdde34b12da02008c0aa3b0b1c6ba264df8f66f934",
+        "synthetic_LogBuffersLost": 4294967295,
+        "synthetic_only": true
+      }
+    },
+    "method": "Checked fixed Git refs/diffs and representative blob IDs against local Git; read each manifest member from the pinned commits, compared LF SHA-256, checked exact ZIP member bytes, and compared CI files to published GitHub blobs. Read both job logs and GitHub artifact metadata directly. Transport digest and archive payload digest are different scopes; no claim of independently downloading the outer artifact.",
+    "linux_receipts_sha256": {
+      "etl_gc.json": "e6f410fb5ab6fb829faf695e4676b737857db923b5a32fecc693124685815e39",
+      "etl_public.json": "d03068d744222771ae552a60d4c242226075f80b4c257796ddf0336a344d6c56",
+      "file_positive.json": "54ee1ea7af5807530a43f36d60e468b4d6434e7be99ba73ec4e520ba37a30a7a",
+      "q01.json": "4b90f153e6dd29ca8b8cbc0ac9707cb0d04fd7ff25635aeeb30a5eaf359f05ee",
+      "q04.json": "19edc59384dc066ea1507aaae7438077ff2696ee1aae9a4e63cd319308e4380d",
+      "rt_raw.json": "c0e829f3c6bb2c37889afab07adf8bb2101af0e1db0522e87ceb866789e36d30",
+      "shared.json": "37f1c53495262eb5ff11492dc57040e3dfa6275985c9797c0ea2b19f3390423c",
+      "unified.json": "7942402b5670064de135d7a00a948b65517c4816efeb41fa04845da3d303860f"
+    },
+    "R14_R15_gap_id_set": {
+      "ids": [
+        "A-Q02-BOUND",
+        "A-Q04-PROVIDER",
+        "C-COMMON-SLOT",
+        "C-FILE-CARRIER",
+        "C-Q01-BACKEND",
+        "C-Q02-ADMISSION",
+        "C-Q04-NATIVE",
+        "C-RT-CARRIER",
+        "D-COMMON-ROLE",
+        "D-FILE-PORTS",
+        "E-Q04-NC05",
+        "F-COMMON-REVIEW",
+        "F-FILE-LOSS",
+        "F-Q01-SEND",
+        "F-Q02-EVENT",
+        "F-Q04-CANDIDATE",
+        "F-RT-LOSS",
+        "G-COMMON-OWNER",
+        "H-Q02-F0",
+        "H-Q04-HISTORY",
+        "H-Q04-V3"
+      ],
+      "symmetric_difference": [],
+      "not_completion_metric": true
+    }
+  },
+  "requested_model_reported": "GPT-6.3 Astra",
+  "requested_effort_reported": "Extra High",
+  "cold_scores": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "recommendation": "CONTINUE",
+  "lifecycle_B_triggered": false,
+  "verdict": "PASS_BOUNDED_CANDIDATE_ONLY",
+  "production_release": false,
+  "shortened_path": "FILE positive carrier inconsistency narrowed to a verified candidate, with original providers and controlled same-run proof still outstanding. Q04 guarded entry and Q02 pre-effect envelope are actual code, but the unbound protected release graph, trusted history and native output/continuity guarantees are NOT deployment-only gaps. Q01 private ABI and RT exact real-mode integration remain unverified.",
+  "next": "Target existing Q04 protected sources and no-stub link graph, plus native Q02 whole-output and crash/STOP continuity; prepare FILE identity/host integration separately. A new authoritative historical source, not a retry, is the only trigger for another UNKNOWN determination."
+}

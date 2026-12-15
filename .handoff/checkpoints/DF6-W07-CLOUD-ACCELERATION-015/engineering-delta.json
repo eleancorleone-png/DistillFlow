@@ -1,0 +1,135 @@
+{
+  "schema": "w07.r15.engineering_delta.v1",
+  "by_lane": {
+    "FILE": {
+      "files": [
+        "personal/w07-q03-file-greenfield-r1/file_positive_r15.h",
+        "personal/w07-q03-file-greenfield-r1/file_positive_r15.py",
+        "personal/w07-q03-file-greenfield-r1/r3-positive-callsite.patch",
+        "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1",
+        "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1",
+        "personal/w07-q03-file-greenfield-r1/run_file_positive_r15.py"
+      ],
+      "gap_ids": [
+        "C-FILE-CARRIER"
+      ],
+      "items": [
+        {
+          "id": "C-FILE-CARRIER",
+          "status": "candidate_implemented_corrected_and_integrated",
+          "implemented_scope": "独立正计数类型保留原值，接普通对象持有、E2 签名、独立回读、E1 对照和现有 R1 守卫；历史诊断退出 22 未改；终态读件来自隔离 fixture，跨进程读回不是独立信任资格。",
+          "residual": "正式签发、生产原件来源/关联、角色部署及同次正向原机证据仍需证明；隔离候选保持 HELD。"
+        }
+      ]
+    },
+    "Q04": {
+      "files": [
+        ".handoff/model-tools/q04-controller-r15"
+      ],
+      "gap_ids": [
+        "C-Q04-NATIVE",
+        "A-Q04-PROVIDER",
+        "H-Q04-HISTORY"
+      ],
+      "items": [
+        {
+          "id": "C-Q04-NATIVE",
+          "status": "candidate_corrected_and_integrated",
+          "implemented_scope": "同一连接完成握手后进入既有 guard 及 #17 摘要、使用时复核；ACK 后同一保留进程、原截止内只等一次。",
+          "residual": "没有可加载的真实发布图；真实 controller/executor/observer、保护依赖与 NC05 分别另验；负链证明缺边界而非发布。"
+        },
+        {
+          "id": "A-Q04-PROVIDER",
+          "status": "partial_candidate_implemented",
+          "implemented_scope": "补 acquire/recheck 两个已有语义边界的隔离候选，比较可信切面、作用前和使用时状态。",
+          "residual": "真正独立持有的 cut 源、剩余受保护作用/账户/存储实现与生产资格尚缺，不将测试封套或伪造签名当真正提供层。"
+        },
+        {
+          "id": "H-Q04-HISTORY",
+          "status": "evidence_insufficient_UNKNOWN",
+          "implemented_scope": "按 R14 以后固定分支与已获准公开索引做有界只读复核。",
+          "residual": "权威同谱系 cut、完整覆盖、明确无旧效果或准确原终态仍均未核；有合法新源才重查，不登记不重试。"
+        }
+      ]
+    },
+    "Q02": {
+      "files": [
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/bounded_producer.py",
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_bounded_producer.py"
+      ],
+      "gap_ids": [
+        "A-Q02-BOUND",
+        "C-Q02-ADMISSION"
+      ],
+      "items": [
+        {
+          "id": "A-Q02-BOUND",
+          "status": "candidate_implemented_synthetic_only",
+          "implemented_scope": "一次性候选先验证有限四项输出预算：8,192 字节容器和 3×33 字节控制记录，8,290 字节事前拒绝；持久意图、跨两次验签的合成来源时钟回拨拒绝，监督方仍在时有界收尾。",
+          "residual": "这不是原生 ETW 总量或生产前置控制，不包括验证工具暂存/文件系统元数据/peer 输出；监督方自身崩溃保留 UNKNOWN，不能承诺恰好一次真实 STOP。"
+        },
+        {
+          "id": "C-Q02-ADMISSION",
+          "status": "candidate_integrated_public_two_event_only",
+          "implemented_scope": "复用 R13 v3 双事件、同原 Scope 签名、已返回字节与终态关联。对端崩溃数据使用隔离件。",
+          "residual": "私有 P2/C1/D3/S1 原件与公开 candidate 的完整集成、实际全索引、可信 producer/STOP 与独立目标回执未核。F0 仍仅校准。"
+        }
+      ]
+    },
+    "Q01": {
+      "files": [
+        ".handoff/model-tools/q01-terminal-intake-r1/q01_read_vfs.hpp",
+        ".handoff/model-tools/q01-terminal-intake-r1/q01_reader_owner.hpp",
+        ".handoff/model-tools/q01-terminal-intake-r1/run_sqlite_same_open.py"
+      ],
+      "gap_ids": [
+        "C-Q01-BACKEND"
+      ],
+      "items": [
+        {
+          "id": "C-Q01-BACKEND",
+          "status": "candidate_vfs_corrected_and_integrated",
+          "implemented_scope": "显式选择 win32 / win32-longpath 父 VFS，禁止隐式回退；保持精确 DB 文件对象、连接世代、授权拒绝和 BUSY 清理。",
+          "residual": "仍缺可合法核实的私有 q15/q16 工厂/真实 guard、G16 实际配置、原机完整已授权 sender 和独立计量。没有发包。"
+        }
+      ]
+    },
+    "RT": {
+      "files": [
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/controller-receipts-r15.h",
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/test-controller-r15.cxx"
+      ],
+      "gap_ids": [
+        "C-RT-CARRIER"
+      ],
+      "items": [
+        {
+          "id": "C-RT-CARRIER",
+          "status": "candidate_integrated_strict_raw_profile",
+          "implemented_scope": "原始属性、独立读回、已保留上下文与尾部回调、既有终态组件接线；保留模式/偏移及两个合法时序，测试读端共用 Witness；拒绝非自然 CloseTrace、错误类计数、相同观察关联和悬空回调绑定。",
+          "residual": "0x400100 的混合关机位不是 0x100；真实控制器/消费者、合格原始正计数、独立观察与自然 drain 尚未证明。"
+        }
+      ]
+    },
+    "SHARED": {
+      "files": [
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Read-W07RetainedSlotR15.ps1",
+        ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Test-W07RetainedSlotR15.ps1"
+      ],
+      "gap_ids": [
+        "C-COMMON-SLOT"
+      ],
+      "items": [
+        {
+          "id": "C-COMMON-SLOT",
+          "status": "readonly_candidate_corrected_and_tested",
+          "implemented_scope": "复用现有 R1 解析器，检查带外摘要、最后真实本地结算形状、竞争/未知不放行；修正本地化比较可忽略 NUL 的合成拒绝。",
+          "residual": "只读可复用；不产生授权、持久作业或真实租借。真实三路绑定和原槽未知必须保持。"
+        }
+      ]
+    }
+  },
+  "formal_acceptance_closures": 0,
+  "r14_audit_reopened": false,
+  "real_providers_admitted": false
+}
