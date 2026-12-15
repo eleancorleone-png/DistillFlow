@@ -1,0 +1,41 @@
+{
+  "version": "DF.W07.FILE.PERSONAL.LOCAL-CUSTODY/1.0",
+  "evidence": {
+    "frozenMatrix": "https://github.com/eleancorleone-png/DistillFlow/blob/ac3ace5b2202d36663d77ad1d16fce7c73a5636f/.handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/frozen-acceptance-matrix.json",
+    "measurementR3": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml#L1461-L1470",
+    "sqlite": "https://sqlite.org/atomiccommit.html",
+    "win32": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew"
+  },
+  "mapping": [
+    [
+      "C-01/C-02/C-04/C-05 and FILE-L01",
+      "P1/P2/P6",
+      "Restricted to trusted ordinary-file operator; actual independent roles remain legacy/enhanced, not proved by standalone."
+    ],
+    [
+      "C-03",
+      "P2/P4/P5",
+      "Local durable compare-and-set; eliminate independent anchor as mandatory only for new local effect. No common-rollback or restore-proof guarantee."
+    ],
+    [
+      "FILE-L02",
+      "P1/P3",
+      "Held object and full read with expected identity, custody and separate read-only receipt; not an ETW native evidence claim."
+    ],
+    [
+      "FILE-L03 / FILE-L05",
+      "P6",
+      "No positive-loss or native STOP requirement for ordinary-file delivery; original measurement remains open."
+    ],
+    [
+      "FILE-L04 / ALL-L01–03",
+      "P2/P4/P6/P7",
+      "Keep unknown, revalidation, historical results and evidence limits. No retroactive reclassification."
+    ],
+    [
+      "Q03 event_loss_accounting",
+      "P.measurement",
+      "No supported native observation in Personal custody. Coverage UNKNOWN, loss null and qualified=false. No full FILE closure from custody alone."
+    ]
+  ]
+}

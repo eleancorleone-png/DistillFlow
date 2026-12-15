@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R29 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029/README.md) · FILE 受限版候选只复核、不执行；真实独立状态锚及正式验收仍未关闭。
+**当前 W07 R30 接续：** [固定归档](./DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030/README.md) · FILE Personal 1.0 本地普通文件正常保管与取回已实跑；旧 FILE/Q03 测量未关闭。
+
+**历史 W07 R29 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029/README.md) · FILE 受限版候选只复核、不执行；真实独立状态锚及正式验收仍未关闭。
 
 **历史 W07 R28 接续：** [固定归档](./DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028/README.md) · 已精确界定独立状态锚外部条件；主卡点及正式验收未关闭。
 

@@ -1,0 +1,165 @@
+{
+  "task": "DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030",
+  "baseline": "9fcfe081287a1e6ae91ec5888fab67d0059ddbd2",
+  "tracked": 26,
+  "old_tracked_newly_closed": 0,
+  "old_formal_newly_accepted": 0,
+  "deltas": [
+    {
+      "id": "D-COMMON-ROLE",
+      "r29": "R29_RESTRICTED_SCOPE_CANDIDATE_ONLY_ANCHOR_OPEN",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "closed": false
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "r29": "R29_RESTRICTED_SCOPE_CANDIDATE_ONLY_ANCHOR_OPEN",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "closed": false
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "F-Q01-SEND",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "H-Q02-F0",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "r29": "R29_RESTRICTED_SCOPE_CANDIDATE_ONLY_ANCHOR_OPEN",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "closed": false
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "r29": "R29_RESTRICTED_SCOPE_CANDIDATE_ONLY_ANCHOR_OPEN",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "closed": false
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "P_DELIVERY_SEPARATE_CONTRACT_LEGACY_NOT_CLOSED",
+      "closed": false
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "F-RT-LOSS",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "E-Q04-NC05",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-V3",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "Q02P-SCOPE",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "r29": "INHERITED_UNCHANGED",
+      "r30": "INHERITED_UNCHANGED",
+      "closed": false
+    }
+  ]
+}

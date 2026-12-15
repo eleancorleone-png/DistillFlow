@@ -1,0 +1,36 @@
+{
+  "task": "DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030",
+  "native": [
+    {
+      "role": "A contract mapping",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_model_effort_quota": "UNVERIFIED"
+    },
+    {
+      "role": "B architecture and reviewed targeted source fix",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_model_effort_quota": "UNVERIFIED"
+    },
+    {
+      "role": "D independent cold review",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_model_effort_quota": "UNVERIFIED"
+    }
+  ],
+  "codex": {
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "cli": "0.174.0",
+    "auth": "existing ChatGPT login; API key environment variables cleared",
+    "contribution": "Actual Win32/SQLite product CLI, Windows subprocess integration suite, real original-Windows smoke/first 19-suite; no reimplementation of older anchored protocol.",
+    "quota": "UNVERIFIED"
+  },
+  "work": {
+    "used": false,
+    "reason": "No remaining separate task beyond native and Codex work."
+  },
+  "paid_service_provisioned": false
+}
