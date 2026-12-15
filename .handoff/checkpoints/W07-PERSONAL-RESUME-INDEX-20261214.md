@@ -1,6 +1,10 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前接续：R21，分支 personal/w07-r21-product-integration** · [固定结果](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [原机接续](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/original-host-resume.md) · [21+5 项状态](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/remaining-engineering-gaps.json)。
+**当前接续：R22，分支 personal/w07-r22-critical-path** · [固定结果](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/README.md) · [原机接续](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/original-host-resume.md) · [21+5 项状态](./DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/remaining-engineering-gaps.json)。
+
+R22 核对真实 Windows 借柄授予权并接入 FILE 原件保管，原机普通夹具与现有跨进程回归已验证。真实部署、独立资格及正式验收以 R22 台账为准，不可从测试结果直接升级。
+
+**历史接续：R21，分支 personal/w07-r21-product-integration** · [固定结果](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [原机接续](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/original-host-resume.md) · [21+5 项状态](./DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/remaining-engineering-gaps.json)。
 
 原机核实当前 SCM 创建服务访问被拒；真实三端口仍未部署。FILE 提供固定入口早拒改动；Q02 实际选择读到 W06 观察只属隔离验证，草案未生效；Q04 读取光标整改仅编译，真实提供方和旧案均未改变。正式验收新增 0。
 

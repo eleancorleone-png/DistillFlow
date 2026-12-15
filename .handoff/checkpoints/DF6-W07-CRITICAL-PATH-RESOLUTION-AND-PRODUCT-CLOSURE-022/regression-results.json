@@ -1,0 +1,52 @@
+{
+  "baseline": "a259f8eee21135ab2adc8a51b5165ea63be2033d",
+  "loan_source_commit": "7d83dd2c540ac4260acb25c7f0925754924fdbc5",
+  "rows": [
+    {
+      "lane": "FILE",
+      "entry": "test_readonly_loan_r22.py",
+      "host": "ORIGINAL_WINDOWS",
+      "result": "VERIFIED_CANDIDATE_ONLY",
+      "tests": 7,
+      "receipt": "file-loan-original.json",
+      "qualification": false
+    },
+    {
+      "lane": "FILE",
+      "entry": "test_file_original_custody.py",
+      "host": "ORIGINAL_WINDOWS",
+      "result": "PASS",
+      "tests": 23,
+      "caveat": "existing affected custody group against new FILE branch source; no actual role or trace"
+    },
+    {
+      "lane": "FILE",
+      "entry": "test_native_original_handoff.py",
+      "host": "ORIGINAL_WINDOWS",
+      "result": "PASS",
+      "receipt": "file-cross-process-original.json",
+      "scope": "ordinary real cross-process handle; same Native Windows identity fixture only"
+    },
+    {
+      "lane": "FILE",
+      "entry": "FILE B new observer ABI",
+      "host": "ORIGINAL_WINDOWS",
+      "result": "COMPILED_LINKED_EXECUTED_ORDINARY_FIXTURE",
+      "cases": 7,
+      "receipt": "file-b-original.json",
+      "legacy_c1083": "unchanged, not rerun without required header",
+      "full_cxx_restored": false
+    },
+    {
+      "lane": "Q02",
+      "entry": "test_selected_native_context_r22.py",
+      "host": "ORIGINAL_WINDOWS",
+      "result": "VERIFIED_CANDIDATE_ONLY",
+      "cases": 8,
+      "receipt": "workspace-read-original.json",
+      "scope": "exact selected bytes returned after close+local terminal; wrong project/digest not observed; no production context orchestration enabled"
+    }
+  ],
+  "R18_full31": "not rerun; exact prior baseline retained",
+  "full_new_deployed_product_verified": false
+}

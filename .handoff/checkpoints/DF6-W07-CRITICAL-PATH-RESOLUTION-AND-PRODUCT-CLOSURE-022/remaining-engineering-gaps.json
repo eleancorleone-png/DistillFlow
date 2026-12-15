@@ -1,0 +1,217 @@
+{
+  "task": "DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022",
+  "baseline": "a259f8eee21135ab2adc8a51b5165ea63be2033d",
+  "original_count": 21,
+  "personal_draft_count": 5,
+  "not_remaining_independent_requirements_math": true,
+  "execution_authority": "OWNER_APPROVED; system identity and qualification are distinct",
+  "original_21": [
+    {
+      "id": "D-COMMON-ROLE",
+      "scope": "COMMON",
+      "r21": "VERIFIED_CANDIDATE_ONLY",
+      "r22": "PRODUCT_COMPONENT_INTEGRATED_NO_DEPLOYMENT",
+      "delta": "在发送/保管接收路径核对内核实际授权，原机普通文件验证并提出无服务合法入口；真实角色及独立恢复域未建立。",
+      "closed": false
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "scope": "COMMON",
+      "r21": "UNCHANGED_OPEN",
+      "r22": "OPEN_UNCHANGED",
+      "delta": "既有三路 slot、租约串行和 UNKNOWN 保留；R22 未启动捕获或修改实际槽。",
+      "closed": false
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "scope": "COMMON",
+      "r21": "VERIFIED_CANDIDATE_ONLY",
+      "r22": "CANDIDATE_VERIFIED_ONLY",
+      "delta": "实际副作用边界已有更强只读借持检查，正式独立权威、原件和恢复证据仍未到位。",
+      "closed": false
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "scope": "COMMON",
+      "r21": "NOT_FORMALLY_ACCEPTED",
+      "r22": "NOT_FORMALLY_ACCEPTED",
+      "delta": "工程授权已获得；正式技术条件与合格证据不足，不是等待重复批准。",
+      "closed": false
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "scope": "Q01",
+      "r21": "UNCHANGED_OPEN",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "缺合法同版 q16/q15 现场工厂、guard、G16，历史分层不混用。",
+      "closed": false
+    },
+    {
+      "id": "F-Q01-SEND",
+      "scope": "Q01",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "无合法新独立计量和正式执行入口，不发包。",
+      "closed": false
+    },
+    {
+      "id": "H-Q02-F0",
+      "scope": "Q02",
+      "r21": "INHERITED_HOLD",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "没有新旧范围 F0 合格源，不用 Personal 证据替代。",
+      "closed": false
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "scope": "Q02",
+      "r21": "UNCHANGED_OLD_ADMISSION",
+      "r22": "CANDIDATE_ENTRY_INTEGRATED",
+      "delta": "新候选接口可将调用方已打开的指定对象就地单读，先封存本次终态再把实际字节交调用方；原机已验证且同项目才写观察。旧准入与正式采用保持。",
+      "closed": false
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "scope": "Q02",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "没有旧 Kernel-File/ETL 同次原始来源和独立终态。",
+      "closed": false
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "scope": "FILE",
+      "r21": "NOT_DEPLOYED",
+      "r22": "NOT_DEPLOYED",
+      "delta": "已接低层原件借柄权限，独立签发/撤销、保管和观察三个实际端仍未配置/证实。",
+      "closed": false
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "scope": "FILE",
+      "r21": "IMPLEMENTED",
+      "r22": "INTEGRATED_PYTHON_SEAM_AND_NATIVE_B_VERIFIED",
+      "delta": "借柄实际权限进入现有保管路径，B 独立原机编译/链接/实跑。旧 C++ 完整构建及真实签发、同次 STOP/正值/独立证据仍未闭合。",
+      "closed": false
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "scope": "FILE",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "没有同次独立正 LogBuffersLost，不追认旧零或合成正值。",
+      "closed": false
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "scope": "RT",
+      "r21": "UNCHANGED_OPEN",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "原模式和真实控制/消费时间边界保留；没有新的合法可绑定入口。",
+      "closed": false
+    },
+    {
+      "id": "F-RT-LOSS",
+      "scope": "RT",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "没有合格自然排空与真实独立正 RealTimeBuffersLost。",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "scope": "Q04",
+      "r21": "UNKNOWN_HOLD",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "无新增权威同谱系记录，A/B/C 分开；不追认、不重试。",
+      "closed": false
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "scope": "Q04",
+      "r21": "UNCHANGED_OPEN",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "历史原机负链和原始 SDK 继续有效；未取得三角色无桩正链。 改动的独立读取组件完成 cl /c，历史正链状态不变。",
+      "closed": false
+    },
+    {
+      "id": "E-Q04-NC05",
+      "scope": "Q04",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "保护、发布、登记及当前授权真实条件不足未运行。",
+      "closed": false
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "scope": "Q04",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "没有前置的 NC05 与独立实际发布/执行身份。",
+      "closed": false
+    },
+    {
+      "id": "H-Q04-V3",
+      "scope": "Q04",
+      "r21": "EVIDENCE_INSUFFICIENT",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "未取得经授权的实配 V3 保护和原件新证据。",
+      "closed": false
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "scope": "Q02",
+      "r21": "UNCHANGED_OPEN",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "旧原生边界不变；新 Personal 不能外推物理 I/O。",
+      "closed": false
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "scope": "Q04",
+      "r21": "NOT_DEPLOYED",
+      "r22": "INHERITED_OPEN_NO_STATUS_PROMOTION",
+      "delta": "不重复 vendor 装载；仍需合格控制登记借用、保管租约及注册公钥。 R21 只加借持登记原件读前后光标检查，原机仅编译，不能充任权威。",
+      "closed": false
+    }
+  ],
+  "personal_5": [
+    {
+      "id": "Q02P-SCOPE",
+      "r21": "PARTIAL_ORIGINAL_PRD_CONFIRMED",
+      "r22": "PARTIAL_ACTUAL_ENTRY_CANDIDATE",
+      "delta": "明确的选择调用方可用，无默认全库读取或路径发现；未覆盖实际索引/备份/SQLite 整对象和未观测外部。",
+      "closed": false
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta": "FILE 只读借柄是可复用护栏，不提供 Q02 真实独立受保护的尝试及抗恢复防重。",
+      "closed": false
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "r21": "DRAFT_ONLY",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "delta": "实际产品范围、正式 PRD 对照、独立复审及批准版本记录，旧案不追认",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "r21": "NOT_INDEPENDENTLY_QUALIFIED",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "delta": "真实全面作用图、无共享不可围栏副作用、每个接收点原子效应围栏与跨恢复持久",
+      "closed": false
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "r21": "DRAFT_ONLY",
+      "r22": "INHERITED_OPEN_UNADOPTED",
+      "delta": "B 合格后才提出激活精确 C 附款；旧未知和现有运行各门不更改",
+      "closed": false
+    }
+  ],
+  "newly_closed_tracked_records": 0,
+  "new_formal_acceptance": 0
+}

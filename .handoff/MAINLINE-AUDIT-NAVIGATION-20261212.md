@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R21 接续：personal/w07-r21-product-integration。** [固定结果](./checkpoints/DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机获得有效权限与 Q02 单项选择读候选证据；真实角色及正式验收新增 0。
+**当前 W07 R22 接续：personal/w07-r22-critical-path。** [固定结果](./checkpoints/DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机实际只读借柄已接 FILE 保管路径，角色和正式验收状态以 R22 原件为准。
+
+**历史 W07 R21 接续：personal/w07-r21-product-integration。** [固定结果](./checkpoints/DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021/README.md) · [个人版接续](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机获得有效权限与 Q02 单项选择读候选证据；真实角色及正式验收新增 0。
 
 **历史 W07 R20 接续：personal/w07-r20-personal-integration。** [R20 固定目录](./checkpoints/DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [W07 最新个人版索引](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。原机隔离新增共享描述符与 FILE 持有对象对照；真实三端口尚未部署。Q02 0.2 和 Q04 未来资格均未生效，不改变旧状态。
 
