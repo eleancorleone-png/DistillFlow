@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
   "schema_version": 1,
@@ -91,14 +91,14 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047",
-    "status": "Q03_RT_SCOPE_DECISION_READY_RUNTIME_QUALIFICATION_HOLD",
-    "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/README.md",
-    "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/integration-receipt.json",
+    "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
+    "status": "Q03_RT_EXTERNAL_EVIDENCE_HOLD_ATTACK_STOPPED",
+    "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q03-RT bounded scope proposal ready for decision; no adoption/qualification; 013-P1 unchanged; Q01 frozen",
+    "scope": "Q03-RT external-evidence HOLD; R47 /1.1 scope decision available but unadopted; no new run or acceptance. Q01 frozen.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -678,9 +678,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "Q03-RT: Personal app scope decision ready independently of qualification. Runtime still requires actual candidate-external observation/custody; 013-P1 independent physical event/fragment ledger remains open. Q01 frozen; Q04 unchanged.",
+      "chosen_blocker": "Q03-RT independent capture and custody not established in checked scope; 013-P1 independent physical ledger separately retained. /1.1 adoption alone clears neither.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Keep R46 diagnostic and current native HOLD. Adopt no scope automatically. Resume Q03-RT occurrence verification only with actual authorized protected capture/custody; separate any 013-P1 scope change decision. Q01 waits for Owner; Q04 protected dependencies unchanged. No W08/E03/L2.",
+      "remaining": "Stop Q03-RT attack until actual candidate-external observation/custody is verifiably available. A separate /1.1 scope decision can be recorded without runtime authority. W07 still needs 013-P1 independent physical evidence. Preserve Q01 freeze, Q04 existing state, Q02/FILE bounded acceptance. No W08/E03/L2.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -796,6 +796,17 @@
         "contract_adopted": false,
         "physical_ledger_amended": false,
         "qualification": "HOLD",
+        "Q01": "FROZEN_UNTIL_OWNER_RETURNS",
+        "Q04": "UNKNOWN_HOLD"
+      },
+      "R48": {
+        "state": "Q03_RT_EXTERNAL_EVIDENCE_HOLD_ATTACK_STOPPED",
+        "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
+        "formal_gate_delta": 0,
+        "contract_adopted": false,
+        "rt_personal": "HOLD",
+        "rt_native": "HOLD",
+        "physical_ledger_amended": false,
         "Q01": "FROZEN_UNTIL_OWNER_RETURNS",
         "Q04": "UNKNOWN_HOLD"
       }

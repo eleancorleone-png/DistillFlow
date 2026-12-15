@@ -2,16 +2,16 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "R47_SCOPE_DECISION_READY_RT_QUALIFICATION_HOLD",
+  "status": "R48_STOPPED_EXTERNAL_EVIDENCE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047",
-    "status": "Q03_RT_SCOPE_DECISION_READY_RUNTIME_QUALIFICATION_HOLD",
-    "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/README.md",
-    "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/integration-receipt.json",
+    "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
+    "status": "Q03_RT_EXTERNAL_EVIDENCE_HOLD_ATTACK_STOPPED",
+    "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q03-RT bounded scope proposal ready for decision; no adoption/qualification; 013-P1 unchanged; Q01 frozen",
+    "scope": "Q03-RT external-evidence HOLD; R47 /1.1 scope decision available but unadopted; no new run or acceptance. Q01 frozen.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -21,9 +21,9 @@
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
     "latest_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/README.md"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json"
   },
-  "recommended_next": "Owner may decide /1.1 application's scope independently of runtime qualification. No new run until actual lawful protected observation/custody is available and the trial is authorized. 013-P1 unchanged; Q01 frozen; Q04 unchanged; no automatic transition.",
+  "recommended_next": "No automatic task. Reopen Q03-RT only on actual qualified capture/custody or to record Owner's separate /1.1 scope decision; adoption never authorizes a trial. Preserve 013-P1 physical ledger and native HOLD; no Q01, Q04, W08, E03 or L2 action.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {

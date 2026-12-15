@@ -1,0 +1,109 @@
+{
+  "task": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
+  "status": "Q03_RT_EXTERNAL_EVIDENCE_HOLD_ATTACK_STOPPED",
+  "base_archive": "d845526267ada605163c5dc35695dd691576e949",
+  "product": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+  "product_unchanged": true,
+  "execution_status": "COMPLETE_BOUNDED_VERIFICATION_STOPPED_ON_EXTERNAL_EVIDENCE",
+  "contract": {
+    "profile": "DF.W07.Q03-RT.PERSONAL.LOCAL-OCCURRENCE-COVERAGE/1.1",
+    "source": {
+      "commit": "d845526267ada605163c5dc35695dd691576e949",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/personal-rt-coverage-v1.1-proposal.md"
+    },
+    "revision_started": false,
+    "adopted": false,
+    "owner_decision": "同意采用 /1.1，仅作为可信本机上固定本地模型 SDK、已获准公开样本、单次非流式请求/回复的 Personal 应用覆盖范围。不批准新的运行、不确认独立资格或正式验收、不修改 013-P1 或 RT-L01–L04。",
+    "decision_effect": "明确应用覆盖的能力主张、边界和后续证据标准；不新增产品代码或诊断、运行授权、独立资格、正式接受。无需将范围决定作为识别合格见证的前置。"
+  },
+  "evidence": {
+    "authoritative_basis_reused": "R47 direct archived PRD V1.0 / 013-P1 evidence and R14 frozen matrix. No new authoritative original recovery or re-argument.",
+    "actual_checks": [
+      "Current dev-handoff ref, STATE and NEXT_TASK and AEM public index live pointers",
+      "Owner chat search after R47 for /1.1 found instruction to continue, not an explicit adoption",
+      "R42 exact final result: real occurrence, oracle pass, SAME_ATTEMPT_BOUND_NOT_QUALIFIED and physical_tokens null (cold direct read)",
+      "R43/R44 boundaries reused from R47; existing verifier or ordinary runtime is not qualified observation/raw custody",
+      "R45 actual original Windows verification covered native guard, not live ETW/STOP or qualified custody",
+      "Environment inventory exposed an online desktop; connectivity is not observer/collector authority. No host probe, setup or access change."
+    ],
+    "new_material_evidence_of_contract_mismatch": false,
+    "qualified_observer_in_verified_scope": false,
+    "absence_in_all_environments_claimed": false,
+    "no_replay_no_test": true
+  },
+  "resume": {
+    "personal_app": "Identify or provide a verified legal candidate-external capture ingress/role and custodian controlling real request/reply/terminal originals and retained proof that the candidate cannot alter, delete, replace or re-register them. Same trusted host permitted. After verifying this boundary and separately authorizing the trial, run one new public positive plus predeclared isolated missing/mismatch negative, then independent review. Do not resend unknown historical work.",
+    "w07_013_p1": "Separately require an authorized, independently controlled actual physical event inventory and source/range attribution under the existing scope; application observation cannot stand in for it.",
+    "native": "RT-L01–L04 HOLD; active native evidence needs its own qualification and authority."
+  },
+  "formal": {
+    "new_count": 0,
+    "rt_personal": "HOLD",
+    "rt_native": "HOLD",
+    "w07_closed": false,
+    "Q01": "FROZEN",
+    "Q04": "UNCHANGED",
+    "Q02_FILE": "SCOPED_ACCEPTANCE_UNCHANGED",
+    "W08": false,
+    "E03": false,
+    "L2": false
+  },
+  "resources": {
+    "AEM": "Used existing public AEM navigation; no registered archive writer for this task. Existing authorized dev-handoff GitHub archive route.",
+    "native_subagents": 1,
+    "Work": 0,
+    "Codex": 0,
+    "paid_API": 0,
+    "model_effort_quota": "UNVERIFIED"
+  },
+  "regression": {
+    "executions_this_round": 0,
+    "windows": false,
+    "restaged_old_evidence": false
+  },
+  "self": {
+    "scores": [
+      9,
+      9,
+      7,
+      9,
+      8,
+      8,
+      9,
+      9
+    ],
+    "total_100": 85,
+    "disposition": "CONTINUE",
+    "reasons": [
+      "Concentrated on RT and applied explicit stopping condition",
+      "Used fixed R47, previous real evidence and current authority without a duplicate baseline/replay",
+      "Resolved the continuation decision only; no new qualified product capability",
+      "Separated actual role availability from OS connectivity and scope adoption",
+      "One independent reviewer cross-read archived real evidence before recording disposition",
+      "Product baseline unchanged; no new code quality achievement",
+      "Declared scope of negative finding, no new runs, no fabricated evidence",
+      "Stopped as requested when verified independent capture remained unavailable"
+    ]
+  },
+  "cold": {
+    "scores": [
+      9,
+      9,
+      7,
+      9,
+      8,
+      8,
+      9,
+      9
+    ],
+    "total_100": 85,
+    "disposition": "CONTINUE",
+    "basis": "Independent direct read of R47 exact proposal/receipt, live NEXT_TASK and R42 final original result; no new host probe, deployment, test or final archive readback.",
+    "comparison": {
+      "R46": 86.25,
+      "R47": 86.25,
+      "interpretation": "Lower product progress score reflects no additional run or verified observer; does not establish a sustained decline."
+    }
+  },
+  "E14": "本轮明确没有合格取证就停是正确的。下一轮的恢复条件应是一个可验证的候选外采集保管入口，不是再批准研究或写一份替代草案。"
+}
