@@ -44,4 +44,4 @@ python -B -S -m distillflow.edit_cli send @job @account --approve-public-request
 python -B -S -m distillflow.edit_cli reconcile @job @account
 ```
 
-此命令仅报告匹配的账本状态，不读取密钥、不发请求、不恢复提案。即使账本 COMPLETE，也仅代表该笔调用完成，不能从摘要还原提案；此入口返回 HOLD / 退出码 2，不否定仍完好的原工件。按原有信任边界，不能检测整机共同回滚。
+此命令用已保管快照重建原请求，做只读的同次坐标与全账本回执对账，不读取密钥、不发请求、不恢复提案。只有 `usage_receipt_binding: true` 才输出该次服务方用量和费率区间；重复服务方回执、跨两次读取得到的回执不一致或 UNKNOWN 时，用量和预估价格为 null，不计零。即使账本 COMPLETE，也仅代表该笔调用完成，不能从摘要还原提案；此入口返回 HOLD / 退出码 2，不否定仍完好的原工件。按原有信任边界，不能检测整机共同回滚。

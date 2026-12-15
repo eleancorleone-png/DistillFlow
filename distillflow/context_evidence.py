@@ -7,9 +7,10 @@ Opaque digests are not anonymization. Publish only independently approved data.
 """
 import json
 
-from ._ollama import digest, require, wire
+from ._ollama import InferenceError, digest, require, wire
 from .deepseek import DeepSeek, _chat_payload
 from .local_context import LocalContext
+from .usage_reconciliation import reconcile_usage
 
 
 def _occurrences(rows):
@@ -68,16 +69,49 @@ def _coordinate_reads(view, task, selection, payload):
     return out
 
 
+def usage_evidence(provider, attempt, receipt):
+    try:
+        report = reconcile_usage(provider, attempt_ids=(attempt,))
+    except InferenceError:
+        return dict(status="HOLD", complete=False, reason="CAMPAIGN_UNREADABLE",
+                    totals=None, tariff_cny=None,
+                    actual_bill_cny=None, authorized_dispatch=False), False
+    # A second read transaction must independently name the same receipt, not a
+    # different row that happens to carry the same counters. No role is claimed
+    # to be a second independent attestation: both reads use the current DB.
+    entry, = report["attempts"]
+    keys = ("attempt_id", "project_sha256", "task_sha256", "manifest_sha256",
+            "selection_sha256", "settings_sha256", "prompt_sha256", "request_sha256",
+            "provider_id_sha256", "response_sha256", "result_sha256", "model", "finish", "usage")
+    bound = (receipt.get("status") == "COMPLETE"
+             and type(receipt.get("generate_requests")) is int and receipt["generate_requests"] == 1
+             and report["complete"] is True and report["status"] == "COMPLETE"
+             and entry["status"] == "COMPLETE"
+             and type(entry.get("tariff_cny")) is dict
+             and receipt.get("priced_cny") == dict(entry["tariff_cny"], actual=None)
+             and all(k in entry and k in receipt for k in keys)
+             and wire({k: entry[k] for k in keys}) == wire({k: receipt[k] for k in keys}))
+    if report["complete"] and not bound:
+        # Do not export counters from a different, otherwise complete read.
+        return dict(status="HOLD", complete=False, reason="USAGE_RECEIPT_MISMATCH",
+                    totals=None, tariff_cny=None, actual_bill_cny=None,
+                    authorized_dispatch=False), False
+    return report, bound
+
+
 def reconcile_context(provider, view, *, attempt_id, task, selection, model="deepseek-flash",
-                      max_tokens=1536, json_output=True, thinking=True, expected_receipt=None):
+                      max_tokens=1536, json_output=True, thinking=True, expected_receipt=None,
+                      with_usage=False):
     """Verify exact read/selection/prompt/request binding or reject with no effect.
 
+    With with_usage=True, the combined report additionally requires unique
+    campaign attribution bound to this same receipt. Without it,
     'complete' requires one completed provider report bound to the retained
     snapshot and exact reconstructed bytes; it does not assert model success,
     complete context outside the selection, physical Token attribution, or
     settled costs. UNKNOWN preserves unknown request count and authority.
     """
-    require(type(provider) is DeepSeek and type(view) is LocalContext and
+    require(type(with_usage) is bool and type(provider) is DeepSeek and type(view) is LocalContext and
             provider._installation==view._installation and view._views is not None,
             "CONTEXT_EVIDENCE_SCOPE")
     stored=provider.reconcile(attempt_id,receipt=expected_receipt)
@@ -96,7 +130,7 @@ def reconcile_context(provider, view, *, attempt_id, task, selection, model="dee
     # This counts repeated logical coordinates in this one reconstructed
     # request. It is neither provider cache detection nor a cross-turn cache.
     repeats=_occurrences(observations)
-    return {"profile":"DF.W07.LOGICAL-READ-SEND-BINDING/1.0","status":status,"complete":state=="COMPLETE",
+    result = {"profile":"DF.W07.LOGICAL-READ-SEND-BINDING/1.0","status":status,"complete":state=="COMPLETE",
             "state":state,"provider_requests":count,"attempt_id":attempt_id,
             "binding":facts,"coordinate_sha256":digest(wire(observations)),
             "logical_reads":observations,"logical_bytes":facts["context_bytes"],
@@ -105,3 +139,12 @@ def reconcile_context(provider, view, *, attempt_id, task, selection, model="dee
             "provider_finish":stored.get("finish"),"provider_raw_result_sha256":stored.get("result_sha256"),
             "independent_physical_io":None,"source_token_allocation":None,"actual_bill_cny":None,
             "authorized_dispatch":False,"unselected_sources":"UNKNOWN"}
+    if not with_usage:
+        return result
+    usage, bound = usage_evidence(provider, attempt_id, stored)
+    status = ("HOLD_USAGE_RECONCILIATION" if result["complete"] and not bound
+              else result["status"])
+    return dict(result, status=status, complete=result["complete"] and bound,
+                context_evidence_status=result["status"],
+                context_evidence_complete=result["complete"],
+                usage_evidence=usage, usage_receipt_binding=bound)

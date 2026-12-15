@@ -36,3 +36,4 @@ task, five modules, one same-size dependency change. A reads/sends full;
 B reuses locally and sends the same full current bytes; C reuses locally and
 sends the dependency closure. See the R39 archive for the frozen run.
 
+`PreparedTurn.reconcile_context` 的 `context_evidence_complete` 仅证明历史坐标与请求相合；`complete` 还要求该次回执在本地 campaign 账本中可唯一归属且两次读回一致。否则报告 `HOLD_USAGE_RECONCILIATION`（若已重建坐标）且不显示可用合计。这个只读步骤不承担实时文件验证、预算批准、实际账单或重发授权。

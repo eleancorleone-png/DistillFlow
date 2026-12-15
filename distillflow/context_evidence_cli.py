@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-from ._ollama import InferenceError, digest, require, wire
+from ._ollama import digest, require, wire
 from .code_edit import CodeEdit
 from .context_evidence import reconcile_context
 from .current_source_evidence import compare_current_sources
@@ -17,33 +17,12 @@ from .edit_cli import _catalog, _path
 from .file_personal import _engine
 from .local_context import LocalContext
 from .patch_cli import _json, _Once
-from .usage_reconciliation import reconcile_usage
 
 
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         # argparse's default can echo unrecognized argument values verbatim.
         self.exit(2, '{"status":"HOLD","error":"INVALID_ARGUMENTS"}\n')
-
-
-def _usage_evidence(provider, attempt, receipt):
-    try:
-        report = reconcile_usage(provider, attempt_ids=(attempt,))
-    except InferenceError:
-        return dict(status="HOLD", complete=False, reason="CAMPAIGN_UNREADABLE",
-                    actual_bill_cny=None, authorized_dispatch=False), False
-    # A second read transaction must independently name the same receipt, not a
-    # different row that happens to carry the same counters. No role is claimed
-    # to be a second independent attestation: both reads use the current DB.
-    entry, = report["attempts"]
-    keys = ("attempt_id", "project_sha256", "task_sha256", "manifest_sha256",
-            "selection_sha256", "settings_sha256", "prompt_sha256", "request_sha256",
-            "provider_id_sha256", "response_sha256", "result_sha256", "model", "finish", "usage")
-    bound = (report["complete"] is True and report["status"] == "COMPLETE"
-             and entry["status"] == "COMPLETE"
-             and all(k in entry and k in receipt for k in keys)
-             and wire({k: entry[k] for k in keys}) == wire({k: receipt[k] for k in keys}))
-    return report, bound
 
 
 def _run(args):
@@ -71,9 +50,9 @@ def _run(args):
         require(wire(expected) == wire({key: review[key] for key in expected}), "REVIEW_SCOPE")
         result = reconcile_context(provider, view, attempt_id=review["attempt_id"],
                                    task=plan.task, selection=plan.selection,
-                                   expected_receipt=review["receipt"])
+                                   expected_receipt=review["receipt"], with_usage=True)
         current = {"status": "UNCHECKED_NOT_REQUESTED", "authorized_dispatch": False}
-        if args.source_root is not None and result["complete"] is True:
+        if args.source_root is not None and result["context_evidence_complete"] is True:
             checked = compare_current_sources(view, source_root=args.source_root,
                                               selection=plan.selection)
             # Reports preserve comparisons, not literal paths or labels.
@@ -84,17 +63,11 @@ def _run(args):
         elif args.source_root is not None:
             current = {"status": "UNCHECKED_HISTORICAL_INCOMPLETE", "authorized_dispatch": False}
     # This report links the immutable input artifact without publishing its text.
-    usage, bound = _usage_evidence(provider, review["attempt_id"], review["receipt"])
-    complete = result["complete"] is True and bound
-    status = ("HOLD_USAGE_RECONCILIATION" if result["complete"] is True and not bound
-              else result["status"])
+    status, complete = result["status"], result["complete"]
     if complete and args.source_root is not None and current["status"] != "MATCHED_CURRENT_SELECTION":
         status, complete = "HOLD_CURRENT_SOURCE_UNCONFIRMED", False
     record = dict(result, status=status, complete=complete, review_sha256=args.review_sha256,
-                  current_source_evidence=current,
-                  context_evidence_status=result["status"],
-                  context_evidence_complete=result["complete"],
-                  usage_evidence=usage, usage_receipt_binding=bound)
+                  current_source_evidence=current)
     data = json.dumps(record, ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
     with out.open("xb") as f:
         f.write(data)

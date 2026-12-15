@@ -11,6 +11,7 @@ import sys
 
 from ._ollama import _invalid, _unique, digest, require
 from .code_edit import CodeEdit
+from .context_evidence import reconcile_context
 from .deepseek import Budget, DeepSeek
 from .file_personal import FileInstallation, FileMode, FilePersonal, _engine
 from .local_context import LocalContext, LocalEntry, LocalVersion, manifest_sha256
@@ -88,13 +89,26 @@ def _run(args):
                       context=plan.context, selection=plan.selection, reason=plan.reason,
                       request_sha256=preview.request_sha256, settings_sha256=preview.settings_sha256)
         if args.action == "reconcile":
-            row = provider.reconcile(provider.attempt_id(args.attempt_key))
-            require(row["manifest_sha256"] == args.manifest_sha256 and
-                    row["request_sha256"] == preview.request_sha256, "SCOPE")
+            attempt = provider.attempt_id(args.attempt_key)
+            evidence = reconcile_context(provider, view, attempt_id=attempt,
+                                         task=plan.task, selection=plan.selection,
+                                         with_usage=True)
+            require(evidence["binding"]["request_sha256"] == preview.request_sha256,
+                    "SCOPE")
+            bound = evidence["usage_receipt_binding"]
+            usage = priced = None
+            if bound is True:
+                report = evidence["usage_evidence"]
+                usage = report["attempts"][0]["usage"]
+                priced = dict(report["tariff_cny"], actual=None)
             print(json.dumps(dict(status="HOLD", reason="PROPOSAL_UNAVAILABLE",
-                                  ledger_status=row["status"], attempt_id=row["attempt_id"],
-                                  request_sha256=row["request_sha256"], usage=row["usage"],
-                                  priced_cny=row["priced_cny"])))
+                                  ledger_status=evidence["state"], attempt_id=attempt,
+                                  request_sha256=preview.request_sha256,
+                                  reconciliation_status=evidence["status"],
+                                  context_binding_sha256=evidence["coordinate_sha256"],
+                                  usage_receipt_binding=bound,
+                                  usage=usage, priced_cny=priced,
+                                  authorized_dispatch=False)))
             return 2
         if sending:
             require(args.approve_public_request == preview.request_sha256, "REQUEST_CHANGED")

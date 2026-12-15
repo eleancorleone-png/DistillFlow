@@ -202,13 +202,13 @@ class PreparedTurn:
             return provider.generate(approval)
 
     def reconcile_context(self, provider, *, attempt_id, expected_receipt=None):
-        """Compare exact retained request bytes without transport, never freshness."""
+        """Bind retained request and unique campaign usage, never fresh authority."""
         from .context_evidence import reconcile_context
         labels = tuple(x[0] for x in self._selection)
         with self._session._grant("read", labels) as granted:
             if granted is not True:
                 raise Hold("CURRENT_EVIDENCE_READ_NOT_AUTHORIZED")
             return reconcile_context(provider, self._view, attempt_id=attempt_id,
-                task=self._task, selection=self._selection, expected_receipt=expected_receipt,
+                task=self._task, selection=self._selection, expected_receipt=expected_receipt, with_usage=True,
                 **dict(self._options))
 

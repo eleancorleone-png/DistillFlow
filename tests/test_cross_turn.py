@@ -146,6 +146,68 @@ class CrossTurnTests(unittest.TestCase):
         self.assertEqual(p._source.custody_reads, before)
         self.assertFalse(self.db.exists())
 
+
+    def test_duplicate_provider_receipt_holds_after_reopen_without_retry(self):
+        prepared = self.plan(self.session())
+        with patch("distillflow.deepseek._request", side_effect=self.fake) as network, patch(
+                "distillflow.deepseek._key", return_value="fixture") as credential:
+            def send(key):
+                return prepared.send(self.provider, attempt_key=key, public_data=True,
+                    expected_request_sha256=prepared.preview.request_sha256)["receipt"]
+            first = send("first")
+            attempt = first["attempt_id"]
+            clean = prepared.reconcile_context(self.provider, attempt_id=attempt)
+            self.assertTrue(clean["complete"])
+            second = send("second")
+            self.assertNotEqual(attempt, second["attempt_id"])
+            self.assertEqual(first["provider_id_sha256"], second["provider_id_sha256"])
+            ledger = self.root / "campaign.sqlite3"
+            before = ledger.read_bytes()
+            network.reset_mock()
+            credential.reset_mock()
+            reopened = DeepSeek(budget=Budget.open(ledger), installation=self.pin)
+            replay = self.plan(self.session())
+            for pin in (None, first):
+                report = replay.reconcile_context(reopened, attempt_id=attempt, expected_receipt=pin)
+                self.assertFalse(report["complete"])
+                self.assertTrue(report["context_evidence_complete"])
+                self.assertEqual(report["status"], "HOLD_USAGE_RECONCILIATION")
+                self.assertFalse(report["usage_receipt_binding"])
+                self.assertFalse(report["authorized_dispatch"])
+                evidence = report["usage_evidence"]
+                self.assertIsNone(evidence["totals"])
+                self.assertEqual(evidence["attempts"][0]["status"], "PROVIDER_ID_CONFLICT")
+            self.assertTrue(clean["usage_receipt_binding"])
+            self.assertEqual(clean["usage_evidence"]["totals"]["total"], 31)
+            network.assert_not_called()
+            credential.assert_not_called()
+            self.assertEqual(ledger.read_bytes(), before)
+
+
+    def test_complete_campaign_read_with_different_receipt_redacts_counters(self):
+        from distillflow.usage_reconciliation import reconcile_usage
+        prepared = self.plan(self.session())
+        with patch("distillflow.deepseek._request", side_effect=self.fake), patch(
+                "distillflow.deepseek._key", return_value="fixture"):
+            first = prepared.send(self.provider, attempt_key="other-read", public_data=True,
+                expected_request_sha256=prepared.preview.request_sha256)["receipt"]
+        attempt = first["attempt_id"]
+        inconsistent = reconcile_usage(self.provider, attempt_ids=(attempt,))
+        for field, wrong in (("result_sha256", "0" * 64),
+                             ("tariff_cny", {"peak": "0", "off_peak": "0"})):
+            with self.subTest(field=field):
+                candidate = dict(inconsistent, attempts=[dict(inconsistent["attempts"][0], **{field: wrong})])
+                with patch("distillflow.context_evidence.reconcile_usage", return_value=candidate), patch(
+                        "distillflow.deepseek._request", side_effect=AssertionError("no transport")) as network:
+                    result = prepared.reconcile_context(self.provider, attempt_id=attempt)
+                self.assertTrue(result["context_evidence_complete"])
+                self.assertFalse(result["complete"])
+                self.assertFalse(result["usage_receipt_binding"])
+                self.assertEqual(result["usage_evidence"]["reason"], "USAGE_RECEIPT_MISMATCH")
+                self.assertIsNone(result["usage_evidence"]["totals"])
+                self.assertNotIn("attempts", result["usage_evidence"])
+                network.assert_not_called()
+
     def test_valid_authority_binds_exact_wire_to_r38_after_dispatch(self):
         prepared = self.plan(self.session())
         with patch("distillflow.deepseek._request", side_effect=self.fake), patch(
