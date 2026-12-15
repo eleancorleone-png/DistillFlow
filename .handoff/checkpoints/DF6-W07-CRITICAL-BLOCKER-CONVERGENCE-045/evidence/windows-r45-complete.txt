@@ -1,0 +1,17 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+test-raw-bound-terminal-r45.cxx
+q03_rt_passive_008.cpp
+正在生成代码...
+{"cases":8,"etw_started":false,"stop_issued":false,"qualification":false,"scope":"native_abi_synthetic_only"}
+test-controller-r15.cxx
+q03_rt_passive_008.cpp
+正在生成代码...
+{"status":"passed_synthetic_only","decision":"HOLD","qualified":false,"etw_started":false,"natural_drain_proven":false,"portable_checks":32,"native_bridge_cases":17,"native_bridge":true}
+test-controller-logger-r40.cxx
+q03_rt_passive_008.cpp
+正在生成代码...
+{"checks":28,"native_windows_abi":true,"synthetic_only":true,"trace_calls":0,"trusted_independent_evidence":false,"formal_acceptance":false}

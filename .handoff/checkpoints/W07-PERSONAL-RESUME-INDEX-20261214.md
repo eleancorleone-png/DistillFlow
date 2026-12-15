@@ -302,3 +302,7 @@ Q04：已有实际控制对象绑定和无入口观察组件；三角色无桩�
 ## R44 · Q01 停放 / Q02 正文选择优先
 
 [本轮固定入口](./DF6-W07-Q01-PERSONAL-CLOSURE-044/README.md)，产品 `d82b719738146d39f0bb1ec3c1ad5139f64a5695`。当前 Windows 权限不能完成 Q01 独立角色部署；提案未采纳。Q02 新会话依赖优先取回，进程内登记固定，331 次回归；非物理读量、非正式验收。
+
+## R45 · Q01 原机待管理员 / Q03-RT 终态原始绑定
+
+[本轮](./DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045/README.md)，产品 `db12ad5659a64acdceaf9f0ff9c411bef2180b4a`。Owner 已选原机，当前不在原机前，Q01 停放；Q03-RT 原机原生 ABI 合成 8/8，仍无真实 STOP/独立资格；正式新增 0。
