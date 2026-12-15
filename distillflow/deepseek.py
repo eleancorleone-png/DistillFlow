@@ -145,13 +145,25 @@ class Budget:
                 and ":" not in str(path)[2:] and not path.is_reserved(), "LOCAL_DATABASE")
         self = object.__new__(cls)
         self._uri = path.as_uri()
+        self._scope_ceiling = None
         return self
 
     @classmethod
-    def open(cls, path):
+    def open(cls, path, *, peak_ceiling_nano=None):
+        """Reopen the same ledger, optionally with a lower cumulative bound.
+
+        The bound applies to this handle, including existing spend and holds.
+        It cannot reset balances or override the ledger/global bound.
+        """
+        require(peak_ceiling_nano is None or (type(peak_ceiling_nano) is int
+                and 0 < peak_ceiling_nano <= _LIMIT), "SCOPED_BUDGET")
         self = cls._handle(path)
+        self._scope_ceiling = peak_ceiling_nano
         self.summary()
         return self
+
+    def _effective_ceiling(self):
+        return _LIMIT if self._scope_ceiling is None else min(_LIMIT, self._scope_ceiling)
 
     @contextmanager
     def _db(self, *, write=False, init=False):
@@ -191,8 +203,9 @@ class Budget:
     def summary(self):
         with self._db() as db:
             total, unresolved, completed = self._total(db)
-        return dict(ceiling_cny=_money(_LIMIT), peak_plus_holds_cny=_money(total),
-                    available_under_policy_cny=_money(_LIMIT-total),
+        limit = self._effective_ceiling()
+        return dict(ceiling_cny=_money(limit), peak_plus_holds_cny=_money(total),
+                    available_under_policy_cny=_money(max(0,limit-total)),
                     unresolved=unresolved, complete=completed, actual=None)
 
 
@@ -278,7 +291,8 @@ class DeepSeek:
             reserve = _price(row["model"], None)
             require(balance["is_available"] and Decimal(balance["total_balance"]) >=
                     Decimal(_money(reserve)), "INSUFFICIENT_BALANCE")
-            require(not unresolved and held + reserve <= _LIMIT, "BUDGET_HOLD")
+            require(not unresolved and held + reserve <= self._budget._effective_ceiling(),
+                    "BUDGET_HOLD")
             row.update(status="UNKNOWN", generate_requests=None)
             _save(db, row)
         self._pending.discard(approval)

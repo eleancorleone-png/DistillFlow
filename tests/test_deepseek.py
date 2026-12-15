@@ -191,6 +191,21 @@ class Product(unittest.TestCase):
                 self.sdk.generate(self.approve(attempt_key="second"))
         self.assertEqual(len(self.sent), 1)
 
+    def test_reopened_scoped_ceiling_counts_history_and_reserve(self):
+        self.sdk.generate(self.approve())
+        budget = Budget.open(self.path, peak_ceiling_nano=2_250_000_000)
+        sdk = DeepSeek(installation=self.pin, budget=budget)
+        self.assertEqual(budget.summary()["peak_plus_holds_cny"], "0.001232000")
+        self.assertEqual(budget.summary()["ceiling_cny"], "2.250000000")
+        request = sdk.approve_new(self.view, **{**self.args, "attempt_key":"scoped-new"})
+        with self.assertRaisesRegex(InferenceError, "BUDGET_HOLD"):
+            sdk.generate(request)
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(Budget.open(self.path).summary()["complete"], 1)
+        for ceiling in (True, 0, -1, 100_000_000_001):
+            with self.assertRaisesRegex(InferenceError, "SCOPED_BUDGET"):
+                Budget.open(self.path, peak_ceiling_nano=ceiling)
+
     def test_timeout_is_durable_unknown(self):
         self.answer = None
         a = self.approve()
