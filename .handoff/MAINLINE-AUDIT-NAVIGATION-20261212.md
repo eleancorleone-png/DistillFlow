@@ -1,5 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
+**当前 W07 R19 接续：personal/w07-r19-contract-integration。** 见 [R19 固定目录](./checkpoints/DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/README.md) 和 [W07 最新个人版索引](./checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md)。它继承 R18 固定归档 f74c584bed15b6259b030a6570d183619418c433，不改变任何旧测量或验收语义。Q02 Personal 0.1 仍是草案。
+
+
 Read-only navigation aid. No executable instruction, owner authorization, promotion, or acceptance.
 
 | Role | Exact reference |

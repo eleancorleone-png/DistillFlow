@@ -1,5 +1,10 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
+**当前接续：R19，分支 personal/w07-r19-contract-integration** · [固定成果](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/README.md) · [Personal 版本草案](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/Q02-PERSONAL-0.1-DRAFT.md)
+
+Q02 新的 Windows app 读取候选在原机隔离通过 13 项；个人版草案未生效，不追认冻结 Q02。Q04 仅验证已固定 SDK DLL 的实际装载，不是三角色发布。FILE 真实角色资格仍未取得。本轮正式关闭新增 0。继承 R18 固定归档 f74c584bed15b6259b030a6570d183619418c433；不要仅按旧分支的最新时间推断基线。
+
+
 **R18 现行接续（固定工程分支）**：[真实集成进度](./DF6-W07-REAL-INTEGRATION-ACCELERATION-018/README.md) · [逐项缺口](./DF6-W07-REAL-INTEGRATION-ACCELERATION-018/remaining-engineering-gaps.json)。
 
 Q04 的固定依赖和原机执行端编译诊断缺项已处理；真实保护提供端、正式发布与旧历史分别仍未闭合。匹配后退休结果不明时通知保护端保留隔离，保持既有 CONSUMED 数据，不重试旧案。FILE 当前普通测试账号停用，真实角色和采集前置资格未取得。Q02 真实原生硬边界依旧未证。固定原机 31 组与 R17 一致，新增 Q04 专项第 19 例。Owner 已批准本轮执行，正式验收新增关闭 **0**。

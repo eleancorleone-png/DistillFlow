@@ -1,0 +1,35 @@
+{
+  "task": "DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019",
+  "baseline_R18": "f74c584bed15b6259b030a6570d183619418c433",
+  "new_executable_sources": [
+    {
+      "path": ".handoff/model-tools/q02-personal-r19/personal_read_r19.py",
+      "sha256": "1560c264f399323e2ebad6c7485598b3c58379f53ca95c41e50a2fa66812377d",
+      "kind": "bounded application-read protocol prototype, original Windows actual fixture only",
+      "real_V1_dispatch_integrated": false
+    },
+    {
+      "path": ".handoff/model-tools/q02-personal-r19/test_personal_read_r19.py",
+      "sha256": "dcdc35171b34502eb409d9b655d8c2120bd44238203f142ca8e6651409da1683",
+      "kind": "original Windows short-read, byte quota and retained termination suite",
+      "cases": 13
+    },
+    {
+      "path": ".handoff/model-tools/q04-vendor-runtime-r19/vendor_loader_r19.py",
+      "sha256": "e1a1896b878104a104d9bfd68d24d83abe4d3ad14849060dbb3024cf07113a94",
+      "kind": "isolated original Windows exact vendor DLL runtime dependency probe",
+      "real_Q04_role_loaded": false
+    }
+  ],
+  "newly_verified": [
+    "One actual checked-handle Win32 local-app short-read in 4096 B isolated fixture; 8192 requested, 1024 returned",
+    "Retained intent/terminal, no retry in same protected-by-caller fixture namespace, four process exit cuts",
+    "Readback canonical-prefix truncation detected; first 12 maintained, final 13",
+    "Exact public vendor held image loaded, direct IAT inspected, sodium_init only, unloaded"
+  ],
+  "real_product_integrations_newly_completed": 0,
+  "formal_acceptance_newly_closed": 0,
+  "architectural_recommendation": "Windows native app-scoped draft profile C; not effective",
+  "os_security_effects_changed": false,
+  "released_contract_changed": false
+}

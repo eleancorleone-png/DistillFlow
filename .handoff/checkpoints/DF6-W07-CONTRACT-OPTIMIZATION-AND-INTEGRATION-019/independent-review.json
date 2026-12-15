@@ -1,0 +1,57 @@
+{
+  "task": "R19",
+  "verdict": "PASS_BOUNDED_ORIGINAL_CANDIDATES_ONLY",
+  "reviewed_by": "原生 Dot 独立席，未参与修改或运行",
+  "areas": {
+    "Q02": {
+      "scope": "original Windows app-read isolated candidate only",
+      "first_cases": 12,
+      "final_cases": 13,
+      "found": "read_record preceded fstat but could accept a shorter canonical prefix if data shrank during read",
+      "correction": "actual length must equal initial size; post fstat must preserve dev/ino/size; targeted regression rejects valid canonical prefix short-read",
+      "final_receipt_sha": "4b8175063551e6d4a0e310b007f4003d0847397fb0abaa6ef5fde4a8c096a2b3",
+      "not_proven": [
+        "ABA and external authority",
+        "trusted independent role",
+        "physical I/O aggregate",
+        "hard preemption or durable close deadline",
+        "same open since plan",
+        "real original Q02 accepted"
+      ]
+    },
+    "Q04": {
+      "scope": "original Windows fixed vendor DLL only",
+      "source_sha": "e1a1896b878104a104d9bfd68d24d83abe4d3ad14849060dbb3024cf07113a94",
+      "receipt_sha": "792c628699628758a640e2db8ec35b833f583acae65bc1d9bef67c956e414140",
+      "verified": "precisely held image, direct IAT and export address, actual sodium_init return 0, unload and cleanup",
+      "not_proven": [
+        "full transitive/proactive dependency security",
+        "loaded protected real roles",
+        "NC05",
+        "real history or release"
+      ]
+    }
+  },
+  "individual_scores": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "compared_R18": [
+    9,
+    9,
+    8,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "lifecycle": "CONTINUE",
+  "formal_acceptance_delta": 0
+}

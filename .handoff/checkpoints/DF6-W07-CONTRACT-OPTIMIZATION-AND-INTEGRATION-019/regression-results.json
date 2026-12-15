@@ -1,0 +1,90 @@
+{
+  "schema": "R19-bounded-original-host-candidates/1",
+  "scope": "new isolated Windows candidates only",
+  "q02_initial": {
+    "accepted": false,
+    "cases": 12,
+    "clock_hard_preemption_proven": false,
+    "etw_started": false,
+    "logical_envelope": 9728,
+    "original_Q02_validated": false,
+    "production": false,
+    "qualified": false,
+    "records_max": 2,
+    "replay_unknown": false,
+    "sample_requested": 8192,
+    "sample_returned": 1024,
+    "status": "passed_original_native_isolated_only",
+    "synthetic": true,
+    "windows_readfile_fixture": true
+  },
+  "q02_final": {
+    "accepted": false,
+    "cases": 13,
+    "clock_hard_preemption_proven": false,
+    "etw_started": false,
+    "logical_envelope": 9728,
+    "original_Q02_validated": false,
+    "production": false,
+    "qualified": false,
+    "records_max": 2,
+    "replay_unknown": false,
+    "sample_requested": 8192,
+    "sample_returned": 1024,
+    "status": "passed_original_native_isolated_only",
+    "synthetic": true,
+    "windows_readfile_fixture": true
+  },
+  "q02_raw_sha256": "4b8175063551e6d4a0e310b007f4003d0847397fb0abaa6ef5fde4a8c096a2b3",
+  "q04_vendor": {
+    "accepted": false,
+    "archive_sha256": "0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b",
+    "authority": false,
+    "cleanup": true,
+    "direct_IAT_module_targets": {
+      "advapi32.dll": [
+        "SYSTEM32:cryptbase.dll"
+      ],
+      "api-ms-win-crt-heap-l1-1-0.dll": [
+        "SYSTEM32:ucrtbase.dll"
+      ],
+      "api-ms-win-crt-runtime-l1-1-0.dll": [
+        "SYSTEM32:ucrtbase.dll"
+      ],
+      "api-ms-win-crt-string-l1-1-0.dll": [
+        "SYSTEM32:ucrtbase.dll"
+      ],
+      "api-ms-win-crt-time-l1-1-0.dll": [
+        "SYSTEM32:ucrtbase.dll"
+      ],
+      "kernel32.dll": [
+        "SYSTEM32:kernel32.dll",
+        "SYSTEM32:ntdll.dll"
+      ],
+      "vcruntime140.dll": [
+        "PREEXISTING_PYTHON_RUNTIME:vcruntime140.dll"
+      ]
+    },
+    "exact_mapped_image": true,
+    "export_names": [
+      "sodium_init",
+      "crypto_sign_verify_detached"
+    ],
+    "import_library_sha256": "c7bdcb0a9185ad5108e13ab6bd2801a5baad3e1c5a4a868e5bfbb37d009ec195",
+    "nc05_started": false,
+    "role_loaded": false,
+    "scope": "vendor_only_native_windows_x64",
+    "sodium_init_result": 0,
+    "unloaded": true,
+    "vendor_dll_sha256": "cf020c31eb50f0979b040e2711adc59a50ac1a4873ab6bbae44e3f0a1869c5e9"
+  },
+  "q04_raw_sha256": "792c628699628758a640e2db8ec35b833f583acae65bc1d9bef67c956e414140",
+  "no_prior_W07_group_count_reused_as_new": true,
+  "R18_regression_stays_fixed": {
+    "commit": "f74c584bed15b6259b030a6570d183619418c433",
+    "original_ordinary_groups": 31,
+    "original_q04_specific_cases": 19,
+    "rerun_this_round": false
+  },
+  "formal_acceptance_delta": 0
+}
