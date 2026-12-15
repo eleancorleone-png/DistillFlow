@@ -2,20 +2,30 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "R48_STOPPED_EXTERNAL_EVIDENCE_HOLD",
+  "status": "R48_SCOPE_ADOPTED_EXTERNAL_EVIDENCE_AND_AUTHORIZATION_HOLD",
   "current_w07_personal": {
     "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
-    "status": "Q03_RT_EXTERNAL_EVIDENCE_HOLD_ATTACK_STOPPED",
+    "status": "Q03_RT_SCOPE_ADOPTED_RUNTIME_AND_ACCEPTANCE_HOLD",
     "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q03-RT external-evidence HOLD; R47 /1.1 scope decision available but unadopted; no new run or acceptance. Q01 frozen.",
+    "scope": "/1.1 adopted for bounded application evidence only. No new runtime authorization or acceptance. External evidence still missing; Q01 frozen.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "owner_scope_decision": {
+      "id": "DF6-W07-R48-OD01",
+      "profile": "DF.W07.Q03-RT.PERSONAL.LOCAL-OCCURRENCE-COVERAGE/1.1",
+      "disposition": "ADOPTED_SCOPE_ONLY",
+      "record": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-scope-decision.json",
+      "new_runtime_authorized": false,
+      "qualification": "HOLD",
+      "formal_acceptance": "HOLD",
+      "physical_ledger_amended": false
+    }
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
@@ -23,7 +33,7 @@
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json"
   },
-  "recommended_next": "No automatic task. Reopen Q03-RT only on actual qualified capture/custody or to record Owner's separate /1.1 scope decision; adoption never authorizes a trial. Preserve 013-P1 physical ledger and native HOLD; no Q01, Q04, W08, E03 or L2 action.",
+  "recommended_next": "No automatic task and no new runtime authorization. Reopen Q03-RT only when actual qualified capture/custody can be verified and a fresh trial is separately authorized. The /1.1 scope is adopted only; 013-P1 physical ledger and native RT gates remain unchanged. No Q01, Q04, W08, E03 or L2 action.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
