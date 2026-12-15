@@ -144,9 +144,8 @@ def _exact_original(reader: BinaryIO, original: HeldOriginal):
         raise Hold("E2_ORIGINAL_DIGEST_MISMATCH")
 
 
-def _assemble(scope, original, custody, artifact, roles, stop, header,
-              receipt_raw, writer_close_sig, original_read_sig, br004_sig,
-              held_original_stream, verify):
+def _verified_statements(scope, original, custody, artifact, roles, stop, header,
+                         receipt_raw, writer_close_sig, original_read_sig, br004_sig, verify):
     close, observed, br = statement_bodies(scope, original, custody, artifact, roles,
                                            stop, header, receipt_raw)
     rows = ((close, writer_close_sig, roles.writer_key, "E2_WRITER_CLOSE_UNVERIFIED"),
@@ -155,11 +154,23 @@ def _assemble(scope, original, custody, artifact, roles, stop, header,
     for body, sig, key, error in rows:
         if type(sig) is not bytes or len(sig) != 64 or verify(body, sig, key) is not True:
             raise Hold(error)
-    _exact_original(held_original_stream, original)
+    return rows
+
+
+def _assembled_digest(rows):
     # A digest for the admitted evidence bundle, NOT E2 reconciliation, authority,
     # qualification, original retention, or a replacement for signed originals.
     return sha256(_RESULT + b"".join(sha256(body + sig).digest()
                                      for body, sig, _, _ in rows)).digest()
+
+
+def _assemble(scope, original, custody, artifact, roles, stop, header,
+              receipt_raw, writer_close_sig, original_read_sig, br004_sig,
+              held_original_stream, verify):
+    rows = _verified_statements(scope, original, custody, artifact, roles, stop, header,
+                                receipt_raw, writer_close_sig, original_read_sig, br004_sig, verify)
+    _exact_original(held_original_stream, original)
+    return _assembled_digest(rows)
 
 
 class CustodyAssembler:

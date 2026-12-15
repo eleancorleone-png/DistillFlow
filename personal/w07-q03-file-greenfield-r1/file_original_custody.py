@@ -207,9 +207,9 @@ def _native_identity(fd):
     return inspect_receiving_readonly_original(msvcrt.get_osfhandle(fd))
 
 
-def assemble_held_once(owned_stream, protected_install, authority_path, custody_path, ref,
-                       scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
-                       reader_sig):
+def _assemble_owned_loan_once(owned_stream, protected_install, authority_path, custody_path, ref,
+                              scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
+                              reader_sig, *, observer_b23=None, observer_context=None):
     """Isolated E2 committer; consume a separately authorized FileIO transfer.
 
     Never pass the effect owner's reader, a borrowed anchor, or a pathname.
@@ -237,8 +237,20 @@ def assemble_held_once(owned_stream, protected_install, authority_path, custody_
         check(0)
         # The pinned assembler checks all three statements BEFORE reading,
         # then streams the exact count plus EOF and checks SHA-256.
-        bundle = CustodyAssembler(protected_install).assemble(
-            *inputs, writer_sig, observer_sig, reader_sig, owned_stream)
+        assembler = CustodyAssembler(protected_install)
+        if observer_b23 is None:
+            bundle = assembler.assemble(*inputs, writer_sig, observer_sig, reader_sig, owned_stream)
+        else:
+            from file_e2_native_b23 import NativeE2B23
+            from e2_custody_assembler_r1 import _verified_statements, _assembled_digest
+            if type(observer_b23) is not NativeE2B23:
+                raise Hold("E2_B23_INVALID_PROVIDER")
+            rows = _verified_statements(*inputs, writer_sig, observer_sig, reader_sig, assembler._verify)
+            # B is the one original reader on this branch; never seek or re-read in Python.
+            identity_pin = ref.original
+            observer_b23.consume(fd, identity_pin.attempt, identity_pin.generation,
+                                 identity_pin.lease, original, observer_context)
+            bundle = _assembled_digest(rows)
         check(original.count)
     finally:
         try:
@@ -246,6 +258,14 @@ def assemble_held_once(owned_stream, protected_install, authority_path, custody_
         except Exception as error:
             raise Hold("ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY") from error
     return bundle
+
+
+def assemble_held_once(owned_stream, protected_install, authority_path, custody_path, ref,
+                       scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
+                       reader_sig):
+    return _assemble_owned_loan_once(owned_stream, protected_install, authority_path, custody_path,
+                                     ref, scope, roles, stop, header, artifact, raw,
+                                     writer_sig, observer_sig, reader_sig)
 
 
 # Same-run handoff. R1 uses 16-byte labels; E2 uses independent 32-byte
@@ -415,7 +435,7 @@ class FileAssembly:
 
 def assemble_retained_once(owned_stream, protected_install, authority_path, custody_path, ref,
                            scope, roles, stop, header, artifact, raw, writer_sig, observer_sig,
-                           reader_sig, *, admitted, retained, authenticated_returned_pin):
+                           reader_sig, *, admitted, retained, authenticated_returned_pin, observer_b23=None):
     """Isolated committer. Authenticate retained provenance and enrollment outside.
 
     Consume one independent E2 stream. Require the same broker-to-E2 mapping,
@@ -447,7 +467,8 @@ def assemble_retained_once(owned_stream, protected_install, authority_path, cust
         except Exception as error:
             raise Hold("ASSEMBLY_CLOSE_UNKNOWN_NO_RETRY") from error
         raise
-    bundle = assemble_held_once(owned_stream, protected_install, authority_path, custody_path,
-                                ref, scope, roles, stop, header, artifact, raw,
-                                writer_sig, observer_sig, reader_sig)
+    bundle = _assemble_owned_loan_once(owned_stream, protected_install, authority_path, custody_path,
+                                      ref, scope, roles, stop, header, artifact, raw,
+                                      writer_sig, observer_sig, reader_sig, observer_b23=observer_b23,
+                                      observer_context=(admitted.run,admitted.context,returned))
     return FileAssembly(admitted, returned, effect, bundle)
