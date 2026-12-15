@@ -47,8 +47,8 @@
       "result": "213/213"
     },
     "first_full_209": {
-      "file": "evidence/windows-final.txt",
-      "sha256": "5ecbd41fdf15dd14bbce7b540b9996df6319b5315b16d329dfea36fee1338c33"
+      "file": "evidence/windows-first-combined-209.txt",
+      "sha256": "04d075c7c354d850308a3bb57ffd2337777ab4d5c965752f402fa95596d09674"
     },
     "preregistered": {
       "file": "evidence/plan.json",
@@ -88,7 +88,8 @@
       "07-attempt.json": "eee3b9b5b4ad7fdd0bf9d7d3e0c66fc05d024e8908d92388ee8bd6912b6caa28",
       "08-request.json": "08e13159bb3e18dc959321dd2220f233706e710b16577774dd30fca96a7a56f9",
       "08-response.json": "2bc802b9d785c9a2f8da6828f861d6ff4c15603a1221e0df37e4bbceca0ed620",
-      "08-attempt.json": "99cd318c35dc117ed001a573d8c2fee8bf0900a2a4323b368a1bb8704b049c5a"
+      "08-attempt.json": "99cd318c35dc117ed001a573d8c2fee8bf0900a2a4323b368a1bb8704b049c5a",
+      "windows-first-combined-209.txt": "04d075c7c354d850308a3bb57ffd2337777ab4d5c965752f402fa95596d09674"
     },
     "live_formal_posts": 8,
     "live_dogfood_posts": 1,
@@ -103,7 +104,12 @@
     "safety": null,
     "qualified_pair_total_baseline": 7702,
     "qualified_pair_total_optimized": 3361,
-    "windows_local_backend_r33_inherited_not_rerun_live": true
+    "windows_local_backend_r33_inherited_not_rerun_live": true,
+    "pre_hardening_full_212": {
+      "file": "evidence/windows-final.txt",
+      "sha256": "5ecbd41fdf15dd14bbce7b540b9996df6319b5315b16d329dfea36fee1338c33",
+      "result": "212/212"
+    }
   },
   "budget": {
     "authorized_cny": "100.00",

@@ -4,10 +4,14 @@
   "adapter_targeted_8": true,
   "bench_targeted_5": true,
   "first_combined": {
-    "passed": 209
+    "passed": 209,
+    "log": "evidence/windows-first-combined-209.txt",
+    "sha256": "04d075c7c354d850308a3bb57ffd2337777ab4d5c965752f402fa95596d09674"
   },
   "with_report": {
-    "passed": 212
+    "passed": 212,
+    "log": "evidence/windows-final.txt",
+    "sha256": "5ecbd41fdf15dd14bbce7b540b9996df6319b5315b16d329dfea36fee1338c33"
   },
   "final_combined": {
     "passed": 213,
