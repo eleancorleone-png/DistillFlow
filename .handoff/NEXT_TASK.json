@@ -2,16 +2,16 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "Q01_PERSONAL_AWAITING_INDEPENDENT_QUALIFICATION_R42",
+  "status": "Q01_PERSONAL_AWAITING_ACTUAL_EXTERNAL_ROLES_R43",
   "current_w07_personal": {
-    "task_id": "DF6-W07-Q01-PERSONAL-CLOSURE-042",
-    "status": "Q01_PERSONAL_SAME_OCCURRENCE_VERIFIED_FORMAL_HOLD",
-    "checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/README.md",
-    "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
-    "product_commit": "348689cf0059befdfc46025b406d692f5a0475ef",
-    "product_branch": "personal/w07-q01-local-occurrence-r42-product",
+    "task_id": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
+    "status": "Q01_EXTERNAL_GATE_INTEGRATED_QUALIFICATION_HOLD",
+    "checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/README.md",
+    "receipt": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+    "product_commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+    "product_branch": "personal/w07-q01-external-role-gate-r43-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Q01 only; real same-attempt local model with separate process, no qualified independent runtime role or adoption",
+    "scope": "Q01 only: external-signature product path integrated, independent operational roles not established",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -19,10 +19,10 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state"
   },
-  "recommended_next": "Q01 only: qualify external-to-candidate authority/custody and observer for one same-attempt run, then present narrow Owner adoption with W07 metrics scope. No other lane, no W08, no E03 transition.",
+  "recommended_next": "Do not add more local loops or APIs. Find legally controlled and validated external-to-candidate authority and observer/custody; confirm isolation and run one new eligible occurrence, then seek formal adoption; if unavailable disclose external eligibility and seek Owner direction.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {

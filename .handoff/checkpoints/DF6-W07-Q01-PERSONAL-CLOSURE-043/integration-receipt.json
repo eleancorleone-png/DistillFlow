@@ -1,0 +1,163 @@
+{
+  "task": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
+  "status": "Q01_EXTERNAL_GATE_INTEGRATED_QUALIFICATION_HOLD",
+  "execution_status": "COMPLETE_BOUNDED_NOT_ACCEPTED",
+  "archive_status_rule": "Only claim archived after fixed refs and exact remote readback. GitHub authorized fallback when AEM atomic archive capability is not verified.",
+  "base_archive": "5ed04949386d4c8869ff7a5196c5c8e1c62c4c04",
+  "base_product": "348689cf0059befdfc46025b406d692f5a0475ef",
+  "product": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+  "product_tree": "3ebde7f427d6a2f98bace5e8276a833ab5e02c7c",
+  "branch": "personal/w07-q01-external-role-gate-r43-product",
+  "files": {
+    "distillflow/_ollama.py": {
+      "git_blob": "ed41b920b7c8fb6ecb79cd3f08ff79976c9a9942",
+      "sha256": "60df61d7f329d2c06596ff46710c6e6e50fd38d72f0573b7d299bb41332a46b6"
+    },
+    "distillflow/local_inference.py": {
+      "git_blob": "bb43c438d193568c0392818b10cc1fc6bb449d49",
+      "sha256": "5332e80a2e98dfba3f811d93ab253c92bf8ce4a0451d38e08e908a52626415de"
+    },
+    "distillflow/r42_local_q01.py": {
+      "git_blob": "ae2dfab955d6bc659473ab4fb20a760f05779415",
+      "sha256": "7982257a7042361af95fcbed067fd11f5a28aa3d81802309b921232deaba2c16"
+    },
+    "distillflow/r43_external_q01.py": {
+      "git_blob": "a006e5939bf789f3f0daea8857d18b83bc8d7a25",
+      "sha256": "e807bb8e29020a77ef82ae9366144a5f049ba8db7a4d6aae3976c50a96b93a71"
+    },
+    "tests/test_r43_external_q01.py": {
+      "git_blob": "d9118d0e90f5512ce7ce4816a1d8f76b3e073adb",
+      "sha256": "be0f98474cb11b4bb21b0cf0b8127bbce355227983f3c6931506602bd3a728c4"
+    },
+    "benchmarks/r34.py": {
+      "git_blob": "3b1f1ff0be5e485ffd2af574be18e979abd82e75",
+      "sha256": "67c46407c44068d7e92aae98b3c027679103e886d14c71ca71a43e87f092c8c6"
+    },
+    "benchmarks/pins/r33/distillflow/_ollama.py": {
+      "git_blob": "bbcc3c1fd85e9db31fffd6d46a208398f892f843",
+      "sha256": "4476d3c7bc984cd1bc335f30a5f568b7872d4cb09687aff2ac6eabb085b54e4b"
+    },
+    "benchmarks/pins/r33/distillflow/_inference_cost.py": {
+      "git_blob": "476a2b45426b081c53a7e18455d17d91daa8372c",
+      "sha256": "339c4c65e3fd47b2658b646a1da138da4eb30e4849b479378731be6d656530ba"
+    },
+    "benchmarks/pins/r33/distillflow/local_inference.py": {
+      "git_blob": "8c2a70b881aeb98a108fbe41e8b8887895c0b3cb",
+      "sha256": "cc912c02871cb1bd6d254053885fbe82e0341e4e081ef65aa2dbdd48649c2c87"
+    }
+  },
+  "formal_state": {
+    "conclusion": "HOLD",
+    "personal_proposal": "DF.W07.Q01.PERSONAL.AUTHORIZED-SEND-EVIDENCE/1.0",
+    "contract_adopted": false,
+    "formal_q01_delta": 0,
+    "formal_w07_delta": 0,
+    "legacy_gate_delta": 0,
+    "others": "unchanged",
+    "w08": false,
+    "e03": false
+  },
+  "actual_work": {
+    "external": "new two-key/two-namespace OpenSSH SSHSIG adapter; prepared proof carried into the actual POST authorization and observed custody, then fresh READBACK and read-only ledger join",
+    "local_post": "live external exchange after model metadata preflight and before actual /api/generate body; signed DENY/stale/cross-role/invalid proof leaves UNKNOWN, no model generation POST and no retry",
+    "system_verifier_sha256": "8ced47c84c0171f3374810229674a3d6579a42388c7c39e7794b8c96c30dcfcc",
+    "new_model_real_runs": 0,
+    "paid_calls": 0,
+    "qualified_live_role_runs": 0,
+    "R42_real_native_same_occurrence": "inherited not re-run",
+    "public_only": true
+  },
+  "regression": {
+    "original_windows_pass": 328,
+    "unique": 308,
+    "R42_multiset_missing": 0,
+    "targeted_pass": 5,
+    "targeted_cold_pass": 10,
+    "unchanged_R42_overlay_blob_checks": 38,
+    "old_native": "inherited unchanged, not rerun",
+    "raw_sha256": {
+      "evidence/r43-targeted.txt": "3d2e38adcfb4f57c295c5e6820b2d4ecfa90a6b0e68b843c74a868779e023beb",
+      "evidence/r43-full.txt": "ea294bb23274681b3be714b6bc1b6890d59ec8fc73409b896b08e20a56f51871"
+    },
+    "failures": {
+      "initial_staging": "ed1ce06d5d451fdb4ae0e1fdaad8e90db2c257d3bcd8ed215e315eba6cf11ea7",
+      "immutable_corpus": "4639be5ec97e0a01c15927a03fbea3b1d8cabe533419c123dcfc7cca1ead5dfd",
+      "causes": [
+        "Combined source staging command exceeded Windows length; early partial-stage tests failed before POST hook installed. Corrections: one source per bounded command, exact finished pins.",
+        "Historical R34 source corpus pinned to old R33 bytes detected real adapter version change. Restored the exact historical sources under an explicit pinned corpus, kept expected digests, routines, oracle and explicit source-root mismatch behavior. Separate reviews repeated old and current paths."
+      ],
+      "cold_setup_only": "Initial alternate cwd yielded subprocess import errors; independent final and full cwd results used correctly."
+    }
+  },
+  "qualification": {
+    "decision": "EXTERNAL_ROLES_NOT_ESTABLISHED_IN_CHECKED_SCOPE",
+    "candidate_role_separation": false,
+    "actual_external_revocation_verified": false,
+    "irreducible": "Candidate-external legal authority controls current grants and revocation, and a separately qualified observer/custodian independently controls raw same-attempt evidence. Then an actual authorized model run and separate explicit Owner scope/adoption decision.",
+    "truth": "Temporary keys, body-level test, trust-on first caller pin, hashes, different processes, and code review do not qualify authority, trusted OS role or actual model evidence.",
+    "plan_binding_limit": "Retains authorized plan commitment in trusted supported path; not independent reconstruction from malicious/synthesized wire. Exchange supplied by deployment must bound its own runtime. No arbitrary Windows administrator or joint-rollback protection."
+  },
+  "sources": {
+    "R42_original": "5ed04949386d4c8869ff7a5196c5c8e1c62c4c04",
+    "R22_no_new_service": "50960c032316fb6c6b6e44405953fbaae2754c13",
+    "R18_role_archived": "f74c584",
+    "AEM_synthetic_limit": "4d5c898f33a87f276412e218b11508a22c24393b",
+    "F": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+    "C": "1f4896a5e58e57109bed3dbbf313bc1cafbee845"
+  },
+  "critique": "Requirement correctly focuses on qualification. Clarify next prompt that real enrolment/custody and current revocation are separate from implementation, and name legitimate external authority/custody if available instead of asking to repeat live calls.",
+  "self": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "score_100": 87.5,
+    "disposition": "CONTINUE"
+  },
+  "cold": {
+    "reviewed_product": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "score_100": 87.5,
+    "prior_rounds": {
+      "R41": 87.5,
+      "R42": 88.75
+    },
+    "disposition": "CONTINUE",
+    "actual_model_effort_quota": "UNVERIFIED",
+    "native_cold": "Original Windows independent 10/10, covering 5 external-role tests and 5 historical R34 tests on final source. Earlier out-of-product cwd gave child import errors under -I; not product evidence. Final full ran from proper product cwd.",
+    "findings": [
+      "Local READ authorization must precede any external exchange; fixed with denied no-contact test.",
+      "Signed PREPARE must be retained and associated with SEND evidence; final requires a PreparedExternal capability and binds its signed record through to custody.",
+      "Both freshness windows must pass before retained SEND attestation; fixed. Attestation is not a POST acknowledgement.",
+      "Plan commitment is retained in the supported trusted product path, not independently reconstructed from arbitrary wire.",
+      "Opt-in R43 doesn't upgrade bare R42 or its legacy evidence; no signature or second process counts as role qualification."
+    ]
+  },
+  "resources": {
+    "root": "integration and Windows verification/atomic archive",
+    "subagents": [
+      "independent strategy/reuse",
+      "verifier technology evidence",
+      "independent code and original-Windows test"
+    ],
+    "Codex": false,
+    "Work": false,
+    "AEM": "prior indexing and bounded trial consulted; no verified authorized atomic interface for this archive, direct GitHub fallback",
+    "verified_quota_or_actual_effort": false
+  }
+}
