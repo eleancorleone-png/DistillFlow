@@ -28,5 +28,6 @@ BOOL df_nc05_authenticated_held_cut_r15(struct r15_cut *out);
 /* Internal, dedicated controller process only. */
 BOOL df_nc05_receive_match_r15(void);
 BOOL df_nc05_refresh_peer_r15(struct r15_peer *out);
-void df_nc05_join_r15(void);
+/* TRUE means coherent local retirement only, never terminal/effect evidence. */
+BOOL df_nc05_join_r15(void);
 #endif

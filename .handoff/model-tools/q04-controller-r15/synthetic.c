@@ -33,6 +33,7 @@ static struct {
     BOOL ready, loan, quarantine;
 } channel;
 static int mode, cuts, marks, rejected, retired, closed, q, returned, reads;
+static int server_retired, server_quarantine;
 static int ep,proc,rd,wr;
 static BOOL current(HANDLE h, ULONGLONG limit)
 {
@@ -46,7 +47,11 @@ BOOL df_nc05_protected_server_snapshot_r1(HANDLE h,ULONGLONG limit,struct df_nc0
     memcpy(p,&original,sizeof original);
     return TRUE;
 }
-void df_nc05_protected_server_retire_r1(BOOL quarantine) { (void)quarantine; }
+void df_nc05_protected_server_retire_r1(BOOL quarantine)
+{
+    ++server_retired;
+    server_quarantine=quarantine;
+}
 struct df_nc05_rx_r1 *df_nc05_rx_claim_connected_r1(ULONGLONG limit)
 {
     assert(channel.ready && !channel.loan);
@@ -128,7 +133,7 @@ BOOL df_nc05_protected_retire_controller_r1(const BYTE ticket[32],BOOL quarantin
 {
     assert(!memcmp(ticket,sample.proof.ticket,32));
     ++retired; closed=done; q=quarantine;
-    return TRUE;
+    return mode!=18; /* Known local effect callback, unknown retirement. */
 }
 int main(int argc,char **argv)
 {
@@ -164,15 +169,16 @@ int main(int argc,char **argv)
     channel.ready=TRUE;
     receive_then_join_r15();
     df_nc05_server_end_r1(channel.quarantine);
-    assert(returned==1 && !channel.loan && channel.quarantine==(mode==16));
+    assert(returned==1 && !channel.loan && channel.quarantine==(mode>=4));
+    assert(server_retired==1 && server_quarantine==(mode>=4));
     if (!rejected && !retired) assert(sqlite3_close(s->ledger)==SQLITE_OK);
     if (retired) assert(closed==TRUE);
-    assert(marks==(mode==0 || mode==13));
+    assert(marks==(mode==0 || mode==13 || mode==18));
     assert(rejected==((mode>=6 && mode<=8) || mode==17));
-    assert(retired==(mode==0 || (mode>=9 && mode<=15)));
-    assert(q==(retired && mode!=0));
+    assert(retired==(mode==0 || (mode>=9 && mode<=15) || mode==18));
+    assert(q==(retired && mode!=0 && mode!=18));
     assert((cuts==0)==((mode>=1 && mode<=4) || mode==16));
-    { int saved=cuts; df_nc05_join_r15();assert(cuts==saved); }
+    { int saved=cuts; assert(df_nc05_join_r15()==FALSE && cuts==saved); }
     puts("R15_SYNTHETIC_HOLD");
     return 0;
 }

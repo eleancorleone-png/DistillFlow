@@ -17,6 +17,9 @@ static void receive_then_join_r15(void)
     if (df_nc05_receive_match_r15() != TRUE) return;
     if (channel.ready || channel.loan || channel.quarantine) return;
     joined_window_r15 = TRUE;
-    df_nc05_join_r15();
+    const BOOL retired = df_nc05_join_r15();
     joined_window_r15 = FALSE;
+    /* Matched transport is not a successful protected handoff. Make the
+     * server retain its loan on any uncertain or denied guard result. */
+    if (retired != TRUE) channel.quarantine = TRUE;
 }

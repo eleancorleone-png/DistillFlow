@@ -193,8 +193,9 @@ def fixture(w,rec):
     cases=["matched","bad_request","post_drift","short_ack","peer_lost","no_cut",
            "bad_binding","wrong_process","wrong_endpoint","ticket_drift","revoked_after_pending",
            "tick_rollback","exclusive_expiry","unknown_disposition","pending","already_consumed",
-           "uncertain_io","issuer_drift"]
+           "uncertain_io","issuer_drift","retire_outcome_unknown"]
     rec["case_final_phases"]={}
+    rec["case_server_retire_fixture"]={}
     for i,name in enumerate(cases):
         run=w/name
         run.mkdir()
@@ -207,13 +208,14 @@ def fixture(w,rec):
             c.execute("INSERT INTO nc05 VALUES(1,?,7,0,?,?,?)",(binding,initial,tick,receipt))
             c.commit()
         require(invoke(run,[str(exe),str(i)]).splitlines()==[b"R15_SYNTHETIC_HOLD"],name)
-        if i in (0,9,11,12,13):
+        if i in (0,9,11,12,13,18):
             initial,tick,receipt="CONSUMED",14,ref["_receipt"](binding,14)
         elif i==10:
             initial="PENDING"
         with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as c:
             require(c.execute("SELECT * FROM nc05").fetchall()==[(1,binding,7,0,initial,tick,receipt)],name)
         rec["case_final_phases"][name]=initial
+        rec["case_server_retire_fixture"][name]="quarantine" if i>=4 else "ordinary_retire"
 
 def main():
     require(len(sys.argv)==2 or (WIN and len(sys.argv)==3),"expected SQLite zip [sodium zip on Windows]")

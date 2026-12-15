@@ -111,12 +111,16 @@ int64_t df_nc05_protected_recheck_slot_r1(const BYTE ticket[32],
     last=c.tick;
     return last;
 }
-void df_nc05_join_r15(void)
+BOOL df_nc05_join_r15(void)
 {
     if (InterlockedCompareExchange(&once,1,0)!=0 ||
         df_nc05_refresh_peer_r15(&peer)!=TRUE || !peer.endpoint ||
-        peer.endpoint==INVALID_HANDLE_VALUE || !peer.deadline) return;
+        peer.endpoint==INVALID_HANDLE_VALUE || !peer.deadline ||
+        g.phase!=G_ENTER) return FALSE;
     inside=TRUE;
     df_nc05_native_attempt_frozen_fixture_once_r1(&peer.reg,&peer.reg.expected);
     inside=FALSE;
+    /* The guard's G_RETIRED requires both the protected retire callback
+     * and local close. Preserve ambiguity if either side did not finish. */
+    return g.phase==G_RETIRED && !slot_owner;
 }
