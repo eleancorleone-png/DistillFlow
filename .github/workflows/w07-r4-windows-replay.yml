@@ -1,4 +1,4 @@
-name: W07 R13 resident SCM full Windows service and independently installed binary candidate
+name: W07 R13 resident SCM full Windows service with pinned phase two verifier and independently installed binary candidate
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -233,5 +233,8 @@ jobs:
           W07_R13_FILE: 5b4bfbca136686f23b2526ea75027f7aecf08025
         shell: pwsh
         run: |
-          python -B -I -S ./archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/run_business_bundle_r13.py --deploy-only
+          $verifier = './archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/run_business_bundle_r13.py'
+          $digest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" $verifier
+          if ($LASTEXITCODE -ne 0 -or $digest -cne '764b2f11df3e649e24c6540e177b3be708f1c8ea42ecaac9fd9a0af47b53c54f') { throw 'SECOND_HOST_VERIFIER_MISMATCH' }
+          python -B -I -S $verifier --deploy-only
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
