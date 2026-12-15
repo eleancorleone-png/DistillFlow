@@ -6,3 +6,10 @@ python -I -B discover_tools.py --registry /absolute/path/to/catalog --capability
 Each query reads current *.tool.json files and verifies the listed package SHA-256. To register a tool, place its frozen ZIP and one manifest (see catalog examples) into the known private catalog; stage elsewhere and atomically replace the manifest when updating. For removals, remove the manifest. Use one active descriptor per ID: duplicates result in CONFLICT instead of auto-upgrading. No background process is needed. The model sees added or removed entries the next time it queries. This does not automatically discover unregistered tools, sync GitHub, or install anything.
 
 Keep catalog under trusted project custody; a package hash matches the descriptor, not provenance. Do not run against mixed-trust or concurrently modified directories other than atomic manifest publication. A verified package is retrievable, not proof that the tool can run in the current environment; verify runtime and authority separately. The reader does not execute, install or authorize any tools. CLI exit 0 means JSON delivered; inspect status per result. Candidate entries do not represent DistillFlow V1 or completed integrations.
+
+## 维护与发现入口（条款 C v2.3）
+
+- 优先使用本注册表和 [AEM 当前项目入口](https://github.com/eleancorleone-png/DistillFlow/blob/aem/repository-index/AEM-INDEX.md) 定位现有工具；先核对实际运行环境、版本和调用能力，不因注册记录存在就推定已安装、可用或获授权。
+- 同一工程轮次新增、更新、替换或退役可复用工具时，更新已有指南或条目：固定源码/包摘要、发现与调用方式、环境/依赖、输入输出/副作用、权限和预算、验证证据、失败与回退方式、当前状态及是否可动用。仅在确有复用价值、现有工具无法覆盖时建设；不另起竞争性目录。
+- Codex、Work、原生子代理、Webhook/API 等工程资源可在 [现行条款 C](../../../../governance/prompt-generation-policy.md) 的常设授权内调度。外部 API 的实际支出占既有累计 100 元额度，不在此注册表记账，不公开凭据或私人端点。
+- 可复用入口示例（尚非工具注册表已登记项）：[Q03-RT 离线复核 CLI 及固定运行说明](https://github.com/eleancorleone-png/DistillFlow/blob/32216c73b6a85b33ffafb045a9e184012ba43123/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json)。它只读已导出的可信本地证据，不启动模型或正式验收，不证明独立保管。
