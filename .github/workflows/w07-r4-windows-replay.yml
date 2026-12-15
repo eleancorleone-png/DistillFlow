@@ -1,4 +1,4 @@
-name: W07 R13 resident SCM full Windows service with pinned phase two verifier and independently installed binary candidate
+name: W07 R15 fixed key-path regression and candidate boundaries
 on:
   push:
     branches: [personal/w07-r4-windows-replay]
@@ -14,8 +14,6 @@ jobs:
       github.run_attempt == 1
     runs-on: windows-2025
     timeout-minutes: 20
-    outputs:
-      bundle_sha: ${{ steps.business_pin.outputs.sha }}
     steps:
       - name: Check out the exact archived replay entry
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -26,13 +24,13 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b57b82e971a0a401fabaa00f03e83e9d6817c60d
+          ref: bd7492da65e0e8e76cc8eea6bcb14d43e5475ef8
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 5b4bfbca136686f23b2526ea75027f7aecf08025
+          ref: 0a609e5611d34e38864b020a61e65300d221607a
           path: file
           persist-credentials: false
       - name: Verify standard Windows host and replay inputs
@@ -46,36 +44,12 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine '958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0') {
+          if ($manifest -ine '6c86b0a48c8bf4c4e9cad00ee80933c603036abe888dfb33c1c12f1917bb4128') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
           [ordered]@{platform=[Environment]::OSVersion.Platform.ToString();runner=$env:RUNNER_ENVIRONMENT;arch=$env:RUNNER_ARCH;manifest=$manifest;acceptance=$false;live_capture=$false} | ConvertTo-Json -Compress
           python -B -I -S ./offline-replay/replay.py --stage-hosted-native
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build and recheck deterministic R13 source-only package
-        id: source_pack
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        shell: pwsh
-        run: |
-          python -B -I -S ./offline-replay/candidate_pack_r13.py --export
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B -I -S ./offline-replay/candidate_pack_r13.py --check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Publish only the verified R13 source ZIP
-        if: ${{ !cancelled() && steps.source_pack.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: W07-R13-verified-source-zip
-          path: w07-r13-candidate-sources.zip
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-      - name: Exercise isolated install, live FILE supervision, health and uninstall
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        shell: pwsh
-        run: |
-          python -B -I -S ./offline-replay/candidate_lifecycle_r13.py --exercise
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the existing unified synthetic replay on Windows
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -95,51 +69,6 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
           cd /d "%GITHUB_WORKSPACE%\r6-native\file" || exit /b 4
           python -B -I -S "personal\w07-q03-file-greenfield-r1\run_file_native_bridge.py" || exit /b 5
-      - name: Exercise native isolated SCM with live FILE readiness and LocalService ACL denial
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
-          if not defined VSROOT exit /b 2
-          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
-          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
-          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-011\service\run_native_service_r11.py" || exit /b 5
-      - name: Regress R12 single-workload SCM and cleanup with current fixed sources
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
-          if not defined VSROOT exit /b 2
-          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
-          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
-          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-012\service\run_business_bundle_r12.py" || exit /b 5
-      - name: Build and run resident FILE and RT with stop and fault verification
-        id: business
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
-          if not defined VSROOT exit /b 2
-          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
-          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
-          python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-013\service\run_business_bundle_r13.py" || exit /b 5
-      - name: Fix the generated binary bundle digest for independent deployment
-        id: business_pin
-        if: ${{ !cancelled() && steps.business.outcome == 'success' }}
-        shell: pwsh
-        run: |
-          $sha = (Get-FileHash -LiteralPath 'w07-r13-windows-fixture.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($sha -cnotmatch '^[a-f0-9]{64}$') { throw 'BAD_BUSINESS_DIGEST' }
-          "sha=$sha" >> $env:GITHUB_OUTPUT
-      - name: Publish tested isolated Windows binary bundle
-        if: ${{ !cancelled() && steps.business_pin.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: W07-R13-Windows-test-bundle
-          path: w07-r13-windows-fixture.zip
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
       - name: Stage the official pinned SQLite amalgamation for the Q01 probe
         id: sqlite_asset
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -206,35 +135,75 @@ jobs:
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --tail-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --owner-fixture || exit /b 5
           python -B -I -S ".handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\replay-compiled-frame.py" --supervised-owner || exit /b 5
-  independent-deploy:
-    needs: replay
-    if: ${{ !cancelled() && needs.replay.outputs.bundle_sha != '' }}
-    runs-on: windows-2025
-    timeout-minutes: 12
-    steps:
-      - name: Check out only the fixed deployment verifier
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          path: archive
-          persist-credentials: false
-          sparse-checkout: |
-            .handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service
-            .handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service
-      - name: Fetch candidate artifact without a DEV or FILE checkout
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: W07-R13-Windows-test-bundle
-          path: incoming
-      - name: Verify and independently operate the exact deployed bundle
-        env:
-          W07_R13_BUNDLE_SHA: ${{ needs.replay.outputs.bundle_sha }}
-          W07_R13_DEV: b57b82e971a0a401fabaa00f03e83e9d6817c60d
-          W07_R13_FILE: 5b4bfbca136686f23b2526ea75027f7aecf08025
+      - name: Verify fixed public libsodium import input for executor link checks
+        id: sodium_asset
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         shell: pwsh
         run: |
-          $verifier = './archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/run_business_bundle_r13.py'
-          $digest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" $verifier
-          if ($LASTEXITCODE -ne 0 -or $digest -cne '764b2f11df3e649e24c6540e177b3be708f1c8ea42ecaac9fd9a0af47b53c54f') { throw 'SECOND_HOST_VERIFIER_MISMATCH' }
-          python -B -I -S $verifier --deploy-only
+          $zip = Join-Path $env:RUNNER_TEMP 'libsodium-1.0.21-msvc.zip'
+          curl.exe --fail --silent --show-error --proto "=https" --tlsv1.2 --max-time 80 --output $zip https://download.libsodium.org/libsodium/releases/libsodium-1.0.21-msvc.zip
+          if ($LASTEXITCODE -ne 0) { throw 'SODIUM_INPUT_DOWNLOAD_FAILED' }
+          $digest = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -cne '0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b') { throw 'SODIUM_ARCHIVE_MISMATCH' }
+          Write-Output "Q04_LIBSODIUM_ARCHIVE_SHA256=$digest"
+      - name: Verify exact Q04 guarded controller and isolated SQLite provider candidate
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && steps.sqlite_asset.outcome == 'success' }}
+        env:
+          W07_SODIUM_OK: ${{ steps.sodium_asset.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          if "%W07_SODIUM_OK%"=="true" (
+            python -B -I -S ".handoff\model-tools\q04-controller-r15\run.py" "%RUNNER_TEMP%\sqlite-amalgamation-3500400.zip" "%RUNNER_TEMP%\libsodium-1.0.21-msvc.zip" || exit /b 5
+          ) else (
+            python -B -I -S ".handoff\model-tools\q04-controller-r15\run.py" "%RUNNER_TEMP%\sqlite-amalgamation-3500400.zip" || exit /b 5
+          ) || exit /b 5
+      - name: Verify FILE native positive terminal candidate without running a writer
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\file" || exit /b 4
+          python -B -I -S "personal\w07-q03-file-greenfield-r1\run_file_positive_r15.py" || exit /b 5
+      - name: Verify raw RT context and terminal candidate on Windows
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%I"
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 -no_logo || exit /b 3
+          cd /d "%GITHUB_WORKSPACE%\r6-native\dev" || exit /b 4
+          pushd "%RUNNER_TEMP%" || exit /b 6
+          cl.exe /nologo /TP /std:c++17 /EHsc /W4 /WX /utf-8 /Fert15.exe "%GITHUB_WORKSPACE%\r6-native\dev\.handoff\checkpoints\DF6-W07-CLOUD-ACCELERATION-002\rt\test-controller-r15.cxx" "%GITHUB_WORKSPACE%\r6-native\dev\.handoff\checkpoints\DF6-W07-CONTROLLED-PROGRESS-008\q03_rt_passive_008.cpp" || exit /b 7
+          rt15.exe || exit /b 5
+      - name: Verify shared retained-slot observation without effects
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        working-directory: r6-native/dev
+        run: |
+          pwsh -NoProfile -NonInteractive -File ./.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015/shared/Test-W07RetainedSlotR15.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Rebuild and verify the fixed R15 source package
+        id: package
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python -B -I -S ./offline-replay/candidate_pack_r15.py --export
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -I -S ./offline-replay/candidate_pack_r15.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish only the R15 verified source package
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W07-R15-verified-source-zip
+          path: w07-r15-candidate-sources.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
