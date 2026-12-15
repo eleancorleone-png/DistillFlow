@@ -1,0 +1,2065 @@
+{
+  "schema": "w07.asset_audit.historical_evidence.v1",
+  "baseline": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+  "evidence_policy": "各文件的 commit/path/blob/摘要定位；源码附录保存细粒度引用，索引不升格证据。头扫描不表示每个 blob 被打开。公开 AEM 记录不是当前重新读取受保护原件。",
+  "refs_enumerated": [
+    {
+      "branch": "aem/repository-automation-r2",
+      "head": "0185f5d68cee90a19789e65a016e272d27478440",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "aem/repository-index",
+      "head": "0865c8525e3bc6fd6477e01dbce15c28e206e917",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "aem/w07-dual-navigation-r1",
+      "head": "db7ba1569db7d18c2d201bd86b3e7e5b403f44b9",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "aem/w07-dual-round2-nav",
+      "head": "86d31d3294b55d58043e0fe82f2e6f20c3a7d192",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dev-handoff",
+      "head": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "docs/aem-register-w07-mainline-final",
+      "head": "17541f3b21c8d5550b57f679414b15505d385c5f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "docs/aem-register-w07-vertical-r1",
+      "head": "64b8735c3163d78b526913150ecb063c2a4b4388",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "docs/aem-register-w07-wread-r1",
+      "head": "1f7425d71bff37cf527be35fac2ca937889c681e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "docs/aem-register-w07-wread-r2",
+      "head": "0d16b367dbf7257d0e85ae2d08d78a72d9546e29",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "docs/aem-register-w07-wread-r3",
+      "head": "5d4448823590c781dcdddc6fea26df32336598b8",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-aem-private-original-r1",
+      "head": "b2997843190133fbd94f5b38a391b73f5e9f601a",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-entry-route-decision-r1",
+      "head": "02b1339ab9ad9ef384862cdedc079fdeba8baaf1",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-fresh-ro-b1-6a0d0533",
+      "head": "b8f4c8f43eced403b471a9f098e368dbd43abf8a",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-native-evidence-intake-r1",
+      "head": "0b5f311c4cac679c0f1558e876d86e2d73600a96",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-at-use-controller-r1",
+      "head": "2ca12bf9017a214956150a3d62506eb1f8093bd7",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-byte-read-client-r2",
+      "head": "3d3ba1e2688f14de62e4ada0ce4e8604f9f50d01",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-controller-rx-r1",
+      "head": "fab55421bf62bb32556cf3ad30fae09bf856371e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-dual-inert-worker-r2",
+      "head": "86d5099cdfb96e0fcc4d4eb74174575ed7cd52e8",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-dual-principal-witness-r1",
+      "head": "4f6dfb81058b89ddcd5f833f3136f9036bfc8559",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-dual-supervisor-r2",
+      "head": "44ad61d34fb39429be7258dd124793ef6a8e5894",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-fixed-entry-r1",
+      "head": "da68d7e177ea1eba33e40e965ac0ec661dd75bd0",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-held-registration-review-r1",
+      "head": "f83e202c2134db92c9066df3ab751e18e66079ce",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-ipc-mode-disposition-r1",
+      "head": "5d530fe23a59fd5706a2788304fc142c457786c4",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-issuer-consume-r1",
+      "head": "1143e4aa11ee3996e2bbf8fce31f967cb645bec4",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-native-byte-transport-witness-r1",
+      "head": "2c2c32dd204ebf83406f5220ed07da0c76e315ed",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-native-fixed-entry-r1",
+      "head": "40d73dc368f9f50c47258c2f3e48586b20083f51",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-native-ipc-client-r1",
+      "head": "6df944b68c53467ee1527ea69675f028879d9c8e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-native-ipc-lender-r1",
+      "head": "d7b2d320873f0bd4827d77e9485177e53957af22",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-native-registration-provider-r1",
+      "head": "c712e799ba48d2bcc38bb40aa8447c0303d2d7d0",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-only-owner-disposition-r1",
+      "head": "de44030ed09687baed3cda8171243d75dbf5d6ea",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-owner-evidence-packet-r1",
+      "head": "7212554b416dfad7b0830096aca773b02bc47743",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-private-observer-bridge-r1",
+      "head": "86a898884ca06a4ace63f987bc53af5316b76f84",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-readiness-kw-r1",
+      "head": "eadba95452273e3f46cb182e6027f8090e1c3764",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-registration-windows-syntax-r1",
+      "head": "359712c4cfd188be25b126cda04b57ad9ba78d16",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-release-selector-r1",
+      "head": "2b47bf00d9cfa698bb127e8c67fa7687af27604e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-server-channel-r1",
+      "head": "37e499a5d21c5489a581e289c2e52990fede116d",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-server-channel-r2",
+      "head": "1ea97b3a6d7716183ab258d2934aab269e05cc4f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-sodium-vendor-verified-r1",
+      "head": "8d6999d3b1436d20c85ddaffd469e05b7b9e19c9",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-synthetic-at-use-fence-r1",
+      "head": "4e31304b82bc31412813c764ebbf08fef2ecb84b",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-nc05-terminal-observer-r1",
+      "head": "c07bef077a80ce4ba600c9e81069d50ed5679729",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-pinned-fixture-r1",
+      "head": "e2f46d6c52985fe044d7f67e94f49ed9e68eab89",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "dot/q04-windows-entry-planner-frozen-incomplete-r1",
+      "head": "7c4f7289c5bdb086f12f3ec1a70c3accbddf7b13",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "experiment/chat-agent-bridge",
+      "head": "cc8dc25b8eabc488523fc61ba6724c98853685ff",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "experiment/chatagent-runtime",
+      "head": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "fix/aem-fetch-w07-mainline-final",
+      "head": "436853c291daf84ce09aed57633fa21a21fa9526",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "history/dot",
+      "head": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "main",
+      "head": "9cb0f4bf9efa957a15e7752eebaccaa26232b702",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/token-and-migration-r1",
+      "head": "c825bfcc982f14bdce28b96cf7bd807f783cb8eb",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-dual-q01-candidate",
+      "head": "5bfeeab32aaeb9bc3cc8ec16f0706c16b236052f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-dual-q04-candidate",
+      "head": "2f056e680a8e6ee81cb1fbc1b7afa7eef0584991",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-dual-r1",
+      "head": "37759239aa53f779fc59505b3b9e35890ac63e58",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-dual-r2",
+      "head": "4f3b60514305a410cb7611b74fee8e375af6739c",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-mainline-final-r1",
+      "head": "27e6076410da9767fa9cbf8561bb30c146528a59",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-q01-q04-r1",
+      "head": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-vertical-r1",
+      "head": "592850b564693c875bd77b595009b8b2afd45621",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-wread-r1",
+      "head": "e292722723481eed87256ed6bf4e2e7c7977c0e9",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-wread-r2",
+      "head": "43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-cloud-wread-r3",
+      "head": "50a2f1608144106efb3581e48c516edb1deacebe",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-dual-q01-reconcile-r2",
+      "head": "dc3ee6fb5c3e7bb0218a8c11fe981fb66020e69f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-dual-q04-role-r2",
+      "head": "82d7c502bc09d3c2b4edc383e5b1dc5821402f8e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q03-file-greenfield-r1",
+      "head": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-cloud-boundary-r2",
+      "head": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-explicit-carrier-r1",
+      "head": "a71ad3d530223b07f367456cef8d6e783e240881",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-k-pr44-adapter-r1",
+      "head": "f6c757ee0e6283c56533a46a93b09ef764243b68",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-k-preclaim-r2",
+      "head": "504ca5e4785e229fb1f479b9b2a0d363cdd2406c",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-native-cancel-r1",
+      "head": "2a40a272f951dd2083785526b94cc96fd92641ea",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-original-readiness-r1",
+      "head": "e63eac10bff775d8dc34de01ae3db1388613ce76",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-provider-link-boundary-r1",
+      "head": "15187ee4a8c68ff52b256c92571cdedb5cc4284e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-q04-w-effect-boundary-r2",
+      "head": "eda58c7040366a3bbb8887db9a3597102526121c",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "personal/w07-r4-windows-replay",
+      "head": "371826f1a70f4ec82759d34f3bebfc440c10ba1f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-k-capture-core-r1",
+      "head": "b749494d43edb3fa932fe8845b869dd8a35f205a",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-nc05-retained-inputs-r1",
+      "head": "edc542dc4211fa0ec52a07011973a028fee151d6",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-nc05-supervisor-association-r1",
+      "head": "291b531e7c0ecbd2b03b1dd9c03b82ec4056d2d2",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-personal-candidate-evidence-r1",
+      "head": "e93c3eb33f88c77a3355fb6260c097b5546a4b66",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-personal-custody-fixtures-ew-r1",
+      "head": "12c5cb4b462308b593fe5852c9864e12d02debca",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-personal-ovl-preflight-r1",
+      "head": "8a2c74c1abd89a6f653e510dec9389c7e7f49442",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-personal-r3-source-recovery-r1",
+      "head": "cd05e7f198c28522c8b2b7ea9d470c435cb69f52",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "q04-personal-runtime-deps-r1",
+      "head": "fbea04536bf28455013d3ee95e407fba9dbc5e5a",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research-papers",
+      "head": "611c174cb5b6b1ae0ac2b59cec09967ff4cc5327",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-cloud-windows-read-r1",
+      "head": "5cf6ed6fedb54e350438da8a4e866cfb811c8674",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-feasibility-redesign-r2",
+      "head": "199e59681cfb90eb4c153d3072ae52920b317912",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-private-lab-pilot-intake-r1",
+      "head": "a7a1ab5005eb7696c16e0a8d70c6df2081e306f5",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-r1",
+      "head": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-r2-bounded-progress",
+      "head": "9966aaa7686a56b98f9301b7846ee3f87c2f94c8",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-read-evidence-pilot-r1",
+      "head": "c4ab5c7cc1dfcfd853aa7534a8085460ce5fe557",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/mita-rekor-checkpoint-screen-r1",
+      "head": "5d95a663292ce80ccfce868f241872f0df71864f",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/q04-expanded-signing-proposal-r1",
+      "head": "724b0f6864eafc490a47f6c82d66ce493db918f7",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "research/q04-formal-eight-domain-r1",
+      "head": "6dd67ed1ea588dba5870d6efc214cc18812ff7ff",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "review/mita-r1-cold",
+      "head": "b172f436477a232f6d2bf52d2390b2959af95a1b",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "vision-archive",
+      "head": "265619c09f51cd823a33ede23add9c126f27b22c",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w06-001",
+      "head": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w06-r1",
+      "head": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w07-q04-cleanup-receipt-r1",
+      "head": "5a62324a60d6a92e208483dafcc6a733815bfa6e",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w07-q04-held-primary-probe-r1",
+      "head": "4cd26306c72bf3c6588817c64d4531196faf37bb",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w07-q04-i1-host-surface-r1",
+      "head": "a3732daf9a80a6cd034200f0e942a88199debad4",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w07-q04-i1-one-role-actual",
+      "head": "ac4bc43bf9f1b9571861eb218f403f7410b03d73",
+      "inspection": "ref_and_local_commit_graph"
+    },
+    {
+      "branch": "w07-q04-identity-evidence-r1",
+      "head": "5bc901de4c541b6bb2ae408e7870c5b6bebef1b4",
+      "inspection": "ref_and_local_commit_graph"
+    }
+  ],
+  "unique_commit_graph_count": 1244,
+  "foundation_and_early_records": [
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "sha256": "05f7c4ce4268dc1811c74b2d3495af488f2eca47338a73ac9685818af2b77f27",
+      "id": "ROOT-R3",
+      "scope": "已回收的准确 R3 YAML；原设计，不代表验收"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+      "git_blob": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+      "sha256": "bfdcc91380d90c3c8bfad545b956b15e92f65d7109e57397a257b0b7cd81196d",
+      "id": "ROOT-R4",
+      "scope": "R4 定向覆盖，不重开 R5"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+      "git_blob": "96ac00580e8f5be194eb11f1e63c9d086caada27",
+      "sha256": "d584b3f15ca993037107bbaa8daa223452b5a5f9ee4d5a762b41ee47b2e0ae88",
+      "id": "ROOT-R4-OWNER",
+      "scope": "Owner 批准的是有界静态合成收敛"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+      "git_blob": "3b817f296596eddc2c6c0e683edb50196006a664",
+      "sha256": "b46c18e9b49bedea1250d12068f28627c00492c64c7272e0ccac962e1387e300",
+      "id": "ROOT-MEASUREMENT-INTEGRATION",
+      "scope": "R3/R4 集成复核静态"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/W07-runtime/qualification_receipt.json",
+      "git_blob": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+      "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65",
+      "id": "ROOT-ORIGINAL-QUALIFICATION",
+      "scope": "原机能力部分通过；不是整路合格或正式证据"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/W07-runtime/execution.json",
+      "git_blob": "845a813b1ef2ec936f408ac39935dc40331e5a4d",
+      "sha256": "2dac7870889eb7fb30e4fa5bb2aab21e29eb795e2b87f3428aa4858e36f0606d",
+      "id": "ROOT-ORIGINAL-EXECUTION",
+      "scope": "早期原机实际 execution 收据"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/W07-runtime/derived/loss.json",
+      "git_blob": "588da022c6626feec40b2d338d9ea3694bd6e59d",
+      "sha256": "682207f9bcb032dd380c0ef999a3126217b32f6e166e7193be4e235bfdf0b408",
+      "id": "ROOT-ORIGINAL-LOSS",
+      "scope": "EventsLost、采集队列与未知分开，非 FILE/RT 资格正计数"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "git_blob": "147d83d662c74668f2ea505699462e225e7d387c",
+      "sha256": "4476b1433beabf629913aa461913474ea1046430f616ecd45b5d5afb339382a1",
+      "id": "ROOT-PERSONAL-BASE",
+      "scope": "个人版入场和分路约束"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+      "git_blob": "f4b75223e9f89e1d6a89a9f9da1cecbf9e84462c",
+      "sha256": "6105b57ad0efa5b1643c02e5f4d6728ec4c57289f632783fbab174a7e1e42519",
+      "id": "ROOT-PERSONAL-DELTA",
+      "scope": "仅替代设计下一步，不改冻结要求"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-PERSONAL-COLD-REVIEW-AND-ARCHIVE-20261214.json",
+      "git_blob": "c1df0d25c8b14e17d5619625f3979f5834405470",
+      "sha256": "964ef0629e578f832faa0e0af9e17f7ae86835b7dedbd9d9b6a608840ab9b531",
+      "id": "ROOT-AEM-INDEX-PRIVATE-READBACK",
+      "scope": "公开索引报告私有五项恢复，不重新抓原件、不求和"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+      "git_blob": "5f09810f0602f08f131375bbe7ce00a798ce2de3",
+      "sha256": "b7b6785c7406a47035070e2f6617cd28f04747b976ab38e76e6f3811cd09dc76",
+      "id": "ROOT-DOT-TAKEOVER",
+      "scope": "初代接续索引至 R13，非证据替代"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json",
+      "git_blob": "40f109825d1fec4f7ff9a3554616733e725518a3",
+      "sha256": "0b1271b627074b150f1a65d5be7114d52ae96ba1969851a06b86e5e4a37070bb",
+      "id": "ROOT-Q04-OWNER",
+      "scope": "Owner NC05-only 当前路线；原 V3 不删"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-HISTORY-CUT-DECISION-20261214.json",
+      "git_blob": "ef0042cb93ddf8c72147dafd73bbd967070d88f2",
+      "sha256": "9c1cf3f7849ffd05a55531bd05dcae42eda897eac6d89dac9a3eabc6433389da",
+      "id": "ROOT-Q04-HISTORY",
+      "scope": "同谱系先证历史，否则保持 UNKNOWN"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json",
+      "git_blob": "51aadfe02a52ea2410ea776d9b59193605425bef",
+      "sha256": "46197c962c8444c543fb0b0c4acd75ccf5005e996f1d3666d509a052f55ea2c8",
+      "id": "ROOT-Q04-AEM-READ",
+      "scope": "公开索引报告四项 AEM 回读，不视为无交集"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002/engineering-receipt.json",
+      "git_blob": "5da86754a603d625c06847d87797d7aaff90820f",
+      "sha256": "700142502b1bfe861f03405f782f31311748ba582a65b3b90baeabf45d0666ae",
+      "id": "ROOT-FILE-BR2",
+      "scope": "三真实端点 NOT_CONFIGURED，封存/读回/验签候选已建"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/engineering-receipt.json",
+      "git_blob": "0eebe324fbb0704e0fdce93c3d6f7af814b9e403",
+      "sha256": "8261069da8da58843024ae0e9b10f87d3d5a4b2925146a065a745785e15843da",
+      "id": "ROOT-FILE-BR4",
+      "scope": "原生三适配与普通账户包，不是角色联调验收"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
+      "git_blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
+      "sha256": "2e4647ea3a15367266994ac796bc5d2b5dec838515632055da73d6678d5e7192",
+      "id": "ROOT-FILE-NATIVE-R2",
+      "scope": "若该路径缺失应由 FILE 详细证据记录替代范围"
+    }
+  ],
+  "first_dot_public_marker_and_rubric": [
+    {
+      "id": "ROOT-DOT-COMMEMORATION",
+      "commit": "968c47b0e7f7ca90e6d7a11231fee92c0c73c904",
+      "path": "history/Dot.md",
+      "git_blob": "a94b96f1a20382b3274801f3aff320a9563cb2bd",
+      "scope": "公开纪念及退役标记；非技术封存整包"
+    },
+    {
+      "id": "ROOT-LIFECYCLE",
+      "commit": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+      "git_blob": "f9d42e8a0bce5f78276480dcaa3f42b9fbe9e0b6",
+      "scope": "固定条款 A/B"
+    }
+  ],
+  "verified_public_AEM_indexes": [
+    {
+      "id": "ROOT-AEM-PUBLIC-REGISTER",
+      "branch": "aem/repository-index",
+      "path": "repository-index.json",
+      "git_blob": "f9da9fc6d8e68ce7e410572968c294989442f330",
+      "scope": "公开核实索引；不打开私有原件",
+      "commit": "0865c8525e3bc6fd6477e01dbce15c28e206e917"
+    },
+    {
+      "id": "ROOT-AEM-PUBLIC-GUIDE",
+      "branch": "aem/repository-index",
+      "path": "AEM-INDEX.md",
+      "git_blob": "25b61bd1d0dc8e0ac283f610847ba348477ea58c",
+      "scope": "公开导航，不是执行凭据",
+      "commit": "0865c8525e3bc6fd6477e01dbce15c28e206e917"
+    },
+    {
+      "id": "ROOT-W07-PRIVATE-PACKAGE-INDEX",
+      "commit": "27e6076410da9767fa9cbf8561bb30c146528a59",
+      "path": "personal/w07-cloud-mainline-final-r1/package-receipt.json",
+      "git_blob": "5b2ad4a0f9527be5ae83bbe8e6047024c7032aca",
+      "saved_sha256": "84161765cb9fea1be75ca22a2fe511049e59d104ceece8923d7d8b849e488b48",
+      "scope": "172 件私有包登记和公开 Windows 对照；未读取私包"
+    }
+  ],
+  "second_Dot_earliest_A1": [
+    {
+      "id": "ROOT-R01-TERMINAL",
+      "commit": "11b024b3da7465668a1ccba80f0cd5c0aac17361",
+      "path": "personal/w07-q03-file-greenfield-r1/file-terminal-scope-fixture-receipt.json",
+      "git_blob": "5c1a63a16d1aad1e3fe47f872d1bf94a28b7cd3a",
+      "scope": "A1 限定终态离线回执"
+    },
+    {
+      "id": "ROOT-R01-A1",
+      "commit": "0034bf386b3c6774bb5ac50e98689e551030f949",
+      "path": "personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json",
+      "git_blob": "212a6503e33f6da69df71e1b65b2cd563580ab67",
+      "scope": "A1 机器回执，不代表真实权限或 R1 Windows 执行"
+    }
+  ],
+  "archived_rounds_r2_to_r13": [
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json",
+      "git_blob": "4268a05b5ccd87fef318f8d1b00e6e4a6f63dc2d",
+      "sha256": "fcef8ba1bda25a7b4dc3f94e81affd2fb88f2d610f7805a567414e4df56c7e59",
+      "id": "ROOT-R02",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "task",
+        "acceptance_items_closed",
+        "windows_original_connected",
+        "production_endpoints_configured_this_run",
+        "live_slot_modified",
+        "etw_started",
+        "source_refs",
+        "intermediate_q01_q02_rt_commit",
+        "intermediate_q04_pair_commit",
+        "published_source_replay",
+        "requested_subagents",
+        "fixture_checks_before_execution",
+        "independent_review",
+        "archived_replay_input_sha256",
+        "remaining",
+        "prior_file_custody_receipt_commit",
+        "updated_file_custody_fixture_ed25519_passed_on_linux"
+      ],
+      "last_change_in_current_history": "cf57bffb7799782c42df0eac986320797ed5ec27",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json",
+      "git_blob": "ef31d41e25a097f6c233224817f2f82156c8046d",
+      "sha256": "c08fa6d9c8ab0fe6b8051be033ef4f9d3b8d4a569b8916bc2a0e4ee2ca22d711",
+      "id": "ROOT-R03",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "task",
+        "source_refs",
+        "published_source_replay",
+        "lanes",
+        "rt_cross_language",
+        "rt_win64_cloud_cross_build",
+        "source_replay_artifact_sha256",
+        "subagents",
+        "personal_acceptance",
+        "acceptance_items_closed",
+        "original_windows_run",
+        "real_etw_started",
+        "real_slot_touched",
+        "next_cloud_if_inputs_available",
+        "windows_step",
+        "q01_q02_rt_source_commit",
+        "runner_defects_resolved",
+        "reviewed_additional_linux_checks",
+        "independent_final_replay"
+      ],
+      "last_change_in_current_history": "1a1b16be7c71da2ed614941518c9195bfca3f297",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004/windows-hosted-receipt.json",
+      "git_blob": "65ef5bf9de70f27d5030730c0ea3853c613fe611",
+      "sha256": "b93c731ad640b0d1268e1bebebd50c42ea9b817d2db7334bcae2bebe44c93cc5",
+      "id": "ROOT-R04",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "task",
+        "environment",
+        "first_run",
+        "final_run",
+        "evidence_scope",
+        "checked_scope",
+        "implemented",
+        "synthetic_verified",
+        "native_windows_hosted_verified",
+        "original_windows_verified",
+        "accepted",
+        "acceptance_items_closed",
+        "real_etw_started",
+        "real_original_accessed",
+        "live_slot_touched",
+        "production_deployed",
+        "independent_review",
+        "remaining",
+        "migration",
+        "subagents"
+      ],
+      "last_change_in_current_history": "85f48ce20a658c6bf264201d22c3769a9f045e8e",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005/windows-integration-receipt.json",
+      "git_blob": "2fe8e4e5b467feaab6c42bde5dc65b0a67c612a3",
+      "sha256": "36a37660cbd68b3979245957fd911d1bf96c1825a835cd881e0d8c83ed0f5e38",
+      "id": "ROOT-R05",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "task",
+        "baseline_archive",
+        "source_refs",
+        "run",
+        "platform",
+        "fixed_source_manifest_sha256",
+        "source_probe_lf_sha256",
+        "linux_isolated_replay",
+        "status",
+        "increment",
+        "subagents",
+        "independent_scope",
+        "remaining_original_or_separate_authority"
+      ],
+      "last_change_in_current_history": "3bdd79047b08879aca2e72248c7c600cc2acf863",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006/windows-integration-receipt.json",
+      "git_blob": "6a4e46e68298637b4f9fe90ff089e259964ea46f",
+      "sha256": "54eae14d8af592ea93f950f44f063f1c838b859974b25befa5241ee9206c6e92",
+      "id": "ROOT-R06",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "task",
+        "predecessor_archive",
+        "source_refs",
+        "workflow",
+        "platform",
+        "verification_by_lane",
+        "acceptance_items_closed",
+        "original_resources_accessed",
+        "actual_etw_started",
+        "production_slots_changed",
+        "windows_synthetic_log_json",
+        "linux_synthetic_replay",
+        "independent_review",
+        "subagents",
+        "decision",
+        "product_fully_ready",
+        "product_next"
+      ],
+      "last_change_in_current_history": "5260659b54f29c0e513d0d523dacbac4ce9b2c12",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json",
+      "git_blob": "ed29b7ed8e62086a977d56e532934126a5bac77f",
+      "sha256": "dc0c1f247411c524e0ffebaecf5ea627a7cd6e5bc959773ad348b6f12d40ce7b",
+      "id": "ROOT-R07",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agents",
+        "evidence",
+        "github_actions",
+        "independent_review",
+        "linux",
+        "manifest_sha256",
+        "r6_inherited",
+        "sources",
+        "task",
+        "windows",
+        "windows_workflow_commit"
+      ],
+      "last_change_in_current_history": "a8f8bea67d37f9bf80b7bcf5a44ef9d2e560e4bd",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json",
+      "git_blob": "f1d50b10e129b35821899b0df0b9257c704bf7be",
+      "sha256": "3e29e50c977728f619a9d4d358594806cc4caffa65d0d18364848865e5e64342",
+      "id": "ROOT-R08",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agent_request",
+        "evidence_levels",
+        "lifecycle",
+        "linux_original_json",
+        "manifest_sha256",
+        "r7_inherited",
+        "source_revisions",
+        "task",
+        "windows_original_json",
+        "workflow"
+      ],
+      "last_change_in_current_history": "909f75d19dc4b1401b400a388626678fe732bbd9",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json",
+      "git_blob": "d653c55d11fd59ed9c60296f17c7b4b063464742",
+      "sha256": "6b4bdbc5b435fa33a56e4a7dbadbd6eb9f5dc6512154af2a3e104e223a27f701",
+      "id": "ROOT-R09",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agent_request",
+        "evidence_levels",
+        "lifecycle",
+        "linux_original_json",
+        "linux_source_package_supplement",
+        "manifest_sha256",
+        "r8_inherited",
+        "source_revisions",
+        "task",
+        "windows_original_json",
+        "workflow"
+      ],
+      "last_change_in_current_history": "4779c04111b7f3296586b7b809059d9cfbc4f3e0",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json",
+      "git_blob": "cd5d1c0b8e4612c516287ef3bdab47faa70a1fee",
+      "sha256": "6d95e0d00c0c2e42a6710dc269e3171915304797640c5040c35d71a9fb9cb59b",
+      "id": "ROOT-R10",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agent_request",
+        "evidence_levels",
+        "inherited_dev",
+        "lifecycle",
+        "lifecycle_entry_sha256",
+        "linux_individual_cli",
+        "linux_original_json",
+        "manifest_sha256",
+        "r9_count_correction",
+        "source_revisions",
+        "task",
+        "windows_original_json",
+        "workflow"
+      ],
+      "last_change_in_current_history": "3017d596d44de8d5db6a98054c1b2ca0c0a4dbc7",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json",
+      "git_blob": "389e61ea7eea6269cb2b5c1e95a977b38554a054",
+      "sha256": "1828e40c2408088abf82cd3e408ac0f38743139c796cefc047f018abf9305567",
+      "id": "ROOT-R11",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agent_request",
+        "artifact",
+        "evidence",
+        "inherited",
+        "linux_raw_json",
+        "manifest_sha256",
+        "rt_remediation",
+        "source_pins",
+        "task",
+        "windows_workflows"
+      ],
+      "last_change_in_current_history": "73070bd4ca8de7c0953c4f41fe052167ed6425bd",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json",
+      "git_blob": "aa02977dfc38971c7347cce51ae3ec1cd620e597",
+      "sha256": "e09d29457d26e64408fe7bb2047b80ce1e0223b34c34dc27017fa0b9bdd0690d",
+      "id": "ROOT-R12",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "agent",
+        "base",
+        "linux",
+        "manifest_sha256",
+        "pins",
+        "r11_important_history",
+        "runtime_binary_sha256",
+        "source_zip_sha256",
+        "status",
+        "task",
+        "windows",
+        "windows_binary_bundle_sha256"
+      ],
+      "last_change_in_current_history": "24ae28f676848ba85a80840496780e33e4f22038",
+      "readback_mode": "public_receipt_bytes_and_json_direct"
+    },
+    {
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json",
+      "git_blob": "962b0d90ee60f4dd4c6464a06c9ba8cfe3883ee0",
+      "sha256": "3d4628fdbdec4d00b3057aa8ecd9270acabfce2f62105c007f30a20d595951b2",
+      "id": "ROOT-R13",
+      "scope": "实际机器回执；不等同合格验收",
+      "machine_receipt_fields": [
+        "acceptance",
+        "agent",
+        "baseline",
+        "during_development",
+        "fixed_sources",
+        "linux",
+        "manifest_sha256",
+        "review",
+        "round",
+        "scope",
+        "source_zip_sha256",
+        "windows",
+        "windows_predecessor_runs"
+      ],
+      "last_change_in_current_history": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "readback_mode": "full_raw_public_receipt_read"
+    }
+  ],
+  "actions_run_job_direct_metadata": [
+    {
+      "run_id": 49164279729,
+      "jobs": [
+        {
+          "id": 151240068994,
+          "name": "handoff",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 6
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164279729/job/151240068994"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49164279729"
+    },
+    {
+      "run_id": 49399767673,
+      "jobs": [
+        {
+          "id": 152046067095,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 13
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49399767673/job/152046067095"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49399767673"
+    },
+    {
+      "run_id": 49402044180,
+      "jobs": [
+        {
+          "id": 152054205114,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 14
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49402044180/job/152054205114"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49402044180"
+    },
+    {
+      "run_id": 49404784046,
+      "jobs": [
+        {
+          "id": 152063923062,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 16
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49404784046/job/152063923062"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49404784046"
+    },
+    {
+      "run_id": 49407910503,
+      "jobs": [
+        {
+          "id": 152074987168,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 14
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49407910503/job/152074987168"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49407910503"
+    },
+    {
+      "run_id": 49410270376,
+      "jobs": [
+        {
+          "id": 152083306716,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 15
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49410270376/job/152083306716"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49410270376"
+    },
+    {
+      "run_id": 49412526964,
+      "jobs": [
+        {
+          "id": 152091386993,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 15
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49412526964/job/152091386993"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49412526964"
+    },
+    {
+      "run_id": 49416044677,
+      "jobs": [
+        {
+          "id": 152103726963,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 23
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49416044677/job/152103726963"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49416044677"
+    },
+    {
+      "run_id": 49418266302,
+      "jobs": [
+        {
+          "id": 152111527219,
+          "name": "native-scm",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 7
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49418266302/job/152111527219"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49418266302"
+    },
+    {
+      "run_id": 49418944236,
+      "jobs": [
+        {
+          "id": 152113929955,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "failure",
+          "step_counts": {
+            "success": 19,
+            "failure": 1
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49418944236/job/152113929955"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49418944236"
+    },
+    {
+      "run_id": 49419803668,
+      "jobs": [
+        {
+          "id": 152116930727,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 12
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49419803668/job/152116930727"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49419803668"
+    },
+    {
+      "run_id": 49422919946,
+      "jobs": [
+        {
+          "id": 152127726716,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 24
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49422919946/job/152127726716"
+        },
+        {
+          "id": 152129524823,
+          "name": "independent-deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 6
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49422919946/job/152129524823"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49422919946"
+    },
+    {
+      "run_id": 49505605880,
+      "jobs": [
+        {
+          "id": 152406852720,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "failure",
+          "step_counts": {
+            "success": 22,
+            "failure": 1,
+            "skipped": 2
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49505605880/job/152406852720"
+        },
+        {
+          "id": 152408529641,
+          "name": "independent-deploy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49505605880/job/152408529641"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49505605880"
+    },
+    {
+      "run_id": 49506077640,
+      "jobs": [
+        {
+          "id": 152408474532,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "failure",
+          "step_counts": {
+            "success": 22,
+            "failure": 1,
+            "skipped": 2
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506077640/job/152408474532"
+        },
+        {
+          "id": 152410245977,
+          "name": "independent-deploy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506077640/job/152410245977"
+        }
+      ],
+      "raw_log_r14_direct_root": false,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506077640"
+    },
+    {
+      "run_id": 49506348341,
+      "jobs": [
+        {
+          "id": 152409411563,
+          "name": "replay",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 25
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152409411563"
+        },
+        {
+          "id": 152412742385,
+          "name": "independent-deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "step_counts": {
+            "success": 6
+          },
+          "job_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152412742385"
+        }
+      ],
+      "raw_log_r14_direct_root": true,
+      "run_url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341"
+    }
+  ],
+  "r13_direct_original_Actions_log_recheck": {
+    "main_job": 152409411563,
+    "independent_job": 152412742385,
+    "raw_json_lines": {
+      "152409411563": 19,
+      "152412742385": 1
+    },
+    "scope": "重新直接读取原日志；同一二进制摘要与持续隔离业务范围，无原机/正式验收",
+    "matches_structured_archive": true,
+    "canonical_json_sha256": "9f7381e23537ede41cd1d1f1c8ca8da64a85aef5c1aaf36d8bac84172d365b71"
+  },
+  "lane_evidence_dictionary": {
+    "Q01": "lanes/Q01.json#evidence",
+    "Q02": "lanes/Q02.json#evidence",
+    "FILE": "lanes/FILE.json#evidence",
+    "RT": "lanes/RT.json#evidence",
+    "Q04": "lanes/Q04.json#evidence",
+    "INFRA": "lanes/INFRA.json#evidence",
+    "FROZEN": "lanes/FROZEN.json#evidence"
+  },
+  "history_limits": [
+    "私有 AEM 库和临时原机保护库不重新读取",
+    "初代公开纪念和可追溯的最后工程交接回执已索引，未核实独立的退役完整包或私人遗言",
+    "旧宿主原始证据仅公开脱敏记录可核；无当前原机可见性、无全谱系否定结论"
+  ],
+  "lane_evidence_ids": {
+    "FILE": [
+      "FE-R3",
+      "FE-QUAL",
+      "FE-GATES",
+      "FE-PERSONAL",
+      "FE-IR",
+      "FE-DU",
+      "FE-CC",
+      "FE-LOCK",
+      "FE-H2",
+      "FE-H4",
+      "FE-H6",
+      "FE-H7",
+      "FE-H8",
+      "FE-H9",
+      "FE-H10",
+      "FE-H11",
+      "FE-H12",
+      "FE-H13",
+      "FE-H14",
+      "FE-H15",
+      "FE-NC",
+      "FE-RC",
+      "FE-COLD",
+      "FE-E1",
+      "FE-E1S",
+      "FE-E2",
+      "FE-E2S",
+      "FE-E2N",
+      "FE-E3",
+      "FE-E3S",
+      "FE-E3J",
+      "FE-DSP",
+      "FE-H1",
+      "FE-DOC",
+      "FE-P5",
+      "FE-P6",
+      "FE-P7",
+      "FE-P8",
+      "FE-B1",
+      "FE-B2",
+      "FE-B3",
+      "FE-B4",
+      "FE-CAR",
+      "FE-KEEP",
+      "FE-SEAL",
+      "FE-READ",
+      "FE-VERIFY",
+      "FE-DB",
+      "FE-PORT",
+      "FE-SLOT",
+      "FE-NEW",
+      "FE-MIG",
+      "FE-OLD",
+      "FE-RUN",
+      "FE-HAND",
+      "FE-WR",
+      "FE-RR",
+      "FE-V2",
+      "FE-RDR",
+      "FE-CAP",
+      "FE-END",
+      "FE-COMM",
+      "FE-SINGLE",
+      "FE-SPR",
+      "FE-ASM",
+      "FE-W1",
+      "FE-W2",
+      "FE-MODE",
+      "FE-JOIN",
+      "FE-W3",
+      "FE-BIND",
+      "FE-NO1",
+      "FE-NO2",
+      "FE-TEST",
+      "FE-SET",
+      "FE-ETW",
+      "FE-SACL",
+      "FE-REC",
+      "FE-CPP",
+      "FE-NAT",
+      "FE-CTRL",
+      "FE-CS",
+      "FE-INSPECT",
+      "FE-RID",
+      "FE-LEND",
+      "FE-SCM",
+      "FE-CUT",
+      "FE-PARK",
+      "FE-SUC",
+      "FE-BORR",
+      "FE-RES",
+      "FE-LEASE",
+      "FE-BROKER",
+      "FE-ORIG",
+      "FE-GR",
+      "FE-REV",
+      "FE-TX",
+      "FE-FX",
+      "FE-LIFT",
+      "FE-TERM",
+      "FE-TS",
+      "FE-CL01",
+      "FE-CUST",
+      "FE-BRIDGE",
+      "FE-ABI",
+      "FE-STUB",
+      "FE-PATCH",
+      "FE-RUNNER",
+      "FE-ASM7",
+      "FE-SIGN",
+      "FE-REREAD",
+      "FE-SUP",
+      "FE-ID",
+      "FE-LOCAL",
+      "FE-ONE",
+      "FE-CL02",
+      "FE-CL03",
+      "FE-CL04",
+      "FE-CL05",
+      "FE-CL06",
+      "FE-CL07",
+      "FE-CL08",
+      "FE-CL09",
+      "FE-CL10",
+      "FE-CL11",
+      "FE-CL12",
+      "FE-CL13",
+      "FE-MF",
+      "FE-SR12",
+      "FE-SR13",
+      "FE-SCM13"
+    ],
+    "Q01": [
+      "Q01-E-R3",
+      "Q01-E-R4",
+      "Q01-E-QUAL",
+      "Q01-E-QCTX",
+      "Q01-E-REG",
+      "Q01-E-ENROLL",
+      "Q01-E-DEC",
+      "Q01-E-G0",
+      "Q01-E-G1",
+      "Q01-E-GEN",
+      "Q01-E-G3",
+      "Q01-E-G4",
+      "Q01-E-G5",
+      "Q01-E-G6a",
+      "Q01-E-G6",
+      "Q01-E-G7",
+      "Q01-E-G8",
+      "Q01-E-G9",
+      "Q01-E-G10",
+      "Q01-E-G11",
+      "Q01-E-G12",
+      "Q01-E-G13",
+      "Q01-E-G14",
+      "Q01-E-G15",
+      "Q01-E-G1617",
+      "Q01-E-G18",
+      "Q01-E-G20",
+      "Q01-E-COFF",
+      "Q01-E-QWEN",
+      "Q01-E-TEMPLATE",
+      "Q01-E-GO",
+      "Q01-E-VECTOR",
+      "Q01-E-PREVIEW",
+      "Q01-E-TR1",
+      "Q01-E-TR2",
+      "Q01-E-TR21",
+      "Q01-E-TCAP",
+      "Q01-E-TOLD",
+      "Q01-E-PERSON",
+      "Q01-E-ORIG",
+      "Q01-E-FIX",
+      "Q01-E-SYN",
+      "Q01-E-R3a",
+      "Q01-E-R4a",
+      "Q01-E-R4b",
+      "Q01-E-P1",
+      "Q01-E-P1src",
+      "Q01-E-D1",
+      "Q01-E-D1r",
+      "Q01-E-D2",
+      "Q01-E-D2r",
+      "Q01-E-DD",
+      "Q01-E-FIELD",
+      "Q01-E-COLD",
+      "Q01-E-GATED",
+      "Q01-E-GIR",
+      "Q01-E-MISSING",
+      "Q01-E-BOOL",
+      "Q01-E-PORT",
+      "Q01-E-Q15",
+      "Q01-E-HDR",
+      "Q01-E-FIVE",
+      "Q01-E-SYN3",
+      "Q01-E-OBJ3",
+      "Q01-E-CRT",
+      "Q01-E-CLAIM",
+      "Q01-E-SQL",
+      "Q01-E-CMP",
+      "Q01-E-BR4",
+      "Q01-E-BASE",
+      "Q01-E-MNF",
+      "Q01-E-CP1",
+      "Q01-E-CP4",
+      "Q01-E-CP5",
+      "Q01-E-CP6",
+      "Q01-E-CP7",
+      "Q01-E-CP8",
+      "Q01-E-BOUND",
+      "Q01-E-T1",
+      "Q01-E-T2",
+      "Q01-E-NEW",
+      "Q01-E-J1",
+      "Q01-E-J1W",
+      "Q01-E-JT",
+      "Q01-E-JTW",
+      "Q01-E-JOIN",
+      "Q01-E-JOINW",
+      "Q01-E-JOINB",
+      "Q01-E-JOING",
+      "Q01-E-JOINC",
+      "Q01-E-TS",
+      "Q01-E-TSW",
+      "Q01-E-TSC",
+      "Q01-E-N1",
+      "Q01-E-N2",
+      "Q01-E-N2src",
+      "Q01-E-NJ",
+      "Q01-E-NR",
+      "Q01-E-NI",
+      "Q01-E-DUAL",
+      "Q01-E-DUALP",
+      "Q01-E-DUALR",
+      "Q01-E-DB1",
+      "Q01-E-SEAL",
+      "Q01-E-DB2",
+      "Q01-E-DB2L",
+      "Q01-E-DB2W",
+      "Q01-E-HELD",
+      "Q01-E-HELDW",
+      "Q01-E-HELDR",
+      "Q01-E-VERT",
+      "Q01-E-WR",
+      "Q01-E-WIRE",
+      "Q01-E-WIREL",
+      "Q01-E-RET",
+      "Q01-E-FLOW",
+      "Q01-E-R01",
+      "Q01-E-R02",
+      "Q01-E-R03",
+      "Q01-E-R04",
+      "Q01-E-R05",
+      "Q01-E-R06",
+      "Q01-E-R07",
+      "Q01-E-R08",
+      "Q01-E-R09",
+      "Q01-E-R10",
+      "Q01-E-R11",
+      "Q01-E-R12",
+      "Q01-E-R13",
+      "Q01-E-q01_candidate_factory",
+      "Q01-E-q01_read_vfs",
+      "Q01-E-q01_reader_owner",
+      "Q01-E-q01_terminal_candidate",
+      "Q01-E-run_sqlite_same_open",
+      "Q01-E-run_windows_clock_window",
+      "Q01-E-sqlite_same_open",
+      "Q01-E-terminal_intake",
+      "Q01-E-terminal_observation",
+      "Q01-E-terminal_pair",
+      "Q01-E-terminal_window",
+      "Q01-E-test_q01_candidate_factory",
+      "Q01-E-test_sqlite_same_open",
+      "Q01-E-test_terminal_observation",
+      "Q01-E-test_terminal_pair",
+      "Q01-E-test_terminal_window",
+      "Q01-E-IDX145",
+      "Q01-E-IDX146",
+      "Q01-E-IDX147",
+      "Q01-E-IDX148",
+      "Q01-E-IDX149",
+      "Q01-E-IDX150",
+      "Q01-E-IDX151",
+      "Q01-E-IDX152",
+      "Q01-E-IDX153",
+      "Q01-E-IDX154",
+      "Q01-E-IDX155",
+      "Q01-E-IDX156",
+      "Q01-E-IDX157",
+      "Q01-E-IDX158",
+      "Q01-E-IDX159",
+      "Q01-E-IDX160",
+      "Q01-E-IDX161",
+      "Q01-E-IDX162",
+      "Q01-E-IDX163",
+      "Q01-E-IDX164",
+      "Q01-E-IDX165"
+    ],
+    "Q02": [
+      "E-Q02-FROZEN",
+      "E-Q02-EARLY",
+      "E-Q02-GUEST",
+      "E-Q02-PARENT",
+      "E-Q02-CTL",
+      "E-Q02-SCM",
+      "E-Q02-HOST",
+      "E-Q02-F0",
+      "E-Q02-CAP",
+      "E-Q02-LINK",
+      "E-Q02-BR",
+      "E-Q02-OLDWIN",
+      "E-Q02-OLDSDK",
+      "E-Q02-OLDROUTE",
+      "E-Q02-SLOT",
+      "E-Q02-PINS",
+      "E-Q02-SRC",
+      "E-Q02-J151189090686",
+      "E-Q02-J151191644032",
+      "E-Q02-J151193174731",
+      "E-Q02-J151199883672",
+      "E-Q02-J151194432148",
+      "E-Q02-J151207722905",
+      "E-Q02-J151211251843",
+      "E-Q02-J151215782941",
+      "E-Q02-J152409411563",
+      "E-Q02-R02",
+      "E-Q02-R03",
+      "E-Q02-R04",
+      "E-Q02-R05",
+      "E-Q02-R06",
+      "E-Q02-R07",
+      "E-Q02-R08",
+      "E-Q02-R09",
+      "E-Q02-R10",
+      "E-Q02-R11",
+      "E-Q02-R12",
+      "E-Q02-R13"
+    ],
+    "RT": [
+      "RT-E-FR-01",
+      "RT-E-FR-02",
+      "RT-E-FR-03",
+      "RT-E-FR-04",
+      "RT-E-FR-05",
+      "RT-E-FR-06",
+      "RT-E-FR-07",
+      "RT-E-O-01",
+      "RT-E-O-02",
+      "RT-E-O-03",
+      "RT-E-O-04",
+      "RT-E-O-05",
+      "RT-E-O-06",
+      "RT-E-O-07",
+      "RT-E-TU-01",
+      "RT-E-TU-02",
+      "RT-E-TU-03",
+      "RT-E-TU-04",
+      "RT-E-TU-05",
+      "RT-E-GU-01",
+      "RT-E-GU-02",
+      "RT-E-GU-03",
+      "RT-E-GU-04",
+      "RT-E-GU-05",
+      "RT-E-C-01",
+      "RT-E-C-02",
+      "RT-E-C-03",
+      "RT-E-C-04",
+      "RT-E-C-05",
+      "RT-E-C-06",
+      "RT-E-C-07",
+      "RT-E-C-08",
+      "RT-E-C-09",
+      "RT-E-SB-01",
+      "RT-E-SB-02",
+      "RT-E-SB-03",
+      "RT-E-SB-04",
+      "RT-E-SB-05",
+      "RT-E-SB-06",
+      "RT-E-ROLE-01",
+      "RT-E-ROLE-02",
+      "RT-E-ROLE-03",
+      "RT-E-ROLE-04",
+      "RT-E-ROLE-05",
+      "RT-E-ING-01",
+      "RT-E-ING-02",
+      "RT-E-ING-03",
+      "RT-E-ING-04",
+      "RT-E-ING-05",
+      "RT-E-ING-06",
+      "RT-E-F2-01",
+      "RT-E-F2-02",
+      "RT-E-F2-03",
+      "RT-E-F2-04",
+      "RT-E-F2-05",
+      "RT-E-DRAIN-01",
+      "RT-E-DRAIN-02",
+      "RT-E-DRAIN-03",
+      "RT-E-DRAIN-04",
+      "RT-E-DRAIN-05",
+      "RT-E-T-01",
+      "RT-E-T-02",
+      "RT-E-T-03",
+      "RT-E-T-04",
+      "RT-E-T-05",
+      "RT-E-T-06",
+      "RT-E-T-07",
+      "RT-E-T-08",
+      "RT-E-WIN-01",
+      "RT-E-WIN-02",
+      "RT-E-WIN-03",
+      "RT-E-WIN-04",
+      "RT-E-ABI-01",
+      "RT-E-ABI-02",
+      "RT-E-ABI-03",
+      "RT-E-ABI-04",
+      "RT-E-PAIR-01",
+      "RT-E-PAIR-02",
+      "RT-E-PAIR-03",
+      "RT-E-PAIR-04",
+      "RT-E-PAIR-05",
+      "RT-E-PAIR-06",
+      "RT-E-PAIR-07",
+      "RT-E-ZERO-01",
+      "RT-E-ZERO-02",
+      "RT-E-ZERO-03",
+      "RT-E-ZERO-04",
+      "RT-E-CARD-01",
+      "RT-E-CARD-02",
+      "RT-E-CARD-03",
+      "RT-E-CARD-04",
+      "RT-E-CARD-05",
+      "RT-E-EDGE-01",
+      "RT-E-EDGE-02",
+      "RT-E-EDGE-03",
+      "RT-E-EDGE-04",
+      "RT-E-EDGE-05",
+      "RT-E-EDGE-06",
+      "RT-E-EDGE-07",
+      "RT-E-EDGE-08",
+      "RT-E-EDGE-09",
+      "RT-E-008-01",
+      "RT-E-008-02",
+      "RT-E-008-03",
+      "RT-E-008-04",
+      "RT-E-008-05",
+      "RT-E-SLOT-01",
+      "RT-E-SLOT-02",
+      "RT-E-SLOT-03",
+      "RT-E-SLOT-04",
+      "RT-E-LOCK-01",
+      "RT-E-LOCK-02",
+      "RT-E-LOCK-03",
+      "RT-E-PROJ-01",
+      "RT-E-PROJ-02",
+      "RT-E-PROJ-03",
+      "RT-E-PROJ-04",
+      "RT-E-PROJ-05",
+      "RT-E-PROJ-06",
+      "RT-E-LIFE-01",
+      "RT-E-LIFE-02",
+      "RT-E-LIFE-03",
+      "RT-E-LIFE-04",
+      "RT-E-LIFE-05",
+      "RT-E-LIFE-06",
+      "RT-E-SCM-01",
+      "RT-E-SCM-02",
+      "RT-E-SCM-03",
+      "RT-E-IDX-01",
+      "RT-E-IDX-02",
+      "RT-E-IDX-03",
+      "RT-E-AEM-01",
+      "RT-E-DOT-01",
+      "RT-E-R2-01",
+      "RT-E-R2-02",
+      "RT-E-R2-03",
+      "RT-E-R3-01",
+      "RT-E-R4-01",
+      "RT-E-R5-01",
+      "RT-E-R6-01",
+      "RT-E-R7-01",
+      "RT-E-R8-01",
+      "RT-E-R9-01",
+      "RT-E-R10-01",
+      "RT-E-R11-01",
+      "RT-E-R12-01",
+      "RT-E-R13-01",
+      "RT-E-W1",
+      "RT-E-W2",
+      "RT-E-W3",
+      "RT-E-W4",
+      "RT-E-W5",
+      "RT-E-W6",
+      "RT-E-W7",
+      "RT-E-CI4",
+      "RT-E-CI5",
+      "RT-E-CI6",
+      "RT-E-CI7",
+      "RT-E-CI8",
+      "RT-E-CI9",
+      "RT-E-CI10",
+      "RT-E-CI11_fail",
+      "RT-E-CI11",
+      "RT-E-CI12",
+      "RT-E-CI12_deploy",
+      "RT-E-CI13",
+      "RT-E-CI13_deploy"
+    ],
+    "Q04": [
+      "E-Q04-early",
+      "E-Q04-sql",
+      "E-Q04-hs",
+      "E-Q04-win",
+      "E-Q04-guard05",
+      "E-Q04-job",
+      "E-Q04-commission",
+      "E-Q04-route",
+      "E-Q04-d1",
+      "E-Q04-acl",
+      "E-Q04-f1b",
+      "E-Q04-c1",
+      "E-Q04-c2",
+      "E-Q04-o1",
+      "E-Q04-h1",
+      "E-Q04-h1r",
+      "E-Q04-h1seam",
+      "E-Q04-h1cut",
+      "E-Q04-compile",
+      "E-Q04-compileReview",
+      "E-Q04-r1",
+      "E-Q04-r2",
+      "E-Q04-r3",
+      "E-Q04-Csharp",
+      "E-Q04-probe",
+      "E-Q04-join",
+      "E-Q04-cand",
+      "E-Q04-invoke",
+      "E-Q04-tok",
+      "E-Q04-custody",
+      "E-Q04-release",
+      "E-Q04-obsh",
+      "E-Q04-nc05",
+      "E-Q04-ready",
+      "E-Q04-consume",
+      "E-Q04-sdk",
+      "E-Q04-atuse",
+      "E-Q04-adapter",
+      "E-Q04-rx",
+      "E-Q04-channel",
+      "E-Q04-duplex",
+      "E-Q04-lender",
+      "E-Q04-pipe",
+      "E-Q04-cleanup",
+      "E-Q04-i1",
+      "E-Q04-i1clean",
+      "E-Q04-sup",
+      "E-Q04-kw",
+      "E-Q04-EKW",
+      "E-Q04-Wpost",
+      "E-Q04-Wterm",
+      "E-Q04-Kwire",
+      "E-Q04-Kpr",
+      "E-Q04-W",
+      "E-Q04-K",
+      "E-Q04-Wabi",
+      "E-Q04-r4b1",
+      "E-Q04-r4b2",
+      "E-Q04-r4b",
+      "E-Q04-kwprov",
+      "E-Q04-kwprov1",
+      "E-Q04-kwprov2",
+      "E-Q04-kwprov3",
+      "E-Q04-kwprov4",
+      "E-Q04-cng",
+      "E-Q04-byte",
+      "E-Q04-byte1",
+      "E-Q04-outer",
+      "E-Q04-sodium",
+      "E-Q04-sodium1",
+      "E-Q04-held",
+      "E-Q04-held1",
+      "E-Q04-split",
+      "E-Q04-split1",
+      "E-Q04-split2",
+      "E-Q04-seven",
+      "E-Q04-seven1",
+      "E-Q04-seven2",
+      "E-Q04-seven3",
+      "E-Q04-negative",
+      "E-Q04-negative1",
+      "E-Q04-capture",
+      "E-Q04-cng2",
+      "E-Q04-cng21",
+      "E-Q04-cng22",
+      "E-Q04-cut",
+      "E-Q04-hist",
+      "E-Q04-history",
+      "E-Q04-history1",
+      "E-Q04-close",
+      "E-Q04-close1",
+      "E-Q04-close3",
+      "E-Q04-close2",
+      "E-Q04-entry",
+      "E-Q04-entry1",
+      "E-Q04-entry2",
+      "E-Q04-entry4",
+      "E-Q04-entry5",
+      "E-Q04-entry6",
+      "E-Q04-entry3",
+      "E-Q04-CP1",
+      "E-Q04-graph",
+      "E-Q04-recon",
+      "E-Q04-CP3",
+      "E-Q04-projected",
+      "E-Q04-bridge",
+      "E-Q04-CP4",
+      "E-Q04-lease",
+      "E-Q04-lease_result",
+      "E-Q04-held2",
+      "E-Q04-CP5",
+      "E-Q04-CP6",
+      "E-Q04-CP7",
+      "E-Q04-CP8",
+      "E-Q04-R01",
+      "E-Q04-outer3",
+      "E-Q04-R02",
+      "E-Q04-outer1",
+      "E-Q04-R03",
+      "E-Q04-R04",
+      "E-Q04-outer2",
+      "E-Q04-R05",
+      "E-Q04-r4b3",
+      "E-Q04-R06",
+      "E-Q04-r4b4",
+      "E-Q04-R07",
+      "E-Q04-R08",
+      "E-Q04-R09",
+      "E-Q04-R10",
+      "E-Q04-r4b6",
+      "E-Q04-R11",
+      "E-Q04-r4b5",
+      "E-Q04-R12",
+      "E-Q04-r4b7",
+      "E-Q04-r4b8",
+      "E-Q04-R13",
+      "E-Q04-pins"
+    ],
+    "INFRA": [
+      "FX-DESIGN",
+      "FX-PATCH",
+      "FX-IR",
+      "FX-RUNTIME",
+      "FX-ADMIT",
+      "FX-GATE",
+      "FX-INDEX",
+      "FX-HAND1",
+      "FX-HAND2",
+      "FX-AEM",
+      "FX-COLD",
+      "FX-DOT",
+      "FX-LOGIC",
+      "FX-DUR",
+      "FX-DURCHECK",
+      "FX-SLOT",
+      "FX-SLOTCHECK",
+      "FX-BIND",
+      "FX-PARKCHECK",
+      "FX-NONRUN",
+      "FX-RETRY",
+      "FX-NOEFFECT",
+      "FX-OLD",
+      "FX-HOLD",
+      "FX-READ",
+      "FX-NEW",
+      "FX-M2",
+      "FX-M3",
+      "FX-FENCE",
+      "FX-ADMISSION",
+      "FX-PARKED",
+      "FX-BORROW",
+      "FX-LEASE",
+      "FX-ENTRY",
+      "FX-CONTENDER",
+      "FX-RETAIN",
+      "FX-ROLE",
+      "FX-LOCAL",
+      "FX-RUNNER",
+      "FX-PACK",
+      "FX-LIFE",
+      "FX-LIFE13",
+      "FX-MANIFEST",
+      "FX-SCM",
+      "FX-JOB",
+      "FX-ONCE",
+      "FX-RESIDENT",
+      "FX-WORK",
+      "FX-OBSERVER",
+      "FX-PRE",
+      "FX-DEPS",
+      "FX-CI",
+      "FX-R1",
+      "FX-R2",
+      "FX-R3",
+      "FX-R4",
+      "FX-R5",
+      "FX-R6",
+      "FX-R7",
+      "FX-R8",
+      "FX-R9",
+      "FX-R10",
+      "FX-R11",
+      "FX-R12",
+      "FX-R13"
+    ],
+    "FROZEN": [
+      "G-SOURCE-BASE",
+      "G-SOURCE-NATIVE",
+      "G-SOURCE-R3",
+      "G-SOURCE-R4",
+      "G-SOURCE-INT",
+      "G-SOURCE-OWNER",
+      "G-SOURCE-HIST",
+      "G-SOURCE-Q04CUT",
+      "G-SOURCE-Q04SEQ",
+      "G-SOURCE-Q04PLAN",
+      "G-SOURCE-Q02A",
+      "G-SOURCE-BR",
+      "G-SOURCE-RT",
+      "G-SOURCE-G_IR004",
+      "G-SOURCE-G_QUAL",
+      "G-SOURCE-G_Q04_B",
+      "G-SOURCE-G_Q04_R1",
+      "G-SOURCE-G_Q04_CUT",
+      "G-SOURCE-G_CLOSE",
+      "G-SOURCE-G_5IR",
+      "G-SOURCE-G_ISOLATE",
+      "G-SOURCE-G_COMM",
+      "G-SOURCE-G_R13"
+    ]
+  }
+}

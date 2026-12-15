@@ -1,0 +1,986 @@
+{
+  "schema": "w07.asset_audit.superseded.v1",
+  "items": [
+    {
+      "id": "FILE-SUP-01",
+      "historical": "BR001 请 Owner 查找三个既有端点",
+      "current": "Owner NOT_CONFIGURED 已定；BR002–004 成立候选，补真实部署与权威来源而非从零重造。",
+      "evidence": [
+        "FE-B1",
+        "FE-B2",
+        "FE-B3",
+        "FE-B4"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-02",
+      "historical": "BR002 封存器受拒绝，BR004 WriterPort 尚未原机运行",
+      "current": "TOKEN-GATE-R2 仅普通账户合成闭环已过；当前源仍无真实签发。",
+      "evidence": [
+        "FE-B2",
+        "FE-B4",
+        "FE-RUN"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-03",
+      "historical": "E2 Win64 ABI 未编译及合成未运行",
+      "current": "后续原机 ABI 对象与可执行合成均有，独立原件及正值另需。",
+      "evidence": [
+        "FE-E2",
+        "FE-E2N",
+        "FE-NAT"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-04",
+      "historical": "必须以相同数值句柄重开；初版端口组合未链接",
+      "current": "R3 固定元数据锚与受限读句柄对象关联，后继成功链接、普通文件转交；非真实保管。",
+      "evidence": [
+        "FE-HAND",
+        "FE-V2",
+        "FE-RDR",
+        "FE-END",
+        "FE-INSPECT",
+        "FE-ORIG"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-05",
+      "historical": "旧入口任务枚举和时钟拒绝等于持续不能 START",
+      "current": "先前明确未派发已单笔对账，后续另批已真实 START 与 STOP。",
+      "evidence": [
+        "FE-NO1",
+        "FE-NO2",
+        "FE-TEST",
+        "FE-SET",
+        "FE-ETW"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-06",
+      "historical": "原对象查询 SACL 因权限错误 5 必然失败",
+      "current": "READ_CONTROL 修正有只读对照 5→0；1338 精确原因及新批继承匹配仍未验证。",
+      "evidence": [
+        "FE-ETW",
+        "FE-SACL",
+        "FE-SUC"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-07",
+      "historical": "无新槽或须重建；PARKED 等于生产已准入",
+      "current": "已有真实后继槽及三路停放、夹具借用和外层独占；实际授权生产预约不由此推出。",
+      "evidence": [
+        "FE-OLD",
+        "FE-NEW",
+        "FE-PARK",
+        "FE-BORR",
+        "FE-RES"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-08",
+      "historical": "缺端口借锁、终态作用域或接收端关闭核验，必须从头实现",
+      "current": "R1–5 解决同类候选问题；仍需实际准入。",
+      "evidence": [
+        "FE-TS",
+        "FE-CL01",
+        "FE-CL02",
+        "FE-CL03",
+        "FE-CL04",
+        "FE-CL05"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-09",
+      "historical": "R7 原生桥和证明进程完全未建",
+      "current": "R8/9 桥与普通文件隔离证明已实跑，不能推导真实 writer 已启动。",
+      "evidence": [
+        "FE-ASM7",
+        "FE-CL08",
+        "FE-CL09",
+        "FE-PATCH"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "FILE-SUP-10",
+      "historical": "FILE 只具备一次性服务健康记录",
+      "current": "后续 R12/13 已实跑组件及多轮，未覆盖生产信任。",
+      "evidence": [
+        "FE-CL11",
+        "FE-CL12",
+        "FE-CL13",
+        "FE-SR13",
+        "FE-LOCAL"
+      ],
+      "appendix": "lanes/FILE.json",
+      "lane": "FILE"
+    },
+    {
+      "id": "Q01-SB-01",
+      "lane": "Q01",
+      "historical": "G0 工厂边界未传认证原件与早截止",
+      "current": "G1 已传到版本化入口；未证明实际取得先后、有效信任或私有工厂。",
+      "evidence": [
+        "Q01-E-G0",
+        "Q01-E-G1"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-02",
+      "lane": "Q01",
+      "historical": "旧 G12 broker 6、host 27 未解析直接计工程量",
+      "current": "分包 G13–17 已有链接，G20 四包装和 D1 五适配另有源码，G3B DLL 另链。禁止抵减/相加成当前缺口；未见最终同一产品映像。",
+      "evidence": [
+        "Q01-E-G12",
+        "Q01-E-G13",
+        "Q01-E-G14",
+        "Q01-E-G15",
+        "Q01-E-G1617",
+        "Q01-E-FIX",
+        "Q01-E-SEAL",
+        "Q01-E-CP6"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-03",
+      "lane": "Q01",
+      "historical": "旧 broker20 处置失败退出 72 是现行未修缺陷",
+      "current": "R1 固定补丁复核与 R1.2 继承记录，复用修订源码，禁用旧对象来替代。",
+      "evidence": [
+        "Q01-E-ORIG",
+        "Q01-E-FIX"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-04",
+      "lane": "Q01",
+      "historical": "D1/D2 MSVC C4530/C2220、定义数误报为零",
+      "current": "/EHsc 后对象成功，同摘要复核 4 定义 5 未解析；仅限此 COFF。",
+      "evidence": [
+        "Q01-E-DD",
+        "Q01-E-FIELD"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-05",
+      "lane": "Q01",
+      "historical": "旧 D1 的 5 项未解析/0 项合格等于五个适配器均无",
+      "current": "初代另分支已有五个 sealed 函数主体及惰性类型检查；剩余受保护 original_port 契约和实际提供端接线。",
+      "evidence": [
+        "Q01-E-DD",
+        "Q01-E-DUAL",
+        "Q01-E-DUALR",
+        "Q01-E-SEAL",
+        "Q01-E-PORT",
+        "Q01-E-CP8",
+        "Q01-E-BR4"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-06",
+      "lane": "Q01",
+      "historical": "旧 23/32 直接推断历史构建件仍缺九份",
+      "current": "已有四头与三源两记录逐项回收索引；CP1 复对三头三源。不同清单和私有访问限制下不宣称同一份完整 32/32 已重验。",
+      "evidence": [
+        "Q01-E-VERT",
+        "Q01-E-WR",
+        "Q01-E-HDR",
+        "Q01-E-FIVE",
+        "Q01-E-CP1"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-07",
+      "lane": "Q01",
+      "historical": "Q01 claim 与 SQLite CRT/21 符号仍需从头解决",
+      "current": "原复编件 CRT 不匹配仍禁止混链；CP5–7 同 /MD 同源组合 DLL 已成功链接并做空 ABI，非 G20 私有完整链接。",
+      "evidence": [
+        "Q01-E-OBJ3",
+        "Q01-E-CRT",
+        "Q01-E-CP5",
+        "Q01-E-CP6",
+        "Q01-E-CP7"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-08",
+      "lane": "Q01",
+      "historical": "008 只能编译，无同开真实 SQLite 运行",
+      "current": "原机 OBJ 此结论仍真；R6 托管同映像已运行，R9–13 专用候选已集成；不转移为原机部署。",
+      "evidence": [
+        "Q01-E-CP8",
+        "Q01-E-CMP",
+        "Q01-E-R06",
+        "Q01-E-R09",
+        "Q01-E-R13"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-09",
+      "lane": "Q01",
+      "historical": "旧 R2 身份在 connect 截止时间仍可能通过；单次创建适配未独立复放",
+      "current": "R2.1 收紧身份绑定，capsule 已完成独立 mock；真实启动和有效角色仍分开核验。",
+      "evidence": [
+        "Q01-E-TR2",
+        "Q01-E-TR21",
+        "Q01-E-TOLD",
+        "Q01-E-TCAP"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-10",
+      "lane": "Q01",
+      "historical": "初代 SQLite 并发单赢家失败阻断全部模块",
+      "current": "首次 single winner 保存；后续另一运行验证核心 [0,79]，首错精确内部原因未核实。",
+      "evidence": [
+        "Q01-E-DUAL",
+        "Q01-E-DB1"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-11",
+      "lane": "Q01",
+      "historical": "无 D2 配对/同库唯一终态/析构保护",
+      "current": "R2–13 逐步形成同库锁读、选择、失槽排空和采样异常防护；退出 102/-6 负例保留，现有夹具已过。",
+      "evidence": [
+        "Q01-E-R02",
+        "Q01-E-R03",
+        "Q01-E-R08",
+        "Q01-E-R11",
+        "Q01-E-R12",
+        "Q01-E-R13",
+        "Q01-E-q01_reader_owner",
+        "Q01-E-test_q01_candidate_factory"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "Q01-SB-12",
+      "lane": "Q01",
+      "historical": "旧 R3 允许拒绝后未毒化和可抛 provider",
+      "current": "R3a 旧路线已修；不是 R13 同一代码或私有接口的逐一保证。",
+      "evidence": [
+        "Q01-E-R3a"
+      ],
+      "appendix": "lanes/Q01.json"
+    },
+    {
+      "id": "SB-Q02-PARENT",
+      "lane": "Q02",
+      "historical": "早期 parent 只有语法无机器码",
+      "current": "后续私有 consume/supervise 有机器码，不代表完整受保护父端已链接。",
+      "evidence": [
+        "E-Q02-PARENT"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-NULL",
+      "lane": "Q02",
+      "historical": "CP007/008 活跃入口只有 null ABI，因此从无控制器",
+      "current": "BR001 明确补正 C1/D3/S1；保留准入与硬界未证明，不再把诊断路径外推为历史缺项。",
+      "evidence": [
+        "E-Q02-BR",
+        "E-Q02-CTL",
+        "E-Q02-LINK"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-F1",
+      "lane": "Q02",
+      "historical": "F1a/F1b 初期 PE 清单错误需重编",
+      "current": "已有分离清单纠正与负向核验；校验而非盲重建。",
+      "evidence": [
+        "E-Q02-CTL"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-READ",
+      "lane": "Q02",
+      "historical": "短读 1024 仅是预计，或原机只验 13 B 数据",
+      "current": "原机已在 4096 B 夹具实读；托管普通驱动另证，不与 13 B 或标记轨迹拼接。",
+      "evidence": [
+        "E-Q02-HOST",
+        "E-Q02-J151189090686",
+        "E-Q02-J152409411563"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-LINK",
+      "lane": "Q02",
+      "historical": "双句柄候选未编译，找不到比较符号",
+      "current": "OneCore 已选，原机对象与 null 链接完成，后继实跑的是另外的普通驱动。",
+      "evidence": [
+        "E-Q02-LINK",
+        "E-Q02-SRC",
+        "E-Q02-J152409411563"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-DEC",
+      "lane": "Q02",
+      "historical": "尚无解码器或未对过 SDK",
+      "current": "初代 SDK 18 字段及完全相同的 decoder SHA 已核，后续补分段/XPRESS/签名；不推出实采合格。",
+      "evidence": [
+        "E-Q02-OLDSDK",
+        "E-Q02-J151211251843",
+        "E-Q02-SRC"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-PARSE",
+      "lane": "Q02",
+      "historical": "完全没有真实 ETL 解析或没有签名核验",
+      "current": "R11/12 两类公开非目标实读，R13 仅合成目标对及三域签名；差距是目标资格与全源绑定，不是从零解析。",
+      "evidence": [
+        "E-Q02-R11",
+        "E-Q02-R12",
+        "E-Q02-R13",
+        "E-Q02-SRC",
+        "E-Q02-PINS",
+        "E-Q02-J152409411563"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "SB-Q02-SLOT",
+      "lane": "Q02",
+      "historical": "需要新建 Q02 槽或反复 PARKED 检查",
+      "current": "已有原机后继槽接点和三路共用租约；历史 PARKED 非活跃可调度状态。",
+      "evidence": [
+        "E-Q02-SLOT"
+      ],
+      "appendix": "lanes/Q02.json"
+    },
+    {
+      "id": "RT-SUP-01",
+      "lane": "RT",
+      "historical": "“RT 没有原生控制、回调或 worker”",
+      "current": "初代有摘要可定位对象，并已有分支真实托管 ETW 实验；不等于当前生产入口可用。",
+      "evidence": [
+        "RT-E-C-01",
+        "RT-E-C-02",
+        "RT-E-C-03",
+        "RT-E-C-04",
+        "RT-E-C-05",
+        "RT-E-C-06",
+        "RT-E-C-07",
+        "RT-E-C-08",
+        "RT-E-C-09",
+        "RT-E-WIN-01",
+        "RT-E-WIN-02",
+        "RT-E-WIN-03",
+        "RT-E-WIN-04",
+        "RT-E-PAIR-01",
+        "RT-E-PAIR-02",
+        "RT-E-PAIR-03",
+        "RT-E-PAIR-04",
+        "RT-E-PAIR-05",
+        "RT-E-PAIR-06",
+        "RT-E-PAIR-07",
+        "RT-E-W1",
+        "RT-E-W2",
+        "RT-E-W5",
+        "RT-E-W6"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-02",
+      "lane": "RT",
+      "historical": "“RT24 预检差 86ms，需先重做 Sandbox 校准”",
+      "current": "当次未派发；后续只读测量并非根因，诊断旁支不因未知而升级为冻结必要依赖。",
+      "evidence": [
+        "RT-E-SB-01",
+        "RT-E-SB-02",
+        "RT-E-SB-03",
+        "RT-E-SB-04",
+        "RT-E-SB-05",
+        "RT-E-SB-06",
+        "RT-E-ROLE-01",
+        "RT-E-ROLE-02",
+        "RT-E-ROLE-03",
+        "RT-E-ROLE-04",
+        "RT-E-ROLE-05",
+        "RT-E-FR-01",
+        "RT-E-FR-02",
+        "RT-E-FR-03",
+        "RT-E-FR-04",
+        "RT-E-FR-05",
+        "RT-E-FR-06",
+        "RT-E-FR-07"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-03",
+      "lane": "RT",
+      "historical": "“必须先见到回调才能启动”或“每个标记组合已经绑定”",
+      "current": "F2 区分预启动与首回调，后继 63 项修复第二标记投影，R2 再补 marker-context；真实来源另验。",
+      "evidence": [
+        "RT-E-F2-01",
+        "RT-E-F2-02",
+        "RT-E-F2-03",
+        "RT-E-F2-04",
+        "RT-E-F2-05",
+        "RT-E-T-01",
+        "RT-E-T-02",
+        "RT-E-T-03",
+        "RT-E-T-04",
+        "RT-E-T-05",
+        "RT-E-T-06",
+        "RT-E-T-07",
+        "RT-E-T-08",
+        "RT-E-PROJ-01",
+        "RT-E-PROJ-02",
+        "RT-E-PROJ-03",
+        "RT-E-PROJ-04",
+        "RT-E-PROJ-05",
+        "RT-E-PROJ-06",
+        "RT-E-R2-01",
+        "RT-E-R2-02",
+        "RT-E-R2-03"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-04",
+      "lane": "RT",
+      "historical": "“所有 ProcessTrace 返回都必须晚于 STOP 应答”",
+      "current": "W1/W5/W6/W7 有 STOP 内返回，W2 在应答后。前后均允许；两者须在 CloseTrace 前，且自然完成不能仅靠顺序证明。",
+      "evidence": [
+        "RT-E-W1",
+        "RT-E-W2",
+        "RT-E-W5",
+        "RT-E-W6",
+        "RT-E-W7",
+        "RT-E-DRAIN-01",
+        "RT-E-DRAIN-02",
+        "RT-E-DRAIN-03",
+        "RT-E-DRAIN-04",
+        "RT-E-DRAIN-05",
+        "RT-E-EDGE-01",
+        "RT-E-EDGE-02",
+        "RT-E-EDGE-03",
+        "RT-E-EDGE-04",
+        "RT-E-EDGE-05",
+        "RT-E-EDGE-06",
+        "RT-E-EDGE-07",
+        "RT-E-EDGE-08",
+        "RT-E-EDGE-09",
+        "RT-E-FR-01",
+        "RT-E-FR-02",
+        "RT-E-FR-03",
+        "RT-E-FR-04",
+        "RT-E-FR-05",
+        "RT-E-FR-06",
+        "RT-E-FR-07"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-05",
+      "lane": "RT",
+      "historical": "“非零 offset 是 RT 模式读回不匹配的唯一原因”",
+      "current": "零输入对照解决偏移歧义，但读回模式仍有额外位。R2 分类器明确仅诊断，保持 C-RT-CARRIER。",
+      "evidence": [
+        "RT-E-ABI-01",
+        "RT-E-ABI-02",
+        "RT-E-ABI-03",
+        "RT-E-ABI-04",
+        "RT-E-W5",
+        "RT-E-W6",
+        "RT-E-W7",
+        "RT-E-ZERO-01",
+        "RT-E-ZERO-02",
+        "RT-E-ZERO-03",
+        "RT-E-ZERO-04",
+        "RT-E-EDGE-01",
+        "RT-E-EDGE-02",
+        "RT-E-EDGE-03",
+        "RT-E-EDGE-04",
+        "RT-E-EDGE-05",
+        "RT-E-EDGE-06",
+        "RT-E-EDGE-07",
+        "RT-E-EDGE-08",
+        "RT-E-EDGE-09"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-06",
+      "lane": "RT",
+      "historical": "“008 一直没跑过”或“R3 交叉编译就是实跑”",
+      "current": "原机 008 对象仅编译；R4 实际 MSVC 出帧，R5/6 重编同源并完成托管 worker/精确上下文联动。",
+      "evidence": [
+        "RT-E-008-01",
+        "RT-E-008-02",
+        "RT-E-008-03",
+        "RT-E-008-04",
+        "RT-E-008-05",
+        "RT-E-R3-01",
+        "RT-E-CI4",
+        "RT-E-CI5",
+        "RT-E-CI6",
+        "RT-E-PROJ-01",
+        "RT-E-PROJ-02",
+        "RT-E-PROJ-03",
+        "RT-E-PROJ-04",
+        "RT-E-PROJ-05",
+        "RT-E-PROJ-06"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-07",
+      "lane": "RT",
+      "historical": "“RT 没有后继槽或共用终态接口”",
+      "current": "原机真实 PARKED，后续 R1 借用与同代核验已实现；不等于已获生产预约。",
+      "evidence": [
+        "RT-E-SLOT-01",
+        "RT-E-SLOT-02",
+        "RT-E-SLOT-03",
+        "RT-E-SLOT-04",
+        "RT-E-LOCK-01",
+        "RT-E-LOCK-02",
+        "RT-E-LOCK-03"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-08",
+      "lane": "RT",
+      "historical": "“R11 首败一直没有完整回归”",
+      "current": "R11 初次监督失败仅定向重测；R12 与 R13 各自完整主作业恢复并有异机回放。首败内部原因仍未核实。",
+      "evidence": [
+        "RT-E-R11-01",
+        "RT-E-CI11_fail",
+        "RT-E-CI11",
+        "RT-E-R12-01",
+        "RT-E-CI12",
+        "RT-E-CI12_deploy",
+        "RT-E-R13-01",
+        "RT-E-CI13",
+        "RT-E-CI13_deploy"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "RT-SUP-09",
+      "lane": "RT",
+      "historical": "“R13 仍只有单次健康记录”",
+      "current": "多周期真实执行的是隔离管道端点和受控异常，不能算自然 drain 或生产托管。",
+      "evidence": [
+        "RT-E-SCM-01",
+        "RT-E-SCM-02",
+        "RT-E-SCM-03",
+        "RT-E-LIFE-01",
+        "RT-E-LIFE-02",
+        "RT-E-LIFE-03",
+        "RT-E-LIFE-04",
+        "RT-E-LIFE-05",
+        "RT-E-LIFE-06",
+        "RT-E-CI13",
+        "RT-E-CI13_deploy"
+      ],
+      "appendix": "lanes/RT.json"
+    },
+    {
+      "id": "Q04-SB-01",
+      "lane": "Q04",
+      "historical": "SQLite 原机交易只能提交后读，独立观察进程无法握手",
+      "correction": "另次独立握手及 SQLite BEGIN 前至关闭后的观察窗口均有回执。",
+      "remaining": "普通合成试验，不等于角色资格或 NC05。",
+      "evidence": [
+        "E-Q04-sql",
+        "E-Q04-hs",
+        "E-Q04-win"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-02",
+      "lane": "Q04",
+      "historical": "普通身份完全不能启动，无法回读 33 字节",
+      "correction": "I1、ACL、U1 各有界原机事实。U1 R1 类型装载、R2 65 位固定值、R3 缺子退出、R04 源序列化中断后，经独立新 R05 合法夹具完成读取和清理。",
+      "remaining": "不更改原失败；不同尝试不能拼成完整合格证据。",
+      "evidence": [
+        "E-Q04-acl",
+        "E-Q04-i1",
+        "E-Q04-r1",
+        "E-Q04-r2",
+        "E-Q04-r3",
+        "E-Q04-probe"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-03",
+      "lane": "Q04",
+      "historical": "窄读必需切换消息模式",
+      "correction": "已有原机同主体默认 byte-mode 窄交换及独立字节客户端对象。",
+      "remaining": "生产同行身份和服务端确认未验证。",
+      "evidence": [
+        "E-Q04-duplex",
+        "E-Q04-pipe",
+        "E-Q04-byte"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-04",
+      "lane": "Q04",
+      "historical": "控制器无入口，7 个上层 ABI 全部缺失",
+      "correction": "原生已定义 control 四项+server 三项，后继 transport wmain 亦已有原生对象。",
+      "remaining": "入口到 at-use 子图仍断；同名 attempt 不能混链。",
+      "evidence": [
+        "E-Q04-split",
+        "E-Q04-seven",
+        "E-Q04-entry",
+        "E-Q04-graph"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-05",
+      "lane": "Q04",
+      "historical": "28 个控制端缺口，含 CRT/SDK/SQLite",
+      "correction": "同批原对象补 /MD 的 msvcrt、vcruntime、ucrt 后，原机 NOENTRY 只余保护端 7 个引用。",
+      "remaining": "不据此断言最新释放映像仅剩 7 项；未产图像。",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-graph"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-06",
+      "lane": "Q04",
+      "historical": "执行端从无入口、登记读件/公钥验签/密码初始化都要重写",
+      "correction": "已有 adapter、原机公开样本 Ed25519 正反读件、确认联测及执行器 sodium_init 对象。",
+      "remaining": "历史执行端负链 5 为两对借确 + 一个公根对象，而非五个未写函数。",
+      "evidence": [
+        "E-Q04-sodium",
+        "E-Q04-held",
+        "E-Q04-split",
+        "E-Q04-entry",
+        "E-Q04-CP5"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-07",
+      "lane": "Q04",
+      "historical": "C5287 仍挡住 Byte 客户端和 Held-R2",
+      "correction": "两件不同源的静态断言均已分别保留 /WX 修复、原机编成对象。",
+      "remaining": "不是原生多方实链或权限。",
+      "evidence": [
+        "E-Q04-byte",
+        "E-Q04-CP4",
+        "E-Q04-CP5"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-08",
+      "lane": "Q04",
+      "historical": "终态观察仅有头文件",
+      "correction": "有原机 inventory 和后续私有 cut 桥两个独立对象。",
+      "remaining": "独立入口、受保护持有来源和发布仍未闭合。",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-bridge",
+        "E-Q04-CP4"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-09",
+      "lane": "Q04",
+      "historical": "并入 K/W/PR44 旧五项或 CompareObjectHandles 系统库失败作为当前额外阻塞",
+      "correction": "另一拓扑已改 K 预占和 W effect，匹配 CRT + OneCore 后三对象只留下六个候选提供方引用。",
+      "remaining": "非追加六项冻结标准；不与 NC05 负链累加。",
+      "evidence": [
+        "E-Q04-K",
+        "E-Q04-Kpr",
+        "E-Q04-W",
+        "E-Q04-Wabi",
+        "E-Q04-r4b1"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-10",
+      "lane": "Q04",
+      "historical": "换谱系可再次记录同一尝试；孤立回执或 WAL 读取可误判",
+      "correction": "outer-r2 已修跨谱系冲突，R2 双本对账和竞争断言、R3 孤儿/WAL、R4 Windows 锁路径、R5 #17 摘要已处理。",
+      "remaining": "受控账本不能消除 H 或证明整库防回滚。",
+      "evidence": [
+        "E-Q04-outer",
+        "E-Q04-outer2",
+        "E-Q04-R01",
+        "E-Q04-R02",
+        "E-Q04-R03",
+        "E-Q04-R04",
+        "E-Q04-R05"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-11",
+      "lane": "Q04",
+      "historical": "登记、历史、授权、撤销与持久化都只有声明",
+      "correction": "只读预比对、就绪、五库、三来源签名、延迟确认及九库重叠窗口已运行。",
+      "remaining": "验签不是签发或真实登记，重叠窗口不等于跨库原子性。",
+      "evidence": [
+        "E-Q04-R06",
+        "E-Q04-R07",
+        "E-Q04-R08",
+        "E-Q04-R09",
+        "E-Q04-R10",
+        "E-Q04-R11",
+        "E-Q04-R12",
+        "E-Q04-R13",
+        "E-Q04-r4b7"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-12",
+      "lane": "Q04",
+      "historical": "封存后回复丢失或进程退出就须重做",
+      "correction": "另支 Wread 及 R12/R13 只读匹配已落地；保留前缀、部分写和未知，不自动再发。",
+      "remaining": "原进程必须持有，退出本身不证明结果。",
+      "evidence": [
+        "E-Q04-Wpost",
+        "E-Q04-Wterm",
+        "E-Q04-R12",
+        "E-Q04-R13",
+        "E-Q04-r4b7"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-13",
+      "lane": "Q04",
+      "historical": "缺失已知历史原件，必须恢复该文件",
+      "correction": "移除对已产生且丢失原件的假定；没有同范围可信历史时按 H 只读处置。",
+      "remaining": "只消除错误归因，不消除 UNKNOWN。",
+      "evidence": [
+        "E-Q04-recon",
+        "E-Q04-hist",
+        "E-Q04-history",
+        "E-Q04-history1",
+        "E-Q04-cut",
+        "E-Q04-r4b"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "Q04-SB-14",
+      "lane": "Q04",
+      "historical": "先把通用服务或计划任务模板投产",
+      "correction": "已由专用普通身份固定入口路线取代，通用模板冻结，R13 服务托管不替代。",
+      "remaining": "专用入口仍须受支持并绑定受审角色。",
+      "evidence": [
+        "E-Q04-nc05",
+        "E-Q04-route",
+        "E-Q04-R13"
+      ],
+      "appendix": "lanes/Q04.json"
+    },
+    {
+      "id": "INF-SB-MUTEX",
+      "lane": "INFRA",
+      "historical": "三路互斥机制仍需从零建设",
+      "current": "已有原机竞争与日志、Q02/FILE/RT 同一保留租约的有界验证，生产接线另计。",
+      "evidence": [
+        "FX-DURCHECK",
+        "FX-SLOTCHECK",
+        "FX-LEASE",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-REC",
+      "lane": "INFRA",
+      "historical": "旧槽此前所有 HELD 一律等待恢复",
+      "current": "exit27 已确证无 ETW 派发并原日志结清；后批 START/STOP 另案仍 HELD，不得合并。",
+      "evidence": [
+        "FX-RETRY",
+        "FX-NOEFFECT",
+        "FX-OLD",
+        "FX-HOLD"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-NEW",
+      "lane": "INFRA",
+      "historical": "后继槽尚不存在，需重建、重新做三路 PARKED",
+      "current": "创建与实槽固定 PARKED 核验已归档；只核当前差异与准入资格。",
+      "evidence": [
+        "FX-NEW",
+        "FX-M3",
+        "FX-ADMISSION",
+        "FX-FENCE"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-GRANT",
+      "lane": "INFRA",
+      "historical": "准入回调期间争用者取得槽",
+      "current": "A1 外层独占快照覆盖准入，六个嵌套请求被拒，R13 托管回放复核。",
+      "evidence": [
+        "FX-ENTRY",
+        "FX-CONTENDER",
+        "FX-R1",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-LEASE",
+      "lane": "INFRA",
+      "historical": "写者租约漂移仍可进入读者",
+      "current": "R2 增加同流同代复核，后继保留终态否决和借出唯一性；非生产回读声明。",
+      "evidence": [
+        "FX-RETAIN",
+        "FX-LEASE",
+        "FX-R2",
+        "FX-R5",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-HARNESS",
+      "lane": "INFRA",
+      "historical": "早期冻结器可用错 Git 上下文或旧内层清单",
+      "current": "R3 输入隔离与摘要修复，R13 对照固定对象复核。",
+      "evidence": [
+        "FX-R3",
+        "FX-RUNNER",
+        "FX-MANIFEST"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-HOST",
+      "lane": "INFRA",
+      "historical": "云端不能执行原生 Windows",
+      "current": "初代已有托管工作包公开子集；二代 R4 起原生执行，R11 SCM、R12/R13 业务复现。",
+      "evidence": [
+        "FX-HAND2",
+        "FX-AEM",
+        "FX-R4",
+        "FX-R11",
+        "FX-R12",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-PACK",
+      "lane": "INFRA",
+      "historical": "只有 Linux 源码包，从未在 Windows 验证",
+      "current": "R10 验证源码包，R12 与 R13 二进制包跨托管机；真实部署另计。",
+      "evidence": [
+        "FX-R9",
+        "FX-R10",
+        "FX-R12",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-COUNT",
+      "lane": "INFRA",
+      "historical": "R9 统一回放已有 20 组",
+      "current": "读取原始作业 152091386993 的 passed 为 19 键，R10 已更正；不按组数推算用例或进度。",
+      "evidence": [
+        "FX-R9",
+        "FX-R10"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-RT",
+      "lane": "INFRA",
+      "historical": "R11 首败后从未再做完整集成回归",
+      "current": "R11 仅定向修复，原始内部原因 unverified；R12 修独立可写临时目录并实跑整版，R13 同版全回归。消除的是回归空档，不反推首败原因。",
+      "evidence": [
+        "FX-R11",
+        "FX-R12",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-BUSINESS",
+      "lane": "INFRA",
+      "historical": "临时 SCM 只能读一次健康标记",
+      "current": "R12 调用实际受控组件；R13 同进程多周期，每周期有业务、观察和故障记录。",
+      "evidence": [
+        "FX-SCM",
+        "FX-ONCE",
+        "FX-RESIDENT",
+        "FX-WORK",
+        "FX-R12",
+        "FX-R13"
+      ],
+      "appendix": "lanes/INFRA.json"
+    },
+    {
+      "id": "INF-SB-BUILD",
+      "lane": "INFRA",
+      "historical": "R13 首两次 MSVC 阻塞仍在，或第二机确实失败",
+      "current": "两次主作业 C4459/C2220；两次第二作业均 skipped，不能称为实测失败。后继固定 CI、源码及依赖后双作业成功。",
+      "evidence": [
+        "FX-PRE",
+        "FX-RESIDENT",
+        "FX-R13",
+        "FX-CI"
+      ],
+      "appendix": "lanes/INFRA.json"
+    }
+  ],
+  "note": "只废除历史描述与错误推论；表内各保留边界和适用正式门仍约束。"
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "w07.asset_audit.integration_receipt.v1",
+  "task": "DF6-W07-CLOUD-ACCELERATION-014 / DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001",
+  "baseline": {
+    "archive": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+    "dev": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+    "dev_tree": "b8be3fb3f14a0c19d23092a8944c69541cffb8f1",
+    "file": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+    "windows_ci": "371826f1a70f4ec82759d34f3bebfc440c10ba1f",
+    "workflow_run": 49506348341,
+    "replay_job": 152409411563,
+    "independent_job": 152412742385,
+    "manifest_sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+    "source_zip_sha256": "92fcbea87a3327711f6014b7fae28d4174b617925641052e040f588cbff799b3",
+    "windows_zip_sha256": "71b0cf7726ebcd6d1b7792d1e60ac6026f9ece2ff2d29130f1b8afe2c3a98963",
+    "artifact_ids": [
+      16860424704,
+      16862866141
+    ]
+  },
+  "action": "read_only_historical_asset_audit; archive_documents_only",
+  "independent_cold_status": "REVIEWED_WITH_CORRECTIONS_SCOPE_LIMITED",
+  "decisions": {
+    "maintain_formal_standard": true,
+    "formal_acceptance_delta": 0,
+    "continue_agent": "CONTINUE",
+    "retirement_workflow_triggered": false,
+    "do_not_rebuild_public_components": true,
+    "unknown_effect_retry": false,
+    "r15_future_work_is_not_current_authorization": true
+  },
+  "quality_counts_are_not_completion_metrics": {
+    "scoped_asset_entries": 148,
+    "corrected_historical_statements": 65,
+    "reuse_entries": 113,
+    "grouped_matrix_rows": 38,
+    "private_v3_text_checked": false,
+    "unique_dependency_nodes": 21,
+    "topological_edges": 28,
+    "current_branch_refs_enumerated": 97,
+    "local_unique_commit_graph_nodes_enumerated": 1244,
+    "root_distinct_fixed_commit_path_blob_refs_checked": 640,
+    "r13_actions_log_exact_row_match": [
+      19,
+      1
+    ],
+    "r13_fixed_lf_witness_inputs": 160,
+    "all_13_rounds_covered": true
+  },
+  "agents": {
+    "requested_native_subagents": [
+      {
+        "lane": "Q01",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "Q02",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "FILE",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "RT",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "Q04",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "INFRA",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "FROZEN",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      },
+      {
+        "lane": "COLD",
+        "model_requested": "GPT-6.3 Astra",
+        "reasoning_requested": "Extra High",
+        "actual_model": "unverified",
+        "actual_reasoning": "unverified",
+        "quota": "unverified"
+      }
+    ]
+  },
+  "not_executed": [
+    "product code edits",
+    "CI dispatch",
+    "new build or replay of operational application",
+    "Owner original host access",
+    "real capture",
+    "real authority registration",
+    "deploy",
+    "real STOP",
+    "slot switch",
+    "reading protected/private originals",
+    "retry of unknown attempt"
+  ],
+  "sha256_of_archive_members_before_receipt": {
+    "README.md": "bdd658d0332fd739eb410d24722bd1f27bd20501f34f480d006119f1dd7344cc",
+    "audit-coverage.json": "b94582bdbc0684cedbbc5bf5b3780fefb83ba37e75a2919f30effb54e4c3242f",
+    "critical-path.md": "782ab8c2e41ac3e4f5093dfaa466233d14bf380ed185ab9d1fad5742ee94566b",
+    "dependency-graph.json": "b3825729730b13ba27a8907befce037fc419e04843daf74e38b62bf925b846b9",
+    "engineering-asset-inventory.json": "2a5a13be84066530dcb311365880fc9c0ab3aa6345295973b54e00fdc7cff123",
+    "frozen-acceptance-matrix.json": "acf33ca929a623acb950ce475711cec8a7331b83c441d1bd1e265183c6389fee",
+    "historical-evidence-index.json": "ec521d4503d886eb07eb37242369ed8315ca4d5f74fb00a6701ef36ed0b6fa20",
+    "independent-review.json": "5c65962e999fc6f26d50b83f7c98139980f436770421f27043aa402b708385f8",
+    "lanes/FILE.json": "bbe802fd1f471c9710050ef89205174f7571599cb3b9479b424266445e59c9bb",
+    "lanes/FROZEN.json": "00a9d9074feda5c2983a1b7e22d6e1c6b9c257f17512ef1fe43036faabe2dbd0",
+    "lanes/INFRA.json": "c737fca91dc1530641a5daa198beb98bb949da55fb11af9da37a9f726c8f3f52",
+    "lanes/Q01.json": "cf2b3afa2106b84e8f4668db9b9e0c8a1383c924f0d42ea4e2478332df29aa1a",
+    "lanes/Q02.json": "3539528e732db1d6ce5e0e2f6baf800ac31e081722234912b6a7a28e4464ca98",
+    "lanes/Q04.json": "35089afcc24ffd5925fdc87791f2af4eb0708220f08841c45b37ce81eb18a389",
+    "lanes/RT.json": "4bb233e1529551ed039fb5ba21b25af7c226156812e171ae6b5e3d3b4c529e40",
+    "no-rebuild-list.json": "4a0fbee3259549acd606a2d2ea677c90059e29a98f960c6f7ae44b67ff2221c2",
+    "original-host-resume-plan.md": "e9a5b572cb5753a19d8a7221c13f1472bbfed439524532742dbba3291a158744",
+    "remaining-engineering-gaps.json": "fc2ad360e129cc03eb801302b934fb03216f0109ad580305091e50a15fc7895e",
+    "self-assessment.md": "83df6f9efb8407b8d5b3ab2623fd60f5d7ad4d442acd194acb0a1524c9ce076f",
+    "superseded-blockers.json": "b4e61cb231e74abde6d9d20baeb8827aa01e11d452982b6f1d9df8dc9f349525"
+  },
+  "readback_rule": "Publish audit documentation only to dev-handoff, compare stored tree with local index and read GitHub blob SHAs for each expected path."
+}

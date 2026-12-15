@@ -1,0 +1,471 @@
+{
+  "schema": "w07.asset_audit.coverage.v1",
+  "lane_reports": {
+    "FILE": {
+      "path": "lanes/FILE.json",
+      "coverage": {
+        "scope": "W07 个人版 Q03 FILE；优先公共机器回执、原始源码、git 固定对象及 AEM 脱敏索引；未取私件。",
+        "pins": {
+          "dev": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "file": "5b4bfbca136686f23b2526ea75027f7aecf08025"
+        },
+        "public_blob_count": 131,
+        "file_source_pins_sha256_match": 46,
+        "chronology": [
+          "FE-QUAL",
+          "FE-H15",
+          "FE-E1",
+          "FE-E2",
+          "FE-P5",
+          "FE-B1",
+          "FE-B2",
+          "FE-B3",
+          "FE-B4",
+          "FE-RUN",
+          "FE-HAND",
+          "FE-W1",
+          "FE-SET",
+          "FE-ETW",
+          "FE-REC",
+          "FE-OLD",
+          "FE-PARK",
+          "FE-ORIG",
+          "FE-CL01",
+          "FE-CL02",
+          "FE-CL03",
+          "FE-CL04",
+          "FE-CL05",
+          "FE-CL06",
+          "FE-CL07",
+          "FE-CL08",
+          "FE-CL09",
+          "FE-CL10",
+          "FE-CL11",
+          "FE-CL12",
+          "FE-CL13"
+        ],
+        "limits": "时间序为证据脉络，非同一次尝试；R14 交叉核对路径和 Git blob、R13 FILE 46 个 LF 固定摘要、归档两作业中的同包 SHA；未下载执行二进制，未恢复私有 AEM，未独立重演资格或确认现时主机状态。null 表示无独立核实或不适用。所有 S 级只限该行的明示范围；更高阶段不自动覆盖关联代码。",
+        "prior_handoff": "history/Dot.md 879c2a5c1e76d185602f96d26f9bee48823284fd 不是 FILE 原件。",
+        "hosted": "49506348341（归档机器回执 raw_structured_rows.replay[9] 对 independent_deploy[0]），不替代生产。"
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 131
+    },
+    "Q01": {
+      "path": "lanes/Q01.json",
+      "coverage": {
+        "source_dev": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+        "dev_tree": "b8be3fb3f14a0c19d23092a8944c69541cffb8f1",
+        "pinned_manifest_sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+        "q01_lf_hash_checked": 20,
+        "q01_lf_hash_mismatches": 0,
+        "actions": [
+          {
+            "id": "Q01-J-151193673641",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149746921/job/151193673641",
+            "log_line": 64,
+            "archive_pointer": "receipt",
+            "evidence": [
+              "Q01-E-J1W"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 22
+          },
+          {
+            "id": "Q01-J-151194371151",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149966773/job/151194371151",
+            "log_line": 61,
+            "archive_pointer": "receipt",
+            "evidence": [
+              "Q01-E-JTW"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 17
+          },
+          {
+            "id": "Q01-J-151196141368",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49150529620/job/151196141368",
+            "log_line": 616,
+            "archive_pointer": "receipt",
+            "evidence": [
+              "Q01-E-JOINW"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 48
+          },
+          {
+            "id": "Q01-J-151208472841",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49154410146/job/151208472841",
+            "log_line": 76,
+            "archive_pointer": "receipt",
+            "evidence": [
+              "Q01-E-TSW"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 19
+          },
+          {
+            "id": "Q01-J-151229102292",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49160840343/job/151229102292",
+            "log_line": null,
+            "archive_pointer": "q01.historical_fail",
+            "evidence": [
+              "Q01-E-DUAL"
+            ],
+            "result": "RuntimeError: single winner; exit code 1; cause unverified",
+            "top_level_keys": null
+          },
+          {
+            "id": "Q01-J-151229591856",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49160989569/job/151229591856",
+            "log_line": 124,
+            "archive_pointer": "q01.scoped_native",
+            "evidence": [
+              "Q01-E-DUAL"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 20
+          },
+          {
+            "id": "Q01-J-151232071731",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49161762121/job/151232071731",
+            "log_line": 122,
+            "archive_pointer": "q01.evidence",
+            "evidence": [
+              "Q01-E-DB2W"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 18
+          },
+          {
+            "id": "Q01-J-151238641527",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49163828299/job/151238641527",
+            "log_line": 120,
+            "archive_pointer": "lanes.Q01.receipt",
+            "evidence": [
+              "Q01-E-HELDW"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 21
+          },
+          {
+            "id": "Q01-J-152063923062",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49404784046/job/152063923062",
+            "log_line": 334,
+            "archive_pointer": "windows_synthetic_log_json[4]",
+            "evidence": [
+              "Q01-E-R06"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 28
+          },
+          {
+            "id": "Q01-J-152409411563",
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152409411563",
+            "log_line": 432,
+            "archive_pointer": "windows.raw_structured_rows.replay[10]",
+            "evidence": [
+              "Q01-E-R13"
+            ],
+            "result": "decoded GitHub Actions log JSON equals archived object recursively",
+            "top_level_keys": 91
+          }
+        ],
+        "chronology": [
+          "R3/R4 与 22631 原机有限资格",
+          "12/08–10 G0–G20、原生及回填",
+          "12/11–12 离线发送、参考向量、R3a/R4b、D1/D2",
+          "初代个人托管各分支、侧账本及持有",
+          "12/14 头/源/记录回收、CP001–008",
+          "A1 无 Q01 专项；R2–R13 Linux、托管及固定源"
+        ],
+        "limits": [
+          "仅公开仓库和脱敏索引；私有原包、真实现行配置、授权、原机和原始生产证据未访问，无法推断全局不存在。",
+          "首代纪念页不当交接证据；技术继承以固定索引与源为准。",
+          "原始作业日志只对上列作业核查；其余以明确范围的固定回执/复审索引为据；哈希为归档文件，不自动延伸至所述私有二进制。",
+          "资产环境标志表示该范围存在这类证据，不作笛卡尔积；有混合环境时以 scope、limits 为准。受保护系统未知不等于 S0。",
+          "R13 第二机部署不作 Q01 证明，Windows 已在 SQLite 探针之前发布该业务测试包。"
+        ],
+        "accepted": false
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 166
+    },
+    "Q02": {
+      "path": "lanes/Q02.json",
+      "coverage": {
+        "dev_archive": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+        "dev_fixed": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+        "file_fixed": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+        "manifest_sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+        "verified_q02_manifest_paths": 25,
+        "verified_raw_actions_jobs": 9,
+        "history": "R3/R4、运行资格、初代 12-08 至 12-14 的专项档案/独立复审/分支、BR001/004、共享接点、二代 A1 至 13；逐项主张受相应证据范围限制。",
+        "method": "原件只读。JSON 指定 commit/path 的 git blob 及 SHA-256；R13 DEV 逐项与 sources.json 固定摘要比较，初代 decoder 逐字节比较。Actions 直接读取标记作业日志的相应结果行，未重跑。其他轮次以各自存档回执为准，不声称逐条读完所有 CI 日志。",
+        "limitations": [
+          "不访问私有 AEM、真实原件、角色、现场或原始 ETL；F0/H1/P2/C1/S1/D3 等历史私包由公开审查/索引间接证明，其当前可恢复性及私有源码当前状态未独立核实。",
+          "R13 比对程序对一次合成件的外部解析异常保留，不据此推定产品缺陷；两公开 ETL 并非目标样本。",
+          "环境旗标表示本条具体范围的定位，不表示已部署。无运行的对象即使在原机编译也不提升为运行通过。合成表示夹具或隔离投影；原机合成与正式采集不同。非全库逐行复核，无新实测。"
+        ]
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 38
+    },
+    "RT": {
+      "path": "lanes/RT.json",
+      "coverage": {
+        "scope": "Q03-RT；已核共享原机私有事件控制、首代原生对象与候选、分支七次早期 Windows 日志（其中五次实际 ETW 加合成 provider、两次 ABI 不采集），R1/A1 共享接续至 R13。其余源码及回执按 RT 范围核对。",
+        "pins": {
+          "d": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "s": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "f": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+          "w": "a34433175d88e36a6beffa329786fb4d271d53d7",
+          "i": "0865c8525e3bc6fd6477e01dbce15c28e206e917",
+          "h": "879c2a5c1e76d185602f96d26f9bee48823284fd"
+        },
+        "public_git_items": 147,
+        "R13_source_hash_matches": 25,
+        "actions_raw_job_logs": 20,
+        "historical_receipt_objects_equal_raw_json": 6,
+        "meta_refs": [
+          "RT-E-DOT-01",
+          "RT-E-AEM-01",
+          "RT-E-IDX-01",
+          "RT-E-IDX-02",
+          "RT-E-IDX-03"
+        ],
+        "unverified": [
+          "原机私有包、早期对象和历史原始 ETL/身份/签发来源均未重新读取；技术细节以脱敏回执及其摘要为上限。",
+          "RT19–29 未派发/未知的尝试不能补造；RT37 主机角色从未由现有回执证明成功。",
+          "0x400000 位有文档含义，但未证是历史会话默认策略所致；当前 Owner 目标环境的读回未知。",
+          "R11 初败内部原因未核实，后继整合通过不倒填根因。",
+          "未见完整私有冻结文本；公开源及已归档入场条件为边界，不把某版签名数量、SCM 压测或单 tick 约束升级为冻结条款。"
+        ],
+        "flags": "stage 仅限条目主范围。null=未核实或不适用。hosted_windows 与 synthetic 可同时为真；真实 API 在托管 Windows 上处理合成 provider 仍是隔离夹具。历史运行均为读回，未派发。",
+        "risk": "实现中等（已有原生片段、无适格全链证据），集成高（严格模式与跨角色真实会话绑定），验证/证据风险高（零增量不等于未实现也不是正证据），外部风险高（仅获准同次上下文、独立角色及原始记录）。"
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 167
+    },
+    "Q04": {
+      "path": "lanes/Q04.json",
+      "coverage": {
+        "public_heads": 97,
+        "commits": 1244,
+        "git_objects": 8602,
+        "native_source_blobs": 283,
+        "audit_method": "git rev-list --all --objects，按首次可见路径的 c/h/inc/cpp/cc/hpp/def/cxx/hxx/asm 后缀去重读取所有可达原生源 blob，精确检索三组历史未决名并复核命中；另核 B01 标记拼接、B02 类型、生成器相关回执、实际调用图及 Windows 作业。非重新构建，不排除私有件、其他语言、宏生成或未归档实现。以当前公开交付范围证成，不推导全世界不存在。",
+        "direct_jobs": [
+          {
+            "run": 49153526262,
+            "job": 151205659680,
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49153526262/job/151205659680",
+            "raw_rows_utc": [
+              "2026-12-13T19:29:57.5188916Z"
+            ],
+            "evidence": "E-Q04-EKW"
+          },
+          {
+            "run": 49170821127,
+            "job": 151260965643,
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49170821127/job/151260965643",
+            "raw_rows_utc": [
+              "2026-12-13T22:12:02.4470637Z",
+              "2026-12-13T22:12:02.9221050Z",
+              "2026-12-13T22:12:03.0180161Z",
+              "2026-12-13T22:12:03.1659352Z"
+            ],
+            "evidence": "E-Q04-Wterm"
+          },
+          {
+            "run": 49175128050,
+            "job": 151274744016,
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49175128050/job/151274744016",
+            "raw_rows_utc": [
+              "2026-12-13T22:52:42.3888902Z",
+              "2026-12-13T22:52:42.3890148Z",
+              "2026-12-13T22:52:42.3891231Z",
+              "2026-12-13T22:52:42.3892207Z",
+              "2026-12-13T22:52:42.3893140Z",
+              "2026-12-13T22:52:42.3894039Z",
+              "2026-12-13T22:52:42.3896655Z"
+            ],
+            "evidence": "E-Q04-K"
+          },
+          {
+            "run": 49506348341,
+            "job": 152409411563,
+            "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152409411563",
+            "raw_rows_utc": [
+              "2026-12-15T09:19:45.5253869Z",
+              "2026-12-15T09:21:08.2642785Z"
+            ],
+            "evidence": "E-Q04-R13"
+          }
+        ],
+        "mainline_checkpoints": [
+          "E-Q04-seven",
+          "E-Q04-negative",
+          "E-Q04-split",
+          "E-Q04-close",
+          "E-Q04-entry",
+          "E-Q04-kwprov",
+          "E-Q04-hist"
+        ],
+        "generation_2": [
+          "E-Q04-R01",
+          "E-Q04-R02",
+          "E-Q04-R03",
+          "E-Q04-R04",
+          "E-Q04-R05",
+          "E-Q04-R06",
+          "E-Q04-R07",
+          "E-Q04-R08",
+          "E-Q04-R09",
+          "E-Q04-R10",
+          "E-Q04-R11",
+          "E-Q04-R12",
+          "E-Q04-R13"
+        ],
+        "unverified": [
+          "私有 AEM 原字节、H1/NC05 全谱系及权威负证明；原机和私有 V3 未直接访问。",
+          "未复验全部旧 CI 原始日志；非四个直读作业的动态结论依公开机器回执和索引。",
+          "无真实三端角色最新完整无桩发布链接记录，不能把旧符号名单断言为当前精确剩余量。"
+        ],
+        "evidence_flags": "原机/托管标志是该证据环境，编译/链接/运行仅指行内限定产物；false 不外推至未覆盖尝试。真实角色及信任字段限于当前个人版资格。分类 S4 仅有界集成，不自动等价 S5-S7，代码如为解释执行则无需编译链接。",
+        "r13_dev_manifest": {
+          "evidence": [
+            "E-Q04-pins",
+            "E-Q04-R13"
+          ],
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "verified_Q04_or_NC05_excluding_q02_paths": 32,
+          "absent_from_dev_allowlist_not_absent_from_Git": [
+            ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/controller_transport_entry_r1.c",
+            ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/executor_entry_r2.c",
+            ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.c",
+            ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.c",
+            ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c",
+            ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c",
+            ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c",
+            ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+            ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc",
+            ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c",
+            ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.c",
+            ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.c"
+          ],
+          "meaning": "R13 统一回放通过不能被解释为原生三端真实链接成功。"
+        }
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 137
+    },
+    "INFRA": {
+      "path": "lanes/INFRA.json",
+      "coverage": {
+        "scope": "R14 只读；B–D 仅指证据适用边界。未申请或执行新业务、切槽、STOP、部署、重跑或取私有原件。",
+        "evidence_count": 65,
+        "archives": "DF6-W07-CLOUD-ACCELERATION-001-A1 至 013；初代 Personal、公开 handoff 及 AEM 索引；退役历史 history/Dot.md 为纪念而非验收件。",
+        "actions": "按原始日志 UTF-8 解码内容重算摘要，非 Actions 下载 ZIP 摘要；JSON 行只按时间戳后的单行 JSON 解析；空错误列表不代表阶段成功。",
+        "early_real_log_checks": [
+          {
+            "job_id": 151238150404,
+            "public_job_utf8_sha256": "7562914e93fc877b57ae56d74c324b070a6aadb7e72bc5e76d1c32dbd1324b88",
+            "matches_aem_index": true,
+            "error_lines": 0
+          },
+          {
+            "job_id": 151238641527,
+            "public_job_utf8_sha256": "d82f111d511121211112acaf9f08fdba46be430e6979e3b9dd2e79b0d0cad706",
+            "matches_aem_index": true,
+            "error_lines": 0
+          },
+          {
+            "job_id": 151238641640,
+            "public_job_utf8_sha256": "2fcbe0ae0d4ad045e8e85dd6c349ebecd43bff1cdc6023d4190d5687694a0612",
+            "matches_aem_index": true,
+            "error_lines": 1
+          },
+          {
+            "job_id": 151238936471,
+            "public_job_utf8_sha256": "1c8567c634f8f9280b94c22babba994c2e67a8841aaf831656783e126c0be75d",
+            "matches_aem_index": true,
+            "error_lines": 1
+          },
+          {
+            "job_id": 151238937349,
+            "public_job_utf8_sha256": "7063165e667a06b1c1978b4bddecca1266c98ecaa820d0d1a21f7851440564e0",
+            "matches_aem_index": true,
+            "error_lines": 0
+          },
+          {
+            "job_id": 151239433295,
+            "public_job_utf8_sha256": "205fc3ab2d78ab503ca7893be259b0bce34ee8be6224e961cc869884f2e094f7",
+            "matches_aem_index": true,
+            "error_lines": 1
+          },
+          {
+            "job_id": 151239694493,
+            "public_job_utf8_sha256": "7688676ab2166686f6f1f1153a362afc97a055573dde84ce526651bf3128e5f4",
+            "matches_aem_index": true,
+            "error_lines": 0
+          },
+          {
+            "job_id": 151239786368,
+            "public_job_utf8_sha256": "ebfefb0c10972699ebd9a1e488a82b0897926e59e8feb019ae3314bb3cdfb1a6",
+            "matches_aem_index": true,
+            "error_lines": 1
+          },
+          {
+            "job_id": 151239813612,
+            "public_job_utf8_sha256": "2d6f7c326672d39ea33a255a654a74ed0dff9c0638d831001916a4c9a0f516d2",
+            "matches_aem_index": true,
+            "error_lines": 1
+          },
+          {
+            "job_id": 151240068994,
+            "public_job_utf8_sha256": "ee5b5ce105ae919a565932c09d2c0ff830bc3d55e328b30a6834f1e0762446f9",
+            "matches_aem_index": true,
+            "error_lines": 0
+          }
+        ],
+        "cloud_round_jobs_checked": 17,
+        "raw_logs_r13_structural_equality": {
+          "job_152409411563": "19/19",
+          "job_152412742385": "1/1",
+          "linux_windows_passed_equal_groups": 27
+        },
+        "r13_pins": {
+          "manifest_sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+          "dev_inputs_sha256_and_git_blob": "114/114",
+          "file_inputs_sha256_and_git_blob": "46/46",
+          "note": "11 项 FILE 清单内公共 .handoff 路径从 DEV 取字节，再与 FILE 固定树及清单比对。"
+        },
+        "limitations": "只核公共索引，非本次验证受保护 AEM 原件。未新启运行；未重新取 2 份内包。原机当前部署、角色资格、权限和槽状态未知；不能从旧记录外推当前。"
+      },
+      "first_and_second_Dot": true,
+      "evidence_entries": 65
+    },
+    "FROZEN": {
+      "path": "lanes/FROZEN.json",
+      "coverage": {
+        "sources_directly_verified": 23,
+        "qualification_evidence_rows": 25,
+        "cross_lane_constraints": 13,
+        "private_original_V3": "not_read",
+        "side_effects": false
+      },
+      "first_and_second_Dot": "contract_predecessors_and_current_overlay",
+      "evidence_entries": 23
+    }
+  },
+  "H": "independent-review.json",
+  "rounds_r1_a1_through_r13": "historical-evidence-index.json",
+  "scope_limitations": [
+    "没有当前 Owner 原机状态可见性；本轮没有访问未授权受保护原件。",
+    "R3 与明确 R4 overlay、个人版公开入场与范围决定可直接查；私有 V3 原包、初代私人退役材料和部分旧原始日志不能假称逐字核验。",
+    "原机旧记录只证明其时间和范围。缺失、过期或未授权的内容保持未核实，不能据此宣称能力不存在。",
+    "引用私有 AEM 公开回读索引只表示历史回读证据。没有导出私有原件或敏感材料。",
+    "没有编译、运行历史业务、采集、触发 CI、部署、注册、正式 STOP、切槽或未知重试。执行的仅为只读查询及审计文档的结构/摘要校验。"
+  ]
+}

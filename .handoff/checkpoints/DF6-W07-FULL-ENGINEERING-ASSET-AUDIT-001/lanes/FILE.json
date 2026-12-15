@@ -1,0 +1,2007 @@
+{
+  "lane": "FILE",
+  "assets": [
+    {
+      "id": "FILE-01",
+      "title": "首次原生事件丢失与历史 STOP 回验",
+      "stage": "S3",
+      "evidence": [
+        "FE-R3",
+        "FE-QUAL",
+        "FE-H15"
+      ],
+      "scope": "历史私有会话及合成域；原生 EventsLost=1、BuffersWritten=2、STOP.LogBuffersLost=0；观察不完整时总量未知。",
+      "limits": "非 FILE 正向丢失，非本次授权，缺新窗口独立证据。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "历史解码对照",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-02",
+      "title": "早期角色、单次回执与元数据对象",
+      "stage": "S2",
+      "evidence": [
+        "FE-H2",
+        "FE-H4",
+        "FE-H6",
+        "FE-H7",
+        "FE-H8",
+        "FE-H9",
+        "FE-H10",
+        "FE-H11",
+        "FE-H12",
+        "FE-NC",
+        "FE-RC"
+      ],
+      "scope": "源码/对象独立复查，ARM、CREATE、终态、部分记录、NC17、资源比对；分项有离线测试，此处不宣称这些对象启动。",
+      "limits": "部分仅有归档索引，未逐一恢复原始编译日志；非可信登记。",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": null,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "历史对象与约束，复用前核固定包",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-03",
+      "title": "早期 NTFS 收集和双进程 Keeper",
+      "stage": "S3",
+      "evidence": [
+        "FE-H13",
+        "FE-H14",
+        "FE-COLD"
+      ],
+      "scope": "12/09 本机原生夹具的归档独审，先保留未知状态、持有原对象与持久回读。",
+      "limits": "缺生产根、当前信任和原始 ETW；未重取旧二进制，NC16 旧输入缺口不泛化。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "历史参考",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-04",
+      "title": "E1 注册/撤销重查、H1 单次受理",
+      "stage": "S3",
+      "evidence": [
+        "FE-GATES",
+        "FE-PERSONAL",
+        "FE-E1",
+        "FE-E1S",
+        "FE-H1",
+        "FE-LOCK"
+      ],
+      "scope": "授权前后独立复查模型和单次元数据资格判别，拒绝作用域、身份和代次漂移。",
+      "limits": "H1 仅消费投影，不证明受托登记、E2 运行或真实槽放行。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-05",
+      "title": "E2 严格顺序 FILE 计数比对器",
+      "stage": "S3",
+      "evidence": [
+        "FE-E2",
+        "FE-E2S",
+        "FE-E2N",
+        "FE-NAT",
+        "FE-DOC"
+      ],
+      "scope": "0x1 原始模式；成功 STOP 偏移 96，原始 header 只佐证。Linux 及原机 x64 合成验证，执行体 linked 与独立 /c 对象区分。",
+      "limits": "正值仅 positive_counter_consistency_only；不签发来源、不证明覆盖。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-06",
+      "title": "E3 与 E2 的分型、路由与窗口诊断",
+      "stage": "S3",
+      "evidence": [
+        "FE-E3",
+        "FE-E3S",
+        "FE-E3J",
+        "FE-DSP",
+        "FE-DOC"
+      ],
+      "scope": "Linux C++/离线投影分别识别 0x20801 与 0x1；原始位不掩码。",
+      "limits": "不是 0x400001 放行；不能因有备用画像就要求个人版同时验收两种模式。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "诊断备选",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-07",
+      "title": "007 观察对象、008 载体与 BR001 保管接管",
+      "stage": "S4",
+      "evidence": [
+        "FE-P5",
+        "FE-P6",
+        "FE-P7",
+        "FE-P8",
+        "FE-CAR",
+        "FE-B1",
+        "FE-KEEP"
+      ],
+      "scope": "原机非 fixture 对象和普通文件接管/关闭/拒绝链，保留确切对象摘要。",
+      "limits": "尚非生产独立保管端部署。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-08",
+      "title": "BR002 原生封存 DLL + BR004 WriterPort",
+      "stage": "S4",
+      "evidence": [
+        "FE-B2",
+        "FE-SEAL",
+        "FE-B3",
+        "FE-B4",
+        "FE-DB",
+        "FE-PORT",
+        "FE-RUN"
+      ],
+      "scope": "文件标识、空对象、摘要、仅一次写入、刷盘、关闭，随后分进程回读；TOKEN-GATE-R2 普通账户绑定输出内层 0。",
+      "limits": "FLUSHED_NOT_PUBLISHED 不是发布；外层 launcher 退出码未记录。未证明正式根或原件。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-09",
+      "title": "BR002 原生读回 DLL + BR004 ReadbackPort",
+      "stage": "S4",
+      "evidence": [
+        "FE-B2",
+        "FE-READ",
+        "FE-B4",
+        "FE-PORT",
+        "FE-RUN"
+      ],
+      "scope": "固定 400 字节普通样本；已持有只读对象、完整读至 EOF，错绑拒绝；后续与封存器分进程集成。",
+      "limits": "不同进程不等于独立信任；不是实际 ETL 独立观察。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-10",
+      "title": "BR002 Ed25519 当前响应验证器 DLL",
+      "stage": "S3",
+      "evidence": [
+        "FE-B2",
+        "FE-VERIFY"
+      ],
+      "scope": "原机非提权 RFC8032 测试签名的允许、拒绝、错误挑战、过期与改签回归。",
+      "limits": "只验签不签发；不是实际签发方、可信时钟、撤销头或正式登记。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-11",
+      "title": "BR003 持久事务与状态只读回验",
+      "stage": "S3",
+      "evidence": [
+        "FE-B3",
+        "FE-DB",
+        "FE-B4",
+        "FE-PORT",
+        "FE-HAND"
+      ],
+      "scope": "SQLite INTENT、UNKNOWN、持久读回与挑战精确 cut；本组件运行验证不覆盖 BR004 CurrentPort。",
+      "limits": "隔离合成，不代表已接权威来源。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-12",
+      "title": "同次关写及回读交接、R3 持有者和阶段绑定",
+      "stage": "S3",
+      "evidence": [
+        "FE-HAND",
+        "FE-WR",
+        "FE-RR",
+        "FE-V2",
+        "FE-RDR",
+        "FE-CAP",
+        "FE-END",
+        "FE-COMM",
+        "FE-JOIN",
+        "FE-SINGLE"
+      ],
+      "scope": "原机 AMD64 object-only 加普通文件共享探针；离线 R3 锚和严格 QUERY→STOP；借用/前/后角色及上下文校验。",
+      "limits": "原机共享探针不是完整运行；没有独立保管和生产授权，未将对象编译称作全链链接。",
+      "compiled": true,
+      "linked": null,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-13",
+      "title": "封存合成器与观察者/保管者精确对象复用链接",
+      "stage": "S2",
+      "evidence": [
+        "FE-SPR",
+        "FE-INSPECT",
+        "FE-ASM"
+      ],
+      "scope": "显式复用原始 composition、carrier、keeper、observer 对象及观察 SID 包装，NoEntry 检查 DLL。",
+      "limits": "检查映像未装载；E2 assembler 另有合成运行证据。",
+      "compiled": true,
+      "linked": true,
+      "executed": false,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": null,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-14",
+      "title": "原机 Writer R1 控制回读及原始模式差异",
+      "stage": "S3",
+      "evidence": [
+        "FE-W1",
+        "FE-W2",
+        "FE-MODE"
+      ],
+      "scope": "合成工作负载真实 START、QUERY、STOP，原始控制 0x00400001 不同于文件头 0x1，未启用 provider、无 marker。",
+      "limits": "只读模式归类非资格；无可核实写入者。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "仅诊断",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-15",
+      "title": "R3 旧槽预约、实际派发前中止及非派发对账",
+      "stage": "S4",
+      "evidence": [
+        "FE-SLOT",
+        "FE-BIND",
+        "FE-NO1",
+        "FE-NO2",
+        "FE-TEST",
+        "FE-SET"
+      ],
+      "scope": "一次预检未预约、一次时钟拒绝 exit 27，后者以同一原尝试确证未派发；时钟修订后仅无副作用演练通过。",
+      "limits": "仅该笔可读为 VERIFIED_NO_ETW_DISPATCH；不能套用到后续 830bc75。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "共用依赖，保留历史",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-16",
+      "title": "R3 旧槽已派发原机诊断",
+      "stage": "S4",
+      "evidence": [
+        "FE-W3",
+        "FE-CPP",
+        "FE-ETW",
+        "FE-SACL",
+        "FE-REC",
+        "FE-OLD",
+        "FE-CUT"
+      ],
+      "scope": "830bc75 原机受控合成负载实际 ETW START=1、同持有 STOP=1，ETL 16384 字节；provider/marker 均 false，file_lost 前后均 0。",
+      "limits": "1338 在 marker 前发生，writer 归属未证。旧批 HELD_UNACCEPTED；不能重试、补签或据其开槽。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "仅复用源码、排障和历史证据，不复用票据",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-17",
+      "title": "既有后继槽三路 PARKED 与借用租约",
+      "stage": "S4",
+      "evidence": [
+        "FE-NEW",
+        "FE-MIG",
+        "FE-OLD",
+        "FE-PARK",
+        "FE-SUC",
+        "FE-BORR",
+        "FE-RES",
+        "FE-LEASE",
+        "FE-BROKER",
+        "FE-DU",
+        "FE-CC"
+      ],
+      "scope": "原机真实新槽只读路由；错 pin 拒绝。后续修订映像与旧入口 no-effect；借用与外层单写/持有在新建测试夹具验证。",
+      "limits": "实际三路生产入口未绑定；旧槽只读限合作式访问，不证明全系统排他。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "共享依赖，不重复建槽",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-18",
+      "title": "Greenfield 控制器、身份、读取租约及服务入口",
+      "stage": "S3",
+      "evidence": [
+        "FE-CTRL",
+        "FE-CS",
+        "FE-RID",
+        "FE-LEND",
+        "FE-SCM",
+        "FE-CUT"
+      ],
+      "scope": "原机控制器夹具、身份与租约回调；原生 SCM 旧候选描述/拒绝路径单独实测，非注册。",
+      "limits": "R11–13 临时托管并非部署历史生产入口。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-19",
+      "title": "授权序、撤销与读副作用、原机跨进程同对象移交",
+      "stage": "S4",
+      "evidence": [
+        "FE-GR",
+        "FE-REV",
+        "FE-TX",
+        "FE-FX",
+        "FE-ORIG",
+        "FE-LIFT"
+      ],
+      "scope": "原机普通文件，撤销在前则读游标不动，持久 EOF 摘要；同对象新游标只读转交，等内容异对象拒绝。",
+      "limits": "当前授权外部来源和原 ETL 持有者未绑定。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": true,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-20",
+      "title": "R1–R5 终态、跨路租约与进入事务前绑定",
+      "stage": "S4",
+      "evidence": [
+        "FE-TS",
+        "FE-CL01",
+        "FE-CL02",
+        "FE-CL03",
+        "FE-CL04",
+        "FE-CL05",
+        "FE-CUST",
+        "FE-LEASE"
+      ],
+      "scope": "同次 pin，持锁后重新核时，清理/close 不明保持；同内容不同对象拒绝；写前核对角色 STOP/header，错载荷不耗 intent。",
+      "limits": "普通测试对象，不能升格实名角色、真实预约或可信终态。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": true,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-21",
+      "title": "R6–R7 原件同次 E2 组装与 R1 终态比较",
+      "stage": "S4",
+      "evidence": [
+        "FE-CL06",
+        "FE-CL07",
+        "FE-ASM",
+        "FE-ASM7",
+        "FE-CUST",
+        "FE-TERM"
+      ],
+      "scope": "原件与回执对象分离，关写、原件 EOF、三签名、同次返回及作用域绑定。",
+      "limits": "摘要不是 E2 资格，角色和输入为测试替身。",
+      "compiled": null,
+      "linked": null,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": true,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-22",
+      "title": "R8–R9 原生交接、独立进程校验与两源读取",
+      "stage": "S4",
+      "evidence": [
+        "FE-CL08",
+        "FE-CL09",
+        "FE-ABI",
+        "FE-BRIDGE",
+        "FE-PATCH",
+        "FE-STUB",
+        "FE-RUNNER",
+        "FE-SIGN",
+        "FE-REREAD",
+        "FE-TERM",
+        "FE-BROKER",
+        "FE-CPP"
+      ],
+      "scope": "Win64 桥夹具与独立证明进程普通文件实跑；持有两份当前/撤销及两份角色记录。历史 writer 仅链接，wmain 拒绝，未启动。",
+      "limits": "运行脚本使用测试返回封套并预期终态校验拒绝，r1_held=true。正值诊断与实际调用接线见 C-FILE-CARRIER。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": true,
+      "synthetic": true,
+      "cloud_linux": true,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-23",
+      "title": "R10–R13 隔离监督、同构件跨机驻留复现",
+      "stage": "S4",
+      "evidence": [
+        "FE-CL10",
+        "FE-CL11",
+        "FE-CL12",
+        "FE-CL13",
+        "FE-SUP",
+        "FE-ID",
+        "FE-LOCAL",
+        "FE-ONE",
+        "FE-SR12",
+        "FE-SR13",
+        "FE-SCM13",
+        "FE-MF"
+      ],
+      "scope": "R12/13 真实托管 Windows SCM 执行普通 FILE 比较；R13 双作业同包，监督轮次、异常保留和资源回收；LocalService 同主体。",
+      "limits": "恒为 HOLD_UNCOMMISSIONED；不是实际委任，不证明真实正损失，同包异机不是原机 S5。",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "original_windows": null,
+      "hosted_windows": true,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "候选部署与回归增强；非新增必验门",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": true,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "FILE-11-CURRENT",
+      "title": "BR004 CurrentPort→BR002 核验器实际接线",
+      "stage": "S1",
+      "evidence": [
+        "FE-B4",
+        "FE-PORT"
+      ],
+      "scope": "CurrentPort.finish→BR002 的代码存在，PORT:147–177；这条精确接线不借用同包其他测试升级。",
+      "limits": "DLL 验签单件、持久事务和普通原机封存/回读另记，不等于该分支当前权威来源联调。",
+      "compiled": null,
+      "linked": null,
+      "executed": false,
+      "original_windows": null,
+      "hosted_windows": null,
+      "synthetic": true,
+      "cloud_linux": null,
+      "real_roles_verified": false,
+      "independent_trust_verified": false,
+      "target_deployment_verified": false,
+      "accepted": false,
+      "authorization_for_real_use": true,
+      "reuse": "链路复用件",
+      "integrity": "Git blob + SHA256 of public records; raw and private originals not reauthenticated by R14",
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "C-FILE-CARRIER",
+      "title": "保留正丢失的实际调用与交接",
+      "category": "C",
+      "evidence": [
+        "FE-PATCH",
+        "FE-CPP",
+        "FE-BRIDGE",
+        "FE-BROKER",
+        "FE-RUNNER",
+        "FE-E2S",
+        "FE-MODE",
+        "FE-CL08",
+        "FE-CL09"
+      ],
+      "required": true,
+      "depends_on": [],
+      "cloud": true,
+      "authorization": false,
+      "detail": "PATCH 替换 wmain 为 29，confirm_closed 在原 564 之后；CPP:531–536 注记提前退出不调 E2，564 严格路 p.EventsLost || p.LogBuffersLost 为真即 22；BRIDGE:91–101 和 BROKER:35–44 只收 0。RUNNER:151–164 明示测试封套，保护核验固定 false。连接真正受审的分型和终态路径；保留诊断拒绝，不能将 22、0、0x400001 或任意 marker 当作资格。外部真实端点不可由云端生成。"
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "title": "绑定部署现有三端口；实际来源及角色资格另证",
+      "category": "D",
+      "evidence": [
+        "FE-B2",
+        "FE-B4",
+        "FE-RUN",
+        "FE-SINGLE",
+        "FE-END",
+        "FE-GATES",
+        "FE-SIGN",
+        "FE-REREAD",
+        "FE-CL13"
+      ],
+      "required": true,
+      "depends_on": [
+        "D-COMMON-ROLE"
+      ],
+      "cloud": false,
+      "authorization": true,
+      "detail": "验签侧存在；真实签发/撤销来源、可信时序及保护根未有已核验绑定。独立保管、终态回读及上下游签名控制权按角色分开核实，不能用服务同主体替代；不要再要求提供假定既存的三个端口。"
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "title": "当前窗口真实 FILE 原件、同代正 LogBuffersLost 与保护回读",
+      "category": "F",
+      "evidence": [
+        "FE-R3",
+        "FE-PERSONAL",
+        "FE-GATES",
+        "FE-H15",
+        "FE-QUAL",
+        "FE-W1",
+        "FE-ETW",
+        "FE-REC",
+        "FE-DOC",
+        "FE-ASM",
+        "FE-IR"
+      ],
+      "required": true,
+      "depends_on": [
+        "C-FILE-CARRIER",
+        "D-FILE-PORTS",
+        "C-COMMON-SLOT"
+      ],
+      "cloud": false,
+      "authorization": true,
+      "detail": "合格执行须另行授权；原机同代持有、有效 STOP、原件封存、写关闭与独立完整读回，保留不同回执对象、真实计数、窗口水位、空白段、受影响域和未知传播。旧批次不自动重试。再交独立复审与 Owner。"
+    }
+  ],
+  "superseded": [
+    {
+      "id": "FILE-SUP-01",
+      "historical": "BR001 请 Owner 查找三个既有端点",
+      "current": "Owner NOT_CONFIGURED 已定；BR002–004 成立候选，补真实部署与权威来源而非从零重造。",
+      "evidence": [
+        "FE-B1",
+        "FE-B2",
+        "FE-B3",
+        "FE-B4"
+      ]
+    },
+    {
+      "id": "FILE-SUP-02",
+      "historical": "BR002 封存器受拒绝，BR004 WriterPort 尚未原机运行",
+      "current": "TOKEN-GATE-R2 仅普通账户合成闭环已过；当前源仍无真实签发。",
+      "evidence": [
+        "FE-B2",
+        "FE-B4",
+        "FE-RUN"
+      ]
+    },
+    {
+      "id": "FILE-SUP-03",
+      "historical": "E2 Win64 ABI 未编译及合成未运行",
+      "current": "后续原机 ABI 对象与可执行合成均有，独立原件及正值另需。",
+      "evidence": [
+        "FE-E2",
+        "FE-E2N",
+        "FE-NAT"
+      ]
+    },
+    {
+      "id": "FILE-SUP-04",
+      "historical": "必须以相同数值句柄重开；初版端口组合未链接",
+      "current": "R3 固定元数据锚与受限读句柄对象关联，后继成功链接、普通文件转交；非真实保管。",
+      "evidence": [
+        "FE-HAND",
+        "FE-V2",
+        "FE-RDR",
+        "FE-END",
+        "FE-INSPECT",
+        "FE-ORIG"
+      ]
+    },
+    {
+      "id": "FILE-SUP-05",
+      "historical": "旧入口任务枚举和时钟拒绝等于持续不能 START",
+      "current": "先前明确未派发已单笔对账，后续另批已真实 START 与 STOP。",
+      "evidence": [
+        "FE-NO1",
+        "FE-NO2",
+        "FE-TEST",
+        "FE-SET",
+        "FE-ETW"
+      ]
+    },
+    {
+      "id": "FILE-SUP-06",
+      "historical": "原对象查询 SACL 因权限错误 5 必然失败",
+      "current": "READ_CONTROL 修正有只读对照 5→0；1338 精确原因及新批继承匹配仍未验证。",
+      "evidence": [
+        "FE-ETW",
+        "FE-SACL",
+        "FE-SUC"
+      ]
+    },
+    {
+      "id": "FILE-SUP-07",
+      "historical": "无新槽或须重建；PARKED 等于生产已准入",
+      "current": "已有真实后继槽及三路停放、夹具借用和外层独占；实际授权生产预约不由此推出。",
+      "evidence": [
+        "FE-OLD",
+        "FE-NEW",
+        "FE-PARK",
+        "FE-BORR",
+        "FE-RES"
+      ]
+    },
+    {
+      "id": "FILE-SUP-08",
+      "historical": "缺端口借锁、终态作用域或接收端关闭核验，必须从头实现",
+      "current": "R1–5 解决同类候选问题；仍需实际准入。",
+      "evidence": [
+        "FE-TS",
+        "FE-CL01",
+        "FE-CL02",
+        "FE-CL03",
+        "FE-CL04",
+        "FE-CL05"
+      ]
+    },
+    {
+      "id": "FILE-SUP-09",
+      "historical": "R7 原生桥和证明进程完全未建",
+      "current": "R8/9 桥与普通文件隔离证明已实跑，不能推导真实 writer 已启动。",
+      "evidence": [
+        "FE-ASM7",
+        "FE-CL08",
+        "FE-CL09",
+        "FE-PATCH"
+      ]
+    },
+    {
+      "id": "FILE-SUP-10",
+      "historical": "FILE 只具备一次性服务健康记录",
+      "current": "后续 R12/13 已实跑组件及多轮，未覆盖生产信任。",
+      "evidence": [
+        "FE-CL11",
+        "FE-CL12",
+        "FE-CL13",
+        "FE-SR13",
+        "FE-LOCAL"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "FE-R3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+      "blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+      "sha256": "05f7c4ce4268dc1811c74b2d3495af488f2eca47338a73ac9685818af2b77f27"
+    },
+    {
+      "id": "FE-QUAL",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+      "blob": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+      "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65"
+    },
+    {
+      "id": "FE-GATES",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+      "blob": "f4b75223e9f89e1d6a89a9f9da1cecbf9e84462c",
+      "sha256": "6105b57ad0efa5b1643c02e5f4d6728ec4c57289f632783fbab174a7e1e42519"
+    },
+    {
+      "id": "FE-PERSONAL",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "blob": "147d83d662c74668f2ea505699462e225e7d387c",
+      "sha256": "4476b1433beabf629913aa461913474ea1046430f616ecd45b5d5afb339382a1"
+    },
+    {
+      "id": "FE-IR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-PERSONAL-COLD-REVIEW-AND-ARCHIVE-20261214.json",
+      "blob": "c1df0d25c8b14e17d5619625f3979f5834405470",
+      "sha256": "964ef0629e578f832faa0e0af9e17f7ae86835b7dedbd9d9b6a608840ab9b531"
+    },
+    {
+      "id": "FE-DU",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-DURABLE-INTERLOCK-OFFLINE-20261214/result.json",
+      "blob": "2f68a8cd9d816dcd83dc8344a6088ef38ccff665",
+      "sha256": "60fc85fbec483f7ecaa1588ca6719277448e71c5474b820735eb7658e44d4950"
+    },
+    {
+      "id": "FE-CC",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-COMMIT-CUT-OFFLINE-20261214/result.json",
+      "blob": "a08188202d5b757730e5057255e3c16ac7dcca85",
+      "sha256": "fa3f81b6d38a8ec047ebb4d8687d02f1e90476598c70edbc0108a3bcb1ea2b88"
+    },
+    {
+      "id": "FE-LOCK",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212/interlock.cjs",
+      "blob": "145383a4505fc77b400b7d0e7d08584698391681",
+      "sha256": "fcb3bd83e9b0030fba57da5902565acf2953a6bb5db4455f727607235845fbd2"
+    },
+    {
+      "id": "FE-H2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-owned-provider-r02-offline-review-acbd7787.json",
+      "blob": "441e3217fc3af897bcfc15f53aaab942c2e826a0",
+      "sha256": "3103ff636b0311939b475a07a1a0157037c58358b95e37bf76c89f8f1327e411"
+    },
+    {
+      "id": "FE-H4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-offline-receipts-r04-dbe311e3.json",
+      "blob": "630b41bf83e2b22a232ee09c3e7c227e2cfeb5ae",
+      "sha256": "bfcbd5f226c6d9fe9f5e38fe4a7404498415da66b2b1e3b31522b43158f15ba3"
+    },
+    {
+      "id": "FE-H6",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-source-r06-821ce1a6.json",
+      "blob": "aa6367a032176e073584f6dcfbbd107b601cced3",
+      "sha256": "d88c08277cc8297db2e2e4a41cbf3e352052f117bd092b800f9998be72a234dc"
+    },
+    {
+      "id": "FE-H7",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-custody-r07-77c0eb9f.json",
+      "blob": "ac15ca9ec762f57abb0fbd0c98013f6a95b8b765",
+      "sha256": "e4b7a9ed15ff5f0e01c4784ac71a7d1fcd8a4a6e05aa130f15815a936a77339d"
+    },
+    {
+      "id": "FE-H8",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-first-record-e7c91a8c.json",
+      "blob": "d97e8f746e9b83567e9958b83b2b1430699a17ee",
+      "sha256": "26b2b05e19135bb513facd62550e4c54902c2cc66e2734ae46c60a0ad26abfa3"
+    },
+    {
+      "id": "FE-H9",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r09-native-objects-7236b592.json",
+      "blob": "2be34d549554fcf51285f74fa3246797ab69c3fe",
+      "sha256": "7a07012329b68744e90bf79e855dc29ae5e8cdf61cc90bcc90537f0a0ea0fe57"
+    },
+    {
+      "id": "FE-H10",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r10-native-verify-62a0800b.json",
+      "blob": "771a007f9afd0ab8ba6c1cb6ebc99989ccc9238d",
+      "sha256": "72519ced9bc29c4c70c0f5dde8ba4992c6a3cfa56d384504aa06420c432c3437"
+    },
+    {
+      "id": "FE-H11",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r11-terminal-1c06dbc0.json",
+      "blob": "a8ea5a3ec871462985a8a97f1ffc5f4c6994c119",
+      "sha256": "ea73ce4844a93ccab83c59ef64daa51ec365033ea15614e6a2ca71dd120fd6f5"
+    },
+    {
+      "id": "FE-H12",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r12-preserve-partial-d797669f.json",
+      "blob": "cc0ba2f35023bcc2baac19c8de15c7f4169bc983",
+      "sha256": "a46b32019699dc81fe4f9f44fa660d648bc65f69d1196028fabef27de3061739"
+    },
+    {
+      "id": "FE-H13",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r13-native-process-90bc90d5.json",
+      "blob": "6af5e615418f2c2e52bf1297ee40467509a9103b",
+      "sha256": "a4c935dcd0dbd5fc1c9c0def2dce727db272018f5c04b4bf18e18b63a9e6e820"
+    },
+    {
+      "id": "FE-H14",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r14-keeper-b4e17d34.json",
+      "blob": "10463214bedf4d39f53318cbcd23b3887d00f611",
+      "sha256": "45d5d6c81c7be32f66d7b93c4cbf9be404580b6accbaf9defa59d5b9e35b67d3"
+    },
+    {
+      "id": "FE-H15",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-file-r15-native-historical-counter-ef953b53.json",
+      "blob": "171cb47e410be215be5265416b0e6b1b762749a4",
+      "sha256": "a26436bd21ebbb6368e006419ee5763ba59b5850c8805047ea25b16b94ce4dee"
+    },
+    {
+      "id": "FE-NC",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-NC17-source-review-20261209.md",
+      "blob": "32bf29c07f2112c5618892207dc5821e07fbb741",
+      "sha256": "2df76d59795485f9e288cdea56eec9b25c5d926b13b67afc9c6de3fe80e99967"
+    },
+    {
+      "id": "FE-RC",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-resource-parity-1d383d08.json",
+      "blob": "cba7fd669b82dd26a0deb03e83ebd8633c9ce1fe",
+      "sha256": "04cd7fd7edf26478928c0cb98a9fec064096bc885618d0dc439771e1ccf55d75"
+    },
+    {
+      "id": "FE-COLD",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-RT-Intake-Cold-Review.json",
+      "blob": "23ae11a771f5b426290751bc3d174d4ae3d466ce",
+      "sha256": "4c0a5869b8222a390d2ef5145dddb026f6dd4a8f6e03b9d1517e70631cc0db1e"
+    },
+    {
+      "id": "FE-E1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-Enrollment-Recheck-E1-20261212/receipt.json",
+      "blob": "20454a741c7bab4e45549325e2f117308fc21e50",
+      "sha256": "1ded1c2c831a8405ee81c9b2f9a05471d63b6d8765957652dfc72315953e130d"
+    },
+    {
+      "id": "FE-E1S",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-Enrollment-Recheck-E1-20261212/recheck.cjs",
+      "blob": "59cdea1e8d0dd0a6e4770bce0cfdaab68c433d21",
+      "sha256": "61ff3a16afd91ca5825f611dbfea52962fe61b8e7ae4913dcc61d606bc976f7c"
+    },
+    {
+      "id": "FE-E2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Closed-Loss-E2-20261212/receipt.json",
+      "blob": "719ddbd24c482f38058260b980c2f1671c058b61",
+      "sha256": "3b14cbe75abe408ff4c26bdfd6e68f7939db03b1da0e1e198f10f1bb7aec741f"
+    },
+    {
+      "id": "FE-E2S",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Closed-Loss-E2-20261212/reconcile.cpp",
+      "blob": "ec26f24503b26c1b858d85703ea12175e68f5edb",
+      "sha256": "2aef0a4b1b10503e3dfa53e84a02cece20896b8d2e201360ac4ab9cbf9e23dad"
+    },
+    {
+      "id": "FE-E2N",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Closed-Loss-E2-20261212/native-compile-only.md",
+      "blob": "3b16b819762863718b7f352f74358ff78331bba2",
+      "sha256": "f99a773ab968d4632852925a665a727915aa1b2feac0a75a0e0b45b98df50270"
+    },
+    {
+      "id": "FE-E3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Private-Mode-E3-20261212/receipt.json",
+      "blob": "cf933b796cf6a2fc6b5086437156b92d7a8ad5cd",
+      "sha256": "1721c7c459bfd592dcfcddd54ef75a1c562f7973515d010584bbc08b63d06eff"
+    },
+    {
+      "id": "FE-E3S",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Private-Mode-E3-20261212/private_file.cpp",
+      "blob": "83cd7da7d28050ce6f8f9e0c458144e4e707a8bd",
+      "sha256": "aab50ec17a387be81a79ebd91a908bd8baa3d72215d258aade2071fc6f1ff876"
+    },
+    {
+      "id": "FE-E3J",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Profile-Join-R1-20261212/receipt.json",
+      "blob": "4132327c3190d839a61e750bd8ece6c20d81fc68",
+      "sha256": "1063ee43359ab2f49680402bcab38857d71967a7b2cdea315aa87ed709ad0727"
+    },
+    {
+      "id": "FE-DSP",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212/runtime-receipt.json",
+      "blob": "35913329fef8604155ac56c091113fa4ec3a4249",
+      "sha256": "32d278e7c69e0cea93344358769cb4e22d134d2034bbc4cd584164e51f3bef6f"
+    },
+    {
+      "id": "FE-H1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212/FILE.json",
+      "blob": "7b9e0b395e1ebe082a570cd2bd01270001d4e27f",
+      "sha256": "e988632aa87b9f033014d14250f93f87c1f746b67c5601559fcd74a0c4634d65"
+    },
+    {
+      "id": "FE-DOC",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q03-DOCS-AND-FOUR-LANE-20261214/evidence.json",
+      "blob": "d3c4427d6159343b7f0b3960b8cda8d56835f10f",
+      "sha256": "767cb4ac9d9568f9a88fb046f30800eb61565091d375294adc1a11c62ce24612"
+    },
+    {
+      "id": "FE-P5",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-005/engineering-receipt.json",
+      "blob": "ad37af4140dd1f3f8f6ad0473c14cbd772b5c78d",
+      "sha256": "286291a63b2890044fa231378f300a5b270bcd8bbcdadcd6d85f519df9407a70",
+      "private_index_only": {
+        "originals_archive_sha256": "0bdba06ec775e68be888bdcd812c0e62db765ee854c69c54715d8f29f2db9b39",
+        "archive_sha256": "f9fc1bf7c10082ac5dab6c33218ec1752c0daeab94840d830c7cc648df4aef74"
+      }
+    },
+    {
+      "id": "FE-P6",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-006/engineering-receipt.json",
+      "blob": "269b3911ad6ddaba7e265dfe6f300279e333269c",
+      "sha256": "62e0499f1c9a2aca3eba9b269a4d4a271b2add4210333dac01f2f835b34dda30",
+      "private_index_only": {
+        "native_originals_sha256": "b2d7460c47014d5610c25e0621f4297f4222041f98de8b1ef5a6fb1d9bcc42f1",
+        "archive_sha256": "498ba7af25b89b5ab094b42864242633184233ba1a9fe74bfa71f797d7d12f9c"
+      }
+    },
+    {
+      "id": "FE-P7",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-007/engineering-receipt.json",
+      "blob": "a98e3357b3a99412dc10e0d2255b288e415dc2f4",
+      "sha256": "97778c7737bd6d2211ac53d247acc1caf49b3bd5afd9f43d568c45ec5c93c030",
+      "private_index_only": {
+        "originals_sha256": "443a05801dc187ccdbab6cc7a413620fdcca3e6b66fe753bbc8452021ac86b6a",
+        "archive_sha256": "35f91a0f7cca851f89e988f8be21976fa6aabdf6f4be2cd26d02a3a991e6b3e1"
+      }
+    },
+    {
+      "id": "FE-P8",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json",
+      "blob": "e4e3fc04d03a3c9e54b39eaa32de16a10f97e975",
+      "sha256": "7ac69d6af4bce50b597a44af217ada70bc82bbbf0fe1dc26cf1557a308a86874",
+      "private_index_only": {
+        "originals_sha256": "7ecf2c6f1ef1c3e96ee0fedf251912854e3f32dc7d6ea016184b94bf4b01edbc",
+        "archive_sha256": "5deb9bec50a896cd632ccc8c636a301ae025c89b99d9e989317af9eeb82a2d30"
+      }
+    },
+    {
+      "id": "FE-B1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-001/engineering-receipt.json",
+      "blob": "9eb4f1b9448bb1e4e2d2c10e1e17b43a9ec1c52b",
+      "sha256": "a2866710e82c17e46c73b7d534194e756c69ff036258a1f41f963a4de4972147",
+      "private_index_only": {
+        "originals_sha256": "993f60a2277cafdc4d0d60afeedf30a3ee82e8aea7c7ca59b29cff8f5f5335be",
+        "archive_sha256": "a7980ea17dd0509dba36c9202b3553f0c29d5d45f2704de2b159b965e504b101"
+      }
+    },
+    {
+      "id": "FE-B2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002/engineering-receipt.json",
+      "blob": "5da86754a603d625c06847d87797d7aaff90820f",
+      "sha256": "700142502b1bfe861f03405f782f31311748ba582a65b3b90baeabf45d0666ae",
+      "private_index_only": {
+        "native_archive_sha256": "311d09e8aa03cad91fe57a6ebb2578abd859cd467a08424f204168fa58e4a721",
+        "archive_sha256": "98135a2ac63ed3b6e5ec731539ab8ecad7622bfebd784766df9df736d65f0630"
+      }
+    },
+    {
+      "id": "FE-B3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-003/engineering-receipt.json",
+      "blob": "2d2f5071a172ac70b4df7ea725c2a776e695b47e",
+      "sha256": "04842b640e2eb85a7601f3d42e10b4b95a27ed4b82560b2c39959f37b848288a",
+      "private_index_only": {
+        "archive_sha256": "9acc9ef8094d43dd34300e9e81d141520840dcc200d55bad089f10c6b878e98b"
+      }
+    },
+    {
+      "id": "FE-B4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/engineering-receipt.json",
+      "blob": "0eebe324fbb0704e0fdce93c3d6f7af814b9e403",
+      "sha256": "8261069da8da58843024ae0e9b10f87d3d5a4b2925146a065a745785e15843da",
+      "private_index_only": {
+        "archive_sha256": "05483fcf613845a636c1b0f31fc44c951190b94fa8b2b4687018d137faaaa314"
+      }
+    },
+    {
+      "id": "FE-CAR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008/q03_file_carrier_008.cpp",
+      "blob": "8db3519b15bfc01387a7288efb9a794a34ba4afb",
+      "sha256": "c44f69ede31ed37b24b454834dbb8a8a79dc31b18b8b72112c9b31d00e6c79b6"
+    },
+    {
+      "id": "FE-KEEP",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-001/q03_file_keeper_once_r1.cpp",
+      "blob": "6aed798d725ce1fe968d5d1682ebab3c785db29b",
+      "sha256": "2257493a5d614cb4d9d9717faf802139457427174095b74993aa268a9aec93cc"
+    },
+    {
+      "id": "FE-SEAL",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002/file_archive_seal_r1.cpp",
+      "blob": "fece0a2a35a57ec7e262d274938c38773d62be66",
+      "sha256": "31161d8b0d906edd3c9aec18e1690604ae7516b229e6a15dfb7f614f264946b7"
+    },
+    {
+      "id": "FE-READ",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002/file_archive_readback_r1.cpp",
+      "blob": "679eb8afafc6e7a18f031d2a108656ee19ba1542",
+      "sha256": "c572f3fe862e3f0b8bc84fcd65ac943ce2458cdc552bd5ccc9f0c984178899f2"
+    },
+    {
+      "id": "FE-VERIFY",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002/file_current_r1.cpp",
+      "blob": "fe22a86c513bfb747dd499f126f37a6fb1823266",
+      "sha256": "9832fbb3f7f98e58e03addf92820bde7502c2d497fd980adaefd52b4dc0bc1c9"
+    },
+    {
+      "id": "FE-DB",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-003/file_workflow_r1.py",
+      "blob": "48abeca734df1bd8b86b32b4c3b8a4a6d627aa3d",
+      "sha256": "6b132099ac3ccd3c751b8e222d811370c6db29fc0d9bc4dd904ad64e7f742a82"
+    },
+    {
+      "id": "FE-PORT",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/native_file_ports_r1.py",
+      "blob": "ef0fae3aece44171e2574aec4830613db2ed7536",
+      "sha256": "c5bddf8a281aecbf8a5504c9232f76a6b1f0dbc7189124b478a6a0fcbc4cb1dc"
+    },
+    {
+      "id": "FE-SLOT",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/engineering-receipt.json",
+      "blob": "7e1b27ffd63c9792720062faa759506d6346c6e8",
+      "sha256": "19a31ba4989b8010793c028227267cd5ebe90327fa242a98189ee8763e764bf0"
+    },
+    {
+      "id": "FE-NEW",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-CANDIDATE-R1/engineering-receipt.json",
+      "blob": "ece0e416ef40d4b1871a77274984ddbc0d373bd0",
+      "sha256": "9f4a940145912d2e7aa253daa1e2458404e9dfde59bdb7a406ca4472e37d65db"
+    },
+    {
+      "id": "FE-MIG",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-R2/engineering-receipt.json",
+      "blob": "e335339ec1c20d6d910b6b2c54cde19d75c7c9c1",
+      "sha256": "e418470b0c5f69808becd68f118fd96e7664bfdd23b600a7cf048ad554d4b1ec"
+    },
+    {
+      "id": "FE-OLD",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-R3/old-slot-fence-receipt.json",
+      "blob": "ad4e1a49a7ec58fdfd9abd3b5adfbb2916d8ddf7",
+      "sha256": "cd9b779a81ea7ddc136f3a2398582136e0a611debf4cad17c53570120fb7f1ff"
+    },
+    {
+      "id": "FE-RUN",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
+      "blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
+      "sha256": "2e4647ea3a15367266994ac796bc5d2b5dec838515632055da73d6678d5e7192"
+    },
+    {
+      "id": "FE-HAND",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/engineering-receipt.json",
+      "blob": "01ea0ef6b959a33298ade5f21dc8ea00f3d6730e",
+      "sha256": "a3ddc435c81e4c2402c81cd75bb77fb0a52c7819deb959ec045e0dc7cdf9b1db",
+      "private_index_only": {
+        "archive_sha256": "613554815013a847f8c25b6dd0c4090e66af823899391c421b36d44dae3e3d25"
+      }
+    },
+    {
+      "id": "FE-WR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/owned_writer_handoff.py",
+      "blob": "7a44955321b90e4aac8f57c9342459988ffc92e5",
+      "sha256": "15e44b38287d3f02044d9b8d47aceed81d8182da01dcba4684fcc0fe772ea5e7"
+    },
+    {
+      "id": "FE-RR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1/readback_handoff_r1.py",
+      "blob": "9524bea1956eceda347bf7847ff4263587da486f",
+      "sha256": "89e6712bb32d66972b808d5961e5ceecd56aaac773fd501a9279f011875dce12"
+    },
+    {
+      "id": "FE-V2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-VERIFY-R2/engineering-receipt.json",
+      "blob": "50446d3a60255b3e93d945f7b470fe35533afe3e",
+      "sha256": "40dea773b37a0fa47eb0f2853d8414c640d173b960a82b35e0dba3ef20580da4",
+      "private_index_only": {
+        "zip_sha256": "93e3876d7c452c128cd295b9fc255886c693e126b8390dbf57b9cec3311d0bce"
+      }
+    },
+    {
+      "id": "FE-RDR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-VERIFY-R2/q03_file_anchored_terminal_reader_r3.h",
+      "blob": "e07edcdd8f50160aefbb923fd6c41eba8735ac1f",
+      "sha256": "08d816b0f4d6044a5e74e7b8b371fc2f39425444f9e026faafa30125d975a650"
+    },
+    {
+      "id": "FE-CAP",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-CAPTURE-BIND-R1/engineering-receipt.json",
+      "blob": "c2ec30ad93c614ec1c4e8f00eacf9975f49ad80e",
+      "sha256": "17198ab9882962ccb47e97d2247264100e1e57fb679844c835ce9fda039ff5bb"
+    },
+    {
+      "id": "FE-END",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-ENDPOINT-BIND-R1/engineering-receipt.json",
+      "blob": "4e6eef0325d4ce88b2b194f6105b42526835aab5",
+      "sha256": "260ca0df5ccf15b9c6ef4be7fc21e16b18f65c083dc29a0f5ed35a394595d4db"
+    },
+    {
+      "id": "FE-COMM",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json",
+      "blob": "1a26a89570985e3ccf6595e09fe80be42563409a",
+      "sha256": "95898cb8d09dbe2fbc4b9d9b06504698d3a8a206879bde506f044976a8b412f5",
+      "private_index_only": {
+        "archive_sha256": "07a0aadc1e14ad8b63edf1a2cd8a080228133fb6b883237b51929dcbd49b03af"
+      }
+    },
+    {
+      "id": "FE-SINGLE",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SINGLEHOST-R1/engineering-receipt.json",
+      "blob": "13b2ad1006bca5716347b294779849b96412f87a",
+      "sha256": "f8d81b5920cf2b45dec30f8f3ac2582beb0dac1c7268cc2a8f4445e7454aca92",
+      "private_index_only": {
+        "sha256": "845789c2cfdf6cfc94aa344400564ded1d730c8eaefa148c1b53f42623ebdb3e"
+      }
+    },
+    {
+      "id": "FE-SPR",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1/engineering-receipt.json",
+      "blob": "17eba62ee431dfdfe5fc465036003ffef335954b",
+      "sha256": "dc8bdaed0c62feb8a68cdd121501c464222945a2a2124d3f235a376e892900e6",
+      "private_index_only": {
+        "sha256": "788081b20f02facd52b1c61b7e300a2fda4a403948254e0bf870d7aa76a3f931"
+      }
+    },
+    {
+      "id": "FE-ASM",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1/custody/e2_custody_assembler_r1.py",
+      "blob": "700b1149c91e51d7b2081584f8e3e4d80a8224a9",
+      "sha256": "916d5e1f778f9cddd40cd1ccad7ac2c7a2b9170149fc9b2e47cc80f8c38f5b9d"
+    },
+    {
+      "id": "FE-W1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1/authorized-single-run-receipt.json",
+      "blob": "6231e0f72460d674d004b4254f099b77d51676a7",
+      "sha256": "a0d7227e2fd39abdfd80fdab1b12a26d1ac64c4e62fd87246566fe9769922329",
+      "private_index_only": {
+        "archive_sha256": "2ce47e013a0b8f4f9b1f878ab70ae7e23c7cec03d17750126bdf48b3751453b0"
+      }
+    },
+    {
+      "id": "FE-W2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2/read-only-receipt.json",
+      "blob": "ebb4c5b810cb5d9d9691e745738ebc74665a375d",
+      "sha256": "f9e9f913cc812f862e4794b2e2dea949710add6a1d72a9042222e734f219b08f"
+    },
+    {
+      "id": "FE-MODE",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-MODE-REVIEW-R1/engineering-receipt.json",
+      "blob": "25ab0ecf90c9b1b6e1de2a41895cc012f11639dd",
+      "sha256": "1502862519f0141d38f3bf9e9aabd7a03880da7107966047df14eda8776d6c11"
+    },
+    {
+      "id": "FE-JOIN",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/e2_sequential_controller_r1.h",
+      "blob": "bcb7e73d43814b220f3e70d3f1b0284966f2d3e5",
+      "sha256": "c8d330ad9628868ce08aa16095e5398fb03ebcf5102a90d7658dc709ebc8fe9a"
+    },
+    {
+      "id": "FE-W3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/engineering-receipt.json",
+      "blob": "0793ef2b30c3bbfbccbe988a4d0dca6ea402b2d9",
+      "sha256": "7b8d1417b3084776528741a57ffd82d7334a2935bd33a75536c273efa8dda156"
+    },
+    {
+      "id": "FE-BIND",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/slot-binding-receipt.json",
+      "blob": "b2f89f0bc6f4175dc6cc83259f2c055cb785d851",
+      "sha256": "b24653413b62b7f4f1facc3542c58881199a94bed423163874c2d92839b53b26"
+    },
+    {
+      "id": "FE-NO1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/one-attempt-result.json",
+      "blob": "f7bb21cab41d5bb87bb2f01f4c88d3dc0b951bdf",
+      "sha256": "02abb8589c8b52f42164eb58c5b7b8b03d5ee7bf3e7e5a9e147c02eb379d5dba"
+    },
+    {
+      "id": "FE-NO2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/retry-result.json",
+      "blob": "bf98808d7b840f9a26586b4f1779da3c1b1f1e82",
+      "sha256": "372e25b1d6cd971775ac06032d40fd681cc57a2498b83806db3c228709ea432f"
+    },
+    {
+      "id": "FE-TEST",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/native-no-effect-receipt.json",
+      "blob": "b39752c1e07cde90b37d74fcac3fd7a8673f7f34",
+      "sha256": "85b37f1159f0e914ddf5dd14bd63530d22f84b9f0c5764a5320688ab64635a0d"
+    },
+    {
+      "id": "FE-SET",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/no-dispatch-settlement-receipt.json",
+      "blob": "4f7bfad0e419f066f2c4814e64a11be0982441b0",
+      "sha256": "d0636c842ff7c99859ef31e511f8be8bfd831f56c8a4c1d8591e3e1d13ee0059"
+    },
+    {
+      "id": "FE-ETW",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/single-synthetic-attempt-result.json",
+      "blob": "ede167c377a29127a2f9117f0cdc06fe1fbd51a8",
+      "sha256": "3ea76f179a69adc61080419c5341b64a04949261f6fe5a9f772319b26fb5ce7b"
+    },
+    {
+      "id": "FE-SACL",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/sacl-read-control-receipt.json",
+      "blob": "c619fb0d72adf651cc83d8ebf2204c7d8107df1c",
+      "sha256": "0bda062d70d04ab2d16f7b88e9ba67acfdc995155a8932e9566a9c2877d7ab79"
+    },
+    {
+      "id": "FE-REC",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/terminal-reconciliation-review.json",
+      "blob": "94e82f59e2a024d1ca91e657d00f8c7bfaa67a38",
+      "sha256": "22e470a4f6023a33fd4776dc75ab7429a38b673ed3202a8800c91cb9d5751e82"
+    },
+    {
+      "id": "FE-CPP",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3/q03_file_seq_writer_r3.cpp",
+      "blob": "e8ed8705f864d1f93690820b10a44f27b7ce4504",
+      "sha256": "f781c13b83684e5725af9d6dc647ec7ed62aa4440b63539f9540db1940d5257e"
+    },
+    {
+      "id": "FE-NAT",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/native-e2-receipt.json",
+      "blob": "592b5d133e23280267f82b2fb97ea1e840301ebd",
+      "sha256": "3da28437f846aa5ce911253219f61bf3a7f063ad063f02561003b0c602ede768"
+    },
+    {
+      "id": "FE-CTRL",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/controller-receipt.json",
+      "blob": "46f194c59bff1c6ec0106e9c506f36ad6151a490",
+      "sha256": "22cb7d9afcf14bcaa88cb05152eaade0fdb7c82d545986e19a9da1a552b63634"
+    },
+    {
+      "id": "FE-CS",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-controller.h",
+      "blob": "ee4a2e2802deccfad4cb19f675042f8ac80431c2",
+      "sha256": "b9a81d69bffc0f0cde75de3f0f6ada4eae5ec5bd4661ace0cf4d976c2c8bb2ef"
+    },
+    {
+      "id": "FE-INSPECT",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-exact-reuse-receipt.json",
+      "blob": "179c6e0e4e0e0facfe05d5f507dcb3deeca26a70",
+      "sha256": "4d962c8aaee3fea58063bcbfe1defeaf3592c6f7534264f34084e5581f283aa3"
+    },
+    {
+      "id": "FE-RID",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/native-reader-identity-receipt.json",
+      "blob": "f2a25a44eafe1beb49cc00b1d739c54f6f1ed41c",
+      "sha256": "d4220f2f89909376b1db245fb2e2545fa109d5c189ab92af9e57a3eba965804a"
+    },
+    {
+      "id": "FE-LEND",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-reader-lease-adapter-receipt.json",
+      "blob": "4880bc4fdb39d8f3dbc3029785292893f4fcd003",
+      "sha256": "59577d260c26a9c22e5274bc0e656a94c7a909ea891a0505b9494b416bc4536a"
+    },
+    {
+      "id": "FE-SCM",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/native-scm-build-receipt.json",
+      "blob": "2940a20d101be3e554eb612019c218fc27883a7c",
+      "sha256": "2819bc4436f801d914b068b5d52d5e5bb88c693379fe07730027069c99204b56"
+    },
+    {
+      "id": "FE-CUT",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/DF6-W07-Q03-FILE-DIRECT-CUTOVER-CLOSEOUT-001.json",
+      "blob": "cc254e654e046985e848d5ea0890bc1bfadebe61",
+      "sha256": "9d0cb9a2b4aad7ed81b0f8cdda9dd2226c08bef80cf7199ec10a73c5245b1a57"
+    },
+    {
+      "id": "FE-PARK",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/shared-successor-admission-receipt.json",
+      "blob": "3babbb8d86a358c08f71eb66e7777b143a208753",
+      "sha256": "8c3a3102ca5cf068331535a5df4bb6cf8bc745e5e6ea5ca74d86e3d542624bd4"
+    },
+    {
+      "id": "FE-SUC",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-successor-old-chain-preflight-receipt.json",
+      "blob": "3a396a366a7b8692bd2984815e413fc61bd5fb43",
+      "sha256": "5b351fdd1cc040f845ded5430f31066c9049d4809e20fc7fdf3103c40d95fb86"
+    },
+    {
+      "id": "FE-BORR",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-successor-borrowed-lease-receipt.json",
+      "blob": "ba2468f6c705cec9945c60ba0115dbecc501a7be",
+      "sha256": "321a4abd3be7a406dea72d13a38171ba9eeecaec6d9619fe10283c498d1b67a1"
+    },
+    {
+      "id": "FE-RES",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-successor-outer-reservation-receipt.json",
+      "blob": "ced1b14f1901da5a491e2b8a9ae7ee357542adaf",
+      "sha256": "cb3803806bb71a4b607dfaf4f4af032166d9c329ff0cdba27e87d2ea63ccff93"
+    },
+    {
+      "id": "FE-LEASE",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1",
+      "blob": "9c84ceb6aa16eaf7254bbdaab4a86be455156ae9",
+      "sha256": "cd34bd45cea63f51d98c4043a0c1ca80c0bdd698069c6cc90b5b0a3c825b3a29"
+    },
+    {
+      "id": "FE-BROKER",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/Invoke-W07FileWithBrokerLease.ps1",
+      "blob": "d4bd04cc8b2fd5bb426559b51ac77559d19f3cda",
+      "sha256": "128d455f321e80848dc95a859babbbf40f525eefc8eb07d0bcc860480bbce7b0"
+    },
+    {
+      "id": "FE-ORIG",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/native-original-handoff-receipt.json",
+      "blob": "1797988e1a538086ea3a1b45fdca08b990694e09",
+      "sha256": "ebf110b035bdbc30dd34ffb118035ef362a2456587e0fa71abfe10eb5debb2c1"
+    },
+    {
+      "id": "FE-GR",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-authority-order-receipt.json",
+      "blob": "c001cb2402c6cc198ef31fc3deef4d357f21804a",
+      "sha256": "e63d7b87c1bfe8efef9a74fbe6848cbf96a1131da6c05dcc307e7a548ee6a0c1"
+    },
+    {
+      "id": "FE-REV",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-authority-read-effect-receipt.json",
+      "blob": "0de51696529ccab477f1ccb9d3012126193eebfd",
+      "sha256": "63aa1442d8ea9db7b8157e6d0beb5f4ef7b43c66e8f600c403042769d240983a"
+    },
+    {
+      "id": "FE-TX",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_authority_order.py",
+      "blob": "d78990f0006465e8ece5bfd9d85e386271a106cd",
+      "sha256": "1b7ea698cb85ac93a506f5822a185798f9f86150fab116c7673aa788a19fc5fa"
+    },
+    {
+      "id": "FE-FX",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_original_effect.py",
+      "blob": "b473941611626ac5cb7555a9f51ad63741ae722d",
+      "sha256": "8450d7cbc3151adb2b9c8b13a1139499e94a01c16d8f29f74bb015f5f87bbe32"
+    },
+    {
+      "id": "FE-LIFT",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/native_original_handoff.py",
+      "blob": "51378fef8f78f05d5e1c2f79d46b66a514a69538",
+      "sha256": "9fcbb807a153a8ba50e8d9fe4f8dbd8df5927b9feff1e7c439fde2ad9d62dbcf"
+    },
+    {
+      "id": "FE-TERM",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_terminal_r1.py",
+      "blob": "149c0743bd8d3b1c42154fd15e83211f54c950e2",
+      "sha256": "97a8392c417de841421c0647359720ff24089d2829e9957325f3fd035b94605b"
+    },
+    {
+      "id": "FE-TS",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-terminal-scope-fixture-receipt.json",
+      "blob": "5c1a63a16d1aad1e3fe47f872d1bf94a28b7cd3a",
+      "sha256": "3ed52e5ec12d16a6d50822ff2cefd4a407d3df4a943ac31ae01a398352616275"
+    },
+    {
+      "id": "FE-CL01",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json",
+      "blob": "212a6503e33f6da69df71e1b65b2cd563580ab67",
+      "sha256": "03ac8caa3c2ba9fcd06eb479506a7c85eac66f8c62b72aa45dbd77a23e6d10ca"
+    },
+    {
+      "id": "FE-CUST",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_original_custody.py",
+      "blob": "c6349a9e19e7917bedbf6c03803bb355ecc984c8",
+      "sha256": "e451685ab8ea0613009bfa9aacda01f8571fe1fa29eb049cb61fad1f1303a5aa"
+    },
+    {
+      "id": "FE-BRIDGE",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_r3_bridge.py",
+      "blob": "5242b1f5a06fbbb896757299b4564c03e65085d8",
+      "sha256": "e20581085f5b04f45641b617007aae92fe7e5fd3713731a3649c9d2804e6b809"
+    },
+    {
+      "id": "FE-ABI",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_r3_bridge.h",
+      "blob": "5d0a465ee49e2b965a45445de9f488e6c2ab362e",
+      "sha256": "23d45763e15c1ac9830f1dd370e0b7e031df027603b21368617dafe14695b005"
+    },
+    {
+      "id": "FE-STUB",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_r3_bridge_fixture.cpp",
+      "blob": "6fcff070f2290af7ae5bebff69372cb3ecaf9519",
+      "sha256": "8a937a6a8d07f1cedc0f4894b48755268680f73eff3f80e06dc3f8d3a83c563f"
+    },
+    {
+      "id": "FE-PATCH",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/r3-held-callsite.patch",
+      "blob": "abcbce841739346b570ebbe5afa7fb345f4b93a5",
+      "sha256": "eefad64e831e81c9b16ea7aefeb26d95de1eac34ae52f45a3e793057158294c5"
+    },
+    {
+      "id": "FE-RUNNER",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/run_file_native_bridge.py",
+      "blob": "86a392f8c1d1f040749f75e8c2ae3421c6de402d",
+      "sha256": "a0194d5570d21a17fc23cd0ba445f8e7a1b3c369c73cc50fb6280b65ba459ad6"
+    },
+    {
+      "id": "FE-ASM7",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file-r3-e2-r1-receipt.json",
+      "blob": "b939f68fd93a89ac5427fd546be5ea8a75e46034",
+      "sha256": "57103f25b2347ac739b2ac26ff45a47ae4b01f4ce2aa3283c5b3c75fec3e5300"
+    },
+    {
+      "id": "FE-SIGN",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_authority_snapshot.py",
+      "blob": "ad42d31eadfca181968b6b145f4939604ae47f72",
+      "sha256": "62e82871313d31df09875925b9301667e28c18c593851dc4cc8e1c932f584429"
+    },
+    {
+      "id": "FE-REREAD",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_custody_readback.py",
+      "blob": "beec923ff4ae72d25827668449971b0f10bbfb42",
+      "sha256": "88dd34adbb9b1630e5d7f9c6e0b1968736ca3cd500c003d97cb227270f0bb1ac"
+    },
+    {
+      "id": "FE-SUP",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_supervisor_r10.py",
+      "blob": "6ee7c44a7fdddee46214cccf129e573759b4db27",
+      "sha256": "889a93a11bc92f232333ee157a30f5c5b23387b955d3db7479b5be683a2ae592"
+    },
+    {
+      "id": "FE-ID",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/file_role_identity.py",
+      "blob": "489ef90bb1b0a9b9d57974ba00b9a49289bccbf2",
+      "sha256": "7e342da3f55e90fb8e99d8b4af78995a6814114a3f68c5f73cc93eecf02ad0c8"
+    },
+    {
+      "id": "FE-LOCAL",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/run_file_localservice.py",
+      "blob": "c044b5886654aaeeae118a7bcd662a665330eef9",
+      "sha256": "4e92e976164f552894e596c7c34cf853c8c78560ce89d62e4af01cecb1ddf0cf"
+    },
+    {
+      "id": "FE-ONE",
+      "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+      "path": "personal/w07-q03-file-greenfield-r1/test_file_supervisor_r10.py",
+      "blob": "b1a5484a40294a59e23b70430018d1d0e0f69b64",
+      "sha256": "903240fa297bd686f40aaeb4dd260e6124e5ac6f875b5413281824e3a9a672ec"
+    },
+    {
+      "id": "FE-CL02",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json",
+      "blob": "4268a05b5ccd87fef318f8d1b00e6e4a6f63dc2d",
+      "sha256": "fcef8ba1bda25a7b4dc3f94e81affd2fb88f2d610f7805a567414e4df56c7e59"
+    },
+    {
+      "id": "FE-CL03",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json",
+      "blob": "ef31d41e25a097f6c233224817f2f82156c8046d",
+      "sha256": "c08fa6d9c8ab0fe6b8051be033ef4f9d3b8d4a569b8916bc2a0e4ee2ca22d711"
+    },
+    {
+      "id": "FE-CL04",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004/windows-hosted-receipt.json",
+      "blob": "65ef5bf9de70f27d5030730c0ea3853c613fe611",
+      "sha256": "b93c731ad640b0d1268e1bebebd50c42ea9b817d2db7334bcae2bebe44c93cc5"
+    },
+    {
+      "id": "FE-CL05",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005/windows-integration-receipt.json",
+      "blob": "2fe8e4e5b467feaab6c42bde5dc65b0a67c612a3",
+      "sha256": "36a37660cbd68b3979245957fd911d1bf96c1825a835cd881e0d8c83ed0f5e38"
+    },
+    {
+      "id": "FE-CL06",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006/windows-integration-receipt.json",
+      "blob": "6a4e46e68298637b4f9fe90ff089e259964ea46f",
+      "sha256": "54eae14d8af592ea93f950f44f063f1c838b859974b25befa5241ee9206c6e92"
+    },
+    {
+      "id": "FE-CL07",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json",
+      "blob": "ed29b7ed8e62086a977d56e532934126a5bac77f",
+      "sha256": "dc0c1f247411c524e0ffebaecf5ea627a7cd6e5bc959773ad348b6f12d40ce7b"
+    },
+    {
+      "id": "FE-CL08",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json",
+      "blob": "f1d50b10e129b35821899b0df0b9257c704bf7be",
+      "sha256": "3e29e50c977728f619a9d4d358594806cc4caffa65d0d18364848865e5e64342"
+    },
+    {
+      "id": "FE-CL09",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json",
+      "blob": "d653c55d11fd59ed9c60296f17c7b4b063464742",
+      "sha256": "6b4bdbc5b435fa33a56e4a7dbadbd6eb9f5dc6512154af2a3e104e223a27f701"
+    },
+    {
+      "id": "FE-CL10",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json",
+      "blob": "cd5d1c0b8e4612c516287ef3bdab47faa70a1fee",
+      "sha256": "6d95e0d00c0c2e42a6710dc269e3171915304797640c5040c35d71a9fb9cb59b"
+    },
+    {
+      "id": "FE-CL11",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json",
+      "blob": "389e61ea7eea6269cb2b5c1e95a977b38554a054",
+      "sha256": "1828e40c2408088abf82cd3e408ac0f38743139c796cefc047f018abf9305567"
+    },
+    {
+      "id": "FE-CL12",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json",
+      "blob": "aa02977dfc38971c7347cce51ae3ec1cd620e597",
+      "sha256": "e09d29457d26e64408fe7bb2047b80ce1e0223b34c34dc27017fa0b9bdd0690d"
+    },
+    {
+      "id": "FE-CL13",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json",
+      "blob": "962b0d90ee60f4dd4c6464a06c9ba8cfe3883ee0",
+      "sha256": "3d4628fdbdec4d00b3057aa8ecd9270acabfce2f62105c007f30a20d595951b2"
+    },
+    {
+      "id": "FE-MF",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/sources.json",
+      "blob": "6b8e27b0bcd8cfbd6fab3617b3c39d73e32df879",
+      "sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0"
+    },
+    {
+      "id": "FE-SR12",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service/business_role_r12.py",
+      "blob": "f085e21f9e5e6e58faad8c2018150d80535ba29d",
+      "sha256": "45ed43d31217a1850f356cfca7463121f702194d01f942a94f2cc1ee15b9dae6"
+    },
+    {
+      "id": "FE-SR13",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/business_role_r13.py",
+      "blob": "91eb2245d3ff435c49ab9dd2a8fd4d6b09be9c65",
+      "sha256": "c62d2e9d4654ff84ea989929db073a5c1968268ee1c925946d01bd16f030997c"
+    },
+    {
+      "id": "FE-SCM13",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/business_service_r13.cpp",
+      "blob": "ae9196a7cbef54cee4134d319f548b594e8da701",
+      "sha256": "4425715d26d65a58327645d6415d71bb961879d0da34dc3b594e51ed19dfe187"
+    }
+  ],
+  "coverage": {
+    "scope": "W07 个人版 Q03 FILE；优先公共机器回执、原始源码、git 固定对象及 AEM 脱敏索引；未取私件。",
+    "pins": {
+      "dev": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "file": "5b4bfbca136686f23b2526ea75027f7aecf08025"
+    },
+    "public_blob_count": 131,
+    "file_source_pins_sha256_match": 46,
+    "chronology": [
+      "FE-QUAL",
+      "FE-H15",
+      "FE-E1",
+      "FE-E2",
+      "FE-P5",
+      "FE-B1",
+      "FE-B2",
+      "FE-B3",
+      "FE-B4",
+      "FE-RUN",
+      "FE-HAND",
+      "FE-W1",
+      "FE-SET",
+      "FE-ETW",
+      "FE-REC",
+      "FE-OLD",
+      "FE-PARK",
+      "FE-ORIG",
+      "FE-CL01",
+      "FE-CL02",
+      "FE-CL03",
+      "FE-CL04",
+      "FE-CL05",
+      "FE-CL06",
+      "FE-CL07",
+      "FE-CL08",
+      "FE-CL09",
+      "FE-CL10",
+      "FE-CL11",
+      "FE-CL12",
+      "FE-CL13"
+    ],
+    "limits": "时间序为证据脉络，非同一次尝试；R14 交叉核对路径和 Git blob、R13 FILE 46 个 LF 固定摘要、归档两作业中的同包 SHA；未下载执行二进制，未恢复私有 AEM，未独立重演资格或确认现时主机状态。null 表示无独立核实或不适用。所有 S 级只限该行的明示范围；更高阶段不自动覆盖关联代码。",
+    "prior_handoff": "history/Dot.md 879c2a5c1e76d185602f96d26f9bee48823284fd 不是 FILE 原件。",
+    "hosted": "49506348341（归档机器回执 raw_structured_rows.replay[9] 对 independent_deploy[0]），不替代生产。"
+  },
+  "no_rebuild": [
+    "FILE-04",
+    "FILE-05",
+    "FILE-06",
+    "FILE-07",
+    "FILE-08",
+    "FILE-09",
+    "FILE-10",
+    "FILE-11",
+    "FILE-12",
+    "FILE-13",
+    "FILE-17",
+    "FILE-18",
+    "FILE-19",
+    "FILE-20",
+    "FILE-21",
+    "FILE-22",
+    "FILE-23",
+    "FILE-11-CURRENT"
+  ],
+  "refs_shared": [
+    "D-COMMON-ROLE",
+    "C-COMMON-SLOT",
+    "G-COMMON-OWNER"
+  ],
+  "R14_flag_semantics": "original_windows/hosted_windows 仅指有该环境建置、运行或原始回执。是否实际运行以单列 executed 和 *_runtime_verified_scope 为准；false/未核不外推。"
+}

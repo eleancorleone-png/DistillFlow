@@ -1,0 +1,3971 @@
+{
+  "schema": "w07.asset_audit.Q04.v1",
+  "lane": "Q04",
+  "baseline": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+  "assets": [
+    {
+      "id": "Q04-SQL",
+      "lane": "Q04",
+      "name": "跨账户握手、SQLite 全窗口观察",
+      "title": "跨账户握手、SQLite 全窗口观察",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "从提交后回读进展至独立普通账户 READY 在 BEGIN 前、原文件和回滚日志跨提交观察。",
+      "limits": "受控数据库；Candidate 与观察者仍共用普通身份。不能证明原生 NC05 运行。",
+      "known_defect_or_constraint": "受控数据库；Candidate 与观察者仍共用普通身份。不能证明原生 NC05 运行。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-sql",
+        "E-Q04-hs",
+        "E-Q04-win"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-JOB",
+      "lane": "Q04",
+      "name": "Job 成员与身份采样",
+      "title": "Job 成员与身份采样",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "Job 原始句柄下挂起子进程、终止回收；另次 I1 临时账户两次核对主令牌。",
+      "limits": "未恢复应用、不证明后代全树路径约束；身份已清理。",
+      "known_defect_or_constraint": "未恢复应用、不证明后代全树路径约束；身份已清理。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-job",
+        "E-Q04-i1",
+        "E-Q04-i1clean"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-ACL",
+      "lane": "Q04",
+      "name": "普通身份权限与服务身份诊断",
+      "title": "普通身份权限与服务身份诊断",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "两个普通角色各自 CREATE_NEW，另两叶拒绝；另次服务诊断验证身份、就绪、退出及清理。",
+      "limits": "仅限定操作，O1c 普通组未满足，不证明完整写界；服务方案不是当前普通入口。",
+      "known_defect_or_constraint": "仅限定操作，O1c 普通组未满足，不证明完整写界；服务方案不是当前普通入口。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-acl",
+        "E-Q04-c1",
+        "E-Q04-c2",
+        "E-Q04-o1",
+        "E-Q04-nc05"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-U1",
+      "lane": "Q04",
+      "name": "U1 受限独立普通账户读取 33 字节",
+      "title": "U1 受限独立普通账户读取 33 字节",
+      "stage": "S3",
+      "compiled": true,
+      "linked": "unverified",
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "R05 同一持有句柄 File ID 前后核验、摘要、三类拒绝、退出 0 及独立清理回查。",
+      "limits": "拒绝测试与实际读件对象绑定不足，既非既往 H1 也非正式原件或独立信任。",
+      "known_defect_or_constraint": "拒绝测试与实际读件对象绑定不足，既非既往 H1 也非正式原件或独立信任。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-probe",
+        "E-Q04-Csharp",
+        "E-Q04-join"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-COMPILE",
+      "lane": "Q04",
+      "name": "Q04LeaseN1.dll 编译和摘要回查",
+      "title": "Q04LeaseN1.dll 编译和摘要回查",
+      "stage": "S2",
+      "compiled": true,
+      "linked": "unverified",
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "单次构建成功，4096 字节，与源码分别回查。",
+      "limits": "新 DLL 未加载；既非历史原件也非 V3 十一命令。",
+      "known_defect_or_constraint": "新 DLL 未加载；既非历史原件也非 V3 十一命令。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-compile",
+        "E-Q04-compileReview"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-SOURCE",
+      "lane": "Q04",
+      "name": "W07 R3 Candidate 源码恢复及调用清单",
+      "title": "W07 R3 Candidate 源码恢复及调用清单",
+      "stage": "S1",
+      "compiled": false,
+      "linked": false,
+      "executed": false,
+      "environment": "Linux Git",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "从核验基线两层补丁已恢复历史树 a21e5c，入口和依赖可定位。",
+      "limits": "历史树不等于当前合格 Candidate；私有源码包未重读；调用入口本身不提供登记和托管。",
+      "known_defect_or_constraint": "历史树不等于当前合格 Candidate；私有源码包未重读；调用入口本身不提供登记和托管。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-cand",
+        "E-Q04-invoke"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-TOK",
+      "lane": "Q04",
+      "name": "隔离 Windows Python 依赖装载",
+      "title": "隔离 Windows Python 依赖装载",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Windows x64 CPython 3.11",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "修正 colorama 平台依赖后 15 个包锁定，tokenizers 0.21.4 导入、合成分词。",
+      "limits": "实际目标工件未核；不等于 Candidate 启动。",
+      "known_defect_or_constraint": "实际目标工件未核；不等于 Candidate 启动。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-tok"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-META",
+      "lane": "Q04",
+      "name": "真实 Candidate 回执关联器（元数据）",
+      "title": "真实 Candidate 回执关联器（元数据）",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "V8",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "登记、单次消费、封存、观察与独立头的结构配对。",
+      "limits": "只验结构；不是授权或事实。NC05 证据不可重贴为 Candidate。",
+      "known_defect_or_constraint": "只验结构；不是授权或事实。NC05 证据不可重贴为 Candidate。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-join",
+        "E-Q04-entry3"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-H1",
+      "lane": "Q04",
+      "name": "H1 单槽、持久见证与中断保留",
+      "title": "H1 单槽、持久见证与中断保留",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / V8",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "H1/R2 意图刷盘、D1a 断点后另解释器复读、F1b 受控进程树手递。",
+      "limits": "仅元数据或模拟 SQLite；H1 C/C# 边界为源码，不代表认证持久权威。",
+      "known_defect_or_constraint": "仅元数据或模拟 SQLite；H1 C/C# 边界为源码，不代表认证持久权威。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-h1",
+        "E-Q04-h1r",
+        "E-Q04-h1cut",
+        "E-Q04-d1",
+        "E-Q04-f1b",
+        "E-Q04-h1seam"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-PIPE",
+      "lane": "Q04",
+      "name": "窄字节管道交换",
+      "title": "窄字节管道交换",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "同进程同主体固定 168/8 字节往返，默认字节读，不切换消息模式。",
+      "limits": "非生产二进制，无跨身份同行证明；ACK 不是执行或终态。",
+      "known_defect_or_constraint": "非生产二进制，无跨身份同行证明；ACK 不是执行或终态。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-duplex",
+        "E-Q04-pipe"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-CRYPTO",
+      "lane": "Q04",
+      "name": "原生 CNG 与 #17 摘要序列化",
+      "title": "原生 CNG 与 #17 摘要序列化",
+      "stage": "S3",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "environment": "原机 Windows / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "CNG 已原机运行；同头部对象匹配 SQLite；C/Python 编码对照与原机 3 正 5 负，R5 固定 tick 对账。",
+      "limits": "不是角色链接成功或独立签发；旧 SQLite 对象名称匹配不证明原始构建血统。",
+      "known_defect_or_constraint": "不是角色链接成功或独立签发；旧 SQLite 对象名称匹配不证明原始构建血统。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-cng",
+        "E-Q04-cng2",
+        "E-Q04-cng21",
+        "E-Q04-cng22",
+        "E-Q04-close1",
+        "E-Q04-R05"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-HELD",
+      "lane": "Q04",
+      "name": "公开 Ed25519 读件及登记联测",
+      "title": "公开 Ed25519 读件及登记联测",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "environment": "原机 Windows",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "公开 480 字节样本，真实 CNG、Ed25519、文件与读取位置；拒绝错误身份、上下文、摘要、签名。另双分支核对确认拒绝清空和成功后禁止第二次。",
+      "limits": "测试符号及租约，非登记角色。动态库导入与摘要已核，运行映射路径未单独核。",
+      "known_defect_or_constraint": "测试符号及租约，非登记角色。动态库导入与摘要已核，运行映射路径未单独核。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-held",
+        "E-Q04-held1",
+        "E-Q04-split",
+        "E-Q04-split1",
+        "E-Q04-sodium"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-REG",
+      "lane": "Q04",
+      "name": "原生登记适配器与 Held-R2",
+      "title": "原生登记适配器与 Held-R2",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "登记读件适配器及未改名 matcher 有对象；CP005 在 /WX 下生成 6664 字节 Held-R2。",
+      "limits": "早先联测不等于该对象已链接；消费 ACQUIRE、CONFIRM 和获批公根，不提供三者。",
+      "known_defect_or_constraint": "早先联测不等于该对象已链接；消费 ACQUIRE、CONFIRM 和获批公根，不提供三者。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-adapter",
+        "E-Q04-sodium",
+        "E-Q04-held",
+        "E-Q04-held2",
+        "E-Q04-CP4",
+        "E-Q04-CP5"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-LEASE",
+      "lane": "Q04",
+      "name": "同租约连续性调用侧",
+      "title": "同租约连续性调用侧",
+      "stage": "S3",
+      "compiled": true,
+      "linked": "unverified",
+      "executed": true,
+      "environment": "Linux C11",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "租约快照与确认前后比较器完成，32 项值比较。",
+      "limits": "仅比较器运行，实际登记切面未在 Windows 链接；宏 ACQUIRE/CONFIRM 是消费点。",
+      "known_defect_or_constraint": "仅比较器运行，实际登记切面未在 Windows 链接；宏 ACQUIRE/CONFIRM 是消费点。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-lease",
+        "E-Q04-lease_result",
+        "E-Q04-CP4"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-BYTE",
+      "lane": "Q04",
+      "name": "字节客户端、借用端、控制接收与通道对象",
+      "title": "字节客户端、借用端、控制接收与通道对象",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "客户端 C5287 修复，借用端和接收/通道三个 COFF 已生成，内部引用对齐。",
+      "limits": "并非原生闭合链；不得混合字节客户端与控制 at-use 同名函数。",
+      "known_defect_or_constraint": "并非原生闭合链；不得混合字节客户端与控制 at-use 同名函数。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-byte",
+        "E-Q04-byte1",
+        "E-Q04-outer",
+        "E-Q04-lender",
+        "E-Q04-channel",
+        "E-Q04-rx"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-CTRL",
+      "lane": "Q04",
+      "name": "上层七个冻结控制与服务 ABI",
+      "title": "上层七个冻结控制与服务 ABI",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "4 个 control + 3 个 server 函数定义，两个原生对象；控制角色补 CRT 后仅余下层保护符号。",
+      "limits": "非受保护提供端；NOENTRY 闭合诊断非发布映像。",
+      "known_defect_or_constraint": "非受保护提供端；NOENTRY 闭合诊断非发布映像。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-seven",
+        "E-Q04-seven1",
+        "E-Q04-seven2",
+        "E-Q04-seven3",
+        "E-Q04-negative",
+        "E-Q04-entry5"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-GUARD",
+      "lane": "Q04",
+      "name": "原生控制逻辑离线组合验证",
+      "title": "原生控制逻辑离线组合验证",
+      "stage": "S3",
+      "compiled": true,
+      "linked": "unverified",
+      "executed": true,
+      "environment": "Linux C11",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "受控 owner guard、真实 SQLite + 既有 at-use + 惰性边界、线程归属和撤回。",
+      "limits": "受保护端为模拟，不能提升 Windows 控制角色为已运行。",
+      "known_defect_or_constraint": "受保护端为模拟，不能提升 Windows 控制角色为已运行。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-seven",
+        "E-Q04-atuse",
+        "E-Q04-projected",
+        "E-Q04-CP3"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-ENTRY",
+      "lane": "Q04",
+      "name": "双角色 wmain 与执行端 sodium_init",
+      "title": "双角色 wmain 与执行端 sodium_init",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "专用传输入口、替代执行端入口均有真实 COFF；执行器初始化在读登记前。",
+      "limits": "控制端只握手返回 79；原生角色未再证实成组无桩链接与加载。",
+      "known_defect_or_constraint": "控制端只握手返回 79；原生角色未再证实成组无桩链接与加载。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-entry",
+        "E-Q04-entry1",
+        "E-Q04-entry2",
+        "E-Q04-entry4",
+        "E-Q04-entry5",
+        "E-Q04-entry6",
+        "E-Q04-graph"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-OBS",
+      "lane": "Q04",
+      "name": "终态对象与私有观察桥",
+      "title": "终态对象与私有观察桥",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "原机 Windows",
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "原始观察头已编成 3510 字节对象；CP004 后继原生私有 cut 8948 字节，借用 Job 与进程采样再编码。",
+      "limits": "不是独立进程入口、受保护发布或合格终态。",
+      "known_defect_or_constraint": "不是独立进程入口、受保护发布或合格终态。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-negative1",
+        "E-Q04-obsh",
+        "E-Q04-bridge",
+        "E-Q04-CP4",
+        "E-Q04-CP6"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-EKW",
+      "lane": "Q04",
+      "name": "同次身份与 E/K/W 33 字节链",
+      "title": "同次身份与 E/K/W 33 字节链",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "environment": "hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "三测试 SID，E 启动前身份、实际管道 EOF、持有文件哈希与 W 回读一致，异对象和错角色拒绝。",
+      "limits": "该次 W 主令牌未直接证明，无正式独立控制域。不得把其他尝试的身份采样拼入。",
+      "known_defect_or_constraint": "该次 W 主令牌未直接证明，无正式独立控制域。不得把其他尝试的身份采样拼入。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-EKW"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-KW",
+      "lane": "Q04",
+      "name": "K 预占、PR44 传输与 W 持件读取候选",
+      "title": "K 预占、PR44 传输与 W 持件读取候选",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "environment": "hosted Windows",
+      "synthetic": false,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "K 上下文预占、PR44、W 作用域对象已编；作业 151274744016 已消除 CRT 和系统符号。",
+      "limits": "严格负链暴露原生角色依赖，测试实现不能替代实际提供方。",
+      "known_defect_or_constraint": "严格负链暴露原生角色依赖，测试实现不能替代实际提供方。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-K",
+        "E-Q04-Kwire",
+        "E-Q04-Kpr",
+        "E-Q04-W",
+        "E-Q04-Wabi",
+        "E-Q04-kw",
+        "E-Q04-r4b1"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-KW-META",
+      "lane": "Q04",
+      "name": "K/W/PR44 投影、处置与保留",
+      "title": "K/W/PR44 投影、处置与保留",
+      "stage": "S3",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "离线合成",
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "分别验证原始采集回执、持有对象和游标、冻结清理目录及处置策略，已有冷审。",
+      "limits": "PR44 文本接口与目录不是真实定义，保留分类不授予删除权。",
+      "known_defect_or_constraint": "PR44 文本接口与目录不是真实定义，保留分类不授予删除权。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-kwprov",
+        "E-Q04-kwprov1",
+        "E-Q04-kwprov2",
+        "E-Q04-kwprov3",
+        "E-Q04-kwprov4"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-WREAD",
+      "lane": "Q04",
+      "name": "W 持久化中断与回复丢失复查",
+      "title": "W 持久化中断与回复丢失复查",
+      "stage": "S4",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "environment": "hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "读取后、确认前中断仅 SPENT；终态提交后回复丢失则只读找回原证明，均不重启 W。",
+      "limits": "模拟掉回复并非现场传输故障；未证明主机重启、防同域整体回滚或重持原件。",
+      "known_defect_or_constraint": "模拟掉回复并非现场传输故障；未证明主机重启、防同域整体回滚或重持原件。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-Wpost",
+        "E-Q04-Wterm"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-OUTER",
+      "lane": "Q04",
+      "name": "外层受理、跨进程防重及 #17 原回执",
+      "title": "外层受理、跨进程防重及 #17 原回执",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "R2 外层唯一键跨谱系防混，进程提交未确认后重开；A1 精确原尝试只读；R2 两账本、R3 孤儿/WAL 修正、R4 Windows 路径与锁、R5 原回执 tick。",
+      "limits": "受控 SQLite，局部行或空本不能裁定完整谱系，更不授权。",
+      "known_defect_or_constraint": "受控 SQLite，局部行或空本不能裁定完整谱系，更不授权。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-outer",
+        "E-Q04-outer1",
+        "E-Q04-outer2",
+        "E-Q04-outer3",
+        "E-Q04-consume",
+        "E-Q04-R01",
+        "E-Q04-R02",
+        "E-Q04-R03",
+        "E-Q04-R04",
+        "E-Q04-R05"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-PREREG",
+      "lane": "Q04",
+      "name": "登记前后关联与就绪",
+      "title": "登记前后关联与就绪",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "锁定候选摘要与独立评审封套，分历史状态、五类登记义务和六接口，读回登记/许可/K.ready→W.arm 与当前切面。",
+      "limits": "只读匹配，不首次登记或激活。",
+      "known_defect_or_constraint": "只读匹配，不首次登记或激活。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-r4b",
+        "E-Q04-r4b1",
+        "E-Q04-r4b2",
+        "E-Q04-r4b3",
+        "E-Q04-r4b4",
+        "E-Q04-ready",
+        "E-Q04-release",
+        "E-Q04-R06",
+        "E-Q04-R07"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-STORE",
+      "lane": "Q04",
+      "name": "五库和三类签名来源",
+      "title": "五库和三类签名来源",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "五个持久只读 CAS，独立来源接口；Node Ed25519 验真实签名运算，历史、当前授权、撤销先后两轮。",
+      "limits": "合成身份与挑战；不是信任根、受保护签发系统或权威历史。",
+      "known_defect_or_constraint": "合成身份与挑战；不是信任根、受保护签发系统或权威历史。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-r4b5",
+        "E-Q04-r4b6",
+        "E-Q04-R08",
+        "E-Q04-R09"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-CUT",
+      "lane": "Q04",
+      "name": "四库后置确认与九库重叠持锁",
+      "title": "四库后置确认与九库重叠持锁",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "配置 + 三来源复核，五库旧窗口仍在时观察独立 head；拒绝别名与过期。",
+      "limits": "仅观测点重叠，不是所有读取瞬间一致、跨库原子提交或独立时钟。R11 原运行在 RT 修复前，后继 R12/R13 分开佐证。",
+      "known_defect_or_constraint": "仅观测点重叠，不是所有读取瞬间一致、跨库原子提交或独立时钟。R11 原运行在 RT 修复前，后继 R12/R13 分开佐证。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-r4b5",
+        "E-Q04-r4b6",
+        "E-Q04-r4b7",
+        "E-Q04-r4b8",
+        "E-Q04-R10",
+        "E-Q04-R11",
+        "E-Q04-R12",
+        "E-Q04-R13"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q04-EXIT",
+      "lane": "Q04",
+      "name": "封存后回复丢失与原进程退出跟随",
+      "title": "封存后回复丢失与原进程退出跟随",
+      "stage": "S4",
+      "compiled": "not_applicable",
+      "linked": "not_applicable",
+      "executed": true,
+      "environment": "Linux / hosted Windows",
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "role_bound": false,
+      "independent_trust": false,
+      "special_authorization": "真实登记、启动、受保护读取及验收分别授权；本条只读审计不需要",
+      "scope": "R12 inspect_sealed 读原封存；R13 inspect_exit 用已持 spawn 进程、先存 cut/head，活跃/未知不读取，前缀至多四库，封存才重核九库六签。",
+      "limits": "不补写、不重试、退出码不决定事实。主作业回执 HOLD/UNKNOWN、registered=false；异机 FILE/RT 部署非 Q04 部署。",
+      "known_defect_or_constraint": "不补写、不重试、退出码不决定事实。主作业回执 HOLD/UNKNOWN、registered=false；异机 FILE/RT 部署非 Q04 部署。",
+      "reuse": "仅复用所列能力和已核验范围，不复用身份、授权或效果",
+      "evidence": [
+        "E-Q04-r4b7",
+        "E-Q04-r4b8",
+        "E-Q04-R12",
+        "E-Q04-R13"
+      ],
+      "evidence_quality": "公开固定对象可重读；私有原件仅依先前索引，未重取。只证明该范围，不外推。",
+      "accepted": false,
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-Q04-early",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-commissioning-gap-1f044104.json",
+      "title": "W07-Q04-commissioning-gap-1f044104.json",
+      "blob": "90f34a9cedcf908d727700c1041b0af7b7f53de3",
+      "sha256": "65eb0fc09f00f71d5cd502b8ab14926b9b3c39ae3fe5ddf16372463cc7047909",
+      "last_change": "200f8fcfb1d0fa4c6b3e500ee09eca676cce9f4c",
+      "date": "2026-12-08T23:32:50+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-commissioning-gap-1f044104.json"
+    },
+    {
+      "id": "E-Q04-sql",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-original-sqlite-native-trial-92e45f73.json",
+      "title": "W07-Q04-original-sqlite-native-trial-92e45f73.json",
+      "blob": "b63712921f760a658c21ffbc80d346597aa084bc",
+      "sha256": "497cc08c882a1f39a4b8de64c130f10ad325317f0e297864a43f47453b02452f",
+      "last_change": "e7033306baf8c56bd6f251b3285713fa3400f704",
+      "date": "2026-12-09T17:38:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-original-sqlite-native-trial-92e45f73.json"
+    },
+    {
+      "id": "E-Q04-hs",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-two-identity-native-handshake-64c3a30f.json",
+      "title": "W07-Q04-two-identity-native-handshake-64c3a30f.json",
+      "blob": "712bf1deb4c287395b27de760e8427c3bbe1294f",
+      "sha256": "ed4238291f9bfa8853561759b921d95f5b390741a9ba8101c18abbe995d8c712",
+      "last_change": "01b9c636fcffa8001c4f4f568e216fa7fe643221",
+      "date": "2026-12-09T17:42:54+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-two-identity-native-handshake-64c3a30f.json"
+    },
+    {
+      "id": "E-Q04-win",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-native-independent-window-dc21e97b.json",
+      "title": "W07-Q04-native-independent-window-dc21e97b.json",
+      "blob": "18251bf2db0c10e585ce41571fd40d3adcb1ccf3",
+      "sha256": "1437e8bbf14001bf0b474a9b6953080390a27d2acfd64e537b6e79fb0295fae9",
+      "last_change": "5942e24e3c5468f99374403fcf0fa13dbacd80b9",
+      "date": "2026-12-09T17:50:12+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-native-independent-window-dc21e97b.json"
+    },
+    {
+      "id": "E-Q04-guard05",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-guard05-original-pre-SCM-stop-5772c13d.json",
+      "title": "W07-Q04-guard05-original-pre-SCM-stop-5772c13d.json",
+      "blob": "7107c14b8fb168d8c3d4b50136c668eb4bfce3ea",
+      "sha256": "3a3ae79b4dc0d08892224e8781ae3a4fd3704a86fb98c8d7920730e8ccee67d8",
+      "last_change": "c40e88341ce35a4f0205f841913aea28ae127810",
+      "date": "2026-12-09T18:40:40+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-guard05-original-pre-SCM-stop-5772c13d.json"
+    },
+    {
+      "id": "E-Q04-job",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-native-suspended-member-R3-20261212.md",
+      "title": "W07-Q04-native-suspended-member-R3-20261212.md",
+      "blob": "b9bc7aa02e9e2479967275fac9312e0b22596bfe",
+      "sha256": "c05f16c82eb3571a3670a8b2cc265d40f45a17517bb38641345490633943bbb0",
+      "last_change": "298d33dadf61491f58787c7e7c2fd88f8cabc5f6",
+      "date": "2026-12-12T08:37:26+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-native-suspended-member-R3-20261212.md"
+    },
+    {
+      "id": "E-Q04-commission",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json",
+      "title": "W07-personal-commissioning-admission-R1-20261212.json",
+      "blob": "147d83d662c74668f2ea505699462e225e7d387c",
+      "sha256": "4476b1433beabf629913aa461913474ea1046430f616ecd45b5d5afb339382a1",
+      "last_change": "3307da9719bc61ad32285ea807aea27627c8f877",
+      "date": "2026-12-12T09:54:27+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-personal-commissioning-admission-R1-20261212.json"
+    },
+    {
+      "id": "E-Q04-route",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-Owner-Decision-E2-route-B-20261212.json",
+      "title": "Q04-Owner-Decision-E2-route-B-20261212.json",
+      "blob": "24389e96085db939965969c91befe2014f3d7fdc",
+      "sha256": "2c1faa428bfd8b411b805ffecc02beabda95afdcd149b663d973df9875bfd914",
+      "last_change": "21f46ba526c338f397dec4595add9c51e8c18c16",
+      "date": "2026-12-12T10:59:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-Owner-Decision-E2-route-B-20261212.json"
+    },
+    {
+      "id": "E-Q04-d1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-accelerated-D1a-witness-actual-run-20261212.md",
+      "title": "Q04-accelerated-D1a-witness-actual-run-20261212.md",
+      "blob": "2dcafeb490e45473d23ebda688f4315a0df63377",
+      "sha256": "755fdf065f7c9f3c777e35f8b5963a19c2b758fc523eb1537b2815e8a741b5cf",
+      "last_change": "cd8702c6fb54b4048856a1ee6923859654f8122a",
+      "date": "2026-12-12T12:31:15+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-accelerated-D1a-witness-actual-run-20261212.md"
+    },
+    {
+      "id": "E-Q04-acl",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-native-acl-probe-actual-run-20261212.md",
+      "title": "Q04-native-acl-probe-actual-run-20261212.md",
+      "blob": "23ba6080b1a3ac7d73d1bb8dc01f93a3825db416",
+      "sha256": "89ed6d91533aeb25c08406d188831a93939ee9078dde7394f20d2502583874e4",
+      "last_change": "f3f3fc18ae4921b2bd2d6bc7449b58e31926db95",
+      "date": "2026-12-12T13:22:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-native-acl-probe-actual-run-20261212.md"
+    },
+    {
+      "id": "E-Q04-f1b",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-F1b-Observed-Job-20261212/receipt.json",
+      "title": "receipt.json",
+      "blob": "239d25be8bc3d5d017ad9a888b034f3db4cc8b2a",
+      "sha256": "b9c17d92b168b73a42bcab4cc6083d9083cd41d3c7fbed680c970d1a42732109",
+      "last_change": "d7879ed2a970d0364a3e644eb14438bc32f6815d",
+      "date": "2026-12-12T13:59:17+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-F1b-Observed-Job-20261212/receipt.json"
+    },
+    {
+      "id": "E-Q04-c1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-C1a-registration-cleanup-HOLD-20261212.md",
+      "title": "Q04-C1a-registration-cleanup-HOLD-20261212.md",
+      "blob": "24fa3ff9a10bced1532ad0f7f9380e715e6e87da",
+      "sha256": "58e1c6de5e156cd2091da1fc863ba651ec7a9c562b65189ae8b3bbf22bf570f2",
+      "last_change": "a26bec51aa20c478675001d5f9d987c2420f08a3",
+      "date": "2026-12-12T14:13:30+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-C1a-registration-cleanup-HOLD-20261212.md"
+    },
+    {
+      "id": "E-Q04-c2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-C1a-native-identity-partial-HOLD-20261212.md",
+      "title": "Q04-C1a-native-identity-partial-HOLD-20261212.md",
+      "blob": "7593476ddfa4db717d8472cc16e63fe19bfc8c1b",
+      "sha256": "91369122a89b602dab2f911784fd5fb5e4a0c5795e22f77d3c6f6699af9886bf",
+      "last_change": "a75407f388905c42bd288944cf7cc1f8cf80865f",
+      "date": "2026-12-12T14:19:34+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-C1a-native-identity-partial-HOLD-20261212.md"
+    },
+    {
+      "id": "E-Q04-o1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-O1c-native-group-absence-HOLD-20261212.md",
+      "title": "Q04-O1c-native-group-absence-HOLD-20261212.md",
+      "blob": "513b478fe4d421e1918aa127b97550987b6322f5",
+      "sha256": "ef20e51e493943c2d85b58a5823640656f6cfd4084b3da427ae781074e403ef1",
+      "last_change": "c859e6e073f2e345fd58c90300363feaf665ad5a",
+      "date": "2026-12-12T14:36:56+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-O1c-native-group-absence-HOLD-20261212.md"
+    },
+    {
+      "id": "E-Q04-h1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-single-slot-portable-candidate-R2.json",
+      "title": "Q04-H1-single-slot-portable-candidate-R2.json",
+      "blob": "bf7c149c6cf7fdbeeba3fe41955c7cb9efc04075",
+      "sha256": "99630fae8d838bd107a9ad1bed47db7f9f619e7de120f6ad03dae5c614eeb844",
+      "last_change": "e27e0b1b0d0c61e0aece7bf8a51d0be0d52ff3c8",
+      "date": "2026-12-12T20:47:14+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-single-slot-portable-candidate-R2.json"
+    },
+    {
+      "id": "E-Q04-h1r",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-portable-R2-cold-review.json",
+      "title": "Q04-H1-portable-R2-cold-review.json",
+      "blob": "7e0a502878ba1dc4289e92e18e3dd54a07031c7a",
+      "sha256": "8086ad070b6c83fe9745b819693c26c330411b001184077560dc29b82dd145c9",
+      "last_change": "9a72736b2439d2bc7bf378773f866afb9716e3bb",
+      "date": "2026-12-12T20:48:00+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-portable-R2-cold-review.json"
+    },
+    {
+      "id": "E-Q04-h1seam",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-ops-boundary-native-seams-R1.json",
+      "title": "Q04-H1-ops-boundary-native-seams-R1.json",
+      "blob": "e8742191e38d1a76a2d4e9d804bc6bc0838f7a35",
+      "sha256": "6642b78faa6e544988add82eb04138cee0beca49246698e62938b2027c03feb5",
+      "last_change": "45895621613d4e5afb8dfd12d10ebf64099c2ebf",
+      "date": "2026-12-12T20:50:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-ops-boundary-native-seams-R1.json"
+    },
+    {
+      "id": "E-Q04-h1cut",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-offline-readback-adapter-R2.json",
+      "title": "Q04-H1-offline-readback-adapter-R2.json",
+      "blob": "818e72f9d597c426f6e0887c76e19bb5daf0b558",
+      "sha256": "7ea2c6fb74de586fd64f1bf7cb11ce78f402c0c473dc80876577d7c582b199e4",
+      "last_change": "8ec0f2e6b3650a123f113c0fd4a5b2a1d8fb9d96",
+      "date": "2026-12-13T16:09:52+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q04-H1-offline-readback-adapter-R2.json"
+    },
+    {
+      "id": "E-Q04-compile",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/compile-only-receipt.json",
+      "title": "compile-only-receipt.json",
+      "blob": "0d9d522f3d4a49d370d0de811ed36cb7d5f01636",
+      "sha256": "bf8cab79811589c37828428ea683baa4cad4c81aa8a7ca3eb5df1be5156dfb60",
+      "last_change": "4c6e4fc6da6126d34d93740c768aff90cba3b489",
+      "date": "2026-12-13T16:19:18+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/compile-only-receipt.json"
+    },
+    {
+      "id": "E-Q04-compileReview",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/compile-evidence-cold-and-observer-gate.json",
+      "title": "compile-evidence-cold-and-observer-gate.json",
+      "blob": "f5620f5a1e3681e80165fb9513814c5f38938a95",
+      "sha256": "fd798bc77d7747903848085c832f26239760fba915e7402b7b3dcbae51956d1d",
+      "last_change": "eccf7c619bf38416d1e694932777013dfa2cf7c9",
+      "date": "2026-12-13T16:21:17+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/compile-evidence-cold-and-observer-gate.json"
+    },
+    {
+      "id": "E-Q04-r1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R1.json",
+      "title": "observer-disposable-once-attempt-R1.json",
+      "blob": "7b0ae5e6520c064227dc84a99f9fadfbcb2c27f8",
+      "sha256": "7401679e500261dc7bceafd4ae566c3acde329170075cbd924176fcabaf5e585",
+      "last_change": "5784fd316ffb1e7b3d529fa3e1cc7a472195d73c",
+      "date": "2026-12-13T16:38:55+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R1.json"
+    },
+    {
+      "id": "E-Q04-r2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R2.json",
+      "title": "observer-disposable-once-attempt-R2.json",
+      "blob": "99a176081f1ec5b1e7a4ea2856dc68da2b8152d9",
+      "sha256": "69b24eb5d12d47b43e49e71590f12c46835e9f667ec7e5b9aff2931dc242d1e4",
+      "last_change": "1a87719c80c6acd8404c33b68b371bd94fa87eb2",
+      "date": "2026-12-13T16:44:56+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R2.json"
+    },
+    {
+      "id": "E-Q04-r3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R3.json",
+      "title": "observer-disposable-once-attempt-R3.json",
+      "blob": "b0812bd7b138c6f48f885858d5c89a487ced2e3c",
+      "sha256": "e666b711c5f99b52738e36162dee3d0aafbde4d2416f0bc78069ddbbe5d75e33",
+      "last_change": "f5fd96c6ec16744fdb9143dda935eb60459d5280",
+      "date": "2026-12-13T16:46:07+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/observer-disposable-once-attempt-R3.json"
+    },
+    {
+      "id": "E-Q04-Csharp",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/U1ScopeProbe-R05.cs",
+      "title": "U1ScopeProbe-R05.cs",
+      "blob": "a207ad3afd21b460a2c88d50aea3a6961086a277",
+      "sha256": "8db5b14808b38b8910229c2398a01a05a03d296253c33fc145ca1cdc3cfca327",
+      "last_change": "c7285f1d5eb4cd5a75fb597ee950a870c4cbe55f",
+      "date": "2026-12-13T16:58:39+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/U1ScopeProbe-R05.cs"
+    },
+    {
+      "id": "E-Q04-probe",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/observer-isolation-native-result-R05.json",
+      "title": "observer-isolation-native-result-R05.json",
+      "blob": "ed9b6b81a8e8354784eef897c60ad1083b6b8d56",
+      "sha256": "6211b4294e7ea8a444853e25140dbaa3ff68509203c62c36183978ac9278e7a0",
+      "last_change": "054bd76cf7361cd8effd8d14ca23036b38e83a30",
+      "date": "2026-12-13T16:59:26+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/observer-isolation-native-result-R05.json"
+    },
+    {
+      "id": "E-Q04-join",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/personal-candidate-evidence-join-R1.json",
+      "title": "personal-candidate-evidence-join-R1.json",
+      "blob": "10091130edae26850316087acb69f154ba10496c",
+      "sha256": "e597cb39092a3e4474c8549bae08294d8c170628ab364daf88a1c2841380e1fb",
+      "last_change": "e93c3eb33f88c77a3355fb6260c097b5546a4b66",
+      "date": "2026-12-13T17:06:01+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/personal-candidate-evidence-join-R1.json"
+    },
+    {
+      "id": "E-Q04-cand",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/candidate-source-recovery-actual-r1.json",
+      "title": "candidate-source-recovery-actual-r1.json",
+      "blob": "c01eb390d9f4136e1be4366d60e12a5380b4548d",
+      "sha256": "f955cbd7373086cc19959eddb2db7515bbd98bce6fcfa9cd48ebc8d18f39840a",
+      "last_change": "cd05e7f198c28522c8b2b7ea9d470c435cb69f52",
+      "date": "2026-12-13T17:13:57+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/candidate-source-recovery-actual-r1.json"
+    },
+    {
+      "id": "E-Q04-invoke",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/candidate-invocation-static-manifest-R1.json",
+      "title": "candidate-invocation-static-manifest-R1.json",
+      "blob": "ca095c565340e346c7f025e51c38e7efa3e305cd",
+      "sha256": "c7c49453aa5e864baea3aa1480be5295ee46bcfdcaa669f5ec944976db464618",
+      "last_change": "66110ffb62af88aa54c59a987dc3a09c3733c119",
+      "date": "2026-12-13T17:17:09+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/candidate-invocation-static-manifest-R1.json"
+    },
+    {
+      "id": "E-Q04-tok",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/tokenizers-windows-isolated-install-receipt-r1.json",
+      "title": "tokenizers-windows-isolated-install-receipt-r1.json",
+      "blob": "c40ac898d9b5f3a97f262c9d606f8856d2970e32",
+      "sha256": "76f8e2a068042a8ba159bef55aa9a27909938cca7449fe4fe8233b51a1a623ab",
+      "last_change": "fbea04536bf28455013d3ee95e407fba9dbc5e5a",
+      "date": "2026-12-13T17:22:00+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/tokenizers-windows-isolated-install-receipt-r1.json"
+    },
+    {
+      "id": "E-Q04-custody",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/df-aem-001/r1/q04_private_original.py",
+      "title": "q04_private_original.py",
+      "blob": "258d650f064ad27decf2dd57311d809b862c5f58",
+      "sha256": "c68e8094d81df0c3c8068704d5b36441a248a44503929e5b70b774bc88fc843b",
+      "last_change": "b2997843190133fbd94f5b38a391b73f5e9f601a",
+      "date": "2026-12-13T18:05:06+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/df-aem-001/r1/q04_private_original.py"
+    },
+    {
+      "id": "E-Q04-release",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_release.py",
+      "title": "nc05_release.py",
+      "blob": "73b2b70c4176685af50607703a01f5bf7912aec5",
+      "sha256": "69dee2fe82017c44c58b357db34456d67971f07dea0a37de3476f198df900796",
+      "last_change": "9310aded89c1b7114c851de7f74fd21999073659",
+      "date": "2026-12-13T18:08:02+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-release-selector-r1/nc05_release.py"
+    },
+    {
+      "id": "E-Q04-obsh",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h",
+      "title": "nc05_terminal_observer_r1.h",
+      "blob": "10e5fcee7f806ca171428560767b35f392cd0607",
+      "sha256": "0f038d333c7ea9db757d0061861230c9e8bd37da517d7e911ccfb0a6676d2901",
+      "last_change": "bccbaf8d7775469f5789e2bf0c12380b0c34c017",
+      "date": "2026-12-13T18:08:10+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-fresh-compile-rnew-01/nc05_terminal_observer_r1.h"
+    },
+    {
+      "id": "E-Q04-nc05",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json",
+      "title": "Q04-NC05-only-owner-disposition-R1-20261213.json",
+      "blob": "40f109825d1fec4f7ff9a3554616733e725518a3",
+      "sha256": "0b1271b627074b150f1a65d5be7114d52ae96ba1969851a06b86e5e4a37070bb",
+      "last_change": "de44030ed09687baed3cda8171243d75dbf5d6ea",
+      "date": "2026-12-13T18:59:12+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-NC05-only-owner-disposition-R1-20261213.json"
+    },
+    {
+      "id": "E-Q04-ready",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-release-selector-r1/nc05_readiness.py",
+      "title": "nc05_readiness.py",
+      "blob": "7ef825373728fc4be4e48e71933f4759905b0625",
+      "sha256": "c16b787b0c38666501266d5ff06e218c1044d6c6f2ad96bbac864921c72345bc",
+      "last_change": "eadba95452273e3f46cb182e6027f8090e1c3764",
+      "date": "2026-12-13T19:00:26+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-release-selector-r1/nc05_readiness.py"
+    },
+    {
+      "id": "E-Q04-consume",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py",
+      "title": "nc05_consume.py",
+      "blob": "3e05cf3ed589b87ca78363007eacb7c93dbb4874",
+      "sha256": "3b5f7a3d0a6b3f3ffcbb5f6a26f194b22ac589beeb4d5b1a88968113eb98ff00",
+      "last_change": "1143e4aa11ee3996e2bbf8fce31f967cb645bec4",
+      "date": "2026-12-13T19:23:54+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_consume.py"
+    },
+    {
+      "id": "E-Q04-sdk",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-held-registration-review-r1/libsodium-msvc-vendor-package-pin-r1.json",
+      "title": "libsodium-msvc-vendor-package-pin-r1.json",
+      "blob": "8dd19d98c2fafddd0eb1414baa65fb2e21fec832",
+      "sha256": "4db2dc54d8d7c444ae54f923deb3e7a4f391fdb01f4ccb1d68ff9945d0297e00",
+      "last_change": "8d6999d3b1436d20c85ddaffd469e05b7b9e19c9",
+      "date": "2026-12-13T19:33:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-held-registration-review-r1/libsodium-msvc-vendor-package-pin-r1.json"
+    },
+    {
+      "id": "E-Q04-atuse",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.c",
+      "title": "nc05_at_use_r1.c",
+      "blob": "ac3924244d9a0d30d7a51516c649b8b3378166c6",
+      "sha256": "04fba70f23cb23a9f30dadacdcf8a4b66fb4cd7fbf06d0cc800e33aa26c649d5",
+      "last_change": "2ca12bf9017a214956150a3d62506eb1f8093bd7",
+      "date": "2026-12-13T19:58:00+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.c"
+    },
+    {
+      "id": "E-Q04-adapter",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c",
+      "title": "nc05_native_registration_provider_r1.c",
+      "blob": "47c26eac8f8d24260f9d92d4b7a406dd98480bfb",
+      "sha256": "3e6afef16413abf787534f7c5cc9ddce664248c538f7bb0a0e27fa98242be977",
+      "last_change": "30d0cc8b2bd6bd2d60e27bd1b2a8d961708db524",
+      "date": "2026-12-13T19:58:06+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c"
+    },
+    {
+      "id": "E-Q04-rx",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.c",
+      "title": "nc05_controller_rx_r1.c",
+      "blob": "1885441681683e9929bec671aed53ee82321905e",
+      "sha256": "b95635f44d705ef0c681412c3bc99121d0918abe8c6d474b5416d1aaeec07df2",
+      "last_change": "fab55421bf62bb32556cf3ad30fae09bf856371e",
+      "date": "2026-12-13T20:03:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.c"
+    },
+    {
+      "id": "E-Q04-channel",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.c",
+      "title": "nc05_server_channel_r1.c",
+      "blob": "10d697fa1b9dd142082c5728de34e1502dc6c82f",
+      "sha256": "aa52436723edb92756ea927b423f78dbd8dcaadab9a3e293799de9ee7d7fc526",
+      "last_change": "1ea97b3a6d7716183ab258d2934aab269e05cc4f",
+      "date": "2026-12-13T20:32:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.c"
+    },
+    {
+      "id": "E-Q04-duplex",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-NC05-narrow-pipe-mode-disposition-R1-20261213.json",
+      "title": "Q04-NC05-narrow-pipe-mode-disposition-R1-20261213.json",
+      "blob": "2df2a6ad2602d62ccf3fabe68f5ef7ffdd23a07e",
+      "sha256": "64b6b5cdab4e5fdbd5106648b1ab14d585b4ad1e2caf943811f5547e81648e93",
+      "last_change": "5d530fe23a59fd5706a2788304fc142c457786c4",
+      "date": "2026-12-13T20:32:16+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-NC05-narrow-pipe-mode-disposition-R1-20261213.json"
+    },
+    {
+      "id": "E-Q04-lender",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_lender_byte_r2.c",
+      "title": "nc05_ipc_lender_byte_r2.c",
+      "blob": "b33cef1eace01a1d152646f36ecd27eddaec0899",
+      "sha256": "3bbd79a02f5233a83657f3386f4636e68886b930238ad2e89844dff32d204b37",
+      "last_change": "2452ad7db88929d2dc2860f1d72707a58f98e508",
+      "date": "2026-12-13T20:33:15+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_lender_byte_r2.c"
+    },
+    {
+      "id": "E-Q04-pipe",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05-windows-narrow-transport-witness-r1.json",
+      "title": "nc05-windows-narrow-transport-witness-r1.json",
+      "blob": "f6ac69540c5808015795bf9ef388a25395ba265e",
+      "sha256": "25c0fb6a09c8fe8a6c68cda4a2d4b8c7a2ca9a0655d2705c523d76fb36a3b62c",
+      "last_change": "2c2c32dd204ebf83406f5220ed07da0c76e315ed",
+      "date": "2026-12-13T20:35:36+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05-windows-narrow-transport-witness-r1.json"
+    },
+    {
+      "id": "E-Q04-cleanup",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/model-tools/q04-nc05-cleanup-receipt-r1/cold-replay-receipt.json",
+      "title": "cold-replay-receipt.json",
+      "blob": "586ae95fb49cbc5990a948f96e43afa90e6a2b91",
+      "sha256": "2f387f87f678ceb5d15cf47a5b50f6fdaa01a60a521a5e111284790e39e7ccf8",
+      "last_change": "5a62324a60d6a92e208483dafcc6a733815bfa6e",
+      "date": "2026-12-13T23:04:20+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/model-tools/q04-nc05-cleanup-receipt-r1/cold-replay-receipt.json"
+    },
+    {
+      "id": "E-Q04-i1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-I1-Windows-one-role-actual-20261213.json",
+      "title": "Q04-I1-Windows-one-role-actual-20261213.json",
+      "blob": "b53868a3801700c9495c94e3e51763b4a56b7b68",
+      "sha256": "25a3095f8b51f11e867d58e8c40b0f51afa26dd572d5eefb514f602d1daf1add",
+      "last_change": "f6caa7e94fa964e8a7def746ae52845ee2ad5832",
+      "date": "2026-12-13T23:22:24+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-I1-Windows-one-role-actual-20261213.json"
+    },
+    {
+      "id": "E-Q04-i1clean",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-I1-Windows-one-role-cleanup-readback-20261213.json",
+      "title": "Q04-I1-Windows-one-role-cleanup-readback-20261213.json",
+      "blob": "572d577bd9e15ab9243d03044376adcc5b98a92f",
+      "sha256": "51a14856316a96349792cbb3a5d1d655cd26fa5a0ce757b1bf3e1be9dfb425cb",
+      "last_change": "ac4bc43bf9f1b9571861eb218f403f7410b03d73",
+      "date": "2026-12-13T23:24:10+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-I1-Windows-one-role-cleanup-readback-20261213.json"
+    },
+    {
+      "id": "E-Q04-sup",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-supervisor-association-integration-R1-20261214.json",
+      "title": "Q04-supervisor-association-integration-R1-20261214.json",
+      "blob": "d3701369b072183776bd6246a292057de8a67796",
+      "sha256": "177a9e542a7c58f199c6288e0b57d749730fcb464213c4757b9afdd21c8b804e",
+      "last_change": "3d15beea81121520475122846da4e0e5f78fb5d1",
+      "date": "2026-12-14T00:01:49+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-supervisor-association-integration-R1-20261214.json"
+    },
+    {
+      "id": "E-Q04-kw",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "title": "Q04-personal-KW-activation-preflight-R1-20261214.json",
+      "blob": "2f961da101a291754a1ea449a44843b2acc159dc",
+      "sha256": "ba5c32bed60102180afc93aacd29137c16a3e4aa459a48ee2b1ca1546b94b6bf",
+      "last_change": "44d42bdb4715061fc2e6781b1be38fd371aca6a0",
+      "date": "2026-12-14T00:27:41+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/Q04-personal-KW-activation-preflight-R1-20261214.json"
+    },
+    {
+      "id": "E-Q04-EKW",
+      "commit": "6d67851797b15e27b997fa2cb6ce7ad00f443b5d",
+      "path": "personal/w07-cloud-q01-q04-r1/q04-ekw-r1/same-attempt-identity-r2-windows-receipt.json",
+      "title": "same-attempt-identity-r2-windows-receipt.json",
+      "blob": "ce8ea29a195318f7bb6cd883ea4f8b312a6813d4",
+      "sha256": "69e452b1a0a797e87aaf19973ad4cc98ed2dfd7eb9835de412fd2351bf160a97",
+      "last_change": "6d67851797b15e27b997fa2cb6ce7ad00f443b5d",
+      "date": "2026-12-14T03:30:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/6d67851797b15e27b997fa2cb6ce7ad00f443b5d/personal/w07-cloud-q01-q04-r1/q04-ekw-r1/same-attempt-identity-r2-windows-receipt.json"
+    },
+    {
+      "id": "E-Q04-Wpost",
+      "commit": "43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+      "path": "personal/w07-cloud-wread-r2/evidence.json",
+      "title": "evidence.json",
+      "blob": "6d6e29db336519866a9f3088ffa9fc5171b54361",
+      "sha256": "e29596974aac578546a618178193d4adceaf75592b3f651797fd00a40e7b1bf9",
+      "last_change": "43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+      "date": "2026-12-14T05:57:55+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/43e2c5a7cae282835e38a55d23ee49f1da4ea618/personal/w07-cloud-wread-r2/evidence.json"
+    },
+    {
+      "id": "E-Q04-Wterm",
+      "commit": "50a2f1608144106efb3581e48c516edb1deacebe",
+      "path": "personal/w07-cloud-wread-r3/evidence.json",
+      "title": "evidence.json",
+      "blob": "b52fed35e94584607ee8fcaa396e4f6d527f659f",
+      "sha256": "2b118c081c0de753cfb659e75111d439036ae273e722d56745888124e0b3739c",
+      "last_change": "50a2f1608144106efb3581e48c516edb1deacebe",
+      "date": "2026-12-14T06:12:38+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/50a2f1608144106efb3581e48c516edb1deacebe/personal/w07-cloud-wread-r3/evidence.json"
+    },
+    {
+      "id": "E-Q04-Kwire",
+      "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "path": "personal/w07-q04-k-pr44-adapter-r1/q04_k_pr44_adapter_r1.c",
+      "title": "q04_k_pr44_adapter_r1.c",
+      "blob": "9d2e5610b1f43089ad52db0cfa5e333f49c3a29d",
+      "sha256": "8e9dba89e4f91836f7ea5fcb1ca4e15bc7258b11e1ab43ed610dce49b980ee61",
+      "last_change": "172fad40ff1a136bf15e4bd9f49ff633ad2c7729",
+      "date": "2026-12-14T06:26:47+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-k-pr44-adapter-r1/q04_k_pr44_adapter_r1.c"
+    },
+    {
+      "id": "E-Q04-Kpr",
+      "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "path": "personal/w07-q04-k-pr44-adapter-r1/evidence-r2.json",
+      "title": "evidence-r2.json",
+      "blob": "029d4ed72363dd4c02016f71ccc731d1225f18d8",
+      "sha256": "ab6aa29ed41c0a235a01e056c97230d5a3da81490ed721d16d18ab1452b42c96",
+      "last_change": "f6c757ee0e6283c56533a46a93b09ef764243b68",
+      "date": "2026-12-14T06:27:55+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-k-pr44-adapter-r1/evidence-r2.json"
+    },
+    {
+      "id": "E-Q04-W",
+      "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "path": "personal/w07-q04-cloud-boundary-r2/read33_held_effect_r2.c",
+      "title": "read33_held_effect_r2.c",
+      "blob": "4e8b1d4a12b427d31bc1adac42f5e5bb77e5caca",
+      "sha256": "55597278c444341797adc1761cf0d4f30d605fd41326ff857e5a1958fb83bdc6",
+      "last_change": "19f5d899218ec4b145616d4de4629915dc711f1d",
+      "date": "2026-12-14T06:50:16+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-cloud-boundary-r2/read33_held_effect_r2.c"
+    },
+    {
+      "id": "E-Q04-K",
+      "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "path": "personal/w07-q04-cloud-boundary-r2/evidence.json",
+      "title": "evidence.json",
+      "blob": "6c36b9cf9f42668a1b410717b05060e7255e8b01",
+      "sha256": "a987280a98984e8e0a775098148f0a10140d2bec1d64cbc91e49f0edf0ffb55d",
+      "last_change": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "date": "2026-12-14T06:53:01+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-cloud-boundary-r2/evidence.json"
+    },
+    {
+      "id": "E-Q04-Wabi",
+      "commit": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "path": "personal/w07-q04-cloud-boundary-r2/w_provider_abi.h",
+      "title": "w_provider_abi.h",
+      "blob": "f05328d3d383225880d898ce43a3107664bb17de",
+      "sha256": "920e56e4f7b973bfe06dd6a37fa504817e0a421a77b006b9199e343098a4234c",
+      "last_change": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "date": "2026-12-14T06:53:01+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a34433175d88e36a6beffa329786fb4d271d53d7/personal/w07-q04-cloud-boundary-r2/w_provider_abi.h"
+    },
+    {
+      "id": "E-Q04-r4b1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/result.json",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: result.json",
+      "blob": "c8bcf096c2c13559d74375b9aee5909449c32237",
+      "sha256": "4719e27bc91b5d2a267c698acac8959a70849a4bd835b236747c20617281dba4",
+      "last_change": "ac15901caab6b20f14643a863b7e3185803034ad",
+      "date": "2026-12-14T17:07:57+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/result.json"
+    },
+    {
+      "id": "E-Q04-r4b2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/preparation.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: preparation.py",
+      "blob": "eb31ccd2d7824ec118aa1db5316fa7b92f37153d",
+      "sha256": "49f334b69fcf726f4a953d44dd4991bafe40e2926dfabe82fabe379394748d4f",
+      "last_change": "ac15901caab6b20f14643a863b7e3185803034ad",
+      "date": "2026-12-14T17:07:57+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/preparation.py"
+    },
+    {
+      "id": "E-Q04-r4b",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: prior_source_contract.json",
+      "blob": "3cd4c98272309c5d06cd311f3b2159f99fcd43b8",
+      "sha256": "1928bddf28c6a3b0b9f9eca5e8c50ae18c98f3270f8ed679d4cc891b3dfee0ba",
+      "last_change": "cb2100d8e0a177f48412ffc82f959f9436178100",
+      "date": "2026-12-14T17:09:34+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/prior_source_contract.json"
+    },
+    {
+      "id": "E-Q04-kwprov",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/result.json",
+      "title": "REUSABLE-PROVIDER-BOUNDARIES: result.json",
+      "blob": "993138fec01732f552ddb4b6738ead91220311ee",
+      "sha256": "a564b65fa4698fec2e50d216f1641e87b03229e840f29fea6793a9e02e484ab5",
+      "last_change": "084b8de5553f54c9dabf4a35af2e63fe589b5f54",
+      "date": "2026-12-14T17:18:33+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/result.json"
+    },
+    {
+      "id": "E-Q04-kwprov1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/k/k_projection.py",
+      "title": "REUSABLE-PROVIDER-BOUNDARIES: k/k_projection.py",
+      "blob": "8410eaa4ddbac92202452f875d7aec1fea91d533",
+      "sha256": "ed77ba65cfe03ab2b81e1681db1d5154f755d5ec3351e707f768b9205d03daec",
+      "last_change": "084b8de5553f54c9dabf4a35af2e63fe589b5f54",
+      "date": "2026-12-14T17:18:33+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/k/k_projection.py"
+    },
+    {
+      "id": "E-Q04-kwprov2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/w/w_lease.py",
+      "title": "REUSABLE-PROVIDER-BOUNDARIES: w/w_lease.py",
+      "blob": "c9dd556aab5dc7eb09d226b9888366aa35713576",
+      "sha256": "3c22da0a2e8690d096778c5ab8ec12c319f7c741b55b78b1f384e8b5889872ae",
+      "last_change": "084b8de5553f54c9dabf4a35af2e63fe589b5f54",
+      "date": "2026-12-14T17:18:33+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/w/w_lease.py"
+    },
+    {
+      "id": "E-Q04-kwprov3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/transport/pr44_catalog.py",
+      "title": "REUSABLE-PROVIDER-BOUNDARIES: transport/pr44_catalog.py",
+      "blob": "4e1896425c2b155bd41ee47f5f8e9c7a51994ad6",
+      "sha256": "d511858f02a659a97b44c07137cf03bd36def2653be3ce2b5e2c4a04707d7f34",
+      "last_change": "084b8de5553f54c9dabf4a35af2e63fe589b5f54",
+      "date": "2026-12-14T17:18:33+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/transport/pr44_catalog.py"
+    },
+    {
+      "id": "E-Q04-kwprov4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/retention/retention.py",
+      "title": "REUSABLE-PROVIDER-BOUNDARIES: retention/retention.py",
+      "blob": "3a9e6b47f46054438c4df2f7814c7574af7e0233",
+      "sha256": "0c27c104f6b1ad044ad09644abeec7fe65afe12e08d5a337e377ebf4f17a9db1",
+      "last_change": "084b8de5553f54c9dabf4a35af2e63fe589b5f54",
+      "date": "2026-12-14T17:18:33+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214/retention/retention.py"
+    },
+    {
+      "id": "E-Q04-cng",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214/evidence.json",
+      "title": "ORIGINAL-CNG-AND-CONTROLLER-ABI: evidence.json",
+      "blob": "62266fb71e5fa66de52134c72bfad5b5904bb027",
+      "sha256": "3e148655c9fbd2ecb0af1ccc60ba1929eec28cdbce13d94553deefcd74c2c2e8",
+      "last_change": "a9837cae3b452bebf436a6b52d41ede6265fbeb3",
+      "date": "2026-12-14T18:07:31+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-byte",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/evidence.json",
+      "title": "BYTE-SPLIT-OUTER-AND-HELD-REVIEW: evidence.json",
+      "blob": "72139e2d5200d61ffa5578dcaa9eecad7e172915",
+      "sha256": "bc1e526d1d3b1d9f381619379c737fc9ce16be2de58c4fe608da3d6026450b82",
+      "last_change": "731c703ff6d3e264818c49397f7faac1b534195f",
+      "date": "2026-12-14T18:13:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-byte1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/byte-candidate/nc05_ipc_client_byte_r2.c",
+      "title": "BYTE-SPLIT-OUTER-AND-HELD-REVIEW: byte-candidate/nc05_ipc_client_byte_r2.c",
+      "blob": "60f2276c852e1e9a8f1daa1c28ee3e9f90f890fb",
+      "sha256": "038ccf2192bd5db919d18f01f040753f8c14b90b762decf9b23878d55c13371e",
+      "last_change": "731c703ff6d3e264818c49397f7faac1b534195f",
+      "date": "2026-12-14T18:13:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/byte-candidate/nc05_ipc_client_byte_r2.c"
+    },
+    {
+      "id": "E-Q04-outer",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/evidence.json",
+      "title": "TRANSPORT-AND-OUTER-R2: evidence.json",
+      "blob": "ddebd1b80b9919614c3600f3c42f826bd0ec6889",
+      "sha256": "58a672c7fd41dbfb254a340e372024ebda7f0dd83d140047cd12094eba5f546a",
+      "last_change": "c7262ee6fdaf163f7b1ca6a54002f698e2ad005a",
+      "date": "2026-12-14T18:18:25+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-sodium",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214/evidence.json",
+      "title": "NATIVE-READ-SELF-ASSOC-AND-SODIUM: evidence.json",
+      "blob": "b6a9017b49cbe63f3bbf3a3b000bc3f51d491da0",
+      "sha256": "53bda64d9bda66be290e2dccf0515ee71f6802353b086f1417810103d43a4aef",
+      "last_change": "813e2c7fec305274f2c9680cc689a8637e89f74c",
+      "date": "2026-12-14T18:27:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-sodium1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214/self_primary_probe.c",
+      "title": "NATIVE-READ-SELF-ASSOC-AND-SODIUM: self_primary_probe.c",
+      "blob": "977017a7f69d59d24363493288cf0436938cad67",
+      "sha256": "d3dddbc1f73588ac0b8ef512cb4941cdb6730035b2125de02e2614413a26be25",
+      "last_change": "813e2c7fec305274f2c9680cc689a8637e89f74c",
+      "date": "2026-12-14T18:27:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214/self_primary_probe.c"
+    },
+    {
+      "id": "E-Q04-held",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/evidence.json",
+      "title": "NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS: evidence.json",
+      "blob": "15a0df8e70ab05b17db7c549c5b650d42049759f",
+      "sha256": "e188836e286c78a747d4648a1928a6037967ee9fa5e652d8906fc5b9fd4215dc",
+      "last_change": "a3871fec6a579790c77e9b98341b8f1d06193d3f",
+      "date": "2026-12-14T18:48:03+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-held1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/win_held_fixture.c",
+      "title": "NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS: win_held_fixture.c",
+      "blob": "05dd129db70103d305fa76565e60d11a65be5e28",
+      "sha256": "61a031746e954d57c7fd8dc68ffa9d238d614a689f4c1fe4eb71cb0fc2e1fdfa",
+      "last_change": "a3871fec6a579790c77e9b98341b8f1d06193d3f",
+      "date": "2026-12-14T18:48:03+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/win_held_fixture.c"
+    },
+    {
+      "id": "E-Q04-split",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/evidence.json",
+      "title": "SPLIT-CLOSURE-AND-JOINED-READ: evidence.json",
+      "blob": "d17c7031a8cb3fde602e2b84678bbe1c4a73c42c",
+      "sha256": "7517a72e09239c04669d75305834e1d774da2e39aa8c0d6321f84a7c28723505",
+      "last_change": "fe6cc7050d0c26d598f9a3015f2dda314c1ff275",
+      "date": "2026-12-14T18:54:14+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-split1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/win_joined_held.c",
+      "title": "SPLIT-CLOSURE-AND-JOINED-READ: win_joined_held.c",
+      "blob": "a3dcdca96872041c0ed49dd9acc37b500f5887d2",
+      "sha256": "9ffa748a458efba61e33b753e9555fb5dae4653e976b0a623eb00a8b23629e7e",
+      "last_change": "fe6cc7050d0c26d598f9a3015f2dda314c1ff275",
+      "date": "2026-12-14T18:54:14+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/win_joined_held.c"
+    },
+    {
+      "id": "E-Q04-split2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/owner-action-card.json",
+      "title": "SPLIT-CLOSURE-AND-JOINED-READ: owner-action-card.json",
+      "blob": "4b37b66c215e7838c1cbb1a1986f9380af775794",
+      "sha256": "6f171ef807f5d8a67981b91a4060919466b478f0d91098720eb323960ca35ca0",
+      "last_change": "fe6cc7050d0c26d598f9a3015f2dda314c1ff275",
+      "date": "2026-12-14T18:54:14+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214/owner-action-card.json"
+    },
+    {
+      "id": "E-Q04-seven",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/evidence.json",
+      "title": "SEVEN-PORT-CANDIDATES: evidence.json",
+      "blob": "39f64ddec03bc4c0c8ba8d958f85766aa81bce36",
+      "sha256": "968de9d62d087bf928cf9426c2111e0cc69beb0dd9c036b737953c64d573fc0e",
+      "last_change": "8af905414371fef0d93e96f5a364a94830ad7c67",
+      "date": "2026-12-14T19:04:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-seven1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+      "title": "SEVEN-PORT-CANDIDATES: q04-guard-r1/nc05_guard_r1.c",
+      "blob": "68cfffc1ce6efe6a5c852e87ec314becfba5229c",
+      "sha256": "7b7fa5933d5e85f64e995a629dcffc9dc1fba2b3a3b35e3470e54809d99b3820",
+      "last_change": "8af905414371fef0d93e96f5a364a94830ad7c67",
+      "date": "2026-12-14T19:04:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c"
+    },
+    {
+      "id": "E-Q04-seven2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc",
+      "title": "SEVEN-PORT-CANDIDATES: q04-tail-r1/nc05_tail_r1.inc",
+      "blob": "3af80e2cacfad5ea49dd6a68bc48dc1657a13579",
+      "sha256": "0b0941d4a3cd815a3896faa35d822d6875ce9fb64756c166f22dee0435063422",
+      "last_change": "8af905414371fef0d93e96f5a364a94830ad7c67",
+      "date": "2026-12-14T19:04:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc"
+    },
+    {
+      "id": "E-Q04-seven3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c",
+      "title": "SEVEN-PORT-CANDIDATES: q04-life-ef6-r2/server_lifecycle.c",
+      "blob": "999112fe22fb1e89a65e9b057e47a16fe0a14815",
+      "sha256": "ea1748bdfba231f31c44b4639cca27eb1ded8056a65ce25949f2d6167fbf0e0e",
+      "last_change": "8af905414371fef0d93e96f5a364a94830ad7c67",
+      "date": "2026-12-14T19:04:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c"
+    },
+    {
+      "id": "E-Q04-negative",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/evidence.json",
+      "title": "CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT: evidence.json",
+      "blob": "48df3e5dbd3ffee85b89c0fc095050da4ca4d92f",
+      "sha256": "03f319d083554318f7663b83b8e2700b933e501836bd88fe6e7594e84bbdb123",
+      "last_change": "d9405ce28ccd25203ba183c578c35d8b73cd4ead",
+      "date": "2026-12-14T19:11:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-negative1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/observer_inventory.c",
+      "title": "CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT: observer_inventory.c",
+      "blob": "d05c4cb2152e1c7374d1e6e52a2d8fbdb004063d",
+      "sha256": "563f8ee61b6365e8aed912c7a720d85510896d3c97770efe5b0f4ba0d0dafb03",
+      "last_change": "d9405ce28ccd25203ba183c578c35d8b73cd4ead",
+      "date": "2026-12-14T19:11:43+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214/observer_inventory.c"
+    },
+    {
+      "id": "E-Q04-capture",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214/source-intake.json",
+      "title": "GENUINE-SOURCE-FIRST-CAPTURE-R2: source-intake.json",
+      "blob": "87393e67835cff28d70ad7d44de72181159861cc",
+      "sha256": "83548ac14bcebb1ca494870a1e2044a7f3d1fcde19079acb199437860d0b94f4",
+      "last_change": "689a746d8fc8c993ecb6a626fd13a5877cdcfcd0",
+      "date": "2026-12-14T19:16:00+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214/source-intake.json"
+    },
+    {
+      "id": "E-Q04-cng2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/evidence.json",
+      "title": "BINDING-CODEC-OFFLINE: evidence.json",
+      "blob": "eafebb9df00708cd0415155a33e8d48ac5f118c5",
+      "sha256": "7eb90671d1a5b46cddc6d77e42d344a3b2a2ecac2d193191d1d98b880359cb46",
+      "last_change": "89afe8eefb99bfa905f6521f4ca33e19680d0cb1",
+      "date": "2026-12-14T19:19:16+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-cng21",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/codec.c",
+      "title": "BINDING-CODEC-OFFLINE: codec.c",
+      "blob": "9b5e091d963aff5ee8c7c5cfc60b77d1292440d3",
+      "sha256": "7903fa59f479cee898a9a91f2a6b67fb039a38875e2a82b2c928b85d936a1c9b",
+      "last_change": "89afe8eefb99bfa905f6521f4ca33e19680d0cb1",
+      "date": "2026-12-14T19:19:16+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/codec.c"
+    },
+    {
+      "id": "E-Q04-cng22",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/cold-review.json",
+      "title": "BINDING-CODEC-OFFLINE: cold-review.json",
+      "blob": "5afe3757bd384379ced3a7d043d71ca9f76dd9d7",
+      "sha256": "ddcaa81e21e0ef98292c9e23f9f06907210e017cfe2c2728db43df3d2b20656d",
+      "last_change": "a56d42b8f47f8b55e70dddb99605c7617d54ff11",
+      "date": "2026-12-14T19:20:09+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214/cold-review.json"
+    },
+    {
+      "id": "E-Q04-cut",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-HISTORY-CUT-DECISION-20261214.json",
+      "title": "W07-Q04-HISTORY-CUT-DECISION-20261214.json",
+      "blob": "ef0042cb93ddf8c72147dafd73bbd967070d88f2",
+      "sha256": "9c1cf3f7849ffd05a55531bd05dcae42eda897eac6d89dac9a3eabc6433389da",
+      "last_change": "c2ba989d63570bacc90c17a446c84d9a9e99a116",
+      "date": "2026-12-14T19:21:39+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-HISTORY-CUT-DECISION-20261214.json"
+    },
+    {
+      "id": "E-Q04-hist",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json",
+      "title": "W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json",
+      "blob": "f1e5d9714ebdfcbbcaf15595a523992114b8e916",
+      "sha256": "ef78db1610485c874be685476b6e60477a635cbf989ca554c440b68336b168c8",
+      "last_change": "92f582def9a22474cc06d46d4bb15064f73853c9",
+      "date": "2026-12-14T19:27:30+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ORIGINAL-RECORD-RECOVERY-20261214.json"
+    },
+    {
+      "id": "E-Q04-history",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/original-recovery-receipt.json",
+      "title": "RECOVERY-ORIGINAL-AND-NEXT-R1: original-recovery-receipt.json",
+      "blob": "2f5dec5aa86ea9a376138760c559d9f87ae71b61",
+      "sha256": "712ded56ce30fbc0242b3de8db57aa7a427bb14b215e2bccfaaaa30580fd3440",
+      "last_change": "0e227d746d142749653352c81f972991c51f82cf",
+      "date": "2026-12-14T19:33:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/original-recovery-receipt.json"
+    },
+    {
+      "id": "E-Q04-history1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/continuation.json",
+      "title": "RECOVERY-ORIGINAL-AND-NEXT-R1: continuation.json",
+      "blob": "c82f39b846c2486b6884fd25d15dacf37ec420a0",
+      "sha256": "c32caddcfffe7c566373bce39787e4dc617653e49ca53309778c64331a13f026",
+      "last_change": "0e227d746d142749653352c81f972991c51f82cf",
+      "date": "2026-12-14T19:33:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214/continuation.json"
+    },
+    {
+      "id": "E-Q04-close",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json",
+      "title": "ACCEPTANCE-CLOSEOUT-CHECK: gate-matrix.json",
+      "blob": "51aadfe02a52ea2410ea776d9b59193605425bef",
+      "sha256": "46197c962c8444c543fb0b0c4acd75ccf5005e996f1d3666d509a052f55ea2c8",
+      "last_change": "38e90e6cf036983242206deb0a0aaeec38b157f1",
+      "date": "2026-12-14T19:39:10+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json"
+    },
+    {
+      "id": "E-Q04-close1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/native-result.json",
+      "title": "ACCEPTANCE-CLOSEOUT-CHECK: native-result.json",
+      "blob": "d976a4a27f2f5c0786309fded0835ffd3fd1b834",
+      "sha256": "63616bde80a934c4adb455c585715a7e191ca21664451feb5dc941b11f73b255",
+      "last_change": "38e90e6cf036983242206deb0a0aaeec38b157f1",
+      "date": "2026-12-14T19:39:10+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/native-result.json"
+    },
+    {
+      "id": "E-Q04-close3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/archive_status.py",
+      "title": "ACCEPTANCE-CLOSEOUT-CHECK: archive_status.py",
+      "blob": "f6eb2a6fa0b4edba112f382fd39ea21ab6ef23a0",
+      "sha256": "c15a532fc7066c96f2d910f2c6d7e5b395bd96a76c5b0a7dcfc01320e05dfa73",
+      "last_change": "38e90e6cf036983242206deb0a0aaeec38b157f1",
+      "date": "2026-12-14T19:39:10+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/archive_status.py"
+    },
+    {
+      "id": "E-Q04-close2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/contract-source-review.json",
+      "title": "ACCEPTANCE-CLOSEOUT-CHECK: contract-source-review.json",
+      "blob": "f8e1b5820da7d4db1d4f3c85103bc7378ecc84cd",
+      "sha256": "c3401a7327f1700569165f06ea63483299c4cd61de9cd4f112ef1f3fba3c4706",
+      "last_change": "d6d6a76a64a6f5be49a2706ceda5d8514e0f29f9",
+      "date": "2026-12-14T19:39:29+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/contract-source-review.json"
+    },
+    {
+      "id": "E-Q04-entry",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/evidence.json",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: evidence.json",
+      "blob": "b34e40a3c64fc04615b73e7894002ce780645a54",
+      "sha256": "597dfd380e4680946af4c8384250038e51cca8780da61c2a62bbeeac755529bb",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/evidence.json"
+    },
+    {
+      "id": "E-Q04-entry1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/controller_transport_entry_r1.c",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: controller_transport_entry_r1.c",
+      "blob": "212a788a9b0e5bd6f76eaa37c3b6a9d5a2b038e4",
+      "sha256": "b818c701670a84758a647459e9933739bca5b7a81d8a275008001fd28350d992",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/controller_transport_entry_r1.c"
+    },
+    {
+      "id": "E-Q04-entry2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/executor_entry_r2.c",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: executor_entry_r2.c",
+      "blob": "ba153af524166f03827a7e7e8dc594ea064329d3",
+      "sha256": "f2188720ca21923aa5726c7ccb0c420159aa90293e78e53bc650e5b5a53b23b3",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/executor_entry_r2.c"
+    },
+    {
+      "id": "E-Q04-entry4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/prior-object-inventory.json",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: prior-object-inventory.json",
+      "blob": "6b0efae8b52e1b8a5339d5f67416cbda873efaca",
+      "sha256": "a18d7c2b5998c61ebc1a93553b0ad2f55588b51532d5f89d4a53231a2187a7d5",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/prior-object-inventory.json"
+    },
+    {
+      "id": "E-Q04-entry5",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b01_abi.c",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: q04_b01_abi.c",
+      "blob": "c914e83a0ac031974c79ef876cebe350065cdb57",
+      "sha256": "3931cce5982ec9344b6a3e303dd4ccf64afe6ead227585da7def5ae09661d042",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b01_abi.c"
+    },
+    {
+      "id": "E-Q04-entry6",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: q04_b02_abi.c",
+      "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+      "sha256": "0fae4e8edc175b3572fd945455ce9c123244a6dc60ce2932807a98f5bdd3edc9",
+      "last_change": "d812bbb98ef43df8543c0bd5fb6820452d2fc683",
+      "date": "2026-12-14T20:00:46+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c"
+    },
+    {
+      "id": "E-Q04-entry3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/pnf-preflight-map.json",
+      "title": "R1-NATIVE-ENTRY-AND-ABI: pnf-preflight-map.json",
+      "blob": "bfb5c0713577541c7003bcaeaf770923bad98a13",
+      "sha256": "edb6f777cb6637536fdd79ad91e3d9013434d6412eac55a4bce579467c38b3ef",
+      "last_change": "658c78531c4141cb408dcdda5312d23930fa0f5f",
+      "date": "2026-12-14T20:01:12+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/pnf-preflight-map.json"
+    },
+    {
+      "id": "E-Q04-CP1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/engineering-receipt.json",
+      "title": "Controlled Progress 1",
+      "blob": "1501927630569be5829dfb8fe253e3b83ac37010",
+      "sha256": "526fcbf93e020343eed8dd5571228413eb119c3e8f0486babae279c24944116b",
+      "last_change": "ea7b4313f63c10da4b22c5c8ad33e543106fe675",
+      "date": "2026-12-14T20:11:44+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-graph",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/split-result.json",
+      "title": "split-result.json",
+      "blob": "82aab3c7921f0d9698e19db3eb1270f15d965050",
+      "sha256": "a29b001d6f8124dd040f039683f85827e6f708ffbba4cae6522479051bd30910",
+      "last_change": "ea7b4313f63c10da4b22c5c8ad33e543106fe675",
+      "date": "2026-12-14T20:11:44+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/split-result.json"
+    },
+    {
+      "id": "E-Q04-recon",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/q04-reconciliation-result.json",
+      "title": "q04-reconciliation-result.json",
+      "blob": "61151c48d96426e6cb7a628a99eee6fbeccff380",
+      "sha256": "4bae6044a0605f478854e5323292be4d221e4cbf6121e081c9ca0cd4858df184",
+      "last_change": "ea7b4313f63c10da4b22c5c8ad33e543106fe675",
+      "date": "2026-12-14T20:11:44+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/q04-reconciliation-result.json"
+    },
+    {
+      "id": "E-Q04-CP3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/engineering-receipt.json",
+      "title": "Controlled Progress 3",
+      "blob": "6e545b017c59073fd389c600bc29062b90a7f623",
+      "sha256": "0fa822d812e27440f81feed9debcdb6a488b1330279515fb186a22699502d2d3",
+      "last_change": "41e7dd5244344d786038b06d8e76301e87f71c85",
+      "date": "2026-12-14T20:33:07+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-projected",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c",
+      "title": "nc05_guard_projected_r1.c",
+      "blob": "3d5e846ab40ad17f892473740eb151622fd094ab",
+      "sha256": "972032459a86ab482099ee49a68fcaa2a1780918b278ab3870659fc99f240f8a",
+      "last_change": "41e7dd5244344d786038b06d8e76301e87f71c85",
+      "date": "2026-12-14T20:33:07+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c"
+    },
+    {
+      "id": "E-Q04-bridge",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.c",
+      "title": "observer_private_cut_r1.c",
+      "blob": "f3c2b9e660fbfb530dac08c1a8956f9c8cce0b25",
+      "sha256": "94f30ad3800ae42435dc1cb4c8c44fb08d55bae459b7b221d713b2ebd796905a",
+      "last_change": "41e7dd5244344d786038b06d8e76301e87f71c85",
+      "date": "2026-12-14T20:33:07+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.c"
+    },
+    {
+      "id": "E-Q04-CP4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/engineering-receipt.json",
+      "title": "Controlled Progress 4",
+      "blob": "9e78ad0ebdb09ab8e7122f45024d21efc347e692",
+      "sha256": "e86c7178dd2934b37add566f928641314e53cd0149256cec0037822917c642bc",
+      "last_change": "7e4c59bf2f5c35411a39366fb6deea4c6a4bde41",
+      "date": "2026-12-14T20:43:50+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-lease",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c",
+      "title": "nc05_registration_cut_r1.c",
+      "blob": "e1819049795d639cad57c087f401e5121375243b",
+      "sha256": "bcd8e63c238f710ee28010d16bbf1ed5f0bf73053a9722df0851c1c6f68183a8",
+      "last_change": "7e4c59bf2f5c35411a39366fb6deea4c6a4bde41",
+      "date": "2026-12-14T20:43:50+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c"
+    },
+    {
+      "id": "E-Q04-lease_result",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/result.json",
+      "title": "result.json",
+      "blob": "8c775570b895a64ea521cc3368449a49d059f5c9",
+      "sha256": "4691f09b9828f0d6db0b27e29f126b514ecced21d31b4607e3e4219d3502ede6",
+      "last_change": "7e4c59bf2f5c35411a39366fb6deea4c6a4bde41",
+      "date": "2026-12-14T20:43:50+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/result.json"
+    },
+    {
+      "id": "E-Q04-held2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c",
+      "title": "nc05_held_registration_review_r2_c5287_candidate.c",
+      "blob": "e333627e1b6c20cba6aaf4031a8b6053a6e7a32f",
+      "sha256": "622fc7f1599398ec4cfdc397f5e08074deed2e9b041016055369ca11eb5ec1f9",
+      "last_change": "7e4c59bf2f5c35411a39366fb6deea4c6a4bde41",
+      "date": "2026-12-14T20:43:50+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c"
+    },
+    {
+      "id": "E-Q04-CP5",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-005/engineering-receipt.json",
+      "title": "Controlled Progress 5",
+      "blob": "ad37af4140dd1f3f8f6ad0473c14cbd772b5c78d",
+      "sha256": "286291a63b2890044fa231378f300a5b270bcd8bbcdadcd6d85f519df9407a70",
+      "last_change": "880bbc3ef03e534fee2310b2e847dc7f86ef41bb",
+      "date": "2026-12-14T20:54:51+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-005/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-CP6",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-006/engineering-receipt.json",
+      "title": "Controlled Progress 6",
+      "blob": "269b3911ad6ddaba7e265dfe6f300279e333269c",
+      "sha256": "62e0499f1c9a2aca3eba9b269a4d4a271b2add4210333dac01f2f835b34dda30",
+      "last_change": "d713806e4f76318c3758bff48ffda893e178a922",
+      "date": "2026-12-14T21:05:16+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-006/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-CP7",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-007/engineering-receipt.json",
+      "title": "Controlled Progress 7",
+      "blob": "a98e3357b3a99412dc10e0d2255b288e415dc2f4",
+      "sha256": "97778c7737bd6d2211ac53d247acc1caf49b3bd5afd9f43d568c45ec5c93c030",
+      "last_change": "1ad2c62b3417d3ffd938d7c65b729e3eef9af885",
+      "date": "2026-12-14T21:13:52+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-007/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-CP8",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json",
+      "title": "Controlled Progress 8",
+      "blob": "e4e3fc04d03a3c9e54b39eaa32de16a10f97e975",
+      "sha256": "7ac69d6af4bce50b597a44af217ada70bc82bbbf0fe1dc26cf1557a308a86874",
+      "last_change": "a9de2059bccc1c47a96abd1ff8cff3de0e9c27d4",
+      "date": "2026-12-14T21:23:45+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json"
+    },
+    {
+      "id": "E-Q04-R01",
+      "commit": "5df4d333d0d518e9d258196ad352782d1682caa2",
+      "path": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-attempt-receipt.json",
+      "title": "R1/A1 Q04 离线原尝试记号",
+      "blob": "588d86f47157e1acdf2daa5dc5593ee38af121e3",
+      "sha256": "7da34608913d4871a4700085a7744539dd73ccc9f73f61e12cda53a9bb01781c",
+      "last_change": "5df4d333d0d518e9d258196ad352782d1682caa2",
+      "date": "2026-12-15T05:09:38+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5df4d333d0d518e9d258196ad352782d1682caa2/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-attempt-receipt.json"
+    },
+    {
+      "id": "E-Q04-outer3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-pair-receipt.json",
+      "title": "TRANSPORT-AND-OUTER-R2: outer-r2/reconcile-pair-receipt.json",
+      "blob": "58c294eb0e5bc1e5831f08f60579719093d76950",
+      "sha256": "a6839b450ae3d44b19aeb0af96da4972cd62484c4f7089ef8024e2ae711126a8",
+      "last_change": "3b03a6e7a9f5994f69f056794e9f523e948ee590",
+      "date": "2026-12-15T05:18:38+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile-pair-receipt.json"
+    },
+    {
+      "id": "E-Q04-R02",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json",
+      "title": "R2 Q04 组与边界",
+      "blob": "4268a05b5ccd87fef318f8d1b00e6e4a6f63dc2d",
+      "sha256": "fcef8ba1bda25a7b4dc3f94e81affd2fb88f2d610f7805a567414e4df56c7e59",
+      "last_change": "cf57bffb7799782c42df0eac986320797ed5ec27",
+      "date": "2026-12-15T05:21:56+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json"
+    },
+    {
+      "id": "E-Q04-outer1",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/admission_journal.py",
+      "title": "TRANSPORT-AND-OUTER-R2: outer-r2/admission_journal.py",
+      "blob": "fe07103a028907c680aec605bb2307b32d380458",
+      "sha256": "d52d18d401c189ee53ba130f8bbade04d5603df79b8052c03cf8f4dc4c12ca49",
+      "last_change": "c1d0810401e725057a1f5938396addd4890fd56d",
+      "date": "2026-12-15T05:32:21+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/admission_journal.py"
+    },
+    {
+      "id": "E-Q04-R03",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json",
+      "title": "R3 Q04 组与边界",
+      "blob": "ef31d41e25a097f6c233224817f2f82156c8046d",
+      "sha256": "c08fa6d9c8ab0fe6b8051be033ef4f9d3b8d4a569b8916bc2a0e4ee2ca22d711",
+      "last_change": "1a1b16be7c71da2ed614941518c9195bfca3f297",
+      "date": "2026-12-15T05:33:08+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json"
+    },
+    {
+      "id": "E-Q04-R04",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004/windows-hosted-receipt.json",
+      "title": "R4 Q04 组与边界",
+      "blob": "65ef5bf9de70f27d5030730c0ea3853c613fe611",
+      "sha256": "b93c731ad640b0d1268e1bebebd50c42ea9b817d2db7334bcae2bebe44c93cc5",
+      "last_change": "85f48ce20a658c6bf264201d22c3769a9f045e8e",
+      "date": "2026-12-15T05:42:37+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004/windows-hosted-receipt.json"
+    },
+    {
+      "id": "E-Q04-outer2",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py",
+      "title": "TRANSPORT-AND-OUTER-R2: outer-r2/reconcile_pair.py",
+      "blob": "7783418198b57701afd107214097c533a7af23d2",
+      "sha256": "c218c4963f2feae664093aec5c044b8136dae6f8f1c467326da18cd110af0947",
+      "last_change": "7d45da41c5a780abc6612170872b3654de5b7d37",
+      "date": "2026-12-15T05:51:58+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214/outer-r2/reconcile_pair.py"
+    },
+    {
+      "id": "E-Q04-R05",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005/windows-integration-receipt.json",
+      "title": "R5 Q04 组与边界",
+      "blob": "2fe8e4e5b467feaab6c42bde5dc65b0a67c612a3",
+      "sha256": "36a37660cbd68b3979245957fd911d1bf96c1825a835cd881e0d8c83ed0f5e38",
+      "last_change": "3bdd79047b08879aca2e72248c7c600cc2acf863",
+      "date": "2026-12-15T05:54:21+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005/windows-integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-r4b3",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/preregistration_join.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: preregistration_join.py",
+      "blob": "3d2635dcf9c76c217b9f39d7413b8243226b4f57",
+      "sha256": "0f261e425320be12d11faa8103aa052d8243bdd3c1ef29f66faf57415d9c31a5",
+      "last_change": "7d4e454091955c7d6e49790a5aef5fae65bfae56",
+      "date": "2026-12-15T06:06:15+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/preregistration_join.py"
+    },
+    {
+      "id": "E-Q04-R06",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006/windows-integration-receipt.json",
+      "title": "R6 Q04 组与边界",
+      "blob": "6a4e46e68298637b4f9fe90ff089e259964ea46f",
+      "sha256": "54eae14d8af592ea93f950f44f063f1c838b859974b25befa5241ee9206c6e92",
+      "last_change": "5260659b54f29c0e513d0d523dacbac4ce9b2c12",
+      "date": "2026-12-15T06:09:23+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006/windows-integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-r4b4",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/registration_readiness_join.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: registration_readiness_join.py",
+      "blob": "6fc9625eb4a0ab4b6bc1b6e6eeea276b4b6fee19",
+      "sha256": "94a8fd7c2b257a444cc14917f6f9a7a7cfed88ea1d0622dd4facccbc58769cf3",
+      "last_change": "8260a7458496c989a9abf99f9b25c4ff089f68a9",
+      "date": "2026-12-15T06:21:05+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/registration_readiness_join.py"
+    },
+    {
+      "id": "E-Q04-R07",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json",
+      "title": "R7 Q04 组与边界",
+      "blob": "ed29b7ed8e62086a977d56e532934126a5bac77f",
+      "sha256": "dc0c1f247411c524e0ffebaecf5ea627a7cd6e5bc959773ad348b6f12d40ce7b",
+      "last_change": "a8f8bea67d37f9bf80b7bcf5a44ef9d2e560e4bd",
+      "date": "2026-12-15T06:24:36+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-R08",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json",
+      "title": "R8 Q04 组与边界",
+      "blob": "f1d50b10e129b35821899b0df0b9257c704bf7be",
+      "sha256": "3e29e50c977728f619a9d4d358594806cc4caffa65d0d18364848865e5e64342",
+      "last_change": "909f75d19dc4b1401b400a388626678fe732bbd9",
+      "date": "2026-12-15T06:37:06+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-R09",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json",
+      "title": "R9 Q04 组与边界",
+      "blob": "d653c55d11fd59ed9c60296f17c7b4b063464742",
+      "sha256": "6b4bdbc5b435fa33a56e4a7dbadbd6eb9f5dc6512154af2a3e104e223a27f701",
+      "last_change": "4779c04111b7f3296586b7b809059d9cfbc4f3e0",
+      "date": "2026-12-15T06:51:27+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-R10",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json",
+      "title": "R10 Q04 组与边界",
+      "blob": "cd5d1c0b8e4612c516287ef3bdab47faa70a1fee",
+      "sha256": "6d95e0d00c0c2e42a6710dc269e3171915304797640c5040c35d71a9fb9cb59b",
+      "last_change": "3017d596d44de8d5db6a98054c1b2ca0c0a4dbc7",
+      "date": "2026-12-15T07:09:52+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-r4b6",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/signed_origins.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: signed_origins.py",
+      "blob": "8d10993e0699db05e87b7f27d59d7b76de93e5af",
+      "sha256": "eae2dd5b86f5c15f4d2a4b76cddf3023647603f8d41541c12c2fa3cedae6156d",
+      "last_change": "27f9970b17c31d4ea7fb26dcdbfbf6aa7b7d0bec",
+      "date": "2026-12-15T07:23:14+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/signed_origins.py"
+    },
+    {
+      "id": "E-Q04-R11",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json",
+      "title": "R11 Q04 组与边界",
+      "blob": "389e61ea7eea6269cb2b5c1e95a977b38554a054",
+      "sha256": "1828e40c2408088abf82cd3e408ac0f38743139c796cefc047f018abf9305567",
+      "last_change": "73070bd4ca8de7c0953c4f41fe052167ed6425bd",
+      "date": "2026-12-15T07:30:48+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-r4b5",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/persistent_readback.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: persistent_readback.py",
+      "blob": "ed0f3cc3a13aa977e422d387b70ead47affb353a",
+      "sha256": "ed441de02e45eb1e179a75f0ab65812feed3ca84490cff1ec4524756c81a899e",
+      "last_change": "cff37bc00d90eb866a9590f0b9cc4f5248ff1f7d",
+      "date": "2026-12-15T07:47:21+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/persistent_readback.py"
+    },
+    {
+      "id": "E-Q04-R12",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json",
+      "title": "R12 Q04 组与边界",
+      "blob": "aa02977dfc38971c7347cce51ae3ec1cd620e597",
+      "sha256": "e09d29457d26e64408fe7bb2047b80ce1e0223b34c34dc27017fa0b9bdd0690d",
+      "last_change": "24ae28f676848ba85a80840496780e33e4f22038",
+      "date": "2026-12-15T07:52:23+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-r4b7",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/origin_lifecycle.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: origin_lifecycle.py",
+      "blob": "e5dbc2f822e412ba4ca30e40d1a0cd3803f06ee1",
+      "sha256": "ef792cef433ac0a698f5eb11d523f7fcc8b11f2807db15d8d2a5fde1ce86b59a",
+      "last_change": "1848895b4f607f7f1b759aa28968f5f1d8a7d4ac",
+      "date": "2026-12-15T17:13:30+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/origin_lifecycle.py"
+    },
+    {
+      "id": "E-Q04-r4b8",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/test_origin_lifecycle.py",
+      "title": "FIRST-REGISTRATION-GAPS-R4B: test_origin_lifecycle.py",
+      "blob": "2ac8d6b4997fa19072f9bddb685d4f0d5c27937a",
+      "sha256": "55a8efd5d2c1cf6bd8f96fe4214e3ee91aabddb039237e15bd6223cb48486372",
+      "last_change": "1848895b4f607f7f1b759aa28968f5f1d8a7d4ac",
+      "date": "2026-12-15T17:13:30+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214/test_origin_lifecycle.py"
+    },
+    {
+      "id": "E-Q04-R13",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json",
+      "title": "R13 Q04 组与边界",
+      "blob": "962b0d90ee60f4dd4c6464a06c9ba8cfe3883ee0",
+      "sha256": "3d4628fdbdec4d00b3057aa8ecd9270acabfce2f62105c007f30a20d595951b2",
+      "last_change": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "date": "2026-12-15T17:27:55+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json"
+    },
+    {
+      "id": "E-Q04-pins",
+      "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/sources.json",
+      "title": "R13 统一源码白名单",
+      "blob": "6b8e27b0bcd8cfbd6fab3617b3c39d73e32df879",
+      "sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+      "last_change": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+      "date": "2026-12-15T17:27:55+08:00",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/3daba4eecdbe63f28aa1fcb8b94016ad41ec866e/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/sources.json"
+    }
+  ],
+  "superseded": [
+    {
+      "id": "Q04-SB-01",
+      "lane": "Q04",
+      "historical": "SQLite 原机交易只能提交后读，独立观察进程无法握手",
+      "correction": "另次独立握手及 SQLite BEGIN 前至关闭后的观察窗口均有回执。",
+      "remaining": "普通合成试验，不等于角色资格或 NC05。",
+      "evidence": [
+        "E-Q04-sql",
+        "E-Q04-hs",
+        "E-Q04-win"
+      ]
+    },
+    {
+      "id": "Q04-SB-02",
+      "lane": "Q04",
+      "historical": "普通身份完全不能启动，无法回读 33 字节",
+      "correction": "I1、ACL、U1 各有界原机事实。U1 R1 类型装载、R2 65 位固定值、R3 缺子退出、R04 源序列化中断后，经独立新 R05 合法夹具完成读取和清理。",
+      "remaining": "不更改原失败；不同尝试不能拼成完整合格证据。",
+      "evidence": [
+        "E-Q04-acl",
+        "E-Q04-i1",
+        "E-Q04-r1",
+        "E-Q04-r2",
+        "E-Q04-r3",
+        "E-Q04-probe"
+      ]
+    },
+    {
+      "id": "Q04-SB-03",
+      "lane": "Q04",
+      "historical": "窄读必需切换消息模式",
+      "correction": "已有原机同主体默认 byte-mode 窄交换及独立字节客户端对象。",
+      "remaining": "生产同行身份和服务端确认未验证。",
+      "evidence": [
+        "E-Q04-duplex",
+        "E-Q04-pipe",
+        "E-Q04-byte"
+      ]
+    },
+    {
+      "id": "Q04-SB-04",
+      "lane": "Q04",
+      "historical": "控制器无入口，7 个上层 ABI 全部缺失",
+      "correction": "原生已定义 control 四项+server 三项，后继 transport wmain 亦已有原生对象。",
+      "remaining": "入口到 at-use 子图仍断；同名 attempt 不能混链。",
+      "evidence": [
+        "E-Q04-split",
+        "E-Q04-seven",
+        "E-Q04-entry",
+        "E-Q04-graph"
+      ]
+    },
+    {
+      "id": "Q04-SB-05",
+      "lane": "Q04",
+      "historical": "28 个控制端缺口，含 CRT/SDK/SQLite",
+      "correction": "同批原对象补 /MD 的 msvcrt、vcruntime、ucrt 后，原机 NOENTRY 只余保护端 7 个引用。",
+      "remaining": "不据此断言最新释放映像仅剩 7 项；未产图像。",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-graph"
+      ]
+    },
+    {
+      "id": "Q04-SB-06",
+      "lane": "Q04",
+      "historical": "执行端从无入口、登记读件/公钥验签/密码初始化都要重写",
+      "correction": "已有 adapter、原机公开样本 Ed25519 正反读件、确认联测及执行器 sodium_init 对象。",
+      "remaining": "历史执行端负链 5 为两对借确 + 一个公根对象，而非五个未写函数。",
+      "evidence": [
+        "E-Q04-sodium",
+        "E-Q04-held",
+        "E-Q04-split",
+        "E-Q04-entry",
+        "E-Q04-CP5"
+      ]
+    },
+    {
+      "id": "Q04-SB-07",
+      "lane": "Q04",
+      "historical": "C5287 仍挡住 Byte 客户端和 Held-R2",
+      "correction": "两件不同源的静态断言均已分别保留 /WX 修复、原机编成对象。",
+      "remaining": "不是原生多方实链或权限。",
+      "evidence": [
+        "E-Q04-byte",
+        "E-Q04-CP4",
+        "E-Q04-CP5"
+      ]
+    },
+    {
+      "id": "Q04-SB-08",
+      "lane": "Q04",
+      "historical": "终态观察仅有头文件",
+      "correction": "有原机 inventory 和后续私有 cut 桥两个独立对象。",
+      "remaining": "独立入口、受保护持有来源和发布仍未闭合。",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-bridge",
+        "E-Q04-CP4"
+      ]
+    },
+    {
+      "id": "Q04-SB-09",
+      "lane": "Q04",
+      "historical": "并入 K/W/PR44 旧五项或 CompareObjectHandles 系统库失败作为当前额外阻塞",
+      "correction": "另一拓扑已改 K 预占和 W effect，匹配 CRT + OneCore 后三对象只留下六个候选提供方引用。",
+      "remaining": "非追加六项冻结标准；不与 NC05 负链累加。",
+      "evidence": [
+        "E-Q04-K",
+        "E-Q04-Kpr",
+        "E-Q04-W",
+        "E-Q04-Wabi",
+        "E-Q04-r4b1"
+      ]
+    },
+    {
+      "id": "Q04-SB-10",
+      "lane": "Q04",
+      "historical": "换谱系可再次记录同一尝试；孤立回执或 WAL 读取可误判",
+      "correction": "outer-r2 已修跨谱系冲突，R2 双本对账和竞争断言、R3 孤儿/WAL、R4 Windows 锁路径、R5 #17 摘要已处理。",
+      "remaining": "受控账本不能消除 H 或证明整库防回滚。",
+      "evidence": [
+        "E-Q04-outer",
+        "E-Q04-outer2",
+        "E-Q04-R01",
+        "E-Q04-R02",
+        "E-Q04-R03",
+        "E-Q04-R04",
+        "E-Q04-R05"
+      ]
+    },
+    {
+      "id": "Q04-SB-11",
+      "lane": "Q04",
+      "historical": "登记、历史、授权、撤销与持久化都只有声明",
+      "correction": "只读预比对、就绪、五库、三来源签名、延迟确认及九库重叠窗口已运行。",
+      "remaining": "验签不是签发或真实登记，重叠窗口不等于跨库原子性。",
+      "evidence": [
+        "E-Q04-R06",
+        "E-Q04-R07",
+        "E-Q04-R08",
+        "E-Q04-R09",
+        "E-Q04-R10",
+        "E-Q04-R11",
+        "E-Q04-R12",
+        "E-Q04-R13",
+        "E-Q04-r4b7"
+      ]
+    },
+    {
+      "id": "Q04-SB-12",
+      "lane": "Q04",
+      "historical": "封存后回复丢失或进程退出就须重做",
+      "correction": "另支 Wread 及 R12/R13 只读匹配已落地；保留前缀、部分写和未知，不自动再发。",
+      "remaining": "原进程必须持有，退出本身不证明结果。",
+      "evidence": [
+        "E-Q04-Wpost",
+        "E-Q04-Wterm",
+        "E-Q04-R12",
+        "E-Q04-R13",
+        "E-Q04-r4b7"
+      ]
+    },
+    {
+      "id": "Q04-SB-13",
+      "lane": "Q04",
+      "historical": "缺失已知历史原件，必须恢复该文件",
+      "correction": "移除对已产生且丢失原件的假定；没有同范围可信历史时按 H 只读处置。",
+      "remaining": "只消除错误归因，不消除 UNKNOWN。",
+      "evidence": [
+        "E-Q04-recon",
+        "E-Q04-hist",
+        "E-Q04-history",
+        "E-Q04-history1",
+        "E-Q04-cut",
+        "E-Q04-r4b"
+      ]
+    },
+    {
+      "id": "Q04-SB-14",
+      "lane": "Q04",
+      "historical": "先把通用服务或计划任务模板投产",
+      "correction": "已由专用普通身份固定入口路线取代，通用模板冻结，R13 服务托管不替代。",
+      "remaining": "专用入口仍须受支持并绑定受审角色。",
+      "evidence": [
+        "E-Q04-nc05",
+        "E-Q04-route",
+        "E-Q04-R13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "Q04-G-H",
+      "lane": "Q04",
+      "category": "H",
+      "name": "权威同范围历史裁定",
+      "global_gap_id": "H-Q04-HISTORY",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "有合法权威引用后，核对首次可能请求起完整外层受理、不可同域回滚的最新历史头和撤销头同一切面；或权威零尝试零效果，或准确原尝试终态含 OS 结果、同对象保管及独立回读，均须无悬项。无此条件不登记不重发。",
+      "cloud_eligible": "仅可重用既有比较器",
+      "needs_separate_owner_authorization": true,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-commission",
+        "E-Q04-cut",
+        "E-Q04-r4b",
+        "E-Q04-hist",
+        "E-Q04-history"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-CTRL",
+      "lane": "Q04",
+      "category": "C",
+      "name": "握手、已持有受理与使用时控制子图",
+      "global_gap_id": "C-Q04-NATIVE",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "复用控制入口、Guard、hash 与 #17，不把 ACK 当成消费许可。核对握手至 at-use 的受保护调用者、角色隔离和终态收尾，变化后才按镜像核无桩链接。",
+      "cloud_eligible": "可接线及核对，生产绑定除外",
+      "needs_separate_owner_authorization": false,
+      "external_dependency": false,
+      "evidence": [
+        "E-Q04-entry1",
+        "E-Q04-rx",
+        "E-Q04-channel",
+        "E-Q04-graph",
+        "E-Q04-atuse",
+        "E-Q04-seven",
+        "E-Q04-CP6"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-PROVIDER",
+      "lane": "Q04",
+      "category": "A",
+      "name": "当前公开原生版缺非测试提供层",
+      "global_gap_id": "A-Q04-PROVIDER",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "从已核旧接口和已建只读器接续：受理/撤销/消费及回收、同连接租约、登记出借确认与保管读一致性、独立 cut 入口和持久发布。区分可实现的适配与不可自行赋予的公根和信任；K/PR44/W 按选定发布拓扑合并核对。",
+      "cloud_eligible": "可实现候选，私有已存实现未核",
+      "needs_separate_owner_authorization": false,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-K",
+        "E-Q04-seven",
+        "E-Q04-negative",
+        "E-Q04-graph",
+        "E-Q04-entry6",
+        "E-Q04-lease",
+        "E-Q04-bridge",
+        "E-Q04-CP6",
+        "E-Q04-r4b1"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-RELEASE",
+      "lane": "Q04",
+      "category": "C",
+      "name": "角色分离的三镜像发布闭合",
+      "global_gap_id": "C-Q04-NATIVE",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "用当前确切入口、受审版本匹配的 SDK/CRT、SQLite 和动态验签依赖，逐角色证实无桩链接、加载闭包与发布复审，禁止直接混合角色。",
+      "cloud_eligible": "可构建有界候选，合格发布另核",
+      "needs_separate_owner_authorization": false,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-entry",
+        "E-Q04-graph",
+        "E-Q04-CP5",
+        "E-Q04-CP6",
+        "E-Q04-close"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-DEPLOY",
+      "lane": "Q04",
+      "category": "D",
+      "name": "受保护身份、来源与登记落地",
+      "global_gap_id": "D-COMMON-ROLE",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "H 与真实发布门都满足后，按权限分别核准根、实名角色、登记、隔离对象配置和独立封存。未来的尝试回执不能作登记前置。",
+      "cloud_eligible": "否",
+      "needs_separate_owner_authorization": true,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-capture",
+        "E-Q04-entry3",
+        "E-Q04-r4b1",
+        "E-Q04-nc05"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-NC",
+      "lane": "Q04",
+      "category": "E",
+      "name": "原机 NC05 专项验证",
+      "global_gap_id": "E-Q04-NC05",
+      "required_by_frozen_scope": true,
+      "minimal_next_action": "仅在 H、B、P 完成并另获许可后，用专用普通账户按无编译限制和精确测试矩阵一次验证；同尝试 K.ready→W.arm，留独立终态及清理原件。",
+      "cloud_eligible": "否",
+      "needs_separate_owner_authorization": true,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-route",
+        "E-Q04-nc05",
+        "E-Q04-entry3",
+        "E-Q04-close2"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-F",
+      "lane": "Q04",
+      "category": "F",
+      "name": "真实 Candidate 独立证据",
+      "global_gap_id": "F-Q04-CANDIDATE",
+      "required_by_frozen_scope": "conditional",
+      "minimal_next_action": "先复核私有冻结原版适用性，后续按各自批准执行十一命令及适用的 Phase 1 处置、独立 Candidate 原件关联与清理；不得挪用 NC05 结果。",
+      "cloud_eligible": "否",
+      "needs_separate_owner_authorization": true,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-commission",
+        "E-Q04-entry3",
+        "E-Q04-close2",
+        "E-Q04-join"
+      ],
+      "count_separately_from_parent": false
+    },
+    {
+      "id": "Q04-G-V3",
+      "lane": "Q04",
+      "category": "H",
+      "name": "V3 私有原包逐项适用性",
+      "global_gap_id": "H-Q04-V3",
+      "required_by_frozen_scope": "conditional",
+      "minimal_next_action": "按已授权可读版本核实冻结包；现有摘要和手册足以阻止过早关闭，不足以证明覆盖所有私有子条款。",
+      "cloud_eligible": "仅公开条款",
+      "needs_separate_owner_authorization": true,
+      "external_dependency": true,
+      "evidence": [
+        "E-Q04-route",
+        "E-Q04-commission",
+        "E-Q04-entry3"
+      ],
+      "count_separately_from_parent": false
+    }
+  ],
+  "no_rebuild": [
+    {
+      "id": "Q04-NR-SQL",
+      "lane": "Q04",
+      "asset_id": "Q04-SQL",
+      "name": "跨账户握手、SQLite 全窗口观察",
+      "reuse": "从提交后回读进展至独立普通账户 READY 在 BEGIN 前、原文件和回滚日志跨提交观察。",
+      "boundary": "受控数据库；Candidate 与观察者仍共用普通身份。不能证明原生 NC05 运行。",
+      "evidence": [
+        "E-Q04-sql",
+        "E-Q04-hs",
+        "E-Q04-win"
+      ]
+    },
+    {
+      "id": "Q04-NR-U1",
+      "lane": "Q04",
+      "asset_id": "Q04-U1",
+      "name": "U1 受限独立普通账户读取 33 字节",
+      "reuse": "R05 同一持有句柄 File ID 前后核验、摘要、三类拒绝、退出 0 及独立清理回查。",
+      "boundary": "拒绝测试与实际读件对象绑定不足，既非既往 H1 也非正式原件或独立信任。",
+      "evidence": [
+        "E-Q04-probe",
+        "E-Q04-Csharp",
+        "E-Q04-join"
+      ]
+    },
+    {
+      "id": "Q04-NR-COMPILE",
+      "lane": "Q04",
+      "asset_id": "Q04-COMPILE",
+      "name": "Q04LeaseN1.dll 编译和摘要回查",
+      "reuse": "单次构建成功，4096 字节，与源码分别回查。",
+      "boundary": "新 DLL 未加载；既非历史原件也非 V3 十一命令。",
+      "evidence": [
+        "E-Q04-compile",
+        "E-Q04-compileReview"
+      ]
+    },
+    {
+      "id": "Q04-NR-SOURCE",
+      "lane": "Q04",
+      "asset_id": "Q04-SOURCE",
+      "name": "W07 R3 Candidate 源码恢复及调用清单",
+      "reuse": "从核验基线两层补丁已恢复历史树 a21e5c，入口和依赖可定位。",
+      "boundary": "历史树不等于当前合格 Candidate；私有源码包未重读；调用入口本身不提供登记和托管。",
+      "evidence": [
+        "E-Q04-cand",
+        "E-Q04-invoke"
+      ]
+    },
+    {
+      "id": "Q04-NR-TOK",
+      "lane": "Q04",
+      "asset_id": "Q04-TOK",
+      "name": "隔离 Windows Python 依赖装载",
+      "reuse": "修正 colorama 平台依赖后 15 个包锁定，tokenizers 0.21.4 导入、合成分词。",
+      "boundary": "实际目标工件未核；不等于 Candidate 启动。",
+      "evidence": [
+        "E-Q04-tok"
+      ]
+    },
+    {
+      "id": "Q04-NR-META",
+      "lane": "Q04",
+      "asset_id": "Q04-META",
+      "name": "真实 Candidate 回执关联器（元数据）",
+      "reuse": "登记、单次消费、封存、观察与独立头的结构配对。",
+      "boundary": "只验结构；不是授权或事实。NC05 证据不可重贴为 Candidate。",
+      "evidence": [
+        "E-Q04-join",
+        "E-Q04-entry3"
+      ]
+    },
+    {
+      "id": "Q04-NR-H1",
+      "lane": "Q04",
+      "asset_id": "Q04-H1",
+      "name": "H1 单槽、持久见证与中断保留",
+      "reuse": "H1/R2 意图刷盘、D1a 断点后另解释器复读、F1b 受控进程树手递。",
+      "boundary": "仅元数据或模拟 SQLite；H1 C/C# 边界为源码，不代表认证持久权威。",
+      "evidence": [
+        "E-Q04-h1",
+        "E-Q04-h1r",
+        "E-Q04-h1cut",
+        "E-Q04-d1",
+        "E-Q04-f1b",
+        "E-Q04-h1seam"
+      ]
+    },
+    {
+      "id": "Q04-NR-PIPE",
+      "lane": "Q04",
+      "asset_id": "Q04-PIPE",
+      "name": "窄字节管道交换",
+      "reuse": "同进程同主体固定 168/8 字节往返，默认字节读，不切换消息模式。",
+      "boundary": "非生产二进制，无跨身份同行证明；ACK 不是执行或终态。",
+      "evidence": [
+        "E-Q04-duplex",
+        "E-Q04-pipe"
+      ]
+    },
+    {
+      "id": "Q04-NR-CRYPTO",
+      "lane": "Q04",
+      "asset_id": "Q04-CRYPTO",
+      "name": "原生 CNG 与 #17 摘要序列化",
+      "reuse": "CNG 已原机运行；同头部对象匹配 SQLite；C/Python 编码对照与原机 3 正 5 负，R5 固定 tick 对账。",
+      "boundary": "不是角色链接成功或独立签发；旧 SQLite 对象名称匹配不证明原始构建血统。",
+      "evidence": [
+        "E-Q04-cng",
+        "E-Q04-cng2",
+        "E-Q04-cng21",
+        "E-Q04-cng22",
+        "E-Q04-close1",
+        "E-Q04-R05"
+      ]
+    },
+    {
+      "id": "Q04-NR-HELD",
+      "lane": "Q04",
+      "asset_id": "Q04-HELD",
+      "name": "公开 Ed25519 读件及登记联测",
+      "reuse": "公开 480 字节样本，真实 CNG、Ed25519、文件与读取位置；拒绝错误身份、上下文、摘要、签名。另双分支核对确认拒绝清空和成功后禁止第二次。",
+      "boundary": "测试符号及租约，非登记角色。动态库导入与摘要已核，运行映射路径未单独核。",
+      "evidence": [
+        "E-Q04-held",
+        "E-Q04-held1",
+        "E-Q04-split",
+        "E-Q04-split1",
+        "E-Q04-sodium"
+      ]
+    },
+    {
+      "id": "Q04-NR-REG",
+      "lane": "Q04",
+      "asset_id": "Q04-REG",
+      "name": "原生登记适配器与 Held-R2",
+      "reuse": "登记读件适配器及未改名 matcher 有对象；CP005 在 /WX 下生成 6664 字节 Held-R2。",
+      "boundary": "早先联测不等于该对象已链接；消费 ACQUIRE、CONFIRM 和获批公根，不提供三者。",
+      "evidence": [
+        "E-Q04-adapter",
+        "E-Q04-sodium",
+        "E-Q04-held",
+        "E-Q04-held2",
+        "E-Q04-CP4",
+        "E-Q04-CP5"
+      ]
+    },
+    {
+      "id": "Q04-NR-LEASE",
+      "lane": "Q04",
+      "asset_id": "Q04-LEASE",
+      "name": "同租约连续性调用侧",
+      "reuse": "租约快照与确认前后比较器完成，32 项值比较。",
+      "boundary": "仅比较器运行，实际登记切面未在 Windows 链接；宏 ACQUIRE/CONFIRM 是消费点。",
+      "evidence": [
+        "E-Q04-lease",
+        "E-Q04-lease_result",
+        "E-Q04-CP4"
+      ]
+    },
+    {
+      "id": "Q04-NR-BYTE",
+      "lane": "Q04",
+      "asset_id": "Q04-BYTE",
+      "name": "字节客户端、借用端、控制接收与通道对象",
+      "reuse": "客户端 C5287 修复，借用端和接收/通道三个 COFF 已生成，内部引用对齐。",
+      "boundary": "并非原生闭合链；不得混合字节客户端与控制 at-use 同名函数。",
+      "evidence": [
+        "E-Q04-byte",
+        "E-Q04-byte1",
+        "E-Q04-outer",
+        "E-Q04-lender",
+        "E-Q04-channel",
+        "E-Q04-rx"
+      ]
+    },
+    {
+      "id": "Q04-NR-CTRL",
+      "lane": "Q04",
+      "asset_id": "Q04-CTRL",
+      "name": "上层七个冻结控制与服务 ABI",
+      "reuse": "4 个 control + 3 个 server 函数定义，两个原生对象；控制角色补 CRT 后仅余下层保护符号。",
+      "boundary": "非受保护提供端；NOENTRY 闭合诊断非发布映像。",
+      "evidence": [
+        "E-Q04-seven",
+        "E-Q04-seven1",
+        "E-Q04-seven2",
+        "E-Q04-seven3",
+        "E-Q04-negative",
+        "E-Q04-entry5"
+      ]
+    },
+    {
+      "id": "Q04-NR-GUARD",
+      "lane": "Q04",
+      "asset_id": "Q04-GUARD",
+      "name": "原生控制逻辑离线组合验证",
+      "reuse": "受控 owner guard、真实 SQLite + 既有 at-use + 惰性边界、线程归属和撤回。",
+      "boundary": "受保护端为模拟，不能提升 Windows 控制角色为已运行。",
+      "evidence": [
+        "E-Q04-seven",
+        "E-Q04-atuse",
+        "E-Q04-projected",
+        "E-Q04-CP3"
+      ]
+    },
+    {
+      "id": "Q04-NR-ENTRY",
+      "lane": "Q04",
+      "asset_id": "Q04-ENTRY",
+      "name": "双角色 wmain 与执行端 sodium_init",
+      "reuse": "专用传输入口、替代执行端入口均有真实 COFF；执行器初始化在读登记前。",
+      "boundary": "控制端只握手返回 79；原生角色未再证实成组无桩链接与加载。",
+      "evidence": [
+        "E-Q04-entry",
+        "E-Q04-entry1",
+        "E-Q04-entry2",
+        "E-Q04-entry4",
+        "E-Q04-entry5",
+        "E-Q04-entry6",
+        "E-Q04-graph"
+      ]
+    },
+    {
+      "id": "Q04-NR-OBS",
+      "lane": "Q04",
+      "asset_id": "Q04-OBS",
+      "name": "终态对象与私有观察桥",
+      "reuse": "原始观察头已编成 3510 字节对象；CP004 后继原生私有 cut 8948 字节，借用 Job 与进程采样再编码。",
+      "boundary": "不是独立进程入口、受保护发布或合格终态。",
+      "evidence": [
+        "E-Q04-negative",
+        "E-Q04-negative1",
+        "E-Q04-obsh",
+        "E-Q04-bridge",
+        "E-Q04-CP4",
+        "E-Q04-CP6"
+      ]
+    },
+    {
+      "id": "Q04-NR-EKW",
+      "lane": "Q04",
+      "asset_id": "Q04-EKW",
+      "name": "同次身份与 E/K/W 33 字节链",
+      "reuse": "三测试 SID，E 启动前身份、实际管道 EOF、持有文件哈希与 W 回读一致，异对象和错角色拒绝。",
+      "boundary": "该次 W 主令牌未直接证明，无正式独立控制域。不得把其他尝试的身份采样拼入。",
+      "evidence": [
+        "E-Q04-EKW"
+      ]
+    },
+    {
+      "id": "Q04-NR-KW",
+      "lane": "Q04",
+      "asset_id": "Q04-KW",
+      "name": "K 预占、PR44 传输与 W 持件读取候选",
+      "reuse": "K 上下文预占、PR44、W 作用域对象已编；作业 151274744016 已消除 CRT 和系统符号。",
+      "boundary": "严格负链暴露原生角色依赖，测试实现不能替代实际提供方。",
+      "evidence": [
+        "E-Q04-K",
+        "E-Q04-Kwire",
+        "E-Q04-Kpr",
+        "E-Q04-W",
+        "E-Q04-Wabi",
+        "E-Q04-kw",
+        "E-Q04-r4b1"
+      ]
+    },
+    {
+      "id": "Q04-NR-KW-META",
+      "lane": "Q04",
+      "asset_id": "Q04-KW-META",
+      "name": "K/W/PR44 投影、处置与保留",
+      "reuse": "分别验证原始采集回执、持有对象和游标、冻结清理目录及处置策略，已有冷审。",
+      "boundary": "PR44 文本接口与目录不是真实定义，保留分类不授予删除权。",
+      "evidence": [
+        "E-Q04-kwprov",
+        "E-Q04-kwprov1",
+        "E-Q04-kwprov2",
+        "E-Q04-kwprov3",
+        "E-Q04-kwprov4"
+      ]
+    },
+    {
+      "id": "Q04-NR-WREAD",
+      "lane": "Q04",
+      "asset_id": "Q04-WREAD",
+      "name": "W 持久化中断与回复丢失复查",
+      "reuse": "读取后、确认前中断仅 SPENT；终态提交后回复丢失则只读找回原证明，均不重启 W。",
+      "boundary": "模拟掉回复并非现场传输故障；未证明主机重启、防同域整体回滚或重持原件。",
+      "evidence": [
+        "E-Q04-Wpost",
+        "E-Q04-Wterm"
+      ]
+    },
+    {
+      "id": "Q04-NR-OUTER",
+      "lane": "Q04",
+      "asset_id": "Q04-OUTER",
+      "name": "外层受理、跨进程防重及 #17 原回执",
+      "reuse": "R2 外层唯一键跨谱系防混，进程提交未确认后重开；A1 精确原尝试只读；R2 两账本、R3 孤儿/WAL 修正、R4 Windows 路径与锁、R5 原回执 tick。",
+      "boundary": "受控 SQLite，局部行或空本不能裁定完整谱系，更不授权。",
+      "evidence": [
+        "E-Q04-outer",
+        "E-Q04-outer1",
+        "E-Q04-outer2",
+        "E-Q04-outer3",
+        "E-Q04-consume",
+        "E-Q04-R01",
+        "E-Q04-R02",
+        "E-Q04-R03",
+        "E-Q04-R04",
+        "E-Q04-R05"
+      ]
+    },
+    {
+      "id": "Q04-NR-PREREG",
+      "lane": "Q04",
+      "asset_id": "Q04-PREREG",
+      "name": "登记前后关联与就绪",
+      "reuse": "锁定候选摘要与独立评审封套，分历史状态、五类登记义务和六接口，读回登记/许可/K.ready→W.arm 与当前切面。",
+      "boundary": "只读匹配，不首次登记或激活。",
+      "evidence": [
+        "E-Q04-r4b",
+        "E-Q04-r4b1",
+        "E-Q04-r4b2",
+        "E-Q04-r4b3",
+        "E-Q04-r4b4",
+        "E-Q04-ready",
+        "E-Q04-release",
+        "E-Q04-R06",
+        "E-Q04-R07"
+      ]
+    },
+    {
+      "id": "Q04-NR-STORE",
+      "lane": "Q04",
+      "asset_id": "Q04-STORE",
+      "name": "五库和三类签名来源",
+      "reuse": "五个持久只读 CAS，独立来源接口；Node Ed25519 验真实签名运算，历史、当前授权、撤销先后两轮。",
+      "boundary": "合成身份与挑战；不是信任根、受保护签发系统或权威历史。",
+      "evidence": [
+        "E-Q04-r4b5",
+        "E-Q04-r4b6",
+        "E-Q04-R08",
+        "E-Q04-R09"
+      ]
+    },
+    {
+      "id": "Q04-NR-CUT",
+      "lane": "Q04",
+      "asset_id": "Q04-CUT",
+      "name": "四库后置确认与九库重叠持锁",
+      "reuse": "配置 + 三来源复核，五库旧窗口仍在时观察独立 head；拒绝别名与过期。",
+      "boundary": "仅观测点重叠，不是所有读取瞬间一致、跨库原子提交或独立时钟。R11 原运行在 RT 修复前，后继 R12/R13 分开佐证。",
+      "evidence": [
+        "E-Q04-r4b5",
+        "E-Q04-r4b6",
+        "E-Q04-r4b7",
+        "E-Q04-r4b8",
+        "E-Q04-R10",
+        "E-Q04-R11",
+        "E-Q04-R12",
+        "E-Q04-R13"
+      ]
+    },
+    {
+      "id": "Q04-NR-EXIT",
+      "lane": "Q04",
+      "asset_id": "Q04-EXIT",
+      "name": "封存后回复丢失与原进程退出跟随",
+      "reuse": "R12 inspect_sealed 读原封存；R13 inspect_exit 用已持 spawn 进程、先存 cut/head，活跃/未知不读取，前缀至多四库，封存才重核九库六签。",
+      "boundary": "不补写、不重试、退出码不决定事实。主作业回执 HOLD/UNKNOWN、registered=false；异机 FILE/RT 部署非 Q04 部署。",
+      "evidence": [
+        "E-Q04-r4b7",
+        "E-Q04-r4b8",
+        "E-Q04-R12",
+        "E-Q04-R13"
+      ]
+    }
+  ],
+  "attempt_classification": [
+    {
+      "id": "Q04-HX-guard05",
+      "status": "bounded_attempt_not_completed",
+      "observation": "Guard05 实际已消费，登记前停止，清理当时受拒；只证明历史观察，不证明当前残留或同范围 NC05 已执行。",
+      "evidence": [
+        "E-Q04-guard05"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-reg",
+      "status": "explicit_not_started",
+      "observation": "C1a 一个批次注册后未 StartService，已回滚。",
+      "evidence": [
+        "E-Q04-c1"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-scm",
+      "status": "bounded_execution",
+      "observation": "另次 C1a 及 O1c 真实启动和退出，普通组条件未通过。",
+      "evidence": [
+        "E-Q04-c2",
+        "E-Q04-o1"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-job",
+      "status": "suspended_no_application",
+      "observation": "Job 及 I1 探针已运行，应用未恢复；I1 明示 NC05 未运行。",
+      "evidence": [
+        "E-Q04-job",
+        "E-Q04-i1",
+        "E-Q04-i1clean"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-fixture",
+      "status": "different_experiment",
+      "observation": "普通 ACL、SQLite、U1 R05、RNEW-01 新编译和 F1b 模拟均不同范围。",
+      "evidence": [
+        "E-Q04-acl",
+        "E-Q04-win",
+        "E-Q04-probe",
+        "E-Q04-compile",
+        "E-Q04-f1b"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-partial",
+      "status": "bounded_execution_partial",
+      "observation": "U1 R1 到 R3 分别为失败、错误长度、缺子退出；不可用 R05 反推旧结局。",
+      "evidence": [
+        "E-Q04-r1",
+        "E-Q04-r2",
+        "E-Q04-r3",
+        "E-Q04-probe"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-nc05",
+      "status": "specific_not_run",
+      "observation": "已核对的当前首次登记、受限 NC05、真实 Candidate 当次工作没有产出本次执行原件；不是遗失原件。",
+      "evidence": [
+        "E-Q04-nc05",
+        "E-Q04-split",
+        "E-Q04-held",
+        "E-Q04-recon"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-hosted",
+      "status": "different_experiment",
+      "observation": "E/K/W、W 丢回复、R1-R13 可用回读算法与实际测试事实，托管工件非原机谱系。",
+      "evidence": [
+        "E-Q04-EKW",
+        "E-Q04-Wpost",
+        "E-Q04-Wterm",
+        "E-Q04-R13"
+      ],
+      "resolves_same_lineage": false
+    },
+    {
+      "id": "Q04-HX-global",
+      "status": "UNKNOWN_HOLD",
+      "observation": "未证成曾执行并遗失，也未证成从未执行。历史检索回执本身不是被检索的运行结果。",
+      "evidence": [
+        "E-Q04-hist",
+        "E-Q04-history",
+        "E-Q04-history1",
+        "E-Q04-cut",
+        "E-Q04-r4b"
+      ],
+      "resolves_same_lineage": false
+    }
+  ],
+  "coverage": {
+    "public_heads": 97,
+    "commits": 1244,
+    "git_objects": 8602,
+    "native_source_blobs": 283,
+    "audit_method": "git rev-list --all --objects，按首次可见路径的 c/h/inc/cpp/cc/hpp/def/cxx/hxx/asm 后缀去重读取所有可达原生源 blob，精确检索三组历史未决名并复核命中；另核 B01 标记拼接、B02 类型、生成器相关回执、实际调用图及 Windows 作业。非重新构建，不排除私有件、其他语言、宏生成或未归档实现。以当前公开交付范围证成，不推导全世界不存在。",
+    "direct_jobs": [
+      {
+        "run": 49153526262,
+        "job": 151205659680,
+        "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49153526262/job/151205659680",
+        "raw_rows_utc": [
+          "2026-12-13T19:29:57.5188916Z"
+        ],
+        "evidence": "E-Q04-EKW"
+      },
+      {
+        "run": 49170821127,
+        "job": 151260965643,
+        "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49170821127/job/151260965643",
+        "raw_rows_utc": [
+          "2026-12-13T22:12:02.4470637Z",
+          "2026-12-13T22:12:02.9221050Z",
+          "2026-12-13T22:12:03.0180161Z",
+          "2026-12-13T22:12:03.1659352Z"
+        ],
+        "evidence": "E-Q04-Wterm"
+      },
+      {
+        "run": 49175128050,
+        "job": 151274744016,
+        "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49175128050/job/151274744016",
+        "raw_rows_utc": [
+          "2026-12-13T22:52:42.3888902Z",
+          "2026-12-13T22:52:42.3890148Z",
+          "2026-12-13T22:52:42.3891231Z",
+          "2026-12-13T22:52:42.3892207Z",
+          "2026-12-13T22:52:42.3893140Z",
+          "2026-12-13T22:52:42.3894039Z",
+          "2026-12-13T22:52:42.3896655Z"
+        ],
+        "evidence": "E-Q04-K"
+      },
+      {
+        "run": 49506348341,
+        "job": 152409411563,
+        "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152409411563",
+        "raw_rows_utc": [
+          "2026-12-15T09:19:45.5253869Z",
+          "2026-12-15T09:21:08.2642785Z"
+        ],
+        "evidence": "E-Q04-R13"
+      }
+    ],
+    "mainline_checkpoints": [
+      "E-Q04-seven",
+      "E-Q04-negative",
+      "E-Q04-split",
+      "E-Q04-close",
+      "E-Q04-entry",
+      "E-Q04-kwprov",
+      "E-Q04-hist"
+    ],
+    "generation_2": [
+      "E-Q04-R01",
+      "E-Q04-R02",
+      "E-Q04-R03",
+      "E-Q04-R04",
+      "E-Q04-R05",
+      "E-Q04-R06",
+      "E-Q04-R07",
+      "E-Q04-R08",
+      "E-Q04-R09",
+      "E-Q04-R10",
+      "E-Q04-R11",
+      "E-Q04-R12",
+      "E-Q04-R13"
+    ],
+    "unverified": [
+      "私有 AEM 原字节、H1/NC05 全谱系及权威负证明；原机和私有 V3 未直接访问。",
+      "未复验全部旧 CI 原始日志；非四个直读作业的动态结论依公开机器回执和索引。",
+      "无真实三端角色最新完整无桩发布链接记录，不能把旧符号名单断言为当前精确剩余量。"
+    ],
+    "evidence_flags": "原机/托管标志是该证据环境，编译/链接/运行仅指行内限定产物；false 不外推至未覆盖尝试。真实角色及信任字段限于当前个人版资格。分类 S4 仅有界集成，不自动等价 S5-S7，代码如为解释执行则无需编译链接。",
+    "r13_dev_manifest": {
+      "evidence": [
+        "E-Q04-pins",
+        "E-Q04-R13"
+      ],
+      "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+      "verified_Q04_or_NC05_excluding_q02_paths": 32,
+      "absent_from_dev_allowlist_not_absent_from_Git": [
+        ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/controller_transport_entry_r1.c",
+        ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/executor_entry_r2.c",
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/B/observer/observer_private_cut_r1.c",
+        ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_at_use_r1.c",
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c",
+        ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c",
+        ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c",
+        ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+        ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc",
+        ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c",
+        ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_server_channel_r1.c",
+        ".handoff/model-tools/q04-nc05-native-fixed-entry-r1/nc05_controller_rx_r1.c"
+      ],
+      "meaning": "R13 统一回放通过不能被解释为原生三端真实链接成功。"
+    }
+  },
+  "symbol_audit": {
+    "upper_abi": [
+      "df_nc05_control_current_r1",
+      "df_nc05_control_enter_r1",
+      "df_nc05_control_fixed_fixture_only_r1",
+      "df_nc05_control_leave_r1",
+      "df_nc05_server_begin_r1",
+      "df_nc05_server_end_r1",
+      "df_nc05_server_still_current_r1"
+    ],
+    "controller_b01": [
+      "df_nc05_protected_acquire_slot_r1",
+      "df_nc05_protected_nc05_only_at_use_r1",
+      "df_nc05_protected_recheck_slot_r1",
+      "df_nc05_protected_reject_slot_r1",
+      "df_nc05_protected_retire_controller_r1",
+      "df_nc05_protected_server_retire_r1",
+      "df_nc05_protected_server_snapshot_r1"
+    ],
+    "executor_b02": [
+      "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+      "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+      "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+      "df_nc05_custody_confirm_current_registration_read_lease_r1",
+      "df_nc05_qualified_registrar_ed25519_root_r1"
+    ],
+    "other_kw_pr44_topology": [
+      "df_q04_k_claim_capture_once_context_r1",
+      "df_q04_k_verify_capture_origin_context_r1",
+      "df_q04_ovl_claim_existing_transport_r1",
+      "df_q04_read33_acquire_verified_lease_r1",
+      "df_q04_read33_confirm_verified_lease_r1",
+      "df_q04_read33_consume_and_read_r2"
+    ],
+    "reference_hits": {
+      "df_nc05_protected_acquire_slot_r1": [
+        {
+          "blob": "3d5e846ab40ad17f892473740eb151622fd094ab",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c",
+          "lines": [
+            77
+          ]
+        },
+        {
+          "blob": "6f2757a7843e0715b62668cdec4e3fcd4ddcc23a",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/harness/test_guard.c",
+          "lines": [
+            13
+          ]
+        },
+        {
+          "blob": "63b3c4c895c290d45a5e0f9a383012a09d52b82f",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_ports_r1.h",
+          "lines": [
+            24
+          ]
+        },
+        {
+          "blob": "68cfffc1ce6efe6a5c852e87ec314becfba5229c",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "blob": "c6ad341b4417d4eb6aea2d91619cdd7acc6790a7",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/harness/tail_test.c",
+          "lines": [
+            15
+          ]
+        }
+      ],
+      "df_nc05_protected_nc05_only_at_use_r1": [
+        {
+          "blob": "6f2757a7843e0715b62668cdec4e3fcd4ddcc23a",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/harness/test_guard.c",
+          "lines": [
+            49
+          ]
+        },
+        {
+          "blob": "c6ad341b4417d4eb6aea2d91619cdd7acc6790a7",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/harness/tail_test.c",
+          "lines": [
+            42
+          ]
+        },
+        {
+          "blob": "3af80e2cacfad5ea49dd6a68bc48dc1657a13579",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc",
+          "lines": [
+            21,
+            75
+          ]
+        }
+      ],
+      "df_nc05_protected_recheck_slot_r1": [
+        {
+          "blob": "3d5e846ab40ad17f892473740eb151622fd094ab",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c",
+          "lines": [
+            83,
+            108
+          ]
+        },
+        {
+          "blob": "6f2757a7843e0715b62668cdec4e3fcd4ddcc23a",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/harness/test_guard.c",
+          "lines": [
+            32
+          ]
+        },
+        {
+          "blob": "63b3c4c895c290d45a5e0f9a383012a09d52b82f",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_ports_r1.h",
+          "lines": [
+            33
+          ]
+        },
+        {
+          "blob": "68cfffc1ce6efe6a5c852e87ec314becfba5229c",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+          "lines": [
+            87,
+            112
+          ]
+        },
+        {
+          "blob": "c6ad341b4417d4eb6aea2d91619cdd7acc6790a7",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/harness/tail_test.c",
+          "lines": [
+            22
+          ]
+        }
+      ],
+      "df_nc05_protected_reject_slot_r1": [
+        {
+          "blob": "3d5e846ab40ad17f892473740eb151622fd094ab",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003/A/nc05_guard_projected_r1.c",
+          "lines": [
+            96
+          ]
+        },
+        {
+          "blob": "6f2757a7843e0715b62668cdec4e3fcd4ddcc23a",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/harness/test_guard.c",
+          "lines": [
+            29
+          ]
+        },
+        {
+          "blob": "63b3c4c895c290d45a5e0f9a383012a09d52b82f",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_ports_r1.h",
+          "lines": [
+            28
+          ]
+        },
+        {
+          "blob": "68cfffc1ce6efe6a5c852e87ec314becfba5229c",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/nc05_guard_r1.c",
+          "lines": [
+            100
+          ]
+        },
+        {
+          "blob": "c6ad341b4417d4eb6aea2d91619cdd7acc6790a7",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/harness/tail_test.c",
+          "lines": [
+            21
+          ]
+        }
+      ],
+      "df_nc05_protected_retire_controller_r1": [
+        {
+          "blob": "6f2757a7843e0715b62668cdec4e3fcd4ddcc23a",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-guard-r1/harness/test_guard.c",
+          "lines": [
+            50
+          ]
+        },
+        {
+          "blob": "c6ad341b4417d4eb6aea2d91619cdd7acc6790a7",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/harness/tail_test.c",
+          "lines": [
+            50
+          ]
+        },
+        {
+          "blob": "3af80e2cacfad5ea49dd6a68bc48dc1657a13579",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-tail-r1/nc05_tail_r1.inc",
+          "lines": [
+            22,
+            96
+          ]
+        }
+      ],
+      "df_nc05_protected_server_retire_r1": [
+        {
+          "blob": "999112fe22fb1e89a65e9b057e47a16fe0a14815",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c",
+          "lines": [
+            17,
+            71,
+            104
+          ]
+        },
+        {
+          "blob": "9c680702b1dc5eb2068d3e44900d92bb11edb131",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/testonly/check.c",
+          "lines": [
+            26
+          ]
+        }
+      ],
+      "df_nc05_protected_server_snapshot_r1": [
+        {
+          "blob": "999112fe22fb1e89a65e9b057e47a16fe0a14815",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/server_lifecycle.c",
+          "lines": [
+            16,
+            65,
+            90
+          ]
+        },
+        {
+          "blob": "9c680702b1dc5eb2068d3e44900d92bb11edb131",
+          "path": ".handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214/q04-life-ef6-r2/testonly/check.c",
+          "lines": [
+            10
+          ]
+        }
+      ],
+      "df_nc05_trusted_borrow_controller_enrollment_byte_r2": [
+        {
+          "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+          "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+          "lines": [
+            12
+          ]
+        },
+        {
+          "blob": "40fa3e3e615083cb23bddbb7d4bc0cb7cc674440",
+          "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_controller_enrollment_byte_r2.h",
+          "lines": [
+            33
+          ]
+        },
+        {
+          "blob": "b33cef1eace01a1d152646f36ecd27eddaec0899",
+          "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_lender_byte_r2.c",
+          "lines": [
+            13
+          ]
+        }
+      ],
+      "df_nc05_trusted_confirm_controller_enrollment_byte_r2": [
+        {
+          "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+          "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+          "lines": [
+            13
+          ]
+        },
+        {
+          "blob": "40fa3e3e615083cb23bddbb7d4bc0cb7cc674440",
+          "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_controller_enrollment_byte_r2.h",
+          "lines": [
+            35
+          ]
+        },
+        {
+          "blob": "b33cef1eace01a1d152646f36ecd27eddaec0899",
+          "path": ".handoff/model-tools/q04-nc05-ipc-byte-read-r2/nc05_ipc_lender_byte_r2.c",
+          "lines": [
+            14
+          ]
+        }
+      ],
+      "df_nc05_custody_acquire_authenticated_registration_read_lease_r1": [
+        {
+          "blob": "e1819049795d639cad57c087f401e5121375243b",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+          "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "blob": "47c26eac8f8d24260f9d92d4b7a406dd98480bfb",
+          "path": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "blob": "a66cb780e9635cca7416807b6523f3835d89729f",
+          "path": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_trusted_registration_read_lease_r1.h",
+          "lines": [
+            23
+          ]
+        }
+      ],
+      "df_nc05_custody_confirm_current_registration_read_lease_r1": [
+        {
+          "blob": "e1819049795d639cad57c087f401e5121375243b",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/B/nc05_registration_cut_r1.c",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+          "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "blob": "47c26eac8f8d24260f9d92d4b7a406dd98480bfb",
+          "path": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_native_registration_provider_r1.c",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "blob": "a66cb780e9635cca7416807b6523f3835d89729f",
+          "path": ".handoff/model-tools/q04-nc05-native-registration-provider-r1/nc05_trusted_registration_read_lease_r1.h",
+          "lines": [
+            31
+          ]
+        }
+      ],
+      "df_nc05_qualified_registrar_ed25519_root_r1": [
+        {
+          "blob": "81ee05ab2fae2f2f0e6ce78ed35f228a8ff2536b",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/B/nc05_held_registration_review_r2_candidate.c",
+          "lines": [
+            19,
+            138,
+            140
+          ]
+        },
+        {
+          "blob": "e333627e1b6c20cba6aaf4031a8b6053a6e7a32f",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004/A/nc05_held_registration_review_r2_c5287_candidate.c",
+          "lines": [
+            19,
+            140,
+            142
+          ]
+        },
+        {
+          "blob": "a2391da90601e37e4c90b6c00e54db93fde75518",
+          "path": ".handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214/held-review/fixture.c",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "blob": "05dd129db70103d305fa76565e60d11a65be5e28",
+          "path": ".handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214/win_held_fixture.c",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "blob": "ad6eb2bc2d49943fd8e1d4b66857408b8a6e4c04",
+          "path": ".handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214/q04_b02_abi.c",
+          "lines": [
+            16,
+            19
+          ]
+        },
+        {
+          "blob": "bea8515c9a1cc6e4ca42744bf36a788993d72f77",
+          "path": ".handoff/model-tools/q04-nc05-held-registration-review-r1/nc05_held_registration_review_r1.c",
+          "lines": [
+            18,
+            137,
+            139
+          ]
+        }
+      ],
+      "df_q04_k_claim_capture_once_context_r1": [
+        {
+          "blob": "8c7b0c7f625d746ab6b524f657df9be86be9fabd",
+          "path": "personal/w07-q04-explicit-carrier-r1/q04_k_context_capture_r1.h",
+          "lines": [
+            25
+          ]
+        }
+      ],
+      "df_q04_k_verify_capture_origin_context_r1": [
+        {
+          "blob": "8c7b0c7f625d746ab6b524f657df9be86be9fabd",
+          "path": "personal/w07-q04-explicit-carrier-r1/q04_k_context_capture_r1.h",
+          "lines": [
+            23
+          ]
+        }
+      ],
+      "df_q04_ovl_claim_existing_transport_r1": [
+        {
+          "blob": "e87f605b26093f6360475261cc950b2704b02caa",
+          "path": ".handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.c",
+          "lines": [
+            106
+          ]
+        },
+        {
+          "blob": "c80919151fc9efcc6e574c8e217fb4a2bba756a6",
+          "path": ".handoff/model-tools/q04-personal-overlapped-observer-r1/q04_overlapped_eof_r1.h",
+          "lines": [
+            43
+          ]
+        },
+        {
+          "blob": "c67986cb8b2976c950924bce0e6ca96faef5b96e",
+          "path": ".handoff/model-tools/q04-personal-overlapped-observer-r1/test_q04_overlapped_eof_linux_r1.c",
+          "lines": [
+            43
+          ]
+        },
+        {
+          "blob": "0bbef31c6ef4aed34f1ebec0075da3ca493948d9",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-overlapped-native/test_overlapped_win.c",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "blob": "9cc2d2a415a1f4b45c9188bd2b0745e812d3036f",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-vertical-fixture/test_vertical_win.c",
+          "lines": [
+            3,
+            5,
+            23
+          ]
+        },
+        {
+          "blob": "1ec55a785dfcc7de3acf2c83f6a59edd26b6deab",
+          "path": "personal/w07-q04-native-cancel-r1/cancel_fixture.c",
+          "lines": [
+            3,
+            5,
+            17
+          ]
+        },
+        {
+          "blob": "adeff46cd9c54ea82b115ece9f30de4e09937d39",
+          "path": "personal/w07-q04-native-cancel-r1/cancel_fixture.c",
+          "lines": [
+            3,
+            5,
+            17
+          ]
+        },
+        {
+          "blob": "30277707f220fe5f0b06193f049aeb5e19905a95",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-overlapped-native/test_overlapped_win.c",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "blob": "763d4487fea6fa890c98eefb859f011f3bd62651",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-overlapped-native/test_overlapped_win.c",
+          "lines": [
+            20
+          ]
+        }
+      ],
+      "df_q04_read33_acquire_verified_lease_r1": [
+        {
+          "blob": "a44144defc0fc859a1910a742fd4a71aaf1278bd",
+          "path": ".handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c",
+          "lines": [
+            15,
+            57,
+            115
+          ]
+        },
+        {
+          "blob": "9cc2d2a415a1f4b45c9188bd2b0745e812d3036f",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-vertical-fixture/test_vertical_win.c",
+          "lines": [
+            125
+          ]
+        },
+        {
+          "blob": "4e8b1d4a12b427d31bc1adac42f5e5bb77e5caca",
+          "path": "personal/w07-q04-cloud-boundary-r2/read33_held_effect_r2.c",
+          "lines": [
+            17,
+            61,
+            143
+          ]
+        },
+        {
+          "blob": "f05328d3d383225880d898ce43a3107664bb17de",
+          "path": "personal/w07-q04-cloud-boundary-r2/w_provider_abi.h",
+          "lines": [
+            48
+          ]
+        }
+      ],
+      "df_q04_read33_confirm_verified_lease_r1": [
+        {
+          "blob": "a44144defc0fc859a1910a742fd4a71aaf1278bd",
+          "path": ".handoff/model-tools/q04-personal-custody-fixtures-ew-r1/q04_observe33_held_r1.c",
+          "lines": [
+            16,
+            59,
+            139
+          ]
+        },
+        {
+          "blob": "9cc2d2a415a1f4b45c9188bd2b0745e812d3036f",
+          "path": "personal/w07-cloud-mainline-final-r1/q04-vertical-fixture/test_vertical_win.c",
+          "lines": [
+            132
+          ]
+        },
+        {
+          "blob": "4e8b1d4a12b427d31bc1adac42f5e5bb77e5caca",
+          "path": "personal/w07-q04-cloud-boundary-r2/read33_held_effect_r2.c",
+          "lines": [
+            18,
+            63,
+            176
+          ]
+        },
+        {
+          "blob": "f05328d3d383225880d898ce43a3107664bb17de",
+          "path": "personal/w07-q04-cloud-boundary-r2/w_provider_abi.h",
+          "lines": [
+            50
+          ]
+        }
+      ],
+      "df_q04_read33_consume_and_read_r2": [
+        {
+          "blob": "4e8b1d4a12b427d31bc1adac42f5e5bb77e5caca",
+          "path": "personal/w07-q04-cloud-boundary-r2/read33_held_effect_r2.c",
+          "lines": [
+            19,
+            86,
+            158
+          ]
+        },
+        {
+          "blob": "f05328d3d383225880d898ce43a3107664bb17de",
+          "path": "personal/w07-q04-cloud-boundary-r2/w_provider_abi.h",
+          "lines": [
+            73
+          ]
+        }
+      ]
+    },
+    "finding": "上层七项有原机 COFF。三组下层名的检索命中为消费、接口声明、类型约束、测试桩或夹具映射，未核到合格非测试原生实现；公根为外部数据非函数。不能累计。控制器入口仅可达四个对象，只触及 transport 两个未决，另外五个在断开的 at-use 子图。执行与控制同名 attempt 不能混链。受保护角色新链接结果未知。",
+    "evidence": [
+      "E-Q04-seven",
+      "E-Q04-negative",
+      "E-Q04-split",
+      "E-Q04-entry",
+      "E-Q04-entry4",
+      "E-Q04-entry5",
+      "E-Q04-entry6",
+      "E-Q04-graph",
+      "E-Q04-CP6",
+      "E-Q04-K",
+      "E-Q04-r4b1"
+    ]
+  },
+  "risk": {
+    "implementation": "中至高：上层成熟，保护端组合与独立进程角色尚需产物，非从零重写。",
+    "integration": "高：握手与使用时子图断开，两套角色镜像不可混链，观察端仅 callable。",
+    "validation": "高：实际专用身份、受保护对象、NC05 与 Candidate 分别核准，原机不可替代。",
+    "evidence": "高：UNKNOWN 不能靠同机九库或跨尝试拼接消除。",
+    "external": "高且不可估时：全覆盖的权威原历史或权威 scoped absence 尚未取得。"
+  },
+  "remaining_order": [
+    "并行准备受保护端适配、分离发布和 H 同切面权威只读处置；H 不阻止纯工程。",
+    "H 及 B 合格后才有权进入 P 登记与封存；实际授权必须另取。",
+    "NC05 另批一次，不以 ACK 作为授权；N01–N11 是证据类型不是执行步骤。",
+    "按原适用合同进入独立另批的 Candidate、审查和 Owner 裁决。"
+  ],
+  "accepted": false,
+  "R14_flag_semantics": "original_windows/hosted_windows 仅指有该环境建置、运行或原始回执。是否实际运行以单列 executed 和 *_runtime_verified_scope 为准；false/未核不外推。"
+}

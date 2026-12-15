@@ -1,0 +1,2211 @@
+{
+  "lane": "Q02",
+  "schema": "df.w07.audit.q02.r14",
+  "assets": [
+    {
+      "id": "Q02-EARLY",
+      "lane": "Q02",
+      "name": "历史原机运行基线",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "Owner Windows，旧 harness",
+      "scope": "11 个私有 marker、两次 [7,23) 程序读、QPC 已排序，进程线程创建时间已绑。",
+      "limits": "WPR 当时拒绝 0x80070005，不外推为当前权限；不含内核 FileKey/FileObject/IRP 与代次归属。",
+      "known_defects_or_unknowns": "WPR 当时拒绝 0x80070005，不外推为当前权限；不含内核 FileKey/FileObject/IRP 与代次归属。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-EARLY",
+        "E-Q02-FROZEN"
+      ],
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-PLAY",
+      "lane": "Q02",
+      "name": "旧 ETL 原机只读回放",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": "unverified",
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "Owner Windows 12-09",
+      "scope": "原回放 exit 0，13 callbacks = 11 私有标记 + 2 其他，目标 0。",
+      "limits": "无 Read/OpEnd；不能与后续短读或其他 ETL 拼接。",
+      "known_defects_or_unknowns": "无 Read/OpEnd；不能与后续短读或其他 ETL 拼接。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-HOST"
+      ],
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-GUEST",
+      "lane": "Q02",
+      "name": "guest 标记与默认拒绝",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "原历史离线 guest + 静态复审",
+      "scope": "53 B 摘要标记保留；Fixture03 入口为拒绝型。",
+      "limits": "不证明对应 guest 已退出、生命周期保管或内核来源。",
+      "known_defects_or_unknowns": "不证明对应 guest 已退出、生命周期保管或内核来源。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "历史界限，不重做标记传输",
+      "evidence": [
+        "E-Q02-GUEST"
+      ],
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-PARENT",
+      "lane": "Q02",
+      "name": "观察者、释放流程与父端控制",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "synthetic": "n/a",
+      "hosted_windows": false,
+      "original_windows": "unverified",
+      "environment": "历史 Windows x64 编译回执",
+      "scope": "观察器及 helper 编译；早期 parent 零代码后已有 private consume/supervise 机器码。",
+      "limits": "预算/意图为源码审查，历史十项未解析能力不折算当前任务数，没有可用受保护父端链接/实跑证明。",
+      "known_defects_or_unknowns": "预算/意图为源码审查，历史十项未解析能力不折算当前任务数，没有可用受保护父端链接/实跑证明。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-PARENT"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-C1",
+      "lane": "Q02",
+      "name": "C1 控制器对象",
+      "stage": "S2",
+      "compiled": true,
+      "linked": false,
+      "executed": false,
+      "synthetic": "n/a",
+      "hosted_windows": false,
+      "original_windows": "unverified",
+      "environment": "历史 Windows 对象回执",
+      "scope": "已编出休眠对象，两警告。",
+      "limits": "没有激活或原始控制句柄交接前中断连续性。",
+      "known_defects_or_unknowns": "没有激活或原始控制句柄交接前中断连续性。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-CTL",
+        "E-Q02-BR"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-S1",
+      "lane": "Q02",
+      "name": "S1 监督接管与 first intent",
+      "stage": "S1",
+      "compiled": false,
+      "linked": false,
+      "executed": false,
+      "synthetic": "n/a",
+      "hosted_windows": false,
+      "original_windows": false,
+      "environment": "离线静态审查",
+      "scope": "已有同代监督与先行意图切片。",
+      "limits": "硬关闭；未证明崩溃安全的接管及有效截止时间。",
+      "known_defects_or_unknowns": "硬关闭；未证明崩溃安全的接管及有效截止时间。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-CTL",
+        "E-Q02-PARENT"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-D3",
+      "lane": "Q02",
+      "name": "D3 空会话与 E1/E2 磁盘候选",
+      "stage": "S2",
+      "compiled": true,
+      "linked": true,
+      "executed": false,
+      "synthetic": "n/a",
+      "hosted_windows": false,
+      "original_windows": "unverified",
+      "environment": "初代 Windows 链接归档",
+      "scope": "D3 已有三份原生链接产物，E2 三镜像静态复审；F1b 修正分离清单。",
+      "limits": "主动拒绝准入，未实跑或构成 Kernel-File 受限生产者。",
+      "known_defects_or_unknowns": "主动拒绝准入，未实跑或构成 Kernel-File 受限生产者。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-CTL"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-SCM",
+      "lane": "Q02",
+      "name": "历史三服务身份试验",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "原机一次临时 SCM 试验",
+      "scope": "三不同身份，正常退出且服务与探针文件已消失。",
+      "limits": "当时留两个目录；不代表现状，不据名字清理，不是可信角色登记。",
+      "known_defects_or_unknowns": "当时留两个目录；不代表现状，不据名字清理，不是可信角色登记。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-SCM"
+      ],
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-META",
+      "lane": "Q02",
+      "name": "原机对象与历史保管诊断",
+      "stage": "S3",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "Owner Windows，无采集",
+      "scope": "13 B 夹具双元数据句柄相符；另次历史普通对象/16 KiB 运输 ETL 持有、哈希、长度及 EOF。",
+      "limits": "13 B 非后来的 4096 B；运输 ETL 不构成 F0 预封存或目标对。",
+      "known_defects_or_unknowns": "13 B 非后来的 4096 B；运输 ETL 不构成 F0 预封存或目标对。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-HOST",
+        "E-Q02-F0"
+      ],
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-SHORT",
+      "lane": "Q02",
+      "name": "原机指定文件的实际短读",
+      "stage": "S3",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "Owner Windows 合成夹具",
+      "scope": "独占建立 4096 B、复核摘要；同一持有句柄实读一次，偏移 3072、请求 8192、返回 1024、关闭成功。",
+      "limits": "无 ETW；只确认该次普通读取。",
+      "known_defects_or_unknowns": "无 ETW；只确认该次普通读取。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-HOST"
+      ],
+      "original_windows_runtime_verified_scope": true,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-TDH",
+      "lane": "Q02",
+      "name": "原机系统能力与事件布局",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": false,
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "原机系统元数据查询",
+      "scope": "Read15 v0/v1、OperationEnd24 v0 已确认；8/8 导出仅查符号，另一次 TDH filter 查询返回 0。",
+      "limits": "不能推出作用域受限或目标发出，Analytic 当时禁用不等于永久无能力。",
+      "known_defects_or_unknowns": "不能推出作用域受限或目标发出，Analytic 当时禁用不等于永久无能力。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-HOST",
+        "E-Q02-LINK"
+      ],
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-F0",
+      "lane": "Q02",
+      "name": "F0/H1、I1、P2 及离线准入检查",
+      "stage": "S3",
+      "compiled": "unverified",
+      "linked": "unverified",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "environment": "私包公开索引 + Linux shim/离线",
+      "scope": "F0-1 仅路径入口，shim 34+34；H1 持有输入检查、I1 冷审 42 与 11；P2 全索引 75，含末位冲突。",
+      "limits": "计数不可求和。未取得预封存适格输入；私包字节、本次原机真实读取、授权与身份未复验。",
+      "known_defects_or_unknowns": "计数不可求和。未取得预封存适格输入；私包字节、本次原机真实读取、授权与身份未复验。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-F0",
+        "E-Q02-HOST",
+        "E-Q02-OLDROUTE"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-CAP",
+      "lane": "Q02",
+      "name": "前瞻上限及 STOP 语义",
+      "stage": "S3",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": false,
+      "original_windows": false,
+      "environment": "离线合成",
+      "scope": "86 项草案形状；8 项上限算术；时窗和原始 STOP 结果分离，234 已停止但统计不完整，禁重试。",
+      "limits": "MaximumBuffers、环形文件、调用方超时及事后长度不能证明先行总量与同步停止；不得自动重放。",
+      "known_defects_or_unknowns": "MaximumBuffers、环形文件、调用方超时及事后长度不能证明先行总量与同步停止；不得自动重放。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-CAP",
+        "E-Q02-F0"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-PAIR",
+      "lane": "Q02",
+      "name": "原机双句柄元数据与 null ABI",
+      "stage": "S2",
+      "compiled": true,
+      "linked": true,
+      "executed": false,
+      "synthetic": "n/a",
+      "hosted_windows": false,
+      "original_windows": true,
+      "environment": "原机 MSVC x64",
+      "scope": "R2 对象已有，隔离 null ABI 驱动链接成功，OneCore.lib 路径成立。",
+      "limits": "该 null 映像未运行。后续 CI 运行另一普通对象驱动。",
+      "known_defects_or_unknowns": "该 null 映像未运行。后续 CI 运行另一普通对象驱动。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-LINK"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": false,
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-USER",
+      "lane": "Q02",
+      "name": "托管用户事件和持有对象保护",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Windows x64 hosted，一代",
+      "scope": "普通短读；应用自身用户事件与短读匹配；另一作业核实持有身份与防误换。",
+      "limits": "用户事件不是内核来源；OpenTraceW 内部相同对象未核实。",
+      "known_defects_or_unknowns": "用户事件不是内核来源；OpenTraceW 内部相同对象未核实。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-OLDWIN",
+        "E-Q02-J151189090686",
+        "E-Q02-J151191644032",
+        "E-Q02-J151193174731"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-CB",
+      "lane": "Q02",
+      "name": "有序回调转移和完成门",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Windows x64 hosted + 离线",
+      "scope": "两缓冲提交/完成且摘要顺序通过，出现一个用户事件。",
+      "limits": "入口按路径，终止为显式回调 false，非自然 EOF，非独立保管。",
+      "known_defects_or_unknowns": "入口按路径，终止为显式回调 false，非自然 EOF，非独立保管。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-OLDWIN",
+        "E-Q02-J151199883672"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-DEC",
+      "lane": "Q02",
+      "name": "原生布局与 x64 窄解码器",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Windows x64 ABI 探针 + Python 合成",
+      "scope": "初代 TDH 查询 18 字段输入类型及顺序，SDK 对照合成 v0/v1；初代 decoder.py 与 R13 kernel_decoder_r1.py 字节一致，SHA256 984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb。",
+      "limits": "编链指原生探针；解码器非实采，输出类型未单独背书。",
+      "known_defects_or_unknowns": "编链指原生探针；解码器非实采，输出类型未单独背书。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-OLDSDK",
+        "E-Q02-SRC",
+        "E-Q02-J151194432148",
+        "E-Q02-J151207722905",
+        "E-Q02-J151211251843",
+        "E-Q02-J151215782941"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-SHARED",
+      "lane": "Q02",
+      "name": "Q02 共用槽接点",
+      "stage": "S3",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": true,
+      "environment": "原机 PARKED + Linux/Windows 测试",
+      "scope": "原机路由 pin 验证 Q02 PARKED，拒绝错误配置；共享锁和合成借用已有。",
+      "limits": "不代表当前状态。Shared-W07LaneLease.ps1:100 尚无 Q02 生产回调，未切槽。",
+      "known_defects_or_unknowns": "不代表当前状态。Shared-W07LaneLease.ps1:100 尚无 Q02 生产回调，未切槽。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "复用公共依赖，不在 Q02 重计",
+      "evidence": [
+        "E-Q02-SLOT",
+        "E-Q02-R02",
+        "E-Q02-R05",
+        "E-Q02-J152409411563"
+      ],
+      "original_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-NATIVE",
+      "lane": "Q02",
+      "name": "双对象与返回数据实跑",
+      "stage": "S4",
+      "compiled": true,
+      "linked": true,
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Windows x64 hosted",
+      "scope": "原 R2 元数据代码与普通主调同开对象，错 ID/同句柄拒绝，实际 1024 B [3072,4096)，未返回 7168 B。",
+      "limits": "未录制 ETW；受控不同版本不倒推旧 null 映像实跑。",
+      "known_defects_or_unknowns": "未录制 ETW；受控不同版本不倒推旧 null 映像实跑。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-SRC",
+        "E-Q02-R04",
+        "E-Q02-R05",
+        "E-Q02-R06",
+        "E-Q02-J152409411563"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-STREAM",
+      "lane": "Q02",
+      "name": "双侧字节/缓冲/事件关联与输送",
+      "stage": "S4",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Linux + 托管 Windows",
+      "scope": "独立布局的有序承诺、分片、短输入、顺序 System64 与 Cabinet XPRESS 均已接入，来源入站核对哈希及非别名引用。",
+      "limits": "q02_intake.inspect 仅比较引用和字节；source_join._records 只准两目标事件；returned_data 决定可见范围，绝不以 IOSize/OpEnd.ExtraInformation 推出实际返回。",
+      "known_defects_or_unknowns": "q02_intake.inspect 仅比较引用和字节；source_join._records 只准两目标事件；returned_data 决定可见范围，绝不以 IOSize/OpEnd.ExtraInformation 推出实际返回。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-SRC",
+        "E-Q02-PINS",
+        "E-Q02-R02",
+        "E-Q02-R03",
+        "E-Q02-R06",
+        "E-Q02-R07",
+        "E-Q02-R08",
+        "E-Q02-J152409411563"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-SIGNED",
+      "lane": "Q02",
+      "name": "v1/v2/v3 双点签名核验与进程时窗",
+      "stage": "S4",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": true,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "Linux + 托管 Windows",
+      "scope": "P-256 CNG/OpenSSL、双时点有效性、v2 启动键及半开进程窗口；v3 独立签名域、两种扩展项顺序、圆环投影已进 manifest-parser 回归。",
+      "limits": "签名校验不证明 current() 可信、未 wrap、有实际 STOP、进程/线程状态或完整文件生命期；v3 为合成，原生日志 446 单列的是 v1/v2。",
+      "known_defects_or_unknowns": "签名校验不证明 current() 可信、未 wrap、有实际 STOP、进程/线程状态或完整文件生命期；v3 为合成，原生日志 446 单列的是 v1/v2。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-SRC",
+        "E-Q02-R09",
+        "E-Q02-R10",
+        "E-Q02-R13",
+        "E-Q02-J152409411563"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    },
+    {
+      "id": "Q02-PUBLIC",
+      "lane": "Q02",
+      "name": "两种公开 ETL 结构对照",
+      "stage": "S3",
+      "compiled": "n/a",
+      "linked": "n/a",
+      "executed": true,
+      "synthetic": false,
+      "hosted_windows": true,
+      "original_windows": false,
+      "environment": "微软 PerfView MIT 公开非目标、Windows hosted；Linux 独立对照",
+      "scope": "TraceLogging 5 和 CLR 69 个事件分别实读，公开结构计数可对照；CLR 跨缓冲时戳倒序。",
+      "limits": "无目标 Kernel-File；另行合成边界对照原件 CPU=0 导致第三方异常，修改后的无签名副本有扩展项分歧，不能称完整一致。",
+      "known_defects_or_unknowns": "无目标 Kernel-File；另行合成边界对照原件 CPU=0 导致第三方异常，修改后的无签名副本有扩展项分歧，不能称完整一致。",
+      "production_roles_bound": "unverified",
+      "independent_trust": "unverified",
+      "target_deployment": "unverified",
+      "accepted": false,
+      "formal_evidence": false,
+      "separate_authorization_for_live_use": true,
+      "review": "参见关联回执，非正式验收复审",
+      "reusable": "可按验证范围复用",
+      "evidence": [
+        "E-Q02-PINS",
+        "E-Q02-R11",
+        "E-Q02-R12",
+        "E-Q02-R13",
+        "E-Q02-SRC",
+        "E-Q02-J152409411563"
+      ],
+      "original_windows_runtime_verified_scope": false,
+      "hosted_windows_runtime_verified_scope": "see_scoped_receipts_no_automatic_promotion",
+      "runtime_scope_note": "分项环境不可直接相乘：原机构建证据与 Linux 运行证据不等价于原机运行。true 只限已明确点验的历史夹具或候选；各子件、授权和部署须按 scope/limits。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-Q02-FROZEN",
+      "lane": "Q02",
+      "scope": "R3 474–577、1374–1419、1449–1459；R4 964、集成 211。MR07 是归属与证据要求，不把选定实现技术升级为独立新验收项。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-R3.yaml",
+          "git_blob": "1fff3f5d0dd8c9996476e2c25899525120c8ce46",
+          "sha256": "05f7c4ce4268dc1811c74b2d3495af488f2eca47338a73ac9685818af2b77f27"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/minimal_R3_to_R4_patch.yaml",
+          "git_blob": "1689dba602f43edd1c1bd8b2c2d3de35b5e76dc0",
+          "sha256": "bfdcc91380d90c3c8bfad545b956b15e92f65d7109e57397a257b0b7cd81196d"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-INTEGRATION-001.yaml",
+          "git_blob": "3b817f296596eddc2c6c0e683edb50196006a664",
+          "sha256": "b46c18e9b49bedea1250d12068f28627c00492c64c7272e0ccac962e1387e300"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/DF6-W07-MEASUREMENT-DESIGN-REMEDIATION-IR-004.owner_decision.yaml",
+          "git_blob": "96ac00580e8f5be194eb11f1e63c9d086caada27",
+          "sha256": "d584b3f15ca993037107bbaa8daa223452b5a5f9ee4d5a762b41ee47b2e0ae88"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-EARLY",
+      "lane": "Q02",
+      "scope": "原机运行归档（原始 transport_trace ETL/明细未调取）；两份 qualification_receipt 同 SHA，属于同一证据。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+          "git_blob": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+          "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/W07-runtime/qualification_receipt.json",
+          "git_blob": "cce11ed0a3dce97e1f66a0b4a55aa44571eeb9ce",
+          "sha256": "ce68a6c97f2a801244e50cdc2135d7716d2b70d4b226c31c1ca3ac29e96f1a65"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/W07-runtime/derived/qpc.json",
+          "git_blob": "cc32575d3ca245c9af2837acf8d996148fbe10dd",
+          "sha256": "f3fcadcf9560aa5a184bd8e104ab2a79f6bf55bd42b6bcee23a1b088d7ae73ae"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/evidence/recovered/W07-runtime/execution.json",
+          "git_blob": "845a813b1ef2ec936f408ac39935dc40331e5a4d",
+          "sha256": "2dac7870889eb7fb30e4fa5bb2aab21e29eb795e2b87f3428aa4858e36f0606d"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-GUEST",
+      "lane": "Q02",
+      "scope": "标记及 guest 限定；身份试验与拒绝入口是不同资产。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-20261208.json",
+          "git_blob": "8eb7219d335045246acc38d3b213a2a75f755c7a",
+          "sha256": "17fe9bc74f23edb46908edcc2c7f7e6bad6e0aaebe4712f8bd88d4a3e56a4663"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-combined-preflight-no-go-938d1c59.json",
+          "git_blob": "f88bc6baca6321907ba15f58ef30e95c67f8b7e7",
+          "sha256": "bb48b4dcdfa7dea5ee0fa7dde1a9b97d0db02c4bc9c852e654dd04e951af46a4"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-Fixture03-deny-review-be535130.json",
+          "git_blob": "5c78566ffff3bcad17a09cebebff67b442d0caa5",
+          "sha256": "0ddd31efd5a2b0dadafa058d147197573b1f704e17a90f26fb8dce5c0df11406"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-PARENT",
+      "lane": "Q02",
+      "scope": "初代原机编译与授权/预算边界；仅复核公开摘要与包摘要，非私有源码。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-observer-compile-17723186.json",
+          "git_blob": "66db165957685a7d2161d18e7f82f20aef2a2881",
+          "sha256": "d6bdf830ae7f5b81ec9d88414dec68db1a05d63286214281da5f25882ecfc43f"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-untrusted-boundary-37b54903.json",
+          "git_blob": "54f5bbc9c86ae0c6a3521e4586e9fca350aa0efa",
+          "sha256": "7b09b6669d12c73ce7dfbf6df486358c10ff5ab474905a02820cc31a81dafe02"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-private-release-source-2676ad8a.json",
+          "git_blob": "f4afdd3ae30bbb1e568ed1a31911d3bc014841c8",
+          "sha256": "af5b42c3116e4ac36b9ee980888e7715338ce1a16ae1bfef412a4abf2a61c8b7"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-release-compile-3f865e53.json",
+          "git_blob": "b2dcbe8cae91029bb66128bfa16a4178552b59fa",
+          "sha256": "865fd18aaac3279cf39fa35736c57d0c2150ca43d67ecb649a6f0d087215b64e"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-parent-host-consumer-341e5a4a.json",
+          "git_blob": "9198f349658ffd250e3ff40f2b3ef1b73a834570",
+          "sha256": "022c3cc9f57bd1685225e889984ea5b37bb60b2d4de84f8148de04fc3f1382a5"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-operational-deadline-b3e13b2d.json",
+          "git_blob": "66f7499d407454dc9b31682cc81ca3dce085693e",
+          "sha256": "54c80b020b092cdd47c7b28ddb3b167652db7d93ecde0c102c1eadc120d3665d"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-first-intent-guard-c3f1f196.json",
+          "git_blob": "1787ceb13800541a6e0396b89cc10a67ce247ba6",
+          "sha256": "ea9e8f64a5c68d533f6468527de959f7c9e0feeac02cdc9d5036a27bd343c8a3"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-CTL",
+      "lane": "Q02",
+      "scope": "控制器/监督/空会话/磁盘路径限定审查、链接；历史私有归档仅公开引用。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-native-file-trace-plan-16d95da5.json",
+          "git_blob": "1ddd49feef6f1efd4c0a93d2e452a51f7c4afd2f",
+          "sha256": "2cdd244ce92a1596fa85e008743cf3bde2d541a3f4a376c260dcd7297c30c483"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-controller-c1-reviewed-7ffeb59d.json",
+          "git_blob": "d68e8c156730301074ce69c7b90c2855f78e1afd",
+          "sha256": "434ac7f35630ec65cc3e720e00574df2548def919038d97b2d5976f241e0e21a"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-supervisor-source-s1-7282a299.json",
+          "git_blob": "09e6f8988da2dd919efa642419fcbffd116b8e10",
+          "sha256": "6b8a36f30a5f02b1f3d1d8018272ecc0fb2de1f67dd16ea8bc718a4639b6fad3"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-empty-session-source-d1-107dc7eb.json",
+          "git_blob": "47f9541a0aed8dcada7ebefddc1ed81de013d6a7",
+          "sha256": "11604af15c3e39e4be90abdc7779c1825c857b4ec137a7878c9ec38c0a7236f2"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-empty-session-source-d3-64ab9a02.json",
+          "git_blob": "d4f9af08a633ed7bbc900ba4f5ffa030469c44a3",
+          "sha256": "6499e533444036f247ca33c13f5ccd0c3ffe07748853945df3b0fb73b56e1a5e"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-d3-native-linked-1bf1b708.json",
+          "git_blob": "ab39f194c77316634a0047f68e98c6bd4074de06",
+          "sha256": "def25ce5c8a01a69637cafd4df592535a59c15ecd47fa672a9a7eb1f391ae2a3"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-e1-disk-empty-review-a9e8f96e.json",
+          "git_blob": "28a18e2f13585697ec517a61eec92101d0d9e486",
+          "sha256": "3bcbca18d9655af7bbf776bdfbb092d000107cd24d68e75a36edd53e67dba63e"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-e2-d-drive-review-36ed4002.json",
+          "git_blob": "61fabf9defecbf2bec035df8372c33af75e16524",
+          "sha256": "8a79b3bf999265453a6a198c2a6c05b9f5504d5900c5e95bdf0dec8862652e62"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-f1a-permission-preflight-000647b1.json",
+          "git_blob": "11e2b542335ae8049fbc2a6e0f724f050d8d0201",
+          "sha256": "af6705258ef7abde94f61011cbd20830baa46fe1e21dd8eb7cae4c27aa6f4b2a"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-f1b-manifest-fix-b42ab2bc.json",
+          "git_blob": "38138661695491f047879b5420532cc242d289a2",
+          "sha256": "3d9e61e5d539f328b92790eae7559f8412ca0264534dbc5429077bb46298ff2f"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-SCM",
+      "lane": "Q02",
+      "scope": "原机三临时身份测试，保留部分清理状态，对应私有原件未调取。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-native-scm-three-identities-f3ed6745.json",
+          "git_blob": "7ebc9b3f24812edde5bf88c2512b0dc70e33777c",
+          "sha256": "226c61def713f5aa822a05b713b63842c46c668287db136560ca5e4b22ad0988"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-HOST",
+      "lane": "Q02",
+      "scope": "原机旧 trace 回放、元数据、普通夹具和历史 ETL 持有、几何及真实短读；不可跨次拼接。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q02-Q04-native-preflight-run-20261209.md",
+          "git_blob": "b1b7f243be6acf912c3a9955ee46ec807dc2f355",
+          "sha256": "51f35a7dd91cb3d969afefa29536874050dbb0a116b80c18deec17cd3b2358c2"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-native-routes-hold-20261211.md",
+          "git_blob": "0c3c90e05a7011dd63a0f03f855c1d0b6c45088c",
+          "sha256": "b48985fad90d58a0a19d4d042571f6f85f8712e8ba84063d8d6fa3a9e64b4676"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q02-provider-held-input-round-20261212.md",
+          "git_blob": "a0c6e10e03a8a3e064df0ed184195eb6d300004f",
+          "sha256": "689c3eb9e1c148671c165c53ccb9f1faf8664b73650405e7603e75f277e2c2f4"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-short-read-worker-and-evidence-join-20261211.md",
+          "git_blob": "040a350eb9e3703f7221b1c0090cf19a20f923ca",
+          "sha256": "f74971fc0075652f5b41954684820a9550ac7c29962db64d9e59ce9b125a4555"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-original-provider-and-fixture-intake-R1.json",
+          "git_blob": "03433e4f1a06c92d3a9ba77af3290b03c503b630",
+          "sha256": "9413def930e191c6419d3383ff8a8d3b7370eb38ff4070da4e373168ea60e557"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-original-held-fileid-metadata-R1.json",
+          "git_blob": "4e47ebf057d2cb0946c27b8d0c1ad510492734a1",
+          "sha256": "48097cf5b131df20b39c7e46afbfeb8c2b5985735ec4009e2c6f1ae8d7cca65d"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-short-read-candidate-R1.json",
+          "git_blob": "2f323ee2dc0268e6f2c00a854db26b8f84d80ab0",
+          "sha256": "8fdcf2ed2d70972b998ec8b560c5f262d118db46b3354c87195fd76a0cb492fc"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-native-stager-and-exact-short-read-R1.json",
+          "git_blob": "5a9bcb09774ae40889ec037106e1553bb418898e",
+          "sha256": "ff0b1be7e70db98d94a075194e584ef414dce676a275fa0c1c1065e7e8e1575e"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/Q02-identified-fixture-packet-R1.json",
+          "git_blob": "2bc55b448d04e1959e8d0a59d49eace49c6d6246",
+          "sha256": "e24fe02f66b851c6a72eb6616bdc66991f2294fc57d664b09ab6b9a85ca86bb2"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-F0",
+      "lane": "Q02",
+      "scope": "F0/I1 校准、来源与准入的硬边界；证据层级为公开复审回执和部分直接代码，不包含真实 ETL。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q03-native-gates-R2-20261212.json",
+          "git_blob": "f4b75223e9f89e1d6a89a9f9da1cecbf9e84462c",
+          "sha256": "6105b57ad0efa5b1643c02e5f4d6728ec4c57289f632783fbab174a7e1e42519"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q04-fixed-proof-ingress-20261212.md",
+          "git_blob": "00bf550c66e578b7213d53ee4ccd986e0256db42",
+          "sha256": "0be0a71d7e339b7c99b375dae0cdaedb622518ace07ba4cbb431f95df67a7455"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q02-pinned-source-addendum-20261212.md",
+          "git_blob": "96dff9499c63a8ad4c2781c2a24cd26b76621007",
+          "sha256": "1011d70663be7e16021186f52e4bea4be13f7fb9f74daa435c4e3d256e292925"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-F0-I1-intake-cold-review-20261212.md",
+          "git_blob": "1784bfc9b5b37ff7a9d0efb06a384c0642bb4e1b",
+          "sha256": "1aaab056b1a5812de431cfe39fedd55f9e36ce0ce1ad58ff8dd920f777719af9"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-scoped-specimen-inventory-20261212.json",
+          "git_blob": "2927ee0bcb4191b20b7efd8346b3774698e12d73",
+          "sha256": "9d21295b57bf917ed02e629e8753ade9a97bd370395df3d27063f85234b9734b"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212/README.md",
+          "git_blob": "8a39097ad4b2a4640c667daa94296b4bc111036d",
+          "sha256": "9164a88d4a6e01ce78cb1cb789673cbba644a83bef9d4645f61c5fa87ed46233"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212/route.cjs",
+          "git_blob": "5f353096fb6753cbb35eb0eeb63aea2d8758a314",
+          "sha256": "2905a2d0ef9cfaf89fddc5b01a8cdc0fe2f822c38a2e063c43d465083447333a"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-one-shot-admission-R1.json",
+          "git_blob": "5411d1546fef24bac7984283ee6179ee8fb41ce5",
+          "sha256": "57b452064add9ece2a2c51c0edb68d1561d637187cce83dde1af5ebefb5102ef"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-personal-completion-and-commissioning-plan-20261212.md",
+          "git_blob": "2e4329803fa5452cc947215bd9582d4bab04785f",
+          "sha256": "2a7650adf9557fd4ad7b157fab50df1f5826d276ba500ee17c2cc6d72528ea16"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-CAP",
+      "lane": "Q02",
+      "scope": "新采集仅前瞻校准草案、算术/时序验证及复审，不是实施授权。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-prospective-calibration-R1.json",
+          "git_blob": "8614b42cf3f373cb6d32915fd4a5ff90169c9601",
+          "sha256": "358dcc8ada8d916c219e59e253ffbed1e5c4e027f3657d3b52325097954a5a49"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-prospective-cap-check.cjs",
+          "git_blob": "e097553a0eb003d177585d236d9ea30f6c31af33",
+          "sha256": "19f3c84bc12ef0ddc6c1bfe00837c4e86a7572b96d633ee5228cd38e870050dd"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-prospective-cap-receipt.json",
+          "git_blob": "a9a7ffc52c03b03a1cfe037c42c46960b5bcb182",
+          "sha256": "f317a9a83a1d7ef66164af82cd305c5572719e784b58ceccd0b2eb15cad00318"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-ETW-BOUND-ARITHMETIC-20261214.cjs",
+          "git_blob": "4766e7b7b6a88aeadfdcf52f93bf5c17561532ff",
+          "sha256": "cfceaca0347dd9a66759a69d9805c0469e083ad1ca8910ee5aa878fa5b8f4d0d"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-contract-and-replay-R1.json",
+          "git_blob": "d085ef1597edc51d82caafb11f153eaf919fdd28",
+          "sha256": "6d051c70fd4db1569952d5a6a4c24b03c54111b7c4c7cbd77b4eceeb5de34669"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-cold-review-R1.json",
+          "git_blob": "6e87d92cc3cec70edb293504807d3a62863adbac",
+          "sha256": "b368af72eb2855a1b478b81f85993c4b8262fe71fd6b92cac36eae28c3a14d32"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-defensive-delta-R2.json",
+          "git_blob": "dfea59faa9e68f7179660900192cad5272acf088",
+          "sha256": "6fb8fb458f490776004cc6038dab35f444389bbf154faf95e15be13ba77a36f7"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Personal-Near-Formal-20261212/W07-five-lane-defensive-delta-R2-cold-reviews.json",
+          "git_blob": "6caf976086f54ce7a9b8ee977c727c90093dfa77",
+          "sha256": "ea3c605367c8a829c1411c7274d4ea6f350b44f6b2884eebfc29bbfed7ee6164"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-LINK",
+      "lane": "Q02",
+      "scope": "原机/本地编译与负向 ABI、SDK 依赖与原机 TDH 过滤元数据。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-PERSONAL-COLD-REVIEW-AND-ARCHIVE-20261214.json",
+          "git_blob": "c1df0d25c8b14e17d5619625f3979f5834405470",
+          "sha256": "964ef0629e578f832faa0e0af9e17f7ae86835b7dedbd9d9b6a608840ab9b531"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-FOUR-LANE-OBJECT-COMPILE-AND-TDH-20261214.json",
+          "git_blob": "e6ba6776d9ff48a35e753aede39d635fbdee68dd",
+          "sha256": "214806aa286e9a54366aa6f054c5d64c82c78a99c99f84892dbdaa746dcb8de9"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-FOUR-LANE-LINK-INPUTS-20261214/evidence.json",
+          "git_blob": "220cb57848f93eece8f32d77e715ef462daf8e35",
+          "sha256": "e63018b4f52268ba655f5c0bfc4e2710efde2c8c266ff4b4c8b798641fcd40d9"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214/evidence.json",
+          "git_blob": "74ed2ba41db7da7762a7b02bd1dfa9a85e6f29c3",
+          "sha256": "65699605b41f1a7c33dd544700a1d621ad653831763857bc41b6dda0d382049d"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/evidence.json",
+          "git_blob": "068d36fd85b44fcb46884a1f58c6f99af9be6f79",
+          "sha256": "c32efa67da754efb3941349da8811e439a4118ceef5ba420be16b2fe1eadfc90"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/q02_fixture_driver.cpp",
+          "git_blob": "08f19f69e98a9eba9fa860d0aeefdbf54d42cdde",
+          "sha256": "ceaa17d54a89fbdd1d69b31bd7abc230a6155ba42d46e276fb799b791bade562"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-BR",
+      "lane": "Q02",
+      "scope": "初代受控工作流与纠偏；BR001 §lanes.q02 及 BR004 延续；区分 null driver 与其他历史控制器。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001/q02-preflight-result.json",
+          "git_blob": "080866dc5e2ad1ac2c735255b9d6531cdf46430b",
+          "sha256": "c716ecd6a172f8997a22944bde9a8829759b19e45a89e366ec84ea089e52de33"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/result.json",
+          "git_blob": "53622611fec2065be86fb50bbd8afac143b0ed9b",
+          "sha256": "6ee9f2ae1189849b4bfa44658fa5f27ae3997ca37e899f688d034fc24f96e591"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008/engineering-receipt.json",
+          "git_blob": "e4e3fc04d03a3c9e54b39eaa32de16a10f97e975",
+          "sha256": "7ac69d6af4bce50b597a44af217ada70bc82bbbf0fe1dc26cf1557a308a86874"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-001/blocker-graph.json",
+          "git_blob": "8155b6a7c00393aad8dec50f8b4b4733d9798645",
+          "sha256": "c045bfe87777297b9960f72ff03ee4ebc482f198e64a47e4800d6a2b5b7e5142"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004/engineering-receipt.json",
+          "git_blob": "0eebe324fbb0704e0fdce93c3d6f7af814b9e403",
+          "sha256": "8261069da8da58843024ae0e9b10f87d3d5a4b2925146a065a745785e15843da"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1/engineering-receipt.json",
+          "git_blob": "7e1b27ffd63c9792720062faa759506d6346c6e8",
+          "sha256": "19a31ba4989b8010793c028227267cd5ebe90327fa242a98189ee8763e764bf0"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-R3/engineering-receipt.json",
+          "git_blob": "468fcbb55fe813e50f1cb8678238ec7189e390c0",
+          "sha256": "9546e1c9ffc154d7a3566f2102f15381fecbccc3c6bb9c197fc3be47402c5494"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-OLDWIN",
+      "lane": "Q02",
+      "scope": "初代云端短读、用户事件、持有身份、回调转移、拒绝边界；含历史原始记录、源码与历史冷审。",
+      "files": [
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-cloud-receipt.json",
+          "git_blob": "2e0ac774f4c7d07c01a4a34f958465979a820ed7",
+          "sha256": "cdf8e860c3d4f389b61ccd68f6b52eb30fd13f043ea54f4b5e49c18e34917556"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-round2-cloud-receipt.json",
+          "git_blob": "e3c60a1926fd98ba61c1e2699114c0099063fa74",
+          "sha256": "34da2e7ee8dc549739defb407f88339173b693837f99caf16d64de89ef68c1e6"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-held-etl-receipt-r1.json",
+          "git_blob": "0f406e1dcb4b7a83e48a1dfd388709b4c5b9d31c",
+          "sha256": "4aea3c5d7a535d41b36fb2a4d99e4645fdcc6fd7a3a103dc6c210bdcc712badb"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-buffer-transfer-r1/windows-receipt.json",
+          "git_blob": "abfbb9ffad1ac5ab20042d3a44e66b181a8a0d43",
+          "sha256": "4827724941951b9b4975c801e53f8343af7ff8ec22f7550e67d4f564c6fcf23b"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-buffer-transfer-r1/cold-review.json",
+          "git_blob": "44086acba4fadb680e6b7fcd7c217d1329e0ecf7",
+          "sha256": "279f9dbbbd5f5c27207c1d8dc59ebf529db4d3147d3c56aaf3e5b2cd93f7c310"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-completion-gate-r1/completion_gate.py",
+          "git_blob": "a622c7d798f96c2b0028fbcc482380d5a9395c33",
+          "sha256": "3bf22f758602afc2da489372426b73d233916302470c8fc2addbe79312dfdb59"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-completion-gate-r1/receipt.json",
+          "git_blob": "e3bd124a483a88a3b934221d4c67df64242f300f",
+          "sha256": "a21e9472f99d8411da703ee8f26b9f8d05777928fc53fc97c9b6df9308dcdf5b"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-completion-gate-r1/cold-review.json",
+          "git_blob": "8649a98f87f9094a0079b1c173c811a8440819d1",
+          "sha256": "98d45f6606e18c4c556b6b90c597bbf1e584512dff7d70ca51a1b63bf1949e8f"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/range_adapter.py",
+          "git_blob": "183053a660a8e57cde94ce551b31b9e8e4aa744c",
+          "sha256": "879a66e7e4d256c9a166d3b657510fce2c278ff5baf7866cf433cadd7dc6cf94"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-range-adapter-r1/cold-review.json",
+          "git_blob": "c2876502182d7370c12892bb827bc76f64a5501e",
+          "sha256": "dcd68ded3bf8ec89a2c2e122a86b4980a27e8a65582c63f841c1a08ebe00d88b"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-readonly-gate-r1/gate.py",
+          "git_blob": "05a0f1b289539fd72f08c7422e46edea118d8d0c",
+          "sha256": "09d51e4e2baa5a53502d7bf15e0af5d9dc7b330617d73aabe7160ae2b559e6ae"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-readonly-gate-r1/cold-review.json",
+          "git_blob": "907b2852eafcf88ba73a455d14997fffcd2eccda",
+          "sha256": "c75d8e1288b3e1fb9e41d084575bc224f91bd7803a39b337ae7fe1fc7e221905"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-OLDSDK",
+      "lane": "Q02",
+      "scope": "初代云端 TDH、导出表、ABI 与合成解码。",
+      "files": [
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-kernel-metadata-r1/receipt.json",
+          "git_blob": "63770925d7f8553ab83cf0b1533fe3607a1b445b",
+          "sha256": "472ef222ee8fe72178b14128d4b09fbf2089fa26c5d44794fb44fedf49c69226"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-kernel-schema-r1/windows-receipt.json",
+          "git_blob": "3b202cc3a0b74d0ed9bcb2e37d06d3edf3419e1f",
+          "sha256": "bf1b7268bdfe83d06c9bf85ba746a52808beb11bf7a737284097ab631130244e"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-kernel-schema-r1/cold-review.json",
+          "git_blob": "659f35344dc28b3bc6a95e211aa60ad272c575d2",
+          "sha256": "b8cccdaa9b010ab716bbd2e7d3e01271e09fdb840c4dcd6c4c5a661393d8d97d"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/decoder.py",
+          "git_blob": "a1ee57b5d515921099849ad62ee83746a85a6a1e",
+          "sha256": "984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/receipt.json",
+          "git_blob": "aec04d12842ae37b468baf83006f85e94b267182",
+          "sha256": "1df421781ebf3602e4b83c131550d4e110e5333c70e3b0537ffe38d8d1b5369a"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-synthetic-decoder-r1/windows-sdk-parity-cold-review.json",
+          "git_blob": "75f35fbbe86009c68ed8775c7494da1f211aab63",
+          "sha256": "9125d4aea6dd604a7bbe3bbb5e7f05e8adf33f28c7c58128f66141d19f856508"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-readiness-r1/windows-receipt.json",
+          "git_blob": "f796591e519489aaab40d326762df11355b4ff8a",
+          "sha256": "1e17527205bad1f1bcac2f812e9683e036cf136a9dbf75ed82cd44c6f00fa30b"
+        },
+        {
+          "commit": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+          "path": "personal/w07-cloud-q01-q04-r1/q02-owner-handoff-r1/receipt.json",
+          "git_blob": "bcee565225b91b156c37b11dba83a235e1342d6e",
+          "sha256": "be76475487d4c993045f3b3fb712ae658306d979fb75e3f37b32a46d6168942d"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-OLDROUTE",
+      "lane": "Q02",
+      "scope": "初代云端分支明确 F0-1 Linux shim 路径型入口与保管差异。",
+      "files": [
+        {
+          "commit": "27e6076410da9767fa9cbf8561bb30c146528a59",
+          "path": "personal/w07-cloud-mainline-final-r1/q02/README.md",
+          "git_blob": "5d7fdc69bed059a83f9f95f2293eb381af705cf3",
+          "sha256": "da0779da49611890d9b4f5fbbb4d7555ec8741e005912f4eb7a2486c87f8e27d"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-SLOT",
+      "lane": "Q02",
+      "scope": "原机 PARKED、A1 及后续三路共享租约；Shared-W07LaneLease.ps1:50–52,100 未安装生产回调。",
+      "files": [
+        {
+          "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+          "path": "personal/w07-q03-file-greenfield-r1/shared-successor-admission-receipt.json",
+          "git_blob": "3babbb8d86a358c08f71eb66e7777b143a208753",
+          "sha256": "8c3a3102ca5cf068331535a5df4bb6cf8bc745e5e6ea5ca74d86e3d542624bd4"
+        },
+        {
+          "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+          "path": "personal/w07-q03-file-greenfield-r1/cloud-acceleration-a1-receipt.json",
+          "git_blob": "212a6503e33f6da69df71e1b65b2cd563580ab67",
+          "sha256": "03ac8caa3c2ba9fcd06eb479506a7c85eac66f8c62b72aa45dbd77a23e6d10ca"
+        },
+        {
+          "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+          "path": "personal/w07-q03-file-greenfield-r1/shared-r1-lane-lease-receipt.json",
+          "git_blob": "4e72330b858021bb7b8ccfa93aecc5ad6fc98c41",
+          "sha256": "ce20390eeacd127641ab59549d26cc7a5a8f24f4886768f65fb7deafff025e2b"
+        },
+        {
+          "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+          "path": "personal/w07-q03-file-greenfield-r1/Shared-W07LaneLease.ps1",
+          "git_blob": "9c84ceb6aa16eaf7254bbdaab4a86be455156ae9",
+          "sha256": "cd34bd45cea63f51d98c4043a0c1ca80c0bdd698069c6cc90b5b0a3c825b3a29"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-PINS",
+      "lane": "Q02",
+      "scope": "R13 sources.json 及 R13 公开样本/第三方解析复核；R2→3 历史来源。",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay/sources.json",
+          "git_blob": "6b8e27b0bcd8cfbd6fab3617b3c39d73e32df879",
+          "sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/q02-contrast.json",
+          "git_blob": "980774a5fa7e821a57903a647422dc244d9c4e18",
+          "sha256": "2c2eee3e64368b016b2dae58e9d4d3600ba2a139373084eb0d255e0e08d8e5b8"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q02-CLOUD-002-receipt.json",
+          "git_blob": "e555d994ce72b944afa022b54d6d6b6cf6ab27f5",
+          "sha256": "e75657ba1150ab0d8455b5906d8935e87c8fa993084581c15c1d0799dba96cfd"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Q01-Q02-CLOUD-003-receipt.json",
+          "git_blob": "c86a6baa53ca6dc084271f85663bdf1e0111e157",
+          "sha256": "ea7f467c638f403f831424b6749691f11906752465c22863ce873a2d7890d421"
+        },
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/W07-Formal-First-20261212/Q02-stream-and-custody-progress-R1.json",
+          "git_blob": "3f348c1ac7bf2a33a86d25b926318fe2ae82708f",
+          "sha256": "d52eddb86dc60ab1d6b678b00eca2ce68d1c45c6c47a4782813674af00459c41"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-SRC",
+      "lane": "Q02",
+      "scope": "按 R13 固定 DEV 摘要逐个复核（归档树与固定输入的 SHA256 一致）。",
+      "files": [
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/buffer_stream.py",
+          "git_blob": "ef2d8415c92789d3b2e74fd7cfba41ba969189d4",
+          "sha256": "940134ebca900d25d0966451ae0c15d8e2e67ef08237aad25775749042a61ed1"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/etl_container.py",
+          "git_blob": "81788ff9fc7f80fe39ea37c980373fe32e111403",
+          "sha256": "d2a70fcd1d7797ae57067557c5de5e2ce29bf95f49a282f4060517d8a66368ab"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/event_join.py",
+          "git_blob": "f8843f87be6ee8124283ba97dc8f0e5821967024",
+          "sha256": "89cba7e09e8b8362bc1a268ff510e3cad511b8a7c1b809e3b28b414c5e51243f"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/kernel_decoder_r1.py",
+          "git_blob": "a1ee57b5d515921099849ad62ee83746a85a6a1e",
+          "sha256": "984d7b8d8f3a8649306e40c561a11d67345c98c607aecc9291af7af01cb547eb"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/manifest_etl.py",
+          "git_blob": "19d035ad0bef00cc59d3cf6b997737c01ca395f0",
+          "sha256": "85c2ed698da60c7721c8b9af6206b4af5cead08542ff2b47e01e98f8595e2875"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/pair_join.py",
+          "git_blob": "fb08e8802de0e796177615cdfc660bee647a81e9",
+          "sha256": "8a7a7531cb5d2d403108977ec8e0b9d45078613f17f2ef5acb25214fb49ad4e1"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/public_etl.py",
+          "git_blob": "2c2b8a77337e3ed3717fbfddc68d731a823d32fe",
+          "sha256": "5b1aac5404f59fe68f049e4d827b4866efb1c0d7f005d2c4ad944e9dc31c7383"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/q02_buffer_join.py",
+          "git_blob": "e7e1fbc2e75f24a692607f0463d31352fab777f3",
+          "sha256": "96a8aa60bb39b10619e0a75d5b88fbfc90f9172280d303bd1dcebcd37a7e237c"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/signed_source.py",
+          "git_blob": "c43c4fd1f2d81c71a4b54c664acdbdc3c31c2d10",
+          "sha256": "20c5ec6e1174af85ec64d26d5738323f7dc2a9180e1a6e22677ee98469e8dbbb"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/source_join.py",
+          "git_blob": "6b54fcc7453d1cc389939030b617c2729aa742a7",
+          "sha256": "1fe56bf1618e0a8b4eb01f72f53c5bc9756496cda27e1bb5b1cb44349d894464"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/stream_r1.py",
+          "git_blob": "ef3f20203d61856d86629ca47d88bb574af5c7f7",
+          "sha256": "863ccb9359e60dd19188d218e98f8ef3a6a12a967c7f26f58f43b9742cd1d442"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_buffer_stream.py",
+          "git_blob": "4911cd96a418c9243697ec336aa48b6595a583c4",
+          "sha256": "1ca75731c82c3c675898cbc36a5dd343baab2bea6d32acd2a551b38ecc1fd0ca"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_etl_container.py",
+          "git_blob": "8fcfc8d6936cbe0c447035c7278b8f1ffdb37612",
+          "sha256": "410a861537ffc4c11fb29da68c8ca06769dfe2899adc3773ebf0dfbb6ece2359"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_event_join.py",
+          "git_blob": "259232117f59c78c6fdb9a6ee5081b05dfbb2292",
+          "sha256": "f3ed6e88185d39440f673ecaaba2bf074919ea0e8a47d1e878e2c71775812f6b"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_manifest_etl.py",
+          "git_blob": "cd4e448dc9d54436841fe851a7e1825b2618bbe1",
+          "sha256": "9fc7991877674f4249c3bdc5d25466e93dbc51b4e374c20843d2bd87ad2c5c29"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_pair_join.py",
+          "git_blob": "7f5e87a56aff1f6ec7c911793e75f37592911ab0",
+          "sha256": "931c71b687e5fddd79785e60398bd56724d228c07c66fee87b9b61429ac75496"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_process_lifetime.py",
+          "git_blob": "6487a167e71999d74c88f0448c1fdff4fc6ed12f",
+          "sha256": "de199911bb2e3fc303da089486150cf68e469c877368eed522e873b730b682ac"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_public_etl.py",
+          "git_blob": "f4773dad1076993fac81cc274e9fb03cebeec907",
+          "sha256": "5bc35bbb30be347bcbbb5cd3c0f377530f4541d2920d7a37c0461abd86f5a239"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_signed_source.py",
+          "git_blob": "52ffe38edfbc811b6ceec74c241b025db15aa2e0",
+          "sha256": "52d23281e6ccd6b586b49a2a638298defa0a59298911e8cd834834c40ca17941"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/test_source_join.py",
+          "git_blob": "77256204600b14c4b22773782798b3abf399bc50",
+          "sha256": "45df7b2e770d9225b0a0c737f1abf0954d8257c63c175d9fe5be61f5c1d41e65"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/q02_synthetic_pair_r1.cpp",
+          "git_blob": "cab7f87e0ce8e99424c300d172104ecbfef6630c",
+          "sha256": "1b462d7ac89b1e944930f04fa49da295d65c2ca1da36d26a8d6721fed2e20b2b"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/run_windows_metadata.py",
+          "git_blob": "bdbf52a4a3119199b9f21a9ede23e48c2a9a3504",
+          "sha256": "c649e49475f4e1dc6339d0a6c3edf11cb7a2bb1fc3fa21e86f0283b5c035936b"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214/q02/test_windows_range.py",
+          "git_blob": "cd406c7eb7a388e8d69bcd865b38fe956e45b713",
+          "sha256": "c8e69395d5ce157fce9ec7bec9e1f46751e86b01e91d610e47d61ecabaed395a"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/checkpoints/W07-Q03-DOCS-AND-FOUR-LANE-20261214/q02_fixture_pair_r2.cpp",
+          "git_blob": "cac4b3785f6251fa2e66167361a2c2e66809d126",
+          "sha256": "7ab60e756a1a5d6f5a16ff8de4365029cb131c589a4771f1e33705042088ff86"
+        },
+        {
+          "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+          "path": ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py",
+          "git_blob": "db8543d48d8da95ed8aaff54c7aa9839a97bedae",
+          "sha256": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-J151189090686",
+      "lane": "Q02",
+      "run": 49148312630,
+      "job": 151189090686,
+      "log_lines_one_based": [
+        104
+      ],
+      "raw_log_result_read": true,
+      "scope": "初代托管普通夹具短读，未开采集",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49148312630/job/151189090686"
+    },
+    {
+      "id": "E-Q02-J151191644032",
+      "lane": "Q02",
+      "run": 49149111385,
+      "job": 151191644032,
+      "log_lines_one_based": [
+        261
+      ],
+      "raw_log_result_read": true,
+      "scope": "短读与应用自发用户事件匹配，非目标",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149111385/job/151191644032"
+    },
+    {
+      "id": "E-Q02-J151193174731",
+      "lane": "Q02",
+      "run": 49149590512,
+      "job": 151193174731,
+      "log_lines_one_based": [
+        337
+      ],
+      "raw_log_result_read": true,
+      "scope": "持有用户 ETL 保管约束，路径型 OpenTrace 内部句柄未核实",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149590512/job/151193174731"
+    },
+    {
+      "id": "E-Q02-J151199883672",
+      "lane": "Q02",
+      "run": 49151720078,
+      "job": 151199883672,
+      "log_lines_one_based": [
+        283
+      ],
+      "raw_log_result_read": true,
+      "scope": "两缓冲有序拷贝、显式终止，非自然 EOF",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49151720078/job/151199883672"
+    },
+    {
+      "id": "E-Q02-J151194432148",
+      "lane": "Q02",
+      "run": 49149985936,
+      "job": 151194432148,
+      "log_lines_one_based": [
+        115
+      ],
+      "raw_log_result_read": true,
+      "scope": "提供方元数据",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49149985936/job/151194432148"
+    },
+    {
+      "id": "E-Q02-J151207722905",
+      "lane": "Q02",
+      "run": 49154176572,
+      "job": 151207722905,
+      "log_lines_one_based": [
+        145
+      ],
+      "raw_log_result_read": true,
+      "scope": "Read15 v0/v1，OpEnd24 v0；三行共18字段顺序与输入类型",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49154176572/job/151207722905"
+    },
+    {
+      "id": "E-Q02-J151211251843",
+      "lane": "Q02",
+      "run": 49155278169,
+      "job": 151211251843,
+      "log_lines_one_based": [
+        168
+      ],
+      "raw_log_result_read": true,
+      "scope": "x64 SDK+合成 payload；decoder 同 SHA",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49155278169/job/151211251843"
+    },
+    {
+      "id": "E-Q02-J151215782941",
+      "lane": "Q02",
+      "run": 49156680108,
+      "job": 151215782941,
+      "log_lines_one_based": [
+        144
+      ],
+      "raw_log_result_read": true,
+      "scope": "固定导出表，非采集",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49156680108/job/151215782941"
+    },
+    {
+      "id": "E-Q02-J152409411563",
+      "lane": "Q02",
+      "run": 49506348341,
+      "job": 152409411563,
+      "log_lines_one_based": [
+        346,
+        446,
+        457,
+        468
+      ],
+      "raw_log_result_read": true,
+      "scope": "R13 统一回归、Win32 短读、两非目标公开 ETL；不是第二部署作业",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/49506348341/job/152409411563"
+    },
+    {
+      "id": "E-Q02-R02",
+      "lane": "Q02",
+      "scope": "两侧独立缓冲布局、原有 stream_r1 复用",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/round-002-receipt.json",
+          "git_blob": "4268a05b5ccd87fef318f8d1b00e6e4a6f63dc2d",
+          "sha256": "fcef8ba1bda25a7b4dc3f94e81affd2fb88f2d610f7805a567414e4df56c7e59"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R03",
+      "lane": "Q02",
+      "scope": "事件顺序、extent 与双侧摘要关联",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003/round-003-receipt.json",
+          "git_blob": "ef31d41e25a097f6c233224817f2f82156c8046d",
+          "sha256": "c08fa6d9c8ab0fe6b8051be033ef4f9d3b8d4a569b8916bc2a0e4ee2ca22d711"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R04",
+      "lane": "Q02",
+      "scope": "原 MSVC 元数据对象链在普通临时对象实跑",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004/windows-hosted-receipt.json",
+          "git_blob": "65ef5bf9de70f27d5030730c0ea3853c613fe611",
+          "sha256": "b93c731ad640b0d1268e1bebebd50c42ea9b817d2db7334bcae2bebe44c93cc5"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R05",
+      "lane": "Q02",
+      "scope": "同打开对象短读 + 实际返回区间",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005/windows-integration-receipt.json",
+          "git_blob": "2fe8e4e5b467feaab6c42bde5dc65b0a67c612a3",
+          "sha256": "36a37660cbd68b3979245957fd911d1bf96c1825a835cd881e0d8c83ed0f5e38"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R06",
+      "lane": "Q02",
+      "scope": "复用初代解码器，x64 目标对与普通短读合成关联",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006/windows-integration-receipt.json",
+          "git_blob": "6a4e46e68298637b4f9fe90ff089e259964ea46f",
+          "sha256": "54eae14d8af592ea93f950f44f063f1c838b859974b25befa5241ee9206c6e92"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R07",
+      "lane": "Q02",
+      "scope": "分片、截断与双侧投影",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007/integration-receipt.json",
+          "git_blob": "ed29b7ed8e62086a977d56e532934126a5bac77f",
+          "sha256": "dc0c1f247411c524e0ffebaecf5ea627a7cd6e5bc959773ad348b6f12d40ce7b"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R08",
+      "lane": "Q02",
+      "scope": "System64 首缓冲、顺序 generic 与 Windows XPRESS",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008/integration-receipt.json",
+          "git_blob": "f1d50b10e129b35821899b0df0b9257c704bf7be",
+          "sha256": "3e29e50c977728f619a9d4d358594806cc4caffa65d0d18364848865e5e64342"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R09",
+      "lane": "Q02",
+      "scope": "P-256 v1、CNG/OpenSSL、原始与归一化投影",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009/integration-receipt.json",
+          "git_blob": "d653c55d11fd59ed9c60296f17c7b4b063464742",
+          "sha256": "6b4bdbc5b435fa33a56e4a7dbadbd6eb9f5dc6512154af2a3e104e223a27f701"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R10",
+      "lane": "Q02",
+      "scope": "v2 启动键和半开进程窗口",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010/integration-receipt.json",
+          "git_blob": "cd5d1c0b8e4612c516287ef3bdab47faa70a1fee",
+          "sha256": "6d95e0d00c0c2e42a6710dc269e3171915304797640c5040c35d71a9fb9cb59b"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R11",
+      "lane": "Q02",
+      "scope": "公开 TraceLogging 结构；首次完整 CI 失败及补测不能拼作全绿",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json",
+          "git_blob": "389e61ea7eea6269cb2b5c1e95a977b38554a054",
+          "sha256": "1828e40c2408088abf82cd3e408ac0f38743139c796cefc047f018abf9305567"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R12",
+      "lane": "Q02",
+      "scope": "公开 CLR 记录及跨缓冲乱序，继续区分交付次序",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json",
+          "git_blob": "aa02977dfc38971c7347cce51ae3ec1cd620e597",
+          "sha256": "e09d29457d26e64408fe7bb2047b80ce1e0223b34c34dc27017fa0b9bdd0690d"
+        }
+      ]
+    },
+    {
+      "id": "E-Q02-R13",
+      "lane": "Q02",
+      "scope": "v3 圆环容器、ProcessStartKey/RelatedActivityId 两顺序；保留 wrap 未证、两非目标对照",
+      "files": [
+        {
+          "commit": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+          "path": ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json",
+          "git_blob": "962b0d90ee60f4dd4c6464a06c9ba8cfe3883ee0",
+          "sha256": "3d4628fdbdec4d00b3057aa8ecd9270acabfce2f62105c007f30a20d595951b2"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "H-Q02-F0",
+      "lane": "Q02",
+      "category": "H",
+      "gap": "受限资格校准样本来源未核实，并非已知遗失原件。",
+      "required_for": "仅现行 F0 路由校准；不等于目标捕获或独立验收",
+      "environment": "现存授权独立来源；若无，保持现状",
+      "minimum_action": "有新合法来源才对照原意图、封闭对象、预封存期望、独立签发/保管；1–2097152 B、1–256 缓冲、零丢失、QPC 与 nonce-bound 双标记、独立承诺。若另设前瞻校准必须单独审查技术条件及授权，不得替代当前 R2 准入，更不得追签。",
+      "special_authorization_for_live_action": true,
+      "shared_upstream": null,
+      "refs": [
+        "E-Q02-F0",
+        "E-Q02-OLDROUTE",
+        "E-Q02-HOST",
+        "E-Q02-BR",
+        "E-Q02-CAP"
+      ]
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "lane": "Q02",
+      "category": "A",
+      "gap": "现有公开候选未实现可先行强制的全程总写量和精确代次从启动崩溃窗口至单次 STOP 完整保障。",
+      "required_for": "当前采集路线，非另增冻结数字指标",
+      "environment": "云端可做非激活候选；真机与准入另审",
+      "minimum_action": "在 C1/S1/D3 既有边界上先证作用范围、最坏总写量和终态时间有可实施的硬界限；覆盖持有控制权移交前中断及未知 STOP 保留；不能证明则拒绝启动。不重做预算算术或新增槽。",
+      "special_authorization_for_live_action": true,
+      "shared_upstream": [
+        "C-COMMON-SLOT"
+      ],
+      "refs": [
+        "E-Q02-CTL",
+        "E-Q02-CAP",
+        "E-Q02-BR",
+        "E-Q02-F0",
+        "E-Q02-SLOT",
+        "E-Q02-SRC"
+      ]
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "lane": "Q02",
+      "category": "C",
+      "gap": "全索引到同代目标对、持有输入与保护终态未接通。",
+      "required_for": "R3 509–577/1449–1459；保护与捕获按原路线",
+      "environment": "云端可拼候选与静态否决，现场角色/持有输入须单独准入",
+      "minimum_action": "先核 P2/H1 与实来源接口，再将完整来源清单、双侧记录承诺、冲突排除/代次及创建关闭上下文连到受限两事件投影。保留未选记录与缺失覆盖的拒绝语义。将短读、生产者、真实 STOP、受保护独立终态及现有借用链同次关联。",
+      "special_authorization_for_live_action": true,
+      "shared_upstream": [
+        "A-Q02-BOUND",
+        "D-COMMON-ROLE",
+        "C-COMMON-SLOT"
+      ],
+      "refs": [
+        "E-Q02-FROZEN",
+        "E-Q02-HOST",
+        "E-Q02-F0",
+        "E-Q02-BR",
+        "E-Q02-SRC",
+        "E-Q02-SLOT",
+        "E-Q02-OLDROUTE"
+      ]
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "lane": "Q02",
+      "category": "F",
+      "gap": "尚未核实合格目标记录与独立来源证明。",
+      "required_for": "R3 1449–1459 七项",
+      "environment": "目标 Windows、真实独立保护端",
+      "minimum_action": "取得同代 Kernel-File Read15 v0/v1 + OperationEnd24 v0 的真实完成与独立实际返回量，不使用 IOSize/ExtraInformation 替代；涵盖进程/线程完整生命期、文件及操作代次、快照与实际半开范围、校准后独立臂内顺序。保留复用、丢失、时钟重叠的不明归属与独立已知量，不自动重试。",
+      "special_authorization_for_live_action": true,
+      "shared_upstream": [
+        "C-Q02-ADMISSION",
+        "F-COMMON-REVIEW"
+      ],
+      "refs": [
+        "E-Q02-FROZEN",
+        "E-Q02-EARLY",
+        "E-Q02-HOST",
+        "E-Q02-F0",
+        "E-Q02-SRC",
+        "E-Q02-J152409411563"
+      ]
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SB-Q02-PARENT",
+      "lane": "Q02",
+      "historical": "早期 parent 只有语法无机器码",
+      "current": "后续私有 consume/supervise 有机器码，不代表完整受保护父端已链接。",
+      "evidence": [
+        "E-Q02-PARENT"
+      ]
+    },
+    {
+      "id": "SB-Q02-NULL",
+      "lane": "Q02",
+      "historical": "CP007/008 活跃入口只有 null ABI，因此从无控制器",
+      "current": "BR001 明确补正 C1/D3/S1；保留准入与硬界未证明，不再把诊断路径外推为历史缺项。",
+      "evidence": [
+        "E-Q02-BR",
+        "E-Q02-CTL",
+        "E-Q02-LINK"
+      ]
+    },
+    {
+      "id": "SB-Q02-F1",
+      "lane": "Q02",
+      "historical": "F1a/F1b 初期 PE 清单错误需重编",
+      "current": "已有分离清单纠正与负向核验；校验而非盲重建。",
+      "evidence": [
+        "E-Q02-CTL"
+      ]
+    },
+    {
+      "id": "SB-Q02-READ",
+      "lane": "Q02",
+      "historical": "短读 1024 仅是预计，或原机只验 13 B 数据",
+      "current": "原机已在 4096 B 夹具实读；托管普通驱动另证，不与 13 B 或标记轨迹拼接。",
+      "evidence": [
+        "E-Q02-HOST",
+        "E-Q02-J151189090686",
+        "E-Q02-J152409411563"
+      ]
+    },
+    {
+      "id": "SB-Q02-LINK",
+      "lane": "Q02",
+      "historical": "双句柄候选未编译，找不到比较符号",
+      "current": "OneCore 已选，原机对象与 null 链接完成，后继实跑的是另外的普通驱动。",
+      "evidence": [
+        "E-Q02-LINK",
+        "E-Q02-SRC",
+        "E-Q02-J152409411563"
+      ]
+    },
+    {
+      "id": "SB-Q02-DEC",
+      "lane": "Q02",
+      "historical": "尚无解码器或未对过 SDK",
+      "current": "初代 SDK 18 字段及完全相同的 decoder SHA 已核，后续补分段/XPRESS/签名；不推出实采合格。",
+      "evidence": [
+        "E-Q02-OLDSDK",
+        "E-Q02-J151211251843",
+        "E-Q02-SRC"
+      ]
+    },
+    {
+      "id": "SB-Q02-PARSE",
+      "lane": "Q02",
+      "historical": "完全没有真实 ETL 解析或没有签名核验",
+      "current": "R11/12 两类公开非目标实读，R13 仅合成目标对及三域签名；差距是目标资格与全源绑定，不是从零解析。",
+      "evidence": [
+        "E-Q02-R11",
+        "E-Q02-R12",
+        "E-Q02-R13",
+        "E-Q02-SRC",
+        "E-Q02-PINS",
+        "E-Q02-J152409411563"
+      ]
+    },
+    {
+      "id": "SB-Q02-SLOT",
+      "lane": "Q02",
+      "historical": "需要新建 Q02 槽或反复 PARKED 检查",
+      "current": "已有原机后继槽接点和三路共用租约；历史 PARKED 非活跃可调度状态。",
+      "evidence": [
+        "E-Q02-SLOT"
+      ]
+    }
+  ],
+  "no_rebuild": [
+    {
+      "id": "NR-Q02-ORIGINAL",
+      "lane": "Q02",
+      "do_not_rebuild": "旧标记回放、私有 16KiB 运输件、历史 dry 与 4096 B 重做",
+      "reuse": "保留各自范围；禁止回填期望、跨原件拼接或以用户 provider 代 Kernel-File。",
+      "evidence": [
+        "E-Q02-HOST",
+        "E-Q02-F0",
+        "E-Q02-OLDWIN",
+        "E-Q02-EARLY"
+      ]
+    },
+    {
+      "id": "NR-Q02-NATIVE",
+      "lane": "Q02",
+      "do_not_rebuild": "重做双句柄比较、SDK 布局、短读与区间算法",
+      "reuse": "复用已有 Win32 及初代解码器，独立归属交回全索引。",
+      "evidence": [
+        "E-Q02-LINK",
+        "E-Q02-SRC",
+        "E-Q02-OLDSDK",
+        "E-Q02-J152409411563"
+      ]
+    },
+    {
+      "id": "NR-Q02-SCHEMA",
+      "lane": "Q02",
+      "do_not_rebuild": "通用 ETL 大改或继续盲搜非目标公开样本",
+      "reuse": "复用 R7–13；仅对可合法取得且能填真缺口的新目标材料做定向核验。公开样本并非正式必要依赖。",
+      "evidence": [
+        "E-Q02-PINS",
+        "E-Q02-SRC",
+        "E-Q02-R13"
+      ]
+    },
+    {
+      "id": "NR-Q02-CONTROL",
+      "lane": "Q02",
+      "do_not_rebuild": "五线分别重建共享租约或从零重写控制器",
+      "reuse": "保留 C1/D3/S1/三路互斥，共享机制按全局一份，角色、终态证据不共用。",
+      "evidence": [
+        "E-Q02-CTL",
+        "E-Q02-BR",
+        "E-Q02-SLOT"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": "001/A1",
+      "evidence": [
+        "E-Q02-SLOT"
+      ],
+      "delta": "借用共享租约。未把 FILE 工程复刻算作 Q02 生产入口。"
+    },
+    {
+      "round": "002",
+      "evidence": [
+        "E-Q02-R02"
+      ],
+      "delta": "两侧独立缓冲布局、原有 stream_r1 复用"
+    },
+    {
+      "round": "003",
+      "evidence": [
+        "E-Q02-R03"
+      ],
+      "delta": "事件顺序、extent 与双侧摘要关联"
+    },
+    {
+      "round": "004",
+      "evidence": [
+        "E-Q02-R04"
+      ],
+      "delta": "原 MSVC 元数据对象链在普通临时对象实跑"
+    },
+    {
+      "round": "005",
+      "evidence": [
+        "E-Q02-R05"
+      ],
+      "delta": "同打开对象短读 + 实际返回区间"
+    },
+    {
+      "round": "006",
+      "evidence": [
+        "E-Q02-R06"
+      ],
+      "delta": "复用初代解码器，x64 目标对与普通短读合成关联"
+    },
+    {
+      "round": "007",
+      "evidence": [
+        "E-Q02-R07"
+      ],
+      "delta": "分片、截断与双侧投影"
+    },
+    {
+      "round": "008",
+      "evidence": [
+        "E-Q02-R08"
+      ],
+      "delta": "System64 首缓冲、顺序 generic 与 Windows XPRESS"
+    },
+    {
+      "round": "009",
+      "evidence": [
+        "E-Q02-R09"
+      ],
+      "delta": "P-256 v1、CNG/OpenSSL、原始与归一化投影"
+    },
+    {
+      "round": "010",
+      "evidence": [
+        "E-Q02-R10"
+      ],
+      "delta": "v2 启动键和半开进程窗口"
+    },
+    {
+      "round": "011",
+      "evidence": [
+        "E-Q02-R11"
+      ],
+      "delta": "公开 TraceLogging 结构；首次完整 CI 失败及补测不能拼作全绿"
+    },
+    {
+      "round": "012",
+      "evidence": [
+        "E-Q02-R12"
+      ],
+      "delta": "公开 CLR 记录及跨缓冲乱序，继续区分交付次序"
+    },
+    {
+      "round": "013",
+      "evidence": [
+        "E-Q02-R13"
+      ],
+      "delta": "v3 圆环容器、ProcessStartKey/RelatedActivityId 两顺序；保留 wrap 未证、两非目标对照"
+    }
+  ],
+  "matrix_refs": {
+    "Q02-L01": [
+      "E-Q02-F0",
+      "E-Q02-HOST",
+      "E-Q02-OLDROUTE"
+    ],
+    "Q02-L02": [
+      "E-Q02-BR",
+      "E-Q02-F0",
+      "E-Q02-CTL",
+      "E-Q02-CAP"
+    ],
+    "Q02-L03": [
+      "E-Q02-HOST",
+      "E-Q02-F0",
+      "E-Q02-SRC",
+      "E-Q02-EARLY"
+    ],
+    "Q02-L04": [
+      "E-Q02-FROZEN",
+      "E-Q02-SRC",
+      "E-Q02-SLOT"
+    ],
+    "Q02-L05": [
+      "E-Q02-FROZEN",
+      "E-Q02-EARLY",
+      "E-Q02-SRC"
+    ],
+    "Q02-L06": [
+      "E-Q02-FROZEN",
+      "E-Q02-EARLY",
+      "E-Q02-CAP"
+    ],
+    "Q02-L07": [
+      "E-Q02-FROZEN",
+      "E-Q02-EARLY",
+      "E-Q02-HOST",
+      "E-Q02-SRC"
+    ]
+  },
+  "coverage": {
+    "dev_archive": "3daba4eecdbe63f28aa1fcb8b94016ad41ec866e",
+    "dev_fixed": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
+    "file_fixed": "5b4bfbca136686f23b2526ea75027f7aecf08025",
+    "manifest_sha256": "958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0",
+    "verified_q02_manifest_paths": 25,
+    "verified_raw_actions_jobs": 9,
+    "history": "R3/R4、运行资格、初代 12-08 至 12-14 的专项档案/独立复审/分支、BR001/004、共享接点、二代 A1 至 13；逐项主张受相应证据范围限制。",
+    "method": "原件只读。JSON 指定 commit/path 的 git blob 及 SHA-256；R13 DEV 逐项与 sources.json 固定摘要比较，初代 decoder 逐字节比较。Actions 直接读取标记作业日志的相应结果行，未重跑。其他轮次以各自存档回执为准，不声称逐条读完所有 CI 日志。",
+    "limitations": [
+      "不访问私有 AEM、真实原件、角色、现场或原始 ETL；F0/H1/P2/C1/S1/D3 等历史私包由公开审查/索引间接证明，其当前可恢复性及私有源码当前状态未独立核实。",
+      "R13 比对程序对一次合成件的外部解析异常保留，不据此推定产品缺陷；两公开 ETL 并非目标样本。",
+      "环境旗标表示本条具体范围的定位，不表示已部署。无运行的对象即使在原机编译也不提升为运行通过。合成表示夹具或隔离投影；原机合成与正式采集不同。非全库逐行复核，无新实测。"
+    ]
+  },
+  "risk": {
+    "implementation": "高：先行硬上限及启动中断到独占 STOP 的连续性未证；遵循现有方案不足时 HOLD。",
+    "integration": "高：P2 全索引和 R13 两记录边界不同，来源、同代和真实终态接线待核。",
+    "verification": "高：真实目标对、同钟域与独立返回量不可用公开样例替代。",
+    "evidence": "高：私有历史可恢复性及合格来源未核；不得后签或复用其他代次。",
+    "external": "高：角色资格、授权和实际目标环境不可由托管 CI 代办。"
+  },
+  "accepted": false,
+  "R14_flag_semantics": "original_windows/hosted_windows 仅指有该环境建置、运行或原始回执。是否实际运行以单列 executed 和 *_runtime_verified_scope 为准；false/未核不外推。"
+}
