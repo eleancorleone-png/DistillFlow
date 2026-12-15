@@ -232,6 +232,7 @@ int exercise12(const wchar_t* name) {
     return passed?0:6;
 }
 }
+#ifndef W07_R12_PRIMITIVES_ONLY
 int wmain(int argc,wchar_t** argv) {
     if(argc!=8||!valid_name(argv[2])||!r12::ascii_hex(argv[3],32)||!r12::ascii_hex(argv[6],64))return 1;
     r12::nonce=argv[3];r12::python=argv[4];r12::node=argv[5];r12::digest_pin=argv[6];r12::mode=argv[7];
@@ -253,3 +254,4 @@ int wmain(int argc,wchar_t** argv) {
     }
     return 1;
 }
+#endif

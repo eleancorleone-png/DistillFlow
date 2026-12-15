@@ -49,7 +49,7 @@ def packet(data, compress=False, *, related_item=b"", process_items=None):
         items = (related_item,b"")
     else:
         items = process_items
-        if related_item or len(items) != 2 or any(len(x) not in (0,16) for x in items):
+        if related_item or len(items) != 2 or any(len(x) not in (0,16,40) for x in items):
             raise ValueError("process_item_length")
     extra, tail = map(len,items)
     # Retain the historical payloads; insert wire items before UserData.

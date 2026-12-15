@@ -65,7 +65,7 @@ class Observation(NamedTuple):
     returned_data: bytes  # exact completed bytes only; never the ETW payload
 
 
-def _walk_buffer(raw, i, base, head, filled, remaining):
+def _walk_buffer(raw, i, base, head, filled, remaining, *, manifest_chain=False):
     """The same bounded wire walk backs both streaming and projected intake."""
     pos = head
     while pos < filled:
@@ -79,7 +79,11 @@ def _walk_buffer(raw, i, base, head, filled, remaining):
             raise ValueError("EVENT_HEADER")
         header, key = _HEADER.size, None
         if flags & 1:
-            # A single disk item: no links, reserved bits or pointer fields.
+            # R8–R10: exactly one wire item. R13: optionally accept the
+            # RelatedActivityId + ProcessStartKey pair in either order.
+            # This is a narrow DISK layout, not SDK pointer/Linkage input.
+            # The 1->0 framing also occurs in the pinned R11 public ETL;
+            # those two actual TL item types are *not* accepted here.
             if length <= header + _ITEM.size:
                 raise ValueError("EVENT_HEADER")
             item = _ITEM.unpack_from(raw, start+header)
@@ -90,6 +94,18 @@ def _walk_buffer(raw, i, base, head, filled, remaining):
                 if key == 0:
                     raise ValueError("EMPTY_PROCESS_KEY")
                 header += 16
+            elif manifest_chain is True and length > header+40:
+                at = start+header
+                if item == (24,1,1,16) and _ITEM.unpack_from(raw,at+24) == (16,13,0,8):
+                    key_at = at+24+_ITEM.size
+                elif item == (16,13,1,8) and _ITEM.unpack_from(raw,at+16) == (24,1,0,16):
+                    key_at = at+_ITEM.size
+                else:
+                    raise ValueError("EVENT_HEADER")
+                key, = _KEY.unpack_from(raw,key_at)
+                if not key:
+                    raise ValueError("EMPTY_PROCESS_KEY")
+                header += 40
             else:
                 raise ValueError("EVENT_HEADER")
         span = Event(i, pos, length, tick, header)
@@ -98,7 +114,7 @@ def _walk_buffer(raw, i, base, head, filled, remaining):
         remaining -= 1
 
 
-def _records(raw, layout, events, plan, binding, lifetime):
+def _records(raw, layout, events, plan, binding, lifetime, manifest_chain):
     """Check the complete filled extents, not just two caller-picked slices."""
     spans = {}
     for i, (base, size, stamp, head, filled) in enumerate(layout):
@@ -106,7 +122,8 @@ def _records(raw, layout, events, plan, binding, lifetime):
             raise ValueError("BUFFER_SHAPE")
         if _BUFFER.unpack_from(raw, base) != (size, stamp, plan.logger, filled, 0, 0):
             raise ValueError("BUFFER_HEADER")
-        for span, desc, flags, pid, start, key in _walk_buffer(raw, i, base, head, filled, 2-len(spans)):
+        for span, desc, flags, pid, start, key in _walk_buffer(
+                raw, i, base, head, filled, 2-len(spans), manifest_chain=manifest_chain):
             if not plan.first_tick <= span.qpc <= plan.last_tick:
                 raise ValueError("EVENT_HEADER")
             if lifetime is not None:
@@ -132,7 +149,7 @@ def _records(raw, layout, events, plan, binding, lifetime):
 def join_short_read(plan, read, *, manifest, pin, sealed, readback,
                     seal_layout, read_layout, seal_digest, read_digest,
                     seal_events, read_events, seal_event_digest, read_event_digest,
-                    lifetime=None):
+                    lifetime=None, _manifest_chain=False):
     """Correlate exactly one EOF short read with a Read and OpEnd projection."""
     def snapshot(rows):
         return list(rows) if type(rows) is list and 1 <= len(rows) <= 256 else []
@@ -171,7 +188,7 @@ def join_short_read(plan, read, *, manifest, pin, sealed, readback,
     # at this point. Decode once. The historical decoder compares the observed
     # binding against the plan; no identity is inferred from kernel pointers.
     try:
-        pair = tuple(_records(sealed, layout, events, plan, read.binding, lifetime))
+        pair = tuple(_records(sealed, layout, events, plan, read.binding, lifetime, _manifest_chain))
     except ValueError as exc:
         return dict(base, reason=str(exc))
     if (not kernel.check(plan.request, pair)["fixture_match"]

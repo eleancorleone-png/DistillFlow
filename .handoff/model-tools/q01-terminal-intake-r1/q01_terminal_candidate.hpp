@@ -25,6 +25,13 @@ struct terminal_pin {
 };
 
 namespace detail {
+// A C++ sampling provider can fail while the owner holds a SQLite mutex.
+// Never unwind past the noexcept boundary or reuse a previous good cut.
+// A value-initialized cut always has ledger_state::unknown and no binding.
+template<class Source>
+[[nodiscard]] d2::sample sample_or_hold(Source& source) noexcept {
+    try {return source.sample_locked();} catch(...) {return {};}
+}
 inline bool named(const char* got, const char* wanted) noexcept {
     return got && wanted && *wanted && std::strcmp(got,wanted)==0;
 }
@@ -91,7 +98,7 @@ template<class Lease, class Controller, class Source>
     auto* const row=source.row;
     auto view=held_factory<Lease>::bind(lease,pin,binding.frozen,row);
     if (view.status()!=phase::borrowed) return hold;
-    const auto before=source.sample_locked();
+    const auto before=detail::sample_or_hold(source);
     // Prefix veto only: test the instantaneous pre-read cut with D2, never
     // count that alias as the post-read observation or as a new floor.
     if (source.controller!=controller || source.lease!=&lease ||
@@ -100,7 +107,7 @@ template<class Lease, class Controller, class Source>
         view.before(lease,before.held.frozen,source.row,before.held.open_generation)!=phase::reading)
         return hold;
     const bool bytes_match=detail::matches_row(row,originals,principal,binding.frozen.generation);
-    const auto after=source.sample_locked();
+    const auto after=detail::sample_or_hold(source);
     if (view.after(lease,after.held.frozen,source.row,after.held.open_generation)!=phase::observed_only ||
         !detail::registered(pin,originals.vfs_name) || source.controller!=controller ||
         source.lease!=&lease || !bytes_match) return hold;

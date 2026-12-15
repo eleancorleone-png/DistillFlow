@@ -98,8 +98,9 @@ def _valid(authority, proof):
             and type(authority.key_sha256) is str and authority.key_sha256 == digest(proof.public_xy))
 
 
-def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, read_witness, lifetime=None):
-    """Canonical v1 or domain-separated process v2. Byte strings commit by SHA256, not raw output."""
+def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, read_witness,
+           lifetime=None, *, circular=False):
+    """Domain separation binds the transport profile; byte fields commit by SHA256."""
     remaining = 1024
     def encode(x, depth=0):
         nonlocal remaining
@@ -121,11 +122,32 @@ def _claim(authority, proof, plan, read, scope, manifest, pin, seal_witness, rea
             raise ValueError("process_scope")
         domain = b"DistillFlow/Q02/offline-source/process/v2\0"
         fields += (tuple(lifetime),)
+    if circular:
+        if lifetime is None:
+            raise ValueError("process_scope")
+        domain = b"DistillFlow/Q02/offline-source/circular-process/v3\0"
     return domain+json.dumps(encode(fields),separators=(",",":")).encode("ascii")
 
 
 def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chunks,
                 readback_chunks, seal_witness, read_witness, lifetime=None):
+    return _verify(current,proof,plan,read,scope,manifest,pin,sealed_chunks,readback_chunks,
+                   seal_witness,read_witness,lifetime,circular=False)
+
+
+def join_signed_manifest(current, proof, plan, read, *, scope, manifest, pin, sealed_chunks,
+                         readback_chunks, seal_witness, read_witness, lifetime=None):
+    """R13: circular manifest projection with mandatory process scope.
+
+    No fallback to a sequential transport or v1/v2 proof. A matched claim
+    says nothing about the history before wrap or the authority of a source.
+    """
+    return _verify(current,proof,plan,read,scope,manifest,pin,sealed_chunks,readback_chunks,
+                   seal_witness,read_witness,lifetime,circular=True)
+
+
+def _verify(current, proof, plan, read, scope, manifest, pin, sealed_chunks,
+            readback_chunks, seal_witness, read_witness, lifetime, *, circular):
     def hold(reason):
         return dict(reason=reason,gate="HOLD_NOT_ARMABLE",accepted=False,source_proven=False,
                     qualified=False,qualified_bytes=None,arm=False,retry=False,authenticated=False,
@@ -135,15 +157,22 @@ def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chun
         before = current()
         if not _valid(before,proof):
             return hold("NO_CURRENT_SOURCE")
-        claim = _claim(before,proof,plan,read,scope,manifest,pin,seal_witness,read_witness,lifetime)
+        if circular and type(lifetime) is not ProcessLifetime:
+            return hold("PROCESS_SCOPE")
+        claim = _claim(before,proof,plan,read,scope,manifest,pin,seal_witness,read_witness,
+                       lifetime,circular=circular)
         if sys.platform not in ("win32","linux"):
             return hold("NO_BACKEND")
         verify = _cng if sys.platform=="win32" else _openssl
         if not verify(proof.public_xy,proof.signature_rs,claim):
             return hold("SIGNATURE")
-        result = join_container(plan,read,scope=scope,manifest=manifest,pin=pin,
-                                sealed_chunks=sealed_chunks,readback_chunks=readback_chunks,
-                                seal_witness=seal_witness,read_witness=read_witness,lifetime=lifetime)
+        compare = join_container
+        if circular:
+            from manifest_etl import join_manifest_projection
+            compare = join_manifest_projection
+        result = compare(plan,read,scope=scope,manifest=manifest,pin=pin,
+                         sealed_chunks=sealed_chunks,readback_chunks=readback_chunks,
+                         seal_witness=seal_witness,read_witness=read_witness,lifetime=lifetime)
         if result["reason"] != "SYNTHETIC_READ_PAIR_ONLY":
             return result
         after = current()
@@ -153,5 +182,5 @@ def join_signed(current, proof, plan, read, *, scope, manifest, pin, sealed_chun
         # Do not serialize port diagnostics, paths, or partial measurements.
         return hold("SOURCE_UNAVAILABLE")
     return dict(result,signature_verified=True,authority_proven=False,
-                source_profile="process_v2" if lifetime is not None else "v1",
+                source_profile="circular_process_v3" if circular else ("process_v2" if lifetime is not None else "v1"),
                 signature_backend="CNG" if sys.platform=="win32" else "OpenSSL")

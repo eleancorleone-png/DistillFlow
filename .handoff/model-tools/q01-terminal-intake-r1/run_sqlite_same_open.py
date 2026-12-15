@@ -148,9 +148,14 @@ def main(out):
             b"Q01_R9_REGISTERED_READER_D2_ONLY",
             b"Q01_R10_OWNER_LOCAL_DISPOSAL_ONLY",
             b"Q01_R11_FINAL_WINDOW_LOCAL_ONLY",
-            b"Q01_R12_BOUND_SELECTION_LOCAL_ONLY"], "fixture_output")
+            b"Q01_R12_BOUND_SELECTION_LOCAL_ONLY",
+            b"Q01_R13_SELECTED_CLOSURE_LOCAL_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               selected_read_through_close=True, sampling_exception_drained=True,
+               interrupt_held=True, lost_slot_drained=True, prior_revocation_veto=True,
+               prior_identity_veto=True, prior_expiry_veto=True,
+               selected_partial_drained=True, busy_reentry_denied=True,
                custody_swap_before_inspection_rejected=True,
                invalid_principal_before_registration=True,
                selected_factory=True, three_blob_parameters=True, selection_pin_retained=True,

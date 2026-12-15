@@ -296,7 +296,8 @@ int test_terminal(const df::q01::held_main& held) {
 
 namespace {
 enum class action {normal, outstanding, reenter, custody_swap, final_clock, final_revoked,
-                   final_epoch, final_reenter, close_hook, close_slot};
+                   final_epoch, final_reenter, close_hook, close_slot, lost_slot,
+                   throw_inspect, throw_finish, cancel_query, lost_close};
 struct caller_source : source_fixture {
     reader_owner** stable;
     action mode;
@@ -311,7 +312,7 @@ struct caller_source : source_fixture {
         }
         return 0;
     }
-    d2::sample sample_locked() noexcept {
+    d2::sample sample_locked() {
         if(reads==0){
             db=sqlite3_db_handle(row);
             if((mode==action::close_hook || mode==action::close_slot) &&
@@ -321,6 +322,11 @@ struct caller_source : source_fixture {
                !outside.prepare(sqlite3_db_handle(row),"SELECT tag FROM main.probe")) return {};
         }
         auto next=source_fixture::sample_locked();
+        if((mode==action::lost_slot && reads==2) ||
+           (mode==action::lost_close && reads==3)) *stable=nullptr;
+        if((mode==action::throw_inspect && reads==2) ||
+           (mode==action::throw_finish && reads==3)) throw mode;
+        if(mode==action::cancel_query && reads==2) sqlite3_interrupt(db);
         if(mode==action::final_clock){
             // Cut 3 is newer than the original floor but older than cut 2.
             next.qpc=prior.qpc+(reads==3 ? 1 : reads);
@@ -533,5 +539,58 @@ int test_reader_owner(){
     if(!exercise(sample_case::zero_attempt)) return 99;
     if(!exercise(sample_case::zero_keyset)) return 100;
     if(!exercise(sample_case::mode_one)) return 101;
+    if(!check(sql_read,action::lost_slot,fault::none,result::hold)) return 102;
+    if(!check(sql_read,action::throw_inspect,fault::none,result::hold)) return 103;
+    if(!close_check(action::throw_finish,3)) return 104;
+    if(!check(sql_read,action::cancel_query,fault::none,result::hold)) return 105;
+    // The integrated owner returns no intermediate observation. Use the
+    // existing selected table, real read lock and original byte vectors.
+    const auto call=[&](const char* table,action mode,int expected_reads,
+                        disposal expected_close,fault prior_error=fault::none){
+        ++req.generation;
+        req.projection=nullptr;
+        d2::sample prior{};
+        if(!make_floor(prior,req.generation)) return false;
+        auto layout=originals;
+        layout.table=table;
+        const terminal_selection target{layout,prior.held,prior.principal};
+        if(prior_error==fault::floor_revoked) prior.status=d2::sample::ledger_state::revoked;
+        if(prior_error==fault::principal_changed) ++prior.principal.attempt[0];
+        if(prior_error==fault::expired) prior.tick=prior.held.frozen.until_tick;
+        statement outside;
+        caller_source source{{&lease,&controller,nullptr,prior,fault::none},&slot,mode,outside};
+        const auto invoke=[&]{
+            return reader_owner::read_selected_local(slot,req,lease,&controller,source,target,prior);
+        };
+        const auto end=invoke();
+        const auto wanted=expected_close==disposal::local_closed ? result::consistent_only : result::hold;
+        if(end.resources!=expected_close || end.through_close!=wanted ||
+           source.reads!=expected_reads || source.row) return false;
+        if(expected_close==disposal::busy_retained){
+            if(!slot || !outside.value || !sqlite3_vfs_find(read_vfs::label)) return false;
+            auto* const identity=slot;
+            const auto denied=invoke();
+            if(denied.resources!=disposal::drain_only || denied.through_close!=result::hold ||
+               slot!=identity || source.reads!=expected_reads || !outside.close() ||
+               reader_owner::dispose(slot)!=disposal::local_closed_after_hold) return false;
+        }
+        return !slot && !sqlite3_vfs_find(read_vfs::label) && sqlite3_vfs_find(nullptr)==default_vfs;
+    };
+    constexpr auto drained=disposal::local_closed_after_hold;
+    if(!call("picked",action::normal,4,disposal::local_closed)) return 106;
+    if(!call("picked",action::normal,0,disposal::absent,fault::floor_revoked)) return 107;
+    if(!call("picked",action::normal,0,disposal::absent,fault::principal_changed)) return 118;
+    if(!call("picked",action::normal,0,disposal::absent,fault::expired)) return 119;
+    if(!call("missing_table",action::normal,0,drained)) return 108;
+    if(!call("duplicate_pick",action::normal,2,drained)) return 109;
+    if(!call("picked",action::throw_inspect,2,drained)) return 110;
+    if(!call("picked",action::throw_finish,3,drained)) return 111;
+    if(!call("picked",action::outstanding,4,disposal::busy_retained)) return 112;
+    if(!call("picked",action::lost_slot,2,drained)) return 113;
+    if(!call("picked",action::cancel_query,2,drained)) return 114;
+    if(!call("picked",action::final_epoch,3,drained)) return 115;
+    if(!call("picked",action::lost_close,3,drained)) return 117;
+    // Confirm a distinct fixture generation can acquire after all refusals.
+    if(!call("picked",action::normal,4,disposal::local_closed)) return 116;
     return 0;
 }

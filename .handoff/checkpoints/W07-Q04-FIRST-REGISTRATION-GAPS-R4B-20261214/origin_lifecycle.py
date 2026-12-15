@@ -10,6 +10,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
+import multiprocessing as mp
 import re
 from threading import Lock
 from typing import Protocol
@@ -30,6 +31,19 @@ class Head:
     generation: int
     head: str
     digest: str
+
+
+@dataclass(frozen=True, slots=True, repr=False)
+class Publication:
+    """Host-retained binding, never deserialized from a producer reply.
+
+    Borrow the exact local spawn child and pre-publication cut + head.
+    The host owns launch, cancellation and close. A process exit does not
+    prove a commit, an attempt outcome, a trust role or authorization.
+    """
+    child: object
+    cut: r8.join.Cut
+    first: Head
 
 
 class Current(Protocol):
@@ -121,7 +135,14 @@ class _Session:
         self.first = pin
         return tuple(r9.Origin(a,d,later=_Later(self,i)) for i,(a,d) in enumerate(self.initial))
 
-    def sealed(self, first):
+    def _observe_head(self, expected):
+        self.sample()
+        pin = self.latest.read()
+        _pin(self.config, pin, expected.generation)
+        _require(pin == expected)
+        self.sample()
+
+    def sealed(self, first, *, allow_before=False):
         # Lost response after an external publisher appended both phases.
         # Read the already sealed pair, never ask it for another challenge.
         challenge = self.trust.confirm_challenge
@@ -129,6 +150,20 @@ class _Session:
         before = _pin(self.config,first,1)
         self.sample()
         second = self.latest.read()
+        if allow_before and type(second) is Head and second.generation == 1:
+            # No second detached pin: distinguish the intact four-store
+            # v1 inventory from a torn publication. No signatures, #17
+            # readiness, negative history or current grant inferred here.
+            _pin(self.config,second,1)
+            _require(second == first)
+            with ExitStack() as reads:
+                rows = reads.enter_context(r8._snapshot(before,{first.digest},p.SIZE))
+                self.initial = self.decode(before,rows[first.digest],self.current.challenge)
+                self.first = first
+                for a,digest in self.initial:
+                    reads.enter_context(r8._snapshot(a,{digest},r9.LIMIT))
+                self._observe_head(first)
+            return tuple(r9.Origin(a,d) for a,d in self.initial)
         after = _pin(self.config,second,2)
         with r8._snapshot(after,{first.digest,second.digest},p.SIZE,
                           retained=(before,first.digest)) as rows:
@@ -164,11 +199,7 @@ class _Session:
             for (old,first),(archive,last) in zip(self.initial,self.final):
                 stack.enter_context(r8._snapshot(archive, {first,last}, r9.LIMIT,
                                                  retained=(old,first)))
-            self.sample()
-            pin = self.latest.read()
-            _pin(self.config, pin, 2)
-            _require(pin == self.second)
-            self.sample()
+            self._observe_head(self.second)
 
 
 class Supervisor:
@@ -195,8 +226,21 @@ class Supervisor:
         return self._compare(True,first,packet,common,descriptor,expected,pins,readiness,
                              records,current,archive,originals)
 
+    def inspect_exit(self, packet, common, descriptor, expected, *, pins, readiness,
+                     records, current, archive, originals, publication: Publication):
+        """Nonblocking, single-use reconciliation after a synthetic publisher.
+
+        No PID lookup, termination, second challenge, enrollment or retry.
+        A missing/active child permits no store reads. An exited child,
+        including a zero exit, still needs independent retained pins.
+        """
+        observed = {"publisher_exit":"UNOBSERVED"}
+        row = self._compare(True,None,packet,common,descriptor,expected,pins,readiness,
+                            records,current,archive,originals,exit_probe=(publication,observed))
+        return dict(row,**observed)
+
     def _compare(self, restart, first, packet, common, descriptor, expected, pins,
-                 readiness, records, current, archive, originals):
+                 readiness, records, current, archive, originals, *, exit_probe=None):
         if not self._once.acquire(blocking=False):
             return held("HOLD_SESSION_CLOSED")
         try:
@@ -211,10 +255,28 @@ class Supervisor:
             _require(type(trust) is r9.Trust and type(channels) is tuple and len(channels) == len(r9.ROLES)
                      and r8.join._valid(current)
                      and current.context == r8.join.fixture_context(packet,pins,readiness,records))
+            if exit_probe is not None:
+                pub, observed = exit_probe
+                if (type(pub) is not Publication or not r8.join._valid(pub.cut)
+                        or pub.cut != current or type(pub.first) is not Head
+                        or type(pub.child) is not mp.get_context("spawn").Process):
+                    return held("HOLD_PUBLISHER_UNKNOWN")
+                try:
+                    pub.child.join(0)
+                    code = pub.child.exitcode
+                except (AssertionError, ValueError, OSError, AttributeError):
+                    return held("HOLD_PUBLISHER_UNKNOWN")
+                if code is None:
+                    observed["publisher_exit"] = "PENDING"
+                    return held("HOLD_PUBLISHER_PENDING")
+                if type(code) is not int:
+                    return held("HOLD_PUBLISHER_UNKNOWN")
+                observed["publisher_exit"] = "NORMAL" if code == 0 else "ABNORMAL"
+                first = pub.first
             clock_id = dict(zip(r8.join.ready.FIELDS,readiness))["clock"]
             run = _Session(config,latest,channels,trust,clock,clock_id,current,(pins.not_before,pins.expires))
             if restart:
-                origins = run.sealed(first)
+                origins = run.sealed(first,allow_before=exit_probe is not None)
             else:
                 _require(callable(getattr(trust.confirm_challenge,"read",None)))
                 origins = run.open()
@@ -225,6 +287,8 @@ class Supervisor:
             stores = (archive,*(o.archive for o in originals),run.first,*(o.archive for o in origins))
             _require(len({a.identity for a in stores}) == 9
                      and len({(a.device,a.inode) for a in stores}) == 9)
+            if exit_probe is not None and run.second is None:
+                return held("HOLD_PUBLISHER_PREFIX_ONLY")
             with ExitStack() as reads:
                 result = r9.compare(packet,common,descriptor,expected,pins=pins,readiness=readiness,
                                     records=records,current=current,archive=archive,originals=originals,

@@ -40,9 +40,9 @@ def verify_public(archive):
                 payload_values_exported=False,fixture_url=URL)
 
 
-def target():
+def target(*, items=None):
     from test_etl_container import packet, SOURCE
-    f = packet(SOURCE[3072:])
+    f = packet(SOURCE[3072:],process_items=items)
     b = bytearray(f["sealed_chunks"][0])
     tail, = unpack_from("<I",b,48)
     pack_into("<I",b,136,0x08000002)
@@ -142,6 +142,107 @@ class Fixture(unittest.TestCase):
         f = target()
         f["read"] = f["read"]._replace(returned_data=b"X"*1024)
         self.assertEqual(join_manifest_projection(**f)["reason"],"RETURNED_RANGE")
+
+
+
+# R13 disposable public vector, generated off-line on the fixture only. No
+# signing material kept. Event extension headers are written by fixed offsets;
+# only the 1->0 item framing is also present in the public TraceLogging test.
+# No public Kernel-File sample is asserted. These remain synthetic identities.
+# https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header_extended_data_item
+# https://github.com/microsoft/Tx/blob/master/Generated/Microsoft_Windows_Kernel_File.cs
+def linked():
+    from test_process_lifetime import ITEM
+    from test_signed_source import ITEM as related
+    first = pack("<HHHH",24,1,1,16)+bytes(16)+ITEM
+    second = pack("<HHHH",16,13,1,8)+ITEM[8:]+related
+    return first, second
+
+
+def scoped_target(items):
+    from test_etl_container import TICK
+    from test_process_lifetime import KEY
+    from source_join import ProcessLifetime
+    f = target(items=items)
+    f["lifetime"] = ProcessLifetime(json.loads(f["pin"])["boot"],42,KEY,TICK,TICK+3)
+    return f
+
+
+class SignedManifest(unittest.TestCase):
+    def setUp(self):
+        from signed_source import Current, Proof
+        pub = bytes.fromhex("063f725db3eea70bd21da5debebcf5b066bf34242b5d987ce5bad6b37f6c8da8"
+                            "ab1442ecb67a0a8501bb0864eb772093d37a77ea1d3cec0c2ae2f7b85cea8a3c")
+        sig = bytes.fromhex("ce2f4e0b6cc783f7478de7252e2cbc2a480101293abece31677780e4373ecca3"
+                            "5dd46ab55f32d6a6f0aae83718464620d362970e68d73e38117294c9dd9747fa")
+        self.active = Current("f550f6dd2e302ecebfddc3ae2d42de0fc47737dfc1bff799cbd80bc057f38e71",
+                              13,b"Y"*32,150,True)
+        self.proof = Proof(pub,sig,100,200)
+        self.f = scoped_target(linked())
+
+    def verify(self, **changes):
+        from signed_source import join_signed_manifest
+        return join_signed_manifest(lambda:self.active,self.proof,**(self.f|changes))
+
+    def deny(self,r,why):
+        self.assertEqual(r["reason"],why)
+        self.assertEqual((r["gate"],r["stopEffect"]),("HOLD_NOT_ARMABLE","UNVERIFIED"))
+        self.assertNotIn("observed_bytes",r)
+        self.assertFalse(r.get("signature_verified"))
+        for k in ("authenticated","accepted","source_proven","arm","retry","qualified","actual_etl_read"):
+            self.assertIs(r[k],False)
+
+    def test_signed_two_items_both_orders_and_split_headers(self):
+        raw = self.f["sealed_chunks"][0]
+        r = self.verify(sealed_chunks=(raw[:4253],raw[4253:4273],raw[4273:]),
+                        readback_chunks=(raw[:4419],raw[4419:]))
+        self.assertEqual((r["reason"],r["observed_bytes"],r["source_profile"]),
+                         ("SYNTHETIC_READ_PAIR_ONLY",1024,"circular_process_v3"))
+        self.assertEqual(r["signature_backend"],"CNG" if sys.platform=="win32" else "OpenSSL")
+        self.assertTrue(r["signature_verified"] and r["process_window_matched"])
+        self.assertEqual(r["event_stream"],"1d3ca32db753f0f4a91b3b30c912e9b2dca9097892936785e549705cd7c0c399")
+        self.assertFalse(r["accepted"] or r["authority_proven"] or r["source_proven"]
+                         or r["wrap_history_proven"] or r["actual_etl_read"])
+        self.assertEqual(r["gate"],"HOLD_NOT_ARMABLE")
+
+    def test_original_profiles_and_no_missing_scope_fallback(self):
+        from signed_source import join_signed,join_signed_manifest
+        from test_process_lifetime import ACTIVE,PROOF,specimen
+        from test_etl_container import SOURCE,packet
+        from etl_container import join_container
+        self.deny(join_signed(lambda:self.active,self.proof,**self.f),"SIGNATURE")
+        self.deny(join_signed_manifest(lambda:ACTIVE,PROOF,**specimen(SOURCE[3072:])),"SIGNATURE")
+        self.deny(join_container(**packet(SOURCE[3072:],process_items=linked())),"EVENT_HEADER")
+        self.deny(self.verify(lifetime=None),"PROCESS_SCOPE")
+        self.deny(self.verify(lifetime=self.f["lifetime"]._replace(first_tick=0)),"SIGNATURE")
+
+    def test_all_boundaries_and_key_not_activity(self):
+        a,b = linked()
+        for i,at in ((0,0),(0,2),(0,4),(0,5),(0,6),(0,24),(0,26),(0,28),(0,29),(0,30),
+                     (1,0),(1,2),(1,4),(1,5),(1,6),(1,16),(1,18),(1,20),(1,21),(1,22)):
+            items = [bytearray(a),bytearray(b)]
+            items[i][at] ^= 1
+            f = scoped_target(tuple(map(bytes,items)))
+            # Clearing the first linkage bit describes one valid item,
+            # leaving an oversized UserData span, never a partial match.
+            self.deny(join_manifest_projection(**f),"PAYLOAD_WIDTH" if at==4 else "EVENT_HEADER")
+        for k,why in ((0,"EMPTY_PROCESS_KEY"),(13,"PROCESS_IDENTITY")):
+            f = scoped_target((a,b[:8]+pack("<Q",k)+b[16:]))
+            self.deny(join_manifest_projection(**f),why)
+        self.deny(join_manifest_projection(**(self.f|dict(lifetime=None))),"UNBOUND_PROCESS")
+
+    def test_full_bytes_and_late_current_port(self):
+        from signed_source import join_signed_manifest
+        a,b = linked()
+        changed = scoped_target((a[:8]+b"X"+a[9:],b))
+        before = join_manifest_projection(**self.f)
+        after = join_manifest_projection(**changed)
+        self.assertNotEqual(before["event_stream"],after["event_stream"])
+        self.deny(self.verify(**changed),"SIGNATURE")
+        self.deny(self.verify(readback_chunks=changed["readback_chunks"]),"FILE_MISMATCH")
+        self.deny(self.verify(sealed_chunks=changed["sealed_chunks"]),"FILE_DIGEST")
+        port = iter((self.active,self.active._replace(enabled=False)))
+        self.deny(join_signed_manifest(port.__next__,self.proof,**self.f),"CHANGED_SOURCE")
 
 
 if __name__=="__main__":

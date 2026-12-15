@@ -73,7 +73,9 @@ def _project(raw, plan, scope):
 
 def join_manifest_projection(plan, read, **inputs):
     """Opt-in only. R8/9/10 signed-source entry points remain unchanged."""
-    result = _join(_project,plan,read,**inputs)
+    # Only the full, opt-in circular manifest transport can supply the
+    # linked-item profile. Keys must still match both event windows.
+    result = _join(_project,plan,read,_manifest_chain=True,**inputs)
     if result["reason"] == "SYNTHETIC_READ_PAIR_ONLY":
         result.update(container="bounded_circular_manifest",wrap_history_proven=False)
     return result

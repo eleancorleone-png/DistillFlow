@@ -4,6 +4,8 @@ from dataclasses import asdict, replace
 from hashlib import sha256
 import json
 import multiprocessing as mp
+import os
+from types import SimpleNamespace
 from pathlib import Path
 import sqlite3
 import sys
@@ -89,6 +91,28 @@ def inspect_in_new_process(first, second, inputs, config, channels, clock_id, tx
         result = supervisor.inspect_sealed(**inputs,first=first)
         tx.send((result,latest.reads,checked.call_count,write.call_count,effect.call_count,
                  supervisor.compare(**inputs)))
+
+
+def publish_in_child(state, mode, pipe):
+    """Synthetic append-only publisher. Crash strictly after known commits."""
+    with pipe:
+        if not pipe.poll(25) or pipe.recv() != "publish-fixture":
+            raise RuntimeError("missing fixture start")
+        if mode == "prefix":
+            os._exit(37)
+        if mode == "partial":
+            append(state.channels[0],state.raw[0][1])
+            os._exit(38)
+        if mode == "cancel":
+            return
+        Host.publish(state,1)
+        if mode == "lost_head":
+            os._exit(39)
+        # Simulated transfer to the holder of the detached synthetic pin;
+        # not a protected checkpoint authority or a completion response.
+        pipe.send(state.pin)
+        if mode == "lost_reply":
+            os._exit(40)
 
 
 class Lifecycle(unittest.TestCase):
@@ -353,6 +377,101 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(inspect(),api.held("HOLD_ORIGINAL_READBACK_ONLY"))
             db.assert_not_called()
         self.assertEqual((host.reads,host.challenges),(1,0))
+
+    def _publication(self, host, mode):
+        ctx = mp.get_context("spawn")
+        state = SimpleNamespace(inputs={"current":host.inputs["current"]},pin=host.pin,
+                                config=host.config,channels=host.channels,raw=host.raw,
+                                change=None,clock=kat.Clock(host.clock.ref))
+        parent,child = ctx.Pipe()
+        worker = ctx.Process(target=publish_in_child,args=(state,mode,child))
+        pub = api.Publication(worker,host.inputs["current"],host.pin)
+        def cleanup():
+            parent.close()
+            child.close()
+            if worker.is_alive():
+                worker.kill()
+                worker.join(5)
+            worker.close()
+        self.addCleanup(cleanup)
+        worker.start()
+        child.close()
+        with patch.object(Store,"_db") as db:
+            self._exit_check(host,pub,"PENDING","HOLD_PUBLISHER_PENDING")
+            db.assert_not_called()
+        parent.send("publish-fixture")
+        if mode in ("complete","lost_reply"):
+            self.assertTrue(parent.poll(25))
+            host.pin = parent.recv()
+        worker.join(25)
+        self.assertEqual(worker.exitcode,{"prefix":37,"partial":38,"lost_head":39,
+                                         "lost_reply":40,"cancel":0,"complete":0}[mode])
+        return pub
+
+    def _exit_check(self, host, pub, observed, reason, signatures=0):
+        root = host.config.root.parent
+        def snapshot():
+            return {p:sha256(p.read_bytes()).digest() for p in root.rglob("*") if p.is_file()}
+        before = snapshot()
+        check = api.Supervisor(**dict(host.fixed,trust=kat.TRUST))
+        with patch.object(Store,"put") as write, patch.object(api.r8.join.issuer,"consume") as effect, \
+                patch.object(api.r9,"_verify",wraps=api.r9._verify) as verified:
+            row = check.inspect_exit(**host.inputs,publication=pub)
+            self.assertEqual(row,dict(api.held(reason),publisher_exit=observed))
+            self.assertEqual(check.compare(**host.inputs),api.held("HOLD_SESSION_CLOSED"))
+            self.assertEqual(verified.call_count,signatures)
+            write.assert_not_called()
+            effect.assert_not_called()
+        self.assertEqual(snapshot(),before)
+        self.assertEqual(host.challenges,0)
+
+    def test_process_exit_does_not_select_or_grant_a_sealed_result(self):
+        for mode,exit_state in (("complete","NORMAL"),("lost_reply","ABNORMAL")):
+            with self.subTest(mode=mode):
+                host = self.sample()
+                pub = self._publication(host,mode)
+                self._exit_check(host,pub,exit_state,"HOLD_SEALED_READBACK_ONLY",6)
+                self.assertEqual(host.reads,2)
+
+    def test_clean_cancel_and_crash_leave_before_inventory_only(self):
+        for mode,exit_state in (("cancel","NORMAL"),("prefix","ABNORMAL")):
+            with self.subTest(mode=mode):
+                host = self.sample()
+                pub = self._publication(host,mode)
+                self._exit_check(host,pub,exit_state,"HOLD_PUBLISHER_PREFIX_ONLY")
+                self.assertEqual(host.reads,2)
+                # No reuse of a detached head that changes during recovery.
+                original = host.read
+                def changed():
+                    pin = original()
+                    return replace(pin,digest="d"*64) if host.reads == 4 else pin
+                host.read = changed
+                self._exit_check(host,pub,exit_state,"HOLD_ORIGIN_LIFECYCLE")
+                self.assertEqual(host.reads,4)
+
+    def test_abrupt_partial_or_unpinned_seal_cannot_be_repaired(self):
+        for mode in ("partial","lost_head"):
+            with self.subTest(mode=mode):
+                host = self.sample()
+                pub = self._publication(host,mode)
+                self._exit_check(host,pub,"ABNORMAL","HOLD_ORIGIN_LIFECYCLE")
+                self.assertEqual(host.reads,1)
+                self.assertEqual(host.config.checkpoint()["generation"],1 if mode=="partial" else 2)
+                self.assertEqual([s.checkpoint()["generation"] for s in host.channels],
+                                 [2,1,1] if mode=="partial" else [2,2,2])
+
+    def test_unknown_history_unstarted_child_or_foreign_cut_no_store_access(self):
+        host = self.sample()
+        child = mp.get_context("spawn").Process()
+        self.addCleanup(child.close)
+        pub = api.Publication(child,host.inputs["current"],host.pin)
+        with patch.object(Store,"_db") as db:
+            for wrong in (pub, replace(pub,child=1),replace(pub,cut=replace(pub.cut,challenge="e"*64))):
+                self._exit_check(host,wrong,"UNOBSERVED","HOLD_PUBLISHER_UNKNOWN")
+            host.inputs["expected"] = replace(host.inputs["expected"],history_state="UNKNOWN")
+            self._exit_check(host,pub,"UNOBSERVED","HOLD_ORIGINAL_READBACK_ONLY")
+            db.assert_not_called()
+        self.assertEqual(host.reads,0)
 
     def test_unknown_never_starts_host(self):
         host = self.sample()

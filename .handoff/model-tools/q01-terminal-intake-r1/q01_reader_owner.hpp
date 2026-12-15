@@ -219,7 +219,8 @@ private:
             else verdict=hold;
             // No second candidate for this projection. SQLITE_BUSY, errors,
             // or an extra (even byte-identical) row can never count as DONE.
-            if(verdict!=hold && (interrupted || sqlite3_step(row)!=SQLITE_DONE ||
+            if(verdict!=hold && (interrupted || *slot!=this ||
+               sqlite3_is_interrupted(pin.connection) || sqlite3_step(row)!=SQLITE_DONE ||
                observe_held_main(pin,pin.connection,pin.open_generation)==observation::hold))
                 verdict=hold;
         }
@@ -228,6 +229,10 @@ private:
         sqlite3_mutex_leave(mutex);
         if(rc!=SQLITE_OK || interrupted || *slot!=this || lease.source.custody!=original_custody)
             verdict=hold;
+        // A sampling failure can clear the stable caller variable, including
+        // during finalize. Keep the original owner reachable for drain only;
+        // never overwrite a replacement or turn a lost position into success.
+        if(!*slot) *slot=this;
         status=verdict==hold ? stage::held : stage::observed;
         return verdict;
     }
@@ -266,6 +271,7 @@ public:
         };
         const auto continuous=[&]{
             return from==p && !p->interrupted && same_holder() &&
+                   !sqlite3_is_interrupted(p->pin.connection) &&
                    observe_held_main(p->pin,p->pin.connection,p->pin.open_generation)!=observation::hold;
         };
         auto result=hold;
@@ -273,10 +279,10 @@ public:
         sqlite3_mutex_enter(mutex);
         if(continuous()){
             const auto& floor=p->observed_end;
-            const auto before=source.sample_locked();
+            const auto before=detail::sample_or_hold(source);
             if(continuous() && d2::compare_held_window(floor.held,floor.principal,floor,before,before)
                     ==d2::result::consistent_only){
-                const auto after=source.sample_locked();
+                const auto after=detail::sample_or_hold(source);
                 if(continuous())
                     result=d2::compare_held_window(floor.held,floor.principal,floor,before,after);
             }
@@ -292,6 +298,40 @@ public:
         const auto outcome=dispose(from); // may delete p
         if(outcome!=disposal::local_closed || !same_holder()) result=hold;
         return {outcome,result};
+    }
+
+    // One local terminal read for an already authorized caller. No SQL
+    // override, fallback query, dispatch, historical replay or release.
+    // The caller owns the stable slot through return AND any BUSY drain.
+    // The external consumption cut is an input, not a claim of authority.
+    // Do not expose an intermediate match before the same-open close cuts.
+    template<class Lease,class Controller,class Source>
+    [[nodiscard]] static local_closure read_selected_local(
+            reader_owner*& into,const read_request& req,Lease& lease,
+            Controller* controller,Source& source,const terminal_selection& target,
+            const d2::sample& prior) noexcept {
+        constexpr auto hold=d2::result::hold;
+        // Never drain or read an old attempt on behalf of a new request.
+        if(into) return {disposal::drain_only,hold};
+        if(!controller || !lease.source.custody || source.row ||
+           source.controller!=controller || source.lease!=&lease || req.projection ||
+           // Veto only: compare the retained cut against itself. This is
+           // neither a fresh sample nor evidence of continuity across opens.
+           d2::compare_held_window(target.binding,target.principal,prior,prior,prior)
+               !=d2::result::consistent_only) return {disposal::absent,hold};
+        const auto floor=prior;
+        if(!acquire_selected(into,req,lease,controller,target))
+            return {dispose(into),hold}; // includes partial registration/open
+        auto* const original=into;
+        const auto observed=original->inspect_selected(lease,controller,source,floor);
+        if(into!=original) return {disposal::wrong_owner,hold};
+        if(observed==hold) return {dispose(into),hold};
+        const auto closed=finish_local(into,lease,controller,source);
+        // A final cut can clear the stable slot. finish_local then restores
+        // this *same* owner in held state; never dispose a replacement.
+        if(closed.resources==disposal::wrong_owner && into==original &&
+           original->status==stage::held) return {dispose(into),hold};
+        return closed;
     }
 
     // Plain disposal reports ONLY resource state, never a D2 closure.

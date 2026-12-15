@@ -31,7 +31,7 @@ def _chunks(source):
         raise ValueError("INPUT_FAILURE") from None
 
 
-def _decode(chunks, witness):
+def _decode(chunks, witness, manifest_chain=False):
     if (type(witness) is not Witness or type(witness.delivery) is not tuple
             or len(witness.delivery) != 2
             or any(type(v) is not int or not 0 <= v < MAX_BYTES for v in witness.delivery)
@@ -60,7 +60,8 @@ def _decode(chunks, witness):
                 needed = size
                 break
             # The whole declared buffer, including unfilled tail, must exist.
-            rows = _walk_buffer(raw, len(layout), pos, _BUFFER.size, filled, 2-len(by_offset))
+            rows = _walk_buffer(raw, len(layout), pos, _BUFFER.size, filled, 2-len(by_offset),
+                                manifest_chain=manifest_chain)
             for span, descriptor, _, _, start, _ in rows:
                 if descriptor not in LAYOUT:
                     raise ValueError("UNSUPPORTED_EVENT")
@@ -78,13 +79,13 @@ def _decode(chunks, witness):
 
 
 def join_buffer_streams(plan, read, *, manifest, pin, sealed_chunks, readback_chunks,
-                        seal_witness, read_witness, lifetime=None):
+                        seal_witness, read_witness, lifetime=None, _manifest_chain=False):
     """Derive both projections, then apply the R6 byte, stream and source checks."""
     try:
         side = "SEAL"
-        a, la, ea = _decode(sealed_chunks, seal_witness)
+        a, la, ea = _decode(sealed_chunks, seal_witness, _manifest_chain)
         side = "READBACK"
-        b, lb, eb = _decode(readback_chunks, read_witness)
+        b, lb, eb = _decode(readback_chunks, read_witness, _manifest_chain)
     except ValueError as exc:
         return dict(reason=str(exc), side=side, gate="HOLD_NOT_ARMABLE", accepted=False,
                     stopEffect="UNVERIFIED", authenticated=False, retry=False, arm=False,
@@ -94,7 +95,7 @@ def join_buffer_streams(plan, read, *, manifest, pin, sealed_chunks, readback_ch
                           seal_layout=la, read_layout=lb, seal_events=ea, read_events=eb,
                           seal_digest=seal_witness.buffer_sha256, read_digest=read_witness.buffer_sha256,
                           seal_event_digest=seal_witness.event_sha256, read_event_digest=read_witness.event_sha256,
-                          lifetime=lifetime)
+                          lifetime=lifetime, _manifest_chain=_manifest_chain)
     if out["reason"] == "SYNTHETIC_READ_PAIR_ONLY":
         out.update(projection="two_chunk_streams", buffer_count=len(la), stream_bytes=len(a))
     return out
