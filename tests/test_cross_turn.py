@@ -208,6 +208,23 @@ class CrossTurnTests(unittest.TestCase):
                 self.assertNotIn("attempts", result["usage_evidence"])
                 network.assert_not_called()
 
+    def test_reconstructed_model_and_limit_must_match_report_metadata(self):
+        prepared = self.plan(self.session())
+        with patch("distillflow.deepseek._request", side_effect=self.fake), patch(
+                "distillflow.deepseek._key", return_value="fixture"):
+            original = prepared.send(self.provider, attempt_key="settings-drift", public_data=True,
+                expected_request_sha256=prepared.preview.request_sha256)["receipt"]
+        for key, changed in (("model", "deepseek-pro"), ("max_tokens", original["max_tokens"] + 1)):
+            with self.subTest(key=key), patch.object(DeepSeek, "reconcile",
+                    return_value=dict(original, **{key: changed})), patch(
+                    "distillflow.context_evidence.reconcile_usage") as ledger:
+                result = prepared.reconcile_context(self.provider, attempt_id=original["attempt_id"])
+                self.assertTrue(result["context_evidence_complete"])
+                self.assertFalse(result["complete"])
+                self.assertEqual(result["usage_evidence"]["reason"], "RECONSTRUCTED_SETTINGS_MISMATCH")
+                self.assertIsNone(result["usage_evidence"]["totals"])
+                ledger.assert_not_called()
+
     def test_valid_authority_binds_exact_wire_to_r38_after_dispatch(self):
         prepared = self.plan(self.session())
         with patch("distillflow.deepseek._request", side_effect=self.fake), patch(

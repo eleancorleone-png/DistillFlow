@@ -141,7 +141,14 @@ def reconcile_context(provider, view, *, attempt_id, task, selection, model="dee
             "authorized_dispatch":False,"unselected_sources":"UNKNOWN"}
     if not with_usage:
         return result
-    usage, bound = usage_evidence(provider, attempt_id, stored)
+    if (stored.get("model") != model or type(stored.get("max_tokens")) is not int
+            or stored["max_tokens"] != max_tokens):
+        usage = dict(status="HOLD", complete=False, reason="RECONSTRUCTED_SETTINGS_MISMATCH",
+                     totals=None, tariff_cny=None, actual_bill_cny=None,
+                     authorized_dispatch=False)
+        bound = False
+    else:
+        usage, bound = usage_evidence(provider, attempt_id, stored)
     status = ("HOLD_USAGE_RECONCILIATION" if result["complete"] and not bound
               else result["status"])
     return dict(result, status=status, complete=result["complete"] and bound,
