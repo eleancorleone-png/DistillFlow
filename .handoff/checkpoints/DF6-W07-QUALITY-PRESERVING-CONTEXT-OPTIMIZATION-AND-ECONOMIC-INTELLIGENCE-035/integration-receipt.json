@@ -1,0 +1,164 @@
+{
+  "task": "DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035",
+  "status": "BOUNDED_PYTHON_CONTEXT_ADVICE_AND_QUALITY_ACCEPTED_ECONOMICS_OPEN",
+  "archive_parent": "306a1f9c6a26a229f65faeac69536766f95d7e06",
+  "product": {
+    "sha": "c427d8ae28d679c74471da2d895625ffeecea28b",
+    "tree": "83af5d0c55f7c117d54f991409db0956700fabcb",
+    "paths": 13,
+    "branch": "personal/w07-python-economics-r35-product",
+    "baseline": "ff33e90448da21339a159c1da1ad45283d44c29b",
+    "selected_files_sha256": {
+      "distillflow/deepseek.py": "8811332c9d7640730336d147700980cb0a039bad6377a1a1eccd379a7f2a2ad7",
+      "distillflow/python_selection.py": "e5f909921532b6029f100b6fa1ac40c542241352bb0d4528f10a69d465caacbf",
+      "distillflow/economic_routing.py": "ebb628e840ac3f8d65f9ff14ee7b2485cbc7f6bd2a6dff1d783215d9af89b983",
+      "distillflow/python_workflow.py": "dacfe120dfed37433bca9805b14af559e44b0e672503bb4533fc9ca1d746045d",
+      "benchmarks/r35_holdout.py": "1062965a5e519dd38af3b28f0afb05ddeeb24c63d95f1473398ba3b568d21284",
+      "benchmarks/r35_live.py": "7bb8a5ba3c087fe84d088992937c833bfeea783b0dbd4df7c861e62e1f00884d",
+      "benchmarks/r35_report.py": "f4d846bd92906254c194274259a620ef533a19bd1c4844ddc8d7362f3a42e278",
+      "tests/test_deepseek.py": "9e5ba43d5923cd0120ce9f6bdad5fd3f16f2af61df45766048f95a9360aa62d0",
+      "tests/test_python_selection.py": "753a4e27ef3b462f9316ff00f3deb8a5985d6eb71476c5c6aca263e3d93ad775",
+      "tests/test_economic_routing.py": "a0c4e30f8e1b90cf4ae40f75f95ece82d1fa1720e68351033acb4fae11da4f11",
+      "tests/test_r35_holdout.py": "0c89c40ab7d7aaba971c2319cc936fc78370ef1d2556f5b57f86ffb08e1b0b45",
+      "tests/test_python_workflow.py": "b6e2b15451dea5f4ddf1ccefb02b71d88553bdd2833bb3bfdc1b9b65a47f5e80",
+      "tests/test_r35_report.py": "bc7f8934c8178cf9f49a396d9212560f463e57f108222928656087c0f6fc19e2"
+    }
+  },
+  "release_scope": {
+    "contract": "DF.W07.PYTHON-CONTEXT-ADVICE/1.0_SCOPED",
+    "formal_pass": [
+      "flat approved Windows Python selector / fail-safe route advice",
+      "4/4 fixed held-out coding pairs and cloud meters"
+    ],
+    "not_pass": [
+      "general programming quality",
+      "actual economic gain/bill",
+      "interactive multiround",
+      "production",
+      "W07/V1"
+    ]
+  },
+  "experiment": {
+    "model": "deepseek-flash",
+    "provider_weight_pin": false,
+    "matching_fingerprint_projection": true,
+    "thinking": true,
+    "ordered_AB_BA": true,
+    "preregistered": {
+      "first": "2a69ae4650d92bace44b4e710fed1e134862d11118f540e9bdeb87a29393d7a5",
+      "final": "1728c753138133283ff4e6bc5e6ef61fbce8cfe1051caa6b0735d98ddce3dd30",
+      "case_task_prompt_order_and_grading_unchanged": true,
+      "pre_send_attempts": 0
+    },
+    "sends": 8,
+    "completed": 8,
+    "graded_passes": 8,
+    "total_pairs": 4,
+    "quality_qualified_pairs": 4,
+    "total_tokens_original": 4442,
+    "total_tokens_optimized": 3111,
+    "saved": 1331,
+    "reduction_percent": "29.96",
+    "input_original": 2567,
+    "input_optimized": 1223,
+    "output_original": 1875,
+    "output_optimized": 1888,
+    "reasoning_subset_original": 1747,
+    "reasoning_subset_optimized": 1760,
+    "cached_input_original": 1280,
+    "cached_input_optimized": 0,
+    "scope": "held-out synthetic Python projects, real model; history replay fixture, not interactive conversation",
+    "economic_routes": {
+      "dispatch": "original",
+      "ranges": "original",
+      "mutants": "optimized_conditional_fixed_counts",
+      "history": "original"
+    }
+  },
+  "cost": {
+    "official": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "cache_source": "https://api-docs.deepseek.com/zh-cn/guides/kv_cache/",
+    "offpeak_baseline_cny": "0.008812600",
+    "offpeak_optimizer_cny": "0.008775000",
+    "estimated_difference_cny": "0.000037600",
+    "optimized_ranges_increase_cny": "0.000328320",
+    "paid_total_estimate_offpeak_cny": "0.017587600",
+    "added_peak_accounting_cny": "0.035175200",
+    "prior_cumulative_peak_cny": "0.101817000",
+    "cum_peak_cny": "0.136992200",
+    "authorized_extra_cny": "5.000000000",
+    "unresolved": 0,
+    "cache_temperature": "UNCONTROLLED",
+    "actual_bill_cny": null,
+    "actual_balance": null,
+    "net_benefit_cny": null,
+    "auto_topup": false
+  },
+  "regression": {
+    "original_windows": true,
+    "inherited_run_count": 213,
+    "missed_inherited_executions": 0,
+    "new_executions": 21,
+    "final_executions": 234,
+    "unique_test_ids": 214,
+    "final_log": {
+      "file": "evidence/windows-verified-final.txt",
+      "sha256": "96ef039604c5863c56158f263a198111e40de800a2ab760a75ab4bf070b7d163"
+    }
+  },
+  "evidence_sha256": {
+    "live/plan.json": "1728c753138133283ff4e6bc5e6ef61fbce8cfe1051caa6b0735d98ddce3dd30",
+    "live/summary.json": "971da292f8c65b5f1b0e020d47f6c92ae20bd1bff600c008d8747da2116df2e7",
+    "live/campaign.started": "47b6609cc8a77b32408c93d794ce3f45cba45a2f754a3f2ce4c534d8ac0e7eed",
+    "live/quality-and-economic.json": "6983cb965142f1da73375470bd390ce9fdbdb57de28604aa3064acf7a7abdbea",
+    "live/post-review-wire-reconstruction.json": "177a64fae15acf4b7268374cb33c2ac8b4e9186638981021c0ea9a6621db3102",
+    "live/01-request.json": "4d787a2b351a3700c6ca1eba4b75c6071eef93f1c389af91980e1ee769687899",
+    "live/01-response.json": "191baff3a1b91f55183b0e4ed11003d10e90a71ec3dd8636dc16368c64361c5e",
+    "live/01-attempt.json": "ff2e03a4bd16e520754dce1141ce7299077515b971ceee4077f1c8f777a45d1a",
+    "live/02-request.json": "fcfa8d18d4647f6baa2c1d9ecdc2d9186ff36d424a70112955fc15af66726559",
+    "live/02-response.json": "7983e364888b6ac673d6e4231d93849438defd544f89c48f848edc7ea7cad5b8",
+    "live/02-attempt.json": "e55b87e5ab2ae058000f9a0c1baf50ad15c8a0ae899be6a365f3c2985c2cea00",
+    "live/03-request.json": "252f6b5bda9cd5b8c2dc15c8b4100f5191da9e9f3be50c9b9217d9e918904f5b",
+    "live/03-response.json": "74341126f670e59398b4b886fbf71300bc7ef0d089fe600430dcc0a2129a1bc9",
+    "live/03-attempt.json": "9c5f6cbd9793d8a81064319402849a70e0ff937fb990bfd9a76eaefe2c4106f9",
+    "live/04-request.json": "57c96c23179380c6602fb39693a1b07840f3d9d8f90923543be467d5e054a0fb",
+    "live/04-response.json": "e3298a10261c970a601c81dbe8949d6a785df2de454b0601976240f71114e295",
+    "live/04-attempt.json": "e4053177e410b2aa412e0552ae938de2c0aab3e8d2740874334a7c014173af09",
+    "live/05-request.json": "1c9d0cec8c2daf7e8f12cd2681dd009a34df5408964a4401f3a8b19f7328210e",
+    "live/05-response.json": "52a9d84e7e23c225dad89164b62113dfe08c18d442be55a83dbaa55e937c6c91",
+    "live/05-attempt.json": "ea24a64eaa55a42093d3a23091b41096437ac99bbbb8cd1f7b8f8470f79af4cc",
+    "live/06-request.json": "6f5cb7ae43ef56483e979cc07ad3e5158956099130d533458e1c6a660c6337ae",
+    "live/06-response.json": "1a4a58d603f0ee86e76884af8aab73ab5770293d8dd791b749c9b3dfae945629",
+    "live/06-attempt.json": "7414a15cab0e4daad8dd4d11e6aac27cf3e3fefad02a6a8705f0f9ca413f75cf",
+    "live/07-request.json": "18e3b0526cb73cbcf81d764244dd0035b9c7fd79917bffbe2a2528a4d0f9a458",
+    "live/07-response.json": "2b3667c808b11a9cde7ae5b3dfbc5359491e9ff6b407abbc03e98e0efbda2af8",
+    "live/07-attempt.json": "635244a768c9b8c36447367335309f171dd4555f0659f3b614af721e96a1df95",
+    "live/08-request.json": "29e094fc9390b20472bdd425d0df3dfb7c02e87e19569e12e43a4f160ff711b4",
+    "live/08-response.json": "1d040f37ed2e705f89a3e6bf53f0b6c94f69e6fc0238fc65a2b5f8a50c5303be",
+    "live/08-attempt.json": "10c1784b58c6479acd042cb8f8ab9ec1edb310c2b2dd37148eebcd82bcb4cec6",
+    "first-before-send/plan.json": "2a69ae4650d92bace44b4e710fed1e134862d11118f540e9bdeb87a29393d7a5",
+    "first-before-send/summary.json": "2fb142a073928a718a19baddfceea8cece3329b3add9f3db5ccb2a6db3242bf2",
+    "first-before-send/campaign.started": "f9760d31786481d6175db914d3a70469e707c3c94e589549ee53e661b6fd7acd",
+    "selector-pre-review.py": "4277f5cd9719c3cb36a9a2bb28492256ebe787ef3304f3fb2f405c50b37bf821",
+    "windows-final.txt": "f6a37d80baeb0ae873fc4943e84ed4abc61f92ff50c13dde11e84def300f17d5",
+    "windows-final-hardening.txt": "b9480e1bb83b79f4ff2ec02937fe0c79abe25644d17be7ddeddac1881e6fea41",
+    "windows-verified-final.txt": "96ef039604c5863c56158f263a198111e40de800a2ab760a75ab4bf070b7d163"
+  },
+  "legacy": {
+    "tracked": 26,
+    "closed": 0,
+    "unchanged": true,
+    "unknown_hold_preserved": true
+  },
+  "resources": {
+    "native": [
+      "selector",
+      "independent holdout",
+      "economic advice",
+      "independent cold review"
+    ],
+    "codex": "NOT_USED",
+    "work": "NOT_USED",
+    "actual_native_configuration_and_quota": "UNVERIFIED"
+  }
+}

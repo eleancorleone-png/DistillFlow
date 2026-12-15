@@ -1,0 +1,22 @@
+{
+  "content": "{\"expression\":\"label.strip()\",\"result\":[\"Build\",\"Dev\",\"CI\"]}",
+  "finish_reason": "stop",
+  "model": "deepseek-flash",
+  "provider_created": 1797361545,
+  "raw_bytes": 1597,
+  "raw_sha256": "79d066467e749794bca506b0eb21edb5f314540114563dd3ed2a5db3486031bf",
+  "system_fingerprint_sha256": "30602a14f67b8924962e7e6adfa6a293410ae4d473492b2d4bdea8138c58262e",
+  "usage": {
+    "completion_tokens": 249,
+    "completion_tokens_details": {
+      "reasoning_tokens": 231
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 255,
+    "prompt_tokens": 639,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "total_tokens": 888
+  }
+}

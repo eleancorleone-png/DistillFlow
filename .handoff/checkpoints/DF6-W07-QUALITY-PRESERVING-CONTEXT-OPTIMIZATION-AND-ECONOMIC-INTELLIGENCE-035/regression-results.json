@@ -1,0 +1,44 @@
+{
+  "execution": "Owner original Windows",
+  "inherited_executions": 213,
+  "inherited_unique_ids": 193,
+  "omitted": 0,
+  "rounds": [
+    {
+      "executions": 231,
+      "log": "evidence/windows-final.txt"
+    },
+    {
+      "executions": 232,
+      "log": "evidence/windows-final-hardening.txt"
+    },
+    {
+      "executions": 234,
+      "unique_ids": 214,
+      "log": "evidence/windows-verified-final.txt",
+      "result": "all passed"
+    }
+  ],
+  "failures": [
+    {
+      "stage": "before any provider request",
+      "failure": "cross-install provision includes rotating snapshot identity in selection_sha256",
+      "remediation": "keep stable prompt and catalog hashes fixed, record runtime selection SHA on each arm; initial/final prompts and plans semantically identical"
+    },
+    {
+      "stage": "cold code review",
+      "failure": "CJK adjacent labels and slash paths could go unrecognized",
+      "remediation": "ASCII explicit path boundary and out-of-catalog fallback; original Windows reconstructs 8/8 exact wire bytes with corrected selector"
+    },
+    {
+      "stage": "cold evidence review",
+      "failure": "changed provider projection completion_tokens could go unnoticed",
+      "remediation": "validate all token components, model, finish, config, prompt and receipt; independent tamper tests; reports unchanged; zero POSTS"
+    },
+    {
+      "stage": "independent isolated fixture paths",
+      "failure": "default short TEMP triggered DB_ALIAS in 12 subcases",
+      "remediation": "use canonical isolated TEMP without weakening guard; independent 27/27 targeted plus 2/2 validator rerun"
+    }
+  ]
+}

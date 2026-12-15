@@ -1,0 +1,27 @@
+{
+  "archive": "306a1f9c6a26a229f65faeac69536766f95d7e06",
+  "case": "quality",
+  "request_order": [
+    "optimized",
+    "original"
+  ],
+  "same_model_settings": true,
+  "source_examples": [
+    "evidence/07-request.json",
+    "evidence/08-request.json",
+    "evidence/07-response.json",
+    "evidence/08-response.json"
+  ],
+  "normal_stops": true,
+  "output_tokens": [
+    49,
+    49
+  ],
+  "computed_delta": "(80+20)-(50+35)=15",
+  "optimized_answer_delta": 5,
+  "original_answer_delta": 15,
+  "optimized_gate_booleans_correct": true,
+  "removed_semantic_upstream": "meter.py defined usage.total = input+output",
+  "verdict": "root cause unproven: omitted semantic upstream, reasoning error and cache/order adverse confounds; truncation unsupported by evidence",
+  "followup": "R35 required explicit non-import sources and exact scope. Existing R34 grader and failed result preserved; no live rerun of the old case."
+}

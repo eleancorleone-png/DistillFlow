@@ -1,0 +1,217 @@
+{
+  "task": "DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035",
+  "prior_archive": "306a1f9c6a26a229f65faeac69536766f95d7e06",
+  "tracked": 26,
+  "old_formal_closed_delta": 0,
+  "old_gap_state_unchanged": true,
+  "deltas": [
+    {
+      "id": "D-COMMON-ROLE",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-Q01-SEND",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "H-Q02-F0",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-RT-LOSS",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "E-Q04-NC05",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "H-Q04-V3",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "Q02P-SCOPE",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "prior": "MAPPED_SCOPE_NOT_LEGACY_PASS",
+      "closed": false,
+      "r33_scope": "ORIGINAL_SCOPE_UNCHANGED_LOCAL_PROVIDER_NOT_LEGACY_EVIDENCE",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "prior": "INHERITED_UNCHANGED",
+      "closed": false,
+      "r33_scope": "INHERITED_UNCHANGED",
+      "r34_scope": "INHERITED_UNCHANGED",
+      "r35_scope": "INHERITED_UNCHANGED"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "provider": "DeepSeek official only, 8 prior-approved calls; same original ledger and local encrypted config, no recharging",
+  "implemented": "native selector + economics, root integration and limited dispatch, independent holdout and cold review",
+  "native_requests": [
+    "gpt-6.3-astra high",
+    "gpt-6.3-astra high",
+    "gpt-6.3-astra high",
+    "gpt-6.3-astra xhigh"
+  ],
+  "actual_native_and_quota": "UNVERIFIED",
+  "codex": "NOT_USED",
+  "work": "NOT_USED",
+  "net_resource_measurement": "shared local custody+context and incremental selection process wall/cpu only; no dollar conversion or system energy"
+}

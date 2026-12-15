@@ -1,0 +1,22 @@
+{
+  "content": "{\"files\":[\"queueing.py\",\"quota.py\",\"attempts.py\"],\"results\":[[\"OPEN\",3],[\"FULL\",3],[\"HOLD\",1],[\"HOLD\",0],[\"HOLD\",2]]}",
+  "finish_reason": "stop",
+  "model": "deepseek-flash",
+  "provider_created": 1797361530,
+  "raw_bytes": 1704,
+  "raw_sha256": "cb359c7e4c40995db94a4a5bcc8633fee6eb11b0a58d03068dcada512e2c900d",
+  "system_fingerprint_sha256": "30602a14f67b8924962e7e6adfa6a293410ae4d473492b2d4bdea8138c58262e",
+  "usage": {
+    "completion_tokens": 338,
+    "completion_tokens_details": {
+      "reasoning_tokens": 288
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 325,
+    "prompt_tokens": 325,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 663
+  }
+}

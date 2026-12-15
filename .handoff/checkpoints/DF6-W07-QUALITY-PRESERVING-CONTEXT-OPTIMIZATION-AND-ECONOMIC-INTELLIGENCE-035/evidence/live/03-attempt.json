@@ -1,0 +1,72 @@
+{
+  "arm": "optimized",
+  "attempt_id": "r33-51e21a8eb75193facb75549890edaf30",
+  "finished_utc": "2026-12-15T19:05:30.565218+00:00",
+  "id": "ranges",
+  "local_preparation": {
+    "optimized_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 197300
+    },
+    "original_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 192500
+    },
+    "selection": {
+      "process_cpu_ns": 0,
+      "wall_ns": 2160400
+    },
+    "shared_custody_context": {
+      "process_cpu_ns": 109375000,
+      "wall_ns": 405157600
+    }
+  },
+  "quality_pass": true,
+  "read_only_reconciled": true,
+  "receipt": {
+    "attempt_id": "r33-51e21a8eb75193facb75549890edaf30",
+    "context_bytes": 354,
+    "estimate": null,
+    "finish": "stop",
+    "generate_requests": 1,
+    "manifest_sha256": "24564fd8acafa3915b578e3073fc9af53981930b53c301e6b6fa748376a48799",
+    "max_tokens": 1536,
+    "model": "deepseek-flash",
+    "priced_cny": {
+      "actual": null,
+      "off_peak": "0.001382000",
+      "peak": "0.002764000"
+    },
+    "project_sha256": "8791596a957ba0a3c11d60108a5fce3b0d3c081ae5c23810a7560f5981022a87",
+    "prompt_bytes": 1037,
+    "prompt_sha256": "7b24995fe2e395bc044cfeddf0ad6acb4411c020b7de6bb283618b1734dae3f3",
+    "provider_id_sha256": "d874a584ba65fd7fcb7a7127bdf496da328513970b12c8445cd32d70981d663a",
+    "request_bytes": 1241,
+    "request_sha256": "252f6b5bda9cd5b8c2dc15c8b4100f5191da9e9f3be50c9b9217d9e918904f5b",
+    "response_sha256": "fab4e76ce375f29393a4ad310d43cb65ae89ac3d1ddbcc5d6ee4490225e9ccc1",
+    "result_sha256": "1ed9690297328db947a2157cb18c0c39f1767c4d075ac5264b6c8e8e8882fa7f",
+    "selection_sha256": "9b27b1edd0ee21c3a3895df6598d65d3f341025ec736cd351db620c58b6b89fb",
+    "semantics": "deepseek.chat.completions/v1",
+    "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+    "status": "COMPLETE",
+    "tariff": "CNY-2026-12-16/text-1",
+    "task_sha256": "51d498892e6d4d6ae90e81077c318a1998caa0129f7bb3de0062f7686258b0f9",
+    "timing": {
+      "generate_ns": 1200649400,
+      "prepare_ns": 152300
+    },
+    "usage": {
+      "cached_input": 0,
+      "input": 302,
+      "output": 270,
+      "reasoning": 240,
+      "safety": null,
+      "total": 572,
+      "uncached_input": 302
+    }
+  },
+  "sequence": 3,
+  "started_utc": "2026-12-15T19:05:29.217194+00:00",
+  "status": "COMPLETE",
+  "wire_sha256": "252f6b5bda9cd5b8c2dc15c8b4100f5191da9e9f3be50c9b9217d9e918904f5b"
+}

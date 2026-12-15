@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-15T19:03:58.750444+00:00",
+  "plan_sha256": "2a69ae4650d92bace44b4e710fed1e134862d11118f540e9bdeb87a29393d7a5",
+  "prior": {
+    "actual": null,
+    "available_under_policy_cny": "5.000000000",
+    "ceiling_cny": "5.101817000",
+    "complete": 9,
+    "peak_plus_holds_cny": "0.101817000",
+    "unresolved": 0
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "attempts": [
+    {
+      "arm": "original",
+      "attempt_id": "r33-1941dc9982c3f2aaebc5ddad4c1b9c80",
+      "finished_utc": "2026-12-15T19:05:27.360206+00:00",
+      "id": "dispatch",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 86400
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 301700
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2516400
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 109375000,
+          "wall_ns": 451769100
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-1941dc9982c3f2aaebc5ddad4c1b9c80",
+        "context_bytes": 1427,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "72a871974c2b89984eb3276f9b9617935239335059c2176f215aee66d89c5861",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001884000",
+          "peak": "0.003768000"
+        },
+        "project_sha256": "05d95ebde2a1c143318092456d3e4b26d38f9dcfe6b919a70fce6bdb3498699c",
+        "prompt_bytes": 2202,
+        "prompt_sha256": "7a773c4fd6add09ee05c5e405a2d147d1176f1efd37eed964c377e7dbe9789e7",
+        "provider_id_sha256": "aa19222565c05f5094d858585ff8c047b762af2ebfb5fe374754bd6a16cde437",
+        "request_bytes": 2470,
+        "request_sha256": "4d787a2b351a3700c6ca1eba4b75c6071eef93f1c389af91980e1ee769687899",
+        "response_sha256": "7f1fd186958aae4c3db1c5ea30397a9b05e1fae95363c74b79215baab7b953c4",
+        "result_sha256": "adac1699e1d6414b353a353547cc39fa3e9f7310fe25d262b191ec5a4b4b39ec",
+        "selection_sha256": "9cfd3ac3d69ab59f536cd36fa71fc19b207d371cdbb1b2f9e0babd5848d021fd",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "4cecd2c4a7ffff5eaa06b4efc3947c1f61fa3d952da8dee40eb6d21ecc627906",
+        "timing": {
+          "generate_ns": 1330776800,
+          "prepare_ns": 506500
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 624,
+          "output": 315,
+          "reasoning": 265,
+          "safety": null,
+          "total": 939,
+          "uncached_input": 624
+        }
+      },
+      "sequence": 1,
+      "started_utc": "2026-12-15T19:05:25.829893+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "4d787a2b351a3700c6ca1eba4b75c6071eef93f1c389af91980e1ee769687899"
+    },
+    {
+      "arm": "optimized",
+      "attempt_id": "r33-90bc7470d255c68d7c5ca6595408b80d",
+      "finished_utc": "2026-12-15T19:05:28.798453+00:00",
+      "id": "dispatch",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 86400
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 301700
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2516400
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 109375000,
+          "wall_ns": 451769100
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-90bc7470d255c68d7c5ca6595408b80d",
+        "context_bytes": 443,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "72a871974c2b89984eb3276f9b9617935239335059c2176f215aee66d89c5861",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001677000",
+          "peak": "0.003354000"
+        },
+        "project_sha256": "05d95ebde2a1c143318092456d3e4b26d38f9dcfe6b919a70fce6bdb3498699c",
+        "prompt_bytes": 1037,
+        "prompt_sha256": "41234fbb390c673b2cd7162256f1449696c59f8714468d4a61a6e10bba8ed6d9",
+        "provider_id_sha256": "78fc2101ef631edf657c0cbef9e64b9147cdd271d0d5eb15b834a1f1a194603c",
+        "request_bytes": 1251,
+        "request_sha256": "fcfa8d18d4647f6baa2c1d9ecdc2d9186ff36d424a70112955fc15af66726559",
+        "response_sha256": "7f1fd186958aae4c3db1c5ea30397a9b05e1fae95363c74b79215baab7b953c4",
+        "result_sha256": "cb359c7e4c40995db94a4a5bcc8633fee6eb11b0a58d03068dcada512e2c900d",
+        "selection_sha256": "c0d22df79a285c1dbca02b25172afad0c57aa9677467eab75a8c132e886c13d6",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "4cecd2c4a7ffff5eaa06b4efc3947c1f61fa3d952da8dee40eb6d21ecc627906",
+        "timing": {
+          "generate_ns": 1293109200,
+          "prepare_ns": 165100
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 325,
+          "output": 338,
+          "reasoning": 288,
+          "safety": null,
+          "total": 663,
+          "uncached_input": 325
+        }
+      },
+      "sequence": 2,
+      "started_utc": "2026-12-15T19:05:27.368705+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "fcfa8d18d4647f6baa2c1d9ecdc2d9186ff36d424a70112955fc15af66726559"
+    },
+    {
+      "arm": "optimized",
+      "attempt_id": "r33-51e21a8eb75193facb75549890edaf30",
+      "finished_utc": "2026-12-15T19:05:30.565218+00:00",
+      "id": "ranges",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 197300
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 192500
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2160400
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 109375000,
+          "wall_ns": 405157600
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-51e21a8eb75193facb75549890edaf30",
+        "context_bytes": 354,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "24564fd8acafa3915b578e3073fc9af53981930b53c301e6b6fa748376a48799",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001382000",
+          "peak": "0.002764000"
+        },
+        "project_sha256": "8791596a957ba0a3c11d60108a5fce3b0d3c081ae5c23810a7560f5981022a87",
+        "prompt_bytes": 1037,
+        "prompt_sha256": "7b24995fe2e395bc044cfeddf0ad6acb4411c020b7de6bb283618b1734dae3f3",
+        "provider_id_sha256": "d874a584ba65fd7fcb7a7127bdf496da328513970b12c8445cd32d70981d663a",
+        "request_bytes": 1241,
+        "request_sha256": "252f6b5bda9cd5b8c2dc15c8b4100f5191da9e9f3be50c9b9217d9e918904f5b",
+        "response_sha256": "fab4e76ce375f29393a4ad310d43cb65ae89ac3d1ddbcc5d6ee4490225e9ccc1",
+        "result_sha256": "1ed9690297328db947a2157cb18c0c39f1767c4d075ac5264b6c8e8e8882fa7f",
+        "selection_sha256": "9b27b1edd0ee21c3a3895df6598d65d3f341025ec736cd351db620c58b6b89fb",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "51d498892e6d4d6ae90e81077c318a1998caa0129f7bb3de0062f7686258b0f9",
+        "timing": {
+          "generate_ns": 1200649400,
+          "prepare_ns": 152300
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 302,
+          "output": 270,
+          "reasoning": 240,
+          "safety": null,
+          "total": 572,
+          "uncached_input": 302
+        }
+      },
+      "sequence": 3,
+      "started_utc": "2026-12-15T19:05:29.217194+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "252f6b5bda9cd5b8c2dc15c8b4100f5191da9e9f3be50c9b9217d9e918904f5b"
+    },
+    {
+      "arm": "original",
+      "attempt_id": "r33-0dbe0796118a1cc8fb919dcdfcd9af4b",
+      "finished_utc": "2026-12-15T19:05:31.675562+00:00",
+      "id": "ranges",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 197300
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 192500
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2160400
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 109375000,
+          "wall_ns": 405157600
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-0dbe0796118a1cc8fb919dcdfcd9af4b",
+        "context_bytes": 1427,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "24564fd8acafa3915b578e3073fc9af53981930b53c301e6b6fa748376a48799",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001053680",
+          "peak": "0.002107360"
+        },
+        "project_sha256": "8791596a957ba0a3c11d60108a5fce3b0d3c081ae5c23810a7560f5981022a87",
+        "prompt_bytes": 2332,
+        "prompt_sha256": "f8e5290a4fdf0ab2a42795de3ae5623fd496f0aee087c977d2b620d9897da5cf",
+        "provider_id_sha256": "82012bf91bdcd745cfa1a35dcf9bc1271f4189ac822e5b2492273816a52d8f8b",
+        "request_bytes": 2598,
+        "request_sha256": "57c96c23179380c6602fb39693a1b07840f3d9d8f90923543be467d5e054a0fb",
+        "response_sha256": "fab4e76ce375f29393a4ad310d43cb65ae89ac3d1ddbcc5d6ee4490225e9ccc1",
+        "result_sha256": "ed27a5454f29edc2005a761365908dd6da26608fbccdcdded1ae4eed8f0b2226",
+        "selection_sha256": "d054b7cc2a9c30b325793a6e5def25f070b105d7d6d712c2f4e00c4989c42aff",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "51d498892e6d4d6ae90e81077c318a1998caa0129f7bb3de0062f7686258b0f9",
+        "timing": {
+          "generate_ns": 973983500,
+          "prepare_ns": 525900
+        },
+        "usage": {
+          "cached_input": 384,
+          "input": 642,
+          "output": 197,
+          "reasoning": 167,
+          "safety": null,
+          "total": 839,
+          "uncached_input": 258
+        }
+      },
+      "sequence": 4,
+      "started_utc": "2026-12-15T19:05:30.573719+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "57c96c23179380c6602fb39693a1b07840f3d9d8f90923543be467d5e054a0fb"
+    },
+    {
+      "arm": "original",
+      "attempt_id": "r33-28b1d57676d312dd7e89a46b400bb98b",
+      "finished_utc": "2026-12-15T19:05:36.675563+00:00",
+      "id": "mutants",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 71900
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 178700
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2132500
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 78125000,
+          "wall_ns": 405929900
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-28b1d57676d312dd7e89a46b400bb98b",
+        "context_bytes": 1427,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "59dc42d2d57678c7079675b29e1437dfec2b31c7f87809f61edbcb979ab6f152",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.004616240",
+          "peak": "0.009232480"
+        },
+        "project_sha256": "00cb258d8e78cfd36a1b9a56b0ba32d78168cbb7806a39975aed3a0b1be1ab35",
+        "prompt_bytes": 2424,
+        "prompt_sha256": "b9cdfc628962c0eaaf5011c8675535da339dc18cfaafd2e14fcd9940358519c8",
+        "provider_id_sha256": "97f8348ee46e81461662edbe1329a61c9233d8ec5ef0211ed66939e1522fb592",
+        "request_bytes": 2680,
+        "request_sha256": "1c9d0cec8c2daf7e8f12cd2681dd009a34df5408964a4401f3a8b19f7328210e",
+        "response_sha256": "8b31bcadcecb25b43af4bef10029c605ee29149166797307ff5fe6dfbc521644",
+        "result_sha256": "b8dbe2f592f71a2727acb20bb2ec6616683f30a5a365b50268ff9ec2400990cd",
+        "selection_sha256": "ff05c4321d891162c636bce33ffabdde98f1259f67208d82fc58a0fa58ac041c",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "bf92d9486221710ba6290b8f14953ac34716c44a96d133b81eb394ea57cb9538",
+        "timing": {
+          "generate_ns": 4434754900,
+          "prepare_ns": 234500
+        },
+        "usage": {
+          "cached_input": 512,
+          "input": 662,
+          "output": 1114,
+          "reasoning": 1084,
+          "safety": null,
+          "total": 1776,
+          "uncached_input": 150
+        }
+      },
+      "sequence": 5,
+      "started_utc": "2026-12-15T19:05:32.096340+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "1c9d0cec8c2daf7e8f12cd2681dd009a34df5408964a4401f3a8b19f7328210e"
+    },
+    {
+      "arm": "optimized",
+      "attempt_id": "r33-6c3bd1d6873439bb62b78b498d81e10e",
+      "finished_utc": "2026-12-15T19:05:41.072937+00:00",
+      "id": "mutants",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 71900
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 178700
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2132500
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 78125000,
+          "wall_ns": 405929900
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-6c3bd1d6873439bb62b78b498d81e10e",
+        "context_bytes": 230,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "59dc42d2d57678c7079675b29e1437dfec2b31c7f87809f61edbcb979ab6f152",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.004467000",
+          "peak": "0.008934000"
+        },
+        "project_sha256": "00cb258d8e78cfd36a1b9a56b0ba32d78168cbb7806a39975aed3a0b1be1ab35",
+        "prompt_bytes": 968,
+        "prompt_sha256": "b225aff68f29a85221ed533529c29c4f20d9bd40b696e2f67636ab8eb58831f8",
+        "provider_id_sha256": "e9d6edc19d0f59175dc66f28415d8731563d29fe2cce3bd8d3ebe6b6c56932df",
+        "request_bytes": 1154,
+        "request_sha256": "6f5cb7ae43ef56483e979cc07ad3e5158956099130d533458e1c6a660c6337ae",
+        "response_sha256": "6bdf0f94d856d531c59a5f7b34ffd361e9d063be716be6277a7dfdf358b76e50",
+        "result_sha256": "9faa84bd647a55b1cc083fbddfb4a3a142f8065ce488bac37a562f5bd2d25718",
+        "selection_sha256": "4f0f53bbbbb732a13fd183b9e5e6b1c155794b185825e01c82bf3e36151e9001",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "bf92d9486221710ba6290b8f14953ac34716c44a96d133b81eb394ea57cb9538",
+        "timing": {
+          "generate_ns": 4239107100,
+          "prepare_ns": 252900
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 287,
+          "output": 1045,
+          "reasoning": 1015,
+          "safety": null,
+          "total": 1332,
+          "uncached_input": 287
+        }
+      },
+      "sequence": 6,
+      "started_utc": "2026-12-15T19:05:36.683062+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "6f5cb7ae43ef56483e979cc07ad3e5158956099130d533458e1c6a660c6337ae"
+    },
+    {
+      "arm": "optimized",
+      "attempt_id": "r33-1f117729f5269896bf1c9639364dbb1a",
+      "finished_utc": "2026-12-15T19:05:42.912628+00:00",
+      "id": "history",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 75800
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 209900
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2380900
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 171875000,
+          "wall_ns": 496360100
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-1f117729f5269896bf1c9639364dbb1a",
+        "context_bytes": 400,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "cf5c6e1eea90d4e26c3181f75e1c8e027adae2a25763ea33f0227d8333ec26cf",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001249000",
+          "peak": "0.002498000"
+        },
+        "project_sha256": "8d47ce8d7dc33eed5757cb5066c0e9a950ce1fc94d2c61a76fcf8f5755fbf4cf",
+        "prompt_bytes": 1125,
+        "prompt_sha256": "375a0d2c01bcff0883bc6a229bcde7758669b9a8b6d85a9a9ddad8f23b4b9983",
+        "provider_id_sha256": "771501bcd83b713f3ee6ad7a988513935678f542a0db612a54e330977f5c845f",
+        "request_bytes": 1340,
+        "request_sha256": "18e3b0526cb73cbcf81d764244dd0035b9c7fd79917bffbe2a2528a4d0f9a458",
+        "response_sha256": "98409e0080e81c2ae0edbb8cc72ca0e472c79e788d54dedab2fcab3d6133dd73",
+        "result_sha256": "81858589cbbd0217c536518b1b627d3ac5e9b58b93b888006fd159962e5e1d49",
+        "selection_sha256": "8975480106e81c4fed109572ac2a0ec8a32e6a2622386c6728ad2728a51203b7",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "206398650879385283646ac2fa543df2aeb776088439890a476b7aec7d15422e",
+        "timing": {
+          "generate_ns": 1161488100,
+          "prepare_ns": 246800
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 309,
+          "output": 235,
+          "reasoning": 217,
+          "safety": null,
+          "total": 544,
+          "uncached_input": 309
+        }
+      },
+      "sequence": 7,
+      "started_utc": "2026-12-15T19:05:41.587063+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "18e3b0526cb73cbcf81d764244dd0035b9c7fd79917bffbe2a2528a4d0f9a458"
+    },
+    {
+      "arm": "original",
+      "attempt_id": "r33-4960874ecf2f16bf4b5cbd4b12def3fe",
+      "finished_utc": "2026-12-15T19:05:44.342476+00:00",
+      "id": "history",
+      "local_preparation": {
+        "optimized_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 75800
+        },
+        "original_assembly": {
+          "process_cpu_ns": 0,
+          "wall_ns": 209900
+        },
+        "selection": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2380900
+        },
+        "shared_custody_context": {
+          "process_cpu_ns": 171875000,
+          "wall_ns": 496360100
+        }
+      },
+      "quality_pass": true,
+      "read_only_reconciled": true,
+      "receipt": {
+        "attempt_id": "r33-4960874ecf2f16bf4b5cbd4b12def3fe",
+        "context_bytes": 1427,
+        "estimate": null,
+        "finish": "stop",
+        "generate_requests": 1,
+        "manifest_sha256": "cf5c6e1eea90d4e26c3181f75e1c8e027adae2a25763ea33f0227d8333ec26cf",
+        "max_tokens": 1536,
+        "model": "deepseek-flash",
+        "priced_cny": {
+          "actual": null,
+          "off_peak": "0.001258680",
+          "peak": "0.002517360"
+        },
+        "project_sha256": "8d47ce8d7dc33eed5757cb5066c0e9a950ce1fc94d2c61a76fcf8f5755fbf4cf",
+        "prompt_bytes": 2375,
+        "prompt_sha256": "859105f5689972f897678afe6159866dda9c2d92f34049c068b9a995d2eaf781",
+        "provider_id_sha256": "26a477c0a181ac4a1ef57b005c7f318c10833dda0294614fca07817a3f1fe91f",
+        "request_bytes": 2647,
+        "request_sha256": "29e094fc9390b20472bdd425d0df3dfb7c02e87e19569e12e43a4f160ff711b4",
+        "response_sha256": "98409e0080e81c2ae0edbb8cc72ca0e472c79e788d54dedab2fcab3d6133dd73",
+        "result_sha256": "79d066467e749794bca506b0eb21edb5f314540114563dd3ed2a5db3486031bf",
+        "selection_sha256": "aa2b25267ff21473ea91f9a9db70e2c7e8c7f166b4705426943063f98b508a57",
+        "semantics": "deepseek.chat.completions/v1",
+        "settings_sha256": "fe1755b490e898447ec42400172a95bd34f28ddaa0ec5d7ec6026fee8e0f52ba",
+        "status": "COMPLETE",
+        "tariff": "CNY-2026-12-16/text-1",
+        "task_sha256": "206398650879385283646ac2fa543df2aeb776088439890a476b7aec7d15422e",
+        "timing": {
+          "generate_ns": 1290196300,
+          "prepare_ns": 216300
+        },
+        "usage": {
+          "cached_input": 384,
+          "input": 639,
+          "output": 249,
+          "reasoning": 231,
+          "safety": null,
+          "total": 888,
+          "uncached_input": 255
+        }
+      },
+      "sequence": 8,
+      "started_utc": "2026-12-15T19:05:42.918128+00:00",
+      "status": "COMPLETE",
+      "wire_sha256": "29e094fc9390b20472bdd425d0df3dfb7c02e87e19569e12e43a4f160ff711b4"
+    }
+  ],
+  "bill_actual_cny": null,
+  "budget": {
+    "actual": null,
+    "available_under_policy_cny": "4.964824800",
+    "ceiling_cny": "5.101817000",
+    "complete": 17,
+    "peak_plus_holds_cny": "0.136992200",
+    "unresolved": 0
+  },
+  "cache_temperature": "UNCONTROLLED",
+  "finished_utc": "2026-12-15T19:05:44.346475+00:00",
+  "kind": "DF.W07.R35.INDEPENDENT-HOLDOUT/1.0",
+  "plan_sha256": "1728c753138133283ff4e6bc5e6ef61fbce8cfe1051caa6b0735d98ddce3dd30",
+  "prior": {
+    "actual": null,
+    "available_under_policy_cny": "5.000000000",
+    "ceiling_cny": "5.101817000",
+    "complete": 9,
+    "peak_plus_holds_cny": "0.101817000",
+    "unresolved": 0
+  },
+  "started_utc": "2026-12-15T19:05:25.367432+00:00",
+  "stop_reason": null
+}

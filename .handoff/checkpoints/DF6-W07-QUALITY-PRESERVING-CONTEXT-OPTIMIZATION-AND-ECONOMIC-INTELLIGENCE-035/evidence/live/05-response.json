@@ -1,0 +1,22 @@
+{
+  "content": "{\"tests\":[[0,-1,0,false],[0,1,1,true],[5,4,0,true]]}",
+  "finish_reason": "stop",
+  "model": "deepseek-flash",
+  "provider_created": 1797361535,
+  "raw_bytes": 4439,
+  "raw_sha256": "b8dbe2f592f71a2727acb20bb2ec6616683f30a5a365b50268ff9ec2400990cd",
+  "system_fingerprint_sha256": "30602a14f67b8924962e7e6adfa6a293410ae4d473492b2d4bdea8138c58262e",
+  "usage": {
+    "completion_tokens": 1114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1084
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 150,
+    "prompt_tokens": 662,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "total_tokens": 1776
+  }
+}

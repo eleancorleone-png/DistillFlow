@@ -1,0 +1,367 @@
+{
+  "all_same_verified_offpeak_band": true,
+  "bill_actual_cny": null,
+  "cache_behavior": "UNCONTROLLED",
+  "complete_provider_calls": 8,
+  "declared_pairs": 4,
+  "final_peak_reservation_cny": "0.136992200",
+  "graded_passes": 8,
+  "initial_peak_reservation_cny": "0.101817000",
+  "net_benefit_cny": null,
+  "off_peak_tariff_estimate_cny": "0.017587600",
+  "pairs": [
+    {
+      "assessment": {
+        "authorized_dispatch": false,
+        "billing_actual_cny": null,
+        "cache_scenarios": {
+          "all_miss_delta_cny": {
+            "off_peak": "0.000207000",
+            "peak": "0.000414000"
+          },
+          "best_delta_cny": {
+            "off_peak": "0.000525500",
+            "peak": "0.001051000"
+          },
+          "worst_delta_cny": {
+            "off_peak": "-0.000404520",
+            "peak": "-0.000809040"
+          }
+        },
+        "comparable": true,
+        "forecast": "FIXED_OBSERVED_TOKEN_COUNTS_SAME_TARIFF_BAND",
+        "future_cache": "UNKNOWN",
+        "net_benefit_cny": null,
+        "observed": {
+          "direction": "original_minus_optimized",
+          "optimized": {
+            "cached_input": 0,
+            "input": 325,
+            "output": 338,
+            "reasoning": 288,
+            "safety": null,
+            "total": 663,
+            "uncached_input": 325
+          },
+          "optimized_tariff_cny": {
+            "off_peak": "0.001677000",
+            "peak": "0.003354000"
+          },
+          "original": {
+            "cached_input": 0,
+            "input": 624,
+            "output": 315,
+            "reasoning": 265,
+            "safety": null,
+            "total": 939,
+            "uncached_input": 624
+          },
+          "original_tariff_cny": {
+            "off_peak": "0.001884000",
+            "peak": "0.003768000"
+          },
+          "quality": [
+            true,
+            true
+          ],
+          "tariff_delta_cny": {
+            "off_peak": "0.000207000",
+            "peak": "0.000414000"
+          },
+          "token_delta": {
+            "cached_input": 0,
+            "input": 299,
+            "output": -23,
+            "total": 276,
+            "uncached_input": 299
+          }
+        },
+        "overhead": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2516400
+        },
+        "quality_gate": true,
+        "reason": "CACHE_SENSITIVE",
+        "route": "original"
+      },
+      "fallback_reason": null,
+      "fingerprint_status": "SAME",
+      "id": "dispatch",
+      "optimized_finish": "stop",
+      "optimized_quality": true,
+      "original_finish": "stop",
+      "original_quality": true,
+      "quality_qualified": true
+    },
+    {
+      "assessment": {
+        "authorized_dispatch": false,
+        "billing_actual_cny": null,
+        "cache_scenarios": {
+          "all_miss_delta_cny": {
+            "off_peak": "0.000048000",
+            "peak": "0.000096000"
+          },
+          "best_delta_cny": {
+            "off_peak": "0.000343960",
+            "peak": "0.000687920"
+          },
+          "worst_delta_cny": {
+            "off_peak": "-0.000581160",
+            "peak": "-0.001162320"
+          }
+        },
+        "comparable": true,
+        "forecast": "FIXED_OBSERVED_TOKEN_COUNTS_SAME_TARIFF_BAND",
+        "future_cache": "UNKNOWN",
+        "net_benefit_cny": null,
+        "observed": {
+          "direction": "original_minus_optimized",
+          "optimized": {
+            "cached_input": 0,
+            "input": 302,
+            "output": 270,
+            "reasoning": 240,
+            "safety": null,
+            "total": 572,
+            "uncached_input": 302
+          },
+          "optimized_tariff_cny": {
+            "off_peak": "0.001382000",
+            "peak": "0.002764000"
+          },
+          "original": {
+            "cached_input": 384,
+            "input": 642,
+            "output": 197,
+            "reasoning": 167,
+            "safety": null,
+            "total": 839,
+            "uncached_input": 258
+          },
+          "original_tariff_cny": {
+            "off_peak": "0.001053680",
+            "peak": "0.002107360"
+          },
+          "quality": [
+            true,
+            true
+          ],
+          "tariff_delta_cny": {
+            "off_peak": "-0.000328320",
+            "peak": "-0.000656640"
+          },
+          "token_delta": {
+            "cached_input": 384,
+            "input": 340,
+            "output": -73,
+            "total": 267,
+            "uncached_input": -44
+          }
+        },
+        "overhead": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2160400
+        },
+        "quality_gate": true,
+        "reason": "NO_OBSERVED_TARIFF_GAIN",
+        "route": "original"
+      },
+      "fallback_reason": null,
+      "fingerprint_status": "SAME",
+      "id": "ranges",
+      "optimized_finish": "stop",
+      "optimized_quality": true,
+      "original_finish": "stop",
+      "original_quality": true,
+      "quality_qualified": true
+    },
+    {
+      "assessment": {
+        "authorized_dispatch": false,
+        "billing_actual_cny": null,
+        "cache_scenarios": {
+          "all_miss_delta_cny": {
+            "off_peak": "0.000651000",
+            "peak": "0.001302000"
+          },
+          "best_delta_cny": {
+            "off_peak": "0.000932260",
+            "peak": "0.001864520"
+          },
+          "worst_delta_cny": {
+            "off_peak": "0.000002240",
+            "peak": "0.000004480"
+          }
+        },
+        "comparable": true,
+        "forecast": "FIXED_OBSERVED_TOKEN_COUNTS_SAME_TARIFF_BAND",
+        "future_cache": "UNKNOWN",
+        "net_benefit_cny": null,
+        "observed": {
+          "direction": "original_minus_optimized",
+          "optimized": {
+            "cached_input": 0,
+            "input": 287,
+            "output": 1045,
+            "reasoning": 1015,
+            "safety": null,
+            "total": 1332,
+            "uncached_input": 287
+          },
+          "optimized_tariff_cny": {
+            "off_peak": "0.004467000",
+            "peak": "0.008934000"
+          },
+          "original": {
+            "cached_input": 512,
+            "input": 662,
+            "output": 1114,
+            "reasoning": 1084,
+            "safety": null,
+            "total": 1776,
+            "uncached_input": 150
+          },
+          "original_tariff_cny": {
+            "off_peak": "0.004616240",
+            "peak": "0.009232480"
+          },
+          "quality": [
+            true,
+            true
+          ],
+          "tariff_delta_cny": {
+            "off_peak": "0.000149240",
+            "peak": "0.000298480"
+          },
+          "token_delta": {
+            "cached_input": 512,
+            "input": 375,
+            "output": 69,
+            "total": 444,
+            "uncached_input": -137
+          }
+        },
+        "overhead": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2132500
+        },
+        "quality_gate": true,
+        "reason": "ROBUST_AT_FIXED_COUNTS",
+        "route": "optimized"
+      },
+      "fallback_reason": null,
+      "fingerprint_status": "SAME",
+      "id": "mutants",
+      "optimized_finish": "stop",
+      "optimized_quality": true,
+      "original_finish": "stop",
+      "original_quality": true,
+      "quality_qualified": true
+    },
+    {
+      "assessment": {
+        "authorized_dispatch": false,
+        "billing_actual_cny": null,
+        "cache_scenarios": {
+          "all_miss_delta_cny": {
+            "off_peak": "0.000386000",
+            "peak": "0.000772000"
+          },
+          "best_delta_cny": {
+            "off_peak": "0.000688820",
+            "peak": "0.001377640"
+          },
+          "worst_delta_cny": {
+            "off_peak": "-0.000240220",
+            "peak": "-0.000480440"
+          }
+        },
+        "comparable": true,
+        "forecast": "FIXED_OBSERVED_TOKEN_COUNTS_SAME_TARIFF_BAND",
+        "future_cache": "UNKNOWN",
+        "net_benefit_cny": null,
+        "observed": {
+          "direction": "original_minus_optimized",
+          "optimized": {
+            "cached_input": 0,
+            "input": 309,
+            "output": 235,
+            "reasoning": 217,
+            "safety": null,
+            "total": 544,
+            "uncached_input": 309
+          },
+          "optimized_tariff_cny": {
+            "off_peak": "0.001249000",
+            "peak": "0.002498000"
+          },
+          "original": {
+            "cached_input": 384,
+            "input": 639,
+            "output": 249,
+            "reasoning": 231,
+            "safety": null,
+            "total": 888,
+            "uncached_input": 255
+          },
+          "original_tariff_cny": {
+            "off_peak": "0.001258680",
+            "peak": "0.002517360"
+          },
+          "quality": [
+            true,
+            true
+          ],
+          "tariff_delta_cny": {
+            "off_peak": "0.000009680",
+            "peak": "0.000019360"
+          },
+          "token_delta": {
+            "cached_input": 384,
+            "input": 330,
+            "output": 14,
+            "total": 344,
+            "uncached_input": -54
+          }
+        },
+        "overhead": {
+          "process_cpu_ns": 0,
+          "wall_ns": 2380900
+        },
+        "quality_gate": true,
+        "reason": "CACHE_SENSITIVE",
+        "route": "original"
+      },
+      "fallback_reason": null,
+      "fingerprint_status": "SAME",
+      "id": "history",
+      "optimized_finish": "stop",
+      "optimized_quality": true,
+      "original_finish": "stop",
+      "original_quality": true,
+      "quality_qualified": true
+    }
+  ],
+  "peak_tariff_estimate_cny": "0.035175200",
+  "provider_totals": {
+    "cached_input": 1280,
+    "input": 3790,
+    "output": 3763,
+    "total": 7553,
+    "uncached_input": 2510
+  },
+  "qualified_pair_tokens": {
+    "optimized": {
+      "input": 1223,
+      "output": 1888,
+      "total": 3111
+    },
+    "original": {
+      "input": 2567,
+      "output": 1875,
+      "total": 4442
+    }
+  },
+  "quality_qualified_pairs": 4
+}
