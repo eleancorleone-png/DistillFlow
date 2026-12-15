@@ -92,13 +92,13 @@
   },
   "current_task": {
     "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
-    "status": "Q03_RT_SCOPE_ADOPTED_OFFLINE_CANDIDATE_VERIFIED_RUNTIME_HOLD",
+    "status": "Q03_RT_OWNER_TRIAL_AUTHORIZED_ADMISSION_HOLD",
     "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Owner adopted /1.1 app scope only. Offline operator CLI candidate verified; independent observation, 013-P1 physical ledger and separately authorized fresh run still required. Q01 frozen.",
+    "scope": "Personal /1.1 bounded public trial authorized, not started: qualified independent capture/custody unverified. Q01 frozen, 013-P1 unchanged.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -118,6 +118,14 @@
       "product_branch": "personal/w07-rt-offline-review-cli-r48",
       "status": "OFFLINE_REVIEWER_CANDIDATE_VERIFIED_ON_ORIGINAL_WINDOWS_NOT_FORMALLY_ACCEPTED",
       "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json"
+    },
+    "owner_trial_authorization": {
+      "id": "DF6-W07-R48-OD02",
+      "record": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "owner_trial_authorized": true,
+      "technical_admission_satisfied": false,
+      "run_dispatched": false,
+      "state": "HOLD_PENDING_QUALIFIED_CAPTURE_CUSTODY"
     }
   },
   "authority_record": {
@@ -694,9 +702,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "Q03-RT protected candidate-external observation/custody and independent 013-P1 physical events remain unverified. /1.1 scope adopted and offline reviewer entrypoint candidate verified; it neither authorizes nor performs capture.",
+      "chosen_blocker": "Q03-RT bounded public trial now Owner-authorized, pending qualified independent capture and custody. Independent 013-P1 physical ledger separately required.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Verify genuine capture/custody and separate authorization before one new public trial; use the offline CLI for already exported packets, never automatic dispatch. 013-P1 physical event ledger retained; native HOLD. Preserve Q01 freeze, Q04 and Q02/FILE scope. No W08/E03/L2.",
+      "remaining": "No repetition or auto retry. Verify an actual lawful candidate-external observer/custodian before the authorized /1.1 trial. Authorizing the bounded trial does not grant role permission or satisfy any gate. Q01 frozen; other lanes and phases unchanged.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -816,7 +824,7 @@
         "Q04": "UNKNOWN_HOLD"
       },
       "R48": {
-        "state": "Q03_RT_SCOPE_ADOPTED_OFFLINE_CANDIDATE_VERIFIED_RUNTIME_HOLD",
+        "state": "Q03_RT_OWNER_TRIAL_AUTHORIZED_ADMISSION_HOLD",
         "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
         "formal_gate_delta": 0,
         "contract_adopted": true,
@@ -834,7 +842,15 @@
           "status": "OFFLINE_REVIEWER_CANDIDATE_VERIFIED_ON_ORIGINAL_WINDOWS_NOT_FORMALLY_ACCEPTED",
           "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json"
         },
-        "post_adoption_receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json"
+        "post_adoption_receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json",
+        "owner_trial_authorization": {
+          "id": "DF6-W07-R48-OD02",
+          "record": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+          "owner_trial_authorized": true,
+          "technical_admission_satisfied": false,
+          "run_dispatched": false,
+          "state": "HOLD_PENDING_QUALIFIED_CAPTURE_CUSTODY"
+        }
       }
     },
     "v1": {

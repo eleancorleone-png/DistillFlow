@@ -2,16 +2,16 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "Q03_RT_SCOPE_ADOPTED_OFFLINE_CANDIDATE_VERIFIED_RUNTIME_HOLD",
+  "status": "Q03_RT_OWNER_TRIAL_AUTHORIZED_ADMISSION_HOLD",
   "current_w07_personal": {
     "task_id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048",
-    "status": "Q03_RT_SCOPE_ADOPTED_OFFLINE_CANDIDATE_VERIFIED_RUNTIME_HOLD",
+    "status": "Q03_RT_OWNER_TRIAL_AUTHORIZED_ADMISSION_HOLD",
     "checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
     "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Owner adopted /1.1 app scope only. Offline operator CLI candidate verified; independent observation, 013-P1 physical ledger and separately authorized fresh run still required. Q01 frozen.",
+    "scope": "Personal /1.1 bounded public trial authorized, not started: qualified independent capture/custody unverified. Q01 frozen, 013-P1 unchanged.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -31,6 +31,14 @@
       "product_branch": "personal/w07-rt-offline-review-cli-r48",
       "status": "OFFLINE_REVIEWER_CANDIDATE_VERIFIED_ON_ORIGINAL_WINDOWS_NOT_FORMALLY_ACCEPTED",
       "receipt": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json"
+    },
+    "owner_trial_authorization": {
+      "id": "DF6-W07-R48-OD02",
+      "record": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "owner_trial_authorized": true,
+      "technical_admission_satisfied": false,
+      "run_dispatched": false,
+      "state": "HOLD_PENDING_QUALIFIED_CAPTURE_CUSTODY"
     }
   },
   "archive_navigation": {
@@ -39,7 +47,7 @@
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json"
   },
-  "recommended_next": "No automatic run. For /1.1 use the verified offline CLI only with already exported trusted local inputs. Reopen actual qualification only when an eligible observer/custodian and protected original control are verified and a new public trial separately authorized. 013-P1 physical ledger and native HOLD remain. Q01 frozen; no other lane or phase transition.",
+  "recommended_next": "Identify and verify lawful independent capture and protected original retention. Only then run the already Owner-authorized /1.1 public bounded trial and isolated negative control. No old retries, ETW, Q01 operations or phase transition. 013-P1 physical event ledger unchanged.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
