@@ -170,6 +170,30 @@ class SyntheticInference(unittest.TestCase):
         self.assertNotEqual(self.approve(num_ctx=8192).payload, expected)
         self.assertIn(b"old", self.approve(selection=(("main.py", 0, 3, True),)).payload)
 
+    def test_explicit_json_output_exact_body_and_comparison(self):
+        plain, explicit_plain = self.approve(), self.approve(json_output=False)
+        self.assertEqual(plain.payload, explicit_plain.payload)
+        plain_body = json.loads(plain.payload)
+        self.assertNotIn("format", plain_body)
+        configured = self.approve(json_output=True)
+        expected = canonical(dict(plain_body, format="json"))
+        self.assertEqual(configured.payload, expected)
+        for invalid in (None, 0, 1, "json", {"type": "object"}):
+            with self.assertRaisesRegex(InferenceError, "JSON_OUTPUT"):
+                self.approve(json_output=invalid)
+        self.assertFalse(self.stub.calls)
+        unstructured = self.sdk.generate(plain)["receipt"]
+        structured = self.sdk.generate(configured)["receipt"]
+        self.assertEqual(self.stub.sent, [plain.payload, expected])
+        self.assertEqual(structured["request_sha256"], sha(expected))
+        self.assertEqual(structured["prompt_sha256"], unstructured["prompt_sha256"])
+        self.assertNotEqual(structured["settings_sha256"], unstructured["settings_sha256"])
+        mixed = self.sdk.compare(plain.attempt_id, configured.attempt_id,
+                                 evaluator="exact-v1", quality=(True, True))
+        self.assertFalse(mixed["comparable"])
+        self.assertIsNone(mixed["token_delta"])
+
+
     def test_atomic_consumption_and_readonly_restart(self):
         a = self.approve()
         gate = Barrier(6)

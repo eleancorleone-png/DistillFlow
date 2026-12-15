@@ -36,7 +36,7 @@ def count(value, upper=2**31 - 1):
     return value
 
 
-def settings(model, artifact, port, num_ctx, num_predict, timeout, fixture):
+def settings(model, artifact, port, num_ctx, num_predict, timeout, fixture, *, json_output=False):
     require(type(model) is str and len(model) <= 128 and "cloud" not in model.lower()
             and re.fullmatch(r"[a-z0-9][a-z0-9_.-]*:[a-z0-9][a-z0-9_.-]*", model)
             and is_digest(artifact), "LOCAL_TAG_AND_DIGEST_REQUIRED")
@@ -44,10 +44,14 @@ def settings(model, artifact, port, num_ctx, num_predict, timeout, fixture):
             and type(timeout) in (int, float) and 0.05 <= timeout <= 300, "ENDPOINT")
     require(256 <= count(num_ctx, 32768) and 1 <= count(num_predict, 4096) < num_ctx,
             "OPTIONS")
-    return dict(model=model, raw=False, stream=False, think=False, keep_alive=0,
-                truncate=False, shift=False,
-                options=dict(temperature=0, top_k=1, seed=42, num_ctx=num_ctx,
-                             num_predict=num_predict))
+    require(type(json_output) is bool, "JSON_OUTPUT")
+    config = dict(model=model, raw=False, stream=False, think=False, keep_alive=0,
+                  truncate=False, shift=False,
+                  options=dict(temperature=0, top_k=1, seed=42, num_ctx=num_ctx,
+                               num_predict=num_predict))
+    if json_output:
+        config["format"] = "json"
+    return config
 
 
 def _unique(pairs):

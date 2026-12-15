@@ -143,13 +143,13 @@ class LocalInference:
             raise InferenceError("LEDGER_HOLD") from None
 
     def approve_new(self, view, *, task, selection, model, artifact_sha256, port,
-                    num_ctx=4096, num_predict=128, timeout=60, fixture=False, estimate=None):
+                    num_ctx=4096, num_predict=128, timeout=60, fixture=False, estimate=None, json_output=False):
         """Approve one fresh prompt and local artifact. No network operations."""
         start = perf_counter_ns()
         require(type(view) is LocalContext and view._installation == self._installation
                 and view._views is not None, "CONTEXT_SCOPE")
         config = _ollama.settings(model, artifact_sha256, port, num_ctx, num_predict,
-                                  timeout, fixture)
+                                  timeout, fixture, json_output=json_output)
         if estimate is not None:
             require(type(estimate) is tuple and len(estimate) == 2, "ESTIMATE")
             estimate = dict(input=count(estimate[0]), output=count(estimate[1]))
