@@ -1,0 +1,4395 @@
+{
+  "schema": "distillflow.aem.r2.public-retrieval-audit-snapshot/1",
+  "timestamp_utc": "2026-12-15T22:41:39.542Z",
+  "repository": "eleancorleone-png/DistillFlow",
+  "source_handoff_commit": "33de3e593db035b7497b752b88b35a67b1a51da4",
+  "source_tip_ref_count": 134,
+  "source_unique_commits": 134,
+  "full_tip_trees_verified": 134,
+  "tags": [],
+  "releases": [],
+  "head_ref_recheck_exact": true,
+  "dev_handoff": {
+    "tree_nodes": 2239,
+    "files": 1916,
+    "checkpoint_dirs": 148
+  },
+  "family_counts": {
+    "aem": 4,
+    "dev-handoff": 1,
+    "docs": 5,
+    "dot": 32,
+    "experiment": 2,
+    "fix": 1,
+    "history": 1,
+    "main": 1,
+    "personal": 60,
+    "q04-k-capture-core-r1": 1,
+    "q04-nc05-retained-inputs-r1": 1,
+    "q04-nc05-supervisor-association-r1": 1,
+    "q04-personal-candidate-evidence-r1": 1,
+    "q04-personal-custody-fixtures-ew-r1": 1,
+    "q04-personal-ovl-preflight-r1": 1,
+    "q04-personal-r3-source-recovery-r1": 1,
+    "q04-personal-runtime-deps-r1": 1,
+    "research-papers": 1,
+    "research": 9,
+    "review": 1,
+    "vision-archive": 1,
+    "w06-001": 1,
+    "w06-r1": 1,
+    "w07-q04-cleanup-receipt-r1": 1,
+    "w07-q04-held-primary-probe-r1": 1,
+    "w07-q04-i1-host-surface-r1": 1,
+    "w07-q04-i1-one-role-actual": 1,
+    "w07-q04-identity-evidence-r1": 1
+  },
+  "branch_catalog": [
+    {
+      "ref": "aem/repository-automation-r2",
+      "head": "0185f5d68cee90a19789e65a016e272d27478440",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0185f5d68cee90a19789e65a016e272d27478440",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "aem/repository-index",
+      "head": "0865c8525e3bc6fd6477e01dbce15c28e206e917",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0865c8525e3bc6fd6477e01dbce15c28e206e917",
+      "counts": {
+        "blob": 6,
+        "tree": 1,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 4,
+        "(root)": 2
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "aem/w07-dual-navigation-r1",
+      "head": "db7ba1569db7d18c2d201bd86b3e7e5b403f44b9",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/db7ba1569db7d18c2d201bd86b3e7e5b403f44b9",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "aem/w07-dual-round2-nav",
+      "head": "86d31d3294b55d58043e0fe82f2e6f20c3a7d192",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/86d31d3294b55d58043e0fe82f2e6f20c3a7d192",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dev-handoff",
+      "head": "33de3e593db035b7497b752b88b35a67b1a51da4",
+      "role": "live_engineering_index",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4",
+      "counts": {
+        "blob": 1916,
+        "tree": 323,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1916
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "docs/aem-register-w07-mainline-final",
+      "head": "17541f3b21c8d5550b57f679414b15505d385c5f",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/17541f3b21c8d5550b57f679414b15505d385c5f",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "docs/aem-register-w07-vertical-r1",
+      "head": "64b8735c3163d78b526913150ecb063c2a4b4388",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/64b8735c3163d78b526913150ecb063c2a4b4388",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "docs/aem-register-w07-wread-r1",
+      "head": "1f7425d71bff37cf527be35fac2ca937889c681e",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/1f7425d71bff37cf527be35fac2ca937889c681e",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "docs/aem-register-w07-wread-r2",
+      "head": "0d16b367dbf7257d0e85ae2d08d78a72d9546e29",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0d16b367dbf7257d0e85ae2d08d78a72d9546e29",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "docs/aem-register-w07-wread-r3",
+      "head": "5d4448823590c781dcdddc6fea26df32336598b8",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5d4448823590c781dcdddc6fea26df32336598b8",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-aem-private-original-r1",
+      "head": "b2997843190133fbd94f5b38a391b73f5e9f601a",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b2997843190133fbd94f5b38a391b73f5e9f601a",
+      "counts": {
+        "blob": 607,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 607
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-entry-route-decision-r1",
+      "head": "02b1339ab9ad9ef384862cdedc079fdeba8baaf1",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/02b1339ab9ad9ef384862cdedc079fdeba8baaf1",
+      "counts": {
+        "blob": 616,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 616
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-fresh-ro-b1-6a0d0533",
+      "head": "b8f4c8f43eced403b471a9f098e368dbd43abf8a",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b8f4c8f43eced403b471a9f098e368dbd43abf8a",
+      "counts": {
+        "blob": 613,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 613
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-native-evidence-intake-r1",
+      "head": "0b5f311c4cac679c0f1558e876d86e2d73600a96",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0b5f311c4cac679c0f1558e876d86e2d73600a96",
+      "counts": {
+        "blob": 607,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 607
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-at-use-controller-r1",
+      "head": "2ca12bf9017a214956150a3d62506eb1f8093bd7",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2ca12bf9017a214956150a3d62506eb1f8093bd7",
+      "counts": {
+        "blob": 642,
+        "tree": 101,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 642
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-byte-read-client-r2",
+      "head": "3d3ba1e2688f14de62e4ada0ce4e8604f9f50d01",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/3d3ba1e2688f14de62e4ada0ce4e8604f9f50d01",
+      "counts": {
+        "blob": 678,
+        "tree": 104,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 678
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-controller-rx-r1",
+      "head": "fab55421bf62bb32556cf3ad30fae09bf856371e",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/fab55421bf62bb32556cf3ad30fae09bf856371e",
+      "counts": {
+        "blob": 651,
+        "tree": 102,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 651
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-dual-inert-worker-r2",
+      "head": "86d5099cdfb96e0fcc4d4eb74174575ed7cd52e8",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/86d5099cdfb96e0fcc4d4eb74174575ed7cd52e8",
+      "counts": {
+        "blob": 701,
+        "tree": 106,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 701
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-dual-principal-witness-r1",
+      "head": "4f6dfb81058b89ddcd5f833f3136f9036bfc8559",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4f6dfb81058b89ddcd5f833f3136f9036bfc8559",
+      "counts": {
+        "blob": 695,
+        "tree": 105,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 695
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-dual-supervisor-r2",
+      "head": "44ad61d34fb39429be7258dd124793ef6a8e5894",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/44ad61d34fb39429be7258dd124793ef6a8e5894",
+      "counts": {
+        "blob": 709,
+        "tree": 107,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 709
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-fixed-entry-r1",
+      "head": "da68d7e177ea1eba33e40e965ac0ec661dd75bd0",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/da68d7e177ea1eba33e40e965ac0ec661dd75bd0",
+      "counts": {
+        "blob": 618,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 618
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-held-registration-review-r1",
+      "head": "f83e202c2134db92c9066df3ab751e18e66079ce",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f83e202c2134db92c9066df3ab751e18e66079ce",
+      "counts": {
+        "blob": 630,
+        "tree": 101,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 630
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-ipc-mode-disposition-r1",
+      "head": "5d530fe23a59fd5706a2788304fc142c457786c4",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5d530fe23a59fd5706a2788304fc142c457786c4",
+      "counts": {
+        "blob": 668,
+        "tree": 103,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 668
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-issuer-consume-r1",
+      "head": "1143e4aa11ee3996e2bbf8fce31f967cb645bec4",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/1143e4aa11ee3996e2bbf8fce31f967cb645bec4",
+      "counts": {
+        "blob": 629,
+        "tree": 100,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 629
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-native-byte-transport-witness-r1",
+      "head": "2c2c32dd204ebf83406f5220ed07da0c76e315ed",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2c2c32dd204ebf83406f5220ed07da0c76e315ed",
+      "counts": {
+        "blob": 683,
+        "tree": 104,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 683
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-native-fixed-entry-r1",
+      "head": "40d73dc368f9f50c47258c2f3e48586b20083f51",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/40d73dc368f9f50c47258c2f3e48586b20083f51",
+      "counts": {
+        "blob": 621,
+        "tree": 100,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 621
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-native-ipc-client-r1",
+      "head": "6df944b68c53467ee1527ea69675f028879d9c8e",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/6df944b68c53467ee1527ea69675f028879d9c8e",
+      "counts": {
+        "blob": 658,
+        "tree": 103,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 658
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-native-ipc-lender-r1",
+      "head": "d7b2d320873f0bd4827d77e9485177e53957af22",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/d7b2d320873f0bd4827d77e9485177e53957af22",
+      "counts": {
+        "blob": 669,
+        "tree": 104,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 669
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-native-registration-provider-r1",
+      "head": "c712e799ba48d2bcc38bb40aa8447c0303d2d7d0",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c712e799ba48d2bcc38bb40aa8447c0303d2d7d0",
+      "counts": {
+        "blob": 643,
+        "tree": 102,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 643
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-only-owner-disposition-r1",
+      "head": "de44030ed09687baed3cda8171243d75dbf5d6ea",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/de44030ed09687baed3cda8171243d75dbf5d6ea",
+      "counts": {
+        "blob": 617,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 617
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-owner-evidence-packet-r1",
+      "head": "7212554b416dfad7b0830096aca773b02bc47743",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/7212554b416dfad7b0830096aca773b02bc47743",
+      "counts": {
+        "blob": 617,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 617
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-private-observer-bridge-r1",
+      "head": "86a898884ca06a4ace63f987bc53af5316b76f84",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/86a898884ca06a4ace63f987bc53af5316b76f84",
+      "counts": {
+        "blob": 614,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 614
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-readiness-kw-r1",
+      "head": "eadba95452273e3f46cb182e6027f8090e1c3764",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/eadba95452273e3f46cb182e6027f8090e1c3764",
+      "counts": {
+        "blob": 617,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 617
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-registration-windows-syntax-r1",
+      "head": "359712c4cfd188be25b126cda04b57ad9ba78d16",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/359712c4cfd188be25b126cda04b57ad9ba78d16",
+      "counts": {
+        "blob": 638,
+        "tree": 101,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 638
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-release-selector-r1",
+      "head": "2b47bf00d9cfa698bb127e8c67fa7687af27604e",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2b47bf00d9cfa698bb127e8c67fa7687af27604e",
+      "counts": {
+        "blob": 610,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 610
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-server-channel-r1",
+      "head": "37e499a5d21c5489a581e289c2e52990fede116d",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/37e499a5d21c5489a581e289c2e52990fede116d",
+      "counts": {
+        "blob": 666,
+        "tree": 103,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 666
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-server-channel-r2",
+      "head": "1ea97b3a6d7716183ab258d2934aab269e05cc4f",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/1ea97b3a6d7716183ab258d2934aab269e05cc4f",
+      "counts": {
+        "blob": 667,
+        "tree": 103,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 667
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-sodium-vendor-verified-r1",
+      "head": "8d6999d3b1436d20c85ddaffd469e05b7b9e19c9",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/8d6999d3b1436d20c85ddaffd469e05b7b9e19c9",
+      "counts": {
+        "blob": 634,
+        "tree": 101,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 634
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-synthetic-at-use-fence-r1",
+      "head": "4e31304b82bc31412813c764ebbf08fef2ecb84b",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4e31304b82bc31412813c764ebbf08fef2ecb84b",
+      "counts": {
+        "blob": 636,
+        "tree": 101,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 636
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-nc05-terminal-observer-r1",
+      "head": "c07bef077a80ce4ba600c9e81069d50ed5679729",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c07bef077a80ce4ba600c9e81069d50ed5679729",
+      "counts": {
+        "blob": 609,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 609
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-pinned-fixture-r1",
+      "head": "e2f46d6c52985fe044d7f67e94f49ed9e68eab89",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e2f46d6c52985fe044d7f67e94f49ed9e68eab89",
+      "counts": {
+        "blob": 606,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 606
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "dot/q04-windows-entry-planner-frozen-incomplete-r1",
+      "head": "7c4f7289c5bdb086f12f3ec1a70c3accbddf7b13",
+      "role": "candidate_or_evidence_branch_not_acceptance",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/7c4f7289c5bdb086f12f3ec1a70c3accbddf7b13",
+      "counts": {
+        "blob": 616,
+        "tree": 99,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 616
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "experiment/chat-agent-bridge",
+      "head": "cc8dc25b8eabc488523fc61ba6724c98853685ff",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/cc8dc25b8eabc488523fc61ba6724c98853685ff",
+      "counts": {
+        "blob": 189,
+        "tree": 17,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 161,
+        "experiments": 28
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "experiment/chatagent-runtime",
+      "head": "f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f13bc41b4082b5f1ea314289d0a1d95ddd40b07f",
+      "counts": {
+        "blob": 151,
+        "tree": 38,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 4,
+        "experiments": 147
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "fix/aem-fetch-w07-mainline-final",
+      "head": "436853c291daf84ce09aed57633fa21a21fa9526",
+      "role": "AEM_public_navigation_or_history",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/436853c291daf84ce09aed57633fa21a21fa9526",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "history/dot",
+      "head": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "role": "history_source_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "counts": {
+        "blob": 1122,
+        "tree": 219,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1120,
+        "history": 2
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "main",
+      "head": "9cb0f4bf9efa957a15e7752eebaccaa26232b702",
+      "role": "public_entry_and_AEM_generator",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/9cb0f4bf9efa957a15e7752eebaccaa26232b702",
+      "counts": {
+        "blob": 10,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        ".handoff": 8,
+        "(root)": 1
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/token-and-migration-r1",
+      "head": "c825bfcc982f14bdce28b96cf7bd807f783cb8eb",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c825bfcc982f14bdce28b96cf7bd807f783cb8eb",
+      "counts": {
+        "blob": 55,
+        "tree": 9,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 1,
+        "(root)": 2,
+        "contracts": 7,
+        "distillflow": 16,
+        "evidence": 9,
+        "personal": 10,
+        "tests": 10
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-acceptance-evidence-r40-product",
+      "head": "d6ad98dfa89eb5d959201c9b8d4649ff54649414",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/d6ad98dfa89eb5d959201c9b8d4649ff54649414",
+      "counts": {
+        "blob": 134,
+        "tree": 11,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 12,
+        "contracts": 7,
+        "distillflow": 41,
+        "evidence": 9,
+        "examples": 5,
+        "native": 11,
+        "tests": 38
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-application-occurrence-coverage-r46-product",
+      "head": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "role": "current_fixed_product",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "counts": {
+        "blob": 151,
+        "tree": 14,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 17,
+        "contracts": 7,
+        "distillflow": 46,
+        "evidence": 9,
+        "examples": 5,
+        "native": 13,
+        "tests": 43
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-dual-q01-candidate",
+      "head": "5bfeeab32aaeb9bc3cc8ec16f0706c16b236052f",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5bfeeab32aaeb9bc3cc8ec16f0706c16b236052f",
+      "counts": {
+        "blob": 1019,
+        "tree": 170,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 40,
+        ".handoff": 755,
+        "personal": 224
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-dual-q04-candidate",
+      "head": "2f056e680a8e6ee81cb1fbc1b7afa7eef0584991",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2f056e680a8e6ee81cb1fbc1b7afa7eef0584991",
+      "counts": {
+        "blob": 1017,
+        "tree": 170,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 40,
+        ".handoff": 755,
+        "personal": 222
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-dual-r1",
+      "head": "37759239aa53f779fc59505b3b9e35890ac63e58",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/37759239aa53f779fc59505b3b9e35890ac63e58",
+      "counts": {
+        "blob": 1027,
+        "tree": 171,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 42,
+        ".handoff": 755,
+        "personal": 230
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-dual-r2",
+      "head": "4f3b60514305a410cb7611b74fee8e375af6739c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4f3b60514305a410cb7611b74fee8e375af6739c",
+      "counts": {
+        "blob": 1039,
+        "tree": 174,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 44,
+        ".handoff": 755,
+        "personal": 240
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-mainline-final-r1",
+      "head": "27e6076410da9767fa9cbf8561bb30c146528a59",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/27e6076410da9767fa9cbf8561bb30c146528a59",
+      "counts": {
+        "blob": 1066,
+        "tree": 182,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 48,
+        ".handoff": 755,
+        "personal": 263
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-q01-q04-r1",
+      "head": "081b37b0db983b806d2660d10b3c2a75a72716d5",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/081b37b0db983b806d2660d10b3c2a75a72716d5",
+      "counts": {
+        "blob": 1013,
+        "tree": 168,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 40,
+        ".handoff": 755,
+        "personal": 218
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-vertical-r1",
+      "head": "592850b564693c875bd77b595009b8b2afd45621",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/592850b564693c875bd77b595009b8b2afd45621",
+      "counts": {
+        "blob": 1075,
+        "tree": 185,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 50,
+        ".handoff": 755,
+        "personal": 270
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-wread-r1",
+      "head": "e292722723481eed87256ed6bf4e2e7c7977c0e9",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e292722723481eed87256ed6bf4e2e7c7977c0e9",
+      "counts": {
+        "blob": 1086,
+        "tree": 188,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 51,
+        ".handoff": 755,
+        "personal": 280
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-wread-r2",
+      "head": "43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/43e2c5a7cae282835e38a55d23ee49f1da4ea618",
+      "counts": {
+        "blob": 1088,
+        "tree": 189,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 51,
+        ".handoff": 755,
+        "personal": 282
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cloud-wread-r3",
+      "head": "50a2f1608144106efb3581e48c516edb1deacebe",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/50a2f1608144106efb3581e48c516edb1deacebe",
+      "counts": {
+        "blob": 1091,
+        "tree": 190,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 51,
+        ".handoff": 755,
+        "personal": 285
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-context-evidence-r38-product",
+      "head": "edcacd1edc0bebe4a7519aa1604a90a5097b5b69",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/edcacd1edc0bebe4a7519aa1604a90a5097b5b69",
+      "counts": {
+        "blob": 110,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 9,
+        "benchmarks": 11,
+        "contracts": 7,
+        "distillflow": 36,
+        "evidence": 9,
+        "examples": 5,
+        "tests": 33
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-controlled-patch-r37-product",
+      "head": "1f6141495c3d0e8138536c4136807903fcac3968",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/1f6141495c3d0e8138536c4136807903fcac3968",
+      "counts": {
+        "blob": 101,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 8,
+        "benchmarks": 11,
+        "contracts": 7,
+        "distillflow": 32,
+        "evidence": 9,
+        "examples": 5,
+        "tests": 29
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-cross-turn-context-r39-product",
+      "head": "98a0544ae98cccd8088987f4dfe789c5b889c569",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/98a0544ae98cccd8088987f4dfe789c5b889c569",
+      "counts": {
+        "blob": 118,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 10,
+        "benchmarks": 12,
+        "contracts": 7,
+        "distillflow": 39,
+        "evidence": 9,
+        "examples": 5,
+        "tests": 36
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-deepseek-quality-r34-product",
+      "head": "ff33e90448da21339a159c1da1ad45283d44c29b",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/ff33e90448da21339a159c1da1ad45283d44c29b",
+      "counts": {
+        "blob": 73,
+        "tree": 5,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 6,
+        "benchmarks": 8,
+        "contracts": 7,
+        "distillflow": 24,
+        "evidence": 9,
+        "tests": 19
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-dual-q01-reconcile-r2",
+      "head": "dc3ee6fb5c3e7bb0218a8c11fe981fb66020e69f",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/dc3ee6fb5c3e7bb0218a8c11fe981fb66020e69f",
+      "counts": {
+        "blob": 1032,
+        "tree": 172,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 42,
+        ".handoff": 755,
+        "personal": 235
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-dual-q04-role-r2",
+      "head": "82d7c502bc09d3c2b4edc383e5b1dc5821402f8e",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/82d7c502bc09d3c2b4edc383e5b1dc5821402f8e",
+      "counts": {
+        "blob": 1030,
+        "tree": 172,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 42,
+        ".handoff": 755,
+        "personal": 233
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-file-r31-product",
+      "head": "c3bf6b7d7e2dbf9c2c5d3753a4774e6247f8150c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c3bf6b7d7e2dbf9c2c5d3753a4774e6247f8150c",
+      "counts": {
+        "blob": 50,
+        "tree": 4,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 4,
+        "contracts": 7,
+        "distillflow": 18,
+        "evidence": 9,
+        "tests": 12
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-live-meter-r33-product",
+      "head": "9861ca4ae2cd02ebf04dc36e9a07a27575a8251a",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/9861ca4ae2cd02ebf04dc36e9a07a27575a8251a",
+      "counts": {
+        "blob": 64,
+        "tree": 5,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 6,
+        "benchmarks": 4,
+        "contracts": 7,
+        "distillflow": 22,
+        "evidence": 9,
+        "tests": 16
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-python-economics-r35-product",
+      "head": "c427d8ae28d679c74471da2d895625ffeecea28b",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c427d8ae28d679c74471da2d895625ffeecea28b",
+      "counts": {
+        "blob": 84,
+        "tree": 5,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 6,
+        "benchmarks": 11,
+        "contracts": 7,
+        "distillflow": 27,
+        "evidence": 9,
+        "tests": 24
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q01-external-role-gate-r43-product",
+      "head": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "counts": {
+        "blob": 145,
+        "tree": 14,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 17,
+        "contracts": 7,
+        "distillflow": 44,
+        "evidence": 9,
+        "examples": 5,
+        "native": 11,
+        "tests": 41
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q01-held-observation-r41-product",
+      "head": "192ef0fa6a7359e7172ea19cfa5578972c197325",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/192ef0fa6a7359e7172ea19cfa5578972c197325",
+      "counts": {
+        "blob": 137,
+        "tree": 11,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 13,
+        "contracts": 7,
+        "distillflow": 42,
+        "evidence": 9,
+        "examples": 5,
+        "native": 11,
+        "tests": 39
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q01-local-occurrence-r42-product",
+      "head": "348689cf0059befdfc46025b406d692f5a0475ef",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/348689cf0059befdfc46025b406d692f5a0475ef",
+      "counts": {
+        "blob": 140,
+        "tree": 11,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 14,
+        "contracts": 7,
+        "distillflow": 43,
+        "evidence": 9,
+        "examples": 5,
+        "native": 11,
+        "tests": 40
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q02-dependency-first-r44-product",
+      "head": "d82b719738146d39f0bb1ec3c1ad5139f64a5695",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/d82b719738146d39f0bb1ec3c1ad5139f64a5695",
+      "counts": {
+        "blob": 147,
+        "tree": 14,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 17,
+        "contracts": 7,
+        "distillflow": 45,
+        "evidence": 9,
+        "examples": 5,
+        "native": 11,
+        "tests": 42
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q02-r32-product",
+      "head": "081f54a9f7965d78afb47da95be6e8102c5672eb",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/081f54a9f7965d78afb47da95be6e8102c5672eb",
+      "counts": {
+        "blob": 54,
+        "tree": 4,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 5,
+        "contracts": 7,
+        "distillflow": 19,
+        "evidence": 9,
+        "tests": 14
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q03-file-greenfield-r1",
+      "head": "9614e958635f96224b3afe80d98f85e420347082",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/9614e958635f96224b3afe80d98f85e420347082",
+      "counts": {
+        "blob": 1209,
+        "tree": 220,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1105,
+        "personal": 104
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q03-rt-terminal-binding-r45-product",
+      "head": "db12ad5659a64acdceaf9f0ff9c411bef2180b4a",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/db12ad5659a64acdceaf9f0ff9c411bef2180b4a",
+      "counts": {
+        "blob": 149,
+        "tree": 14,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 11,
+        "benchmarks": 17,
+        "contracts": 7,
+        "distillflow": 45,
+        "evidence": 9,
+        "examples": 5,
+        "native": 13,
+        "tests": 42
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-cloud-boundary-r2",
+      "head": "a34433175d88e36a6beffa329786fb4d271d53d7",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a34433175d88e36a6beffa329786fb4d271d53d7",
+      "counts": {
+        "blob": 1130,
+        "tree": 198,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 57,
+        ".handoff": 755,
+        "personal": 318
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-explicit-carrier-r1",
+      "head": "a71ad3d530223b07f367456cef8d6e783e240881",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a71ad3d530223b07f367456cef8d6e783e240881",
+      "counts": {
+        "blob": 1115,
+        "tree": 195,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 55,
+        ".handoff": 755,
+        "personal": 305
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-k-pr44-adapter-r1",
+      "head": "f6c757ee0e6283c56533a46a93b09ef764243b68",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f6c757ee0e6283c56533a46a93b09ef764243b68",
+      "counts": {
+        "blob": 1104,
+        "tree": 193,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 53,
+        ".handoff": 755,
+        "personal": 296
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-k-preclaim-r2",
+      "head": "504ca5e4785e229fb1f479b9b2a0d363cdd2406c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/504ca5e4785e229fb1f479b9b2a0d363cdd2406c",
+      "counts": {
+        "blob": 1119,
+        "tree": 196,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 56,
+        ".handoff": 755,
+        "personal": 308
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-native-cancel-r1",
+      "head": "2a40a272f951dd2083785526b94cc96fd92641ea",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2a40a272f951dd2083785526b94cc96fd92641ea",
+      "counts": {
+        "blob": 1109,
+        "tree": 194,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 54,
+        ".handoff": 755,
+        "personal": 300
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-original-readiness-r1",
+      "head": "e63eac10bff775d8dc34de01ae3db1388613ce76",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e63eac10bff775d8dc34de01ae3db1388613ce76",
+      "counts": {
+        "blob": 1097,
+        "tree": 192,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 52,
+        ".handoff": 755,
+        "personal": 290
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-provider-link-boundary-r1",
+      "head": "15187ee4a8c68ff52b256c92571cdedb5cc4284e",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/15187ee4a8c68ff52b256c92571cdedb5cc4284e",
+      "counts": {
+        "blob": 1118,
+        "tree": 196,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 56,
+        ".handoff": 755,
+        "personal": 307
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-q04-w-effect-boundary-r2",
+      "head": "eda58c7040366a3bbb8887db9a3597102526121c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/eda58c7040366a3bbb8887db9a3597102526121c",
+      "counts": {
+        "blob": 1120,
+        "tree": 196,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 56,
+        ".handoff": 755,
+        "personal": 309
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r18-real-integration",
+      "head": "f74c584bed15b6259b030a6570d183619418c433",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f74c584bed15b6259b030a6570d183619418c433",
+      "counts": {
+        "blob": 1330,
+        "tree": 241,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1330
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r19-contract-integration",
+      "head": "60a182bc72db8411d64463e9760b95e514124987",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/60a182bc72db8411d64463e9760b95e514124987",
+      "counts": {
+        "blob": 1345,
+        "tree": 244,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1345
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r20-personal-integration",
+      "head": "f8bc713a7f0a2104f3ce1130b738720153881fe5",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/f8bc713a7f0a2104f3ce1130b738720153881fe5",
+      "counts": {
+        "blob": 1371,
+        "tree": 247,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1371
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r21-file-lease-guard",
+      "head": "adf15074b56809c2e2e9c7670a9a8d7798abe7d6",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/adf15074b56809c2e2e9c7670a9a8d7798abe7d6",
+      "counts": {
+        "blob": 1209,
+        "tree": 220,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1105,
+        "personal": 104
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r21-product-integration",
+      "head": "a259f8eee21135ab2adc8a51b5165ea63be2033d",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a259f8eee21135ab2adc8a51b5165ea63be2033d",
+      "counts": {
+        "blob": 1391,
+        "tree": 251,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1391
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r22-critical-path",
+      "head": "50960c032316fb6c6b6e44405953fbaae2754c13",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/50960c032316fb6c6b6e44405953fbaae2754c13",
+      "counts": {
+        "blob": 1412,
+        "tree": 254,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1412
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r22-file-readonly-loan",
+      "head": "7d83dd2c540ac4260acb25c7f0925754924fdbc5",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/7d83dd2c540ac4260acb25c7f0925754924fdbc5",
+      "counts": {
+        "blob": 1210,
+        "tree": 220,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1105,
+        "personal": 105
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r23-dev-combination",
+      "head": "c94b1f563f46c1103775b8c38c8d9a8ea67769e5",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c94b1f563f46c1103775b8c38c8d9a8ea67769e5",
+      "counts": {
+        "blob": 1414,
+        "tree": 255,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1414
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r23-file-e2-native-b",
+      "head": "eea2a294b13fe58408961512c99c6a9ccff0d460",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/eea2a294b13fe58408961512c99c6a9ccff0d460",
+      "counts": {
+        "blob": 1215,
+        "tree": 221,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1108,
+        "personal": 107
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r23-product-integration",
+      "head": "1a1da5cb2b0fc6160cbb261f30a7761564ded867",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/1a1da5cb2b0fc6160cbb261f30a7761564ded867",
+      "counts": {
+        "blob": 1435,
+        "tree": 257,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1435
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r24-commissioning",
+      "head": "bc675ffbdd28847712b0a21fb5380a54e560b89c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/bc675ffbdd28847712b0a21fb5380a54e560b89c",
+      "counts": {
+        "blob": 1475,
+        "tree": 262,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1475
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r24-dev-combination",
+      "head": "ded76d970e82a6ff8af6571ef9a2df34059cc29c",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/ded76d970e82a6ff8af6571ef9a2df34059cc29c",
+      "counts": {
+        "blob": 1443,
+        "tree": 260,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1443
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r24-file-delivery",
+      "head": "66bd3c10e5f7c687abfb05e1e1d301a0041fa614",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/66bd3c10e5f7c687abfb05e1e1d301a0041fa614",
+      "counts": {
+        "blob": 1217,
+        "tree": 221,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1108,
+        "personal": 109
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r25-dev-combination",
+      "head": "cddeebd35eace168aa3a3255d979c13ab67ef0bd",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/cddeebd35eace168aa3a3255d979c13ab67ef0bd",
+      "counts": {
+        "blob": 1483,
+        "tree": 265,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1483
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r25-file-ordered",
+      "head": "59defaabbf2af4cf7be4f9e0fadc4841b6a16c66",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/59defaabbf2af4cf7be4f9e0fadc4841b6a16c66",
+      "counts": {
+        "blob": 1219,
+        "tree": 221,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1108,
+        "personal": 111
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r25-shared-trust",
+      "head": "5b1722b646f58cd801980ddae3e40b4ae8a8c5d1",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5b1722b646f58cd801980ddae3e40b4ae8a8c5d1",
+      "counts": {
+        "blob": 1513,
+        "tree": 267,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1513
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r26-authentic-dependency",
+      "head": "26ee4b4c32c29eb1fd845fc91159ae1f52318344",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/26ee4b4c32c29eb1fd845fc91159ae1f52318344",
+      "counts": {
+        "blob": 1551,
+        "tree": 274,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1551
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r26-dev-combination",
+      "head": "768e041426e83ac4449286f17820eb83c98177c4",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/768e041426e83ac4449286f17820eb83c98177c4",
+      "counts": {
+        "blob": 1521,
+        "tree": 271,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1521
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r26-file-commissioning",
+      "head": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+      "counts": {
+        "blob": 1221,
+        "tree": 221,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1108,
+        "personal": 113
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r27-continuity-source",
+      "head": "cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+      "counts": {
+        "blob": 1558,
+        "tree": 275,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1558
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r27-trusted-continuity",
+      "head": "2c087e571b08d80991686b13209c5bc191aa3b38",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/2c087e571b08d80991686b13209c5bc191aa3b38",
+      "counts": {
+        "blob": 1582,
+        "tree": 277,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 1582
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-r4-windows-replay",
+      "head": "31355f1fc8e06c7f87e26a5ad1a5b9c3a46f9440",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/31355f1fc8e06c7f87e26a5ad1a5b9c3a46f9440",
+      "counts": {
+        "blob": 1151,
+        "tree": 228,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 3,
+        ".handoff": 1148
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "personal/w07-reviewable-python-edit-r36-product",
+      "head": "b55b44b0f0968c61b22ef9939d4c64318fdf6a17",
+      "role": "historical_product_or_experiment_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b55b44b0f0968c61b22ef9939d4c64318fdf6a17",
+      "counts": {
+        "blob": 92,
+        "tree": 6,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 7,
+        "benchmarks": 11,
+        "contracts": 7,
+        "distillflow": 29,
+        "evidence": 9,
+        "examples": 3,
+        "tests": 26
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-k-capture-core-r1",
+      "head": "b749494d43edb3fa932fe8845b869dd8a35f205a",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b749494d43edb3fa932fe8845b869dd8a35f205a",
+      "counts": {
+        "blob": 748,
+        "tree": 115,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 748
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-nc05-retained-inputs-r1",
+      "head": "edc542dc4211fa0ec52a07011973a028fee151d6",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/edc542dc4211fa0ec52a07011973a028fee151d6",
+      "counts": {
+        "blob": 732,
+        "tree": 111,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 732
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-nc05-supervisor-association-r1",
+      "head": "291b531e7c0ecbd2b03b1dd9c03b82ec4056d2d2",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/291b531e7c0ecbd2b03b1dd9c03b82ec4056d2d2",
+      "counts": {
+        "blob": 734,
+        "tree": 111,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 734
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-personal-candidate-evidence-r1",
+      "head": "e93c3eb33f88c77a3355fb6260c097b5546a4b66",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e93c3eb33f88c77a3355fb6260c097b5546a4b66",
+      "counts": {
+        "blob": 599,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 599
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-personal-custody-fixtures-ew-r1",
+      "head": "12c5cb4b462308b593fe5852c9864e12d02debca",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/12c5cb4b462308b593fe5852c9864e12d02debca",
+      "counts": {
+        "blob": 741,
+        "tree": 113,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 741
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-personal-ovl-preflight-r1",
+      "head": "8a2c74c1abd89a6f653e510dec9389c7e7f49442",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/8a2c74c1abd89a6f653e510dec9389c7e7f49442",
+      "counts": {
+        "blob": 755,
+        "tree": 117,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-personal-r3-source-recovery-r1",
+      "head": "cd05e7f198c28522c8b2b7ea9d470c435cb69f52",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/cd05e7f198c28522c8b2b7ea9d470c435cb69f52",
+      "counts": {
+        "blob": 601,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 601
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "q04-personal-runtime-deps-r1",
+      "head": "fbea04536bf28455013d3ee95e407fba9dbc5e5a",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/fbea04536bf28455013d3ee95e407fba9dbc5e5a",
+      "counts": {
+        "blob": 605,
+        "tree": 98,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 605
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research-papers",
+      "head": "611c174cb5b6b1ae0ac2b59cec09967ff4cc5327",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/611c174cb5b6b1ae0ac2b59cec09967ff4cc5327",
+      "counts": {
+        "blob": 8,
+        "tree": 3,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 4,
+        "research": 4
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-cloud-windows-read-r1",
+      "head": "5cf6ed6fedb54e350438da8a4e866cfb811c8674",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5cf6ed6fedb54e350438da8a4e866cfb811c8674",
+      "counts": {
+        "blob": 789,
+        "tree": 125,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 3,
+        ".handoff": 755,
+        "research": 31
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-feasibility-redesign-r2",
+      "head": "199e59681cfb90eb4c153d3072ae52920b317912",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/199e59681cfb90eb4c153d3072ae52920b317912",
+      "counts": {
+        "blob": 774,
+        "tree": 121,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 19
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-private-lab-pilot-intake-r1",
+      "head": "a7a1ab5005eb7696c16e0a8d70c6df2081e306f5",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a7a1ab5005eb7696c16e0a8d70c6df2081e306f5",
+      "counts": {
+        "blob": 800,
+        "tree": 127,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 3,
+        ".handoff": 755,
+        "research": 42
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-r1",
+      "head": "5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5f15cc589e0817c3dfcbc3515346f80c293c6b12",
+      "counts": {
+        "blob": 771,
+        "tree": 120,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 16
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-r2-bounded-progress",
+      "head": "9966aaa7686a56b98f9301b7846ee3f87c2f94c8",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/9966aaa7686a56b98f9301b7846ee3f87c2f94c8",
+      "counts": {
+        "blob": 783,
+        "tree": 122,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 28
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-read-evidence-pilot-r1",
+      "head": "c4ab5c7cc1dfcfd853aa7534a8085460ce5fe557",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/c4ab5c7cc1dfcfd853aa7534a8085460ce5fe557",
+      "counts": {
+        "blob": 779,
+        "tree": 123,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 24
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/mita-rekor-checkpoint-screen-r1",
+      "head": "5d95a663292ce80ccfce868f241872f0df71864f",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5d95a663292ce80ccfce868f241872f0df71864f",
+      "counts": {
+        "blob": 798,
+        "tree": 126,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".github": 3,
+        ".handoff": 755,
+        "research": 40
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/q04-expanded-signing-proposal-r1",
+      "head": "724b0f6864eafc490a47f6c82d66ce493db918f7",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/724b0f6864eafc490a47f6c82d66ce493db918f7",
+      "counts": {
+        "blob": 774,
+        "tree": 122,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 19
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "research/q04-formal-eight-domain-r1",
+      "head": "6dd67ed1ea588dba5870d6efc214cc18812ff7ff",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/6dd67ed1ea588dba5870d6efc214cc18812ff7ff",
+      "counts": {
+        "blob": 776,
+        "tree": 122,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 21
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "review/mita-r1-cold",
+      "head": "b172f436477a232f6d2bf52d2390b2959af95a1b",
+      "role": "research_or_review",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/b172f436477a232f6d2bf52d2390b2959af95a1b",
+      "counts": {
+        "blob": 772,
+        "tree": 121,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 755,
+        "research": 17
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "vision-archive",
+      "head": "a1236669bedfc41e0b5ea2de8380b3f74d49e192",
+      "role": "history_source_not_current",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a1236669bedfc41e0b5ea2de8380b3f74d49e192",
+      "counts": {
+        "blob": 17,
+        "tree": 9,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 4,
+        "vision": 13
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w06-001",
+      "head": "e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e02f2829ebc28c2272f65e8ab3419f8b8320505e",
+      "counts": {
+        "blob": 44,
+        "tree": 4,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 2,
+        "contracts": 7,
+        "distillflow": 16,
+        "evidence": 9,
+        "tests": 10
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w06-r1",
+      "head": "963685eecf5599109d6c8837c550fdc153bff5fc",
+      "role": "frozen_w06_candidate",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/963685eecf5599109d6c8837c550fdc153bff5fc",
+      "counts": {
+        "blob": 44,
+        "tree": 4,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        "(root)": 2,
+        "contracts": 7,
+        "distillflow": 16,
+        "evidence": 9,
+        "tests": 10
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w07-q04-cleanup-receipt-r1",
+      "head": "5a62324a60d6a92e208483dafcc6a733815bfa6e",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5a62324a60d6a92e208483dafcc6a733815bfa6e",
+      "counts": {
+        "blob": 713,
+        "tree": 108,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 713
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w07-q04-held-primary-probe-r1",
+      "head": "4cd26306c72bf3c6588817c64d4531196faf37bb",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/4cd26306c72bf3c6588817c64d4531196faf37bb",
+      "counts": {
+        "blob": 721,
+        "tree": 110,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 721
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w07-q04-i1-host-surface-r1",
+      "head": "a3732daf9a80a6cd034200f0e942a88199debad4",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/a3732daf9a80a6cd034200f0e942a88199debad4",
+      "counts": {
+        "blob": 722,
+        "tree": 110,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 722
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w07-q04-i1-one-role-actual",
+      "head": "ac4bc43bf9f1b9571861eb218f403f7410b03d73",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/ac4bc43bf9f1b9571861eb218f403f7410b03d73",
+      "counts": {
+        "blob": 724,
+        "tree": 110,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 724
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    },
+    {
+      "ref": "w07-q04-identity-evidence-r1",
+      "head": "5bc901de4c541b6bb2ae408e7870c5b6bebef1b4",
+      "role": "public_historical_ref",
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/5bc901de4c541b6bb2ae408e7870c5b6bebef1b4",
+      "counts": {
+        "blob": 718,
+        "tree": 109,
+        "commit": 0,
+        "symlink": 0
+      },
+      "top_level": {
+        ".handoff": 718
+      },
+      "tree_status": "complete_tip_tree_metadata"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "d7363d178ee9b83c64a2f8254825ea7873a48898"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "a5122f012c6990898213a4a7790d321686b41506"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "f8e0d4bb58062437d494e871693472ee030ea620"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "bcc1da8a53e6408a0fdffcafae01a3e043cb52c6"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "55cd4601c142464fcef8b84dccb88e1158b6d149"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-AUTONOMOUS-CONTINUATION-002",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-AUTONOMOUS-CONTINUATION-002",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "dd4cee0d399b3c0e81e06f87791f5e22870fed4f"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-BLOCKER-RESOLUTION-001",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-001",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "9eb4f1b9448bb1e4e2d2c10e1e17b43a9ec1c52b"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-BLOCKER-RESOLUTION-002",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-002",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "5da86754a603d625c06847d87797d7aaff90820f"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-BLOCKER-RESOLUTION-003",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-003",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "2d2f5071a172ac70b4df7ea725c2a776e695b47e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-BLOCKER-RESOLUTION-004",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-BLOCKER-RESOLUTION-004",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "f2983588c0f178c7e4f0b7b709e9f823ef6d6dd4"
+        },
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "0eebe324fbb0704e0fdce93c3d6f7af814b9e403"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-002",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002",
+      "navigation_files": []
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-003",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-003",
+      "navigation_files": []
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-004",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-004",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "2b62cba6d00b2e0e03324faf4d819f84588bc190"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-005",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-005",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "443ea6e6abe1aac468ac55cf1ba26a64c03beeaf"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-006",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-006",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "0f5afbce5692438ab4165fd5ca9aa5deb8010143"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "ffd93df4e06986cc4fb8ac05e44a67088f668fc8"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-007",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-007",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "43b9c520317d281c7594411539c3e35cc6d2e4ea"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "ed29b7ed8e62086a977d56e532934126a5bac77f"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "b63abca7bcd793ae5cc199c4a98f864a9da9c413"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-008",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-008",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "9d775ea692b390c11282465c397d8cd1d7bf32df"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "f1d50b10e129b35821899b0df0b9257c704bf7be"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "09ebda2484f9b6e80cca14f8d905e13fe3e2990f"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-009",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-009",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "b1eddf375eb5bad2027df18dd0ded6b419f012a0"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "d653c55d11fd59ed9c60296f17c7b4b063464742"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "ed45f23899544c2f63799165708b38cfdd1b8aeb"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-010",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-010",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "f77d93b4ce0581e0bade3a9c3acf810e0899e039"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "cd5d1c0b8e4612c516287ef3bdab47faa70a1fee"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "57eae95d20d489eedc1d05ad44253362ebbf48e7"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-011",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-011",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "ebce64830baf5c6d3658476c956086b0074b8d65"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "389e61ea7eea6269cb2b5c1e95a977b38554a054"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "ff0c090b17268170508328311da4b55d3e3a44ac"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-012",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "ae11742c81aaf0fc89771094e0ab104747b42a62"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "aa02977dfc38971c7347cce51ae3ec1cd620e597"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "a9ffe88942724478cd9ac8728fc6cca8215702e7"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-013",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "26959551e4c74dd79f8921cc06d3e567525457c8"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "962b0d90ee60f4dd4c6464a06c9ba8cfe3883ee0"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "934587042165909698cd0ce4170db8786549fea8"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-015",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-015",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "8c8afafdb7f4ad002c4dfc51af7bb909f8540e9d"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "59503c07550a70649817bb9a41c5685c145fffbd"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "81f9ad1e179af9802a82e04e5838dfac97fec2dd"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "3b3d8a38f266f1d0753cf35a816aac6943a9bfc3"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "bfdef349a68398e3ef3788b76a95705ca2cef2ed"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CLOUD-ACCELERATION-016",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-016",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "94f3e3e6b216331623588fc2d739f1a92cd6ecdf"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "1dc434f1ea2601d25087323940720d1a68710897"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "ecf0177f8317e6e5e5e874d137ae6c9058eeec3e"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "9d11697f51c69949ddef6c724829018b21c35e87"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "b953573a59b53be14bd382c1568c8cf9678ba586"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "55601ba0ba3daf3a57ae44facf59f397bf6b1c46"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "7bfde24bd134ac02127a8d444a2c7b4c681ed4c9"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "ffa1bbf9b9843c8eba4b924a0e2052e07a10a91b"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "a76ff8ff14bfef39f7d97c2b3d501b0e88386fdf"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PATCH-APPLICATION-VERIFICATION-AND-RECOVERY-037",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "ac4bb9863d71e75fc1f1d5ed42fdda9bf54b0284"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "790bf927b1d830b33b478ed81a202cacde159392"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "ad1ed3eaf79cd80abcafd00da77a23d57a5b2f7a"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "c3d2df122e4deeb0952b42485e44fa83445661c6"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "c5e9ccda59600d908c14ef6cdc98eecfc697e996"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-001",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-001",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "1501927630569be5829dfb8fe253e3b83ac37010"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-002",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002",
+      "navigation_files": [
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "0bc0c581d31650568e37409156234f9986fe1d24"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-003",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-003",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "6e545b017c59073fd389c600bc29062b90a7f623"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-004",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-004",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "9e78ad0ebdb09ab8e7122f45024d21efc347e692"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-005",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-005",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "ad37af4140dd1f3f8f6ad0473c14cbd772b5c78d"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-006",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-006",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "269b3911ad6ddaba7e265dfe6f300279e333269c"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-007",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-007",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "a98e3357b3a99412dc10e0d2255b288e415dc2f4"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CONTROLLED-PROGRESS-008",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-008",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "e4e3fc04d03a3c9e54b39eaa32de16a10f97e975"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "feb2ff3b64acd276e021f49c3e1f37320a6bc564"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "4da96aed3883da317628ca1a07c7748ae2b8e010"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "041f12fd4782c0a0ded02d469cb1b2466b32be06"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "4d252a89a4ca218e5bb32fc82a1a2cc65ff70b10"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "a74686adf8d7ec60b1bd13c2e5897bb9cab1f44b"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "3c82e6aac38aeef942b07e6a769fd043094be5f4"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "597de8f50b53b41fe15cd6c0deba242d5f088cd2"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "5376d7db36c3df3fa18012a51b84cbb97941c890"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "8ea86e5e63b0d69091f2b18289c8d143a8c24b28"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CRITICAL-PATH-RESOLUTION-AND-PRODUCT-CLOSURE-022",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "49d997b8fb68c199fc8ccf9ea77223c25b969ba8"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "ef7937e0ca2ebaf58b03365b32926aa77ebb2de6"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "141c1d3d7cbd799ed9d5cf36911d3f89ef2a9d10"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "f22fd79d7032136ae59a22b20ae52f0354ea7142"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "b78e7d4b1d14f2d1a56f7cc8718ad8f53dddee61"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "9ab1d13c1817b4f3e0c172d4e07ff49fdc2a4b69"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "37b3e0684130aaca2659fefb53243f2d62d29625"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "9aa64e9bbeb2b75256ce958284fa4e61e2510597"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "0cd75c7373fd0722d8a87d77052c507139231a1e"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "4e12d539aa6f4e1e9f4a6a089facec94fc207a23"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FILE-PERSONAL-CONTRACT-REDESIGN-AND-CLOSURE-030",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "77ea4a977e782cbba6ea4c26f170dc35434bf9d3"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "b8c8246f2fc692f5ea10353feb2721dcaa6255c0"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "7c7d768dd86c5b70efa33349c576a4900b6faf02"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "4875fd05a7a24ee7e1c36a25c3b47f8b73af79ec"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "2dd3e6d4c99e6ad51c18b133cd348b559eed1ce9"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "4847d403b234f5dd134e6649b6eb624c62670a67"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "523e5c9f5ca09ff5fa8c1c372107bfad0cb3fb67"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "3dacf0b5130dca220b09730dfa681bfeb957c39f"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "d21106b386b4419b3fb00934cb303f364a322418"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "e5e36eab8cb46911cb6e9fe89af4e07afa9d7d81"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "81b5632465eff12c499e37adfddd07c7698b0fc0"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "4c7e961c31d368a6638353b98db7a051912993c2"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-GLOBAL-REALIGNMENT-AND-CRITICAL-BLOCKER-RESOLUTION-038",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "2378fd2abd8b40938a8e469cc3d7e584ffe86c8d"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "88ecc4794cb206bf016d2fa432ad44a86fc1b346"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "ce5bdb883b548d9119a49d66eb6e92c8a9035819"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "475e96cc51259660282a9db0b98d90503ea7cb02"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "05eb9c9f6fc67ae5516b36b70fb7cc73a71ec896"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "b8c542a53cf60abbcaedf7f23ad56d232580dcfb"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "226f4c9c092290e4858e9ee91af0ff0688e2c043"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "44dd5d1f3dba1a482a9fdef7f18e732e8a79e4c7"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "e1bda7a8e9d5c84a40f444663c32005d12841b90"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-ORIGINAL-HOST-INTEGRATION-017",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-ORIGINAL-HOST-INTEGRATION-017",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "437a1c61ba3df2b1da1e7c55f12ddf08d855d667"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "e0da0218eaea4b78c74e152f36ad94ef4dd67f82"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "fedb468c192789499ddd65828f86a82dbc2a27cb"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "6364f5bee20b11af16d87f311315095e59edebac"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "2f367ce70b1edf9dbd4636b1e26effc078a2ed5c"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "86248388c696d355c1dde6d42a91778649c393a1"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "d62107780ff807d43e544629cbafd521b561f5f5"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "ed0973e57e021c3fde01a0a637df85e387e087ca"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "e7a2a7192b34f0ba845d623df69e333eeaaedd85"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "482b93dee0614de7b1830d507161fd3f3527a889"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "c6567dc064742ec05a0f2712f1d04c611219834f"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "8c4adb769f1b0ff12b05bc24b7205c831d582ad4"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "1bee7a5cb2aabfcfc7acc93badf5625079b0cfbc"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PRODUCT-DEVELOPMENT-AND-LIVE-API-VALIDATION-036",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "aceccd97cd88ca0d69c971f0bb8f134ceb9a34f9"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "73b7882171162462250a6269eb61086666f64d01"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "f29aa8392c9be605b058cd04e328e42568936518"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "a59b2af6c319cec061a21d6f9fd017bf5be4f17a"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "872acc0073388210fbe41f82412d5448564fe22f"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "70d3783127d2435e5130617b6326f57069ef84c8"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "17c9670994e6940ccde3556d0a521c4af8c8c582"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "c402f288d8c53c9e96fcc3f9566c39708c0c3599"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "cd3111e29ac0350bd720b4df31ae68f59e85dd4e"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "e6ab02c3be8ee5b3a2fb2de03b1a296f844982c2"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "73053f9aefa74707a3b48079f71f12346dc96693"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "52217f6501cc94c41d2d3c5b1289ab2de56dd5e4"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "6222f2ccc6c1e56e1ae819888d0e9dd95e1b6824"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "14eabbc1ed1af111ccd9b7f993df9dbfa6f2820f"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "940682fd17b63fb6cfc18c47653fe7f5a45d5aa9"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q01-PERSONAL-CLOSURE-042",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "b69fb5b8e5124dafe2219697d3f5c7826b6f078d"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "b21aa25962b1162e96799d0023a849d3247db957"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "46455464abd6047651715f5b65d8892554041cf3"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "31191574f629a45b4f2864c501507cdbbae28726"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "bd5bb2b3a80ecbafe1508c37cf70254077c770e1"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "60f17fe492dacfb6f0f5c24aa19896d5ea1a435a"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "c4efe7252b7437b3a21e0a0ef33bf636b633d60d"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "ef4a633ccfd99b5bbadb9c14d52b02feda1daece"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q01-PERSONAL-CLOSURE-044",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "5e91ad1cf5bbc85ec6d9bb3299983e29a346814b"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "edce6a9b275023140c8a12ccf7c896b51c97ddd7"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "59189d555e3fc74db715165fd2efbf0e81042a71"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "70e47480bafedd0160d4db05a85c311d51a6de3e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "a10ccafcbdf1ed8cf57721218f58d3f88c82d2ef"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "13f345367b4109aee5f2c7129e557cf3f5336037"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "a0a87bdb2ea33d40b4e9622b517f9432805b91cb"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "2a329c4798d808e99f4dbd3633f297fed805caab"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "63e9865c83d3619aa435c620a08e7ac27a3852cc"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "217e58e855dcf76c51b980f688971d081ed5ff5b"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "fc8c65a8a822bab74cc77fcd99c36fb76e66af80"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "166da1a364078e9457477c65942b9cf60ac2194e"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "3a7c19a26e5d2b6a387fdaffff30390e3dd8f567"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-CAPTURE-BIND-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-CAPTURE-BIND-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "c2ec30ad93c614ec1c4e8f00eacf9975f49ad80e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-COMMISSION-PREP-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "1a26a89570985e3ccf6595e09fe80be42563409a"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-ENDPOINT-BIND-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-ENDPOINT-BIND-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "4e6eef0325d4ce88b2b194f6105b42526835aab5"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-MODE-REVIEW-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-MODE-REVIEW-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "25ab0ecf90c9b1b6e1de2a41895cc012f11639dd"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-SAME-RUN-HANDOFF-R1",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "743e1de8e7b9fbdd5c88514bc090999db844700a"
+        },
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "01ea0ef6b959a33298ade5f21dc8ea00f3d6730e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-SINGLEHOST-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-SINGLEHOST-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "13b2ad1006bca5716347b294779849b96412f87a"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-SPRINT-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-SPRINT-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "17eba62ee431dfdfe5fc465036003ffef335954b"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-TOKEN-GATE-R2",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2",
+      "navigation_files": []
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-VERIFY-R2",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-VERIFY-R2",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "50446d3a60255b3e93d945f7b470fe35533afe3e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "d6b85c15dd2c93a25c5583b2934280a1e485602e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R2",
+      "navigation_files": []
+    },
+    {
+      "id": "DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q03-FILE-WRITER-DIAGNOSTIC-R3",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "0793ef2b30c3bbfbccbe988a4d0dca6ea402b2d9"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-QUALITY-GATED-TOKEN-OPTIMIZATION-AND-PAID-API-RD-034",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-QUALITY-GATED-TOKEN-OPTIMIZATION-AND-PAID-API-RD-034",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "3561f20cc097fd2bcb396f6e80df0ee55149725e"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "d40b3322f11e8a7961be08c8eb6eae6db7f6c3f8"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "85b9a92c4c1db844ee5191ecf2533750f91d7c7e"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "21ad23a763657b8f49dbe7b89f08229da64161eb"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "704f310acced8de766224ef6cedfa1009d23ddff"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-QUALITY-PRESERVING-CONTEXT-OPTIMIZATION-AND-ECONOMIC-INTELLIGENCE-035",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "8ed149299167306d35b61329e0277182ce34d787"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "013c0d0cc536303384c1c4f51130a76a793a9f38"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "1b715d6496131b8978ec59652cd71871571ec186"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "95f4052a0548846ec1281444c383317a0a0aabc0"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "f88c7069dd2dffc6013bc7b0893dd1032c82907e"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-REAL-INTEGRATION-ACCELERATION-018",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-REAL-INTEGRATION-ACCELERATION-018",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "124c3b2146ccc2b33b163a19251d19abfce58a42"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "bef955d330a0e3848b3c452b5fc168ae99c48efd"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "0ecf44c8a7092cde8c2b721bbfbf880143558f12"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "843a3d685240144d0d2a1189c38978b51a18b571"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "5b6aa4f3c57781d4edd0457bc8aac72af634b9bd"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-REAL-ROLE-DEPLOYMENT-AND-PRODUCT-INTEGRATION-021",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "c0727486157d37b3b1ed9bf7b7d4641f9e78fcd1"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "202e154f511a2d7b21d96bda10392157e30b6bc5"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "4e54d817bf9d3b8c8367331daaff1161658dd5ca"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "fe7214b3a48641bf9255f8029ac59bf46a700a00"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "f9c3e18b7aae3e20b54cf62f8fa5c0d0a60e714a"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-RUNNER-PREFLIGHT-001",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "fd21996ced0c42dd8abb1e3454930ac16f0cf488"
+        },
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "622cde350c906b77fc569828bc07c58ee1a55d47"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-RUNNER-PROVISION-001",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001",
+      "navigation_files": []
+    },
+    {
+      "id": "DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-SHARED-CAPTURE-SLOT-NATIVE-R1",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "94b7867fa2b2582bbfe74b8c7b686d7b8a8fb690"
+        },
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "7e1b27ffd63c9792720062faa759506d6346c6e8"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-SHARED-SLOT-MIGRATION-CANDIDATE-R1",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-CANDIDATE-R1",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "ece0e416ef40d4b1871a77274984ddbc0d373bd0"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-SHARED-SLOT-MIGRATION-R2",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-R2",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "e0341dfaaad7cdcb842e6914fb172e7e8f16e739"
+        },
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "e335339ec1c20d6d910b6b2c54cde19d75c7c9c1"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-SHARED-SLOT-MIGRATION-R3",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-SHARED-SLOT-MIGRATION-R3",
+      "navigation_files": [
+        {
+          "file": "engineering-receipt.json",
+          "git_blob": "468fcbb55fe813e50f1cb8678238ec7189e390c0"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "b5d53e13ba2d3055dcc64f323e3009cb4c9b9773"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "2193000d0a6ad0bb031b85cb4931817c07917c80"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "f68fe8ee2f496228277967ff9f84a71381b9168c"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "b31a836259e614762c11ebb8ad43e1d4349855b1"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "9b0c8166b29f0767227d8685df0051158cf914d9"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-TRUSTED-ANCHOR-IMPLEMENTATION-AND-CONVERGENCE-029",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "f22ca45aef0d800c8d89564a7de3d868a43a8421"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "fdd17cb5c14eec2959d4b13fcda68d9ca7b5a660"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "615338563300060b2874cfd10642f7b5503c2567"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "0c121a405ff949c89486c46f79df53e8fce9f027"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "34f079cb4e9c5b01846024d517d027bbde6f5a33"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-TRUSTED-ANCHOR-QUALIFICATION-AND-CLOSURE-028",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "7cd9aceacc227493bd638a60477e3760978f34cf"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "d2819296d6d2a0b885f2a269531608e5e6d6c97a"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "7a15ba028a93915f777323f45b495ebae2c226bf"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "7faa015e301b783d933bbd0f6cf3a2a1f9759250"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "6af7632e7a5071b6703d7ef98b781b4d4aa2ae71"
+        }
+      ]
+    },
+    {
+      "id": "DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "27cac653fd1f7647a074484ef7e673874ff241ac"
+        },
+        {
+          "file": "independent-review.json",
+          "git_blob": "e0118f926488b0ea6bdd6f2ca32a298c96eb1596"
+        },
+        {
+          "file": "integration-receipt.json",
+          "git_blob": "3ce2f0bf6cb6648336ca7d2b368c8f86a8525c5a"
+        },
+        {
+          "file": "regression-results.json",
+          "git_blob": "610ce1b7851def05a3314d5d08642218916dc102"
+        },
+        {
+          "file": "self-assessment.md",
+          "git_blob": "bed1b99e873089bb83b98cb220ec8091488149b7"
+        }
+      ]
+    },
+    {
+      "id": "Q01-Commissioned-D1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q01-Commissioned-D1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "c8393806e0136a9193639ad2d86a7ec9d5f64eca"
+        }
+      ]
+    },
+    {
+      "id": "Q01-Commissioned-D2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q01-Commissioned-D2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "3bdb901264513bf8f0c734bf990ca9add26f4492"
+        }
+      ]
+    },
+    {
+      "id": "Q01-Provider-Resolution-P1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q01-Provider-Resolution-P1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "515d45f86bec6d1ea832fa59ebfa135c7f4ea7f3"
+        }
+      ]
+    },
+    {
+      "id": "Q04-A1-Dual-Pin-O1d-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-A1-Dual-Pin-O1d-20261212",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "835e1afe56f9e81a2ace849962ca3a36baf414f4"
+        }
+      ]
+    },
+    {
+      "id": "Q04-C1a-Observer-O1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-C1a-Observer-O1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-C1a-Observer-O1a-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-C1a-Observer-O1a-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-C1a-Observer-O1b-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-C1a-Observer-O1b-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-C1a-Token-Reason-O1c-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-C1a-Token-Reason-O1c-20261212",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "27cd16d9f8bd0dbe46dbc3cf8befb7b035e2b8ca"
+        }
+      ]
+    },
+    {
+      "id": "Q04-F1b-Job-Custody-J1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-F1b-Job-Custody-J1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-F1b-Observed-Job-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-F1b-Observed-Job-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "239d25be8bc3d5d017ad9a888b034f3db4cc8b2a"
+        }
+      ]
+    },
+    {
+      "id": "Q04-NC05-Fixed-Life-F1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-NC05-Fixed-Life-F1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-Witness-Service-C0-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-Witness-Service-C0-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-Witness-Service-C1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-Witness-Service-C1-20261212",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "951327d1bab6556ed26ce09ca6505216f57589f4"
+        }
+      ]
+    },
+    {
+      "id": "Q04-Witness-Service-C1a-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-Witness-Service-C1a-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-Witness-Service-C1b-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-Witness-Service-C1b-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "Q04-program-first-P1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/Q04-program-first-P1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-A-Distinct-Service-Identity-P1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-A-Distinct-Service-Identity-P1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-ABC-Personal-Attribution-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-ABC-Personal-Attribution-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "1bf6615bd651f2458c5006a3efcd96e4d8216111"
+        }
+      ]
+    },
+    {
+      "id": "W07-B-Ed25519-Offline-B2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-B-Ed25519-Offline-B2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "575510a5a223823ed81a7c4b4bd8598cac2d4c2b"
+        }
+      ]
+    },
+    {
+      "id": "W07-B-External-Authorization-B1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-B-External-Authorization-B1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "c9e208ff18c1dac553549de5cecb7ffdb499eacc"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-Cold-Joint-IR1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-Cold-Joint-IR1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "9eb61240968bb5fdb0e7f1f1130b41c99007da28"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-External-Provisioning-P1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-External-Provisioning-P1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "cf59f9e4cf92f86117645eef8c472f8e371bca95"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-Joint-Public-J2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-Joint-Public-J2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "88110c72034db222c9a233f14b70bb3385478ced"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-Joint-Public-J2-IR1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-Joint-Public-J2-IR1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "d507d3d25219274f8d67634ac54580015b934cfc"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-Terminal-J3-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-Terminal-J3-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "d08c0703fe0dfa73de6c0069831d0ade42c9cf83"
+        }
+      ]
+    },
+    {
+      "id": "W07-BC-Terminal-J3-IR1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-BC-Terminal-J3-IR1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "62df77d1448ec19de02f5bad61f257e3e7a573c9"
+        }
+      ]
+    },
+    {
+      "id": "W07-C-Custody-Fence-C2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-C-Custody-Fence-C2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "e31e7dbb7bab73bbcf8ae9fd9179cad627b82eec"
+        }
+      ]
+    },
+    {
+      "id": "W07-C-Custody-Fence-C2a-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-C-Custody-Fence-C2a-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "6b27ee0d6aae185e888ea952d1568aed6daa9563"
+        }
+      ]
+    },
+    {
+      "id": "W07-C-Custody-Restart-C3-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-C-Custody-Restart-C3-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "cf9797db787b6a1600e45cd18db4ee1e6e931b84"
+        }
+      ]
+    },
+    {
+      "id": "W07-C-Rollback-Boundary-C4-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-C-Rollback-Boundary-C4-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "83eb2157b0e3f4b76db347b0437be95741ec6d43"
+        }
+      ]
+    },
+    {
+      "id": "W07-FOUR-LANE-LINK-INPUTS-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-FOUR-LANE-LINK-INPUTS-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Formal-First-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Formal-First-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Parallel-Scheduler-E1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Parallel-Scheduler-E1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Parallel-Scheduler-E1a-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Parallel-Scheduler-E1a-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Personal-Near-Formal-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Personal-Near-Formal-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q01-Q03-External-Intake-X1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q01-Q03-External-Intake-X1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "0ee6150dc8acf8377e593e53278ac8796e079eaa"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q02-CAL-ROUTE-01-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q02-CAL-ROUTE-01-20261212",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "8a39097ad4b2a4640c667daa94296b4bc111036d"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q02-Q04-NATIVE-LINK-AND-Q03-ORDER-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q03-COMMIT-CUT-OFFLINE-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-COMMIT-CUT-OFFLINE-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "3faa3cb12c51c837d8e5def975df387b5f1f34ed"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-DOCS-AND-FOUR-LANE-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-DOCS-AND-FOUR-LANE-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q03-DURABLE-INTERLOCK-OFFLINE-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-DURABLE-INTERLOCK-OFFLINE-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "37fdf160e817123c3eb41de15000ce313a4a1a5f"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-EF-Single-Run-H1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-EF-Single-Run-H1-20261212",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "a16ba6d435eedd79982c45aeec65e7989c484128"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-Enrollment-Recheck-E1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-Enrollment-Recheck-E1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "20454a741c7bab4e45549325e2f117308fc21e50"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-FILE-Closed-Loss-E2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-FILE-Closed-Loss-E2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "719ddbd24c482f38058260b980c2f1671c058b61"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-FILE-Dispatch-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-FILE-Dispatch-R1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q03-FILE-Private-Mode-E3-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-FILE-Private-Mode-E3-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "cf933b796cf6a2fc6b5086437156b92d7a8ad5cd"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-FILE-Profile-Join-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-FILE-Profile-Join-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "4132327c3190d839a61e750bd8ece6c20d81fc68"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-Composed-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-Composed-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "3458d3215809fea1eded3bed68ca78ab008de684"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-Drain-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-Drain-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "addb3c0c04639b0a701c12f3c9b5fc58c68ffbec"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-F2-H1-Seam-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-F2-H1-Seam-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "4aea61526d7c7aabc53f8aa576fcd9e19a71ceec"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-Joined-Shape-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-Joined-Shape-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "f55f09c00504ab183c3853243a93a8b5ea426660"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-Ready-F2-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-Ready-F2-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "397759accedb8973c7c57eedec09a8ad2bd61df2"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q03-RT-Terminal-Envelope-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q03-RT-Terminal-Envelope-R1-20261212",
+      "navigation_files": [
+        {
+          "file": "receipt.json",
+          "git_blob": "1b8ac7f3a64c49bc69051a47ade9926ed156f049"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-BINDING-CODEC-OFFLINE-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-BINDING-CODEC-OFFLINE-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "700d3e1fa8b51c5e11b620d656a4b3ff9ab4d333"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-BYTE-SPLIT-OUTER-AND-HELD-REVIEW-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-CONTROLLER-NEGATIVE-LINK-AND-OBSERVER-OBJECT-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-FIRST-REGISTRATION-GAPS-R4B-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "dfca2bfa6441bc302dee49d28dae9adeaf38be02"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R1-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R1-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-GENUINE-SOURCE-FIRST-CAPTURE-R2-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-NATIVE-HELD-FIXTURE-AND-ACCEPTANCE-GAPS-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-NATIVE-READ-SELF-ASSOC-AND-SODIUM-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-ORIGINAL-CNG-AND-CONTROLLER-ABI-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-R1-NATIVE-ENTRY-AND-ABI-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-RECOVERY-ORIGINAL-AND-NEXT-R1-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-REUSABLE-PROVIDER-BOUNDARIES-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "eb861f14c5be9d364e90226dc177d95e8e963fee"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q04-SEVEN-PORT-CANDIDATES-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-SEVEN-PORT-CANDIDATES-20261214",
+      "navigation_files": [
+        {
+          "file": "README.md",
+          "git_blob": "8615328834ed23529c57fdd216d2a65690ab80ba"
+        }
+      ]
+    },
+    {
+      "id": "W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-SPLIT-CLOSURE-AND-JOINED-READ-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Q04-TRANSPORT-AND-OUTER-R2-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-TRANSPORT-AND-OUTER-R2-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-R2-NATIVE-COMPILE-AND-DEFENSIVE-20261214",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Shared-ETW-Interlock-R1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Shared-ETW-Interlock-R1-20261212",
+      "navigation_files": []
+    },
+    {
+      "id": "W07-Terminal-Readback-T1-20261212",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/tree/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Terminal-Readback-T1-20261212",
+      "navigation_files": []
+    }
+  ],
+  "topic_anchors": {
+    "live": [
+      {
+        "path": ".handoff/STATE.json",
+        "git_blob": "0f0bcc49558cc7537f5f99a670c06b6efcffc840",
+        "bytes": 36129,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/STATE.json"
+      },
+      {
+        "path": ".handoff/NEXT_TASK.json",
+        "git_blob": "920c76a1820bc2e1c5b08026684958d061657ffb",
+        "bytes": 10531,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/NEXT_TASK.json"
+      },
+      {
+        "path": ".handoff/AGENTS.md",
+        "git_blob": "3a5709d7f1825460cb2a3eb25650d73dcdf7db90",
+        "bytes": 14817,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/AGENTS.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/README.md",
+        "git_blob": "2f367ce70b1edf9dbd4636b1e26effc078a2ed5c",
+        "bytes": 1677,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/README.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/integration-receipt.json",
+        "git_blob": "d62107780ff807d43e544629cbafd521b561f5f5",
+        "bytes": 10183,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/integration-receipt.json"
+      }
+    ],
+    "W07_history": [
+      {
+        "path": ".handoff/checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+        "git_blob": "7e6e8efc4a6b5e7b56417673fec65115ac06b46a",
+        "bytes": 43667,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/README.md",
+        "git_blob": "d21106b386b4419b3fb00934cb303f364a322418",
+        "bytes": 5939,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/README.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/frozen-acceptance-matrix.json",
+        "git_blob": "907a58b8278398c091f1f4718f6f0945d101f1d7",
+        "bytes": 88777,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FULL-ENGINEERING-ASSET-AUDIT-001/frozen-acceptance-matrix.json"
+      }
+    ],
+    "Q01": [
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/personal-contract-proposal.md",
+        "git_blob": "96f9d1fda28bf504467d13f090ba7292e6b2eb89",
+        "bytes": 3025,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/personal-contract-proposal.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+        "git_blob": "c4efe7252b7437b3a21e0a0ef33bf636b633d60d",
+        "bytes": 8266,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045/README.md",
+        "git_blob": "feb2ff3b64acd276e021f49c3e1f37320a6bc564",
+        "bytes": 3739,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045/README.md"
+      }
+    ],
+    "Q02_FILE": [
+      {
+        "path": ".handoff/checkpoints/DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031/personal-file-contract-v1.1.md",
+        "git_blob": "93969e2267be3855e41bd54ac7180d1ee2d882f0",
+        "bytes": 3382,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031/personal-file-contract-v1.1.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md",
+        "git_blob": "217e58e855dcf76c51b980f688971d081ed5ff5b",
+        "bytes": 1769,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md"
+      }
+    ],
+    "RT_Q04": [
+      {
+        "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/personal-rt-coverage-v1-draft.md",
+        "git_blob": "fe7253b99fbcae6bf0273a2d39b2462d77e21494",
+        "bytes": 3387,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/personal-rt-coverage-v1-draft.md"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/q04-native-readback.json",
+        "git_blob": "49287c172cb40d816e007391a839440c7bc14c25",
+        "bytes": 1706,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/q04-native-readback.json"
+      },
+      {
+        "path": ".handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json",
+        "git_blob": "51aadfe02a52ea2410ea776d9b59193605425bef",
+        "bytes": 3029,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/checkpoints/W07-Q04-ACCEPTANCE-CLOSEOUT-CHECK-20261214/gate-matrix.json"
+      }
+    ],
+    "AEM": [
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/README.md",
+        "git_blob": "e4ef1eb2604733bab5e6387bc66654ae48f6d24b",
+        "bytes": 2340,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/model-tools/df-aem-001/r1/README.md"
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/review-and-recovery-receipt.json",
+        "git_blob": "e35e409e9aa645013afca058246634901753117d",
+        "bytes": 1815,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/model-tools/df-aem-001/r1/review-and-recovery-receipt.json"
+      },
+      {
+        "path": ".handoff/model-tools/v1/source/w07_locator/README.md",
+        "git_blob": "b44673500a7fbf1ce06d91c264b9448a19f2e463",
+        "bytes": 1180,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/model-tools/v1/source/w07_locator/README.md"
+      },
+      {
+        "path": ".handoff/model-tools/v1/source/df_tool_registry/README.md",
+        "git_blob": "45ab7e7c5f9cfa8e5563cbb6f142dfbc9199fff3",
+        "bytes": 1366,
+        "raw": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/33de3e593db035b7497b752b88b35a67b1a51da4/.handoff/model-tools/v1/source/df_tool_registry/README.md"
+      }
+    ]
+  },
+  "private_document_public_pins": [
+    {
+      "name": "DistillFlow_PRD_V1.0.md",
+      "sha256": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+      "bytes": 9070,
+      "location_class": "PRIVATE_LIBRARY_EXACT_PINNED_ATTACHMENT_NOT_PUBLIC",
+      "public_exact_git_blob": "not_verified_available_404"
+    },
+    {
+      "name": "DF6_PLAN_001_013-P1.json",
+      "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+      "bytes": 340875,
+      "location_class": "PRIVATE_LIBRARY_EXACT_PINNED_ATTACHMENT_NOT_PUBLIC",
+      "public_exact_git_blob": "not_verified_available_404"
+    }
+  ],
+  "scope": "Complete metadata of all public branch tips at observed instant, plus all paths for pinned dev-handoff; not every historical commit's payload, private refs, nested archive bytes, expired Actions downloads or formal acceptance. Payload content was only read for explicitly reviewed anchors.",
+  "current_product_at_snapshot": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+  "audit_is_authoritative_state": false
+}

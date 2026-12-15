@@ -1,6 +1,8 @@
-# W07 个人版原机接续索引 · 2026-12-14
+# W07 原机接续索引 · 历史档案
 
-**当前 W07 R40 接续：** [固定归档](./DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/README.md) · Q01/RT 原机候选证据收敛，正式门不变；R31/R32 限定验收继承。
+**唯一实时入口：** [STATE](../STATE.json) 与 [NEXT_TASK](../NEXT_TASK.json)。[公开仓库检索盘点](./DF-AEM-REPOSITORY-RETRIEVAL-001/README.md) · [现有 AEM 索引](https://github.com/eleancorleone-png/DistillFlow/blob/aem/repository-index/AEM-INDEX.md)。下方各“历史”条目按当时的范围保留，不代替当前状态。
+
+**历史 W07 R40 接续：** [固定归档](./DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/README.md) · Q01/RT 原机候选证据收敛，正式门不变；R31/R32 限定验收继承。
 
 **历史 W07 R39 接续：** [固定归档](./DF6-W07-CROSS-TURN-CONTEXT-REUSE-AND-INCREMENTAL-READ-039/README.md) · 同任务跨轮复用原机实证；真实对照 5/6，W07 整体仍未关闭。
 
@@ -34,7 +36,7 @@
 
 **历史 W07 R24 接续：** [固定归档](./DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/README.md) · [26 项对账](./DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/remaining-engineering-gaps.json)。FILE 防重交接、Q04 两个保管端口、共享权限否决与 Q02 只读恢复均限已核实的隔离证据；正式验收未变。
 
-**当前接续：R23，分支 personal/w07-r23-product-integration** · [固定结果](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/README.md) · [原机复现](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/original-host-resume.md) · [21+5 项状态](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/remaining-engineering-gaps.json)。
+**历史接续：R23，分支 personal/w07-r23-product-integration** · [固定结果](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/README.md) · [原机复现](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/original-host-resume.md) · [21+5 项状态](./DF6-W07-PRODUCT-INTEGRATION-AND-CRITICAL-GAP-CLOSURE-023/remaining-engineering-gaps.json)。
 
 FILE B23 接入已有 E2 保管并在签名夹具下验证同摘要；Q02 进入 W06 既有 State CAS 附加。原机固定组合 31+9 分组通过，未部署真角色。Q04 历史保持 UNKNOWN/HOLD，旧 Q02 未变，正式验收新增 0。
 
