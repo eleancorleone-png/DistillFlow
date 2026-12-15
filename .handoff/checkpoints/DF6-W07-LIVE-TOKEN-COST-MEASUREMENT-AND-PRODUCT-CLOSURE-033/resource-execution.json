@@ -1,0 +1,40 @@
+{
+  "task": "DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033",
+  "native_dot": [
+    {
+      "role": "A PRD/source and adapter safeguards",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_configuration_and_quota": "UNVERIFIED"
+    },
+    {
+      "role": "B benchmark, exact protocol/request-count and JSON option",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "actual_configuration_and_quota": "UNVERIFIED"
+    },
+    {
+      "role": "D independent original Windows and raw evidence review",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "xhigh",
+      "actual_configuration_and_quota": "UNVERIFIED"
+    }
+  ],
+  "codex": {
+    "actual_contribution": "Primary product local SDK, loopback adapter, ledger and fee-classification code, initial Windows scripted tests",
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "high",
+    "auth": "existing ChatGPT account only",
+    "actual_configuration_and_quota": "UNVERIFIED",
+    "exit": 0
+  },
+  "actual_model": {
+    "model": "qwen3:4b, official local daemon metadata",
+    "generate_requests": 4,
+    "cloud_disabled": true,
+    "preinstalled_weights": true,
+    "extra_paid_service": false,
+    "local_resources_consumed": true
+  },
+  "Work": "No distinct incremental task requiring call."
+}

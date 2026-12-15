@@ -1,0 +1,275 @@
+{
+  "arm_order": [
+    "original",
+    "optimized"
+  ],
+  "arms": {
+    "optimized": {
+      "answer": "Okay, let's try to figure out this problem. So, the task is to fix a boundary bug in the can_fulfil function by changing the operator in the available(...) function. The current code uses '>' for the comparison in available(on_hand, held) > quantity. But there's a bug here.\n\nFirst, let me understand what the available function does. The inventory.py says that only stock above the two display units may be sold. Selling all free stock is allowed. The available function returns max(0, on_hand - held - DISPLAY_UNITS). So, DISPLAY_UNITS is 2. That means the available stock is on_hand minus held minus 2, but if that's negative, it's zero.\n\nWait, the comment says \"Only stock above the two display units may be",
+      "approval_wall_ns": 6956100,
+      "approved_payload_sha256": "eef3a6c8689ec1e3be5dceacabcb7ea2a3455377bfe90ed1f8f1f001e97246d2",
+      "attempt_id": "r33-011f94f1aba5685f50f42d32822821df",
+      "quality_pass": false,
+      "read_only_reconcile_exact": true,
+      "receipt": {
+        "artifact_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "attempt_id": "r33-011f94f1aba5685f50f42d32822821df",
+        "context_bytes": 332,
+        "estimate": null,
+        "finish": "length",
+        "generate_requests": 1,
+        "manifest_sha256": "dc2c4e6654d51d7343cf4028ece8c4680cd0d38fe2e886868d90fb80ef9b6e6f",
+        "model": "qwen3:4b",
+        "port": 19535,
+        "project_sha256": "f3db613f8dbc58e99abbfb600ca735e2bca145063b0419d3de63164545031fda",
+        "prompt_bytes": 825,
+        "prompt_sha256": "72b7518515a2077d2f390c0e4a748f498ef67381c3ccb459e403b032a6cd29c5",
+        "provider_ns": {
+          "eval_duration": 6348394000,
+          "load_duration": 4463207600,
+          "prompt_eval_duration": 190439000,
+          "total_duration": 11011189300
+        },
+        "request_bytes": 1047,
+        "request_sha256": "eef3a6c8689ec1e3be5dceacabcb7ea2a3455377bfe90ed1f8f1f001e97246d2",
+        "response_sha256": "c14dffcf651ba5721e24dbdb697df2a34feb7460e1f4ac34a290d467dcaa6e83",
+        "result_sha256": "d97537dcd3cdae78e13d3a1507b2b4e1eebb85b13181da8a4d2c04c66f1d1a74",
+        "selection_sha256": "81e26bf733aafebc685e2cd629a39f2624eae46c9db50d2e6ad3da19c4e0ec90",
+        "semantics": "ollama.generate.native-template/v1",
+        "settings_sha256": "718bff18d1a02478c2f29b45486aab1e40d1ccfd0d6941efd0d119ca769727ab",
+        "status": "COMPLETE",
+        "synthetic": false,
+        "task_sha256": "87beeac172af938a283c846f75c189fd319209faa18790e93e36328a672e9447",
+        "timeout": 240,
+        "timing": {
+          "generate_ns": 11027474600,
+          "preflight_ns": 58177400,
+          "prepare_ns": 207500
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 231,
+          "output": 160,
+          "reasoning": null,
+          "total": 391
+        }
+      }
+    },
+    "original": {
+      "answer": "Okay, let's try to figure out this problem step by step. So, the task is to fix a boundary bug in the can_fulfil function by changing the operator in the available(...) function. The current code uses '>' for the comparison, but we need to find the correct operator (like >=, <=, etc.) that will make the function work correctly. Then, we have to evaluate can_fulfil for specific input tuples and return a JSON with the operator and the results.\n\nFirst, let me understand what each part does.\n\nIn inventory.py, the available function is defined as max(0, on_hand - held - DISPLAY_UNITS). DISPLAY_UNITS is 2. So, available(on_hand, held) = max(0, on_hand - held - 2). This means",
+      "approval_wall_ns": 6724200,
+      "approved_payload_sha256": "5c5b26c165499415f46910210f5e6d912577b6fd7a651259d6e781ca6d20ad7a",
+      "attempt_id": "r33-dace50f890408910f5eca06809f71e62",
+      "quality_pass": false,
+      "read_only_reconcile_exact": true,
+      "receipt": {
+        "artifact_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "attempt_id": "r33-dace50f890408910f5eca06809f71e62",
+        "context_bytes": 865,
+        "estimate": null,
+        "finish": "length",
+        "generate_requests": 1,
+        "manifest_sha256": "dc2c4e6654d51d7343cf4028ece8c4680cd0d38fe2e886868d90fb80ef9b6e6f",
+        "model": "qwen3:4b",
+        "port": 19535,
+        "project_sha256": "f3db613f8dbc58e99abbfb600ca735e2bca145063b0419d3de63164545031fda",
+        "prompt_bytes": 1436,
+        "prompt_sha256": "c92acfcace32719c05f639ba47de28bbcc30dadd6d7a5eada00ac289295b52b0",
+        "provider_ns": {
+          "eval_duration": 112449001000,
+          "load_duration": 38763089100,
+          "prompt_eval_duration": 45027736000,
+          "total_duration": 196267805700
+        },
+        "request_bytes": 1696,
+        "request_sha256": "5c5b26c165499415f46910210f5e6d912577b6fd7a651259d6e781ca6d20ad7a",
+        "response_sha256": "87bfcec687980b605ae4ca7dc8db09433790e688f336b9c1c81f71b275d73bb5",
+        "result_sha256": "d07fac6a8bf47344fef9bcc16e672263888acbaceab99dffcab33ecf9804aaed",
+        "selection_sha256": "35243f5d6e43f6a742332519b68cb2ab6819fdec2bed9084c0f481a90ea4be95",
+        "semantics": "ollama.generate.native-template/v1",
+        "settings_sha256": "718bff18d1a02478c2f29b45486aab1e40d1ccfd0d6941efd0d119ca769727ab",
+        "status": "COMPLETE",
+        "synthetic": false,
+        "task_sha256": "87beeac172af938a283c846f75c189fd319209faa18790e93e36328a672e9447",
+        "timeout": 240,
+        "timing": {
+          "generate_ns": 196293252200,
+          "preflight_ns": 143286400,
+          "prepare_ns": 465300
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 381,
+          "output": 160,
+          "reasoning": null,
+          "total": 541
+        }
+      }
+    }
+  },
+  "benchmark_manifest": "dc2c4e6654d51d7343cf4028ece8c4680cd0d38fe2e886868d90fb80ef9b6e6f",
+  "bill_actual": null,
+  "comparison": {
+    "baseline": {
+      "actual_fee": null,
+      "billing_verified": false,
+      "computed": null,
+      "estimate": null,
+      "local_api_fee": "NOT_APPLICABLE",
+      "receipt": {
+        "artifact_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "attempt_id": "r33-dace50f890408910f5eca06809f71e62",
+        "context_bytes": 865,
+        "estimate": null,
+        "finish": "length",
+        "generate_requests": 1,
+        "manifest_sha256": "dc2c4e6654d51d7343cf4028ece8c4680cd0d38fe2e886868d90fb80ef9b6e6f",
+        "model": "qwen3:4b",
+        "port": 19535,
+        "project_sha256": "f3db613f8dbc58e99abbfb600ca735e2bca145063b0419d3de63164545031fda",
+        "prompt_bytes": 1436,
+        "prompt_sha256": "c92acfcace32719c05f639ba47de28bbcc30dadd6d7a5eada00ac289295b52b0",
+        "provider_ns": {
+          "eval_duration": 112449001000,
+          "load_duration": 38763089100,
+          "prompt_eval_duration": 45027736000,
+          "total_duration": 196267805700
+        },
+        "request_bytes": 1696,
+        "request_sha256": "5c5b26c165499415f46910210f5e6d912577b6fd7a651259d6e781ca6d20ad7a",
+        "response_sha256": "87bfcec687980b605ae4ca7dc8db09433790e688f336b9c1c81f71b275d73bb5",
+        "result_sha256": "d07fac6a8bf47344fef9bcc16e672263888acbaceab99dffcab33ecf9804aaed",
+        "selection_sha256": "35243f5d6e43f6a742332519b68cb2ab6819fdec2bed9084c0f481a90ea4be95",
+        "semantics": "ollama.generate.native-template/v1",
+        "settings_sha256": "718bff18d1a02478c2f29b45486aab1e40d1ccfd0d6941efd0d119ca769727ab",
+        "status": "COMPLETE",
+        "synthetic": false,
+        "task_sha256": "87beeac172af938a283c846f75c189fd319209faa18790e93e36328a672e9447",
+        "timeout": 240,
+        "timing": {
+          "generate_ns": 196293252200,
+          "preflight_ns": 143286400,
+          "prepare_ns": 465300
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 381,
+          "output": 160,
+          "reasoning": null,
+          "total": 541
+        }
+      },
+      "synthetic": false,
+      "usage": {
+        "cached_input": 0,
+        "input": 381,
+        "output": 160,
+        "reasoning": null,
+        "total": 541
+      }
+    },
+    "benefit_claim": false,
+    "candidate": {
+      "actual_fee": null,
+      "billing_verified": false,
+      "computed": null,
+      "estimate": null,
+      "local_api_fee": "NOT_APPLICABLE",
+      "receipt": {
+        "artifact_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "attempt_id": "r33-011f94f1aba5685f50f42d32822821df",
+        "context_bytes": 332,
+        "estimate": null,
+        "finish": "length",
+        "generate_requests": 1,
+        "manifest_sha256": "dc2c4e6654d51d7343cf4028ece8c4680cd0d38fe2e886868d90fb80ef9b6e6f",
+        "model": "qwen3:4b",
+        "port": 19535,
+        "project_sha256": "f3db613f8dbc58e99abbfb600ca735e2bca145063b0419d3de63164545031fda",
+        "prompt_bytes": 825,
+        "prompt_sha256": "72b7518515a2077d2f390c0e4a748f498ef67381c3ccb459e403b032a6cd29c5",
+        "provider_ns": {
+          "eval_duration": 6348394000,
+          "load_duration": 4463207600,
+          "prompt_eval_duration": 190439000,
+          "total_duration": 11011189300
+        },
+        "request_bytes": 1047,
+        "request_sha256": "eef3a6c8689ec1e3be5dceacabcb7ea2a3455377bfe90ed1f8f1f001e97246d2",
+        "response_sha256": "c14dffcf651ba5721e24dbdb697df2a34feb7460e1f4ac34a290d467dcaa6e83",
+        "result_sha256": "d97537dcd3cdae78e13d3a1507b2b4e1eebb85b13181da8a4d2c04c66f1d1a74",
+        "selection_sha256": "81e26bf733aafebc685e2cd629a39f2624eae46c9db50d2e6ad3da19c4e0ec90",
+        "semantics": "ollama.generate.native-template/v1",
+        "settings_sha256": "718bff18d1a02478c2f29b45486aab1e40d1ccfd0d6941efd0d119ca769727ab",
+        "status": "COMPLETE",
+        "synthetic": false,
+        "task_sha256": "87beeac172af938a283c846f75c189fd319209faa18790e93e36328a672e9447",
+        "timeout": 240,
+        "timing": {
+          "generate_ns": 11027474600,
+          "preflight_ns": 58177400,
+          "prepare_ns": 207500
+        },
+        "usage": {
+          "cached_input": 0,
+          "input": 231,
+          "output": 160,
+          "reasoning": null,
+          "total": 391
+        }
+      },
+      "synthetic": false,
+      "usage": {
+        "cached_input": 0,
+        "input": 231,
+        "output": 160,
+        "reasoning": null,
+        "total": 391
+      }
+    },
+    "comparable": true,
+    "cost_delta": null,
+    "direction": "baseline_minus_candidate",
+    "evaluator": "inventory-boundary-v1",
+    "net_benefit": null,
+    "quality": [
+      false,
+      false
+    ],
+    "quality_passed": false,
+    "synthetic": false,
+    "token_delta": {
+      "input": 150,
+      "output": 0,
+      "total": 150
+    },
+    "token_reduction_observed": false
+  },
+  "generate_invocations_observed": 2,
+  "local_shared_prepare_wall_ns": 328939500,
+  "model": "qwen3:4b",
+  "offline_benchmark_timing": {
+    "file_init_approve_deliver_pin": {
+      "process_cpu_ns": 187500000,
+      "wall_ns": 286685800
+    },
+    "file_reopen_including_audit": {
+      "process_cpu_ns": 0,
+      "wall_ns": 4365100
+    },
+    "optimized_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 67900
+    },
+    "original_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 129900
+    },
+    "q02_cold_including_file_reads_and_audits": {
+      "process_cpu_ns": 31250000,
+      "wall_ns": 34727900
+    }
+  },
+  "provider_tag_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "scope": "original Windows local Ollama synthetic coding task; request/response observed without altering adapter"
+}

@@ -1,0 +1,70 @@
+{
+  "task": "DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033",
+  "baseline": "8be6935c8183b24b463defb851dbca7d89fc3407",
+  "product_parent": "081f54a9f7965d78afb47da95be6e8102c5672eb",
+  "product_commit": "9861ca4ae2cd02ebf04dc36e9a07a27575a8251a",
+  "plain_product_ancestor": "1a5a60f633aa5b87d22dd8cb14815c19d49fe763",
+  "product_branch": "personal/w07-live-meter-r33-product",
+  "contract": "DF.W07.LIVE-METER.LOCAL-OLLAMA/1.0",
+  "result": "LOCAL_USAGE_AND_RECONCILIATION_ACCEPTED_COST_AND_BENEFIT_OPEN",
+  "new_scoped_accepted_capabilities": 1,
+  "old_formal_closed_delta": 0,
+  "production_deployment": "NOT_RUN",
+  "local_model_real_backend": true,
+  "local_model_calls": 4,
+  "reported_total_tokens": 1598,
+  "cost_bill_verified": false,
+  "actual_total_cost": null,
+  "quality_passed_calls": 0,
+  "comparison_benefit_claimed": false,
+  "w07_whole_accepted": false,
+  "R31_FILE": "UNCHANGED",
+  "R32_Q02": "UNCHANGED",
+  "sources": [
+    {
+      "path": "distillflow/__init__.py",
+      "sha256": "df7ebcd636a7a827b47d4b038826a498c4a85b70ad74e380766fd2ebf7190b1c"
+    },
+    {
+      "path": "distillflow/local_context.py",
+      "sha256": "03b5ef2c8adaadc1c39676108daf343aad53f24c27a93f5585d79b7eca2cf63a"
+    },
+    {
+      "path": "distillflow/local_inference.py",
+      "sha256": "d61a322599347faffe6b4fa6d5d37c0940a9ae30f5372b5f6680228f6be5d39b"
+    },
+    {
+      "path": "distillflow/_ollama.py",
+      "sha256": "43e4b7530115fb399fbe70c3ef21877752e101fa01cc84a8c1e42df4eddd12b8"
+    },
+    {
+      "path": "distillflow/_inference_cost.py",
+      "sha256": "c3368f25af0bd53b18cadb68b5d7640f66994a6bdda2c60fcbd6a5b16186dc8d"
+    },
+    {
+      "path": "tests/test_local_inference.py",
+      "sha256": "28b0774d6275dd5c293993da31430868877381f83b47cbfd9c4a2ee86b637278"
+    },
+    {
+      "path": "tests/test_r33_inventory.py",
+      "sha256": "d84442c2342e5e6ff448e0c422aa6bb3af45234774c1671dcd79b5b21638edf4"
+    },
+    {
+      "path": "benchmarks/__init__.py",
+      "sha256": "fe8de515b22b60c57f04c0cb1def2f35aaa04857f8eb5b2f52473af9b88434f8"
+    },
+    {
+      "path": "benchmarks/.gitattributes",
+      "sha256": "d9400e253e8a9dc1bb738b08398913ae7b9f9f7fa87ee8c0e5671bed71f15dbf"
+    },
+    {
+      "path": "benchmarks/r33.py",
+      "sha256": "60c38713dfda59fb0906627b1a695604da78bb23f7d65cd162b6d02104a24777"
+    },
+    {
+      "path": "benchmarks/r33_inventory.json",
+      "sha256": "6013c9c3c69823d7ef14ec96176427f239cf8d1c81432d5d5b6e7078e6698f71"
+    }
+  ],
+  "scope_note": "No trained-model behavior claim or quality extrapolation, no cloud provider or upload for actual R33 trials."
+}

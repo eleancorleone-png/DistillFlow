@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R32 接续：** [固定归档](./checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md) · Q02 Personal 本机已批 Python 快照上下文正式通过；FILE Personal 1.1 不变；旧原生 Q02、真实 Token 和整体 W07 未升格。
+**当前 W07 R33 接续：** [固定归档](./checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/README.md) · 本机真实 Token 已实测；费用和等质量净收益仍未闭合。
+
+**历史 W07 R32 接续：** [固定归档](./checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md) · Q02 Personal 本机已批 Python 快照上下文正式通过；FILE Personal 1.1 不变；旧原生 Q02、真实 Token 和整体 W07 未升格。
 
 **历史 W07 R31 接续：** [固定归档](./checkpoints/DF6-W07-FILE-PERSONAL-PRODUCT-INTEGRATION-AND-CLOSURE-031/README.md) · FILE 个人版正式在本机 SDK 范围闭合；旧 ETW 不升格，真实 Token 仍单独验收。
 

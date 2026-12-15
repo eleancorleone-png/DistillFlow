@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/README.md"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -90,18 +90,18 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
-    "status": "Q02_PERSONAL_LOCAL_CONTEXT_FORMALLY_CLOSED",
-    "receipt": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md",
-    "product_commit": "081f54a9f7965d78afb47da95be6e8102c5672eb",
-    "product_branch": "personal/w07-q02-r32-product",
-    "scope": "WINDOWS_TRUSTED_LOCAL_APPROVED_PYTHON_SNAPSHOTS_ONLY",
-    "previous_file": "FILE_PERSONAL_FORMALLY_CLOSED_1.1",
+    "task_id": "DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033",
+    "status": "LOCAL_USAGE_AND_RECONCILIATION_ACCEPTED_COST_AND_BENEFIT_OPEN",
+    "checkpoint": "checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/README.md",
+    "receipt": "checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/integration-receipt.json",
+    "product_commit": "9861ca4ae2cd02ebf04dc36e9a07a27575a8251a",
+    "product_branch": "personal/w07-live-meter-r33-product",
+    "FILE": "FILE_PERSONAL_FORMALLY_CLOSED_1.1",
+    "Q02": "Q02_PERSONAL_LOCAL_CONTEXT_FORMALLY_CLOSED_1.0",
+    "real_local_tokens": true,
+    "real_bills_verified": false,
+    "quality_gated_benefit": false,
     "whole_W07_closed": false,
-    "native_Q02_qualified": false,
-    "deployed": false,
-    "legacy_history_reclassified": false,
     "automatic_transition": false
   },
   "authority_record": {
@@ -447,5 +447,20 @@
     "formal_acceptance": "pending",
     "archive_status": "partial_exact_receipts_archived_remaining_evidence_members_pending",
     "no_automatic_transition": true
+  },
+  "previous_current_task_r32": {
+    "task_id": "DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
+    "status": "Q02_PERSONAL_LOCAL_CONTEXT_FORMALLY_CLOSED",
+    "receipt": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md",
+    "product_commit": "081f54a9f7965d78afb47da95be6e8102c5672eb",
+    "product_branch": "personal/w07-q02-r32-product",
+    "scope": "WINDOWS_TRUSTED_LOCAL_APPROVED_PYTHON_SNAPSHOTS_ONLY",
+    "previous_file": "FILE_PERSONAL_FORMALLY_CLOSED_1.1",
+    "whole_W07_closed": false,
+    "native_Q02_qualified": false,
+    "deployed": false,
+    "legacy_history_reclassified": false,
+    "automatic_transition": false
   }
 }
