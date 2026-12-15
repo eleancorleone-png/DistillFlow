@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R26 接续：** [固定归档](./checkpoints/DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026/README.md) · FILE 外部见证接口、Q04 三角色静态库和实际负链、Q02 选定目录，均不升格真实资格或验收。
+**当前 W07 R27 接续：** [固定归档](./checkpoints/DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027/README.md) · FILE 独立见证条件化入口与共同回滚拒绝边界，当前仍无已合格的独立锚。
+
+**历史 W07 R26 接续：** [固定归档](./checkpoints/DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026/README.md) · FILE 外部见证接口、Q04 三角色静态库和实际负链、Q02 选定目录，均不升格真实资格或验收。
 
 **历史 W07 R25 接续：** [固定归档](./checkpoints/DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025/README.md) · FILE 顺序保护、Q04 原生负链、Q02 计量对账及共同否决，仅隔离；旧 UNKNOWN 与正式验收不变。
 

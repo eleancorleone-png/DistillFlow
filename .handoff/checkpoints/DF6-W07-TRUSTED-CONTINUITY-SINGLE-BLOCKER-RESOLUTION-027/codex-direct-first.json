@@ -1,0 +1,39 @@
+{
+  "accepted": false,
+  "cases": [
+    "test_absent_stale_legacy_and_drift",
+    "test_all_local_copies_restored_no_authority",
+    "test_challenge_replay_and_invalid_signature",
+    "test_changed_binding_same_slot",
+    "test_concurrent_effect_gate",
+    "test_external_survives_restored_application_and_local_witness_copy",
+    "test_facade_restore_and_fresh_original_ticket",
+    "test_immutable_profile_and_cut_preflight",
+    "test_lost_commit",
+    "test_lost_inspect",
+    "test_lost_reserve",
+    "test_negative_control_requalifying_total_restore_allows_reserve",
+    "test_no_source_or_injected_transport",
+    "test_process_exit_after_signed_reservation",
+    "test_tls_peer_and_server_admission",
+    "test_wrong_token_and_completion"
+  ],
+  "facade": "R26 commission_once/reconcile",
+  "failures": [],
+  "live_snapshot": "UNPROVEN",
+  "modeled": [
+    "TLS",
+    "external admission",
+    "FILE pipe and missing dependencies",
+    "ordered delivery with synthetic FileIO and local stores"
+  ],
+  "network": false,
+  "ok": true,
+  "qualified": false,
+  "r26_pins": "unchanged",
+  "signatures": "R26 Windows CNG",
+  "skipped": 0,
+  "suite": "FILE-continuity-r27",
+  "tests": 16,
+  "total_restore": "UNPROVEN"
+}

@@ -1,0 +1,56 @@
+{
+  "task": "DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027",
+  "status": "BLOCKER_OPEN_EXTERNAL_QUALIFICATION_REQUIRED",
+  "single_blocker": "fresh restore cannot distinguish never-run from already-run after application and witness are both restored",
+  "observed_host": {
+    "device_data": {
+      "get_tpm": {
+        "present": true,
+        "ready": true,
+        "enabled": true,
+        "activated": true
+      },
+      "tbs_restricted_probe": {
+        "status": "0x80284001",
+        "reported_version": null
+      },
+      "tbs_authorized_read_only_probe": {
+        "status": "0x00000000",
+        "reported_version": 2
+      },
+      "defined_or_mutated_nv": false,
+      "project_reserved_nv_verified": false
+    },
+    "scope": "public TPM status/version only; no owner authorization, hierarchy state, secret, NV contents or privileged NV operation accessed",
+    "environment": {
+      "qualified_independent_anchor_established": false,
+      "public_repo_and_local_aem": "authoring/backup evidence only; not a qualified non-co-restorable witness",
+      "existing_external_service": "No already qualified/authorized separately governed witness verified in current project surfaces; not a global absence assertion",
+      "paid_provisioning": false
+    }
+  },
+  "candidate": {
+    "use_exact_R26_data_path": true,
+    "old_R26_fallback": false,
+    "semantics": "pre-existing independently admitted NEW row consumed with atomic update; no missing-row insertion; stable slot ignores changing key/floor/binding; R27 ALPN binds same domain/store under mTLS; existing R26 CNG-signed frame still binds exact scope and operations",
+    "unknown_or_offline": "deny before read/ordered delivery, no re-register, no reset, no retry",
+    "proof_scope": "original Windows isolated. Positive tenure/authority is modeled; not actual mTLS deployment."
+  },
+  "concrete_restore_matrix": {
+    "process_interrupt": "durable RESERVED, no re-execution",
+    "lost_reply": "read-only reconcile or HOLD; never auto-repeat",
+    "app_single_or_multi_with_witness_intact": "HOLD on repeat",
+    "app_and_witness_restored_without_new_live_authority": "HOLD before opening original effect",
+    "app_and_witness_restored_and_wrongly_readmitted": "negative control: two valid signed reservations, no qualification",
+    "actual_admitted_new": "consume exactly once in modeled external domain",
+    "live_memory": "UNPROVEN"
+  },
+  "minimum_external": [
+    "independently controlled current authority and read after restore; stable namespace carried across migration",
+    "approved presently deployable reserve/commit/cut signers, pinned scopes/certs and actual externally qualified reset-resistant domain",
+    "atomic durable reserve and retention of tombstones and unknown after crash/restore; no roll-over or store reconstruction to re-authorize",
+    "actual witnessed recovery excluding shared authority co-reset; live memory/permit duplication needs effect-side idempotent fence"
+  ],
+  "cost": "no paid service or TPM provisioning attempted",
+  "formal_adoption": false
+}

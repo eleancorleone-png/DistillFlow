@@ -1,0 +1,59 @@
+{
+  "task": "DF6-W07-TRUSTED-CONTINUITY-SINGLE-BLOCKER-RESOLUTION-027",
+  "prior_archive": "26ee4b4c32c29eb1fd845fc91159ae1f52318344",
+  "single_blocker": "joint application/witness rollback",
+  "main_blocker_closed": false,
+  "fixed": {
+    "dev": "cbc4d2c296d24bc4feca50e8f5b428c592117cfc",
+    "dev_tree": "d7df2120789655518c59ed6a09e2ebe67fdc3181",
+    "file": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+    "w06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "manifest_sha256": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3",
+    "dev_inputs": 224,
+    "file_inputs": 67,
+    "R26_retained_inputs": 284
+  },
+  "ratings": {
+    "scope": "isolated original Windows; no genuine role/retained recovery witness/production qualification",
+    "formal_acceptance": false,
+    "historical_groups": 31,
+    "new_targeted_groups": 2,
+    "prior_targeted_groups": 22,
+    "source_manifest": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3",
+    "guard_checks": 3
+  },
+  "dependency_transition": "conditional FILE gate wired and independently verified; held while genuine external authority cannot be verified; no formal version adoption",
+  "real_deployments": 0,
+  "independent_qualifications": 0,
+  "tracked_closed": 0,
+  "formal_closed": 0,
+  "combined_raw_sha256": "fc3975cc03581ace4052cf34ef460b9850a8dbb409b5af7138498de9e1264ea9",
+  "AEM": {
+    "evidence": {
+      "combined-final.json": {
+        "bytes": 43186,
+        "equal": true,
+        "sha256": "fc3975cc03581ace4052cf34ef460b9850a8dbb409b5af7138498de9e1264ea9"
+      },
+      "first-freeze-tool-evidence.txt": {
+        "bytes": 972,
+        "equal": true,
+        "sha256": "c7ec3e7798ea5c627a1cf6f404682069ec10aab22b43606c1d430d07332a4744"
+      },
+      "guards-final.txt": {
+        "bytes": 365,
+        "equal": true,
+        "sha256": "c81840f2707160f6cee288692801e7c2f8a70de97274cc006f772dd548726b13"
+      },
+      "offline-replay/sources.json": {
+        "bytes": 43552,
+        "equal": true,
+        "sha256": "8b13795e0e3f7bb30418c993240d6eb6a8f41667a503e9bce89ab9e8f82cabc3"
+      }
+    },
+    "external_receipt_bridge": false,
+    "formal_acceptance": false,
+    "independent_rollback_witness": false,
+    "status": "private_local_cas_exact_readback_verified"
+  }
+}
