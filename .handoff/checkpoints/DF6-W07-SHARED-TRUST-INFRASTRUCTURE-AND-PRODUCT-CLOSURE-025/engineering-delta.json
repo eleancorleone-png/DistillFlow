@@ -1,0 +1,57 @@
+{
+  "task": "DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025",
+  "prior": "bc675ffbdd28847712b0a21fb5380a54e560b89c",
+  "software_and_external_boundaries": {
+    "COMMON": {
+      "shared_with_FILE": "actual retained-handle effective mask + externally pinned token and security descriptor + current Authz no-mutation veto",
+      "not_identical": [
+        "FILE uses effect ordering and independent ordinary FileID custody",
+        "Q04 uses frozen C ABI, independent broker/registrar roots, controller admission and observer",
+        "Q02 anchors original local records to protected W06 generation, ACL and logical meter evidence"
+      ],
+      "external": "legitimate least-privilege identities, separated control/observer, protected nonrollback recovery and explicit ownership; ACL and qualifiers cannot be self-issued",
+      "isolated_cases": 8
+    },
+    "FILE": {
+      "external": "Protected authority database and ordering authority must really serialize revoke with the effect; require external approved role/descriptor pins, intact protected journals and separately qualified custody/observation. Do not retry UNKNOWN.",
+      "old_header": "R24/B23/R25 software route does not depend on q03_file_observer.h; unavailable legacy input is not repaired or claimed as part of R25.",
+      "software": {
+        "entry": "file_ordered_delivery_r25.deliver_ordered_once / inspect_ordered",
+        "effect": "R25 pre-effect persisted intent, same authority SQLite write gate wraps B23 → E2 closure, four same-use signed current checks; existing R24 assembly complete only tallies with independent order store digest over admission, bundle, carrier. Partial success or partial rollback is UNKNOWN_NO_RETRY.",
+        "scope": "ordinary test file; true shared role denial, positive role card and veto fixture, no full rollback proof",
+        "isolated_cases": 6
+      }
+    },
+    "Q04": {
+      "external": "Role-specific signers, broker, approved policy/roots and protected current authority; controller protected link inputs and real observer deployment. No NC05/production qualification; history UNKNOWN/HOLD.",
+      "software": {
+        "new_consumers": [
+          "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+          "df_nc05_trusted_confirm_controller_enrollment_byte_r2"
+        ],
+        "real_executor_graph": "7 COFF objects, 4 previous consumer symbols resolved, fresh no-stub LNK1120:5 expected negative, no image loaded",
+        "remaining_binding_inputs": [
+          "df_nc05_qualified_registrar_ed25519_root_r1",
+          "df_q04_broker_current_custody_r24",
+          "df_q04_broker_current_enrollment_r25",
+          "df_q04_controller_enrollment_public_key_r25",
+          "df_q04_release_policy_r24"
+        ],
+        "isolated_cases": 21,
+        "historical": "UNKNOWN/HOLD",
+        "nc05_run": false
+      }
+    },
+    "Q02": {
+      "external": "Independent target identity and protected trustworthy preimage/continuity; cross-store recovery and adoption; actual product entry coverage broader than selected local fragment; no physical I/O bound.",
+      "software": {
+        "entry": "context_coverage_r25",
+        "scope": "R22 selected logical read once → R23 W06 State CAS → R24 exact recovery join → R22 original W06 Meter transaction; verify original coverage journal no second read/dispatch/meter",
+        "isolated_cases": 18,
+        "contract": "P06–P07-R25 DRAFT_UNADOPTED"
+      }
+    }
+  },
+  "confirmed_track_closures": 0,
+  "formal_acceptance_closures": 0
+}

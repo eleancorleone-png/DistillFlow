@@ -1,0 +1,51 @@
+{
+  "task": "DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025",
+  "requested_resource_pool": [
+    "Dot native",
+    "Codex",
+    "ChatGPT Work"
+  ],
+  "codex": {
+    "executions": 1,
+    "status": "completed_exit_0",
+    "model_requested": "gpt-6.3-astra",
+    "reasoning_requested": "high",
+    "cli_reported_model": "gpt-6.3-astra",
+    "cli_reported_reasoning": "high",
+    "auth": "existing ChatGPT session",
+    "billing_and_backend_tier": "UNVERIFIED",
+    "contribution": "read-only R24 Q04 publish closure inventory and provenance review; no production build; exact constraints sent to S03",
+    "receipt": "codex-q04-review.md"
+  },
+  "work": {
+    "executions": 0,
+    "status": "not invoked; no distinct required task after native and Codex review"
+  },
+  "native": {
+    "seats": [
+      [
+        "S01 shared",
+        "xhigh"
+      ],
+      [
+        "S02 FILE",
+        "xhigh"
+      ],
+      [
+        "S03 Q04",
+        "xhigh"
+      ],
+      [
+        "S04 Q02",
+        "high"
+      ],
+      [
+        "S06 cold",
+        "xhigh"
+      ]
+    ],
+    "requested_model": "gpt-6.3-astra",
+    "actual_model_reasoning_and_quota": "UNVERIFIED"
+  },
+  "new_external_paid_API_tasks": 0
+}

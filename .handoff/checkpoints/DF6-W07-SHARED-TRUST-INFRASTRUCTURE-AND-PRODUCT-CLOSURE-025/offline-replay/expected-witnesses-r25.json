@@ -1,0 +1,104 @@
+{
+  "shared_held_reader_R25": {
+    "accepted": false,
+    "passed": [
+      "invalid_handle",
+      "token_type_confusion",
+      "other_primary",
+      "other_object",
+      "changed_descriptor",
+      "owner_can_still_write",
+      "writable_loan",
+      "cursor_and_contents_unchanged"
+    ],
+    "policy_positive_observed": false,
+    "production": false,
+    "qualified": false,
+    "status": "passed_synthetic_only"
+  },
+  "test_context_coverage_r25.py": {
+    "status": "PASS",
+    "fixture": "SYNTHETIC",
+    "passed": [
+      "noncanonical_pin_rejected_before_read",
+      "existing_observation_rejects_transfer",
+      "real_selected_short_read_cas_observation",
+      "cas_survives_observation_interruption",
+      "cas_without_meter_prevents_new_pin",
+      "exact_observation_after_lost_reply_and_reopen",
+      "later_unrelated_append",
+      "missing_observation",
+      "second_account_ambiguous",
+      "changed_digest",
+      "other_principal",
+      "different_account",
+      "different_preimage",
+      "original_journal_mismatch",
+      "unaffected_earlier_entry",
+      "read_denied_before_lookup",
+      "meter_conflict",
+      "revoked"
+    ],
+    "production": false,
+    "accepted": false,
+    "old_q02_accepted": false
+  },
+  "FILE_ordered_delivery_R25": {
+    "accepted": false,
+    "authority_fixture": true,
+    "full_restore_proven": false,
+    "local_writer_serialization": true,
+    "nominal_reader_veto": "test_double",
+    "real_reader_veto": true,
+    "real_role": false,
+    "released": false,
+    "scope": "synthetic_only",
+    "separate_processes": true,
+    "signed_heads": true,
+    "status": "PASS",
+    "tests": 6
+  },
+  "Q04_enrollment_R25": {
+    "status": "passed_synthetic_only",
+    "accepted": false,
+    "production_bound": false,
+    "nc05_run": false,
+    "historical": "UNKNOWN/HOLD",
+    "remaining_binding_inputs": [
+      "df_nc05_qualified_registrar_ed25519_root_r1",
+      "df_q04_broker_current_custody_r24",
+      "df_q04_broker_current_enrollment_r25",
+      "df_q04_controller_enrollment_public_key_r25",
+      "df_q04_release_policy_r24"
+    ],
+    "legacy_consumer_symbols_bound": [
+      "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+      "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+      "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+      "df_nc05_custody_confirm_current_registration_read_lease_r1"
+    ],
+    "cases": [
+      "signed_two_phase",
+      "provider_absent",
+      "revoked_at_use",
+      "different_release",
+      "signed_attempt_changed",
+      "signed_controller_changed",
+      "signed_scope_changed",
+      "signed_original_changed",
+      "signed_loan_changed",
+      "alias",
+      "extended_loan",
+      "same_principal",
+      "wrong_nonce",
+      "wrong_phase",
+      "wrong_request_deadline",
+      "custody_key_instead",
+      "replayed_signature",
+      "inheritable",
+      "over_budget",
+      "caller_registration_drift",
+      "caller_deadline_drift"
+    ]
+  }
+}

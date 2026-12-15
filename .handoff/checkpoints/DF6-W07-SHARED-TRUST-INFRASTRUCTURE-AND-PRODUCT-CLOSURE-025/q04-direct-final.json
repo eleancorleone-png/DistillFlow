@@ -1,0 +1,112 @@
+{
+  "status": "passed_synthetic_only",
+  "production_bound": false,
+  "accepted": false,
+  "nc05_run": false,
+  "cases": [
+    "signed_two_phase",
+    "provider_absent",
+    "revoked_at_use",
+    "different_release",
+    "signed_attempt_changed",
+    "signed_controller_changed",
+    "signed_scope_changed",
+    "signed_original_changed",
+    "signed_loan_changed",
+    "alias",
+    "extended_loan",
+    "same_principal",
+    "wrong_nonce",
+    "wrong_phase",
+    "wrong_request_deadline",
+    "custody_key_instead",
+    "replayed_signature",
+    "inheritable",
+    "over_budget",
+    "caller_registration_drift",
+    "caller_deadline_drift"
+  ],
+  "component_sha256": "49d870d5a7cd8ffea53035a9831587dd55e2ab58dd67b318eac9d03dd9f94f9b",
+  "test_image_sha256": "d5a412396c14c0e13f94f7411d22edb62c789de38bc281f563b506e804ae51d7",
+  "source": {
+    "enrollment_r25.c": "9484681ea8b480f9d42792e2c4040990cb409107ea00adc0250b7d54a45c2d89",
+    "enrollment_r25.h": "b84f5553ee090af47016450ea88c44fc8e2c1f9717fa8c200a94110f734cb85d",
+    "test_enrollment_r25.c": "363a6d8068439d4fa3d33047b39f0c7981b8e12e28f174dd9f98666021a3070c"
+  },
+  "archive": "0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b",
+  "executor_coff": {
+    "project_undefined": {
+      "df_q04_release_policy_r24": [
+        "custody_r24.obj",
+        "enrollment_r25.obj"
+      ],
+      "df_nc05_qualified_registrar_ed25519_root_r1": [
+        "custody_r24.obj",
+        "enrollment_r25.obj",
+        "nc05_held_registration_review_r2_c5287_cursor_r21.obj"
+      ],
+      "df_q04_broker_current_enrollment_r25": [
+        "enrollment_r25.obj"
+      ],
+      "df_q04_broker_current_custody_r24": [
+        "custody_r24.obj"
+      ],
+      "df_q04_controller_enrollment_public_key_r25": [
+        "enrollment_r25.obj"
+      ]
+    },
+    "entry": {
+      "wmain": "executor_r15.obj"
+    },
+    "attempt_owner": "nc05_ipc_client_byte_r2.obj",
+    "sha256": {
+      "executor_r15.obj": "0fd66942fffcd31462d098d7b8b22effe5dfd01a3edb51349f576dc03886e87b",
+      "nc05_ipc_client_byte_r2.obj": "9916eb9321ab72812c5a83b8d2c40157294fcde43d8b245078615ffd8e62466d",
+      "lender_r15.obj": "380d94da701475be0fee7abd49dd25854265e68324bdd49229ef75425eddbd8b",
+      "nc05_registration_cut_r1.obj": "43cf016bb95774c9c9ddcf7cc3d9ce811fa96f01b915dd064108b5e4e51b4eba",
+      "nc05_held_registration_review_r2_c5287_cursor_r21.obj": "41ef8e420d98f3366b2ee65c539d2d05fc3380dbaa9dd51b60fc12e91f3bf88d",
+      "custody_r24.obj": "0466ae4c5eb53eaa884d618448df836d5928e7664963bcc2d7279fe6b8a95ab2",
+      "enrollment_r25.obj": "19a4c986fef9210c30620ea833b5bab4c1f5734cfc99c4b2209b07afd16b77c0"
+    }
+  },
+  "executor_negative_link": {
+    "expected_unbound": [
+      "df_nc05_qualified_registrar_ed25519_root_r1",
+      "df_q04_broker_current_custody_r24",
+      "df_q04_broker_current_enrollment_r25",
+      "df_q04_controller_enrollment_public_key_r25",
+      "df_q04_release_policy_r24"
+    ],
+    "negative_link_confirmed": true,
+    "link_diagnostics": [
+      "nc05_held_registration_review_r2_c5287_cursor_r21.obj : error LNK2019: �޷��������ⲿ���� df_nc05_qualified_registrar_ed25519_root_r1������ df_nc05_review_held_registration_candidate_r1 �������˸÷���",
+      "custody_r24.obj : error LNK2001: �޷��������ⲿ���� df_nc05_qualified_registrar_ed25519_root_r1",
+      "enrollment_r25.obj : error LNK2001: �޷��������ⲿ���� df_nc05_qualified_registrar_ed25519_root_r1",
+      "custody_r24.obj : error LNK2019: �޷��������ⲿ���� df_q04_broker_current_custody_r24������ check_current �������˸÷���",
+      "custody_r24.obj : error LNK2019: �޷��������ⲿ���� df_q04_release_policy_r24������ policy_ok �������˸÷���",
+      "enrollment_r25.obj : error LNK2001: �޷��������ⲿ���� df_q04_release_policy_r24",
+      "enrollment_r25.obj : error LNK2019: �޷��������ⲿ���� df_q04_broker_current_enrollment_r25������ authenticate �������˸÷���",
+      "enrollment_r25.obj : error LNK2019: �޷��������ⲿ���� df_q04_controller_enrollment_public_key_r25������ policy_ok �������˸÷���",
+      "unbound_executor.exe : fatal error LNK1120: 5 ���޷��������ⲿ����"
+    ],
+    "loaded": false
+  },
+  "legacy_consumer_symbols_bound": [
+    "df_nc05_trusted_borrow_controller_enrollment_byte_r2",
+    "df_nc05_trusted_confirm_controller_enrollment_byte_r2",
+    "df_nc05_custody_acquire_authenticated_registration_read_lease_r1",
+    "df_nc05_custody_confirm_current_registration_read_lease_r1"
+  ],
+  "derived_executor": {
+    "lender_r15.c": "bd73ac8dc05fb5caa5d0776c4f5dced3ec97f8eff6578775ef270253b91b6729",
+    "executor_r15.c": "230f821994d63b1acca41da8a707abb2cc41d6b2736056d67287111ce4b32841"
+  },
+  "remaining_binding_inputs": [
+    "df_nc05_qualified_registrar_ed25519_root_r1",
+    "df_q04_broker_current_custody_r24",
+    "df_q04_broker_current_enrollment_r25",
+    "df_q04_controller_enrollment_public_key_r25",
+    "df_q04_release_policy_r24"
+  ],
+  "historical": "UNKNOWN/HOLD"
+}

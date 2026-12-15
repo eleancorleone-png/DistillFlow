@@ -1,0 +1,241 @@
+"""R25 fixed synthetic integrated replay. No deployment or real roles."""
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+import zipfile
+
+HERE=Path(__file__).resolve().parent
+W06_COMMIT="963685eecf5599109d6c8837c550fdc153bff5fc"
+W06_TREE="3e1853c615883903cfbd83a430e933c801635596"
+MANIFEST_SHA256="52e5fbd42aac0ddd09c99e65f829f792efb0ceb0b161b4633eef2865e1a5eef1"
+
+def validate_temp(raw):
+    # Same conservative grammar as frozen FILE R1; reject before any build.
+    if not re.fullmatch(r"[A-Za-z]:\\[A-Za-z0-9_. -]+(?:\\[A-Za-z0-9_. -]+)*",raw,re.ASCII):
+        raise ValueError("set process TEMP/TMP to an approved non-redirected ASCII local directory")
+    if any(part in (".","..") or part.endswith((" ",".")) for part in raw[3:].split("\\")):
+        raise ValueError("noncanonical TEMP path")
+
+def require_false_flags(row, names):
+    present=[name for name in names if name in row]
+    if not present or any(row[name] is not False for name in present):
+        raise ValueError("unexpected fixture qualification status")
+
+def require_isolated(row):
+    require_false_flags(row,("accepted","old_q02_accepted"))
+    for name in ("accepted","old_q02_accepted","production","qualified","production_bound",
+                 "real_role","released","nc05_run","roles_qualified","authoritative"):
+        if name in row and row[name] is not False:
+            raise ValueError("unexpected positive qualifier: "+name)
+
+def check_pins():
+    spec=importlib.util.spec_from_file_location("pin_contract_r24",HERE/"pin_contract_r24.py")
+    pin=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pin)
+    current=pin.verify_manifest((HERE/"sources.json").read_bytes(), MANIFEST_SHA256,W06_COMMIT,W06_TREE)
+    prior=pin.verify_manifest((HERE/"sources-r24.json").read_bytes(),
+                              "957aee456cee8fdd77669cd01766c3a5c071e5b676959e9f1e22256837128eec",
+                              W06_COMMIT,W06_TREE)
+    for lane in prior:
+        if any(current[lane]["sha256"].get(k)!=v for k,v in prior[lane]["sha256"].items()):
+            raise ValueError("an inherited R24 source pin changed or disappeared")
+    return current
+
+def load_replay():
+    spec=importlib.util.spec_from_file_location("fixed31", HERE/"replay.py")
+    r=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r)
+    return r
+
+def checked(cmd, cwd, env, timeout=240):
+    p=sp.run(cmd,cwd=cwd,env=env,stdout=sp.PIPE,stderr=sp.PIPE,check=True,timeout=timeout)
+    return p.stdout
+
+def json_line(raw):
+    return json.loads(raw.decode("utf-8-sig").splitlines()[-1])
+
+def w06_copy(source,target,git,env):
+    source=source.resolve(strict=True)
+    def fixed(*args):
+        return checked([git,"--no-replace-objects","-c","safe.directory="+source.as_posix(),
+                        "-C",str(source),*args],source,env)
+    if fixed("rev-parse","HEAD","HEAD^{tree}").decode("ascii").splitlines()!=[
+            W06_COMMIT,W06_TREE]:
+        raise ValueError("wrong W06 revision")
+    data=fixed("archive","--format=zip","HEAD","distillflow")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names=z.namelist()
+        if not names or any(not n.startswith("distillflow/") or ".." in n.split("/") or "\\" in n for n in names):
+            raise ValueError("unexpected W06 archive entry")
+        z.extractall(target)
+
+def main(r, report):
+    if sys.platform!="win32" or sys.maxsize!=2**63-1 or sys.flags.optimize:
+        raise ValueError("requires unoptimized Windows x64 Python")
+    if len(sys.argv)!=3:
+        raise ValueError("exact W06 checkout and fixed R18 libsodium ZIP required")
+    report["stage"]="manifest_pin_contract"
+    check_pins()
+    report["pin_contract_verified"]=True
+    report["stage"]="canonical_fixture_temp"
+    validate_temp(tempfile.gettempdir())
+    w06=Path(sys.argv[1])
+    vendor=Path(sys.argv[2]).resolve(strict=True)
+    archive=vendor.read_bytes()
+    if hashlib.sha256(archive).hexdigest()!= "0bb510c1bc3dbcd2212f4be348ca97fc94f258658f5a40ec462b1fa8500ecb4b":
+        raise ValueError("wrong fixed R18 libsodium ZIP")
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        dll_bytes=z.read("libsodium/x64/Release/v143/dynamic/libsodium.dll")
+    if hashlib.sha256(dll_bytes).hexdigest()!= "cf020c31eb50f0979b040e2711adc59a50ac1a4873ab6bbae44e3f0a1869c5e9":
+        raise ValueError("wrong fixed x64 sodium binary")
+    report["stage"]="integrated_31"
+    args=sys.argv[:]
+    try:
+        sys.argv[:]=sys.argv[:1]
+        r.main(report["integrated_31"])
+    finally:
+        sys.argv[:]=args
+    report["stage"]="combination_source_verify"
+    with tempfile.TemporaryDirectory(prefix="r25-") as tmp:
+        root=Path(tmp)
+        r.verified_snapshot(root,report)
+        env={k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON","NODE_","GIT_"))}
+        env.update(TMP=tmp,TEMP=tmp,TMPDIR=tmp,GIT_NO_LAZY_FETCH="1",GIT_ALLOW_PROTOCOL="",GIT_TERMINAL_PROMPT="0")
+        py=[sys.executable,"-B","-I","-S"]
+        py_path=[sys.executable,"-B","-E","-s","-S"]
+        file=root/"file"/r.FILE
+        bsrc=root/"file"/".handoff/model-tools/file-observer-b-r22"
+        obj=root/"bin";obj.mkdir()
+        dev=root/"dev"
+        cl=r.program("cl")
+        link=r.program("link")
+        compile_flags=["/nologo","/std:c++20","/EHsc","/W4","/WX","/MT","/c"]
+        report["stage"]="native_B23_build"
+        bdefs=["/DDF_FILE_B_SCOPE_BYTES=32","/DDF_FILE_B_NS=file_b_r23"]
+        for fname in ("file_observer_b_r22.cpp","file_e2_observer_b23.cpp"):
+            checked([cl,*compile_flags,*bdefs,str(bsrc/fname),"/Fo:"+str(obj/(Path(fname).stem+".obj"))],obj,env)
+        dll=obj/"df_file_e2_b23.dll"
+        checked([link,"/nologo","/DLL","/OUT:"+str(dll),str(obj/"file_observer_b_r22.obj"),
+                 str(obj/"file_e2_observer_b23.obj"),"bcrypt.lib"],obj,env)
+        dll_sha=hashlib.sha256(dll.read_bytes()).hexdigest()
+        report["dll_sha256"]=dll_sha
+        report["stage"]="native_B23_to_FILE_E2"
+        b23=json_line(checked(py_path+["test_file_e2_native_b23.py",str(obj),dll_sha],file,env))
+        if not (b23["fixture_only"] and b23["same_e2_bundle"] and b23["no_python_fallback"] and
+                not b23["accepted"] and not b23["authoritative_roles"] and b23["tests"]>0):
+            raise ValueError("bad B23 fixture status")
+        report["applicable_regression"]["FILE_B23_E2"]=b23
+        report["stage"]="FILE_delivery_R24"
+        (obj/"libsodium.dll").write_bytes(dll_bytes)
+        file24=json_line(checked(py_path+["test_file_delivery_r24.py",str(obj),dll_sha],file,env))
+        if file24["status"]!="PASS" or file24["scope"]!="synthetic_only" or any(
+               file24[k] is not False for k in ("accepted","released","real_role")):
+            raise ValueError("unexpected FILE delivery acceptance")
+        report["applicable_regression"]["FILE_delivery_R24"]=file24
+        report["stage"]="original_readonly_loan"
+        loan=json_line(checked(py+["test_readonly_loan_r22.py"],file,env))
+        if loan["status"]!="PASS" or loan["accepted"] or loan["protective_roles_qualified"]:
+            raise ValueError("bad R22 loan status")
+        report["applicable_regression"]["FILE_R22_loan"]=loan
+        report["stage"]="native_R22_compatible_B"
+        old=dev/".handoff/model-tools/file-observer-b-r22/test_file_observer_b_r22.cpp"
+        oldobj=obj/"observer-16.obj";oldtest=obj/"observer-test-16.obj";exe=obj/"observer-16.exe"
+        checked([cl,*compile_flags,str(bsrc/"file_observer_b_r22.cpp"),"/Fo:"+str(oldobj)],obj,env)
+        checked([cl,*compile_flags,"/I"+str(bsrc),str(old),"/Fo:"+str(oldtest)],obj,env)
+        checked([link,"/nologo","/OUT:"+str(exe),str(oldobj),str(oldtest),"bcrypt.lib","advapi32.lib"],obj,env)
+        compat=json_line(checked([str(exe)],obj,env))
+        if compat["status"]!="PASS" or compat["actual_roles"] or compat["accepted"]:
+            raise ValueError("bad B22 compatibility verdict")
+        report["applicable_regression"]["FILE_R22_B16"]=compat
+        report["stage"]="fixed_W06_and_Q02"
+        target=root/"w06";target.mkdir()
+        w06_copy(w06,target,r.program("git"),env)
+        qdir=root/"q02";qdir.mkdir()
+        for rel in r.R23_DEV_INPUTS + r.R24_DEV_INPUTS[:2] + r.R25_Q02:
+            source=dev/rel
+            shutil.copyfile(source,qdir/source.name)
+        for script,args in [
+            ("test_personal_read_r19.py",[]),
+            ("test_held_read_r20.py",[]),
+            ("test_observe_finished_fixture_r20.py",[str(target),str(qdir)]),
+            ("test_workspace_selection_r21.py",[str(target),str(qdir)]),
+            ("test_selected_native_context_r22.py",[str(target)]),
+            ("test_context_state_r23.py",[str(target)]),
+            ("test_context_reconcile_r24.py",[str(target)]),
+            ("test_context_coverage_r25.py",[str(target)]),
+        ]:
+            report["stage"]=script
+            row=json_line(checked(py+[script,*args],qdir,env))
+            require_isolated(row)
+            if script=="test_context_coverage_r25.py" and row["status"]!="PASS":
+                raise ValueError("unexpected Q02 R25 status")
+            report["applicable_regression"][script]=row
+        report["stage"]="shared_held_policy_R24"
+        qshared=root/"policy";qshared.mkdir()
+        for rel in (r.R24_DEV_INPUTS[-3:] + [p for p in r.R23_DEV_INPUTS
+                                             if p.endswith("/held_acl_r20.py")]):
+            source=dev/rel
+            shutil.copyfile(source,qshared/source.name)
+        helper=root/"file"/".handoff/model-tools/q04-nc05-held-primary-probe-r1/q04_held_primary_probe.py"
+        shutil.copyfile(helper, qshared/helper.name)
+        native_loan=file/"native_original_handoff.py"
+        shutil.copyfile(native_loan, qshared/native_loan.name)
+        policy=json_line(checked(py+["test_held_policy_r24.py"],qshared,env))
+        if policy["status"]!="passed_synthetic_only" or any(
+                policy[k] is not False for k in ("qualified","production","accepted")):
+            raise ValueError("unexpected held policy scope")
+        report["applicable_regression"]["shared_held_policy_R24"]=policy
+        for rel in r.R25_SHARED:
+            src=dev/rel
+            shutil.copyfile(src,qshared/src.name)
+        report["stage"]="shared_held_reader_R25"
+        held=json_line(checked(py+["test_held_reader_r25.py"],qshared,env))
+        require_isolated(held)
+        if held["status"]!="passed_synthetic_only" or held["policy_positive_observed"] is not False: raise ValueError("unexpected held-reader status")
+        report["applicable_regression"]["shared_held_reader_R25"]=held
+        report["stage"]="FILE_ordered_delivery_R25"
+        file25=json_line(checked(py_path+["test_ordered_delivery_r25.py",str(obj),dll_sha,str(qshared)],file,env))
+        require_isolated(file25)
+        if file25["status"]!="PASS": raise ValueError("unexpected FILE R25 status")
+        report["applicable_regression"]["FILE_ordered_delivery_R25"]=file25
+        report["stage"]="Q04_custody_R24"
+        q04=root/"dev"/".handoff/model-tools/q04-custody-r24"
+        local_vendor=root/"vendor-r18.zip"
+        local_vendor.write_bytes(archive)
+        custody=json_line(checked(py+["run.py",str(local_vendor)],q04,env,240))
+        if custody["status"]!="passed_synthetic_only" or any(
+               custody[k] is not False for k in ("production_bound","accepted","nc05_run")):
+            raise ValueError("unexpected Q04 custody fixture verdict")
+        report["applicable_regression"]["Q04_custody_R24"]=custody
+        report["stage"]="Q04_enrollment_R25"
+        q04_25=root/"dev"/".handoff/model-tools/q04-enrollment-r25"
+        enroll=json_line(checked(py+["run.py",str(local_vendor)],q04_25,env,240))
+        require_isolated(enroll)
+        if enroll["status"]!="passed_synthetic_only" or enroll["historical"]!="UNKNOWN/HOLD": raise ValueError("unexpected Q04 enrollment status")
+        report["applicable_regression"]["Q04_enrollment_R25"]=enroll
+    report["stage"]="complete"
+    report["status"]="passed_synthetic_only"
+
+if __name__=="__main__":
+    r=load_replay()
+    out={"scope":"synthetic_only","integrated_31":{"acceptance":False,"status":"failed","passed":{}},
+         "applicable_regression":{},"genuine_deployment":False,"accepted":False,"status":"failed"}
+    try:
+        main(r,out)
+    except Exception as e:
+        out.update(error=type(e).__name__,baseline_stage=r.STAGE)
+        if isinstance(e,(sp.CalledProcessError,sp.TimeoutExpired)):
+            out["diagnostics"]=r.failure_summary(e)
+        if type(e) is ValueError:
+            out["reason"]=str(e)
+        print(json.dumps(out,sort_keys=True))
+        raise SystemExit(1)
+    print(json.dumps(out,sort_keys=True))
