@@ -1,0 +1,27 @@
+{
+  "independent": true,
+  "scope": "exact product hosted on original Windows with actual public archival data offline",
+  "scores": [
+    9,
+    9,
+    7,
+    9,
+    9,
+    8,
+    9,
+    9
+  ],
+  "total_100": 86.25,
+  "disposition": "CONTINUE",
+  "previous": {
+    "R44": 87.5,
+    "R45": 87.5
+  },
+  "actual_model_effort_quota": "UNVERIFIED",
+  "findings": [
+    "Independent final 5/5 on exact final SDK/test SHA; 14/14 original R42 archive blobs checked separately. Both actual historical occurrences produce their respective application result.",
+    "One response limited and its fixed oracle failed; other provider stop and fixed oracle passed. stop is JSON done_reason, not an ETW STOP or release.",
+    "No native loss, physical or cost observation, no independence or exactly-once global claim. Missing/mixed or inconsistent evidence UNKNOWN; cannot authorize retry.",
+    "Q04 exact current 6+5 bindings, prior state still unknown; prelink already implemented, no proof-preserving integration seam or new qualifying authority."
+  ]
+}

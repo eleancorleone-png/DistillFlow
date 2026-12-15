@@ -306,3 +306,7 @@ Q04：已有实际控制对象绑定和无入口观察组件；三角色无桩�
 ## R45 · Q01 原机待管理员 / Q03-RT 终态原始绑定
 
 [本轮](./DF6-W07-CRITICAL-BLOCKER-CONVERGENCE-045/README.md)，产品 `db12ad5659a64acdceaf9f0ff9c411bef2180b4a`。Owner 已选原机，当前不在原机前，Q01 停放；Q03-RT 原机原生 ABI 合成 8/8，仍无真实 STOP/独立资格；正式新增 0。
+
+## R46 · Q03-RT 非 ETW 单次覆盖草案 / Q04 真实提供方 HOLD
+
+[固定接续](./DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/README.md)；产品 `2266fe74bccc1ffd87244b91204dafeea5ad5846`。原机只读复核两次历史原始发生，输出明确未放行、未取得独立资格或物理账本。Q01 冻结；Q04 仍缺受保护 6+5，原生 RT 与正式验收未关闭。
