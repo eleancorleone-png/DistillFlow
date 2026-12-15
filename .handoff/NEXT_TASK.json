@@ -2,16 +2,16 @@
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
   "task_id": null,
-  "status": "R49_HOLD_AWAITING_CONCRETE_OBSERVER_ENTRYPOINT",
+  "status": "Q03_RT_OBSERVER_CUSTODY_CANDIDATE_VERIFIED_DEPLOYMENT_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049",
-    "status": "Q03_RT_ADMISSION_HOLD_NO_QUALIFIED_ENTRYPOINT_VERIFIED",
-    "checkpoint": "checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+    "task_id": "DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050",
+    "status": "Q03_RT_OBSERVER_CUSTODY_CANDIDATE_VERIFIED_DEPLOYMENT_HOLD",
+    "checkpoint": "checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
     "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
     "product_branch": "personal/w07-application-occurrence-coverage-r46-product",
     "global_state_ref": ".handoff/STATE.json#/global_state",
-    "scope": "Reviewed prompt archived and bounded admission work executed. OD02 is authorized and unused; prospective candidate-external capture and custody not established. /1.1 formal HOLD.",
+    "scope": "R50 observer/custody and operator candidate; isolated Windows verification only. Actual role/deployment/qualification HOLD. OD02 unused; Q01 frozen.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -44,15 +44,23 @@
       "path": "checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/execution-prompt.md",
       "commit": "bb3ece296b47b497ec0d210f6ccf3f008172e500",
       "readback_verified": true
+    },
+    "observer_custody_candidate": {
+      "product_commit": "5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e",
+      "product_branch": "personal/w07-rt-observer-custody-r50",
+      "verified_scope": "ORIGINAL_WINDOWS_SYNTHETIC_21",
+      "deployed": false,
+      "qualified": false,
+      "guide": "checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/observer-deployment.md"
     }
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
     "latest_checkpoint": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json"
   },
-  "recommended_next": "Reopen the R49 admission check only on a new concrete lawful capture/custody entry with effective controls. Then use OD02 once if unchanged and unused. No automatic further engineering prompt loop, R50, scope expansion, native capture/STOP or change to 013-P1.",
+  "recommended_next": "Use R50 deployment guide for one protected deployment. Do not execute OD02 until independence, effective controls, and backend model runtime verified. No repeat approval, undo of UNKNOWN or phase transition.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
