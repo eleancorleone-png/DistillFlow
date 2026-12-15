@@ -1,0 +1,30 @@
+{
+  "task": "DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020",
+  "base": "60a182bc72db8411d64463e9760b95e514124987",
+  "owner_execution_authorization": "OWNER_APPROVED",
+  "original_windows_actual": true,
+  "system_access_ownership_changed": false,
+  "real_roles_deployed": 0,
+  "real_roles_newly_qualified": 0,
+  "formal_acceptance_delta": 0,
+  "actual_ETW_started": false,
+  "actual_slot_changed": false,
+  "old_attempt_replayed": false,
+  "q04_actual_NC05": false,
+  "q04_actual_Candidate": false,
+  "production_or_independent_qualification_claimed": false,
+  "draft_adopted": false,
+  "original_21_gaps_reviewed": true,
+  "independent_review": "independent-review.json",
+  "candidate_regression": "regression-results.json",
+  "source_and_receipt_pins": "sources-and-receipts.json",
+  "agent_invocation": {
+    "native_roles": 6,
+    "requested_model": "GPT-6.3 Astra",
+    "requested_reasoning_effort": "Extra High (reuse requested prior configuration)",
+    "actual_model": "UNVERIFIED",
+    "actual_reasoning_effort": "UNVERIFIED",
+    "actual_backend": "UNVERIFIED",
+    "quota": "UNVERIFIED"
+  }
+}

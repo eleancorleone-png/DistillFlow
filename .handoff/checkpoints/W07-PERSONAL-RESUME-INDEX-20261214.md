@@ -1,6 +1,10 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前接续：R19，分支 personal/w07-r19-contract-integration** · [固定成果](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/README.md) · [Personal 版本草案](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/Q02-PERSONAL-0.1-DRAFT.md)
+**当前接续：R20，分支 personal/w07-r20-personal-integration** · [固定成果](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/README.md) · [共享角色](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/shared-role-integration.md) · [Q02 0.2 草案](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/Q02-PERSONAL-0.2-DRAFT.md) · [剩余缺口](./DF6-W07-PERSONAL-INTEGRATION-AND-SHARED-INFRASTRUCTURE-020/remaining-engineering-gaps.json)。
+
+原机候选新增共享权限描述符和 FILE 同一借持对象比对，未部署正式角色或启动 ETW。Q02 0.2 与 Q04 未来资格附款未生效，不追认旧案。正式验收新增 0。继承 R19 `60a182bc72db8411d64463e9760b95e514124987`。
+
+**历史接续：R19，分支 personal/w07-r19-contract-integration** · [固定成果](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/README.md) · [Personal 版本草案](./DF6-W07-CONTRACT-OPTIMIZATION-AND-INTEGRATION-019/Q02-PERSONAL-0.1-DRAFT.md)
 
 Q02 新的 Windows app 读取候选在原机隔离通过 13 项；个人版草案未生效，不追认冻结 Q02。Q04 仅验证已固定 SDK DLL 的实际装载，不是三角色发布。FILE 真实角色资格仍未取得。本轮正式关闭新增 0。继承 R18 固定归档 f74c584bed15b6259b030a6570d183619418c433；不要仅按旧分支的最新时间推断基线。
 

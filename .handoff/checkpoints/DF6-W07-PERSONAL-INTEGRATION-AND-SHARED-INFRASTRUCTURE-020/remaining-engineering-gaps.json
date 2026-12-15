@@ -1,0 +1,202 @@
+{
+  "baseline": "60a182bc72db8411d64463e9760b95e514124987",
+  "execution_authorization": "OWNER_APPROVED; technical qualification remains required",
+  "formally_closed_delta": 0,
+  "original_21": [
+    {
+      "id": "D-COMMON-ROLE",
+      "scope": "COMMON",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "IMPLEMENTED",
+      "delta_or_remaining": "实际 Windows 只读描述符指纹组件和 FILE 调用接线；真实签发、保管及观察有效令牌/恢复权限未建立。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-COMMON-SLOT",
+      "scope": "COMMON",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "INHERITED_NOT_DEPLOYED",
+      "delta_or_remaining": "未改共享槽、互斥或原租约，真实借用仍待接合格角色。Personal 候选不占 ETW 槽。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-COMMON-REVIEW",
+      "scope": "COMMON",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "VERIFIED_CANDIDATE_ONLY",
+      "delta_or_remaining": "普通文件借入句柄/描述符对照在原机运行；不是实际独立观察依据。",
+      "formally_closed": false
+    },
+    {
+      "id": "G-COMMON-OWNER",
+      "scope": "COMMON",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "NOT_FORMALLY_ACCEPTED",
+      "delta_or_remaining": "技术前置未满足；本轮工程执行并不等待额外 Owner 批准。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-Q01-BACKEND",
+      "scope": "Q01",
+      "prior": "继承同版链接必要门槛",
+      "r20": "INHERITED_INTEGRATION_OPEN",
+      "delta_or_remaining": "无新增合法同版本真实工厂/G16/guard 输入，未重跑已知不兼容对象。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-Q01-SEND",
+      "scope": "Q01",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "无有资格实际发送、覆盖和独立物理计量。",
+      "formally_closed": false
+    },
+    {
+      "id": "H-Q02-F0",
+      "scope": "Q02",
+      "prior": "继承旧范围约束",
+      "r20": "INHERITED_HOLD",
+      "delta_or_remaining": "原范围资格不变，无新增合格原材料；不以新草案抵补。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-Q02-ADMISSION",
+      "scope": "Q02",
+      "prior": "新范围草案及夹具；旧准入不变",
+      "r20": "INTEGRATED_CANDIDATE_ONLY",
+      "delta_or_remaining": "R20 同持有句柄的受控短读结合描述符候选回执，连到 W06 Meter.observe；旧准入不变，0.2 未生效或生产接入。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-Q02-EVENT",
+      "scope": "Q02",
+      "prior": "旧冻结真实事件证据未取得",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "未取得真实同次内核来源事件。",
+      "formally_closed": false
+    },
+    {
+      "id": "D-FILE-PORTS",
+      "scope": "FILE",
+      "prior": "真实资格未核实",
+      "r20": "NOT_DEPLOYED",
+      "delta_or_remaining": "沿用三端口。原机普通文件核对接到既有 FILE identity；仍无已注册真实签发/撤销、保管与独立观察。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-FILE-CARRIER",
+      "scope": "FILE",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "INTEGRATED_CANDIDATE_ONLY",
+      "delta_or_remaining": "同一个借入句柄联接既有身份检查和 ACL 样本；不是实际三端口运行或同代 STOP。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-FILE-LOSS",
+      "scope": "FILE",
+      "prior": "正式证据未取得",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "没有真正正 LogBuffersLost 及与实际同代合法 STOP/EOF的独立证明。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-RT-CARRIER",
+      "scope": "RT",
+      "prior": "继承冻结模式与自然排空",
+      "r20": "INHERITED_INTEGRATION_OPEN",
+      "delta_or_remaining": "仍需真控制和消费配置、原始模式及独立自然终态；不改模式位，不发起真实跟踪。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-RT-LOSS",
+      "scope": "RT",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "无独立真实 RT 正失及自然 drain。",
+      "formally_closed": false
+    },
+    {
+      "id": "H-Q04-HISTORY",
+      "scope": "Q04",
+      "prior": "UNKNOWN/HOLD；B/C 仍未够资格",
+      "r20": "UNKNOWN_HOLD",
+      "delta_or_remaining": "无新同谱系合法原件。未来 B/C 草案限制准确；B 未实证，C 未生效，不修改旧状态。",
+      "formally_closed": false
+    },
+    {
+      "id": "C-Q04-NATIVE",
+      "scope": "Q04",
+      "prior": "原机二进制依赖层继续收敛；正式发布不闭包",
+      "r20": "INTEGRATION_OPEN",
+      "delta_or_remaining": "未取得无测试桩三角色真实闭包。",
+      "formally_closed": false
+    },
+    {
+      "id": "E-Q04-NC05",
+      "scope": "Q04",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "技术准入未达到；不执行正式 NC05。",
+      "formally_closed": false
+    },
+    {
+      "id": "F-Q04-CANDIDATE",
+      "scope": "Q04",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "NOT_INDEPENDENTLY_QUALIFIED",
+      "delta_or_remaining": "无合格发布、NC05 与真实角色/终态，不将候选升格。",
+      "formally_closed": false
+    },
+    {
+      "id": "H-Q04-V3",
+      "scope": "Q04",
+      "prior": "继承 R18；没有新的真实证据改变状态",
+      "r20": "EVIDENCE_INSUFFICIENT",
+      "delta_or_remaining": "无新增合法 V3 原件或真实保护条件证明；保留未核实。",
+      "formally_closed": false
+    },
+    {
+      "id": "A-Q02-BOUND",
+      "scope": "Q02",
+      "prior": "旧原生上限未证；另有可运行未生效 C",
+      "r20": "INHERITED_OPEN",
+      "delta_or_remaining": "旧 ETW 的作用前硬界不变；个人范围只能证明应用逻辑界，不外推物理资源与硬时限。",
+      "formally_closed": false
+    },
+    {
+      "id": "A-Q04-PROVIDER",
+      "scope": "Q04",
+      "prior": "库在原机实际装载；真实提供方仍未成立",
+      "r20": "INTEGRATION_OPEN",
+      "delta_or_remaining": "已核验固定库沿用，但库不是保护/授权提供方。",
+      "formally_closed": false
+    }
+  ],
+  "additional_draft_specific_gaps": [
+    {
+      "id": "Q02P-SCOPE",
+      "state": "CANDIDATE_PARTIAL",
+      "need": "真实产品精确入口/所有权与覆盖边界；原机已连接 0.1/0.2 隔离读到 W06 观察，不覆盖 SQLite 本身或备份整文件校验"
+    },
+    {
+      "id": "Q02P-PROTECTION",
+      "state": "NOT_INDEPENDENTLY_QUALIFIED",
+      "need": "独立、受保护的终态与操作计数/不可回滚占用；物理 I/O 和硬中止不属于已证范围"
+    },
+    {
+      "id": "Q02P-ADOPTION",
+      "state": "DRAFT_ONLY",
+      "need": "实际产品范围、正式 PRD 对照、独立复审及批准版本记录，旧案不追认"
+    },
+    {
+      "id": "Q04P-ISOLATION",
+      "state": "NOT_INDEPENDENTLY_QUALIFIED",
+      "need": "真实全面作用图、无共享不可围栏副作用、每个接收点原子效应围栏与跨恢复持久"
+    },
+    {
+      "id": "Q04P-ADOPTION",
+      "state": "DRAFT_ONLY",
+      "need": "B 合格后才提出激活精确 C 附款；旧未知和现有运行各门不更改"
+    }
+  ]
+}

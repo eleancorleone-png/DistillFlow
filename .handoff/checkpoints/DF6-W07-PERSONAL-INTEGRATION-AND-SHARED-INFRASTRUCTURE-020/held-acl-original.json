@@ -1,0 +1,1 @@
+{"accepted": false, "effective_access_proved": false, "fixture": "ORDINARY_SYNTHETIC", "host": "ORIGINAL_WINDOWS", "passed": ["same_held_sample", "different_object_denied", "different_pin_denied", "missing_read_control_denied", "invalid_handle_denied", "unchanged_payload"], "role_independence_proved": false, "status": "PASS"}
