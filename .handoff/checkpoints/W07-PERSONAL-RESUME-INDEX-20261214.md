@@ -1,6 +1,8 @@
 # W07 个人版原机接续索引 · 2026-12-14
 
-**当前 W07 R25 接续：** [固定归档](./DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025/README.md) · FILE 顺序保护、Q04 原生负链、Q02 计量对账及共同否决，仅隔离；旧 UNKNOWN 与正式验收不变。
+**当前 W07 R26 接续：** [固定归档](./DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026/README.md) · FILE 外部见证接口、Q04 三角色静态库和实际负链、Q02 选定目录，均不升格真实资格或验收。
+
+**历史 W07 R25 接续：** [固定归档](./DF6-W07-SHARED-TRUST-INFRASTRUCTURE-AND-PRODUCT-CLOSURE-025/README.md) · FILE 顺序保护、Q04 原生负链、Q02 计量对账及共同否决，仅隔离；旧 UNKNOWN 与正式验收不变。
 
 **历史 W07 R24 接续：** [固定归档](./DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/README.md) · [26 项对账](./DF6-W07-CRITICAL-DEPENDENCY-CLOSURE-AND-PRODUCT-COMMISSIONING-024/remaining-engineering-gaps.json)。FILE 防重交接、Q04 两个保管端口、共享权限否决与 Q02 只读恢复均限已核实的隔离证据；正式验收未变。
 

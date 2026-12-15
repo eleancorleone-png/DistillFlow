@@ -1,0 +1,79 @@
+{
+  "task": "DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+  "environment": "original Windows x64 isolated / official pinned MSVC and libraries",
+  "first_failures": [
+    {
+      "lane": "Q04",
+      "stage": "private observer diagnostic linker /NOENTRY /WX",
+      "error": "LNK4210 (CRT section with startup not run), treated as error",
+      "original_private_sha256": "61212a2df0b4142516e2e6d3415421562b33f02b87b9764ad089c64d8d3f8c91",
+      "correction": "use standard CRT diagnostic startup, /WX retained, zero exports and no project role entry, exact native expected-negative ASCII symbols + raw digests preserved; image never loaded",
+      "reference": "https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-warning-lnk4210?view=msvc-170"
+    }
+  ],
+  "targeted": [
+    {
+      "lane": "FILE",
+      "first": "nominal passed; first broad sweep passed 8/8 before final witness schema tightening",
+      "first_broad_raw_sha256": "58ae55a0439ef2d429e787a83cc2bc3de3c7073c1a7b41ea14657173f077b429",
+      "adjustment": "cold enforcement of exact role pins and precondition order; separately reran nominal after S04 final schema guard",
+      "postreview_nominal_raw_sha256": "eaa1eef2c9c367a66c90508c5e941aa209a5648b8694cc943e7b503a9e6ede49",
+      "final": "8/8 in fixed combined"
+    },
+    {
+      "lane": "shared",
+      "first": "8/8",
+      "fix": "schema/trigger rejection, total_changes plus transactional head and final read checks; exact same result fields after review",
+      "final": "8/8 in fixed combined; witness-co-restore counterexample retained"
+    },
+    {
+      "lane": "Q02",
+      "first": "9/9",
+      "final": "same frozen source and 9/9 combined; no adoption or full coverage"
+    },
+    {
+      "lane": "Q04_native",
+      "final": "role archive member checks 10/7/2; expected real negative 6/5 and observer private no-load link, three SDK declarations"
+    },
+    {
+      "lane": "Codex_Q04_prelink",
+      "final": "45 locally compiled synthetic COFF objects, 32 named rejection paths, 5 R16 veto checks; no genuine approvals, link eligibility or actual release"
+    }
+  ],
+  "overall": {
+    "first_and_final_combined": "PASS isolated and strict, no failure in integrated replay",
+    "history_groups": 31,
+    "prior_targeted_groups": 17,
+    "new_targeted_groups": 5,
+    "targeted_group_names": [
+      "FILE_B23_E2",
+      "FILE_R22_B16",
+      "FILE_R22_loan",
+      "FILE_commission_R26",
+      "FILE_delivery_R24",
+      "FILE_ordered_delivery_R25",
+      "Q04_custody_R24",
+      "Q04_enrollment_R25",
+      "Q04_native_roles_R26",
+      "Q04_prelink_R26",
+      "shared_held_policy_R24",
+      "shared_held_reader_R25",
+      "shared_state_continuity_R26",
+      "test_context_coverage_r25.py",
+      "test_context_reconcile_r24.py",
+      "test_context_state_r23.py",
+      "test_held_read_r20.py",
+      "test_observe_finished_fixture_r20.py",
+      "test_personal_read_r19.py",
+      "test_selected_index_r26.py",
+      "test_selected_native_context_r22.py",
+      "test_workspace_selection_r21.py"
+    ],
+    "guards": 3,
+    "raw_receipt": "combined-final.json",
+    "raw_sha256": "fbc05c7aff8aa29b7f52c41f5d5a9d7196c6f63f0764ece2f46293d4d2b6c92b",
+    "guard_sha256": "85f5d5d7eefee38c6604f9a0088c46ebe6a88c821eb10c8b123f56b187e398f0",
+    "strict_receipt": "strict-final.json",
+    "no_formal_promotion": true
+  }
+}

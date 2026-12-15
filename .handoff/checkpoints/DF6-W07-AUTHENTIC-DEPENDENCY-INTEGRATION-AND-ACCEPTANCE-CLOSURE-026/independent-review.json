@@ -1,0 +1,44 @@
+{
+  "scope": "isolated software and real build-only archive/negative links; separate non-implementation S06",
+  "dev": "768e041426e83ac4449286f17820eb83c98177c4",
+  "file": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+  "manifest": "4c985927e1a4843597f73e3baef9069f70a20b0720f56cbdaaa0a55fa8204818",
+  "pins": {
+    "dev": 217,
+    "file": 67,
+    "retained_R25": 274,
+    "new_remote_git_blobs_verified": 10
+  },
+  "checks": {
+    "historic_exact": 31,
+    "prior_targeted_equivalent": 17,
+    "new_witness_exact": 5,
+    "guards": 3,
+    "raw_sha256": "fbc05c7aff8aa29b7f52c41f5d5a9d7196c6f63f0764ece2f46293d4d2b6c92b",
+    "lf_sha256": "f3e3ab3c526031e0745d848d94d5993a6c2fb9b5fed48401bce4bcedb2f627c0"
+  },
+  "evidence": [
+    "Identified weak Python numeric role pin equivalence before reservation; final validates exact pinned role types. Real AF_PIPE PID checks; role/veto doubles and no genuine protected launcher.",
+    "Identified SQLite trigger/schema drift before durable head claim; final rejects trigger/schema drift and checks row changes and readback. Correlated app and witness restoration counterexample remains explicit.",
+    "Confirmed OS original-run exact Q04 member/SDK digests, structural Codex profiles 9/7/2 project objects excluding separate SQLite, six and five immutable unbound real role graphs, observer private CRT no standalone role entry, exports nor load.",
+    "Confirmed Q02 selected label/AST/byte span only, whole W06 BLOB verification retained, w04_state refused when continuity qualification absent.",
+    "Verified exact source/runtime/marker and all previous 17 supplemental rows except known build fingerprints; governance added file preserved, no production claims."
+  ],
+  "scores": [
+    9,
+    9,
+    7,
+    8,
+    9,
+    8,
+    9,
+    9
+  ],
+  "sum": 68,
+  "decision": "WATCH",
+  "retirement_triggered": false,
+  "tracked_closed": 0,
+  "formal_closed": 0,
+  "independent_qualified": 0,
+  "production": 0
+}

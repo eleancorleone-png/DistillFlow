@@ -1,0 +1,37 @@
+{
+  "task": "DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+  "codex": {
+    "work": "实际编写 prelink.py 和 test_prelink.py；本机 MSVC 编译隔离 COFF 并运行测试",
+    "requested_model": "gpt-6.3-astra",
+    "cli_reported_model": "gpt-6.3-astra",
+    "cli_reasoning": "high",
+    "version": "0.174.0",
+    "auth": "ChatGPT",
+    "sandbox": "isolated ephemeral workspace-write",
+    "exit": 0,
+    "quota": "UNVERIFIED",
+    "fixture": {
+      "coff_objects": 45,
+      "refusals": 32,
+      "r16_vetoes": 5
+    },
+    "scope": "Actual code, no role approval/trust, NC05 or real release; paired against native archive graph by cold review"
+  },
+  "native": {
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "xhigh",
+    "seats": [
+      "S01 FILE",
+      "S02 Q04 native",
+      "S03 Q02",
+      "S04 shared",
+      "S06 cold"
+    ],
+    "actual_model_infrastructure_and_quota": "UNVERIFIED"
+  },
+  "work": {
+    "executed_tasks": 0,
+    "reason": "所需独立工程工作由 Codex 和原生席完成，不为次数新增任务"
+  },
+  "new_external_paid_API_tasks": 0
+}

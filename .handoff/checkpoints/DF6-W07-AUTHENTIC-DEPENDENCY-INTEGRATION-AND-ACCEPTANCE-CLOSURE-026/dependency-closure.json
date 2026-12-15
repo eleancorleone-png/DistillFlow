@@ -1,0 +1,78 @@
+{
+  "task": "DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+  "status": "ENGINEERING_ONLY",
+  "roles": {
+    "controller": {
+      "compiled_members": [
+        "codec.obj",
+        "controller_transport_entry_r1.obj",
+        "nc05_at_use_r1.obj",
+        "nc05_control_hash_r1.obj",
+        "protected_r16.obj",
+        "rx_r15.obj",
+        "server_lifecycle.obj",
+        "server_r15.obj",
+        "slot_r15.obj",
+        "sqlite3.obj"
+      ],
+      "actual_unbound": [
+        "df_nc05_authority_read_lease_r16",
+        "df_nc05_protected_nc05_only_at_use_r1",
+        "df_nc05_protected_reject_slot_r1",
+        "df_nc05_protected_retire_controller_r1",
+        "df_nc05_protected_server_retire_r1",
+        "df_nc05_protected_server_snapshot_r1"
+      ],
+      "expected_negative_confirmed": true,
+      "release": false
+    },
+    "executor": {
+      "compiled_members": [
+        "custody_r24.obj",
+        "enrollment_r25.obj",
+        "executor_r15.obj",
+        "lender_r15.obj",
+        "nc05_held_registration_review_r2_c5287_cursor_r21.obj",
+        "nc05_ipc_client_byte_r2.obj",
+        "nc05_registration_cut_r1.obj"
+      ],
+      "actual_unbound": [
+        "df_nc05_qualified_registrar_ed25519_root_r1",
+        "df_q04_broker_current_custody_r24",
+        "df_q04_broker_current_enrollment_r25",
+        "df_q04_controller_enrollment_public_key_r25",
+        "df_q04_release_policy_r24"
+      ],
+      "expected_negative_confirmed": true,
+      "release": false
+    },
+    "observer": {
+      "compiled_members": [
+        "observer_private_cut_r1.obj",
+        "observer_r16.obj"
+      ],
+      "private_crt_diagnostic_link": true,
+      "standalone_role_entry": false,
+      "exports": false,
+      "loaded": false,
+      "release": false
+    }
+  },
+  "dependency_classes": {
+    "A_software": "FILE R26 launcher and independent peer protocol, Q04 real three-role object archives and approved-pin project COFF validator, Q02 selected index, signed continuity protocol",
+    "B_reuse": "R25 delivery, formal C ABI, MSVC COFF, fixed libsodium/SQLite, Windows CNG and actual pipe PID",
+    "C_contract": "Q02 selected catalog scope documented, standby rejection of W06 w04_state backup; no Personal adoption or historical Q04 rewrite",
+    "D_external": "Qualified separate authority, approved keys and release materials, prearmed observer, independently non-co-restorable witness; private runtime and real proof not fabricated"
+  },
+  "recovery": {
+    "process_interruption": "RESERVED_NO_RETRY",
+    "one_app_store_restore": "HOLD",
+    "both_app_stores_restore_with_witness_intact": "HOLD",
+    "witness_also_restored": "re-reservation observed; UNPROVEN_REQUIRES_EXTERNAL_ANCHOR",
+    "qualified": false
+  },
+  "codex_profile": "Private_noentry project COFF role target means no project role entry; not an MSVC /NOENTRY DLL. C runtime private diagnostic entry deliberately enabled. SQLite object and SDK dependencies are separately pinned and audited; prelink cannot authenticate approvals.",
+  "nc05_run": false,
+  "historical": "UNKNOWN/HOLD",
+  "formal_closed": 0
+}

@@ -1,0 +1,50 @@
+{
+  "task": "DF6-W07-AUTHENTIC-DEPENDENCY-INTEGRATION-AND-ACCEPTANCE-CLOSURE-026",
+  "prior_archive": "5b1722b646f58cd801980ddae3e40b4ae8a8c5d1",
+  "concurrent_governance_preserved": {
+    "first_parent": "6a208d87176a9b4d994df43b7291fc9c9d28fd4b",
+    "exact_blob_by_path": {
+      ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md": "d3babab0acd8014e48f8defde61d4b7abaa5047c",
+      ".handoff/governance/prompt-generation-policy.md": "5d8413acafd1f2b4fba75c33d8d659d7047d6cd0"
+    }
+  },
+  "fixed": {
+    "dev": "768e041426e83ac4449286f17820eb83c98177c4",
+    "dev_tree": "7547899a62a5e3e258b0346b4e54ada1225a2343",
+    "file": "4a109ae6b28ccd20d0bcc055410ed67d3537029a",
+    "file_tree": "0c3a83840486f0e5eb0708e98828b4fbfb64e6c4",
+    "w06": "963685eecf5599109d6c8837c550fdc153bff5fc",
+    "manifest_sha256": "4c985927e1a4843597f73e3baef9069f70a20b0720f56cbdaaa0a55fa8204818",
+    "dev_inputs": 217,
+    "file_inputs": 67,
+    "retained_R25_inputs": 274
+  },
+  "original_windows": {
+    "isolated": true,
+    "first_combined_exit": 0,
+    "strict_exit": 0,
+    "guard_tests": 3,
+    "formal_acceptance": false,
+    "historical_groups": 31,
+    "new_targeted_groups": 5,
+    "prior_targeted_groups": 17,
+    "source_manifest": "4c985927e1a4843597f73e3baef9069f70a20b0720f56cbdaaa0a55fa8204818"
+  },
+  "logical_and_release_status": {
+    "FILE": "isolated commissioned entry; real pipe PID, positive right/token fixtures only; trusted co-restore resilience unproven",
+    "Q04": "three true archives, controller/executor expected negative links and observer private CRT-only link, no release",
+    "Q02": "selected registered catalog query/DRAFT_UNADOPTED",
+    "historical_Q04": "UNKNOWN/HOLD",
+    "NC05_run": false
+  },
+  "archive_artifact_fingerprints": {
+    "controller": "58632cd289e7ae16218236452e318aacc65ae8eefc6a7e067a7362e419e9361f",
+    "executor": "96dfd63c83d6722d14a7244959b9f8778e2d16c543fcd2db97208fd3c2c13248",
+    "observer": "4fb975b9eddf0458bad82e24a64aaf7a47fc23f73a079960041386585fea0bb0"
+  },
+  "new_formal": 0,
+  "new_tracked_closure": 0,
+  "new_production_deployments": 0,
+  "new_independent_qualifications": 0,
+  "combined_raw_sha256": "fbc05c7aff8aa29b7f52c41f5d5a9d7196c6f63f0764ece2f46293d4d2b6c92b"
+}
