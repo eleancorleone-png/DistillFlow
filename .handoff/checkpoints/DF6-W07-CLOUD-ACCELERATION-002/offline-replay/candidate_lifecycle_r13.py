@@ -8,7 +8,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 old=HERE/"candidate_lifecycle_r12.py"
 PIN="3008fd068816753846d68cba64820639da52c69b3a720c31c1939caeecefe344"
-MANIFEST="5f1f4f4330519682badbffb8affecf1d3dd874cb92f13f3cb3ad810c717bc408"
+MANIFEST="958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0"
 REPLAY="19e701d908d833eecd5365f27111f8e599c4d3d2e142f6799fdd34883cd03cbc"
 
 def main():

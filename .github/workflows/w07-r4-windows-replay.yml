@@ -26,7 +26,7 @@ jobs:
       - name: Check out exact DEV inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 1848895b4f607f7f1b759aa28968f5f1d8a7d4ac
+          ref: b57b82e971a0a401fabaa00f03e83e9d6817c60d
           path: dev
           persist-credentials: false
       - name: Check out exact FILE inputs
@@ -46,7 +46,7 @@ jobs:
           $src = 'archive/.handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/offline-replay'
           $manifest = python -B -I -S -c "import sys,hashlib; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(bytes((13,10)),bytes((10,)))).hexdigest())" (Join-Path $src 'sources.json')
           if ($LASTEXITCODE -ne 0) { throw 'MANIFEST_READ_FAILED' }
-          if ($manifest -ine '5f1f4f4330519682badbffb8affecf1d3dd874cb92f13f3cb3ad810c717bc408') {
+          if ($manifest -ine '958508b8d3db73df62fbc61ffb659870c1fed527a0a91189ad9f9f05f9978fd0') {
             throw 'REPLAY_MANIFEST_HASH_MISMATCH'
           }
           Copy-Item -LiteralPath $src -Destination 'offline-replay' -Recurse
@@ -229,7 +229,7 @@ jobs:
       - name: Verify and independently operate the exact deployed bundle
         env:
           W07_R13_BUNDLE_SHA: ${{ needs.replay.outputs.bundle_sha }}
-          W07_R13_DEV: 1848895b4f607f7f1b759aa28968f5f1d8a7d4ac
+          W07_R13_DEV: b57b82e971a0a401fabaa00f03e83e9d6817c60d
           W07_R13_FILE: 5b4bfbca136686f23b2526ea75027f7aecf08025
         shell: pwsh
         run: |

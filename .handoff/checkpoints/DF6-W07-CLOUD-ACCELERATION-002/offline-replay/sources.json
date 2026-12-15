@@ -1,6 +1,6 @@
 {
   "dev": {
-    "commit": "1848895b4f607f7f1b759aa28968f5f1d8a7d4ac",
+    "commit": "b57b82e971a0a401fabaa00f03e83e9d6817c60d",
     "sha256": {
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/callback-tail-win.h": "29a88f9eff05a94777180321d7546931f3498fb0d028197fcc6f67be524f1002",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-002/rt/joined-passive-export.h": "4d7969fbe8e2755ec3084e4e77281d7814f45bc47b9c1ea48959576e6bc42004",
@@ -24,7 +24,7 @@
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service/business_service_r12.cpp": "176febc509ee42ce7d993af5c24a948f40e2756461952a564dfd257e1f786d13",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-012/service/run_business_bundle_r12.py": "40c95cad4d01901743366a74d6037ef4c73afe561d84c0f8830b3aeff6a0da62",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/business_role_r13.py": "c62d2e9d4654ff84ea989929db073a5c1968268ee1c925946d01bd16f030997c",
-      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/business_service_r13.cpp": "f52e612e59ff3c94101f219225da6f396b4de09443d6520d169ec47e7c7a2663",
+      ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/business_service_r13.cpp": "4425715d26d65a58327645d6415d71bb961879d0da34dc3b594e51ed19dfe187",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/run_business_bundle_r13.py": "764b2f11df3e649e24c6540e177b3be708f1c8ea42ecaac9fd9a0af47b53c54f",
       ".handoff/checkpoints/DF6-W07-CLOUD-ACCELERATION-013/service/test_resident_role_r13.py": "6e2b981616b85458e64a773ce4febe9ed606ab8d1f8a5b9e1655f38508bca6e0",
       ".handoff/checkpoints/DF6-W07-CONTROLLED-PROGRESS-002/C/Q02/buffer_stream.py": "940134ebca900d25d0966451ae0c15d8e2e67ef08237aad25775749042a61ed1",
@@ -117,7 +117,7 @@
       ".handoff/model-tools/q04-nc05-release-selector-r1/test_nc05_release.py": "2e6180ec9605e5b77c01d3b2b26fc4f551074139417c630e4930bfa50ce017c4",
       ".handoff/model-tools/w07-offline-parallel-20261212-r1/q02/q02_intake.py": "460255fa46c8be1751b79ee2e27dfddd0bfe330d954dd7c48fdbc7b825222710"
     },
-    "tree": "15eeabb2081610dbb62e9aefa638c078013c002d"
+    "tree": "b8be3fb3f14a0c19d23092a8944c69541cffb8f1"
   },
   "file": {
     "commit": "5b4bfbca136686f23b2526ea75027f7aecf08025",
