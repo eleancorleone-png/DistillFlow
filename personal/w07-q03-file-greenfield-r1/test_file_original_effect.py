@@ -258,6 +258,9 @@ class OriginalEffect(unittest.TestCase):
         expected = (1, bytes([7])*16)
         module.process_id = lambda h: os.getpid()+1
         module.inspect_original = lambda h: expected
+        # This fixture isolates close/duplicate ordering; the real Win32
+        # access-mask gate is exercised in test_readonly_loan_r22.py.
+        module.inspect_receiving_readonly_original = MagicMock(return_value=expected)
         module.reopen = lambda *args: 101
         module.last_error = lambda: OSError("synthetic lender close")
         module.close_handle = MagicMock(return_value=0)
@@ -269,6 +272,7 @@ class OriginalEffect(unittest.TestCase):
         module.duplicate = MagicMock(side_effect=duplicate)
         with self.assertRaisesRegex(OSError, "LENDER_READER_CLOSE_UNKNOWN"):
             module.lend_original_readonly(900, 901, expected)
+        module.inspect_receiving_readonly_original.assert_called_once_with(101)
         module.duplicate.assert_called_once()
         module.close_handle.assert_called_once_with(101)
 
