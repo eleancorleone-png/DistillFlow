@@ -1,0 +1,146 @@
+"""Windows operator entry: review a pinned edit request, then optionally send once.
+
+Only existing R31 deliveries in an independently pinned R32 catalog. No source
+discovery, new FILE tasks, ledger initialization, patch application or execution.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+from ._ollama import _invalid, _unique, digest, require
+from .code_edit import CodeEdit
+from .deepseek import Budget, DeepSeek
+from .file_personal import FileInstallation, FileMode, FilePersonal, _engine
+from .local_context import LocalContext, LocalEntry, LocalVersion, manifest_sha256
+
+
+def _path(raw, suffix, *, new=False):
+    # Reuse FILE's local disk, reserved name, reparse and long path rules.
+    path = Path(raw)
+    require(path.is_absolute() and path.suffix == suffix and
+            str(path) == raw.replace("/", "\\") and ".." not in path.parts, "PATH")
+    engine = _engine()
+    path = engine.local_path(raw)
+    engine.require_long_path(path.parent if new else path)
+    if not new:
+        engine.check_regular(path)
+    return path
+
+
+def _catalog(args):
+    path = _path(args.spec, ".json")
+    with _engine().held(path):
+        with path.open("rb") as f:
+            raw = f.read(262145)
+    require(len(raw) <= 262144, "SPEC_SIZE")
+    spec = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid)
+    require(type(spec) is dict and set(spec) == {
+        "installation", "files", "task", "target", "symbol", "required"
+    } and type(spec["files"]) is dict and type(spec["required"]) is list, "SPEC_FIELDS")
+    pin = FileInstallation(**spec["installation"])
+    entries = tuple(LocalEntry(name, LocalVersion.from_delivery(receipt))
+                    for name, receipt in spec["files"].items())
+    # Verify separately retained scope BEFORE touching any database named in JSON.
+    require(manifest_sha256(pin, entries) == args.manifest_sha256, "MANIFEST")
+    files = FilePersonal(pin, principal_id=pin.principal_id, project_id=pin.project_id,
+                         mode=FileMode.RECOVERY)
+    return spec, pin, entries, files
+
+
+def _save(file, record):
+    data = json.dumps(record, ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
+    file.seek(0)
+    file.write(data)
+    file.truncate()
+    file.flush()
+    os.fsync(file.fileno())
+    return digest(data)
+
+
+def _run(args):
+    sending = args.action == "send"
+    if sending:
+        require(args.ledger and args.attempt_key and args.approve_public_request, "SEND_OPTIONS")
+    elif args.action == "reconcile":
+        require(args.ledger and args.attempt_key and not args.out and
+                not args.approve_public_request, "RECONCILE_OPTIONS")
+    else:
+        require(not any((args.ledger, args.attempt_key, args.approve_public_request)), "PREVIEW")
+    spec, pin, entries, files = _catalog(args)
+    if args.action != "reconcile":
+        out = _path(args.out, ".json", new=True)
+    with LocalContext.open(files, retained_installation=pin, entries=entries,
+                           expected_manifest_sha256=args.manifest_sha256) as view:
+        provider = None
+        if sending or args.action == "reconcile":
+            ledger = _path(args.ledger, ".sqlite3")
+            _engine().check_sidecars(ledger, False)
+            provider = DeepSeek(budget=Budget.open(ledger), installation=pin)
+        editor = CodeEdit(view, provider=provider)
+        plan = editor.prepare(task=spec["task"], allowed=tuple(spec["files"]),
+                              target=spec["target"], symbol=spec["symbol"],
+                              required=tuple(spec["required"]), context=args.context)
+        preview = editor.preview(plan)
+        record = dict(manifest_sha256=args.manifest_sha256, target=plan.target,
+                      symbol=plan.symbol, source_sha256=plan.source_sha256,
+                      context=plan.context, selection=plan.selection, reason=plan.reason,
+                      request_sha256=preview.request_sha256, settings_sha256=preview.settings_sha256)
+        if args.action == "reconcile":
+            row = provider.reconcile(provider.attempt_id(args.attempt_key))
+            require(row["manifest_sha256"] == args.manifest_sha256 and
+                    row["request_sha256"] == preview.request_sha256, "SCOPE")
+            print(json.dumps(dict(status="HOLD", reason="PROPOSAL_UNAVAILABLE",
+                                  ledger_status=row["status"], attempt_id=row["attempt_id"],
+                                  request_sha256=row["request_sha256"], usage=row["usage"],
+                                  priced_cny=row["priced_cny"])))
+            return 2
+        if sending:
+            require(args.approve_public_request == preview.request_sha256, "REQUEST_CHANGED")
+        # Never start a paid operation on an occupied output path. A missing,
+        # empty or damaged artifact is NOT authority to retry: reconcile the ledger.
+        with out.open("xb") as file:
+            if not sending:
+                record.update(status="PREVIEW", request_utf8=preview.payload.decode("utf-8"))
+            else:
+                record.update(status="HOLD", attempt_id=provider.attempt_id(args.attempt_key))
+                _save(file, record)
+                approval = editor.approve_new(plan, attempt_key=args.attempt_key,
+                                              public_data=True,
+                                              expected_request_sha256=args.approve_public_request)
+                print(json.dumps({"attempt_id": approval.attempt_id}), flush=True)
+                result = editor.generate(approval)
+                record.update(status=result.status, decision=result.reason, receipt=result.receipt,
+                              proposed_sha256=result.proposed_sha256, diff=result.diff,
+                              proposed_utf8=(None if result.proposed_bytes is None
+                                             else result.proposed_bytes.decode("utf-8")))
+            artifact = _save(file, record)
+    print(json.dumps(dict(status=record["status"], request_sha256=preview.request_sha256,
+                          artifact_sha256=artifact)))
+    return 0 if record["status"] in ("PREVIEW", "PROPOSAL_READY") else 2
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("action", choices=("preview", "send", "reconcile"))
+    parser.add_argument("--spec", required=True, help="absolute path to trusted JSON specification")
+    parser.add_argument("--manifest-sha256", required=True, help="separately retained catalog pin")
+    parser.add_argument("--out", help="new local JSON review artifact (sensitive)")
+    parser.add_argument("--context", choices=("advised", "original", "candidate"), default="advised")
+    parser.add_argument("--ledger", help="existing current R34 campaign .sqlite3")
+    parser.add_argument("--attempt-key", help="stable operator key (NEW for send), never a secret")
+    parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
+    args = parser.parse_args(argv)
+    try:
+        return _run(args)
+    except Exception as exc:
+        # Never dump exception text, source, task or provider output into logs.
+        print(json.dumps(dict(status="HOLD", error=type(exc).__name__,
+                              action="Check inputs and reconcile any attempt; do not resend.")),
+              file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

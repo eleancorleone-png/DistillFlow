@@ -1,0 +1,146 @@
+"""Exercise the actual CLI and ledger with network transport replaced only."""
+import contextlib
+from dataclasses import asdict
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from distillflow import FilePersonal, LocalEntry, LocalVersion, manifest_sha256
+from distillflow._ollama import digest, wire
+from distillflow.deepseek import Budget
+from distillflow.edit_cli import main
+
+
+@unittest.skipUnless(os.name == "nt", "R31 Windows snapshots")
+class EditCLI(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        self.ledger = self.root / "test.sqlite3"
+        self.budget = Budget.initialize(self.ledger)
+        self.preview = self.root / "preview.json"
+        self.out = self.root / "proposal.json"
+        self.spec = self.root / "edit.json"
+        self.raw = b"def bump(i):\n    return i - 1\n"
+        source = self.root / "drop.txt"
+        source.write_bytes(self.raw)
+        f = FilePersonal.initialize(self.root / "local.p30db", principal_id="operator", project_id="demo")
+        delivery = f.deliver(f.approve_new(source, sha256=digest(self.raw), length=len(self.raw)))
+        source.unlink()  # The CLI uses the approved snapshot and requires no source path.
+        entry = LocalEntry("app.py", LocalVersion.from_delivery(delivery))
+        self.pin = manifest_sha256(f.installation, (entry,))
+        self.job = dict(installation=asdict(f.installation), files={"app.py": delivery},
+                        task="Increment instead of decrement.", target="app.py", symbol="bump", required=[])
+        self.spec.write_bytes(wire(self.job))
+        self.common = ["--spec", str(self.spec), "--manifest-sha256", self.pin]
+        self.account = ["--ledger", str(self.ledger), "--attempt-key", "job-36"]
+        transport = patch("distillflow.deepseek._request", side_effect=self.mock_http)
+        self.http = transport.start()
+        self.addCleanup(transport.stop)
+        key = patch("distillflow.deepseek._key", return_value="transport-fixture")
+        self.key = key.start()
+        self.addCleanup(key.stop)
+
+    def mock_http(self, path, body=None):
+        if path == "/user/balance":
+            return wire(dict(is_available=True, balance_infos=[dict(
+                currency="CNY", total_balance="3", granted_balance="3", topped_up_balance="0")]))
+        self.assertEqual(path, "/chat/completions")
+        self.assertEqual(digest(body), self.sha)
+        self.assertEqual(json.loads(self.out.read_bytes())["status"], "HOLD")
+        if self.uncertain:
+            raise OSError("reply lost")
+        text = json.dumps({"before": "i - 1", "after": "i + 1"})
+        return wire(dict(model="deepseek-flash", id="test-id", object="chat.completion",
+                         choices=[dict(index=0, finish_reason="stop",
+                                       message=dict(role="assistant", content=text))],
+                         usage=dict(prompt_tokens=70, completion_tokens=20, total_tokens=90,
+                                    prompt_cache_hit_tokens=0, prompt_cache_miss_tokens=70)))
+
+    def invoke(self, *args, expected=0):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            self.assertEqual(main([*args, *self.common]), expected, out.getvalue())
+        self.assertNotIn("return i", out.getvalue())
+        return json.loads(out.getvalue().splitlines()[-1])
+
+    def plan(self, uncertain=False):
+        self.uncertain = uncertain
+        result = self.invoke("preview", "--out", str(self.preview))
+        self.sha = result["request_sha256"]
+        self.assertEqual(result["artifact_sha256"], digest(self.preview.read_bytes()))
+        self.assertEqual(self.sha, digest(json.loads(self.preview.read_bytes())["request_utf8"].encode()))
+        self.http.assert_not_called()
+        self.key.assert_not_called()
+        self.send = ["send", *self.account, "--approve-public-request", self.sha, "--out", str(self.out)]
+
+    def test_plan_subprocess(self):
+        cmd = [sys.executable, "-B", "-S", "-m", "distillflow.edit_cli", "preview",
+               *self.common, "--out", str(self.preview)]
+        result = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True,
+                                cwd=Path(__file__).resolve().parents[1], timeout=15,
+                                env={k:v for k,v in os.environ.items() if k.upper() != "DEEPSEEK_API_KEY"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["status"], "PREVIEW")
+
+    def test_review_no_replay_and_readonly_accounting(self):
+        self.plan()
+        self.assertEqual(self.invoke(*self.send)["status"], "PROPOSAL_READY")
+        data = json.loads(self.out.read_bytes())
+        self.assertEqual(data["proposed_utf8"].encode(), self.raw.replace(b"-", b"+"))
+        self.assertEqual(data["source_sha256"], digest(self.raw))
+        self.assertEqual(data["proposed_sha256"], digest(data["proposed_utf8"].encode()))
+        self.assertIsNone(data["receipt"]["priced_cny"]["actual"])
+        self.assertEqual(self.http.call_count, 2)
+        self.http.reset_mock()
+        self.key.reset_mock()
+        self.out.unlink()
+        state = self.invoke("reconcile", *self.account, expected=2)
+        self.assertEqual((state["ledger_status"], state["status"]), ("COMPLETE", "HOLD"))
+        self.assertEqual(state["reason"], "PROPOSAL_UNAVAILABLE")
+        self.invoke(*self.send, expected=2)
+        self.http.assert_not_called()
+        self.key.assert_not_called()
+
+    def test_unknown_remains_hold(self):
+        self.plan(uncertain=True)
+        self.assertEqual(self.invoke(*self.send, expected=2)["status"], "HOLD")
+        self.assertEqual(self.budget.summary()["unresolved"], 1)
+        self.assertEqual(self.invoke("reconcile", *self.account, expected=2)["ledger_status"], "UNKNOWN")
+        self.assertEqual(self.http.call_count, 2)
+
+    def test_refuse_overwrite_and_changed_request_before_approval(self):
+        self.plan()
+        self.out.write_bytes(b"must survive")
+        self.invoke(*self.send, expected=2)
+        self.assertEqual(self.out.read_bytes(), b"must survive")
+        self.out.unlink()
+        self.job["task"] += " Changed!"
+        self.spec.write_bytes(wire(self.job))
+        self.invoke(*self.send, expected=2)
+        self.assertFalse(self.out.exists())
+        self.http.assert_not_called()
+        self.key.assert_not_called()
+
+    def test_wrong_pin_alias_duplicate_json_key_and_hard_link(self):
+        args = ["preview", "--out", str(self.preview)]
+        self.common[-1] = "0" * 64
+        with patch("distillflow.edit_cli.FilePersonal") as ctor:
+            self.invoke(*args, expected=2)
+            ctor.assert_not_called()
+        self.common[-1] = self.pin
+        self.invoke("preview", "--out", str(self.root / ".." / "alias.json"), expected=2)
+        self.spec.write_bytes(b'{"task":"different",' + wire(self.job)[1:])
+        self.invoke(*args, expected=2)
+        self.spec.write_bytes(wire(self.job))
+        (self.root / "alias.json").hardlink_to(self.spec)
+        self.invoke(*args, expected=2)
+        self.assertFalse(self.preview.exists())
+        self.http.assert_not_called()

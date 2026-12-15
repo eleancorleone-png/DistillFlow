@@ -209,6 +209,24 @@ class Budget:
                     unresolved=unresolved, complete=completed, actual=None)
 
 
+def _chat_payload(view, task, selection, model, max_tokens, json_output, thinking):
+    """Pure request preview used by both R34 approval and the R36 edit SDK."""
+    require(type(model) is str and model in _RATES and count(max_tokens, 8192) > 0
+            and type(json_output) is bool and type(thinking) is bool, "OPTIONS")
+    config = dict(model=model, max_tokens=max_tokens, stream=False,
+                  thinking={"type": "enabled" if thinking else "disabled"})
+    if not thinking:
+        config["temperature"] = 0
+    if json_output:
+        config["response_format"] = {"type": "json_object"}
+    local, facts = _prepare(view, task, selection, config)
+    prompt = json.loads(local)["prompt"]
+    payload = wire(dict(config, messages=[{"role": "user", "content": prompt}]))
+    require(len(payload) <= 131072, "REQUEST_LIMIT")
+    facts.update(request_sha256=digest(payload), request_bytes=len(payload))
+    return payload, facts
+
+
 class DeepSeek:
     """Trusted current local ledger plus explicitly approved public context."""
     def __init__(self, *, budget, installation):
@@ -236,6 +254,14 @@ class DeepSeek:
                     for v in fields.values()), "BALANCE")
         return dict(currency="CNY", is_available=data["is_available"], **fields)
 
+    @staticmethod
+    def attempt_id(attempt_key):
+        """Derive the existing R34 id for read-only reconciliation, never for replay."""
+        require(type(attempt_key) is str and re.fullmatch("[a-zA-Z0-9_.:-]{1,128}", attempt_key),
+                "STABLE_KEY")
+        # Reuse R33 ledger row format. Stable campaign key survives a changed project pin.
+        return "r33-" + digest(wire(["DeepSeek/34", attempt_key]))[:32]
+
     def approve_new(self, view, *, task, selection, model="deepseek-flash", max_tokens=1024,
                     json_output=True, thinking=False, attempt_key, public_data, estimate=None):
         """Approve exactly these public bytes, a fresh stable campaign key and a tariff."""
@@ -243,26 +269,12 @@ class DeepSeek:
         require(public_data is True and type(view) is LocalContext
                 and view._installation == self._installation and view._views is not None,
                 "PUBLIC_CONTEXT_REQUIRED")
-        require(type(model) is str and model in _RATES and count(max_tokens, 8192) > 0
-                and type(json_output) is bool and type(thinking) is bool, "OPTIONS")
-        require(type(attempt_key) is str and re.fullmatch("[a-zA-Z0-9_.:-]{1,128}", attempt_key),
-                "STABLE_KEY")
+        attempt = self.attempt_id(attempt_key)
         if estimate is not None:
             require(type(estimate) is tuple and len(estimate) == 2, "ESTIMATE")
             estimate = dict(input=count(estimate[0]), output=count(estimate[1]))
-        config = dict(model=model, max_tokens=max_tokens, stream=False,
-                      thinking={"type": "enabled" if thinking else "disabled"})
-        if not thinking:
-            config["temperature"] = 0
-        if json_output:
-            config["response_format"] = {"type": "json_object"}
-        local, facts = _prepare(view, task, selection, config)
-        prompt = json.loads(local)["prompt"]
-        payload = wire(dict(config, messages=[{"role": "user", "content": prompt}]))
-        require(len(payload) <= 131072, "REQUEST_LIMIT")
-        facts.update(request_sha256=digest(payload), request_bytes=len(payload))
-        # Reuse R33 ledger row format. Stable campaign key survives a changed project pin.
-        attempt = "r33-" + digest(wire(["DeepSeek/34", attempt_key]))[:32]
+        payload, facts = _chat_payload(view, task, selection, model, max_tokens,
+                                       json_output, thinking)
         approval = InferenceApproval(attempt, payload)
         row = dict(attempt_id=attempt, project_sha256=self._scope, status="APPROVED",
                    model=model, max_tokens=max_tokens, estimate=estimate, tariff=_VERSION,
