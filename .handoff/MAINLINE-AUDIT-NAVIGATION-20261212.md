@@ -1,6 +1,8 @@
 # DistillFlow V1 mainline audit navigation — 2026-12-12
 
-**当前 W07 R33 接续：** [固定归档](./checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/README.md) · 本机真实 Token 已实测；费用和等质量净收益仍未闭合。
+**当前 W07 R34 接续：** [固定归档](./checkpoints/DF6-W07-QUALITY-GATED-TOKEN-OPTIMIZATION-AND-PAID-API-RD-034/README.md) · DeepSeek 接入及云端用量、只读对账限定验收；四组中三组保持质量门槛，真实账单和净收益仍开放。
+
+**历史 W07 R33 接续：** [固定归档](./checkpoints/DF6-W07-LIVE-TOKEN-COST-MEASUREMENT-AND-PRODUCT-CLOSURE-033/README.md) · 本机真实 Token 已实测；费用和等质量净收益仍未闭合。
 
 **历史 W07 R32 接续：** [固定归档](./checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md) · Q02 Personal 本机已批 Python 快照上下文正式通过；FILE Personal 1.1 不变；旧原生 Q02、真实 Token 和整体 W07 未升格。
 

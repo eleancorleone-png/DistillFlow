@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"cases\": [\n    [15, true, true, false],\n    [15, false, false, false],\n    [15, true, false, false],\n    [15, false, false, false]\n  ]\n}",
+  "finish_reason": "stop",
+  "model": "deepseek-v4-pro",
+  "raw_bytes": 614,
+  "raw_sha256": "f0dad92f7dd94b660bda5a2ee6507d1296f2c83577cf8abba6dcd7a527adcdd7",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_cache_hit_tokens": 2304,
+    "prompt_cache_miss_tokens": 223,
+    "prompt_tokens": 2527,
+    "prompt_tokens_details": {
+      "cached_tokens": 2304
+    },
+    "total_tokens": 2576
+  }
+}

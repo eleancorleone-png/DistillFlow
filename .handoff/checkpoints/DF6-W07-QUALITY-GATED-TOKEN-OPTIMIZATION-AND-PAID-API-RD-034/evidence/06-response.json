@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"cases\": [\n    [\"REJECTED\", 0, null],\n    [\"UNKNOWN\", null, null],\n    [\"COMPLETE\", 1, \"length\"]\n  ],\n  \"can_resend\": false\n}",
+  "finish_reason": "stop",
+  "model": "deepseek-v4-pro",
+  "raw_bytes": 612,
+  "raw_sha256": "d10e77369b40d34cb478f0099efb00ac7e78aeba7cbea0881c0fc48d5076ffee",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 1122,
+    "prompt_tokens": 1506,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "total_tokens": 1555
+  }
+}

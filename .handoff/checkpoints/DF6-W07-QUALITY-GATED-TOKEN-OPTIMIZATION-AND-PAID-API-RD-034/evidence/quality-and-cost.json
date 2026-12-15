@@ -1,0 +1,111 @@
+{
+  "all_cases_equal_quality": false,
+  "attempted_arms": 8,
+  "billing_actual_cny": null,
+  "declared_cases": 4,
+  "eligible_pair_totals": {
+    "optimized": {
+      "input": 3211,
+      "output": 150,
+      "total": 3361
+    },
+    "original": {
+      "input": 7552,
+      "output": 150,
+      "total": 7702
+    }
+  },
+  "equal_quality_pairs": 3,
+  "pairs": [
+    {
+      "equal_quality_gate": true,
+      "id": "parser",
+      "optimized_pass": true,
+      "optimized_provider_usage": {
+        "input": 569,
+        "output": 50,
+        "total": 619
+      },
+      "original_pass": true,
+      "original_provider_usage": {
+        "input": 2490,
+        "output": 50,
+        "total": 2540
+      },
+      "saved_by_offpeak_tariff_estimate_cny": "0.008644500",
+      "saved_tokens": {
+        "input": 1921,
+        "output": 0,
+        "total": 1921
+      },
+      "verified_bill_savings_cny": null
+    },
+    {
+      "equal_quality_gate": true,
+      "id": "charges",
+      "optimized_pass": true,
+      "optimized_provider_usage": {
+        "input": 1136,
+        "output": 51,
+        "total": 1187
+      },
+      "original_pass": true,
+      "original_provider_usage": {
+        "input": 2538,
+        "output": 51,
+        "total": 2589
+      },
+      "saved_by_offpeak_tariff_estimate_cny": "0.006309000",
+      "saved_tokens": {
+        "input": 1402,
+        "output": 0,
+        "total": 1402
+      },
+      "verified_bill_savings_cny": null
+    },
+    {
+      "equal_quality_gate": true,
+      "id": "recovery",
+      "optimized_pass": true,
+      "optimized_provider_usage": {
+        "input": 1506,
+        "output": 49,
+        "total": 1555
+      },
+      "original_pass": true,
+      "original_provider_usage": {
+        "input": 2524,
+        "output": 49,
+        "total": 2573
+      },
+      "saved_by_offpeak_tariff_estimate_cny": "-0.003771000",
+      "saved_tokens": {
+        "input": 1018,
+        "output": 0,
+        "total": 1018
+      },
+      "verified_bill_savings_cny": null
+    },
+    {
+      "equal_quality_gate": false,
+      "id": "quality",
+      "optimized_pass": false,
+      "optimized_provider_usage": {
+        "input": 1243,
+        "output": 49,
+        "total": 1292
+      },
+      "original_pass": true,
+      "original_provider_usage": {
+        "input": 2527,
+        "output": 49,
+        "total": 2576
+      },
+      "saved_by_offpeak_tariff_estimate_cny": null,
+      "saved_tokens": null,
+      "verified_bill_savings_cny": null
+    }
+  ],
+  "quality_passed_arms": 7,
+  "verified_net_benefit_cny": null
+}

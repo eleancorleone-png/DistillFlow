@@ -1,0 +1,29 @@
+{
+  "platform": "Owner original Windows",
+  "inherited_from_R33": 196,
+  "adapter_targeted_8": true,
+  "bench_targeted_5": true,
+  "first_combined": {
+    "passed": 209
+  },
+  "with_report": {
+    "passed": 212
+  },
+  "final_combined": {
+    "passed": 213,
+    "log": "evidence/windows-final-hardening.txt",
+    "sha256": "48cdfbb49761de58ddeae0451ccbef1f251c3b2d214edb9e15e15c14059bf856"
+  },
+  "failures": [
+    {
+      "stage": "offline aggregate",
+      "error": "ImportError importing count from _inference_cost",
+      "resolution": "use existing _ollama.count; reread existing live receipts, no paid replay"
+    },
+    {
+      "stage": "independent cold review",
+      "error": "report could trust quality on a truncated COMPLETE receipt",
+      "resolution": "require finish=stop; regression plus identical formal result"
+    }
+  ]
+}

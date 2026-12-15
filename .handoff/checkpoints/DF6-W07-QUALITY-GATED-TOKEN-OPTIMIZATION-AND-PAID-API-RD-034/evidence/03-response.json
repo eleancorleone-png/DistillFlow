@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"total\": 220,\n  \"computed_micro\": 500,\n  \"supplied_micro\": 70,\n  \"billing_verified\": false,\n  \"mismatch\": \"FEE_SCOPE\"\n}",
+  "finish_reason": "stop",
+  "model": "deepseek-v4-pro",
+  "raw_bytes": 604,
+  "raw_sha256": "ee0b8963b2048437c425d552cd7f58e25041f1e99743a6f30d459260a254cbc8",
+  "usage": {
+    "completion_tokens": 51,
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 752,
+    "prompt_tokens": 1136,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "total_tokens": 1187
+  }
+}

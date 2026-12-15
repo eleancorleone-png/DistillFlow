@@ -1,0 +1,126 @@
+{
+  "arm": "original",
+  "attempt_id": "r33-ffcce6e85f1c46bf0c4341a76e7c29ce",
+  "elapsed_ns": 1226330100,
+  "finish_reason": "stop",
+  "finished_utc": "2026-12-15T18:46:58.412905+00:00",
+  "id": "parser",
+  "local_preparation": {
+    "file_init_approve_deliver_pin": {
+      "process_cpu_ns": 234375000,
+      "wall_ns": 267790100
+    },
+    "file_reopen_including_audit": {
+      "process_cpu_ns": 15625000,
+      "wall_ns": 3786400
+    },
+    "optimized_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 25900
+    },
+    "original_assembly": {
+      "process_cpu_ns": 0,
+      "wall_ns": 114700
+    },
+    "prepare_public_excerpts": {
+      "process_cpu_ns": 15625000,
+      "wall_ns": 9722100
+    },
+    "q02_cold_including_file_reads_and_audits": {
+      "process_cpu_ns": 31250000,
+      "wall_ns": 37472600
+    },
+    "reviewed_selection": {
+      "process_cpu_ns": 0,
+      "wall_ns": 93800
+    }
+  },
+  "quality_pass": true,
+  "receipt": {
+    "attempt_id": "r33-ffcce6e85f1c46bf0c4341a76e7c29ce",
+    "context_bytes": 8428,
+    "estimate": null,
+    "finish": "stop",
+    "generate_requests": 1,
+    "manifest_sha256": "99261abeddd5f4ab39fa3ef5771cfd235c437e9900ddff0ca26a701b9ba89fc7",
+    "max_tokens": 1024,
+    "model": "deepseek-v4-pro",
+    "priced_cny": {
+      "actual": null,
+      "off_peak": "0.011880000",
+      "peak": "0.023760000"
+    },
+    "project_sha256": "9ffc38376fe4682ba685916ba33b58a153f984a58c0bb73ebc8721a44a9387c6",
+    "prompt_bytes": 9271,
+    "prompt_sha256": "89ac474d1b1949ff5779ff6fcd81570c0f503dc25aa5ff7c05a74f6650a3f07c",
+    "provider_id_sha256": "e8e09553bb22ff492dab2b6fd82eca7ec437e0543656155d444426cbe730b25b",
+    "request_bytes": 9912,
+    "request_sha256": "6c9869f669997855ba70fe2a2dd626629b178fa1aaafa09426ebe4494218d072",
+    "response_sha256": "b32ac3805242223e06707f969a76b438f8d975d983625e311432610599321d94",
+    "result_sha256": "cac813a592a54aa21f896986c4d86cbfd2c4b3273db9bde5f6fca01a5fd02a46",
+    "selection_sha256": "97df14ed834b523933c0d2e01d8409010b7ae4214ddafda5def10888823559a8",
+    "semantics": "deepseek.chat.completions/v1",
+    "settings_sha256": "7c3996b8cb2b12857aa2174229132706b70363d4bbe8dfde1d4aa1a73f9cb03c",
+    "status": "COMPLETE",
+    "tariff": "CNY-2026-12-16/text-1",
+    "task_sha256": "71f859866cbc955caf352cff4b546e56fd48b398505cd6623742a97b91edb6d5",
+    "timing": {
+      "generate_ns": 1080675900,
+      "prepare_ns": 302300
+    },
+    "usage": {
+      "cached_input": 0,
+      "input": 2490,
+      "output": 50,
+      "reasoning": null,
+      "safety": null,
+      "total": 2540,
+      "uncached_input": 2490
+    }
+  },
+  "reconciliation": {
+    "attempt_id": "r33-ffcce6e85f1c46bf0c4341a76e7c29ce",
+    "context_bytes": 8428,
+    "estimate": null,
+    "finish": "stop",
+    "generate_requests": 1,
+    "manifest_sha256": "99261abeddd5f4ab39fa3ef5771cfd235c437e9900ddff0ca26a701b9ba89fc7",
+    "max_tokens": 1024,
+    "model": "deepseek-v4-pro",
+    "priced_cny": {
+      "actual": null,
+      "off_peak": "0.011880000",
+      "peak": "0.023760000"
+    },
+    "project_sha256": "9ffc38376fe4682ba685916ba33b58a153f984a58c0bb73ebc8721a44a9387c6",
+    "prompt_bytes": 9271,
+    "prompt_sha256": "89ac474d1b1949ff5779ff6fcd81570c0f503dc25aa5ff7c05a74f6650a3f07c",
+    "provider_id_sha256": "e8e09553bb22ff492dab2b6fd82eca7ec437e0543656155d444426cbe730b25b",
+    "request_bytes": 9912,
+    "request_sha256": "6c9869f669997855ba70fe2a2dd626629b178fa1aaafa09426ebe4494218d072",
+    "response_sha256": "b32ac3805242223e06707f969a76b438f8d975d983625e311432610599321d94",
+    "result_sha256": "cac813a592a54aa21f896986c4d86cbfd2c4b3273db9bde5f6fca01a5fd02a46",
+    "selection_sha256": "97df14ed834b523933c0d2e01d8409010b7ae4214ddafda5def10888823559a8",
+    "semantics": "deepseek.chat.completions/v1",
+    "settings_sha256": "7c3996b8cb2b12857aa2174229132706b70363d4bbe8dfde1d4aa1a73f9cb03c",
+    "status": "COMPLETE",
+    "tariff": "CNY-2026-12-16/text-1",
+    "task_sha256": "71f859866cbc955caf352cff4b546e56fd48b398505cd6623742a97b91edb6d5",
+    "timing": {
+      "generate_ns": 1080675900,
+      "prepare_ns": 302300
+    },
+    "usage": {
+      "cached_input": 0,
+      "input": 2490,
+      "output": 50,
+      "reasoning": null,
+      "safety": null,
+      "total": 2540,
+      "uncached_input": 2490
+    }
+  },
+  "sequence": 1,
+  "started_utc": "2026-12-15T18:46:57.183245+00:00",
+  "wire_sha256": "6c9869f669997855ba70fe2a2dd626629b178fa1aaafa09426ebe4494218d072"
+}

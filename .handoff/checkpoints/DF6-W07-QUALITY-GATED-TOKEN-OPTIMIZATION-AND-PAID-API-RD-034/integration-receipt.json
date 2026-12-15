@@ -1,0 +1,121 @@
+{
+  "task": "DF6-W07-QUALITY-GATED-TOKEN-OPTIMIZATION-AND-PAID-API-RD-034",
+  "status": "DEEPSEEK_AND_SCOPED_USAGE_ACCEPTED_QUALITY_SUBSET_VERIFIED_ACTUAL_COST_OPEN",
+  "archive_parent": "76efe56e8cc0f03a7c1088de39884ea074fc10b2",
+  "product": {
+    "sha": "ff33e90448da21339a159c1da1ad45283d44c29b",
+    "tree": "c890aca531fcb760b5bc70188e1474717b9f4765",
+    "pre": "62f856803f4f2ad033cc5de0f65d2df772ba25c6",
+    "branch": "personal/w07-deepseek-quality-r34-product",
+    "baseline": "9861ca4ae2cd02ebf04dc36e9a07a27575a8251a",
+    "input_files": {
+      "distillflow/deepseek.py": "0c9ee7c13b470de695cb4cedc064b771206aac0701e12b0e7f0fb80e66c5328c",
+      "distillflow/context_selection.py": "adac68edd02b41d7280c906a5709e6b520dbe1eb27ed993f00e0ea6b747ed79d",
+      "benchmarks/r34.py": "928ec38c1986249aedaa81d87448633526c3a7fd6a4330028cbf135d1153458e",
+      "benchmarks/r34_live.py": "63799700f7c64043dcafe076eb6e0c96e4e26563e482813e98e279da7f3b9c5d",
+      "benchmarks/r34_report.py": "92c43247bd667e5f266f230a102805d5d2054eb93b63f2dfac228f58ab54bd30",
+      "benchmarks/r34_dogfood.py": "eeb21e9c0d1a52c836fb611c068d84e41a0c941c4d084899794b1c518c5ea670",
+      "tests/test_deepseek.py": "a3bff7cbad37a64cade2eaca0520b22d8cc292b884836b84f4a2a2ab11901230",
+      "tests/test_r34.py": "3a288a5065f14bdb305c4fb6342e4200173f7de98cb43665d448d6fe82c5b809",
+      "tests/test_r34_report.py": "87db03118815d6dc709d3228cc8e0f28a6cd459bdd20863ef0f1689f2220dd90"
+    }
+  },
+  "adopts": "DF.W07.LIVE-METER.DEEPSEEK-TEXT/1.0_SCOPED",
+  "acceptance": {
+    "deepseek_provider_integration": true,
+    "live_cloud_usage_metering_and_read_only_reconciliation": true,
+    "quality_gate_verified_pairs": 3,
+    "quality_gate_total_pairs": 4,
+    "broad_quality_gated_optimization": false,
+    "verified_actual_cost_reconciliation": false,
+    "verified_net_benefit": false,
+    "production_deployed": false,
+    "whole_w07_closed": false,
+    "whole_prd_accepted": false
+  },
+  "lineage": {
+    "file": "DF.W07.FILE.PERSONAL.LOCAL-CUSTODY/1.1",
+    "context": "DF.W07.Q02.PERSONAL.LOCAL-CONTEXT/1.0",
+    "local": "DF.W07.LIVE-METER.LOCAL-OLLAMA/1.0",
+    "legacy_gaps_inherited": 26,
+    "legacy_gaps_closed_delta": 0
+  },
+  "proof": {
+    "windows_213": {
+      "file": "evidence/windows-final-hardening.txt",
+      "sha256": "48cdfbb49761de58ddeae0451ccbef1f251c3b2d214edb9e15e15c14059bf856",
+      "result": "213/213"
+    },
+    "first_full_209": {
+      "file": "evidence/windows-final.txt",
+      "sha256": "5ecbd41fdf15dd14bbce7b540b9996df6319b5315b16d329dfea36fee1338c33"
+    },
+    "preregistered": {
+      "file": "evidence/plan.json",
+      "sha256": "a5a195ef6a92fc777d2a9fe76b8921fb6ab98eea99aac5df6f86cb1baa4750e3"
+    },
+    "evidence_hashes": {
+      "plan.json": "a5a195ef6a92fc777d2a9fe76b8921fb6ab98eea99aac5df6f86cb1baa4750e3",
+      "summary.json": "99f01ceea0e374d180dcee0fc51bb54c01e0334f4580986dcc15ede047494738",
+      "quality-and-cost.json": "b7ad6e23d9571c41d826ecb263c950288d168cb1c7a1bfed7d6bff819881d9bf",
+      "delayed-balance-observation.json": "b3f08bfaf717df20725f002d2757770a55b06f6cd76f2ec08a72437e9f4b4e26",
+      "windows-final.txt": "5ecbd41fdf15dd14bbce7b540b9996df6319b5315b16d329dfea36fee1338c33",
+      "dogfood/intent.json": "edf27841bd970b16a4079ec9e1061fe3ea854b276490fec0cecb0211f7e76f7f",
+      "dogfood/request.json": "dfea4cf2d0bb7acb1e47233d92ab04767efd99e21a230079d99aad9918d312e1",
+      "dogfood/response.json": "e784e76a999471dbf6baf1353923bc13eee33c2355c0e5bb48a24ecdeed105e6",
+      "dogfood/receipt.json": "55db1b011c9b8bbbeaf7e56d44cca953c015aab3bdf34b7038d9e7edec56109b",
+      "dogfood/campaign-budget.json": "292b0ca438667bd2fd730c94485df08495f4511b06451c30f1168bc7131eaa43",
+      "01-request.json": "6c9869f669997855ba70fe2a2dd626629b178fa1aaafa09426ebe4494218d072",
+      "01-response.json": "be80131f8d91e909d57118d73607892cefc3d6961f3bf0cad2095d97406fe9fa",
+      "01-attempt.json": "ca9d733b669fd4e6d6345ea2c78e70dd9d493c1f51364aadeb12b8829937942a",
+      "02-request.json": "9b99f9256f2f0cc02ff84b029ca69d65ee7f64a7967c4958bfda3ab92d81e38f",
+      "02-response.json": "c84905ebbc4298668d6a9cc47e75ce3d0415dbe30578c8022e76189352df70dd",
+      "02-attempt.json": "9021e03b49b19e71998d4bd8986d911a0857a9dac06f355bcfde30fd77736e0a",
+      "03-request.json": "0eef164e132527bd398ba441fada329d5b0663a707092474e7af7b6c32c33a97",
+      "03-response.json": "5b871108c4d4bbf40f8125ce873ba6d54c65d66490a538b430142333cb3db777",
+      "03-attempt.json": "1d8330337c62f639f6fdf0aa8a6f5395141f6fb1223279ab057a890d4ec19864",
+      "04-request.json": "9e9e485727042e742bfde401293c7ab37b51b0134057822e400a0ae2fa25d881",
+      "04-response.json": "da57feaf731908905d4ef16e0e79987b0a82134eca756e8ac17a3e038f9c5325",
+      "04-attempt.json": "feb0c201093a253100f272a735b6d9659ff54a813f2418fbecfcf32c3098371c",
+      "05-request.json": "33d8b27860afcd123d5cfdf9e1871f6eb610f6f7ee35bd86400e36cb1573b6ef",
+      "05-response.json": "1ce66a6e262c0f68bbbb9489770625c92a5180ecce20d9400659af5de8596f8c",
+      "05-attempt.json": "f5acc7fbbbba9b8b371b1c2a5c800ce1935ce785b1a9c8a18963bc1c0c7905ea",
+      "06-request.json": "71a98a425331a2bfb103e59c75d88e9b7f39ae770b9c85268c86fe196be5d276",
+      "06-response.json": "16821e858ec5d138ad5569e51928a7b26b6af7a3a490ae01be10b3254bab3e83",
+      "06-attempt.json": "eca5e45ce5ebbb57eba23cdb4d16292ed02294e70deefdf2d6893f9a983a659b",
+      "07-request.json": "429bdaea34608739e72dd8f3763d99aca515ab6c926bfb98d1849fc2a55cd665",
+      "07-response.json": "a6c9c93ce79dffe7fc5e3f5dfac4a56f0f4348dcd495a2a682b48992da9dbcb7",
+      "07-attempt.json": "eee3b9b5b4ad7fdd0bf9d7d3e0c66fc05d024e8908d92388ee8bd6912b6caa28",
+      "08-request.json": "08e13159bb3e18dc959321dd2220f233706e710b16577774dd30fca96a7a56f9",
+      "08-response.json": "2bc802b9d785c9a2f8da6828f861d6ff4c15603a1221e0df37e4bbceca0ed620",
+      "08-attempt.json": "99cd318c35dc117ed001a573d8c2fee8bf0900a2a4323b368a1bb8704b049c5a"
+    },
+    "live_formal_posts": 8,
+    "live_dogfood_posts": 1,
+    "complete": 9,
+    "unresolved": 0,
+    "provider_input": 15297,
+    "provider_output": 528,
+    "provider_total": 15825,
+    "provider_cached_subset": 5760,
+    "provider_uncached_input": 9537,
+    "reasoning": null,
+    "safety": null,
+    "qualified_pair_total_baseline": 7702,
+    "qualified_pair_total_optimized": 3361,
+    "windows_local_backend_r33_inherited_not_rerun_live": true
+  },
+  "budget": {
+    "authorized_cny": "100.00",
+    "new_funding_or_top_up": false,
+    "peak_guard_usage_cny": "0.101817000",
+    "remaining_conservative_ledger_cny": "99.898183000",
+    "off_peak_tariff_estimate_cny": "0.050908500",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "actual_charges_cny": null,
+    "actual_remaining_cny": null,
+    "delayed_balance_delta_cny": "0.00",
+    "account_attribution": "UNVERIFIED_SHARED_ACCOUNT_WINDOW"
+  },
+  "verification": "Independent original Windows replay, checked deterministic grades, eight wire requests, hash-bound retained response projections and same-ledger read-only reconciliation; dogfood checked separately. Full upstream responses not retained for replay; no pricing statement or account exclusivity."
+}

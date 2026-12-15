@@ -1,0 +1,30 @@
+{
+  "native_implementation": {
+    "adapter": "8 original Windows fixture tests",
+    "benchmark": "4 task corpus and 5 tests",
+    "cold": "independent original Windows regrade/receipt/rate checks"
+  },
+  "native_requests": [
+    "gpt-6.3-astra high",
+    "gpt-6.3-astra high",
+    "gpt-6.3-astra xhigh"
+  ],
+  "actual_model_effort_and_quotas": "UNVERIFIED",
+  "root": "original Windows integration, secure intake, formal calls, separate dogfood, aggregate hardening, byte archive",
+  "codex": "NOT_USED",
+  "work": "NOT_USED",
+  "deepseek": "8 registered comparison + 1 distinct R&D, no repeat, no autofund",
+  "budget": {
+    "authorized_cny": "100.00",
+    "new_funding_or_top_up": false,
+    "peak_guard_usage_cny": "0.101817000",
+    "remaining_conservative_ledger_cny": "99.898183000",
+    "off_peak_tariff_estimate_cny": "0.050908500",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "actual_charges_cny": null,
+    "actual_remaining_cny": null,
+    "delayed_balance_delta_cny": "0.00",
+    "account_attribution": "UNVERIFIED_SHARED_ACCOUNT_WINDOW"
+  },
+  "credential": "Windows current-user encrypted storage; no credential, auth header, raw balance or private attachment public"
+}

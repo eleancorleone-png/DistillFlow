@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"cases\": [\n    [13, 4, 17, 9, null],\n    [13, 4, 17, null, null],\n    null,\n    null,\n    null,\n    null\n  ]\n}",
+  "finish_reason": "stop",
+  "model": "deepseek-v4-pro",
+  "raw_bytes": 585,
+  "raw_sha256": "cac813a592a54aa21f896986c4d86cbfd2c4b3273db9bde5f6fca01a5fd02a46",
+  "usage": {
+    "completion_tokens": 50,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2490,
+    "prompt_tokens": 2490,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2540
+  }
+}

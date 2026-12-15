@@ -1,0 +1,42 @@
+{
+  "attempt_id": "r33-a6286a7d9ba361647cdaab3f6b4f7959",
+  "context_bytes": 1997,
+  "estimate": null,
+  "finish": "stop",
+  "generate_requests": 1,
+  "manifest_sha256": "8ee920730f60b76edaf2e4d106854d55f895a069e2195cf5ce00196228143e93",
+  "max_tokens": 700,
+  "model": "deepseek-v4-pro",
+  "priced_cny": {
+    "actual": null,
+    "off_peak": "0.005193000",
+    "peak": "0.010386000"
+  },
+  "project_sha256": "2a8f41e5eb76c77a3c9cae1143deb0b4cd443f2b5948824308f6197ac5a54cb8",
+  "prompt_bytes": 2934,
+  "prompt_sha256": "807cd025b8926daa08d92e2fe84e1fdd6e6ed051bfacea11f632bbffa7928451",
+  "provider_id_sha256": "8c0775253ffe47d51b1b38b05908a1400ec94d42a0c5b01c8a78d4d4d9885070",
+  "request_bytes": 3231,
+  "request_sha256": "dfea4cf2d0bb7acb1e47233d92ab04767efd99e21a230079d99aad9918d312e1",
+  "response_sha256": "0ad260d61439e9ec05d92d8cc8ab26349f3f700671e2aba4fbce0ca8a75aabe4",
+  "result_sha256": "99478c75f761cc426f0e573327bd1fb36609e357aadd913ed2229dd3e3d975d1",
+  "selection_sha256": "57fa6a675e2d15f8966836a69e60ef4f05bd4d95517bdc51438db5a21c1faf0e",
+  "semantics": "deepseek.chat.completions/v1",
+  "settings_sha256": "3ada03be3d90a8c8d418ed2049a136dff43d89a84b1e19a1e26e46120d156e04",
+  "status": "COMPLETE",
+  "tariff": "CNY-2026-12-16/text-1",
+  "task_sha256": "327a45372b5938924763f403f84f2f7ddee5c18a5d7bcbe383a5fd95f9d96463",
+  "timing": {
+    "generate_ns": 1906811200,
+    "prepare_ns": 291100
+  },
+  "usage": {
+    "cached_input": 0,
+    "input": 764,
+    "output": 130,
+    "reasoning": null,
+    "safety": null,
+    "total": 894,
+    "uncached_input": 764
+  }
+}

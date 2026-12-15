@@ -1,0 +1,10 @@
+{
+  "attempt_key": "r34-dogfood-cache-01",
+  "kind": "ENGINEERING_FIXTURE_ONLY",
+  "max_tokens": 700,
+  "model": "deepseek-v4-pro",
+  "paired_comparison": false,
+  "task_sha256": "327a45372b5938924763f403f84f2f7ddee5c18a5d7bcbe383a5fd95f9d96463",
+  "thinking": false,
+  "utc": "2026-12-15T18:48:23.953458+00:00"
+}

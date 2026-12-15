@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"baseline\": {\n    \"input\": 1000,\n    \"cached\": 0,\n    \"output\": 100,\n    \"nano_cny\": 5850000000\n  },\n  \"optimized\": {\n    \"input\": 2000,\n    \"cached\": 1900,\n    \"output\": 100,\n    \"nano_cny\": 1800000000\n  },\n  \"reason\": \"Longer request with 1900 cached tokens costs less due to cheap cache hits (0.15 vs 4.5 per million), despite more total input tokens.\"\n}",
+  "finish_reason": "stop",
+  "model": "deepseek-v4-pro",
+  "raw_sha256": "99478c75f761cc426f0e573327bd1fb36609e357aadd913ed2229dd3e3d975d1",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 764,
+    "prompt_tokens": 764,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 894
+  }
+}
