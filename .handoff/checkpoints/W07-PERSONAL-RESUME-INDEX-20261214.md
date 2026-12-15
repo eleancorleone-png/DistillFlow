@@ -210,3 +210,5 @@
 - [第十一轮：Windows 原生 SCM、角色与公开 ETL](./DF6-W07-CLOUD-ACCELERATION-011/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-011/integration-receipt.json) · [依赖及许可](./DF6-W07-CLOUD-ACCELERATION-011/DEPENDENCIES.md) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-011/self-assessment.md)。实际隔离 SCM 与前台装卸，公开 PerfView 仅结构处理，Q04 九库共同持锁窗口。保留首次 RT 失败及其定向复验记录。未接生产角色或原机，关闭冻结项 0。
 
 - [第十二轮：实际 SCM 业务托管与完整回归](./DF6-W07-CLOUD-ACCELERATION-012/README.md) · [机器回执](./DF6-W07-CLOUD-ACCELERATION-012/integration-receipt.json) · [依赖及许可](./DF6-W07-CLOUD-ACCELERATION-012/DEPENDENCIES.md) · [八维自评](./DF6-W07-CLOUD-ACCELERATION-012/self-assessment.md)。FILE/RT 隔离子进程和程序/写入路径分离，Q01 固定选行、Q02 公共 CLR 及 Q04 封存丢回复回查；保留 R11 原失败且不补造根因。未操作原机，正式关闭 0 项。
+
+- [第十三轮：持续 FILE/RT 候选及同包异机复现](./DF6-W07-CLOUD-ACCELERATION-013/README.md) · [原始结构化回执](./DF6-W07-CLOUD-ACCELERATION-013/integration-receipt.json) · [八维自评与冷复审](./DF6-W07-CLOUD-ACCELERATION-013/self-assessment.md)。最终固定 DEV `b57b82e971a0a401fabaa00f03e83e9d6817c60d`，FILE 延用 `5b4bfbca136686f23b2526ea75027f7aecf08025`；同版 Linux 27 组、托管 Windows 25/25 及另一台 6/6，双端实际 SCM 8 对 FILE/RT。候选封存不授予重试，四种故障保持 HOLD，未接触真实槽和正式角色，关闭冻结验收 0 项。

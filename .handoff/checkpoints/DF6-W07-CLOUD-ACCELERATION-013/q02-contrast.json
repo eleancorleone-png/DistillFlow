@@ -1,0 +1,97 @@
+{
+  "accepted": false,
+  "authority": false,
+  "capture": false,
+  "comparator": "https://pypi.org/project/dissect.etl/3.14/",
+  "public_inputs": [
+    {
+      "counts_match": {
+        "EventHeader": 5,
+        "SystemHeader": 2
+      },
+      "etl_sha256": "66df3cefc602cf91718faecb290a6dd38e7a6e494fac37f4a9176f8e581af50b",
+      "kernel_file": false,
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/microsoft/perfview/60db56b23ebf8995fcd202012c5ff070f1fb52ef/src/TraceEvent/TraceEvent.Tests/inputs/primitive-types.etl.zip",
+      "zip_sha256": "7e1f6e04e23ba0fefa555cffa4142777b9f8c160c3ccd62cd8287b99c87838b7"
+    },
+    {
+      "counts_match": {
+        "EventHeader": 69,
+        "SystemHeader": 2
+      },
+      "etl_sha256": "5c10150fc9a321542135625b94dace3d4c33c1b47ea0a2f9e1a517927fd08f29",
+      "kernel_file": false,
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/microsoft/perfview/60db56b23ebf8995fcd202012c5ff070f1fb52ef/src/TraceEvent/TraceEvent.Tests/inputs/gcevents.etl.zip",
+      "zip_sha256": "f6edadb2aebc6ed2fc7a2adae4e6fc3f322c89df7acde97c626a95d8ff4dc6a9"
+    }
+  ],
+  "public_target_kernel_file_found": false,
+  "scope": "Linux optional independent offline comparison; not shipped, not qualified",
+  "search_scope": "Bounded: Microsoft PerfView and Tx; published ETL test resources and provider manifests. No confirmed scrubbed licensed target trace with Read/OpEnd in scope. No user issue attachments.",
+  "synthetic_only": {
+    "derived_comparator_id_version_size_ext_type_size": [
+      [
+        15,
+        1,
+        168,
+        [
+          [
+            1,
+            24
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            0,
+            3072
+          ]
+        ]
+      ],
+      [
+        24,
+        0,
+        140,
+        [
+          [
+            13,
+            16
+          ],
+          [
+            1,
+            24
+          ]
+        ]
+      ]
+    ],
+    "derived_sha256": "4c2ffc460e2e9e6cfa701a06fd3f3d65982680b9e012ffe9eb14c58ffa85d90f",
+    "limited_agreement": "Only provider, record order, Id/version, extents and expected start keys. Comparator additionally interprets the first Read payload field (ByteOffset) as an unknown item larger than the event. Our exact two-item boundary and payload-width check do not rely on its extension count. Not a target ETL sample.",
+    "only_change": "offset 156 u32 LE CPU MHz 0->3000 in disposable copy",
+    "process_key_match_both": true,
+    "raw_comparator": "ZeroDivisionError: _calculate_timestamp_scale; CPU MHz 0, QPC profile",
+    "raw_sha256": "9e5f98e570d4d4854a50b8c8a895d0a138ef91b55a7ac535a6867ff8c7877f37",
+    "signature_transferred_to_copy": false,
+    "source_event_stream": "1d3ca32db753f0f4a91b3b30c912e9b2dca9097892936785e549705cd7c0c399"
+  },
+  "wheels_sha256_and_license": {
+    "defusedxml-0.7.1-py2.py3-none-any.whl": [
+      "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "PSFL"
+    ],
+    "dissect_cstruct-4.7-py3-none-any.whl": [
+      "0427621ce67baa3106df2dc63a320d0a7f5c2da88ba3faf2ef5886a1a6b458fd",
+      "Apache-2.0"
+    ],
+    "dissect_etl-3.14-py3-none-any.whl": [
+      "9487d8a4bae31a48fb1311f2df6bc1d245bca532049fd7403c82992ea35058d9",
+      "AGPL-3.0-or-later"
+    ],
+    "dissect_util-3.24-cp310-abi3-manylinux_2_28_x86_64.whl": [
+      "edca81239873a3bd6b5f0a702fc0fde453e9b3c2cce37f2c166cdd5e235ccd20",
+      "Apache-2.0"
+    ]
+  }
+}
