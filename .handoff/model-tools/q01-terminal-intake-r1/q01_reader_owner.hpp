@@ -23,6 +23,8 @@ struct terminal_selection {
     terminal_pin originals;
     d2::binding binding;
     principal_type principal;
+    // Local, reviewed selection only. Not a D1/D2 field or a new wire ABI.
+    reader_parent required_parent=reader_parent::platform;
 };
 
 enum class disposal {
@@ -110,7 +112,8 @@ class reader_owner final {
             selection=*target;
             selected=true;
         }else if(!req.projection) return false;
-        if(!vfs.install(req.parent,req.approved_path,req.generation)) return false;
+        if(!vfs.install(req.parent,req.approved_path,req.generation,
+                        selected ? selection.required_parent : reader_parent::platform)) return false;
         installed=true;
         auto*& db=pin.connection;
         pin.owner=thread;

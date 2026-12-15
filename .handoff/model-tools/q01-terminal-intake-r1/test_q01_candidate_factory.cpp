@@ -11,6 +11,8 @@ using std::size_t;
 #include "q01_candidate_factory.hpp"
 #include <algorithm>
 #include <chrono>
+#include <cstdio>
+#include <filesystem>
 #include <tuple>
 
 // Give only the isolated D2 comparison its required named fields. This
@@ -545,6 +547,7 @@ int test_reader_owner(){
     if(!check(sql_read,action::cancel_query,fault::none,result::hold)) return 105;
     // The integrated owner returns no intermediate observation. Use the
     // existing selected table, real read lock and original byte vectors.
+    auto required_parent=reader_parent::platform;
     const auto call=[&](const char* table,action mode,int expected_reads,
                         disposal expected_close,fault prior_error=fault::none){
         ++req.generation;
@@ -553,7 +556,7 @@ int test_reader_owner(){
         if(!make_floor(prior,req.generation)) return false;
         auto layout=originals;
         layout.table=table;
-        const terminal_selection target{layout,prior.held,prior.principal};
+        const terminal_selection target{layout,prior.held,prior.principal,required_parent};
         if(prior_error==fault::floor_revoked) prior.status=d2::sample::ledger_state::revoked;
         if(prior_error==fault::principal_changed) ++prior.principal.attempt[0];
         if(prior_error==fault::expired) prior.tick=prior.held.frozen.until_tick;
@@ -592,5 +595,62 @@ int test_reader_owner(){
     if(!call("picked",action::lost_close,3,drained)) return 117;
     // Confirm a distinct fixture generation can acquire after all refusals.
     if(!call("picked",action::normal,4,disposal::local_closed)) return 116;
+    // Never reinterpret a lookalike or standard parent as a G16 pin.
+    // No sample may be requested when the owner's declared profile differs.
+    auto* standard=req.parent;
+    if(!standard || standard->mxPathname<=8) return 120;
+    auto copy=*standard;
+    req.parent=&copy;
+    if(!call("picked",action::normal,0,drained)) return 121;
+    req.parent=standard;
+    const std::string too_long(static_cast<std::size_t>(standard->mxPathname), 't');
+    read_vfs too_long_scope;
+    if(too_long_scope.install(standard,too_long.c_str(),req.generation) ||
+       sqlite3_vfs_find(read_vfs::label)) return 122;
+    required_parent=reader_parent::win32_longpath;
+    if(!call("picked",action::normal,0,drained)) return 123;
+#ifdef _WIN32
+    auto* extended=sqlite3_vfs_find("win32-longpath");
+    if(!extended || extended==standard || extended->mxPathname<=standard->mxPathname) return 124;
+    req.parent=extended;
+    required_parent=reader_parent::platform;
+    if(!call("picked",action::normal,0,drained)) return 125;
+    required_parent=reader_parent::win32_longpath;
+    // Exercise an actual copied DB beyond *SQLite's* ordinary byte limit,
+    // not just MAX_PATH. Extended absolute paths need no policy changes.
+    const auto root=std::filesystem::absolute(L"q01-disposable").wstring();
+    if(root.size()<3 || root[1]!=L':') return 126;
+    std::wstring directory=LR"(\\?\)"+root;
+    const auto initial=directory.size();
+    const auto limit=static_cast<std::size_t>(standard->mxPathname);
+    while(directory.size()<=limit) {
+        directory+=L"\\"+std::wstring(100,L't');
+        if(!CreateDirectoryW(directory.c_str(),nullptr)) return 127;
+    }
+    const auto path=directory+L"\\long.db";
+    const auto utf8=std::filesystem::path(path).u8string();
+    if(utf8.size()<=limit || !CopyFileW(L"q01-disposable\\probe.db",path.c_str(),TRUE)) return 128;
+    req.approved_path=utf8.c_str();
+    // Same bytes, different file identity. A fresh generation with the old
+    // object's metadata must still be refused before any D2 sample.
+    if(!call("picked",action::normal,0,drained)) return 129;
+    auto metadata=CreateFileW(path.c_str(),FILE_READ_ATTRIBUTES,
+                    FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,
+                    OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(metadata==INVALID_HANDLE_VALUE) return 130;
+    const auto read_id=GetFileInformationByHandleEx(metadata,FileIdInfo,&req.expected,sizeof(req.expected));
+    if(!CloseHandle(metadata) || !read_id) return 131;
+    if(!call("picked",action::normal,4,disposal::local_closed) ||
+       !call("picked",action::final_epoch,3,drained) ||
+       !call("picked",action::outstanding,4,disposal::busy_retained)) return 132;
+    if(!DeleteFileW(path.c_str())) return 133;
+    while(directory.size()>initial){
+        if(!RemoveDirectoryW(directory.c_str())) return 134;
+        directory.resize(directory.rfind(L'\\'));
+    }
+    std::printf("Q01_R15_PARENT %d %d %zu\n",standard->mxPathname,extended->mxPathname,utf8.size());
+#else
+    std::printf("Q01_R15_PARENT %d 0 0\n",standard->mxPathname);
+#endif
     return 0;
 }

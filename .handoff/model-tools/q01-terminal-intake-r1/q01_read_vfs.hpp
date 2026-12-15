@@ -14,7 +14,23 @@
 #include <type_traits>
 
 namespace df::q01 {
+// The G16 parent and the R13 parent are distinct SQLite registrations.
+// An explicit in-process pin, not an external string or a search order.
+enum class reader_parent { platform, win32_longpath };
 class read_vfs final {
+    reader_parent profile=reader_parent::platform;
+    static bool parent_matches(const sqlite3_vfs* candidate,reader_parent kind) noexcept {
+        const char* expected=nullptr;
+#ifdef _WIN32
+        if(kind==reader_parent::platform) expected="win32";
+        if(kind==reader_parent::win32_longpath) expected="win32-longpath";
+#else
+        if(kind==reader_parent::platform) expected="unix";
+#endif
+        // NULL to sqlite3_vfs_find selects the default. Never fall back.
+        return expected && candidate && sqlite3_vfs_find(expected)==candidate &&
+               candidate->zName && std::strcmp(candidate->zName,expected)==0;
+    }
     // SQLite allocates szOsFile. The native parent file follows our header;
     // its methods always receive the original parent pointer, never the shim.
     struct file {
@@ -167,24 +183,25 @@ public:
     read_vfs()=default;
     read_vfs(const read_vfs&)=delete;
     read_vfs& operator=(const read_vfs&)=delete;
-    [[nodiscard]] bool install(sqlite3_vfs* parent,const char* approved,std::uint64_t open_id) {
-#ifdef _WIN32
-        constexpr auto native="win32";
-#else
-        constexpr auto native="unix";
-#endif
+    [[nodiscard]] bool install(sqlite3_vfs* parent,const char* approved,std::uint64_t open_id,
+                               reader_parent required_parent=reader_parent::platform) {
         if(!here() || base || !open_id || !approved || !*approved ||
-           !parent || parent!=sqlite3_vfs_find(native) || sqlite3_vfs_find(label) ||
+           !parent_matches(parent,required_parent) || sqlite3_vfs_find(label) ||
            parent->szOsFile<=0 || parent->szOsFile>INT_MAX-static_cast<int>(sizeof(file)) ||
            parent->mxPathname<=0 || parent->mxPathname>=INT_MAX) return false;
+        const auto maximum=static_cast<std::size_t>(parent->mxPathname);
+        // winFullPathname can truncate at mxPathname. Check *both* input
+        // and expanded path; preserve SQLite's eight-byte journal reserve.
+        if(maximum<=8 || std::strlen(approved)>maximum-8) return false;
         base=parent;
+        profile=required_parent;
         generation=open_id;
         input=approved;
         path.resize(static_cast<std::size_t>(parent->mxPathname)+1);
         if(parent->xFullPathname(parent,approved,parent->mxPathname+1,path.data())!=SQLITE_OK)
             return false;
         path.resize(std::strlen(path.c_str()));
-        if(path.empty()) return false;
+        if(path.empty() || path.size()>maximum-8) return false;
         journal=path+"-journal";
         wal=path+"-wal";
         api.iVersion=1;
@@ -223,7 +240,7 @@ public:
     [[nodiscard]] bool observes(const sqlite3_vfs* v,const sqlite3_file* p,
                                 std::uint64_t open_id,std::uint64_t snapshot) const noexcept {
         return here() && registered && live && &live->top==p && v==&api &&
-               sqlite3_vfs_find(label)==v && open_id==generation &&
+               sqlite3_vfs_find(label)==v && parent_matches(base,profile) && open_id==generation &&
                snapshot && snapshot==read_epoch();
     }
     [[nodiscard]] bool uninstall() noexcept {

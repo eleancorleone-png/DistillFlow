@@ -142,7 +142,16 @@ def main(out):
             executable = root / "q01"
             expected = b"SQLITE_UNIX_TRANSACTION_ONLY"
         out["image_sha256"] = sha256(executable.read_bytes()).hexdigest()
-        need(run("transaction", [str(executable)]).splitlines() == [
+        receipt = run("transaction", [str(executable)]).splitlines()
+        evidence = receipt.pop(0).split() if receipt else []
+        need(len(evidence) == 4 and evidence[0] == b"Q01_R15_PARENT", "parent_scope")
+        standard, extended, length = map(int, evidence[1:])
+        need(standard > 8 and (standard < length <= extended - 8 if win else
+                              extended == length == 0), "parent_limits")
+        out.update(platform_parent_mx_pathname=standard,
+                   longpath_parent_mx_pathname=extended or None,
+                   longpath_database_utf8_bytes=length or None)
+        need(receipt == [
             expected, b"Q01_R7_FACTORY_CANDIDATE_OBSERVATION_ONLY",
             b"Q01_R8_D2_SQLITE_TERMINAL_PROJECTION_ONLY",
             b"Q01_R9_REGISTERED_READER_D2_ONLY",
@@ -152,6 +161,11 @@ def main(out):
             b"Q01_R13_SELECTED_CLOSURE_LOCAL_ONLY"], "fixture_output")
         out["stage"] = "cleanup"
     out.update(stage="complete", status="passed_synthetic_only", cleanup=not root.exists(),
+               reader_parent_exact_pin=True, parent_copy_denied=True,
+               oversized_reader_path_denied=True, mismatched_parent_denied=True,
+               win32_longpath_selected=win, longpath_exceeds_win32_vfs_limit=win,
+               longpath_stale_file_id_denied=win, longpath_busy_drain=win,
+               longpath_stale_epoch_denied=win, g16_provenance_verified=False,
                selected_read_through_close=True, sampling_exception_drained=True,
                interrupt_held=True, lost_slot_drained=True, prior_revocation_veto=True,
                prior_identity_veto=True, prior_expiry_veto=True,
