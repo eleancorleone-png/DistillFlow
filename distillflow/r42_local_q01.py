@@ -140,7 +140,8 @@ def _matches(row, b):
             and row["context_bytes"] == b.logical_source_bytes)
 
 
-def dispatch(provider, prepared, *, authority, scope, campaign_path, expected_request_sha256):
+def dispatch(provider, prepared, *, authority, scope, campaign_path, expected_request_sha256,
+             _before_post=None):
     """Send once under the current grant; no replay capability after process exit."""
     require(type(prepared) is Prepared, "Q01_APPROVAL")
     b = prepared.binding
@@ -156,7 +157,9 @@ def dispatch(provider, prepared, *, authority, scope, campaign_path, expected_re
         with _held_campaign(campaign_path, provider, b.campaign_file_id_sha256, write=True):
             row = provider.reconcile(b.attempt_id)
             require(_matches(row, b) and row["status"] == "APPROVED", "Q01_ATTEMPT")
-            return provider.generate(prepared.approval)
+            if _before_post is None:
+                return provider.generate(prepared.approval)
+            return provider.generate(prepared.approval, _before_post=_before_post)
 
 
 def reconcile(provider, binding, *, authority, scope, campaign_path, capture,

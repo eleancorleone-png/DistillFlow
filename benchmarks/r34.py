@@ -78,7 +78,9 @@ CASES = tuple(PLAN)
 
 
 def corpus(source_root=None):
-    root = Path(__file__).resolve().parents[1] if source_root is None else Path(source_root)
+    # The R33 excerpts are historical benchmark inputs, not live product code.
+    root = (Path(__file__).resolve().parent / "pins" / "r33"
+            if source_root is None else Path(source_root))
     bodies = {}
     for filename, digest in SOURCE.items():
         raw = (root / "distillflow" / filename).read_bytes().replace(b"\r\n", b"\n")

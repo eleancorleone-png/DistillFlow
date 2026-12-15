@@ -169,7 +169,7 @@ class LocalInference:
         self._pending.add(approval)
         return approval
 
-    def generate(self, approval):
+    def generate(self, approval, *, _before_post=None):
         """Consume the live approval once. A durable UNKNOWN precedes even preflight."""
         require(type(approval) is InferenceApproval and approval in self._pending, "APPROVAL")
         attempt, payload = approval.attempt_id, approval.payload
@@ -195,7 +195,10 @@ class LocalInference:
         if row["status"] != "REJECTED":
             start = perf_counter_ns()
             try:
-                answer, result = _ollama.generate(row, deadline, payload)
+                if _before_post is None:
+                    answer, result = _ollama.generate(row, deadline, payload)
+                else:
+                    answer, result = _ollama.generate(row, deadline, payload, before_post=_before_post)
                 row.update(status="COMPLETE", generate_requests=1, **result)
             except _ollama.TRANSPORT_ERRORS:
                 pass  # Failure after possible send is always UNKNOWN.

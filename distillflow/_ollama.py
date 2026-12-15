@@ -72,7 +72,7 @@ def _shutdown(sock):
         pass
 
 
-def _http(port, deadline, path, body=None):
+def _http(port, deadline, path, body=None, *, before_post=None):
     remaining = deadline - monotonic()
     require(remaining > 0, "TIMEOUT")
     limit = 262144 if path == "/api/generate" else 2097152
@@ -83,6 +83,10 @@ def _http(port, deadline, path, body=None):
             alarm.start()
             try:
                 require(monotonic() < deadline, "TIMEOUT")
+                if before_post is not None:
+                    require(path == "/api/generate" and body is not None, "POST_BOUNDARY")
+                    before_post()
+                    require(monotonic() < deadline, "TIMEOUT")
                 conn.request("GET" if body is None else "POST", path, body,
                              {"Content-Type": "application/json", "Connection": "close"})
                 with conn.getresponse() as response:
@@ -133,8 +137,11 @@ def qualify(row, deadline):
     _local(show["model_info"])
 
 
-def generate(row, deadline, payload):
-    data, result_hash = _http(row["port"], deadline, "/api/generate", payload)
+def generate(row, deadline, payload, *, before_post=None):
+    if before_post is None:
+        data, result_hash = _http(row["port"], deadline, "/api/generate", payload)
+    else:
+        data, result_hash = _http(row["port"], deadline, "/api/generate", payload, before_post=before_post)
     _local(data)
     answer = data.get("response")
     require(data.get("model") == row["model"] and data.get("done") is True
