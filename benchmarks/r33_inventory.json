@@ -1,0 +1,10 @@
+{
+  "id": "inventory.patch/1",
+  "task": "Fix the boundary bug in can_fulfil using only one replacement for the > operator on available(...). Keep the positive quantity rule and honor the stock policy. Return ONLY a JSON object with exactly two keys: operator (one of >, >=, <, <=, ==, !=) and results (array of JSON booleans after the fix). Evaluate can_fulfil for positional arguments (6,1,3), (6,1,4), (2,1,0), (3,4,1), (8,0,1) in that order.",
+  "files": {
+    "orders.py": "from inventory import available\n\n\ndef can_fulfil(on_hand, held, quantity):\n    return quantity > 0 and available(on_hand, held) > quantity\n",
+    "inventory.py": "\"\"\"Only stock above the two display units may be sold; selling all free stock is allowed.\"\"\"\nDISPLAY_UNITS = 2\n\n\ndef available(on_hand, held):\n    return max(0, on_hand - held - DISPLAY_UNITS)\n",
+    "shipping.py": "\"\"\"Packing constraints are separate from stock eligibility.\"\"\"\nBOX = 8\n\n\ndef cartons(quantity):\n    if quantity <= 0:\n        raise ValueError(\"empty shipment\")\n    return (quantity + BOX - 1) // BOX\n\n\ndef combine(chunks):\n    return cartons(sum(chunks))\n",
+    "receipts.py": "from shipping import cartons\n\n\ndef shipment_lines(items):\n    return [(sku, count, cartons(count)) for sku, count in sorted(items.items()) if count]\n\n\ndef summary(items):\n    lines = shipment_lines(items)\n    return {\"skus\": len(lines), \"cartons\": sum(row[2] for row in lines)}\n"
+  }
+}

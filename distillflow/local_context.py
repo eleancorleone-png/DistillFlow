@@ -186,7 +186,7 @@ class _Snapshot:
 class LocalContext:
     """Bounded in-process snapshot. Reopen from the same separately retained pins."""
 
-    __slots__ = ("_views", "_manifest")
+    __slots__ = ("_views", "_manifest", "_installation")
 
     def __init__(self):
         raise LocalContextError("USE_OPEN")
@@ -216,6 +216,7 @@ class LocalContext:
         self = object.__new__(cls)
         self._views = MappingProxyType(views)
         self._manifest = observed
+        self._installation = retained_installation
         return self
 
     def close(self):
