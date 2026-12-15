@@ -1,5 +1,13 @@
 {
-  "archive_navigation": {"latest_w07_personal_index":"checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md","scope":"historical_archive_snapshot_at_2026-12-06","original_ref":"31fdc951d47df0d6e88c3fe0f3f3c3eccd68af84","checkpoint_directory":"https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints","dated_review":"checkpoints/W07-20261208-archive-review.json","interpretation":"Use the checkpoint directory for later public evidence. This historical entry and the dated review are not live status, execution authority, or formal acceptance."},
+  "archive_navigation": {
+    "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+    "scope": "current_w07_personal_with_dated_historical_material",
+    "original_ref": "31fdc951d47df0d6e88c3fe0f3f3c3eccd68af84",
+    "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
+    "dated_review": "checkpoints/W07-20261208-archive-review.json",
+    "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md"
+  },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
   "generated_at": "2026-12-04",
@@ -82,21 +90,19 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
-    "status": "completed_with_residual_blockers_owner_decision_pending",
-    "operation": "bounded_runtime_capability_qualification",
-    "receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
-    "overall_qualified": false,
-    "verdicts": {
-      "Q01": "partially_qualified",
-      "Q02": "partially_qualified",
-      "Q03": "partially_qualified",
-      "Q04": "partially_qualified"
-    },
-    "implementation_authorized": false,
-    "formal_acceptance": "pending",
-    "archive_status": "partial_exact_receipts_archived_remaining_evidence_members_pending",
-    "no_automatic_transition": true
+    "task_id": "DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032",
+    "status": "Q02_PERSONAL_LOCAL_CONTEXT_FORMALLY_CLOSED",
+    "receipt": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W07-Q02-PERSONAL-CONTRACT-AND-PRODUCT-CLOSURE-032/README.md",
+    "product_commit": "081f54a9f7965d78afb47da95be6e8102c5672eb",
+    "product_branch": "personal/w07-q02-r32-product",
+    "scope": "WINDOWS_TRUSTED_LOCAL_APPROVED_PYTHON_SNAPSHOTS_ONLY",
+    "previous_file": "FILE_PERSONAL_FORMALLY_CLOSED_1.1",
+    "whole_W07_closed": false,
+    "native_Q02_qualified": false,
+    "deployed": false,
+    "legacy_history_reclassified": false,
+    "automatic_transition": false
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -424,5 +430,22 @@
     "formal_acceptance": "pending",
     "automatic_W07_transition": false,
     "W07": "not_started"
+  },
+  "historical_current_task_before_R32": {
+    "task_id": "DF6-W07-RUNTIME-QUALIFICATION-001",
+    "status": "completed_with_residual_blockers_owner_decision_pending",
+    "operation": "bounded_runtime_capability_qualification",
+    "receipt": ".handoff/evidence/recovered/DF6-W07-RUNTIME-QUALIFICATION-001.qualification_receipt.json",
+    "overall_qualified": false,
+    "verdicts": {
+      "Q01": "partially_qualified",
+      "Q02": "partially_qualified",
+      "Q03": "partially_qualified",
+      "Q04": "partially_qualified"
+    },
+    "implementation_authorized": false,
+    "formal_acceptance": "pending",
+    "archive_status": "partial_exact_receipts_archived_remaining_evidence_members_pending",
+    "no_automatic_transition": true
   }
 }

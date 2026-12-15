@@ -1,0 +1,62 @@
+{
+  "platform": "Original Windows build 22631 / CPython 3.11.9",
+  "compileall_exit": 0,
+  "baseline_r31": {
+    "tests": 159,
+    "passed": 159,
+    "exit": 0
+  },
+  "codex_combined_before_local": {
+    "tests": 168,
+    "passed": 168,
+    "actual": true
+  },
+  "agent_local_first": {
+    "tests": 12,
+    "passed": 12,
+    "scope": "before separate review duplicate-task alias detection"
+  },
+  "stage_local_final": {
+    "tests": 13,
+    "passed": 13
+  },
+  "final_fixed_package": {
+    "exit": 0,
+    "summary": [
+      "Ran 181 tests in 12.098s",
+      "OK",
+      "PIN distillflow\\context.py a2f71c0f9957d6d2e36e174e56130c9186421cf0dd4dd73d30ddf4326cd285cc",
+      "PIN tests\\test_personal_context.py ed9baf14d87e239b5e1035a01914d034e9dd2269ae6c20c9e82021b2f08c065f",
+      "PIN distillflow\\__init__.py e7d81231ca17560bb4b510d66379cfc7da69983a69f08ba388d1f4f8c2257c41",
+      "PIN distillflow\\local_context.py d88c26919ea57676635654036391a01e403399547b521334b17fe51740ad0a56",
+      "PIN tests\\test_local_context.py 33c917fe9c38b7ea0c1b7e17887b033edef41d2ffec65908fa4312f66da28b0c"
+    ],
+    "tests": 181,
+    "passed": 181
+  },
+  "cold_exact_artifact": {
+    "script_sha256": "f05c6ba5598915fa327d47291f8a579c362f6ad68f6a2d80f1c1fbf296f5fd11",
+    "output_sha256": "5376d99f1f47d686639aedf6b424eab91ce0826b2509e91d342a3ae39f5538fe"
+  },
+  "first_failures": {
+    "fixture_shape": "UNKNOWN/HOLD was rejected before effects but leaked KeyError/TypeError; confirmed and narrowed envelope refusal to ValueError; eight invalid-shape equivalence probes passed, zero custody read/State submit",
+    "local_scope": "same FILE task under multiple logical labels was initially accepted structurally; rejected now during manifest preflight before any BLOB access; 13th test covers exact failure",
+    "instrument": "Cold SQL trace initially hooked Connection before __init__, resulting in ProgrammingError and temp WinError32. Instrumentation-only failure; trace moved to audit entry and raw sample independently reproduced."
+  },
+  "independent_direct": {
+    "selected_bytes": 212,
+    "selected_versions": 4,
+    "cold_audits": 4,
+    "cold_sql_blob_extractions": 20,
+    "warm_query_custody_calls": 0,
+    "no_historical_retry": true,
+    "w06_isolated_projection_bytes": 153
+  },
+  "not_claimed": [
+    "physical I/O bytes",
+    "qualified ETW",
+    "actual provider token/cost",
+    "production部署",
+    "all historical DEV group reruns"
+  ]
+}
