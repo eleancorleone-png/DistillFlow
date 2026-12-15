@@ -114,6 +114,10 @@ FILES = {
         nc05_control_hash_r1.c run_synthetic_linux.py
     """)
     + group(CP, """
+        DF6-W07-CLOUD-ACCELERATION-013/service/business_service_r13.cpp
+        DF6-W07-CLOUD-ACCELERATION-013/service/business_role_r13.py
+        DF6-W07-CLOUD-ACCELERATION-013/service/run_business_bundle_r13.py
+        DF6-W07-CLOUD-ACCELERATION-013/service/test_resident_role_r13.py
         DF6-W07-CLOUD-ACCELERATION-012/service/business_service_r12.cpp
         DF6-W07-CLOUD-ACCELERATION-012/service/business_role_r12.py
         DF6-W07-CLOUD-ACCELERATION-012/service/run_business_bundle_r12.py
