@@ -8,8 +8,8 @@ using namespace r12;
 constexpr DWORD uncertain=0xdf31, prior=0xdf32;
 constexpr unsigned max_cycles=999, soak_cycles=8, fault_cut=3;
 std::wstring cycle_path(const wchar_t* role,unsigned n,const wchar_t* leaf){
-    const auto prefix=std::wstring(role)+L"."+std::to_wstring(n);
-    return state(prefix.c_str(),leaf);
+    const auto cycle_prefix=std::wstring(role)+L"."+std::to_wstring(n);
+    return state(cycle_prefix.c_str(),leaf);
 }
 std::string cycle_wire(const char* verb,const char* role,unsigned n){
     std::string id;
