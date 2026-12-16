@@ -42,3 +42,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **Windows Role Kit v0.3 Dev 双击向导**：[快速操作与固定回执](../../../windows-role-kit/v0.3/)。解压后运行 `START-DEV.cmd`，选择首次 Dev 安装并自检或只检查。安装用正常的 Windows 管理员确认，显示清单后才执行；首次检查使用同一次本机 SecureString，不落盘，固定 Dev 子进程仍验证实际标准身份。不提供远程控制、管理员测试、Q01/Q04/R51 派发。Linux PowerShell 48 项检查通过，Windows 原机未实测。
 
 - **Dev 原生安装入口 v0.4 候选**：[固定目录](../../../windows-role-kit/v0.4-native/)。为 PowerShell 5.1 `Restricted` 环境设计的独立 Win32 入口；仅 owner 常规 UAC + 可见确认，创建固定 Dev 标准账号和目录，对同一实际 Dev 令牌做有界工作区访问验证。不执行 PowerShell、命令或服务，不改变应用控制。Zig 交叉编译与 6 项静态检查已通过；未签名、原机执行未验证。Windows 如阻止，不绕开、不将候选视为已部署；Q01/Q04/R51/OD02 不变。
+
+- **原生 Dev 跨账号自检 v0.5 候选**：[固定入口、源码与回执](../../../windows-role-kit/v0.5-native-check/)。双击 `DistillFlow-Dev-Check-v0.5.exe`；首次只允许 owner 通过本机 UAC 把本版本的固定 worker 暂存进既有 Dev Runtime，不建号、不改目录授权。之后以本机一次输入的 `DFDevRunner` 密码启动固定子进程，不切桌面；验证父侧观察的实际子进程令牌与 worker 原生工作区读写结果，超时或失败停在 HOLD。交叉编译及 7 项静态检查通过。未签名、尚未实测 Windows 跨账号启动。不能发任意任务、无人值守接管、不影响 Q01/Q04/R51/OD02。

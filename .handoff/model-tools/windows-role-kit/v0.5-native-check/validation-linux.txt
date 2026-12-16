@@ -1,0 +1,8 @@
+PASS Windows x86-64 PE
+PASS asInvoker manifest with no UIAccess
+PASS fixed alternate local credentials, no account mutation/service/network APIs
+PASS fixed worker, local account and SecureZeroMemory after credential use
+PASS one-time owner copy only to exact versioned worker, refusal of mismatch
+PASS primary Dev token check, finite wait, exact exit sentinel and isolated temporary probe
+PASS one launch call site and no retry loop
+INFO cross-build/static only: no native account logon or launch executed
