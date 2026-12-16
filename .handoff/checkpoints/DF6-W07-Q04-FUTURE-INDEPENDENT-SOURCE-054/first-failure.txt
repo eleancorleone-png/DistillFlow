@@ -1,0 +1,4 @@
+Linux on the initial live authority module c64879eb. Requested revoke with clock fault, in a temporary public inert lab store only:
+first failure: revoke did not commit during clock outage
+after recovery authority cut is still ACTIVE: 101
+Test seat independently reproduced unavailable-clock and backward-clock subcases before applying the fix. Final reopened outcomes are HOLD; no real effect was dispatched.
