@@ -182,3 +182,67 @@ class W09SyntheticHandoff(unittest.TestCase):
             self.assertEqual(competing_result["status"], "FIXTURE_CONTINUED")
         finally:
             other.close()
+
+
+    def test_status_ignores_only_unrelated_damage_and_uses_two_exact_reads(self):
+        staged = self.suspend()
+        self.put("fixture-unrelated", b"unrelated typed fixture")
+        self.db._db.execute("UPDATE artifact SET bytes=? WHERE project=? AND id=?",
+                           (b"unrelated corruption", self.actor.project_id, "fixture-unrelated"))
+        before = (self.db.revision(self.actor), self.db._db.total_changes)
+        # This is exactly the former _record dependency, and must remain red.
+        with self.assertRaisesRegex(StateError, "^artifact_corrupt$"):
+            self.db.read_category(self.actor, "history")
+        trace = []
+        self.db._db.set_trace_callback(trace.append)
+        try:
+            with patch.object(SyntheticEndpoint, "_evaluate", autospec=True) as adapter:
+                observed = status(self.db, self.actor, **self.args(staged))
+                adapter.assert_not_called()
+        finally:
+            self.db._db.set_trace_callback(None)
+        self.assertEqual(observed, {"status":"SUSPENDED", "synthetic_only":True, "release":False})
+        self.assertEqual((self.db.revision(self.actor), self.db._db.total_changes), before)
+        self.assertEqual(len(trace), 2)
+        self.assertIn("SELECT id, body FROM record WHERE project=", trace[0])
+        self.assertTrue(all(f"w09-fixture:{self.task}:{phase}" in trace[0]
+                            for phase in ("stage", "claim", "result")))
+        self.assertIn("SELECT digest,bytes FROM artifact WHERE project=", trace[1])
+        self.assertIn("fixture-artifact", trace[1])
+        self.assertNotIn("fixture-unrelated", "\n".join(trace))
+        with self.assertRaisesRegex(StateError, "^artifact_corrupt$"):
+            self.db.read_category(self.actor, "history")
+
+    def test_corrupt_bound_source_and_malformed_addressed_record_still_deny(self):
+        staged = self.suspend()
+        self.db._db.execute("UPDATE artifact SET bytes=? WHERE project=? AND id=?",
+                           (b"bound corruption", self.actor.project_id, "fixture-artifact"))
+        with self.assertRaisesRegex(StateError, "^artifact_corrupt$"):
+            status(self.db, self.actor, **self.args(staged))
+        self.db._db.execute("UPDATE artifact SET bytes=? WHERE project=? AND id=?",
+                           (PUBLIC_SAMPLE, self.actor.project_id, "fixture-artifact"))
+        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
+                           (b'[]', self.actor.project_id, "history", f"w09-fixture:{self.task}:stage"))
+        with self.assertRaisesRegex(StateError, "^invalid_w09_history_record$"):
+            status(self.db, self.actor, **self.args(staged))
+
+    def test_exact_batch_still_checks_project_principal_pin_and_current_grant(self):
+        foreign = Session("fixture-principal", "fixture-foreign-project")
+        self.authority.set_grant(foreign, read=True, write=True)
+        self.db.create_project(foreign)
+        staged = self.suspend()
+        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_STAGE_BINDING$"):
+            status(self.db, foreign, **self.args(staged))
+        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_BOUNDARY$"):
+            status(self.db, self.other, **self.args(staged))
+        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_STAGE_BINDING$"):
+            status(self.db, self.actor, task_id=self.task, expected_stage_sha256="0"*64)
+        self.authority.set_grant(self.actor, read=False, write=False)
+        trace = []
+        self.db._db.set_trace_callback(trace.append)
+        try:
+            with self.assertRaisesRegex(StateError, "^denied$"):
+                status(self.db, self.actor, **self.args(staged))
+        finally:
+            self.db._db.set_trace_callback(None)
+        self.assertEqual(trace, [])

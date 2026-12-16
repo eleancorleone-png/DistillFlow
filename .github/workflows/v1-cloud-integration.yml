@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w14-installed-local-diagnosis-010]
+    branches: [work/w09-exact-handoff-record-012]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -93,6 +93,17 @@ jobs:
         with:
           python-version: '3.11.9'
           architecture: x64
+      - name: Stage the exact historical W09 source for red-green comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline='56064c07f3c3b056b1347db2f7d0988b3a58d03f:distillflow/fixture_handoff.py'
+          test "$(git rev-parse "$baseline")" = b62da780e286b759b108491f0b82c09da2884358
+          mkdir "$RUNNER_TEMP/df-w09-old"
+          path="$RUNNER_TEMP/df-w09-old/w09_baseline_fixture_handoff.py"
+          git show "$baseline" > "$path"
+          test "$(git hash-object "$path")" = b62da780e286b759b108491f0b82c09da2884358
+          printf 'DISTILLFLOW_W09_REPAIR_BASELINE=%s\n' "$path" >> "$GITHUB_ENV"
       - name: Install identical candidate from verified archive
         id: install
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
@@ -123,6 +134,17 @@ jobs:
           architecture: x64
       - name: Rebuild same SHA and verify offline Windows product staging
         run: python -B -S tools/check_personal_cloud_bundle_ci.py windows
+      - name: Stage the exact historical W09 source for red-green comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline='56064c07f3c3b056b1347db2f7d0988b3a58d03f:distillflow/fixture_handoff.py'
+          test "$(git rev-parse "$baseline")" = b62da780e286b759b108491f0b82c09da2884358
+          mkdir "$RUNNER_TEMP/df-w09-old"
+          path="$RUNNER_TEMP/df-w09-old/w09_baseline_fixture_handoff.py"
+          git show "$baseline" > "$path"
+          test "$(git hash-object "$path")" = b62da780e286b759b108491f0b82c09da2884358
+          printf 'DISTILLFLOW_W09_REPAIR_BASELINE=%s\n' "$path" >> "$GITHUB_ENV"
       - name: Real installation and launch as disposable standard user
         shell: pwsh
         env:

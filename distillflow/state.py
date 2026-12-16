@@ -525,6 +525,37 @@ class State:
         return revision,data
 
     @_state_locked
+    def _w09_history_records(self, session, task_id):
+        """Select only the three exact W09 fixture records for the current project."""
+        import re
+        if type(task_id) is not str or not re.fullmatch(r"fixture-[a-z0-9][a-z0-9-]{0,48}", task_id):
+            raise StateError('invalid_w09_task')
+        if self.restricted or self._closed:
+            self.authority._record(session, 'read', 'denied', reason='w09_history_unavailable')
+            raise StateError('denied')
+        self._check(session, 'read')
+        by_id = {f'w09-fixture:{task_id}:{phase}': phase for phase in ('stage', 'claim', 'result')}
+        rows = self._db.execute(
+            "SELECT id, body FROM record WHERE project=? AND category='history' AND id IN (?, ?, ?)",
+            (session.project_id, *by_id),
+        ).fetchall()
+        exact = {}
+        for record_id, raw in rows:
+            if record_id not in by_id or by_id[record_id] in exact:
+                raise StateError('invalid_w09_history_record')
+            if type(raw) is not bytes or not 0 < len(raw) <= 8192:
+                raise StateError('invalid_w09_history_record')
+            try:
+                body = json.loads(raw)
+                if type(body) is not dict or canonical(body) != raw:
+                    raise ValueError()
+            except (ValueError, TypeError, RecursionError):
+                raise StateError('invalid_w09_history_record') from None
+            exact[by_id[record_id]] = body
+        self._check(session, 'read')
+        return exact
+
+    @_state_locked
     def read_category(self, session, category):
         if category not in CATEGORIES:
             raise StateError('denied')

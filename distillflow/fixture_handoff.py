@@ -50,14 +50,6 @@ def _key(task, position):
     return "w09-fixture:" + task + ":" + position
 
 
-def _record(state, actor, task, position):
-    key = _key(task, position)
-    rows = [row["body"] for row in state.read_category(actor, "history")
-            if row["type"] == "record" and row["id"] == key]
-    _check(len(rows) <= 1 and (not rows or type(rows[0]) is dict), "FIXTURE_RECORD")
-    return rows[0] if rows else None
-
-
 def _write(state, actor, task, position, body, *, fault=None):
     key = _key(task, position)
     state.submit(actor, Command("1", key, actor.principal_id, actor.project_id,
@@ -100,7 +92,7 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
                     intent_sha256=digest(intent.payload), source_adapter=source.binding(),
                     destination_adapter=destination.binding(), source_model=source.model_id,
                     destination_model=destination.model_id, destination_request=request.binding())
-        prior = _record(state, actor, task_id, "stage")
+        prior = state._w09_history_records(actor, task_id).get("stage")
         _check(prior is None or prior == body, "FIXTURE_STAGE_CONFLICT")
         if prior is None:
             _write(state, actor, task_id, "stage", body)
@@ -109,11 +101,12 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
 
 def _open(state, actor, task, expected_stage_sha256):
     _check(type(expected_stage_sha256) is str and HASH.fullmatch(expected_stage_sha256), "FIXTURE_PIN")
-    stage = _record(state, actor, task, "stage")
+    exact = state._w09_history_records(actor, task)
+    stage = exact.get("stage")
     _check(stage is not None and digest(canonical(stage)) == expected_stage_sha256, "FIXTURE_STAGE_BINDING")
     request = _request(state, actor, task, stage)
-    claim = _record(state, actor, task, "claim")
-    result = _record(state, actor, task, "result")
+    claim = exact.get("claim")
+    result = exact.get("result")
     if claim is not None:
         _check(set(claim) == {*_CLAIM_SCOPE, "contender"}
                and claim.get("stage_sha256") == expected_stage_sha256

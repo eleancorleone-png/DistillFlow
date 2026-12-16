@@ -131,10 +131,15 @@ try {
             throw 'Windows kit does not match approved pins.'
         }
     } else {
-        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', $tester)) {
+        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
     
+        $baseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_REPAIR_BASELINE
+        if ($baseline.PSIsContainer -or ($baseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Historical W09 baseline must be a regular file.'
+        }
+        Copy-Item -LiteralPath $baseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_fixture_handoff.py')
         $phase = 'build-pin-matched-bundle'
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
@@ -217,7 +222,8 @@ try {
             $result['installed_w11_review']['status'] -cne 'INSTALLED_W11_SYNTHETIC_REVIEW_PASS' -or
             $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS' -or
             $result['installed_w12_metadata']['status'] -cne 'INSTALLED_W12_METADATA_PROJECTION_PASS' -or
-            $result['installed_doctor']['status'] -cne 'INSTALLED_W14_DOCTOR_PASS') {
+            $result['installed_doctor']['status'] -cne 'INSTALLED_W14_DOCTOR_PASS' -or
+            $result['installed_w09_precise_history']['status'] -cne 'INSTALLED_W09_PRECISE_HISTORY_PASS') {
             throw 'Credentialed test HOLD; see result phase.'
         }
     }
