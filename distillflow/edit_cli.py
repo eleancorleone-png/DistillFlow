@@ -141,17 +141,30 @@ def _run(args):
     return 0 if record["status"] in ("PREVIEW", "PROPOSAL_READY") else 2
 
 
+class _TrackPreviewValue(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            namespace._preview_input_repeated = True
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("action", choices=("preview", "send", "reconcile"))
-    parser.add_argument("--spec", required=True, help="absolute path to trusted JSON specification")
-    parser.add_argument("--manifest-sha256", required=True, help="separately retained catalog pin")
-    parser.add_argument("--out", help="new local JSON review artifact (sensitive)")
+    parser.add_argument("--spec", required=True, action=_TrackPreviewValue,
+                        help="absolute path to trusted JSON specification")
+    parser.add_argument("--manifest-sha256", required=True, action=_TrackPreviewValue,
+                        help="separately retained catalog pin")
+    parser.add_argument("--out", action=_TrackPreviewValue, help="new local JSON review artifact (sensitive)")
     parser.add_argument("--context", choices=("advised", "original", "candidate"), default="advised")
     parser.add_argument("--ledger", help="existing current R34 campaign .sqlite3")
     parser.add_argument("--attempt-key", help="stable operator key (NEW for send), never a secret")
     parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
     args = parser.parse_args(argv)
+    repeated = vars(args).pop("_preview_input_repeated", False)
+    if args.action == "preview" and repeated:
+        print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
+        return 2
     try:
         return _run(args)
     except Exception as exc:

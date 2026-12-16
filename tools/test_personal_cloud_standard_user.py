@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.10.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.11.0"
 
 
 def need(ok, code):
@@ -163,9 +163,12 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
          and smoke["prepare_refusals"] == ["wrong_digest", "missing_approval", "wrong_length", "used_workspace"]
          and smoke["fixture_unchanged"] is True and archive.read_bytes() == original,
          "NATIVE_PREVIEW_CONTROLS_FAILED")
+    input_guard = smoke["preview_single_input_guard"]
+    need(input_guard["public_fixed_error"] == "DUPLICATE_PREVIEW_INPUT"
+         and len(input_guard["refused_cases"]) == 6, "PREVIEW_SINGLE_INPUT_BOUNDARY_NOT_TESTED")
     evidence["native_synthetic_preview"] = {k: smoke[k] for k in (
         "prepare_status", "preview_status", "manifest_sha256", "artifact_sha256", "request_sha256",
-        "prepare_refusals", "wrong_pin", "fixture_unchanged",
+        "prepare_refusals", "wrong_pin", "fixture_unchanged", "preview_single_input_guard",
     )}
     evidence["phase"] = "installed-native-transaction"
     evidence["native_synthetic_transaction"] = reply(

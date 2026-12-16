@@ -184,6 +184,17 @@ def _pin(value):
     return value
 
 
+class _DuplicatePreviewInput(ValueError):
+    pass
+
+
+class _PreviewValueOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            raise _DuplicatePreviewInput()
+        setattr(namespace, self.dest, values)
+
+
 def _doctor_hold(error, guidance):
     print(json.dumps({"status": "HOLD", "error": error, "guidance": guidance},
                      separators=(",", ":")))
@@ -199,9 +210,9 @@ def main(argv=None):
     verbs = parser.add_subparsers(dest="action", required=True)
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     preview = verbs.add_parser("preview", allow_abbrev=False)
-    preview.add_argument("--spec", required=True, type=_json_path)
-    preview.add_argument("--manifest-sha256", required=True, type=_pin)
-    preview.add_argument("--out", required=True, type=_json_path)
+    preview.add_argument("--spec", required=True, action=_PreviewValueOnce)
+    preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)
+    preview.add_argument("--out", required=True, action=_PreviewValueOnce)
     prepare = verbs.add_parser("prepare", allow_abbrev=False)
     prepare.add_argument("--source", required=True, type=_absolute_path)
     prepare.add_argument("--sha256", required=True, type=_pin)
@@ -230,7 +241,22 @@ def main(argv=None):
                 fixture.add_argument("--approve-test", required=True, type=_pin)
         else:
             fixture.add_argument("--intent-sha256", required=True, type=_pin)
-    args = parser.parse_args(raw)
+    try:
+        args = parser.parse_args(raw)
+    except _DuplicatePreviewInput:
+        print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
+        return 2
+    if args.action == "preview":
+        # Parse occurrences first; only genuine option tokens count. Validation
+        # uses the same path/pin contract after no last-value choice is possible.
+        for flag, validate, value in (
+                ("--spec", _json_path, args.spec),
+                ("--manifest-sha256", _pin, args.manifest_sha256),
+                ("--out", _json_path, args.out)):
+            try:
+                validate(value)
+            except argparse.ArgumentTypeError as exc:
+                preview.error(f"argument {flag}: {exc}")
     if args.action == "doctor" and (
             sys.version_info < (3, 11)
             or not (os.name == "nt" or sys.platform.startswith("linux"))

@@ -1,15 +1,19 @@
 """Exercise the shipped Windows bundle through prepare and offline preview."""
 
 import argparse
+from contextlib import redirect_stderr, redirect_stdout
 import ctypes
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 
 _RUNTIME_ENV = frozenset({
@@ -58,6 +62,96 @@ def _check_installed(stage, receipt_path):
     _need(isinstance(relative, str) and relative == stage.name
           and relative.startswith("distillflow-personal-cloud@"),
           "installer receipt does not match the installed bundle")
+
+
+
+def _preview_single_inputs(stage, launcher, root, spec, pin, first_body, source):
+    """Independent install-only witness: fixed refusal precedes either child."""
+    sys.path.insert(0, str(stage))
+    try:
+        from distillflow import edit_cli
+    finally:
+        sys.path.pop(0)
+    _need(Path(edit_cli.__file__).resolve(strict=True) == stage / "distillflow" / "edit_cli.py",
+          "preview control did not load the installed direct module")
+    boot = runpy.run_path(str(launcher), run_name="_fixture_preview_input_guard")
+    launch_main = boot["main"]
+    want = {"status": "HOLD", "error": "DUPLICATE_PREVIEW_INPUT"}
+
+    def direct_call(func, arguments):
+        output = io.StringIO()
+        error = io.StringIO()
+        with redirect_stdout(output), redirect_stderr(error):
+            try:
+                status = func(list(arguments))
+            except SystemExit as exc:
+                status = exc.code
+        return status, output.getvalue().encode("utf-8"), error.getvalue().encode("utf-8")
+
+    def reject(status, output, error, tag):
+        _need(status == 2 and not output and len(error.splitlines()) == 1
+              and json.loads(error) == want, tag)
+        _need(not any(v.encode("utf-8") in error for v in
+                      (str(root), str(spec), pin, "FIXTURE_PRIVATE_ARG_013")),
+              "preview refusal echoed a raw value")
+
+    equal_path = root / "single --spec fixture = preview.json"
+    same = _invoke(launcher, root, "preview", "--spec=" + str(spec),
+                   "--manifest-sha256=" + pin, "--out=" + str(equal_path))
+    _need(same.returncode == 0 and not same.stderr and json.loads(same.stdout)["status"] == "PREVIEW"
+          and equal_path.read_bytes() == first_body, "single equals preview or option-looking path failed")
+    direct_out = root / "direct --out fixture = preview.json"
+    good_direct = direct_call(edit_cli.main, ("--spec=" + str(spec), "preview",
+                              "--manifest-sha256=" + pin, "--out=" + str(direct_out)))
+    _need(good_direct[0] == 0 and not good_direct[2] and json.loads(good_direct[1])["status"] == "PREVIEW"
+          and direct_out.read_bytes() == first_body, "single direct preview did not preserve fixture output")
+
+    prior = _snapshot(root)
+    all_labels = []
+    for target, label in ((root / "not-created-013.json", "new"),
+                          (equal_path, "existing")):
+        pairs = {
+            "spec_split": ("--spec", str(root / "FIXTURE_PRIVATE_ARG_013-spec.json"),
+                           "--spec", str(spec), "--manifest-sha256", pin, "--out", str(target)),
+            "manifest_equals": ("--spec", str(spec), "--manifest-sha256=" + _wrong_digest(pin),
+                                "--manifest-sha256=" + pin, "--out", str(target)),
+            "out_mixed": ("--spec", str(spec), "--manifest-sha256", pin,
+                          "--out", str(root / "FIXTURE_PRIVATE_ARG_013-output.json"),
+                          "--out=" + str(target)),
+        }
+        for field, values in pairs.items():
+            argv = ("preview", *values)
+            previous = (target.exists(), target.read_bytes() if target.exists() else None)
+            public = _invoke(launcher, root, *argv)
+            reject(public.returncode, public.stdout, public.stderr, "installed repeated input accepted")
+
+            with patch.object(boot["subprocess"], "run",
+                              side_effect=AssertionError("preview child called for duplicate")) as child:
+                reject(*direct_call(launch_main, argv), "launcher dispatch boundary refused incorrectly")
+                _need(child.call_count == 0, "duplicate preview reached the installed child boundary")
+            with patch.object(edit_cli, "_run",
+                              side_effect=AssertionError("direct operation called for duplicate")) as action:
+                reject(*direct_call(edit_cli.main, argv), "direct preview dispatch refused incorrectly")
+                _need(action.call_count == 0, "duplicate direct preview reached _run")
+            _need(previous == (target.exists(), target.read_bytes() if target.exists() else None)
+                  and _snapshot(root) == prior, "repeated preview modified fixture or output")
+            all_labels.append(field + "_" + label)
+
+    _need(source == root / "app.py" and source.read_bytes() == prior[source.relative_to(root)],
+          "preview control modified original source")
+    return {
+        "scope": "actual_installed_windows_ordinary_account",
+        "single_split_ok": True,
+        "single_equals_ok_with_option_looking_path": True,
+        "direct_once_ok_with_options_before_action_and_option_looking_path": True,
+        "refused_cases": all_labels,
+        "public_fixed_error": want["error"],
+        "launcher_child_calls_for_refusals": 0,
+        "direct_run_calls_for_refusals": 0,
+        "no_created_or_overwritten_output": True,
+        "fixture_unchanged": True,
+        "no_raw_values_echoed": True,
+    }
 
 
 def main(argv=None):
@@ -167,7 +261,10 @@ def main(argv=None):
               and out.read_bytes() == body, "wrong pin overwrote a previous output")
         _need(source.read_bytes() == raw and _snapshot(work) == fixture,
               "launcher modified original source or prepared workspace")
+        duplicate = (_preview_single_inputs(stage, launcher, root, spec, pin, body, source)
+                     if args.installed else None)
         print(json.dumps({
+            "preview_single_input_guard": duplicate,
             "status": ("NATIVE_WINDOWS_INSTALLED_FLOW_PASS" if args.installed
                        else "NATIVE_WINDOWS_STAGED_PREVIEW_PASS"),
             "prepare_status": prepared_reply["status"],
