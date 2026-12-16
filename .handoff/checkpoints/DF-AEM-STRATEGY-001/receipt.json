@@ -1,0 +1,58 @@
+{
+  "id": "DF-AEM-STRATEGY-001",
+  "workflow": "DF-PROMPT-WORKFLOW-001",
+  "version": "1.1",
+  "date": "2026-12-16",
+  "parent": "b878288ebcf920b644884db5efb340ebb9c30196",
+  "scope": "Public handoff tooling and metadata only. No product branch or acceptance change.",
+  "owner_decision": [
+    "Preserve C §14 model requests including High/Extra High",
+    "No API migration or new budget",
+    "Use existing AEM and scoped decisions; optional independent provider comparison"
+  ],
+  "routing": {
+    "completed_receipt": "R52",
+    "archived_prompt": "R53",
+    "R53_execution": "unverified",
+    "dispatch": false,
+    "OD02_consumed": false,
+    "formal_acceptance_delta": 0
+  },
+  "checks": {
+    "environment": "Python 3.12 Linux, jsonschema Draft 2020-12",
+    "offline_tests": 23,
+    "passed": 23,
+    "replay": {
+      "from": "a40cbfc6c8b647933930c2a75371140d1f3c7b09",
+      "to": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "source": "GitHub connector files and compare metadata via injected reader",
+      "prior_conflict": "clause_C_pin",
+      "discovered": "R53 prompt only",
+      "local_reconciled_fixture": "no conflicts or gaps"
+    },
+    "public_screening_cases": 10,
+    "model_runs": 0,
+    "paid_calls": 0,
+    "api_migration": false,
+    "limitations": [
+      "No proof of comprehension, seat independence or classification accuracy",
+      "Direct urllib network mode and Windows not tested",
+      "No private originals exported",
+      "No automated background refresh or independent engineering acceptance"
+    ]
+  },
+  "sha256": {
+    ".handoff/STATE.json": "916f8e63b3e2d024d2523971d6170ece3490bee7449efe6e0d253b3ebfe834f8",
+    ".handoff/NEXT_TASK.json": "8e1ecf801ba90f39d356c6f6a2d9d552d18a68bc0e472b75a2b7c2a2878576f0",
+    ".handoff/model-tools/v1/source/df_tool_registry/README.md": "1c33d13f0827bd89a96860b63e46e02eabcf38b107129c60be2a935c7c8f04c9",
+    ".handoff/governance/prompt-workflow/prompt-template.md": "305f7b5e8257079fb672578da89f383f6d689c7be6d898819c21e0533ca25fdf",
+    ".handoff/governance/prompt-workflow/workflow.json": "136bf57ff64f1236a370bbd0985c799362c2e2c24b56f16cdcca534f5aef6b28",
+    ".handoff/governance/prompt-workflow/output.schema.json": "c33f2ed34793050fcb0d173b7daa8cb4e7a3db71c9d92616735471e15dcf992b",
+    ".handoff/governance/prompt-workflow/README.md": "4149143734f33a96daee464ad2a431a18d0baa264cbc07c34ccaee8686e98550",
+    ".handoff/AGENTS.md": "93c3bbbfcde67402c89a31e2780ab5bac0dd82ea3a312f10dfbe99b9e9e35533",
+    ".handoff/model-tools/df-aem-001/r1/strategy.py": "7616730dd213e5354c394ce7a4fafcb42179e987b3f2e728acf6630699aca6cb",
+    ".handoff/governance/prompt-workflow/check.py": "1e8d97064ab189e9ecb5cb8a8ab2bc0d7287ebe85532e160f99426718a6a2801",
+    ".handoff/governance/prompt-workflow/trial.py": "507cc3e266e6b97be3a839ac216bdf8085cd59d378613c6c9f0d32e2d477d9e8",
+    ".handoff/governance/prompt-workflow/test_strategy.py": "bbdfbf13dc7f256ba8a29fe0081124cabeaacadd67f898d75f40438727a19fa1"
+  }
+}

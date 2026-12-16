@@ -93,4 +93,4 @@ Generated for the intentionally empty replacement repository on 2026-12-04 from 
 
 ## Reusable prompt workflow navigation
 
-- [DF-PROMPT-WORKFLOW-001](./governance/prompt-workflow/README.md) packages existing C for Chat, Dot and other models; it adds no authority or governance layer. Use AEM ref `aem/repository-index`, root `AEM-INDEX.md`, or authorized fallback. Current governance originals and Owner decisions control.
+- [DF-PROMPT-WORKFLOW-001](./governance/prompt-workflow/README.md) v1.1 packages existing C for Chat, Dot and other models. Compare strategy_navigation.covered_through to the pinned HEAD and reconcile archived prompts separately from completed receipts. The optional AEM reader and decision checks are advisory. They add no authority or governance layer. Use AEM ref `aem/repository-index`, root `AEM-INDEX.md`, or authorized fallback. Current governance originals and Owner decisions control.

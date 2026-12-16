@@ -68,6 +68,15 @@
     "conditional_handoff": {
       "path": "checkpoints/DF6-W07-RETAINED-RECEIPT-RECONCILIATION-052/conditional-handoff.md",
       "state": "REVIEWED_WAITING_FOR_NEW_EVIDENCE",
+      "automatic_dispatch": false,
+      "scope": "R52 record only; superseded for Q04 planning by the archived R53 prompt. R51 holds remain."
+    },
+    "archived_prompt": {
+      "task_id": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+      "commit": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "status": "ARCHIVED_PROMPT_ONLY",
+      "execution_status": "unverified",
       "automatic_dispatch": false
     }
   },
@@ -77,7 +86,7 @@
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W07-RETAINED-RECEIPT-RECONCILIATION-052/integration-receipt.json"
   },
-  "recommended_next": "No automatic execution in unchanged conditions. Resume existing R51 reviewed deployment on concrete legal observer/root controls or act on a newly proven, authorized distinct W07 product defect. Do not rebuild or repeat R52 test without change; preserve OD02 unused and all phase boundaries.",
+  "recommended_next": "Read archived_prompt and compare newer evidence before deciding. Q04 Personal R53 read-only integration is distinct from R51 deployment. Check for partial work before resuming under C §13. No inferred dispatch or acceptance. Preserve Q01 and R51 holds, OD02 unused, historical UNKNOWN/HOLD and all phase limits.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -255,5 +264,11 @@
     "new_probe": false,
     "privilege_changes": false,
     "next": "Wait for owner present at original machine and legitimately available admin-controlled preparation. No need for continuous human supervision; a single authenticated admin setup followed by scripted actual qualification. No secret transfer. No new Q01 work until owner returns as directed."
+  },
+  "strategy_navigation": {
+    "covered_through": "b878288ebcf920b644884db5efb340ebb9c30196",
+    "workflow": "governance/prompt-workflow/README.md",
+    "receipt": "checkpoints/DF-AEM-STRATEGY-001/receipt.json",
+    "execution_authorized": false
   }
 }

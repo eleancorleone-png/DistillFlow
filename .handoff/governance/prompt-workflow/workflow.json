@@ -1,7 +1,7 @@
 {
   "id": "DF-PROMPT-WORKFLOW-001",
-  "version": "1.0",
-  "kind": "declarative_template",
+  "version": "1.1",
+  "kind": "declarative_template_with_optional_local_checks",
   "authority": "current AGENTS, A–F and Owner decisions",
   "repository": "https://github.com/eleancorleone-png/DistillFlow",
   "aem": {
@@ -65,5 +65,17 @@
     "prompt_review_pending"
   ],
   "output_schema": "output.schema.json",
-  "execution": "no new authority; no independent runtime"
+  "execution": "no new authority; no independent runtime",
+  "strategy": {
+    "entry": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+    "stages": [
+      "first_pass",
+      "compare"
+    ],
+    "check": ".handoff/governance/prompt-workflow/check.py",
+    "fallback": "pinned connector reads + compare from strategy_navigation.covered_through",
+    "scope": "W07; no execution or acceptance",
+    "api_migration": false,
+    "automatic_model_calls": false
+  }
 }

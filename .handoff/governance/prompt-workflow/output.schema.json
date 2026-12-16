@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "DF-PROMPT-WORKFLOW-001 v1.0 output",
+  "title": "DF-PROMPT-WORKFLOW-001 v1.1 output",
   "type": "object",
   "required": [
     "workflow_id",
@@ -64,7 +64,8 @@
         ],
         "properties": {
           "statement": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "status": {
             "enum": [
@@ -81,7 +82,31 @@
               "type": "string"
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "verified"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "evaluation": {
@@ -450,16 +475,99 @@
         ],
         "properties": {
           "ref": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
           },
           "path": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "scope": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           }
         }
       }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit",
+          "knowledge",
+          "blockers",
+          "action",
+          "acceptance",
+          "refs",
+          "test_or_release"
+        ],
+        "properties": {
+          "unit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "knowledge": {
+            "enum": [
+              "verified",
+              "reported",
+              "unknown",
+              "conflicting"
+            ]
+          },
+          "blockers": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "technical",
+                "contract",
+                "authority",
+                "environment",
+                "owner",
+                "evidence",
+                "resource",
+                "history"
+              ]
+            }
+          },
+          "action": {
+            "enum": [
+              "implement",
+              "integrate",
+              "investigate",
+              "review_contract",
+              "reuse",
+              "wait",
+              "owner_decision"
+            ]
+          },
+          "acceptance": {
+            "enum": [
+              "unverified",
+              "limited",
+              "hold",
+              "accepted"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "test_or_release": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
     }
   },
   "allOf": [
@@ -475,6 +583,80 @@
         "properties": {
           "next": {
             "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "next": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "decisions"
+        ],
+        "properties": {
+          "baseline_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "facts": {
+            "minItems": 1
+          },
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "const": "independently_revised"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "baseline_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "facts": {
+            "minItems": 1
+          },
+          "evidence": {
+            "minItems": 1
+          },
+          "review": {
+            "properties": {
+              "drafter": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "reviewer": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
           }
         }
       }

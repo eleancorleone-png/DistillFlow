@@ -155,6 +155,15 @@
     "conditional_handoff": {
       "path": "checkpoints/DF6-W07-RETAINED-RECEIPT-RECONCILIATION-052/conditional-handoff.md",
       "state": "REVIEWED_WAITING_FOR_NEW_EVIDENCE",
+      "automatic_dispatch": false,
+      "scope": "R52 record only; superseded for Q04 planning by the archived R53 prompt. R51 holds remain."
+    },
+    "archived_prompt": {
+      "task_id": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+      "commit": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "status": "ARCHIVED_PROMPT_ONLY",
+      "execution_status": "unverified",
       "automatic_dispatch": false
     }
   },
@@ -540,8 +549,8 @@
         "concurrent_preserved_E15": "ab4e397abec96264133ae95fa394a814278a68ee",
         "unified_entry": ".handoff/AGENTS.md#统一治理入口--af-与-df-philosophy-001",
         "current_clause_C": {
-          "version": "2.2",
-          "ref": "1f4896a5e58e57109bed3dbbf313bc1cafbee845",
+          "version": "2.5",
+          "ref": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
           "path": ".handoff/governance/prompt-generation-policy.md"
         },
         "current_clause_F": {
@@ -732,9 +741,9 @@
         "R36": "Approved, reviewable patch proposal, no effects",
         "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
       },
-      "chosen_blocker": "R52 product reconciles exact logical and campaign evidence on all three paths. R51 remains paused awaiting effective original-host bootstrap and formal /1.1 trial admission; OD02 unconsumed.",
+      "chosen_blocker": "Q04 Personal protected receipt consumption in the actual SDK. R53 prompt archived; execution unverified. R51 deployment still paused.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "Preserve R52 fixed integration candidate and R50 observer deployment candidate. Resume already-reviewed R51 only on lawful real observer/root controls; search no privileges under unchanged facts. Keep 013-P1 and other phases unchanged.",
+      "remaining": "Reconcile actual execution before further implementation. Preserve R52 fixed integration candidate and R50 observer deployment candidate. Resume already-reviewed R51 only on lawful real observer/root controls; search no privileges under unchanged facts. Keep 013-P1 and other phases unchanged.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -963,5 +972,11 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
+  },
+  "strategy_navigation": {
+    "covered_through": "b878288ebcf920b644884db5efb340ebb9c30196",
+    "workflow": "governance/prompt-workflow/README.md",
+    "receipt": "checkpoints/DF-AEM-STRATEGY-001/receipt.json",
+    "execution_authorized": false
   }
 }
