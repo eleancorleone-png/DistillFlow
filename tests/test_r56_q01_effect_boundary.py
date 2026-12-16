@@ -1,6 +1,6 @@
 """Synthetic egress seam only; never opens a socket, uses a key or dispatches."""
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -103,7 +103,7 @@ class ProtectedEffectTest(unittest.TestCase):
                     yield db
         with self.assertRaisesRegex(ValueError, "NOT_CURRENT"):
             self.emit(gate=self.gate_factory(cls=RevokeBetween))
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             self.assertEqual(db.execute("SELECT attempt_id FROM emission").fetchall(),
                              [(A["attempt_id"],)])
         self.assertEqual(self.writes, [])
@@ -144,7 +144,7 @@ class ProtectedEffectTest(unittest.TestCase):
             self.assertTrue(revoked.is_set())
 
     def test_old_schema_refuses_without_migration(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("DROP TABLE emission")
         before = self.path.read_bytes()
         with self.assertRaisesRegex(ValueError, "STORAGE_UNAVAILABLE"):

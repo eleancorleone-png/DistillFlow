@@ -1,6 +1,9 @@
 #requires -Version 7.2
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256)
+param(
+    [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256,
+    [Parameter(Mandatory)][string]$PythonExe
+)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
@@ -55,6 +58,18 @@ $cleanup = [Collections.Generic.List[string]]::new()
 
 try {
     # The password stays in SecureString; never argv, env, logs, or a file.
+    $phase = 'resolve-python-executable'
+    if (![IO.Path]::IsPathFullyQualified($PythonExe) -or $PythonExe -notmatch '^[A-Za-z]:\\' -or
+        [IO.Path]::GetFileName($PythonExe) -ine 'python.exe') {
+        throw 'The workflow did not supply an absolute local python.exe path.'
+    }
+    $entry = Get-Item -LiteralPath $PythonExe
+    if ($entry.PSIsContainer -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'The supplied interpreter must be a regular file.'
+    }
+    $python = $entry.FullName
+
+    $phase = 'temporary-account'
     $rng.GetBytes($bytes)
     $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
     foreach ($char in 'Aa7!'.ToCharArray()) { $secret.AppendChar($char) }
@@ -89,7 +104,6 @@ try {
     }
 
     $phase = 'build-pin-matched-bundle'
-    $python = (Get-Command python.exe -CommandType Application).Source
     $bundle = Join-Path $inputs 'preview.zip'
     $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
     & $python -B -S $builder --output $bundle | Out-Null

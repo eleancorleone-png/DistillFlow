@@ -43,7 +43,20 @@ def reconcile_q01_context(turn, provider, *, attempt_id, event, receipt,
     try:
         trace = turn.reconcile_context(provider, attempt_id=attempt_id)
         if trace["status"] != "BOUND_TO_PROVIDER_COMPLETION" or trace["provider_requests"] != 1:
-            return dict(hold, reason="ATTEMPT_UNCERTAIN_OR_NOT_DISPATCHED")
+            reason = "ATTEMPT_UNCERTAIN_OR_NOT_DISPATCHED"
+            if (trace["status"] == "HOLD_USAGE_RECONCILIATION"
+                    and trace["context_evidence_status"] == "BOUND_TO_PROVIDER_COMPLETION"
+                    and trace["context_evidence_complete"] is True
+                    and trace["usage_receipt_binding"] is False
+                    and trace["attempt_id"] == attempt_id
+                    and type(trace["provider_requests"]) is int
+                    and trace["provider_requests"] == 1):
+                usage = trace["usage_evidence"]
+                if (usage["status"] == "HOLD" and usage["complete"] is False
+                        and usage.get("attempts") == [dict(attempt_id=attempt_id,
+                                                          status="PROVIDER_ID_CONFLICT")]):
+                    reason = "PROVIDER_ID_CONFLICT"
+            return dict(hold, reason=reason)
         labels = tuple(x[0] for x in turn._selection)
         with turn._session._grant("read", labels) as granted:
             if granted is not True:

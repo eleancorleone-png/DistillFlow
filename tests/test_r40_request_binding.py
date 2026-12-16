@@ -142,7 +142,14 @@ class Bridge(unittest.TestCase):
         self.duplicate_provider_id = True
         self.send_once()
         second = self.send_once("provider-id-alias")
-        self.assertEqual(self.match(second,associated=(second,1))["reason"],"PROVIDER_ID_CONFLICT")
+        result = self.match(second, associated=(second, 1))
+        self.assertEqual(result["reason"], "PROVIDER_ID_CONFLICT")
+        self.assertEqual(result["status"], "HOLD")
+        self.assertIs(result["native_gate_accepted"], False)
+        self.assertIsNone(result["physical_tokens"])
+        self.assertIsNone(result["provider_reported"])
+        self.assertIsNone(result["observation"])
+        self.assertEqual(self.posts, 2)
 
     def test_received_bytes_do_not_promote_unknown(self):
         self.lost = True
