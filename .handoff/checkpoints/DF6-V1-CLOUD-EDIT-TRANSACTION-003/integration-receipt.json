@@ -1,0 +1,152 @@
+{
+  "task_id": "DF6-V1-CLOUD-EDIT-TRANSACTION-003",
+  "status": "CLOUD_INSTALLED_SYNTHETIC_EDIT_TRANSACTION_VERIFIED_NOT_FORMAL",
+  "parent_product": "f0fb1593e2859dec32df28a3a24c052cdbcb22e8",
+  "prompt_origin_archive": "84187cc0c93ecddef9c90c23e6bcd5b40d453506",
+  "candidate": {
+    "commit": "5d5f83892dcbd5e3728c2a238041acb31fdd73ef",
+    "branch": "work/v1-cloud-edit-transaction-003",
+    "version": "0.3.0",
+    "bundle_sha256": "bdf3f0b25d7afe625250b182fbffa71620295d582868d76113011cd60ae9a271",
+    "payload_files": 62,
+    "size_bytes": 525508,
+    "artifact_uploaded": false,
+    "prior_same_code_incomplete_doc_commit": "b1a7eb3e89480cd7d842c34012b57946cdcd9212",
+    "prior_run_id": 49922160047,
+    "prior_bundle_sha256": "25e87771d6e5363428a64215ef794d07e42ce6e69d7be003c828ca74facf2c14"
+  },
+  "runner": {
+    "run_id": 49922355006,
+    "attempt": 1,
+    "linux_package_job": 153864039690,
+    "linux_nonroot_install": true,
+    "linux_unit_job": 153864040016,
+    "linux_unit": {
+      "passed": 302,
+      "platform_skipped": 144
+    },
+    "windows_native_job": 153864039854,
+    "windows_native_unit": {
+      "passed": 446,
+      "skipped": 0
+    },
+    "windows_stage_and_ordinary_user_job": 153864248030,
+    "r58_portable_parser_only": [
+      "9/9",
+      "9/9"
+    ]
+  },
+  "windows": {
+    "ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "installer_and_child_status": "WINDOWS_STANDARD_USER_INSTALL_PASS",
+    "cleanup_failures": [],
+    "transaction": {
+      "approval_source": "external_ci_fixed_public_fixture_independent_digest_reconstruction",
+      "baseline": {
+        "case_count": 2,
+        "failed": 1,
+        "passed": 1,
+        "results": [
+          {
+            "observed": 2,
+            "passed": true
+          },
+          {
+            "observed": 2,
+            "passed": false
+          }
+        ],
+        "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+        "status": "FAIL"
+      },
+      "bundle_sha256": "bdf3f0b25d7afe625250b182fbffa71620295d582868d76113011cd60ae9a271",
+      "candidate": {
+        "case_count": 2,
+        "failed": 0,
+        "passed": 2,
+        "results": [
+          {
+            "observed": 2,
+            "passed": true
+          },
+          {
+            "observed": 3,
+            "passed": true
+          }
+        ],
+        "source_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+        "status": "PASS"
+      },
+      "candidate_commit": "5d5f83892dcbd5e3728c2a238041acb31fdd73ef",
+      "candidate_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+      "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+      "execute_reentry_same_terminal_receipt": true,
+      "fixture_kind": "public_synthetic_ci_only",
+      "fixture_sha256": "b4b29bd2e2f03f1866076268291b11473dd5a6340b3991774dbdf928ec95a986",
+      "formal_w07_acceptance": false,
+      "fresh_status": "VERIFIED",
+      "intent_sha256": "7edd9e43c0857278b530c0d624450449b148dde112412ab97700d03542b0746f",
+      "journal_sha256": "ff41f934e6001534c638f56723a19d720284807f6dba2aba98c37558c96a66ca",
+      "manifest_sha256": "b211017ec50f5fbcabb48e2b81dba0d161cac4ac50f34006d36aef5f44928c7f",
+      "original_sha256_after": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+      "original_sha256_before": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+      "owner_machine_acceptance": "not_run",
+      "phase": "complete",
+      "policy_sha256": "9c2106ed8cbc4fd5fe3c5631918da6fc6c359e4a1f6b2dce7f8ca38a4573c27b",
+      "preview_sha256": "be443a3f75c924a41170dbd62a2643885116f692960934c420a839ddce73b275",
+      "process_telemetry": "not_measured",
+      "proposal_sha256": "ac2a83671ee3a7ad0f36eee5518778e411c1450ba7170c0c89ba063be8ed0261",
+      "refusals_without_transaction": [
+        "MISSING_BOTH_APPROVALS",
+        "MISSING_APPLY_APPROVAL",
+        "MISSING_TEST_APPROVAL",
+        "WRONG_APPLY_APPROVAL",
+        "WRONG_TEST_APPROVAL",
+        "SWAPPED_APPROVALS",
+        "WRONG_FIXTURE_PIN",
+        "WRONG_PREVIEW_PIN",
+        "WRONG_MANIFEST",
+        "OUT_OF_SCOPE_ID",
+        "OVERLAPPING_SANDBOX",
+        "CALLER_CODE_PATH_REJECTED",
+        "VALID_DIGEST_WRONG_REQUEST"
+      ],
+      "release": false,
+      "request_sha256": "c57eaa462e2d0757f94f3e3031aa3ea5f9380d6cf2705c4c3e9055e4e236f44a",
+      "status": "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS",
+      "unchanged_status_journal_and_bytes": true
+    }
+  },
+  "claims": {
+    "w07_formal_acceptance_delta": 0,
+    "owner_machine": "not_run",
+    "w08_or_formal_stage_opened": false,
+    "whole_v1_completed": false,
+    "od02_used": false,
+    "independent_real_approval_verified": false,
+    "process_telemetry_measured": false,
+    "real_provider_used": false
+  },
+  "independent_evaluation": {
+    "scores_A_order": [
+      9,
+      9,
+      9,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "percentage": 88.75,
+    "decision": "CONTINUE"
+  },
+  "proposed_next": "DF6-W07-R58-NATIVE-READONLY-CLOUD-004",
+  "next_prompt": "next-execution-prompt.md"
+}

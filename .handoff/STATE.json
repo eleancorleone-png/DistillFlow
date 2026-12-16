@@ -1144,5 +1144,16 @@
     "whole_w07_closed": false,
     "whole_v1_delivered": false,
     "automatic_formal_transition": false
+  },
+  "latest_installed_synthetic_edit_transaction": {
+    "task_id": "DF6-V1-CLOUD-EDIT-TRANSACTION-003",
+    "status": "CLOUD_INSTALLED_SYNTHETIC_EDIT_TRANSACTION_VERIFIED_NOT_FORMAL",
+    "product": "5d5f83892dcbd5e3728c2a238041acb31fdd73ef",
+    "receipt": "checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/integration-receipt.json",
+    "next_prompt": "checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/next-execution-prompt.md",
+    "next_task": "DF6-W07-R58-NATIVE-READONLY-CLOUD-004",
+    "formal_w07_acceptance_delta": 0,
+    "whole_v1_delivered": false,
+    "original": "FINAL_COMPLETE_V1_ONLY"
   }
 }
