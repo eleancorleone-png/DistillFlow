@@ -38,3 +38,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **DistillFlow 工作区通用包安装器 v1.0**：[固定源码与命令](https://github.com/eleancorleone-png/DistillFlow/tree/3ed1a45d5347b7b2604490fccae9621e6204bb01/.handoff/model-tools/workspace-bundle-installer/v1/)。从 R12 抽出的通用文件安装入口：`init-workspace`、`pack`、`verify`、`install`、`fetch-install`；Python 3.10+，独立固定包摘要，明确普通工作区，不覆盖已安装版本，不执行包内容。Linux 15 项测试及 GitHub 下载到 Role Kit 文件安装的端到端验证通过。 未运行原机 Windows 安装，管理员动作仍另走 v0.2 本机确认；R12 固定复验不受影响。
 
 - **Windows Role Kit v0.2.1 普通账号启动器**：[固定目录及回执](../../../windows-role-kit/v0.2.1/)。Dev 初装时将固定摘要的 worker 写入受保护 Runtime；本机普通控制台 `Start-DistillFlowDevChecks.ps1` 仅以 `DFDevRunner` 凭据启动固定检查，不切桌面、不保存密码、不提权。子进程校验实际 SID、完整性和敏感权限；未实测 Windows 备用凭据启动。原生角色资格、Q01/Q04/R51 与 OD02 状态不变。
+
+- **Windows Role Kit v0.3 Dev 双击向导**：[快速操作与固定回执](../../../windows-role-kit/v0.3/)。解压后运行 `START-DEV.cmd`，选择首次 Dev 安装并自检或只检查。安装用正常的 Windows 管理员确认，显示清单后才执行；首次检查使用同一次本机 SecureString，不落盘，固定 Dev 子进程仍验证实际标准身份。不提供远程控制、管理员测试、Q01/Q04/R51 派发。Linux PowerShell 48 项检查通过，Windows 原机未实测。
