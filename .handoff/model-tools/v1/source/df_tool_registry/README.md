@@ -40,3 +40,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **Windows Role Kit v0.2.1 普通账号启动器**：[固定目录及回执](../../../windows-role-kit/v0.2.1/)。Dev 初装时将固定摘要的 worker 写入受保护 Runtime；本机普通控制台 `Start-DistillFlowDevChecks.ps1` 仅以 `DFDevRunner` 凭据启动固定检查，不切桌面、不保存密码、不提权。子进程校验实际 SID、完整性和敏感权限；未实测 Windows 备用凭据启动。原生角色资格、Q01/Q04/R51 与 OD02 状态不变。
 
 - **Windows Role Kit v0.3 Dev 双击向导**：[快速操作与固定回执](../../../windows-role-kit/v0.3/)。解压后运行 `START-DEV.cmd`，选择首次 Dev 安装并自检或只检查。安装用正常的 Windows 管理员确认，显示清单后才执行；首次检查使用同一次本机 SecureString，不落盘，固定 Dev 子进程仍验证实际标准身份。不提供远程控制、管理员测试、Q01/Q04/R51 派发。Linux PowerShell 48 项检查通过，Windows 原机未实测。
+
+- **Dev 原生安装入口 v0.4 候选**：[固定目录](../../../windows-role-kit/v0.4-native/)。为 PowerShell 5.1 `Restricted` 环境设计的独立 Win32 入口；仅 owner 常规 UAC + 可见确认，创建固定 Dev 标准账号和目录，对同一实际 Dev 令牌做有界工作区访问验证。不执行 PowerShell、命令或服务，不改变应用控制。Zig 交叉编译与 6 项静态检查已通过；未签名、原机执行未验证。Windows 如阻止，不绕开、不将候选视为已部署；Q01/Q04/R51/OD02 不变。
