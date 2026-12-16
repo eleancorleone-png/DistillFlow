@@ -222,6 +222,10 @@ def _prepare(args):
             return _reply("HOLD", reason="DEPENDENCY_DELIVERY_UNAVAILABLE")
         required = (dependency_label,)
     installation = files.installation
+    # R32 binds catalogue row order. The spec writer sorts JSON keys; use
+    # that same order before pinning and validating or a later reader can
+    # reconstruct a different catalogue even though both FILE receipts match.
+    deliveries = dict(sorted(deliveries.items()))
     try:
         entries = tuple(LocalEntry(name, LocalVersion.from_delivery(item))
                         for name, item in deliveries.items())
