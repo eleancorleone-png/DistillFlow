@@ -1,0 +1,171 @@
+{
+  "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
+  "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
+  "product_commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+  "product_branch": "work/v1-reuse-and-handoff-007",
+  "candidate": {
+    "commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+    "branch": "work/v1-reuse-and-handoff-007",
+    "package_version": "0.6.0",
+    "bundle_sha256": "a4c01adf47dc1331f0521ed40cc05b4c5ccd553d984ad941266cd0e2ccdc1b0a",
+    "payloads": 66,
+    "archive_bytes": 567817,
+    "public_binary_release": false
+  },
+  "work": {
+    "checked_catalog": [
+      {
+        "tool": "github-evidence",
+        "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/github-evidence.tool.json",
+        "git_blob": "4dc99aed1f686aea21f0365aa52563262ef2d573",
+        "usage": "CATALOG_CHECKED_FOR_ARCHIVE_INTAKE_NOT_EXECUTED",
+        "capabilities": [
+          "artifact",
+          "github",
+          "fallback"
+        ]
+      },
+      {
+        "tool": "receipt-check",
+        "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/receipt-check.tool.json",
+        "git_blob": "7e42e56856c5cd3cf4266c3c62be5d040c8cc6a7",
+        "usage": "CATALOG_CHECKED_FOR_RECEIPT_OPTIONS_NOT_EXECUTED",
+        "capabilities": [
+          "progress",
+          "retry",
+          "receipt"
+        ]
+      }
+    ],
+    "reuse_map": ".handoff/checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/reuse-map.md",
+    "aem_used_to_anchor_scope": true,
+    "aem_reusable_assets_at_start": 0,
+    "older_sources_found_by_targeted_history": true
+  },
+  "verification": {
+    "run_id": 49929411140,
+    "attempt": 1,
+    "regression": {
+      "windows_actual": 475,
+      "windows_skip": 0,
+      "linux_actual": 331,
+      "linux_platform_skip": 144
+    },
+    "same_package_two_hosts": true,
+    "linux_nonroot": true,
+    "windows_ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup_failures": [],
+    "task_evidence": {
+      "w08": {
+        "fixed_006_product": "609c6d6406e43bc214b04f6821d941156b1e3477",
+        "fixed_006_run": 49928449512,
+        "also_passed_same_new_package": "INSTALLED_SYNTHETIC_RESTART_PASS",
+        "production_persistence": false,
+        "whole_keeper_domain_rollback_proven": false
+      },
+      "w09": {
+        "windows": {
+          "bundle_sha256": "a4c01adf47dc1331f0521ed40cc05b4c5ccd553d984ad941266cd0e2ccdc1b0a",
+          "candidate_commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+          "distinct_models": true,
+          "fixture_evaluations": 1,
+          "formal_acceptance": false,
+          "real_model": false,
+          "reopened_state_connections": 2,
+          "replay_mutated_state": false,
+          "result_sha256": "ddfe30180e5535a0b40d3a7cfc0e423a8e487c9ec7f7d43a19d658b733d1a48c",
+          "same_live_fixture_authority": true,
+          "same_project": true,
+          "source_sha256": "86edf8596ae3758528873dc9cbf319c3bbede66b4c605abb373b6061db701396",
+          "stage_sha256": "1610b64b0e2bd4addc993651355a4d0f9127f2295fe1718863ac6dd04f753e4d",
+          "status": "INSTALLED_W09_SYNTHETIC_HANDOFF_PASS"
+        },
+        "linux": {
+          "bundle_sha256": "a4c01adf47dc1331f0521ed40cc05b4c5ccd553d984ad941266cd0e2ccdc1b0a",
+          "candidate_commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+          "distinct_models": true,
+          "fixture_evaluations": 1,
+          "formal_acceptance": false,
+          "real_model": false,
+          "reopened_state_connections": 2,
+          "replay_mutated_state": false,
+          "result_sha256": "ddfe30180e5535a0b40d3a7cfc0e423a8e487c9ec7f7d43a19d658b733d1a48c",
+          "same_live_fixture_authority": true,
+          "same_project": true,
+          "source_sha256": "86edf8596ae3758528873dc9cbf319c3bbede66b4c605abb373b6061db701396",
+          "stage_sha256": "1610b64b0e2bd4addc993651355a4d0f9127f2295fe1718863ac6dd04f753e4d",
+          "status": "INSTALLED_W09_SYNTHETIC_HANDOFF_PASS"
+        },
+        "controlled_competing_claim_evaluations": 1,
+        "real_interprocess_claim_proven": false,
+        "owner_approval_for_live_models": false
+      },
+      "w11": {
+        "windows": {
+          "formal_acceptance": false,
+          "matched": "FIXTURE_SEND_CORROBORATED_NOT_QUALIFIED",
+          "physical_tokens": null,
+          "sealed_directory_unchanged": true,
+          "status": "INSTALLED_W11_SYNTHETIC_REVIEW_PASS",
+          "wrong_occurrence": "EVENT_SCOPE_OR_WIRE_MISMATCH",
+          "wrong_pin": "OBSERVER_RECEIPT_MISMATCH"
+        },
+        "linux": {
+          "status": "INSTALLED_W11_SYNTHETIC_REVIEW_PASS",
+          "matched": "FIXTURE_SEND_CORROBORATED_NOT_QUALIFIED",
+          "wrong_occurrence": "EVENT_SCOPE_OR_WIRE_MISMATCH",
+          "wrong_pin": "OBSERVER_RECEIPT_MISMATCH",
+          "sealed_directory_unchanged": true,
+          "physical_tokens": null,
+          "formal_acceptance": false
+        },
+        "real_independent_custody_proven": false,
+        "formal_acceptance": false
+      }
+    }
+  },
+  "earlier_failed_run": {
+    "run_id": 49929022087,
+    "product": "2b568a45cfe0ab45875a7c5d72aaa7c8e3c0aaed",
+    "cause": "W09 Rendering.data nonexistent; both test jobs and installed Linux failed, Windows package skipped",
+    "separate_cold_issue": "same deterministic State command could be seen as an idempotent confirmation by both contenders; fixed with unique claim winner under existing CAS"
+  },
+  "engineering_delta": {
+    "aem_workflow": "read-only Runner automatically prepares on normal engineering archive; already authorized finalizer publishes only exact generated files with non-forced CAS plus readback",
+    "aem_006_auto_run": 49929379827,
+    "aem_006_archive_source": "2eec353acec6c9d698e61183b3b46a490a9fb617",
+    "aem_006_publication": "54c1dd8596e384bc1ac0919c2c7b0c798c23d06a",
+    "stale_R54_current_pointers_replaced_historical_preserved": true,
+    "whole_W07_closed": false,
+    "formal_W07_acceptance_delta": 0,
+    "formal_W09_or_W11_delta": 0,
+    "complete_V1": false
+  },
+  "owner_machine": "not_run",
+  "extra_paid": false,
+  "real_held_data_or_model_used": false,
+  "OD02_used": false,
+  "next_task": "DF6-W10-LOCAL-ASSET-REUSE-008",
+  "next_prompt": "next-execution-prompt.md",
+  "independent_evaluation": {
+    "a_order_scores": [
+      10,
+      9,
+      9,
+      9,
+      8,
+      8,
+      9,
+      8
+    ],
+    "percentage": 87.5,
+    "result": "CONTINUE",
+    "two_round_trend": "not established as identical effort/scope"
+  }
+}

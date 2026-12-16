@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only"
   },
@@ -92,13 +92,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
-    "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
-    "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
-    "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
-    "product_branch": "work/w08-synthetic-revocation-restart-006",
-    "scope": "Installed same-project synthetic restart archive review only; follow-up W09/W11 engineering can proceed in parallel; no real runtime, cross-project or formal transition",
+    "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
+    "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
+    "scope": "Installed synthetic W08 restart, W09 single-project pure handoff and W11 read-only reconciliation; no real runtime or formal acceptance",
+    "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
+    "product_commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+    "product_branch": "work/v1-reuse-and-handoff-007",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1220,11 +1220,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
-    "confirmed_work": "W09 and W11 product integration and archive mechanics continuing by Owner 07:09",
-    "not_formal_authority": true,
-    "original_use": "complete_V1_final_only",
-    "q01": "real_and_historical_evidence_HOLD_no_original_development_wait"
+    "task_id": "DF6-W10-LOCAL-ASSET-REUSE-008",
+    "scope": "reviewed next capacity; no live/formal transition",
+    "original_use": "complete_V1_final_only"
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1232,5 +1230,32 @@
     "run_id": 49928449512,
     "formal_W08_acceptance_delta": 0,
     "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json"
+  },
+  "historical_current_before_cross_generation_007": {
+    "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+    "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
+    "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+    "product_branch": "work/w08-synthetic-revocation-restart-006",
+    "scope": "Installed same-project synthetic restart archive review only; follow-up W09/W11 engineering can proceed in parallel; no real runtime, cross-project or formal transition",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "next_reviewed_action": {
+    "task_id": "DF6-W10-LOCAL-ASSET-REUSE-008",
+    "prompt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/next-execution-prompt.md",
+    "scope": "same-project public synthetic L0 only",
+    "new_formal_runtime_authority": false,
+    "prerequisite": "fixed C-reviewed prompt and source readback",
+    "w07_formal_closure_required_for_this_scope": false
+  },
+  "latest_cross_generation_reuse": {
+    "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
+    "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
+    "product_commit": "b044e5249de51735e91ae77b931add7cafefcfdc",
+    "scope": "actual W08/W09/W11 synthetic as tested"
   }
 }
