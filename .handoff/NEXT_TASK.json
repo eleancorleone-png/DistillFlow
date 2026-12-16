@@ -295,7 +295,8 @@
     "task_id": "DF6-PERSONAL-PREVIEW-PORTABLE-PROJECT-001",
     "record": "checkpoints/DF6-PERSONAL-PREVIEW-PORTABLE-PROJECT-001/retirement-handoff.md",
     "candidate_local_commit": "369fc9343430b6a4912a8dfc920389ab4ce53adb",
-    "candidate_source_archive": "PENDING_EXACT_SOURCE_RECOVERY",
+    "candidate_source_archive": "VERIFIED_PATCH_DELIVERED_PRIVATELY",
+    "candidate_patch_sha256": "bbe31152a0da17ebbd8f18fd47536a1f57113455a977cdb8b3dcabad0cf7135c",
     "lifecycle": "OWNER_DIRECTED_PROJECT_RETIREMENT",
     "followup_authorized_by_this_record": false,
     "automatic_transition": false

@@ -16,7 +16,7 @@ Owner 明确要求本轮结束并退役。本记录按 DF-AGENT-LIFECYCLE-PROMPT
 - `distillflow/state.py`: `e2abcb3716207c0a8014b61093057d3fc91b487dd9778758019ad3fdd38fbc53`
 - `tests/test_project_manifest.py`: `37a8e6e0875481eeaac0085088d603d58d8355e57540ed40f3d8a021f0565840`
 
-README 整文件摘要未事前登记。临时检出在交接时已不可见，远端没有该提交；不得以提交号当成可恢复制品。任何从原工具输出救回的字节须先核对上述独立摘要，经验证后才可私下交付，仍不宣称恢复了原 Git 提交本身。
+原临时检出在交接时不可见且远端没有该提交。随后依据实施原始记录只读重算，独立三份摘要相符，四文件完整 Git 树 `07092ec2b752cc470ce5f119a77907ad4abc29b0`、原作者和时间、父提交及完整提交 SHA 均匹配。README SHA-256 `742bec64fbed72a1118ecc07869a5812d3f841f5d27119b6881d0ddc19de4b1e`。精确补丁已在检查可应用和字节回读后向 Owner 私下交付，未推送；补丁 SHA-256 `bbe31152a0da17ebbd8f18fd47536a1f57113455a977cdb8b3dcabad0cf7135c`，23,592 字节。接任者向 Owner 取补丁，对固定父提交先做 `git apply --check`，不用重演开发。
 
 ## 继任者最小接管
 1. 先读本结点和上面的定稿；再读固定全局底稿 [STATE](https://github.com/eleancorleone-png/DistillFlow/blob/4f903acc14a891f2f222db7e514164bc599264ef/.handoff/STATE.json) 并补读后续增量。STATE/NEXT_TASK 的主指针仍偏旧，不能用它盖过 R56–58 回执或推定新授权。
