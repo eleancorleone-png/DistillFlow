@@ -1,0 +1,163 @@
+"""Exercise the cloud preview bundle; Windows verified staging is not installation."""
+
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+
+import bundle_installer as installer
+
+
+REPO = Path(__file__).resolve().parents[1]
+TOOLS = REPO / "tools"
+LABEL = "distillflow-personal-cloud@0.1.0"
+RUNNER_ENV = {
+    name: val
+    for name, val in os.environ.items()
+    if name.upper() not in {"PYTHONHOME", "PYTHONPATH", "DEEPSEEK_API_KEY"}
+}
+
+
+def need(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
+
+
+def run_python(script, args, *, cwd, isolated=False, capture=False):
+    flags = ["-I", "-B", "-S"] if isolated else ["-B", "-S"]
+    return subprocess.run(
+        [sys.executable, *flags, str(script), *map(str, args)],
+        cwd=cwd,
+        env=RUNNER_ENV,
+        check=True,
+        capture_output=capture,
+        text=True,
+        encoding="utf-8",
+        timeout=120,
+    )
+
+
+def build(output):
+    output.parent.mkdir()
+    result = run_python(
+        TOOLS / "build_personal_cloud_bundle.py",
+        ("--output", output),
+        cwd=REPO,
+    )
+    need(result.returncode == 0 and output.is_file(), "build did not produce the requested archive")
+    return output.read_bytes()
+
+
+def checked_bodies(raw, pin):
+    manifest, bodies = installer.verify(raw, pin)
+    need(manifest["id"] + "@" + manifest["version"] == LABEL, "unexpected package label")
+    need("preview/launch.py" in bodies, "verified bundle is missing the launcher")
+    return bodies
+
+
+def require_rejection(function, expected_reason):
+    try:
+        function()
+    except installer.Held as exc:
+        need(str(exc) == expected_reason, "wrong refusal: " + str(exc))
+    else:
+        raise RuntimeError("expected rejection: " + expected_reason)
+
+
+def linux_proof(root):
+    first = build(root / "clean-a" / "preview.zip")
+    second = build(root / "clean-b" / "preview.zip")
+    pin = sha256(first).hexdigest()
+    need(first == second and sha256(second).hexdigest() == pin, "clean builds differ")
+    bodies = checked_bodies(first, pin)
+    workspace = root / "private-workspace"
+    workspace.mkdir(mode=0o700)
+    mode = workspace.stat()
+    need(mode.st_uid == os.geteuid() and stat.S_IMODE(mode.st_mode) == 0o700,
+         "workspace is not private to the runner")
+    need(os.geteuid() != 0, "Linux installation must run as a non-root user")
+    installer.consent_workspace(workspace, initialize=True)
+    initialized = {p.name for p in workspace.iterdir()}
+    tampered = bytes([first[0] ^ 1]) + first[1:]
+    require_rejection(lambda: installer.install(workspace, tampered, pin),
+                      "archive digest or size mismatch")
+    need(initialized == {p.name for p in workspace.iterdir()},
+         "rejected tampered archive changed workspace entries")
+    receipt = installer.install(workspace, first, pin)
+    need(receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED"
+         and receipt["workspace_relative_path"] == LABEL and receipt["sha256"] == pin,
+         "installer returned an unexpected receipt")
+    installed = workspace / LABEL
+    receipt_file = installed / installer.MANIFEST
+    saved_receipt = receipt_file.read_bytes()
+    need(json.loads(saved_receipt) == receipt, "published receipt differs")
+    for name, body in bodies.items():
+        need(installed.joinpath(*name.split("/")).read_bytes() == body,
+             "installed payload differs from verified archive")
+    sentinel = installed / ".ci-do-not-overwrite"
+    sentinel.write_bytes(b"original installation")
+    require_rejection(lambda: installer.install(workspace, first, pin),
+                      "destination already exists; not overwritten")
+    need(sentinel.read_bytes() == b"original installation"
+         and receipt_file.read_bytes() == saved_receipt,
+         "rejected reinstall changed the sentinel or receipt")
+    cwd = root / "outside-checkout"
+    cwd.mkdir()
+    help_result = run_python(installed / "preview" / "launch.py", ("--help",),
+                             cwd=cwd, isolated=True, capture=True)
+    need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
+    print(help_result.stdout, end="")
+    print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
+                      "bytes": len(first), "files": len(bodies),
+                      "clean_builds_equal": True, "installer_verified": True,
+                      "installed_standard_user": True, "tamper_rejected": True,
+                      "reinstall_refused": True, "installed_launcher_help": True,
+                      "windows_native_file_preview": "not_exercised_here"}, sort_keys=True))
+    if "GITHUB_OUTPUT" in os.environ:
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
+            output.write("bundle_sha256=" + pin + "\n")
+
+
+def windows_proof(root):
+    pin = os.environ.get("EXPECTED_BUNDLE_SHA256", "")
+    need(re.fullmatch(r"[a-f0-9]{64}", pin), "Linux job did not produce a valid SHA-256")
+    raw = build(root / "clean-windows" / "preview.zip")
+    need(sha256(raw).hexdigest() == pin, "Windows build differs from Linux SHA-256")
+    bodies = checked_bodies(raw, pin)
+    stage = root / "verified-stage"
+    stage.mkdir()
+    for name, body in sorted(bodies.items()):
+        leaf = stage.joinpath(*name.split("/"))
+        leaf.parent.mkdir(parents=True, exist_ok=True)
+        with leaf.open("xb") as stream:
+            stream.write(body)
+    cwd = root / "outside-checkout"
+    cwd.mkdir()
+    run_python(TOOLS / "smoke_personal_cloud_windows.py", ("--stage", stage),
+               cwd=cwd, isolated=True)
+    print(json.dumps({"status": "WINDOWS_VERIFIED_STAGING_SMOKE_PASSED",
+                      "sha256": pin, "bytes": len(raw), "files": len(bodies),
+                      "staging": True, "windows_install": "not_run",
+                      "owner_machine_acceptance": "not_run"}, sort_keys=True))
+
+
+def main():
+    need(sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 11, 9),
+         "proof requires CPython 3.11.9")
+    modes = {"linux": ("linux", linux_proof), "windows": ("win32", windows_proof)}
+    need(len(sys.argv) == 2 and sys.argv[1] in modes, "specify linux or windows")
+    platform, proof = modes[sys.argv[1]]
+    need(sys.platform == platform, "requested proof must run on its native platform")
+    with tempfile.TemporaryDirectory(prefix="df-cloud-ci-") as tmp:
+        root = Path(tmp).resolve()
+        need(root != REPO and REPO not in root.parents, "proof must run outside the checkout")
+        proof(root)
+
+
+if __name__ == "__main__":
+    main()

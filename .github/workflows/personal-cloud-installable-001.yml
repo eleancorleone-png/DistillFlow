@@ -1,0 +1,77 @@
+name: DistillFlow personal cloud installable preview
+
+on:
+  push:
+    branches: [work/personal-cloud-installable-001]
+    paths:
+      - '.github/workflows/personal-cloud-installable-001.yml'
+      - 'tools/bundle_installer.py'
+      - 'tools/build_personal_cloud_bundle.py'
+      - 'tools/check_personal_cloud_bundle_ci.py'
+      - 'tools/smoke_personal_cloud_windows.py'
+      - 'preview/**'
+      - 'distillflow/**'
+
+permissions: {}
+
+env:
+  GIT_TERMINAL_PROMPT: '0'
+  PRODUCT_PARENT: 532b6ab9e35512279f25d807ca8c55cce16fa4cf
+  PRODUCT_TREE: 76749a99cdbf737b6cc240a6dc216041a94146e5
+  INSTALLER_BLOB: 024e02d6a50a38060976c290c11bd53efddc83fe
+  PUBLIC_REPOSITORY: https://github.com/eleancorleone-png/DistillFlow.git
+
+jobs:
+  linux:
+    name: Linux reproducibility and standard-user install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      bundle_sha256: ${{ steps.proof.outputs.bundle_sha256 }}
+    steps:
+      - name: Fetch public source at the immutable workflow commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=2 "$PUBLIC_REPOSITORY" "$GITHUB_SHA"
+          git -c core.autocrlf=false -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git cat-file -e "$PRODUCT_PARENT^{commit}" || git -c credential.helper= fetch --quiet --no-tags --depth=1 "$PUBLIC_REPOSITORY" "$PRODUCT_PARENT"
+          test "$(git rev-parse "$PRODUCT_PARENT^{tree}")" = "$PRODUCT_TREE"
+          test "$(git hash-object --no-filters tools/bundle_installer.py)" = "$INSTALLER_BLOB"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Build twice, verify and install with negative controls
+        id: proof
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
+
+  windows:
+    name: Windows native preview from verified staging (not Windows install)
+    runs-on: windows-2022
+    timeout-minutes: 10
+    needs: linux
+    steps:
+      - name: Fetch public source at the immutable workflow commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=2 "$PUBLIC_REPOSITORY" "$GITHUB_SHA"
+          git -c core.autocrlf=false -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git cat-file -e "$PRODUCT_PARENT^{commit}" || git -c credential.helper= fetch --quiet --no-tags --depth=1 "$PUBLIC_REPOSITORY" "$PRODUCT_PARENT"
+          test "$(git rev-parse "$PRODUCT_PARENT^{tree}")" = "$PRODUCT_TREE"
+          test "$(git hash-object --no-filters tools/bundle_installer.py)" = "$INSTALLER_BLOB"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Compare Linux SHA, verify, stage and run Windows smoke
+        env:
+          EXPECTED_BUNDLE_SHA256: ${{ needs.linux.outputs.bundle_sha256 }}
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py windows
