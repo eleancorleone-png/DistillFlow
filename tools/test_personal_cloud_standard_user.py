@@ -76,7 +76,7 @@ def reply(result, stage, expected):
     return out
 
 
-def main(evidence, sid, pin, inputs, scratch, commit):
+def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode, "REQUIRES_ISOLATED_WINDOWS")
     need(re.fullmatch(r"S-1-5-21(?:-\d+){4}", sid) and re.fullmatch(r"[a-f0-9]{64}", pin),
@@ -98,6 +98,23 @@ def main(evidence, sid, pin, inputs, scratch, commit):
         "token_elevation": 0,
         "is_user_an_admin": False,
     }, "NOT_ORDINARY_USER_TOKEN")
+
+    if kit_args:
+        outer_pin, installer_pin, locked_candidate, pwsh = kit_args
+        need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
+             and re.fullmatch(r"[a-f0-9]{40}", locked_candidate)
+             and Path(pwsh).is_absolute() and Path(pwsh).name.lower() == "pwsh.exe",
+             "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
+        evidence["phase"] = "ordinary-offline-kit"
+        evidence["install_kit"] = reply(run([
+            pwsh, "-NoLogo", "-NoProfile", "-NonInteractive", "-File",
+            inputs / "tools" / "check_personal_cloud_install_kit.ps1",
+            inputs / "consumer-kit.zip", outer_pin, pin, installer_pin, scratch,
+            sys.executable, locked_candidate,
+        ], scratch), "OFFLINE_INSTALL_KIT", "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS")
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS"
+        return
 
     evidence["phase"] = "bundle-and-workspace"
     archive = inputs / "preview.zip"
@@ -205,10 +222,12 @@ if __name__ == "__main__":
     evidence = {"phase": "start", "status": "HOLD", "sha256": sys.argv[2] if len(sys.argv) > 2 else "",
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
-        expected_sid, bundle_pin, input_root, scratch_root, expected_commit = sys.argv[1:]
-        main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit)
+        expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
+        need(len(kit_args) in (0, 4), "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
+        main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         code = str(exc)
         evidence["reason"] = code if re.fullmatch(r"[A-Z_]{4,64}", code) else type(exc).__name__
     print(json.dumps(evidence, sort_keys=True))
-    raise SystemExit(0 if evidence["status"] == "WINDOWS_STANDARD_USER_INSTALL_PASS" else 2)
+    raise SystemExit(0 if evidence["status"] in ("WINDOWS_STANDARD_USER_INSTALL_PASS",
+                                                 "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS") else 2)

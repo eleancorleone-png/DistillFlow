@@ -2,7 +2,11 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256,
-    [Parameter(Mandatory)][string]$PythonExe
+    [Parameter(Mandatory)][string]$PythonExe,
+    [switch]$InstallKit,
+    [string]$ExpectedKitSha256 = '',
+    [string]$ExpectedInstallerSha256 = '',
+    [string]$KitCandidateCommit = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -99,16 +103,45 @@ try {
     $testProfile = Join-Path $scratch 'profile'
     $null = New-Item -Path $testProfile -ItemType Directory
     $tester = 'test_personal_cloud_standard_user.py'
-    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', $tester)) {
-        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
-    }
-
-    $phase = 'build-pin-matched-bundle'
-    $bundle = Join-Path $inputs 'preview.zip'
-    $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
-    & $python -B -S $builder --output $bundle | Out-Null
-    if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
-        throw 'Building the same pinned archive on Windows failed.'
+    if ($InstallKit) {
+        if ($ExpectedKitSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+            $ExpectedInstallerSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+            $KitCandidateCommit -cnotmatch '^[a-f0-9]{40}$') {
+            throw 'Invalid pinned kit setup.'
+        }
+        $pwsh = [Environment]::ProcessPath
+        if (![IO.Path]::IsPathFullyQualified($pwsh) -or [IO.Path]::GetFileName($pwsh) -ine 'pwsh.exe') {
+            throw 'The hosted fixture PowerShell executable is unavailable.'
+        }
+        foreach ($source in @('check_personal_cloud_install_kit.ps1', $tester)) {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+        }
+        $phase = 'build-pin-matched-install-kit'
+        $kit = Join-Path $inputs 'consumer-kit.zip'
+        $builder = Join-Path $PSScriptRoot 'build_personal_cloud_install_kit.py'
+        $built = & $python -B -S $builder --output $kit --candidate-commit $KitCandidateCommit --kit-source-commit $env:GITHUB_SHA
+        if ($LASTEXITCODE -ne 0) { throw 'Building the exact kit on Windows failed.' }
+        $kitReport = $built | ConvertFrom-Json -AsHashtable
+        if ($kitReport['candidate_commit'] -cne $KitCandidateCommit -or
+            $kitReport['kit_source_commit'] -cne $env:GITHUB_SHA -or
+            $kitReport['inner_sha256'] -cne $ExpectedBundleSha256 -or
+            $kitReport['installer_sha256'] -cne $ExpectedInstallerSha256 -or
+            $kitReport['outer_sha256'] -cne $ExpectedKitSha256 -or
+            (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
+            throw 'Windows kit does not match approved pins.'
+        }
+    } else {
+        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', $tester)) {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+        }
+    
+        $phase = 'build-pin-matched-bundle'
+        $bundle = Join-Path $inputs 'preview.zip'
+        $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
+        & $python -B -S $builder --output $bundle | Out-Null
+        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
+            throw 'Building the same pinned archive on Windows failed.'
+        }
     }
 
     $phase = 'credentialed-start'
@@ -131,8 +164,12 @@ try {
     $launch.Environment['TMP'] = $scratch
     $launch.Environment['USERPROFILE'] = $testProfile
     $launch.Environment['LOCALAPPDATA'] = $testProfile
-    foreach ($arg in @('-I', '-B', '-S', (Join-Path $inputTools $tester),
-                       $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch, $env:GITHUB_SHA)) {
+    $arguments = @('-I', '-B', '-S', (Join-Path $inputTools $tester),
+                   $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch, $env:GITHUB_SHA)
+    if ($InstallKit) {
+        $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
+    }
+    foreach ($arg in $arguments) {
         $launch.ArgumentList.Add($arg)
     }
 
@@ -154,24 +191,35 @@ try {
     if (!$result -or $result['sha256'] -cne $ExpectedBundleSha256) {
         throw 'Credentialed test returned no valid pinned result.'
     }
-    if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
-        !$result['installer_init'] -or !$result['installer_published'] -or
-        !$result['tamper_rejected_without_publish'] -or
-        !$result['token']['sid_matches_ephemeral_account'] -or
-        !$result['token']['builtin_users_sid_present'] -or
-        $result['token']['builtin_administrators_sid_present'] -or
-        $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
-        $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
-        $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
-        $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
-        $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS' -or
-        $result['installed_w08_restart']['status'] -cne 'INSTALLED_SYNTHETIC_RESTART_PASS' -or
-        $result['installed_w09_handoff']['status'] -cne 'INSTALLED_W09_SYNTHETIC_HANDOFF_PASS' -or
-        $result['installed_w11_review']['status'] -cne 'INSTALLED_W11_SYNTHETIC_REVIEW_PASS' -or
-        $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS' -or
-        $result['installed_w12_metadata']['status'] -cne 'INSTALLED_W12_METADATA_PROJECTION_PASS' -or
-        $result['installed_doctor']['status'] -cne 'INSTALLED_W14_DOCTOR_PASS') {
-        throw 'Credentialed test HOLD; see result phase.'
+    if ($InstallKit) {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' -or
+            !$result['token']['sid_matches_ephemeral_account'] -or
+            !$result['token']['builtin_users_sid_present'] -or
+            $result['token']['builtin_administrators_sid_present'] -or
+            $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+            $result['install_kit']['status'] -cne 'INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS') {
+            throw 'Credentialed kit test HOLD; see result phase.'
+        }
+    } else {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
+            !$result['installer_init'] -or !$result['installer_published'] -or
+            !$result['tamper_rejected_without_publish'] -or
+            !$result['token']['sid_matches_ephemeral_account'] -or
+            !$result['token']['builtin_users_sid_present'] -or
+            $result['token']['builtin_administrators_sid_present'] -or
+            $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+            $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
+            $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
+            $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
+            $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS' -or
+            $result['installed_w08_restart']['status'] -cne 'INSTALLED_SYNTHETIC_RESTART_PASS' -or
+            $result['installed_w09_handoff']['status'] -cne 'INSTALLED_W09_SYNTHETIC_HANDOFF_PASS' -or
+            $result['installed_w11_review']['status'] -cne 'INSTALLED_W11_SYNTHETIC_REVIEW_PASS' -or
+            $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS' -or
+            $result['installed_w12_metadata']['status'] -cne 'INSTALLED_W12_METADATA_PROJECTION_PASS' -or
+            $result['installed_doctor']['status'] -cne 'INSTALLED_W14_DOCTOR_PASS') {
+            throw 'Credentialed test HOLD; see result phase.'
+        }
     }
 }
 catch {
@@ -207,13 +255,16 @@ finally {
 }
 
 $holding = ($null -ne $problem -or $cleanup.Count -ne 0)
-$status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' } else { 'WINDOWS_STANDARD_USER_INSTALL_PASS' }
+$status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
+          elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
+          else { 'WINDOWS_STANDARD_USER_INSTALL_PASS' }
 [ordered]@{
     status = $status
     commit = $env:GITHUB_SHA
     run_id = $env:GITHUB_RUN_ID
     run_attempt = $env:GITHUB_RUN_ATTEMPT
     sha256 = $ExpectedBundleSha256
+    kit_sha256 = $(if ($InstallKit) { $ExpectedKitSha256 } else { $null })
     child_exit_code = $childExitCode
     child_receipt = $result
     setup_problem = $problem
