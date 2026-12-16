@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.2.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.3.0"
 
 
 def need(ok, code):
@@ -76,7 +76,7 @@ def reply(result, stage, expected):
     return out
 
 
-def main(evidence, sid, pin, inputs, scratch):
+def main(evidence, sid, pin, inputs, scratch, commit):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode, "REQUIRES_ISOLATED_WINDOWS")
     need(re.fullmatch(r"S-1-5-21(?:-\d+){4}", sid) and re.fullmatch(r"[a-f0-9]{64}", pin),
@@ -150,6 +150,11 @@ def main(evidence, sid, pin, inputs, scratch):
         "prepare_status", "preview_status", "manifest_sha256", "artifact_sha256", "request_sha256",
         "prepare_refusals", "wrong_pin", "fixture_unchanged",
     )}
+    evidence["phase"] = "installed-native-transaction"
+    evidence["native_synthetic_transaction"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
+               installed, scratch, commit, pin, cwd=scratch),
+        "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
     evidence["phase"] = "complete"
     evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
 
@@ -158,8 +163,8 @@ if __name__ == "__main__":
     evidence = {"phase": "start", "status": "HOLD", "sha256": sys.argv[2] if len(sys.argv) > 2 else "",
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
-        expected_sid, bundle_pin, input_root, scratch_root = sys.argv[1:]
-        main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root))
+        expected_sid, bundle_pin, input_root, scratch_root, expected_commit = sys.argv[1:]
+        main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         code = str(exc)
         evidence["reason"] = code if re.fullmatch(r"[A-Z_]{4,64}", code) else type(exc).__name__

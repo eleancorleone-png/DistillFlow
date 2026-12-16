@@ -23,6 +23,28 @@ from .patch_test_policy import policy_sha256, run_policy
 
 _PROFILE = "DF.W07.PATCH.ISOLATED/1"
 _TERMINAL = {"VERIFIED", "RESTORED", "HOLD"}
+_HALF_PROFILE = "DF.W07.PUBLIC-HALF.FIXTURE/1"
+
+
+def _half_fixture():
+    # The half case and real policy from the native transaction regression.
+    # The installed path cannot accept any other code or policy.
+    return dict(profile=_HALF_PROFILE, project_id="public-half-fixture",
+                task="Round odd values up.", target="logic.py", symbol="half",
+                source_utf8="def half(n):\n    return n // 2\n",
+                candidate_utf8="def half(n):\n    return (n + 1) // 2\n",
+                policy=dict(symbol="half", timeout_ms=5000,
+                            cases=[{"args": [4], "expected": 2}, {"args": [5], "expected": 3}]))
+
+
+def _half_proposal():
+    f = _half_fixture()
+    original, candidate = f["source_utf8"].encode(), f["candidate_utf8"].encode()
+    return wire(dict(profile=_HALF_PROFILE, status="SYNTHETIC_FIXTURE",
+                     decision="FIXED_PUBLIC_FIXTURE", fixture_sha256=digest(wire(f)),
+                     target=f["target"], symbol=f["symbol"], source_sha256=digest(original),
+                     proposed_sha256=digest(candidate), proposed_utf8=f["candidate_utf8"],
+                     diff=_display_diff(original, candidate, f["target"])))
 
 
 def _local(arg, *, directory=False):
@@ -53,7 +75,7 @@ def _read(path, maximum=_MAX_VERSION):
             return data
 
 
-def _review(body, source, candidate, target, symbol):
+def _review(body, source, candidate, target, symbol, *, fixture=False):
     require(type(body) is bytes and 0 < len(body) <= 1048576 and type(candidate) is bytes
             and 0 < len(candidate) <= _MAX_VERSION and source != candidate, "PROPOSAL")
     try:
@@ -62,7 +84,8 @@ def _review(body, source, candidate, target, symbol):
         a, b, changed = _scope(candidate, symbol)
         require(source[:i] == candidate[:a] and source[j:] == candidate[b:] and outside == changed,
                 "OUTSIDE_FUNCTION")
-        fields = dict(status="PROPOSAL_READY", decision="SEMANTIC_REVIEW_REQUIRED",
+        fields = dict(status=("SYNTHETIC_FIXTURE" if fixture else "PROPOSAL_READY"),
+                      decision=("FIXED_PUBLIC_FIXTURE" if fixture else "SEMANTIC_REVIEW_REQUIRED"),
                       target=target, symbol=symbol, source_sha256=digest(source),
                       proposed_sha256=digest(candidate), proposed_utf8=candidate.decode(),
                       diff=_display_diff(source, candidate, target))
@@ -73,8 +96,9 @@ def _review(body, source, candidate, target, symbol):
 
 
 def preview(*, root, transaction_id, source_root, source, target, symbol, source_sha256, proposal,
-            candidate, policy, scope):
-    """Review-only. proposal is the exact R36 JSON artifact; scope binds its caller."""
+            candidate, policy, scope, fixture=False):
+    """Review-only: an exact R36 artifact or the one fixed public fixture."""
+    require(type(fixture) is bool, "PROPOSAL_KIND")
     folder = _folder(root, transaction_id)
     source = _local(source)
     project = _local(source_root, directory=True)
@@ -89,12 +113,23 @@ def preview(*, root, transaction_id, source_root, source, target, symbol, source
     require(policy["symbol"] == symbol and len(policy["cases"]) >= 2, "POLICY_TARGET")
     original = _read(source)
     require(is_digest(source_sha256) and digest(original) == source_sha256, "SOURCE_CHANGED")
-    _review(proposal, original, candidate, target, symbol)
+    if fixture:
+        f = _half_fixture()
+        require(scope.startswith(_HALF_PROFILE + ":")
+                and is_digest(scope.removeprefix(_HALF_PROFILE + ":"))
+                and target == f["target"] and symbol == f["symbol"]
+                and original == f["source_utf8"].encode()
+                and candidate == f["candidate_utf8"].encode()
+                and wire(policy) == wire(f["policy"])
+                and proposal == _half_proposal(), "FIXTURE_SCOPE")
+    _review(proposal, original, candidate, target, symbol, fixture=fixture)
     intent = dict(profile=_PROFILE, root=str(folder.parent), transaction_id=transaction_id,
                   scope=scope, source_root=str(project), source=str(source), target=target, symbol=symbol,
                   source_sha256=source_sha256, proposal_sha256=digest(proposal),
                   candidate_sha256=digest(candidate), policy_sha256=policy_pin,
                   case_count=len(policy["cases"]), release=False)
+    if fixture:
+        intent["fixture_profile"] = _HALF_PROFILE
     pin = digest(wire(intent))
     return dict(intent=intent, intent_sha256=pin,
                 apply_sha256=digest(wire(["apply-isolated", pin])),
@@ -255,8 +290,8 @@ def execute(*, approve_apply, approve_test, **inputs):
         return _hold(i["transaction_id"], pin, "CHECK_STATE_AND_RECOVER")
 
 
-def _inspect(root, transaction_id, pin, *, recover):
-    require(is_digest(pin), "INTENT_SHA256")
+def _inspect(root, transaction_id, pin, *, recover, fixture_only):
+    require(is_digest(pin) and type(fixture_only) is bool, "INTENT_SHA256")
     try:
         folder = _folder(root, transaction_id)
         with _lock(folder):
@@ -266,6 +301,8 @@ def _inspect(root, transaction_id, pin, *, recover):
             require(digest(wire(s)) == checksum and digest(wire(i)) == pin and
                     i["profile"] == _PROFILE and i["transaction_id"] == transaction_id
                     and i["root"] == str(folder.parent), "STATE_DRIFT")
+            require(not fixture_only or i.get("fixture_profile") == _HALF_PROFILE,
+                    "FIXTURE_SCOPE")
             if s["phase"] == "VERIFIED":
                 _verify(folder / "work.py", i["candidate_sha256"])
                 _verify(folder / "before.bin", i["source_sha256"])
@@ -286,10 +323,10 @@ def _inspect(root, transaction_id, pin, *, recover):
         return _hold(transaction_id, pin, "BUSY_MISSING_OR_CONFLICT")
 
 
-def recover(*, root, transaction_id, intent_sha256):
+def recover(*, root, transaction_id, intent_sha256, fixture_only=False):
     """Never run tests, apply again, or resend. Unknown results remain HOLD."""
-    return _inspect(root, transaction_id, intent_sha256, recover=True)
+    return _inspect(root, transaction_id, intent_sha256, recover=True, fixture_only=fixture_only)
 
 
-def status(*, root, transaction_id, intent_sha256):
-    return _inspect(root, transaction_id, intent_sha256, recover=False)
+def status(*, root, transaction_id, intent_sha256, fixture_only=False):
+    return _inspect(root, transaction_id, intent_sha256, recover=False, fixture_only=fixture_only)

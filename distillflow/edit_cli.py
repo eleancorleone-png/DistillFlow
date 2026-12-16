@@ -30,7 +30,7 @@ def _path(raw, suffix, *, new=False):
     return path
 
 
-def _catalog(args):
+def _catalog(args, *, accept=None):
     path = _path(args.spec, ".json")
     with _engine().held(path):
         with path.open("rb") as f:
@@ -45,6 +45,8 @@ def _catalog(args):
                     for name, receipt in spec["files"].items())
     # Verify separately retained scope BEFORE touching any database named in JSON.
     require(manifest_sha256(pin, entries) == args.manifest_sha256, "MANIFEST")
+    if accept is not None:
+        require(accept(spec, pin), "CATALOG_SCOPE")
     files = FilePersonal(pin, principal_id=pin.principal_id, project_id=pin.project_id,
                          mode=FileMode.RECOVERY)
     return spec, pin, entries, files
@@ -58,6 +60,13 @@ def _save(file, record):
     file.flush()
     os.fsync(file.fileno())
     return digest(data)
+
+
+def _preview_record(manifest_pin, plan, preview):
+    return dict(manifest_sha256=manifest_pin, target=plan.target,
+                symbol=plan.symbol, source_sha256=plan.source_sha256,
+                context=plan.context, selection=plan.selection, reason=plan.reason,
+                request_sha256=preview.request_sha256, settings_sha256=preview.settings_sha256)
 
 
 def _run(args):
@@ -84,10 +93,7 @@ def _run(args):
                               target=spec["target"], symbol=spec["symbol"],
                               required=tuple(spec["required"]), context=args.context)
         preview = editor.preview(plan)
-        record = dict(manifest_sha256=args.manifest_sha256, target=plan.target,
-                      symbol=plan.symbol, source_sha256=plan.source_sha256,
-                      context=plan.context, selection=plan.selection, reason=plan.reason,
-                      request_sha256=preview.request_sha256, settings_sha256=preview.settings_sha256)
+        record = _preview_record(args.manifest_sha256, plan, preview)
         if args.action == "reconcile":
             attempt = provider.attempt_id(args.attempt_key)
             evidence = reconcile_context(provider, view, attempt_id=attempt,

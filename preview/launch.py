@@ -1,4 +1,4 @@
-"""DistillFlow offline FILE preparation and preview from a verified workspace bundle."""
+"""DistillFlow offline FILE, preview and fixed public trial in a verified bundle."""
 
 import argparse
 import json
@@ -29,6 +29,8 @@ package = "distillflow"
 init = "distillflow/__init__.py"
 preview = "distillflow/edit_cli.py"
 prepare = "distillflow/personal_prepare_cli.py"
+fixture = "distillflow/personal_fixture_cli.py"
+fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover")
 oid = re.compile(r"[0-9a-f]{40}")
 module_name = re.compile(r"distillflow/(?:[A-Za-z_][A-Za-z0-9_]*/)*[A-Za-z_][A-Za-z0-9_]*\.py")
 max_total = 32 * 1024 * 1024
@@ -74,7 +76,9 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    if (not isinstance(pins, dict) or not (docs | {init, preview, prepare}) <= pins.keys()
+    modules = {init, preview, prepare, fixture, "distillflow/patch_transaction.py",
+               "distillflow/patch_test_policy.py"}
+    if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
             or not all((name in docs or module_name.fullmatch(name))
                        and len(name) <= 200 and isinstance(pin, str) and oid.fullmatch(pin)
@@ -107,7 +111,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare"):
+    if action not in ("preview", "prepare") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -127,10 +131,14 @@ if action == "preview":
     from distillflow import edit_cli as selected
     expected = preview
     args = ["preview", *sys.argv[3:]]
-else:
+elif action == "prepare":
     from distillflow import personal_prepare_cli as selected
     expected = prepare
     args = sys.argv[3:]
+else:
+    from distillflow import personal_fixture_cli as selected
+    expected = fixture
+    args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
 raise SystemExit(selected.main(args))
@@ -174,6 +182,22 @@ def main(argv=None):
     prepare.add_argument("--task", required=True)
     prepare.add_argument("--work", required=True, type=_absolute_path)
     prepare.add_argument("--approve-local-snapshot", action="store_true", required=True)
+    for verb in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
+        fixture = verbs.add_parser(verb, allow_abbrev=False)
+        fixture.add_argument("--root", required=True, type=_absolute_path)
+        fixture.add_argument("--transaction-id", required=True)
+        if verb in ("fixture-plan", "fixture-execute"):
+            fixture.add_argument("--workspace", required=True, type=_absolute_path)
+            fixture.add_argument("--spec", required=True, type=_json_path)
+            fixture.add_argument("--manifest-sha256", required=True, type=_pin)
+            fixture.add_argument("--preview", required=True, type=_json_path)
+            fixture.add_argument("--preview-sha256", required=True, type=_pin)
+            fixture.add_argument("--fixture-sha256", required=True, type=_pin)
+            if verb == "fixture-execute":
+                fixture.add_argument("--approve-apply", required=True, type=_pin)
+                fixture.add_argument("--approve-test", required=True, type=_pin)
+        else:
+            fixture.add_argument("--intent-sha256", required=True, type=_pin)
     raw = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(raw)
     if os.name != "nt" or sys.version_info < (3, 11):
@@ -185,8 +209,8 @@ def main(argv=None):
         forwarded = ["--spec", args.spec, "--manifest-sha256", args.manifest_sha256,
                      "--out", args.out]
     else:
-        # The fixed intake parser rejects repeated approval fields. Forward
-        # their original spelling rather than collapsing duplicate values.
+        # Intake and trial parsers reject repeated approval fields. Preserve
+        # their raw spelling instead of collapsing duplicate values.
         forwarded = raw[1:]
     root = Path(__file__).resolve().parent.parent
     try:

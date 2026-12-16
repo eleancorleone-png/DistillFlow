@@ -42,3 +42,13 @@ py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha25
 成功时输出 `PREVIEW`、请求 SHA-256 和预览文件 SHA-256。预览和快照可以包含源代码和任务文字：留在私有位置，不上传、不提交到 GitHub，也不要粘贴到测试日志。清单哈希不符时不会生成预览。若已有可信 R36 规格、R31 FILE 快照、R32 目录和独立保留的目录清单哈希，可直接使用原 `preview` 命令。
 
 候选的源码和归档可追溯到单一固定 Git 提交；包内源码一致性检查不能取代从可信发布记录校验外部归档 SHA-256。GitHub Actions Windows/Linux Runner 用于开发和中间验证；最终成品落地测试才使用原机，原机不是开发、提示词生成或云端回归的前置条件。
+
+
+## 4. 固定合成样例：看差异、批准、验证
+
+Windows 云端候选提供限于公开 `half` 样例的 `fixture-plan`、`fixture-execute`、`fixture-status`、`fixture-recover`。这不是通用补丁导入或项目写入功能；不能将自己的源码、提案、测试或命令传给它验证。样例使用 `public-half-fixture` 项目、`logic.py` 的 `half` 函数及固定任务 `Round odd values up.`。源和测试字节、提案差异及语义策略都锁定于固定的公开样例。
+
+1. 在专用私有 workspace 中准备样例，并与上面的 `prepare` 和 `preview` 输出一同核对；为预览 JSON 使用先保留的字节摘要，不为未经核验的输入重算同意。
+2. 用 `fixture-plan --root <existing-private-dir> --workspace <fixture-dir> --transaction-id <id> --spec <spec> --manifest-sha256 <pin> --preview <json> --preview-sha256 <pin> --fixture-sha256 <pin>` 显示差异。先独立核对源和提案是已批准的固定样例。
+3. `fixture-execute` 使用同一组输入，另显式传入独立核对并同意的 `--approve-apply`、`--approve-test`。不要脚本化地把上一条命令刚输出的值当作批准。执行仅在专用事务副本测试，原文件不改。缺或错批均不开始事务。
+4. 在新进程以 `fixture-status --root <existing-private-dir> --transaction-id <id> --intent-sha256 <pin>` 回读。正常结果为 `VERIFIED` 且 `release=false`。只有异常中断时才按固定意向摘要使用 `fixture-recover`；不可当作重新批准或允许重复应用。

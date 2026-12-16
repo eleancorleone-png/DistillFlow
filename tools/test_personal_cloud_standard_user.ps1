@@ -99,7 +99,7 @@ try {
     $testProfile = Join-Path $scratch 'profile'
     $null = New-Item -Path $testProfile -ItemType Directory
     $tester = 'test_personal_cloud_standard_user.py'
-    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', $tester)) {
+    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', $tester)) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
     }
 
@@ -132,7 +132,7 @@ try {
     $launch.Environment['USERPROFILE'] = $testProfile
     $launch.Environment['LOCALAPPDATA'] = $testProfile
     foreach ($arg in @('-I', '-B', '-S', (Join-Path $inputTools $tester),
-                       $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch)) {
+                       $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch, $env:GITHUB_SHA)) {
         $launch.ArgumentList.Add($arg)
     }
 
@@ -161,7 +161,8 @@ try {
         !$result['token']['builtin_users_sid_present'] -or
         $result['token']['builtin_administrators_sid_present'] -or
         $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
-        $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW') {
+        $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
+        $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS') {
         throw 'Credentialed test HOLD; see result phase.'
     }
 }
@@ -202,6 +203,8 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' } else { 'WINDOWS
 [ordered]@{
     status = $status
     commit = $env:GITHUB_SHA
+    run_id = $env:GITHUB_RUN_ID
+    run_attempt = $env:GITHUB_RUN_ATTEMPT
     sha256 = $ExpectedBundleSha256
     child_exit_code = $childExitCode
     child_receipt = $result
