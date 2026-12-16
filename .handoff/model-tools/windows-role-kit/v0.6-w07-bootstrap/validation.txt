@@ -1,0 +1,13 @@
+test_bounded_token_and_acl_probes (__main__.Scope.test_bounded_token_and_acl_probes) ... ok
+test_exe_format_and_embedded_manifest (__main__.Scope.test_exe_format_and_embedded_manifest) ... ok
+test_failure_and_existing_objects (__main__.Scope.test_failure_and_existing_objects) ... ok
+test_fixed_roles (__main__.Scope.test_fixed_roles) ... ok
+test_no_caller_parameters_and_elevation_visible (__main__.Scope.test_no_caller_parameters_and_elevation_visible) ... ok
+test_no_launch_or_open_listener (__main__.Scope.test_no_launch_or_open_listener) ... ok
+test_passwords_not_mirrored (__main__.Scope.test_passwords_not_mirrored) ... ok
+test_status_not_dispatch (__main__.Scope.test_status_not_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
