@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+  "decision": "OWNER_RESUMED_PROTECTED_ADMISSION",
+  "observed_base": "9935b30c5e75649ca61feb4acb6ee53045d2dc1f",
+  "scope": "Resume protected preparation and admission. Existing OD02 remains conditional; no dispatch.",
+  "original_windows_existing_standard_connector": {
+    "protected_offline_original": "UNREADABLE_INVALIDDATA_REPORTED_BY_GET_FILE_HASH",
+    "protected_listener_original": "DIRECTORY_LIST_PERMISSION_DENIED",
+    "raw_evidence_acquired": false,
+    "access_controls_modified": false
+  },
+  "disposition": "HOLD_PENDING_LAWFUL_INDEPENDENT_READBACK_AND_LIVE_CONTROL_EVIDENCE",
+  "listener_started": false,
+  "reservation_created": false,
+  "OD02_consumed": false,
+  "trial_dispatched": false,
+  "formal_acceptance_delta": 0
+}
