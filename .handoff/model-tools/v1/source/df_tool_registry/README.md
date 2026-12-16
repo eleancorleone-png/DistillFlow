@@ -23,3 +23,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **Q04 Personal 终态回执只读 SDK（R53）**：[固定候选及使用边界](https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/Q04_PERSONAL_RECEIPT_REVIEW.md)。`distillflow.verify.review_retained_q04_terminal` 复用原 R1 未改验证器；`reconcile_q04` 核对独立留存的登记、撤销、授权及终态原件。后者是未采用的前瞻复核配置。隔离测试不证明角色、物理账本或正式资格；无任何签发、登记、重试、部署或运行能力。
 
 - **DF-AEM-002**：[同一 Workflow 的统一入口](../../../../governance/prompt-workflow/README.md) · [手机公开事实包](../../../../governance/prompt-workflow/aem-facts.md) · [源码](../../../df-aem-001/r1/aem002.py)。Python 标准库；现有 check.py CLI 另用 jsonschema。固定证据、候选、治理与增量核验可单独复跑；不调用模型，不上传私有原件、不替代战略判断或产品验收。公开包有固定截面而非实时服务，后续须核对 GitHub 增量；无自动派发。
+
+- **DF-AEM-002-R1**：[Workflow 与稳定手机入口](../../../../governance/prompt-workflow/README.md) · [刷新及验证程序](../../../df-aem-001/r1/aem002_refresh.py) · [工程归档](../../../../checkpoints/DF-AEM-002-R1/)。按文档角色、固定候选和历史关联组织证据，适用章程全文不会因名字被遮蔽。完成实质工程归档时调用刷新步骤；无独立后台轮询，无模型开支，不能冒充实际验收或运行授权。

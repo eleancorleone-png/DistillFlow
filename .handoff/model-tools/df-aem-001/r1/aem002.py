@@ -13,6 +13,8 @@ import sys
 import nav
 import strategy
 import aem002_delta as delta
+import aem002_evidence as evidence
+import aem002_history as history
 try:
     import aem002_governance as governance
 except ModuleNotFoundError as exc:
@@ -32,8 +34,7 @@ KNOWN = (
     "model-tools/v1/source/df_tool_registry/README.md",
     "model-tools/df-aem-001/r1/README.md",
 )
-ADVICE = re.compile(r"prompt|recommendation|strategy|conditional.handoff", re.I)
-PRIVATE = re.compile(r"(^|/)(private|secrets?|credentials?|\.env)([/_.-]|$)", re.I)
+PRIVATE = evidence.PRIVATE
 FACT_FIELDS = (
     "task", "task_id", "status", "formal_gate_delta", "formal_acceptance_delta",
     "formal_W07_acceptance_delta", "qualification", "deployed", "qualified",
@@ -47,6 +48,8 @@ BOUND_NESTED = {
     "verification": ("platform", "passed", "synthetic", "independent_rerun", "original_windows_rerun", "live_run", "baseline", "log"),
     "formal": ("accepted", "qualification", "formal_acceptance_delta", "history", "NC05", "Candidate", "R51", "OD02_unused", "W07", "Q01"),
     "execution_prompt": ("ref", "path", "independently_revised"),
+    "actual_work": ("external","local_post","system_verifier_sha256","new_model_real_runs","paid_calls","qualified_live_role_runs","public_only"),
+    "qualification": ("decision","candidate_role_separation","actual_external_revocation_verified","irreducible","truth","plan_binding_limit"),
     "owner_trial_authorization": ("id", "owner_trial_authorized", "technical_admission_satisfied", "run_dispatched", "state"),
     "parallel_wait": ("task_id", "state", "receipt"),
 }
@@ -106,40 +109,52 @@ class Reads:
             self.cache[url] = value
         return value
 
-    def public(self, ref, path, reason):
+    def public(self, ref, path, reason, *, role=None, required=None, claim=None, expected=None, **scope):
         key = refpath(ref, path)
-        row = self.manifest.setdefault(key, {"ref": ref, "path": path, "url": link(ref, path),
-                                             "access": "public_repository", "relations": []})
-        if reason not in row["relations"]:
-            row["relations"].append(reason)
+        self.index(ref,path,reason,role=role,required=required,claim=claim,**scope)
+        row=self.manifest[key]
         if PRIVATE.search(path):
-            row.update(status="withheld", read_range="none")
+            row.update(status="withheld",read_range="none")
             return None
         try:
-            raw = self.get(strategy.RAW + ref + "/" + quote(path, safe="/"))
-            text = raw.decode("utf-8")
+            raw=self.get(strategy.RAW+ref+"/"+quote(path,safe="/"))
+        except (OSError, ValueError) as exc:
+            row.update(status="unavailable",error=type(exc).__name__,read_range="none")
+            return None
+        try:
+            text=raw.decode("utf-8")
             if not text.strip():
                 raise ValueError("empty")
-            row.update(status="fetched", bytes=len(raw), sha256=signature(raw), read_range="full")
-            return text
-        except (OSError, ValueError) as exc:
-            row.update(status="unavailable", error=type(exc).__name__, read_range="none")
+            if path.endswith(".json"):
+                delta.strict_json(text.lstrip("\ufeff"))
+        except ValueError as exc:
+            row.update(status="invalid_content",error=type(exc).__name__,read_range="full",sha256=signature(raw),bytes=len(raw))
             return None
+        pins={**row.get("expected_digests",{}), **(expected or {})}
+        status="fetched" if evidence.check_hash(raw,pins) else "digest_mismatch"
+        if row.get("status") in ("task_mismatch","digest_mismatch"):
+            status=row["status"]
+        row.update(status=status,bytes=len(raw),sha256=signature(raw),read_range="full")
+        if pins:
+            row["expected_digests"]=pins
+        return text if status=="fetched" else None
 
-    def index(self, ref, path, reason, **extras):
-        key = refpath(ref, path)
-        row = self.manifest.setdefault(key, {
-            "ref": ref, "path": path, "url": link(ref, path), "status": "indexed_not_read",
-            "access": "public_repository", "read_range": "none", "relations": [],
-        })
+    def index(self, ref, path, reason, *, role=None, required=None, claim=None, **extras):
+        key=refpath(ref,path)
+        row=self.manifest.setdefault(key,{"ref":ref,"path":path,"url":link(ref,path),"status":"indexed_not_read",
+            "access":"public_repository","read_range":"none","relations":[],"claims":[]})
         row.update(extras)
+        row["role"]=evidence.role_for(path,role or row.get("role"))
+        row["requirement"]=evidence.requirement(row.get("requirement"),required or ("deferred" if row["role"] in evidence.STAGED else "optional"))
+        if claim and claim not in row["claims"]:
+            row["claims"].append(claim)
         if reason not in row["relations"]:
             row["relations"].append(reason)
 
 
 def obj(text):
     try:
-        value = delta.strict_json(text) if text else {}
+        value = delta.strict_json(text.lstrip("\ufeff")) if text else {}
         return value if isinstance(value, dict) else {}
     except ValueError:
         return {}
@@ -151,25 +166,6 @@ def slim_record(body):
         if isinstance(body.get(name), dict):
             out[name] = {k: body[name][k] for k in fields if k in body[name]}
     return out
-
-
-def candidate_refs(body, task):
-    for parent in (body, task):
-        for key, value in parent.items():
-            if isinstance(value, dict) and (key == "candidate" or key.endswith("_candidate")):
-                commit = value.get("commit", value.get("product_commit"))
-                branch = value.get("branch", value.get("product_branch"))
-                try:
-                    yield strategy.pin(commit), branch, key, value
-                except (ValueError, TypeError, KeyError):
-                    continue
-    for key in ("product_commit", "source_baseline"):
-        for p in (body, task):
-            if isinstance(p.get(key), str):
-                try:
-                    yield strategy.pin(p[key]), p.get("product_branch"), key, {}
-                except (ValueError, TypeError, KeyError):
-                    continue
 
 
 def task_history(container, current_id, receipts):
@@ -204,13 +200,36 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
     reads = Reads(read)
     head = strategy.pin(at) if at else strategy.remote_head(reads.get)
     restore = mode == "compare"
+    base_origin="caller" if base else "archived_navigation"
+    if not at and not base:
+        # A published package only advances the incremental base after its
+        # machine and phone bytes match the stored immutable coverage digest.
+        # This is an optimization and never skips an unverified delta.
+        import aem002_refresh as refresh
+        def published_read(ref,path):
+            try:
+                return reads.get(strategy.RAW+ref+"/"+quote(path,safe="/"))
+            except OSError as exc:
+                if getattr(exc,"code",None)==404:
+                    raise FileNotFoundError(path) from exc
+                raise
+        try:
+            previous=refresh.prior(published_read,head)
+        except (OSError,ValueError,KeyError):
+            previous=None
+        if previous:
+            base=previous["coverage_commit"]
+            base_origin="verified_packet_coverage"
     prev = strategy.packet(head, base=base, reveal=restore, full=restore, read=reads.get)
-    s = obj(reads.public(head, ROOT+"STATE.json", "current_state"))
-    n = obj(reads.public(head, ROOT+"NEXT_TASK.json", "current_handoff"))
-    reads.public(head, ROOT+"AGENTS.md", "authority_index")
-    task = s.get("current_task", {})
-    if not isinstance(task, dict):
-        task = {}
+    s = obj(reads.public(head, ROOT+"STATE.json", "current_state",role="navigation",required="required",claim="current_task"))
+    n = obj(reads.public(head, ROOT+"NEXT_TASK.json", "current_handoff",role="navigation",required="required",claim="current_task"))
+    agents=reads.public(head, ROOT+"AGENTS.md", "authority_index",role="navigation",required="required",claim="governance")
+    stage_pins=set(strategy.policy_links(agents or "").values())
+    task = delta.obj(s.get("current_task"))
+    current_origin="state"
+    if not task and not s and delta.obj(n.get("current_w07_personal")):
+        task=delta.obj(n["current_w07_personal"])
+        current_origin="provisional_next_task_state_unavailable"
     global_state=delta.obj(s.get("global_state"))
     w07=delta.obj(global_state.get("w07"))
     baseline=delta.obj(global_state.get("baseline"))
@@ -220,6 +239,7 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
     recorded = set()
     current_id = task.get("task_id", "")
     issues = list(prev.get("conflicts", []))
+    diagnostics=[]
     gaps = list(prev.get("gaps", []))
 
     def receipt(path, reason, expected=None):
@@ -233,14 +253,19 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
         if path in recorded or len(recorded) >= RECORD_LIMIT:
             return
         recorded.add(path)
-        doc = obj(reads.public(head, path, reason))
+        required="required" if reason=="current_receipt" else "conditional" if reason=="delta_receipt" else "optional"
+        doc = obj(reads.public(head,path,reason,role="receipt",required=required,claim="execution_receipt",task_id=expected))
         bound = strategy_receipts.get(path) or delta.receipt_record(path,head,doc,expected=expected)
         actual=bound.get("task")
         assessment=bound.get("assessment")
         if assessment in ("source_bound_report","needs_reconciliation","identity_bound_only"):
             bodies[path]=doc
+        datum=reads.manifest[(head,path)]
         if assessment in ("task_mismatch_or_missing","candidate_pin_missing_or_invalid"):
+            datum["status"]="task_mismatch"
             issues.append("invalid_receipt:"+path)
+        elif not doc and datum["status"]=="fetched":
+            datum["status"]="invalid_content"
         manifest.append(dict(path=path,ref=head,relation=reason,task=actual,assessment=assessment,
                              facts=slim_record(doc) if path in bodies else {}))
 
@@ -253,7 +278,15 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
         if isinstance(decision, dict) and isinstance(decision.get("record"), str):
             p = rel(decision["record"])
             if p.startswith(ROOT+"checkpoints/"):
-                reads.public(head, p, "owner_decision:" + sub)
+                d=reads.public(head,p,"owner_decision:"+sub,role="owner_decision",
+                    required="required",claim="run_authorization" if "trial" in sub else "contract_scope",
+                    scope_id="Q03-RT" if "Q03-RT" in p else None,
+                    effect="dispatch" if "trial" in sub else "scope_adoption")
+                if d and isinstance(decision.get("id"),str):
+                    rec=obj(d)
+                    pins={rec.get(k) for k in ("id","decision_id","authorization_id") if isinstance(rec.get(k),str)}
+                    if pins and decision["id"] not in pins:
+                        reads.manifest[(head,p)]["status"]="task_mismatch"
     for row in prev.get("receipt_records", prev.get("other_receipts", [])):
         if isinstance(row, dict) and row.get("change") not in ("removed", "deleted"):
             receipt(row.get("path"), "delta_receipt")
@@ -269,13 +302,16 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
                 if linked >= SOURCE_LIMIT or not isinstance(record,dict):
                     continue
                 rev, p = record.get("ref",record.get("commit")), record.get("path")
-                if (not isinstance(p,str) or not p.startswith(ROOT) or PRIVATE.search(p) or ADVICE.search(p)
+                if (not isinstance(p,str) or not p.startswith(ROOT) or PRIVATE.search(p) or evidence.role_for(p) in evidence.STAGED
                         or not isinstance(rev,str) or not re.fullmatch(r"[a-f0-9]{40}",rev)):
                     continue
                 try:
-                    reads.index(rev,p,"receipt_artifact")
+                    reads.index(rev,p,"receipt_artifact",role="validation",required="deferred",claim="validation_receipt")
                     if mode != "brief" or name in ("log","result"):
-                        reads.public(rev,p,"receipt_artifact")
+                        reads.public(rev,p,"receipt_artifact",role="validation",
+                            required="required" if source==rel(task.get("receipt") or "missing") else "optional",
+                            claim="validation_receipt",task_id=body.get("task",body.get("task_id")),
+                            expected={key:record[key] for key in ("sha256","git_blob") if key in record})
                     linked += 1
                 except ValueError:
                     issues.append("invalid_evidence_path:"+source)
@@ -290,8 +326,8 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             if not (isinstance(path,str) and path.startswith(ROOT+"model-tools/v1/source/df_tool_registry/catalog/")
                     and path.endswith(".tool.json") and isinstance(blob,str) and re.fullmatch(r"[a-f0-9]{40}",blob)):
                 continue
-            reads.index(head,path,"recorded_reusable_asset",recorded_git_blob=blob)
-            raw_text=reads.public(head,path,"recorded_reusable_asset")
+            reads.index(head,path,"recorded_reusable_asset",role="tool_registry",required="optional",claim="asset_reuse",recorded_git_blob=blob)
+            raw_text=reads.public(head,path,"recorded_reusable_asset",expected={"git_blob":blob})
             raw=raw_text.encode("utf-8") if raw_text is not None else None
             matched=raw is not None and hashlib.sha1(f"blob {len(raw)}".encode()+b"\0"+raw).hexdigest()==blob
             assets.append(dict(ref=head,path=path,via=relation,git_blob=blob,blob_matches=matched,tool=row.get("tool"),
@@ -299,13 +335,16 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             if not matched:
                 gaps.append("recorded_asset_not_verified:"+path)
     for p in KNOWN:
-        reads.index(head, ROOT+p, "tool_or_workflow")
+        reads.index(head, ROOT+p, "tool_or_workflow",role="navigation",required="optional")
         if mode != "brief":
             reads.public(head, ROOT+p, "tool_or_workflow")
     gov = None
     if governance and include_governance:
         def reader(ref, path):
-            value = reads.public(ref, path, "governance_authority")
+            is_authority = (ref,path) in stage_pins
+            role="governance" if is_authority else "authority_mirror" if path in governance.POLICIES.values() else "navigation"
+            value=reads.public(ref,path,"governance_authority",role=role,
+                required="required" if is_authority else "optional",claim="governance")
             if value is None:
                 raise FileNotFoundError(path)
             return value
@@ -320,52 +359,22 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
                     ("status","status"), ("sha256","sha256"), ("size","bytes"),
                 ) if src in row and (row["ref"],row["path"]) not in reads.manifest
             }, **({"read_range":"full"} if row.get("status")=="fetched" and (row["ref"],row["path"]) not in reads.manifest else {}))
-    candidates, seen, source_count = [], set(), 0
-    for relation, body in sorted(bodies.items(), key=lambda r:r[0] != rel(task.get("receipt") or "missing")):
-        for rev, branch, key, details in candidate_refs(body, {}):
-            if (rev, key, relation) in seen:
-                continue
-            seen.add((rev, key, relation))
-            item = dict(ref=rev, branch_recorded=branch, relationship=key, via=relation,
-                        commit_url=URL+"/commit/"+rev, sources=[])
-            # Verify candidate object even for unmerged branches. Do not use live branch refs
-            # to reinterpret a historical snapshot.
-            try:
-                body_json = obj(reads.get(strategy.API + "git/commits/" + rev).decode("utf-8"))
-                item["commit_status"] = "object_verified" if body_json.get("sha") == rev else "not_verified"
-            except (OSError, ValueError):
-                item["commit_status"] = "unavailable"
-            for p, h in (details.get("git_blobs") or {}).items() if isinstance(details.get("git_blobs"), dict) else ():
-                if source_count >= SOURCE_LIMIT:
-                    break
-                if not isinstance(p, str) or PRIVATE.search(p) or ADVICE.search(p):
-                    continue
-                if not isinstance(h, str) or not re.fullmatch(r"[a-f0-9]{40}", h):
-                    continue
-                try:
-                    reads.index(rev, p, "candidate_source", recorded_git_blob=h)
-                except ValueError:
-                    continue
-                source_count += 1
-                item["sources"].append(p)
-                if mode != "brief" and item["commit_status"] == "object_verified":
-                    data = reads.public(rev,p,"candidate_source")
-                    if data is not None:
-                        raw = data.encode("utf-8")
-                        git_blob = hashlib.sha1(f"blob {len(raw)}".encode()+b"\0"+raw).hexdigest()
-                        reads.manifest[(rev,p)]["recorded_blob_matches"] = git_blob == h
-                        if git_blob != h:
-                            issues.append("candidate_blob_mismatch:"+p)
-            candidates.append(item)
-            if len(candidates) >= 14:
-                break
-        if len(candidates) >= 14:
-            break
-    for rev, branch, key, _ in candidate_refs({}, task):
-        if not any(c["ref"] == rev for c in candidates):
-            candidates.append(dict(ref=rev, branch_recorded=branch, relationship=key,
-                                   commit_status="referenced_in_state_not_verified",
-                                   commit_url=URL+"/commit/"+rev, sources=[]))
+    expanded_history=history.collect_history(head,s,task,bodies,reads,mode)
+    candidates=expanded_history["candidates"]
+    for c in candidates:
+        if c["commit_status"]!="object_verified":
+            diagnostics.append(evidence.diagnostic("candidate_commit_unverified","blocking","product_implementation",
+                                                   ref=c["ref"],path=c.get("via"),status=c["commit_status"],task_id=current_id))
+    gaps.extend(expanded_history["gaps"])
+    issues.extend(expanded_history["conflicts"])
+    present={(m["ref"],m["path"]) for m in manifest}
+    for row in expanded_history["receipts"]:
+        k=row["ref"],row["path"]
+        if k not in present:
+            d=row["body"]
+            present.add(k)
+            manifest.append(dict(ref=k[0],path=k[1],relation=row["relation"],assessment="source_bound_report",
+                                 task=d.get("task",d.get("task_id",d.get("id"))),facts=slim_record(d)))
     private = {}
     for k in ("prd","plan"):
         pinned = delta.obj(baseline.get(k)).get("sha256")
@@ -379,34 +388,49 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
                 private[k]["status"] = "verified_locally_not_embedded" if signature(raw) == pinned else "sha256_mismatch"
             except (OSError, ValueError):
                 private[k]["status"] = "unavailable_or_pin_missing"
-    expanded = {}
+    expanded={}
     for item in expand:
-        rev,p = item.split(":",1)
-        if (rev,p) not in reads.manifest or (not restore and ADVICE.search(p)):
-            raise ValueError("expansion requires a manifest pair; advice requires compare mode")
-        data = reads.public(rev,p,"explicit_expansion")
-        if data and (p.endswith(".json") or p.endswith((".md",".py",".txt",".cpp",".h"))):
-            # STATE / NEXT_TASK contain steering prose and old instructions.
-            if restore or p not in (ROOT+"STATE.json",ROOT+"NEXT_TASK.json"):
-                expanded[item] = data
+        rev,p=item.split(":",1)
+        row=reads.manifest.get((rev,p))
+        if not row or (not restore and row["role"] not in evidence.EXPANDABLE):
+            raise ValueError("expansion requires a typed manifest source; unclassified, advice and navigation need compare")
+        data=reads.public(rev,p,"explicit_expansion",required="required",claim="requested_original")
+        if data:
+            expanded[rev+":"+p]=data
     if restore:
-        expanded.update(prev.get("originals", {}))
         if prev.get("prior_advice"):
-            expanded["previous_advice"] = prev["prior_advice"]
-        for row in prev.get("prompt_records", []):
+            p=delta.checkpoint_path(delta.obj(task.get("conditional_handoff")).get("path"))
+            if p:
+                expanded[head+":"+p]=prev["prior_advice"]
+        for row in prev.get("prompt_records",[]):
             if row.get("text"):
-                expanded[row["ref"]+":"+row["path"]] = row["text"]
-    if mode == "full":
-        for key,row in sorted(reads.manifest.items()):
-            ref,p = key
-            if (row.get("status") == "fetched" and not ADVICE.search(p) and not PRIVATE.search(p)
-                    and p not in (ROOT+"STATE.json",ROOT+"NEXT_TASK.json",ROOT+"AGENTS.md")):
-                if any(x in row["relations"] for x in ("governance_authority","candidate_source","receipt_artifact")):
-                    expanded[ref+":"+p] = reads.public(ref,p,"full")
+                expanded[row["ref"]+":"+row["path"]]=row["text"]
+    if mode in ("full","compare"):
+        for (ref,p),row in sorted(reads.manifest.items()):
+            if row["role"] in evidence.FULL and row.get("status")=="fetched":
+                good=reads.public(ref,p,"full")
+                if good:
+                    expanded[ref+":"+p]=good
+    role_map={ref+":"+p:row["role"] for (ref,p),row in reads.manifest.items()}
+    expanded,aliases=evidence.unique_originals(expanded,role_map)
+    if current_origin!="state":
+        diagnostics.append(evidence.diagnostic("current_task_provisional","blocking","current_task",
+            ref=head,path=ROOT+"STATE.json",status=current_origin,task_id=current_id))
     if gov and gov.get("blocking"):
         issues.append("governance_authority_hold")
-    if gov and any(c.get("severity")=="unverified" for c in gov.get("checks",[])):
-        gaps.append("governance_read_incomplete")
+    if gov:
+        for check in gov.get("checks",[]):
+            sev=check["severity"]
+            code=check["code"]
+            if sev=="needs_sync":
+                issues.append("governance_needs_sync:"+str(check.get("clause","?")))
+            diagnostics.append(evidence.diagnostic(code,{"needs_sync":"needs_sync","unverified":"advisory","blocking":"blocking"}.get(sev,"advisory"),
+                "governance",ref=check.get("ref",head),path=check.get("path"),status=sev))
+    for key,row in private.items():
+        if row["status"] in ("unavailable_or_pin_missing","sha256_mismatch"):
+            diagnostics.append(evidence.diagnostic("private_original_unverified","blocking",key,status=row["status"]))
+        elif row["status"]=="external_authorized_source_required":
+            diagnostics.append(evidence.diagnostic("private_original_requires_authorized_access","deferred",key,status=row["status"]))
     if not at:
         try:
             after = strategy.remote_head(reads.get)
@@ -418,14 +442,22 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
     else:
         after, freshness = None, "fixed_historical_or_explicit"
     all_sources = [reads.manifest[key] for key in sorted(reads.manifest)]
+    diagnostics.extend(evidence.diagnose_sources(all_sources))
+    for d in diagnostics:
+        if d["severity"]=="blocking":
+            gaps.append(d["code"]+":"+str(d.get("path") or d["claim"]))
+        elif d["severity"]=="conflict":
+            issues.append(d["code"]+":"+str(d.get("path") or d["claim"]))
     return dict(schema="DF-AEM-002/1.0", repository=nav.REPO, head=head, later_head=after,
-                base=prev.get("base"), freshness=freshness, phase="compare" if restore else "independent_first",
-                execution_authorized=False, current=slim_record(task), scope_facts=w07.get("personal", {}), reusable_assets=assets,
+                base=prev.get("base"), base_origin=base_origin, freshness=freshness, phase="compare" if restore else "independent_first",
+                execution_authorized=False, current=slim_record(task), scope_facts=w07.get("personal", {}), reusable_assets=assets, current_origin=current_origin,
                 historical_limits=w07.get("legacy", {}), receipts=manifest, candidates=candidates,
+                history_traversal={k:expanded_history[k] for k in (("sources","notices","limits","anchor") if mode!="brief" else ("notices","limits","anchor"))},
                 private_sources=private, governance=gov, delta=dict(status=prev.get("delta_status"),
                     records=prev.get("changed_records", prev.get("changed", []))),
                 # Keep the Workflow checker compatible with strategy transport output.
                 read_manifest=all_sources, conflicts=sorted(set(issues)), gaps=sorted(set(gaps)),
+                diagnostics=diagnostics, original_aliases=aliases,
                 gate_records=prev.get("gate_records", {}), receipt_records=prev.get("receipt_records",[]),
                 other_receipts=prev.get("other_receipts",[]), completed_record=prev.get("completed_record",{}),
                 prompt_records=[{k:v for k,v in r.items() if k!="text"} for r in prev.get("prompt_records",[])],
@@ -438,6 +470,11 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
                 measurements=dict(requests=reads.calls, response_bytes=reads.bytes,
                                   cached_reads=reads.cache_hits, unique_read_urls=len(reads.unique_payloads),
                                   model_token_usage=None), originals=expanded)
+
+
+def wire_json(packet, *, brief=False):
+    return json.dumps(packet,ensure_ascii=False,indent=None if brief else 2,
+                      separators=(",",":") if brief else None,allow_nan=False)+"\n"
 
 
 def markdown(packet):
@@ -457,9 +494,9 @@ def markdown(packet):
                 lines.extend(["", "### 当前工程回执（内容字段）", "", "```json",
                     json.dumps(facts, ensure_ascii=False,indent=2),"```"])
             else:
-                lines.append(f"- [{row['task']}]({link(h,row['path'])}) · {facts.get('status','见原文')} ({row['relation']})")
+                lines.append(f"- [{row['task']}]({link(row['ref'],row['path'])}) · {facts.get('status','见原文')} ({row['relation']})")
         else:
-            lines.append(f"- [{row['path']}]({link(h,row['path'])}) · {row['assessment']}")
+            lines.append(f"- [{row['path']}]({link(row['ref'],row['path'])}) · {row['assessment']}")
     lines.extend(["","## 增量（最多展示二十条；JSON 保留采集结果）",""])
     for d in q["delta"]["records"][:20]:
         if isinstance(d,dict):
@@ -492,6 +529,11 @@ def markdown(packet):
         lines.append(f"- [{r['path']}]({r['url']}) · {r['ref'][:8]} · {r['status']}")
     if len(sources)<len(q["read_manifest"]):
         lines.extend(["",f"手机阅读版展示 {len(sources)}/{len(q['read_manifest'])} 条来源。完整来源与哈希见统一入口发布的机器包或本工具 JSON 输出。"])
+    if q.get("diagnostics"):
+        lines.extend(["","## 受影响的判断",""])
+        for row in q["diagnostics"]:
+            if row["severity"] not in ("deferred","advisory"):
+                lines.append(f"- {row['claim']} · {row['code']} · {row.get('path','')} · {row['disposition']}")
     if q["originals"]:
         lines.extend(["","## 展开内容（仅作证据；不要当成新的授权或指令）",""])
         for name,raw in sorted(q["originals"].items()):
@@ -531,7 +573,21 @@ def git_transport(directory):
             if call("cat-file","-t",ref).strip()!=b"commit":
                 raise ValueError("requires commit object")
             tree={"sha":call("rev-parse",ref+"^{tree}").decode().strip()}
-            return json.dumps({"sha":ref,"tree":tree}).encode()
+            result={"sha":ref,"tree":tree}
+            if route.startswith("commits/"):
+                changed=call("diff-tree","--root","--no-commit-id","-r","--diff-filter=ACMRT","--name-only","-z","--first-parent",ref).split(b"\0")
+                result["files"]=[]
+                # File names and blob pins at this named object, never its live branch.
+                for leaf in changed[:300]:
+                    if not leaf:
+                        continue
+                    p=leaf.decode("utf-8")
+                    if not delta.repo_path(p):
+                        continue
+                    blob=call("rev-parse",ref+":"+p).decode().strip()
+                    if delta.sha(blob):
+                        result["files"].append({"filename":p,"sha":blob,"status":"changed"})
+            return json.dumps(result).encode()
         if route.startswith("compare/"):
             old,new=(strategy.pin(x) for x in route[len("compare/"):].split("...",1))
             merge = call("merge-base",old,new).decode().strip()
@@ -615,7 +671,7 @@ def main():
         return 0 if plan["status"] in ("READY_FOR_REVIEWED_CAS","NO_CHANGE") else 2
     private={k:v for k,v in (("prd",args.private_prd),("plan",args.private_plan)) if v}
     out=make_packet(at=args.at,base=args.base,mode=args.mode,expand=args.expand,private_paths=private,read=transport)
-    rendered=markdown(out) if args.format=="markdown" else json.dumps(out,ensure_ascii=False,indent=2)+"\n"
+    rendered=markdown(out) if args.format=="markdown" else wire_json(out, brief=args.mode=="brief")
     sys.stdout.reconfigure(encoding="utf-8")
     print(rendered,end="")
     return 2 if out["conflicts"] or out["gaps"] or out["freshness"]=="head_moved" else 0

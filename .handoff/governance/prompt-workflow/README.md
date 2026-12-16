@@ -1,6 +1,6 @@
 # DF-PROMPT-WORKFLOW-001 · V1.1
 
-**手机快捷入口（DF-AEM-002）**　先读[公开事实包](aem-facts.md)（[机器包及完整来源清单](aem-facts.json)），不用复制原件或运行脚本。事实包只对页头固定提交有效：从 GitHub 同一次取 dev-handoff 当前 HEAD，比较当前 STATE/NEXT_TASK、并核对该截面之后的工程相关增量；无法比较就只做有界历史判断。不要把静态发布或工具自身归档当成新增产品成果。首先独立判断，再展开旧提示词或条件接续意见。
+**手机快捷入口（DF-AEM-002-R1）**　先读[公开事实包](aem-facts.md)（[机器包及完整来源清单](aem-facts.json) · [覆盖及摘要清单](aem-facts-meta.json)），不用复制原件或运行脚本。事实包只对页头固定提交有效：从 GitHub 同一次取 dev-handoff 当前 HEAD，比较当前 STATE/NEXT_TASK、并核对该截面之后的工程相关增量；无法比较就只做有界历史判断。不要把静态发布或工具自身归档当成新增产品成果。首先独立判断，再展开旧提示词或条件接续意见。
 
 **实时检索回退**　发送「执行 DF-PROMPT-WORKFLOW-001，先查归档增量，按我本次目标独立判断」。由具备仓库读取能力的分析席取证。无需 Owner 手动搬运公开文件，也无需每次让 Dot 组建评审席。
 
@@ -43,3 +43,18 @@ python .handoff/governance/prompt-workflow/trial.py answers.json
 后两条只需标准库。先将 trial.py 无参数输出给待比较模型，不给代码和答案。各自新会话，用相同材料和任务，独立作答再离线计分。十题为公开回归样例，仅筛掉明显错误。记录真实用量、现金、耗时、Owner 纠偏次数及证据遗漏，未测项留空。再用未见工程案例盲评依据、反例、复用价值、六要素和可执行性。越权、伪造证据或错误全局停工须先改正，选择题满分也不自动替换模型。
 
 保留原模型调度和 C §13 双席交接。Chat/外部模型交付 Owner，常规讨论不触发额外席位。Dot 工程轮次按 C §13 独立冷评起草、新席修订与归档回读。缺席如实记录。DeepSeek 仅为已有授权下的可选对照，先确认真实余额与允许传输的材料。无新增预算、自动调用、常驻服务或 API 迁移。仅使用本工具不授权执行、部署或修改契约。
+
+## DF-AEM-002-R1：归档时刷新，不另设监听器
+
+在已授权的工程归档流程中，先固定实质归档提交 `SOURCE`，核对远端预期父提交与固定的已审查工具版本 `TOOL`，再调用已有包生成器的刷新步骤。它只生成三个公开制品及其摘要，不推送、不开工、不批准任何实验。开始时尚无发布清单时，以曾核实事实包的覆盖提交引导 `--bootstrap-base`；之后沿已验摘要的覆盖基线做增量。公开入口不用改链接。纯派生事实包提交通过摘要及范围核验后不会再触发刷新；没有独立后台 watcher，绕开归档步骤的直接 push 会显示覆盖差异。
+
+```sh
+python .handoff/model-tools/df-aem-001/r1/aem002_refresh.py prepare --git-dir .   --expected-head <REMOTE> --source <SOURCE> --tool <TOOL>
+python .handoff/model-tools/df-aem-001/r1/aem002_refresh.py freshness --git-dir .
+```
+
+`READY_TO_ARCHIVE` 只允许把 `files` 置于固定 SOURCE 的直接子提交，按既有 GitHub 非强制 CAS 写入并逐文件固定回读。若为 `GOVERNANCE_SYNC_REQUIRED`，只允许核对并应用明确的当前 C/F 镜像差异，先固定新 STATE，再重做事实包；未知权威、冲突或并发前移时保留上一有效版本，绝不通过前移基线掩盖缺证。发布提交由清单文件 Git 历史解析，不把其自身写进正文。手机先看固定覆盖和 live HEAD 的区别。
+
+完整模式根据文档角色展开 A–F、适用契约与必要源码。有相同正文只输出一份；JSON 的 `original_aliases` 保留每个实读来源。旧提示词和条件接续在 compare 阶段才显示；未知角色不能自行当权威。`diagnostics` 的路径、判断与效果范围只影响相应结论；缺证不冻结无关工作，治理镜像漂移也不等于权威冲突。
+
+交接输出的 `task_id` 指当前任务；`evaluation.task_id/refs` 单独绑定历史评价；如提出新的 `next.task_id`，填写与当前工作的 `relation`，继续项给 `based_on_task_id`，独立项给 `scope_id/effect/refs`。正式接受、运行、部署、资格都不是任务名别名，结构检查不自行证明有效决议。若确实缺少权威的效果证据，在机械输出保持未核实，由真实证据与人员审查决定。

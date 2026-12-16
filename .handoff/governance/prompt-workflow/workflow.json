@@ -79,6 +79,9 @@
     "automatic_model_calls": false,
     "legacy_compatible_entry": ".handoff/model-tools/df-aem-001/r1/strategy.py",
     "public_packet": ".handoff/governance/prompt-workflow/aem-facts.md",
-    "public_packet_kind": "fixed_snapshot_not_live_authority"
+    "public_packet_kind": "verified archive-generated snapshot, review freshness against dev-handoff",
+    "publication_manifest": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+    "publication_step": ".handoff/model-tools/df-aem-001/r1/aem002_refresh.py",
+    "publication_trigger": "run within trusted archive CAS after substantive source/governance/evidence change; no independent watcher"
   }
 }

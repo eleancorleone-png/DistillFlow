@@ -1,0 +1,14 @@
+test_adversarial_role_names_no_governance_suppression (__main__.IndependentCases.test_adversarial_role_names_no_governance_suppression) ... ok
+test_authority_policy_explicit_and_dedup_at_real_snapshot (__main__.IndependentCases.test_authority_policy_explicit_and_dedup_at_real_snapshot) ... ok
+test_diff_state_mirrors_without_touching_historical_f_auth (__main__.IndependentCases.test_diff_state_mirrors_without_touching_historical_f_auth) ... ok
+test_linked_r49_facts_do_not_admit_later_product (__main__.IndependentCases.test_linked_r49_facts_do_not_admit_later_product) ... ok
+test_modified_cutoff_contract_cannot_be_passed_to_model_as_adopted_text (__main__.IndependentCases.test_modified_cutoff_contract_cannot_be_passed_to_model_as_adopted_text) ... ok
+test_private_shape_does_not_transport_source (__main__.IndependentCases.test_private_shape_does_not_transport_source) ... ok
+test_same_named_decision_wrong_id_only_affected_claim (__main__.IndependentCases.test_same_named_decision_wrong_id_only_affected_claim) ... ok
+test_supplemental_stage_failure_preserves_unrelated_receipt (__main__.IndependentCases.test_supplemental_stage_failure_preserves_unrelated_receipt) ... ok
+test_valid_blob_bad_bytes_never_enters_full_originals (__main__.IndependentCases.test_valid_blob_bad_bytes_never_enters_full_originals) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.104s
+
+OK
