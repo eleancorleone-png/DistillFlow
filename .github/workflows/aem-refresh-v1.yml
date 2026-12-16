@@ -1,0 +1,56 @@
+name: Refresh fixed public AEM facts
+on:
+  push:
+    branches: [work/aem-refresh-v1]
+    paths: ['tools/aem_refresh/**', '.github/workflows/aem-refresh-v1.yml']
+permissions: {}
+jobs:
+  prepare-public-facts:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/work/aem-refresh-v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      TOOL: 6f597877308498224ffb74e97264086f1e2ec2f5
+      TOOL_BLOB: 4e14f0e220f7ae42cb6095bb755df686396b3238
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_CONFIG_GLOBAL: /dev/null
+    steps:
+      - name: Generate read-only publication plan against fixed public archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=https://github.com/eleancorleone-png/DistillFlow.git
+          stage="$(mktemp -d)"
+          trap 'rm -rf -- "$stage"' EXIT
+          git init --quiet "$stage/driver"
+          git -C "$stage/driver" -c credential.helper= fetch --quiet --depth=1 --no-tags "$upstream" "$GITHUB_SHA"
+          test "$(git -C "$stage/driver" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          for p in driver.py export.py source-pin.txt; do
+            git -C "$stage/driver" show "FETCH_HEAD:tools/aem_refresh/$p" > "$stage/$p"
+          done
+          SOURCE="$(cat "$stage/source-pin.txt")"
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet --bare "$stage/mirror"
+          git -C "$stage/mirror" remote add origin "$upstream"
+          git -C "$stage/mirror" config remote.origin.promisor true
+          git -C "$stage/mirror" config remote.origin.partialclonefilter blob:none
+          git -C "$stage/mirror" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin refs/heads/dev-handoff:refs/heads/dev-handoff
+          test "$(git -C "$stage/mirror" rev-parse refs/heads/dev-handoff)" = "$SOURCE"
+          test "$(git -C "$stage/mirror" ls-remote --exit-code origin refs/heads/dev-handoff | cut -f1)" = "$SOURCE"
+          if ! git -C "$stage/mirror" cat-file -e "$TOOL^{commit}" 2>/dev/null; then
+            git -C "$stage/mirror" -c credential.helper= fetch --quiet --no-tags --filter=blob:none --depth=1 origin "$TOOL"
+          fi
+          prefix=.handoff/model-tools/df-aem-001/r1
+          test "$(git -C "$stage/mirror" rev-parse "$TOOL:$prefix/aem002_refresh.py")" = "$TOOL_BLOB"
+          mkdir "$stage/exact"
+          git -C "$stage/mirror" archive "$TOOL" "$prefix" | tar -x -C "$stage/exact"
+          exact="$stage/exact/$prefix"
+          rc=0
+          python3 -B -S "$stage/driver.py" "$exact" freshness --git-dir "$stage/mirror" > "$stage/fresh.json" || rc=$?
+          [[ $rc -eq 0 || $rc -eq 2 ]]
+          python3 -B -S -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["observed_head"] == sys.argv[2]; print("AEM_PREPARE_FRESHNESS", v["status"])' "$stage/fresh.json" "$SOURCE"
+          rc=0
+          python3 -B -S "$stage/driver.py" "$exact" prepare --git-dir "$stage/mirror" --expected-head "$SOURCE" --source "$SOURCE" --tool "$TOOL" > "$stage/plan.json" || rc=$?
+          [[ $rc -eq 0 || $rc -eq 2 ]]
+          test "$(git -C "$stage/mirror" ls-remote --exit-code origin refs/heads/dev-handoff | cut -f1)" = "$SOURCE"
+          python3 -B -S "$stage/export.py" "$stage/fresh.json" "$stage/plan.json" "$SOURCE" "$TOOL"
