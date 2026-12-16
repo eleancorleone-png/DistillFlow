@@ -1,0 +1,21 @@
+{
+  "tool": "DistillFlow Windows Role Kit",
+  "version": "0.2.0",
+  "source_base": "752a0b49046f64bb0bdc523a2dae4c8d7ca6dcd1",
+  "files_sha256": {
+    "Initialize-DistillFlowRole.ps1": "41aa0ba8aa8cd5a72a245ea958cd84cf23e8e6b5c9e25574135f98ead317c3f3",
+    "Invoke-DistillFlowDevChecks.ps1": "89482a30a510094ce680a8a5cc08465cd94ebca07d71e437b7d129b0d902e520",
+    "README.md": "e2cd28e986e8af45ab5c3793dda01edc4b7e55e0cdf995dc8920b06114743d0b",
+    "Test-RoleKit.ps1": "5a954360150ca3609603a0acfdb3f4f5bc8b983a5e0fdc01612badfba1006042",
+    "validation-linux.txt": "82ba176f5f55dd7d7676bd1aa94343fce6af7ba205edbee0fb8f4a9af9dfe94a"
+  },
+  "entry": "Initialize-DistillFlowRole.ps1 -Mode Install (defaults to Dev)",
+  "approval": "Preview plus exact local interactive phrase, then existing account creation flow",
+  "test": {
+    "PowerShell": "7.4.13 Linux",
+    "checks_passed": 21,
+    "windows_install_executed": false,
+    "windows_effective_role_admission_proven": false
+  },
+  "boundaries": "No remote or admin broker, elevation, credential export, deployment or trial on original host. No Q01/Q04/R51 dispatch; role namespaces unchanged."
+}
