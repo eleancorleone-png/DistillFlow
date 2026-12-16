@@ -1,0 +1,78 @@
+{
+  "id": "DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057",
+  "status": "SDK_OPT_IN_PROTECTED_PATH_LAB_VERIFIED_NATIVE_ADMISSION_HOLD",
+  "approved_prompt_ref": "64fba0903c4e7333f112084ba75dce9e2aa250db",
+  "parent_product": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+  "protected_authority_baseline": "8d417f094320faf4d58b15ab98b1bf3f4a01acde",
+  "sources": {
+    "distillflow/_ollama.py": {
+      "sha256": "950658f961bbe7ae92618f8908837adda049017dd2d17b17ad2187043d873722",
+      "bytes": 7585
+    },
+    "distillflow/local_inference.py": {
+      "sha256": "901f613dffffb1fb4d337379ceed4dbc9d5988c6748f9e0b8764af28ca59ae49",
+      "bytes": 11374
+    },
+    "distillflow/r42_local_q01.py": {
+      "sha256": "94f0465e22b6bbcfb89ccf303e168c90949a6ef756f72bde9a2b343b0e6c8d2c",
+      "bytes": 12196
+    },
+    "distillflow/r43_external_q01.py": {
+      "sha256": "d2b97b894684270aa8e694ee9b63910ed799c27504208d240883cfd9056293ae",
+      "bytes": 15900
+    },
+    "distillflow/r43_protected_authority.py": {
+      "sha256": "121e1067878d2fe2b38f6f94fb4728aaf24535d1a2b831331d1702407e676772",
+      "bytes": 15063
+    },
+    "distillflow/r57_q01_protected.py": {
+      "sha256": "b56f07a64652688aa2953ef64139fb244bd72e4289427c092e074dd900ef5899",
+      "bytes": 2358
+    },
+    "tests/test_r57_q01_protected.py": {
+      "sha256": "9aa0ab28f4bff6d93ada3d8c0ac84f8377fce33db63b554b849f3eeef3086d7e",
+      "bytes": 10672
+    },
+    "tests/test_r57_root_no_fallback.py": {
+      "sha256": "c9ac6716228b4d8cd68463102474ef8fdc9985610b112f2cf4fbec7dfb26cfbd",
+      "bytes": 1331
+    }
+  },
+  "verification": {
+    "environment": "Linux cloud, synthetic trust inputs and a bounded in-process synchronous fake writer, real SQLite journal",
+    "targeted_collected": 32,
+    "targeted_pass": 27,
+    "inherited_native_windows_OpenSSH_skip": 5,
+    "socket_constructor_calls": 0,
+    "socket_connection_calls": 0,
+    "root_reproduced": true,
+    "legacy_inherited_suite_note": "Separate broad run included one inherited localhost fixture and is not claimed within zero-socket tests.",
+    "cold_review": {
+      "scope": "Independent static source and targeted regression review; final pinned authority, receiver and test hashes matched",
+      "first_failure": "Deadline checked before entry but omitted from final protected transaction",
+      "fixed": "Preserved caller absolute monotonic deadline and earliest expiry; recheck after durable reservation immediately before fixed synchronous writer; expire into UNKNOWN, no writer and no retry"
+    },
+    "pre_change_negative_failure": "Explicit entry absent; R57 independent no-fallback test goes from missing function to passing"
+  },
+  "qualification": {
+    "deployed": false,
+    "live_model_request": false,
+    "qualified": false,
+    "formal_acceptance_delta": 0,
+    "remaining": [
+      "protected independent real role signer and custody",
+      "actual bounded authenticated synchronous transport and exclusive egress",
+      "real protected Windows identity and ancestor/effective permission proof",
+      "exact live trial authority if not already established"
+    ]
+  },
+  "other_lanes": {
+    "q04": "UNCHANGED",
+    "paired_013P1": "UNCHANGED",
+    "r51": "RESUMED_ADMISSION_HOLD_REFERENCE_ONLY",
+    "OD02_used": false,
+    "R55_used": false,
+    "NC05_dispatched": false,
+    "W07_closed": false
+  }
+}
