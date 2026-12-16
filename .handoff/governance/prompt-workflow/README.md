@@ -14,6 +14,8 @@
 
 Owner 指定在原仓以云端 Windows/Linux 完成整套 V1 的开发、集成、验证与打包；原机仅在可安装的最终 V1 候选固定后作落地测试，不得把原机不可用写成开发卡点或提示词前置。照[执行模板 V1.2](prompt-template.md)写明验证范围和不替代的原机证据；旧契约的原机地点限定由[云端等效环境修订](../DF6-CLOUD-FIRST-ENVIRONMENT-001.md)约束：只有证明同一性质才能承认证据。功能与安全判据、当前许可和工作包依赖不变，不采用 P01 草案。
 
+06:21 后，R51 在内的现行研发与中间验证全部接续至 GitHub Actions Windows/Linux；撤销此前的工程暂缓，不恢复原机部署。详见[云端全线接续范围记录](../../checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md)。
+
 ## AEM 只读扩展
 
 在可信 dev-handoff 工作树使用 Python 3.10+，不需付费模型。默认从 GitHub 固定 live HEAD 并在结束时复查；也可从已取得固定对象的可信 Git 镜像读取。先取精简包，按需取全证据；只有对照阶段用 compare。

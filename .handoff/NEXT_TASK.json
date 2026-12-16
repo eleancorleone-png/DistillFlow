@@ -300,5 +300,20 @@
     "lifecycle": "OWNER_DIRECTED_PROJECT_RETIREMENT",
     "followup_authorized_by_this_record": false,
     "automatic_transition": false
+  },
+  "latest_cloud_product_integration": {
+    "task_id": "DF6-W07-V1-CLOUD-INTEGRATION-002",
+    "candidate_commit": "f0fb1593e2859dec32df28a3a24c052cdbcb22e8",
+    "ref": "work/v1-cloud-integration-002",
+    "status": "CLOUD_INSTALLABLE_INTEGRATED_PREVIEW_VERIFIED_NOT_FORMAL_V1",
+    "receipt": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json",
+    "owner_scope": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md",
+    "continuation": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/next-execution-prompt.md",
+    "r51_cloud_engineering": "IN_SCOPE_NO_OWNER_HOST_DEVELOPMENT_GATE",
+    "original_host": "FINAL_COMPLETE_V1_LANDING_TEST_ONLY",
+    "formal_w07_acceptance_delta": 0,
+    "whole_w07_closed": false,
+    "whole_v1_delivered": false,
+    "automatic_formal_transition": false
   }
 }
