@@ -1,0 +1,32 @@
+{
+  "tool": "DistillFlow Dev Native Installer v0.4",
+  "artifact_commit": "6a136ebf30caf306468e7773d97b1633a9e50173",
+  "received_at": "2026-12-17T01:24:07+08:00",
+  "operator_report": {
+    "status": "DEV_NATIVE_SETUP_AND_ACCESS_CHECK_PASS",
+    "raw_process_log_independently_received": false,
+    "scope": "First owner-executed Dev bootstrap and bounded token/workspace probe, as reported by owner."
+  },
+  "read_only_original_windows": {
+    "account_enabled": true,
+    "direct_builtin_users_member": true,
+    "direct_builtin_administrators_member": false,
+    "dev_root_exists": true,
+    "dev_root_reparse_point_observed": false,
+    "runtime_and_workspace_child_inspection": "DENIED_TO_CURRENT_EXECUTOR; inner ACL and live Dev token not independently rechecked",
+    "root_acl_read": "ACCESS_DENIED_TO_CURRENT_EXECUTOR",
+    "first_directory_check": "PowerShell HOME variable collision; discarded destination output; reran read-only using a unique variable."
+  },
+  "result": "OWNER_REPORTED_PROBE_PASS_CONFIRMED_STANDARD_ACCOUNT_ROOT_NOT_DEV_EXECUTOR_ATTACHED",
+  "no_new_dispatch_by_dot": true,
+  "agent_connected_as_dev": false,
+  "native_qualification_or_formal_acceptance": false,
+  "unchanged": [
+    "Q01",
+    "Q04/R55",
+    "R51",
+    "OD02",
+    "W07 acceptance"
+  ],
+  "next": "Bind and observe a legitimate Dev-session executor and run a minimal read-only/temporary workspace smoke under its actual token before claiming autonomous Dev execution. Do not reuse credentials or rerun bootstrap."
+}
