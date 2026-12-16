@@ -1,0 +1,195 @@
+{
+  "task": "DF-AEM-002-R2",
+  "status": "IMPLEMENTED_AND_INDEPENDENTLY_VERIFIED_AT_FIXED_SOURCE_PHONE_PUBLICATION_PENDING_AT_THIS_CUT",
+  "baseline": "68e95dec205806e216e1f3e67f6db1a2056f82ba",
+  "source": "73e4924ae19488536d24190bd20161253413fa99",
+  "scope": "DF-AEM-002-R2 only; no W07 execution, deployment, authority consumption or acceptance",
+  "work": {
+    "defects": {
+      "P0-01": "Three exact OD02 content contradictions now HOLD and block publication; gated state evolution validated with separate immutable evidence and no redispatch.",
+      "P0-02": "Real R1 published versus live 2 to 0 failure reproduced; fixed 2 to 2, with pinned receipt obligations and positive/negative release tests.",
+      "P1-01": "R49 actual objective history now exposes current plus three prior related receipt excerpts, while mixed guidance and original comparisons remain staged."
+    },
+    "formal_effects_changed": false,
+    "deployment_changed": false,
+    "source_commit_readback_blobs": 25
+  },
+  "verification": {
+    "new_and_affected_unit_workflow": 129,
+    "independent_cases": 14,
+    "preserved_independent_cases": 9,
+    "fixed_historical_slices": 5,
+    "r2_historical_assertions": 111,
+    "retained_r1_assertions": 94,
+    "retained_original_assertions": 82,
+    "cold_wider_tool_suite_passed": 251,
+    "cold_workflow_suite_passed": 46,
+    "cold_wider_counts_overlap_main_counts": true,
+    "r49_repeat_byte_exact": true,
+    "r49_full_fixed_sources_independently_rehashed": 38,
+    "r49_only_indexed": 9,
+    "r49_optional_unavailable": 2,
+    "formal_trial_executed": false
+  },
+  "engineering_failures_corrected": [
+    "Role state false promotions and R49 wrong authorization ID were caught in independent overlays.",
+    "An independent negative nonproduct disposition could erroneously clear a pending receipt; fixed by binding actual positive verification and exact receipt evidence.",
+    "A legal admission then dispatch showed stale unused gate after source reconciliation; the gate now reflects reported consumption and forbids redispatch.",
+    "Response timing from partial Git mirror produced transient missing historic blobs during initial runs. Fixed object resolution was warmed; only final verified runs were counted."
+  ],
+  "efficiency": {
+    "r49_full": {
+      "before": {
+        "read_requests": 45,
+        "payload_bytes": 256409,
+        "cli_elapsed_s": 0.3466,
+        "source_count": 38,
+        "json_bytes": 157563,
+        "markdown_bytes": 94953,
+        "repeated_delivery_original_bytes": 0,
+        "original_bodies": 13,
+        "model_tokens": null,
+        "objective_receipts": 0,
+        "pending_receipts_shown": 0
+      },
+      "after": {
+        "read_requests": 47,
+        "payload_bytes": 256409,
+        "cli_elapsed_s": 0.3849,
+        "source_count": 38,
+        "json_bytes": 171418,
+        "markdown_bytes": 106814,
+        "repeated_delivery_original_bytes": 0,
+        "original_bodies": 12,
+        "model_tokens": null,
+        "objective_receipts": 4,
+        "pending_receipts_shown": 0
+      }
+    },
+    "r1_live_recollection": {
+      "before": {
+        "read_requests": 54,
+        "payload_bytes": 439686,
+        "cli_elapsed_s": 0.2721,
+        "source_count": 42,
+        "json_bytes": 61565,
+        "markdown_bytes": 16055,
+        "repeated_delivery_original_bytes": 0,
+        "original_bodies": 0,
+        "model_tokens": null,
+        "objective_receipts": 0,
+        "pending_receipts_shown": 0
+      },
+      "after": {
+        "read_requests": 56,
+        "payload_bytes": 449172,
+        "cli_elapsed_s": 0.3235,
+        "source_count": 44,
+        "json_bytes": 68089,
+        "markdown_bytes": 19287,
+        "repeated_delivery_original_bytes": 0,
+        "original_bodies": 0,
+        "model_tokens": null,
+        "objective_receipts": 1,
+        "pending_receipts_shown": 2
+      }
+    },
+    "cost_note": "Measured UTF-8 output and tool reads only; local process timing depends on mirror/cache. Model tokens, billing, app quota and live phone benchmark are unmeasured."
+  },
+  "artifacts": {
+    "r49_cutoff": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+    "r49_experiment": {
+      "facts.md": {
+        "bytes": 106814,
+        "sha256": "6a3dc5bc0d7a069a48a2479491f71e3fd3305fe191abf30bce5bb58301f2c5fd"
+      },
+      "facts.json": {
+        "bytes": 171418,
+        "sha256": "16b0653d322d7042898d44c8b14d815a8aa3695e59c8bb41f8327572706d7fff"
+      }
+    },
+    "r49_source_manifest": "r49-experiment/manifest.json"
+  },
+  "resources": {
+    "requested_model": "gpt-6.3-astra",
+    "requested_effort": "xhigh",
+    "actual_execution_model_and_quota": "UNVERIFIED",
+    "native_agents_engineering_and_cold": 4,
+    "paid_calls": 0,
+    "codex_calls": 0,
+    "work_calls": 0,
+    "webhooks": 0,
+    "public_safe_archive": "GitHub connector fixed Git blobs and non-forced ref change; AEM preserved for archive evidence and publication."
+  },
+  "lifecycle": {
+    "dimensions": [
+      "instruction",
+      "inheritance",
+      "efficiency",
+      "independent_resolution",
+      "coordination",
+      "source_quality",
+      "evidence",
+      "continuity"
+    ],
+    "self": {
+      "scores": [
+        9,
+        9,
+        8,
+        9,
+        9,
+        8,
+        9,
+        9
+      ],
+      "total": 87.5,
+      "basis": [
+        "three bounded goals, W07 unaffected",
+        "R1 and original suites reused",
+        "three confirmed issues corrected; code growth bounded",
+        "diagnosed real replay and scope evolution",
+        "three implementation seats combined and independent blockers corrected",
+        "focused modules, early wrong clearance and stale flags required revision",
+        "source and outcome differentiated; immutable evidence and sampled cuts",
+        "kept progressing through tooling and regression failures"
+      ]
+    },
+    "independent": {
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9
+      ],
+      "total": 88.75,
+      "basis": "Pinned source inspection, 14 independent reactive cases, independent replay and 38 exact fixed input verifications; review found and rechecked stale state and false clearances."
+    },
+    "prior_cold_scores": {
+      "DF-AEM-002-R1": 87.5,
+      "DF-AEM-002": 87.5
+    },
+    "decision": "CONTINUE",
+    "B_triggered": false
+  },
+  "boundary": {
+    "Q01": "FROZEN",
+    "R51": "WAITING_ADMIN_AND_REAL_QUALIFICATION",
+    "OD02": "UNUSED",
+    "Q04": "HISTORICAL_UNKNOWN_HOLD",
+    "W07_formal_acceptance_delta": 0,
+    "W08": false,
+    "E03": false,
+    "L2": false
+  },
+  "prompt_e14": "Three independently reproduced counterexamples set a good stop condition. Unfinished reconciliation is a distinct fact; treating publication or duplicate assertions as review would defeat the goal.",
+  "mobile": {
+    "status": "phone_publication_pending_at_this_cut",
+    "stable_entry_path": ".handoff/governance/prompt-workflow/aem-facts.md"
+  },
+  "handoff": "Only conditional W07 product continuation. Do not reopen AEM without a new material evidence defect; no W07 action without a valid actual trigger."
+}
