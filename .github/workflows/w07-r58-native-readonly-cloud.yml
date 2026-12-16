@@ -1,0 +1,75 @@
+name: R58 native read-only cloud proof
+on:
+  push:
+    branches: [work/w07-r58-native-readonly-cloud-004]
+    paths: ['tools/r58_cloud/**', '.github/workflows/w07-r58-native-readonly-cloud.yml']
+permissions: {}
+env:
+  R58_REF: 12204509824ddd79dac4d32fecbc296b570e2a07
+  R58_DIR: .handoff/checkpoints/DF6-W07-Q01-R51-READONLY-VERIFIER-058
+  Q01_PE_SHA256: 28c00e5ef9b4d602d7fb8eecf01cfec750801df2c41f339e9b006391ac8e2cc8
+  R51_PE_SHA256: c339dce2d7f70fe73d22b15384fd9bf40c1ee62ea730c97b3642f5bc2a9e1001
+jobs:
+  pinned-rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ZIG_TARBALL_SHA256: 24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c
+      ZIG_TARBALL: https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
+    steps:
+      - name: Reproduce both stock executables and check against archived PE identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          trap 'rm -rf -- "$stage"' EXIT
+          git init --quiet "$stage/src"
+          git -C "$stage/src" -c credential.helper= fetch --quiet --depth=1 --no-tags https://github.com/eleancorleone-png/DistillFlow.git "$R58_REF"
+          test "$(git -C "$stage/src" rev-parse FETCH_HEAD)" = "$R58_REF"
+          mkdir "$stage/build" "$stage/compiler"
+          for file in verify.c verifier.manifest verifier.rc build.sh verify_pe.py; do
+            git -C "$stage/src" show "$R58_REF:$R58_DIR/$file" > "$stage/build/$file"
+          done
+          curl --proto '=https' --max-time 150 --fail --silent --show-error "$ZIG_TARBALL" -o "$stage/zig.tar.xz"
+          printf '%s  %s\n' "$ZIG_TARBALL_SHA256" "$stage/zig.tar.xz" | sha256sum -c -
+          tar -xJf "$stage/zig.tar.xz" -C "$stage/compiler" --strip-components=1
+          cd "$stage/build"
+          sha256sum verify.c build.sh verifier.manifest verifier.rc verify_pe.py
+          ZIG="$stage/compiler/zig" sh build.sh
+          printf '%s  %s\n%s  %s\n' "$Q01_PE_SHA256" DistillFlow-Q01-Review.exe "$R51_PE_SHA256" DistillFlow-R51-Review.exe | sha256sum -c -
+          python3 -B -S verify_pe.py DistillFlow-Q01-Review.exe DistillFlow-R51-Review.exe
+
+  windows-stock:
+    needs: pinned-rebuild
+    runs-on: windows-2022
+    timeout-minutes: 14
+    steps:
+      - name: Fetch exact workflow source and separately pinned historical verifier executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=1 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git -c credential.helper= fetch --quiet --no-tags --depth=1 https://github.com/eleancorleone-png/DistillFlow.git "$R58_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$R58_REF"
+          mkdir stock
+          for profile in Q01 R51; do
+            p="DistillFlow-$profile-Review.exe"
+            git show "$R58_REF:$R58_DIR/$p" > "stock/$p"
+          done
+          (cd stock; printf '%s  %s\n%s  %s\n' "$Q01_PE_SHA256" DistillFlow-Q01-Review.exe "$R51_PE_SHA256" DistillFlow-R51-Review.exe | sha256sum -c -)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Stock verifier in real Windows ordinary-user console
+        shell: pwsh
+        env:
+          DISTILLFLOW_R58_NATIVE_TEST: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+          ./tools/r58_cloud/run_r58_ordinary.ps1 -PythonExe $pythonExe -StockDir (Get-Item -LiteralPath ./stock).FullName
