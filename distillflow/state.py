@@ -348,6 +348,34 @@ class State:
         self._check(session,'read')
         return row[0]
 
+    @_state_locked
+    def _workspace_metadata(self, session, selected_command):
+        """Read one synthetic project revision and, optionally, an exact own flag."""
+        if self.restricted or self._closed:
+            self.authority._record(session, 'read', 'denied', reason='workspace_unavailable')
+            raise StateError('denied')
+        if selected_command is None:
+            return self.revision(session), None
+        if (type(selected_command) is not str or len(selected_command) > 256
+                or not selected_command.strip() or chr(0) in selected_command):
+            raise StateError('workspace_command_id')
+        try:
+            if len(selected_command.encode('utf-8', errors='strict')) > 256:
+                raise StateError('workspace_command_id')
+        except UnicodeEncodeError:
+            raise StateError('workspace_command_id') from None
+        self._check(session, 'read')
+        row = self._db.execute(
+            'SELECT p.revision, EXISTS (SELECT 1 FROM command AS c '
+            'WHERE c.project=p.id AND c.principal=? AND c.id=?) '
+            'FROM project AS p WHERE p.id=?',
+            (session.principal_id, selected_command, session.project_id),
+        ).fetchone()
+        if row is None:
+            raise StateError('denied')
+        self._check(session, 'read')
+        return row[0], bool(row[1])
+
     def submit(self, session, command, *, fault=None):
         """CAS + idempotence + three ledgers. Synthetic records never grant authority.
 

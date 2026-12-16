@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.7.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.8.0"
 
 
 def need(ok, code):
@@ -189,6 +189,10 @@ def main(evidence, sid, pin, inputs, scratch, commit):
     evidence["installed_w10_local_asset"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w10.py", installed, cwd=scratch),
         "INSTALLED_W10_LOCAL_ASSET", "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS")
+    evidence["phase"] = "installed-w12-workspace-metadata"
+    evidence["installed_w12_metadata"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_w12.py", installed, scratch, cwd=scratch),
+        "INSTALLED_W12_METADATA", "INSTALLED_W12_METADATA_PROJECTION_PASS")
     evidence["phase"] = "complete"
     evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
 

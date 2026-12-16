@@ -99,7 +99,7 @@ try {
     $testProfile = Join-Path $scratch 'profile'
     $null = New-Item -Path $testProfile -ItemType Directory
     $tester = 'test_personal_cloud_standard_user.py'
-    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', $tester)) {
+    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', $tester)) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
     }
 
@@ -168,7 +168,8 @@ try {
         $result['installed_w08_restart']['status'] -cne 'INSTALLED_SYNTHETIC_RESTART_PASS' -or
         $result['installed_w09_handoff']['status'] -cne 'INSTALLED_W09_SYNTHETIC_HANDOFF_PASS' -or
         $result['installed_w11_review']['status'] -cne 'INSTALLED_W11_SYNTHETIC_REVIEW_PASS' -or
-        $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS') {
+        $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS' -or
+        $result['installed_w12_metadata']['status'] -cne 'INSTALLED_W12_METADATA_PROJECTION_PASS') {
         throw 'Credentialed test HOLD; see result phase.'
     }
 }
