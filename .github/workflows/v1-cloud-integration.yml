@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/v1-cloud-edit-transaction-003]
+    branches: [work/v1-cloud-product-unblock-005]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:

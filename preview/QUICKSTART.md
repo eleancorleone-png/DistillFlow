@@ -73,3 +73,17 @@ py -3 -I -B -S "$Bundle\preview\launch.py" fixture-status `
 ```
 
 回读 `VERIFIED` 仍应是 `release: false`。副本不会部署到原目录。如果结果不明，保留同一事务目录，先只读回查；`fixture-recover` 只能用相同事务和意图摘要恢复隔离副本，不能重复应用或跑测试。不要删除、搬移或克隆事务后重新执行。
+
+
+## 5. Windows/Linux：离线审阅一份已归档的应用回执
+
+`rt-review` 只核对同一次应用发生的六份已暂存证据与另行保留的 SHA-256 清单，不生成回执、不发请求、不触发重试。先验证安装包的外部摘要。普通用户准备两个绝对本地路径：一个放归档文件，另一个是归档目录外的 JSON 摘要映射。两者都在安装目录外，置于你控制的专用目录；确保审阅期间不修改。Windows 仅接受固定本地磁盘，Linux 仅接受可识别的本地文件系统；不接受链接、重解析路径或盘符映射。不要对未核验的文件重新计算摘要来让它通过。
+
+```text
+python -I -B -S <安装位置>/preview/launch.py rt-review --bundle-dir <暂存目录绝对路径> --pins <独立保留的摘要JSON绝对路径>
+```
+
+摘要映射的六个文件名为 `approved.json`、`receiver.json`、`capture.json`、`request.raw.json`、`provider.raw.json`、`result.json`。结果由标准输出返回：正常结束为 `OBSERVED_TERMINAL_STOP`（退出 0），受限结束为 `OBSERVED_TERMINAL_LIMITED`（3），缺件、格式不符或不能证明为同一次发生为 `UNKNOWN`（1）；不安全的路径、参数、安装源校验不符退出 2。匹配只说明当前提供的有限材料相符；`pin_provenance` 仍是 `NOT_VERIFIED`，不授予运行、发布、跨项目使用或正式验收资格，不认证独立来源、原生丢失、物理 token 或实际账单。它依赖可信稳定的暂存目录，不是抗竞态的文件隔离方案。
+
+
+本包包含 W08 的隔离合成发布与撤销组件，供 GitHub Actions 对已安装包做限域内部演示。它不开放真实共享记忆命令，不保存正式公共目录，不访问其他项目。常规用户只可用已公开的安装包命令。

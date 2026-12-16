@@ -99,7 +99,7 @@ try {
     $testProfile = Join-Path $scratch 'profile'
     $null = New-Item -Path $testProfile -ItemType Directory
     $tester = 'test_personal_cloud_standard_user.py'
-    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', $tester)) {
+    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', $tester)) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
     }
 
@@ -162,7 +162,9 @@ try {
         $result['token']['builtin_administrators_sid_present'] -or
         $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
         $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
-        $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS') {
+        $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
+        $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
+        $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS') {
         throw 'Credentialed test HOLD; see result phase.'
     }
 }

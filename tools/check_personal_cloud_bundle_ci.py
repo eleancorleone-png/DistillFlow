@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.3.0"
+LABEL = "distillflow-personal-cloud@0.4.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -57,6 +57,8 @@ def checked_bodies(raw, pin):
     manifest, bodies = installer.verify(raw, pin)
     need(manifest["id"] + "@" + manifest["version"] == LABEL, "unexpected package label")
     required = {
+        "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
+        "distillflow/fixture_shared_memory.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py",
@@ -119,6 +121,20 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    rt = run_python(
+        TOOLS / "check_personal_cloud_rt_review.py",
+        (installed, root, os.environ["GITHUB_SHA"], pin), cwd=root, isolated=True, capture=True,
+    )
+    rt_receipt = json.loads(rt.stdout)
+    need(rt_receipt["status"] == "INSTALLED_RT_REVIEW_PASS" and
+         rt_receipt["linux_nonroot"] is True and rt_receipt["bundle_sha256"] == pin,
+         "Linux installed RT review did not pass")
+    print(rt.stdout, end="")
+    w08 = run_python(TOOLS / "check_personal_cloud_w08.py", (installed, root),
+                     cwd=root, isolated=True, capture=True)
+    need(json.loads(w08.stdout)["status"] == "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS",
+         "Linux synthetic publication did not pass")
+    print(w08.stdout, end="")
     print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
                       "bytes": len(first), "files": len(bodies),
                       "clean_builds_equal": True, "installer_verified": True,

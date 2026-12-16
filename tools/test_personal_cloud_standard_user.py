@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.3.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.4.0"
 
 
 def need(ok, code):
@@ -155,6 +155,18 @@ def main(evidence, sid, pin, inputs, scratch, commit):
         python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
                installed, scratch, commit, pin, cwd=scratch),
         "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
+    evidence["phase"] = "installed-rt-review"
+    evidence["installed_rt_review"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_rt_review.py",
+               installed, scratch, commit, pin, cwd=scratch),
+        "INSTALLED_RT_REVIEW", "INSTALLED_RT_REVIEW_PASS")
+    need(evidence["installed_rt_review"]["bundle_sha256"] == pin and
+         evidence["installed_rt_review"]["ordinary_windows_token_proof"] == "OUTER_INSTALL_HARNESS",
+         "INSTALLED_RT_REVIEW_BINDING_FAILED")
+    evidence["phase"] = "installed-w08-synthetic"
+    evidence["installed_w08_synthetic"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_w08.py", installed, scratch, cwd=scratch),
+        "INSTALLED_W08_SYNTHETIC", "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS")
     evidence["phase"] = "complete"
     evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
 

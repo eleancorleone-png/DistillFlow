@@ -1,4 +1,4 @@
-"""DistillFlow offline FILE, preview and fixed public trial in a verified bundle."""
+"""DistillFlow offline preview, fixed public trial and receipt review in a verified bundle."""
 
 import argparse
 import json
@@ -30,6 +30,8 @@ init = "distillflow/__init__.py"
 preview = "distillflow/edit_cli.py"
 prepare = "distillflow/personal_prepare_cli.py"
 fixture = "distillflow/personal_fixture_cli.py"
+rt_review = "distillflow/personal_rt_coverage_cli.py"
+rt_assessor = "distillflow/personal_rt_coverage.py"
 fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover")
 oid = re.compile(r"[0-9a-f]{40}")
 module_name = re.compile(r"distillflow/(?:[A-Za-z_][A-Za-z0-9_]*/)*[A-Za-z_][A-Za-z0-9_]*\.py")
@@ -76,7 +78,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, fixture, "distillflow/patch_transaction.py",
+    modules = {init, preview, prepare, fixture, rt_review, rt_assessor, "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
@@ -111,7 +113,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare") + fixture_actions:
+    if action not in ("preview", "prepare", "rt-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -135,12 +137,18 @@ elif action == "prepare":
     from distillflow import personal_prepare_cli as selected
     expected = prepare
     args = sys.argv[3:]
+elif action == "rt-review":
+    from distillflow import personal_rt_coverage_cli as selected
+    expected = rt_review
+    args = sys.argv[3:]
 else:
     from distillflow import personal_fixture_cli as selected
     expected = fixture
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
+if action == "rt-review":
+    raise SystemExit(selected.main(args, installed_root=root))
 raise SystemExit(selected.main(args))
 """
 
@@ -182,6 +190,9 @@ def main(argv=None):
     prepare.add_argument("--task", required=True)
     prepare.add_argument("--work", required=True, type=_absolute_path)
     prepare.add_argument("--approve-local-snapshot", action="store_true", required=True)
+    rt = verbs.add_parser("rt-review", allow_abbrev=False)
+    rt.add_argument("--bundle-dir", required=True)
+    rt.add_argument("--pins", required=True)
     for verb in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
         fixture = verbs.add_parser(verb, allow_abbrev=False)
         fixture.add_argument("--root", required=True, type=_absolute_path)
@@ -200,8 +211,10 @@ def main(argv=None):
             fixture.add_argument("--intent-sha256", required=True, type=_pin)
     raw = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(raw)
-    if os.name != "nt" or sys.version_info < (3, 11):
-        parser.error("offline FILE commands require Windows with Python 3.11 or newer")
+    if sys.version_info < (3, 11):
+        parser.error("offline commands require Python 3.11 or newer")
+    if os.name != "nt" and not (args.action == "rt-review" and sys.platform.startswith("linux")):
+        parser.error("offline FILE and trial commands require Windows; rt-review also supports Linux")
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         parser.error("start this launcher with Python -I -B -S")
 
@@ -209,8 +222,8 @@ def main(argv=None):
         forwarded = ["--spec", args.spec, "--manifest-sha256", args.manifest_sha256,
                      "--out", args.out]
     else:
-        # Intake and trial parsers reject repeated approval fields. Preserve
-        # their raw spelling instead of collapsing duplicate values.
+        # Intake and trial parsers reject duplicate fields, as does RT review.
+        # Preserve raw spelling instead of collapsing repeated values.
         forwarded = raw[1:]
     root = Path(__file__).resolve().parent.parent
     try:
