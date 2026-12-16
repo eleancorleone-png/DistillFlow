@@ -1,0 +1,56 @@
+{
+  "id": "DF6-W07-PERSONAL-PROTECTED-INTEGRATION-056",
+  "status": "THREE_SOFTWARE_CANDIDATES_TESTED_NATIVE_ADMISSION_HOLD",
+  "prompt_ref": "94c87868daf2ebc54321a61a4ac7694c740cc757",
+  "product_input_evidence_ref": "9935b30c5e75649ca61feb4acb6ee53045d2dc1f",
+  "windows_role_preparation_ref": "636e7dfaaaa271f23241a1f622150bb137467415",
+  "r51_original_host_readback_ref": "3f0c4ce42d4ed9033afac310847a2b956c4caa47",
+  "execution": {
+    "q01": {
+      "status": "LAB_CANDIDATE_NOT_DEPLOYED",
+      "root_linux_pass": 39,
+      "root_linux_skip": 24,
+      "new_only_pass": 9,
+      "remaining": [
+        "actual exclusive protected model egress",
+        "authenticated exact observer READY and custody",
+        "same protected store and effective token/ancestor controls",
+        "actual synchronous deadline-respecting writer",
+        "new exact dispatch authority if not already established"
+      ]
+    },
+    "q04": {
+      "status": "LAB_CANDIDATE_NOT_DEPLOYED_OR_ADOPTED",
+      "root_linux_pass": 30,
+      "new_only_pass": 9,
+      "remaining": [
+        "authentic independently retained E/K/W and new current cut",
+        "independent protected controller, clock, continuity and effective Windows rights",
+        "actual no-business-effect trial only on R55 admission and separate adoption"
+      ]
+    },
+    "ledger": {
+      "status": "OFFLINE_STRUCTURE_ONLY",
+      "cloud_detached_lab_pass": 13,
+      "comparison_eligible": false,
+      "remaining": [
+        "independent complete paired preregistration and physical observation",
+        "source revision ACL and event evidence",
+        "same-scope real collector provenance, freshness, completeness and paired scope"
+      ]
+    },
+    "r51": {
+      "status": "RESUMED_ADMISSION_HOLD",
+      "protected_originals_independently_read": false,
+      "listener_started": false,
+      "od02_consumed": false
+    }
+  },
+  "R55_used": false,
+  "NC05_dispatched": false,
+  "formal_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "W08": false,
+  "E03": false,
+  "L2": false
+}
