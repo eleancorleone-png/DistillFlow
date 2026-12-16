@@ -60,6 +60,12 @@ if sys.argv[2] == "diagnose":
         if not isinstance(items, list):
             continue
         for item in items[:80]:
+            if isinstance(item, str):
+                if re.fullmatch(r"[A-Za-z0-9_./# :+-]{1,300}", item):
+                    print("AEM_DIAGNOSTIC", name, json.dumps({"safe_gap":item}, ensure_ascii=True))
+                else:
+                    print("AEM_DIAGNOSTIC", name, json.dumps({"nonpublic_or_unbounded_gap": True}))
+                continue
             if not isinstance(item, dict):
                 continue
             out = {k: v for k,v in item.items()
