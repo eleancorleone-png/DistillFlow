@@ -6,16 +6,19 @@ Only accepting the public example prevents accidental use as a data export path.
 """
 from dataclasses import asdict
 import re
+from uuid import uuid4
 
 from .channels import AdapterCapability, RouteApproval, RouteRequest, SyntheticEndpoint, SyntheticRoute
 from .contracts import Command, SyntheticRequest
 from .intent import Source, render_intent
-from .state import FixtureAuthority, Session, State, canonical, digest
+from .state import FixtureAuthority, Session, State, StateError, canonical, digest
 
 PUBLIC_SAMPLE = b"Goal: Continue the synthetic handoff.\n"
 PROFILE = "W09-SAME-PROJECT-SYNTHETIC/1"
 NAME = re.compile(r"fixture-[a-z0-9][a-z0-9-]{0,48}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
+CLAIM = re.compile(r"[0-9a-f]{32}\Z")
+_CLAIM_SCOPE = ("stage_sha256", "approval_sha256", "endpoint_sha256")
 
 
 class HandoffDenied(ValueError):
@@ -71,9 +74,9 @@ def _request(state, actor, task, body):
     raw = state.read_artifact(actor, body["source_artifact"])
     _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
     render = render_intent(Source.capture(task, raw), representation="json", limit=8192)
-    _check(bool(render.data) and digest(render.data) == body.get("intent_sha256"), "FIXTURE_INTENT")
+    _check(bool(render.payload) and digest(render.payload) == body.get("intent_sha256"), "FIXTURE_INTENT")
     request = RouteRequest(actor.project_id, task, body["source_sha256"],
-                           SyntheticRequest("1", task, render.data.decode("utf-8")), 0)
+                           SyntheticRequest("1", task, render.payload.decode("utf-8")), 0)
     _check(request.binding() == body.get("destination_request"), "FIXTURE_REQUEST")
     return request
 
@@ -89,12 +92,12 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
         raw = state.read_artifact(actor, source_artifact)
         _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
         intent = render_intent(Source.capture(task_id, raw), representation="json", limit=8192)
-        _check(bool(intent.data), "FIXTURE_INTENT")
+        _check(bool(intent.payload), "FIXTURE_INTENT")
         request = RouteRequest(actor.project_id, task_id, source_sha256,
-                               SyntheticRequest("1", task_id, intent.data.decode("utf-8")), 0)
+                               SyntheticRequest("1", task_id, intent.payload.decode("utf-8")), 0)
         body = dict(profile=PROFILE, project_id=actor.project_id, principal_id=actor.principal_id,
                     task_id=task_id, source_artifact=source_artifact, source_sha256=source_sha256,
-                    intent_sha256=digest(intent.data), source_adapter=source.binding(),
+                    intent_sha256=digest(intent.payload), source_adapter=source.binding(),
                     destination_adapter=destination.binding(), source_model=source.model_id,
                     destination_model=destination.model_id, destination_request=request.binding())
         prior = _record(state, actor, task_id, "stage")
@@ -112,9 +115,12 @@ def _open(state, actor, task, expected_stage_sha256):
     claim = _record(state, actor, task, "claim")
     result = _record(state, actor, task, "result")
     if claim is not None:
-        _check(claim.get("stage_sha256") == expected_stage_sha256
-               and type(claim.get("approval_sha256")) is str
-               and HASH.fullmatch(claim["approval_sha256"]), "FIXTURE_CLAIM_BINDING")
+        _check(set(claim) == {*_CLAIM_SCOPE, "contender"}
+               and claim.get("stage_sha256") == expected_stage_sha256
+               and all(type(claim.get(k)) is str and HASH.fullmatch(claim[k])
+                       for k in _CLAIM_SCOPE)
+               and type(claim.get("contender")) is str and CLAIM.fullmatch(claim["contender"]),
+               "FIXTURE_CLAIM_BINDING")
     if result is not None:
         _check(claim is not None and result.get("claim_sha256") == digest(canonical(claim))
                and result.get("request_sha256") == request.binding()
@@ -150,14 +156,30 @@ def continue_fixture(state, actor, *, task_id, expected_stage_sha256, endpoint, 
                and approval.adapter_bindings == (binding,)
                and approval.policy_revision == SyntheticRoute.POLICY_REVISION
                and approval.limit_units == 0, "FIXTURE_APPROVAL_BINDING")
-        claim = dict(stage_sha256=expected_stage_sha256, approval_sha256=digest(canonical(asdict(approval))),
+        scope = dict(stage_sha256=expected_stage_sha256, approval_sha256=digest(canonical(asdict(approval))),
                      endpoint_sha256=binding)
-        if prior is not None:
-            _check(prior == claim, "FIXTURE_CLAIM_CONFLICT")
+
+        def replay(prior, result):
+            _check(all(prior[k] == scope[k] for k in _CLAIM_SCOPE), "FIXTURE_CLAIM_CONFLICT")
             return result if result is not None else dict(status="HOLD_NO_REPLAY", synthetic_only=True,
                                                          release=False)
+
+        if prior is not None:
+            return replay(prior, result)
         _check(approval.valid_from <= now < approval.expires_at, "FIXTURE_APPROVAL_TIME")
-        _write(state, actor, task_id, "claim", claim)
+        # State.submit's exact idempotent replay is a successful operation,
+        # not evidence this caller won a claim. Distinct contender payloads
+        # under one W02 command ID cannot both commit or produce that replay.
+        claim = dict(scope, contender=uuid4().hex)
+        try:
+            _write(state, actor, task_id, "claim", claim)
+        except StateError as exc:
+            if str(exc) not in {"command_conflict", "cas_conflict", "continuity_unconfirmed"}:
+                raise
+            _, _, competing, known = _open(state, actor, task_id, expected_stage_sha256)
+            if competing is None:
+                raise
+            return replay(competing, known)
         receipt = SyntheticRoute(request, (endpoint,)).evaluate(
             approval, now, channel_id=endpoint.capability.channel_id).receipt
         if (receipt is None or receipt.outcome != "fixture_success" or receipt.result is None

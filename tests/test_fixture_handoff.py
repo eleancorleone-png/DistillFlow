@@ -144,3 +144,41 @@ class W09SyntheticHandoff(unittest.TestCase):
         self.authority.set_grant(self.actor, read=False, write=False)
         with self.assertRaises(StateError):
             status(self.db, self.actor, **self.args(staged))
+
+    def test_distinct_fixture_oracles_cannot_both_evaluate_an_idempotent_claim(self):
+        staged = self.suspend()
+        mark = self.db._water()
+        other_authority = FixtureAuthority()
+        other_authority.set_grant(self.actor, read=True, write=True)
+        # Synthetic fixture only: independently instantiate the same trusted
+        # writer facts. This is not W02 failover/takeover or production setup.
+        self.assertEqual(other_authority.bootstrap(self.path, self.db.lineage), self.db.generation)
+        other_authority.advance(0, mark)
+        other = State(self.path, other_authority)
+        original_submit = State.submit
+        original_evaluate = SyntheticEndpoint._evaluate
+        competing = []
+
+        def interleave(state, actor, command, **options):
+            if state is self.db and command.command_id.endswith(":claim") and not competing:
+                # Both readers have already seen the same staged, unclaimed
+                # task. Pause the contender after its CAS command is built.
+                competing.append(continue_fixture(
+                    other, self.actor, **self.args(staged), endpoint=self.endpoint,
+                    approval=self.approval(staged), now=5))
+                # Provide the refreshed fixture waterline. The loser now submits
+                # its already-built command. Identical command payload would
+                # receive W02's exact idempotent response and evaluate twice.
+                self.authority.advance(mark, other._water())
+            return original_submit(state, actor, command, **options)
+
+        try:
+            with patch.object(State, "submit", autospec=True, side_effect=interleave), patch.object(
+                    SyntheticEndpoint, "_evaluate", autospec=True, side_effect=original_evaluate) as calls:
+                competing_result = self.run_fixture(staged)
+                calls.assert_called_once()
+            self.assertEqual(len(competing), 1)
+            self.assertEqual(competing_result, competing[0])
+            self.assertEqual(competing_result["status"], "FIXTURE_CONTINUED")
+        finally:
+            other.close()
