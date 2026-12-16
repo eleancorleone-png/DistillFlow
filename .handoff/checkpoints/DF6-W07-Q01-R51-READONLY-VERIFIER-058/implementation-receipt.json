@@ -1,0 +1,31 @@
+{
+  "task": "DF6-W07-Q01-R51-READONLY-VERIFIER-058",
+  "prompt": "39e78dd9e046d9201ccbbf56af6c3b47484950cf",
+  "status": "TWO_OFFLINE_WIN64_BINARIES_BUILT_STATIC_CHECKED_NO_NATIVE_RUN",
+  "verified": {
+    "portable_exact_c_policy_cases": {
+      "q01": 9,
+      "r51": 9
+    },
+    "native_pe_profiles": 2,
+    "source_independent_static_checks": 7,
+    "zig_release_sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c"
+  },
+  "bin_sha256": {
+    "q01": "28c00e5ef9b4d602d7fb8eecf01cfec750801df2c41f339e9b006391ac8e2cc8",
+    "r51": "c339dce2d7f70fe73d22b15384fd9bf40c1ee62ea730c97b3642f5bc2a9e1001"
+  },
+  "first_build_failure": "_WIN32_WINNT redefinition guarded then rebuilt",
+  "limitations": [
+    "No Windows execution or permission test",
+    "Two exact sequential read-only file handles, not a joint atomic snapshot",
+    "Independent manifest pin and reviewer identity necessarily external; exact digests not schema/provenance/active admission",
+    "Q01 has no real independently pinned manifest"
+  ],
+  "original_windows_modified": false,
+  "acl_changed": false,
+  "deployed": false,
+  "OD02_consumed": false,
+  "R55_consumed": false,
+  "W07_closed": false
+}

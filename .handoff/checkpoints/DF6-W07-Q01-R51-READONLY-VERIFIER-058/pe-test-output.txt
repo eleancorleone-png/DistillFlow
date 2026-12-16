@@ -1,0 +1,3 @@
+DistillFlow-Q01-Review.exe: PE64, non-elevating manifest, profile pin isolation, imports PASS
+DistillFlow-R51-Review.exe: PE64, non-elevating manifest, profile pin isolation, imports PASS
+Static only; no Win32 behavior or independent custody inferred.

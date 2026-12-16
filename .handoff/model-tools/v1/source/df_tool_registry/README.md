@@ -46,3 +46,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **原生 Dev 跨账号自检 v0.5 候选**：[固定入口、源码与回执](../../../windows-role-kit/v0.5-native-check/)。双击 `DistillFlow-Dev-Check-v0.5.exe`；首次只允许 owner 通过本机 UAC 把本版本的固定 worker 暂存进既有 Dev Runtime，不建号、不改目录授权。之后以本机一次输入的 `DFDevRunner` 密码启动固定子进程，不切桌面；验证父侧观察的实际子进程令牌与 worker 原生工作区读写结果，超时或失败停在 HOLD。交叉编译及 7 项静态检查通过。未签名；Owner 已报告原机固定检查显示 `DEV_NATIVE_CROSS_ACCOUNT_CHECK_PASS`，Dot 未独立读取受保护目录，也未接入 Dev 测试会话。不能发任意任务、无人值守接管、不影响 Q01/Q04/R51/OD02。
 
 - **W07 原机角色准备 v0.6**：[入口、源码及验证](../../../windows-role-kit/v0.6-w07-bootstrap/)。一次本机 UAC 和明确确认准备 Q01 授权、Q01 观察保管与 Q04 观察三个独立标准身份，使用固定隔离目录；Q04 观察不得写管理员持有的 Authority。独立审查后修正确认与 Q04 Authority 边界；官方固定工具链交叉构建、8 项静态检查通过。未签名，尚无原机执行结果；只准备，不派发，不能代替候选令牌和真实证据的准入检查。不触碰 Dev、R51、OD02、NC05 或历史操作。
+
+- **Q01/R51 原生只读复核器（候选）**：[源码、两份 EXE 和回执](../../../../checkpoints/DF6-W07-Q01-R51-READONLY-VERIFIER-058/)。共用 Win32 x64 无提权核心，两种固定配置；使用独立钉扎清单和最小本机只读身份核对指定原件完整字节。只在原机保存原件，不扫描、不联网、不改权限。Windows 交叉构建、两个 PE 静态核验及 18 项 C 策略测试通过。未签名，未执行原机测试，未取得独立准入；不得绕过 Windows 安全拦截。OD02/R55 未动。
