@@ -19,3 +19,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **W07 Personal 保管原件的读发与用量对账（R52）**：[固定产品候选 3faa67ff20cd](https://github.com/eleancorleone-png/DistillFlow/commit/3faa67ff20cdd0418ddb9d7879d2eccddb412230)。复用现有 R38 `context_evidence_cli`、R36 `edit_cli reconcile` 与 R39 `PreparedTurn.reconcile_context`；不需新增工具或账本。对账回执冲突时不得显示可用总额，丢失审阅件不得据此重发；受控只读历史对账不是正式物理计量或账单。
 
 - **DF-PROMPT-WORKFLOW-001 V1.1 / DF-AEM-STRATEGY-001**（2026-12-16）：[统一入口和命令](../../../../governance/prompt-workflow/README.md) · [AEM 只读程序](../../../df-aem-001/r1/strategy.py) · [回执](../../../../checkpoints/DF-AEM-STRATEGY-001/receipt.json)。通过本次归档提交固定版本。W07 公开增量、治理引用、候选和提案分层取证；可选离线决策检查和十题初筛。仅候选工具，非注册表 manifest。Python 标准库，交叉校验另需 jsonschema 4.x。未证明模型质量、部署、独立性或授权。无付费推理调用、无私有外发、无自动派发。
+
+- **Q04 Personal 终态回执只读 SDK（R53）**：[固定候选及使用边界](https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/Q04_PERSONAL_RECEIPT_REVIEW.md)。`distillflow.verify.review_retained_q04_terminal` 复用原 R1 未改验证器；`reconcile_q04` 核对独立留存的登记、撤销、授权及终态原件。后者是未采用的前瞻复核配置。隔离测试不证明角色、物理账本或正式资格；无任何签发、登记、重试、部署或运行能力。

@@ -1,0 +1,72 @@
+Q04 R53: fixed product candidate 249129c1b57a0bec1e69387924476e08b9c880bb. Public R52 SDK dependency files read from fixed GitHub blobs; no original-host or live-role claim. The retained-terminal R1 helper is byte-identical to the pinned archive; no candidate executed. Baseline placeholder lacks both SDK entrypoints. Baseline run exit 1 (2 import errors); final cloud Linux run exit 0, 20/20 focused tests (8 prospective, 12 existing R1 cases through public SDK).
+
+BASELINE
+test_q04_personal_review (unittest.loader._FailedTest.test_q04_personal_review) ... ERROR
+test_q04_r1_terminal_sdk (unittest.loader._FailedTest.test_q04_r1_terminal_sdk) ... ERROR
+
+======================================================================
+ERROR: test_q04_personal_review (unittest.loader._FailedTest.test_q04_personal_review)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_q04_personal_review
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<isolated-sdk-stage>/tests/test_q04_personal_review.py", line 6, in <module>
+    from distillflow.verify import reconcile_q04
+ImportError: cannot import name 'reconcile_q04' from 'distillflow.verify' (<isolated-sdk-stage>/distillflow/verify.py)
+
+
+======================================================================
+ERROR: test_q04_r1_terminal_sdk (unittest.loader._FailedTest.test_q04_r1_terminal_sdk)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_q04_r1_terminal_sdk
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<isolated-sdk-stage>/tests/test_q04_r1_terminal_sdk.py", line 5, in <module>
+    from distillflow.verify import review_retained_q04_terminal
+ImportError: cannot import name 'review_retained_q04_terminal' from 'distillflow.verify' (<isolated-sdk-stage>/distillflow/verify.py)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
+
+FINAL
+Python 3.12.16
+test_bad_but_independently_pinned_bodies (test_q04_personal_review.ProtectedReceiptReview.test_bad_but_independently_pinned_bodies) ... ok
+test_current_matches_for_review_only (test_q04_personal_review.ProtectedReceiptReview.test_current_matches_for_review_only) ... ok
+test_invalid_integer_and_non_bytes_fail_closed (test_q04_personal_review.ProtectedReceiptReview.test_invalid_integer_and_non_bytes_fail_closed) ... ok
+test_noncanonical_and_duplicate_keys_even_if_repinned (test_q04_personal_review.ProtectedReceiptReview.test_noncanonical_and_duplicate_keys_even_if_repinned) ... ok
+test_observed_failure_is_not_success_or_permission (test_q04_personal_review.ProtectedReceiptReview.test_observed_failure_is_not_success_or_permission) ... ok
+test_observed_source_mismatch_and_missing_receipt (test_q04_personal_review.ProtectedReceiptReview.test_observed_source_mismatch_and_missing_receipt) ... ok
+test_observer_cannot_reuse_another_source_identity_in_packet (test_q04_personal_review.ProtectedReceiptReview.test_observer_cannot_reuse_another_source_identity_in_packet) ... ok
+test_raw_bytes_changed (test_q04_personal_review.ProtectedReceiptReview.test_raw_bytes_changed) ... ok
+test_both_zero_codes_without_observer_do_not_pass (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_both_zero_codes_without_observer_do_not_pass) ... ok
+test_bytes_without_confirmed_stream_terminal_do_not_pass (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_bytes_without_confirmed_stream_terminal_do_not_pass) ... ok
+test_digest_must_be_out_of_band_and_match (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_digest_must_be_out_of_band_and_match) ... ok
+test_direct_query_alone_never_implies_terminal (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_direct_query_alone_never_implies_terminal) ... ok
+test_join_distinct_held_roles_and_originals (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_join_distinct_held_roles_and_originals) ... ok
+test_missing_or_changed_role_original (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_missing_or_changed_role_original) ... ok
+test_one_suspended_empty_and_other_proven_absent_preservable_not_dual (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_one_suspended_empty_and_other_proven_absent_preservable_not_dual) ... ok
+test_partial_or_duplicate_structured_records (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_partial_or_duplicate_structured_records) ... ok
+test_swapped_images_or_duplicate_held_object (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_swapped_images_or_duplicate_held_object) ... ok
+test_unverified_direct_query_does_not_erase_failed_retained_original (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_unverified_direct_query_does_not_erase_failed_retained_original) ... ok
+test_wrong_attempt_or_stale_read (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_wrong_attempt_or_stale_read) ... ok
+test_wrong_reader_or_actor_same_as_reader (test_q04_r1_terminal_sdk.RetainedReceiptTests.test_wrong_reader_or_actor_same_as_reader) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+OK
+4c9d6bc56e04898f96dcf734a2f9f3560358368c21c0029c0e677e5e25d4327e  distillflow/verify.py
+e197a2183d6f31cf1a698599f4aac770c8a96104b9b6ffb51b678c94388154aa  distillflow/_q04_retained_receipts_r1.py
+8f6a1006fd8e033d4151d613ede59ed8aa890f9c854f869b81947084b40cc894  tests/test_q04_personal_review.py
+83371702eccd75a90ba0d9de891f00d5a38de60028c62ebce70dc703e91d4819  tests/test_q04_r1_terminal_sdk.py
