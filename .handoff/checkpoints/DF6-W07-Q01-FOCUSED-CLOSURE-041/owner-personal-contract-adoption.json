@@ -1,0 +1,22 @@
+{
+  "decision_id": "DF6-W07-Q01-OD-PERSONAL-ADOPTION-001",
+  "decision_at": "2026-12-17T00:12:40+08:00",
+  "contract": "DF.W07.Q01.PERSONAL.AUTHORIZED-SEND-EVIDENCE/1.0",
+  "contract_source": {
+    "commit": "3fed3542b9f4c72552a2e3b8d25ebdc0e5c284f3",
+    "path": ".handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/personal-contract-proposal.md"
+  },
+  "disposition": "OWNER_ADOPTED_LIMITED_PERSONAL_ACCEPTANCE_SCOPE_PROSPECTIVELY",
+  "scope": "Trusted single-user Windows; pinned authorized SQLite project context and endpoint; same-attempt protected authorization/revocation and raw independent reception/custody; separate product logical, independent reception, and model-reported usage evidence; read-only reconciliation on uncertainty.",
+  "release_qualification": "HOLD_PENDING_P1_P6_EVIDENCE_AND_INDEPENDENT_REVIEW",
+  "formal_acceptance": "NOT_PASSED",
+  "formal_acceptance_delta": 0,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "q01_operational_state": "FROZEN",
+  "new_run_dispatched": false,
+  "legacy_Q01_L01_L05": "UNCHANGED",
+  "plan_013_P1_independent_physical_ledger_and_paired_measurement": "UNCHANGED",
+  "w07_closed": false,
+  "other_lanes": "UNCHANGED"
+}
