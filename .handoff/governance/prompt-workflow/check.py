@@ -231,6 +231,12 @@ def _diagnostic_affects(d, row, unit):
     expected_effect = {"dispatch":"formal_run", "product_implementation":"implementation",
                        "validation":"application_coverage"}.get(d.get("effect"),d.get("effect"))
     if cited:
+        # STATE/NEXT are shared navigation. A conflict in a typed authorization
+        # scope does not falsify unrelated decisions referencing another field.
+        if (d.get("code") in ("authority_content_mismatch", "authority_unverified")
+                and d.get("path") in (".handoff/STATE.json", ".handoff/NEXT_TASK.json")
+                and claim_scope and unit and not _related(claim_scope, unit)):
+            return False
         return True
     if expected_effect and expected_effect != effect:
         return False
@@ -370,6 +376,17 @@ def check(out, packet):
                    and r.get("role", "current" if r.get("indexed") else "") == "current"]
         if any((r["ref"], r["path"]) not in evidence for r in current):
             errors.append("omitted_current_receipt")
+        # A publication or an empty delta does not settle an earlier receipt.
+        if any(r.get("assessment") == "needs_reconciliation" and
+               (r.get("ref"),r.get("path")) not in evidence for r in records):
+            errors.append("omitted_receipt")
+        for item in _obj(packet.get("receipt_continuity")).get("pending", []):
+            pair = (item.get("ref"), item.get("path"))
+            if pair not in evidence:
+                errors.append("omitted_receipt")
+            if not any((m.get("ref"),m.get("path")) == pair and m.get("status") == "fetched"
+                       and m.get("sha256") == item.get("sha256") for m in packet["read_manifest"]):
+                errors.append("pending_receipt_source_unverified")
         for doc in packet.get("other_receipts", []):
             if (doc.get("assessment") in (None, "needs_reconciliation", "source_bound_report")
                     and (doc["ref"], doc["path"]) not in evidence):

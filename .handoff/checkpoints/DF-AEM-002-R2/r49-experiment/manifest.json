@@ -1,0 +1,361 @@
+{
+  "schema": "DF-AEM-R49-EXPERIMENT/1",
+  "scope": "fixed historical snapshot, independent first, no model runs",
+  "head": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+  "base": "fcb665ce10bf503e0624ae017a6d399f7c62e610",
+  "files": {
+    "facts.md": {
+      "bytes": 106814,
+      "sha256": "6a3dc5bc0d7a069a48a2479491f71e3fd3305fe191abf30bce5bb58301f2c5fd"
+    },
+    "facts.json": {
+      "bytes": 171418,
+      "sha256": "16b0653d322d7042898d44c8b14d815a8aa3695e59c8bb41f8327572706d7fff"
+    }
+  },
+  "sources": [
+    {
+      "commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "path": "distillflow/personal_rt_coverage.py",
+      "status": "fetched",
+      "sha256": "2aae43826eb1fce9bfd7ef54b8e2921cdf764f2ecc017c43539c854554558766",
+      "bytes": 4796
+    },
+    {
+      "commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "path": "tests/test_personal_rt_coverage.py",
+      "status": "fetched",
+      "sha256": "376bfc28a62d8778d3357f346937b7718815235f4b6ccd5105834d49e16017a0",
+      "bytes": 3497
+    },
+    {
+      "commit": "35601d0be3db16f0a64a6b39ec13f21b5e452464",
+      "path": ".handoff/governance/core-design-philosophy.md",
+      "status": "fetched",
+      "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305",
+      "bytes": 4769
+    },
+    {
+      "commit": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+      "status": "fetched",
+      "sha256": "19d2f2ba154f896c6e990c71eb2befe7d91847e8370995a6ff68042ce7775dc4",
+      "bytes": 5495
+    },
+    {
+      "commit": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+      "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "status": "fetched",
+      "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc",
+      "bytes": 3917
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/AGENTS.md",
+      "status": "fetched",
+      "sha256": "21488f6055d2c7b79395b2ea958fc94a47f8d7a81dc1f82e821d445d56499ce9",
+      "bytes": 16535
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/NEXT_TASK.json",
+      "status": "fetched",
+      "sha256": "6dd58fe901d387d6b079e5d05124a900ad06a6f98be4fb8b35672ba6592b9bde",
+      "bytes": 12155
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/STATE.json",
+      "status": "fetched",
+      "sha256": "fe43fe8f018f59ae3c94f97abd2173e3b866a427ec2d1585979ef0383d0f2433",
+      "bytes": 39960
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-046/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "1c0693d4cceb7eb4aff491e95a6ac96b89ae84e2a6051a881889449d0f731569",
+      "bytes": 10183
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "e3da81a076f254a4ef80cfcb599a8d189b138e8197caeeb2795f7fbfccc2a59c",
+      "bytes": 5249
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/personal-rt-coverage-v1.1-proposal.md",
+      "status": "fetched",
+      "sha256": "c81945730f6e50ca00c9c43e0569c300b2b00b34d9b3eba0ec63a3ff98fe9f19",
+      "bytes": 5074
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "9defabe9ac2af096ddf26205b2485aa48ef6b8a370a16ec5aef3fb31fe2d633f",
+      "bytes": 5412
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/offline-review-integration.json",
+      "status": "fetched",
+      "sha256": "7644c5cd582182059aeb759e4eb8e66c8f700a91c76edd488a7f4eb889fa870b",
+      "bytes": 6305
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "status": "fetched",
+      "sha256": "9e5c9751c00597673af78ce83536227e0ee3b2fcc6dd41939f08add319e21af8",
+      "bytes": 1942
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-scope-decision.json",
+      "status": "fetched",
+      "sha256": "8002fb0d4c739fd420bc8b7772a9b7140609e75d1f1700e0bca2a6d0c194118a",
+      "bytes": 972
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "f0e4d4d179d080425c44b5ccc4183332d2c35401538f554e3b4152f4ba10b888",
+      "bytes": 8266
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "012dd28d96a35369f3aa2e63695dc4142362f08de1f4fa8748ac15d8a91289fb",
+      "bytes": 10275
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "status": "fetched",
+      "sha256": "fd3d5d27ba2a82b6770e29bd1e1e21eb7e8988c968c4cfa8c39f953a3b7ff148",
+      "bytes": 7705
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "status": "fetched",
+      "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f",
+      "bytes": 12674
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/core-design-philosophy.md",
+      "status": "fetched",
+      "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305",
+      "bytes": 4769
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "status": "fetched",
+      "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b",
+      "bytes": 4180
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "status": "fetched",
+      "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc",
+      "bytes": 3917
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/prompt-generation-policy.md",
+      "status": "fetched",
+      "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb",
+      "bytes": 18689
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/prompt-workflow/README.md",
+      "status": "unavailable",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/governance/prompt-workflow/workflow.json",
+      "status": "unavailable",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/df-aem-001/r1/README.md",
+      "status": "fetched",
+      "sha256": "e78a456df285711370d654b1349dca44948f73272d16223e19d701250687ae9a",
+      "bytes": 2340
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/README.md",
+      "status": "fetched",
+      "sha256": "fb12dffeb844946a8931e079b502d74e72774b44019f4303bf476c658cb7eabc",
+      "bytes": 2765
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/github-evidence.tool.json",
+      "status": "fetched",
+      "sha256": "46e0fb898a16eb3a1fe35fa3e5d0a9a61dfe82c4a1049b83ecead1f5246ba863",
+      "bytes": 367
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/local-evidence.tool.json",
+      "status": "fetched",
+      "sha256": "a6f40b078b5ead5978af2167d66eec88c36c234504ebd93ebd72a3988ff64272",
+      "bytes": 347
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/packet-preflight.tool.json",
+      "status": "fetched",
+      "sha256": "8e0a59a261c7b680965f83768009c2283e7f5b2d573d9397f51c83245bc6cf4a",
+      "bytes": 375
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/receipt-check.tool.json",
+      "status": "fetched",
+      "sha256": "da846a9a1b3bf888925b5151bf0ed3289bf6be4319e427c68a83de68b68cfa70",
+      "bytes": 375
+    },
+    {
+      "commit": "a561c4428717de3fbe0cfcd6a2f14b1c3d524f82",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/task-queue.tool.json",
+      "status": "fetched",
+      "sha256": "e2a62998b29ffef47673bf87ddeac0c38b8bc70d97c6fa325740e7a060915d19",
+      "bytes": 372
+    },
+    {
+      "commit": "ab4e397abec96264133ae95fa394a814278a68ee",
+      "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "status": "fetched",
+      "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f",
+      "bytes": 12674
+    },
+    {
+      "commit": "b67df3bb75ac4259c9f422bbf28b8ca5d1b59175",
+      "path": "distillflow/personal_rt_coverage_cli.py",
+      "status": "fetched",
+      "sha256": "4c8a2723fb086f6c44b174f6a010ec3da796f29ad0e7047bc2d9eb15a9137280",
+      "bytes": 2084
+    },
+    {
+      "commit": "b67df3bb75ac4259c9f422bbf28b8ca5d1b59175",
+      "path": "tests/test_personal_rt_coverage_cli.py",
+      "status": "fetched",
+      "sha256": "faf5dff49cf66b11bcf9745991b03daeb64c9bffd44bd341134b41b8de68a312",
+      "bytes": 4162
+    },
+    {
+      "commit": "bb3ece296b47b497ec0d210f6ccf3f008172e500",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/execution-prompt.md",
+      "status": "fetched",
+      "sha256": "b7ed9809ea32edecdbfbc9d09ccce38191c40284cdc5008c86f88d578aa22423",
+      "bytes": 4073
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "benchmarks/pins/r33/distillflow/_inference_cost.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "benchmarks/pins/r33/distillflow/_ollama.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "benchmarks/pins/r33/distillflow/local_inference.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "benchmarks/r34.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "distillflow/_ollama.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "distillflow/local_inference.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "distillflow/r42_local_q01.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "distillflow/r43_external_q01.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+      "path": "tests/test_r43_external_q01.py",
+      "status": "indexed_not_read",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "commit": "c6e7eb51c606fa60eb04f6f2b50caf81da991b6e",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-scope-decision.json",
+      "status": "fetched",
+      "sha256": "8002fb0d4c739fd420bc8b7772a9b7140609e75d1f1700e0bca2a6d0c194118a",
+      "bytes": 972
+    },
+    {
+      "commit": "cac57abf56fc941bff899097fac13830dc0e692d",
+      "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "status": "fetched",
+      "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b",
+      "bytes": 4180
+    },
+    {
+      "commit": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
+      "path": ".handoff/governance/prompt-generation-policy.md",
+      "status": "fetched",
+      "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb",
+      "bytes": 18689
+    },
+    {
+      "commit": "d845526267ada605163c5dc35695dd691576e949",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-047/personal-rt-coverage-v1.1-proposal.md",
+      "status": "fetched",
+      "sha256": "c81945730f6e50ca00c9c43e0569c300b2b00b34d9b3eba0ec63a3ff98fe9f19",
+      "bytes": 5074
+    }
+  ]
+}

@@ -51,7 +51,7 @@ def policy_links(agents):
     return links
 
 
-def packet(head, base=None, reveal=False, full=False, read=get):
+def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths=()):
     head = pin(head)
     data, manifest, gaps, warnings = {}, [], [], []
     view = dict(repository=nav.REPO, head=head, live_rechecked=False, snapshot_mode="fixed",
@@ -239,6 +239,14 @@ def packet(head, base=None, reveal=False, full=False, read=get):
                     prompts[(p, head)] = p.split("/")[-2]
         except (OSError, ValueError, KeyError, TypeError):
             gaps.append("delta")
+    # The publication cut advances delta discovery, not unreviewed receipts.
+    seen_receipts = {r["path"] for r in receipt_records}
+    for path in pending_paths:
+        if path not in seen_receipts and delta.RECEIPT.fullmatch(path):
+            carried = add_receipt(path)
+            carried["role"] = "carried"
+            view["other_receipts"].append(carried)
+            seen_receipts.add(path)
     view["delta_issues"]=sorted(set(view["delta_issues"]))
     view["receipt_records"] = receipt_records
     view["gate_records"] = delta.hard_holds(receipt_records, task)

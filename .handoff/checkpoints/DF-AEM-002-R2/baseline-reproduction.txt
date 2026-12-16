@@ -1,0 +1,15 @@
+verified remote head 68e95dec205806e216e1f3e67f6db1a2056f82ba
+published [('DF-AEM-002-R1', 'needs_reconciliation'), ('DF-AEM-002', 'needs_reconciliation')]
+actual 68e95dec205806e216e1f3e67f6db1a2056f82ba 8be2889e2e7a412fc6052a14894c9a44c9069258 [] [] [] None
+mutation owner_trial_authorized [] [] None
+mutation technical_admission_satisfied [] [] None
+mutation run_dispatched [] [] None
+mutation formal_acceptance [] [] None
+mutation profile [] [] None
+fixed historical ['evidence_unavailable:distillflow/personal_rt_coverage.py', 'evidence_unavailable:distillflow/personal_rt_coverage_cli.py', 'evidence_unavailable:tests/test_personal_rt_coverage.py', 'evidence_unavailable:tests/test_personal_rt_coverage_cli.py', 'linked_product_source_unavailable:2266fe74bccc1ffd87244b91204dafeea5ad5846:distillflow/personal_rt_coverage.py', 'linked_product_source_unavailable:2266fe74bccc1ffd87244b91204dafeea5ad5846:tests/test_personal_rt_coverage.py', 'linked_product_source_unavailable:b67df3bb75ac4259c9f422bbf28b8ca5d1b59175:distillflow/personal_rt_coverage_cli.py', 'linked_product_source_unavailable:b67df3bb75ac4259c9f422bbf28b8ca5d1b59175:tests/test_personal_rt_coverage_cli.py'] ['clause_C_pin', 'governance_needs_sync:C'] {'task': 'DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049', 'status': 'Q03_RT_ADMISSION_HOLD_NO_QUALIFIED_ENTRYPOINT_VERIFIED'}
+markdown field model_etw_stop_calls False
+markdown field dispatch_count False
+markdown field run_authorization_consumed False
+markdown field native_agents False
+markdown field paid_calls False
+markdown field minimum_next True

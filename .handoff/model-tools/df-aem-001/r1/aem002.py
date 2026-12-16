@@ -15,6 +15,9 @@ import strategy
 import aem002_delta as delta
 import aem002_evidence as evidence
 import aem002_history as history
+import aem002_pending as continuity
+import aem002_authority as authority
+import aem002_objective as objective
 try:
     import aem002_governance as governance
 except ModuleNotFoundError as exc:
@@ -165,7 +168,7 @@ def slim_record(body):
     for name, fields in BOUND_NESTED.items():
         if isinstance(body.get(name), dict):
             out[name] = {k: body[name][k] for k in fields if k in body[name]}
-    return out
+    return objective.sanitize(out)
 
 
 def task_history(container, current_id, receipts):
@@ -201,26 +204,12 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
     head = strategy.pin(at) if at else strategy.remote_head(reads.get)
     restore = mode == "compare"
     base_origin="caller" if base else "archived_navigation"
-    if not at and not base:
-        # A published package only advances the incremental base after its
-        # machine and phone bytes match the stored immutable coverage digest.
-        # This is an optimization and never skips an unverified delta.
-        import aem002_refresh as refresh
-        def published_read(ref,path):
-            try:
-                return reads.get(strategy.RAW+ref+"/"+quote(path,safe="/"))
-            except OSError as exc:
-                if getattr(exc,"code",None)==404:
-                    raise FileNotFoundError(path) from exc
-                raise
-        try:
-            previous=refresh.prior(published_read,head)
-        except (OSError,ValueError,KeyError):
-            previous=None
-        if previous:
-            base=previous["coverage_commit"]
-            base_origin="verified_packet_coverage"
-    prev = strategy.packet(head, base=base, reveal=restore, full=restore, read=reads.get)
+    previous, pending_paths, inherited_error = continuity.publication(reads, head, base)
+    if previous and not base:
+        base=previous["coverage_commit"]
+        base_origin="verified_packet_coverage"
+    prev = strategy.packet(head, base=base, reveal=restore, full=restore, read=reads.get,
+                           pending_paths=pending_paths)
     s = obj(reads.public(head, ROOT+"STATE.json", "current_state",role="navigation",required="required",claim="current_task"))
     n = obj(reads.public(head, ROOT+"NEXT_TASK.json", "current_handoff",role="navigation",required="required",claim="current_task"))
     agents=reads.public(head, ROOT+"AGENTS.md", "authority_index",role="navigation",required="required",claim="governance")
@@ -240,6 +229,7 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
     current_id = task.get("task_id", "")
     issues = list(prev.get("conflicts", []))
     diagnostics=[]
+    receipt_continuity=continuity.merge(previous,inherited_error,prev,reads,s,n,diagnostics)
     gaps = list(prev.get("gaps", []))
 
     def receipt(path, reason, expected=None):
@@ -375,6 +365,25 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             present.add(k)
             manifest.append(dict(ref=k[0],path=k[1],relation=row["relation"],assessment="source_bound_report",
                                  task=d.get("task",d.get("task_id",d.get("id"))),facts=slim_record(d)))
+    objective_rows=objective.collect(manifest,bodies,expanded_history["receipts"],reads,head,w07,mode)
+    authority_result=authority.audit(reads, head, s, n, bodies, previous)
+    diagnostics.extend(authority_result["diagnostics"])
+    affected_receipts={(d.get("ref"),d.get("path")) for d in authority_result["diagnostics"]}
+    for row in manifest:
+        if (row["ref"],row["path"]) in affected_receipts:
+            row["authority_status"]="REPORTED_VALUES_CONFLICT_OR_UNVERIFIED"
+    current_facts=slim_record(task)
+    completed=objective.sanitize(prev.get("completed_record",{}))
+    gate_records=dict(prev.get("gate_records",{}))
+    for key in authority_result["held"]:
+        result={"status":"HOLD","source_values_unresolved":True}
+        if key in current_facts or key in task:
+            current_facts[key]=result
+        if key in completed:
+            completed[key]=result
+        if key=="owner_trial_authorization":
+            gate_records["OD02"]=sorted(set(gate_records.get("OD02",[])) | {"authorization_source_conflict_or_unverified"})
+    gate_records=authority.project_gates(gate_records,authority_result)
     private = {}
     for k in ("prd","plan"):
         pinned = delta.obj(baseline.get(k)).get("sha256")
@@ -412,6 +421,7 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
                 if good:
                     expanded[ref+":"+p]=good
     role_map={ref+":"+p:row["role"] for (ref,p),row in reads.manifest.items()}
+    expanded,excerpts=objective.stage(expanded,role_map,restore)
     expanded,aliases=evidence.unique_originals(expanded,role_map)
     if current_origin!="state":
         diagnostics.append(evidence.diagnostic("current_task_provisional","blocking","current_task",
@@ -450,16 +460,17 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             issues.append(d["code"]+":"+str(d.get("path") or d["claim"]))
     return dict(schema="DF-AEM-002/1.0", repository=nav.REPO, head=head, later_head=after,
                 base=prev.get("base"), base_origin=base_origin, freshness=freshness, phase="compare" if restore else "independent_first",
-                execution_authorized=False, current=slim_record(task), scope_facts=w07.get("personal", {}), reusable_assets=assets, current_origin=current_origin,
-                historical_limits=w07.get("legacy", {}), receipts=manifest, candidates=candidates,
+                execution_authorized=False, current=current_facts, scope_facts=objective.sanitize(w07.get("personal", {})), reusable_assets=assets, current_origin=current_origin,
+                authority_checks=authority_result["checks"],objective_receipts=objective_rows,staged_excerpts=excerpts,
+                historical_limits=objective.sanitize(w07.get("legacy", {})), receipts=manifest, candidates=candidates,
                 history_traversal={k:expanded_history[k] for k in (("sources","notices","limits","anchor") if mode!="brief" else ("notices","limits","anchor"))},
                 private_sources=private, governance=gov, delta=dict(status=prev.get("delta_status"),
                     records=prev.get("changed_records", prev.get("changed", []))),
                 # Keep the Workflow checker compatible with strategy transport output.
                 read_manifest=all_sources, conflicts=sorted(set(issues)), gaps=sorted(set(gaps)),
                 diagnostics=diagnostics, original_aliases=aliases,
-                gate_records=prev.get("gate_records", {}), receipt_records=prev.get("receipt_records",[]),
-                other_receipts=prev.get("other_receipts",[]), completed_record=prev.get("completed_record",{}),
+                gate_records=gate_records, receipt_records=prev.get("receipt_records",[]),
+                receipt_continuity=receipt_continuity, other_receipts=prev.get("other_receipts",[]), completed_record=completed,
                 prompt_records=[{k:v for k,v in r.items() if k!="text"} for r in prev.get("prompt_records",[])],
                 prompt_bindings=prev.get("prompt_bindings",[]), delta_status=prev.get("delta_status"),
                 snapshot_mode="fixed" if at else "live_pinned", live_rechecked=freshness=="live_confirmed",
@@ -486,17 +497,31 @@ def markdown(packet):
              "- 这是证据，不是建议或运行授权。用作当前材料前核对 dev-handoff 的 STATE/NEXT_TASK。",
              "", "## 当前状态与相关回执", "", "```json",
              json.dumps(q["current"], ensure_ascii=False, indent=2), "```"]
+    if any(row.get("status")=="UNKNOWN/HOLD" for row in q.get("authority_checks",{}).values()):
+        lines.extend(["","**授权核验存在 HOLD：**以下相关归档报告保留为原来源的自述，不可作为当前授权。",""])
     for row in q["receipts"][:12]:
         facts = row["facts"]
         if row["assessment"] in ("source_bound_report","needs_reconciliation","identity_bound_only"):
             # Keep current receipt facts prominent; historical rows remain concise.
             if row["relation"] == "current_receipt":
-                lines.extend(["", "### 当前工程回执（内容字段）", "", "```json",
+                lines.extend(["", "### 当前工程回执（归档自述）", "", row.get("authority_status",""), "```json",
                     json.dumps(facts, ensure_ascii=False,indent=2),"```"])
             else:
                 lines.append(f"- [{row['task']}]({link(row['ref'],row['path'])}) · {facts.get('status','见原文')} ({row['relation']})")
         else:
             lines.append(f"- [{row['path']}]({link(row['ref'],row['path'])}) · {row['assessment']}")
+    lines.extend(objective.markdown(q.get("objective_receipts",[]),q.get("staged_excerpts",[])))
+    if q.get("authority_checks"):
+        lines.extend(["","## 授权状态交叉核验","", "内容一致不代表执行授权；只认可已绑定来源。"])
+        checks=q["authority_checks"]
+        for label,row in checks.items() if isinstance(checks,dict) else enumerate(checks):
+            lines.append(f"- {label} · " + json.dumps(row,ensure_ascii=False,separators=(",",":")))
+    continuity = q.get("receipt_continuity", {})
+    for kind,title in (("pending","待对账（发布覆盖不等于完成对账）"),("reconciled","本次已登记（不等于验收）")):
+        if continuity.get(kind):
+            lines.extend(["", "## "+title, ""])
+            for row in continuity[kind]:
+                lines.append(f"- [{row['task']}]({link(row['ref'],row['path'])}) · SHA-256 {row['sha256']}")
     lines.extend(["","## 增量（最多展示二十条；JSON 保留采集结果）",""])
     for d in q["delta"]["records"][:20]:
         if isinstance(d,dict):
@@ -561,6 +586,8 @@ def git_transport(directory):
         if url.startswith(strategy.RAW):
             ref,path = url[len(strategy.RAW):].split("/",1)
             ref,path = refpath(ref,unquote(path))
+            if path in (strategy.WF+"aem-facts-meta.json",strategy.WF+"aem-facts.json") and not call("ls-tree","--full-tree",ref,"--",path):
+                raise FileNotFoundError(path)
             return call("show",ref+":"+path)
         if not url.startswith(strategy.API):
             raise ValueError("unexpected external path")

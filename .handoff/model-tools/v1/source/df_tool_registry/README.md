@@ -25,3 +25,6 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **DF-AEM-002**：[同一 Workflow 的统一入口](../../../../governance/prompt-workflow/README.md) · [手机公开事实包](../../../../governance/prompt-workflow/aem-facts.md) · [源码](../../../df-aem-001/r1/aem002.py)。Python 标准库；现有 check.py CLI 另用 jsonschema。固定证据、候选、治理与增量核验可单独复跑；不调用模型，不上传私有原件、不替代战略判断或产品验收。公开包有固定截面而非实时服务，后续须核对 GitHub 增量；无自动派发。
 
 - **DF-AEM-002-R1**：[Workflow 与稳定手机入口](../../../../governance/prompt-workflow/README.md) · [刷新及验证程序](../../../df-aem-001/r1/aem002_refresh.py) · [工程归档](../../../../checkpoints/DF-AEM-002-R1/)。按文档角色、固定候选和历史关联组织证据，适用章程全文不会因名字被遮蔽。完成实质工程归档时调用刷新步骤；无独立后台轮询，无模型开支，不能冒充实际验收或运行授权。
+
+
+**DF-AEM-002-R2 增量（沿用原入口）**：[Workflow 用法](../../../../governance/prompt-workflow/README.md#r2授权核验待对账继承独立评价事实)。`aem002.py` 对原决议和当前投影交叉核验，并在覆盖推进后保留待对账回执；完整模式提供带来源的客观评价事实。刷新仍使用 `aem002_refresh.py prepare|freshness`，不设监听器；不发布有关键矛盾的包，不提供执行授权。五截面回放使用 `replay_aem002_r2.py` 和固定 Git 对象，不使用付费模型。

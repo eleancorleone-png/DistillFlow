@@ -14,6 +14,8 @@ import json
 import re
 import sys
 
+import aem002_pending as continuity
+
 BASE = ".handoff/governance/prompt-workflow/"
 PHONE = BASE + "aem-facts.md"
 MACHINE = BASE + "aem-facts.json"
@@ -113,6 +115,14 @@ def prior(read, ref):
     try:
         data = read(ref, META)
     except FileNotFoundError:
+        # A genuine pre-manifest snapshot may lack these artifacts. A missing
+        # manifest next to a managed packet cannot reset its obligations.
+        try:
+            legacy = strict_json(raw(read(ref, MACHINE)))
+        except FileNotFoundError:
+            return None
+        if not isinstance(legacy,dict) or "publication_context" in legacy:
+            raise ValueError("managed packet missing manifest")
         return None
     obj = strict_json(raw(data))
     if not isinstance(obj, dict) or obj.get("schema") != SCHEMA:
@@ -126,13 +136,16 @@ def prior(read, ref):
     machine = strict_json(raw(read(ref, MACHINE)))
     if machine.get("head") != coverage or machine.get("execution_authorized") is not False:
         raise ValueError("machine payload coverage or effect boundary mismatches manifest")
-    return {"coverage_commit": coverage, "tool_commit": implementation, "manifest": obj}
+    if machine.get("repository", PUBLIC) != PUBLIC:
+        raise ValueError("publication repository mismatch")
+    return {"coverage_commit": coverage, "tool_commit": implementation, "manifest": obj,
+            "pending": continuity.obligations(machine)}
 
 
 def frozen_head(head, expected):
     try:
         return pin(head()) == expected
-    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         return False
 
 
@@ -197,6 +210,8 @@ def prepare(*, expected_head, source, implementation, head, read, compare,
             return finish("BOOTSTRAP_BASE_REQUIRED")
         base = previous["coverage_commit"] if previous else pin(bootstrap_base)
         paths = delta(compare, base, source)
+        if previous and previous["pending"] and source != expected_head and prior(read, source) != previous:
+            return finish("PUBLICATION_INPUT_CHANGED", coverage_commit=base)
         if previous and paths <= MANAGED and previous["tool_commit"] == implementation:
             # A validated current pack's own publication cannot recursively
             # trigger another run. Verify that source did not tamper with it.
@@ -221,6 +236,8 @@ def prepare(*, expected_head, source, implementation, head, read, compare,
         packet = collect(source, base)
         if problem := status_packet(packet, source):
             return finish(problem, coverage_commit=base)
+        if not continuity.publication_preserves(previous, packet, read):
+            return finish("RECEIPT_CONTINUITY_HOLD", coverage_commit=base)
         meta = {"schema": SCHEMA, "coverage_commit": source, "tool_commit": implementation,
                 "previous_coverage_commit": base, "archive_parent_at_prepare": expected_head,
                 "latest_engineering_snapshot_at_prepare": source,
@@ -237,7 +254,7 @@ def prepare(*, expected_head, source, implementation, head, read, compare,
         files[META] = encode(manifest)
         return finish("READY_TO_ARCHIVE", files=files, coverage_commit=source,
                       changed=change_kinds(paths))
-    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         # Previous live outputs remain untouched. A failed read is not a no-op.
         return finish("SOURCE_OR_DELTA_UNVERIFIED")
 
@@ -293,7 +310,7 @@ def freshness(head, read, compare, locate_publication=None):
         if changes <= MANAGED:
             return {**result, "status": "COVERED_EXCEPT_VERIFIED_PUBLICATION"}
         return {**result, "status": "CHANGED_SINCE_COVERAGE"}
-    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         return result
 
 
@@ -307,7 +324,7 @@ def verify_publication(plan, published, *, head, read, compare):
                 and delta(compare, plan["source"], published) <= MANAGED
                 and all(raw(read(published, p)) == raw(plan["files"][p]) for p in MANAGED)
                 and frozen_head(head, published))
-    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         return False
 
 
@@ -330,7 +347,7 @@ def main():
     def read(ref, path):
         ref = pin(ref)
         scoped_paths([path])
-        if path == META:
+        if path in (META, MACHINE):
             listing = aem002.git_output(args.git_dir, "ls-tree", "--full-tree", "-z", ref, "--", path)
             if not listing:
                 raise FileNotFoundError(path)
