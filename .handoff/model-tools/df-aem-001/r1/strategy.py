@@ -8,6 +8,7 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 import nav
+import aem002_delta as delta
 
 ROOT = ".handoff/"
 BRANCH = nav.BASELINES["W07"][0]
@@ -18,6 +19,7 @@ WF = ROOT + "governance/prompt-workflow/"
 SHA = r"[a-f0-9]{40}"
 PROMPT = re.compile(r"^\.handoff/checkpoints/[^/]+/execution-prompt\.md$")
 STATIC = {"A", "B", "C", "D", "E", "F", "核心设计"}
+DELTA_CONTENT_LIMIT = 40
 
 
 def pin(s):
@@ -52,49 +54,58 @@ def policy_links(agents):
 def packet(head, base=None, reveal=False, full=False, read=get):
     head = pin(head)
     data, manifest, gaps, warnings = {}, [], [], []
-    view = dict(repository=nav.REPO, head=head, live_rechecked=False,
+    view = dict(repository=nav.REPO, head=head, live_rechecked=False, snapshot_mode="fixed",
                 phase="compare" if reveal else "first_pass", execution_authorized=False,
                 read_manifest=manifest, gaps=gaps, conflicts=warnings)
     # Pin each public source, even where paths coincide across commits.
     def source(path, rev=head):
         key = (pin(rev), path)
         if key not in data:
-            nav.select({BRANCH: rev}, "W07", "observed", path)
-            item = dict(ref=rev, path=path)
+            item = dict(ref=rev, path=path, reading="full_file")
             manifest.append(item)
             try:
+                nav.select({BRANCH: rev}, "W07", "observed", path)
                 raw = read(RAW + rev + "/" + quote(path, safe="/"))
-                text = raw.decode("utf-8")
+                if not isinstance(raw, bytes) or len(raw) > 2000000:
+                    raise ValueError("invalid or oversize input")
+                text = raw.decode("utf-8-sig")
                 if not text.strip():
                     raise ValueError("empty")
                 if path.endswith(".json"):
-                    json.loads(text)
+                    delta.strict_json(text)
                 item.update(status="fetched", sha256=hashlib.sha256(raw).hexdigest(), size=len(raw))
                 data[key] = text
-            except (OSError, ValueError) as exc:
+            except (OSError, ValueError, TypeError) as exc:
                 item.update(status="unavailable", error=type(exc).__name__)
                 gaps.append(path)
                 data[key] = ""
         return data[key]
 
     state, nxt, agents = [source(ROOT + k) for k in CORE]
-    s, n = json.loads(state or "{}"), json.loads(nxt or "{}")
-    task = s.get("current_task") or n.get("current_w07_personal") or {}
-    global_state = s.get("global_state", {})
-    baseline = global_state.get("baseline", {})
+    s, n = delta.obj(json.loads(state or "{}")), delta.obj(json.loads(nxt or "{}"))
+    task = delta.obj(s.get("current_task") or n.get("current_w07_personal"))
+    def safe_map(container, name, label=None):
+        value=container.get(name)
+        if name in container and not isinstance(value,dict):
+            warnings.append("invalid_structure:"+(label or name))
+        return delta.obj(value)
+    global_state=safe_map(s,"global_state")
+    baseline=safe_map(global_state,"baseline","global_state.baseline")
+    w07=safe_map(global_state,"w07","global_state.w07")
+    authority=safe_map(baseline,"governance","baseline.governance")
     if s.get("current_task") != n.get("current_w07_personal") or s.get("strategy_navigation") != n.get("strategy_navigation"):
         warnings.append("STATE/NEXT_TASK")
     view["completed_record"] = {k: task.get(k) for k in (
         "task_id", "status", "receipt", "formal_W07_acceptance_delta", "whole_W07_closed",
         "product_commit", "reconciliation_candidate", "observer_custody_candidate",
         "parallel_wait", "owner_trial_authorization")}
-    view["legacy"] = global_state.get("w07", {}).get("legacy", {})
-    view["scope_records"] = global_state.get("w07", {}).get("personal", {})
-    view["private_sources"] = {k: dict(expected_sha256=baseline.get(k, {}).get("sha256"),
+    view["legacy"] = safe_map(w07,"legacy","global_state.w07.legacy")
+    view["scope_records"] = safe_map(w07,"personal","global_state.w07.personal")
+    view["private_sources"] = {k: dict(expected_sha256=safe_map(baseline,k,"baseline."+k).get("sha256"),
                                       status="not_in_public_packet") for k in ("prd", "plan")}
     links = policy_links(agents)
     gaps.extend("governance/" + k for k in sorted(STATIC - links.keys()))
-    c = baseline.get("governance", {}).get("current_clause_C", {})
+    c = safe_map(authority,"current_clause_C","baseline.governance.current_clause_C")
     version = re.search(r"(?m)^\| C \| v([0-9.]+)", agents)
     if (links.get("C") != (c.get("ref"), c.get("path")) or not version
             or version.group(1) != c.get("version")):
@@ -103,81 +114,159 @@ def packet(head, base=None, reveal=False, full=False, read=get):
     if full:
         view["originals"] = {p: source(p, r) for r, p in dict.fromkeys(links.values())}
         view["originals"][WF + "prompt-template.md"] = source(WF + "prompt-template.md")
-    current = ROOT + task["receipt"] if task.get("receipt") else None
-    receipt = json.loads(source(current) or "{}") if current else {}
-    if receipt and receipt.get("task", receipt.get("task_id")) != task["task_id"]:
-        warnings.append("receipt_task")
-    candidate = receipt.get("candidate", {}).get("commit")
-    view["receipt_candidate"] = candidate
-    if candidate and candidate != task.get("reconciliation_candidate", {}).get("product_commit", task.get("product_commit")):
-        warnings.append("candidate_binding")
-    wait = task.get("parallel_wait", {})
-    if wait.get("receipt"):
-        source(ROOT + wait["receipt"])
-    prompts = {}
-    for record in (n.get("current_w07_personal", {}), task):
-        pending = record.get("archived_prompt", {})
-        if pending:
-            prompts[ROOT + pending["path"]] = pin(pending["commit"])
-    view["delta_status"] = "unknown"
-    view["changed"] = []
-    view["other_receipts"] = []
-    base = base or (s.get("strategy_navigation") or n.get("strategy_navigation") or {}).get("covered_through")
+    current = delta.checkpoint_path(task.get("receipt"))
+    receipt_records, object_checks, receipt_index = [], {}, {}
+    for node in delta.obj(global_state.get("w07")).values():
+        node = delta.obj(node)
+        p = delta.checkpoint_path(node.get("receipt"))
+        if p and list(delta.claims(node)):
+            receipt_index.setdefault(p, []).append(node)
+
+    def exists(commit):
+        if commit == head:
+            return True
+        if commit not in object_checks:
+            try:
+                body = json.loads(read(API + "git/commits/" + commit))
+                tree = delta.obj(delta.obj(body).get("tree"))
+                object_checks[commit] = (delta.obj(body).get("sha") == commit and delta.sha(tree.get("sha")))
+            except (OSError, ValueError, TypeError):
+                object_checks[commit] = False
+        return object_checks[commit]
+
+    def add_receipt(path, expected=None, indexed=False, current_record=None):
+        actual = json.loads(source(path) or "{}")
+        scopes = receipt_index.get(path, [])
+        row = delta.receipt_record(path, head, actual, expected, indexed, current_record, exists, scopes)
+        row["role"] = "current" if path == current else "parallel" if indexed else "discovered"
+        if scopes:
+            row["indexed_by_receipt_path"] = True
+        receipt_records.append(row)
+        if row["assessment"] == "task_mismatch_or_missing":
+            warnings.append("receipt_task")
+        elif row["assessment"] == "candidate_pin_missing_or_invalid":
+            warnings.append("invalid_candidate_pin")
+        elif row["assessment"] == "identity_bound_only" and row.get("status_requires_evidence"):
+            warnings.append("status_without_structured_evidence")
+        for candidate in row.get("candidate_records", ()):
+            if candidate["binding"] == "mismatch":
+                warnings.append("candidate_binding")
+            if candidate["commit_status"] == "unavailable":
+                gaps.append("candidate_commit:" + candidate["commit"])
+        return row
+
+    view["receipt_candidate"] = None
+    if current and isinstance(task.get("task_id"), str):
+        main_receipt = add_receipt(current, task["task_id"], True, task)
+        bound = main_receipt.get("candidate_records", [])
+        if bound:
+            view["receipt_candidate"] = bound[0]["commit"]
+    else:
+        gaps.append("current_receipt")
+    wait = delta.obj(task.get("parallel_wait"))
+    parallel = delta.checkpoint_path(wait.get("receipt"))
+    if parallel and parallel != current:
+        add_receipt(parallel, wait.get("task_id"), True)
+    prompts, indexed_prompts = {}, {}
+    for record in (delta.obj(n.get("current_w07_personal")), task):
+        for field in ("archived_prompt", "execution_prompt"):
+            pending = delta.obj(record.get(field))
+            if not pending:
+                continue
+            p, rev = delta.checkpoint_path(pending.get("path")), pending.get("commit")
+            if not p or not PROMPT.fullmatch(p) or not delta.sha(rev):
+                warnings.append("invalid_prompt_reference")
+                continue
+            # A live pointer can be wrong. Preserve conflicting pins rather
+            # than picking one as the execution basis.
+            if p in indexed_prompts and indexed_prompts[p] != rev:
+                warnings.append("conflicting_prompt_pins")
+            indexed_prompts.setdefault(p, rev)
+            prompts[(p, rev)] = pending.get("task_id") or p.split("/")[-2]
+    view["delta_status"], view["delta_issues"] = "unknown", []
+    view["changed"], view["changed_records"], view["other_receipts"] = [], [], []
+    base = base or delta.obj(s.get("strategy_navigation") or n.get("strategy_navigation")).get("covered_through")
     view["base"] = base
-    if not base:
+    if not delta.sha(base):
         gaps.append("delta_base")
-    elif pin(base) == head:
+    elif base == head:
         view["delta_status"] = "equal"
     else:
         try:
             diff = json.loads(read(API + "compare/" + base + "..." + head))
-            files = diff["files"]
-            if (diff["status"] != "ahead" or diff.get("too_large") or len(files) >= 300
-                    or diff["merge_base_commit"]["sha"] != base):
+            changes, issues = delta.compare_data(diff, base, head)
+            view["changed_records"], view["delta_issues"] = changes, issues
+            if issues:
                 warnings.append("incomplete_or_divergent_delta")
             else:
                 view["delta_status"] = "compared"
-            for f in files:
-                p = f["filename"]
-                view["changed"].append([p, f["status"]])
-                if (p.startswith(ROOT + "checkpoints/") and p != current and
-                        p.endswith(("/integration-receipt.json", "/deployment-status.json")) and
-                        f["status"] != "removed"):
-                    extra = json.loads(source(p) or "{}")
-                    item = dict(path=p, ref=head, task=extra.get("task", extra.get("task_id")),
-                                status=extra.get("status"), assessment="needs_reconciliation")
-                    view["other_receipts"].append(item)
-                    if full and reveal:
-                        view["originals"][p] = data[head, p]
-                if f.get("previous_filename") in prompts or (p in prompts and f["status"] == "removed"):
+            acquired = 0
+            for change in changes:
+                p, kind = change["path"], change["change"]
+                previous = change.get("previous_path")
+                view["changed"].append([p, kind])
+                real_receipt=delta.RECEIPT.fullmatch(p) and kind!="removed" and p not in (current,parallel)
+                real_prompt=PROMPT.fullmatch(p) and kind!="removed"
+                if real_receipt or real_prompt:
+                    acquired += 1
+                    if acquired>DELTA_CONTENT_LIMIT:
+                        view["delta_status"]="unknown"
+                        view["delta_issues"].append("delta_content_limit")
+                        gaps.append("delta_content_not_read:"+p)
+                        continue
+                if previous and delta.RECEIPT.fullmatch(previous) and not delta.RECEIPT.fullmatch(p):
+                    warnings.append("receipt_moved_to_untracked_path")
+                if delta.RECEIPT.fullmatch(p):
+                    if kind == "removed":
+                        warnings.append("receipt_removed")
+                    elif p not in (current, parallel):
+                        item = add_receipt(p)
+                        view["other_receipts"].append(item)
+                        if full and reveal and item.get("task") is not None:
+                            view["originals"][p] = data[head, p]
+                if (previous in indexed_prompts or
+                        (p in indexed_prompts and kind == "removed")):
                     warnings.append("prompt_moved_or_removed")
-                if PROMPT.fullmatch(p) and f["status"] != "removed":
-                    if p in prompts and prompts[p] != head:
-                        warnings.append("prompt_changed_since_pin")
-                    prompts[p] = head
+                if PROMPT.fullmatch(p) and kind != "removed":
+                    if p in indexed_prompts and indexed_prompts[p] != head:
+                        original, latest = source(p,indexed_prompts[p]), source(p,head)
+                        if not original or not latest:
+                            warnings.append("prompt_comparison_unavailable")
+                        elif original == latest:
+                            continue  # identical text at both immutable objects is not a rewrite
+                        else:
+                            warnings.append("prompt_changed_since_pin")
+                    prompts[(p, head)] = p.split("/")[-2]
         except (OSError, ValueError, KeyError, TypeError):
             gaps.append("delta")
-    view["prompt_records"] = []
-    for p, rev in sorted(prompts.items()):
-        if not PROMPT.fullmatch(p):
-            warnings.append("invalid_prompt_path")
-            continue
+    view["delta_issues"]=sorted(set(view["delta_issues"]))
+    view["receipt_records"] = receipt_records
+    view["gate_records"] = delta.hard_holds(receipt_records, task)
+    view["prompt_records"], view["prompt_bindings"] = [], []
+    for (p, rev), expected in sorted(prompts.items()):
         t = source(p, rev)
-        item = dict(path=p, ref=rev, status="document_only" if t else "unavailable")
-        if t and p.split("/")[-2] not in t.splitlines()[0]:
+        task_id = p.split("/")[-2]
+        # The heading must have the exact task ID, not an ID substring.
+        title_tokens = re.findall(r"[A-Za-z0-9_.:-]+", t.splitlines()[0]) if t else []
+        valid = bool(t and task_id == expected and task_id in title_tokens)
+        status = "document_only" if valid else "unavailable" if not t else "task_mismatch"
+        if t and not valid:
             warnings.append("prompt_task_binding")
-        if reveal:
+        item = dict(path=p, ref=rev, status=status)
+        if reveal and valid:
             item["text"] = t
         view["prompt_records"].append(item)
-    if not current:
-        gaps.append("current_receipt")
+        reports = [r["path"] for r in receipt_records if r.get("task") == task_id
+                   and r["assessment"] in ("source_bound_report", "needs_reconciliation")]
+        view["prompt_bindings"].append(dict(path=p, ref=rev, task=task_id, receipt_paths=reports,
+                                            execution_proven=False))
     if reveal:
-        old = task.get("conditional_handoff", {}).get("path")
+        old = delta.checkpoint_path(delta.obj(task.get("conditional_handoff")).get("path"))
         if old:
-            view["prior_advice"] = source(ROOT + old)
+            view["prior_advice"] = source(old)
         if full:
             if current:
-                view["originals"][current] = data[head, current]
+                view["originals"][current] = data.get((head, current), "")
             view["originals"][ROOT + "AGENTS.md"] = agents
     return view
 
@@ -185,6 +274,7 @@ def packet(head, base=None, reveal=False, full=False, read=get):
 def collect(base=None, reveal=False, full=False, read=get):
     head = remote_head(read)
     result = packet(head, base, reveal, full, read)
+    result["snapshot_mode"] = "live_pinned"
     try:
         after = remote_head(read)
     except (OSError, KeyError, ValueError):

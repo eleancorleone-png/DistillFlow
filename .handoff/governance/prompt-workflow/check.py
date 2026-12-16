@@ -2,19 +2,36 @@
 import argparse
 import json
 from pathlib import Path
+import re
+
+
+# Decisions retain their semantic scope; do not guess from prose.
+UNIT = re.compile(r"^(?:Q0[1-4]|Q03-RT|Q03-FILE|R51|OD02|W08|E03|L2|NC05|CANDIDATE)$")
+
+
+def _id(ref, path):
+    return ref + ":" + path
 
 
 def check(out, packet):
     errors = []
     if out["baseline_commit"] != packet["head"]:
         errors.append("wrong_snapshot")
-    if packet.get("live_rechecked") is not True or packet.get("conflicts") or packet.get("gaps"):
+    live_missing = packet.get("snapshot_mode") != "fixed" and packet.get("live_rechecked") is not True
+    if live_missing or packet.get("conflicts") or packet.get("gaps"):
         errors.append("partial_packet_review_affected_claims")
     available = {(r["ref"], r["path"]) for r in packet["read_manifest"] if r["status"] == "fetched"}
     evidence = {(e["ref"], e["path"]) for e in out["evidence"]}
     if not evidence <= available:
         errors.append("unbound_source")
-    refs = {r + ":" + p for r, p in evidence}
+    if len(evidence) != len(out["evidence"]):
+        errors.append("duplicate_evidence_source")
+    records = packet.get("receipt_records", [])
+    by_ref = {(r["ref"], r["path"]): r for r in records}
+    if any(src in by_ref and by_ref[src].get("assessment") in (
+            "task_mismatch_or_missing", "unavailable", "candidate_pin_missing_or_invalid") for src in evidence):
+        errors.append("invalid_receipt_as_evidence")
+    refs = {_id(r, p) for r, p in evidence}
     for f in out["facts"]:
         if f["status"] == "verified" and (not f["refs"] or not set(f["refs"]) <= refs):
             errors.append("unbound_fact")
@@ -35,7 +52,28 @@ def check(out, packet):
         if out["next"]["status"] == "wait" and packet.get("delta_status") == "unknown":
             errors.append("wait_without_delta")
     for row in rows:
-        if (row["unit"].strip().upper() == "W07" and row["acceptance"] == "accepted"
+        unit = row["unit"].strip().upper()
+        prohibited = {key.upper(): val for key, val in packet.get("gate_records", {}).items()}
+        action_effect = row["action"] in ("implement", "integrate")
+        if UNIT.fullmatch(unit) and unit in prohibited and action_effect:
+            errors.append("explicit_hold_conflict:" + unit)
+        current_path = packet.get("completed_record", {}).get("receipt")
+        if isinstance(current_path,str) and not current_path.startswith(".handoff/"):
+            current_path=".handoff/"+current_path
+        def same_scope(r):
+            task=r.get("task")
+            return isinstance(task,str) and (task.upper()==unit or
+                (UNIT.fullmatch(unit) and re.search(r"(?<![A-Z0-9])"+re.escape(unit)+r"(?![A-Z0-9])",task.upper())))
+        def negative(r):
+            gates=r.get("reported_gates",{})
+            return (gates.get("formal",{}).get("accepted") is False
+                    or any(gates.get(k,{}).get("formal_acceptance")=="HOLD" for k in ("formal","acceptance")))
+        current = [r for r in records if r.get("indexed") and r.get("path")==current_path and same_scope(r)]
+        cited = [r for pair,r in by_ref.items() if _id(*pair) in row["refs"] and same_scope(r)]
+        if row["acceptance"] in ("limited","accepted") and (any(map(negative,current))
+                                                           or (cited and all(map(negative,cited)))):
+            errors.append("contradicts_explicit_nonacceptance:"+unit)
+        if (unit == "W07" and row["acceptance"] == "accepted"
                 and packet.get("completed_record", {}).get("whole_W07_closed") is not True):
             errors.append("contradicts_W07_closure")
         if not set(row["refs"]) <= refs:
@@ -48,14 +86,21 @@ def check(out, packet):
                 "authority", "environment", "owner", "history", "resource"}:
             errors.append("split_off_blocked_effect")
     if out["next"] is not None:
+        current = [r for r in records if r.get("assessment") == "source_bound_report"
+                   and r.get("role", "current" if r.get("indexed") else "") == "current"]
+        if any((r["ref"], r["path"]) not in evidence for r in current):
+            errors.append("omitted_current_receipt")
         for doc in packet.get("other_receipts", []):
-            if (doc["ref"], doc["path"]) not in evidence:
+            if (doc.get("assessment") in (None, "needs_reconciliation", "source_bound_report")
+                    and (doc["ref"], doc["path"]) not in evidence):
                 errors.append("omitted_receipt")
-        for doc in packet["prompt_records"]:
-            if doc["status"] == "document_only" and (doc["ref"], doc["path"]) not in evidence:
+        for doc in packet.get("prompt_records", []):
+            if doc["status"] != "document_only":
+                continue
+            path, ref = doc["path"], doc["ref"]
+            if (ref, path) not in evidence:
                 errors.append("omitted_prompt")
-            elif doc["status"] == "document_only" and not any(
-                    doc["ref"] + ":" + doc["path"] in row["refs"] for row in rows):
+            elif not any(_id(ref, path) in row["refs"] for row in rows):
                 errors.append("unaddressed_prompt")
     return sorted(set(errors))
 

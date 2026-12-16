@@ -29,3 +29,9 @@ Its index results distinguish listed paths from actual exact-byte readback sampl
 Path absence is scoped, not proof of disappearance. The inventory contract trusts a caller-provided
 full tree from the pinned GitHub response; it does not reconstruct Git's Merkle tree.
 No historical originals recovered by this round. No private data was published.
+
+
+## DF-AEM-002
+
+[统一 Workflow 入口](../../../governance/prompt-workflow/README.md) · [手机事实包](../../../governance/prompt-workflow/aem-facts.md)。
+推荐从该入口使用本目录 `aem002.py`，不是另一套 AEM。CLI 对可信公开源码读取和校验，不执行项目或模型、不发布私有数据。授权、正式验收和部署仍由各自原始事实及治理决定。

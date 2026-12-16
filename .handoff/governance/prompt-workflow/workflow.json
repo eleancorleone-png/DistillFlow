@@ -67,7 +67,7 @@
   "output_schema": "output.schema.json",
   "execution": "no new authority; no independent runtime",
   "strategy": {
-    "entry": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+    "entry": ".handoff/model-tools/df-aem-001/r1/aem002.py",
     "stages": [
       "first_pass",
       "compare"
@@ -76,6 +76,9 @@
     "fallback": "pinned connector reads + compare from strategy_navigation.covered_through",
     "scope": "W07; no execution or acceptance",
     "api_migration": false,
-    "automatic_model_calls": false
+    "automatic_model_calls": false,
+    "legacy_compatible_entry": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+    "public_packet": ".handoff/governance/prompt-workflow/aem-facts.md",
+    "public_packet_kind": "fixed_snapshot_not_live_authority"
   }
 }

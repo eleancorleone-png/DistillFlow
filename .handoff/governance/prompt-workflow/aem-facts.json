@@ -1,0 +1,1394 @@
+{
+  "schema": "DF-AEM-002/1.0",
+  "repository": "eleancorleone-png/DistillFlow",
+  "head": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+  "later_head": null,
+  "base": "ceb34512d520c2aa677f9ec45544f9c6c8f59a8c",
+  "freshness": "fixed_historical_or_explicit",
+  "phase": "independent_first",
+  "execution_authorized": false,
+  "current": {
+    "task_id": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+    "status": "Q04_READ_ONLY_SDK_READY_REAL_INDEPENDENT_SOURCES_UNVERIFIED",
+    "formal_W07_acceptance_delta": 0,
+    "scope": "R53 read-only Q04 SDK candidate verified in isolated Linux; genuine independent sources, qualification and adoption unverified. R51 paused, OD02 unused.",
+    "execution_prompt": {
+      "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md"
+    },
+    "owner_trial_authorization": {
+      "id": "DF6-W07-R48-OD02",
+      "owner_trial_authorized": true,
+      "technical_admission_satisfied": false,
+      "run_dispatched": false,
+      "state": "HOLD_PENDING_QUALIFIED_CAPTURE_CUSTODY"
+    },
+    "parallel_wait": {
+      "task_id": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+      "state": "Q03_RT_PROTECTED_DEPLOYMENT_PAUSED_ADMIN_BOOTSTRAP",
+      "receipt": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json"
+    }
+  },
+  "scope_facts": {
+    "R31": "FILE fixed retained ordinary-file custody and verified retrieval accepted",
+    "R32": "Q02 trusted, approved, limited Python local context accepted",
+    "R33": "Local Ollama scoped counters, not energy/actual cost",
+    "R34": "DeepSeek scoped reports and persistent reconciliation, not verified invoice",
+    "R35": "Static selected Python context and scoped quality/cost advice, not physical or general rate/savings",
+    "R36": "Approved, reviewable patch proposal, no effects",
+    "R37": "Exact authorized isolated bounded integer-function test and recovery, no normal project delivery"
+  },
+  "reusable_assets": [
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/github-evidence.tool.json",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "git_blob": "4dc99aed1f686aea21f0365aa52563262ef2d573",
+      "blob_matches": true,
+      "tool": "github-evidence",
+      "usage_recorded": "local_helper",
+      "authority_inferred": false
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/local-evidence.tool.json",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "git_blob": "f8bfb412baf69750089afa3ffe07a250939e4b2e",
+      "blob_matches": true,
+      "tool": "local-evidence",
+      "usage_recorded": "local_helper",
+      "authority_inferred": false
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/packet-preflight.tool.json",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "git_blob": "4bde31110db7411e8ab3ebed17be8b147488ae24",
+      "blob_matches": true,
+      "tool": "packet-preflight",
+      "usage_recorded": "integration_candidate",
+      "authority_inferred": false
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/receipt-check.tool.json",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "git_blob": "7e42e56856c5cd3cf4266c3c62be5d040c8cc6a7",
+      "blob_matches": true,
+      "tool": "receipt-check",
+      "usage_recorded": "integration_candidate",
+      "authority_inferred": false
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/task-queue.tool.json",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "git_blob": "beb2aca3799c500560904b71adab1b5a38391bfb",
+      "blob_matches": true,
+      "tool": "task-queue",
+      "usage_recorded": "integration_candidate",
+      "authority_inferred": false
+    }
+  ],
+  "historical_limits": {
+    "Q01": "Same-version private q15/q16 guard/G16, authorized observed sender and independent physical metering not proved.",
+    "Q02": "Legacy native ETW / physical read profile is not covered by R32 scoped acceptance.",
+    "Q03_FILE": "Legacy native ETW positive loss and independent sealed evidence are not covered by R31.",
+    "Q03_RT": "Legacy genuine START–QUERY–STOP, natural drain and independent positive RealTimeBuffersLost not proved.",
+    "Q04": "Real authority/provider/registration roots and protected release linkage unresolved; legacy UNKNOWN/HOLD preserved."
+  },
+  "receipts": [
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "current_receipt",
+      "task": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+      "assessment": "source_bound_report",
+      "facts": {
+        "task": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+        "status": "Q04_READ_ONLY_SDK_READY_REAL_INDEPENDENT_SOURCES_UNVERIFIED",
+        "interruption": "Original implementation workers reached platform limits before source delivery. Resumed from their interface design without treating it as tested code; original host was unavailable, and an authorized cloud Linux computer was used.",
+        "implementation": [
+          "Product distillflow.verify.review_retained_q04_terminal consumes archived R1 terminal receipt format through byte-identical archived join_retained. Does not establish independent authenticity or settle historical attempts.",
+          "Product reconcile_q04 checks strict prospective /0.1 private receipt shape and separately retained project/effect-scope/attempt/epoch/release/head/grant, observed binding and exact raw bytes, cut and half-open expiry, and custodian/observer terminal digest. Full consistency may display recorded terminal outcome/digest for review only. Profile unadopted, and distinct from the archived R1 format."
+        ],
+        "candidate": {
+          "commit": "249129c1b57a0bec1e69387924476e08b9c880bb",
+          "branch": "personal/w07-q04-protected-receipt-review-r53"
+        },
+        "verification": {
+          "platform": "Dot Cloud Linux Python 3.12.16",
+          "passed": 20,
+          "synthetic": true,
+          "independent_rerun": true,
+          "original_windows_rerun": false,
+          "live_run": false,
+          "baseline": "two import errors for missing SDK entries",
+          "log": {
+            "commit": "617ac50917b6c74931a6ef8258c4f0b9c2db6393",
+            "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/linux-sdk-validation.txt"
+          }
+        },
+        "formal": {
+          "accepted": false,
+          "qualification": false,
+          "formal_acceptance_delta": 0,
+          "history": "UNKNOWN/HOLD unchanged, #17 unchanged",
+          "NC05": false,
+          "Candidate": false,
+          "R51": "PAUSED_ADMIN_BOOTSTRAP",
+          "OD02_unused": true,
+          "W07": "OPEN",
+          "Q01": "FROZEN"
+        },
+        "execution_prompt": {
+          "ref": "b878288ebcf920b644884db5efb340ebb9c30196",
+          "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+          "independently_revised": true
+        }
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "parallel_wait",
+      "task": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+      "assessment": "source_bound_report",
+      "facts": {
+        "task": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+        "status": "Q03_RT_PROTECTED_DEPLOYMENT_PAUSED_ADMIN_BOOTSTRAP",
+        "formal": {
+          "formal_acceptance_delta": 0,
+          "OD02_unused": true,
+          "W07": "OPEN",
+          "Q01": "FROZEN"
+        }
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040",
+      "assessment": "identity_bound_only",
+      "facts": {
+        "status": "W07_EVIDENCE_CHAIN_NARROWED_FORMAL_GATES_OPEN",
+        "formal_W07_acceptance_delta": 0
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050",
+      "assessment": "needs_reconciliation",
+      "facts": {
+        "task": "DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050",
+        "status": "Q03_RT_OBSERVER_CUSTODY_CANDIDATE_VERIFIED_DEPLOYMENT_HOLD",
+        "candidate": {
+          "commit": "5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e",
+          "branch": "personal/w07-rt-observer-custody-r50"
+        },
+        "formal": {
+          "W07": "OPEN",
+          "Q01": "FROZEN"
+        }
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049",
+      "assessment": "needs_reconciliation",
+      "facts": {
+        "task": "DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049",
+        "status": "Q03_RT_ADMISSION_HOLD_NO_QUALIFIED_ENTRYPOINT_VERIFIED"
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q01-PERSONAL-CLOSURE-044",
+      "assessment": "identity_bound_only",
+      "facts": {
+        "task": "DF6-W07-Q01-PERSONAL-CLOSURE-044",
+        "status": "Q01_DEPLOYMENT_HOLD_Q02_SCOPED_COLD_READS_ADVANCED",
+        "execution_status": "COMPLETE_Q01_HOLD_Q02_BOUNDED_ADVANCE"
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
+      "assessment": "identity_bound_only",
+      "facts": {
+        "task": "DF6-W07-Q01-PERSONAL-CLOSURE-043",
+        "status": "Q01_EXTERNAL_GATE_INTEGRATED_QUALIFICATION_HOLD",
+        "qualification": {
+          "decision": "EXTERNAL_ROLES_NOT_ESTABLISHED_IN_CHECKED_SCOPE",
+          "candidate_role_separation": false,
+          "actual_external_revocation_verified": false,
+          "irreducible": "Candidate-external legal authority controls current grants and revocation, and a separately qualified observer/custodian independently controls raw same-attempt evidence. Then an actual authorized model run and separate explicit Owner scope/adoption decision.",
+          "truth": "Temporary keys, body-level test, trust-on first caller pin, hashes, different processes, and code review do not qualify authority, trusted OS role or actual model evidence.",
+          "plan_binding_limit": "Retains authorized plan commitment in trusted supported path; not independent reconstruction from malicious/synthesized wire. Exchange supplied by deployment must bound its own runtime. No arbitrary Windows administrator or joint-rollback protection."
+        },
+        "execution_status": "COMPLETE_BOUNDED_NOT_ACCEPTED"
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q01-PERSONAL-CLOSURE-042",
+      "assessment": "identity_bound_only",
+      "facts": {
+        "task": "DF6-W07-Q01-PERSONAL-CLOSURE-042",
+        "status": "Q01_PERSONAL_SAME_OCCURRENCE_VERIFIED_FORMAL_HOLD"
+      }
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "relation": "linked_history",
+      "task": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
+      "assessment": "identity_bound_only",
+      "facts": {
+        "task": "DF6-W07-Q01-FOCUSED-CLOSURE-041",
+        "status": "Q01_PERSONAL_BOUNDED_EVIDENCE_VERIFIED_FORMAL_HOLD"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "branch_recorded": "personal/w07-q04-protected-receipt-review-r53",
+      "relationship": "candidate",
+      "via": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "commit_url": "https://github.com/eleancorleone-png/DistillFlow/commit/249129c1b57a0bec1e69387924476e08b9c880bb",
+      "sources": [
+        "distillflow/verify.py",
+        "tests/test_q04_personal_review.py",
+        "distillflow/_q04_retained_receipts_r1.py",
+        "tests/test_q04_r1_terminal_sdk.py",
+        "Q04_PERSONAL_RECEIPT_REVIEW.md"
+      ],
+      "commit_status": "object_verified"
+    },
+    {
+      "ref": "3faa67ff20cdd0418ddb9d7879d2eccddb412230",
+      "branch_recorded": null,
+      "relationship": "source_baseline",
+      "via": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "commit_url": "https://github.com/eleancorleone-png/DistillFlow/commit/3faa67ff20cdd0418ddb9d7879d2eccddb412230",
+      "sources": [],
+      "commit_status": "object_verified"
+    },
+    {
+      "ref": "5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e",
+      "branch_recorded": "personal/w07-rt-observer-custody-r50",
+      "relationship": "candidate",
+      "via": ".handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
+      "commit_url": "https://github.com/eleancorleone-png/DistillFlow/commit/5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e",
+      "sources": [],
+      "commit_status": "object_verified"
+    },
+    {
+      "ref": "b67df3bb75ac4259c9f422bbf28b8ca5d1b59175",
+      "branch_recorded": "personal/w07-rt-offline-review-cli-r48",
+      "relationship": "offline_reviewer_candidate",
+      "commit_status": "referenced_in_state_not_verified",
+      "commit_url": "https://github.com/eleancorleone-png/DistillFlow/commit/b67df3bb75ac4259c9f422bbf28b8ca5d1b59175",
+      "sources": []
+    },
+    {
+      "ref": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "branch_recorded": "personal/w07-application-occurrence-coverage-r46-product",
+      "relationship": "product_commit",
+      "commit_status": "referenced_in_state_not_verified",
+      "commit_url": "https://github.com/eleancorleone-png/DistillFlow/commit/2266fe74bccc1ffd87244b91204dafeea5ad5846",
+      "sources": []
+    }
+  ],
+  "private_sources": {
+    "prd": {
+      "expected_sha256": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+      "status": "external_authorized_source_required",
+      "embedded": false
+    },
+    "plan": {
+      "expected_sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+      "status": "external_authorized_source_required",
+      "embedded": false
+    }
+  },
+  "governance": {
+    "snapshot": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+    "authorities": {
+      "A": {
+        "version": "1.0",
+        "ref": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+        "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+        "sha256": "19d2f2ba154f896c6e990c71eb2befe7d91847e8370995a6ff68042ce7775dc4",
+        "verification": "pinned_lifecycle_original"
+      },
+      "B": {
+        "version": "1.0",
+        "ref": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+        "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+        "sha256": "19d2f2ba154f896c6e990c71eb2befe7d91847e8370995a6ff68042ce7775dc4",
+        "verification": "pinned_lifecycle_original"
+      },
+      "C": {
+        "version": "2.5",
+        "ref": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
+        "path": ".handoff/governance/prompt-generation-policy.md",
+        "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb",
+        "verification": "pinned_original_matches_snapshot"
+      },
+      "D": {
+        "version": "1.0",
+        "ref": "cac57abf56fc941bff899097fac13830dc0e692d",
+        "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+        "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b",
+        "verification": "pinned_original_matches_snapshot"
+      },
+      "E": {
+        "version": "1.4",
+        "ref": "ab4e397abec96264133ae95fa394a814278a68ee",
+        "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+        "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f",
+        "verification": "pinned_original_matches_snapshot"
+      },
+      "F": {
+        "version": "F.1–F.9",
+        "ref": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+        "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+        "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc",
+        "verification": "pinned_original_matches_snapshot"
+      },
+      "PHILOSOPHY": {
+        "version": "1.0",
+        "ref": "35601d0be3db16f0a64a6b39ec13f21b5e452464",
+        "path": ".handoff/governance/core-design-philosophy.md",
+        "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305",
+        "verification": "pinned_original_matches_snapshot"
+      }
+    },
+    "checks": [],
+    "blocking": false,
+    "patch": [],
+    "dependencies": [
+      {
+        "clause": "A",
+        "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+        "surfaces": [
+          ".handoff/AGENTS.md"
+        ]
+      },
+      {
+        "clause": "B",
+        "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+        "surfaces": [
+          ".handoff/AGENTS.md"
+        ]
+      },
+      {
+        "clause": "C",
+        "path": ".handoff/governance/prompt-generation-policy.md",
+        "surfaces": [
+          ".handoff/AGENTS.md",
+          ".handoff/STATE.json"
+        ]
+      },
+      {
+        "clause": "D",
+        "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+        "surfaces": [
+          ".handoff/AGENTS.md"
+        ]
+      },
+      {
+        "clause": "E",
+        "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+        "surfaces": [
+          ".handoff/AGENTS.md"
+        ]
+      },
+      {
+        "clause": "F",
+        "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+        "surfaces": [
+          ".handoff/AGENTS.md",
+          ".handoff/STATE.json"
+        ]
+      },
+      {
+        "clause": "PHILOSOPHY",
+        "path": ".handoff/governance/core-design-philosophy.md",
+        "surfaces": [
+          ".handoff/AGENTS.md"
+        ]
+      }
+    ],
+    "manifest": [
+      {
+        "ref": "35601d0be3db16f0a64a6b39ec13f21b5e452464",
+        "path": ".handoff/governance/core-design-philosophy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/AGENTS.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "93c3bbbfcde67402c89a31e2780ab5bac0dd82ea3a312f10dfbe99b9e9e35533"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/NEXT_TASK.json",
+        "status": "read",
+        "range": "whole",
+        "sha256": "b3d34714e2a53ca8d5e867b2da71ad05c6771f768e136a61cd07e3c04497d767"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/STATE.json",
+        "status": "read",
+        "range": "whole",
+        "sha256": "f4647a1e8e33333a19199362f654aa8d79dc95b45d23fbe76ce98a0ddf0bd976"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/core-design-philosophy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/prompt-generation-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/prompt-workflow/README.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "4149143734f33a96daee464ad2a431a18d0baa264cbc07c34ccaee8686e98550"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/prompt-workflow/check.py",
+        "status": "read",
+        "range": "whole",
+        "sha256": "1e8d97064ab189e9ecb5cb8a8ab2bc0d7287ebe85532e160f99426718a6a2801"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/governance/prompt-workflow/workflow.json",
+        "status": "read",
+        "range": "whole",
+        "sha256": "136bf57ff64f1236a370bbd0985c799362c2e2c24b56f16cdcca534f5aef6b28"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+        "status": "read",
+        "range": "whole",
+        "sha256": "7616730dd213e5354c394ce7a4fafcb42179e987b3f2e728acf6630699aca6cb"
+      },
+      {
+        "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+        "path": ".handoff/model-tools/v1/source/df_tool_registry/README.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "65734cf8a6742732953a27f2c59c1971a4ed626b869000b510ce83f3a3fdc267"
+      },
+      {
+        "ref": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+        "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "19d2f2ba154f896c6e990c71eb2befe7d91847e8370995a6ff68042ce7775dc4"
+      },
+      {
+        "ref": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+        "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc"
+      },
+      {
+        "ref": "ab4e397abec96264133ae95fa394a814278a68ee",
+        "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f"
+      },
+      {
+        "ref": "cac57abf56fc941bff899097fac13830dc0e692d",
+        "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b"
+      },
+      {
+        "ref": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
+        "path": ".handoff/governance/prompt-generation-policy.md",
+        "status": "read",
+        "range": "whole",
+        "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb"
+      }
+    ],
+    "authorization_granted": false,
+    "writes": false,
+    "scope": "pinned public governance metadata; does not infer applicability or adoption"
+  },
+  "delta": {
+    "status": "compared",
+    "records": [
+      {
+        "path": ".handoff/NEXT_TASK.json",
+        "change": "modified"
+      },
+      {
+        "path": ".handoff/STATE.json",
+        "change": "modified"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/conditional-handoff.md",
+        "change": "added"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+        "change": "added"
+      },
+      {
+        "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/linux-sdk-validation.txt",
+        "change": "added"
+      },
+      {
+        "path": ".handoff/model-tools/v1/source/df_tool_registry/README.md",
+        "change": "modified"
+      }
+    ]
+  },
+  "read_manifest": [
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "path": "Q04_PERSONAL_RECEIPT_REVIEW.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/Q04_PERSONAL_RECEIPT_REVIEW.md",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "candidate_source"
+      ],
+      "recorded_git_blob": "18eb4e6aae841debf735b21bcc543407d1fefde0"
+    },
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "path": "distillflow/_q04_retained_receipts_r1.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/distillflow/_q04_retained_receipts_r1.py",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "candidate_source"
+      ],
+      "recorded_git_blob": "2cb44e7d20caa146c389b4d9e9c7bb926dfb5f9c"
+    },
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "path": "distillflow/verify.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/distillflow/verify.py",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "candidate_source"
+      ],
+      "recorded_git_blob": "6273afd4809020910c00abcb0d37d43bb10d056b"
+    },
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "path": "tests/test_q04_personal_review.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/tests/test_q04_personal_review.py",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "candidate_source"
+      ],
+      "recorded_git_blob": "b70ec24c4a9052d8096a035a47817bfe9229a113"
+    },
+    {
+      "ref": "249129c1b57a0bec1e69387924476e08b9c880bb",
+      "path": "tests/test_q04_r1_terminal_sdk.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/249129c1b57a0bec1e69387924476e08b9c880bb/tests/test_q04_r1_terminal_sdk.py",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "candidate_source"
+      ],
+      "recorded_git_blob": "deb60a6e61399847227c3f8621f267ba473a16d2"
+    },
+    {
+      "ref": "35601d0be3db16f0a64a6b39ec13f21b5e452464",
+      "path": ".handoff/governance/core-design-philosophy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/35601d0be3db16f0a64a6b39ec13f21b5e452464/.handoff/governance/core-design-philosophy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 4769,
+      "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/AGENTS.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/AGENTS.md",
+      "access": "public_repository",
+      "relations": [
+        "authority_index",
+        "governance_authority",
+        "strategy"
+      ],
+      "status": "fetched",
+      "bytes": 17070,
+      "sha256": "93c3bbbfcde67402c89a31e2780ab5bac0dd82ea3a312f10dfbe99b9e9e35533",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/NEXT_TASK.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/NEXT_TASK.json",
+      "access": "public_repository",
+      "relations": [
+        "current_handoff",
+        "governance_authority",
+        "strategy"
+      ],
+      "status": "fetched",
+      "bytes": 14715,
+      "sha256": "b3d34714e2a53ca8d5e867b2da71ad05c6771f768e136a61cd07e3c04497d767",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/STATE.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/STATE.json",
+      "access": "public_repository",
+      "relations": [
+        "current_state",
+        "governance_authority",
+        "strategy"
+      ],
+      "status": "fetched",
+      "bytes": 44928,
+      "sha256": "f4647a1e8e33333a19199362f654aa8d79dc95b45d23fbe76ce98a0ddf0bd976",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "access": "public_repository",
+      "relations": [
+        "owner_decision:owner_trial_authorization"
+      ],
+      "status": "fetched",
+      "bytes": 1942,
+      "sha256": "9e5c9751c00597673af78ce83536227e0ee3b2fcc6dd41939f08add319e21af8",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-scope-decision.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-scope-decision.json",
+      "access": "public_repository",
+      "relations": [
+        "owner_decision:owner_scope_decision"
+      ],
+      "status": "fetched",
+      "bytes": 972,
+      "sha256": "8002fb0d4c739fd420bc8b7772a9b7140609e75d1f1700e0bca2a6d0c194118a",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q01-FOCUSED-CLOSURE-041/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 2919,
+      "sha256": "fb438e3be4aa717940f223a9a3926cf58ad0211d9b244ce9c6c6d4dc4eea7182",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-042/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 7624,
+      "sha256": "a56228a27138c7676414725de98370efe843b978ba145549119e7ad69bbbe168",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-043/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 8266,
+      "sha256": "f0e4d4d179d080425c44b5ccc4183332d2c35401538f554e3b4152f4ba10b888",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q01-PERSONAL-CLOSURE-044/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 10275,
+      "sha256": "012dd28d96a35369f3aa2e63695dc4142362f08de1f4fa8748ac15d8a91289fb",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q01-Q04-FINAL-ACCEPTANCE-CONVERGENCE-040/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 8122,
+      "sha256": "3603ddaa317f62976a33ec0206d19a79e07d8a5619bfbe8b4363b4c73cf363dc",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 7471,
+      "sha256": "443ef59684093514f8dbe124eb2eb4ccbd75565b4c9882f3473036438cb02cba",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-ADMISSION-AND-TRIAL-049/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "linked_history"
+      ],
+      "status": "fetched",
+      "bytes": 7705,
+      "sha256": "fd3d5d27ba2a82b6770e29bd1e1e21eb7e8988c968c4cfa8c39f953a3b7ff148",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json",
+      "access": "public_repository",
+      "relations": [
+        "parallel_wait",
+        "strategy"
+      ],
+      "status": "fetched",
+      "bytes": 2439,
+      "sha256": "066785bb30e64ee8020c99b861bd67f57432ec2f0046628e04af029995bc85f5",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "access": "public_repository",
+      "relations": [
+        "current_receipt",
+        "strategy"
+      ],
+      "status": "fetched",
+      "bytes": 5645,
+      "sha256": "b5b4c77a7a3b4319e21db2433e2e70e6c49614255ba0754e80d0a03792bd2ca8",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 12674,
+      "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/core-design-philosophy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/core-design-philosophy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 4769,
+      "sha256": "e98cb094d5a82ed7008ef2b4358644c20f97cc3156ba067b13f81d442f8ca305",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 4180,
+      "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 3917,
+      "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/prompt-generation-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/prompt-generation-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 18689,
+      "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/prompt-workflow/README.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/prompt-workflow/README.md",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "tool_or_workflow",
+        "governance_authority"
+      ],
+      "bytes": 5338,
+      "sha256": "4149143734f33a96daee464ad2a431a18d0baa264cbc07c34ccaee8686e98550"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/prompt-workflow/check.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/prompt-workflow/check.py",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 3858,
+      "sha256": "1e8d97064ab189e9ecb5cb8a8ab2bc0d7287ebe85532e160f99426718a6a2801",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/governance/prompt-workflow/workflow.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/governance/prompt-workflow/workflow.json",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 2140,
+      "sha256": "136bf57ff64f1236a370bbd0985c799362c2e2c24b56f16cdcca534f5aef6b28",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/df-aem-001/r1/README.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/df-aem-001/r1/README.md",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "tool_or_workflow"
+      ]
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/df-aem-001/r1/strategy.py",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 9275,
+      "sha256": "7616730dd213e5354c394ce7a4fafcb42179e987b3f2e728acf6630699aca6cb",
+      "read_range": "full"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/README.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/README.md",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "tool_or_workflow",
+        "governance_authority"
+      ],
+      "bytes": 5102,
+      "sha256": "65734cf8a6742732953a27f2c59c1971a4ed626b869000b510ce83f3a3fdc267"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/github-evidence.tool.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/catalog/github-evidence.tool.json",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "recorded_reusable_asset"
+      ],
+      "recorded_git_blob": "4dc99aed1f686aea21f0365aa52563262ef2d573",
+      "bytes": 367,
+      "sha256": "46e0fb898a16eb3a1fe35fa3e5d0a9a61dfe82c4a1049b83ecead1f5246ba863"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/local-evidence.tool.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/catalog/local-evidence.tool.json",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "recorded_reusable_asset"
+      ],
+      "recorded_git_blob": "f8bfb412baf69750089afa3ffe07a250939e4b2e",
+      "bytes": 347,
+      "sha256": "a6f40b078b5ead5978af2167d66eec88c36c234504ebd93ebd72a3988ff64272"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/packet-preflight.tool.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/catalog/packet-preflight.tool.json",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "recorded_reusable_asset"
+      ],
+      "recorded_git_blob": "4bde31110db7411e8ab3ebed17be8b147488ae24",
+      "bytes": 375,
+      "sha256": "8e0a59a261c7b680965f83768009c2283e7f5b2d573d9397f51c83245bc6cf4a"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/receipt-check.tool.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/catalog/receipt-check.tool.json",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "recorded_reusable_asset"
+      ],
+      "recorded_git_blob": "7e42e56856c5cd3cf4266c3c62be5d040c8cc6a7",
+      "bytes": 375,
+      "sha256": "da846a9a1b3bf888925b5151bf0ed3289bf6be4319e427c68a83de68b68cfa70"
+    },
+    {
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "path": ".handoff/model-tools/v1/source/df_tool_registry/catalog/task-queue.tool.json",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/5dce7a13efa6ce7840764b1238dce6e188ec64de/.handoff/model-tools/v1/source/df_tool_registry/catalog/task-queue.tool.json",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "recorded_reusable_asset"
+      ],
+      "recorded_git_blob": "beb2aca3799c500560904b71adab1b5a38391bfb",
+      "bytes": 372,
+      "sha256": "e2a62998b29ffef47673bf87ddeac0c38b8bc70d97c6fa325740e7a060915d19"
+    },
+    {
+      "ref": "617ac50917b6c74931a6ef8258c4f0b9c2db6393",
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/linux-sdk-validation.txt",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/617ac50917b6c74931a6ef8258c4f0b9c2db6393/.handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/linux-sdk-validation.txt",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "receipt_artifact"
+      ],
+      "bytes": 6275,
+      "sha256": "c342eed22df00af501597fbb6acac2af864a01707005464cc4944cd7da129633"
+    },
+    {
+      "ref": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+      "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/879c2a5c1e76d185602f96d26f9bee48823284fd/history/DF-AGENT-LIFECYCLE-PROMPTS-001.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 5495,
+      "sha256": "19d2f2ba154f896c6e990c71eb2befe7d91847e8370995a6ff68042ce7775dc4",
+      "read_range": "full"
+    },
+    {
+      "ref": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+      "path": ".handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/9d95bb07a0599d8842ab701b1693df5a7c829f56/.handoff/governance/global-awareness-and-direction-calibration-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 3917,
+      "sha256": "2e6cfbe1c4c0ce7939f07458b6f7e3b4894d9ede0ba96774dc45710bad589dfc",
+      "read_range": "full"
+    },
+    {
+      "ref": "a3e15f8d043e33026b484ec5a36d130f86150371",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/observer-deployment.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a3e15f8d043e33026b484ec5a36d130f86150371/.handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/observer-deployment.md",
+      "status": "indexed_not_read",
+      "access": "public_repository",
+      "read_range": "none",
+      "relations": [
+        "receipt_artifact"
+      ]
+    },
+    {
+      "ref": "a3e15f8d043e33026b484ec5a36d130f86150371",
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/windows-synthetic-test.txt",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/a3e15f8d043e33026b484ec5a36d130f86150371/.handoff/checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/windows-synthetic-test.txt",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "receipt_artifact"
+      ],
+      "bytes": 11632,
+      "sha256": "f9f289bd1d89a24290948b3a1091d8094e41f1994ae64d47533ab2ec874349ee"
+    },
+    {
+      "ref": "ab4e397abec96264133ae95fa394a814278a68ee",
+      "path": ".handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/ab4e397abec96264133ae95fa394a814278a68ee/.handoff/governance/contract-challenge-and-constraint-deadlock-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 12674,
+      "sha256": "100f6da47a26f06e0e77932c0fff1ce40a5adfe27ebb43263fc0cc83f0d8485f",
+      "read_range": "full"
+    },
+    {
+      "ref": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/b878288ebcf920b644884db5efb340ebb9c30196/.handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "status": "fetched",
+      "access": "public_repository",
+      "read_range": "full",
+      "relations": [
+        "strategy"
+      ],
+      "sha256": "e31f40ff5dbd5aab6e735fe21b7fabd3864ac3e7d0951d697c3a01afb7b52e7d",
+      "bytes": 3281
+    },
+    {
+      "ref": "cac57abf56fc941bff899097fac13830dc0e692d",
+      "path": ".handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/cac57abf56fc941bff899097fac13830dc0e692d/.handoff/governance/dynamic-parallelism-and-blocker-resolution-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 4180,
+      "sha256": "05c422e7cfe2575cffe222454bb598c6ca95c485749c7d7f6a560a52a284ce1b",
+      "read_range": "full"
+    },
+    {
+      "ref": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
+      "path": ".handoff/governance/prompt-generation-policy.md",
+      "url": "https://github.com/eleancorleone-png/DistillFlow/blob/d7a1c729b582d1f49bc8ff8c32f13021a1a8382b/.handoff/governance/prompt-generation-policy.md",
+      "access": "public_repository",
+      "relations": [
+        "governance_authority"
+      ],
+      "status": "fetched",
+      "bytes": 18689,
+      "sha256": "de0c76c65023ca7407c3985ffb6df3a83f9bde631da421256a790e71968e80cb",
+      "read_range": "full"
+    }
+  ],
+  "conflicts": [],
+  "gaps": [],
+  "gate_records": {
+    "Candidate": [
+      "no_transition_or_effect_recorded"
+    ],
+    "E03": [
+      "no_transition_or_effect_recorded"
+    ],
+    "L2": [
+      "no_transition_or_effect_recorded"
+    ],
+    "NC05": [
+      "no_transition_or_effect_recorded"
+    ],
+    "OD02": [
+      "scoped_trial_admission_not_proven",
+      "unused_not_a_dispatch_grant"
+    ],
+    "Q01": [
+      "explicit_frozen"
+    ],
+    "R51": [
+      "admin_bootstrap_pending"
+    ],
+    "W08": [
+      "no_transition_or_effect_recorded"
+    ]
+  },
+  "receipt_records": [
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "task": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+      "status": "Q04_READ_ONLY_SDK_READY_REAL_INDEPENDENT_SOURCES_UNVERIFIED",
+      "indexed": true,
+      "assessment": "source_bound_report",
+      "execution_authorized": false,
+      "completion_proven": false,
+      "deployment_proven": false,
+      "qualification_proven": false,
+      "acceptance_proven": false,
+      "sections_present": [
+        "formal",
+        "implementation",
+        "verification"
+      ],
+      "candidate_records": [
+        {
+          "field": "candidate",
+          "commit": "249129c1b57a0bec1e69387924476e08b9c880bb",
+          "recorded_branch": "personal/w07-q04-protected-receipt-review-r53",
+          "binding": "matches_index",
+          "commit_status": "resolved",
+          "branch_membership": "not_verified"
+        }
+      ],
+      "reported_gates": {
+        "formal": {
+          "Candidate": false,
+          "E03": false,
+          "L2": false,
+          "NC05": false,
+          "OD02_unused": true,
+          "Q01": "FROZEN",
+          "R51": "PAUSED_ADMIN_BOOTSTRAP",
+          "W07": "OPEN",
+          "W08": false,
+          "accepted": false,
+          "formal_acceptance_delta": 0,
+          "qualification": false
+        },
+        "verification": {
+          "independent_rerun": true,
+          "live_run": false,
+          "original_windows_rerun": false,
+          "passed": 20,
+          "platform": "Dot Cloud Linux Python 3.12.16",
+          "synthetic": true
+        }
+      },
+      "role": "current",
+      "indexed_by_receipt_path": true
+    },
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json",
+      "ref": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+      "task": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+      "status": "Q03_RT_PROTECTED_DEPLOYMENT_PAUSED_ADMIN_BOOTSTRAP",
+      "indexed": true,
+      "assessment": "source_bound_report",
+      "execution_authorized": false,
+      "completion_proven": false,
+      "deployment_proven": false,
+      "qualification_proven": false,
+      "acceptance_proven": false,
+      "sections_present": [
+        "formal",
+        "read_only_check"
+      ],
+      "candidate_records": [],
+      "reported_gates": {
+        "formal": {
+          "E03": false,
+          "L2": false,
+          "OD02_unused": true,
+          "Q01": "FROZEN",
+          "W07": "OPEN",
+          "W08": false,
+          "deployed": false,
+          "formal_acceptance_delta": 0,
+          "independent_qualified": false,
+          "live_dispatch_count": 0
+        }
+      },
+      "role": "parallel"
+    }
+  ],
+  "other_receipts": [],
+  "completed_record": {
+    "task_id": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+    "status": "Q04_READ_ONLY_SDK_READY_REAL_INDEPENDENT_SOURCES_UNVERIFIED",
+    "receipt": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "product_commit": "2266fe74bccc1ffd87244b91204dafeea5ad5846",
+    "reconciliation_candidate": {
+      "product_commit": "3faa67ff20cdd0418ddb9d7879d2eccddb412230",
+      "product_branch": "personal/w07-consistent-receipt-reconciliation-r52",
+      "verified_scope": "ORIGINAL_WINDOWS_SYNTHETIC_54",
+      "deployed": false,
+      "qualified": false
+    },
+    "observer_custody_candidate": {
+      "product_commit": "5089b8ff5eba7dddc5a9ea80e503914fd30c8d0e",
+      "product_branch": "personal/w07-rt-observer-custody-r50",
+      "verified_scope": "ORIGINAL_WINDOWS_SYNTHETIC_21",
+      "deployed": false,
+      "qualified": false,
+      "guide": "checkpoints/DF6-W07-Q03-RT-OBSERVER-AND-CUSTODY-BUILD-050/observer-deployment.md"
+    },
+    "parallel_wait": {
+      "task_id": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
+      "state": "Q03_RT_PROTECTED_DEPLOYMENT_PAUSED_ADMIN_BOOTSTRAP",
+      "receipt": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/deployment-status.json",
+      "execution_prompt": {
+        "path": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/execution-prompt.md",
+        "commit": "077afd628fb006a3fe11f6dbdb7dee27acc96f42",
+        "readback_verified": true
+      }
+    },
+    "owner_trial_authorization": {
+      "id": "DF6-W07-R48-OD02",
+      "record": "checkpoints/DF6-W07-PERSONAL-ACCEPTANCE-CONVERGENCE-048/owner-run-authorization.json",
+      "owner_trial_authorized": true,
+      "technical_admission_satisfied": false,
+      "run_dispatched": false,
+      "state": "HOLD_PENDING_QUALIFIED_CAPTURE_CUSTODY"
+    }
+  },
+  "prompt_records": [
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "ref": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "status": "document_only"
+    }
+  ],
+  "prompt_bindings": [
+    {
+      "path": ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
+      "ref": "b878288ebcf920b644884db5efb340ebb9c30196",
+      "task": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
+      "receipt_paths": [
+        ".handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json"
+      ],
+      "execution_proven": false
+    }
+  ],
+  "delta_status": "compared",
+  "snapshot_mode": "fixed",
+  "live_rechecked": false,
+  "coverage": {
+    "dynamic_linked_history_max": 12,
+    "receipt_max": 30,
+    "source_max": 20,
+    "arbitrary_branches_scanned": false,
+    "full_history_claimed": false,
+    "advice_revealed": false,
+    "note": "Existence and association do not establish deployment, qualification, acceptance, or authority."
+  },
+  "measurements": {
+    "requests": 42,
+    "response_bytes": 283871,
+    "cached_reads": 9,
+    "unique_read_urls": 42,
+    "model_token_usage": null
+  },
+  "originals": {}
+}
