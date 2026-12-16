@@ -1,0 +1,88 @@
+{
+  "task_id": "DF6-V1-PREVIEW-SINGLE-INPUT-013",
+  "status": "INSTALLED_PREVIEW_ARGUMENT_AMBIGUITY_REPAIRED_VERIFIED",
+  "product_commit": "91c3b1017f9256b9198d5dd51dc6a945819394e7",
+  "product_branch": "work/v1-preview-single-input-013",
+  "candidate": {
+    "commit": "91c3b1017f9256b9198d5dd51dc6a945819394e7",
+    "branch": "work/v1-preview-single-input-013",
+    "version": "0.11.0",
+    "sha256": "13dbf380ea5047b53267f53aaef1292212d8ad6993d711c81545ef9134975dec",
+    "payload": 66,
+    "bytes": 582897,
+    "release": false
+  },
+  "work": {
+    "scope": "preview only; before actual child or direct _run",
+    "legacy_commit": "53ec7082e29f145778b97f8f2d0a5e85074c2227",
+    "legacy_direct_git_blob": "77fa2bf9dcdefc2db2febeabe002f780d9e77367",
+    "legacy_launcher_git_blob": "6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7",
+    "legacy_scope": "precise source executed with no-effect sentinels, not old installed package",
+    "earlier_runs": [
+      49934841550,
+      49935094328
+    ]
+  },
+  "verification": {
+    "run": 49935491467,
+    "attempt": 1,
+    "jobs": [
+      153909762945,
+      153909763359,
+      153909763445,
+      153910003850
+    ],
+    "windows_pass": 500,
+    "linux_actual_pass": 356,
+    "linux_platform_skip": 144,
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "linux_nonroot": true,
+    "cleanup": [],
+    "installed_preview_guard": {
+      "direct_once_ok_with_options_before_action_and_option_looking_path": true,
+      "direct_run_calls_for_refusals": 0,
+      "fixture_unchanged": true,
+      "launcher_child_calls_for_refusals": 0,
+      "no_created_or_overwritten_output": true,
+      "no_raw_values_echoed": true,
+      "public_fixed_error": "DUPLICATE_PREVIEW_INPUT",
+      "refused_cases": [
+        "spec_split_new",
+        "manifest_equals_new",
+        "out_mixed_new",
+        "spec_split_existing",
+        "manifest_equals_existing",
+        "out_mixed_existing"
+      ],
+      "scope": "actual_installed_windows_ordinary_account",
+      "single_equals_ok_with_option_looking_path": true,
+      "single_split_ok": true
+    }
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_V1_delivered": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      "unverified",
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "prior_trend": "unverified"
+  },
+  "next_task": "DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014",
+  "next_prompt": "next-execution-prompt.md"
+}
