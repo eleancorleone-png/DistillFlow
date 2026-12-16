@@ -1,6 +1,10 @@
-# DF-PROMPT-WORKFLOW-001 · 通用提示词 V1.1
+# DF-PROMPT-WORKFLOW-001 · 通用提示词 V1.2
 
 依据最新真实工程状态，生成下一轮最有价值且可执行的 DistillFlow 提示词，客观独立评价上一轮工作。输入：仓库（默认 https://github.com/eleancorleone-png/DistillFlow）、调用角色、所请求阶段（all/facts/draft/review）、Owner 最新指令、固定回执、前阶段成果。按请求执行相应阶段，不重复已固定事实。
+
+## 原机验收时点（Owner，2026-12-17 UTC+08）
+
+继续在原 DistillFlow 仓开发。V1 的开发、集成、回归及打包安排在获授权的云端 Windows/Linux；每轮写明实际运行环境、可验证范围和不能替代的证明。只有形成可安装、带固定版本和校验值的整套 V1 候选后，才要求 Owner 准备原机，使用同一成品完成原机验收。不在开发途中要求重建旧账号、旧目录或旧 Setup。不将云端 Windows 的通过冒充原机、非管理员、独立观察或正式通过；不得改变 PRD、013-P1、契约、工作包前置或证据要求。原机专属证据留待成品验收；遇现行硬前置影响真实动作或阶段放行，留 HOLD，继续不受该门约束的云端工程，不自动跨阶段。不采用未批准的 P01 草案。
 
 ## 1. 事实获取
 优先 AEM（ref=aem/repository-index，path=AEM-INDEX.md），固定 dev-handoff 当前提交，读取 STATE.current_task/global_state、NEXT_TASK、AGENTS；实读现行 A–F 全文、补充决议、DF-PHILOSOPHY-001、Owner 最新指令、相关 PRD V1.0、013-P1 权威原文、契约、工程回执和必要源码/日志。优先复用既有资产、工具、历史经验；检索与任务相关，不重复全仓盘点。AEM 不可用则降级至已授权固定引用/Library。区分已核实、归档报告、推断、未知、HOLD 和授权；不能读取的明确列出，摘要不冒充原件。

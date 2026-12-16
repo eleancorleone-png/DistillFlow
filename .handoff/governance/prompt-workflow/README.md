@@ -10,6 +10,10 @@
 
 **本次已核对的固定截面**　[增量 a40cbfc6 → b878288e](https://github.com/eleancorleone-png/DistillFlow/compare/a40cbfc6c8b647933930c2a75371140d1f3c7b09...b878288ebcf920b644884db5efb340ebb9c30196)。R52 回执中的对账候选为 3faa67ff，R50 观察候选为 5089b8ff。R53 有[独立修订的提示词](https://github.com/eleancorleone-png/DistillFlow/blob/b878288ebcf920b644884db5efb340ebb9c30196/.handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md)，执行与验收不能从该文件推断。Q01、R51 和历史 UNKNOWN 的边界保留。这个截面仅用于校准，后续仍取实时增量。
 
+## 云端开发、成品原机验收
+
+Owner 指定在原仓以云端 Windows/Linux 完成整套 V1 的开发、集成、验证与打包；原机仅在可安装成品候选固定后介入。照[执行模板 V1.2](prompt-template.md)写明验证范围和不替代的原机证据；这次只改执行环境和原机验证时点，不动正式要求、当前许可或工作包依赖，也不采用 P01 草案。
+
 ## AEM 只读扩展
 
 在可信 dev-handoff 工作树使用 Python 3.10+，不需付费模型。默认从 GitHub 固定 live HEAD 并在结束时复查；也可从已取得固定对象的可信 Git 镜像读取。先取精简包，按需取全证据；只有对照阶段用 compare。
