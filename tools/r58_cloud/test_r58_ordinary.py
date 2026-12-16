@@ -2,6 +2,7 @@
 import ctypes as c
 from ctypes import wintypes as w
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
@@ -9,8 +10,17 @@ import re
 import sys
 
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE))  # read-only CI inputs installed by the custodian
-from r58_stock_console import ConsoleBlocked, StockMismatch, run_stock_console
+# Exact absolute module load: the worker has no permission to list this input
+# directory, and a normal import's FileFinder depends on directory listing.
+spec = spec_from_file_location("r58_stock_console", BASE / "r58_stock_console.py")
+if spec is None or spec.loader is None:
+    raise SystemExit(1)
+console_module = module_from_spec(spec)
+sys.modules[spec.name] = console_module
+spec.loader.exec_module(console_module)
+ConsoleBlocked = console_module.ConsoleBlocked
+StockMismatch = console_module.StockMismatch
+run_stock_console = console_module.run_stock_console
 
 
 def need(ok, reason):
@@ -51,7 +61,7 @@ def actual_token(expected):
                   c.POINTER(w.DWORD))
     to_text = api(A, "ConvertSidToStringSidW", w.BOOL, w.LPVOID, c.POINTER(w.LPWSTR))
     to_sid = api(A, "ConvertStringSidToSidW", w.BOOL, w.LPCWSTR, c.POINTER(w.LPVOID))
-    release = api(K, "LocalFree", w.HLOCAL, w.HLOCAL)
+    release = api(K, "LocalFree", w.HANDLE, w.HANDLE)
     member = api(A, "CheckTokenMembership", w.BOOL, w.HANDLE, w.LPVOID, c.POINTER(w.BOOL))
 
     out = w.HANDLE()
@@ -79,7 +89,7 @@ def actual_token(expected):
         try:
             return string.value
         finally:
-            release(c.cast(string, w.HLOCAL))
+            release(c.cast(string, w.HANDLE))
 
     def enabled(sid_string):
         sid = w.LPVOID()
