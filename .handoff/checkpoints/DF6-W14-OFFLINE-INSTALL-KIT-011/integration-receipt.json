@@ -1,0 +1,109 @@
+{
+  "task_id": "DF6-W14-OFFLINE-INSTALL-KIT-011",
+  "status": "REPRODUCIBLE_CHECKOUT_FREE_OFFLINE_INSTALL_KIT_VERIFIED",
+  "product_commit": "284fd7c1d85a246a0bf6af48ddc1836d3e58f67f",
+  "product_branch": "work/w14-offline-install-kit-011",
+  "candidate": {
+    "commit": "284fd7c1d85a246a0bf6af48ddc1836d3e58f67f",
+    "branch": "work/w14-offline-install-kit-011",
+    "outer_sha256": "50b6c1a381ab4005bda19c5424aa2bf62ed1160dcfe1b9746b48967372ad7f57",
+    "outer_bytes": 597757,
+    "inner_product_commit": "56064c07f3c3b056b1347db2f7d0988b3a58d03f",
+    "inner_sha256": "2794a01d437876d3692b626798f89b346b2ff1b91caa46e0793839e3d608c3f9",
+    "installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "package_label": "distillflow-personal-cloud@0.9.0",
+    "binary_release": false
+  },
+  "work": {
+    "reused_inner_unchanged": true,
+    "reused_standalone_installer_blob": "024e02d6a50a38060976c290c11bd53efddc83fe",
+    "reused_source_receipt": ".handoff/model-tools/workspace-bundle-installer/v1/receipt.json at 77bda5a3fba06aedf04d0fcf5f6c7dbbe838fc57",
+    "members": [
+      "INSTALL.md",
+      "bundle_installer.py",
+      "distillflow-product.zip",
+      "kit-manifest.json"
+    ],
+    "new_installer_bootstrap_or_verifier": false,
+    "legacy_role_kit_review": "different purpose, no evidence of equivalent fixed product+doctor consumer path in bounded search"
+  },
+  "verification": {
+    "run": 49933313050,
+    "attempt": 1,
+    "linux_job": 153902258541,
+    "windows_job": 153902426671,
+    "new_targeted_unit_actual": 4,
+    "full_fixed_inner_regression_source_run": 49932313800,
+    "full_fixed_inner_windows": 486,
+    "full_fixed_inner_linux_actual": 342,
+    "full_fixed_inner_linux_skip": 144,
+    "full_inherited_suite_repeated_in_011": false,
+    "linux_two_outer_builds_equal": true,
+    "windows_outer_matches_linux": true,
+    "linux": {
+      "candidate_commit": "56064c07f3c3b056b1347db2f7d0988b3a58d03f",
+      "formal_acceptance": false,
+      "inner_sha256": "2794a01d437876d3692b626798f89b346b2ff1b91caa46e0793839e3d608c3f9",
+      "linux_nonroot": true,
+      "local_doctor": "INSTALLED_SOURCE_CONSISTENT",
+      "ordinary_no_checkout_or_git_path": true,
+      "outer_check": "native_sha256sum_before_archive_open_or_python",
+      "outer_sha256": "50b6c1a381ab4005bda19c5424aa2bf62ed1160dcfe1b9746b48967372ad7f57",
+      "owner_machine": "not_run",
+      "platform": "linux",
+      "same_version_no_overwrite": true,
+      "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+      "shipped_installer_used": true,
+      "status": "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
+      "wrong_pin_and_altered_zip_blocked_before_extract": true
+    },
+    "windows": {
+      "candidate_commit": "56064c07f3c3b056b1347db2f7d0988b3a58d03f",
+      "formal_acceptance": false,
+      "inner_sha256": "2794a01d437876d3692b626798f89b346b2ff1b91caa46e0793839e3d608c3f9",
+      "local_doctor": "INSTALLED_SOURCE_CONSISTENT",
+      "ordinary_no_checkout_or_git_path": true,
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "outer_check": "native_Get-FileHash_before_archive_open_or_python",
+      "outer_sha256": "50b6c1a381ab4005bda19c5424aa2bf62ed1160dcfe1b9746b48967372ad7f57",
+      "owner_machine": "not_run",
+      "platform": "windows",
+      "same_version_no_overwrite": true,
+      "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+      "shipped_installer_used": true,
+      "status": "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
+      "wrong_pin_and_altered_zip_blocked_before_extract": true
+    },
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows_cleanup_failures": [],
+    "authority_scope": "Independently supplied exact expected digest within trusted CI setup; not real-world distribution authentication or signature"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "formal_W14_acceptance_delta": 0,
+  "whole_V1_delivered": false,
+  "owner_machine": "not_run",
+  "actual_release": false,
+  "no_real_models_or_user_data": true,
+  "cold_a": {
+    "a_order_scores": [
+      9,
+      9,
+      8,
+      9,
+      "unverified",
+      9,
+      9,
+      9
+    ],
+    "disposition": "CONTINUE",
+    "prior_trend": "unverified"
+  },
+  "next_task": "DF6-W09-EXACT-HANDOFF-RECORD-READ-012",
+  "next_prompt": "next-execution-prompt.md"
+}
