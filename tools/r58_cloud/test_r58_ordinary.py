@@ -72,14 +72,26 @@ def actual_token(expected):
     need(open_process(current(), 8, c.byref(out)), "PROCESS_TOKEN_MISSING")
 
     def info(kind):
-        blob = c.create_string_buffer(2048)
         n = w.DWORD()
-        need(inspect(out, kind, blob, len(blob), c.byref(n)), "TOKEN_QUERY_FAILED")
+        c.set_last_error(0)
+        ok = inspect(out, kind, None, 0, c.byref(n))
+        err = c.get_last_error()
+        need(not ok and err == 122 and c.sizeof(w.LPVOID) <= n.value <= 2048,
+             f"TOKEN_SIZE_KIND_{kind}_WINERROR_{err}_BYTES_{n.value}")
+        blob = c.create_string_buffer(n.value)
+        c.set_last_error(0)
+        ok = inspect(out, kind, blob, len(blob), c.byref(n))
+        need(ok and c.sizeof(w.LPVOID) <= n.value <= len(blob),
+             f"TOKEN_QUERY_KIND_{kind}_WINERROR_{c.get_last_error()}_BYTES_{n.value}")
         return blob
 
     def numeric(kind):
-        blob = info(kind)
-        return w.DWORD.from_buffer(blob).value
+        value, n = w.DWORD(), w.DWORD()
+        c.set_last_error(0)
+        ok = inspect(out, kind, c.byref(value), c.sizeof(value), c.byref(n))
+        need(ok and n.value == c.sizeof(value),
+             f"TOKEN_QUERY_KIND_{kind}_WINERROR_{c.get_last_error()}_BYTES_{n.value}")
+        return value.value
 
     def label(kind):
         blob = info(kind)
