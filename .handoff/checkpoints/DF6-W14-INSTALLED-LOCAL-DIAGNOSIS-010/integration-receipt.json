@@ -1,0 +1,110 @@
+{
+  "task_id": "DF6-W14-INSTALLED-LOCAL-DIAGNOSIS-010",
+  "status": "INSTALLED_W14_LOCAL_DIAGNOSTIC_VERIFIED",
+  "product_commit": "56064c07f3c3b056b1347db2f7d0988b3a58d03f",
+  "product_branch": "work/w14-installed-local-diagnosis-010",
+  "candidate": {
+    "commit": "56064c07f3c3b056b1347db2f7d0988b3a58d03f",
+    "branch": "work/w14-installed-local-diagnosis-010",
+    "version": "0.9.0",
+    "bytes": 579619,
+    "files": 66,
+    "sha256": "2794a01d437876d3692b626798f89b346b2ff1b91caa46e0793839e3d608c3f9",
+    "release": false
+  },
+  "work": {
+    "calls_existing_installed_verifier": "preview/launch.py::_BOOTSTRAP.verify_source",
+    "runtime_module_invoked": false,
+    "windows_child_environment": "SYSTEMROOT_only",
+    "linux_child_environment": "empty",
+    "inspects_original_archive": false,
+    "inputs": "no arguments or user paths",
+    "earlier_first_run": {
+      "commit": "b2b23e105e3361b1dd88cfc3581fe1056348f9ce",
+      "run_id": 49932078266,
+      "source": "expired --depth=16 omitted historical anchor; ordinary test jobs never ran",
+      "repair": "exact SHA with blobless fetched real ancestry and unchanged merge-base gate at 5a38dffca974cb5ef5cb71230a9394f889a61195 (superseded candidate run 49932220607)"
+    },
+    "claims": {
+      "signature_or_launcher_self_integrity": false,
+      "actual_protection_or_readiness": false,
+      "network_measured": false,
+      "formal_W14_acceptance": false,
+      "original": "not_run",
+      "real_data_or_model_used": false
+    }
+  },
+  "verification": {
+    "run": 49932313800,
+    "attempt": 1,
+    "jobs": [
+      153898823508,
+      153898823543,
+      153898823668,
+      153899070128
+    ],
+    "linux_actual": 342,
+    "linux_platform_skip": 144,
+    "windows_regression": 486,
+    "windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows_cleanup": [],
+    "win_doctor": {
+      "digest_scope": "INSTALLED_SOURCE_RECORD_ONLY",
+      "exact_bootstrap_no_runtime_execution_or_fake_profile_open": true,
+      "extra_argument_rejected_without_echo": true,
+      "formal_acceptance": false,
+      "guidance": "REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE",
+      "linux_nonroot": null,
+      "network_telemetry": "NOT_MEASURED",
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "outer_verified_package": true,
+      "owner_machine": "not_run",
+      "package_and_fake_state_unchanged_after_test_restore": true,
+      "positive": "INSTALLED_SOURCE_CONSISTENT",
+      "status": "INSTALLED_W14_DOCTOR_PASS",
+      "tampered": "BUNDLE_SOURCE_INTEGRITY",
+      "tampered_member": "distillflow/__init__.py"
+    },
+    "linux_doctor": {
+      "digest_scope": "INSTALLED_SOURCE_RECORD_ONLY",
+      "exact_bootstrap_no_runtime_execution_or_fake_profile_open": true,
+      "extra_argument_rejected_without_echo": true,
+      "formal_acceptance": false,
+      "guidance": "REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE",
+      "linux_nonroot": true,
+      "network_telemetry": "NOT_MEASURED",
+      "ordinary_windows_token_proof": null,
+      "outer_verified_package": true,
+      "owner_machine": "not_run",
+      "package_and_fake_state_unchanged_after_test_restore": true,
+      "positive": "INSTALLED_SOURCE_CONSISTENT",
+      "status": "INSTALLED_W14_DOCTOR_PASS",
+      "tampered": "BUNDLE_SOURCE_INTEGRITY",
+      "tampered_member": "distillflow/__init__.py"
+    }
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_V1_delivered": false,
+  "cold_a": {
+    "a_order_scores": [
+      9,
+      9,
+      8,
+      9,
+      "unverified",
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "prior_round_transient_efficiency_dip_not_sustained_trend": true
+  },
+  "next_task": "DF6-W14-OFFLINE-INSTALL-KIT-011",
+  "next_prompt": "next-execution-prompt.md"
+}
