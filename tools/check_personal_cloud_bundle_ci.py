@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.6.0"
+LABEL = "distillflow-personal-cloud@0.7.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,7 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
-        "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py",
+        "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py",
@@ -157,6 +157,11 @@ def linux_proof(root):
     need(json.loads(review.stdout)["status"] == "INSTALLED_W11_SYNTHETIC_REVIEW_PASS",
          "Linux synthetic evidence review did not pass")
     print(review.stdout, end="")
+    l0 = run_python(TOOLS / "check_personal_cloud_w10.py", (installed,),
+                    cwd=root, isolated=True, capture=True)
+    need(json.loads(l0.stdout)["status"] == "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS",
+         "Linux local historical fixture reuse did not pass")
+    print(l0.stdout, end="")
     print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
                       "bytes": len(first), "files": len(bodies),
                       "clean_builds_equal": True, "installer_verified": True,
