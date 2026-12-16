@@ -1,0 +1,179 @@
+{
+  "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+  "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
+  "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+  "product_branch": "work/w08-synthetic-revocation-restart-006",
+  "candidate": {
+    "commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+    "branch": "work/w08-synthetic-revocation-restart-006",
+    "version": "0.5.0",
+    "sha256": "0a5dcd34d29071361f3b26bffbf6a7b55a2dafdf16eff7a2e8a6a15b878399ea"
+  },
+  "work": {
+    "actual_calls": [
+      "W02 State.backup_project",
+      "W02 recovery.preview_backup",
+      "W02 FixtureAuthority"
+    ],
+    "archive_scope": "single_project_read_only_preview",
+    "same_domain_rollback": false,
+    "keeper_side_cas": false,
+    "serialized_fixture_writer_precondition": true
+  },
+  "verification": {
+    "run_id": 49928449512,
+    "attempt": 1,
+    "jobs": [
+      153885343821,
+      153885344420,
+      153885344607,
+      153885601980
+    ],
+    "windows_regression": {
+      "pass": 464,
+      "skip": 0
+    },
+    "linux_regression": {
+      "pass": 320,
+      "skip": 144
+    },
+    "windows_ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows": {
+      "status": "INSTALLED_SYNTHETIC_RESTART_PASS",
+      "bundle_sha256": "0a5dcd34d29071361f3b26bffbf6a7b55a2dafdf16eff7a2e8a6a15b878399ea",
+      "candidate_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+      "cleared": {
+        "cache": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "index": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "ref": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "restore": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        }
+      },
+      "lost_ack_unknown": {
+        "cache": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "index": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "ref": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "restore": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        }
+      },
+      "validated_current_routes": [
+        "cache",
+        "index",
+        "ref",
+        "restore"
+      ],
+      "additional_refusals": [
+        "epoch-drift",
+        "missing",
+        "unreadable",
+        "wrong-actor",
+        "wrong-authority",
+        "wrong-purpose",
+        "wrong_external_binding"
+      ],
+      "synthetic_external_keeper": true,
+      "real_cross_project": false,
+      "formal_w08": false,
+      "global_rollback_proven": false
+    },
+    "linux": {
+      "status": "INSTALLED_SYNTHETIC_RESTART_PASS",
+      "bundle_sha256": "0a5dcd34d29071361f3b26bffbf6a7b55a2dafdf16eff7a2e8a6a15b878399ea",
+      "candidate_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+      "cleared": {
+        "cache": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "index": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "ref": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "restore": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        }
+      },
+      "lost_ack_unknown": {
+        "cache": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "index": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "ref": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        },
+        "restore": {
+          "new_derivation_denied": true,
+          "old_reference_denied": true
+        }
+      },
+      "validated_current_routes": [
+        "cache",
+        "index",
+        "ref",
+        "restore"
+      ],
+      "additional_refusals": [
+        "epoch-drift",
+        "missing",
+        "unreadable",
+        "wrong-actor",
+        "wrong-authority",
+        "wrong-purpose",
+        "wrong_external_binding"
+      ],
+      "synthetic_external_keeper": true,
+      "real_cross_project": false,
+      "formal_w08": false,
+      "global_rollback_proven": false
+    },
+    "preserves_rt_and_prior_product_checks": true
+  },
+  "engineering_delta": {
+    "formal_W07_acceptance_delta": 0,
+    "formal_W08_acceptance_delta": 0,
+    "whole_V1_delivered": false,
+    "real_cross_project": false,
+    "whole_keeper_rollback_proven": false
+  },
+  "historical_boundary": "if keeper write of UNKNOWN definitively does not occur, external old ACTIVE remains authoritative; local instance fences. For committed UNKNOWN with lost ack, subsequent process hold.",
+  "owner_machine": "not_run",
+  "next_active_task": "DF6-V1-CROSS-GENERATION-REUSE-007"
+}

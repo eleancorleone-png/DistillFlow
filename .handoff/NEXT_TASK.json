@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
-  "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
+  "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+  "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
-    "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
-    "receipt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
-    "product_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
-    "product_branch": "work/v1-cloud-product-unblock-005",
-    "scope": "Cloud installed R48 read-only review and W08 isolated synthetic policy/revocation engineering; no real runtime or formal transition",
+    "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+    "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
+    "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+    "product_branch": "work/w08-synthetic-revocation-restart-006",
+    "scope": "Installed same-project synthetic restart archive review only; follow-up W09/W11 engineering can proceed in parallel; no real runtime, cross-project or formal transition",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,11 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-Q04-FUTURE-INDEPENDENT-SOURCE-054/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q04-FUTURE-INDEPENDENT-SOURCE-054/integration-receipt.json"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "R54 future-only authority lab validated; real candidate-external sources, Windows controls and contract adoption remain HOLD. Proceed only with an independently reviewed, protected future-lab setup or a material in-scope defect; no actual effect, NC05 or historical retry. R51 paused; OD02 unused.",
+  "recommended_next": "DF6-V1-CROSS-GENERATION-REUSE-007：W09 基础合成交接、W11 受限证据对账和 AEM 正常归档自动准备并行；原机只用于完整候选最终验收；真实、正式门保持原状态。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -155,51 +156,6 @@
     "formal_acceptance": "HOLD",
     "formal_gate_delta": 0,
     "required": "One same-occurrence record with independently qualified observation and current authorization/revocation; explicit later version adoption decision. No effect on other W07 lanes or W08."
-  },
-  "runner_reuse": {
-    "status": "reuse_historical_verified_runner_provision_and_token_gate",
-    "current": "disabled / current executor not elevated",
-    "records": [
-      {
-        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001/provision.json",
-        "git_blob": "70cdeb620051bbe670813c948c04f22f7cfa1af9",
-        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
-      },
-      {
-        "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json",
-        "git_blob": "622cde350c906b77fc569828bc07c58ee1a55d47",
-        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
-      },
-      {
-        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
-        "git_blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
-        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
-      },
-      {
-        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/token-query-results.json",
-        "git_blob": "063c0daa065624a02b13846809b59a8bbc95ee8c",
-        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
-      },
-      {
-        "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json",
-        "git_blob": "1a26a89570985e3ccf6595e09fe80be42563409a",
-        "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
-      }
-    ],
-    "not_granted": "no new provision, credential reset, reenabling, ETW or substituted Q01 approval"
-  },
-  "Q01_owner_route": {
-    "status": "HOLD",
-    "owner_route": "ORIGINAL_WINDOWS_ADMIN_PREPARATION_SELECTED",
-    "readiness": "NOT_READY_OWNER_AWAY_FROM_ORIGINAL_PC",
-    "minimum_help_requested": true,
-    "deployed": false,
-    "authority_proven": false,
-    "contract_adopted": false,
-    "model_live_retry": false,
-    "new_probe": false,
-    "privilege_changes": false,
-    "next": "Wait for owner present at original machine and legitimately available admin-controlled preparation. No need for continuous human supervision; a single authenticated admin setup followed by scripted actual qualification. No secret transfer. No new Q01 work until owner returns as directed."
   },
   "strategy_navigation": {
     "covered_through": "b878288ebcf920b644884db5efb340ebb9c30196",
@@ -363,5 +319,79 @@
     "next_prompt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/next-execution-prompt.md",
     "adopts_p01": false,
     "stage_seven_authorized": false
+  },
+  "historical_navigation_before_007": {
+    "archive_navigation": {
+      "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
+      "latest_checkpoint": "checkpoints/DF6-W07-Q04-FUTURE-INDEPENDENT-SOURCE-054/integration-receipt.json",
+      "global_state_pointer": ".handoff/STATE.json#/global_state",
+      "current_w07_personal_checkpoint": "checkpoints/DF6-W07-Q04-FUTURE-INDEPENDENT-SOURCE-054/integration-receipt.json"
+    },
+    "recommended_next": "R54 future-only authority lab validated; real candidate-external sources, Windows controls and contract adoption remain HOLD. Proceed only with an independently reviewed, protected future-lab setup or a material in-scope defect; no actual effect, NC05 or historical retry. R51 paused; OD02 unused.",
+    "Q01_owner_route": {
+      "status": "HOLD",
+      "owner_route": "ORIGINAL_WINDOWS_ADMIN_PREPARATION_SELECTED",
+      "readiness": "NOT_READY_OWNER_AWAY_FROM_ORIGINAL_PC",
+      "minimum_help_requested": true,
+      "deployed": false,
+      "authority_proven": false,
+      "contract_adopted": false,
+      "model_live_retry": false,
+      "new_probe": false,
+      "privilege_changes": false,
+      "next": "Wait for owner present at original machine and legitimately available admin-controlled preparation. No need for continuous human supervision; a single authenticated admin setup followed by scripted actual qualification. No secret transfer. No new Q01 work until owner returns as directed."
+    },
+    "runner_reuse": {
+      "status": "reuse_historical_verified_runner_provision_and_token_gate",
+      "current": "disabled / current executor not elevated",
+      "records": [
+        {
+          "path": ".handoff/checkpoints/DF6-W07-RUNNER-PROVISION-001/provision.json",
+          "git_blob": "70cdeb620051bbe670813c948c04f22f7cfa1af9",
+          "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-RUNNER-PREFLIGHT-001/engineering-receipt.json",
+          "git_blob": "622cde350c906b77fc569828bc07c58ee1a55d47",
+          "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/ordinary-native-run-receipt.json",
+          "git_blob": "e4d7e495dbb40856728d0f7a3c897f01cd9ec81a",
+          "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-TOKEN-GATE-R2/token-query-results.json",
+          "git_blob": "063c0daa065624a02b13846809b59a8bbc95ee8c",
+          "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W07-Q03-FILE-COMMISSION-PREP-R1/engineering-receipt.json",
+          "git_blob": "1a26a89570985e3ccf6595e09fe80be42563409a",
+          "ref": "c3bde7e56244ac705e833169186b2d200252f00f"
+        }
+      ],
+      "not_granted": "no new provision, credential reset, reenabling, ETW or substituted Q01 approval"
+    }
+  },
+  "historical_current_before_restart_006": {
+    "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
+    "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
+    "receipt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
+    "product_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+    "product_branch": "work/v1-cloud-product-unblock-005",
+    "scope": "Cloud installed R48 read-only review and W08 isolated synthetic policy/revocation engineering; no real runtime or formal transition",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
+    "confirmed_work": "W09 and W11 product integration and archive mechanics continuing by Owner 07:09",
+    "not_formal_authority": true,
+    "original_use": "complete_V1_final_only",
+    "q01": "real_and_historical_evidence_HOLD_no_original_development_wait"
   }
 }

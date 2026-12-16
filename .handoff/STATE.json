@@ -6,8 +6,9 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
-    "global_state_pointer": ".handoff/STATE.json#/global_state"
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "global_state_pointer": ".handoff/STATE.json#/global_state",
+    "latest_w07_personal_index_status": "dated_history_only"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -91,13 +92,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
-    "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
-    "receipt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
-    "product_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
-    "product_branch": "work/v1-cloud-product-unblock-005",
-    "scope": "Cloud installed R48 read-only review and W08 isolated synthetic policy/revocation engineering; no real runtime or formal transition",
+    "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+    "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
+    "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json",
+    "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+    "product_branch": "work/w08-synthetic-revocation-restart-006",
+    "scope": "Installed same-project synthetic restart archive review only; follow-up W09/W11 engineering can proceed in parallel; no real runtime, cross-project or formal transition",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1204,5 +1205,32 @@
     "next_prompt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/next-execution-prompt.md",
     "adopts_p01": false,
     "stage_seven_authorized": false
+  },
+  "historical_current_before_restart_006": {
+    "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
+    "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
+    "receipt": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/integration-receipt.json",
+    "product_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+    "product_branch": "work/v1-cloud-product-unblock-005",
+    "scope": "Cloud installed R48 read-only review and W08 isolated synthetic policy/revocation engineering; no real runtime or formal transition",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
+    "confirmed_work": "W09 and W11 product integration and archive mechanics continuing by Owner 07:09",
+    "not_formal_authority": true,
+    "original_use": "complete_V1_final_only",
+    "q01": "real_and_historical_evidence_HOLD_no_original_development_wait"
+  },
+  "latest_w08_synthetic_restart": {
+    "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+    "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
+    "run_id": 49928449512,
+    "formal_W08_acceptance_delta": 0,
+    "receipt": "checkpoints/DF6-W08-SYNTHETIC-REVOCATION-RESTART-006/integration-receipt.json"
   }
 }
