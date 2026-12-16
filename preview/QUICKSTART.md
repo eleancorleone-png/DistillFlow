@@ -1,6 +1,6 @@
-# DistillFlow 个人版云端候选：本地快照与离线预览
+# DistillFlow 个人版云端候选：本地快照、离线预览与合成事务
 
-这个候选包可以对一份经明确批准的本地 FILE 源文件生成离线请求预览。不配置密钥，不调用模型，不发送请求，不应用补丁，也不执行预览中的内容。它不是已验收的 V1 成品或 W07 完成证明。
+这个候选包对一份经明确批准的本地 FILE 源文件生成离线请求预览。不配置密钥，不调用模型，不发送请求，也不执行预览中的内容。另外可对唯一公开合成样例演练隔离编辑与测试；这不授权应用真实补丁或运行项目代码，也不是已验收的 V1 成品或 W07 完成证明。
 
 ## 1. 验证并安装
 
@@ -43,12 +43,33 @@ py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha25
 
 候选的源码和归档可追溯到单一固定 Git 提交；包内源码一致性检查不能取代从可信发布记录校验外部归档 SHA-256。GitHub Actions Windows/Linux Runner 用于开发和中间验证；最终成品落地测试才使用原机，原机不是开发、提示词生成或云端回归的前置条件。
 
+## 4. 可选：验证公开 `half` 隔离事务
 
-## 4. 固定合成样例：看差异、批准、验证
+这条路径只接受下面的公开合成字节。需要普通用户控制的两个已存在私有绝对目录：`$FixtureWorkspace` 放原始样例，`$TransactionRoot` 放事务副本；两者互不包含。生成 `logic.py` 时请使用 UTF-8 无 BOM、LF 换行、末尾保留一个 LF。内容是：
 
-Windows 云端候选提供限于公开 `half` 样例的 `fixture-plan`、`fixture-execute`、`fixture-status`、`fixture-recover`。这不是通用补丁导入或项目写入功能；不能将自己的源码、提案、测试或命令传给它验证。样例使用 `public-half-fixture` 项目、`logic.py` 的 `half` 函数及固定任务 `Round odd values up.`。源和测试字节、提案差异及语义策略都锁定于固定的公开样例。
+```python
+def half(n):
+    return n // 2
+```
 
-1. 在专用私有 workspace 中准备样例，并与上面的 `prepare` 和 `preview` 输出一同核对；为预览 JSON 使用先保留的字节摘要，不为未经核验的输入重算同意。
-2. 用 `fixture-plan --root <existing-private-dir> --workspace <fixture-dir> --transaction-id <id> --spec <spec> --manifest-sha256 <pin> --preview <json> --preview-sha256 <pin> --fixture-sha256 <pin>` 显示差异。先独立核对源和提案是已批准的固定样例。
-3. `fixture-execute` 使用同一组输入，另显式传入独立核对并同意的 `--approve-apply`、`--approve-test`。不要脚本化地把上一条命令刚输出的值当作批准。执行仅在专用事务副本测试，原文件不改。缺或错批均不开始事务。
-4. 在新进程以 `fixture-status --root <existing-private-dir> --transaction-id <id> --intent-sha256 <pin>` 回读。正常结果为 `VERIFIED` 且 `release=false`。只有异常中断时才按固定意向摘要使用 `fixture-recover`；不可当作重新批准或允许重复应用。
+其固定 SHA-256 为 `247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730`，长度 31 字节。按第 2、3 节准备它并保存独立的清单和预览摘要：`--project public-half-fixture --symbol half --task 'Round odd values up.'`。仍然使用此前未用过的准备目录与预览输出路径。普通 `PREVIEW` 只是预览，不能作为模型提案。
+
+```powershell
+$FixtureSha256 = 'b4b29bd2e2f03f1866076268291b11473dd5a6340b3991774dbdf928ec95a986'
+$Trial = @('--root', $TransactionRoot, '--workspace', $FixtureWorkspace,
+          '--transaction-id', 'half-trial', '--spec', $Spec,
+          '--manifest-sha256', $CatalogSha256, '--preview', $Out,
+          '--preview-sha256', $RetainedPreviewSha256, '--fixture-sha256', $FixtureSha256)
+py -3 -I -B -S "$Bundle\preview\launch.py" fixture-plan @Trial
+```
+
+先独立核对 `FIXTURE_PLAN` 的差异、事务 SHA-256 和范围；这是公开占位样例，不是外部独立授权或真实模型提案。两项测试固定为 `half(4) == 2` 与 `half(5) == 3`：原样例一项通过、一项失败；补丁只改隔离副本，预期两项通过。认可这次隔离应用与测试时，分别手动填写审过的 `$ReviewedApplySha256` 和 `$ReviewedTestSha256`。不要把计划程序的输出自动回填执行。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" fixture-execute @Trial `
+  --approve-apply $ReviewedApplySha256 --approve-test $ReviewedTestSha256
+py -3 -I -B -S "$Bundle\preview\launch.py" fixture-status `
+  --root $TransactionRoot --transaction-id half-trial --intent-sha256 $RetainedIntentSha256
+```
+
+回读 `VERIFIED` 仍应是 `release: false`。副本不会部署到原目录。如果结果不明，保留同一事务目录，先只读回查；`fixture-recover` 只能用相同事务和意图摘要恢复隔离副本，不能重复应用或跑测试。不要删除、搬移或克隆事务后重新执行。
