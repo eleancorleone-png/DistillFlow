@@ -35,3 +35,53 @@ Do not export raw originals or production pins through public archives. Do not
 create a replacement enrollment, retry UNKNOWN, or use a new name to discard old
 history. Historical UNKNOWN/HOLD, #17 and 013-P1 independent physical evidence
 remain unchanged. No approval request to alter these gates is bundled with this change.
+
+## R54 future authority source (isolated, no effects)
+
+The upstream `distillflow.q04_future_authority` module is for a fresh, no-effect
+laboratory scope. Its trusted controller owns the new single-attempt state and
+clock. It supplies the existing R53 interface with the registrar, issuer and
+current-authority records; it does not capture or create executor, custodian or
+observer originals. The independent review host still supplies those originals
+and their pins. Public integration fixtures label those three terminal-side
+records as synthetic. A match is still for review only, not an execution grant.
+
+Operating prerequisites are not created by the module: a trusted owner must
+provision a fresh no-effect domain, protect the authority state and its ancestors
+from the candidate (including replacement, ownership and ACL changes), bind the
+controller to a separate identity, and connect actual independently controlled
+sources. No dispatch, model call, identity installation, ACL mutation, retry,
+or historical registration uses this path. Do not export the controller's store
+or expose its mutating calls to the candidate.
+
+Revocation and expiry block fresh review. A cut is only a snapshot; a previously
+exported packet is not a current authority source. An admitted reviewer must
+obtain the current state and clock through the controlled path. Deployment
+and independent qualification are not demonstrated by isolated tests. Restoring
+an earlier copy of the *same registered store* can be undetectable even when
+the registration pin survives. A separately retained current-state checkpoint
+or a mandatory HOLD on unknown recovery is still required for that threat. This does not
+adopt /0.1, alter R1, clear historical UNKNOWN/HOLD or satisfy the 013-P1 physical
+ledger and paired registration.
+
+The protected lab operator explicitly calls
+`FutureAuthority.create(path, release_sha256=..., manifest_sha256=...,
+ttl_seconds=...)` only for a fresh scope and retains the returned
+`registration_sha256` outside the store. On restart the operator uses
+`FutureAuthority.open(path, registration_sha256=...)`, never `create` to
+recover a missing or uncertain scope. Supply an independently controlled UTC
+clock. `snapshot()` is for the protected capture flow; it must not be reused
+as proof of current authorization. The protected reviewer calls
+`review(pins=..., originals=...)` with independently retained E/K/W precisely
+bound to this cut. A call with no originals holds. `revoke()` belongs only to
+the trusted controller and cannot be undone within the intact pinned store.
+
+The controller serializes grants, revocation and review-state reads in its local
+state store. It may update a clock watermark there; this is not a product
+execution. A current match describes one observed cut, never a reusable permit.
+Only the separately qualified operator can attest the clock, the authoritative
+file and the effective rights on it. If the file, pin or time is uncertain, the
+operational disposition is HOLD, not a new registration. A deliberate revoke
+can record a permanent denial without obtaining a new valid clock value,
+provided the pinned store is intact. A retained watermark is bookkeeping, not
+a timestamp attesting when the revocation occurred.
