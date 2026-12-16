@@ -1,0 +1,26 @@
+{
+  "tool": "DF Windows Role Kit",
+  "version": "0.1.0",
+  "files_sha256": {
+    "Initialize-DistillFlowRole.ps1": "634a1b138771d5fe0a3a46f287cb7331c82efda7e5a90ff72b568ffdb2211837",
+    "Invoke-DistillFlowDevChecks.ps1": "89482a30a510094ce680a8a5cc08465cd94ebca07d71e437b7d129b0d902e520",
+    "README.md": "919dc457e7eb7ec0f69d7a6f048b7670d171ba70d5cf84085376377ae6f844d5",
+    "Test-RoleKit.ps1": "babc1c8284a29d77cf31125a7c9b520b64e2279297427bfa1d775ab4999df20f",
+    "validation-linux.txt": "7f00dfbecab07f444610e08b8546aae6862799057002e32c7447b294a315494e"
+  },
+  "verification": {
+    "linux_powershell": "7.4.13",
+    "checks_passed": 12,
+    "native_windows_execution": false,
+    "effective_token_control_proven": false,
+    "review": "Independent static review; final completion marker after all enablement checks; partial installs explicitly not repaired or silently adopted."
+  },
+  "boundaries": {
+    "windows_admin_authorization_needed_only_for_bootstrap": true,
+    "agent_admin_bridge": false,
+    "setup_performed_on_user_host": false,
+    "development_session_auto_provisioned": false,
+    "q01_q04_runtime_services_and_qualification": "Not implemented or proven by this kit",
+    "R51_OD02": "Untouched"
+  }
+}
