@@ -57,8 +57,8 @@
     },
     "parallel_wait": {
       "task_id": "DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051",
-      "state": "Q03_RT_PROTECTED_BOOTSTRAP_OFFLINE_PROOF_DIGEST_MATCHED_BACKEND_PENDING",
-      "receipt": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/protected-bootstrap-progress.json",
+      "state": "Q03_RT_PROTECTED_BACKEND_READINESS_REPORTED_STOPPED_ADMISSION_HOLD",
+      "receipt": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/protected-backend-readiness.json",
       "execution_prompt": {
         "path": "checkpoints/DF6-W07-Q03-RT-PERSONAL-PROTECTED-DEPLOYMENT-051/execution-prompt.md",
         "commit": "077afd628fb006a3fe11f6dbdb7dee27acc96f42",
