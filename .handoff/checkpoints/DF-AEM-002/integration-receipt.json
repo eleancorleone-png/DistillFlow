@@ -1,0 +1,151 @@
+{
+  "task": "DF-AEM-002",
+  "status": "INTEGRATED_FIXED_READBACK_VERIFIED",
+  "source": "71ba0f647cd1f596bb1323c2aba0e169e783afce",
+  "baseline": "5dce7a13efa6ce7840764b1238dce6e188ec64de",
+  "engineering": {
+    "entry": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+    "phone": ".handoff/governance/prompt-workflow/aem-facts.md",
+    "machine": ".handoff/governance/prompt-workflow/aem-facts.json",
+    "workflow": "DF-PROMPT-WORKFLOW-001",
+    "fixed_files_equal": 17,
+    "open_url_connector_body_exact": true
+  },
+  "verification": {
+    "platform": "cloud Linux",
+    "unit_and_regression": 69,
+    "independent_unit_regression": 69,
+    "historical_inputs": 3,
+    "historical_executions": 6,
+    "historical_assertions": 82,
+    "independent_historical_executions": 6,
+    "report": ".handoff/checkpoints/DF-AEM-002/replay-results.json",
+    "explicit_apply_fixture": "drift rejected; matching HEAD/digest applied only local fixture STATE; git restore returned original bytes",
+    "w07_trial": false
+  },
+  "initial_failures_and_fixes": [
+    "Git mirror wrapped the Git commit tree differently than REST, so a committed candidate looked unavailable; aligned root tree object and added a regression.",
+    "Equal prompt bytes at different Git refs were reported as rewritten in the authentic pre-R53 slice; now compare pinned bytes and keep missing/different cases explicit.",
+    "A decision citing STATE alone could omit a same-scope negative acceptance record; checker now consults the current indexed receipt even when omitted from row citations.",
+    "Explicit governance no-change previously returned before a post-audit HEAD check; drift now holds without an update.",
+    "Direct GET from cloud shell timed out; reproducible Git mirror CLI and independent GitHub connector replay fulfilled fixed reads. This does not imply ordinary Chat sessions can run CLI."
+  ],
+  "private_originals": {
+    "provider": "authorized ChatGPT Library; not a public AEM download",
+    "prd": {
+      "bytes": 9070,
+      "sha256": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+      "verified": true
+    },
+    "plan": {
+      "bytes": 340875,
+      "sha256": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+      "verified": true
+    },
+    "published_originals": false
+  },
+  "measurement": {
+    "brief_read_sources_before": [
+      4,
+      6,
+      6
+    ],
+    "brief_read_sources_after": [
+      24,
+      40,
+      38
+    ],
+    "brief_reader_requests_before": [
+      5,
+      7,
+      7
+    ],
+    "brief_reader_requests_after": [
+      27,
+      43,
+      42
+    ],
+    "brief_response_bytes_before": [
+      76731,
+      88974,
+      88830
+    ],
+    "brief_response_bytes_after": [
+      182272,
+      303002,
+      283871
+    ],
+    "same_url_repeated_requests": 0,
+    "mobile_public_utf8_bytes": 15444,
+    "machine_json_utf8_bytes": 59377,
+    "ordinary_chat_session_not_run": true,
+    "model_token_measured": false,
+    "manual_path": "Send one public URL plus task in ordinary Chat; Chat still must compare current dev-handoff for freshness; private originals require separate authorized Library access."
+  },
+  "boundary": {
+    "Q01": "FROZEN",
+    "R51": "PAUSED_ADMIN_BOOTSTRAP",
+    "OD02_unused": true,
+    "Q04_history": "UNKNOWN/HOLD",
+    "new_W07_formal_acceptances": 0,
+    "W07_acceptance_changed": false,
+    "W08": false,
+    "E03": false,
+    "L2": false
+  },
+  "resources": {
+    "native_agents": "delta, governance, historical verification, independent cold review",
+    "Codex": 0,
+    "Work": 0,
+    "paid_api_calls": 0,
+    "actual_model_effort_quota": "unverified"
+  },
+  "A": {
+    "dimensions": [
+      "instruction_accuracy",
+      "inheritance",
+      "engineering_efficiency",
+      "independent_resolution",
+      "dispatch_integration",
+      "source_and_fix_quality",
+      "evidence_integrity",
+      "continuity"
+    ],
+    "self": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "cold": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "self_total": 87.5,
+    "cold_total": 87.5,
+    "previous_cold": {
+      "R52": 88.75,
+      "R53": 82.5
+    },
+    "decision": "CONTINUE",
+    "B_triggered": false,
+    "notes": [
+      "Preserved W07 boundaries and actually used three immutable historical snapshots.",
+      "Engineering coverage gained; mechanical retrieval/output bytes grew rather than demonstrating compression.",
+      "Integrated separate implementation seats and repaired independent-sourced failures.",
+      "Explicit writer remains single-worktree scope; no automatic authority resolution."
+    ]
+  },
+  "E14": "历史固定截面很有价值，能查出真实误报。提高覆盖和减少请求不是同一目标；下一步以普通 Chat 实测为准，不再用文件数或压缩率替代真实效果。",
+  "continuation": "No new W07 trigger produced by AEM. Follow C v2.5 conditional handoff separately."
+}
