@@ -1,0 +1,13 @@
+{
+  "status": "ACCOUNT_DISABLED_CONFIRMED_DIRECTORY_ACL_READ_DENIED",
+  "scope": "Read-only directory ACL diagnostic; only R51 root and Custody; no original file opens",
+  "account": "DFR51Review",
+  "account_enabled": false,
+  "paths": {
+    "root": "icacls exit 5",
+    "custody": "icacls exit 5"
+  },
+  "next": "Obtain local administrator read-only ACL rule output on the two fixed directories; no permission changes or account enablement; static rules are not actual token admission.",
+  "trial_dispatched": false,
+  "OD02_consumed": false
+}
