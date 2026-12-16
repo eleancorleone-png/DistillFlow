@@ -380,27 +380,27 @@
         "label": "当前状态 STATE",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json",
         "path": ".handoff/STATE.json",
-        "snapshot_blob": "e508108e73635a98c5702f90e94167ef3090f94f",
+        "snapshot_blob": "f54eb7cde05b671c92d3ddd2c9e5cad97b6a3d54",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/STATE.json"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/STATE.json"
       },
       {
         "id": "next_task",
         "label": "接续 NEXT_TASK",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json",
         "path": ".handoff/NEXT_TASK.json",
-        "snapshot_blob": "762283d69276674da2cec43547e29f12fee275a9",
+        "snapshot_blob": "93f1cb85210f31c5f3b2d5a0d9a84d0719d9723c",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/NEXT_TASK.json"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/NEXT_TASK.json"
       },
       {
         "id": "governance",
         "label": "治理 AGENTS",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md",
         "path": ".handoff/AGENTS.md",
-        "snapshot_blob": "533ae507ad7ced7e3c4e37a65beb4287f9f82ffc",
+        "snapshot_blob": "a81894e340d1a9cf1248c699c09c048766a73c81",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/AGENTS.md"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/AGENTS.md"
       },
       {
         "id": "history_census",
@@ -409,10 +409,10 @@
         "path": ".handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md",
         "snapshot_blob": "fbdc6f11e48e000be15366d7a3f9aa7814000bdc",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md"
       }
     ],
-    "snapshot_commit": "c92b1203e4e4178e776ed4af4718ffaa9a170109"
+    "snapshot_commit": "537a22cf8aa9172f960da7393b690fcaa89e2d16"
   },
   "payload_bytes_read": false,
   "repository": "eleancorleone-png/DistillFlow",

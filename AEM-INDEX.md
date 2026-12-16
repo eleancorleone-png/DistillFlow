@@ -4,12 +4,14 @@
 
 先读 dev-handoff 的现行入口；以下固定快照只作复核，不以索引生成时间推定当前状态。
 
-- [当前状态 STATE](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/STATE.json)
-- [接续 NEXT_TASK](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/NEXT_TASK.json)
-- [治理 AGENTS](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/AGENTS.md)
+当前 V1 工程： [005 同包安装与工程放行回执](https://github.com/eleancorleone-png/DistillFlow/tree/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005) · [条款 G](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/governance/stage-six-capability-progression-and-deadlock-policy.md) · [013-P2 能力门](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.md) · [AEM 工程事实及覆盖说明](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/governance/prompt-workflow/README.md)。开发与合成集成不是正式验收；以实时当前对象和原权威为准。
+
+- [当前状态 STATE](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/STATE.json)
+- [接续 NEXT_TASK](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/NEXT_TASK.json)
+- [治理 AGENTS](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/AGENTS.md)
 
 取回顺序：固定当前 dev-handoff 提交 → 在该提交读 STATE.current_task、NEXT_TASK 与 AGENTS → 按 STATE 的 checkpoint、receipt、product_commit 及 AGENTS 固定治理原文取证。若入口不一致或缺失，标记未核实；不要扫全仓或把导航当授权。PRD V1.0 和 013-P1 原件仅从获授权 Library 读取。
-- [历史树普查](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md)（历史定位，不代表最新状态）
+- [历史树普查](https://github.com/eleancorleone-png/DistillFlow/blob/537a22cf8aa9172f960da7393b690fcaa89e2d16/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md)（历史定位，不代表最新状态）
 
 [项目首页](https://github.com/eleancorleone-png/DistillFlow#readme) · [手动刷新与运行记录](https://github.com/eleancorleone-png/DistillFlow/actions/workflows/aem-repository-index.yml)
 
