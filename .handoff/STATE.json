@@ -156,9 +156,10 @@
       "task_id": "DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053",
       "commit": "b878288ebcf920b644884db5efb340ebb9c30196",
       "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
-      "status": "ARCHIVED_PROMPT_ONLY",
-      "execution_status": "unverified",
-      "automatic_dispatch": false
+      "status": "EXECUTED_BOUNDED_SDK_VALIDATION",
+      "execution_status": "verified_cloud_linux_only",
+      "automatic_dispatch": false,
+      "execution_receipt": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/integration-receipt.json"
     },
     "execution_prompt": {
       "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md",
@@ -172,6 +173,12 @@
       "deployed": false,
       "qualified": false,
       "accepted": false
+    },
+    "conditional_handoff": {
+      "path": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/conditional-handoff.md",
+      "status": "WAIT_NO_VERIFIED_TRIGGER",
+      "independently_revised": true,
+      "automatic_dispatch": false
     }
   },
   "authority_record": {
@@ -750,7 +757,7 @@
       },
       "chosen_blocker": "Q04 now has verified read-only SDK review software, pending genuine independently protected same-cut sources and controls; R51 remains paused.",
       "not_default": "General arbitrary test OS isolation / formal release are closer to W03/W11; E03 depends on W07 and W11 and is not an admission prerequisite to W07.",
-      "remaining": "No new checker without an actual seam. Resume Q04 only on a real protected read-only control/source or a reproduced material independent defect; preserve prior UNKNOWN/HOLD, no new authorization or physical claims.",
+      "remaining": "WAIT: Resume only on a lawfully usable independently protected real Q04 source set, or a material reproducible non-frozen defect in the R53 Q04 read-only receipt path within existing authorization. See the conditional handoff; no new authorization.",
       "closure": false,
       "R38": {
         "state": "W07_LOGICAL_READ_SEND_EVIDENCE_INTEGRATED_FORMAL_GATES_OPEN",
@@ -956,7 +963,8 @@
           "accepted": false
         },
         "formal_gate_delta": 0,
-        "OD02_consumed": false
+        "OD02_consumed": false,
+        "conditional_handoff": "checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/conditional-handoff.md"
       }
     },
     "v1": {
