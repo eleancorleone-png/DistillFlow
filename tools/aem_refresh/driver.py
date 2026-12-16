@@ -1,5 +1,6 @@
 """Read-only adapter to locate exact public off-branch Git commits on demand."""
 import os
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -50,5 +51,21 @@ def scoped_git(directory, *args):
 
 
 aem002.git_output = scoped_git
+if sys.argv[2] == "diagnose":
+    _, _, _, mirror, source, base = sys.argv
+    packet = aem002.make_packet(at=source, base=base, read=aem002.git_transport(mirror))
+    selected = {"code","severity","claim","disposition","status","kind","reason","path","task_id"}
+    for name in ("diagnostics", "conflicts", "gaps"):
+        items = packet.get(name, [])
+        if not isinstance(items, list):
+            continue
+        for item in items[:80]:
+            if not isinstance(item, dict):
+                continue
+            out = {k: v for k,v in item.items()
+                   if k in selected and isinstance(v, str) and len(v) <= 180
+                   and re.fullmatch(r"[A-Za-z0-9_./# -]+", v)}
+            print("AEM_DIAGNOSTIC", name, json.dumps(out, ensure_ascii=True))
+    raise SystemExit(0)
 sys.argv = [sys.argv[0], *sys.argv[2:]]
 raise SystemExit(aem002_refresh.main())
