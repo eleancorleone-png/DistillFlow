@@ -42,6 +42,12 @@ jobs:
           git show "$prior" > "$path"
           test "$(git hash-object "$path")" = 77fa2bf9dcdefc2db2febeabe002f780d9e77367
           printf 'DISTILLFLOW_PREVIEW_BASELINE_EDIT_CLI=%s\n' "$path" >> "$GITHUB_ENV"
+          old_launcher='53ec7082e29f145778b97f8f2d0a5e85074c2227:preview/launch.py'
+          test "$(git rev-parse "$old_launcher")" = 6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7
+          launch_path="$RUNNER_TEMP/df-preview-baseline/launch.py"
+          git show "$old_launcher" > "$launch_path"
+          test "$(git hash-object "$launch_path")" = 6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7
+          printf 'DISTILLFLOW_PREVIEW_BASELINE_LAUNCHER=%s\n' "$launch_path" >> "$GITHUB_ENV"
       - name: Exact inherited and integrated Python regression (Linux)
         if: runner.os == 'Linux'
         shell: bash

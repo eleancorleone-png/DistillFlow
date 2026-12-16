@@ -6,7 +6,7 @@ import os
 import io
 from pathlib import Path
 import tempfile
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -87,6 +87,42 @@ class PreviewSingleInputTests(unittest.TestCase):
             self.assertEqual(legacy._run.call_args.args[0].spec, self.argv(root)[1])
             self.assert_duplicate(edit_cli.main, argv)
             run.assert_not_called()
+
+    @unittest.skipUnless(os.environ.get("DISTILLFLOW_PREVIEW_BASELINE_LAUNCHER"),
+                         "fixed historical launcher was not staged by this runner")
+    def test_pinned_historical_launcher_forwards_last_choice_but_new_never_spawns(self):
+        raw = Path(os.environ["DISTILLFLOW_PREVIEW_BASELINE_LAUNCHER"]).read_bytes()
+        prefix = f"blob {len(raw)}\0".encode("ascii")
+        self.assertEqual(sha1(prefix + raw, usedforsecurity=False).hexdigest(),
+                         "6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7")
+        legacy = ModuleType("_v13_exact_historical_launcher")
+        # Only syntax and dispatch-vector behavior are observed here. The
+        # historical child is never started; use the current source pathname
+        # for otherwise inert working-directory calculation.
+        legacy.__file__ = str(LAUNCH_PATH)
+        exec(compile(raw, "<fixed 53ec7082 historical preview launcher>", "exec"), legacy.__dict__)
+        legacy.sys = SimpleNamespace(version_info=(3, 11), platform="win32",
+                                     flags=SimpleNamespace(isolated=1, no_site=1),
+                                     dont_write_bytecode=True, executable="fixture-python")
+        legacy.os = SimpleNamespace(name="nt", environ={})
+        old_child = Mock(return_value=SimpleNamespace(returncode=41))
+        legacy.subprocess = SimpleNamespace(run=old_child, DEVNULL=launcher.subprocess.DEVNULL)
+        with tempfile.TemporaryDirectory() as directory, patch.object(launcher.subprocess, "run") as child:
+            root = Path(directory).resolve()
+            for option, alternate in (
+                    ("--spec", str(root / "other synthetic input.json")),
+                    ("--manifest-sha256", "7"*64),
+                    ("--out", str(root / "other synthetic output.json"))):
+                with self.subTest(option=option):
+                    base = list(self.argv(root))
+                    argv = ["preview", *base, f"{option}={alternate}"]
+                    self.assertEqual(legacy.main(argv), 41)
+                    old_child.assert_called_once()
+                    base[base.index(option) + 1] = alternate
+                    self.assertEqual(old_child.call_args.args[0][-6:], base)
+                    old_child.reset_mock()
+                    self.assert_duplicate(launcher.main, argv)
+            child.assert_not_called()
 
     def test_direct_unique_space_equals_and_option_like_path_pass_through(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(edit_cli, "_run", return_value=41) as run:
