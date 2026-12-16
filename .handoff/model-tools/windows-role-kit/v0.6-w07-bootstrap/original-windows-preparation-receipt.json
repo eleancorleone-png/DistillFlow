@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "tool_commit": "684a3bb32bdd1ddc83aad973d35d2a4e46251e92",
+  "expected_distribution_sha256": "1cf5766580da998c37100daa0e91bd44ba2710cb31bc8ef41126a109da6c8241",
+  "executed_binary_hash_independently_verified": false,
+  "recorded_at": "2026-12-17T01:48:01+08:00",
+  "operator_report": "W07_ROLE_BOOTSTRAP_PASS_NO_DISPATCH",
+  "original_windows_readback": {
+    "enabled_standard_users": [
+      "DFQ01Authority",
+      "DFQ01Observer",
+      "DFR55Observer"
+    ],
+    "direct_users_membership_verified": true,
+    "direct_administrators_membership_observed": false,
+    "new_root_directories": [
+      "DistillFlow-Q01",
+      "DistillFlow-R55"
+    ],
+    "roots_reparse_points": false,
+    "role_tokens_and_subdirectory_acl": "Operator bootstrap marker, not separately established by current readback"
+  },
+  "admission": {
+    "q01": "HOLD_PENDING_REAL_ROLE_SERVICES_AND_SAME_ATTEMPT_EVIDENCE",
+    "q04": "HOLD_PENDING_INDEPENDENT_LIVE_SOURCE_AND_CUT",
+    "r51": "PAUSED",
+    "od02": "UNUSED"
+  },
+  "trial_dispatched": false,
+  "formal_acceptance_delta": 0
+}
