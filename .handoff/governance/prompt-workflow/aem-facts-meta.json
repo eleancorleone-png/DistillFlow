@@ -1,18 +1,18 @@
 {
-  "archive_parent_at_prepare": "f7fcc75a7b27cd4817c2ca5a5be156e98c872687",
+  "archive_parent_at_prepare": "182ab70b7b2b6e1747e95c896845576a2a2521c1",
   "change_kinds": [
     "engineering_archive_evidence",
     "generated_output",
     "state_navigation"
   ],
-  "coverage_commit": "f7fcc75a7b27cd4817c2ca5a5be156e98c872687",
-  "latest_engineering_snapshot_at_prepare": "f7fcc75a7b27cd4817c2ca5a5be156e98c872687",
+  "coverage_commit": "182ab70b7b2b6e1747e95c896845576a2a2521c1",
+  "latest_engineering_snapshot_at_prepare": "182ab70b7b2b6e1747e95c896845576a2a2521c1",
   "live_head_resolved_from": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff",
   "payload_sha256": {
-    ".handoff/governance/prompt-workflow/aem-facts.json": "20b110a362454f9e60f7e9fa2da8285b88a65d919254823e34a3dacbdabbad28",
-    ".handoff/governance/prompt-workflow/aem-facts.md": "76aafe1ad8fbc9b28ff281a83c76cdddb30694da6bfae7e4423586f3ce0584a8"
+    ".handoff/governance/prompt-workflow/aem-facts.json": "4ac839a7d0f7b5074e7dd8a1b323ad835d67b4e52ed76aaecd8a4b554672ffdd",
+    ".handoff/governance/prompt-workflow/aem-facts.md": "a003961a18e23db7ed0159d20bcb85db7f5f522dee73251bd7be76b197f34256"
   },
-  "previous_coverage_commit": "76bd7a2dcd14eb6d1adedf43f43a04338d9d1dc1",
+  "previous_coverage_commit": "f7fcc75a7b27cd4817c2ca5a5be156e98c872687",
   "publication_commit_resolved_from": "https://github.com/eleancorleone-png/DistillFlow/commits/dev-handoff/.handoff/governance/prompt-workflow/aem-facts-meta.json",
   "schema": "DF-AEM-002-R1/refresh-v1",
   "tool_commit": "6f597877308498224ffb74e97264086f1e2ec2f5"
