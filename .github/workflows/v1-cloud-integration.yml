@@ -19,7 +19,11 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
           git init --quiet .
-          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
@@ -77,7 +81,11 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
           git init --quiet .
-          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
@@ -101,7 +109,11 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
           git init --quiet .
-          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
