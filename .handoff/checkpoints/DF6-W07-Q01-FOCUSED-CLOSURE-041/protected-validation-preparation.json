@@ -1,0 +1,40 @@
+{
+  "decision_at": "2026-12-17T00:27:55+08:00",
+  "owner_decision": "UNFREEZE_Q01_ONLY_FOR_BOUNDED_ORIGINAL_WINDOWS_VALIDATION",
+  "status": "PREPARATION_AUTHORIZED_ORIGINAL_WINDOWS_ADMISSION_HOLD",
+  "contract": "DF.W07.Q01.PERSONAL.AUTHORIZED-SEND-EVIDENCE/1.0",
+  "evidence_baseline": "ac7dd1346ee85685979224f21cf40b8327bb7db4",
+  "product_candidate": "c2ecc877af5fa6cba009439b82abbc6d64b72ba3",
+  "host_observation": {
+    "attached": true,
+    "level": "medium; no effective administrator membership observed",
+    "standard_Q01_roots_found": 0,
+    "enabled_local_name_matching_Q01": 0,
+    "other_lawful_domain": "unverified",
+    "open_ssh_sha256": "8ced47c84c0171f3374810229674a3d6579a42388c7c39e7794b8c96c30dcfcc",
+    "matches_R43_pin": true
+  },
+  "trial_plan": {
+    "case": "Fresh public synthetic Python fee calculation, one non-stream approved local inference only, separate new attempt and event; R42 historical request never replayed",
+    "proposed_model": "local Ollama qwen3:4b, actual binary/artifact/time window must be pinned before admission",
+    "required_boundary": "Authority independently holds grant/revocation state and its own signing key; observer/custody independently receives exact bytes, holds its own key and originals and cannot grant. Candidate cannot edit, replace or reinitialize protected state, runtime, or evidence; confirm effective controls and ancestors. Restrict endpoint to loopback with reviewer-approved local control and no paid calls.",
+    "role_services": "R43 already consumes signed PREPARE/SEND/READBACK and observer READY/custody; it does not furnish the authority exchange or observer service. Before launch verify or integrate their deployment-side implementations and deadline, without giving either key to candidate.",
+    "negative_cases": [
+      "same bytes/different SQLite object",
+      "same body/different attempt",
+      "revoked or expired before sending",
+      "restart does not preserve stale authorization",
+      "duplicate event or provider ID",
+      "lost reply and evidence disconnect -> HOLD without redelivery; use no-dispatch controls where appropriate"
+    ],
+    "acceptance": "Same-attempt authentic evidence retained under verified protection, original Windows fixed product and fresh independent non-implementer validation. No inferences about physical tokens or bills; no retrospective closes."
+  },
+  "minimum_operator_step": "One authorized local administrator designates Q01-only separate non-admin authority and observer security contexts and protects their separate state/custody paths plus runtime under a new project root. Neither candidate nor the other lane identities have modification/ownership rights; observer cannot grant. No credential sharing, do not reuse R51 or R55, do not change disabled legacy Runner or existing ACLs. Alternatively privately identify already eligible Q01 roles and root.",
+  "new_trial_dispatched": false,
+  "trial_used": false,
+  "credentials_accessed": false,
+  "formal_acceptance_delta": 0,
+  "Q04": "UNCHANGED",
+  "R51": "PAUSED",
+  "OD02": "UNUSED"
+}
