@@ -1,0 +1,47 @@
+name: Cloud V1 candidate integration
+on:
+  push:
+    branches: [work/v1-cloud-integration-002]
+    paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
+permissions: {}
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Exact inherited and integrated Python regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -S -m unittest discover -s tests -v
+      - name: R58 archived parser, Linux synthetic validation only
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=.handoff/checkpoints/DF6-W07-Q01-R51-READONLY-VERIFIER-058
+          stage="$(mktemp -d)"
+          trap 'rm -rf -- "$stage"' EXIT
+          git -c credential.helper= fetch --quiet --no-tags --depth=1 https://github.com/eleancorleone-png/DistillFlow.git 12204509824ddd79dac4d32fecbc296b570e2a07
+          pin=12204509824ddd79dac4d32fecbc296b570e2a07
+          git show "$pin:$root/verify.c" > "$stage/verify.c"
+          git show "$pin:$root/test_portable_policy.py" > "$stage/test_portable_policy.py"
+          python -B -S "$stage/test_portable_policy.py" "$stage/verify.c"
