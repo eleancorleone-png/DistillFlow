@@ -1,4 +1,4 @@
-"""DistillFlow offline preview, fixed public trial and receipt review in a verified bundle."""
+"""DistillFlow offline preview, public trial, receipt review and installed source check."""
 
 import argparse
 import json
@@ -113,12 +113,22 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "rt-review") + fixture_actions:
+    if action not in ("preview", "prepare", "rt-review", "doctor") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
-    print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY"}', file=sys.stderr)
+    if action == "doctor":
+        print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY",'
+              '"guidance":"REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE"}')
+    else:
+        print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY"}', file=sys.stderr)
     raise SystemExit(2)
+
+if action == "doctor":
+    # Only installed consistency against this package's own source record.
+    # Never import the application or dispatch a product action as a probe.
+    print('{"status":"INSTALLED_SOURCE_CONSISTENT","scope":"INSTALLED_SOURCE_RECORD_ONLY"}')
+    raise SystemExit(0)
 
 # Only the verified package root is added as a package search location.
 # Do not add the bundle's writable top-level directory to sys.path.
@@ -174,9 +184,20 @@ def _pin(value):
     return value
 
 
+def _doctor_hold(error, guidance):
+    print(json.dumps({"status": "HOLD", "error": error, "guidance": guidance},
+                     separators=(",", ":")))
+    return 2
+
+
 def main(argv=None):
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw and raw[0] == "doctor" and raw != ["doctor"]:
+        # argparse otherwise echoes unexpected values; doctor has no input.
+        return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
+    verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     preview = verbs.add_parser("preview", allow_abbrev=False)
     preview.add_argument("--spec", required=True, type=_json_path)
     preview.add_argument("--manifest-sha256", required=True, type=_pin)
@@ -209,12 +230,17 @@ def main(argv=None):
                 fixture.add_argument("--approve-test", required=True, type=_pin)
         else:
             fixture.add_argument("--intent-sha256", required=True, type=_pin)
-    raw = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(raw)
+    if args.action == "doctor" and (
+            sys.version_info < (3, 11)
+            or not (os.name == "nt" or sys.platform.startswith("linux"))
+            or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+        return _doctor_hold("DOCTOR_RUNTIME_REQUIREMENTS",
+                            "USE_WINDOWS_OR_LINUX_WITH_PYTHON_311_AND_I_B_S")
     if sys.version_info < (3, 11):
         parser.error("offline commands require Python 3.11 or newer")
-    if os.name != "nt" and not (args.action == "rt-review" and sys.platform.startswith("linux")):
-        parser.error("offline FILE and trial commands require Windows; rt-review also supports Linux")
+    if os.name != "nt" and not (args.action in ("rt-review", "doctor") and sys.platform.startswith("linux")):
+        parser.error("offline FILE and trial commands require Windows; rt-review and doctor also support Linux")
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         parser.error("start this launcher with Python -I -B -S")
 
@@ -235,6 +261,8 @@ def main(argv=None):
             check=False,
         ).returncode
     except (OSError, ValueError):
+        if args.action == "doctor":
+            return _doctor_hold("OFFLINE_LAUNCH_FAILED", "CHECK_SUPPORTED_PYTHON_AND_VERIFIED_INSTALL")
         print(json.dumps({"status": "HOLD", "error": "OFFLINE_LAUNCH_FAILED"}), file=sys.stderr)
         return 2
 

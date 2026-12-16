@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.8.0"
+LABEL = "distillflow-personal-cloud@0.9.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -167,6 +167,11 @@ def linux_proof(root):
     need(json.loads(workspace.stdout)["status"] == "INSTALLED_W12_METADATA_PROJECTION_PASS",
          "Linux workspace read-only metadata did not pass")
     print(workspace.stdout, end="")
+    doctor = run_python(TOOLS / "check_personal_cloud_doctor.py", (installed, root),
+                        cwd=root, isolated=True, capture=True)
+    need(json.loads(doctor.stdout)["status"] == "INSTALLED_W14_DOCTOR_PASS",
+         "Linux installed doctor check did not pass")
+    print(doctor.stdout, end="")
     print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
                       "bytes": len(first), "files": len(bodies),
                       "clean_builds_equal": True, "installer_verified": True,

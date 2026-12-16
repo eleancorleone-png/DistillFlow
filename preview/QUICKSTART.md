@@ -14,6 +14,22 @@ py -3 -I -B -S $Installer install $Archive --sha256 $ArchiveSha256 --workspace $
 
 确认回执为 `FILES_INSTALLED_NOT_EXECUTED`，将 `$Bundle` 指向工作区内回执字段 `workspace_relative_path` 指定的目录。安装只写入文件，不自动执行。Linux 可独立验证与安装归档；这里的原生 FILE 命令需要 Windows 本地固定磁盘和 Python 3.11 或更新版本。
 
+### 安装后先检查：`doctor`
+
+不必准备项目、任务、文件、账户或密钥。用普通用户在 Windows 或 Linux 启动**已安装目录**里的程序。Python 需要 3.11 或更新版本；不要添加参数。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" doctor
+```
+
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" doctor
+```
+
+输出 `INSTALLED_SOURCE_CONSISTENT`、退出 0，只表示本次核对到的安装文件与包内来源记录一致。不证明这个启动器本身可信、不验证数字签名，也不表示任务、模型或正式能力已经就绪。安装前仍要用可信渠道另行取得的 SHA-256 验证归档；`--help` 只显示帮助，不检查安装。
+
+若退出非零并显示 `BUNDLE_SOURCE_INTEGRITY`，先不要使用这个安装。到可信渠道取回原安装包与独立摘要，按第 1 节校验后用**新的专用安装工作区**重新安装。不要改动现有包的文件或清单来让检查通过；`doctor` 不会自动修复或重装。
+
 ## 2. 明确批准一份快照
 
 在私有、非共享目录内选一份你有权读取的文件。云端回归只用合成文件，例如包含 `demo_function` 的短脚本。确认输入字节、项目标识、符号名和任务说明；将 `$Work` 指向私有目录下尚未使用的绝对路径，绝不要复用旧工作目录。任务说明不要写入凭证或其它秘密。
