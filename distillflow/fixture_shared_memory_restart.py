@@ -5,6 +5,14 @@ FixtureAuthority and an independently retained fixture checkpoint jointly
 decide whether its exact bytes may be mediated to the fixed fixture recipient.
 The archive is evidence, never the authority. No DB restore, takeover, real
 cross-project authorization, production persistence or global rollback claim.
+
+The keeper is injected by the fixture controller: one serialized writer and
+an authoritative, read-after-write current() are caller obligations, not
+keeper-side CAS or concurrent-writer guarantees. W02 CAS is not reused for
+keeper storage. If an attempted UNKNOWN write definitely does not commit,
+no durable revocation has begun: the submitting instance is locally fenced,
+but a fresh reader can still use the keeper's ACTIVE publication. If UNKNOWN
+was retained and its acknowledgement was lost, fresh readers deny.
 """
 import json
 import re

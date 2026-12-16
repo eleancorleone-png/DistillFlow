@@ -148,6 +148,24 @@ class SyntheticRestart(unittest.TestCase):
         with self.assertRaises(PublicationDenied):
             self.derive(later, "index")
 
+    def test_keeper_failure_before_write_leaves_authoritative_active(self):
+        early = self.review()
+        old = self.derive(early, "index")
+        live = self.memory.derive(self.q, self.publication, purpose="fixture-review", route="index")
+        def before_write(checkpoint):
+            self.assertEqual(checkpoint["status"], "UNKNOWN")
+            raise OSError("definitely failed before keeper write")
+        with self.assertRaises(PublicationDenied):
+            revoke(self.memory, self.p, self.publication, current=self.current, retain=before_write)
+        self.assertEqual(self.current()["status"], "ACTIVE")
+        self.assertIs(self.memory._records["fixture-memory"], self.publication)
+        with self.assertRaises(PublicationDenied):
+            self.memory.consume(self.q, live, purpose="fixture-review", route="index")
+        independent = self.review()
+        self.assertEqual(self.check_read(independent, old, "index"), self.raw)
+        fresh = self.derive(independent, "index")
+        self.assertEqual(self.check_read(independent, fresh, "index"), self.raw)
+
     def test_archive_binding_changed_under_current_authority_is_denied(self):
         for mutator in (
             lambda a: a["binding"].update(source_sha256="f"*64),
