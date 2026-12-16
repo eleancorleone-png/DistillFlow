@@ -8,6 +8,7 @@ from hashlib import sha256
 import io
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -302,4 +303,15 @@ def main(installed, scratch):
 
 if __name__ == "__main__":
     _, package, scratch = sys.argv
-    main(Path(package), Path(scratch))
+    try:
+        main(Path(package), Path(scratch))
+    except Exception as exc:
+        # The caller captured stdout and records only a bounded category.
+        # Never emit values, environment, fixture paths, or tracebacks.
+        why = exc.args[0] if type(exc) is RuntimeError and len(exc.args) == 1 else ""
+        if not isinstance(why, str) or not re.fullmatch(r"[A-Z][A-Z_0-9]{1,76}", why):
+            import traceback
+            line = traceback.extract_tb(exc.__traceback__)[-1].lineno
+            why = f"FIXTURE_{type(exc).__name__.upper()}_LINE_{line}"
+        print(json.dumps({"status":"INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_HOLD","reason":why}))
+        raise SystemExit(2)

@@ -171,10 +171,17 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         "prepare_refusals", "wrong_pin", "fixture_unchanged", "preview_single_input_guard",
     )}
     evidence["phase"] = "installed-preview-approved-dependency"
+    dependency_check = python(inputs / "tools" / "check_personal_cloud_preview_dependency.py",
+                              installed, scratch, cwd=scratch)
+    if dependency_check.returncode != 0:
+        try:
+            dependency_reason = json.loads(dependency_check.stdout)["reason"]
+        except (TypeError, KeyError, ValueError):
+            dependency_reason = ""
+        if isinstance(dependency_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{1,76}", dependency_reason):
+            evidence["preview_dependency_failure_category"] = dependency_reason
     evidence["native_synthetic_preview_dependency"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_preview_dependency.py",
-               installed, scratch, cwd=scratch),
-        "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
+        dependency_check, "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
     evidence["phase"] = "installed-native-transaction"
     evidence["native_synthetic_transaction"] = reply(
         python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
