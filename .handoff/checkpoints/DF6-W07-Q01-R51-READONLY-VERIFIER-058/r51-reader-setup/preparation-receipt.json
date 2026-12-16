@@ -1,0 +1,16 @@
+{
+  "status": "OWNER_LOCAL_PREPARATION_CANDIDATE_BUILT_NOT_RUN",
+  "owner_scope": "Approved preparing R51 standard read-only reviewer identity for exactly two existing receipts; no other scope or trial",
+  "candidate_account": "DFR51Review",
+  "result_scope": "Only two pinned file DACL grants; no directory ACL edits. Holding valid roots and exact original digest preflight, successful account creation/ACL change at original host not observed.",
+  "archive_sha256": "dd06397880c7e270cd812788cba37174305d31d84a5daf1d279942563f5e2e54",
+  "build": "Pinned Zig 0.14.1 x64 Windows cross build; eight static checks pass",
+  "first_build_failure": "MinGW toascii macro collision; renamed strict_ascii",
+  "source_review_and_fix": "Check two-file-only ACEs, active fresh-SID disable on normal failure, dedicated reviewer-impersonation thread leaves administrator control path available on RevertToSelf failure; audit both file ACLs if mutation status uncertain. No transactional cleanup, no competing ACL edits.",
+  "windows_run": false,
+  "role_ready": false,
+  "independent_review_channel_verified": false,
+  "OD02_used": false,
+  "R55_used": false,
+  "Q01_changed": false
+}

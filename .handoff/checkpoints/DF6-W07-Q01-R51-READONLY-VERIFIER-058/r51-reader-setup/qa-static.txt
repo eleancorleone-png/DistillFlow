@@ -1,0 +1,8 @@
+PASS native x64, normal UAC, no UI access
+PASS fixed single account and two existing files
+PASS two known exact receipt pins
+PASS digest checked before account mutation
+PASS no directory ACL grant in mutation loop
+PASS noninheriting read only plus same ACL verification
+PASS real token reads plus failure disabling
+PASS no process launch, network, daemon or directory scan
