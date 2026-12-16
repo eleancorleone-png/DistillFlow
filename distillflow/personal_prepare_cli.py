@@ -1,7 +1,8 @@
-"""Prepare one explicitly approved Windows FILE snapshot for offline R36 review.
+"""Prepare an approved Windows FILE source and optional separately approved dependency.
 
 Supply a previously retained SHA-256 and byte count for the exact source. This
 does not discover files, grant external send authority, or apply/run Python.
+Each selected source has its own retained digest, byte count and approval.
 Choose a new work directory under a local parent writable only by the trusted
 operator and their system administrators. Keep the spec, database, and review
 artifact private; the new directory inherits the parent permissions.
@@ -39,6 +40,13 @@ class _Once(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+class _ApproveOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, False):
+            raise _Stop("ARGUMENTS")
+        setattr(namespace, self.dest, True)
+
+
 def _absolute(raw):
     spelling = raw.replace("/", "\\")
     path = Path(spelling)
@@ -54,6 +62,16 @@ def _save_new(path, value):
         stream.write(data)
         stream.flush()
         os.fsync(stream.fileno())
+
+
+def _publish_spec(path, value):
+    # Both names are in the private workspace. On Windows rename never
+    # overwrites an existing name. On failure leave private staging untouched.
+    if os.name != "nt":
+        raise OSError("native no-overwrite move requires Windows")
+    pending = path.with_suffix(".pending")
+    _save_new(pending, value)
+    os.rename(pending, path)
 
 
 def _reply(status, **fields):
@@ -88,8 +106,37 @@ def _checked_options(args):
     return source, work, int(args.length)
 
 
+def _checked_dependency(args, work):
+    fields = (args.dependency, args.dependency_sha256, args.dependency_length)
+    if all(value is None for value in fields) and not args.approve_local_dependency:
+        return None
+    if any(value is None for value in fields) or not args.approve_local_dependency:
+        raise _Stop("DEPENDENCY_APPROVAL_REQUIRED")
+    if not re.fullmatch(r"[0-9a-f]{64}", args.dependency_sha256):
+        raise _Stop("DEPENDENCY_EXPECTED_HASH")
+    if (not re.fullmatch(r"[1-9][0-9]{0,3}", args.dependency_length)
+            or int(args.dependency_length) > _MAX_VERSION):
+        raise _Stop("DEPENDENCY_EXPECTED_LENGTH")
+    try:
+        dependency = _absolute(args.dependency)
+    except _Stop as exc:
+        raise _Stop("DEPENDENCY_PATH") from exc
+    if dependency.suffix.lower() != ".py" or dependency.is_relative_to(work):
+        raise _Stop("DEPENDENCY_PATH")
+    return dependency, int(args.dependency_length)
+
+
+def _label(path):
+    # Retain the original single-source label rule.
+    label = path.stem + ".py"
+    if len(label) > 256 or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*\.py", label):
+        return "selected.py"
+    return label
+
+
 def _prepare(args):
     source, work, length = _checked_options(args)
+    picked = _checked_dependency(args, work)
     if os.name != "nt":
         raise _Stop("WINDOWS_REQUIRED")
     engine = _engine()
@@ -108,6 +155,28 @@ def _prepare(args):
         raise _Stop("SOURCE_PATH") from exc
     if info.st_size != length:
         raise _Stop("LENGTH_MISMATCH")
+    label = _label(source)
+    dependency = None
+    if picked is not None:
+        dependency, dependency_length = picked
+        try:
+            dependency = engine.local_path(str(dependency))
+            engine.require_long_path(dependency)
+            dependency_info = engine.check_regular(dependency)
+        except (OSError, engine.Refusal) as exc:
+            raise _Stop("DEPENDENCY_PATH") from exc
+        if dependency_info.st_size != dependency_length:
+            raise _Stop("DEPENDENCY_LENGTH_MISMATCH")
+        # The observed preflight metadata is not a cross-delivery identity
+        # proof. Native FILE later binds each approved path, digest and length.
+        if (str(source).casefold() == str(dependency).casefold()
+                or (info.st_ino and info.st_ino == dependency_info.st_ino
+                    and info.st_dev == dependency_info.st_dev)
+                or args.sha256 == args.dependency_sha256):
+            raise _Stop("DEPENDENCY_COLLISION")
+        dependency_label = _label(dependency)
+        if label.casefold() == dependency_label.casefold():
+            raise _Stop("DEPENDENCY_LABEL_COLLISION")
 
     try:
         work.mkdir(mode=0o700)
@@ -136,27 +205,43 @@ def _prepare(args):
     except Exception:
         return _reply("HOLD", reason="FILE_ATTEMPT_UNCERTAIN")
 
-    # Labels are logical, not a path to revisit. Preserve simple names when
-    # possible; use one static label for any other approved Windows .py name.
-    label = source.stem + ".py"
-    if len(label) > 256 or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*\.py", label):
-        label = "selected.py"
+    deliveries = {label: delivery}
+    required = ()
+    if dependency is not None:
+        # Primary success is now authority-owned. No cleanup, replay or
+        # publishing a single-source fallback after a second-task failure.
+        try:
+            second = files.approve_new(dependency, sha256=args.dependency_sha256,
+                                       length=dependency_length)
+            _save_new(work / "dependency-attempt.json", dict(
+                version="DistillFlow.Personal.Prepare.Dependency/1", file_task_id=second.task,
+                installation=asdict(files.installation), authorized_dispatch=False,
+            ))
+            deliveries[dependency_label] = files.deliver(second)
+        except Exception:
+            return _reply("HOLD", reason="DEPENDENCY_DELIVERY_UNAVAILABLE")
+        required = (dependency_label,)
     installation = files.installation
-    entries = (LocalEntry(label, LocalVersion.from_delivery(delivery)),)
     try:
+        entries = tuple(LocalEntry(name, LocalVersion.from_delivery(item))
+                        for name, item in deliveries.items())
         pin = manifest_sha256(installation, entries)
         with LocalContext.open(files, retained_installation=installation, entries=entries,
                                expected_manifest_sha256=pin) as view:
             try:
                 # Exact R36 task/scope validation over the audited snapshot, not
                 # another read of the source. No provider is constructed.
-                CodeEdit(view).prepare(task=args.task, target=label, allowed=(label,),
-                                       symbol=args.symbol)
+                CodeEdit(view).prepare(task=args.task, target=label, allowed=tuple(deliveries),
+                                       symbol=args.symbol, required=required)
             except (InferenceError, SyntaxError, UnicodeError, ValueError,
                     OverflowError, RecursionError):
-                return _reply("REJECTED", reason="EDIT_SCOPE")
-        _save_new(spec, dict(installation=asdict(installation), files={label: delivery},
-                             task=args.task, target=label, symbol=args.symbol, required=[]))
+                return _reply("HOLD" if dependency is not None else "REJECTED", reason="EDIT_SCOPE")
+        document = dict(installation=asdict(installation), files=deliveries, task=args.task,
+                        target=label, symbol=args.symbol, required=list(required))
+        if dependency is None:
+            _save_new(spec, document)
+        else:
+            _publish_spec(spec, document)
     except (FilePersonalError, LocalContextError, OSError, ValueError, TypeError):
         return _reply("HOLD", reason="SPEC_UNAVAILABLE")
     return _reply("PREPARED", spec=str(spec), manifest_sha256=pin)
@@ -173,6 +258,11 @@ def main(argv=None):
     parser.add_argument("--work", required=True, action=_Once, help="new absolute private workspace")
     parser.add_argument("--approve-local-snapshot", action="store_true",
                         help="approve only this source, digest, size, project, symbol, and task")
+    parser.add_argument("--dependency", action=_Once, help="one separately approved absolute .py path")
+    parser.add_argument("--dependency-sha256", action=_Once, help="separately retained dependency SHA-256")
+    parser.add_argument("--dependency-length", action=_Once, help="separately retained dependency byte count")
+    parser.add_argument("--approve-local-dependency", action=_ApproveOnce, nargs=0, default=False,
+                        help="approve only this dependency for read-only offline context")
     try:
         return _prepare(parser.parse_args(argv))
     except _Stop as exc:

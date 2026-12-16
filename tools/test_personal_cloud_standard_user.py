@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.11.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.12.0"
 
 
 def need(ok, code):
@@ -170,6 +170,11 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         "prepare_status", "preview_status", "manifest_sha256", "artifact_sha256", "request_sha256",
         "prepare_refusals", "wrong_pin", "fixture_unchanged", "preview_single_input_guard",
     )}
+    evidence["phase"] = "installed-preview-approved-dependency"
+    evidence["native_synthetic_preview_dependency"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_preview_dependency.py",
+               installed, scratch, cwd=scratch),
+        "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
     evidence["phase"] = "installed-native-transaction"
     evidence["native_synthetic_transaction"] = reply(
         python(inputs / "tools" / "check_personal_cloud_half_transaction.py",

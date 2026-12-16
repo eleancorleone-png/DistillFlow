@@ -222,6 +222,12 @@ def main(argv=None):
     prepare.add_argument("--task", required=True)
     prepare.add_argument("--work", required=True, type=_absolute_path)
     prepare.add_argument("--approve-local-snapshot", action="store_true", required=True)
+    # The child receives the exact raw switches and enforces one occurrence
+    # plus the complete separately approved dependency group before FILE.
+    prepare.add_argument("--dependency")
+    prepare.add_argument("--dependency-sha256")
+    prepare.add_argument("--dependency-length")
+    prepare.add_argument("--approve-local-dependency", action="store_true")
     rt = verbs.add_parser("rt-review", allow_abbrev=False)
     rt.add_argument("--bundle-dir", required=True)
     rt.add_argument("--pins", required=True)
