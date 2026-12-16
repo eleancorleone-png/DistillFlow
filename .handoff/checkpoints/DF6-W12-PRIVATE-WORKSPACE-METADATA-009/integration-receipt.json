@@ -1,0 +1,120 @@
+{
+  "task_id": "DF6-W12-PRIVATE-WORKSPACE-METADATA-009",
+  "status": "INSTALLED_W12_SCOPED_SYNTHETIC_METADATA_PROJECTION_VERIFIED",
+  "product_commit": "177d5eaa34fcbb80b034f844dce7d40a34ba036e",
+  "product_branch": "work/w12-private-workspace-metadata-009",
+  "candidate": {
+    "commit": "177d5eaa34fcbb80b034f844dce7d40a34ba036e",
+    "branch": "work/w12-private-workspace-metadata-009",
+    "version": "0.8.0",
+    "sha256": "6c20a4caa98dedeb3c9507cacb12ee9ac16f641d2ef258b72d2e5eb5eeb92720",
+    "bytes": 576670,
+    "files": 66,
+    "release": false
+  },
+  "work": {
+    "actual_calls": [
+      "W02 State.revision (existing guarded selected project query)",
+      "W02 State._check + _state_locked (one narrow added metadata EXISTS query)"
+    ],
+    "historical_state_only_method_added": true,
+    "no_second_storage_or_physical_execution": true,
+    "no_raw_id_or_result_output": true
+  },
+  "verification": {
+    "ci_run": 49931313076,
+    "attempt": 1,
+    "jobs": [
+      153895294214,
+      153895294846,
+      153895294863,
+      153895585998
+    ],
+    "windows_native_actual": 486,
+    "linux_actual": 342,
+    "linux_platform_skip": 144,
+    "windows_ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows_cleanup_failures": [],
+    "windows_actual": {
+      "command_cases": {
+        "foreign_owner_positive_control": true,
+        "foreign_principal_same_id": false,
+        "missing": false,
+        "own_exact": true,
+        "percent_not_wildcard": false,
+        "prefix_not_exact": false,
+        "quote_is_literal_not_sql": false
+      },
+      "cross_project_denied": true,
+      "formal_acceptance": false,
+      "linux_nonroot": null,
+      "metadata_only_sql": true,
+      "no_persistent_change_during_review": true,
+      "observed_data": "PUBLIC_SYNTHETIC_FIXTURE_ONLY",
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "owner_machine": "not_run",
+      "restricted_denied": true,
+      "revision_after": 2,
+      "revision_before": 0,
+      "revoked_denied": true,
+      "status": "INSTALLED_W12_METADATA_PROJECTION_PASS"
+    },
+    "linux_actual_install": {
+      "command_cases": {
+        "foreign_owner_positive_control": true,
+        "foreign_principal_same_id": false,
+        "missing": false,
+        "own_exact": true,
+        "percent_not_wildcard": false,
+        "prefix_not_exact": false,
+        "quote_is_literal_not_sql": false
+      },
+      "cross_project_denied": true,
+      "formal_acceptance": false,
+      "linux_nonroot": true,
+      "metadata_only_sql": true,
+      "no_persistent_change_during_review": true,
+      "observed_data": "PUBLIC_SYNTHETIC_FIXTURE_ONLY",
+      "ordinary_windows_token_proof": null,
+      "owner_machine": "not_run",
+      "restricted_denied": true,
+      "revision_after": 2,
+      "revision_before": 0,
+      "revoked_denied": true,
+      "status": "INSTALLED_W12_METADATA_PROJECTION_PASS"
+    },
+    "dual_bundle_pin_match": true
+  },
+  "engineering_delta": {
+    "formal_W07_acceptance_delta": 0,
+    "formal_W12_acceptance_delta": 0,
+    "full_workspace_ui_delivered": false,
+    "real_privilege_isolation_proven": false,
+    "timing_non_disclosure_proven": false,
+    "no_prod_data_or_model": true,
+    "owner_machine": "not_run",
+    "stage_seven_started": false
+  },
+  "a_cold": {
+    "a_order_scores": [
+      9,
+      9,
+      9,
+      8,
+      "unverified",
+      8,
+      9,
+      9
+    ],
+    "trend": "unverified",
+    "disposition": "CONTINUE"
+  },
+  "next_prompt": "next-execution-prompt.md",
+  "next_task": "DF6-W14-INSTALLED-LOCAL-DIAGNOSIS-010"
+}
