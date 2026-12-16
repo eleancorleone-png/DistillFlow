@@ -169,9 +169,11 @@ class LocalInference:
         self._pending.add(approval)
         return approval
 
-    def generate(self, approval, *, _before_post=None):
+    def generate(self, approval, *, _before_post=None, _protected_send=None):
         """Consume the live approval once. A durable UNKNOWN precedes even preflight."""
         require(type(approval) is InferenceApproval and approval in self._pending, "APPROVAL")
+        require(_protected_send is None or (callable(_protected_send) and _before_post is None),
+                "Q01_PROTECTED_TRANSPORT")
         attempt, payload = approval.attempt_id, approval.payload
         with self._db(write=True) as db:
             row = _load(db, self._scope, attempt)
@@ -187,7 +189,10 @@ class LocalInference:
         deadline = monotonic() + row["timeout"]
         start = perf_counter_ns()
         try:
-            _ollama.qualify(row, deadline)
+            if _protected_send is None:
+                _ollama.qualify(row, deadline)
+            # Protected mode must not open a socket. The pinned receiver owns
+            # model qualification and egress, including any metadata requests.
         except _ollama.TRANSPORT_ERRORS:
             row["status"] = "REJECTED"
             row["generate_requests"] = 0
@@ -195,7 +200,12 @@ class LocalInference:
         if row["status"] != "REJECTED":
             start = perf_counter_ns()
             try:
-                if _before_post is None:
+                if _protected_send is not None:
+                    require(monotonic() < deadline, "TIMEOUT")
+                    raw = _protected_send(payload, deadline)
+                    require(monotonic() < deadline, "TIMEOUT")
+                    answer, result = _ollama.parse_protected_reply(row, raw)
+                elif _before_post is None:
                     answer, result = _ollama.generate(row, deadline, payload)
                 else:
                     answer, result = _ollama.generate(row, deadline, payload, before_post=_before_post)

@@ -142,6 +142,18 @@ def generate(row, deadline, payload, *, before_post=None):
         data, result_hash = _http(row["port"], deadline, "/api/generate", payload)
     else:
         data, result_hash = _http(row["port"], deadline, "/api/generate", payload, before_post=before_post)
+    return _generated(row, data, result_hash)
+
+
+def parse_protected_reply(row, raw):
+    """Parse the exact bytes returned by the protected receiver, without I/O."""
+    require(type(raw) is bytes and 0 < len(raw) <= 262144, "BODY")
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid)
+    require(type(data) is dict and "error" not in data, "PROVIDER")
+    return _generated(row, data, digest(raw))
+
+
+def _generated(row, data, result_hash):
     _local(data)
     answer = data.get("response")
     require(data.get("model") == row["model"] and data.get("done") is True

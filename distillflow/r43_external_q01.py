@@ -11,7 +11,7 @@ import os
 import re
 import subprocess
 import tempfile
-from time import time_ns
+from time import monotonic, time_ns
 
 from ._ollama import InferenceError, _unique, digest, is_digest, require, wire
 from .cross_turn import LocalTurnAuthority
@@ -201,7 +201,27 @@ def _send_facts(b, ready, prep, prepared_at):
 
 
 def dispatch_external(provider, prepared, *, verifier, exchange, ready, **scope_args):
-    """Require receiver readiness and live authorization at the POST boundary."""
+    """Legacy R43 direct HTTP. Not protected transport or role qualification."""
+    return _dispatch(provider, prepared, verifier=verifier, exchange=exchange,
+                     ready=ready, transport=None, **scope_args)
+
+
+def dispatch_external_protected(provider, prepared, *, verifier, exchange,
+                                ready, transport=None, **scope_args):
+    """Explicitly use the trusted receiver transport; never use direct HTTP.
+
+    Transport must be independently controlled, synchronous, bounded by the
+    supplied monotonic deadline, and pinned to exactly this deployment/model.
+    It receives (binding, SendProof, exact bytes, deadline) and returns the
+    exact provider response bytes. This SDK cannot establish the IPC/ACL
+    trust boundary, model eligibility or independent original retention.
+    """
+    require(callable(transport), "Q01_PROTECTED_BACKEND_REQUIRED")
+    return _dispatch(provider, prepared, verifier=verifier, exchange=exchange,
+                     ready=ready, transport=transport, **scope_args)
+
+
+def _dispatch(provider, prepared, *, verifier, exchange, ready, transport, **scope_args):
     require(type(prepared) is PreparedExternal and type(prepared.local_prepared) is local.Prepared
             and type(verifier) is RoleVerifier, "Q01_EXTERNAL_PROFILE")
     b = prepared.binding
@@ -224,7 +244,24 @@ def dispatch_external(provider, prepared, *, verifier, exchange, ready, **scope_
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError,
                 RecursionError, OverflowError, subprocess.SubprocessError):
             raise InferenceError("Q01_EXTERNAL_POST_UNCONFIRMED") from None
-    result = local.dispatch(provider, prepared.local_prepared, _before_post=before_post, **scope_args)
+    def mediated(payload, deadline):
+        try:
+            require(monotonic() < deadline, "Q01_PROTECTED_TIMEOUT")
+            before_post()
+            require(monotonic() < deadline, "Q01_PROTECTED_TIMEOUT")
+            require(type(payload) is bytes and len(payload) == b.request_bytes
+                    and digest(payload) == b.request_sha256, "Q01_PROTECTED_PAYLOAD")
+            current = SendProof(sent, ready, prepared.prepare_decision, prepared.prepared_at_ms)
+            return transport(b, current, payload, deadline)
+        except InferenceError:
+            raise
+        except Exception:
+            raise InferenceError("Q01_PROTECTED_EFFECT_UNCONFIRMED") from None
+
+    if transport is None:
+        result = local.dispatch(provider, prepared.local_prepared, _before_post=before_post, **scope_args)
+    else:
+        result = local.dispatch(provider, prepared.local_prepared, _protected_send=mediated, **scope_args)
     proof = None if sent is None else SendProof(sent, ready, prepared.prepare_decision,
                                                 prepared.prepared_at_ms)
     return result, proof
