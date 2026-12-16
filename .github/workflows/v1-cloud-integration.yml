@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w08-synthetic-revocation-restart-006]
+    branches: [work/v1-reuse-and-handoff-007]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:

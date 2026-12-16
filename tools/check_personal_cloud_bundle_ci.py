@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.5.0"
+LABEL = "distillflow-personal-cloud@0.6.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,6 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
+        "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py",
@@ -143,6 +144,19 @@ def linux_proof(root):
          restart_report["bundle_sha256"] == pin,
          "Linux synthetic restart continuity did not pass")
     print(restart.stdout, end="")
+    handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
+                         (installed, root, os.environ["GITHUB_SHA"], pin),
+                         cwd=root, isolated=True, capture=True)
+    handoff_report = json.loads(handoff.stdout)
+    need(handoff_report["status"] == "INSTALLED_W09_SYNTHETIC_HANDOFF_PASS" and
+         handoff_report["fixture_evaluations"] == 1,
+         "Linux synthetic handoff/reopen did not pass")
+    print(handoff.stdout, end="")
+    review = run_python(TOOLS / "check_personal_cloud_w11.py", (installed,),
+                        cwd=root, isolated=True, capture=True)
+    need(json.loads(review.stdout)["status"] == "INSTALLED_W11_SYNTHETIC_REVIEW_PASS",
+         "Linux synthetic evidence review did not pass")
+    print(review.stdout, end="")
     print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
                       "bytes": len(first), "files": len(bodies),
                       "clean_builds_equal": True, "installer_verified": True,

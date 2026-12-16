@@ -1,0 +1,173 @@
+"""W09 bounded same-project synthetic continuation, never model dispatch.
+
+Reuse W02 State atomic CAS records, W06 source-bound intent and W05's fixed
+offline evaluator. A durable fixture claim with no result is held, not replayed.
+Only accepting the public example prevents accidental use as a data export path.
+"""
+from dataclasses import asdict
+import re
+
+from .channels import AdapterCapability, RouteApproval, RouteRequest, SyntheticEndpoint, SyntheticRoute
+from .contracts import Command, SyntheticRequest
+from .intent import Source, render_intent
+from .state import FixtureAuthority, Session, State, canonical, digest
+
+PUBLIC_SAMPLE = b"Goal: Continue the synthetic handoff.\n"
+PROFILE = "W09-SAME-PROJECT-SYNTHETIC/1"
+NAME = re.compile(r"fixture-[a-z0-9][a-z0-9-]{0,48}\Z")
+HASH = re.compile(r"[0-9a-f]{64}\Z")
+
+
+class HandoffDenied(ValueError):
+    pass
+
+
+def _check(ok, reason):
+    if not ok:
+        raise HandoffDenied(reason)
+
+
+def _name(value):
+    return type(value) is str and NAME.fullmatch(value) is not None
+
+
+def _cap(value):
+    return (type(value) is AdapterCapability and value.provider_id == "fixture"
+            and value.channel_kind == "synthetic" and value.protocol_version == "1"
+            and value.attempt_units == 0 and _name(value.channel_id) and _name(value.model_id))
+
+
+def _scope(state, actor, task_id):
+    _check(type(state) is State and type(state.authority) is FixtureAuthority
+           and type(actor) is Session and _name(actor.project_id)
+           and _name(actor.principal_id) and _name(task_id), "FIXTURE_SCOPE")
+
+
+def _key(task, position):
+    return "w09-fixture:" + task + ":" + position
+
+
+def _record(state, actor, task, position):
+    key = _key(task, position)
+    rows = [row["body"] for row in state.read_category(actor, "history")
+            if row["type"] == "record" and row["id"] == key]
+    _check(len(rows) <= 1 and (not rows or type(rows[0]) is dict), "FIXTURE_RECORD")
+    return rows[0] if rows else None
+
+
+def _write(state, actor, task, position, body, *, fault=None):
+    key = _key(task, position)
+    state.submit(actor, Command("1", key, actor.principal_id, actor.project_id,
+                                str(state.revision(actor)), "put_record",
+                                {"category": "history", "id": key, "body": body}), fault=fault)
+
+
+def _request(state, actor, task, body):
+    _check(type(body) is dict and body.get("profile") == PROFILE
+           and body.get("project_id") == actor.project_id
+           and body.get("principal_id") == actor.principal_id and body.get("task_id") == task
+           and body.get("source_sha256") == digest(PUBLIC_SAMPLE)
+           and _name(body.get("source_artifact")), "FIXTURE_BOUNDARY")
+    raw = state.read_artifact(actor, body["source_artifact"])
+    _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
+    render = render_intent(Source.capture(task, raw), representation="json", limit=8192)
+    _check(bool(render.data) and digest(render.data) == body.get("intent_sha256"), "FIXTURE_INTENT")
+    request = RouteRequest(actor.project_id, task, body["source_sha256"],
+                           SyntheticRequest("1", task, render.data.decode("utf-8")), 0)
+    _check(request.binding() == body.get("destination_request"), "FIXTURE_REQUEST")
+    return request
+
+
+def stage(state, actor, *, task_id, source_artifact, source_sha256, source, destination):
+    """Commit the exact source/intent and both fixed simulated identities."""
+    _scope(state, actor, task_id)
+    _check(_name(source_artifact) and type(source_sha256) is str
+           and source_sha256 == digest(PUBLIC_SAMPLE) and _cap(source) and _cap(destination)
+           and source.channel_id != destination.channel_id
+           and source.model_id != destination.model_id, "FIXTURE_DIRECTION")
+    with state.authority._lock:  # same W02 authority; no second persistent ledger
+        raw = state.read_artifact(actor, source_artifact)
+        _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
+        intent = render_intent(Source.capture(task_id, raw), representation="json", limit=8192)
+        _check(bool(intent.data), "FIXTURE_INTENT")
+        request = RouteRequest(actor.project_id, task_id, source_sha256,
+                               SyntheticRequest("1", task_id, intent.data.decode("utf-8")), 0)
+        body = dict(profile=PROFILE, project_id=actor.project_id, principal_id=actor.principal_id,
+                    task_id=task_id, source_artifact=source_artifact, source_sha256=source_sha256,
+                    intent_sha256=digest(intent.data), source_adapter=source.binding(),
+                    destination_adapter=destination.binding(), source_model=source.model_id,
+                    destination_model=destination.model_id, destination_request=request.binding())
+        prior = _record(state, actor, task_id, "stage")
+        _check(prior is None or prior == body, "FIXTURE_STAGE_CONFLICT")
+        if prior is None:
+            _write(state, actor, task_id, "stage", body)
+        return {"stage_sha256": digest(canonical(body)), "request": request}
+
+
+def _open(state, actor, task, expected_stage_sha256):
+    _check(type(expected_stage_sha256) is str and HASH.fullmatch(expected_stage_sha256), "FIXTURE_PIN")
+    stage = _record(state, actor, task, "stage")
+    _check(stage is not None and digest(canonical(stage)) == expected_stage_sha256, "FIXTURE_STAGE_BINDING")
+    request = _request(state, actor, task, stage)
+    claim = _record(state, actor, task, "claim")
+    result = _record(state, actor, task, "result")
+    if claim is not None:
+        _check(claim.get("stage_sha256") == expected_stage_sha256
+               and type(claim.get("approval_sha256")) is str
+               and HASH.fullmatch(claim["approval_sha256"]), "FIXTURE_CLAIM_BINDING")
+    if result is not None:
+        _check(claim is not None and result.get("claim_sha256") == digest(canonical(claim))
+               and result.get("request_sha256") == request.binding()
+               and result.get("status") == "FIXTURE_CONTINUED"
+               and result.get("synthetic_only") is True and result.get("release") is False,
+               "FIXTURE_RESULT_BINDING")
+    return stage, request, claim, result
+
+
+def status(state, actor, *, task_id, expected_stage_sha256):
+    """Reopen without touching W05 or mutating State."""
+    _scope(state, actor, task_id)
+    with state.authority._lock:
+        _, _, claim, result = _open(state, actor, task_id, expected_stage_sha256)
+        if result is not None:
+            return result
+        return dict(status="HOLD_NO_REPLAY" if claim is not None else "SUSPENDED",
+                    synthetic_only=True, release=False)
+
+
+def continue_fixture(state, actor, *, task_id, expected_stage_sha256, endpoint, approval, now,
+                     _result_fault=None):
+    """Commit one bounded continuation. Lost final acknowledgment is read-only replay."""
+    _scope(state, actor, task_id)
+    _check(type(endpoint) is SyntheticEndpoint and _cap(endpoint.capability)
+           and type(approval) is RouteApproval and type(now) is int and now >= 0, "FIXTURE_ROUTE")
+    with state.authority._lock:
+        stage, request, prior, result = _open(state, actor, task_id, expected_stage_sha256)
+        binding = endpoint.capability.binding()
+        _check(binding == stage["destination_adapter"]
+               and endpoint.capability.model_id == stage["destination_model"]
+               and approval.request_binding == request.binding()
+               and approval.adapter_bindings == (binding,)
+               and approval.policy_revision == SyntheticRoute.POLICY_REVISION
+               and approval.limit_units == 0, "FIXTURE_APPROVAL_BINDING")
+        claim = dict(stage_sha256=expected_stage_sha256, approval_sha256=digest(canonical(asdict(approval))),
+                     endpoint_sha256=binding)
+        if prior is not None:
+            _check(prior == claim, "FIXTURE_CLAIM_CONFLICT")
+            return result if result is not None else dict(status="HOLD_NO_REPLAY", synthetic_only=True,
+                                                         release=False)
+        _check(approval.valid_from <= now < approval.expires_at, "FIXTURE_APPROVAL_TIME")
+        _write(state, actor, task_id, "claim", claim)
+        receipt = SyntheticRoute(request, (endpoint,)).evaluate(
+            approval, now, channel_id=endpoint.capability.channel_id).receipt
+        if (receipt is None or receipt.outcome != "fixture_success" or receipt.result is None
+                or receipt.result.fixture_id != task_id or receipt.result.text != request.fixture.text):
+            return dict(status="HOLD_NO_REPLAY", synthetic_only=True, release=False)
+        result = dict(status="FIXTURE_CONTINUED", synthetic_only=True, release=False,
+                      stage_sha256=expected_stage_sha256, claim_sha256=digest(canonical(claim)),
+                      request_sha256=request.binding(), source_sha256=stage["source_sha256"],
+                      result_sha256=digest(receipt.result.text.encode("utf-8")),
+                      route_receipt=receipt.receipt_ref, source_model=stage["source_model"],
+                      destination_model=stage["destination_model"])
+        _write(state, actor, task_id, "result", result, fault=_result_fault)
+        return result
