@@ -4,6 +4,7 @@ Only existing R31 deliveries in an independently pinned R32 catalog. No source
 discovery, new FILE tasks, ledger initialization, patch application or execution.
 """
 import argparse
+from gettext import gettext
 import json
 import os
 from pathlib import Path
@@ -160,11 +161,16 @@ def main(argv=None):
     parser.add_argument("--ledger", help="existing current R34 campaign .sqlite3")
     parser.add_argument("--attempt-key", help="stable operator key (NEW for send), never a secret")
     parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
-    args = parser.parse_args(argv)
+    args, extras = parser.parse_known_args(argv)
     repeated = vars(args).pop("_preview_input_repeated", False)
     if args.action == "preview" and repeated:
+        # Refuse ambiguous preview first: the default unrecognized-argument
+        # diagnostic would echo any unrelated value left by the parser.
         print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
         return 2
+    if extras:
+        # Equivalent to ArgumentParser.parse_args for other invocations.
+        parser.error(gettext("unrecognized arguments: %s") % " ".join(extras))
     try:
         return _run(args)
     except Exception as exc:
