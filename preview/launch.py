@@ -251,13 +251,23 @@ def main(argv=None):
         # Intake and trial parsers reject duplicate fields, as does RT review.
         # Preserve raw spelling instead of collapsing repeated values.
         forwarded = raw[1:]
+    if args.action == "doctor":
+        # Spawn by absolute interpreter; only Windows needs its OS bootstrap
+        # variable. Do not enumerate or forward the caller's environment.
+        child_env = {}
+        if os.name == "nt":
+            system_root = os.getenv("SYSTEMROOT")
+            if system_root:
+                child_env["SYSTEMROOT"] = system_root
+    else:
+        child_env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
     root = Path(__file__).resolve().parent.parent
     try:
         return subprocess.run(
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=root, stdin=subprocess.DEVNULL,
-            env={key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV},
+            env=child_env,
             check=False,
         ).returncode
     except (OSError, ValueError):
