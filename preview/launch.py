@@ -1,4 +1,4 @@
-"""DistillFlow's offline, preview-only entry for a verified workspace bundle."""
+"""DistillFlow offline FILE preparation and preview from a verified workspace bundle."""
 
 import argparse
 import json
@@ -13,25 +13,142 @@ import sys
 _RUNTIME_ENV = frozenset({
     "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "TEMP", "TMP", "USERPROFILE", "LOCALAPPDATA",
 })
-_BOOTSTRAP = """
+_BOOTSTRAP = r"""
+from hashlib import sha1
+from importlib.util import module_from_spec, spec_from_file_location
+import json
 from pathlib import Path
+import re
+import stat
 import sys
 
 root = Path(sys.argv[1])
-sys.path.insert(0, str(root))
-from distillflow import edit_cli
+action = sys.argv[2]
+launcher = "preview/launch.py"
+package = "distillflow"
+init = "distillflow/__init__.py"
+preview = "distillflow/edit_cli.py"
+prepare = "distillflow/personal_prepare_cli.py"
+oid = re.compile(r"[0-9a-f]{40}")
+module_name = re.compile(r"distillflow/(?:[A-Za-z_][A-Za-z0-9_]*/)*[A-Za-z_][A-Za-z0-9_]*\.py")
+max_total = 32 * 1024 * 1024
 
-if Path(edit_cli.__file__).resolve() != root / "distillflow" / "edit_cli.py":
-    raise SystemExit("Packaged preview module is unavailable")
-raise SystemExit(edit_cli.main(["preview", *sys.argv[2:]]))
+def plain(path, directory=False):
+    meta = path.lstat()
+    if getattr(meta, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise ValueError("unexpected reparse point")
+    predicate = stat.S_ISDIR if directory else stat.S_ISREG
+    if not predicate(meta.st_mode):
+        raise ValueError("unexpected source file kind")
+    return meta
+
+def read(path, limit):
+    meta = plain(path)
+    if meta.st_size > limit:
+        raise ValueError("source byte limit exceeded")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    if len(data) != meta.st_size:
+        raise ValueError("source length changed")
+    return data
+
+def no_duplicates(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate source record key")
+        result[key] = value
+    return result
+
+def verify_source():
+    # The trusted archive SHA-256 is checked by the installer. These Git IDs
+    # detect accidental drift in its materialized sources before package import.
+    plain(root, directory=True)
+    plain(root / "preview", directory=True)
+    record = json.loads(read(root / "SOURCE-PROVENANCE.json", 256 * 1024),
+                        object_pairs_hook=no_duplicates)
+    if (not isinstance(record, dict)
+            or record.get("schema") != "DF-PERSONAL-CLOUD-SOURCE/2"
+            or not all(isinstance(record.get(key), str) and oid.fullmatch(record[key])
+                       for key in ("product_base", "product_base_tree", "candidate_commit", "candidate_tree"))):
+        raise ValueError("unknown source provenance")
+    pins = record.get("blobs")
+    docs = {launcher, "preview/QUICKSTART.md"}
+    if (not isinstance(pins, dict) or not (docs | {init, preview, prepare}) <= pins.keys()
+            or len(pins) > 1023
+            or not all((name in docs or module_name.fullmatch(name))
+                       and len(name) <= 200 and isinstance(pin, str) and oid.fullmatch(pin)
+                       for name, pin in pins.items())):
+        raise ValueError("invalid source allowlist")
+    members = set(pins) - docs
+    allowed_dirs = {path.as_posix() for name in members for path in Path(name).parents}
+    actual = set()
+    pending = [root / package]
+    while pending:
+        directory = pending.pop()
+        plain(directory, directory=True)
+        for leaf in directory.iterdir():
+            name = leaf.relative_to(root).as_posix()
+            if name in allowed_dirs:
+                pending.append(leaf)
+            elif name in members:
+                actual.add(name)
+            else:
+                raise ValueError("unexpected packaged source path")
+    if actual != members:
+        raise ValueError("missing packaged source")
+    remaining = max_total
+    for name in sorted(actual | docs):
+        data = read(root / name, min(remaining, 16 * 1024 * 1024))
+        git_hash = sha1(f"blob {len(data)}\0".encode("ascii"), usedforsecurity=False)
+        git_hash.update(data)
+        if git_hash.hexdigest() != pins[name]:
+            raise ValueError("source content changed")
+        remaining -= len(data)
+
+try:
+    if action not in ("preview", "prepare"):
+        raise ValueError("unknown offline action")
+    verify_source()
+except (OSError, ValueError, TypeError):
+    print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY"}', file=sys.stderr)
+    raise SystemExit(2)
+
+# Only the verified package root is added as a package search location.
+# Do not add the bundle's writable top-level directory to sys.path.
+spec = spec_from_file_location(package, root / init,
+                              submodule_search_locations=[str(root / package)])
+if spec is None or spec.loader is None:
+    raise SystemExit("Packaged DistillFlow module is unavailable")
+loaded = module_from_spec(spec)
+sys.modules[package] = loaded
+spec.loader.exec_module(loaded)
+if action == "preview":
+    from distillflow import edit_cli as selected
+    expected = preview
+    args = ["preview", *sys.argv[3:]]
+else:
+    from distillflow import personal_prepare_cli as selected
+    expected = prepare
+    args = sys.argv[3:]
+if Path(selected.__file__).resolve() != root / expected:
+    raise SystemExit("Unexpected packaged DistillFlow module location")
+raise SystemExit(selected.main(args))
 """
 
 
-def _json_path(value):
+def _absolute_path(value):
     path = Path(value)
-    if not path.is_absolute() or path.suffix != ".json" or ".." in path.parts:
-        raise argparse.ArgumentTypeError("expected an absolute .json path without '..'")
-    # Preserve the original spelling for the existing FILE path checks.
+    if not path.is_absolute() or ".." in path.parts:
+        raise argparse.ArgumentTypeError("expected an absolute path without '..'")
+    # Preserve original spelling for the native FILE path checks.
+    return value
+
+
+def _json_path(value):
+    _absolute_path(value)
+    if Path(value).suffix != ".json":
+        raise argparse.ArgumentTypeError("expected a .json path")
     return value
 
 
@@ -48,27 +165,40 @@ def main(argv=None):
     preview.add_argument("--spec", required=True, type=_json_path)
     preview.add_argument("--manifest-sha256", required=True, type=_pin)
     preview.add_argument("--out", required=True, type=_json_path)
-    args = parser.parse_args(argv)
+    prepare = verbs.add_parser("prepare", allow_abbrev=False)
+    prepare.add_argument("--source", required=True, type=_absolute_path)
+    prepare.add_argument("--sha256", required=True, type=_pin)
+    prepare.add_argument("--length", required=True, type=int)
+    prepare.add_argument("--project", required=True)
+    prepare.add_argument("--symbol", required=True)
+    prepare.add_argument("--task", required=True)
+    prepare.add_argument("--work", required=True, type=_absolute_path)
+    prepare.add_argument("--approve-local-snapshot", action="store_true", required=True)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    args = parser.parse_args(raw)
     if os.name != "nt" or sys.version_info < (3, 11):
-        parser.error("offline FILE preview requires Windows with Python 3.11 or newer")
+        parser.error("offline FILE commands require Windows with Python 3.11 or newer")
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         parser.error("start this launcher with Python -I -B -S")
 
+    if args.action == "preview":
+        forwarded = ["--spec", args.spec, "--manifest-sha256", args.manifest_sha256,
+                     "--out", args.out]
+    else:
+        # The fixed intake parser rejects repeated approval fields. Forward
+        # their original spelling rather than collapsing duplicate values.
+        forwarded = raw[1:]
     root = Path(__file__).resolve().parent.parent
-    module = root / "distillflow" / "edit_cli.py"
-    if not module.is_file():
-        print(json.dumps({"status": "HOLD", "error": "MISSING_PACKAGED_MODULE"}), file=sys.stderr)
-        return 2
     try:
         return subprocess.run(
-            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
-             "--spec", args.spec, "--manifest-sha256", args.manifest_sha256, "--out", args.out],
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
+             *forwarded],
             cwd=root, stdin=subprocess.DEVNULL,
             env={key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV},
             check=False,
         ).returncode
-    except OSError:
-        print(json.dumps({"status": "HOLD", "error": "PREVIEW_START_FAILED"}), file=sys.stderr)
+    except (OSError, ValueError):
+        print(json.dumps({"status": "HOLD", "error": "OFFLINE_LAUNCH_FAILED"}), file=sys.stderr)
         return 2
 
 

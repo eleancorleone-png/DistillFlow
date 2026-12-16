@@ -1,0 +1,167 @@
+"""Windows hosted test subprocess. Executes only the digest-pinned synthetic fixture."""
+import csv
+import ctypes
+from ctypes import wintypes
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from zipfile import ZipFile
+
+ADMIN_SID = "S-1-5-32-544"
+USERS_SID = "S-1-5-32-545"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.2.0"
+
+
+def need(ok, code):
+    if not ok:
+        raise RuntimeError(code)
+
+
+def run(argv, cwd):
+    return subprocess.run(
+        list(map(str, argv)), cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True,
+        encoding="utf-8", errors="replace", timeout=90, check=False,
+    )
+
+
+def python(script, *args, cwd):
+    return run([sys.executable, "-I", "-B", "-S", script, *args], cwd)
+
+
+def elevation_flag():
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    advapi = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    advapi.OpenProcessToken.argtypes = (
+        wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE),
+    )
+    advapi.OpenProcessToken.restype = wintypes.BOOL
+    advapi.GetTokenInformation.argtypes = (
+        wintypes.HANDLE, ctypes.c_int, wintypes.LPVOID, wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+    )
+    advapi.GetTokenInformation.restype = wintypes.BOOL
+    token = wintypes.HANDLE()
+    need(advapi.OpenProcessToken(kernel.GetCurrentProcess(), 8, ctypes.byref(token)),
+         "OPEN_PROCESS_TOKEN_FAILED")
+    try:
+        flag, written = wintypes.DWORD(), wintypes.DWORD()
+        need(advapi.GetTokenInformation(token, 20, ctypes.byref(flag), ctypes.sizeof(flag),
+                                        ctypes.byref(written)) and written.value == ctypes.sizeof(flag),
+             "TOKEN_ELEVATION_QUERY_FAILED")
+        return flag.value
+    finally:
+        kernel.CloseHandle(token)
+
+
+def whoami(kind, cwd):
+    path = Path(os.environ["SystemRoot"]) / "System32" / "whoami.exe"
+    result = run([path, kind, "/fo", "csv", "/nh"], cwd)
+    need(result.returncode == 0, "WHOAMI_QUERY_FAILED")
+    # Ignore translated account/group names and group flags. A deny-only
+    # Administrators SID still appears and must be rejected.
+    return {cell for row in csv.reader(result.stdout.splitlines()) for cell in row
+            if re.fullmatch(r"S-1-\d+(?:-\d+)+", cell)}
+
+
+def reply(result, stage, expected):
+    need(result.returncode == 0, stage + "_FAILED")
+    out = json.loads(result.stdout)
+    need(out["status"] == expected, stage + "_STATUS_INVALID")
+    return out
+
+
+def main(evidence, sid, pin, inputs, scratch):
+    need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
+         and sys.dont_write_bytecode, "REQUIRES_ISOLATED_WINDOWS")
+    need(re.fullmatch(r"S-1-5-21(?:-\d+){4}", sid) and re.fullmatch(r"[a-f0-9]{64}", pin),
+         "UNEXPECTED_FIXTURE_ARGUMENTS")
+    evidence["phase"] = "windows-token"
+    actual = whoami("/user", scratch)
+    groups = whoami("/groups", scratch)
+    evidence["token"] = {
+        "sid_matches_ephemeral_account": actual == {sid},
+        "builtin_users_sid_present": USERS_SID in groups,
+        "builtin_administrators_sid_present": ADMIN_SID in groups,
+        "token_elevation": elevation_flag(),
+        "is_user_an_admin": bool(ctypes.windll.shell32.IsUserAnAdmin()),
+    }
+    need(evidence["token"] == {
+        "sid_matches_ephemeral_account": True,
+        "builtin_users_sid_present": True,
+        "builtin_administrators_sid_present": False,
+        "token_elevation": 0,
+        "is_user_an_admin": False,
+    }, "NOT_ORDINARY_USER_TOKEN")
+
+    evidence["phase"] = "bundle-and-workspace"
+    archive = inputs / "preview.zip"
+    original = archive.read_bytes()
+    need(sha256(original).hexdigest() == pin, "ARCHIVE_DIGEST_MISMATCH")
+    install = inputs / "tools" / "bundle_installer.py"
+    workspace = scratch / "workspace"
+    workspace.mkdir()
+    reply(python(install, "init-workspace", workspace, cwd=scratch),
+          "INSTALLER_INIT", "WORKSPACE_READY")
+    evidence["installer_init"] = True
+
+    evidence["phase"] = "installer-tamper-control"
+    tampered = scratch / "tampered.zip"
+    tampered.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+    refusal = python(install, "install", tampered, "--sha256", pin,
+                     "--workspace", workspace, cwd=scratch)
+    need(refusal.returncode == 2 and not refusal.stdout and
+         json.loads(refusal.stderr) == {"status": "HOLD", "reason": "archive digest or size mismatch"}
+         and {p.name for p in workspace.iterdir()} == {".df-workspace-bundles-v1"},
+         "TAMPER_CONTROL_FAILED")
+    evidence["tamper_rejected_without_publish"] = True
+
+    evidence["phase"] = "installer-publication"
+    result = reply(python(install, "install", archive, "--sha256", pin,
+                          "--workspace", workspace, cwd=scratch),
+                   "INSTALLER_INSTALL", "FILES_INSTALLED_NOT_EXECUTED")
+    label = result["workspace_relative_path"]
+    need(label == EXPECTED_PACKAGE and result["sha256"] == pin, "INSTALLER_RECEIPT_UNEXPECTED")
+    installed = workspace / label
+    need(json.loads((installed / "bundle-manifest.json").read_text(encoding="utf-8")) == result,
+         "PUBLISHED_RECEIPT_MISMATCH")
+    with ZipFile(archive) as z:
+        for member in sorted(result["package"]["files"]):
+            need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
+    evidence["installer_published"] = True
+
+    evidence["phase"] = "installed-native-preview"
+    smoke = reply(python(inputs / "tools" / "smoke_personal_cloud_windows.py", "--stage",
+                         installed, "--installed", "--install-receipt",
+                         installed / "bundle-manifest.json", cwd=scratch),
+                  "INSTALLED_LAUNCHER_SMOKE", "NATIVE_WINDOWS_INSTALLED_FLOW_PASS")
+    need(smoke["prepare_status"] == "PREPARED" and smoke["preview_status"] == "PREVIEW"
+         and smoke["wrong_pin"] == "HOLD_NO_OUTPUT_OR_OVERWRITE"
+         and smoke["workspace_installer_exercised"] is True
+         and smoke["prepare_refusals"] == ["wrong_digest", "missing_approval", "wrong_length", "used_workspace"]
+         and smoke["fixture_unchanged"] is True and archive.read_bytes() == original,
+         "NATIVE_PREVIEW_CONTROLS_FAILED")
+    evidence["native_synthetic_preview"] = {k: smoke[k] for k in (
+        "prepare_status", "preview_status", "manifest_sha256", "artifact_sha256", "request_sha256",
+        "prepare_refusals", "wrong_pin", "fixture_unchanged",
+    )}
+    evidence["phase"] = "complete"
+    evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+
+
+if __name__ == "__main__":
+    evidence = {"phase": "start", "status": "HOLD", "sha256": sys.argv[2] if len(sys.argv) > 2 else "",
+                "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
+    try:
+        expected_sid, bundle_pin, input_root, scratch_root = sys.argv[1:]
+        main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root))
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        code = str(exc)
+        evidence["reason"] = code if re.fullmatch(r"[A-Z_]{4,64}", code) else type(exc).__name__
+    print(json.dumps(evidence, sort_keys=True))
+    raise SystemExit(0 if evidence["status"] == "WINDOWS_STANDARD_USER_INSTALL_PASS" else 2)

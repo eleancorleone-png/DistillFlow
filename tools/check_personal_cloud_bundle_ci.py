@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.1.0"
+LABEL = "distillflow-personal-cloud@0.2.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -56,7 +56,14 @@ def build(output):
 def checked_bodies(raw, pin):
     manifest, bodies = installer.verify(raw, pin)
     need(manifest["id"] + "@" + manifest["version"] == LABEL, "unexpected package label")
-    need("preview/launch.py" in bodies, "verified bundle is missing the launcher")
+    required = {
+        "preview/launch.py", "distillflow/personal_prepare_cli.py",
+        "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
+        "distillflow/paired_ledger.py",
+    }
+    need(required <= bodies.keys(), "candidate runtime modules are missing from bundle")
+    source = json.loads(bodies["SOURCE-PROVENANCE.json"])
+    need(source["candidate_commit"] == os.environ["GITHUB_SHA"], "archived source is not the candidate under test")
     return bodies
 
 

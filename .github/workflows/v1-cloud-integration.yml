@@ -45,3 +45,55 @@ jobs:
           git show "$pin:$root/verify.c" > "$stage/verify.c"
           git show "$pin:$root/test_portable_policy.py" > "$stage/test_portable_policy.py"
           python -B -S "$stage/test_portable_policy.py" "$stage/verify.c"
+
+  linux-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    outputs:
+      bundle_sha: ${{ steps.install.outputs.bundle_sha256 }}
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Install identical candidate from verified archive
+        id: install
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
+  windows-package:
+    needs: linux-package
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      EXPECTED_BUNDLE_SHA256: ${{ needs.linux-package.outputs.bundle_sha }}
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git -c credential.helper= fetch --quiet --no-tags --depth=16 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Rebuild same SHA and verify offline Windows product staging
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py windows
+      - name: Real installation and launch as disposable standard user
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256

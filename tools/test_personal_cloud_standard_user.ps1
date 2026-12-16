@@ -1,0 +1,199 @@
+#requires -Version 7.2
+[CmdletBinding()]
+param([Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+# Do not run on pull requests or self-hosted runners, or change UAC/logon policy.
+if (!$IsWindows -or $env:DISTILLFLOW_WINDOWS_STANDARD_USER_TEST -cne '1' -or
+    $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+    $env:GITHUB_REPOSITORY -ine 'eleancorleone-png/DistillFlow' -or
+    $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REF -cnotmatch '^refs/heads/work/') {
+    throw 'HOLD: needs an explicitly enabled DistillFlow trusted-branch GitHub-hosted Windows job.'
+}
+
+$admin = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+$system = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+$users = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+$runner = [Security.Principal.WindowsIdentity]::GetCurrent()
+if (!([Security.Principal.WindowsPrincipal]::new($runner)).IsInRole($admin)) {
+    throw 'HOLD: cannot provision a temporary local account; no installer test ran.'
+}
+
+function Protect-FixtureDirectory(
+    [string]$Path, [Security.Principal.SecurityIdentifier]$StandardSid,
+    [Security.AccessControl.FileSystemRights]$StandardRights,
+    [Security.AccessControl.InheritanceFlags]$Inherit
+) {
+    $acl = [Security.AccessControl.DirectorySecurity]::new()
+    $acl.SetOwner($runner.User)
+    $acl.SetAccessRuleProtection($true, $false)
+    foreach ($ownerSid in @($system, $admin, $runner.User)) {
+        $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+            $ownerSid, 'FullControl', $Inherit, 'None', 'Allow'))
+    }
+    $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+        $StandardSid, $StandardRights, $Inherit, 'None', 'Allow'))
+    Set-Acl -LiteralPath $Path -AclObject $acl
+}
+
+$secret = [Security.SecureString]::new()
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = [byte[]]::new(40)
+$nonce = [guid]::NewGuid().ToString('N')
+$userName = 'dfci-' + $nonce.Substring(0, 14)
+$root = Join-Path ($env:SystemDrive + '\') ('dfci-' + $nonce)
+$fixtureCreated = $false
+$account = $null
+$started = $false
+$process = $null
+$childExitCode = $null
+$phase = 'temporary-account'
+$result = $null
+$problem = $null
+$cleanup = [Collections.Generic.List[string]]::new()
+
+try {
+    # The password stays in SecureString; never argv, env, logs, or a file.
+    $rng.GetBytes($bytes)
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+    foreach ($char in 'Aa7!'.ToCharArray()) { $secret.AppendChar($char) }
+    foreach ($value in $bytes) { $secret.AppendChar($alphabet[$value % $alphabet.Length]) }
+    [Array]::Clear($bytes, 0, $bytes.Length)
+    $secret.MakeReadOnly()
+    $account = New-LocalUser -Name $userName -Password $secret -Description 'Temporary DistillFlow CI principal' -AccountExpires ((Get-Date).AddHours(1))
+    $alreadyStandard = Get-LocalGroupMember -SID $users |
+        Where-Object { $_.SID.Value -eq $account.SID.Value }
+    if (!$alreadyStandard) { Add-LocalGroupMember -SID $users -Member $account }
+
+    $phase = 'private-fixture'
+    if (Test-Path -LiteralPath $root) { throw 'Unexpected fixture directory collision.' }
+    $null = New-Item -Path $root -ItemType Directory
+    $fixtureCreated = $true
+    $inherit = [Security.AccessControl.InheritanceFlags]::ContainerInherit -bor
+               [Security.AccessControl.InheritanceFlags]::ObjectInherit
+    Protect-FixtureDirectory $root $account.SID 'ReadAndExecute' 'None'
+    $inputs = Join-Path $root 'input'
+    $scratch = Join-Path $root 'scratch'
+    $null = New-Item -Path $inputs -ItemType Directory
+    $null = New-Item -Path $scratch -ItemType Directory
+    Protect-FixtureDirectory $inputs $account.SID 'ReadAndExecute' $inherit
+    Protect-FixtureDirectory $scratch $account.SID 'Modify' $inherit
+    $inputTools = Join-Path $inputs 'tools'
+    $null = New-Item -Path $inputTools -ItemType Directory
+    $testProfile = Join-Path $scratch 'profile'
+    $null = New-Item -Path $testProfile -ItemType Directory
+    $tester = 'test_personal_cloud_standard_user.py'
+    foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', $tester)) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+    }
+
+    $phase = 'build-pin-matched-bundle'
+    $python = (Get-Command python.exe -CommandType Application).Source
+    $bundle = Join-Path $inputs 'preview.zip'
+    $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
+    & $python -B -S $builder --output $bundle | Out-Null
+    if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
+        throw 'Building the same pinned archive on Windows failed.'
+    }
+
+    $phase = 'credentialed-start'
+    $launch = [Diagnostics.ProcessStartInfo]::new()
+    $launch.FileName = $python
+    $launch.UseShellExecute = $false
+    $launch.LoadUserProfile = $false
+    $launch.UserName = $userName
+    $launch.Domain = $env:COMPUTERNAME
+    $launch.Password = $secret
+    $launch.WorkingDirectory = $scratch
+    $launch.RedirectStandardOutput = $true
+    $launch.RedirectStandardError = $true
+    $launch.RedirectStandardInput = $true
+    $launch.Environment.Clear()
+    $launch.Environment['SystemRoot'] = $env:SystemRoot
+    $launch.Environment['WINDIR'] = $env:SystemRoot
+    $launch.Environment['SystemDrive'] = $env:SystemDrive
+    $launch.Environment['TEMP'] = $scratch
+    $launch.Environment['TMP'] = $scratch
+    $launch.Environment['USERPROFILE'] = $testProfile
+    $launch.Environment['LOCALAPPDATA'] = $testProfile
+    foreach ($arg in @('-I', '-B', '-S', (Join-Path $inputTools $tester),
+                       $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch)) {
+        $launch.ArgumentList.Add($arg)
+    }
+
+    $process = [Diagnostics.Process]::new()
+    $process.StartInfo = $launch
+    $started = $process.Start()
+    if (!$started) { throw 'Credentialed logon did not start the process.' }
+    $process.StandardInput.Close()
+    $out = $process.StandardOutput.ReadToEndAsync()
+    $err = $process.StandardError.ReadToEndAsync()
+    $phase = 'credentialed-execution'
+    if (!$process.WaitForExit(300000)) { throw 'Credentialed test process timed out.' }
+    $phase = 'credentialed-result'
+    $childExitCode = $process.ExitCode
+    if (!$out.Wait(10000) -or !$err.Wait(10000)) { throw 'Credentialed process output did not close.' }
+    $report = $out.GetAwaiter().GetResult()
+    $null = $err.GetAwaiter().GetResult()
+    $result = $report | ConvertFrom-Json -AsHashtable
+    if (!$result -or $result['sha256'] -cne $ExpectedBundleSha256) {
+        throw 'Credentialed test returned no valid pinned result.'
+    }
+    if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
+        !$result['installer_init'] -or !$result['installer_published'] -or
+        !$result['tamper_rejected_without_publish'] -or
+        !$result['token']['sid_matches_ephemeral_account'] -or
+        !$result['token']['builtin_users_sid_present'] -or
+        $result['token']['builtin_administrators_sid_present'] -or
+        $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+        $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW') {
+        throw 'Credentialed test HOLD; see result phase.'
+    }
+}
+catch {
+    $inner = $_.Exception.GetBaseException()
+    # Never log credentials, invocation lines, or everything in stderr.
+    $problem = @{ phase = $phase; exception = $inner.GetType().Name }
+    if ($inner -is [ComponentModel.Win32Exception]) {
+        $problem.native_error = $inner.NativeErrorCode
+    }
+}
+finally {
+    if ($started) {
+        try {
+            if (!$process.HasExited) {
+                $process.Kill($true)
+                if (!$process.WaitForExit(10000)) { throw 'Test still running.' }
+            }
+        } catch { $cleanup.Add('credentialed-process') }
+    }
+    if ($null -ne $process) { $process.Dispose() }
+    if ($null -ne $account) {
+        try { Remove-LocalUser -SID $account.SID -ErrorAction Stop }
+        catch { $cleanup.Add('temporary-account') }
+    }
+    if ($fixtureCreated) {
+        try { [IO.Directory]::Delete($root, $true) }
+        catch { $cleanup.Add('temporary-fixture-directory') }
+    }
+    [Array]::Clear($bytes, 0, $bytes.Length)
+    $rng.Dispose()
+    $secret.Dispose()
+    $runner.Dispose()
+}
+
+$holding = ($null -ne $problem -or $cleanup.Count -ne 0)
+$status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' } else { 'WINDOWS_STANDARD_USER_INSTALL_PASS' }
+[ordered]@{
+    status = $status
+    commit = $env:GITHUB_SHA
+    sha256 = $ExpectedBundleSha256
+    child_exit_code = $childExitCode
+    child_receipt = $result
+    setup_problem = $problem
+    cleanup_failures = $cleanup.ToArray()
+    owner_machine_acceptance = 'not_run'
+    formal_w07_acceptance = $false
+} | ConvertTo-Json -Depth 10 -Compress
+if ($holding) { exit 1 }

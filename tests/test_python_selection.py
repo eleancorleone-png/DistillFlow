@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import os
 import unittest
 
 from distillflow import FilePersonal, LocalContext, LocalEntry, LocalVersion, manifest_sha256
@@ -30,6 +31,7 @@ def catalog(sources):
             yield view
 
 
+@unittest.skipUnless(os.name == "nt", "uses the native Windows FILE custody fixture")
 class PythonSelection(unittest.TestCase):
     def test_forward_closure_and_required(self):
         src = {"noise.py": "def debug(): return 42",
