@@ -4,12 +4,12 @@
 
 先读 dev-handoff 的现行入口；以下固定快照只作复核，不以索引生成时间推定当前状态。
 
-- [当前状态 STATE](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/STATE.json)
-- [接续 NEXT_TASK](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/NEXT_TASK.json)
-- [治理 AGENTS](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/AGENTS.md)
+- [当前状态 STATE](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/STATE.json)
+- [接续 NEXT_TASK](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/NEXT_TASK.json)
+- [治理 AGENTS](https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md) · [索引构建时固定快照](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/AGENTS.md)
 
 取回顺序：固定当前 dev-handoff 提交 → 在该提交读 STATE.current_task、NEXT_TASK 与 AGENTS → 按 STATE 的 checkpoint、receipt、product_commit 及 AGENTS 固定治理原文取证。若入口不一致或缺失，标记未核实；不要扫全仓或把导航当授权。PRD V1.0 和 013-P1 原件仅从获授权 Library 读取。
-- [历史树普查](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md)（历史定位，不代表最新状态）
+- [历史树普查](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md)（历史定位，不代表最新状态）
 
 [项目首页](https://github.com/eleancorleone-png/DistillFlow#readme) · [手动刷新与运行记录](https://github.com/eleancorleone-png/DistillFlow/actions/workflows/aem-repository-index.yml)
 
@@ -21,7 +21,7 @@ DistillFlow 面向个人使用，研究如何减少 AI 项目交接的上下文�
 | --- | --- | --- |
 | 默认分支 | 先读首页；默认分支不代表全部研发成果。 | [提交树](https://github.com/eleancorleone-png/DistillFlow/tree/761e94511082a34fda2d1501cd2a4b7b9243ebd5) |
 | 主线冻结基线 W06 R1 | 可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。 | [基线说明](https://github.com/eleancorleone-png/DistillFlow/blob/963685eecf5599109d6c8837c550fdc153bff5fc/README.md) |
-| 工程交接与 AEM | 含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。 | [AEM R1 说明](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/model-tools/df-aem-001/r1/README.md)、[AEM R4 测试回执](https://github.com/eleancorleone-png/DistillFlow/blob/a561c4428717de3fbe0cfcd6a2f14b1c3d524f82/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json)、有入口缺失或尚未复核 |
+| 工程交接与 AEM | 含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。 | [AEM R4 测试回执](https://github.com/eleancorleone-png/DistillFlow/blob/c92b1203e4e4178e776ed4af4718ffaa9a170109/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json)、有入口缺失或尚未复核 |
 | W07 个人版 | 云端 Windows 受控实验与原机复现包；不代替原机实测或验收。 | [原机复现入口](https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/START-HERE.md)、[复现包回执](https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/package-receipt.json) |
 | W07 Q01/Q04 云端候选 | 两个持久组件的云端 Windows、失败谱系和原机准入；未集成验收。 | [双线结果与操作卡](https://github.com/eleancorleone-png/DistillFlow/blob/37759239aa53f779fc59505b3b9e35890ac63e58/personal/w07-cloud-dual-r1/README.md) |
 | W07 Q01/Q04 只读增量 | 独立复核的云端只读对账和观察身份；原机与真实授权仍为 HOLD。 | [新增试验与边界](https://github.com/eleancorleone-png/DistillFlow/blob/4f3b60514305a410cb7611b74fee8e375af6739c/personal/w07-cloud-dual-r2/README.md) |
