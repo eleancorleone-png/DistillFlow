@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.4.0"
+LABEL = "distillflow-personal-cloud@0.5.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -58,7 +58,7 @@ def checked_bodies(raw, pin):
     need(manifest["id"] + "@" + manifest["version"] == LABEL, "unexpected package label")
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
-        "distillflow/fixture_shared_memory.py",
+        "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py",
@@ -135,6 +135,14 @@ def linux_proof(root):
     need(json.loads(w08.stdout)["status"] == "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS",
          "Linux synthetic publication did not pass")
     print(w08.stdout, end="")
+    restart = run_python(TOOLS / "check_personal_cloud_shared_memory_restart.py",
+                         ("check", installed, os.environ["GITHUB_SHA"], pin, root),
+                         cwd=root, isolated=True, capture=True)
+    restart_report = json.loads(restart.stdout)
+    need(restart_report["status"] == "INSTALLED_SYNTHETIC_RESTART_PASS" and
+         restart_report["bundle_sha256"] == pin,
+         "Linux synthetic restart continuity did not pass")
+    print(restart.stdout, end="")
     print(json.dumps({"status": "LINUX_PREVIEW_BUNDLE_CHECKS_PASSED", "sha256": pin,
                       "bytes": len(first), "files": len(bodies),
                       "clean_builds_equal": True, "installer_verified": True,

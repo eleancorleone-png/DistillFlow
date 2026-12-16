@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.4.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.5.0"
 
 
 def need(ok, code):
@@ -167,6 +167,14 @@ def main(evidence, sid, pin, inputs, scratch, commit):
     evidence["installed_w08_synthetic"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w08.py", installed, scratch, cwd=scratch),
         "INSTALLED_W08_SYNTHETIC", "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS")
+    evidence["phase"] = "installed-w08-restart"
+    evidence["installed_w08_restart"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_shared_memory_restart.py",
+               "check", installed, commit, pin, scratch, cwd=scratch),
+        "INSTALLED_W08_RESTART", "INSTALLED_SYNTHETIC_RESTART_PASS")
+    need(evidence["installed_w08_restart"]["bundle_sha256"] == pin
+         and evidence["installed_w08_restart"]["candidate_commit"] == commit,
+         "INSTALLED_W08_RESTART_BINDING_FAILED")
     evidence["phase"] = "complete"
     evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
 

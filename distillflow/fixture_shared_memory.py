@@ -79,6 +79,8 @@ class FixtureSharedMemory:
         self._identity = object()
         self._records = {}
         self._epochs = {}
+        self._restart_required = set()
+        self._restart_fenced = set()
 
     def _live(self):
         _check(not self._state._closed)
@@ -132,7 +134,8 @@ class FixtureSharedMemory:
         _check(_session(actor) and type(record) is Publication
                and _id(record.artifact_id) and _id(purpose))
         live = self._records.get(record.artifact_id)
-        _check(live is record and actor == live.recipient
+        _check(live is record and (record.artifact_id, record.epoch) not in self._restart_fenced
+               and actor == live.recipient
                and purpose == live.purpose and live.acl_epoch == self._authority.acl_revision
                and self._authority.permits(actor, "read")
                and self._authority.permits(live.publisher, "read")
@@ -154,6 +157,14 @@ class FixtureSharedMemory:
             return self._source(live.artifact_id, live.source_sha256)
 
     def revoke(self, actor, *, artifact_id, expected_epoch):
+        _check(_id(artifact_id) and _epoch(expected_epoch))
+        with self._authority._lock:
+            # A captured restart publication uses the out-of-archive retention
+            # protocol, which denies reads before any local revocation effects.
+            _check((artifact_id, expected_epoch) not in self._restart_required)
+            return self._revoke(actor, artifact_id=artifact_id, expected_epoch=expected_epoch)
+
+    def _revoke(self, actor, *, artifact_id, expected_epoch):
         _check(_session(actor) and actor == self._publisher
                and _id(artifact_id) and _epoch(expected_epoch))
         with self._authority._lock:
