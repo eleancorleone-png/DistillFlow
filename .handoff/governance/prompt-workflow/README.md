@@ -16,6 +16,10 @@ Owner 指定在原仓以云端 Windows/Linux 完成整套 V1 的开发、集成�
 
 06:21 后，R51 在内的现行研发与中间验证全部接续至 GitHub Actions Windows/Linux；撤销此前的工程暂缓，不恢复原机部署。详见[云端全线接续范围记录](../../checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md)。
 
+## 阶段六工作包与能力放行
+
+先读 [条款 G](../stage-six-capability-progression-and-deadlock-policy.md) 和 [013-P2 版本化增量](../../checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.md)。真实授权和正式证据没有自动改变。此前工作包正式关闭不能自动阻止仅需要已满足接口的开发；具体任务以实时同提交 STATE/NEXT_TASK 和计划中的四类放行为准。
+
 ## AEM 只读扩展
 
 在可信 dev-handoff 工作树使用 Python 3.10+，不需付费模型。默认从 GitHub 固定 live HEAD 并在结束时复查；也可从已取得固定对象的可信 Git 镜像读取。先取精简包，按需取全证据；只有对照阶段用 compare。

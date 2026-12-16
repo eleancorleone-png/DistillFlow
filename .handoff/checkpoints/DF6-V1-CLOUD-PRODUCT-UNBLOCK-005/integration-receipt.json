@@ -1,0 +1,292 @@
+{
+  "task_id": "DF6-V1-CLOUD-PRODUCT-UNBLOCK-005",
+  "status": "V1_CLOUD_PRODUCT_INCREMENT_VERIFIED_FORMAL_GATES_UNCHANGED",
+  "product_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+  "product_branch": "work/v1-cloud-product-unblock-005",
+  "candidate": {
+    "commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+    "branch": "work/v1-cloud-product-unblock-005",
+    "package_version": "0.4.0",
+    "bundle_sha256": "61d4060bf6a6e804eec0b79eb99f18b085268d6d62630b615e6959382037914a",
+    "bundle_bytes": 540003,
+    "payload_files": 63,
+    "binary_release": false
+  },
+  "bases": {
+    "archive": "4e932af9a5b93460565d4346a9127b5520b8acae",
+    "prior_product": "5d5f83892dcbd5e3728c2a238041acb31fdd73ef",
+    "r58": "19532d568d45b49698baeb894fd3e578568c2f30"
+  },
+  "verification": {
+    "run_id": 49926684366,
+    "attempt": 1,
+    "jobs": [
+      [
+        153879305241,
+        "linux-package",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        153879305668,
+        "regression (ubuntu-24.04)",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        153879305793,
+        "regression (windows-2022)",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        153879510968,
+        "windows-package",
+        "completed",
+        "success",
+        []
+      ]
+    ],
+    "windows_native": {
+      "passed": 454,
+      "skipped": 0
+    },
+    "linux_native": {
+      "passed": 310,
+      "skipped": 144
+    },
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "retained_preview_transaction": true,
+    "linux_nonroot_install": true,
+    "dual_platform_bundle_digest_matches": true,
+    "linux_installed_rt": {
+      "actual_bill": null,
+      "bundle_sha256": "61d4060bf6a6e804eec0b79eb99f18b085268d6d62630b615e6959382037914a",
+      "candidate_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+      "cases": {
+        "ancestor_symlink": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "installed_internal_pin": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "installed_source_tamper": {
+          "code": 2,
+          "status": "HOLD"
+        },
+        "limited": {
+          "code": 3,
+          "status": "OBSERVED_TERMINAL_LIMITED"
+        },
+        "malformed_pins": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "missing_leaf": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "mixed_occurrence": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "packet_internal_pin": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "stop": {
+          "code": 0,
+          "status": "OBSERVED_TERMINAL_STOP"
+        },
+        "wrong_sha": {
+          "code": 1,
+          "status": "UNKNOWN"
+        }
+      },
+      "formal_accepted": false,
+      "independent_qualified": false,
+      "installed_restored_after_control": true,
+      "linux_nonroot": true,
+      "native_loss": null,
+      "network_telemetry": "NOT_MEASURED",
+      "ordinary_windows_token_proof": null,
+      "owner_machine": "not_run",
+      "physical_tokens": null,
+      "pin_provenance": "NOT_VERIFIED",
+      "platform": "linux",
+      "retained_pin_file_hashes": {
+        "limited-retained.json": "3413bdae7a18bfa83708d2d099e300ffbe48861bf3f329917a5ef11b103b0222",
+        "malformed-retained.json": "0a5167384e6481eb41151e3e4a196e8c4aee0fc6ef18114fc109c1bad114aa22",
+        "mixed-retained.json": "e2c8ec3c8c5a1e0874d0299695e0eb87202ec349f9c1b0c94aadd67852e93514",
+        "stop-retained.json": "92984231932badef091b52c9859cfe3b27aeb763e17772b506202df6dbb2af54"
+      },
+      "scoped_fixture_files_unchanged": true,
+      "status": "INSTALLED_RT_REVIEW_PASS",
+      "terminal_release_allowed": false
+    },
+    "windows_installed_rt": {
+      "actual_bill": null,
+      "bundle_sha256": "61d4060bf6a6e804eec0b79eb99f18b085268d6d62630b615e6959382037914a",
+      "candidate_commit": "cacd692beb5862790ab9247656c95c96af1efbde",
+      "cases": {
+        "ancestor_junction": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "installed_internal_pin": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "installed_source_tamper": {
+          "code": 2,
+          "status": "HOLD"
+        },
+        "limited": {
+          "code": 3,
+          "status": "OBSERVED_TERMINAL_LIMITED"
+        },
+        "malformed_pins": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "missing_leaf": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "mixed_occurrence": {
+          "code": 1,
+          "status": "UNKNOWN"
+        },
+        "packet_internal_pin": {
+          "code": 2,
+          "status": "UNKNOWN"
+        },
+        "stop": {
+          "code": 0,
+          "status": "OBSERVED_TERMINAL_STOP"
+        },
+        "wrong_sha": {
+          "code": 1,
+          "status": "UNKNOWN"
+        }
+      },
+      "formal_accepted": false,
+      "independent_qualified": false,
+      "installed_restored_after_control": true,
+      "linux_nonroot": null,
+      "native_loss": null,
+      "network_telemetry": "NOT_MEASURED",
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "owner_machine": "not_run",
+      "physical_tokens": null,
+      "pin_provenance": "NOT_VERIFIED",
+      "platform": "win32",
+      "retained_pin_file_hashes": {
+        "limited-retained.json": "3413bdae7a18bfa83708d2d099e300ffbe48861bf3f329917a5ef11b103b0222",
+        "malformed-retained.json": "0a5167384e6481eb41151e3e4a196e8c4aee0fc6ef18114fc109c1bad114aa22",
+        "mixed-retained.json": "e2c8ec3c8c5a1e0874d0299695e0eb87202ec349f9c1b0c94aadd67852e93514",
+        "stop-retained.json": "92984231932badef091b52c9859cfe3b27aeb763e17772b506202df6dbb2af54"
+      },
+      "scoped_fixture_files_unchanged": true,
+      "status": "INSTALLED_RT_REVIEW_PASS",
+      "terminal_release_allowed": false
+    },
+    "linux_w08_synthetic": {
+      "actual_cross_project_authorized": false,
+      "all_old_routes_denied": true,
+      "epoch_after_revoke": 2,
+      "formal_acceptance": false,
+      "original_unchanged": true,
+      "persistent_publication_or_revoke_proven": false,
+      "read_default_denial": true,
+      "routes": [
+        "ref",
+        "cache",
+        "index",
+        "restore"
+      ],
+      "source_sha256": "9564050cf51a0b0a04c7506dc8ef4e73e1d8035666cbe8ffe34f40936d4b16ab",
+      "status": "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS",
+      "wrong_recipient_and_purpose_denied": true
+    },
+    "windows_w08_synthetic": {
+      "actual_cross_project_authorized": false,
+      "all_old_routes_denied": true,
+      "epoch_after_revoke": 2,
+      "formal_acceptance": false,
+      "original_unchanged": true,
+      "persistent_publication_or_revoke_proven": false,
+      "read_default_denial": true,
+      "routes": [
+        "ref",
+        "cache",
+        "index",
+        "restore"
+      ],
+      "source_sha256": "9564050cf51a0b0a04c7506dc8ef4e73e1d8035666cbe8ffe34f40936d4b16ab",
+      "status": "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS",
+      "wrong_recipient_and_purpose_denied": true
+    },
+    "prior_r58_native_not_repeated": true,
+    "r58_portable_in_inherited_suite_only": true
+  },
+  "engineering_delta": {
+    "g_policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
+    "p2_overlay": ".handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.json",
+    "p1_raw_hash": "a0936dad79158a0e9ec70c6ddebe0ffa78e458b7bd3ed96b7699a53fb087f345",
+    "prd_raw_hash": "d4143b7caebb5e392accb21c1ba92b40b3232a28ef9ecf5d7e7b7eb04a6eb472",
+    "preserves": [
+      29,
+      54,
+      68,
+      228
+    ],
+    "capability_levels": [
+      "development",
+      "integration",
+      "real_runtime",
+      "formal_acceptance"
+    ],
+    "delayed_closure": ".handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/deferred-closure.json",
+    "real_use_capability_enabled": false,
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "stage_seven_authorized": false,
+    "whole_V1_delivered": false
+  },
+  "w08": {
+    "engineering_started": true,
+    "current_verified_slice": "isolated in-process synthetic publication and revoked reference guards in actual installed package",
+    "time_expiry_proven": false,
+    "position_scope_proven": false,
+    "actual_derived_stores_integrated": false,
+    "production_persistence_proven": false,
+    "formal_W08_authorized": false
+  },
+  "independent_evaluation_scores": [
+    9,
+    9,
+    9,
+    8,
+    8,
+    8,
+    9,
+    9
+  ],
+  "OD02_used": false,
+  "owner_machine": "not_run",
+  "inferred_real_models_or_data": false,
+  "next_task": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
+  "next_prompt": "next-execution-prompt.md"
+}

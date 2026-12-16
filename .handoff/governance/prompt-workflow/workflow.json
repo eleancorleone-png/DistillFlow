@@ -2,7 +2,7 @@
   "id": "DF-PROMPT-WORKFLOW-001",
   "version": "1.1",
   "kind": "declarative_template_with_optional_local_checks",
-  "authority": "current AGENTS, A–F and Owner decisions",
+  "authority": "current AGENTS, A–G and Owner decisions",
   "repository": "https://github.com/eleancorleone-png/DistillFlow",
   "aem": {
     "ref": "aem/repository-index",
@@ -15,7 +15,8 @@
       ".handoff/AGENTS.md",
       ".handoff/STATE.json",
       ".handoff/NEXT_TASK.json"
-    ]
+    ],
+    "capability_overlay": ".handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.json"
   },
   "inputs": {
     "caller_role": [
