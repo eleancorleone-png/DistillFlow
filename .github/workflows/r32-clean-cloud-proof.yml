@@ -1,0 +1,49 @@
+name: R32 clean hosted Windows verification
+
+on:
+  push:
+    branches:
+      - verify/r32-cloud-first-20261217
+    paths:
+      - '.github/workflows/r32-clean-cloud-proof.yml'
+
+permissions: {}
+
+jobs:
+  r32-clean-proof:
+    if: github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Check out exact R32 public source without credentials
+        shell: pwsh
+        run: |
+          $pin = '081f54a9f7965d78afb47da95be6e8102c5672eb'
+          git init -q .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -c core.hooksPath=NUL -c core.autocrlf=false fetch -q --no-tags --depth=1 https://github.com/eleancorleone-png/DistillFlow.git $pin
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -c core.hooksPath=NUL -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD).Trim() -ne $pin) { throw 'Pinned source mismatch' }
+          Write-Output "R32 source $pin"
+      - name: Select CPython
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Run 13 Windows FILE and Q02 fixture tests
+        shell: pwsh
+        run: |
+          @'
+          import platform
+          import sys
+          import unittest
+          print(f"Hosted OS {platform.platform()}, {platform.python_implementation()} {platform.python_version()}", flush=True)
+          if sys.platform != "win32" or platform.python_version() != "3.11.9":
+              raise SystemExit("Unexpected hosted environment")
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_local_context.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.testsRun != 13 or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          '@ | python -B -
+          exit $LASTEXITCODE
