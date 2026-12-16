@@ -107,7 +107,9 @@ def main():
     rows.append(dict(slice="r1_live_recollection",mode="brief",head=R1_HEAD,base=R1_COVERED,checks=observed,
                      published_pending=sorted(tasks(published)),old_pending=sorted(tasks(old["packet"])),
                      new_pending=sorted(tasks(new["packet"])),before=old_metrics,after=new_metrics))
-    passed=all(all(row["checks"].values()) for row in rows)
+    for row in rows:
+        row["passed"] = bool(row["checks"]) and all(v is True for v in row["checks"].values())
+    passed = bool(rows) and all(row["passed"] for row in rows)
     if passed and args.experiment:
         write_experiment(args.experiment,experiment)
     print(json.dumps(dict(scope="fixed public Git objects; mutable head response only pinned R1 historical transport",

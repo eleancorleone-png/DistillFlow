@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+import subprocess
 import unittest
 
 import aem002 as a
@@ -205,3 +206,95 @@ class Carry(unittest.TestCase):
         self.files[pub.MACHINE]=b"{}"
         self.assertTrue(self.packet()["conflicts"])
         self.assertEqual(pub.status_packet(self.packet(),self.tip),"PACKET_BLOCKED")
+
+    def r2(self):
+        # Real receipt/report bytes; the independent review and navigation are
+        # in-memory controls ONLY. Keep the unrelated sample pending as well.
+        self.tip = "15766ec9113529ae7b0ecdb64b02ff217c415b76"
+        root = ".handoff/checkpoints/DF-AEM-002-R2/"
+        receipt, report = root + "integration-receipt.json", root + "replay-results.json"
+        repo = Path(__file__).resolve().parents[4]
+        for path in (receipt, report):
+            data = (repo / path).read_bytes()
+            if b"\r\n" in data:  # Windows checkouts may convert LF; use the Git blob.
+                data = subprocess.check_output(["git", "show", self.tip + ":" + path], cwd=repo)
+            self.files[path] = data
+        self.diff.append(dict(filename=receipt, status="added"))
+        self.publish(self.packet(), SUB)
+        self.old = pub.prior(self.file, SUB)
+        self.r2pin = self.old["pending"][receipt]
+        self.r2log = report
+        self.review_path = root + "simulated-review.json"
+
+    def review_r2(self, old=None, report=None, data=None, **proof):
+        old = old or self.r2pin
+        report = report or self.r2log
+        data = self.files[self.r2log] if data is None else data
+        result = dict(verified=True, path=report, sha256=pub.digest(data))
+        result.update(proof)
+        body = encode(dict(receipt=old, disposition="outside_W07",
+                           independent_verification=result, formal_W07_acceptance_delta=0))
+        self.files[self.review_path] = body
+        self.nav(dict(old, review=dict(path=self.review_path, sha256=pub.digest(body))))
+        self.states.setdefault(old["source_ref"], {}).update({old["path"]:self.files[self.r2pin["path"]],
+                                                               report:data})
+        return pending.nonproduct(old, SUB, json.loads(self.files[S]), json.loads(self.files[N]), self.file)
+
+    def test_pinned_r2_review_resolves_only_its_discovery(self):
+        import replay_aem002_r2 as replay
+        self.r2()
+        trials = json.loads(self.files[self.r2log])["trials"]
+        cuts = dict(replay.r1.SLICES, aem002_r1=(replay.R1_COVERED, replay.R1_HEAD, None))
+        expected = [(name, mode, base, head) for name, (base, head, _) in cuts.items()
+                    for mode in ("brief", "full")]
+        expected.append(("r1_live_recollection", "brief", replay.R1_COVERED, replay.R1_HEAD))
+        self.assertCountEqual([(r["slice"], r["mode"], r["base"], r["head"]) for r in trials], expected)
+        self.assertEqual(sum(len(r["checks"]) for r in trials), 111)
+        self.assertEqual(len(self.packet()["receipt_continuity"]["pending"]), 2)
+        self.assertTrue(self.review_r2())
+        packet = self.packet()
+        self.assertEqual([p["path"] for p in packet["receipt_continuity"]["reconciled"]], [self.r2pin["path"]])
+        self.assertEqual(list(pending.obligations(packet)), [P])
+        self.assertTrue(pending.publication_preserves(self.old, packet, self.file))
+        self.assertFalse(packet["execution_authorized"])
+        self.assertEqual(packet["current"]["task_id"], "A")
+        self.nav()
+        self.assertFalse(pending.publication_preserves(self.old, packet, self.file))
+        self.review_r2()
+        self.files[N] = encode({})
+        self.assertFalse(pending.publication_preserves(self.old, packet, self.file))
+        self.review_r2()
+        self.publish(packet, AGAIN)
+        self.assertEqual(list(pending.obligations(self.packet())), [P])
+        self.assertEqual(self.packet()["receipt_continuity"]["reconciled"], [])
+
+    def test_r2_rejects_other_bindings_or_modified_results_even_if_repinned(self):
+        self.r2()
+        for field, value in (("task", "DF-AEM-OTHER"), ("source_ref", TOOL), ("sha256", "0"*64)):
+            self.assertFalse(self.review_r2(old=dict(self.r2pin, **{field:value})))
+        self.assertFalse(self.review_r2(report=self.r2log.replace("replay-", "other-")))
+        self.assertFalse(self.review_r2(sha256="1"*64))
+        self.assertFalse(self.review_r2(verified=False))
+        for kind in ("missing", "duplicate", "cut", "truthy", "missing_checks", "failed", "total"):
+            with self.subTest(kind=kind):
+                log = json.loads(self.files[self.r2log])
+                runs = log["trials"]
+                if kind == "missing": runs.pop()
+                if kind == "duplicate": runs[0] = runs[1]
+                if kind == "cut": runs[0]["head"] = ROOT
+                if kind == "truthy": runs[0]["checks"]["pins_and_task"] = 1
+                if kind == "missing_checks": del runs[0]["checks"]
+                if kind == "failed": runs[0]["passed"] = False
+                if kind == "total": log["assertions"] -= 1
+                self.assertFalse(self.review_r2(data=encode(log)))
+                self.assertFalse(self.packet()["receipt_continuity"]["reconciled"])
+
+    def test_new_format_needs_explicit_consistent_trial_results(self):
+        one = dict(passed=True, checks={"a": True})
+        valid = dict(trials=[one], passed=True, assertions=1)
+        self.assertTrue(pending._positive_report(valid, False))
+        for row in (dict(checks=one["checks"]), dict(one, passed=False), dict(one, checks={}),
+                    dict(one, checks={"a":1}), dict(one, checks={"a":False})):
+            self.assertFalse(pending._positive_report(dict(valid, trials=[row]), False))
+        for change in (dict(cases=[one]), dict(passed=False), dict(assertions=True), dict(assertions=2)):
+            self.assertFalse(pending._positive_report(dict(valid, **change), False))

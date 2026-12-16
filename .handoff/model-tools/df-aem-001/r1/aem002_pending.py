@@ -99,6 +99,42 @@ def eligible(record, s, n):
                     for c in record.get("candidate_records", [])))
 
 
+# The immutable R2 receipt omitted verification.report and its trials predate
+# per-trial passed. Bind this exception to BOTH entire Git files, not a directory
+# convention. The report hash pins the exact cut/base pairs and check names.
+_R2_ROOT = ".handoff/checkpoints/DF-AEM-002-R2/"
+_R2_RECEIPT = dict(task="DF-AEM-002-R2", path=_R2_ROOT + "integration-receipt.json",
+                   source_ref="15766ec9113529ae7b0ecdb64b02ff217c415b76",
+                   sha256="44de88a638aa0dff8e83e3ac82d3cd634a3061a58a612ff1334f15202f577a06")
+_R2_REPORT = (_R2_ROOT + "replay-results.json",
+              "2f6f9889c86f71f8404f9cb104fda169dbf990eb0d84c8d4f13c711550ed13a2")
+
+
+def _positive_report(data, legacy):
+    if ("cases" in data) == ("trials" in data) or data.get("passed", True) is not True:
+        return False
+    runs = data.get("trials", data.get("cases"))
+    if not isinstance(runs, list) or not runs:
+        return False
+    count = 0
+    for run in runs:
+        checks = delta.obj(delta.obj(run).get("checks"))
+        if (not checks or not all(v is True for v in checks.values())
+                or run.get("passed", legacy) is not True):
+            return False
+        count += len(checks)
+    total = data.get("assertions", count)
+    if type(total) is not int or total != count:
+        return False
+    if legacy:
+        pairs = {(name, mode) for name in ("r49", "pre_r53", "executed_r53", "aem002", "aem002_r1")
+                 for mode in ("brief", "full")}
+        pairs.add(("r1_live_recollection", "brief"))
+        return (data.get("passed") is True and data.get("assertions") == 111
+                and len(runs) == len(pairs) and {(r["slice"], r["mode"]) for r in runs} == pairs)
+    return True
+
+
 def nonproduct(old, head, s, n, fetch):
     """Optional explicit per-cut archive disposition; never a product decision.
 
@@ -145,17 +181,23 @@ def nonproduct(old, head, s, n, fetch):
         # receipt, not an ad hoc test file created by the disposition itself.
         report = result["path"]
         root = old["path"].rsplit("/",1)[0] + "/"
-        declared = (delta.obj(original.get("verification")).get("report"),
-                    *delta.obj(original.get("artifacts")).values())
         if (not delta.repo_path(report) or PRIVATE.search(report) or not report.startswith(root)
-                or report in (path,old["path"]) or not report.endswith(".json")
-                or not any(name in (report, report[len(root):]) for name in declared)):
+                or report in (path,old["path"]) or not report.endswith(".json")):
             return None
+        legacy = old["task"] == _R2_RECEIPT["task"]
+        if legacy:
+            if old != _R2_RECEIPT or (report, result["sha256"]) != _R2_REPORT:
+                return None
+        else:
+            # R1 names its replay under artifacts.before_after. Do not allow
+            # a retained run or other sidecar to substitute for a named report.
+            declared = delta.obj(original.get("verification")).get("report")
+            if declared is None and old["task"] == "DF-AEM-002-R1":
+                declared = delta.obj(original.get("artifacts")).get("before_after")
+            if declared not in (report, report[len(root):]):
+                return None
         data = fixed(old["source_ref"], report, result["sha256"])
-        runs = data.get("trials", data.get("cases"))
-        if not isinstance(runs,list) or not runs or not all(
-                delta.obj(r).get("passed") is True and delta.obj(r.get("checks"))
-                and all(v is True for v in r["checks"].values()) for r in runs):
+        if not _positive_report(data, legacy):
             return None
         return {"ref":head, "path":path, "sha256":digest,
                 "result":{"ref":old["source_ref"],"path":report,"sha256":result["sha256"]}}

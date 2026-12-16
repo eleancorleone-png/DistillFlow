@@ -28,3 +28,5 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 
 
 **DF-AEM-002-R2 增量（沿用原入口）**：[Workflow 用法](../../../../governance/prompt-workflow/README.md#r2授权核验待对账继承独立评价事实)。`aem002.py` 对原决议和当前投影交叉核验，并在覆盖推进后保留待对账回执；完整模式提供带来源的客观评价事实。刷新仍使用 `aem002_refresh.py prepare|freshness`，不设监听器；不发布有关键矛盾的包，不提供执行授权。五截面回放使用 `replay_aem002_r2.py` 和固定 Git 对象，不使用付费模型。
+
+**DF-AEM-002-R2.1 对账兼容（沿用原入口）**：[工程归档](../../../../checkpoints/DF-AEM-002-R2.1/) · [核验代码](../../../df-aem-001/r1/aem002_pending.py)。旧 R2 仅在原回执、源提交、报告路径及两份原件摘要均匹配时，才可根据该固定报告逐项布尔检查核验其 11 组、111 项断言。新回执用 `verification.report` 显式登记报告，报告生成器输出逐组 `passed`；历史特例不适用于新报告。仍需真实独立复核原件、两个导航中一致的固定登记及零 W07 正式增量；运行 `aem002.py` 收集、`aem002_refresh.py prepare|freshness` 发布前复验。无独立登记继续待核，工具对账不代表产品验收。
