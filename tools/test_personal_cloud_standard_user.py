@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.44.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.45.0"
 
 
 def need(ok, code):

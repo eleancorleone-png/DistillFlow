@@ -245,7 +245,8 @@ if action == "handoff-restore-preview":
         raise SystemExit(2)
 if action == "task-reference-prepare":
     try:
-        if len(args) != 3 or str(Path.cwd()) != args[1]:
+        if (len(args) not in (3, 4) or (len(args) == 4 and args[3] != "--unsent-request")
+                or str(Path.cwd()) != args[1]):
             raise ValueError("reference scope")
         helper_spec = spec_from_file_location("_df_reference_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
@@ -258,7 +259,8 @@ if action == "task-reference-prepare":
             def recheck_reference(entries):
                 with helper._recovery_directory(args[1], root, expected_entries=entries) as current:
                     return current == live and str(Path.cwd()) == args[1]
-            raise SystemExit(selected.machine_main(args[0], args[1], recheck=recheck_reference))
+            raise SystemExit(selected.machine_main(args[0], args[1], recheck=recheck_reference,
+                                                   unsent=len(args) == 4))
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')
         raise SystemExit(2)
@@ -668,7 +670,8 @@ def _recovery_launch(raw):
 
 def _reference_launch(raw):
     try:
-        if (len(raw) != 5 or raw[1::2] != ["--case", "--workdir"]
+        if (len(raw) not in (5, 6) or raw[1:5:2] != ["--case", "--workdir"]
+                or (len(raw) == 6 and raw[5] != "--unsent-request")
                 or raw[2] not in ("no-backups", "no-save", "no-backups-variant", "unmatched",
                                   "unknown-constraint")
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
@@ -679,7 +682,7 @@ def _reference_launch(raw):
         with _recovery_directory(raw[4], root) as pin:
             return subprocess.run(
                 [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
-                 "task-reference-prepare", raw[2], raw[4], pin],
+                 "task-reference-prepare", raw[2], raw[4], pin, *raw[5:]],
                 cwd=raw[4], stdin=None, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')

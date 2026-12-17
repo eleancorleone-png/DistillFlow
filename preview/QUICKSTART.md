@@ -483,3 +483,6 @@ empty private directory rather than reusing a previous run's directory.
 ### Machine-readable fixed reference preparation
 
 Run the installed `preview/launch.py` with isolated Python (`-I -B -S`), command `task-reference-prepare --case no-backups --workdir ABSOLUTE_DIRECTORY`, and an explicitly chosen, empty private working directory. Other positive fixture IDs are `no-save` and `no-backups-variant`. Read the structured match and supply the exact fresh confirmation if you want a reference candidate. The directory contains local synthetic setup state. The historical material is reference-only: the command does not call a model, run the method, or accept arbitrary task text.
+
+
+Append `--unsent-request` after the private work directory option to validate a fixed W06 request offline instead of returning a preparation candidate. This asks for a new current confirmation. The `UNSENT` result keeps the checked instruction bytes and `reference_only` material separate; neither is routed or sent by this command.

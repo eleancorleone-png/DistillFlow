@@ -31,10 +31,45 @@ def decode(raw):
     need(type(record) is dict, "OBJECT")
     return record
 
-def run(launch, caller, work, case, action, stale=None):
+def _strict_json(raw):
+    def unique(pairs):
+        out = dict(pairs)
+        need(len(out) == len(pairs), "052_DUPLICATE_KEY")
+        return out
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def consume_unsent(after, before, current, history, required):
+    need(set(after) == {"status", "read_observation", "formal_acceptance", "dispatch",
+                       "release", "instruction_request", "reference_only"}
+         and after["status"] == "UNSENT" and after["read_observation"] == "RECORDED"
+         and after["dispatch"] is False and after["release"] is False, "052_UNSENT")
+    instruction, ref = after["instruction_request"], after["reference_only"]
+    need(set(instruction) == {"original_b64", "sha256", "source_sha256"}
+         and set(ref) == {"role", "original_b64", "sha256", "source"},
+         "052_SEPARATION")
+    payload = base64.b64decode(instruction["original_b64"], validate=True)
+    material = base64.b64decode(ref["original_b64"], validate=True)
+    doc = _strict_json(payload)
+    need(set(doc) == {"schema_version", "task_id", "source_sha256", "records",
+                     "protected_spans", "ambiguities"}
+         and payload == json.dumps(doc, sort_keys=True, ensure_ascii=False,
+                                   separators=(",", ":"), allow_nan=False).encode("utf-8")
+         and instruction["sha256"] == pin(payload)
+         and instruction["source_sha256"] == doc["source_sha256"] == pin(current)
+         and not doc["ambiguities"]
+         and any(x["role"] == "confirmed" and required in x["text"] for x in doc["records"])
+         and ref["role"] == "reference_only" and ref["source"] == before["reference"]
+         and material == history and ref["sha256"] == pin(history), "052_NATIVE_AND_REFERENCE")
+    return doc
+
+
+def run(launch, caller, work, case, action, stale=None, *, unsent=False):
     private(work)
     argv = [sys.executable, "-I", "-B", "-S", str(launch), "task-reference-prepare", "--case",
             case, "--workdir", str(work)]
+    if unsent:
+        argv.append("--unsent-request")
     with subprocess.Popen(argv,cwd=caller,env=ENV,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE) as proc:
         with ThreadPoolExecutor(1) as pool:
@@ -55,7 +90,13 @@ def run(launch, caller, work, case, action, stale=None):
                      and reference["line"] == line and reference["content_sha256"] == pin(history)
                      and "candidate" not in before, "MATCH")
                 challenge = before["confirm"]
-                need(re.fullmatch(r"CONFIRM REFERENCE PREPARE [0-9a-f]{64}",challenge), "CHALLENGE")
+                framing = ("CONFIRM UNSENT REFERENCE REQUEST " if unsent else
+                           "CONFIRM REFERENCE PREPARE ")
+                need(re.fullmatch(framing + "[0-9a-f]{64}",challenge), "CHALLENGE")
+                if unsent:
+                    need(before.get("purpose") == "READ_REFERENCE_AND_COMPILE_UNSENT"
+                         and "instruction_request" not in before and "reference_only" not in before,
+                         "052_NOT_PREPARED_BEFORE_CONSENT")
                 if action == "expiry":
                     raw = pool.submit(proc.stdout.readline).result(timeout=before["timeout_seconds"]+15)
                     out, err = proc.communicate(timeout=10)
@@ -66,9 +107,17 @@ def run(launch, caller, work, case, action, stale=None):
                 after = decode(raw)
                 need(not err and after["formal_acceptance"] is False, "TERMINAL")
                 if action != "fresh":
-                    need(proc.returncode != 0 and not after.get("candidate") and
+                    need(proc.returncode != 0 and not after.get("candidate") and not after.get("instruction_request") and not after.get("reference_only") and
                          after.get("read_observation") in ("NO_READ_REQUESTED","NO_ACCEPTED_READ"), "DENIAL")
                     return
+                if unsent:
+                    need(proc.returncode == 0, "052_EXIT")
+                    parsed = consume_unsent(after, before, current, history, required)
+                    if case.endswith("variant"):
+                        need(b"\r\n" in current and any(
+                             row["role"] == "confirmed" and "Keep logs" in row["text"]
+                             for row in parsed["records"]), "052_VARIANT")
+                    return challenge, current, pin(history)
                 need(proc.returncode == 0 and after["status"] == "PREPARED"
                      and after["read_observation"] == "RECORDED", "PREPARED")
                 candidate = after["candidate"].encode()
@@ -88,7 +137,7 @@ def run(launch, caller, work, case, action, stale=None):
                     proc.kill()
                     proc.wait(timeout=6)
 
-def controlled(installed, scratch):
+def controlled(installed, scratch, *, unsent=False):
     from unittest.mock import patch
     sys.path.insert(0, str(installed))
     try:
@@ -97,8 +146,11 @@ def controlled(installed, scratch):
         sys.path.pop(0)
     need(Path(product.__file__).resolve() == installed / "distillflow" / "workspace_research.py","INSTALLED_SOURCE")
     result = {}
-    for scenario in ("lawful","revoked_before_read","revoked_after_read"):
-        home = scratch / ("module-" + scenario)
+    scenarios = ("lawful","revoked_before_read","revoked_after_read")
+    if unsent:
+        scenarios += ("malformed_proposed_json", "native_byte_limit")
+    for scenario in scenarios:
+        home = scratch / (("dryrun-module-" if unsent else "module-") + scenario)
         private(home)
         prompts, captured = [], []
         original_discover, original_prepare = reuse.TaskReuse.discover, reuse.TaskReuse.prepare
@@ -121,17 +173,40 @@ def controlled(installed, scratch):
                 need(out["read_observation"] == "RECORDED","REAL_READ_BEFORE_REVOKE")
                 lane._authority.set_grant(lane._actor)
             return out
-        with patch.object(reuse.TaskReuse,"discover",discover), patch.object(reuse.TaskReuse,"prepare",prepare):
-            out = product._machine_prepare("no-backups",home,recheck=lambda _:True,emit=prompts.append,read=answer)
+        from contextlib import ExitStack
+        failures = []
+        with ExitStack() as patches:
+            patches.enter_context(patch.object(reuse.TaskReuse,"discover",discover))
+            patches.enter_context(patch.object(reuse.TaskReuse,"prepare",prepare))
+            if scenario in ("malformed_proposed_json", "native_byte_limit"):
+                render = product.render_intent
+                def deliberately_invalid(source, **kwargs):
+                    if kwargs.get("proposed_json") is not None:
+                        if scenario == "malformed_proposed_json":
+                            kwargs["proposed_json"] = b"{"
+                        else:
+                            kwargs["limit"] = 1
+                        measured = render(source, **kwargs)
+                        need(measured.mode == "blocked" and not measured.payload, "052_REAL_NATIVE_REJECTION")
+                        failures.append(measured.reason)
+                        return measured
+                    return render(source, **kwargs)
+                patches.enter_context(patch.object(product, "render_intent", deliberately_invalid))
+            out = product._machine_prepare("no-backups",home,recheck=lambda _:True,emit=prompts.append,
+                                           read=answer,unsent=unsent)
             if out is None:
                 need(len(prompts) == 2, "MODULE_TERMINAL")
                 out = prompts[1]
         lane = captured[0]
         count = len(lane._broker.fixture_effects()) - 2
         need(count == (0 if scenario == "revoked_before_read" else 1) and not lane._policy._tickets,"ONE_READ_MAX")
-        need((out.get("status") == "PREPARED") == (scenario == "lawful"),"CONTROLLED_RESULT")
+        need((out.get("status") == ("UNSENT" if unsent else "PREPARED"))
+             == (scenario == "lawful"),"CONTROLLED_RESULT")
+        if scenario in ("malformed_proposed_json", "native_byte_limit"):
+            need(len(failures) == 1 and out.get("read_observation") == "RECORDED",
+                 "052_NATIVE_FAULT_NO_PACKAGE_AFTER_READ")
         if scenario != "lawful":
-            need(not out.get("candidate"),"REVOKED_DISCLOSURE")
+            need(not out.get("candidate") and not out.get("instruction_request") and not out.get("reference_only"),"REVOKED_DISCLOSURE")
         if scenario == "revoked_after_read":
             need(out["read_observation"] == "RECORDED","RECORDED_NOT_REWRITTEN")
         result[scenario] = dict(broker_reads=count, delivered=scenario == "lawful")
@@ -150,10 +225,21 @@ def verify(installed, scratch):
         run(launch,caller,scratch/action,"no-save" if action == "stale" else "no-backups",action,first[0])
     for case in ("unmatched","unknown-constraint"):
         run(launch,caller,scratch/case,case,"fresh")
+    dry = [run(launch, caller, scratch / ("dry-" + case), case, "fresh", unsent=True) for case in CASES]
+    need(len({x[1] for x in dry}) == 3 and dry[0][2] == dry[2][2] != dry[1][2], "052_DIVERSE_CASES")
+    run(launch, caller, scratch / "cross-mode", "no-backups", "stale", first[0], unsent=True)
+    for case in ("unmatched", "unknown-constraint"):
+        run(launch, caller, scratch / ("dry-" + case), case, "fresh", unsent=True)
+    dry_control = controlled(installed,scratch,unsent=True)
     need(not list(caller.iterdir()), "CALLER_UNCHANGED")
     return dict(status="INSTALLED_MACHINE_REFERENCE_PREPARE_PASS_051", cases=list(CASES),
                 history_lines=[67,68], observed_preparation="RECORDED",
                 supplemental_controlled_installed_module=controlled(installed,scratch),
+                dryrun_052=dict(status="INSTALLED_REFERENCE_REQUEST_DRYRUN_PASS_052",
+                                native_w06_and_separate_reference=True, history_lines=[67,68],
+                                deterministic_consumer=True, dispatch=False, actual_model=False,
+                                cross_mode_old_confirmation_denied=True,
+                                supplemental_controlled_installed_module=dry_control),
                 deterministic_consumer=True, actual_model=False, formal_acceptance=False)
 
 if __name__ == "__main__":

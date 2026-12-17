@@ -12,7 +12,7 @@ from time import monotonic
 from . import task_reuse as reuse
 from .control import Operation
 from .execution import SyntheticBroker
-from .intent import Source, Span
+from .intent import Source, Span, render_intent
 from .lifecycle import Lifecycle
 from .research import PIN, _read_witness
 from .state import FixtureAuthority, Session, State, canonical, digest
@@ -307,7 +307,31 @@ def _machine_hold(reason, observed="NO_READ_REQUESTED"):
     return dict(status="HOLD", reason=reason, read_observation=observed, formal_acceptance=False)
 
 
-def _machine_prepare(case, home, *, recheck, emit, read):
+def _unsent_packet(source, doc, pin, reference):
+    from base64 import b64encode
+    original = b64decode(doc["current_original_b64"], validate=True)
+    _need(original == source.raw and digest(original) == source.sha256)
+    proposed = canonical(doc["current"])
+    rendered = render_intent(source, representation="json", limit=reuse.RENDER_LIMIT,
+                             proposed_json=proposed, allow_raw_fallback=False)
+    _need(rendered.mode == "json" and rendered.payload == proposed
+          and rendered.source_sha256 == source.sha256)
+    ref = doc["history_reference"]
+    history = b64decode(ref["original_b64"], validate=True)
+    sha = digest(history)
+    _need(ref["role"] == "reference_only" and sha == pin.content_sha256
+          and sha == reference["content_sha256"] and len(history) == pin.byte_count)
+    packet = dict(status="UNSENT", read_observation="RECORDED", formal_acceptance=False,
+                  dispatch=False, release=False,
+                  instruction_request=dict(original_b64=b64encode(rendered.payload).decode("ascii"),
+                                           sha256=digest(rendered.payload), source_sha256=source.sha256),
+                  reference_only=dict(role="reference_only", original_b64=ref["original_b64"],
+                                      sha256=sha, source=reference))
+    _need(len(canonical(packet)) <= 65536)
+    return packet
+
+
+def _machine_prepare(case, home, *, recheck, emit, read, unsent=False):
     from contextlib import closing
     from hmac import compare_digest
 
@@ -351,13 +375,15 @@ def _machine_prepare(case, home, *, recheck, emit, read):
                           and lane._selected(source) == example and lane._selection == selection
                           and lane._file(pin) is asset)
 
-                challenge = "CONFIRM REFERENCE PREPARE " + digest(canonical([
-                    "DF.051.REFERENCE_ONLY", secrets.token_hex(32), source.sha256,
-                    selection, epoch, deadline]))
+                prefix = "CONFIRM UNSENT REFERENCE REQUEST " if unsent else "CONFIRM REFERENCE PREPARE "
+                domain = "DF.052.UNSENT_REFERENCE_REQUEST" if unsent else "DF.051.REFERENCE_ONLY"
+                challenge = prefix + digest(canonical([
+                    domain, secrets.token_hex(32), source.sha256, selection, epoch, deadline]))
                 with authority._lock:
                     gate()
                     emit(dict(found, task_original=source.raw.decode(), task_sha256=source.sha256,
-                              reference=reference, confirm=challenge, timeout_seconds=30))
+                              reference=reference, confirm=challenge, timeout_seconds=30,
+                              **({"purpose": "READ_REFERENCE_AND_COMPILE_UNSENT"} if unsent else {})))
                 try:
                     answer = read(deadline - monotonic())
                 except (OSError, ValueError, TimeoutError):
@@ -385,9 +411,13 @@ def _machine_prepare(case, home, *, recheck, emit, read):
                     _need(raw == reuse._material(source, pin, history)
                           and out["output_sha256"] == digest(raw)
                           and out["selection_sha256"] == selection)
+                    packet = (_unsent_packet(source, doc, pin, reference) if unsent else
+                              {k: out[k] for k in ("status", "reason", "read_observation",
+                                                   "formal_acceptance", "candidate", "output_sha256")})
                     gate()
-                    emit({k: out[k] for k in ("status", "reason", "read_observation",
-                                              "formal_acceptance", "candidate", "output_sha256")})
+                    if unsent:
+                        lane._check_approval(operation)
+                    emit(packet)
                     return None
             finally:
                 lane._close()
@@ -395,12 +425,13 @@ def _machine_prepare(case, home, *, recheck, emit, read):
         return _machine_hold("REFERENCE_UNAVAILABLE", observed)
 
 
-def machine_main(case, raw_work, *, recheck):
+def machine_main(case, raw_work, *, recheck, unsent=False):
     from pathlib import Path
     from .handoff_review_cli import _emit, _read_line
 
     work = Path(raw_work)
-    result = _machine_prepare(case, work, recheck=recheck, emit=_emit, read=_read_line)
+    result = _machine_prepare(case, work, recheck=recheck, emit=_emit, read=_read_line,
+                              unsent=unsent)
     if result is None:
         return 0
     _emit(result)

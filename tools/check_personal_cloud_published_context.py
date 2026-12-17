@@ -23,7 +23,7 @@ BODY = b"public synthetic memory"
 NOTE = "fixture-note"
 PURPOSE = "fixture-review"
 FIELD = "/context/published_note"
-LABEL = "distillflow-personal-cloud@0.44.0"
+LABEL = "distillflow-personal-cloud@0.45.0"
 
 
 def check(value):
