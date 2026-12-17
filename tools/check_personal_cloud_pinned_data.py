@@ -186,6 +186,10 @@ def child(stage, root):
             apply, test = fixed.sha(["apply-isolated", old_intent]), fixed.sha(["test-before-and-after", old_intent])
         if override.get("swapped"):
             apply, test = test, apply
+        if override.get("other_scope"):
+            foreign = dict(inputs, scope=fixed.PROFILE + ":" + fixed.pin(b"043 separate public session"))
+            _, (_, foreign_intent, apply, test) = independently_pin(foreign)
+            fixed.need(new_intent != foreign_intent, "PINNED_SCOPE_NOT_IN_INTENT")
         if override.get("candidate_mutation"):
             inputs["candidate"] = b"def half(n):\n    return (n + 2) // 2\n"
         approvals = {"approve_apply": apply, "approve_test": test}
@@ -204,6 +208,7 @@ def child(stage, root):
     bad_approval("missing-test", missing="approve_test")
     bad_approval("swapped", swapped=True)
     bad_approval("old-mode", old=True)
+    bad_approval("other-scope", other_scope=True)
     bad_approval("candidate-pin", candidate_mutation=True)
     bad_approval("source-pin", source_mutation=True)
 
@@ -265,7 +270,7 @@ def native(stage, root):
                and (folder / "before.bin").read_bytes() == fixed.ORIGINAL,
                "PINNED_PRETERMINAL_AFTER_HARD_EXIT")
     args = ("--root", root / "tx", "--transaction-id", "native-crash", "--intent-sha256", crash_pin)
-    cold = status(launcher, root, args, "APPLYING")
+    cold = status(launcher, root, args, "IN_PROGRESS")
     original = fixed.snapshot(source)
     proc = fixed.run(launcher, root, "fixture-recover", *args)
     recovered = fixed.exact_json(proc.stdout)
@@ -282,7 +287,7 @@ def native(stage, root):
     fixed.need(fixed.wire(reread) == fixed.wire(recovered), "PINNED_RECOVERY_COLD_DRIFT")
     return dict(instrumentation="installed_native_child_fixed_fixture_fail_on_legacy_call",
                 policy=BOUND, approvals_and_pin_negatives=["missing_apply","missing_test",
-                    "swapped","old_mode","candidate_pin","source_pin"], hard_exit_code=74,
+                    "swapped","old_mode","different_synthetic_scope","candidate_pin","source_pin"], hard_exit_code=74,
                 preterminal="APPLYING", after_new_process_recovery="HOLD_RESTORED",
                 no_write_from_cold_reads=True, release=False)
 
