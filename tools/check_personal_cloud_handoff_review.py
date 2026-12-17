@@ -31,7 +31,7 @@ STAGE_FIELDS = dict(status="SUSPENDED", next_step="VIEW_ONLY", synthetic_only=Tr
 TERMINAL_FIELDS = {"status", "reason", "synthetic_only", "release"}
 ROUTE_FIELDS = dict(channel="fixture-dst", model="fixture-beta", protocol_version="1",
     capabilities=["text_echo","multiline_text"], max_input_chars=8192,
-    required_capabilities=["multiline_text","text_echo"], available=True,
+    required_capabilities=["text_echo"], available=True,
     qualification="supported_and_authorized", synthetic_budget_units=0,
     synthetic_attempt_units=0, reason="eligible")
 
