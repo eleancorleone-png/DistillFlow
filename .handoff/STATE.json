@@ -1222,8 +1222,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/next-execution-prompt.md",
+    "scope": "one explicit installed offline synthetic handoff review interaction through W09 and W12, no real capability",
+    "fixed_engineering_archive": "b8405564fa0facfcbd2b46c30ba281a719734c6e",
+    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
@@ -1247,8 +1250,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/next-execution-prompt.md",
+    "scope": "one explicit installed offline synthetic handoff review interaction through W09 and W12, no real capability",
+    "fixed_engineering_archive": "b8405564fa0facfcbd2b46c30ba281a719734c6e",
+    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
