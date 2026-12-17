@@ -6,10 +6,11 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json"
+    "latest_checkpoint": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
+    "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -93,16 +94,26 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
-    "status": "INSTALLED_FIXED_PINNED_DATA_VERIFIED",
-    "product_commit": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
-    "checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
-    "receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
-    "scope": "installed Windows ordinary-user fixed public half pinned integer data mode; Linux install and explicit refusal; no general code, production or formal qualification; preserve 041 historical HOLD",
+    "task_id": "DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044",
+    "status": "INSTALLED_FIXED_RETAINED_RESULT_REVIEW_VERIFIED",
+    "product_commit": "dfb55c7ddb8bb702397ff3faf3ce77a375f4f9fc",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
+    "scope": "installed Windows ordinary-user fixed public retained result review; 035 canonical one-snapshot receive; Linux explicit refusal and legacy CLI; no execute/source trust",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    }
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -1220,13 +1231,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/continuation-receipt.json",
-    "product_base": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
-    "tool_branch": "work/w12-installed-retained-result-review-044",
-    "scope": "W12 12.read Windows installed loopback paired view for single fixed synthetic 035 retained result; no upload, dispatch, write, or trusted origin claim; keep 043 actual regression",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1251,13 +1258,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/continuation-receipt.json",
-    "product_base": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
-    "tool_branch": "work/w12-installed-retained-result-review-044",
-    "scope": "W12 12.read Windows installed loopback paired view for single fixed synthetic 035 retained result; no upload, dispatch, write, or trusted origin claim; keep 043 actual regression",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1738,6 +1741,18 @@
     "checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
     "receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
     "scope": "Fixed public fixtures; source component only. No installed application, CLI, legacy transaction or approval integration. 041 remains held.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_installed_retained_result_review_044": {
+    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
+    "status": "INSTALLED_FIXED_PINNED_DATA_VERIFIED",
+    "product_commit": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
+    "checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "scope": "installed Windows ordinary-user fixed public half pinned integer data mode; Linux install and explicit refusal; no general code, production or formal qualification; preserve 041 historical HOLD",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
