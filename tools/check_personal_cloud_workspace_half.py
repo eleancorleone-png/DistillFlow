@@ -4,6 +4,7 @@ No browser scripting or plan-to-execute forwarding. The separate HTTP guard
 never requests an execution. All runs use fresh folders and fixed fixture data.
 """
 from base64 import b64encode
+import json
 import re
 import stat
 
