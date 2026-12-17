@@ -1,0 +1,80 @@
+{
+  "task_id": "DF6-W05-INSTALLED-HANDOFF-ROUTE-RECHECK-049",
+  "status": "INSTALLED_FIXED_HANDOFF_ROUTE_RECHECK_VERIFIED",
+  "product_commit": "b9286e73afb2e8d612f4e7a34cd58cba9e6a61e1",
+  "receipt": "checkpoints/DF6-W05-INSTALLED-HANDOFF-ROUTE-RECHECK-049/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W05-INSTALLED-HANDOFF-ROUTE-RECHECK-049/integration-receipt.json",
+  "scope": "installed fixed public synthetic Echo path exposes decision and rechecks before W09 claim; no real model, billing, permission, egress or release",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "branch": "work/w05-installed-handoff-route-recheck-049",
+  "product_base": "1c66c60b7c46d7576c24ced6ee6e4e4096fefe54",
+  "reviewed_execution_prompt": "94bf06b68c87f7b08d0f6740e42479522dc7e6f1",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.42.0",
+    "sha256": "cd22fcd06d68b8d3802d19cbaf563bdc3932a53f747030674fab69412d1dd87e",
+    "bytes": 914835,
+    "files": 82,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50135670810,
+    "windows_install": 154595639672,
+    "windows_regression": {
+      "job": 154594425493,
+      "pass": 667
+    },
+    "linux_install": 154594425354,
+    "linux_regression": {
+      "job": 154594424756,
+      "pass": 514,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result_read": 154604107528,
+    "initial_failed_run": 50135025940,
+    "observed_both": {
+      "authorized_fixed_echo_count": 1,
+      "setup_writes_before_confirmation": true,
+      "approval_route_endpoint_claim_result_ledger_added_before_confirmation": false,
+      "live_fixture_effects_zero_on": [
+        "revoked grant",
+        "unavailable endpoint",
+        "availability change",
+        "valid qualification window change"
+      ],
+      "retained_fallback_and_unknown_no_replay": true,
+      "real_bill": null
+    },
+    "same_candidate_043_044_045_046_047_048": true
+  },
+  "independent_A": {
+    "verdict": "PASS fixed synthetic installed scope / CONTINUE",
+    "scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "clause_B_triggered": false
+  },
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0,
+  "new_paid_resources": false,
+  "original_pc_used": false
+}
