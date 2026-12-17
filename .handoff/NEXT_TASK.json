@@ -33,7 +33,7 @@
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
   },
-  "recommended_next": "052 固定 W06/W10 离线审阅包实装，053 待独立拟稿；不支持直接发送，041 保持 HOLD。",
+  "recommended_next": "053 条件冷复审：仅在已安装的真实合成下一步选择中使用 W04 预算复核；未证等效则复用/局部 HOLD。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -398,9 +398,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "INDEPENDENTLY_REVIEWED_CONDITIONAL_ON_SAFE_REAL_PRODUCT_CONSUMER",
+    "execution_prompt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/continuation-receipt.json",
+    "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+    "tool_branch": "work/w04-installed-candidate-budget-decision-053",
+    "scope": "explicit installed synthetic candidate choice closes on unknown budget and counts unreserved exposure using W04; free paths remain unchanged; no fee, claim, model or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -418,9 +422,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "INDEPENDENTLY_REVIEWED_CONDITIONAL_ON_SAFE_REAL_PRODUCT_CONSUMER",
+    "execution_prompt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/continuation-receipt.json",
+    "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+    "tool_branch": "work/w04-installed-candidate-budget-decision-053",
+    "scope": "explicit installed synthetic candidate choice closes on unknown budget and counts unreserved exposure using W04; free paths remain unchanged; no fee, claim, model or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

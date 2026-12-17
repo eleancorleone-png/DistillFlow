@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+  "status": "INDEPENDENTLY_REVIEWED_CONDITIONAL_ON_SAFE_REAL_PRODUCT_CONSUMER",
+  "execution_prompt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/continuation-receipt.json",
+  "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+  "tool_branch": "work/w04-installed-candidate-budget-decision-053",
+  "scope": "explicit installed synthetic candidate choice closes on unknown budget and counts unreserved exposure using W04; free paths remain unchanged; no fee, claim, model or authority",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "standalone_archive": "6ff5bf3f1b92621a6e668b1f31788b28236d24b7",
+  "reviewed": true,
+  "implementation_started": false,
+  "formal_acceptance_delta": 0
+}
