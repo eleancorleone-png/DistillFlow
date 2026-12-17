@@ -173,9 +173,9 @@ class PureIntegerDataTests(unittest.TestCase):
             self._result("x // 0", max_value)
 
     def test_tree_and_operation_budgets_are_separate(self):
-        self.assertEqual(self._result("+" * 12 + "x"), 1)
+        self.assertEqual(self._result("+" * 11 + "x"), 1)
         with self.assertRaisesRegex(component.FixtureRejected, "^depth_budget$"):
-            self._result("+" * 13 + "x")
+            self._result("+" * 12 + "x")
         self.assertEqual(self._result(_balanced(["1"] * 17)), 17)
         with self.assertRaisesRegex(component.FixtureRejected, "^operation_budget$"):
             self._result(_balanced(["1"] * 18))

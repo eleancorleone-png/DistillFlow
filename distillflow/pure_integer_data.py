@@ -179,8 +179,12 @@ def _prepare(source, target, signature):
     _require(type(tree) is ast.Module and not tree.type_ignores
              and len(tree.body) == 1 and type(tree.body[0]) is ast.FunctionDef, "module")
     fn = tree.body[0]
+    try:
+        type_params = fn.type_params  # Python 3.12+; no dynamic name resolution.
+    except AttributeError:
+        type_params = ()
     _require(fn.name == target and not fn.decorator_list and fn.returns is None
-             and not fn.type_comment and not getattr(fn, "type_params", ()), "function")
+             and not fn.type_comment and not type_params, "function")
     args = fn.args
     _require(type(args) is ast.arguments and not (args.posonlyargs or args.vararg
              or args.kwonlyargs or args.kw_defaults or args.kwarg or args.defaults), "signature")
