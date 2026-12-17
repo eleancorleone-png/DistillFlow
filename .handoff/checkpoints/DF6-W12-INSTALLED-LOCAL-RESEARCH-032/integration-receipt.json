@@ -1,0 +1,119 @@
+{
+  "task_id": "DF6-W12-INSTALLED-LOCAL-RESEARCH-032",
+  "status": "INSTALLED_W12_LOCAL_RESEARCH_VERIFIED",
+  "execution_prompt_archive": "7d9ebb7f6d267f92131c951d70bf083d693f2235",
+  "previous_fixed_engineering": "a3834f5d6860dc844a95f97c1c438f2a519068aa",
+  "product": {
+    "commit": "30626fbee72f21194b3aba7f03e19bb3b7527527",
+    "branch": "work/w12-installed-local-research-032",
+    "label": "distillflow-personal-cloud@0.28.0",
+    "sha256": "c918750c9956a9e45bf9271bc252cb1c6682487afb30bf73993f440a4bba050b",
+    "bytes": 763530,
+    "payload_files": 75
+  },
+  "implementation": {
+    "entry": "installed Windows workspace --research; separate from default and --half",
+    "discovery": "fixed A and same-shape B; only A MATCH; no historical body request at discovery",
+    "confirmation": "one explicit click after MATCH; trusted controller reuses TaskReuse.approve and prepare once",
+    "display": "current request, hard constraints, reference_only older case, pinned public source, read receipt summary, pending/unsent",
+    "isolation": "W04 zero budget lifecycle in separate temporary State; W10 seed then revoke write, W02 registration rev2 and one TaskReuse W03 binding",
+    "replay": "no second read and no redelivery in scoped observations",
+    "late_refusal": "do not deliver; may already have recorded a read, cannot retract sent bytes",
+    "limitations": "fixed public fixture only; existing private SDK coupling remains; one pane not all FR-12 or general search"
+  },
+  "actions": {
+    "run": 49976038746,
+    "attempt": 1,
+    "all_four_success": true,
+    "windows_regression": {
+      "job": 154045616510,
+      "passed": 600,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 154045616764,
+      "passed": 454,
+      "skipped": 146
+    },
+    "windows_install": {
+      "job": 154046085361,
+      "token_elevation": 0,
+      "administrator": false,
+      "users_sid": true,
+      "sid_matches_ephemeral_account": true,
+      "cleanup_failures": [],
+      "firefox": "161.0.1",
+      "geckodriver": "0.37.1",
+      "separate_approval": true,
+      "no_match_no_approval": true,
+      "stop_before_approval": true,
+      "legacy_default_and_half": true,
+      "source_line": 67,
+      "current_dom_lf_sha256": "94d4b4e27d98e2f6cda7b85120f11245d20fbb4b7eaa4db0cf74dfa85531c01f",
+      "reference_sha256": "0d8e0b2186763ef62de16052c21ddcca0f595454e16203c996651ebb48caea07",
+      "receipt_sha256_displayed": "96e98b8d722b9a7b6b5c91974fcca87883738dd59c6527243e82453156c61eec",
+      "separate_http": {
+        "replay": 403,
+        "redelivered": false
+      }
+    },
+    "linux_install": {
+      "job": 154045616749,
+      "nonroot": true,
+      "native_sdk_030_regression": true,
+      "exact_and_audited_workspace_modes": [
+        [],
+        [
+          "--half"
+        ],
+        [
+          "--research"
+        ]
+      ],
+      "observed_launcher_python_bind_or_spawn": 0,
+      "linux_browser": "not_run"
+    }
+  },
+  "evidence_boundaries": {
+    "controlled_same_chain_unit_cases": 8,
+    "selected_body_attribute_accesses_after_seed": 1,
+    "unselected_body_attribute_accesses_after_seed": 0,
+    "counts_are_not_browser_or_physical_io": true,
+    "no_independent_external_custody": true,
+    "no_atomic_delivery_or_inflight_cancellation_claim": true,
+    "actual_model": false,
+    "external_services": false,
+    "owner_pc": "not_run",
+    "real_runtime_authority": "unchanged"
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      8
+    ],
+    "self_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      8
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false,
+    "actual_model_configuration": "unverified"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "stage7_authorized": false,
+  "automatic_transition": false
+}
