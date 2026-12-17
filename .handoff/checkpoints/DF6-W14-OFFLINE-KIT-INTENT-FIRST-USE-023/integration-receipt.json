@@ -1,0 +1,140 @@
+{
+  "task_id": "DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023",
+  "status": "INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_VERIFIED",
+  "product": {
+    "commit": "3d8e1dba9a6acf8223941464a2e76a8d7e664898",
+    "branch": "work/w06-installed-edit-intent-binding-022",
+    "label": "distillflow-personal-cloud@0.19.0",
+    "sha256": "bcd54a8ba276a2a75f1f4ee74ae5d4599ca9816eb0b497cefe20e3b190b0c09f",
+    "bytes": 638625,
+    "payload_files": 68,
+    "unchanged": true,
+    "prior_installed_product_evidence": {
+      "run": 49950466536,
+      "windows_passed": 539,
+      "linux_passed": 395,
+      "linux_platform_skips": 144,
+      "repeated_by_023": false
+    }
+  },
+  "kit": {
+    "tooling_commit": "ca769f04f387e28c3c07ad95e70fe0620fb5ea86",
+    "branch": "work/w14-offline-kit-intent-first-use-023",
+    "outer_sha256": "6719284d120ac9bd727a033b669c1f9130f00f9b16e63c07facbe84312467709",
+    "outer_bytes": 664857,
+    "installer_blob": "024e02d6a50a38060976c290c11bd53efddc83fe",
+    "installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "members": [
+      "INSTALL.md",
+      "bundle_installer.py",
+      "distillflow-product.zip",
+      "kit-manifest.json"
+    ],
+    "independently_signed": false,
+    "published_binary": false
+  },
+  "actions": {
+    "run": 49952177025,
+    "attempt": 1,
+    "linux": {
+      "job": 153966528190,
+      "conclusion": "success",
+      "unit_passed": 4,
+      "nonroot_install": true,
+      "native_outer_before_open": true,
+      "wrong_outer_modified_outer_and_wrong_embedded_pin_gate": true,
+      "rebuilds_identical": 2,
+      "doctor": "INSTALLED_SOURCE_CONSISTENT",
+      "windows_native_intent_first_use": "skipped_linux"
+    },
+    "windows": {
+      "job": 153966654508,
+      "conclusion": "success",
+      "independent_rebuild_matches_linux": true,
+      "wrong_outer_and_modified_outer_rejected_before_extract": true,
+      "wrong_embedded_pin_gate": true,
+      "doctor": "INSTALLED_SOURCE_CONSISTENT",
+      "same_version_no_overwrite": true,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "intent_first_use": {
+        "bundle_sha256": "bcd54a8ba276a2a75f1f4ee74ae5d4599ca9816eb0b497cefe20e3b190b0c09f",
+        "candidate_commit": "3d8e1dba9a6acf8223941464a2e76a8d7e664898",
+        "edit_intent_sha256": "feeb1747118ca98be65d2c57b3070d7a6479c00aeffc8d56efd465233e1e136e",
+        "first_use_scope": "same_ordinary_kit_install_before_cleanup",
+        "formal_acceptance": false,
+        "independent_intent_pin_verified": true,
+        "launcher_verbs_exercised": [
+          "prepare",
+          "preview"
+        ],
+        "manifest_sha256": "addc36c559fcc374ed7a3599eb18896fc719238023c931d278dcda0c1f43c852",
+        "native_file_receipt_sha256": "ba8f2793bc8861b93e73a71337572baaf2503bf47b8a932beef73f95b13c2571",
+        "no_written_b_preview": true,
+        "observed_late_calls_in_installed_direct_preview": 0,
+        "original_source_spec_store_and_a_preview_unchanged": true,
+        "owner_machine": "not_run",
+        "package_label": "distillflow-personal-cloud@0.19.0",
+        "pins_retained_outside_selected_spec": true,
+        "preview_a_sha256": "902cfd419a36991c0fa52732f7c380cdcf16e259b8f1b4fc55c3082ce0e62f27",
+        "provider_dispatch": false,
+        "release": false,
+        "request_a_sha256": "26a3b84d9935287cfc922578b254b1b68e818b068f74d12f21ebce9c0806102a",
+        "source_sha256": "1eaf1cc21713ab5447e61ce5337517a900e1c12b96855a5e3281fb6d710d488f",
+        "status": "INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_PASS",
+        "system_process_telemetry": "not_measured",
+        "task_only_copy_b_held": true
+      }
+    }
+  },
+  "historical_reuse": {
+    "prompt_archive": "4fda1683975026e7a9b05287924a88da5488c74a",
+    "prior_kit_archive": "b8405564fa0facfcbd2b46c30ba281a719734c6e",
+    "prior_kit_tooling": "34947ac876100fa2a86abc3b5ae93d0cb9677ca3",
+    "prior_kit_product_version": "0.16.0",
+    "reused": [
+      "existing four-file kit builder",
+      "exact shipped installer and native hash gates",
+      "ordinary Windows and Linux nonroot harness",
+      "022 installed prepare/preview and fixed public A/B with actual FILE receipt"
+    ]
+  },
+  "fixed_delayed": {
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "formal_acceptance_delta": 0,
+    "formal_stage_7": "not_authorized",
+    "W07": "HOLD/UNKNOWN",
+    "owner_machine": "not_run",
+    "OD02": "untouched",
+    "real_provider": false,
+    "real_data": false,
+    "plan_apply_test_or_send": false,
+    "release": false,
+    "independent_real_source_qualification": false,
+    "verified_model_benefit": false
+  },
+  "independent_A": {
+    "review": "independent-review.md",
+    "dimensions_in_policy_order": [
+      9,
+      9,
+      9,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "lifecycle": "CONTINUE",
+    "B_triggered": false,
+    "configured_model_unverified": true,
+    "exact_doc_paste_test": false
+  }
+}
