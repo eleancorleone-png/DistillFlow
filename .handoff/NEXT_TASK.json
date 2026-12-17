@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "038 已验证双端已装静态候选范围审阅；按 C 选择下一真实能力，不能把静态匹配作执行或授权。",
+  "recommended_next": "039 已独立复审：新批准后仅在 Windows 私有位置留精确候选审阅件；不应用改动，Linux 明确拒绝写入。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD; 036 binary delivery separate",
+    "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/continuation-receipt.json",
+    "product_base": "63085cd7183ed621ab93572ea8f9ab64f51998a5",
+    "product_branch": "work/w06-isolated-selected-proposal-review-copy-039",
+    "scope": "new single approval, Windows isolated private data-only proposal bytes; Linux refuses writing, no applications or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -408,9 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD; 036 binary delivery separate",
+    "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/continuation-receipt.json",
+    "product_base": "63085cd7183ed621ab93572ea8f9ab64f51998a5",
+    "product_branch": "work/w06-isolated-selected-proposal-review-copy-039",
+    "scope": "new single approval, Windows isolated private data-only proposal bytes; Linux refuses writing, no applications or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

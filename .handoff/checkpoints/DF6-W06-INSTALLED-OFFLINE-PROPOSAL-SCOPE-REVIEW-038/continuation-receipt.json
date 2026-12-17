@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+  "next_task": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+  "engineering_archive": "21057c467a466517778864d8067a06771aa4ffa1",
+  "product_base": "63085cd7183ed621ab93572ea8f9ab64f51998a5",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 038 A scorer after standalone exact readback",
+    "review": "separate fresh C reviewer; neither 038 scorer nor implementer",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "new use is exact review-only bytes which 038 readable lossy diff cannot convey; not application, execution, externally published, or a new authorization",
+    "Windows existing private DACL and no-replace only; Linux retains previous review but explicitly refuses write",
+    "separate confirmation and verification before each controlled commit boundary; unsure write never repeat"
+  ],
+  "limits": [
+    "not executed at archival time",
+    "relevant PRD/P1 passages verified; original full digests not recomputed",
+    "no effect on 036 public kit authorization or formal gates"
+  ]
+}
