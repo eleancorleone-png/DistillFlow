@@ -112,7 +112,7 @@ py -3 -I -B -S "$Bundle\preview\launch.py" fixture-status `
 
 依赖长度 36 字节，SHA-256 `acd850809cc337e7c3654ea59f4fca85d2e4fc149faf903b28ff883c7385c309`。首次准备保留各自的 FILE 审计回执；依赖只出现在 `required` 上下文，不复制到隔离事务目录、不导入、不执行，也不是测试输入。使用 `--project public-half-fixture --symbol half --task 'Round odd values up.'`。从两份独立批准的快照生成原格式的 `preview`，在可信位置分别保留本次清单与预览 SHA-256。不要用重序列化或变更后的文件重新自证。
 
-后续复用第 4 节 `$Trial` 调用，但把 `$FixtureSha256` 换为 `8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483`、`$Spec` 与 `$Preview` 换为本次两快照文件，并使用新事务 ID、本次保留的清单和预览摘要。执行前独立审阅 `FIXTURE_PLAN`，同样明确分别批准当前变体的 apply 和 test；旧变体的许可不可混用。状态与恢复只能用该事务的精确 intent 摘要。恢复不重跑测试、不再应用；不明结果停在原有保守终态。两条路径测试的仍是同一目标函数的两条固定整数用例；都是 `release: false`，不代表真实模型、依赖执行、通用项目测试或正式验收。
+先给 `$Spec`、`$Out`、`$CatalogSha256` 和 `$RetainedPreviewSha256` 设置本次双快照的规格、预览文件及分别保留的摘要，设置 `$FixtureSha256` 为 `8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483`，然后按第 4 节用新事务 ID 重新构建 `$Trial` 数组（不要沿用旧数组）。执行前独立审阅 `FIXTURE_PLAN`，同样明确分别批准当前变体的 apply 和 test；旧变体的许可不可混用。状态与恢复使用同一新事务 ID 和该事务的精确 intent 摘要。恢复不重跑测试、不再应用；不明结果停在原有保守终态。两条路径测试的仍是同一目标函数的两条固定整数用例；都是 `release: false`，不代表真实模型、依赖执行、通用项目测试或正式验收。
 
 ## 5. Windows/Linux：离线审阅一份已归档的应用回执
 

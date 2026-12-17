@@ -352,6 +352,8 @@ def _public_half_required(stage, launcher, root):
               status_old + (cross_new_plan["intent_sha256"],))
     no_effect("old_intent_recover_new", "fixture-recover",
               status_new + (cross_old_plan["intent_sha256"],))
+    no_effect("new_intent_recover_old", "fixture-recover",
+              status_old + (cross_new_plan["intent_sha256"],))
 
     bad_plan = approval_plan(double, new_fixture, "trial-unknown")
     bad_args = args(double, new_fixture, "trial-unknown")
