@@ -1,0 +1,110 @@
+{
+  "task_id": "DF6-W09-HANDOFF-COMMIT-CONSISTENCY-018",
+  "status": "INSTALLED_W09_OWN_COMMIT_CONSISTENCY_VERIFIED",
+  "product_commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+  "product_branch": "work/w09-handoff-commit-consistency-018",
+  "candidate": {
+    "commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+    "branch": "work/w09-handoff-commit-consistency-018",
+    "version": "0.16.0",
+    "sha256": "0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4",
+    "payload": 66,
+    "bytes": 609497,
+    "release": false
+  },
+  "work": {
+    "base": "efc84de44a318dab599604f74bc90b146e7fc723",
+    "scope": "same local store consistency for selected public synthetic W09",
+    "actual_reuse": [
+      "W02 State own command request digest and canonical result emitted atomically with history",
+      "W09 exact records, fixed request/source/stage validation",
+      "W12 projection of existing generic UNAVAILABLE",
+      "012 exact historical and unrelated corruption observation, 015 semantic corruption"
+    ],
+    "prior_runs": [
+      {
+        "run": 49941908893,
+        "status": "four success for preliminary candidate; superseded by cold review of malformed typed storage and scope"
+      },
+      {
+        "run": 49942106217,
+        "status": "regressions selected success; Linux installed W12 checker exited 1, Windows package skipped"
+      },
+      {
+        "run": 49942152273,
+        "status": "regressions selected success; Linux installed W12 checker exited 1, Windows package skipped"
+      }
+    ],
+    "static_diagnostic": "existing quoted literal assertion lacked typed SQL additions; exact failing assertion not reported at those logs"
+  },
+  "verification": {
+    "run": 49942230076,
+    "jobs": [
+      153932930495,
+      153932930974,
+      153932930980,
+      153933104180
+    ],
+    "attempt": 1,
+    "windows_pass": 521,
+    "linux_actual_pass": 377,
+    "linux_platform_skip": 144,
+    "linux_nonroot": true,
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup": [],
+    "paired_commit": {
+      "allowed_unrelated_revision_gap": true,
+      "artifact_reads_on_refusal": 0,
+      "current_status_and_replay": "CONTROLLED_STATE_ERROR",
+      "current_workspace": "UNAVAILABLE",
+      "historical_scope": "exact_method_only_in_current_verified_install",
+      "historical_state_commit": "efc84de44a318dab599604f74bc90b146e7fc723",
+      "historical_state_git_blob": "9d4aeaaceb446ecdb3053a43c0d383ea8f798d43",
+      "historical_status_on_missing_result_command": "FIXTURE_CONTINUED",
+      "historical_workspace_on_missing_result_command": "FIXTURE_CONTINUED",
+      "inconsistent_fixture_cases": [
+        "result_history_without_owner_command",
+        "owner_command_without_result_history",
+        "out_of_order_equal_revision",
+        "out_of_order_decreasing_revision",
+        "wrong_owner_command_request_hash"
+      ]
+    },
+    "legacy_w09_unrelated_fault": [
+      "artifact_corrupt",
+      "artifact_corrupt"
+    ],
+    "no_system_telemetry_claim": true
+  },
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "formal_W07_acceptance_delta": 0,
+  "stage_seven": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "trend": "no sustained decline versus fixed 016 and 017"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
