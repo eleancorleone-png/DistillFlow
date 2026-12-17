@@ -1,0 +1,152 @@
+{
+  "status": "APPROVED_SINGLE_KIT_PUBLIC_DOWNLOAD_AND_DUAL_PLATFORM_VERIFIED",
+  "task_id": "DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036",
+  "supersedes_public_delivery_hold_only_at": "19ae167afedfab46eba820a8fae6b8b2e02eb442",
+  "approved_scope": "one exact public ZIP plus same-repository log relay of only those bytes",
+  "kit": {
+    "url": "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/a6301989ece1e7a535346272c212c11d2ecc78cf/distillflow-0.31.0-kit.zip",
+    "branch": "delivery/v1-0.31.0-036",
+    "commit": "a6301989ece1e7a535346272c212c11d2ecc78cf",
+    "blob": "153afd38aa0bc267715597ab281161435d843a35",
+    "outer_sha256": "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005",
+    "bytes": 821387,
+    "inner_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b"
+  },
+  "transfer": {
+    "run": 50079447176,
+    "parts": 12,
+    "part_and_whole_sha256_verified_before_git_blob": true,
+    "ordinary_git_file": true,
+    "github_artifact_or_release": false
+  },
+  "validation": {
+    "fixed_same_kit_download_no_checkout_or_rebuild": true,
+    "attempt": 2,
+    "run": 50080100449,
+    "windows_job": 154417582409,
+    "windows_ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows_profile_cleanup": "exact_sid_and_path_removed",
+    "windows_cleanup_failures": [],
+    "windows_install": {
+      "candidate_commit": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+      "first_result_scope": "same_ordinary_prebuilt_kit_install_before_cleanup",
+      "formal_acceptance": false,
+      "inner_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+      "local_doctor": "INSTALLED_SOURCE_CONSISTENT",
+      "ordinary_no_checkout_or_git_path": true,
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "outer_check": "native_Get-FileHash_before_archive_open_or_python",
+      "outer_sha256": "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005",
+      "owner_machine": "not_run",
+      "platform": "windows",
+      "same_version_no_overwrite": true,
+      "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+      "shipped_installer_used": true,
+      "status": "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
+      "wrong_inner_or_installer_pin_blocked_at_native_gate": true,
+      "wrong_pin_and_altered_zip_blocked_before_extract": true
+    },
+    "windows_first_result": {
+      "after_stop_exit": true,
+      "approval_source": "CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY",
+      "authorized_dispatch": false,
+      "baseline": {
+        "case_count": 2,
+        "failed": 1,
+        "passed": 1,
+        "results": [
+          {
+            "observed": 2,
+            "passed": true
+          },
+          {
+            "observed": 2,
+            "passed": false
+          }
+        ],
+        "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+        "status": "FAIL"
+      },
+      "browser_stop_between_approvals_no_transaction": true,
+      "bytes_received": 1799,
+      "candidate": {
+        "case_count": 2,
+        "failed": 0,
+        "passed": 2,
+        "results": [
+          {
+            "observed": 2,
+            "passed": true
+          },
+          {
+            "observed": 3,
+            "passed": true
+          }
+        ],
+        "source_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+        "status": "PASS"
+      },
+      "candidate_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+      "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+      "distinct_stage_nonces": 2,
+      "edit_intent_sha256": "e4bea762518c5c29098ccdf97a6dcf057a48965d65b62248f5b4a992cb163fab",
+      "empty_inputs_typed_separately": true,
+      "exact_request_and_diff_on_both_screens": true,
+      "file_receipt_sha256": "747184c65ae2984711585314198ea6858354db605d29d3c9fa7f24df731effef",
+      "formal_acceptance": false,
+      "intent_sha256": "7ca446a0aa07f5e93835d4d2092eead3939cb15460da1575889bb380815be09f",
+      "journal_sha256": "dda079de0b2f7617f6bba114f8976f3aa3e8c3bea833805a676c93e5764b4056",
+      "manifest_sha256": "0d650d191aff695216a72cf19bef37f547ac70ee1a64e911d3f5bd495f2f559c",
+      "modified_input_rejected": true,
+      "no_result_after_cancel": true,
+      "origin": "UNVERIFIED",
+      "original_path_absent": true,
+      "pin": "MATCH",
+      "policy_sha256": "9c2106ed8cbc4fd5fe3c5631918da6fc6c359e4a1f6b2dce7f8ca38a4573c27b",
+      "read_only_installed_status": "VERIFIED",
+      "release": false,
+      "request_sha256": "c57eaa462e2d0757f94f3e3031aa3ea5f9380d6cf2705c4c3e9055e4e236f44a",
+      "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+      "same_run_status_matched": true,
+      "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+      "status": "INSTALLED_WINDOWS_TASK_RESULT_PASS",
+      "visible_verdict": true,
+      "wrong_pin_rejected": true
+    },
+    "linux_job": 154417585392,
+    "linux": {
+      "status": "FIXED_PUBLIC_RAW_KIT_INSTALLED_AND_DOCTOR_PASS",
+      "delivery_commit": "a6301989ece1e7a535346272c212c11d2ecc78cf",
+      "outer_sha256": "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005",
+      "inner_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+      "outer_bytes": 821387,
+      "checkout": false,
+      "rebuild": false,
+      "windows_disposable_standard_user_proven_here": false,
+      "task_run_here": false,
+      "formal_acceptance": false
+    }
+  },
+  "prior_attempts": [
+    {
+      "run": 50079837817,
+      "windows": "shipped installer correctly refused elevated parent, raw byte verification not invalidated"
+    },
+    {
+      "run": 50080100449,
+      "attempt": 1,
+      "windows": "ordinary browser witness stopped on WORKSPACE_KEEP_CANCEL_SNAPSHOT_WORKSPACE_TREE_CLEANUP, account cleanup success",
+      "attempt_2_change": "rerun same commit after failure, no changed package or relaxed validation"
+    }
+  ],
+  "main_untouched": true,
+  "owner_pc": "not_run",
+  "new_paid_storage": false,
+  "formal_acceptance": false
+}
