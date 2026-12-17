@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+  "next_task": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
+  "engineering_archive": "8c0445f7061f6b008d92ff24feb39b6897ea6f9f",
+  "product_base": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_READY_SUBJECT_TO_FIXED_READBACK_AND_OWNER",
+  "seats": {
+    "draft": "020 independent A scorer read back fixed engineering, then bound draft",
+    "review": "fresh independent C reviewer neither implemented nor scored 020",
+    "requested_model": "GPT-6.3 Astra High"
+  },
+  "substantive_revisions": [
+    "current R32 catalog pin does not authorize task metadata; keep 016 exact public fixture matching before a new diagnosis",
+    "use actual matching old 020 prepared public synthetic spec/pin for paired preview, not pretend an altered half example qualifies",
+    "gate only the two installed prepare/preview paths after existing validation and before FILE recovery/side effects, direct SDK and protected reconcile unchanged",
+    "strict original W06 UTF-8 logic and bounded disclosure, no rewrite or unscoped heuristics"
+  ],
+  "limits": [
+    "paired old package rebuild and new empirical result not yet proven at drafting",
+    "Linux installed and unit coverage do not activate Windows native FILE",
+    "no claim of stronger models or formal FR-02"
+  ]
+}

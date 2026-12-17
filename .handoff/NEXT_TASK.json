@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "prompt_draft_pending: engineering archive fixed, independent C handoff pending",
+  "recommended_next": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021：明确冲突先澄清，普通原文不重写",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,8 +388,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
+    "prompt": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/next-execution-prompt.md",
+    "scope": "configured original W06 conflict clarification in two existing installed Windows editing entry points",
+    "fixed_engineering_archive": "8c0445f7061f6b008d92ff24feb39b6897ea6f9f",
+    "continuation": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
@@ -406,8 +409,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
+    "prompt": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/next-execution-prompt.md",
+    "scope": "configured original W06 conflict clarification in two existing installed Windows editing entry points",
+    "fixed_engineering_archive": "8c0445f7061f6b008d92ff24feb39b6897ea6f9f",
+    "continuation": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
