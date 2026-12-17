@@ -1,0 +1,74 @@
+{
+  "task_id": "DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052",
+  "status": "INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED",
+  "product_commit": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+  "checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+  "receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+  "scope": "fixed public W06 original validation, separate pinned W10 reference-only bytes, UNSENT; no W05 route, model, send or approval promotion",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w06-w10-installed-reference-request-dryrun-052",
+  "product_base": "f3f08ea7c9ffd24a69d1fe1860c519ae76218225",
+  "reviewed_execution_prompt": "81b06f4fede3f490ac889d802ad9eb2580da8d44",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.45.0",
+    "sha256": "e529dc9677fbe50709a2b26ca5629ae4c6c9383bfadcbcb436e63e40993bb5aa",
+    "bytes": 939421,
+    "files": 82,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50152327178,
+    "success_attempt": 2,
+    "windows_install": 154661891617,
+    "linux_install": 154661960587,
+    "windows_regression": {
+      "job": 154661989335,
+      "pass": 675
+    },
+    "linux_regression": {
+      "job": 154661894188,
+      "pass": 522,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154670757777,
+    "retained_attempt_1": "new installed Windows and Linux step passes; old 044 Firefox result view connection reset and dependent result job skipped; same source retried",
+    "histories": [
+      67,
+      68
+    ],
+    "crlf_variant": true,
+    "actual_model": false,
+    "send": false,
+    "prior_sentinels": "032, 043–051 same candidate"
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS fixed offline installed only / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
