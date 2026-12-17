@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "037 已验证普通用户选定单文件、当前批准、同次双钉的离线预览；按 C 选择下一项真实能力。036 公开 ZIP 仍单独待批。",
+  "recommended_next": "038 已独立复审：双端只读核对已取得的候选是否只改指定函数正文，不执行、不应用。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD, 036 binary delivery separate",
+    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
+    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -408,9 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD, 036 binary delivery separate",
+    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
+    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

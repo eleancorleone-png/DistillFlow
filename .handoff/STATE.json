@@ -1221,9 +1221,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD, 036 binary delivery separate",
+    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
+    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1248,9 +1252,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose next actual V1 capacity or exact bounded HOLD, 036 binary delivery separate",
+    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
+    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

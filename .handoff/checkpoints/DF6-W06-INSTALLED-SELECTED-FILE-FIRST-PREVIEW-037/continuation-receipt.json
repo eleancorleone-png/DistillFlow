@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+  "next_task": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+  "engineering_archive": "85357da43006cfc1809050d149ee22d55b32199d",
+  "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 037 A scorer after standalone exact readback",
+    "review": "separate fresh C reviewer; neither 037 scorer nor implementer",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "different from 037 request preparation and fixed 027/029/035 existing paths; read two explicit pinned files only",
+    "arbitrary selected bounded development tests, report raw UTF-8 patch coordinates and unchanged outside bytes plus whole AST outside function, not formatting evidence or runnable authority",
+    "strict output/old regressions and independent actual ordinary Windows/Linux of two public inputs"
+  ],
+  "limits": [
+    "not executed at archival time",
+    "applicable PRD/P1 passages reviewed; full digest not recalculated",
+    "no changes to runtime, formal, W07, original PC, or pending 036 public ZIP authority"
+  ]
+}
