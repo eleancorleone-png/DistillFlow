@@ -34,6 +34,7 @@ selection = "distillflow/selected_preview.py"
 fixture = "distillflow/personal_fixture_cli.py"
 handoff_review = "distillflow/handoff_review_cli.py"
 task_result = "distillflow/task_result_handoff.py"
+proposal_scope = "distillflow/proposal_scope_review.py"
 workspace = "distillflow/workspace_preview.py"
 rt_review = "distillflow/personal_rt_coverage_cli.py"
 rt_assessor = "distillflow/personal_rt_coverage.py"
@@ -83,7 +84,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, workspace, rt_review, rt_assessor,
+    modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, proposal_scope, workspace, rt_review, rt_assessor,
                "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
@@ -120,7 +121,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "workspace") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "workspace") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -166,6 +167,10 @@ elif action == "task-result-review":
     from distillflow import task_result_handoff as selected
     expected = task_result
     args = sys.argv[3:]
+elif action == "proposal-scope-review":
+    from distillflow import proposal_scope_review as selected
+    expected = proposal_scope
+    args = sys.argv[3:]
 elif action == "workspace":
     from distillflow import workspace_preview as selected
     expected = workspace
@@ -180,7 +185,7 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
-if action in ("rt-review", "handoff-review", "task-result-review", "workspace", "select-preview"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "workspace", "select-preview"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Internal narrowing only: an existing directory can never stand in
 # for fresh execution. The outer trial CLI retains its idempotent behavior.
@@ -254,6 +259,29 @@ def _task_result_hold():
     return 2
 
 
+def _scope_review_hold():
+    print('{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}', file=sys.stderr)
+    return 2
+
+
+_SCOPE_FLAGS = ("--source", "--source-sha256", "--proposal", "--proposal-sha256", "--target", "--symbol")
+
+
+def _scope_review_ready(tokens):
+    if (len(tokens) != 2 * len(_SCOPE_FLAGS) or set(tokens[::2]) != set(_SCOPE_FLAGS)
+            or any(not v or v.startswith("-") or "\0" in v for v in tokens[1::2])):
+        return False
+    picked = dict(zip(tokens[::2], tokens[1::2]))
+    try:
+        _absolute_path(picked["--source"])
+        _absolute_path(picked["--proposal"])
+        _pin(picked["--source-sha256"])
+        _pin(picked["--proposal-sha256"])
+    except (argparse.ArgumentTypeError, ValueError):
+        return False
+    return True
+
+
 def _edit_intent_argument_hold():
     print('{"status":"HOLD","error":"EDIT_INTENT_PIN_UNAVAILABLE","authorized_dispatch":false}',
           file=sys.stderr)
@@ -325,6 +353,11 @@ def main(argv=None):
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
+    scope_review = raw[:1] == ["proposal-scope-review"]
+    if scope_review and not (_scope_review_ready(raw[1:]) and sys.version_info >= (3, 11)
+            and (os.name == "nt" or sys.platform.startswith("linux"))
+            and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        return _scope_review_hold()
     result_review = raw[:1] == ["task-result-review"]
     if result_review and not (
             len(raw) in (3, 5) and raw[1] == "--file" and not raw[2].startswith("-")
@@ -345,7 +378,7 @@ def main(argv=None):
     if raw and raw[0] == "doctor" and raw != ["doctor"]:
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
-    review_input = result_review or bool(raw and raw[0] == "handoff-review")
+    review_input = result_review or scope_review or bool(raw and raw[0] == "handoff-review")
     redact_advice = bool(raw and (raw[0] == "fixture-plan" or
                          any(token.startswith("--prior-") for token in raw)))
     factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
@@ -357,6 +390,9 @@ def main(argv=None):
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
     result.add_argument("--sha256", action=_AdviceValueOnce, type=_pin)
+    scope = verbs.add_parser("proposal-scope-review", allow_abbrev=False, help="review one local Python proposal without execution")
+    for flag in _SCOPE_FLAGS:
+        scope.add_argument(flag, required=True, action=_AdviceValueOnce)
     pane.add_argument("--research", action="store_true", help="check one local public reference separately")
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     review = verbs.add_parser("handoff-review", allow_abbrev=False)
@@ -416,6 +452,8 @@ def main(argv=None):
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _FixtureAdviceArguments()
     except _FixtureAdviceArguments:
+        if scope_review:
+            return _scope_review_hold()
         if result_review:
             return _task_result_hold()
         if edit_intent_input:
@@ -457,7 +495,7 @@ def main(argv=None):
         if redact_advice or review_input:
             return _fixture_advice_argument_hold()
         parser.error("offline commands require Python 3.11 or newer")
-    if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review", "task-result-review") and sys.platform.startswith("linux")):
+    if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review") and sys.platform.startswith("linux")):
         if edit_intent_input:
             return _edit_intent_argument_hold()
         if redact_advice:
@@ -506,6 +544,8 @@ def main(argv=None):
     except (OSError, ValueError):
         if args.action == "doctor":
             return _doctor_hold("OFFLINE_LAUNCH_FAILED", "CHECK_SUPPORTED_PYTHON_AND_VERIFIED_INSTALL")
+        if scope_review:
+            return _scope_review_hold()
         print(json.dumps({"status": "HOLD", "error": "OFFLINE_LAUNCH_FAILED"}), file=sys.stderr)
         return 2
 

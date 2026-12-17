@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.32.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.33.0"
 
 
 def need(ok, code):
@@ -437,6 +437,11 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         return
     need(evidence["edit_intent_binding"]["selected"]["status"] == "INSTALLED_SELECTED_PREVIEW_037",
          "SELECTED_PREVIEW_NOT_VERIFIED")
+    evidence["phase"] = "installed-proposal-scope-review"
+    evidence["proposal_scope_review"] = reply(
+        python(inputs / "tools" / "check_personal_cloud_proposal_scope_review.py",
+               installed / "preview" / "launch.py", scratch / "proposal-review-038", cwd=scratch),
+        "INSTALLED_PROPOSAL_SCOPE_REVIEW", "INSTALLED_PROPOSAL_SCOPE_REVIEW_038")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

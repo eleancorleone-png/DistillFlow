@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031, work/w12-installed-local-research-032, work/w09-retained-fallback-outcome-033, work/w06-retained-snapshot-followup-034, work/v1-installed-task-result-handoff-035, work/w06-installed-selected-file-first-preview-037]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031, work/w12-installed-local-research-032, work/w09-retained-fallback-outcome-033, work/w06-retained-snapshot-followup-034, work/v1-installed-task-result-handoff-035, work/w06-installed-selected-file-first-preview-037, work/w06-installed-offline-proposal-scope-review-038]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -98,7 +98,7 @@ jobs:
           test -s tools/check_personal_cloud_workspace_half.py
           test -s tools/check_personal_cloud_task_reuse.py
       - name: Check 031 lineage and required synthetic suites
-        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
@@ -114,7 +114,7 @@ jobs:
           test -s tools/check_personal_cloud_published_context.py
           grep -q "def test_finite_" tests/test_fixture_shared_memory.py
       - name: Check 032 product lineage and research controls
-        if: github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,14 +122,14 @@ jobs:
           test -s tests/test_workspace_research.py
           test -s tools/check_personal_cloud_workspace_research.py
       - name: Check 033 lineage and installed fallback witness
-        if: github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
           git merge-base --is-ancestor 30626fbee72f21194b3aba7f03e19bb3b7527527 HEAD
           grep -q "INSTALLED_W09_RETAINED_OUTCOME_033" tools/check_personal_cloud_handoff_review.py
       - name: Check retained snapshot work and installed scope
-        if: github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
@@ -138,7 +138,7 @@ jobs:
           test -s tests/test_retained_followup.py
           grep -q INSTALLED_RETAINED_FOLLOWUP_034 tools/check_personal_cloud_intent_binding.py
       - name: Check installed result lineage and witness gates
-        if: github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
@@ -147,7 +147,7 @@ jobs:
           test -s tools/check_personal_cloud_result_handoff.py
           grep -q INSTALLED_WINDOWS_TASK_RESULT_PASS tools/check_personal_cloud_workspace_half.py
       - name: Check selected-file lineage and installed witnesses
-        if: github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: bash
         run: |
           set -euo pipefail
@@ -155,6 +155,14 @@ jobs:
           test -s distillflow/selected_preview.py
           grep -q INSTALLED_SELECTED_PREVIEW_037 tools/check_personal_cloud_intent_binding.py
           grep -q LINUX_SELECTED_PREVIEW_REFUSED_037 tools/check_personal_cloud_bundle_ci.py
+      - name: Check 038 lineage and installed scope witness
+        if: github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor fd6b7c4ad7fcaa73305151f3d81102ed619f8167 HEAD
+          test -s distillflow/proposal_scope_review.py
+          test -s tools/check_personal_cloud_proposal_scope_review.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |
@@ -254,7 +262,7 @@ jobs:
       - name: Install identical candidate from verified archive
         id: install
         env:
-          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ (github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037') && '32' || github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
+          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ (github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038') && '32' || github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
   windows-package:
     needs: linux-package
@@ -342,7 +350,7 @@ jobs:
           ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe
       - name: Installed Firefox workspace workflows as fresh ordinary user
         id: browser
-        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034' || github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
         shell: pwsh
         env:
           DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
@@ -351,7 +359,7 @@ jobs:
           ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe -WorkspacePreview
 
   linux-result-read:
-    if: github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037'
+    if: github.ref == 'refs/heads/work/v1-installed-task-result-handoff-035' || github.ref == 'refs/heads/work/w06-installed-selected-file-first-preview-037' || github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'
     needs: [linux-package, windows-package]
     runs-on: ubuntu-24.04
     timeout-minutes: 5

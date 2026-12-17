@@ -22,7 +22,7 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
     throw 'Prebuilt kit witness requires exact 036 profile and product.'
 }
 $profileNeeded = $WorkspacePreview -or $prebuilt
-$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037'))
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038'))
 $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
@@ -192,7 +192,7 @@ try {
             throw 'Unable to rebuild the exact 0.18.0 intent baseline.'
         }
     } else {
-        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_published_context.py', 'check_personal_cloud_restart_context.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_task_reuse.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', 'check_personal_cloud_intent_binding.py', $tester)) {
+        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_published_context.py', 'check_personal_cloud_restart_context.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_task_reuse.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', 'check_personal_cloud_intent_binding.py', 'check_personal_cloud_proposal_scope_review.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
     
@@ -390,6 +390,7 @@ try {
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
             $result['edit_intent_binding']['selected']['status'] -cne 'INSTALLED_SELECTED_PREVIEW_037' -or
+            $result['proposal_scope_review']['status'] -cne 'INSTALLED_PROPOSAL_SCOPE_REVIEW_038' -or
             $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
             $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
             $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS' -or

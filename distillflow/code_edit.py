@@ -8,6 +8,7 @@ import ast
 from dataclasses import dataclass, field
 from difflib import unified_diff
 import json
+import re
 from weakref import WeakKeyDictionary
 
 from ._ollama import InferenceError, digest, is_digest, require, _unique
@@ -47,7 +48,7 @@ class EditResult:
     diff: str | None = field(default=None, repr=False)
 
 
-def _scope(source, symbol):
+def _scope(source, symbol, *, exact_symbol=False):
     """Compare complete AST except one body; do not execute source or imports."""
     require(0 < len(source) <= _MAX_VERSION and b"\r" not in source.replace(b"\r\n", b""),
             "SOURCE_FORMAT")
@@ -61,6 +62,13 @@ def _scope(source, symbol):
     fn = matches[0]
     first = fn.body[0]
     lines = source.split(b"\n")
+    if exact_symbol:
+        # AST identifiers can have been Unicode-normalized. The installed
+        # boundary also demands the precise visible declaration spelling.
+        declaration = lines[fn.lineno - 1][fn.col_offset:]
+        name = re.escape(symbol.encode("utf-8"))
+        require(re.match(rb"(?:async[ \t]+)?def[ \t]+" + name + rb"[ \t]*\(",
+                         declaration) is not None, "DECLARATION_SPELLING")
     # CPython's AST columns are UTF-8 byte offsets. Include leading indentation
     # for multiline edits, but never the function declaration, header or colon.
     prefix = lines[first.lineno - 1][:first.col_offset]
@@ -95,7 +103,7 @@ def _display_diff(before, after, target):
                    else ascii(c)[1:-1] for c in diff)
 
 
-def _review(plan, source, answer):
+def _review_bytes(symbol, source, answer, *, exact_symbol=False):
     require(type(answer) is str and len(answer) <= 65536, "ANSWER_LIMIT")
     obj = json.loads(answer, object_pairs_hook=_unique)
     require(type(obj) is dict and obj.keys() == {"before", "after"} and
@@ -103,13 +111,19 @@ def _review(plan, source, answer):
     old, new = obj["before"].encode(), obj["after"].encode()
     at = source.find(old)
     require(at >= 0 and source.find(old, at + 1) == -1, "NOT_UNIQUE_LITERAL")
-    start, end, outside = _scope(source, plan.symbol)
+    scope = _scope if not exact_symbol else lambda data, name: _scope(data, name, exact_symbol=True)
+    start, end, outside = scope(source, symbol)
     require(start <= at and at + len(old) <= end, "OUTSIDE_FUNCTION")
     changed = source[:at] + new + source[at + len(old):]
     require(changed != source, "NO_CHANGE")
-    new_start, new_end, check = _scope(changed, plan.symbol)
+    new_start, new_end, check = scope(changed, symbol)
     require(new_start <= at and at + len(new) <= new_end and outside == check,
             "OUTSIDE_FUNCTION")
+    return changed, at, at + len(old), at + len(new)
+
+
+def _review(plan, source, answer):
+    changed, _, _, _ = _review_bytes(plan.symbol, source, answer)
     return changed, _display_diff(source, changed, plan.target)
 
 

@@ -80,7 +80,7 @@ def validate_public(raw):
     return expected
 
 
-def _read(value, root):
+def _stage(value, root):
     # Reuse the RT reader's stable, trusted local staging contract. No
     # protection against a malicious same-account owner racing path changes.
     path = staging._local_stage_path(value)
@@ -88,17 +88,26 @@ def _read(value, root):
     if sys.platform.startswith("linux"):
         staging._linux_local_paths((path, *path.parents))
     staging._path_components(path, directory=False)
-    before = path.lstat()
-    require(0 < before.st_size <= _MAX, "FILE_SIZE")
+    return path
+
+
+def _read_stable(path, limit, *, before=None):
+    if before is None:
+        before = path.lstat()
+    require(0 < before.st_size <= limit, "FILE_SIZE")
     with path.open("rb") as stream:
         current = os.fstat(stream.fileno())
         require(os.path.samestat(before, current) and current.st_nlink == 1, "FILE_CHANGED")
-        raw = stream.read(_MAX + 1)
+        raw = stream.read(limit + 1)
     staging._path_components(path, directory=False)
     after = path.lstat()
     require(os.path.samestat(before, after) and before.st_size == len(raw) == after.st_size
             and after.st_mtime_ns == before.st_mtime_ns, "FILE_CHANGED")
     return raw
+
+
+def _read(value, root):
+    return _read_stable(_stage(value, root), _MAX)
 
 
 def main(argv=None, *, installed_root=None):
