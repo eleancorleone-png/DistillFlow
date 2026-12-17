@@ -53,8 +53,12 @@ def _catalog(args, *, accept=None):
     return spec, pin, entries, files
 
 
+def _record_bytes(record):
+    return json.dumps(record, ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
+
+
 def _save(file, record):
-    data = json.dumps(record, ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
+    data = _record_bytes(record)
     file.seek(0)
     file.write(data)
     file.truncate()

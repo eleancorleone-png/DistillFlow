@@ -1,4 +1,4 @@
-"""Offline trial of the one public half fixture from a verified Windows bundle.
+"""Offline trial of the two fixed public half profiles from a verified Windows bundle.
 
 Use operator-retained pins, then explicitly approve its two distinct actions.
 No arbitrary source/proposal/test/command selection, credentials, or dispatch.
@@ -10,7 +10,7 @@ import json
 from . import patch_transaction as txn
 from ._ollama import digest, is_digest, require, wire
 from .code_edit import CodeEdit, _display_diff
-from .edit_cli import _catalog, _preview_record
+from .edit_cli import _catalog, _preview_record, _record_bytes
 from .local_context import LocalContext
 from .patch_cli import _json
 from .personal_prepare_cli import _absolute
@@ -33,39 +33,90 @@ class _Once(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+_DEPENDENCY_PROFILE = "DF.W07.PUBLIC-HALF-REQUIRED.FIXTURE/1"
+_DEPENDENCY_FIXTURE_SHA256 = "8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483"
+
+
+def _dependency_fixture(half_pin):
+    return dict(profile=_DEPENDENCY_PROFILE, half_fixture_sha256=half_pin,
+                required=[dict(label="half_context.py", utf8="# Public half fixture context only.\n",
+                               length=36,
+                               sha256="acd850809cc337e7c3654ea59f4fca85d2e4fc149faf903b28ff883c7385c309")])
+
+
+def _exact_snapshot(view, label, content, expected_length, expected_sha256):
+    observed = view.read(label, offset=0, length=expected_length)
+    require(len(content) == expected_length and digest(content) == expected_sha256
+            and observed["snapshot"]["snapshot_bytes"] == expected_length
+            and observed["snapshot"]["sha256"] == expected_sha256
+            and observed["data"] == content, "FIXTURE_SNAPSHOT")
+
+
 def _inputs(args, fixture):
     f = fixture
     source_bytes = f["source_utf8"].encode()
     candidate = f["candidate_utf8"].encode()
-    fixed_pin = digest(wire(f))
-    require(args.fixture_sha256 == fixed_pin, "FIXTURE_PIN")
+    half_pin = digest(wire(f))
+    dependency = None
+    if args.fixture_sha256 == half_pin:
+        profile, fixed_pin = f["profile"], half_pin
+    else:
+        descriptor = _dependency_fixture(half_pin)
+        require(args.fixture_sha256 == _DEPENDENCY_FIXTURE_SHA256
+                and digest(wire(descriptor)) == _DEPENDENCY_FIXTURE_SHA256, "FIXTURE_PIN")
+        profile, fixed_pin = descriptor["profile"], _DEPENDENCY_FIXTURE_SHA256
+        dependency = descriptor["required"][0]
 
     preview_raw, record = _json(args.preview, 262144)
     require(digest(preview_raw) == args.preview_sha256, "PREVIEW_PIN")
+    required = () if dependency is None else (dependency["label"],)
 
-    # Refuse a non-fixture project/target/task before opening its FILE store.
+    # Reuse _catalog's digest and envelope checks, reject unrelated or reordered
+    # required context before the FILE recovery handle is opened.
     def accepts(spec, installation):
-        return (installation.principal_id == "operator"
+        if not (installation.principal_id == "operator"
                 and installation.project_id == f["project_id"]
-                and set(spec["files"]) == {f["target"]} and not spec["required"]
+                and set(spec["files"]) == {f["target"], *required}
+                and tuple(spec["required"]) == required
                 and spec["target"] == f["target"] and spec["symbol"] == f["symbol"]
-                and spec["task"] == f["task"])
+                and spec["task"] == f["task"]):
+            return False
+        if dependency is not None:
+            expected = ((f["target"], len(source_bytes), digest(source_bytes)),
+                        (dependency["label"], dependency["length"], dependency["sha256"]))
+            return all(spec["files"][label]["expected_bytes"] == length
+                       and spec["files"][label]["expected_sha256"] == sha
+                       for label, length, sha in expected)
+        return True
 
     spec, installation, entries, files = _catalog(args, accept=accepts)
     with LocalContext.open(files, retained_installation=installation, entries=entries,
                            expected_manifest_sha256=args.manifest_sha256) as view:
         editor = CodeEdit(view)
-        plan = editor.prepare(task=spec["task"], allowed=(f["target"],), target=f["target"],
-                              symbol=f["symbol"], context="advised")
-        require(plan.source_sha256 == digest(source_bytes)
-                and view.read(f["target"], offset=0, length=len(source_bytes))["data"]
-                == source_bytes, "FIXTURE_SNAPSHOT")
+        if dependency is None:
+            plan = editor.prepare(task=spec["task"], allowed=(f["target"],), target=f["target"],
+                                  symbol=f["symbol"], context="advised")
+            require(plan.source_sha256 == digest(source_bytes)
+                    and view.read(f["target"], offset=0, length=len(source_bytes))["data"]
+                    == source_bytes, "FIXTURE_SNAPSHOT")
+        else:
+            _exact_snapshot(view, f["target"], source_bytes, len(source_bytes), digest(source_bytes))
+            _exact_snapshot(view, dependency["label"], dependency["utf8"].encode("utf-8"),
+                            dependency["length"], dependency["sha256"])
+            plan = editor.prepare(task=spec["task"], allowed=tuple(spec["files"]), target=f["target"],
+                                  symbol=f["symbol"], required=required, context="advised")
+            require(plan.source_sha256 == digest(source_bytes), "FIXTURE_SNAPSHOT")
         preview = editor.preview(plan)
 
     expected = _preview_record(args.manifest_sha256, plan, preview)
     expected.update(status="PREVIEW", request_utf8=preview.payload.decode("utf-8"))
-    require(wire(record) == wire(expected), "PREVIEW_SCOPE")
-    scope = f["profile"] + ":" + digest(wire([f["profile"], args.manifest_sha256,
+    if dependency is None:
+        require(wire(record) == wire(expected), "PREVIEW_SCOPE")
+    else:
+        require(preview_raw == _record_bytes(expected), "PREVIEW_SCOPE")
+    # Keep the original inner half fixture gate and receipt schema. Only the
+    # outer domain changes for the second profile, so approvals cannot cross.
+    scope = f["profile"] + ":" + digest(wire([profile, args.manifest_sha256,
                                              preview.request_sha256, args.preview_sha256,
                                              fixed_pin]))
     workspace = _absolute(args.workspace)

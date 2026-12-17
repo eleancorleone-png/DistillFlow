@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.13.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.14.0"
 
 
 def need(ok, code):
@@ -187,6 +187,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
                installed, scratch, commit, pin, cwd=scratch),
         "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
+    evidence["phase"] = "installed-public-half-dependency-trial"
+    required_trial = python(inputs / "tools" / "check_personal_cloud_public_half_dependency.py",
+                            installed, scratch, commit, pin, cwd=scratch)
+    if required_trial.returncode != 0:
+        try:
+            trial_reason = json.loads(required_trial.stdout)["reason"]
+        except (TypeError, KeyError, ValueError):
+            trial_reason = ""
+        if isinstance(trial_reason, str) and re.fullmatch(r"[A-Z_]{4,80}", trial_reason):
+            evidence["public_half_dependency_failure_category"] = trial_reason
+    evidence["public_half_dependency_trial"] = reply(
+        required_trial, "PUBLIC_HALF_DEPENDENCY_TRIAL", "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS")
     evidence["phase"] = "installed-rt-review"
     evidence["installed_rt_review"] = reply(
         python(inputs / "tools" / "check_personal_cloud_rt_review.py",
