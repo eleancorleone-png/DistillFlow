@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.14.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.15.0"
 
 
 def need(ok, code):
@@ -199,6 +199,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["public_half_dependency_failure_category"] = trial_reason
     evidence["public_half_dependency_trial"] = reply(
         required_trial, "PUBLIC_HALF_DEPENDENCY_TRIAL", "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS")
+    need(evidence["public_half_dependency_trial"]["prior_fixture_advice"]["status"] ==
+         "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_PASS", "INSTALLED_PRIOR_ADVICE_NOT_EXERCISED")
     evidence["phase"] = "installed-rt-review"
     evidence["installed_rt_review"] = reply(
         python(inputs / "tools" / "check_personal_cloud_rt_review.py",

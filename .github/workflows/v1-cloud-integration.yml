@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/v1-public-dependency-fixture-016]
+    branches: [work/w13-selected-prior-fixture-advice-017]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:

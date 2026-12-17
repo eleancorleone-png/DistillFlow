@@ -369,7 +369,11 @@ def _public_half_required(stage, launcher, root):
     no_effect("unknown_result_never_reapplied", "fixture-execute", bad_args + approve(bad_plan))
     need(snapshot(faults) == fault_state and snapshot(originals) == original_scope and
           snapshot(double["spec"].parent) == intake, "FIXTURE_TRIAL_CHANGED_ORIGINAL_OR_INTAKE")
+    advice = _selected_prior_advice(stage, launcher, root, place, originals, transactions,
+                                    single, double, old_fixture, new_fixture, old_plan,
+                                    new_plan, bad_plan, args)
     return {"status": "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS",
+            "prior_fixture_advice": advice,
             "fixture_sha256": new_fixture, "manifest_sha256": double["manifest"],
             "request_sha256": preview["request_sha256"], "preview_sha256": double["preview_pin"],
             "intent_sha256": new_plan["intent_sha256"], "FILE_receipt_sha256": file_receipts,
@@ -378,6 +382,209 @@ def _public_half_required(stage, launcher, root):
             "legacy_single_fixture_pass": True, "negative_checks": negatives,
             "release": False, "owner_machine": "not_run", "formal_acceptance": False}
 
+
+
+def _selected_prior_advice(stage, launcher, root, place, originals, transactions,
+                           single, double, old_fixture, new_fixture, old_plan,
+                           new_plan, bad_plan, args):
+    """Share 016's actual trials; the retained intent pins predate execution."""
+    from contextlib import ExitStack, redirect_stderr, redirect_stdout
+    import io
+    from unittest.mock import patch
+
+    from distillflow import code_edit, file_personal, patch_transaction as txn
+    from distillflow import personal_fixture_cli as fixture
+
+    for module in (code_edit, file_personal, txn, fixture):
+        leaf = module.__name__.rsplit(".", 1)[1] + ".py"
+        need(Path(module.__file__).resolve(strict=True) == stage / "distillflow" / leaf,
+             "PRIOR_WITNESS_IMPORT_NOT_INSTALLED")
+
+    want = dict(status="FIXTURE_ADVICE", advice="REVIEW_EXISTING_RESULT_FIRST", release=False)
+    hold_reasons = {"ARGUMENTS", "CHECK_SCOPE_PINS_OR_STATE"}
+    counts = {"fixed_positive": 0, "ordinary_plan": 0, "refused": []}
+    primary_before = snapshot(originals)
+    installed_before = snapshot(stage)
+
+    # Preserve and compare exact values, not an after-the-fact hash of the
+    # journal or fixture-status response. These pins were retained before real
+    # 016 execution and live only in this witness, outside the transaction root.
+    old_pin, new_pin = old_plan["intent_sha256"], new_plan["intent_sha256"]
+    unknown_pin = bad_plan["intent_sha256"]
+
+    def selector(tid, pin):
+        return ("--prior-transaction-id", tid, "--prior-intent-sha256", pin)
+
+    def decode_result(result, rc, expected):
+        status, out, err = result
+        need(status == rc and bool(out) != bool(err), "PRIOR_OUTPUT_SHAPE")
+        raw = out or err
+        need(len(raw.splitlines()) == 1, "PRIOR_OUTPUT_MULTIPLE_LINES")
+        reply = exact_json(raw)
+        if expected == "ordinary":
+            need(not err and reply["status"] == "FIXTURE_PLAN" and reply["release"] is False
+                 and {"intent", "intent_sha256", "apply_sha256", "test_sha256"}.issubset(reply),
+                 "PRIOR_COMPATIBILITY_PLAN_CHANGED")
+        elif expected == "advice":
+            need(not err and reply == want and reply["release"] is False,
+                 "PRIOR_ADVICE_NOT_FIXED_OR_EXPOSED_APPROVAL")
+        else:
+            need(set(reply) == {"status", "reason", "release"} and reply["status"] == "HOLD"
+                 and reply["reason"] in hold_reasons and reply["release"] is False,
+                 "PRIOR_REFUSAL_UNSAFE_OR_ECHOED")
+        return reply
+
+    def compare(label, av, *, expected="hold", action="fixture-plan", busy=None):
+        # The old native lock is temporarily unopened to compare snapshots;
+        # while locked its handle deliberately denies even reads to others.
+        baseline = snapshot(root)
+        rc = 2 if expected == "hold" else 0
+        with ExitStack() as obstruction:
+            if busy is not None:
+                obstruction.enter_context(txn._lock(busy))
+            result = run(launcher, place, action, *av)
+            actual = decode_result((result.returncode, result.stdout, result.stderr), rc, expected)
+            # In-process installed guard complements separate real launcher
+            # observations. This is not system-level process/effect telemetry.
+            with ExitStack() as guards:
+                forbidden = []
+                for module, attr in ((txn, "execute"), (txn, "recover"), (txn, "run_policy"),
+                                     (txn, "_persist"), (file_personal.FilePersonal, "approve_new"),
+                                     (file_personal.FilePersonal, "deliver"),
+                                     (code_edit.CodeEdit, "generate")):
+                    forbidden.append(guards.enter_context(patch.object(
+                        module, attr, side_effect=AssertionError("unexpected fixture effect"))))
+                output, error = io.StringIO(), io.StringIO()
+                with redirect_stdout(output), redirect_stderr(error):
+                    direct_rc = fixture.main([action, *av])
+                same = decode_result((direct_rc, output.getvalue().encode(),
+                                      error.getvalue().encode()), rc, expected)
+                need(all(item.call_count == 0 for item in forbidden), "PRIOR_CALLED_EFFECT_ENTRYPOINT")
+                if expected != "hold":
+                    need(same == actual, "PRIOR_DIRECT_AND_LAUNCHER_DISAGREED")
+        need(snapshot(root) == baseline, "PRIOR_MUTATED_FIXTURE_OR_TRANSACTION")
+        if expected == "hold":
+            counts["refused"].append(label)
+        elif expected == "ordinary":
+            counts["ordinary_plan"] += 1
+        else:
+            counts["fixed_positive"] += 1
+        return actual
+
+    a_new = args(double, new_fixture, "next-new")
+    a_old = args(single, old_fixture, "next-old")
+    choose_new = selector("trial-new", new_pin)
+    choose_old = selector("trial-old", old_pin)
+    for tag, av, selection in (("new", a_new, choose_new), ("old", a_old, choose_old)):
+        compare(tag + "_compat", av, expected="ordinary")
+        compare(tag + "_exact", av + selection, expected="advice")
+        compare(tag + "_wrong_prior_pin", av + (selection[0], selection[1], selection[2],
+                                             wrong(selection[3])))
+
+    compare("casefold_old_new_alias", args(double, new_fixture, "TRIAL-NEW") + choose_new)
+    compare("same_old_new_id", args(double, new_fixture, "trial-new") + choose_new)
+    compare("unknown_prior", a_new + selector("trial-unknown", unknown_pin))
+    compare("new_to_old_cross_variant", a_old + choose_new)
+    compare("old_to_new_cross_variant", a_new + choose_old)
+    compare("id_missing_digest", a_new + choose_new[:2])
+    compare("digest_missing_id", a_new + choose_new[2:])
+    compare("duplicate_id", a_new + choose_new + ("--prior-transaction-id", "trial-old"))
+    compare("duplicate_pin", a_new + choose_new + ("--prior-intent-sha256", new_pin))
+    compare("abbreviation", a_new + ("--prior-transaction", "WITNESS_017_NO_ECHO", *choose_new[2:]))
+    compare("invalid_prior_value", a_new + selector("WITNESS_017_NO_ECHO?", new_pin))
+    compare("invalid_prior_digest", a_new + selector("trial-new", "WITNESS_017_NO_ECHO"))
+    compare("selected_wrong_manifest",
+            args(dict(double, manifest=single["manifest"]), new_fixture, "next-new") + choose_new)
+    compare("selected_wrong_preview",
+            args(dict(double, preview=single["preview"], preview_pin=single["preview_pin"]),
+                 new_fixture, "next-new") + choose_new)
+
+    other = place / "other-private-root"
+    other.mkdir()
+    compare("wrong_private_root", (a_new[0], str(other), *a_new[2:]) + choose_new)
+    occupied = transactions / "tx-next-new"
+    occupied.mkdir()
+    try:
+        compare("occupied_new_id", a_new + choose_new)
+    finally:
+        occupied.rmdir()
+    occupied.write_bytes(b"public non-transaction marker\n")
+    try:
+        compare("occupied_new_file", a_new + choose_new)
+    finally:
+        occupied.unlink()
+    cmd = Path(os.environ["SystemRoot"]) / "System32" / "cmd.exe"
+    origin = place / "junction-target-017"
+    origin.mkdir()
+    joined = subprocess.run([str(cmd), "/d", "/c", "mklink", "/J", str(occupied), str(origin)],
+                            cwd=place, stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+    need(joined.returncode == 0 and occupied.is_dir(), "PRIOR_NEW_JUNCTION_SETUP")
+    origin.rmdir()
+    try:
+        compare("dangling_reparse_at_new_id", a_new + choose_new)
+    finally:
+        occupied.rmdir()
+    compare("selector_unavailable_on_status",
+            ("--root", str(transactions), "--transaction-id", "trial-new",
+             "--intent-sha256", new_pin) + choose_new, action="fixture-status")
+
+    prior = transactions / "tx-trial-new"
+    compare("prior_native_busy", a_new + choose_new, busy=prior)
+    copy = prior / "work.py"
+    unmodified = copy.read_bytes()
+    copy.write_bytes(unmodified + b"# controlled synthetic copy drift\n")
+    try:
+        compare("prior_copy_drift", a_new + choose_new)
+    finally:
+        copy.write_bytes(unmodified)
+
+    # Explicit reviewer fault fixtures: round-trip a structurally valid journal
+    # after changing one fixed verdict field, while retaining the original
+    # outside intent pin. This is not new authority or custody, and intentionally
+    # does not claim to defeat malicious replacement at the same trust level.
+    journal = prior / "state.json"
+    before = journal.read_bytes()
+    for tag, verdict, change in (
+        ("prior_baseline_wrong_observation", "baseline",
+         lambda v: v["results"][1].__setitem__("observed", 1)),
+        ("prior_candidate_wrong_order", "result", lambda v: v["results"].reverse()),
+        ("prior_candidate_numeric_type", "result",
+         lambda v: v["results"][0].__setitem__("observed", 2.0)),
+        ("prior_baseline_count_type", "baseline", lambda v: v.__setitem__("passed", True)),
+    ):
+        holder, _ = exact_json(before)
+        change(holder[verdict])
+        payload = json.dumps([holder, sha(holder)], ensure_ascii=False, sort_keys=True,
+                             separators=(",", ":"), allow_nan=False).encode("utf-8")
+        try:
+            journal.write_bytes(payload)
+            compare(tag, a_new + choose_new)
+        finally:
+            journal.write_bytes(before)
+
+    # Native ongoing observation other than lock busy: stage remains intact;
+    # the trusted test fixture temporarily changes only its recorded phase.
+    holder, _ = exact_json(before)
+    holder["phase"] = "TESTING"
+    edited = json.dumps([holder, sha(holder)], ensure_ascii=False, sort_keys=True,
+                        separators=(",", ":"), allow_nan=False).encode("utf-8")
+    try:
+        journal.write_bytes(edited)
+        compare("prior_nonterminal", a_new + choose_new)
+    finally:
+        journal.write_bytes(before)
+    compare("restored_exact_prior_after_controls", a_new + choose_new, expected="advice")
+    need(snapshot(originals) == primary_before and snapshot(stage) == installed_before
+         and copy.read_bytes() == unmodified and journal.read_bytes() == before,
+         "PRIOR_CONTROL_DID_NOT_RESTORE_AUTHORED_CHANGES")
+    return {"status": "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_PASS",
+            "ordinary_plan_count": counts["ordinary_plan"],
+            "fixed_advice_count": counts["fixed_positive"],
+            "opaque_hold_cases": counts["refused"],
+            "retained_original_intent_pins_only": True,
+            "full_readonly_snapshots": True,
+            "installed_direct_effect_entrypoint_calls": 0,
+            "system_process_telemetry": "not_measured", "formal_acceptance": False}
 
 
 def main(installed, scratch, commit, bundle_pin):

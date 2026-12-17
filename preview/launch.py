@@ -195,6 +195,27 @@ class _PreviewValueOnce(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+class _FixtureAdviceArguments(ValueError):
+    pass
+
+
+class _FixtureAdviceParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise _FixtureAdviceArguments()
+
+
+class _AdviceValueOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            raise _FixtureAdviceArguments()
+        setattr(namespace, self.dest, values)
+
+
+def _fixture_advice_argument_hold():
+    print('{"status":"HOLD","reason":"ARGUMENTS","release":false}', file=sys.stderr)
+    return 2
+
+
 def _doctor_hold(error, guidance):
     print(json.dumps({"status": "HOLD", "error": error, "guidance": guidance},
                      separators=(",", ":")))
@@ -206,7 +227,10 @@ def main(argv=None):
     if raw and raw[0] == "doctor" and raw != ["doctor"]:
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    redact_advice = bool(raw and (raw[0] == "fixture-plan" or
+                         any(token.startswith("--prior-") for token in raw[1:])))
+    factory = _FixtureAdviceParser if redact_advice else argparse.ArgumentParser
+    parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     preview = verbs.add_parser("preview", allow_abbrev=False)
@@ -242,6 +266,9 @@ def main(argv=None):
             fixture.add_argument("--preview", required=True, type=_json_path)
             fixture.add_argument("--preview-sha256", required=True, type=_pin)
             fixture.add_argument("--fixture-sha256", required=True, type=_pin)
+            if verb == "fixture-plan":
+                fixture.add_argument("--prior-transaction-id", action=_AdviceValueOnce)
+                fixture.add_argument("--prior-intent-sha256", action=_AdviceValueOnce, type=_pin)
             if verb == "fixture-execute":
                 fixture.add_argument("--approve-apply", required=True, type=_pin)
                 fixture.add_argument("--approve-test", required=True, type=_pin)
@@ -249,6 +276,10 @@ def main(argv=None):
             fixture.add_argument("--intent-sha256", required=True, type=_pin)
     try:
         args = parser.parse_args(raw)
+        if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
+            raise _FixtureAdviceArguments()
+    except _FixtureAdviceArguments:
+        return _fixture_advice_argument_hold()
     except _DuplicatePreviewInput:
         print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
         return 2
@@ -262,6 +293,8 @@ def main(argv=None):
             try:
                 validate(value)
             except argparse.ArgumentTypeError as exc:
+                if redact_advice:
+                    return _fixture_advice_argument_hold()
                 preview.error(f"argument {flag}: {exc}")
     if args.action == "doctor" and (
             sys.version_info < (3, 11)
@@ -270,10 +303,16 @@ def main(argv=None):
         return _doctor_hold("DOCTOR_RUNTIME_REQUIREMENTS",
                             "USE_WINDOWS_OR_LINUX_WITH_PYTHON_311_AND_I_B_S")
     if sys.version_info < (3, 11):
+        if redact_advice:
+            return _fixture_advice_argument_hold()
         parser.error("offline commands require Python 3.11 or newer")
     if os.name != "nt" and not (args.action in ("rt-review", "doctor") and sys.platform.startswith("linux")):
+        if redact_advice:
+            return _fixture_advice_argument_hold()
         parser.error("offline FILE and trial commands require Windows; rt-review and doctor also support Linux")
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        if redact_advice:
+            return _fixture_advice_argument_hold()
         parser.error("start this launcher with Python -I -B -S")
 
     if args.action == "preview":

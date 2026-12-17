@@ -114,6 +114,17 @@ py -3 -I -B -S "$Bundle\preview\launch.py" fixture-status `
 
 先给 `$Spec`、`$Out`、`$CatalogSha256` 和 `$RetainedPreviewSha256` 设置本次双快照的规格、预览文件及分别保留的摘要，设置 `$FixtureSha256` 为 `8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483`，然后按第 4 节用新事务 ID 重新构建 `$Trial` 数组（不要沿用旧数组）。执行前独立审阅 `FIXTURE_PLAN`，同样明确分别批准当前变体的 apply 和 test；旧变体的许可不可混用。状态与恢复使用同一新事务 ID 和该事务的精确 intent 摘要。恢复不重跑测试、不再应用；不明结果停在原有保守终态。两条路径测试的仍是同一目标函数的两条固定整数用例；都是 `release: false`，不代表真实模型、依赖执行、通用项目测试或正式验收。
 
+### 4.2. 先看同一私有事务根中已验证的隔离结果（Windows）
+
+仅在旧 `fixture-plan` 时，从实际输出事前留存旧事务 ID 和 `intent_sha256`，放在被查事务目录之外。已有同一固定配置的旧 `VERIFIED` 结果时，可在同一未克隆、未回滚的稳定本地私有根里另选尚未使用的新 ID，复用该配置精确的源文件、清单、预览和 `$Trial` 参数（其中事务 ID 是**新** ID）：
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" fixture-plan @Trial `
+  --prior-transaction-id $RetainedPriorId --prior-intent-sha256 $RetainedPriorIntentSha256
+```
+
+两项必须各提供一次，不从旧目录或事后状态重新取得摘要。核对一致时仅返回 `FIXTURE_ADVICE` / `REVIEW_EXISTING_RESULT_FIRST`，建议先看已有结果；不返回审批字段、不应用、不测试、不恢复。不可核实时返回脱敏 `HOLD`，不会回退为普通计划，也不会预留新 ID。未提供这两项时沿用普通计划。本视图只核对当前本地记录和两个副本，不证明独立执行见证、同权限防篡改、整根抗回滚或将来仍然一致。
+
 ## 5. Windows/Linux：离线审阅一份已归档的应用回执
 
 `rt-review` 只核对同一次应用发生的六份已暂存证据与另行保留的 SHA-256 清单，不生成回执、不发请求、不触发重试。先验证安装包的外部摘要。普通用户准备两个绝对本地路径：一个放归档文件，另一个是归档目录外的 JSON 摘要映射。两者都在安装目录外，置于你控制的专用目录；确保审阅期间不修改。Windows 仅接受固定本地磁盘，Linux 仅接受可识别的本地文件系统；不接受链接、重解析路径或盘符映射。不要对未核验的文件重新计算摘要来让它通过。
