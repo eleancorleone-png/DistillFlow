@@ -1,0 +1,64 @@
+name: Verify exact 036 remote kit
+on:
+  push:
+    branches: [work/w14-approved-kit-download-036]
+    paths: ['.github/workflows/w14-approved-kit-download-036.yml']
+permissions: {}
+jobs:
+  remote-kit:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Download fixed public bytes, validate, install and check doctor
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B -S - <<'PY'
+          import hashlib, io, json, os, pathlib, re, stat, subprocess, sys, tempfile, urllib.request, zipfile
+          ref = "a6301989ece1e7a535346272c212c11d2ecc78cf"
+          assert re.fullmatch("[0-9a-f]{40}", ref)
+          url = f"https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/{ref}/distillflow-0.31.0-kit.zip"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  raise RuntimeError("Unexpected redirect")
+          with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()).open(url, timeout=45) as response:
+              assert response.status == 200 and response.geturl() == url
+              data = response.read(821388)
+          def sha(x): return hashlib.sha256(x).hexdigest()
+          assert len(data) == 821387 and sha(data) == "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005"
+          with zipfile.ZipFile(io.BytesIO(data)) as kit:
+              members = kit.infolist()
+              assert len(members) == 4 and {m.filename for m in members} == {"INSTALL.md","bundle_installer.py","distillflow-product.zip","kit-manifest.json"}
+              assert all(stat.S_ISREG(m.external_attr >> 16) and 0 < m.file_size <= 821387 for m in members)
+              installer = kit.read("bundle_installer.py")
+              product = kit.read("distillflow-product.zip")
+          expected = "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b"
+          assert sha(installer) == "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3"
+          assert len(product) == 796816 and sha(product) == expected
+          assert os.name == "nt" or os.geteuid() != 0
+          with tempfile.TemporaryDirectory(prefix="df036-remote-") as d:
+              path = pathlib.Path(d).resolve()
+              work = path / "private"
+              work.mkdir(mode=0o700)
+              (path / "bundle_installer.py").write_bytes(installer)
+              (path / "distillflow-product.zip").write_bytes(product)
+              safe_env = {k:v for k,v in os.environ.items() if k in {"SYSTEMROOT","WINDIR","TEMP","TMP","HOME","USERPROFILE","LOCALAPPDATA","PATH"}}
+              def run(*args):
+                  return subprocess.check_output([sys.executable,"-I","-B","-S",*map(str,args)], cwd=path, env=safe_env, timeout=90)
+              run(path / "bundle_installer.py","init-workspace",work)
+              receipt = json.loads(run(path / "bundle_installer.py","install",path / "distillflow-product.zip","--sha256",expected,"--workspace",work))
+              label = "distillflow-personal-cloud@0.31.0"
+              assert receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED" and receipt["workspace_relative_path"] == label
+              doctor = json.loads(run(work / label / "preview/launch.py","doctor"))
+              assert doctor["status"] == "INSTALLED_SOURCE_CONSISTENT" and doctor["scope"] == "INSTALLED_SOURCE_RECORD_ONLY"
+          print(json.dumps({"status":"FIXED_PUBLIC_RAW_KIT_INSTALLED_AND_DOCTOR_PASS","delivery_commit":ref,"outer_sha256":sha(data),"inner_sha256":expected,"outer_bytes":len(data),"checkout":False,"rebuild":False,"windows_disposable_standard_user_proven_here":False,"task_run_here":False,"formal_acceptance":False}))
+          PY
