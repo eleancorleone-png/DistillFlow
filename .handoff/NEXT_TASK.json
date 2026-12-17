@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "031 已验证同一活体发布有效期；按 C 独立选择实质能力并固定回读，未放行不启动。",
+  "recommended_next": "032 已独立复审：接通已装工作台的固定合成本地研究；先回读固定提示词再开工，不改变真实运行或正式验收。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W12-INSTALLED-LOCAL-RESEARCH-032",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/continuation-receipt.json",
+    "product_base": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "product_branch": "work/w12-installed-local-research-032",
+    "scope": "fixed synthetic local research in installed Windows workspace; Linux nonroot SDK and refusal",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -408,9 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W12-INSTALLED-LOCAL-RESEARCH-032",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/continuation-receipt.json",
+    "product_base": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "product_branch": "work/w12-installed-local-research-032",
+    "scope": "fixed synthetic local research in installed Windows workspace; Linux nonroot SDK and refusal",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

@@ -1220,9 +1220,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W12-INSTALLED-LOCAL-RESEARCH-032",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/continuation-receipt.json",
+    "product_base": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "product_branch": "work/w12-installed-local-research-032",
+    "scope": "fixed synthetic local research in installed Windows workspace; Linux nonroot SDK and refusal",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1247,9 +1251,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W12-INSTALLED-LOCAL-RESEARCH-032",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/continuation-receipt.json",
+    "product_base": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "product_branch": "work/w12-installed-local-research-032",
+    "scope": "fixed synthetic local research in installed Windows workspace; Linux nonroot SDK and refusal",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
