@@ -79,7 +79,7 @@ class FixedRestage(unittest.TestCase):
                 [(record, body)] = db.execute("SELECT id,body FROM record").fetchall()
                 self.assertEqual(record, "w09-fixture:" + reply["task"] + ":stage")
                 self.assertEqual(json.loads(body)["task_id"], reply["task"])
-                self.assertNotIn("fixture-installed", body)
+                self.assertNotIn(b"fixture-installed", body)
                 self.assertEqual(db.execute("SELECT count(*) FROM ledger").fetchone()[0], 0)
             with self.assertRaises(StateError):
                 State(target, FixtureAuthority())
