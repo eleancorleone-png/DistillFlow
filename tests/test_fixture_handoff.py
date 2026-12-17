@@ -378,3 +378,33 @@ class W09SyntheticHandoff(unittest.TestCase):
                     with self.assertRaisesRegex(StateError, "^invalid_w09_history_record$"):
                         status(self.db, self.actor, **self.args(staged))
             source.assert_not_called()
+
+
+
+    def test_w09_sql_projection_does_not_decode_mistyped_corrupt_storage(self):
+        from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+        staged = self.suspend()
+        key = f"w09-fixture:{self.task}:stage"
+        scope = self.actor.project_id, self.actor.principal_id, key
+        original = self.db._db.execute(
+            "SELECT request_hash,result FROM command WHERE project=? AND principal=? AND id=?",
+            scope).fetchone()
+        where = " WHERE project=? AND principal=? AND id=?"
+        selection = SelectedHandoff(**self.args(staged))
+        with patch.object(State, "read_artifact", autospec=True) as source:
+            for column in ("request_hash", "result"):
+                with self.subTest(column=column):
+                    # Fixed malformed text in this generated fixture must not
+                    # fail at the driver decode before the local HOLD mapping.
+                    self.db._db.execute("UPDATE command SET " + column + "=CAST(? AS TEXT)" + where,
+                                       (b"\xff" * 64, *scope))
+                    self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection)
+                                     ["handoff_progress"]["status"], "UNAVAILABLE")
+                    self.db._db.execute("UPDATE command SET request_hash=?,result=?" + where,
+                                       (*original, *scope))
+            self.db._db.execute("UPDATE record SET body=CAST(? AS TEXT) WHERE project=? AND category='history' AND id=?",
+                               (b"\xff" * 64, self.actor.project_id, key))
+            self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection)
+                             ["handoff_progress"]["status"], "UNAVAILABLE")
+            source.assert_not_called()

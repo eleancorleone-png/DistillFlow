@@ -542,9 +542,10 @@ class State:
             "WITH wanted(id) AS (VALUES (?),(?),(?)) "
             "SELECT wanted.id, r.id IS NOT NULL, c.id IS NOT NULL, "
             "CASE WHEN c.id IS NOT NULL THEN "
-            "CASE WHEN length(r.body) BETWEEN 1 AND 8192 THEN r.body END END, "
-            "CASE WHEN length(c.request_hash)=64 THEN c.request_hash END, "
-            "CASE WHEN length(c.result) BETWEEN 1 AND 1024 THEN c.result END "
+            "CASE WHEN typeof(r.body)='blob' AND length(r.body) BETWEEN 1 AND 8192 THEN r.body END END, "
+            "CASE WHEN typeof(c.request_hash)='text' AND length(CAST(c.request_hash AS BLOB))=64 "
+            "THEN CAST(c.request_hash AS BLOB) END, "
+            "CASE WHEN typeof(c.result)='blob' AND length(c.result) BETWEEN 1 AND 1024 THEN c.result END "
             "FROM wanted "
             "LEFT JOIN record AS r ON r.project=? AND r.category='history' AND r.id=wanted.id "
             "LEFT JOIN command AS c ON c.project=? AND c.principal=? AND c.id=wanted.id",
@@ -590,7 +591,11 @@ class State:
                 raise StateError('invalid_w09_history_record')
             request = {'kind': 'put_record', 'payload': {'category': 'history', 'id': key, 'body': body},
                        'expected_revision': str(revision - 1)}
-            if request_hash != digest(canonical(request)):
+            try:
+                expected_hash = digest(canonical(request)).encode('ascii')
+            except (ValueError, TypeError, RecursionError):
+                raise StateError('invalid_w09_history_record') from None
+            if request_hash != expected_hash:
                 raise StateError('invalid_w09_history_record')
             last_revision = revision
             exact[phase] = body

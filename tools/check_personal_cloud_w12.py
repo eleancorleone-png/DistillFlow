@@ -133,7 +133,7 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
         def authorize(op, table, column, source, trigger):
             if op == sqlite3.SQLITE_SELECT:
                 return sqlite3.SQLITE_OK
-            if op == sqlite3.SQLITE_FUNCTION and task is not None and column == "length" and not trigger:
+            if op == sqlite3.SQLITE_FUNCTION and task is not None and column in ("length", "typeof") and not trigger:
                 return sqlite3.SQLITE_OK
             if op == sqlite3.SQLITE_READ and (table, column) in allow and source == "main" and not trigger:
                 queried.append((table, column))

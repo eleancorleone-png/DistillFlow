@@ -61,7 +61,7 @@ def watch(db, call, *, project=PROJECT, principal=OWNER, record=False, artifact=
         authz.append((action, table, column, source, trigger))
         if action == sqlite3.SQLITE_SELECT:
             return sqlite3.SQLITE_OK
-        if action == sqlite3.SQLITE_FUNCTION and record and column == "length" and not trigger:
+        if action == sqlite3.SQLITE_FUNCTION and record and column in ("length", "typeof") and not trigger:
             return sqlite3.SQLITE_OK
         if action == sqlite3.SQLITE_READ and (table, column) in allowed and source == "main" and not trigger:
             return sqlite3.SQLITE_OK
