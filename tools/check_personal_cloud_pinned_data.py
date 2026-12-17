@@ -304,7 +304,12 @@ def http_missing_approval(ui, launcher, cwd, modules):
         # corresponding confirmation. No browser script or synthetic dispatch.
         body, end = ui.fetch_markup(url, "/apply", 403, {"nonce":plan.nonces["/apply"]})
         ui.need(b"HOLD" in body and not end.forms, "PINNED_NO_BROWSER_CONFIRMATION")
-        ui.closed(child, url, 2)
+        # A missing field is rejected by HTTP length validation before the
+        # panel consumes its nonce. Stop explicitly without applying.
+        browser._empty(ui, home)
+        stop, tail = ui.fetch_markup(url, "/stop", 200, {"nonce":plan.nonces["/stop"]})
+        ui.need(not tail.forms, "PINNED_MISSING_FIELD_STOP")
+        ui.closed(child, url, 0)
         browser._empty(ui, home)
         ui.need(frozen == (ui.stamp(home / "source"), ui.stamp(home / "work")), "PINNED_NO_APPROVAL_DRIFT")
 
