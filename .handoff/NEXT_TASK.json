@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052",
-  "status": "INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED",
+  "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+  "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
   "current_w07_personal": {
-    "task_id": "DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052",
-    "status": "INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED",
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
     "product_commit": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
-    "checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
-    "scope": "fixed public W06 original validation, separate pinned W10 reference-only bytes, UNSENT; no W05 route, model, send or approval promotion",
+    "product_commit_unchanged": true,
+    "receipt": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "scope": "precondition investigation only, no code/CI or qualification",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -20,6 +21,14 @@
       "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
       "automatic_reopen": false
     },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -27,13 +36,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
-    "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
+    "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "053 条件冷复审：仅在已安装的真实合成下一步选择中使用 W04 预算复核；未证等效则复用/局部 HOLD。",
+  "recommended_next": "053 局部 HOLD：无真实合成预算选择入口；不新增演示，不动免费路径，054 独立选其他 V1 增量。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -398,13 +408,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
-    "status": "INDEPENDENTLY_REVIEWED_CONDITIONAL_ON_SAFE_REAL_PRODUCT_CONSUMER",
-    "execution_prompt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/continuation-receipt.json",
-    "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
-    "tool_branch": "work/w04-installed-candidate-budget-decision-053",
-    "scope": "explicit installed synthetic candidate choice closes on unknown budget and counts unreserved exposure using W04; free paths remain unchanged; no fee, claim, model or authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -422,13 +428,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
-    "status": "INDEPENDENTLY_REVIEWED_CONDITIONAL_ON_SAFE_REAL_PRODUCT_CONSUMER",
-    "execution_prompt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/continuation-receipt.json",
-    "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
-    "tool_branch": "work/w04-installed-candidate-budget-decision-053",
-    "scope": "explicit installed synthetic candidate choice closes on unknown budget and counts unreserved exposure using W04; free paths remain unchanged; no fee, claim, model or authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1081,6 +1083,28 @@
     "receipt": "checkpoints/DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051/integration-receipt.json",
     "scope": "installed structured deterministic preparation of two fixed W06 historical references with different same-goal constraints using existing W03/W10 permission path; CLI only, no model or execution",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_candidate_budget_decision_053": {
+    "task_id": "DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052",
+    "status": "INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED",
+    "product_commit": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+    "checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json",
+    "scope": "fixed public W06 original validation, separate pinned W10 reference-only bytes, UNSENT; no W05 route, model, send or approval promotion",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",

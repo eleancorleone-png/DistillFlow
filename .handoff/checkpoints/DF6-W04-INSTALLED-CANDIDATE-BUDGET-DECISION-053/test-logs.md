@@ -1,0 +1,3 @@
+# Fixed evidence / no new CI
+
+Work branch at `48d7b29ec6c95d8987f07a2a29fb6bcd8582520f` unchanged, no Actions for 053 and no source generated. W04 lifecycle snapshot omitted unreserved attempts and may report false on missing profile; internal claim checks under lock, not a confirmed installed provider leak. Actual installed handoff fixed exact zero and one local Echo; 051/052 use separately authorized local references and UNSENT. Legacy DeepSeek send/reconcile is not the allowed synthetic candidate and was never invoked. 052 attempt 1 legacy Firefox failure and attempt 2 successes stand unchanged; no retest claimed. Reopen only when a meaningful in-scope installed nonzero synthetic option and current W04 attempt binding exist.

@@ -1,0 +1,56 @@
+{
+  "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+  "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+  "product_commit": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+  "product_commit_unchanged": true,
+  "receipt": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+  "scope": "precondition investigation only, no code/CI or qualification",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w04-installed-candidate-budget-decision-053",
+  "official_reviewed_prompt_commit": "019d4927828ce1761d6028de32b8128c39799b20",
+  "branch_observed_head": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+  "checks": {
+    "fixed_sources": [
+      "distillflow/lifecycle.py",
+      "distillflow/handoff_review_cli.py",
+      "distillflow/workspace_research.py",
+      "distillflow/workspace_preview.py",
+      "distillflow/edit_cli.py"
+    ],
+    "confirmed_052_unchanged": true,
+    "found_eligible_installed_consumer": false,
+    "reason_existing_legacy_provider": "outside synthetic-only current authorization"
+  },
+  "source_changes": 0,
+  "new_action_runs": 0,
+  "bundle_bump": false,
+  "independent_A": {
+    "verdict": "CONTINUE overall / local precondition HOLD",
+    "implementation_score": null,
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_authority": false
+}
