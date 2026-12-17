@@ -1,0 +1,143 @@
+{
+  "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+  "status": "INSTALLED_SELECTED_FILE_FIRST_PREVIEW_VERIFIED",
+  "execution_prompt_archive": "9eb9a2cdcde96e3e889baf031a8b4a3d1e387b21",
+  "previous_fixed_engineering": "19ae167afedfab46eba820a8fae6b8b2e02eb442",
+  "product": {
+    "commit": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "branch": "work/w06-installed-selected-file-first-preview-037",
+    "label": "distillflow-personal-cloud@0.32.0",
+    "sha256": "fe80a69ca677aa3fd2dbfecfa6f766b5b75c4f670b7f4265ed8d4e2cdd2f24d5",
+    "bytes": 814974,
+    "payload_files": 78
+  },
+  "implementation": {
+    "entry": "Windows ordinary installed select-preview",
+    "scope": "caller-selected one permitted non-sensitive .py and new task, known source SHA/length, no dependencies",
+    "effect_gate": "check metadata and task before current challenge; no private output or source body access before acceptance; trusted in-process prepare and preview; require duplicate-independent intent equality and manifest exact",
+    "portable_formula": "explicit input, one current consent, three old handcarried values no longer needed",
+    "failure": "private writes possible is not no effect; still prepared or unknown, no retry or cleanup after uncertain effects",
+    "outputs": "verified unsent preview for private review; original source and neighbor unchanged"
+  },
+  "actions": {
+    "run": 50050560490,
+    "attempt": 1,
+    "all_five_success": true,
+    "windows_regression": {
+      "job": 154295591659,
+      "passed": 628,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 154295591637,
+      "passed": 477,
+      "skipped": 151
+    },
+    "windows_install": {
+      "job": 154296189767,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "selected": {
+        "consent_timeout_seconds": 60,
+        "controls": [
+          "PREFILLED_YES",
+          "CANCEL",
+          "STALE",
+          "BLANK",
+          "TIMEOUT",
+          "CONFLICT",
+          "OCCUPIED",
+          "ARGUMENTS",
+          "DRIFT"
+        ],
+        "formal_acceptance": false,
+        "manual_bound_preview_equal": true,
+        "original_and_neighbor_unchanged": true,
+        "provider_dispatch": false,
+        "samples": [
+          {
+            "artifact_sha256": "1f8e25c42d57f3484f91a2aa318779fcf67a31d32b4ecded84ec77d7308f625f",
+            "durable_FILE_requests": 1,
+            "edit_intent_sha256": "ff63ec26db4a403f387cc0ea4caf900457b99a6ddede6e579e71db88a06ae288",
+            "manifest_sha256": "d2ca29db87dca1d3ba55ee646bce1961559057f795d9812634fb543d3c5057db",
+            "request_sha256": "4dca417e45819b1e4472810087c7b02e06b1718b628d1a31632cf012334036b5",
+            "source_sha256": "1429f808b2d36ba699d5e58a1b420bca347d6cedc41a30b1aa88a9f29b3000d6",
+            "task_sha256": "693f1a0815637e46885f209b586f83ad49bb37faccb6a8f9c2f8bb25a8d05f9c"
+          },
+          {
+            "artifact_sha256": "c230bb5bc5fec353108d812e7beaabd63861318d264d234ff803d644625b8278",
+            "durable_FILE_requests": 1,
+            "edit_intent_sha256": "516dcdd80273f79065edf5013cc9f0dd0c396fb3994c7fc13600a612cdbe242c",
+            "manifest_sha256": "7e81223f9b20eb5ac470fc98b400b6c3fef4b20c0697da02aff1ca5cd1c40298",
+            "request_sha256": "9d82abb5bf2eafaee948107c63da68f7af17c57fbba0eb11ccf050ad863e6921",
+            "source_sha256": "54740cb2895690e411d82e1745c57d4820495a421d63e00f32629106dc7950ee",
+            "task_sha256": "898fd23d93e3f45b49685e85440df77304b0773119c38ed596f766b952637888"
+          }
+        ],
+        "scripted_pipe_not_human": true,
+        "status": "INSTALLED_SELECTED_PREVIEW_037",
+        "wrong_version": "HASH_MISMATCH"
+      }
+    },
+    "linux_install": {
+      "job": 154295590979,
+      "selected_refusal": {
+        "audited_python_launcher_project_open_db_or_spawn": 0,
+        "nonroot": true,
+        "output_created": false,
+        "sha256": "fe80a69ca677aa3fd2dbfecfa6f766b5b75c4f670b7f4265ed8d4e2cdd2f24d5",
+        "status": "LINUX_SELECTED_PREVIEW_REFUSED_037"
+      }
+    },
+    "downstream_linux_035_unchanged_regression": {
+      "job": 154300747574,
+      "success": true
+    }
+  },
+  "limits": {
+    "suite_data": "two distinct non-preset public synthetic files, not authorization for actual protected data or fixture against OS adversaries",
+    "paid_or_real_model": false,
+    "physical_io": "not_measured",
+    "old_036_public_kit_hold": true,
+    "owner_pc": "not_run",
+    "new_tests": 8,
+    "agents_initial_preview_quota_rejected": true,
+    "recovery": "resumed source and witness after roughly 5.5h with no candidate; observed timing, actual model tier unverified"
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      7
+    ],
+    "self_scores": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      7
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false,
+    "actual_model_configuration": "unverified"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "stage7_authorized": false,
+  "automatic_transition": false
+}
