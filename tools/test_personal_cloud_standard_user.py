@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.16.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.17.0"
 
 
 def need(ok, code):
@@ -261,6 +261,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     evidence["installed_doctor"] = reply(
         python(inputs / "tools" / "check_personal_cloud_doctor.py", installed, scratch, cwd=scratch),
         "INSTALLED_W14_DOCTOR", "INSTALLED_W14_DOCTOR_PASS")
+    evidence["phase"] = "installed-interactive-handoff-review"
+    handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
+                            installed, scratch, commit, pin, cwd=scratch)
+    if handoff_review.returncode != 0:
+        try:
+            handoff_reason = json.loads(handoff_review.stdout)["reason"]
+        except (TypeError, KeyError, ValueError):
+            handoff_reason = ""
+        if isinstance(handoff_reason, str) and re.fullmatch(r"REVIEW_[A-Z_0-9]{4,70}", handoff_reason):
+            evidence["handoff_review_failure_category"] = handoff_reason
+    evidence["interactive_handoff_review"] = reply(
+        handoff_review, "INSTALLED_HANDOFF_REVIEW", "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS")
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",

@@ -166,3 +166,21 @@ progress = view["handoff_progress"]
 `SUSPENDED / VIEW_ONLY` 表示暂停，仅供查看；`HOLD_NO_REPLAY / CHECK_MANUALLY` 表示不可重试，应人工核查；`FIXTURE_CONTINUED / NO_ACTION` 仅表示已经留存合成续接记录；`UNAVAILABLE / NONE` 不区分缺失、不匹配、无权和已识别的记录损坏，不建议任何操作。这些是固定展示文字，不是命令、凭据或实际执行结果。程序故障由 SDK 宿主另行诊断，不应将其原始异常显示给最终用户。
 
 此模式仅读 W09 的三个精确记录位置及阶段绑定的固定公开样例，不显示正文、任务标识、摘要或修订号。不写入持久状态、不发送请求，不继续或重放任务。不选交接时，原 W12 修订号和可选命令成员查询保持不变；不能混选 `selected_command` 和 `selected_handoff`。
+
+## 7. 在安装后审阅并选择是否继续一次公开合成交接
+
+仅 Windows/Linux 普通账户与 Python 3.11 或更新版本。先按第 1 节核验并安装。另备一个由你独占的、本地固定磁盘私有父目录；不要用安装目录、现有项目或共享盘。Linux 父目录须由当前用户拥有且不给组或其他用户权限（例如 `mktemp -d`）；Windows 父目录须已有可信私有访问权限，本工具不配置或认证 ACL。拒绝根目录重解析点、符号链接或已有运行目录。把 `Work` 设为该父目录下**尚不存在的单个子目录**，每次运行用新子目录。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" handoff-review --work $Work
+```
+
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" handoff-review --work "$Work"
+```
+
+程序会新建这一个子目录，其中 `fixture.sqlite` 和适用的 SQLite 副文件存放固定公开样例、这次暂停状态及续接记录。它不会读项目文件、请求网络、连接模型或产生费用。先看 `SUSPENDED / VIEW_ONLY`：内容交接为模拟的 `fixture-src/fixture-alpha` → `fixture-dst/fixture-beta`，继续后仅在目的端执行一次内置 Echo，不是模型调用。
+
+默认不继续。若认可当前这一步，在 30 秒内输入这次输出中的 `confirm` **字段值**（不加 JSON 引号），按 Enter。它绑定本次暂停的完整摘要和新鲜挑战值；不要复用早先答复、用通用 `yes`、预填命令行批准或让工具自动确认。输入 `CANCEL` 或结束输入即可取消；超时、错误、授权不符都不启动 Echo。确认后看到 `FIXTURE_CONTINUED` 仅表示同一进程重新打开本地库，并从现有工作区视图核对到合成续接；不代表独立授权、线上模型、真实成本或正式验收。
+
+如果出现 `UNAVAILABLE`、`HOLD_NO_REPLAY`、`UNKNOWN` 或终端输出中断，请停止并保留该子目录作本地诊断。工具不会清理、从库中恢复授权或重放；退出并不意味着删除已写入的暂停或已确认后留下的记录。即使输出丢失，也不要重试该任务。不要提交该目录或原始输入，所有结果均为 `release: false`。

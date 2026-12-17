@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.16.0"
+LABEL = "distillflow-personal-cloud@0.17.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -172,6 +172,12 @@ def linux_proof(root):
     need(json.loads(doctor.stdout)["status"] == "INSTALLED_W14_DOCTOR_PASS",
          "Linux installed doctor check did not pass")
     print(doctor.stdout, end="")
+    interactive = run_python(TOOLS / "check_personal_cloud_handoff_review.py",
+                             (installed, root, os.environ["GITHUB_SHA"], pin),
+                             cwd=root, isolated=True, capture=True)
+    need(json.loads(interactive.stdout)["status"] == "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS",
+         "Linux installed interactive handoff review did not pass")
+    print(interactive.stdout, end="")
     precise = run_python(TOOLS / "check_personal_cloud_w09_precise_history.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin,
                           Path(os.environ["DISTILLFLOW_W09_REPAIR_BASELINE"]),

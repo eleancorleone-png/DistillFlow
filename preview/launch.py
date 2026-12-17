@@ -30,6 +30,7 @@ init = "distillflow/__init__.py"
 preview = "distillflow/edit_cli.py"
 prepare = "distillflow/personal_prepare_cli.py"
 fixture = "distillflow/personal_fixture_cli.py"
+handoff_review = "distillflow/handoff_review_cli.py"
 rt_review = "distillflow/personal_rt_coverage_cli.py"
 rt_assessor = "distillflow/personal_rt_coverage.py"
 fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover")
@@ -78,7 +79,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, fixture, rt_review, rt_assessor, "distillflow/patch_transaction.py",
+    modules = {init, preview, prepare, fixture, handoff_review, rt_review, rt_assessor, "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
@@ -113,7 +114,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "rt-review", "doctor") + fixture_actions:
+    if action not in ("preview", "prepare", "rt-review", "doctor", "handoff-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -151,13 +152,17 @@ elif action == "rt-review":
     from distillflow import personal_rt_coverage_cli as selected
     expected = rt_review
     args = sys.argv[3:]
+elif action == "handoff-review":
+    from distillflow import handoff_review_cli as selected
+    expected = handoff_review
+    args = sys.argv[3:]
 else:
     from distillflow import personal_fixture_cli as selected
     expected = fixture
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
-if action == "rt-review":
+if action in ("rt-review", "handoff-review"):
     raise SystemExit(selected.main(args, installed_root=root))
 raise SystemExit(selected.main(args))
 """
@@ -227,12 +232,15 @@ def main(argv=None):
     if raw and raw[0] == "doctor" and raw != ["doctor"]:
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
+    review_input = bool(raw and raw[0] == "handoff-review")
     redact_advice = bool(raw and (raw[0] == "fixture-plan" or
                          any(token.startswith("--prior-") for token in raw)))
-    factory = _FixtureAdviceParser if redact_advice else argparse.ArgumentParser
+    factory = _FixtureAdviceParser if redact_advice or review_input else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
+    review = verbs.add_parser("handoff-review", allow_abbrev=False)
+    review.add_argument("--work", required=True, action=_AdviceValueOnce)
     preview = verbs.add_parser("preview", allow_abbrev=False)
     preview.add_argument("--spec", required=True, action=_PreviewValueOnce)
     preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)
@@ -303,10 +311,10 @@ def main(argv=None):
         return _doctor_hold("DOCTOR_RUNTIME_REQUIREMENTS",
                             "USE_WINDOWS_OR_LINUX_WITH_PYTHON_311_AND_I_B_S")
     if sys.version_info < (3, 11):
-        if redact_advice:
+        if redact_advice or review_input:
             return _fixture_advice_argument_hold()
         parser.error("offline commands require Python 3.11 or newer")
-    if os.name != "nt" and not (args.action in ("rt-review", "doctor") and sys.platform.startswith("linux")):
+    if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review") and sys.platform.startswith("linux")):
         if redact_advice:
             return _fixture_advice_argument_hold()
         parser.error("offline FILE and trial commands require Windows; rt-review and doctor also support Linux")
@@ -337,7 +345,7 @@ def main(argv=None):
         return subprocess.run(
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
-            cwd=root, stdin=subprocess.DEVNULL,
+            cwd=root, stdin=None if args.action == "handoff-review" else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode
