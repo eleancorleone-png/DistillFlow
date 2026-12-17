@@ -1,4 +1,4 @@
-"""025 installed SDK witness; known synthetic fixtures only, never a dispatch.
+"""025/031 installed SDK witness; known synthetic fixtures only, never a dispatch.
 
 The parent checks the package pin and ordinary user. Here compare a fresh,
 independently parsed result with both the public original and W06; observe
@@ -23,7 +23,7 @@ BODY = b"public synthetic memory"
 NOTE = "fixture-note"
 PURPOSE = "fixture-review"
 FIELD = "/context/published_note"
-LABEL = "distillflow-personal-cloud@0.26.0"
+LABEL = "distillflow-personal-cloud@0.27.0"
 
 
 def check(value):
@@ -103,6 +103,193 @@ def run(install, work, commit, bundle):
     evidence = {}
     denied = []
 
+    def packet(payload, db, pub, op, approval):
+        result = parse(payload)
+        check(set(result) == {"profile", "task_utf8", "intent", "source", "context", "preparation"})
+        check(result["profile"] == "DF-W08-CONTEXT/1" and result["task_utf8"].encode() == RAW)
+        check(encode(result["intent"]) == baseline.payload)
+        check_intent(result["intent"])
+        check(set(result["context"]) == {"published_note"} and payload.count(BODY) == 1)
+        actual = result["context"]["published_note"].encode()
+        binding = result["source"]["binding_id"]
+        check(re.fullmatch("[0-9a-f]{32}", binding))
+        expected = dict(publisher=alice.principal_id, project=alice.project_id,
+                        lineage=db.lineage, generation=db.generation, revision=db.revision(alice),
+                        artifact_id=NOTE, source="fixture-w08", classification="synthetic_exportable",
+                        sha256=pin(BODY), span=[0, len(BODY)], purpose=PURPOSE, route="ref",
+                        publication_epoch=pub.epoch, acl_epoch=pub.acl_epoch,
+                        recipient=bob.principal_id, recipient_project=bob.project_id, task=TASK,
+                        task_revision=1, task_sha256=pin(RAW), field=FIELD, binding_id=binding)
+        if pub.deadline_ns is not None:
+            expected["deadline_ns"] = pub.deadline_ns
+        check(encode(result["source"]) == encode(expected))
+        scope_pin = pin(encode(expected))
+        check(op == Operation(bob, TASK, 1, "read", NOTE + ":" + scope_pin,
+                              db.revision(alice), "synthetic_exportable", destination=FIELD,
+                              expected_digest=pin(BODY)))
+        check(encode(result["preparation"]) == encode(dict(
+            operation_sha256=op.binding(), approval_ref=approval["sequence"], dispatched=False)))
+        check(actual == BODY)
+        return result, expected, scope_pin, actual
+
+    def finite(db, policy):
+        from time import monotonic_ns
+        from distillflow import control, fixture_shared_memory as shared
+
+        second = 1_000_000_000
+        routes = ("ref", "cache", "index", "restore")
+        check(set(shared.ROUTES) == set(routes))
+        check(policy.authority.permits(bob, "read") and not policy.authority.permits(bob, "write"))
+
+        def deny(fn, *args, **kwargs):
+            try:
+                fn(*args, **kwargs)
+            except PublicationDenied as exc:
+                check(str(exc) == "FIXTURE_PUBLICATION_UNAVAILABLE")
+                return
+            raise AssertionError("finite publication unexpectedly returned")
+
+        def issue(memory, seconds, epoch=0):
+            return memory.publish(alice, artifact_id=NOTE, recipient=bob, purpose=PURPOSE,
+                                  source_sha256=pin(BODY), expected_epoch=epoch,
+                                  lifetime_ns=seconds * second)
+
+        def references(memory, pub):
+            refs = {}
+            for route in routes:
+                ref = memory.derive(bob, pub, purpose=PURPOSE, route=route)
+                check(ref.publication is pub and ref.route == route)
+                check(memory.consume(bob, ref, purpose=PURPOSE, route=route) == BODY)
+                refs[route] = ref
+            return refs
+
+        def stale(memory, pub, refs):
+            for route, ref in refs.items():
+                deny(memory.consume, bob, ref, purpose=PURPOSE, route=route)
+                deny(memory.derive, bob, pub, purpose=PURPOSE, route=route)
+            deny(sdk.bind_publication, memory, pub, policy)
+
+        def approved(pub, reader, ttl=30):
+            op = reader.operation
+            ticket = policy.approve(op, owner_scope_ref="fixture-031-read", ttl_seconds=ttl)
+            receipt = policy.authority.fixture_audit()[-1]
+            check(receipt["outcome"] == "approved_fixture" and receipt["operation_digest"] == op.binding()
+                  and policy._check_ticket(op, ticket) == receipt["sequence"])
+            return dict(reader=reader, operation=op, publication=pub, ticket=ticket), receipt
+
+        def success(pub, reader):
+            args, receipt = approved(pub, reader)
+            payload = sdk.prepare_task(**args)
+            packet(payload, db, pub, reader.operation, receipt)
+            check(sdk.prepare_task(**args) is None)
+            return payload
+
+        # No mocks or clock overrides on the real finite read and revoke/reissue.
+        memory = FixtureSharedMemory(db, publisher=alice)
+        start = monotonic_ns()
+        pub = issue(memory, 60)
+        check(type(pub.deadline_ns) is int and start <= pub.deadline_ns - 60 * second <= monotonic_ns())
+        refs = references(memory, pub)
+        reader = sdk.bind_publication(memory, pub, policy)
+        raw = success(pub, reader)
+        check(monotonic_ns() < pub.deadline_ns)
+        check(memory.revoke(alice, artifact_id=NOTE, expected_epoch=1) == 2)
+        again = issue(memory, 60, 2)
+        check(again.epoch == 3 and again.deadline_ns is not None)
+        stale(memory, pub, refs)
+        check(sdk.prepare_task(**approved(pub, reader)[0]) is None)
+        references(memory, again)
+        success(again, sdk.bind_publication(memory, again, policy))
+        check(monotonic_ns() < pub.deadline_ns)
+        evidence["finite_uninstrumented"] = dict(bytes=len(raw), sha256=pin(raw),
+                                                  epochs=[1, 2, 3], routes=routes)
+
+        # Both module clocks follow the same simulated timeline. Move just one
+        # deadline into reach; the non-expiring permission stays independently usable.
+        def boundary(who, phase):
+            now = 100 * second
+            edge = 110 * second
+            publication_first = who == "publication"
+            duration, ttl = (10, 30) if publication_first else (30, 10)
+            memory = FixtureSharedMemory(db, publisher=alice)
+            with patch.object(shared, "monotonic_ns", lambda: now), \
+                 patch.object(control, "monotonic", lambda: now / second):
+                pub = issue(memory, duration)
+                check(pub.deadline_ns == (100 + duration) * second)
+                reader = sdk.bind_publication(memory, pub, policy)
+                args, _ = approved(pub, reader, ttl)
+                check(policy._tickets[args["ticket"]][2] == 100 + ttl)
+                if publication_first and phase == "before":
+                    touched = []
+                    with patch.object(db, "backup_project", wraps=db.backup_project) as backup:
+                        deny(keeper.seal, memory, alice, pub, current=lambda: touched.append("current"),
+                             retain=touched.append)
+                    check(not touched and not backup.called and not memory._restart_required
+                          and not memory._restart_fenced)
+                    evidence["finite_seal"] = "DENIED_BEFORE_BACKUP_ENROLMENT_OR_KEEPER"
+
+                now = edge - 1
+                refs = references(memory, pub)
+                rebound = sdk.bind_publication(memory, pub, policy)
+                success(pub, rebound)
+                check(policy._check_ticket(reader.operation, args["ticket"]) > 0)
+                events = []
+                read, encode_context = db.read_artifact, sdk.canonical
+
+                def observe_read(*a, **kw):
+                    nonlocal now
+                    raw = read(*a, **kw)
+                    events.append("read" if raw == BODY else "wrong")
+                    if (phase, len(events)) in (("derive", 1), ("consume", 2)):
+                        now = edge
+                    return raw
+
+                def assemble(item):
+                    nonlocal now
+                    encoded = encode_context(item)
+                    if isinstance(item, dict) and item.get("profile") == "DF-W08-CONTEXT/1":
+                        events.append("assembly")
+                        if phase == "assembly":
+                            now = edge
+                    return encoded
+
+                if phase == "before":
+                    now = edge
+                delivered = []
+
+                def observe(name, fn):
+                    def call(*a, **kw):
+                        result = fn(*a, **kw)
+                        delivered.append(name)
+                        return result
+                    return call
+
+                with patch.object(db, "read_artifact", observe_read), \
+                     patch.object(sdk, "canonical", assemble), \
+                     patch.object(memory, "derive", observe("ref", memory.derive)), \
+                     patch.object(memory, "consume", observe("data", memory.consume)):
+                    check(sdk.prepare_task(**args) is None)
+                expected = {"before": ([], []), "derive": (["read"], []),
+                            "consume": (["read", "read"], ["ref"]),
+                            "assembly": (["read", "read", "assembly"], ["ref", "data"])}
+                check(now == edge and (events, delivered) == expected[phase])
+                check(policy.authority.permits(bob, "read"))
+                if publication_first:
+                    stale(memory, pub, refs)
+                    for handle in (reader, rebound):
+                        fresh, _ = approved(pub, handle)
+                        check(sdk.prepare_task(**fresh) is None)
+                else:
+                    check(edge < pub.deadline_ns)
+                    references(memory, pub)
+                    success(pub, reader)
+                return events.count("read")
+
+        evidence["finite_injected_reads_before_denial"] = {
+            who: {phase: boundary(who, phase) for phase in ("before", "derive", "consume", "assembly")}
+            for who in ("publication", "ticket")}
+        evidence["finite_checked"] = "W08_LIVE_VALIDITY_031"
+
     def exercise(case, db, authority):
         policy = FixturePolicy(authority)
         policy.set_task(bob, TASK, 1)
@@ -115,6 +302,9 @@ def run(install, work, commit, bundle):
                                      "content_type": "text/plain", "source": "fixture-w08",
                                      "retention_class": "synthetic_exportable"}))
         memory = FixtureSharedMemory(db, publisher=alice)
+
+        if case == "positive":
+            finite(db, policy)
 
         def publish(target, epoch=0):
             return target.publish(alice, artifact_id=artifact, recipient=bob,
@@ -226,29 +416,8 @@ def run(install, work, commit, bundle):
                 check(injected and set(injected) == {case})
             return
 
-        result = parse(payload)
-        check(set(result) == {"profile", "task_utf8", "intent", "source", "context", "preparation"})
-        check(result["profile"] == "DF-W08-CONTEXT/1" and result["task_utf8"].encode() == RAW)
-        check(encode(result["intent"]) == baseline.payload and (RAW, baseline.payload) in renders)
-        check_intent(result["intent"])
-        check(set(result["context"]) == {"published_note"} and payload.count(BODY) == 1)
-        actual = result["context"]["published_note"].encode()
-        binding = result["source"]["binding_id"]
-        check(re.fullmatch("[0-9a-f]{32}", binding))
-        expected = dict(publisher=alice.principal_id, project=alice.project_id,
-                        lineage=db.lineage, generation=db.generation, revision=db.revision(alice),
-                        artifact_id=NOTE, source="fixture-w08", classification="synthetic_exportable",
-                        sha256=pin(BODY), span=[0, len(BODY)], purpose=PURPOSE, route="ref",
-                        publication_epoch=pub.epoch, acl_epoch=pub.acl_epoch,
-                        recipient=bob.principal_id, recipient_project=bob.project_id, task=TASK,
-                        task_revision=1, task_sha256=pin(RAW), field=FIELD, binding_id=binding)
-        check(encode(result["source"]) == encode(expected))
-        scope_pin = pin(encode(expected))
-        check(op == Operation(bob, TASK, 1, "read", NOTE + ":" + scope_pin,
-                              db.revision(alice), "synthetic_exportable", destination=FIELD,
-                              expected_digest=pin(BODY)))
-        check(encode(result["preparation"]) == encode(dict(
-            operation_sha256=op.binding(), approval_ref=approval["sequence"], dispatched=False)))
+        result, expected, scope_pin, actual = packet(payload, db, pub, op, approval)
+        check((RAW, baseline.payload) in renders)
         check(derived.called and consumes and all(event == (bob, True, PURPOSE, "ref", BODY)
                                                   for event in consumes))
         check(loads == [(NOTE, turn.Source(pin(BODY), len(BODY)), 0, len(BODY), BODY)])

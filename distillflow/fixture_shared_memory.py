@@ -6,8 +6,11 @@ persistent publication store, or authorization to access another live project.
 Revocation applies to future mediated reads, not bytes already disclosed.
 """
 from dataclasses import dataclass
+from math import isfinite
 import re
+from time import monotonic_ns
 
+from . import control
 from .state import FixtureAuthority, Session, State, StateError, digest
 
 
@@ -23,6 +26,15 @@ class PublicationDenied(Exception):
 def _check(ok):
     if not ok:
         raise PublicationDenied("FIXTURE_PUBLICATION_UNAVAILABLE")
+
+
+def _tick():
+    try:
+        value = monotonic_ns()
+    except Exception:
+        value = None
+    _check(type(value) is int and value >= 0)
+    return value
 
 
 def _id(value):
@@ -51,6 +63,7 @@ class Publication:
     purpose: str
     epoch: int
     acl_epoch: int
+    deadline_ns: int | None = None
 
 
 @dataclass(frozen=True)
@@ -79,6 +92,9 @@ class FixtureSharedMemory:
         self._identity = object()
         self._records = {}
         self._epochs = {}
+        # Finite records only. A reference or a new W03 ticket never sets
+        # this clock. Keep the pin separately from caller-visible metadata.
+        self._windows = {}
         self._restart_required = set()
         self._restart_fenced = set()
 
@@ -99,7 +115,14 @@ class FixtureSharedMemory:
         return raw
 
     def publish(self, actor, *, artifact_id, source_sha256, recipient, purpose,
-                expected_epoch):
+                expected_epoch, lifetime_ns=None):
+        """Optional positive integer ns; None retains the unlimited fixture.
+
+        The 63-bit duration bound is a local input limit, not a default
+        lifetime. Start at publication, after checking the W02 source.
+        """
+        _check(lifetime_ns is None or
+               (type(lifetime_ns) is int and 0 < lifetime_ns < 2**63))
         _check(_session(actor) and actor == self._publisher and _id(artifact_id)
                and _pin(source_sha256) and _session(recipient) and _id(purpose)
                and recipient.project_id != actor.project_id and _epoch(expected_epoch))
@@ -110,6 +133,7 @@ class FixtureSharedMemory:
                    and all(self._authority.permits(actor, action)
                            for action in ("read", "export", "write"))
                    and self._authority.permits(recipient, "read"))
+            acl_epoch = self._authority.acl_revision
             # Reuse W02's live metadata, but do not export a project or expose
             # unrelated metadata. Synthetic local-only never becomes publishable.
             try:
@@ -123,13 +147,42 @@ class FixtureSharedMemory:
                    and metadata["retention_class"] == "synthetic_exportable"
                    and metadata["source"] == "fixture-w08")
             self._source(artifact_id, source_sha256)
+            self._live()
+            _check(self._authority.acl_revision == acl_epoch
+                   and expected_epoch == self._epochs.get(artifact_id, 0)
+                   and artifact_id not in self._records)
+            deadline = None
+            if lifetime_ns is not None:
+                start = _tick()
+                deadline = start + lifetime_ns
             record = Publication(artifact_id, source_sha256, actor, recipient, purpose,
-                                 expected_epoch + 1, self._authority.acl_revision)
+                                 expected_epoch + 1, acl_epoch, deadline)
+            if deadline is not None:
+                self._windows[artifact_id] = (record, deadline, start)
             self._records[artifact_id] = record
             self._epochs[artifact_id] = record.epoch
             return record
 
-    def _approved(self, actor, record, purpose):
+    def _validity(self, record):
+        """Under the W02 lock. Never reconstruct a window from a reference."""
+        key = record.artifact_id
+        window = self._windows.get(key)
+        if window is None:
+            _check(record.deadline_ns is None)
+            return
+        original, deadline, previous = window
+        _check(original is record and type(record.deadline_ns) is int
+               and record.deadline_ns == deadline and previous < deadline)
+        try:
+            now = _tick()
+            _check(previous <= now < deadline)
+        except PublicationDenied:
+            # Unknown, regressed or expired: require revoke and a new epoch.
+            self._windows[key] = (record, deadline, deadline)
+            raise
+        self._windows[key] = (record, deadline, now)
+
+    def _approved(self, actor, record, purpose, ticket_deadline=None):
         self._live()
         _check(_session(actor) and type(record) is Publication
                and _id(record.artifact_id) and _id(purpose))
@@ -140,21 +193,32 @@ class FixtureSharedMemory:
                and self._authority.permits(actor, "read")
                and self._authority.permits(live.publisher, "read")
                and self._authority.permits(live.publisher, "export"))
+        # Optional extra veto from 025, never a source of W08 authority.
+        if ticket_deadline is not None:
+            _check(type(ticket_deadline) in (int, float) and isfinite(ticket_deadline))
+            sample = control.monotonic()
+            _check(type(sample) in (int, float) and isfinite(sample)
+                   and 0 <= sample < ticket_deadline)
+        self._validity(live)
         return live
 
-    def derive(self, actor, publication, *, purpose, route):
+    def derive(self, actor, publication, *, purpose, route, _ticket_deadline=None):
         _check(type(route) is str and route in ROUTES)
         with self._authority._lock:
-            live = self._approved(actor, publication, purpose)
+            live = self._approved(actor, publication, purpose, _ticket_deadline)
             self._source(live.artifact_id, live.source_sha256)
-            return Reference(live, route, self._identity)
+            ref = Reference(live, route, self._identity)
+            self._approved(actor, live, purpose, _ticket_deadline)
+            return ref
 
-    def consume(self, actor, reference, *, purpose, route):
+    def consume(self, actor, reference, *, purpose, route, _ticket_deadline=None):
         _check(type(reference) is Reference and reference._live_instance is self._identity
                and type(route) is str and route in ROUTES and route == reference.route)
         with self._authority._lock:
-            live = self._approved(actor, reference.publication, purpose)
-            return self._source(live.artifact_id, live.source_sha256)
+            live = self._approved(actor, reference.publication, purpose, _ticket_deadline)
+            data = self._source(live.artifact_id, live.source_sha256)
+            self._approved(actor, live, purpose, _ticket_deadline)
+            return data
 
     def revoke(self, actor, *, artifact_id, expected_epoch):
         _check(_id(artifact_id) and _epoch(expected_epoch))
@@ -173,6 +237,7 @@ class FixtureSharedMemory:
             _check(live is not None and live.epoch == expected_epoch
                    and self._authority.permits(actor, "write"))
             del self._records[artifact_id]
+            self._windows.pop(artifact_id, None)
             new_epoch = expected_epoch + 1
             self._epochs[artifact_id] = new_epoch
             return new_epoch

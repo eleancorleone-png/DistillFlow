@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.26.0"
+LABEL = "distillflow-personal-cloud@0.27.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -206,6 +206,7 @@ finally:
     print(context.stdout, end="")
     observed = json.loads(context.stdout)
     need(not context.stderr and observed["status"] == "INSTALLED_W08_PUBLISHED_CONTEXT_PASS" and
+         observed["finite_checked"] == "W08_LIVE_VALIDITY_031" and
          observed["candidate_commit"] == os.environ["GITHUB_SHA"] and
          observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True,
          "Linux installed published-context proof failed")

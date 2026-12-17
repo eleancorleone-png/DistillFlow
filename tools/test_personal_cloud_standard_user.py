@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.26.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.27.0"
 
 
 def need(ok, code):
@@ -285,6 +285,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         context = json.loads(observed.stdout)
         evidence["installed_context"] = context
         need(observed.returncode == 0 and context["status"] == "INSTALLED_W08_PUBLISHED_CONTEXT_PASS"
+             and context["finite_checked"] == "W08_LIVE_VALIDITY_031"
              and context["candidate_commit"] == commit and context["bundle_sha256"] == pin,
              "INSTALLED_PUBLISHED_CONTEXT_BINDING_FAILED")
         evidence["phase"] = "installed-w08-restart-context"

@@ -3,6 +3,9 @@ import unittest
 from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import Mock, patch
+
+from distillflow import fixture_shared_memory as shared, fixture_shared_memory_restart as restart
 
 from distillflow.contracts import Command
 from distillflow.fixture_shared_memory import (
@@ -55,6 +58,97 @@ class SharedMemory(unittest.TestCase):
 
     def consume(self, ref, route="ref", actor=None, purpose="fixture-review"):
         return self.memory.consume(actor or self.q, ref, purpose=purpose, route=route)
+
+    def test_finite_invalid_inputs_leave_epoch_and_unlimited_mode_intact(self):
+        for bad in (True, 0, -1, 1.0, float("nan"), float("inf"), 2**63, "1"):
+            with self.subTest(lifetime=bad), self.assertRaises(PublicationDenied):
+                self.publish(lifetime_ns=bad)
+        for bad in (False, -1, None, 4.0):
+            with patch.object(shared, "monotonic_ns", return_value=bad), self.assertRaises(
+                    PublicationDenied):
+                self.publish(lifetime_ns=1)
+        with patch.object(shared, "monotonic_ns", side_effect=OSError("fixture-internal")):
+            with self.assertRaisesRegex(PublicationDenied, "^FIXTURE_PUBLICATION_UNAVAILABLE$"):
+                self.publish(lifetime_ns=1)
+            rec = self.publish()
+            self.assertEqual(rec.epoch, 1)
+            self.assertIsNone(rec.deadline_ns)
+            self.assertEqual(self.consume(self.derive(rec)), self.payload)
+
+    def test_finite_cutoff_all_routes_and_explicit_new_epoch(self):
+        with patch.object(shared, "monotonic_ns", return_value=10) as clock:
+            old = self.publish(lifetime_ns=5)
+            self.assertEqual(old.deadline_ns, 15)
+            clock.return_value = 14
+            refs = {kind: self.derive(old, kind) for kind in ROUTES}
+            for kind, ref in refs.items():
+                self.assertEqual(self.consume(ref, kind), self.payload)
+            clock.return_value = 15
+            with patch.object(self.db, "read_artifact", wraps=self.db.read_artifact) as read:
+                for kind, ref in refs.items():
+                    self.assertRaises(PublicationDenied, self.derive, old, kind)
+                    self.assertRaises(PublicationDenied, self.consume, ref, kind)
+                clock.return_value = 14
+                self.assertRaises(PublicationDenied, self.derive, old)
+                read.assert_not_called()
+            clock.return_value = 20
+            epoch = self.memory.revoke(self.p, artifact_id=old.artifact_id, expected_epoch=1)
+            fresh = self.publish(expected_epoch=epoch, lifetime_ns=5)
+            self.assertEqual((fresh.epoch, fresh.deadline_ns), (3, 25))
+            for kind, ref in refs.items():
+                self.assertRaises(PublicationDenied, self.consume, ref, kind)
+                self.assertEqual(self.consume(self.derive(fresh, kind), kind), self.payload)
+
+    def test_finite_uncertain_or_regressed_clock_latches_denial(self):
+        epoch = 0
+        with patch.object(shared, "monotonic_ns") as clock:
+            for lost in (101, None, True):
+                clock.return_value = 100
+                record = self.publish(lifetime_ns=10, expected_epoch=epoch)
+                clock.return_value = 102
+                ref = self.derive(record)
+                clock.return_value = lost
+                self.assertRaises(PublicationDenied, self.consume, ref)
+                clock.return_value = 103
+                self.assertRaises(PublicationDenied, self.derive, record)
+                epoch = self.memory.revoke(self.p, artifact_id=record.artifact_id,
+                                           expected_epoch=record.epoch)
+
+    def test_finite_legacy_seal_cannot_implicitly_clear_deadline(self):
+        current, retain = Mock(return_value=None), Mock()
+        with patch.object(shared, "monotonic_ns", return_value=20), patch.object(
+                self.db, "backup_project", wraps=self.db.backup_project) as backup:
+            rec = self.publish(lifetime_ns=10)
+            stripped = replace(rec, deadline_ns=None)
+            self.assertRaises(PublicationDenied, self.derive, stripped)
+            for candidate in (rec, stripped):
+                self.assertRaises(PublicationDenied, restart.seal, self.memory, self.p,
+                                  candidate, current=current, retain=retain)
+            backup.assert_not_called()
+            current.assert_not_called()
+            retain.assert_not_called()
+            self.assertFalse(self.memory._restart_required)
+            self.assertEqual(self.consume(self.derive(rec)), self.payload)
+
+    def test_finite_no_release_after_slow_read_even_for_direct_access(self):
+        read = self.db.read_artifact
+        epoch = 0
+        with patch.object(shared, "monotonic_ns") as clock:
+            def slow(*args):
+                raw = read(*args)
+                self.assertEqual(raw, self.payload)
+                clock.return_value = 25
+                return raw
+
+            for operation in (self.derive, self.consume):
+                clock.return_value = 20
+                rec = self.publish(lifetime_ns=5, expected_epoch=epoch)
+                arg = rec if operation == self.derive else self.derive(rec)
+                with patch.object(self.db, "read_artifact", side_effect=slow) as observed:
+                    self.assertRaises(PublicationDenied, operation, arg)
+                    observed.assert_called_once()
+                epoch = self.memory.revoke(self.p, artifact_id=rec.artifact_id,
+                                           expected_epoch=rec.epoch)
 
     def test_explicit_publication_and_current_scope(self):
         with self.assertRaises(PublicationDenied):

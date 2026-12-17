@@ -102,10 +102,14 @@ def _binding(publication, lineage, backup_pin):
 
 
 def seal(memory, actor, publication, *, current, retain):
-    """Freeze the W02 source and separately retain one synthetic publication."""
+    """Freeze only unlimited publications. This format has no live clock."""
     _check(type(memory) is FixtureSharedMemory and _session(actor)
-           and type(publication) is Publication and actor == memory._publisher)
+           and type(publication) is Publication and actor == memory._publisher
+           and publication.deadline_ns is None)
     with memory._authority._lock:
+        # No keeper callbacks, backup, or enrollment for a finite record,
+        # even if still live or presented without its public deadline.
+        _check(_id(publication.artifact_id) and publication.artifact_id not in memory._windows)
         live = memory._approved(publication.recipient, publication, publication.purpose)
         _check((live.artifact_id, live.epoch) not in memory._restart_required and _held(current) is None)
         memory._source(live.artifact_id, live.source_sha256)

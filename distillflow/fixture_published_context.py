@@ -161,23 +161,30 @@ def _bind(memory, record, policy):
     revision = state.revision(_ALICE)
     _check(type(revision) is int and revision > 0)
     source = _source(state.lineage, state.generation, revision, record.epoch, record.acl_epoch)
+    # Only live finite bindings carry this value. Include it in both the
+    # W03 operation digest and TurnStore scope; never infer a new deadline.
+    deadline = record.deadline_ns
+    if deadline is not None:
+        _check(type(deadline) is int and deadline > 0)
+        source["deadline_ns"] = deadline
     op, pin, scope = _operation(source)
     key = (_NOTE, record.epoch)
 
-    def current():
+    def current(ticket_deadline=None):
         _check(memory._authority is state.authority is policy.authority is authority
                and memory._state is state and memory._identity is identity
                and memory._publisher == _ALICE and not state._closed
                and state.lineage == source["lineage"] and state.generation == source["generation"]
                and not state._db.in_transaction and state.revision(_ALICE) == revision)
-        _check(memory._approved(_BOB, record, _PURPOSE) is record)
         policy._current(op)
         # W02 uses an RLock: same-thread callbacks can revoke, stop or enroll
         # while assembling. Do not rely on the lock alone or a local ACTIVE.
         _check(memory._restart_required is required and memory._restart_fenced is fenced
                and key not in required and key not in fenced
                and memory._records.get(_NOTE) is record and memory._epochs.get(_NOTE) == key[1]
-               and authority.acl_revision == source["acl_epoch"] and op.binding() == pin)
+               and authority.acl_revision == source["acl_epoch"] and op.binding() == pin
+               and record.deadline_ns == deadline)
+        _check(memory._approved(_BOB, record, _PURPOSE, ticket_deadline) is record)
 
     current()
 
@@ -190,19 +197,30 @@ def _bind(memory, record, policy):
             _check(type(approval) is int and approval > 0 and ticket not in policy._tickets)
 
             def current_read():
-                current()
-                _check(control.monotonic() < expiry)
+                current(expiry)
 
+            extra = {} if deadline is None else {"_ticket_deadline": expiry}
             current_read()
-            ref = memory.derive(_BOB, record, purpose=_PURPOSE, route="ref")
+            ref = memory.derive(_BOB, record, purpose=_PURPOSE, route="ref", **extra)
             _check(type(ref) is Reference and ref.publication is record
                    and ref.route == "ref" and ref._live_instance is identity)
 
+            current_read()
+
             def consume():
-                return memory.consume(_BOB, ref, purpose=_PURPOSE, route="ref")
+                raw = memory.consume(_BOB, ref, purpose=_PURPOSE, route="ref", **extra)
+                current_read()
+                return raw
 
             data = _read_once(scope, current_read, consume)
+            current_read()
             payload = canonical(_context(data, source, pin, approval))
+            if deadline is not None:
+                # Check the delivered provenance against the operation pin,
+                # not an alias to mutable metadata inside the assembler.
+                provenance = json.loads(payload)["source"]
+                _check(provenance.get("deadline_ns") == deadline
+                       and _NOTE + ":" + digest(canonical(provenance)) == op.resource)
             # Recheck TTL after the final live/SQLite reads, not before them.
             current_read()
             return payload

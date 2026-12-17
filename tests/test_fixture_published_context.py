@@ -1,11 +1,13 @@
 """Focused fault paths for the single live binding, not real authorization."""
 from dataclasses import replace
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from distillflow import control, fixture_published_context as pc, intent, turn_reuse
+from distillflow import fixture_shared_memory as shared
 from distillflow.contracts import Command
 from distillflow.fixture_shared_memory import FixtureSharedMemory, PublicationDenied
 from distillflow.state import FixtureAuthority, Session, State, digest
@@ -49,6 +51,83 @@ class PublishedContext(unittest.TestCase):
         reader = reader or self.reader
         return pc.prepare_task(reader=reader, ticket=ticket, operation=reader.operation,
                                publication=self.pub)
+
+    def finite_binding(self, lifetime_ns=50):
+        epoch = self.memory.revoke(self.p, artifact_id="fixture-note", expected_epoch=1)
+        self.pub = self.memory.publish(
+            self.p, artifact_id="fixture-note", source_sha256=digest(self.raw),
+            recipient=self.q, purpose="fixture-review", expected_epoch=epoch, lifetime_ns=lifetime_ns)
+        self.reader = pc.bind_publication(self.memory, self.pub, self.policy)
+
+    def test_finite_ticket_expiry_new_ticket_and_publication_cutoff_are_independent(self):
+        with patch.object(shared, "monotonic_ns", return_value=10_000_000_000) as ns, patch.object(
+                control, "monotonic", return_value=10.0) as seconds:
+            self.finite_binding(lifetime_ns=50_000_000_000)
+            old = self.approve()
+            seconds.return_value = 40.0
+            ns.return_value = 40_000_000_000
+            self.assertIsNone(self.use(old))
+            result = json.loads(self.use(self.approve()))
+            self.assertEqual(result["context"], {"published_note": self.raw.decode()})
+            self.assertEqual(result["source"]["deadline_ns"], 60_000_000_000)
+            rebound = pc.bind_publication(self.memory, self.pub, self.policy)
+            self.assertNotEqual(rebound.operation.binding(), self.reader.operation.binding())
+            self.reader = rebound
+            ticket = self.approve()
+            seconds.return_value = 60.0
+            ns.return_value = 60_000_000_000
+            with patch.object(self.db, "read_artifact", wraps=self.db.read_artifact) as read:
+                self.assertIsNone(self.use(ticket))
+                self.assertIsNone(self.use(self.approve()))
+                self.assertRaises(PublicationDenied, pc.bind_publication,
+                                  self.memory, self.pub, self.policy)
+                read.assert_not_called()
+            self.assertGreater(self.policy._check_ticket(self.reader.operation, ticket), 0)
+
+    def test_finite_publication_expires_on_last_revision_lookup(self):
+        encode = pc.canonical
+        revision = self.db.revision
+        built = []
+        with patch.object(shared, "monotonic_ns", return_value=10) as ns, patch.object(
+                control, "monotonic", return_value=10.0):
+            self.finite_binding()
+            token = self.approve()
+
+            def observe(value):
+                payload = encode(value)
+                if type(value) is dict and value.get("profile") == "DF-W08-CONTEXT/1":
+                    built.append(len(payload))
+                return payload
+
+            def slow(session):
+                actual = revision(session)
+                if built:
+                    ns.return_value = 60
+                return actual
+
+            with patch.object(pc, "canonical", side_effect=observe), patch.object(
+                    self.db, "revision", side_effect=slow):
+                self.assertIsNone(self.use(token))
+            self.assertEqual(len(built), 1)
+            self.assertGreater(built[0], 0)
+            self.assertNotIn(token, self.policy._tickets)
+            self.assertIsNone(self.use(self.approve()))
+
+    def test_finite_result_cannot_omit_deadline(self):
+        compose = pc._context
+
+        def omit(*args):
+            value = compose(*args)
+            value["source"] = dict(value["source"])
+            del value["source"]["deadline_ns"]
+            return value
+
+        with patch.object(shared, "monotonic_ns", return_value=10):
+            self.finite_binding()
+            with patch.object(pc, "_context", side_effect=omit) as observed:
+                self.assertIsNone(self.use(self.approve()))
+                observed.assert_called_once()
+            self.assertEqual(json.loads(self.use(self.approve()))["source"]["deadline_ns"], 60)
 
     def test_baseline_is_not_a_fallback(self):
         original = intent.Source.capture(pc.TASK_ID, pc.TASK_BYTES)
