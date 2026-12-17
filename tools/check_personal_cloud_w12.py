@@ -251,6 +251,11 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
                 require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
                         "RESULT_WITH_WRONG_BOUND_STAGE_WAS_PROJECTED")
                 case["misbound_result_stage"] = "UNAVAILABLE"
+                shortened = {k: v for k, v in result.items() if k != "route_receipt"}
+                core._db.execute(update_result, (state.canonical(shortened), p.project_id, result_key))
+                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
+                        "INCOMPLETE_RECORDED_RESULT_WAS_PROJECTED")
+                case["truncated_result"] = "UNAVAILABLE"
                 core._db.execute(update_result, (state.canonical(result), p.project_id, result_key))
                 core._db.execute("DELETE FROM record WHERE project=? AND category='history' AND id=?",
                                  (p.project_id, f"w09-fixture:{recorded_task}:claim"))

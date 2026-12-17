@@ -276,6 +276,15 @@ class W09SyntheticHandoff(unittest.TestCase):
                            (canonical(dict(result, stage_sha256="0" * 64)), self.actor.project_id,
                             "history", f"w09-fixture:{self.task}:result"))
         self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
+        variants = [dict(result, result_sha256="0" * 64), dict(result, route_receipt="invalid")]
+        for key in ("source_sha256", "result_sha256", "route_receipt", "source_model", "destination_model"):
+            variants.append({k: v for k, v in result.items() if k != key})
+        for invalid_result in variants:
+            with self.subTest(invalid_result=invalid_result):
+                self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
+                                   (canonical(invalid_result), self.actor.project_id,
+                                    "history", f"w09-fixture:{self.task}:result"))
+                self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
         self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
                            (canonical(result), self.actor.project_id,
                             "history", f"w09-fixture:{self.task}:result"))

@@ -19,6 +19,11 @@ NAME = re.compile(r"fixture-[a-z0-9][a-z0-9-]{0,48}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 CLAIM = re.compile(r"[0-9a-f]{32}\Z")
 _CLAIM_SCOPE = ("stage_sha256", "approval_sha256", "endpoint_sha256")
+_RESULT_FIELDS = {
+    "status", "synthetic_only", "release", "stage_sha256", "claim_sha256", "request_sha256",
+    "source_sha256", "result_sha256", "route_receipt", "source_model", "destination_model",
+}
+_ROUTE_RECEIPT = re.compile(r"fixture:receipt:[0-9a-f]{64}\Z")
 
 
 class HandoffDenied(ValueError):
@@ -110,14 +115,23 @@ def _open(state, actor, task, expected_stage_sha256):
     if claim is not None:
         _check(set(claim) == {*_CLAIM_SCOPE, "contender"}
                and claim.get("stage_sha256") == expected_stage_sha256
+               and claim.get("endpoint_sha256") == stage["destination_adapter"]
                and all(type(claim.get(k)) is str and HASH.fullmatch(claim[k])
                        for k in _CLAIM_SCOPE)
                and type(claim.get("contender")) is str and CLAIM.fullmatch(claim["contender"]),
                "FIXTURE_CLAIM_BINDING")
     if result is not None:
-        _check(claim is not None and result.get("claim_sha256") == digest(canonical(claim))
+        # The replayed success is the fixed synthetic echo, not evidence of a
+        # live provider or independent route receipt provenance.
+        _check(claim is not None and set(result) == _RESULT_FIELDS
+               and result.get("claim_sha256") == digest(canonical(claim))
                and result.get("stage_sha256") == expected_stage_sha256
                and result.get("request_sha256") == request.binding()
+               and result.get("source_sha256") == stage["source_sha256"]
+               and result.get("result_sha256") == digest(request.fixture.text.encode("utf-8"))
+               and type(result.get("route_receipt")) is str and _ROUTE_RECEIPT.fullmatch(result["route_receipt"])
+               and result.get("source_model") == stage["source_model"]
+               and result.get("destination_model") == stage["destination_model"]
                and result.get("status") == "FIXTURE_CONTINUED"
                and result.get("synthetic_only") is True and result.get("release") is False,
                "FIXTURE_RESULT_BINDING")
