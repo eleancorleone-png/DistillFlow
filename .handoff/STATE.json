@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_TEXT_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/continuation-receipt.json",
+    "product_base": "55ffef803b64c889079d28117591a4e0173e150c",
+    "tool_branch": "work/w06-installed-selected-task-text-056",
+    "scope": "Explicit selected bounded local UTF-8 task data yields W06 UNSENT without fixed samples, preserving recognized clarification and all runtime/authority boundaries. No project access or dispatch; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
