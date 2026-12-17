@@ -297,6 +297,10 @@ def exercise(new,old,root):
         deny(invoke(nlaunch,root,"preview",*argv(pair,manifest,refused,*options)))
         guard_preview(pair,manifest,options)
         held.append(label)
+    for option, sub in ((EXPECT, "preview"), (FLAG, "prepare")):
+        deny(invoke(nlaunch,root,option,"PUBLIC_TEST_INPUT",sub))
+        deny(invoke(nlaunch,root,option+"=PUBLIC_TEST_INPUT",sub))
+        held.append(sub+"_pin_switch_before_command")
     deny(invoke(nlaunch,root,"preview",*argv(changed,manifest,occupied,EXPECT,keep)))
     need(occupied.read_bytes()==pair_raw,"BOUND_INTENT_REFUSAL_OVERWROTE_ARTIFACT")
     # 021 remains effective after the correct opt-in comparison; the legacy

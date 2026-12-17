@@ -251,7 +251,7 @@ def _intent_option_attempted(argv):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
-    edit_intent_input = _intent_option_attempted(raw[1:])
+    edit_intent_input = _intent_option_attempted(raw)
     if edit_intent_input and (raw[0] not in ("prepare", "preview")
                               or any(token in ("-h", "--help") for token in raw[1:])):
         return _edit_intent_argument_hold()

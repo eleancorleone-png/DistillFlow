@@ -122,3 +122,18 @@ class OfflineEditIntentBinding(unittest.TestCase):
                 self.assert_fixed_hold(edit_cli.main, args)
             catalog.assert_not_called()
             self.assertEqual(leaf.read_bytes(), b"retained fixture")
+
+
+
+    def test_launcher_redacts_intent_flag_in_command_position(self):
+        file = Path(__file__).resolve().parents[1] / "preview" / "launch.py"
+        spec = importlib.util.spec_from_file_location("test_misplaced_edit_intent_option", file)
+        launch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(launch)
+        for args in (["--expected-edit-intent-sha256", "PUBLIC_TEST_INPUT", "preview"],
+                     ["--expected-edit-intent-sha256=PUBLIC_TEST_INPUT", "preview"],
+                     ["--retain-edit-intent-pin", "PUBLIC_TEST_INPUT", "prepare"],
+                     ["--retain-edit-intent-pin=PUBLIC_TEST_INPUT", "prepare"]):
+            with self.subTest(args=args), patch.object(launch.subprocess, "run") as child:
+                self.assert_fixed_hold(launch.main, args)
+                child.assert_not_called()
