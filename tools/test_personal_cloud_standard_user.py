@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.43.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.44.0"
 
 
 def need(ok, code):
@@ -480,6 +480,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["restage_050"] = evidence["suspension_recovery_048"].get("restage_050", {})
             need(evidence["restage_050"].get("status") == "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050",
                  "INSTALLED_PAUSED_WORK_RESTAGE_050_NOT_VERIFIED")
+    ref_tool = inputs / "tools" / "check_personal_cloud_machine_reference_051.py"
+    if ref_tool.is_file():
+        evidence["phase"] = "installed-machine-reference-051"
+        proof = python(ref_tool, installed, scratch / "reference-051", cwd=scratch)
+        if proof.returncode != 0:
+            code = re.search(r"(?m)^RuntimeError: (REFERENCE_051_[A-Z_0-9]{3,75})$", proof.stderr)
+            evidence["reference_051_failure"] = code[1] if code else "REFERENCE_051_UNCLASSIFIED"
+        evidence["reference_051"] = reply(proof, "INSTALLED_MACHINE_REFERENCE_051",
+                                          "INSTALLED_MACHINE_REFERENCE_PREPARE_PASS_051")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

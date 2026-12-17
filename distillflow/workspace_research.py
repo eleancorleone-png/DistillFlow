@@ -273,3 +273,135 @@ class ResearchPanel:
                     self.lane._close()
                 self.authority._record(_ACTOR, "workspace", "hold", read_observation=self.observed)
                 raise
+
+
+# Fixed public inputs, not a locator for any historical body. The same existing
+# TaskReuse selector decides which metadata (if any) matches all constraints.
+_MACHINE_CASES = {
+    "no-backups": b"Goal: run\nRequirement: Do not save backups\n",
+    "no-save": b"Goal: run\nSuggestion: Do save\nRequirement: Do not save\n",
+    "no-backups-variant": _CURRENT,
+    "unmatched": b"Goal: inspect\nRequirement: Do not save backups\n",
+    "unknown-constraint": _CURRENT + b"Requirement: Keep all notes\r\n",
+}
+_MACHINE_LEAF = "research.sqlite3"
+_MACHINE_STATE_FILES = tuple(_MACHINE_LEAF + suffix for suffix in ("", "-wal", "-shm"))
+
+
+def _machine_state_identity(home):
+    """Pin the service's own SQLite objects without reading their content."""
+    import stat
+
+    identities = []
+    for name in _MACHINE_STATE_FILES:
+        item = (home / name).lstat()
+        _need(stat.S_ISREG(item.st_mode) and item.st_nlink == 1
+              and item.st_ino != 0
+              and not getattr(item, "st_file_attributes", 0) & 0x400)
+        identities.append((item.st_dev, item.st_ino))
+    _need(len(set(identities)) == len(_MACHINE_STATE_FILES))
+    return tuple(identities)
+
+
+def _machine_hold(reason, observed="NO_READ_REQUESTED"):
+    return dict(status="HOLD", reason=reason, read_observation=observed, formal_acceptance=False)
+
+
+def _machine_prepare(case, home, *, recheck, emit, read):
+    from contextlib import closing
+    from hmac import compare_digest
+
+    observed = "NO_READ_REQUESTED"
+    deadline = monotonic() + 30
+    lane = None
+    try:
+        _need(case in _MACHINE_CASES and recheck(()) and not any(home.iterdir()))
+        source = Source.capture(_TASK, _MACHINE_CASES[case])
+        authority = FixtureAuthority()
+        authority.set_grant(_ACTOR, read=True, write=True)
+        with closing(State(home / _MACHINE_LEAF, authority, create=True)) as state:
+            broker = SyntheticBroker(authority)
+            _seed(state, broker)
+            # State keeps a WAL-mode connection open. Seeding writes the DB
+            # and creates both sidecars; require exactly these three objects.
+            _need(recheck(_MACHINE_STATE_FILES))
+            state_identity = _machine_state_identity(home)
+            policy = broker.policy
+            epoch = authority.acl_revision
+            lane = reuse.TaskReuse(state, broker, _ACTOR, source, 1)
+            try:
+                with authority._lock:
+                    found = lane.discover(source)
+                    _need(not policy._tickets and len(broker.fixture_effects()) == 2)
+                    if found["status"] != "MATCH":
+                        return found
+                    example = lane._selected(source)
+                    pin, selection = example.pin, lane._selection
+                    asset = lane._file(pin)
+                    operation = lane._read(pin)
+                    reference = {key: getattr(pin, key) for key in
+                                 ("resource", "version", "content_sha256", "history_commit", "history_path")}
+                    reference["line"] = example.line
+
+                def gate():
+                    _need(monotonic() < deadline and recheck(_MACHINE_STATE_FILES)
+                          and _machine_state_identity(home) == state_identity
+                          and authority.acl_revision == epoch
+                          and not authority.permits(_ACTOR, "write")
+                          and lane._selected(source) == example and lane._selection == selection
+                          and lane._file(pin) is asset)
+
+                challenge = "CONFIRM REFERENCE PREPARE " + digest(canonical([
+                    "DF.051.REFERENCE_ONLY", secrets.token_hex(32), source.sha256,
+                    selection, epoch, deadline]))
+                with authority._lock:
+                    gate()
+                    emit(dict(found, task_original=source.raw.decode(), task_sha256=source.sha256,
+                              reference=reference, confirm=challenge, timeout_seconds=30))
+                try:
+                    answer = read(deadline - monotonic())
+                except (OSError, ValueError, TimeoutError):
+                    answer = None
+                if type(answer) is not bytes or not compare_digest(answer, challenge.encode("ascii")):
+                    return _machine_hold("NOT_CONFIRMED")
+                with authority._lock:
+                    gate()
+                    lane.approve(policy, ttl_seconds=max(1, min(30, int(deadline - monotonic()))))
+                    gate()
+                    observed = "UNVERIFIED"
+                    out = lane.prepare(source)
+                    if out.get("read_observation") in ("NO_READ_REQUESTED", "NO_ACCEPTED_READ",
+                                                       "RECORDED", "UNVERIFIED"):
+                        observed = out["read_observation"]
+                    if len(broker.fixture_effects()) == 3:
+                        observed = "RECORDED"
+                    _need(out["status"] == "PREPARED" and observed == "RECORDED"
+                          and len(broker.fixture_effects()) == 3 and not policy._tickets)
+                    gate()
+                    lane._check_approval(operation)
+                    raw = out["candidate"].encode("utf-8")
+                    doc = _decode(raw)
+                    history = b64decode(doc["history_reference"]["original_b64"], validate=True)
+                    _need(raw == reuse._material(source, pin, history)
+                          and out["output_sha256"] == digest(raw)
+                          and out["selection_sha256"] == selection)
+                    gate()
+                    emit({k: out[k] for k in ("status", "reason", "read_observation",
+                                              "formal_acceptance", "candidate", "output_sha256")})
+                    return None
+            finally:
+                lane._close()
+    except (Exception, KeyboardInterrupt):
+        return _machine_hold("REFERENCE_UNAVAILABLE", observed)
+
+
+def machine_main(case, raw_work, *, recheck):
+    from pathlib import Path
+    from .handoff_review_cli import _emit, _read_line
+
+    work = Path(raw_work)
+    result = _machine_prepare(case, work, recheck=recheck, emit=_emit, read=_read_line)
+    if result is None:
+        return 0
+    _emit(result)
+    return 0 if result["status"] == "NO_MATCH" else 2

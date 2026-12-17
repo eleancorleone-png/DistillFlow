@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -187,6 +187,10 @@ elif action == "proposal-scope-review":
     from distillflow import proposal_scope_review as selected
     expected = proposal_scope
     args = sys.argv[3:]
+elif action == "task-reference-prepare":
+    from distillflow import workspace_research as selected
+    expected = "distillflow/workspace_research.py"
+    args = sys.argv[3:]
 elif action in ("workspace", "first-task"):
     from distillflow import workspace_preview as selected
     expected = workspace
@@ -238,6 +242,25 @@ if action == "handoff-restore-preview":
                                                   recheck=recheck_recovery_scope))
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"TARGET_DIRECTORY_RECHECK","dispatch":false,"release":false,"execution_eligible":false}')
+        raise SystemExit(2)
+if action == "task-reference-prepare":
+    try:
+        if len(args) != 3 or str(Path.cwd()) != args[1]:
+            raise ValueError("reference scope")
+        helper_spec = spec_from_file_location("_df_reference_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        with helper._recovery_directory(args[1], root) as live:
+            if live != args[2]:
+                raise ValueError("reference directory identity")
+            def recheck_reference(entries):
+                with helper._recovery_directory(args[1], root, expected_entries=entries) as current:
+                    return current == live and str(Path.cwd()) == args[1]
+            raise SystemExit(selected.machine_main(args[0], args[1], recheck=recheck_reference))
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')
         raise SystemExit(2)
 if action == "handoff-restage":
     try:
@@ -643,6 +666,26 @@ def _recovery_launch(raw):
         return 2
 
 
+def _reference_launch(raw):
+    try:
+        if (len(raw) != 5 or raw[1::2] != ["--case", "--workdir"]
+                or raw[2] not in ("no-backups", "no-save", "no-backups-variant", "unmatched",
+                                  "unknown-constraint")
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+                or sys.version_info < (3, 11)):
+            raise ValueError("reference arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        with _recovery_directory(raw[4], root) as pin:
+            return subprocess.run(
+                [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
+                 "task-reference-prepare", raw[2], raw[4], pin],
+                cwd=raw[4], stdin=None, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')
+        return 2
+
+
 def _restage_launch(raw):
     try:
         if (len(raw) != 7 or raw[1::2] != ["--snapshot", "--sha256", "--workdir"]
@@ -687,6 +730,8 @@ def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
     if raw[:1] == ["handoff-restore-preview"]:
         return _recovery_launch(raw)
+    if raw[:1] == ["task-reference-prepare"]:
+        return _reference_launch(raw)
     if raw[:1] == ["handoff-restage"]:
         return _restage_launch(raw)
     if raw[:1] == ["first-task"]:
@@ -776,6 +821,10 @@ def main(argv=None):
     restore = verbs.add_parser("handoff-restore-preview", allow_abbrev=False,
                                help="recover a restricted copy of one fixed paused sample")
     restore.add_argument("--workdir", required=True)
+    reference = verbs.add_parser("task-reference-prepare", allow_abbrev=False,
+                                 help="prepare one local synthetic reference after confirmation")
+    reference.add_argument("--case", required=True)
+    reference.add_argument("--workdir", required=True)
     restage = verbs.add_parser("handoff-restage", allow_abbrev=False,
                                help="prepare new fixed paused work from one pinned 048 success line")
     restage.add_argument("--snapshot", required=True)

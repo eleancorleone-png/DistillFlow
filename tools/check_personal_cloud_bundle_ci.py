@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.43.0"
+LABEL = "distillflow-personal-cloud@0.44.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -349,6 +349,16 @@ finally:
             need(json.loads(recovery_048.stdout).get("restage_050", {}).get("status") ==
                  "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050", "installed Linux 050 restage failed")
         print(recovery_048.stdout, end="")
+    if os.getenv("DISTILLFLOW_REFERENCE_051") == "1":
+        try:
+            reference = run_python(TOOLS / "check_personal_cloud_machine_reference_051.py", (installed, root / "reference-051"),
+                                   cwd=cwd, isolated=True, capture=True)
+        except subprocess.CalledProcessError as exc:
+            code = re.search(r"(?m)^RuntimeError: (REFERENCE_051_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(code[1] if code else "REFERENCE_051_UNCLASSIFIED") from None
+        need(not reference.stderr and json.loads(reference.stdout)["status"] ==
+             "INSTALLED_MACHINE_REFERENCE_PREPARE_PASS_051", "Linux 051 reference preparation failed")
+        print(reference.stdout, end="")
     handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin),
                          cwd=root, isolated=True, capture=True)
