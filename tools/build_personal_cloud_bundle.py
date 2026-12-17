@@ -17,14 +17,14 @@ import bundle_installer as bundle
 PRODUCT_BASE = "532b6ab9e35512279f25d807ca8c55cce16fa4cf"
 PRODUCT_TREE = "76749a99cdbf737b6cc240a6dc216041a94146e5"
 PACKAGE_ID = "distillflow-personal-cloud"
-VERSION = "0.23.0"
+VERSION = "0.24.0"
 PREVIEW = ("preview/launch.py", "preview/QUICKSTART.md")
 REQUIRED_MODULES = frozenset({
     "distillflow/__init__.py", "distillflow/edit_cli.py", "distillflow/personal_prepare_cli.py",
     "distillflow/patch_transaction.py", "distillflow/patch_test_policy.py", "distillflow/personal_fixture_cli.py",
     "distillflow/workspace_preview.py", "distillflow/fixture_published_context.py",
     "distillflow/fixture_restart_context.py",
-    "distillflow/handoff_review_cli.py", "distillflow/edit_intent_preflight.py",
+    "distillflow/handoff_review_cli.py", "distillflow/fixture_fallback.py", "distillflow/edit_intent_preflight.py",
     "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py", "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
     "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/workspace.py",
 })

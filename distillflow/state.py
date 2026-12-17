@@ -376,7 +376,7 @@ class State:
         self._check(session, 'read')
         return row[0], bool(row[1])
 
-    def submit(self, session, command, *, fault=None):
+    def submit(self, session, command, *, fault=None, _require_insert=False):
         """CAS + idempotence + three ledgers. Synthetic records never grant authority.
 
         Only explicit local data commands; no generic SQL, task dispatch, approval,
@@ -397,6 +397,9 @@ class State:
             self._check(session,'write')
             prior = self._db.execute('SELECT request_hash,result FROM command WHERE project=? AND principal=? AND id=?',(p,session.principal_id,command.command_id)).fetchone()
             if prior:
+                # A live W09 winner needs a new insert, not even an exact replay.
+                if _require_insert:
+                    raise StateError('command_conflict')
                 if prior[0] != request_hash:
                     raise StateError('command_conflict')
                 return json.loads(prior[1])
@@ -525,7 +528,7 @@ class State:
         return revision,data
 
     @_state_locked
-    def _w09_history_records(self, session, task_id):
+    def _w09_history_records(self, session, task_id, *, _fallback=False):
         """Read exact fixture history only beside its current actor's command receipt."""
         import re
         if type(task_id) is not str or not re.fullmatch(r"fixture-[a-z0-9][a-z0-9-]{0,48}", task_id):
@@ -535,11 +538,15 @@ class State:
             raise StateError('denied')
         self._check(session, 'read')
         phases = ('stage', 'claim', 'result')
+        wanted = "WITH wanted(id) AS (VALUES (?),(?),(?)) "
+        if _fallback:
+            phases = ('stage', 'claim', 'no-effect', 'alternate-claim', 'result')
+            wanted = "WITH wanted(id) AS (VALUES (?),(?),(?),(?),(?)) "
         keys = {f'w09-fixture:{task_id}:{phase}': phase for phase in phases}
         # One SQLite statement observes both tables. An unmatched history
         # contributes only an existence bit; its body never returns to Python.
         rows = self._db.execute(
-            "WITH wanted(id) AS (VALUES (?),(?),(?)) "
+            wanted +
             "SELECT wanted.id, r.id IS NOT NULL, c.id IS NOT NULL, "
             "CASE WHEN c.id IS NOT NULL THEN "
             "CASE WHEN typeof(r.body)='blob' AND length(r.body) BETWEEN 1 AND 8192 THEN r.body END END, "
@@ -586,6 +593,7 @@ class State:
             revision = result.get('revision')
             if (result.keys() != {'revision', 'authorization', 'evidence_ref'}
                     or type(revision) is not int or revision <= last_revision
+                    or (_fallback and revision != len(exact) + 2)
                     or result['authorization'] != 'synthetic_fixture_only'
                     or result['evidence_ref'] != key):
                 raise StateError('invalid_w09_history_record')

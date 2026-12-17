@@ -248,11 +248,16 @@ def _run(work, installed_root):
 def main(argv=None, *, installed_root=None):
     parser = _Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--work", required=True, action=_Once)
+    parser.add_argument("--fallback", action=_Once, nargs=0)
     try:
         args = parser.parse_args(argv)
         if installed_root is None:
             raise _BadArguments()
-        out = _run(args.work, installed_root)
+        if args.fallback is not None:
+            from .fixture_fallback import run
+            out = run(args.work, installed_root)
+        else:
+            out = _run(args.work, installed_root)
     except (Exception, KeyboardInterrupt):
         out = _terminal("UNAVAILABLE", "INPUT_OR_SCOPE_UNAVAILABLE")
     try:

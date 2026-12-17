@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.23.0"
+LABEL = "distillflow-personal-cloud@0.24.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,6 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
+        "distillflow/fixture_fallback.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/workspace.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
@@ -259,12 +260,21 @@ finally:
     need(json.loads(doctor.stdout)["status"] == "INSTALLED_W14_DOCTOR_PASS",
          "Linux installed doctor check did not pass")
     print(doctor.stdout, end="")
-    interactive = run_python(TOOLS / "check_personal_cloud_handoff_review.py",
-                             (installed, root, os.environ["GITHUB_SHA"], pin),
-                             cwd=root, isolated=True, capture=True)
-    need(json.loads(interactive.stdout)["status"] == "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS",
-         "Linux installed interactive handoff review did not pass")
+    try:
+        interactive = run_python(TOOLS / "check_personal_cloud_handoff_review.py",
+                                 (installed, root, os.environ["GITHUB_SHA"], pin),
+                                 cwd=root, isolated=True, capture=True)
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout, end="")
+        raise
     print(interactive.stdout, end="")
+    observed = json.loads(interactive.stdout)
+    need(not interactive.stderr and observed["status"] == "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS"
+         and observed["candidate_commit"] == os.environ["GITHUB_SHA"] and observed["bundle_sha256"] == pin
+         and observed["fallback"]["status"] == "INSTALLED_W09_BOUNDED_FALLBACK_PASS"
+         and observed["fallback"]["release"] is False,
+         "Linux installed interactive handoff review did not pass")
     precise = run_python(TOOLS / "check_personal_cloud_w09_precise_history.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin,
                           Path(os.environ["DISTILLFLOW_W09_REPAIR_BASELINE"]),

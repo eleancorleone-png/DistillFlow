@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -59,6 +59,17 @@ jobs:
             test -s "tests/test_$suite.py"
           done
           test -s tools/check_personal_cloud_half_transaction.py
+      - name: Check 028 lineage and required synthetic suites
+        if: github.ref == 'refs/heads/work/w09-bounded-synthetic-handoff-fallback-028'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 6dbb494c2019ccf752206db4f9fe1513f22ff6f8 HEAD
+          for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context fixture_restart_context patch_transaction selected_prior_fixture_advice fixture_fallback; do
+            test -s "tests/test_$suite.py"
+          done
+          test -s tools/check_personal_cloud_half_transaction.py
+          test -s tools/check_personal_cloud_handoff_review.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |

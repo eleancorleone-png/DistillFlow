@@ -281,6 +281,7 @@ def main(argv=None):
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     review = verbs.add_parser("handoff-review", allow_abbrev=False)
     review.add_argument("--work", required=True, action=_AdviceValueOnce)
+    review.add_argument("--fallback", action="store_true", help="Review one fixed synthetic alternate separately")
     preview = verbs.add_parser("preview", allow_abbrev=False)
     preview.add_argument("--spec", required=True, action=_PreviewValueOnce)
     preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)

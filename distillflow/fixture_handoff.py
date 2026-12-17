@@ -62,8 +62,8 @@ def _write(state, actor, task, position, body, *, fault=None):
                                 {"category": "history", "id": key, "body": body}), fault=fault)
 
 
-def _request(state, actor, task, body):
-    _check(type(body) is dict and body.get("profile") == PROFILE
+def _request(state, actor, task, body, *, _profile=PROFILE):
+    _check(type(body) is dict and body.get("profile") == _profile
            and body.get("project_id") == actor.project_id
            and body.get("principal_id") == actor.principal_id and body.get("task_id") == task
            and body.get("source_sha256") == digest(PUBLIC_SAMPLE)
@@ -89,7 +89,8 @@ def _records(state, actor, task):
     raise HandoffDenied("FIXTURE_STAGE_BINDING")
 
 
-def stage(state, actor, *, task_id, source_artifact, source_sha256, source, destination):
+def stage(state, actor, *, task_id, source_artifact, source_sha256, source, destination,
+          _fallback_plan=None):
     """Commit the exact source/intent and both fixed simulated identities."""
     _scope(state, actor, task_id)
     _check(_name(source_artifact) and type(source_sha256) is str
@@ -109,6 +110,14 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
                     intent_sha256=digest(intent.payload), source_adapter=source.binding(),
                     destination_adapter=destination.binding(), source_model=source.model_id,
                     destination_model=destination.model_id, destination_request=request.binding())
+        if _fallback_plan is not None:
+            # Only a fresh stage; the legacy reader requires PROFILE and
+            # cannot use this version even before the first claim exists.
+            _check(not exact and state.revision(actor) == 1, "FIXTURE_STAGE_CONFLICT")
+            body.update(profile="W09-FIXED-FALLBACK/1",
+                        alternate_adapter=_fallback_plan["alternate_adapter"],
+                        alternate_model=_fallback_plan["alternate_model"],
+                        plan_sha256=digest(canonical(_fallback_plan)))
         prior = exact.get("stage")
         _check(prior is None or prior == body, "FIXTURE_STAGE_CONFLICT")
         if prior is None:

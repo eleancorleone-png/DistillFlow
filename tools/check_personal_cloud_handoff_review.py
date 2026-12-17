@@ -1,5 +1,6 @@
 """Installed interactive W12/W09 witness: public synthetic content and no providers."""
-from contextlib import closing, ExitStack, redirect_stdout, redirect_stderr
+from dataclasses import asdict
+from contextlib import contextmanager, closing, ExitStack, redirect_stdout, redirect_stderr
 import ctypes
 from hashlib import sha256
 import io
@@ -57,7 +58,13 @@ def exact(body):
     return value
 
 
-def fixture_entries(work):
+F_TASK = "fixture-fallback-028"
+F_STEPS = ("stage", "claim", "no-effect", "alternate-claim", "result")
+
+
+def fixture_entries(work, *, fallback=False):
+    task = F_TASK if fallback else TASK
+    steps = F_STEPS if fallback else ("stage", "claim", "result")
     db = work / DB
     need(db.is_file() and not db.is_symlink(), "REVIEW_EXPECTED_FIXED_DB")
     allowed = {DB, DB + "-shm", DB + "-wal", DB + "-journal"}
@@ -69,9 +76,9 @@ def fixture_entries(work):
                              (PROJECT,)).fetchall()
         checked = {}
         for key, raw in phases:
-            need(key.startswith("w09-fixture:" + TASK + ":"), "REVIEW_UNEXPECTED_HISTORY_KEY")
+            need(key.startswith("w09-fixture:" + task + ":"), "REVIEW_UNEXPECTED_HISTORY_KEY")
             phase = key.rsplit(":", 1)[-1]
-            need(phase in {"stage","claim","result"} and phase not in checked,
+            need(phase in steps and phase not in checked,
                  "REVIEW_UNEXPECTED_HISTORY_PHASE")
             data = exact(raw)
             need(wire(data) == raw, "REVIEW_NONCANONICAL_PHASE")
@@ -84,16 +91,17 @@ def fixture_entries(work):
             see = json.loads(ack)
             seen[key] = (request_sha, see)
         for phase, data in checked.items():
-            key = f"w09-fixture:{TASK}:{phase}"
+            key = f"w09-fixture:{task}:{phase}"
             digest, ack = seen.pop(key)
             revision = ack["revision"]
-            need(type(revision) is int and revision > 0 and ack ==
+            need(type(revision) is int and revision == 2 + steps.index(phase) and ack ==
                  {"authorization":"synthetic_fixture_only","evidence_ref":key,"revision":revision},
                  "REVIEW_COMMIT_NOT_BOUND")
             request = {"kind":"put_record","payload":{"category":"history","id":key,"body":data},
                        "expected_revision":str(revision-1)}
             need(digest == pin(wire(request)), "REVIEW_HISTORY_NOT_BOUND_TO_COMMAND")
-        need(len(seen) == 1, "REVIEW_WRONG_SETUP_COMMAND_COUNT")
+        need(len(seen) == 1 and set(checked) == set(steps[:len(checked)]),
+             "REVIEW_WRONG_SETUP_OR_HISTORY_GAP")
         need(conn.execute("SELECT id,revision FROM project").fetchall() ==
              [(PROJECT, 1 + len(checked))], "REVIEW_WRONG_DURABLE_REVISION")
         need(conn.execute("SELECT 1 FROM ledger").fetchone() is None, "REVIEW_UNEXPECTED_LEDGER")
@@ -124,9 +132,8 @@ def app_args(launch, *arguments):
     return [sys.executable, "-I", "-B", "-S", str(launch), *map(str, arguments)]
 
 
-def interaction(launch, cwd, label, response, status, reasons, phases, code, prior=None):
-    work = cwd / label
-    command = app_args(launch, "handoff-review", "--work", work)
+@contextmanager
+def live(command, cwd):
     with subprocess.Popen(command, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, env=clean_environment()) as child:
         events = Queue()
@@ -140,38 +147,44 @@ def interaction(launch, cwd, label, response, status, reasons, phases, code, pri
         Thread(target=reader, daemon=True).start()
         Thread(target=lambda: diagnostics.put(child.stderr.read(32769)), daemon=True).start()
         try:
-            # No send (not even EOF) for any tested live scenario until parent
-            # has independently read actual flush and audited pending SQLite.
-            first = events.get(timeout=15)
-            need(first is not None, "REVIEW_NO_FLUSHED_PENDING_STATE")
-            challenge = expect_start(exact(first))
-            before = fixture_entries(work)
-            need(set(before) == {"stage"} and pin(wire(before["stage"])) == challenge.split()[2],
-                 "REVIEW_PRE_APPROVAL_ALREADY_EFFECTFUL_OR_WRONG_PIN")
-            if prior is not None:
-                need(challenge.split()[2] == prior.split()[2] and challenge != prior,
-                     "REVIEW_OLD_CONFIRMATION_NOT_INDEPENDENT_CHALLENGE")
-            if response is not None:
-                sent = response(challenge)
-                if sent is not None:
-                    child.stdin.write(sent)
-                    child.stdin.flush()
-                child.stdin.close()
-            # For timeout, deliberately don't write or close the pipe before the
-            # actual product deadline; this is not the direct exception control.
-            terminal = events.get(timeout=40 if response is None else 15)
-            if response is None:
-                child.stdin.close()
-            need(terminal is not None, "REVIEW_NO_TERMINAL_LINE")
-            expect_result(exact(terminal), status, reasons)
-            need(events.get(timeout=5) is None and child.wait(timeout=5) == code
-                 and diagnostics.get(timeout=5) == b"", "REVIEW_CHILD_TRAILING_OUTPUT_OR_STATUS")
+            yield child, events, diagnostics
         except Empty:
             raise RuntimeError("REVIEW_INTERACTION_TIMEOUT") from None
         finally:
             if child.poll() is None:
                 child.kill()
                 child.wait(timeout=10)
+
+def interaction(launch, cwd, label, response, status, reasons, phases, code, prior=None):
+    work = cwd / label
+    command = app_args(launch, "handoff-review", "--work", work)
+    with live(command, cwd) as (child, events, diagnostics):
+        # No send (not even EOF) for any tested live scenario until parent
+        # has independently read actual flush and audited pending SQLite.
+        first = events.get(timeout=15)
+        need(first is not None, "REVIEW_NO_FLUSHED_PENDING_STATE")
+        challenge = expect_start(exact(first))
+        before = fixture_entries(work)
+        need(set(before) == {"stage"} and pin(wire(before["stage"])) == challenge.split()[2],
+             "REVIEW_PRE_APPROVAL_ALREADY_EFFECTFUL_OR_WRONG_PIN")
+        if prior is not None:
+            need(challenge.split()[2] == prior.split()[2] and challenge != prior,
+                 "REVIEW_OLD_CONFIRMATION_NOT_INDEPENDENT_CHALLENGE")
+        if response is not None:
+            sent = response(challenge)
+            if sent is not None:
+                child.stdin.write(sent)
+                child.stdin.flush()
+            child.stdin.close()
+        # For timeout, deliberately don't write or close the pipe before the
+        # actual product deadline; this is not the direct exception control.
+        terminal = events.get(timeout=40 if response is None else 15)
+        if response is None:
+            child.stdin.close()
+        need(terminal is not None, "REVIEW_NO_TERMINAL_LINE")
+        expect_result(exact(terminal), status, reasons)
+        need(events.get(timeout=5) is None and child.wait(timeout=5) == code
+             and diagnostics.get(timeout=5) == b"", "REVIEW_CHILD_TRAILING_OUTPUT_OR_STATUS")
     after = fixture_entries(work)
     need(set(after) == phases and after["stage"] == before["stage"],
          "REVIEW_DURABLE_OUTCOME_DIFFERENT_FROM_DISPLAY")
@@ -235,7 +248,8 @@ def verify(installed, scratch, candidate, bundle):
          json.loads(provenance)["candidate_commit"] == candidate and
          pin(provenance) == listing["SOURCE-PROVENANCE.json"], "REVIEW_INSTALL_RECORD_MISMATCH")
     files = ["preview/launch.py", "distillflow/handoff_review_cli.py", "distillflow/fixture_handoff.py",
-             "distillflow/workspace.py", "distillflow/state.py", "distillflow/channels.py"]
+             "distillflow/workspace.py", "distillflow/state.py", "distillflow/channels.py",
+             "distillflow/fixture_fallback.py", "distillflow/synthetic.py", "distillflow/intent.py"]
     for name in files:
         member = installed / name
         need(member.resolve(strict=True) == member and pin(member.read_bytes()) == listing[name],
@@ -402,6 +416,271 @@ def direct_cases(installed, root):
     return outcomes
 
 
+F_PRIMARY = "fixture-dst"
+F_ALT = "fixture-alt"
+F_CODE = "fixture_unavailable_before_effect"
+F_DISCLOSE = dict(synthetic_only=True, release=False, alternate="fixture-alt/fixture-gamma",
+                  operation="ALTERNATE_ECHO_ONCE", cost_units=0, outcome="no_effect",
+                  certainty="no_effect", code=F_CODE, retry_class="explicit_control_review")
+
+
+def history(work, count):
+    rows = fixture_entries(work, fallback=True)
+    need(set(rows) == set(F_STEPS[:count]), "REVIEW_FALLBACK_SEQUENCE")
+    stage = rows["stage"]
+    need(stage["profile"] == "W09-FIXED-FALLBACK/1" and stage["task_id"] == F_TASK
+         and stage["principal_id"] == OWNER and stage["project_id"] == PROJECT
+         and stage["source_artifact"] == ARTIFACT and stage["source_sha256"] == pin(PUBLIC)
+         and (stage["source_model"], stage["destination_model"], stage["alternate_model"])
+             == ("fixture-alpha", "fixture-beta", "fixture-gamma")
+         and len({stage[k + "_adapter"] for k in ("source", "destination", "alternate")}) == 3,
+         "REVIEW_FALLBACK_STAGE")
+    for index, (claim, adapter, phase, status, outcome) in enumerate((
+        ("claim", "destination", "no-effect", "NO_EFFECT", "no_effect"),
+        ("alternate-claim", "alternate", "result", "FIXTURE_CONTINUED", "fixture_success"),
+    )):
+        if claim not in rows:
+            break
+        item = rows[claim]
+        need(item["stage_sha256"] == pin(wire(stage))
+             and item["endpoint_sha256"] == stage[adapter + "_adapter"]
+             and re.fullmatch("[a-f0-9]{64}", item["consent_sha256"])
+             and (not index or item["consent_sha256"] != rows["claim"]["consent_sha256"]),
+             "REVIEW_FALLBACK_CONSENT")
+        if phase not in rows:
+            break
+        rec = rows[phase]
+        need(rec["claim_sha256"] == pin(wire(item)) and rec["stage_sha256"] == pin(wire(stage))
+             and rec["request_sha256"] == stage["destination_request"]
+             and rec["synthetic_only"] is True and rec["release"] is False
+             and rec["status"] == status and rec["outcome"] == outcome
+             and type(rec["cost_units"]) is int and rec["cost_units"] == 0
+             and re.fullmatch("fixture:receipt:[a-f0-9]{64}", rec["route_receipt"])
+             and re.fullmatch("[a-f0-9]{64}", rec["evaluation_sha256"]),
+             "REVIEW_FALLBACK_RECEIPT")
+    if count >= 3:
+        first = rows["no-effect"]
+        need(first["error"] == dict(code=F_CODE, retry_class="explicit_control_review",
+             certainty="no_effect", next_action="recheck_qualification_approval_and_budget",
+             evidence_ref=first["route_receipt"]), "REVIEW_FALLBACK_ERROR")
+    if count == 5:
+        result = rows["result"]
+        link = result["fallback"]
+        need(result["result_sha256"] == stage["intent_sha256"]
+             and result["facts_sha256"] == pin(wire(first))
+             and link["request_binding"] == stage["destination_request"]
+             and link["prior_channel"] == F_PRIMARY and link["requested_channel"] == F_ALT
+             and link["prior_receipt_ref"] == first["route_receipt"]
+             and link["next_receipt_ref"] == result["route_receipt"]
+             and link["prior_approval_ref"] != link["next_approval_ref"]
+             and link["trigger"] == F_CODE and link["disposition"] == "explicit_channel"
+             and link["prior_cost_units"] == link["added_cost_units"]
+                 == link["full_fixture_success_cost_units"] == 0, "REVIEW_FALLBACK_LINK")
+    return rows
+
+
+def challenge_for(row, rows, second=False):
+    shown = dict(row)
+    challenge = shown.pop("confirm", None)
+    step = "ALTERNATE" if second else "PRIMARY"
+    need(type(challenge) is str and re.fullmatch(
+         rf"CONFIRM {step} [a-f0-9]{{64}} [a-f0-9]{{64}}", challenge), "REVIEW_FALLBACK_CHALLENGE")
+    expected = dict(STAGE_FIELDS, task=F_TASK, alternate="fixture-alt/fixture-gamma",
+                    operation="PRIMARY_ONLY", request_sha256=rows["stage"]["destination_request"],
+                    stage_sha256=pin(wire(rows["stage"])))
+    del expected["next_step"]
+    if second:
+        expected.update(F_DISCLOSE, status="NO_EFFECT", facts_sha256=pin(wire(rows["no-effect"])))
+    need(wire(shown) == wire(expected), "REVIEW_FALLBACK_DISCLOSURE")
+    return challenge
+
+
+def no_reopen(launch, work, count):
+    rows = history(work, count)
+    for args in (("--fallback",), ()):
+        check = subprocess.run(app_args(launch, "handoff-review", "--work", work, *args),
+                               cwd=work.parent, input=b"CANCEL\n", capture_output=True,
+                               timeout=12, env=clean_environment(), check=False)
+        need(check.returncode == 2 and not check.stderr and exact(check.stdout)["status"] == "UNAVAILABLE"
+             and wire(history(work, count)) == wire(rows), "REVIEW_FALLBACK_REOPENED")
+
+
+def fallback_pipe(launch, root, case, prior=None):
+    work = root / case
+    command = app_args(launch, "handoff-review", "--work", work, "--fallback")
+    with live(command, root) as (child, events, diagnostics):
+        def receive():
+            line = events.get(timeout=15)
+            need(line is not None, "REVIEW_FALLBACK_MISSING_DISPLAY")
+            return exact(line)
+
+        def send(answer):
+            child.stdin.write(answer.encode("ascii") + b"\n")
+            child.stdin.flush()
+
+        prompt = receive()
+        before = history(work, 1)
+        primary = challenge_for(prompt, before)
+        send(primary + ("\n" + prior if case == "prefill" else ""))
+        summary = receive()
+        pending = history(work, 3)
+        need(wire(before["stage"]) == wire(pending["stage"])
+             and wire(summary) == wire(dict(F_DISCLOSE, status="PRIMARY_REVIEW",
+                                        facts_sha256=pin(wire(pending["no-effect"])))),
+             "REVIEW_FALLBACK_FACTS_BEFORE_SECOND")
+        alternate = challenge_for(receive(), pending, second=True)
+        need(primary.split()[-1] != alternate.split()[-1] and alternate != prior,
+             "REVIEW_FALLBACK_CHALLENGE_REUSED")
+        if case != "prefill":
+            need(wire(history(work, 3)) == wire(pending), "REVIEW_FALLBACK_PREMATURE_CLAIM")
+            send({"success": alternate, "cancel": "CANCEL", "first_again": primary}[case])
+        child.stdin.close()
+        terminal = receive()
+        if case == "success":
+            expect_result(terminal, "FIXTURE_CONTINUED", {"CONFIRMED_SYNTHETIC_FALLBACK"})
+        elif case == "cancel":
+            expect_result(terminal, "CANCELLED", {"NOT_CONFIRMED"})
+        else:
+            need(set(terminal) == TERMINAL_FIELDS and terminal["status"] in ("UNAVAILABLE", "HOLD_NO_REPLAY")
+                 and terminal["synthetic_only"] is True and terminal["release"] is False,
+                 "REVIEW_FALLBACK_STALE_ACCEPTED")
+        code = 0 if case in ("success", "cancel") else 2
+        need(events.get(timeout=5) is None and child.wait(timeout=5) == code
+             and diagnostics.get(timeout=5) == b"", "REVIEW_FALLBACK_CHILD_STATUS")
+    count = 5 if case == "success" else 3
+    final = history(work, count)
+    need(all(wire(final[k]) == wire(v) for k, v in pending.items()), "REVIEW_FALLBACK_HISTORY_CHANGED")
+    if case in ("success", "cancel"):
+        no_reopen(launch, work, count)
+    return alternate, final
+
+
+def observed_fallback(installed, root, case):
+    """Separate installed module run. Observe actual W05 results; never replace a successful call."""
+    # Loaded by direct_cases above from the verified install, not the checkout.
+    from distillflow import channels, handoff_review_cli as ui, state, fixture_fallback
+    for module in (channels, ui, state, fixture_fallback):
+        member = installed / "distillflow" / (module.__name__.split(".")[-1] + ".py")
+        need(Path(module.__file__).resolve(strict=True) == member, "REVIEW_FALLBACK_MODULE")
+
+    work = root / ("observe-" + case)
+    clock, submit = ui._now, state.State.submit
+    primary, alternate = channels.SyntheticRoute.evaluate, channels.SyntheticRoute.fallback
+    evaluate, echo = channels.SyntheticEndpoint._evaluate, channels.EchoFixture.echo
+    emitted, reads, calls, endpoints, echoes, injections = [], [], [], [], [], []
+
+    def read(wait):
+        need(0 < wait <= 30 and len(reads) <= 1, "REVIEW_FALLBACK_WAIT")
+        second = bool(reads)
+        rows = history(work, 3 if second else 1)
+        reply = challenge_for(emitted[-1], rows, second)
+        reads.append(reply)
+        return reply.encode("ascii")
+
+    def invoke(route, method, *args, **kwargs):
+        index = 0 if method is primary else 1
+        # External read before W05: the corresponding claim already committed.
+        history(work, 2 + 2 * index)
+        calls.append((route, index, len(reads), kwargs.get("channel_id")))
+        return method(route, *args, **kwargs)
+
+    def endpoint(self, *a, **kw):
+        endpoints.append((self.capability.channel_id, self.available, self.fixture_outcome))
+        return evaluate(self, *a, **kw)
+
+    def actual_echo(self, *a, **kw):
+        echoes.append(len(endpoints))
+        return echo(self, *a, **kw)
+
+    def committed(store, actor, command, **kwargs):
+        out = submit(store, actor, command, **kwargs)
+        if command.command_id.endswith(":alternate-claim") and case in ("late", "revoked", "interrupt"):
+            injections.append(case)
+            if case == "revoked":
+                store.authority.set_grant(actor, read=False, write=False)
+            if case == "interrupt":
+                raise OSError("synthetic interruption after committed claim")
+        if command.command_id.endswith(":result") and case == "lost_ack":
+            injections.append(case)
+            raise OSError("synthetic lost result acknowledgment")
+        return out
+
+    with ExitStack() as scope:
+        for obj, name, fn in (
+            (ui, "_emit", lambda row: emitted.append(dict(row))), (ui, "_read_line", read),
+            (ui, "_now", lambda: clock() + (3600 if injections == ["late"] else 0)),
+            (state.State, "submit", committed),
+            (channels.SyntheticRoute, "evaluate", lambda s, *a, **kw: invoke(s, primary, *a, **kw)),
+            (channels.SyntheticRoute, "fallback", lambda s, *a, **kw: invoke(s, alternate, *a, **kw)),
+            (channels.SyntheticEndpoint, "_evaluate", endpoint), (channels.EchoFixture, "echo", actual_echo),
+        ):
+            scope.enter_context(patch.object(obj, name, new=fn))
+        rc = ui.main(["--work", str(work), "--fallback"], installed_root=installed)
+    reached = case in ("success", "lost_ack")
+    n = 2 if reached else 1
+    need(len(reads) == 2 and len(emitted) == 4 and injections == ([] if case == "success" else [case])
+         and [c[1:] for c in calls] == [(0, 1, F_PRIMARY), (1, 2, F_ALT)][:n]
+         and calls[0][0] is calls[-1][0] and endpoints == [
+             (F_PRIMARY, True, "unavailable_before_effect"), (F_ALT, True, "echo")][:n]
+         and echoes == ([2] if reached else []), "REVIEW_FALLBACK_CALL_COUNTS")
+    route = calls[0][0]
+    rows = history(work, 5 if reached else 4)
+    first, second = route._initial, route._fallback
+    need(first.receipt.result is None and first.receipt.outcome == "no_effect"
+         and first.receipt.attempt_cost_units == 0 and asdict(first.receipt.error) == rows["no-effect"]["error"]
+         and (second is not None) == reached, "REVIEW_FALLBACK_PRIMARY")
+    for item, phase, claim in ((first, "no-effect", "claim"), (second, "result", "alternate-claim"))[:n]:
+        receipt, approval = item.receipt, item.decision.approval
+        need(pin(wire(asdict(item))) == rows[phase]["evaluation_sha256"]
+             and receipt.receipt_ref == rows[phase]["route_receipt"]
+             and receipt.decision_ref == item.decision.reference()
+             and receipt.request_binding == route._request.binding() == approval.request_binding
+             and receipt.approval_ref == approval.approval_ref
+             and approval.adapter_bindings == (receipt.capability.binding(),)
+             and pin(wire(asdict(approval))) == rows[claim]["approval_sha256"]
+             and approval.limit_units == route._request.budget_units == 0, "REVIEW_FALLBACK_EXACT_EVALUATION")
+    if reached:
+        need(second.receipt.result.text == route._request.fixture.text
+             and second.receipt.result.fixture_id == F_TASK
+             and pin(second.receipt.result.text.encode("utf-8")) == rows["result"]["result_sha256"]
+             and asdict(second.fallback) == rows["result"]["fallback"], "REVIEW_FALLBACK_ECHO")
+    if case == "success":
+        need(rc == 0, "REVIEW_FALLBACK_EXIT")
+        expect_result(emitted[-1], "FIXTURE_CONTINUED", {"CONFIRMED_SYNTHETIC_FALLBACK"})
+    else:
+        need(rc == 2 and emitted[-1]["status"] in ("UNAVAILABLE", "HOLD_NO_REPLAY", "UNKNOWN")
+             and emitted[-1]["release"] is False and emitted[-1]["synthetic_only"] is True,
+             "REVIEW_FALLBACK_UNCERTAIN_SUCCESS")
+        if case == "lost_ack":
+            expect_result(emitted[-1], "UNKNOWN", {"CONTINUATION_UNCONFIRMED"})
+        if case in ("interrupt", "lost_ack"):
+            no_reopen(installed / "preview" / "launch.py", work, len(rows))
+    return dict(status=emitted[-1]["status"], primary_calls=len(calls[:1]),
+                alternate_calls=len(calls[1:]), echoes=len(echoes), result_rows=int("result" in rows))
+
+
+def fallback_cases(installed, scratch):
+    launch = installed / "preview" / "launch.py"
+    with TemporaryDirectory(prefix="f028-", dir=scratch) as tmp:
+        root = Path(tmp).resolve()
+        prior, rows = fallback_pipe(launch, root, "success")
+        for case in ("cancel", "first_again", "prefill"):
+            fallback_pipe(launch, root, case, prior)
+        unused = root / "unused"
+        bad = subprocess.run(app_args(launch, "handoff-review", "--work", unused, "--fallback", "--fallback"),
+                             cwd=root, input=b"CANCEL\n", capture_output=True, env=clean_environment(), timeout=12)
+        need(bad.returncode != 0 and not unused.exists(), "REVIEW_FALLBACK_DUPLICATE_FLAG")
+        counters = {case: observed_fallback(installed, root, case)
+                    for case in ("success", "late", "revoked", "interrupt", "lost_ack")}
+        return dict(status="INSTALLED_W09_BOUNDED_FALLBACK_PASS",
+                    actual_pipe=["two_fresh_confirmations", "second_cancel", "first_again_denied",
+                                 "prefilled_old_alternate_denied", "duplicate_flag_denied"],
+                    actual_pipe_retained_phase_sha256={p: pin(wire(rows[p])) for p in F_STEPS},
+                    actual_pipe_first_code=rows["no-effect"]["error"]["code"],
+                    installed_module_counters_and_faults=counters, retained_directory_reexecution=False,
+                    synthetic_only=True, release=False, formal_acceptance=False, w04_settlement="not_proven")
+
+
 def main(installed, scratch, candidate, bundle):
     installed, scratch = verify(installed,scratch,candidate,bundle)
     old, faults = new_installed_fixtures(installed,scratch)
@@ -414,6 +693,7 @@ def main(installed, scratch, candidate, bundle):
             "actual_new_process_inputs":["CANCEL","EOF","open_pipe_real_timeout","generic_yes","stale","non_ascii",
                                          "oversized","exact_CRLF_after_display"],
             "installed_fixture_internal_counter_and_fault_cases":faults,
+            "fallback":fallback_cases(installed, scratch),
             "durable_setup_writes_observed":True,
             "system_process_telemetry":"not_measured", "cross_process_authority":False,
             "formal_acceptance":False,"owner_machine":"not_run","release":False}
