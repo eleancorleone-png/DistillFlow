@@ -1,0 +1,165 @@
+{
+  "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+  "status": "INSTALLED_W13_VERIFIED_OUTCOME_SHADOW_COMPARISON_VERIFIED",
+  "product_commit": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+  "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
+  "checkpoint": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
+  "receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
+  "scope": "same-live Windows ordinary verified synthetic first result drives versioned nonexecuting contrast only; stable plan unchanged",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "execution_prompt_archive": "b821a2d4126cf35b4c43777c10150156c92250d3",
+  "previous_fixed_engineering": "f51885f3128e1285f5a4b584535e1afd24f39a3e",
+  "product": {
+    "label": "distillflow-personal-cloud@0.35.0",
+    "sha256": "f1623df3a8437cecb4cce26ba5a22ec8aa870e6dd44d39cf8e7610b39f42224a",
+    "bytes": 841862,
+    "payload_files": 81
+  },
+  "implementation": {
+    "entry": "workspace --half --shadow",
+    "rule_scope": "observe only",
+    "stable_bytes_unchanged": true,
+    "matched_input": 4,
+    "observed": 2,
+    "nonmatching_input": 6,
+    "ignored_no_change": true,
+    "second_execution": false,
+    "policy_or_approval_mutation": false
+  },
+  "actions": {
+    "run": 50088767121,
+    "all5": true,
+    "win_reg": {
+      "job": 154428990762,
+      "passed": 641
+    },
+    "linux_reg": {
+      "job": 154428991334,
+      "passed": 488,
+      "skipped": 153
+    },
+    "linux_package": {
+      "job": 154428991486,
+      "nonroot": true,
+      "shadow_interface_unavailable": true
+    },
+    "windows_package": {
+      "job": 154429791289,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "shadow": {
+        "approval_source": "CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY",
+        "baseline": {
+          "case_count": 2,
+          "failed": 1,
+          "passed": 1,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 2,
+              "passed": false
+            }
+          ],
+          "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+          "status": "FAIL"
+        },
+        "candidate": {
+          "case_count": 2,
+          "failed": 0,
+          "passed": 2,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 3,
+              "passed": true
+            }
+          ],
+          "source_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+          "status": "PASS"
+        },
+        "candidate_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+        "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+        "distinct_stage_nonces": 2,
+        "edit_intent_sha256": "b42adbd959af36e86cffcc98f1e01a49e9c1e16c5b8bc160e7bb1c2c9a89db1e",
+        "empty_inputs_typed_separately": true,
+        "exact_request_and_diff_on_both_screens": true,
+        "file_receipt_sha256": "aee021f53c65c5928621de313109dfc0384c208c4ba2150d103db55f8d624b79",
+        "formal_acceptance": false,
+        "intent_sha256": "79f3d2d0454a6b70ae6ad318d984abb44db540021df838ce92731685d060abda",
+        "journal_sha256": "19d907ca1f9c797adb94a27aa3c99d853b4cf7bb3db86147712a2f16ff05eac7",
+        "manifest_sha256": "adff24aec383daa6697fb9ad8c56264a311a5c1aa4bd09250c250fc4aed576ec",
+        "matched_input": 4,
+        "no_persistent_change_observed": true,
+        "no_result_by_default": true,
+        "nonmatching_input": 6,
+        "policy_sha256": "9c2106ed8cbc4fd5fe3c5631918da6fc6c359e4a1f6b2dce7f8ca38a4573c27b",
+        "read_only_installed_status": "VERIFIED",
+        "release": false,
+        "request_sha256": "c57eaa462e2d0757f94f3e3031aa3ea5f9380d6cf2705c4c3e9055e4e236f44a",
+        "second_execution_not_offered": true,
+        "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+        "stable_byte_identity": true,
+        "stable_sha256": "e3c865c64984be68b7839d72593d0d324fc4decc699046d120a952c5d599907a",
+        "status": "INSTALLED_W13_SHADOW_PASS",
+        "visible_verdict": true
+      },
+      "cleanup_failures": []
+    },
+    "existing_portable_receipt": {
+      "job": 154435831179,
+      "success": true
+    },
+    "prior_failure": {
+      "run": 50086398979,
+      "job": 154421437858,
+      "phase": "SHADOW_COMPARISON",
+      "reason": "WORKSPACE_SHADOW_COMPARISON_NAMEERROR",
+      "correction": "import json in witness only"
+    }
+  },
+  "evidence_boundary": {
+    "formal_acceptance": false,
+    "actual_provider": false,
+    "repeated_application": false,
+    "physical_io": "not_measured",
+    "owner_pc": "not_run"
+  },
+  "clause_A": {
+    "self_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "independent_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false
+  }
+}

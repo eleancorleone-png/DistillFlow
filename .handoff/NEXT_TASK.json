@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
-  "status": "INSTALLED_ISOLATED_PROPOSAL_REVIEW_COPY_VERIFIED",
+  "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+  "status": "INSTALLED_W13_VERIFIED_OUTCOME_SHADOW_COMPARISON_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
-    "status": "INSTALLED_ISOLATED_PROPOSAL_REVIEW_COPY_VERIFIED",
-    "product_commit": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
-    "product_branch": "work/w06-isolated-selected-proposal-review-copy-039",
-    "checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
-    "scope": "Windows ordinary explicit confirmation, exact private nonexecuting review copy; Linux write refused",
+    "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+    "status": "INSTALLED_W13_VERIFIED_OUTCOME_SHADOW_COMPARISON_VERIFIED",
+    "product_commit": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
+    "checkpoint": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
+    "scope": "same-live Windows ordinary verified synthetic first result drives versioned nonexecuting contrast only; stable plan unchanged",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "040 已独立复审：用已核验的结果做影子对照；实际计划不改，不应用或执行。",
+  "recommended_next": "040 已验证同次结果驱动非执行影子比较，实际计划未改；按 C 选择下一个实质能力。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,13 +388,8 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/continuation-receipt.json",
-    "product_base": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
-    "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
-    "scope": "only observe-only non-executing fixed-version W13 shadow contrast from same verified synthetic result, stable plan unchanged",
+    "task_id": null,
+    "status": "prompt_draft_pending",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -412,13 +407,8 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/continuation-receipt.json",
-    "product_base": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
-    "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
-    "scope": "only observe-only non-executing fixed-version W13 shadow contrast from same verified synthetic result, stable plan unchanged",
+    "task_id": null,
+    "status": "prompt_draft_pending",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -840,6 +830,19 @@
     "checkpoint": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
     "receipt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
     "scope": "public nonpreset selected inputs, Windows/Linux static review of exact byte range within one function; no execution/apply/authority",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_verified_outcome_shadow_040": {
+    "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+    "status": "INSTALLED_ISOLATED_PROPOSAL_REVIEW_COPY_VERIFIED",
+    "product_commit": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
+    "product_branch": "work/w06-isolated-selected-proposal-review-copy-039",
+    "checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+    "scope": "Windows ordinary explicit confirmation, exact private nonexecuting review copy; Linux write refused",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
