@@ -1,0 +1,126 @@
+{
+  "task_id": "DF6-W14-OFFLINE-KIT-FIRST-PLAN-019",
+  "status": "OFFLINE_KIT_CURRENT_CANDIDATE_FIRST_PLAN_VERIFIED",
+  "product_commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+  "product_branch": "work/w09-handoff-commit-consistency-018",
+  "kit_tooling_commit": "34947ac876100fa2a86abc3b5ae93d0cb9677ca3",
+  "kit_tooling_branch": "work/w14-offline-kit-first-plan-019",
+  "candidate": {
+    "commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+    "version": "0.16.0",
+    "inner_sha256": "0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4",
+    "inner_payload_files": 66,
+    "inner_bytes": 609497,
+    "outer_sha256": "0020e2aa9a7965596508c1b88869746884792d9b5db2ea0b488ad2fc28212aa7",
+    "outer_bytes": 632864,
+    "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "shipped_installer_blob": "024e02d6a50a38060976c290c11bd53efddc83fe",
+    "release": false,
+    "persistent_download": "not_published"
+  },
+  "work": {
+    "scope": "existing four-file 011 install kit rebound to fixed verified 018; ordinary Windows first fixed public two-snapshot plan only",
+    "old_011_inner": "56064c07f3c3b056b1347db2f7d0988b3a58d03f @0.9.0",
+    "actual_reuse": [
+      "011 exact builder/installer/offline native gate and ordinary Windows credentialed kit",
+      "018 inner archive exactly unchanged (including public 016 plan)",
+      "existing doctor source manifest verification",
+      "first native 016 argv using exact FILE + catalogue + R36 + isolated fixed plan, never executing plan"
+    ]
+  },
+  "verification": {
+    "run": 49944087609,
+    "attempt": 1,
+    "jobs": [
+      153939266316,
+      153939394316
+    ],
+    "linux_targeted_unit_pass": 4,
+    "linux_native_windows_first_plan": "SKIPPED_LINUX",
+    "linux_native_wrong_inner_or_installer_pre_python": true,
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "windows_first_plan": {
+      "approved_file_snapshots": 2,
+      "bundle_sha256": "0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4",
+      "candidate_commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+      "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+      "distinct_operation_digest_values_verified": true,
+      "first_plan_scope": "same_ordinary_kit_install_before_cleanup",
+      "fixture_sha256": "8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483",
+      "formal_acceptance": false,
+      "intent_sha256": "64f8e60286bcbece52bbd1aa582d75639a14402f295c0a7ad4ed0f678c4936ee",
+      "launcher_verbs_exercised": [
+        "prepare",
+        "preview",
+        "fixture-plan"
+      ],
+      "manifest_sha256": "a348cd88a442a28dea37fede1ba7f5796225dedec76f08151357a3cf39d92d90",
+      "native_file_receipt_sha256": {
+        "half_context.py": "346b0fb319541abc3379c14d1a28a33c4aeea8fa536a2d7e60cce8459315d65c",
+        "logic.py": "af67a607ba9cda40f3a460a222d6464c61dad1229fb6b4d5a9c534f3b7bbfa7e"
+      },
+      "negative_cases": [
+        "missing_dependency_path",
+        "missing_dependency_approval",
+        "single_snapshot_as_pair",
+        "wrong_preview_pin",
+        "changed_preview_with_new_pins"
+      ],
+      "no_observed_transactions_or_source_writes": true,
+      "one_required_dependency_occurrence": true,
+      "only_prepare_stage_created_observed_file_audit_records": true,
+      "owner_machine": "not_run",
+      "package_label": "distillflow-personal-cloud@0.16.0",
+      "preview_sha256": "b5b0f6f0c5ba3f6d62b82f7af8c75029ae7e6aefd071926ff0b7e548ef10d7f5",
+      "primary_only_target": true,
+      "release": false,
+      "request_sha256": "665b42f7e738b947a50642559392987c5602a23efafb5b9704246656f1d70fcb",
+      "status": "INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS"
+    },
+    "windows_native_wrong_inner_or_installer_pre_python": true,
+    "cleanup": [],
+    "inner_full_regression_reference": 49942230076,
+    "inner_full_regression_not_rerun_on_kit": true,
+    "earlier_runs": [
+      {
+        "run": 49943741843,
+        "result": "Linux KeyError package_id; Windows skipped"
+      },
+      {
+        "run": 49943850594,
+        "result": "Linux kit passed; Windows wrapper OFFLINE_INSTALL_KIT_FAILED; malformed PowerShell identified by fixed source review, log did not show parse exception"
+      }
+    ]
+  },
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "formal_W07_acceptance_delta": 0,
+  "stage_seven": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      7,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "trend": "019 kit witness initial quality and efficiency reduced, prior 017/018 efficiency 8; no sustained global decline"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
