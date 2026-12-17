@@ -141,3 +141,20 @@ class SelectedPriorFixtureAdvice(unittest.TestCase):
             self.assertEqual(launch.main(argv), 2)
             run.assert_not_called()
         self.assertEqual(json.loads(err.getvalue()), {"status": "HOLD", "reason": "ARGUMENTS", "release": False})
+
+
+
+    def test_parent_selector_in_command_position_never_echoes_value(self):
+        here = Path(__file__).resolve()
+        file = here.parents[1] / "preview" / "launch.py"
+        spec = importlib.util.spec_from_file_location("test_fixture_advice_misplaced", file)
+        launch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(launch)
+        for argv in (["--prior-transaction-id", "PRIVATE_VALUE", "fixture-plan"],
+                     ["--prior-transaction-id=PRIVATE_VALUE", "fixture-plan"],
+                     ["not-a-verb", "--prior-intent-sha256", "PRIVATE_VALUE"]):
+            err = io.StringIO()
+            with self.subTest(argv=argv), redirect_stderr(err), patch.object(launch.subprocess, "run") as run:
+                self.assertEqual(launch.main(argv), 2)
+                run.assert_not_called()
+            self.assertEqual(json.loads(err.getvalue()), {"status": "HOLD", "reason": "ARGUMENTS", "release": False})

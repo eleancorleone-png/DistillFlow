@@ -228,7 +228,7 @@ def main(argv=None):
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
     redact_advice = bool(raw and (raw[0] == "fixture-plan" or
-                         any(token.startswith("--prior-") for token in raw[1:])))
+                         any(token.startswith("--prior-") for token in raw)))
     factory = _FixtureAdviceParser if redact_advice else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)

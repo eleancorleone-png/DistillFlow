@@ -524,9 +524,15 @@ def _selected_prior_advice(stage, launcher, root, place, originals, transactions
         compare("dangling_reparse_at_new_id", a_new + choose_new)
     finally:
         occupied.rmdir()
-    compare("selector_unavailable_on_status",
-            ("--root", str(transactions), "--transaction-id", "trial-new",
-             "--intent-sha256", new_pin) + choose_new, action="fixture-status")
+    for unsupported in ("fixture-status", "fixture-recover"):
+        compare("selector_unavailable_on_" + unsupported,
+                ("--root", str(transactions), "--transaction-id", "trial-new",
+                 "--intent-sha256", new_pin) + choose_new, action=unsupported)
+    existing_plan = compare("prior_execute_negative_seed", a_new, expected="ordinary")
+    compare("selector_unavailable_on_execute",
+            a_new + ("--approve-apply", existing_plan["apply_sha256"],
+                     "--approve-test", existing_plan["test_sha256"]) + choose_new,
+            action="fixture-execute")
 
     prior = transactions / "tx-trial-new"
     compare("prior_native_busy", a_new + choose_new, busy=prior)
