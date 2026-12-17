@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "035 已验证真实退出后跨系统单件只读交接；按 C 独立选择下一实际能力、归档回读后才开始。",
+  "recommended_next": "036 已独立复审：先在云端验证 0.31.0 外套件的离线安装和首个可留结果；公开 ZIP 及真实下载单独待授权。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_ZERO_COST_CANDIDATE_PREVALIDATION_ONLY",
+    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "tool_branch": "work/w14-checkout-free-candidate-first-result-036",
+    "scope": "current 0.31.0 kit prevalidation, independent twin hosted build and empty-area first use; public candidate bytes and delivery remain HOLD pending exact Owner authorization",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -408,9 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_ZERO_COST_CANDIDATE_PREVALIDATION_ONLY",
+    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "tool_branch": "work/w14-checkout-free-candidate-first-result-036",
+    "scope": "current 0.31.0 kit prevalidation, independent twin hosted build and empty-area first use; public candidate bytes and delivery remain HOLD pending exact Owner authorization",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
