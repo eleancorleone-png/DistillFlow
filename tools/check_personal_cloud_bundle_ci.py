@@ -247,12 +247,12 @@ finally:
                        "--sha256", "0"*64],)
         if panel_check == "47":
             for prefix in ([], ["-c", audit]):
-                first = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher,
+                first_task_proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher,
                                         "first-task", "--workdir", str(cwd)],
                                        cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15,
                                        capture_output=True)
-                need(first.returncode == 2 and not first.stdout and
-                     first.stderr.strip() == b"FIRST_TASK_WORKDIR_HOLD" and not list(cwd.iterdir()),
+                need(first_task_proc.returncode == 2 and not first_task_proc.stdout and
+                     first_task_proc.stderr.strip() == b"FIRST_TASK_WORKDIR_HOLD" and not list(cwd.iterdir()),
                      "Linux installed first task launched or changed directory")
             print(json.dumps({"status":"LINUX_INSTALLED_FIRST_TASK_REFUSED_047",
                               "nonroot":os.geteuid() != 0, "observed_bind_or_spawn":0,
