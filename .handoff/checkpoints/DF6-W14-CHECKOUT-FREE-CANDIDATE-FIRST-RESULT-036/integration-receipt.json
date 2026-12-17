@@ -1,0 +1,217 @@
+{
+  "task_id": "DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036",
+  "status": "W14_OFFLINE_KIT_PREVALIDATION_VERIFIED_PUBLIC_DELIVERY_HOLD",
+  "execution_prompt_archive": "12a700e31a63c8f5661310567a16169e56a6d26e",
+  "previous_fixed_engineering": "4a5271c07fd2b3c76719c196f5872d7806030d90",
+  "product": {
+    "commit": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "label": "distillflow-personal-cloud@0.31.0",
+    "sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+    "bytes": 796816,
+    "payload_files": 77
+  },
+  "tooling": {
+    "commit": "36388bd376ca567066f8837a061c1a68df7aca85",
+    "branch": "work/w14-checkout-free-candidate-first-result-036"
+  },
+  "kit": {
+    "outer_sha256": "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005",
+    "bytes": 821387,
+    "git_blob_calculated_not_published": "153afd38aa0bc267715597ab281161435d843a35",
+    "members": [
+      "INSTALL.md",
+      "bundle_installer.py",
+      "distillflow-product.zip",
+      "kit-manifest.json"
+    ],
+    "installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "guide_sha256": "dbf52b771f1e72f904354b354ffce635a8bb24f3811509d9ea3fff33bff838a4",
+    "windows_rebuilt_twice": true,
+    "linux_rebuilt_twice": true,
+    "independent_local_outer_match": true,
+    "actual_same_remote_archive_download": false,
+    "public_binary": false,
+    "workflow_artifact_usage": false
+  },
+  "actions": {
+    "run": 49991309186,
+    "attempt": 1,
+    "old019_jobs_skipped": 2,
+    "windows": {
+      "job": 154095370528,
+      "prebuilt_ordinary": true,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "install": {
+        "candidate_commit": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+        "first_result_scope": "same_ordinary_prebuilt_kit_install_before_cleanup",
+        "formal_acceptance": false,
+        "inner_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+        "local_doctor": "INSTALLED_SOURCE_CONSISTENT",
+        "ordinary_no_checkout_or_git_path": true,
+        "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+        "outer_check": "native_Get-FileHash_before_archive_open_or_python",
+        "outer_sha256": "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005",
+        "owner_machine": "not_run",
+        "platform": "windows",
+        "same_version_no_overwrite": true,
+        "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+        "shipped_installer_used": true,
+        "status": "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
+        "wrong_inner_or_installer_pin_blocked_at_native_gate": true,
+        "wrong_pin_and_altered_zip_blocked_before_extract": true
+      },
+      "first_result": {
+        "after_stop_exit": true,
+        "approval_source": "CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY",
+        "authorized_dispatch": false,
+        "baseline": {
+          "case_count": 2,
+          "failed": 1,
+          "passed": 1,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 2,
+              "passed": false
+            }
+          ],
+          "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+          "status": "FAIL"
+        },
+        "browser_stop_between_approvals_no_transaction": true,
+        "bytes_received": 1799,
+        "candidate": {
+          "case_count": 2,
+          "failed": 0,
+          "passed": 2,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 3,
+              "passed": true
+            }
+          ],
+          "source_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+          "status": "PASS"
+        },
+        "candidate_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+        "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+        "distinct_stage_nonces": 2,
+        "edit_intent_sha256": "69ff579b1a61e1490625265ccfc4c2d11d10fe1570a87adce1b86c8e90fdafd2",
+        "empty_inputs_typed_separately": true,
+        "exact_request_and_diff_on_both_screens": true,
+        "file_receipt_sha256": "8be14e0cc9b0f87a0c07ff7148adf57eb6dcf1aa70029c267c6990fc07f0df97",
+        "formal_acceptance": false,
+        "intent_sha256": "fcfda523aabbcfffdc06de14495a15c0ae3e6b77c28129c791ebaf781020bb0d",
+        "journal_sha256": "c03103f2ed43075c843e3ab8e64ee3fb748eb292a8769f0a0ca2ca19fdf4c7f0",
+        "manifest_sha256": "9841204bb4cd93ca69034326fcbf90dbd406fa186983d37964b38e8cc939ad63",
+        "modified_input_rejected": true,
+        "no_result_after_cancel": true,
+        "origin": "UNVERIFIED",
+        "original_path_absent": true,
+        "pin": "MATCH",
+        "policy_sha256": "9c2106ed8cbc4fd5fe3c5631918da6fc6c359e4a1f6b2dce7f8ca38a4573c27b",
+        "read_only_installed_status": "VERIFIED",
+        "release": false,
+        "request_sha256": "c57eaa462e2d0757f94f3e3031aa3ea5f9380d6cf2705c4c3e9055e4e236f44a",
+        "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+        "same_run_status_matched": true,
+        "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+        "status": "INSTALLED_WINDOWS_TASK_RESULT_PASS",
+        "visible_verdict": true,
+        "wrong_pin_rejected": true
+      }
+    },
+    "linux": {
+      "job": 154096311114,
+      "nonroot": true,
+      "kit_tests_passed": 4,
+      "same_kit_install_doctor": true,
+      "outer_extra_duplicate_members_denied": true,
+      "consumed_windows_same_run": {
+        "bundle_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+        "bytes_received": 1799,
+        "formal_acceptance": false,
+        "linux_ui": false,
+        "modified_input_rejected": true,
+        "nonroot": true,
+        "origin": "UNVERIFIED",
+        "pin": "MATCH",
+        "reader_uses_existing_offline_kit_install": true,
+        "release": false,
+        "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+        "same_run_windows_relay": true,
+        "status": "INSTALLED_LINUX_036_RESULT_READ_PASS",
+        "wrong_pin_rejected": true
+      }
+    },
+    "prior_failures": [
+      {
+        "run": 49990967164,
+        "tool_commit": "f5bf15cd282b4f38d0ca76fe4271c2b359a699a1",
+        "windows_phase": "stage-native-pinned-existing-kit",
+        "linux_scope": "fixed_kit_036_build"
+      },
+      {
+        "run": 49991193324,
+        "tool_commit": "1c5cfda06fbcbdb229698f472a523bec4746c6d9",
+        "windows_phase": "stage-native-pinned-existing-kit",
+        "linux_scope": "fixed_kit_036_build",
+        "change": "add dispatch gate for public original repo/push/fixed branch"
+      }
+    ],
+    "correction": "check actual source directory absent instead of known empty default workspace; leave .git guard; shift the Linux pins JSON out of the required empty production output"
+  },
+  "delivery": {
+    "status": "HOLD_AWAITING_EXPLICIT_OWNER_PERMISSION",
+    "minimum_scope": "single exact verified zip in separate public ordinary Git branch; scope for actual relay channel specified separately; no main/Release/account changes",
+    "new_costs_not_authorized": true,
+    "actions_storage_quota_unverified": true,
+    "dedicated_branch_created": false,
+    "no_claim_of_user_download": true,
+    "future_requires": "authorized transfer and actual Windows/Linux download from fixed URL, byte pins and consumer validation"
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "self_scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false,
+    "actual_model_configuration": "unverified"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "stage7_authorized": false,
+  "automatic_transition": false
+}
