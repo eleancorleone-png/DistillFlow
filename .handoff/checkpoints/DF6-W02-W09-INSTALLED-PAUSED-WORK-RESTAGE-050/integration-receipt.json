@@ -1,0 +1,70 @@
+{
+  "task_id": "DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050",
+  "status": "INSTALLED_FIXED_PAUSED_WORK_RESTAGE_VERIFIED",
+  "product_commit": "408665423796265a119d6c90e4ff98cd5db69e7e",
+  "receipt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/integration-receipt.json",
+  "scope": "one fixed public 048 literal consumed across processes into new independent W02/W09 paused task; no old state or authority, no dispatch or general import",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w02-w09-installed-paused-work-restage-050",
+  "product_base": "b9286e73afb2e8d612f4e7a34cd58cba9e6a61e1",
+  "reviewed_execution_prompt": "972b16c7bb85ebfce8a65d5bf3cbacfd5e0516fe",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.43.0",
+    "sha256": "92b26e3f52cf7c42f7c7be022f7b6cfbd8e3504dddb7236608f8e501c1e00df8",
+    "bytes": 927051,
+    "files": 82,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50140829300,
+    "windows_install_job": 154614051833,
+    "linux_install_job": 154612510296,
+    "windows_regression": {
+      "job": 154612511372,
+      "pass": 670
+    },
+    "linux_regression": {
+      "job": 154612510886,
+      "passed": 517,
+      "platform_skipped": 153
+    },
+    "legacy_linux_result": 154623874574,
+    "initial_red_run": 50140312572,
+    "initial_failure": "test literal str vs raw SQLite bytes; installed jobs passed",
+    "installed_negative_count": 20,
+    "windows_target_identity": "held directory blocked replacement",
+    "linux_target_identity": "actual swapped synthetic directory detected after answer",
+    "previous_candidate_sentinels": "043–049 maintained"
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS fixed scope / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "formal_acceptance_delta": 0,
+  "original_pc_used": false,
+  "new_runtime_authority": false
+}
