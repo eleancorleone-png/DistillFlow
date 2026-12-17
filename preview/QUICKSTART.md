@@ -458,3 +458,23 @@ handoff; it cannot dispatch, resume, or grant writer access. After the command
 exits the file remains local, but DistillFlow does not recover its live read
 authorization from disk. It is not an export or an encrypted file. Declining
 leaves the initialized sample without the recovered copy.
+
+
+### Prepare a new paused sample from a recovered result (050)
+
+After `handoff-restore-preview` exits, use only its single successful
+`RECOVERED_SNAPSHOT` JSON line, not the confirmation prompt. Keep its exact
+bytes including the trailing LF or CRLF, and use a separately obtained SHA-256
+for those bytes. An edited or reserialized line is not the same input.
+
+```text
+python -I -B -S <installed-launch.py> handoff-restage --snapshot <absolute-result-file> --sha256 <64-lowercase-hex> --workdir <absolute-empty-private-directory>
+```
+
+The installed command accepts only the fixed public synthetic result. Review the
+original text it displays, then enter the fresh confirmation or cancel. A successful
+run creates a new paused fixture in the selected directory at
+`restaged-task/fixture.sqlite`; it does not open any previous database, continue
+an old task, inherit permissions, or dispatch anything. Matching the digest does
+not authenticate who produced the saved line. Use a different explicitly chosen
+empty private directory rather than reusing a previous run's directory.

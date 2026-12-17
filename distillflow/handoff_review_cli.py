@@ -522,3 +522,165 @@ def restore_main(raw, *, installed_root, recheck):
     except (OSError, ValueError):
         return 2
     return 0 if result["status"] == "RECOVERED_SNAPSHOT" else 2
+
+
+_RESTAGE_DIR = "restaged-task"
+_RESTAGE_ROLE = _RESTAGE_DIR + "/fixture.sqlite"
+_RESTAGE_ARTIFACT = "fixture-restaged-original"
+_RESTAGE_MAX = 8192
+_RESTAGE_BASE = dict(synthetic_only=True, dispatch=False, release=False,
+                     execution_eligible=False)
+
+
+def _restage_digest(pin):
+    return (type(pin) is str and len(pin) == 64
+            and all(c in "0123456789abcdef" for c in pin))
+
+
+def _restage_pairs(items):
+    obj = {}
+    for key, value in items:
+        _restore_need(key not in obj)
+        obj[key] = value
+    return obj
+
+
+def _restage_constant(_):
+    raise ValueError("restage JSON")
+
+
+def _restage_original(raw, expected):
+    _restore_need(type(raw) is bytes and 0 < len(raw) <= _RESTAGE_MAX
+                  and _restage_digest(expected)
+                  and hmac.compare_digest(digest(raw), expected))
+    ending = b"\r\n" if raw.endswith(b"\r\n") else b"\n"
+    _restore_need(raw.endswith(ending))
+    body = raw[:-len(ending)]
+    _restore_need(b"\n" not in body and b"\r" not in body and body.isascii())
+    obj = json.loads(body.decode("ascii"), object_pairs_hook=_restage_pairs,
+                     parse_constant=_restage_constant)
+    _restore_need(type(obj) is dict and body ==
+                  json.dumps(obj, sort_keys=True, allow_nan=False).encode("ascii"))
+    expected_fixed = dict(_RESTAGE_BASE, task=_TASK, source_role=_RESTORE_SOURCE,
+                          recovery_role=_RESTORE_COPY, status="RECOVERED_SNAPSHOT",
+                          snapshot_status="SUSPENDED_HISTORY_ONLY")
+    _restore_need(set(obj) == set(expected_fixed) |
+                  {"backup_sha256", "stage_sha256", "task_original"})
+    for key, value in expected_fixed.items():
+        _restore_need(type(obj[key]) is type(value) and obj[key] == value)
+    _restore_need(_restage_digest(obj["backup_sha256"]) and _restage_digest(obj["stage_sha256"])
+                  and type(obj["task_original"]) is str)
+    original = obj["task_original"].encode("utf-8")
+    _restore_need(original == handoff.PUBLIC_SAMPLE)
+    return original
+
+
+def _restage_source(raw_path, expected, work, installed_root):
+    from .task_result_handoff import _stage, _read_stable
+
+    path = _stage(raw_path, installed_root)
+    _restore_need(str(path) == raw_path and not path.is_relative_to(work)
+                  and not work.is_relative_to(path)
+                  and not installed_root.is_relative_to(path)
+                  and not any(os.path.lexists(part / marker) for part in path.parents
+                              for marker in (".git", ".distillflow")))
+    def identity(st):
+        return (st.st_dev, st.st_ino, st.st_nlink, st.st_size, st.st_ctime_ns, st.st_mtime_ns)
+    before = path.lstat()
+    _restore_need(before.st_ino and before.st_nlink == 1)
+    original = _restage_original(_read_stable(path, _RESTAGE_MAX, before=before), expected)
+    _restore_need(identity(path.lstat()) == identity(before))
+    return original, identity(before)
+
+
+def _restage_create_home(work, installed_root):
+    target = work / _RESTAGE_DIR
+    if os.name == "nt":
+        from .workspace_preview import _private_home
+
+        _restore_need(_private_home(installed_root, selected=target) == target)
+    else:
+        target.mkdir(mode=0o700, exist_ok=False)
+        info = target.lstat()
+        _restore_need(info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700)
+    return target
+
+
+def _restage_run(snapshot, expected, work, root, directory_pin, *, recheck,
+                 emit=_emit, read=_read_line):
+    attempted = False
+    try:
+        _restore_need(_restage_digest(directory_pin) and recheck())
+        observed, source_id = _restage_source(snapshot, expected, work, root)
+        deadline = _now() + _INPUT_SECONDS
+        nonce = _fresh_challenge()
+        challenge = "CONFIRM RESTAGE PAUSED_WORK " + digest(canonical([
+            "DF.050.RESTAGE_PAUSED_WORK", expected, source_id, str(work), directory_pin,
+            nonce, deadline]))
+        public = dict(_RESTAGE_BASE, task_original=observed.decode("utf-8"), snapshot_sha256=expected)
+        emit(dict(public, status="CONFIRM", operation="PREPARE_NEW_PAUSED_FIXTURE",
+                  confirm=challenge, timeout_seconds=_INPUT_SECONDS, cancel="CANCEL"))
+        try:
+            reply = read(deadline - _now())
+        except (OSError, ValueError, TimeoutError):
+            reply = None
+        if (type(reply) is not bytes or not hmac.compare_digest(reply, challenge.encode("ascii"))
+                or _now() >= deadline):
+            return dict(_RESTAGE_BASE, status="HOLD", reason="NOT_CONFIRMED")
+
+        original, final_id = _restage_source(snapshot, expected, work, root)
+        _restore_need((original, final_id) == (observed, source_id)
+                      and recheck() and _now() < deadline)
+        # Before entering the exclusive mkdir there has been no project write.
+        # If a directory wins the race it is never opened as our own.
+        attempted = True
+        private = _restage_create_home(work, root)
+        target = private / "fixture.sqlite"
+        lineage = secrets.token_hex(16)
+        task = "fixture-restaged-" + lineage
+        actor = Session("fixture-restage-owner-" + lineage, "fixture-restage-project-" + lineage)
+        oracle = FixtureAuthority()
+        oracle.set_grant(actor, read=True, write=True)
+        src = _adapter("fixture-src", "fixture-alpha")
+        dst = _adapter("fixture-dst", "fixture-beta")
+        with closing(State(target, oracle, create=True)) as store:
+            store.create_project(actor)
+            store.submit(actor, Command("1", _RESTAGE_ARTIFACT, actor.principal_id,
+                         actor.project_id, str(store.revision(actor)), "put_artifact",
+                         dict(id=_RESTAGE_ARTIFACT, bytes_hex=original.hex(),
+                              content_type="text/plain", source="fixture-public",
+                              retention_class="synthetic_local_only")))
+            stage = handoff.stage(store, actor, task_id=task, source_artifact=_RESTAGE_ARTIFACT,
+                                  source_sha256=digest(original), source=src, destination=dst)
+            stage_pin = stage["stage_sha256"]
+        # Only re-read while this new, local synthetic authority remains alive.
+        oracle.set_grant(actor, read=True)
+        with closing(_reopen(target, oracle)) as review:
+            stage_entry, _, claim, result = handoff._open(review, actor, task, stage_pin)
+            commands = review.read_command_history(actor)
+            _restore_need(claim is None and result is None
+                          and stage_entry["source_sha256"] == digest(original)
+                          and review.read_artifact(actor, _RESTAGE_ARTIFACT) == original
+                          and [c["id"] for c in commands] ==
+                              [_RESTAGE_ARTIFACT, handoff._key(task, "stage")]
+                          and _progress(review, actor, SelectedHandoff(task, stage_pin)) ==
+                              {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True})
+        return dict(public, status="RESTAGED_PAUSED", task=task,
+                    stage_sha256=stage_pin, state_role=_RESTAGE_ROLE)
+    except (Exception, KeyboardInterrupt):
+        return dict(_RESTAGE_BASE, status="UNKNOWN" if attempted else "HOLD",
+                    reason="RESTAGE_UNCONFIRMED" if attempted else "RESTAGE_UNAVAILABLE")
+
+
+def restage_main(snapshot, expected, raw_work, *, installed_root, directory_pin, recheck):
+    try:
+        work = _restore_work(raw_work, installed_root)
+        result = _restage_run(snapshot, expected, work, Path(installed_root), directory_pin,
+                              recheck=recheck)
+    except (Exception, KeyboardInterrupt):
+        result = dict(_RESTAGE_BASE, status="HOLD", reason="RESTAGE_UNAVAILABLE")
+    try:
+        _emit(result)
+    except (OSError, ValueError):
+        return 2
+    return 0 if result["status"] == "RESTAGED_PAUSED" else 2

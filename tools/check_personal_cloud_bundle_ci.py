@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.42.0"
+LABEL = "distillflow-personal-cloud@0.43.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -28,7 +28,7 @@ def need(ok, reason):
         raise RuntimeError(reason)
 
 
-def run_python(script, args, *, cwd, isolated=False, capture=False):
+def run_python(script, args, *, cwd, isolated=False, capture=False, timeout=120):
     flags = ["-I", "-B", "-S"] if isolated else ["-B", "-S"]
     return subprocess.run(
         [sys.executable, *flags, str(script), *map(str, args)],
@@ -38,7 +38,7 @@ def run_python(script, args, *, cwd, isolated=False, capture=False):
         capture_output=capture,
         text=True,
         encoding="utf-8",
-        timeout=120,
+        timeout=timeout,
     )
 
 
@@ -334,15 +334,20 @@ finally:
          observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True,
          "Linux installed restart-context proof failed")
     if os.getenv("DISTILLFLOW_RECOVERY_048") == "1":
+        restage_050 = os.getenv("DISTILLFLOW_RESTAGE_050") == "1"
         try:
             recovery_048 = run_python(TOOLS / "check_personal_cloud_suspension_recovery_048.py",
-                                      (installed, root / "suspension-048"), cwd=cwd,
-                                      isolated=True, capture=True)
+                                      (installed, root / "suspension-048",
+                                       *(["--restage-050"] if restage_050 else [])), cwd=cwd,
+                                      isolated=True, capture=True, timeout=165 if restage_050 else 120)
         except subprocess.CalledProcessError as exc:
-            safe = re.search(r"(?m)^RuntimeError: (RECOVERY_048_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            safe = re.search(r"(?m)^RuntimeError: ((?:RECOVERY_048|RESTAGE_050)_[A-Z_0-9]{3,75})$", exc.stderr or "")
             raise RuntimeError(safe[1] if safe else "RECOVERY_048_UNCLASSIFIED") from None
         need(not recovery_048.stderr and json.loads(recovery_048.stdout)["status"] ==
              "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048", "installed Linux 048 recovery failed")
+        if restage_050:
+            need(json.loads(recovery_048.stdout).get("restage_050", {}).get("status") ==
+                 "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050", "installed Linux 050 restage failed")
         print(recovery_048.stdout, end="")
     handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin),

@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.42.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.43.0"
 
 
 def need(ok, code):
@@ -466,13 +466,20 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     suspension_tool = inputs / "tools" / "check_personal_cloud_suspension_recovery_048.py"
     if suspension_tool.is_file():
         evidence["phase"] = "installed-restricted-suspension-recovery-048"
-        proof = python(suspension_tool, installed, scratch / "suspension-048", cwd=scratch)
+        restage_050 = (inputs / "restage-050.mode").is_file()
+        proof = run([sys.executable, "-I", "-B", "-S", suspension_tool, installed,
+                     scratch / "suspension-048", *(["--restage-050"] if restage_050 else [])],
+                    scratch, timeout=165 if restage_050 else 90)
         if proof.returncode != 0:
-            safe = re.search(r"(?m)^RuntimeError: (RECOVERY_048_[A-Z_0-9]{3,75})$", proof.stderr)
+            safe = re.search(r"(?m)^RuntimeError: ((?:RECOVERY_048|RESTAGE_050)_[A-Z_0-9]{3,75})$", proof.stderr)
             evidence["suspension_recovery_048_failure"] = safe[1] if safe else "RECOVERY_048_UNCLASSIFIED"
         evidence["suspension_recovery_048"] = reply(
             proof, "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_048",
             "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048")
+        if restage_050:
+            evidence["restage_050"] = evidence["suspension_recovery_048"].get("restage_050", {})
+            need(evidence["restage_050"].get("status") == "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050",
+                 "INSTALLED_PAUSED_WORK_RESTAGE_050_NOT_VERIFIED")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

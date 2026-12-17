@@ -24,12 +24,13 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
 # The installed recovery command verifies an actual OS user profile through
 # the shared private-directory guard. Use the same disposable profile as the
 # browser proof, without switching this invocation to WorkspacePreview.
-$recoveryProfile = !$WorkspacePreview -and !$prebuilt -and (($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048' -or $env:GITHUB_REF -ceq 'refs/heads/work/w05-installed-handoff-route-recheck-049'))
+$recoveryProfile = !$WorkspacePreview -and !$prebuilt -and (($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048' -or $env:GITHUB_REF -ceq 'refs/heads/work/w05-installed-handoff-route-recheck-049' -or $env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-paused-work-restage-050'))
 $profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
-$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049'))
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
-$reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049')
-$suspension048 = ($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048' -or $env:GITHUB_REF -ceq 'refs/heads/work/w05-installed-handoff-route-recheck-049')
+$reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050')
+$suspension048 = ($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048' -or $env:GITHUB_REF -ceq 'refs/heads/work/w05-installed-handoff-route-recheck-049' -or $env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-paused-work-restage-050')
+$restage050 = ($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-paused-work-restage-050')
 $firstPanel = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w14-installed-first-task-private-directory-047' -or $suspension048)
 $resumePanel = $firstPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-pinned-workspace-interruption-resume-046')
 $dataPanel = $reviewPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-pinned-data-verification-043')
@@ -209,6 +210,9 @@ try {
         if ($suspension048 -and !$WorkspacePreview) {
             $source = 'check_personal_cloud_suspension_recovery_048.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+            if ($restage050) {
+                [IO.File]::WriteAllText((Join-Path $inputs 'restage-050.mode'), 'fixed-050')
+            }
         }
         if ($WorkspacePreview) {
             if ($dataPanel) {
@@ -347,7 +351,7 @@ try {
     $phase = 'credentialed-execution'
     # The 038 ordinary CI job retains the real 037 sixty-second refusal and
     # adds installed review cases. This is only a harness-wait bound.
-    $waitMs = if ($firstPanel) { 780000 } elseif ($resumePanel) { 690000 } elseif ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049')) { 420000 } else { 300000 }
+    $waitMs = if ($restage050 -and !$WorkspacePreview) { 570000 } elseif ($firstPanel) { 780000 } elseif ($resumePanel) { 690000 } elseif ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050')) { 420000 } else { 300000 }
     if (!$process.WaitForExit($waitMs)) {
         $phase = 'credentialed-execution-timeout'
         throw 'Credentialed test process timed out.'
@@ -451,6 +455,7 @@ try {
             $result['installed_restart_context']['bundle_sha256'] -cne $ExpectedBundleSha256 -or
             $result['installed_w09_handoff']['status'] -cne 'INSTALLED_W09_SYNTHETIC_HANDOFF_PASS' -or
             ($suspension048 -and $result['suspension_recovery_048']['status'] -cne 'INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048') -or
+            ($restage050 -and $result['restage_050']['status'] -cne 'INSTALLED_PAUSED_WORK_RESTAGE_PASS_050') -or
             $result['installed_w11_review']['status'] -cne 'INSTALLED_W11_SYNTHETIC_REVIEW_PASS' -or
             $result['installed_w10_local_asset']['status'] -cne 'INSTALLED_W10_LOCAL_ASSET_REUSE_PASS' -or
             $result['installed_task_reuse']['status'] -cne 'INSTALLED_W10_TASK_REUSE_PASS' -or

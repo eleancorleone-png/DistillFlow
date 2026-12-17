@@ -204,14 +204,245 @@ def execute(launch, cwd, area, label, old=None):
                 expected_leaves = {SOURCE, COPY} if label in {"VALID", "COLLISION"} else {SOURCE}
                 need(files(cwd) == original_argument_dir and {x.name for x in area.iterdir()} == expected_leaves
                      and (area / SOURCE).read_bytes() == old_snapshot, "UNCHANGED_FIXED_SCOPE_" + label)
-                return challenge
+                return challenge, out
             finally:
                 if child.poll() is None:
                     child.kill()
                     child.wait(timeout=5)
 
 
-def verify(installed, scratch):
+
+RESTAGE_OK = "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050"
+RESTAGE_CHALLENGE = r"CONFIRM RESTAGE PAUSED_WORK [0-9a-f]{64}"
+
+
+def restage_need(ok, reason):
+    if not ok:
+        raise RuntimeError("RESTAGE_050_" + reason)
+
+
+def restage_snapshot(raw, old):
+    # Check the actual native terminal line, including the ending in the pin.
+    expected = json.dumps(old, sort_keys=True, allow_nan=False).encode("ascii")
+    restage_need(raw in (expected + b"\n", expected + b"\r\n") and
+                 old["status"] == "RECOVERED_SNAPSHOT", "ACTUAL_048_LINE")
+
+
+def restage_db(path, row, original):
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+        projects = db.execute("SELECT id FROM project").fetchall()
+        artifacts = db.execute("SELECT project,id,digest,bytes FROM artifact").fetchall()
+        records = db.execute("SELECT project,category,id,body FROM record").fetchall()
+        lineage = db.execute("SELECT lineage FROM instance").fetchall()
+        counts = [db.execute("SELECT count(*) FROM " + table).fetchone()[0]
+                  for table in ("command", "ledger", "w04_state", "w04_journal")]
+        fresh = row["task"].removeprefix("fixture-restaged-")
+        project, owner = "fixture-restage-project-" + fresh, "fixture-restage-owner-" + fresh
+        principals = db.execute("SELECT DISTINCT principal FROM command").fetchall()
+        stage_id = "w09-fixture:" + row["task"] + ":stage"
+        restage_need(projects == [(project,)] and principals == [(owner,)] and
+                     counts == [2, 0, 0, 0] and len(lineage) == len(records) == 1 and
+                     artifacts == [(project, "fixture-restaged-original", digest(original), original)]
+                     and records[0][:3] == (project, "history", stage_id), "NEW_EXACT_STORE")
+        stage = output_json(records[0][3], "RESTAGED_STAGE")
+        restage_need(stage["project_id"] == project and stage["task_id"] == row["task"]
+                     and stage["source_artifact"] == "fixture-restaged-original"
+                     and stage["source_sha256"] == digest(original)
+                     and digest(canonical(stage)) == row["stage_sha256"], "NEW_STAGE_BINDING")
+        return lineage[0][0]
+
+
+def verify_restage(installed, cwd, scratch, archive, raw):
+    launch = installed / "preview/launch.py"
+    old = output_json(raw, "ACTUAL_048_TERMINAL")
+    restage_snapshot(raw, old)
+    # A separate external observer fixes the digest of captured pipe bytes.
+    input_pin = digest(raw)
+    old_lineages = []
+    for leaf in (SOURCE, COPY):
+        with closing(sqlite3.connect((archive / leaf).as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+            old_lineages.append(db.execute("SELECT lineage FROM instance").fetchone()[0])
+    old_before = files(archive)
+    old_path = scratch / "valid"
+    restage_need(not old_path.exists(), "OLD_PATH_UNAVAILABLE")
+    inbox = scratch / "restage-input"
+    private(inbox)
+    selected = inbox / "selected.json"
+    selected.write_bytes(raw)
+    baseline_caller = files(cwd)
+    old_confirm = None
+    target_replacement = "not_tested"
+    negatives = []
+
+    def scope_unchanged():
+        return files(archive) == old_before and files(cwd) == baseline_caller and not old_path.exists()
+
+    def call_args(snapshot, pin, dest):
+        return [sys.executable, "-I", "-B", "-S", str(launch),
+                "handoff-restage", "--snapshot", str(snapshot), "--sha256", pin, "--workdir", str(dest)]
+
+    def interaction(label, snapshot, area):
+        nonlocal old_confirm, target_replacement
+        auth = call_args(snapshot, input_pin, area)
+        with subprocess.Popen(auth, cwd=cwd, env=ENV, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+            with ThreadPoolExecutor(1) as pool:
+                try:
+                    first = output_json(pool.submit(proc.stdout.readline).result(timeout=25), "RESTAGE_PROMPT")
+                    challenge = first.get("confirm", "")
+                    restage_need(first.get("status") == "CONFIRM" and first.get("task_original") == old["task_original"]
+                        and first.get("snapshot_sha256") == input_pin and first.get("operation") == "PREPARE_NEW_PAUSED_FIXTURE"
+                        and first.get("timeout_seconds") == 30 and first.get("cancel") == "CANCEL"
+                        and first.get("synthetic_only") is True and all(first.get(k) is False for k in
+                            ("dispatch", "release", "execution_eligible"))
+                        and re.fullmatch(RESTAGE_CHALLENGE, challenge) and not list(area.iterdir())
+                        and scope_unchanged(), "NO_PREAPPROVAL_WRITE")
+                    choice = {"valid": challenge, "wrong": "WRONG", "cancel": "CANCEL",
+                              "eof": None, "stale": old_confirm, "expiry": None,
+                              "source_identity": challenge, "occupied": challenge,
+                              "target_identity": challenge}[label]
+                    moved = None
+                    if label == "stale":
+                        restage_need(challenge != old_confirm, "FRESH_CHALLENGE")
+                    if label == "source_identity":
+                        replacement = snapshot.with_suffix(".standby")
+                        replacement.write_bytes(raw)
+                        previous = snapshot.stat()
+                        os.replace(replacement, snapshot)
+                        restage_need(not os.path.samestat(previous, snapshot.stat()) and
+                                     snapshot.read_bytes() == raw, "ACTUAL_SOURCE_REPLACEMENT")
+                    if label == "occupied":
+                        (area / "unselected.txt").write_bytes(b"witness-owned occupied target")
+                    if label == "target_identity":
+                        moved = area.with_name("restage-retired-target")
+                        previous = area.stat()
+                        try:
+                            area.rename(moved)
+                        except OSError as err:
+                            restage_need(os.name == "nt" and getattr(err, "winerror", None) in (5, 32, 33) and os.path.samestat(previous, area.stat())
+                                         and not moved.exists(), "TARGET_LEASE_REFUSAL")
+                            target_replacement = "windows_held_directory_denied_replacement"
+                            choice, moved = "CANCEL", None
+                        else:
+                            private(area)
+                            restage_need(not os.path.samestat(previous, area.stat()) and
+                                         not list(moved.iterdir()), "ACTUAL_TARGET_REPLACEMENT")
+                            target_replacement = "different_directory_identity_denied_after_confirmation"
+                    if label == "expiry":
+                        start = monotonic()
+                        out = pool.submit(proc.stdout.readline).result(timeout=50)
+                        restage_need(monotonic() - start >= 25, "REAL_EXPIRY")
+                        tail, err = proc.communicate(timeout=12)
+                        restage_need(not tail, "EXPIRY_TRAILING")
+                    else:
+                        out, err = proc.communicate(None if choice is None else
+                                                      (choice + "\n").encode("ascii"), timeout=25)
+                    row = output_json(out, "RESTAGE_TERMINAL")
+                    restage_need(not err and len(out.splitlines()) == 1 and
+                                not any(str(p).encode() in out for p in (area, snapshot, archive, cwd))
+                                and scope_unchanged() and snapshot.read_bytes() == raw,
+                                "TERMINAL_SCOPE_" + label.upper())
+                    if label == "valid":
+                        old_confirm = challenge
+                        task = row.get("task", "")
+                        restage_need(proc.returncode == 0 and row.get("status") == "RESTAGED_PAUSED"
+                                     and row.get("task_original") == old["task_original"]
+                                     and row.get("snapshot_sha256") == input_pin
+                                     and row.get("synthetic_only") is True
+                                     and all(row.get(k) is False for k in ("dispatch", "release", "execution_eligible"))
+                                     and re.fullmatch(r"fixture-restaged-[a-f0-9]{32}", task)
+                                     and row.get("state_role") == "restaged-task/fixture.sqlite",
+                                     "ACTUAL_RESTAGE")
+                        project = area / "restaged-task"
+                        db = project / SOURCE
+                        restage_need({x.name for x in area.iterdir()} == {"restaged-task"} and
+                                     {x.name for x in project.iterdir()} == {SOURCE}, "CLOSED_NEW_STORE")
+                        lineage = restage_db(db, row, old["task_original"].encode("utf-8"))
+                        restage_need(lineage not in old_lineages and row["stage_sha256"] != old["stage_sha256"],
+                                     "NO_OLD_IDENTITY")
+                        before = db.read_bytes()
+                        probe = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", PROBE, str(installed), str(db)],
+                                               cwd=cwd, env=ENV, stdin=subprocess.DEVNULL,
+                                               capture_output=True, timeout=15)
+                        restage_need(probe.returncode == 0 and probe.stdout.strip() == b"FRESH_READ_AND_WRITER_DENIED"
+                                     and not probe.stderr and db.read_bytes() == before, "NO_AUTHORITY_AFTER_EXIT")
+                    else:
+                        restage_need(proc.returncode == 2 and row.get("status") == "HOLD", "HOLD_" + label.upper())
+                        leaves = {"unselected.txt"} if label == "occupied" else set()
+                        restage_need({p.name for p in area.iterdir()} == leaves and
+                                     (moved is None or not list(moved.iterdir())) and
+                                     (label != "occupied" or
+                                      (area / "unselected.txt").read_bytes() == b"witness-owned occupied target"),
+                                     "NO_EFFECT_" + label.upper())
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+                        proc.wait(timeout=8)
+
+    for label in ("valid", "wrong", "cancel", "eof", "stale", "expiry",
+                  "source_identity", "occupied", "target_identity"):
+        workdir = scratch / ("restage-" + label)
+        private(workdir)
+        current = selected
+        if label == "source_identity":
+            current = inbox / "identity-source.json"
+            current.write_bytes(raw)
+        interaction(label, current, workdir)
+        if label != "valid":
+            negatives.append(label)
+
+    def parsed_line(record):
+        return json.dumps(record, sort_keys=True, allow_nan=False).encode("ascii") + b"\n"
+
+    invalid = (
+        ("wrong_pin", raw, "f" * 64 if input_pin != "f" * 64 else "0" * 64),
+        ("right_pin_wrong_original", parsed_line({**old, "task_original": "Other public sample"}), None),
+        ("right_pin_wrong_state", parsed_line({**old, "status": "HOLD"}), None),
+        ("right_pin_action_field", parsed_line({**old, "dispatch": True}), None),
+        ("right_pin_extra_permission", parsed_line({**old, "authority": "public-test"}), None),
+        ("right_pin_bad_type", parsed_line({**old, "execution_eligible": 0}), None),
+        ("right_pin_duplicate_key", raw.replace(b"{", b'{"dispatch": false, ', 1), None),
+        ("right_pin_extra_line", raw + b"{}\n", None),
+        ("right_pin_noncanonical", raw.replace(b'{"', b'{ "', 1), None),
+        ("right_pin_oversize", b' ' * 8193, None))
+    for name, body, bad_pin in invalid:
+        fixture = inbox / (name + ".json")
+        fixture.write_bytes(body)
+        workdir = scratch / ("restage-" + name)
+        private(workdir)
+        x = subprocess.run(call_args(fixture, bad_pin or digest(body), workdir), cwd=cwd, env=ENV,
+                           stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
+        projected = output_json(x.stdout, "INVALID_" + name.upper())
+        restage_need(x.returncode == 2 and not x.stderr and projected.get("status") == "HOLD" and
+                     not any(p in x.stdout for p in (str(fixture).encode(), b"Other public sample",
+                         str(workdir).encode(), b"CONFIRM RESTAGE")) and
+                     not list(workdir.iterdir()) and fixture.read_bytes() == body and scope_unchanged(),
+                     "INVALID_" + name.upper())
+        negatives.append(name)
+
+    for name, args in (
+        ("duplicate_snapshot", ["--snapshot", str(selected)]),
+        ("unknown_option", ["--execute", "public-fixture"]),
+    ):
+        workdir = scratch / ("restage-" + name)
+        private(workdir)
+        x = subprocess.run(call_args(selected, input_pin, workdir) + args, cwd=cwd, env=ENV,
+                           stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
+        restage_need(x.returncode == 2 and not x.stderr and
+                     output_json(x.stdout, "OPTIONS_" + name.upper()).get("status") == "HOLD" and
+                     not list(workdir.iterdir()) and selected.read_bytes() == raw and scope_unchanged(),
+                     "OPTIONS_" + name.upper())
+        negatives.append(name)
+
+    return dict(status=RESTAGE_OK, actual_048_terminal_and_exact_raw_pin=True,
+                snapshot_sha256=input_pin, old_directory_moved=True,
+                exact_new_stage_without_claim_result_ledger=True, no_preapproval_write=True,
+                fresh_process_without_restaged_authority=True, no_old_permission_recovered=True,
+                target_identity_probe=target_replacement, local_fixture_negatives=negatives,
+                synthetic_only=True, formal_acceptance=False, release=False)
+
+
+def verify(installed, scratch, *, restage=False):
     scratch.mkdir(mode=0o700)
     cwd = scratch / "caller"
     cwd.mkdir(mode=0o700)
@@ -220,9 +451,13 @@ def verify(installed, scratch):
     for label in ("VALID", "WRONG", "CANCEL", "EOF", "STALE", "COLLISION", "EXPIRED"):
         area = scratch / label.lower()
         private(area)
-        token = execute(launch, cwd, area, label, old=original_challenge if label == "STALE" else None)
+        token, raw = execute(launch, cwd, area, label, old=original_challenge if label == "STALE" else None)
         if label == "VALID":
             original_challenge = token
+            if restage:
+                archived = scratch / "retired-048-databases"
+                area.rename(archived)
+                restage_proof = verify_restage(installed, cwd, scratch, archived, raw)
     invalid = scratch / "invalid_nonempty"
     private(invalid)
     (invalid / "neighbour.txt").write_bytes(b"only the witness's synthetic sentinel")
@@ -237,7 +472,7 @@ def verify(installed, scratch):
                                timeout=12, capture_output=True)
         need(check.returncode == 2 and (files(invalid), files(cwd)) == before and
              str(invalid).encode() not in check.stdout + check.stderr, "INVALID_" + name)
-    return {"status": "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048",
+    summary = {"status": "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048",
             "actual_distinct_sqlite": True, "no_overwrite": True,
             "fixed_source_and_suspended_stage_match_both_databases": True,
             "fresh_process_without_live_authority_read_and_writer_denied": True,
@@ -246,13 +481,17 @@ def verify(installed, scratch):
                           "relative", "nonempty", "duplicate"],
             "cross_process_live_authority": False, "os_wide_telemetry": False,
             "synthetic_only": True, "dispatch": False, "release": False, "formal_acceptance": False}
+    if restage:
+        summary["restage_050"] = restage_proof
+    return summary
 
 
 if __name__ == "__main__":
-    need(len(sys.argv) == 3 and sys.flags.isolated and sys.flags.no_site and
+    restage = sys.argv[3:] == ["--restage-050"]
+    need((len(sys.argv) == 3 or restage) and sys.flags.isolated and sys.flags.no_site and
          sys.dont_write_bytecode, "INVOCATION")
     try:
         print(json.dumps(verify(Path(sys.argv[1]).resolve(strict=True),
-                                Path(sys.argv[2]).resolve()), sort_keys=True))
+                                Path(sys.argv[2]).resolve(), restage=restage), sort_keys=True))
     except (TimeoutError, subprocess.TimeoutExpired):
         raise RuntimeError("RECOVERY_048_WITNESS_WAIT_EXPIRED") from None

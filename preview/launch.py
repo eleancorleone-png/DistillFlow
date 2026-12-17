@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -133,6 +133,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}')
     elif action == "first-task":
         print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+    elif action == "handoff-restage":
+        print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
         print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "proposal-review-copy-verify":
@@ -189,7 +191,7 @@ elif action in ("workspace", "first-task"):
     from distillflow import workspace_preview as selected
     expected = workspace
     args = sys.argv[3:]
-elif action in ("handoff-review", "handoff-restore-preview"):
+elif action in ("handoff-review", "handoff-restore-preview", "handoff-restage"):
     from distillflow import handoff_review_cli as selected
     expected = handoff_review
     args = sys.argv[3:]
@@ -236,6 +238,29 @@ if action == "handoff-restore-preview":
                                                   recheck=recheck_recovery_scope))
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"TARGET_DIRECTORY_RECHECK","dispatch":false,"release":false,"execution_eligible":false}')
+        raise SystemExit(2)
+if action == "handoff-restage":
+    try:
+        if (len(args) != 4 or str(Path.cwd()) != args[2]
+                or not re.fullmatch("[0-9a-f]{64}", args[1])
+                or not re.fullmatch("[0-9a-f]{64}", args[3])):
+            raise ValueError("restage scope")
+        helper_spec = spec_from_file_location("_df_restage_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        with helper._recovery_directory(args[2], root) as live:
+            if live != args[3]:
+                raise ValueError("restage directory identity")
+            def recheck_restage_scope():
+                with helper._recovery_directory(args[2], root) as current:
+                    return current == live and str(Path.cwd()) == args[2]
+            raise SystemExit(selected.restage_main(args[0], args[1], args[2],
+                                                  installed_root=root, directory_pin=live,
+                                                  recheck=recheck_restage_scope))
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
         raise SystemExit(2)
 if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
@@ -618,6 +643,25 @@ def _recovery_launch(raw):
         return 2
 
 
+def _restage_launch(raw):
+    try:
+        if (len(raw) != 7 or raw[1::2] != ["--snapshot", "--sha256", "--workdir"]
+                or not sys.flags.isolated or not sys.flags.no_site or not sys.dont_write_bytecode
+                or sys.version_info < (3, 11) or not Path(raw[2]).is_absolute()
+                or not re.fullmatch("[0-9a-f]{64}", raw[4])):
+            raise ValueError("restage arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        with _recovery_directory(raw[6], root) as pin:
+            return subprocess.run(
+                [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
+                 "handoff-restage", raw[2], raw[4], raw[6], pin],
+                cwd=raw[6], stdin=None, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
+        return 2
+
+
 def _first_launch(raw):
     if (not _first_arguments(raw) or os.name != "nt" or sys.version_info < (3, 11)
             or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -643,6 +687,8 @@ def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
     if raw[:1] == ["handoff-restore-preview"]:
         return _recovery_launch(raw)
+    if raw[:1] == ["handoff-restage"]:
+        return _restage_launch(raw)
     if raw[:1] == ["first-task"]:
         return _first_launch(raw)
     resume_recovery = raw[:1] == ["fixture-resume-recovery"]
@@ -730,6 +776,11 @@ def main(argv=None):
     restore = verbs.add_parser("handoff-restore-preview", allow_abbrev=False,
                                help="recover a restricted copy of one fixed paused sample")
     restore.add_argument("--workdir", required=True)
+    restage = verbs.add_parser("handoff-restage", allow_abbrev=False,
+                               help="prepare new fixed paused work from one pinned 048 success line")
+    restage.add_argument("--snapshot", required=True)
+    restage.add_argument("--sha256", required=True)
+    restage.add_argument("--workdir", required=True)
     first = verbs.add_parser("first-task", allow_abbrev=False,
                              help="start the fixed task in an explicitly chosen private directory")
     first.add_argument("--workdir", required=True)
