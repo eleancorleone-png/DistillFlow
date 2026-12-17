@@ -7,7 +7,8 @@ param(
  [Parameter(Mandatory,Position=3)][string]$InstallerPin,
  [Parameter(Mandatory,Position=4)][string]$Scratch,
  [Parameter(Mandatory,Position=5)][string]$PythonExe,
- [Parameter(Mandatory,Position=6)][string]$SourceCommit
+ [Parameter(Mandatory,Position=6)][string]$SourceCommit,
+ [Parameter(Position=7)][string]$FirstPlanWitness = ''
 )
 # CI-only witness. Invoke in ordinary-account worker via absolute pwsh.exe,
 # -NoProfile -NonInteractive -File; outer harness independently checks token.
@@ -27,6 +28,13 @@ Need ($SourceCommit -cmatch '^[a-f0-9]{40}$') 'BAD_FIXED_SOURCE'
 foreach ($v in @($Kit,$Scratch,$PythonExe)) {
  Need ([IO.Path]::IsPathFullyQualified($v) -and $v -match '^[A-Za-z]:\\') 'ABSOLUTE_LOCAL_FIXTURE_REQUIRED'
 }
+if ($FirstPlanWitness) {
+ $expectedWitness=Join-Path $PSScriptRoot 'check_personal_cloud_kit_first_plan.py'
+ Need ([IO.Path]::IsPathFullyQualified($FirstPlanWitness) -and
+       [StringComparer]::OrdinalIgnoreCase.Equals($FirstPlanWitness,$expectedWitness)) 'FIRST_PLAN_WITNESS_SCOPE'
+ $witnessItem=Get-Item -LiteralPath $FirstPlanWitness
+ Need (!$witnessItem.PSIsContainer -and (($witnessItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)) 'FIRST_PLAN_WITNESS_FILE_KIND'
+}
 $kitEntry=Get-Item -LiteralPath $Kit
 $scratchEntry=Get-Item -LiteralPath $Scratch
 $pythonEntry=Get-Item -LiteralPath $PythonExe
@@ -41,6 +49,14 @@ $memberNames=@('INSTALL.md','bundle_installer.py','distillflow-product.zip','kit
 
 function Native-Sha([string]$name) {
  (Get-FileHash -Algorithm SHA256 -LiteralPath $name).Hash.ToLowerInvariant()
+}
+
+function Test-EmbeddedPins([string]$product,[string]$installer,[string]$inner,[string]$installerPin) {
+ ((Native-Sha $product) -ceq $inner) -and ((Native-Sha $installer) -ceq $installerPin)
+}
+function Change-Pin([string]$pin) {
+ if ($pin[0] -ceq '0') { return ('1'+$pin.Substring(1)) }
+ '0'+$pin.Substring(1)
 }
 
 function Expand-VerifiedFixture([string]$archive,[string]$expected,[string]$output) {
@@ -143,7 +159,12 @@ try {
   Need (($manifest['members'][$name]['bytes'] -eq $x.Length) -and
         ($manifest['members'][$name]['sha256'] -ceq (Native-Sha $x.FullName))) 'OUTER_MANIFEST_MEMBER_MISMATCH'
  }
- Need (((Native-Sha $product) -ceq $InnerPin) -and ((Native-Sha $installer) -ceq $InstallerPin)) 'EMBEDDED_ASSET_PIN_MISMATCH'
+ if ($FirstPlanWitness) {
+  Need (!(Test-EmbeddedPins $product $installer (Change-Pin $InnerPin) $InstallerPin)) 'WRONG_INNER_PIN_PASSED_NATIVE_GATE'
+  Need (!(Test-EmbeddedPins $product $installer $InnerPin (Change-Pin $InstallerPin))) 'WRONG_INSTALLER_PIN_PASSED_NATIVE_GATE'
+  Need (!(Test-Path -LiteralPath $workspace)) 'WRONG_EMBEDDED_PIN_CHANGED_WORKSPACE'
+ }
+ Need (Test-EmbeddedPins $product $installer $InnerPin $InstallerPin) 'EMBEDDED_ASSET_PIN_MISMATCH'
  # No Python invocation in this shell before both native barriers above.
  $v=Output-Json (Invoke-FixturePython @($installer,'verify',$product,'--sha256',$InnerPin)) 'SHIPPED_VERIFY_FAILED'
  Need ($v['status'] -ceq 'VERIFIED_NOT_INSTALLED') 'SHIPPED_VERIFY_NOT_CONFIRMED'
@@ -160,6 +181,60 @@ try {
        ($doctor['scope'] -ceq 'INSTALLED_SOURCE_RECORD_ONLY')) 'INSTALLED_DOCTOR_NOT_CONFIRMED'
  $installedProvenance=Get-Content -Raw -LiteralPath (Join-Path $target 'SOURCE-PROVENANCE.json') | ConvertFrom-Json -AsHashtable
  Need ($installedProvenance['candidate_commit'] -ceq $SourceCommit) 'INSTALLED_SOURCE_NOT_FIXED'
+ $firstPlan=$null
+ if ($FirstPlanWitness) {
+  # This is the same already verified product directory and ordinary account;
+  # the witness is protected CI input, not part of, or code from, the kit.
+  $planProcess=Invoke-FixturePython @($FirstPlanWitness,$target,$temp,$SourceCommit,$InnerPin)
+  if ($planProcess.rc -ne 0 -or $planProcess.err -or $planProcess.out.Length -gt 20000) {
+   $reason='FIRST_PLAN_WITNESS_UNAVAILABLE'
+   if ($planProcess.out.Length -gt 0 -and $planProcess.out.Length -le 4000) {
+    try {
+     $negativePlan=$planProcess.out | ConvertFrom-Json -AsHashtable
+     if ($negativePlan['status'] -ceq 'HOLD' -and
+         $negativePlan['reason'] -cmatch '^FIRST_PLAN_[A-Z_0-9]{3,62}
+ [IO.File]::WriteAllText($marker,'fixture-do-not-overwrite')
+ $again=Invoke-FixturePython @($installer,'install',$product,'--sha256',$InnerPin,'--workspace',$workspace)
+ Need ($again.rc -eq 2 -and $again.err.Length -lt 4096) 'EXISTING_INSTALL_NOT_REFUSED'
+ $hold=$again.err | ConvertFrom-Json -AsHashtable
+ Need (($hold['status'] -ceq 'HOLD') -and ($hold['reason'] -cmatch 'not overwritten') -and
+       ([IO.File]::ReadAllText($marker) -ceq 'fixture-do-not-overwrite')) 'EXISTING_INSTALL_NOT_PRESERVED'
+ $saved=Get-Content -Raw -LiteralPath (Join-Path $target 'bundle-manifest.json') | ConvertFrom-Json -AsHashtable
+ Need (($saved['sha256'] -ceq $InnerPin) -and ($saved['workspace_relative_path'] -ceq $label)) 'INSTALLED_RECORD_CHANGED'
+ $evidence=[ordered]@{status='INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS';platform='windows';
+   ordinary_windows_token_proof='OUTER_INSTALL_HARNESS';candidate_commit=$SourceCommit;
+   outer_sha256=$OuterPin;inner_sha256=$InnerPin;shipped_installer_sha256=$InstallerPin;
+   outer_check='native_Get-FileHash_before_archive_open_or_python';wrong_pin_and_altered_zip_blocked_before_extract=$true;
+   ordinary_no_checkout_or_git_path=$true;shipped_installer_used=$true;local_doctor='INSTALLED_SOURCE_CONSISTENT';
+   same_version_no_overwrite=$true;formal_acceptance=$false;owner_machine='not_run'}
+ if ($FirstPlanWitness) {
+  $evidence['first_plan']=$firstPlan
+  $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
+ }
+ $evidence | ConvertTo-Json -Depth 10 -Compress
+} finally {
+ if (Test-Path -LiteralPath $base) { Remove-Item -LiteralPath $base -Force -Recurse }
+}
+) { $reason=$negativePlan['reason'] }
+    } catch {}
+   }
+   [ordered]@{status='HOLD';reason=$reason;release=$false} | ConvertTo-Json -Compress
+   exit 2
+  }
+  $firstPlan=Output-Json $planProcess 'FIRST_PLAN_BAD_PROCESS_OUTPUT'
+  Need (($firstPlan['status'] -ceq 'INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS') -and
+        ($firstPlan['candidate_commit'] -ceq $SourceCommit) -and
+        ($firstPlan['bundle_sha256'] -ceq $InnerPin) -and
+        ($firstPlan['package_label'] -ceq $label) -and
+        ($firstPlan['approved_file_snapshots'] -eq 2) -and
+        ($firstPlan['native_file_receipt_sha256'].Count -eq 2) -and
+        ($firstPlan['fixture_sha256'] -ceq '8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483') -and
+        (($firstPlan['launcher_verbs_exercised'] -join ',') -ceq 'prepare,preview,fixture-plan') -and
+        ($firstPlan['first_plan_scope'] -ceq 'same_ordinary_kit_install_before_cleanup') -and
+        ($firstPlan['no_observed_transactions_or_source_writes'] -ceq $true) -and
+        ($firstPlan['formal_acceptance'] -ceq $false) -and ($firstPlan['release'] -ceq $false) -and
+        ($firstPlan['negative_cases'].Count -eq 5)) 'FIRST_PLAN_EVIDENCE_NOT_BOUND'
+ }
  $marker=Join-Path $target '.fixture-no-replace'
  [IO.File]::WriteAllText($marker,'fixture-do-not-overwrite')
  $again=Invoke-FixturePython @($installer,'install',$product,'--sha256',$InnerPin,'--workspace',$workspace)

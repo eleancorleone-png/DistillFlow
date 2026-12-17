@@ -1,12 +1,16 @@
-name: Verify checkout-free offline install kit
+name: Verify checkout-free offline install kit and Windows first plan
 on:
   push:
-    branches: [work/w14-offline-install-kit-011]
+    branches: [work/w14-offline-kit-first-plan-019]
     paths: ['tools/**','tests/**','.github/workflows/w14-offline-install-kit.yml']
 permissions: {}
 env:
-  INNER_CANDIDATE: 56064c07f3c3b056b1347db2f7d0988b3a58d03f
-  INNER_EXPECTED_SHA256: 2794a01d437876d3692b626798f89b346b2ff1b91caa46e0793839e3d608c3f9
+  INNER_CANDIDATE: 31ac838cacb3a1d3cde8ea256638b0f2bfaa145a
+  INNER_EXPECTED_SHA256: 0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4
+  INNER_EXPECTED_BYTES: '609497'
+  INNER_EXPECTED_FILES: '66'
+  INNER_EXPECTED_LABEL: distillflow-personal-cloud@0.16.0
+  INSTALLER_EXPECTED_BLOB: 024e02d6a50a38060976c290c11bd53efddc83fe
   INSTALLER_EXPECTED_SHA256: 68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3
 jobs:
   linux-kit:
@@ -53,13 +57,52 @@ jobs:
           "$py" -B -S tools/build_personal_cloud_install_kit.py --output "$out/a.zip" --candidate-commit "$INNER_CANDIDATE" --kit-source-commit "$GITHUB_SHA" > "$out/first.json"
           "$py" -B -S tools/build_personal_cloud_install_kit.py --output "$out/b.zip" --candidate-commit "$INNER_CANDIDATE" --kit-source-commit "$GITHUB_SHA" > "$out/second.json"
           cmp "$out/a.zip" "$out/b.zip"
-          cat "$out/first.json"
+          cmp "$out/first.json" "$out/second.json"
+          # Derive the outside pin from the two matching outputs, not an inner claim.
+          outer="$(sha256sum < "$out/a.zip" | cut -d ' ' -f1)"
+          [[ "$outer" =~ ^[0-9a-f]{64}$ ]]
+          test "$outer" = "$(sha256sum < "$out/b.zip" | cut -d ' ' -f1)"
+          test "$(git rev-parse "$INNER_CANDIDATE:tools/bundle_installer.py")" = "$INSTALLER_EXPECTED_BLOB"
           installer="$(git show "$INNER_CANDIDATE:tools/bundle_installer.py" | sha256sum | cut -d ' ' -f1)"
-          read -r outer inner <<< "$("$py" -B -S -c 'import json,os,re,sys; v=json.load(open(sys.argv[1])); assert v["status"]=="PACKED_OFFLINE_INSTALL_KIT" and v["candidate_commit"]==os.environ["INNER_CANDIDATE"] and v["kit_source_commit"]==os.environ["GITHUB_SHA"] and v["inner_sha256"]==os.environ["INNER_EXPECTED_SHA256"] and v["installer_sha256"]==sys.argv[2]; assert re.fullmatch("[0-9a-f]{64}", v["outer_sha256"]); print(v["outer_sha256"],v["inner_sha256"])' "$out/first.json" "$installer")"
           test "$installer" = "$INSTALLER_EXPECTED_SHA256"
-          printf 'outer=%s\ninner=%s\ninstaller=%s\n' "$outer" "$inner" "$installer" >> "$GITHUB_OUTPUT"
+          inner="$INNER_EXPECTED_SHA256"
+          git show "$GITHUB_SHA:tools/OFFLINE_INSTALL_KIT.md" > "$out/fixed-guide.md"
+          "$py" -I -B -S - "$out/a.zip" "$out/first.json" "$out/fixed-guide.md" "$outer" <<'PY'
+          from hashlib import sha256
+          from io import BytesIO
+          import json, os, sys
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          kit, receipt, trusted_guide = map(Path, sys.argv[1:4])
+          outer = sys.argv[4]
+          d = json.loads(receipt.read_bytes())
+          assert d["status"] == "PACKED_OFFLINE_INSTALL_KIT" and d["candidate_commit"] == os.environ["INNER_CANDIDATE"]
+          assert d["kit_source_commit"] == os.environ["GITHUB_SHA"] and d["package_label"] == os.environ["INNER_EXPECTED_LABEL"]
+          assert d["outer_sha256"] == outer and d["bytes"] == kit.stat().st_size
+          with ZipFile(kit) as wrap:
+              assert sorted(wrap.namelist()) == ["INSTALL.md", "bundle_installer.py", "distillflow-product.zip", "kit-manifest.json"]
+              inner = wrap.read("distillflow-product.zip")
+              installer = wrap.read("bundle_installer.py")
+              assert wrap.read("INSTALL.md") == trusted_guide.read_bytes()
+          assert sha256(inner).hexdigest() == os.environ["INNER_EXPECTED_SHA256"] == d["inner_sha256"]
+          assert sha256(installer).hexdigest() == os.environ["INSTALLER_EXPECTED_SHA256"] == d["installer_sha256"]
+          assert len(inner) == int(os.environ["INNER_EXPECTED_BYTES"])
+          with ZipFile(BytesIO(inner)) as product:
+              m = json.loads(product.read("bundle-manifest.json"))
+              assert f'{m["package_id"]}@{m["version"]}' == os.environ["INNER_EXPECTED_LABEL"]
+              assert len(m["files"]) == int(os.environ["INNER_EXPECTED_FILES"])
+              assert sorted(product.namelist()) == sorted([*m["files"], "bundle-manifest.json"])
+          print(json.dumps({"status":"FIXED_OUTER_REBUILT_TWICE", "outer_sha256":outer,
+                            "outer_bytes":kit.stat().st_size, "inner_sha256":d["inner_sha256"],
+                            "installer_sha256":d["installer_sha256"], "inner_bytes":len(inner),
+                            "inner_payload_files":len(m["files"]), "product_commit":d["candidate_commit"],
+                            "kit_source_commit":d["kit_source_commit"]}, sort_keys=True))
+          PY
           cd "$scratch"
           env -u PYTHONPATH -u PYTHONHOME -u GIT_DIR -u GIT_WORK_TREE /bin/bash "$src/tools/check_personal_cloud_install_kit.sh" "$out/a.zip" "$outer" "$inner" "$installer" "$scratch" "$py" "$INNER_CANDIDATE"
+          printf 'windows_native_first_plan=SKIPPED_LINUX\n'
+          printf 'outer=%s\ninner=%s\ninstaller=%s\n' "$outer" "$inner" "$installer" >> "$GITHUB_OUTPUT"
 
   windows-kit:
     needs: linux-kit
@@ -87,7 +130,7 @@ jobs:
         with:
           python-version: '3.11.9'
           architecture: x64
-      - name: Rebuild identical kit and consume under real Windows ordinary-user token
+      - name: Rebuild identical kit and stop at first plan under Windows ordinary-user token
         shell: pwsh
         env:
           DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
@@ -95,4 +138,4 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if ($env:INNER_PIN -cne $env:INNER_EXPECTED_SHA256 -or $env:INSTALLER_PIN -cne $env:INSTALLER_EXPECTED_SHA256) { throw 'Incorrect historical archive or installer pin.' }
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
-          ./tools/test_personal_cloud_standard_user.ps1 -InstallKit -PythonExe $pythonExe -ExpectedBundleSha256 $env:INNER_PIN -ExpectedKitSha256 $env:OUTER_PIN -ExpectedInstallerSha256 $env:INSTALLER_PIN -KitCandidateCommit $env:INNER_CANDIDATE
+          ./tools/test_personal_cloud_standard_user.ps1 -InstallKit -ExpectFirstPlan -PythonExe $pythonExe -ExpectedBundleSha256 $env:INNER_PIN -ExpectedKitSha256 $env:OUTER_PIN -ExpectedInstallerSha256 $env:INSTALLER_PIN -KitCandidateCommit $env:INNER_CANDIDATE

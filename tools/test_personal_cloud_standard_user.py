@@ -100,18 +100,36 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     if kit_args:
-        outer_pin, installer_pin, locked_candidate, pwsh = kit_args
+        outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
+        need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
         need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
              and re.fullmatch(r"[a-f0-9]{40}", locked_candidate)
              and Path(pwsh).is_absolute() and Path(pwsh).name.lower() == "pwsh.exe",
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         evidence["phase"] = "ordinary-offline-kit"
-        evidence["install_kit"] = reply(run([
+        kit_options = [
             pwsh, "-NoLogo", "-NoProfile", "-NonInteractive", "-File",
             inputs / "tools" / "check_personal_cloud_install_kit.ps1",
             inputs / "consumer-kit.zip", outer_pin, pin, installer_pin, scratch,
             sys.executable, locked_candidate,
-        ], scratch), "OFFLINE_INSTALL_KIT", "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS")
+        ]
+        if required_plan:
+            kit_options.append(inputs / "tools" / "check_personal_cloud_kit_first_plan.py")
+        attempt = run(kit_options, scratch)
+        if required_plan and attempt.returncode != 0 and 0 < len(attempt.stdout) < 4000:
+            try:
+                category = json.loads(attempt.stdout).get("reason")
+            except (ValueError, AttributeError):
+                category = None
+            if isinstance(category, str) and re.fullmatch(r"FIRST_PLAN_[A-Z_0-9]{3,62}", category):
+                evidence["first_plan_failure_category"] = category
+        evidence["install_kit"] = reply(attempt, "OFFLINE_INSTALL_KIT", "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS")
+        if required_plan:
+            first = evidence["install_kit"].get("first_plan", {})
+            need(first.get("status") == "INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS"
+                 and first["candidate_commit"] == locked_candidate and first["bundle_sha256"] == pin
+                 and first["approved_file_snapshots"] == 2 and first["release"] is False,
+                 "FIRST_PLAN_WITNESS_NOT_RETURNED")
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS"
         return
@@ -259,7 +277,7 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4), "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
+        need(len(kit_args) in (0, 4, 5), "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         code = str(exc)

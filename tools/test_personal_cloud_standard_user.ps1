@@ -4,12 +4,14 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256,
     [Parameter(Mandatory)][string]$PythonExe,
     [switch]$InstallKit,
+    [switch]$ExpectFirstPlan,
     [string]$ExpectedKitSha256 = '',
     [string]$ExpectedInstallerSha256 = '',
     [string]$KitCandidateCommit = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if ($ExpectFirstPlan -and !$InstallKit) { throw 'First plan requires the ordinary install-kit lane.' }
 
 # Do not run on pull requests or self-hosted runners, or change UAC/logon policy.
 if (!$IsWindows -or $env:DISTILLFLOW_WINDOWS_STANDARD_USER_TEST -cne '1' -or
@@ -113,7 +115,9 @@ try {
         if (![IO.Path]::IsPathFullyQualified($pwsh) -or [IO.Path]::GetFileName($pwsh) -ine 'pwsh.exe') {
             throw 'The hosted fixture PowerShell executable is unavailable.'
         }
-        foreach ($source in @('check_personal_cloud_install_kit.ps1', $tester)) {
+        $kitInputs = @('check_personal_cloud_install_kit.ps1', $tester)
+        if ($ExpectFirstPlan) { $kitInputs += 'check_personal_cloud_kit_first_plan.py' }
+        foreach ($source in $kitInputs) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
         $phase = 'build-pin-matched-install-kit'
@@ -178,6 +182,7 @@ try {
                    $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch, $env:GITHUB_SHA)
     if ($InstallKit) {
         $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
+        if ($ExpectFirstPlan) { $arguments += 'first-plan-019' }
     }
     foreach ($arg in $arguments) {
         $launch.ArgumentList.Add($arg)
@@ -209,6 +214,16 @@ try {
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['install_kit']['status'] -cne 'INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS') {
             throw 'Credentialed kit test HOLD; see result phase.'
+        }
+        if ($ExpectFirstPlan) {
+            $plan = $result['install_kit']['first_plan']
+            if (!$plan -or $plan['status'] -cne 'INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS' -or
+                $plan['candidate_commit'] -cne $KitCandidateCommit -or
+                $plan['bundle_sha256'] -cne $ExpectedBundleSha256 -or
+                $plan['approved_file_snapshots'] -ne 2 -or $plan['release'] -ne $false -or
+                $plan['first_plan_scope'] -cne 'same_ordinary_kit_install_before_cleanup') {
+                throw 'Credentialed first-plan witness missing or not bound to the install kit.'
+            }
         }
     } else {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
