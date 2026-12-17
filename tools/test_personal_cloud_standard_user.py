@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.22.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.23.0"
 
 
 def need(ok, code):
@@ -225,10 +225,24 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["native_synthetic_preview_dependency"] = reply(
             dependency_check, "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
         evidence["phase"] = "installed-native-transaction"
-        evidence["native_synthetic_transaction"] = reply(
-            python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
-                   installed, scratch, commit, pin, cwd=scratch),
-            "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
+        trial = python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
+                       installed, scratch, commit, pin, cwd=scratch)
+        if trial.returncode != 0:
+            try:
+                reason = json.loads(trial.stdout)["reason"]
+            except (TypeError, KeyError, ValueError):
+                reason = ""
+            if isinstance(reason, str) and re.fullmatch(r"[A-Z_]{4,64}", reason):
+                evidence["half_failure_category"] = reason
+        half = reply(trial, "INSTALLED_HALF_TRANSACTION",
+                     "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
+        need(half["candidate_commit"] == commit and half["bundle_sha256"] == pin
+             and half["release"] is False and half["fresh_recover"] == "VERIFIED"
+             and half["decision"]["direct_terminal_effect_calls"] == 0
+             and half["decision"]["first_hold_policy_calls"] ==
+             {"baseline_contradiction": 1, "candidate_contradiction": 2},
+             "HALF_CONSISTENCY_WITNESS_MISSING")
+        evidence["native_synthetic_transaction"] = half
         evidence["phase"] = "installed-public-half-dependency-trial"
         required_trial = python(inputs / "tools" / "check_personal_cloud_public_half_dependency.py",
                                 installed, scratch, commit, pin, cwd=scratch)

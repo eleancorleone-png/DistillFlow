@@ -145,21 +145,12 @@ def _require_unused_folder(root, txid, prior_id):
 
 
 def _fixed_report(row, intent, *, baseline):
-    fields = {"status", "policy_sha256", "source_sha256", "case_count", "passed", "failed", "results"}
-    source = intent["source_sha256" if baseline else "candidate_sha256"]
-    expected = ((2, True), (2, False)) if baseline else ((2, True), (3, True))
-    counts = (2, 1, 1) if baseline else (2, 2, 0)
-    require(type(row) is dict and row.keys() == fields
-            and row["status"] == ("FAIL" if baseline else "PASS")
-            and row["policy_sha256"] == intent["policy_sha256"] and row["source_sha256"] == source
-            and type(intent["case_count"]) is int and intent["case_count"] == 2
-            and all(type(row[k]) is int and row[k] == n
-                    for k, n in zip(("case_count", "passed", "failed"), counts))
-            and type(row["results"]) is list and len(row["results"]) == len(expected)
-            and all(type(case) is dict and case.keys() == {"observed", "passed"}
-                    and type(case["observed"]) is int and case["observed"] == observed
-                    and case["passed"] is passed
-                    for case, (observed, passed) in zip(row["results"], expected)), "PRIOR_FIXED_VERDICT")
+    try:
+        cases = txn._half_fixture()["policy"]["cases"]
+        ok = txn._half_report(row, intent, cases, baseline=baseline)
+    except (KeyError, TypeError, ValueError):
+        ok = False
+    require(ok, "PRIOR_FIXED_VERDICT")
 
 
 def _prior_advice(common, inputs, prior_id, prior_pin):

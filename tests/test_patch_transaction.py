@@ -67,6 +67,51 @@ def _interrupted(directory, point):
     invoke(args, tx.preview(**args))
 
 
+class PublicHalfVerdictTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        f = tx._half_fixture()
+        cls.intent = dict(profile=tx._PROFILE, fixture_profile=f["profile"],
+                          root="test-journal", transaction_id="unit", source_root="fixture",
+                          source="fixture/logic.py", scope=f["profile"] + ":" + "1" * 64,
+                          target="logic.py", symbol="half", release=False, case_count=2,
+                          proposal_sha256=tx.digest(tx._half_proposal()),
+                          source_sha256=tx.digest(ORIGINAL), candidate_sha256=tx.digest(FIX),
+                          policy_sha256=tx.policy_sha256(f["policy"]))
+        cls.arms = [tx.run_policy(source, f["policy"], expected_policy_sha256=cls.intent["policy_sha256"])
+                    for source in (ORIGINAL, FIX)]
+
+    def test_real_ordered_policy_and_coherent_failure(self):
+        before, after = self.arms
+        self.assertTrue(tx._verdict(before, self.intent, baseline=True))
+        self.assertTrue(tx._verdict(after, self.intent, baseline=False))
+        # A complete candidate failure is a negative verdict, not an exception.
+        failure = dict(before, source_sha256=after["source_sha256"])
+        self.assertFalse(tx._verdict(failure, self.intent, baseline=False))
+        mixed = [dict(observed=2, passed=True), dict(observed=7, passed=False)]
+        self.assertFalse(tx._verdict(dict(before, results=mixed), self.intent, baseline=True))
+
+    def test_exact_report_and_frozen_bindings(self):
+        for baseline, row in zip((True, False), self.arms):
+            first, last = row["results"]
+            for change in (dict(results=[first]), dict(results=[last, first]),
+                           dict(results=[dict(first, observed=2.0), last]),
+                           dict(results=[dict(first, observed=True), last]),
+                           dict(results=[dict(first, passed=1), last]),
+                           dict(results=[dict(first, expected=2), last]),
+                           dict(results=[first, dict(last, observed=3 if baseline else 2)]),
+                           dict(case_count=2.0), dict(failed=baseline), dict(extra=1),
+                           dict(source_sha256="0" * 64), dict(policy_sha256="0" * 64)):
+                with self.subTest(baseline=baseline, change=change), self.assertRaises(ValueError):
+                    tx._verdict(dict(row, **change), self.intent, baseline=baseline)
+            for field in ("source_sha256", "candidate_sha256", "proposal_sha256", "policy_sha256"):
+                altered = dict(self.intent, **{field: "0" * 64})
+                matching = dict(row, source_sha256=altered["source_sha256" if baseline else "candidate_sha256"],
+                                policy_sha256=altered["policy_sha256"])
+                with self.subTest(field=field, baseline=baseline), self.assertRaises(ValueError):
+                    tx._verdict(matching, altered, baseline=baseline)
+
+
 @unittest.skipUnless(os.name == "nt", "Windows private local filesystem")
 class PatchTransactionTests(unittest.TestCase):
     def setUp(self):
@@ -81,6 +126,82 @@ class PatchTransactionTests(unittest.TestCase):
     def _ref(self, args):
         return dict(root=args["root"], transaction_id=args["transaction_id"],
                     intent_sha256=tx.preview(**args)["intent_sha256"])
+
+    def _public(self, name):
+        f = tx._half_fixture()
+        source = self.args["source_root"] / f["target"]
+        source.write_bytes(ORIGINAL)
+        return dict(self.args, source=source, transaction_id=name, fixture=True,
+                    scope=f["profile"] + ":" + "1" * 64, proposal=tx._half_proposal())
+
+    def test_half_first_decision_and_limited_compensation(self):
+        run = tx.run_policy
+        for case in ("BASELINE", "CONFLICT_PASS", "CONFLICT_FAIL", "MISSING",
+                     "TIMEOUT", "UNKNOWN", "REJECTED", "FAIL"):
+            args = self._public(case)
+            plan = tx.preview(**args)
+
+            def observed(source, policy, **kw):
+                row = run(source, policy, **kw)
+                if source == ORIGINAL:
+                    if case == "BASELINE":
+                        row["results"][1]["observed"] = 3
+                elif case == "CONFLICT_PASS":
+                    row["results"][1]["observed"] = 2
+                elif case in ("FAIL", "CONFLICT_FAIL"):
+                    row.update(status="FAIL", passed=1, failed=1)
+                    row["results"][1]["passed"] = False
+                    if case == "FAIL":
+                        row["results"][1]["observed"] = 2
+                elif case == "MISSING":
+                    row["results"].pop()
+                else:
+                    row.update(status=case, results=[], passed=0, failed=0)
+                return row
+
+            with self.subTest(case=case), patch.object(tx, "run_policy", side_effect=observed) as runner:
+                report = invoke(args, plan)
+                self.assertEqual(runner.call_count, 1 if case == "BASELINE" else 2)
+                self.assertEqual(report["status"], "RESTORED" if case == "FAIL" else "HOLD", report)
+                self.assertIs(report["restored"], True)
+                self.assertIs(report["release"], False)
+                self.assertIsNone(report["delivery"])
+                self.assertEqual((args["root"] / ("tx-" + case) / "work.py").read_bytes(), ORIGINAL)
+                self.assertEqual(args["source"].read_bytes(), ORIGINAL)
+
+    def test_half_verified_reentry_never_runs_or_repairs(self):
+        args = self._public("request")
+        plan = tx.preview(**args)
+        valid = invoke(args, plan)
+        self.assertEqual(valid["status"], "VERIFIED", valid)
+        ref = dict(self._ref(args), fixture_only=True)
+        journal = self.work.parent / "state.json"
+        state, _ = json.loads(journal.read_bytes())
+
+        def snapshot():
+            return {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in self.work.parent.iterdir()}
+
+        def check(expected):
+            before = snapshot()
+            with patch.object(tx, "run_policy") as runner, patch.object(tx, "_restore") as restore:
+                for read in (lambda: tx.status(**ref), lambda: tx.recover(**ref), lambda: invoke(args, plan)):
+                    row = read()
+                    if expected is not None:
+                        self.assertEqual(row, expected)
+                    else:
+                        self.assertEqual(row["status"], "HOLD", row)
+                        self.assertIs(row["restored"], False)
+                        self.assertIs(row["release"], False)
+                        self.assertIsNone(row["delivery"])
+                    self.assertEqual(snapshot(), before)
+                    self.assertEqual(args["source"].read_bytes(), ORIGINAL)
+                runner.assert_not_called()
+                restore.assert_not_called()
+
+        check(valid)
+        state["result"]["results"][1]["observed"] = 2
+        journal.write_bytes(tx.wire([state, tx.digest(tx.wire(state))]))
+        check(None)
 
     def test_verified_and_repeat_status_only(self):
         plan = tx.preview(**self.args)

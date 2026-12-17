@@ -19,7 +19,7 @@ from ._ollama import _invalid, _unique, digest, is_digest, require, wire
 from .code_edit import _display_diff, _scope
 from .file_personal import _engine
 from .local_context import _label, _MAX_VERSION
-from .patch_test_policy import policy_sha256, run_policy
+from .patch_test_policy import _freeze, _result, policy_sha256, run_policy
 
 _PROFILE = "DF.W07.PATCH.ISOLATED/1"
 _TERMINAL = {"VERIFIED", "RESTORED", "HOLD"}
@@ -219,7 +219,7 @@ def _restore(folder, s, reason, *, uncertain):
     return _report(s)
 
 
-def _verdict(row, intent, *, baseline):
+def _summary(row, intent, *, baseline):
     count = intent["case_count"]
     require(row["policy_sha256"] == intent["policy_sha256"]
             and row["source_sha256"] == intent["source_sha256" if baseline else "candidate_sha256"]
@@ -232,6 +232,54 @@ def _verdict(row, intent, *, baseline):
             and row["failed"] == count - row["passed"]
             and (row["status"] == "PASS") == (row["failed"] == 0), "TEST_COUNTS")
     return (0 < row["failed"] < count) if baseline else row["failed"] == 0
+
+
+def _half_cases(intent):
+    # Compare the pinned intent with this installed fixture, not with claims
+    # from either arm. Do not reopen paths from a retained intent.
+    f = _half_fixture()
+    policy, pin = _freeze(f["policy"])
+    fixed = dict(profile=_PROFILE, fixture_profile=f["profile"], target=f["target"],
+                 symbol=f["symbol"], source_sha256=digest(f["source_utf8"].encode()),
+                 candidate_sha256=digest(f["candidate_utf8"].encode()),
+                 proposal_sha256=digest(_half_proposal()), policy_sha256=pin,
+                 case_count=len(policy["cases"]), release=False)
+    variable = {"transaction_id", "root", "source_root", "source", "scope"}
+    prefix = f["profile"] + ":"
+    require(type(intent) is dict and intent.keys() == fixed.keys() | variable
+            and all(type(intent[k]) is type(v) and intent[k] == v for k, v in fixed.items())
+            and all(type(intent[k]) is str and intent[k] for k in variable)
+            and intent["scope"].startswith(prefix)
+            and is_digest(intent["scope"][len(prefix):]), "FIXTURE_INTENT")
+    return policy["cases"]
+
+
+def _half_report(row, intent, cases, *, baseline):
+    """Shared with prior advice. Check internal consistency, not provenance."""
+    fields = {"status", "policy_sha256", "source_sha256", "case_count", "passed", "failed", "results"}
+    require(type(row) is dict and row.keys() == fields
+            and type(row["status"]) is str and is_digest(row["policy_sha256"])
+            and is_digest(row["source_sha256"])
+            and type(intent["case_count"]) is int and intent["case_count"] == len(cases) == 2
+            and all(type(row[k]) is int for k in ("case_count", "passed", "failed"))
+            and type(row["results"]) is list, "FIXTURE_REPORT")
+    if row["status"] in ("PASS", "FAIL"):
+        require(len(row["results"]) == len(cases), "FIXTURE_CASE_COUNT")
+        for item, case in zip(row["results"], cases):
+            require(type(item) is dict and item.keys() == {"observed", "passed"}
+                    and type(item["observed"]) is int
+                    and item["passed"] is _result(item["observed"], case)["passed"],
+                    "FIXTURE_OBSERVATION")
+    ok = _summary(row, intent, baseline=baseline)
+    # Keep the 017 baseline oracle: any other mixed failure is insufficient.
+    # Candidate success already requires every ordered policy comparison.
+    return ok and (not baseline or tuple(v["observed"] for v in row["results"]) == (2, 2))
+
+
+def _verdict(row, intent, *, baseline):
+    if "fixture_profile" in intent:
+        return _half_report(row, intent, _half_cases(intent), baseline=baseline)
+    return _summary(row, intent, baseline=baseline)
 
 
 def _run(folder, state, original, candidate, policy):
@@ -253,8 +301,11 @@ def _run(folder, state, original, candidate, policy):
                        expected_policy_sha256=i["policy_sha256"])
     state["result"] = after
     if not _verdict(after, i, baseline=False):
+        definitive = ("FAIL",) if "fixture_profile" in i else ("FAIL", "REJECTED")
         return _restore(folder, state, "TEST_" + after["status"],
-                        uncertain=after["status"] not in ("FAIL", "REJECTED"))
+                        uncertain=after["status"] not in definitive)
+    if "fixture_profile" in i:
+        require(_verdict(before, i, baseline=True), "FIXTURE_BASELINE_CHANGED")
     _verify(work, i["candidate_sha256"])
     _verify(folder / "before.bin", i["source_sha256"])
     _save(folder, state, "VERIFIED", reason="FIXED_POLICY_PASS")
@@ -303,6 +354,12 @@ def _inspect(root, transaction_id, pin, *, recover, fixture_only):
                     and i["root"] == str(folder.parent), "STATE_DRIFT")
             require(not fixture_only or i.get("fixture_profile") == _HALF_PROFILE,
                     "FIXTURE_SCOPE")
+            if "fixture_profile" in i:
+                _half_cases(i)
+                if s["phase"] == "VERIFIED":
+                    require(s.keys() == {"intent", "phase", "reason", "baseline", "result", "restored"}
+                            and s["reason"] == "FIXED_POLICY_PASS" and s["restored"] is False,
+                            "FIXTURE_TERMINAL")
             if s["phase"] == "VERIFIED":
                 _verify(folder / "work.py", i["candidate_sha256"])
                 _verify(folder / "before.bin", i["source_sha256"])

@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -49,6 +49,16 @@ jobs:
           for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context fixture_restart_context; do
             test -s "tests/test_$suite.py"
           done
+      - name: Check 027 lineage and required synthetic suites
+        if: github.ref == 'refs/heads/work/w11-installed-isolated-verdict-027'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 191d9a3f47721467d6ffd4937dc491d38811ce7f HEAD
+          for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context fixture_restart_context patch_transaction selected_prior_fixture_advice; do
+            test -s "tests/test_$suite.py"
+          done
+          test -s tools/check_personal_cloud_half_transaction.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |

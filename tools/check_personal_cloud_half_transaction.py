@@ -1,7 +1,7 @@
-"""Independent installed Windows test of the fixed public half transaction.
+"""Installed Windows public half transaction and Linux portable policy checks.
 
-Call only after the current ordinary-user harness validates the token and
-verifies the installed bytes against the input archive. No product imports.
+Call only after the ordinary-user harness verifies the installation. The
+independent Windows launcher checks run before any direct package imports.
 """
 import ctypes
 from hashlib import sha256
@@ -112,7 +112,8 @@ def approvals(*, project, source, sandbox, manifest, request, preview):
 
 
 def expect_verdict(data, status, source, expected, policy):
-    need(type(data) is dict and data.get("status") == status
+    fields = {"status", "policy_sha256", "source_sha256", "case_count", "passed", "failed", "results"}
+    need(type(data) is dict and data.keys() == fields and data.get("status") == status
          and data.get("policy_sha256") == policy and data.get("source_sha256") == pin(source)
          and type(data.get("case_count")) is int and data["case_count"] == 2
          and type(data.get("passed")) is int and type(data.get("failed")) is int
@@ -122,6 +123,189 @@ def expect_verdict(data, status, source, expected, policy):
     need(all(type(row["observed"]) is int and type(row["passed"]) is bool
              for row in data["results"]), "VERDICT_TYPES")
     return {k: data[k] for k in ("status", "source_sha256", "case_count", "passed", "failed", "results")}
+
+
+def installed_modules(installed):
+    # Like the launcher, import only from the verified installed package.
+    from importlib.util import module_from_spec, spec_from_file_location
+    package = installed / "distillflow"
+    spec = spec_from_file_location("distillflow", package / "__init__.py",
+                                   submodule_search_locations=[str(package)])
+    need("distillflow" not in sys.modules and spec is not None and spec.loader is not None,
+         "EXPECTED_FRESH_INSTALLED_IMPORT")
+    module = module_from_spec(spec)
+    sys.modules["distillflow"] = module
+    spec.loader.exec_module(module)
+    from distillflow import patch_transaction as tx, patch_test_policy as policy
+    cli = None
+    if os.name == "nt":
+        from distillflow import personal_fixture_cli as cli
+    for item in (tx, policy, cli):
+        if item is None:
+            continue
+        leaf = item.__name__.split(".")[-1] + ".py"
+        need(Path(item.__file__).resolve(strict=True) == package / leaf, "UNEXPECTED_IMPORT_ORIGIN")
+    return tx, policy, cli
+
+
+def faults(before, after):
+    # Only detached data. Preserve bindings and counts except in explicit
+    # controls. The mixed-but-different baseline still agrees with its labels.
+    def last(report, value):
+        first, second = report["results"]
+        return dict(report, results=[first, dict(second, observed=value)])
+
+    return {
+        "baseline_contradiction": (last(before, 3), after),
+        "baseline_other_failure": (last(before, 9), after),
+        "candidate_contradiction": (before, last(after, 2)),
+        "wrong_order": (before, dict(after, results=after["results"][::-1])),
+        "missing_case": (before, dict(after, results=after["results"][:1])),
+        "float_observation": (before, last(after, 3.0)),
+        "bool_count": (dict(before, passed=True), after),
+        "wrong_source": (before, dict(after, source_sha256=pin(ORIGINAL))),
+        "wrong_policy": (dict(before, policy_sha256=wrong(before["policy_sha256"])), after),
+        "unknown": (before, dict(after, status="UNKNOWN")),
+    }
+
+
+def check_terminals(root, launcher, common, row, policy_pin):
+    # Separate real launcher observations from installed in-process guards.
+    # Never replace the positive journal, even temporarily. Each generated
+    # control is private to this invocation and gets its own root and pins.
+    import io
+    from contextlib import ExitStack, redirect_stderr, redirect_stdout
+    from unittest.mock import patch
+
+    tx, policy, cli = installed_modules(launcher.parent.parent)
+    project = root / "source"
+    before = snapshot(root)
+
+    def direct(action, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc = cli.main([action, *map(str, argv)])
+        need(not err.getvalue(), "UNEXPECTED_DIRECT_ERROR")
+        return rc, exact_json(out.getvalue())
+
+    def scope(sandbox):
+        args = list(common)
+        args[args.index("--root") + 1] = sandbox
+        expected, intent, apply, test = approvals(
+            project=project, source=project / TARGET, sandbox=sandbox,
+            manifest=args[args.index("--manifest-sha256") + 1],
+            request=pin(exact_json((root / "preview.json").read_bytes())["request_utf8"].encode()),
+            preview=args[args.index("--preview-sha256") + 1])
+        ref = ("--root", sandbox, "--transaction-id", ID, "--intent-sha256", intent)
+        execute = (*args, "--approve-apply", apply, "--approve-test", test)
+        return expected, intent, (("fixture-status", ref), ("fixture-recover", ref),
+                                  ("fixture-execute", execute))
+
+    def terminal(actions, expected, rc, *, fresh):
+        unchanged = snapshot(root)
+        for action, argv in actions:
+            if fresh:
+                result = run(launcher, root, action, *argv)
+                need(result.returncode == rc and not result.stderr
+                     and wire(exact_json(result.stdout)) == wire(expected)
+                     and snapshot(root) == unchanged, "LAUNCHER_TERMINAL_MISMATCH")
+            with ExitStack() as stack:
+                blocked = [stack.enter_context(patch.object(module, name,
+                           side_effect=AssertionError("unexpected effect")))
+                           for module, name in ((tx, "_run"), (tx, "_persist"), (tx, "_move"),
+                                                (tx, "_restore"), (tx, "run_policy"),
+                                                (policy, "run_policy"), (subprocess, "Popen"))]
+                verdict = stack.enter_context(patch.object(tx, "_verdict", wraps=tx._verdict))
+                code, reply = direct(action, argv)
+                need((expected["restored"] or verdict.called) and not any(mock.called for mock in blocked)
+                     and code == rc and wire(reply) == wire(expected)
+                     and snapshot(root) == unchanged, "DIRECT_TERMINAL_EFFECT_OR_MISMATCH")
+
+    terminal(scope(root / "tx")[2], row, 0, fresh=False)
+    controls = faults(row["baseline"], row["result"])
+    for name, (baseline, result) in controls.items():
+        sandbox = root / name
+        sandbox.mkdir()
+        fixed, intent, actions = scope(sandbox)
+        folder = sandbox / ("tx-" + ID)
+        folder.mkdir()
+        (folder / "active.lock").touch(exist_ok=False)
+        (folder / "work.py").write_bytes(CHANGED)
+        (folder / "before.bin").write_bytes(ORIGINAL)
+        state = dict(intent=fixed, baseline=baseline, result=result, restored=False,
+                     reason="FIXED_POLICY_PASS", phase="VERIFIED")
+        (folder / "state.json").write_bytes(wire([state, sha(state)]))
+        hold = dict(status="HOLD", reason="BUSY_MISSING_OR_CONFLICT", transaction_id=ID,
+                    intent_sha256=intent, baseline=None, result=None, restored=False,
+                    delivery=None, release=False)
+        terminal(actions, hold, 2, fresh=True)
+
+    # First decisions: perturb only the detached output of a real bounded
+    # worker, never its policy, source, or executor and never the installed files.
+    armed = {}
+    for name, target in (("baseline_contradiction", ORIGINAL), ("candidate_contradiction", CHANGED)):
+        sandbox = root / ("first_" + name)
+        sandbox.mkdir()
+        _, intent, actions = scope(sandbox)
+        seen = []
+
+        def observe(source, policy_data, *, expected_policy_sha256):
+            report = policy.run_policy(source, policy_data, expected_policy_sha256=expected_policy_sha256)
+            expected = row["baseline" if source == ORIGINAL else "result"]
+            need(wire(report) == wire(expected) and report["policy_sha256"] == policy_pin,
+                 "UNEXPECTED_WORKER_REPORT")
+            seen.append(source)
+            if source == target:
+                changed = [dict(case) for case in report["results"]]
+                changed[1]["observed"] = 3 if source == ORIGINAL else 2
+                return dict(report, results=changed)
+            return report
+
+        with patch.object(tx, "run_policy", side_effect=observe) as worker:
+            rc, held = direct(*actions[-1])
+        expected_sources = [ORIGINAL] if target == ORIGINAL else [ORIGINAL, CHANGED]
+        folder = sandbox / ("tx-" + ID)
+        need(rc == 2 and held["status"] == "HOLD" and held["intent_sha256"] == intent
+             and held["restored"] is True and held["delivery"] is None and held["release"] is False
+             and (folder / "work.py").read_bytes() == ORIGINAL
+             and worker.call_count == len(expected_sources) and seen == expected_sources,
+             "FIRST_DECISION_NOT_COMPENSATED_HOLD")
+        terminal(actions, held, 2, fresh=False)
+        armed[name] = worker.call_count
+
+    after = snapshot(root)
+    need(all(key in after and after[key] == value for key, value in before.items())
+         and snapshot(project) == {TARGET: before["source/" + TARGET]}, "POSITIVE_FIXTURE_DRIFT")
+    return {"invalid_verified_holds": list(controls), "first_hold_policy_calls": armed,
+            "terminal_actions": ["fixture-status", "fixture-recover", "fixture-execute"],
+            "direct_terminal_effect_calls": 0, "formal_acceptance": False}
+
+
+def portable(evidence, installed, scratch):
+    # Installed policy and verifier only. No Windows FILE or transaction claim.
+    tx, policy, _ = installed_modules(installed)
+    intent, *_ = approvals(project=scratch, source=scratch / TARGET, sandbox=scratch / "tx",
+                           manifest=pin(b"manifest"), request=pin(b"request"), preview=pin(b"preview"))
+    policy_pin = intent["policy_sha256"]
+    before, after = (policy.run_policy(source, POLICY, expected_policy_sha256=policy_pin)
+                     for source in (ORIGINAL, CHANGED))
+    baseline = expect_verdict(before, "FAIL", ORIGINAL, [(2, True), (2, False)], policy_pin)
+    result = expect_verdict(after, "PASS", CHANGED, [(2, True), (3, True)], policy_pin)
+
+    def verified(left, right):
+        return tx._verdict(left, intent, baseline=True) and tx._verdict(right, intent, baseline=False)
+
+    need(verified(before, after), "PORTABLE_POLICY_NOT_VERIFIED")
+    controls = faults(before, after)
+    for left, right in controls.values():
+        try:
+            accepted = verified(left, right)
+        except ValueError:
+            continue
+        need(not accepted, "PORTABLE_CONTRADICTION_ACCEPTED")
+    evidence.update(phase="complete", status="INSTALLED_PORTABLE_HALF_DECISION_PASS", linux_nonroot=True,
+                    windows_transaction="not_run", baseline=baseline, candidate=result,
+                    rejected_pairs=list(controls), release=False)
 
 
 def exercise(root, launcher, evidence):
@@ -232,20 +416,25 @@ def exercise(root, launcher, evidence):
     result = expect_verdict(row["result"], "PASS", CHANGED, [(2, True), (3, True)], policy)
     journal_raw = (delivery.parent / "state.json").read_bytes()
     record, checksum = exact_json(journal_raw)
-    need(checksum == sha(record) and wire(record["intent"]) == wire(expected)
-         and record["phase"] == "VERIFIED" and record["baseline"] == row["baseline"]
-         and record["result"] == row["result"], "INDEPENDENT_JOURNAL_CHECK_FAILED")
+    expected_record = dict(intent=expected, baseline=row["baseline"], result=row["result"],
+                           restored=False, reason="FIXED_POLICY_PASS", phase="VERIFIED")
+    need(checksum == sha(record) and wire(record) == wire(expected_record),
+         "INDEPENDENT_JOURNAL_CHECK_FAILED")
 
     evidence["phase"] = "half-status-process"
     terminal_state = snapshot(root)
     ref = ("--root", sandbox, "--transaction-id", ID, "--intent-sha256", intent)
     rerun = report(run(launcher, root, "fixture-status", *ref), "VERIFIED", "FRESH_STATUS_FAILED")
     need(wire(rerun) == wire(row) and snapshot(root) == terminal_state, "STATUS_NOT_READ_ONLY")
+    recovered = report(run(launcher, root, "fixture-recover", *ref), "VERIFIED", "FRESH_RECOVER_FAILED")
+    need(wire(recovered) == wire(row) and snapshot(root) == terminal_state, "RECOVER_NOT_READ_ONLY")
     # A separate execute replay must also return the existing state. This
     # checks observable bytes and write times; it is not process telemetry.
     rerun = report(run(launcher, root, "fixture-execute", *common, *approved),
                    "VERIFIED", "EXECUTE_REENTRY_FAILED")
     need(wire(rerun) == wire(row) and snapshot(root) == terminal_state, "REPLAY_CHANGED_STATE")
+    evidence["phase"] = "half-verdict-consistency"
+    evidence["decision"] = check_terminals(root, launcher, common, row, policy)
     evidence.update({
         "phase": "complete", "status": "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS",
         "fixture_sha256": fixture_sha, "proposal_sha256": expected["proposal_sha256"],
@@ -254,15 +443,19 @@ def exercise(root, launcher, evidence):
         "manifest_sha256": manifest, "request_sha256": request_sha, "preview_sha256": preview_sha,
         "diff_sha256": pin(DIFF.encode()), "journal_sha256": pin(journal_raw),
         "approval_source": "external_ci_fixed_public_fixture_independent_digest_reconstruction",
-        "baseline": baseline, "candidate": result, "fresh_status": "VERIFIED",
+        "baseline": baseline, "candidate": result, "fresh_status": "VERIFIED", "fresh_recover": "VERIFIED",
         "execute_reentry_same_terminal_receipt": True, "unchanged_status_journal_and_bytes": True,
         "process_telemetry": "not_measured", "release": False,
     })
 
 
 def main(evidence, installed, scratch, commit, bundle_pin):
-    need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
-         and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_STANDARD_HARNESS_REQUIRED")
+    need(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+         "ISOLATED_INTERPRETER_REQUIRED")
+    if os.name == "nt":
+        need(not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_STANDARD_HARNESS_REQUIRED")
+    else:
+        need(sys.platform.startswith("linux") and os.geteuid() != 0, "LINUX_NONROOT_REQUIRED")
     need(re.fullmatch(r"[a-f0-9]{40}", commit) and re.fullmatch(r"[a-f0-9]{64}", bundle_pin),
          "INVALID_CI_PROVENANCE")
     installed = Path(installed).resolve(strict=True)
@@ -277,7 +470,10 @@ def main(evidence, installed, scratch, commit, bundle_pin):
         runtime = Path(item).resolve()
         need(not runtime.is_relative_to(installed) and not installed.is_relative_to(runtime),
              "INSTALL_AND_TEST_DIRECTORIES_OVERLAP")
-        exercise(runtime, installed / "preview" / "launch.py", evidence)
+        if os.name == "nt":
+            exercise(runtime, installed / "preview" / "launch.py", evidence)
+        else:
+            portable(evidence, installed, runtime)
 
 
 if __name__ == "__main__":
@@ -286,7 +482,10 @@ if __name__ == "__main__":
     try:
         main(evidence, *sys.argv[1:])
     except (OSError, TypeError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        evidence["status"] = "HOLD"
         detail = str(exc)
         evidence["reason"] = detail if re.fullmatch(r"[A-Z_]{4,64}", detail) else type(exc).__name__
     print(json.dumps(evidence, sort_keys=True))
-    raise SystemExit(0 if evidence["status"] == "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS" else 2)
+    expected = ("NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS" if os.name == "nt"
+                else "INSTALLED_PORTABLE_HALF_DECISION_PASS")
+    raise SystemExit(0 if evidence["status"] == expected else 2)

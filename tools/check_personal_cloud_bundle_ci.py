@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.22.0"
+LABEL = "distillflow-personal-cloud@0.23.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -63,7 +63,8 @@ def checked_bodies(raw, pin):
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
-        "distillflow/fixture_restart_context.py",
+        "distillflow/fixture_restart_context.py", "distillflow/personal_fixture_cli.py",
+        "distillflow/patch_transaction.py", "distillflow/patch_test_policy.py",
     }
     need(required <= bodies.keys(), "candidate runtime modules are missing from bundle")
     source = json.loads(bodies["SOURCE-PROVENANCE.json"])
@@ -228,6 +229,21 @@ finally:
     need(json.loads(review.stdout)["status"] == "INSTALLED_W11_SYNTHETIC_REVIEW_PASS",
          "Linux synthetic evidence review did not pass")
     print(review.stdout, end="")
+    try:
+        half = run_python(TOOLS / "check_personal_cloud_half_transaction.py",
+                          (installed, root, os.environ["GITHUB_SHA"], pin),
+                          cwd=cwd, isolated=True, capture=True)
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout, end="")
+        raise
+    print(half.stdout, end="")
+    observed = json.loads(half.stdout)
+    need(not half.stderr and observed["status"] == "INSTALLED_PORTABLE_HALF_DECISION_PASS"
+         and observed["candidate_commit"] == os.environ["GITHUB_SHA"]
+         and observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True
+         and observed["windows_transaction"] == "not_run" and observed["release"] is False,
+         "Linux installed portable half decision proof failed")
     l0 = run_python(TOOLS / "check_personal_cloud_w10.py", (installed,),
                     cwd=root, isolated=True, capture=True)
     need(json.loads(l0.stdout)["status"] == "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS",
