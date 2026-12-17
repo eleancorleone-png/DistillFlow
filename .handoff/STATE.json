@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only"
   },
@@ -92,13 +92,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024",
-    "status": "INSTALLED_W12_OFFLINE_WORKSPACE_PREVIEW_VERIFIED",
-    "product_commit": "7e8f278679165718953b57aaa481f201423a02fd",
-    "product_branch": "work/w12-offline-workspace-preview-024",
-    "checkpoint": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
-    "scope": "one fixed public synthetic Windows received-input offline interactive workspace; Linux unavailable without listener",
+    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+    "status": "INSTALLED_W08_PUBLISHED_CONTEXT_CONSUMER_VERIFIED",
+    "product_commit": "e244335356d985da4b644478dad30ed3c802ddc1",
+    "product_branch": "work/w08-published-context-consumer-025",
+    "checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "scope": "bounded current W08 fixed synthetic publication consumed in actual offline receiving-context SDK; no dispatch, persistence or live rights",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1220,12 +1220,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
-    "prompt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/next-execution-prompt.md",
-    "scope": "one installed W08 fixed synthetic publication actually consumed by a bound receiving task's unsent context; no real cross-project or runtime authority",
-    "fixed_engineering_archive": "2de3f2d7e8ed03e3416e1765f2612d638601d33c",
-    "continuation": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose one material authorized V1 capability after fixed review; no automatic repeat or external scope",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1248,12 +1247,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
-    "prompt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/next-execution-prompt.md",
-    "scope": "one installed W08 fixed synthetic publication actually consumed by a bound receiving task's unsent context; no real cross-project or runtime authority",
-    "fixed_engineering_archive": "2de3f2d7e8ed03e3416e1765f2612d638601d33c",
-    "continuation": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose one material authorized V1 capability after fixed review; no automatic repeat or external scope",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -1481,6 +1479,19 @@
     "checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/integration-receipt.json",
     "receipt": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/integration-receipt.json",
     "scope": "unchanged 0.19.0 offline kit transport and same-install ordinary Windows public prepare/preview only",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_published_context_consumer_025": {
+    "task_id": "DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024",
+    "status": "INSTALLED_W12_OFFLINE_WORKSPACE_PREVIEW_VERIFIED",
+    "product_commit": "7e8f278679165718953b57aaa481f201423a02fd",
+    "product_branch": "work/w12-offline-workspace-preview-024",
+    "checkpoint": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
+    "scope": "one fixed public synthetic Windows received-input offline interactive workspace; Linux unavailable without listener",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

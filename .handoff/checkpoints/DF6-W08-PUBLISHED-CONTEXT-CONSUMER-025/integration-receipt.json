@@ -1,0 +1,192 @@
+{
+  "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+  "status": "INSTALLED_W08_PUBLISHED_CONTEXT_CONSUMER_VERIFIED",
+  "reviewed_execution_prompt_archive": "ac8e7b2350172dae35b653a3411aae7d62394b5c",
+  "previous_fixed_engineering": "2de3f2d7e8ed03e3416e1765f2612d638601d33c",
+  "product": {
+    "commit": "e244335356d985da4b644478dad30ed3c802ddc1",
+    "branch": "work/w08-published-context-consumer-025",
+    "package_label": "distillflow-personal-cloud@0.21.0",
+    "sha256": "8b08011f6bbda38d5aaf771545bf83b3edddeaec2e955ce378966ea23fe6d783",
+    "bytes": 673262,
+    "payload_files": 70
+  },
+  "implementation": {
+    "source": "distillflow/fixture_published_context.py",
+    "entry": "prepare_task",
+    "unselected_legacy_w06_bytes_equal": true,
+    "selected_failure_returns_no_payload": true,
+    "retained_ordinary_recipient_read_only": true,
+    "one_current_W03_ticket": true,
+    "also_rechecks_TTL_after_current_at_final_boundary": true,
+    "explicit_W08_live_only_no_006_keeper_downgrade": true,
+    "actual_W07_single_load_range": [
+      0,
+      23
+    ],
+    "actual_W06_original_intent_and_task_unchanged": true,
+    "read_source_archive_006": "609c6d6406e43bc214b04f6821d941156b1e3477"
+  },
+  "actions": {
+    "run_id": 49958896660,
+    "attempt": 1,
+    "windows_regression": {
+      "job": 153988939577,
+      "passed": 555,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 153988939412,
+      "passed": 411,
+      "skipped": 144,
+      "skip_scope": "platform"
+    },
+    "windows_install": {
+      "job": 153989384039,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "context": {
+        "baseline_ir_sha256": "3df8cacca1d3ab335dfd7f3c1fbb4ac72f044d3694d78e19d895bf68d67ae544",
+        "bundle_sha256": "8b08011f6bbda38d5aaf771545bf83b3edddeaec2e955ce378966ea23fe6d783",
+        "candidate_commit": "e244335356d985da4b644478dad30ed3c802ddc1",
+        "consume_calls": 1,
+        "context_bytes": 1743,
+        "context_sha256": "374719ea27263f0d22663abf594d808215b4cc047360d92f9d5e21149481d0d6",
+        "data_field": "/context/published_note",
+        "denied": [
+          "same_bytes_other_source",
+          "non_allowlisted",
+          "wrong_purpose",
+          "other_instance",
+          "wrong_task",
+          "wrong_field",
+          "wrong_version",
+          "acl_loss",
+          "republished",
+          "enrolled",
+          "unknown",
+          "consume_denied",
+          "consume_substitution",
+          "range_substitution",
+          "range_offset",
+          "revoke_after_assembly",
+          "stop_after_assembly"
+        ],
+        "derive_calls": 1,
+        "dispatched": false,
+        "formal_acceptance": false,
+        "linux_nonroot": false,
+        "loaded_bytes": 23,
+        "note_sha256": "072b5a84be7e1344c203b47667c9d02a8950c063fdc413acc6ace183c7df97d8",
+        "output_as_ticket_denied": true,
+        "reused_bytes": 0,
+        "span": [
+          0,
+          23
+        ],
+        "status": "INSTALLED_W08_PUBLISHED_CONTEXT_PASS",
+        "task_sha256": "97dc0faf255f8c2c2eec7dc037dd8017cf365d7af621881624bff7c16118fb49",
+        "ticket_replay_denied": true,
+        "uninstrumented_read_matches": true
+      },
+      "cleanup_failures": [],
+      "old_handoff_review": "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS",
+      "w08_restart": "INSTALLED_SYNTHETIC_RESTART_PASS"
+    },
+    "linux_install": {
+      "job": 153988938897,
+      "context": {
+        "baseline_ir_sha256": "3df8cacca1d3ab335dfd7f3c1fbb4ac72f044d3694d78e19d895bf68d67ae544",
+        "bundle_sha256": "8b08011f6bbda38d5aaf771545bf83b3edddeaec2e955ce378966ea23fe6d783",
+        "candidate_commit": "e244335356d985da4b644478dad30ed3c802ddc1",
+        "consume_calls": 1,
+        "context_bytes": 1743,
+        "context_sha256": "3f187b7ecdb98fb7fc0bf512bd0872c5f596292e86a94c56cb9352c6456c0294",
+        "data_field": "/context/published_note",
+        "denied": [
+          "same_bytes_other_source",
+          "non_allowlisted",
+          "wrong_purpose",
+          "other_instance",
+          "wrong_task",
+          "wrong_field",
+          "wrong_version",
+          "acl_loss",
+          "republished",
+          "enrolled",
+          "unknown",
+          "consume_denied",
+          "consume_substitution",
+          "range_substitution",
+          "range_offset",
+          "revoke_after_assembly",
+          "stop_after_assembly"
+        ],
+        "derive_calls": 1,
+        "dispatched": false,
+        "formal_acceptance": false,
+        "linux_nonroot": true,
+        "loaded_bytes": 23,
+        "note_sha256": "072b5a84be7e1344c203b47667c9d02a8950c063fdc413acc6ace183c7df97d8",
+        "output_as_ticket_denied": true,
+        "reused_bytes": 0,
+        "span": [
+          0,
+          23
+        ],
+        "status": "INSTALLED_W08_PUBLISHED_CONTEXT_PASS",
+        "task_sha256": "97dc0faf255f8c2c2eec7dc037dd8017cf365d7af621881624bff7c16118fb49",
+        "ticket_replay_denied": true,
+        "uninstrumented_read_matches": true
+      }
+    },
+    "interim": {
+      "commit": "671a15660152131246a7ff6146bfca4d0b25ab5b",
+      "run": 49958560869,
+      "win_job": 153988231897,
+      "new_context_passed": true,
+      "whole_window_install_passed": false,
+      "legacy_handoff_error": "REVIEW_FAULT_OR_EFFECT_COUNT_WRONG",
+      "legacy_root_cause": "unverified",
+      "reproduced_in_final": false,
+      "TTL_boundary_independent_cold_finding": "expired during final live check could be returned; first code replaced, not used as final evidence",
+      "new_TTL_tests_prepatch_control_executed": false
+    }
+  },
+  "authority": {
+    "production_cross_project": false,
+    "actual_model_or_provider": false,
+    "actual_dispatch": false,
+    "publication_persistent": false,
+    "OS_system_telemetry": false,
+    "real_independent_source_qualification": false,
+    "formal_W07_W08_or_V1_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "owner_machine": "not_run",
+    "OD02": "untouched",
+    "stage_seven": "not_authorized",
+    "no_followon_09_public_qualification": true
+  },
+  "independent_A": {
+    "scores_in_policy_order": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "lifecycle": "CONTINUE",
+    "B_triggered": false,
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  }
+}
