@@ -140,7 +140,8 @@ def verify_receiver(launcher, root, former, groups, platform):
              and b"STATIC_ONLY" not in proc.stdout + proc.stderr, "COPY_045_DISCLOSURE_" + label)
         if wanted is None:
             need(proc.returncode == 2 and not proc.stdout and json.loads(proc.stderr)
-                 == dict(status="HOLD", authorized_dispatch=False, release=False), "COPY_045_HOLD_" + label)
+                 == dict(status="HOLD", execution="NOT_RUN", authorized_dispatch=False, release=False),
+                 "COPY_045_HOLD_" + label)
         else:
             need(proc.returncode == 0 and not proc.stderr and len(proc.stdout.splitlines()) == 1
                  and json.loads(proc.stdout) == wanted, "COPY_045_MATCH_" + label)

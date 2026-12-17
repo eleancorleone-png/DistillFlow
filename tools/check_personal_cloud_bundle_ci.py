@@ -132,9 +132,13 @@ def linux_proof(root):
     need(not scope.stderr and json.loads(scope.stdout)["status"] == "INSTALLED_PROPOSAL_SCOPE_REVIEW_038",
          "installed Linux proposal-scope review did not pass")
     print(scope.stdout, end="")
-    copy = run_python(TOOLS / "check_personal_cloud_proposal_review_copy.py",
-                      (installed / "preview" / "launch.py", root / "proposal-copy-039", "--verify-receiver"),
-                      cwd=cwd, isolated=True, capture=True)
+    try:
+        copy = run_python(TOOLS / "check_personal_cloud_proposal_review_copy.py",
+                          (installed / "preview" / "launch.py", root / "proposal-copy-039", "--verify-receiver"),
+                          cwd=cwd, isolated=True, capture=True)
+    except subprocess.CalledProcessError as exc:
+        category = re.search(r"(?m)^RuntimeError: (COPY_0(?:39|45)_[A-Z_0-9]{2,70})$", exc.stderr or "")
+        raise RuntimeError(category[1] if category else "COPY_045_RECEIVER_UNCLASSIFIED") from None
     need(not copy.stderr and json.loads(copy.stdout)["status"] == "LINUX_REVIEW_COPY_REFUSED_039"
          and json.loads(copy.stdout)["receiver_045"]["status"] ==
          "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045",

@@ -449,12 +449,16 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
                installed / "preview" / "launch.py", scratch / "proposal-review-038", cwd=scratch),
         "INSTALLED_PROPOSAL_SCOPE_REVIEW", "INSTALLED_PROPOSAL_SCOPE_REVIEW_038")
     evidence["phase"] = "installed-proposal-review-copy"
+    proposal_copy = python(inputs / "tools" / "check_personal_cloud_proposal_review_copy.py",
+                           installed / "preview" / "launch.py", scratch / "proposal-copy-039",
+                           "--verify-receiver", cwd=scratch)
+    if proposal_copy.returncode != 0:
+        category = re.search(r"(?m)^RuntimeError: (COPY_0(?:39|45)_[A-Z_0-9]{2,70})$", proposal_copy.stderr)
+        evidence["proposal_review_copy_failure_category"] = category[1] if category else "RECEIVER_UNCLASSIFIED"
     evidence["proposal_review_copy"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_proposal_review_copy.py",
-               installed / "preview" / "launch.py", scratch / "proposal-copy-039", "--verify-receiver", cwd=scratch),
-        "INSTALLED_PROPOSAL_REVIEW_COPY", "INSTALLED_PROPOSAL_REVIEW_COPY_039")
+        proposal_copy, "INSTALLED_PROPOSAL_REVIEW_COPY", "INSTALLED_PROPOSAL_REVIEW_COPY_039")
     need(evidence["proposal_review_copy"]["receiver_045"]["status"] ==
-         "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045")
+         "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045", "INSTALLED_PROPOSAL_COPY_RECEIVER_NOT_VERIFIED")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)
