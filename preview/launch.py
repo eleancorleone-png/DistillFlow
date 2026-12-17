@@ -194,6 +194,7 @@ elif action == "proposal-scope-review":
 elif action == "handoff-continue-prepare":
     from distillflow import paused_continuation as selected
     expected = "distillflow/paused_continuation.py"
+    args = sys.argv[3:]
 elif action == "task-intent-prepare":
     from distillflow import selected_task_intent as selected
     expected = "distillflow/selected_task_intent.py"
