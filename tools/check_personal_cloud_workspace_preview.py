@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.20.0"
+PACKAGE = "distillflow-personal-cloud@0.25.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,9 +265,10 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd):
+def workspace(launch, cwd, *, half=False):
     cwd.mkdir()
-    child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace"],
+    flags = ["--half"] if half else []
+    child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace", *flags],
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, bufsize=0,
                              stderr=subprocess.DEVNULL, cwd=cwd,
                              env={k:v for k,v in os.environ.items() if k.upper() in RUNTIME})
@@ -465,7 +466,7 @@ class Markup(HTMLParser):
         if tag == "form":
             self.form = attrs.get("action")
             need(attrs.get("method") == "post" and self.form in {
-                "/pair","/approve","/preview","/stop"}, "HTTP_FORM_SCOPE")
+                "/pair","/approve","/preview","/apply","/test","/stop"}, "HTTP_FORM_SCOPE")
             self.forms.add(self.form)
         if tag == "input" and attrs.get("name") == "nonce":
             val = attrs.get("value","")
@@ -487,7 +488,7 @@ class Markup(HTMLParser):
 
 
 def fetch_markup(url, path, status, values=None):
-    need((path == "/" and values is None) or (path in ("/pair","/approve","/preview","/stop")
+    need((path == "/" and values is None) or (path in ("/pair","/approve","/preview","/apply","/test","/stop")
          and type(values) is dict), "HTTP_LOCAL_FIXED_ROUTE")
     connection = HTTPConnection(LOCAL, urlsplit(url).port, timeout=25)
     try:
@@ -576,7 +577,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report):
+def main(stage, scratch, commit, pin, report, *, half=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -609,8 +610,19 @@ def main(stage, scratch, commit, pin, report):
             frozen = stamp(root/"A")
             visit(visual,stage,root/"B","B",modules,report)
             need(stamp(root/"A") == frozen, "A_MODIFIED")
+            if half:
+                report["phase"] = "HALF_START"
+                # Only these read-only CI siblings, never the checkout or scratch.
+                sys.path.insert(0, str(Path(__file__).resolve(strict=True).parent))
+                try:
+                    import check_personal_cloud_workspace_half as witness
+                finally:
+                    sys.path.pop(0)
+                bump = stamp(root/"A"), stamp(root/"B")
+                witness.verify(sys.modules[__name__], visual, stage, root, modules, report)
+                need(bump == (stamp(root/"A"), stamp(root/"B")), "BUMP_MODIFIED")
     except Exception:
-        if report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
+        if not half and report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
                 and report.get("driver_cleanup") != "HOLD":
             # Separate process sessions over exactly this install/token. Never
             # turn a browser finding into PASS, even if the actual server works.
@@ -628,7 +640,8 @@ def main(stage, scratch, commit, pin, report):
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        main(*sys.argv[1:], report)
+        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]))
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

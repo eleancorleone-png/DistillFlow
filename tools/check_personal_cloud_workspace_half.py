@@ -1,0 +1,233 @@
+"""029. Credentialed 024 Firefox controls + 027 independent public fixture oracle.
+
+No browser scripting or plan-to-execute forwarding. The separate HTTP guard
+never requests an execution. All runs use fresh folders and fixed fixture data.
+"""
+import re
+
+import check_personal_cloud_half_transaction as oracle
+
+
+def _prepared(ui, home, modules):
+    _, files, context = modules
+    work = home / "work"
+    spec = ui.exact((work / "edit-spec.json").read_bytes())
+    attempt = ui.exact((work / "intake-attempt.json").read_bytes())
+    installation = files.FileInstallation(**attempt["installation"])
+    ui.need(spec["installation"] == attempt["installation"] and
+            installation.project_id == oracle.PROJECT and installation.principal_id == "operator"
+            and spec["symbol"] == oracle.SYMBOL and spec["target"] == oracle.TARGET
+            and spec["task"] == oracle.TASK and spec["required"] == []
+            and list(spec["files"]) == [oracle.TARGET] and attempt["authorized_dispatch"] is False
+            and (home / "source" / oracle.TARGET).read_bytes() == oracle.ORIGINAL,
+            "HALF_SPEC")
+    item = spec["files"][oracle.TARGET]
+    native = files.FilePersonal(installation, project_id=oracle.PROJECT, principal_id="operator",
+                                mode=files.FileMode.RECOVERY)
+    proof = native.reconcile(attempt["file_task_id"])
+    ui.need(proof["status"] == "DELIVERED" and proof["receipt_sha256"] == item["receipt_sha256"]
+            and proof["receipt"]["actual_bytes"] == len(oracle.ORIGINAL)
+            and proof["receipt"]["actual_sha256"] == oracle.pin(oracle.ORIGINAL), "HALF_FILE")
+    entry = context.LocalEntry(oracle.TARGET, context.LocalVersion.from_delivery(item))
+    manifest = context.manifest_sha256(installation, (entry,))
+    edit = oracle.sha(dict(domain="DistillFlow.OfflineEditIntent/1", manifest_sha256=manifest,
+                           task_utf8_sha256=oracle.pin(oracle.TASK.encode()), symbol=oracle.SYMBOL,
+                           target=oracle.TARGET, required=[]))
+    return manifest, edit, proof["receipt_sha256"]
+
+
+def _pins(ui, home, manifest, txid):
+    ui.need(re.fullmatch("[a-f0-9]{32}", txid), "HALF_TX_ID")
+    raw = (home / "evidence/preview.json").read_bytes()
+    doc = ui.exact(raw)
+    request = doc["request_utf8"]
+    request_pin = oracle.pin(request.encode())
+    messages = ui.exact(request)["messages"]
+    ui.need(doc["status"] == "PREVIEW" and doc["target"] == oracle.TARGET
+            and doc["symbol"] == oracle.SYMBOL and doc["manifest_sha256"] == manifest
+            and doc["source_sha256"] == oracle.pin(oracle.ORIGINAL)
+            and doc["selection"] == [[oracle.TARGET, 0, len(oracle.ORIGINAL)]]
+            and doc["request_sha256"] == request_pin and len(messages) == 1
+            and messages[0]["role"] == "user" and messages[0]["content"].startswith(
+                "--- logic.py (current, byte 0) ---\n" + oracle.ORIGINAL.decode()
+                + "\n--- Task ---\n" + oracle.TASK + "\n"), "HALF_REQUEST")
+    project = home / "source"
+    # 027's oracle normally uses its own constant transaction ID. Replace only
+    # that ID with the one displayed for this fresh, empty destination.
+    values = oracle.approvals(project=project, source=project / oracle.TARGET,
+                              sandbox=home / "transactions", manifest=manifest,
+                              request=request_pin, preview=oracle.pin(raw))[0]
+    expected = dict(values, transaction_id=txid)
+    intent = oracle.sha(expected)
+    apply = oracle.sha(["apply-isolated", intent])
+    test = oracle.sha(["test-before-and-after", intent])
+    ui.need(apply != test, "HALF_PINS")
+    return request, expected, intent, apply, test
+
+
+def _result(ui, launcher, home, expected, intent, evidence):
+    sandbox = home / "transactions"
+    txid = expected["transaction_id"]
+    folder = sandbox / ("tx-" + txid)
+    ui.need(list(sandbox.iterdir()) == [folder] and folder.resolve(strict=True) == folder
+            and (folder / "work.py").read_bytes() == oracle.CHANGED
+            and (folder / "before.bin").read_bytes() == oracle.ORIGINAL, "HALF_DELIVERY")
+    journal = (folder / "state.json").read_bytes()
+    record, checksum = ui.exact(journal)
+    left, right = record["baseline"], record["result"]
+    policy = expected["policy_sha256"]
+    before = oracle.expect_verdict(left, "FAIL", oracle.ORIGINAL, [(2, True), (2, False)], policy)
+    after = oracle.expect_verdict(right, "PASS", oracle.CHANGED, [(2, True), (3, True)], policy)
+    wanted = dict(phase="VERIFIED", reason="FIXED_POLICY_PASS", intent=expected,
+                  baseline=left, result=right, restored=False)
+    ui.need(oracle.wire(wanted) == oracle.wire(record) and checksum == oracle.sha(wanted),
+            "HALF_JOURNAL")
+    old = ui.stamp(home)
+    proc = oracle.run(launcher, home, "fixture-status", "--root", sandbox,
+                      "--transaction-id", txid, "--intent-sha256", intent)
+    row = oracle.report(proc, "VERIFIED", "HALF_STATUS")
+    terminal = dict(transaction_id=txid, intent_sha256=intent, status="VERIFIED",
+                    reason="FIXED_POLICY_PASS", restored=False, release=False,
+                    baseline=left, result=right, delivery=str(folder / "work.py"))
+    ui.need(not proc.stderr and oracle.wire(row) == oracle.wire(terminal)
+            and old == ui.stamp(home), "HALF_STATUS_MISMATCH")
+    evidence.update(intent_sha256=intent, journal_sha256=oracle.pin(journal),
+                    read_only_installed_status="VERIFIED", baseline=before, candidate=after,
+                    source_sha256=oracle.pin(oracle.ORIGINAL), candidate_sha256=oracle.pin(oracle.CHANGED),
+                    policy_sha256=policy, release=False)
+
+
+def _empty(ui, home):
+    tx = home / "transactions"
+    ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
+
+
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel):
+    label = "CANCEL_" if cancel else "RUN_"
+    data = report["half"]
+    report["phase"] = label + "PAIR"
+    with ui.workspace(launcher, cwd, half=True) as (child, url, code):
+        (home,) = cwd.glob("df24-*")
+        source = home / "source"
+        work = home / "work"
+        preview = home / "evidence/preview.json"
+        driver.call("POST", "/url", {"url": url})
+        ui.need(driver.call("GET", "/url") == url and oracle.TASK not in driver.text("body"),
+                "HALF_UNPAIRED")
+        driver.call("POST", driver.element("#code") + "/value", {"text": code})
+        driver.click("pair", "配对")
+        text = driver.text("body")
+        ui.need(all(label in text for label in (oracle.PROJECT, oracle.TASK, oracle.TARGET,
+                oracle.SYMBOL, oracle.pin(oracle.ORIGINAL))) and ui.PROJECT not in text
+                and not source.exists() and not work.exists() and not preview.exists(),
+                "HALF_BEFORE_SNAPSHOT")
+        _empty(ui, home)
+        report["phase"] = label + "SNAPSHOT"
+        driver.click("approve", "批准本地快照")
+        manifest, edit, receipt = _prepared(ui, home, modules)
+        frozen = ui.stamp(source), ui.stamp(work)
+        ui.need(not preview.exists(), "HALF_EARLY_PREVIEW")
+        _empty(ui, home)
+        report["phase"] = label + "PREVIEW"
+        driver.click("preview", "核对并预览")
+        txid = driver.text("#txid")
+        request, expected, intent, apply, test = _pins(ui, home, manifest, txid)
+        artifact = ui.stamp(preview.parent)
+        nonces = set()
+
+        def screen(stage, value, other):
+            # Open the disclosed pins with the actual summary control.
+            if driver.prop("details", "open") is False:
+                driver.call("POST", driver.element("details > summary") + "/click", {})
+            visible = driver.text("body")
+            for key, goal in (("project", oracle.PROJECT), ("txid", txid), ("intent", intent),
+                              ("edit-intent", edit), ("manifest", manifest),
+                              ("policy", expected["policy_sha256"]),
+                              ("proposed", expected["candidate_sha256"]), (stage + "-sha256", value)):
+                ui.need(driver.text("#" + key) == goal, "VISIBLE_" + key.upper().replace("-", "_"))
+            for key, goal in (("#request", request), ("#diff", oracle.DIFF)):
+                ui.need(driver.prop(key, "textContent") == goal
+                        and driver.text(key).split() == goal.split(), "HALF_VISIBLE_ARTIFACT")
+            ui.need(all(t in visible for t in ("未发送", "隔离", "half(4) == 2", "half(5) == 3",
+                    "不发布", "不重试")) and str(home) not in visible, "HALF_SCOPE")
+            ui.need(not driver.call("POST", "/elements", {"using":"css selector",
+                    "value":"#" + other + ",#" + other + "-input,#result"}), "HALF_STAGES")
+            form = "form[action='/" + stage + "'] "
+            nonce = driver.prop(form + "input[name=nonce]", "value")
+            ui.need(re.fullmatch("[0-9a-f]{48}", nonce) and nonce not in nonces
+                    and nonce not in visible, "HALF_NONCE")
+            nonces.add(nonce)
+            control = form + "#" + stage + "-input"
+            ui.need(driver.prop(control, "value") == "", "HALF_PREFILLED")
+            _empty(ui, home)
+            return control
+
+        def enter(control, value):
+            driver.call("POST", driver.element(control) + "/value", {"text":value})
+            ui.need(driver.prop(control, "value") == value, "HALF_TYPED")
+            _empty(ui, home)
+
+        report["phase"] = label + "APPLY"
+        enter(screen("apply", apply, "test"), apply)
+        driver.click("apply", "确认隔离应用意愿")
+        report["phase"] = label + "TEST"
+        control = screen("test", test, "apply")
+        if not cancel:
+            enter(control, test)
+            driver.click("test", "批准测试并执行一次")
+            report["phase"] = label + "RESULT"
+            body = driver.text("#result")
+            ui.need("VERIFIED" in body and "release=false" in body and str(home) not in body
+                    and txid in driver.text("#evidence") and "[2, 2] 1/2" in driver.text("#baseline")
+                    and "[2, 3] 2/2" in driver.text("#candidate"), "HALF_VISIBLE_RESULT")
+        report["phase"] = label + "STOP"
+        driver.click("stop", "停止")
+        ui.need("已停止" in driver.text("body"), "HALF_STOP")
+        ui.closed(child, url, 0)
+        if cancel:
+            _empty(ui, home)
+            data["browser_stop_between_approvals_no_transaction"] = True
+        else:
+            report["phase"] = label + "STATUS"
+            _result(ui, launcher, home, expected, intent, data)
+            data.update(request_sha256=oracle.pin(request.encode()), diff_sha256=oracle.pin(oracle.DIFF.encode()),
+                        file_receipt_sha256=receipt, manifest_sha256=manifest, edit_intent_sha256=edit,
+                        distinct_stage_nonces=len(nonces), empty_inputs_typed_separately=True,
+                        exact_request_and_diff_on_both_screens=True, visible_verdict=True,
+                        approval_source="CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY")
+        ui.need(frozen == (ui.stamp(source), ui.stamp(work)) and artifact == ui.stamp(preview.parent),
+                "HALF_INPUT_CHANGED")
+        return txid
+
+
+def _http(ui, launcher, cwd, report):
+    report["phase"] = "HALF_HTTP"
+    with ui.workspace(launcher, cwd, half=True) as (child, url, code):
+        (home,) = cwd.glob("df24-*")
+        _, pair = ui.fetch_markup(url, "/pair", 200, {"code":code})
+        first = {"nonce":pair.nonces["/approve"]}
+        _, prepared = ui.fetch_markup(url, "/approve", 200, first)
+        frozen = ui.stamp(home / "source"), ui.stamp(home / "work")
+        ui.fetch_markup(url, "/approve", 403, first)
+        _, plan = ui.fetch_markup(url, "/preview", 200, {"nonce":prepared.nonces["/preview"]})
+        _empty(ui, home)
+        body, end = ui.fetch_markup(url, "/apply", 403, {"nonce":plan.nonces["/apply"], "digest":"0"*64})
+        ui.need(b"HOLD" in body and not end.forms and oracle.TASK.encode() not in body, "HALF_HTTP_HOLD")
+        ui.closed(child, url, 2)
+        _empty(ui, home)
+        ui.need(frozen == (ui.stamp(home / "source"), ui.stamp(home / "work")), "HALF_HTTP_DRIFT")
+        report["half"]["direct_http_only"] = dict(replayed_approve=403, wrong_apply=403,
+                                                   no_transaction=True)
+
+
+def verify(ui, driver, installed, root, modules, report):
+    launcher = installed / "preview/launch.py"
+    data = report["half"] = dict(status="HOLD", process_telemetry="not_measured")
+    first = _visit(ui, driver, launcher, root/"C", modules, report, cancel=True)
+    retained = ui.stamp(root / "C")
+    second = _visit(ui, driver, launcher, root/"D", modules, report, cancel=False)
+    finished = ui.stamp(root / "D")
+    _http(ui, launcher, root/"E", report)
+    ui.need(first != second and retained == ui.stamp(root/"C") and finished == ui.stamp(root/"D"),
+            "HALF_CROSS_SESSION")
+    data.update(status="INSTALLED_W12_HALF_BROWSER_PASS", source_and_non_target_stores_unchanged=True)

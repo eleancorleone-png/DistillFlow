@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -70,6 +70,19 @@ jobs:
           done
           test -s tools/check_personal_cloud_half_transaction.py
           test -s tools/check_personal_cloud_handoff_review.py
+      - name: Check 029 lineage and required synthetic suites
+        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 6c3b123f474c5b41ffe4c130e2746ba994012da4 HEAD
+          for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context fixture_restart_context patch_transaction selected_prior_fixture_advice fixture_fallback workspace_preview workspace_half; do
+            test -s "tests/test_$suite.py"
+          done
+          test -s tools/check_personal_cloud_half_transaction.py
+          test -s tools/check_personal_cloud_handoff_review.py
+          test -s tools/check_personal_cloud_workspace_preview.py
+          test -s tools/check_personal_cloud_workspace_half.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |
@@ -168,6 +181,8 @@ jobs:
           printf 'DISTILLFLOW_W09_COMMIT_BASELINE=%s\n' "$state_path" >> "$GITHUB_ENV"
       - name: Install identical candidate from verified archive
         id: install
+        env:
+          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
   windows-package:
     needs: linux-package
@@ -250,3 +265,11 @@ jobs:
         run: |
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
           ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe
+      - name: 029 installed Firefox workflow as fresh ordinary user
+        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029'
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+          ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe -WorkspacePreview

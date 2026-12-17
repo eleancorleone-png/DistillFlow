@@ -92,27 +92,31 @@ def _private_home(root):
     return home
 
 
-def _runner(root, deadline):
+def _runner(root, deadline, *, half=False):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
     # that literal, not another import from the writable preview folder.
     args = sys.orig_argv
-    _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == [str(root), "workspace"])
+    suffix = [str(root), "workspace"] + (["--half"] if half else [])
+    _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == suffix)
     bootstrap = args[5]
     env = {k: v for k, v in os.environ.items() if k.upper() in {
         "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "TEMP", "TMP", "USERPROFILE", "LOCALAPPDATA"}}
 
     def run(verb, *args):
-        _need(verb in ("prepare", "preview"))
-        budget = min(20, deadline - monotonic())
+        _need(verb in ("prepare", "preview") or
+              (half and verb in ("fixture-plan", "fixture-execute", "fixture-status")))
+        if verb == "fixture-execute":
+            args = ("--workspace-fresh-only", *args)
+        budget = min(10 if verb == "fixture-status" else 20, deadline - monotonic())
         _need(budget > 0)
         # Both pinned CLIs produce only a single bounded receipt on success.
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-S", "-c", bootstrap,
              str(root), verb, *map(str, args)], cwd=root, env=env,
             stdin=subprocess.DEVNULL, capture_output=True, timeout=budget, check=False)
-        _need(result.returncode == 0 and not result.stderr and len(result.stdout) <= 4096
+        _need(result.returncode == 0 and not result.stderr and len(result.stdout) <= (16384 if half else 4096)
               and len(result.stdout.splitlines()) == 1)
         return _decode(result.stdout)
     return run
@@ -166,13 +170,16 @@ button{cursor:pointer;color:white;background:#146453}#stop{color:#146453;backgro
 
 
 class _Panel:
+    project, source_pin = PROJECT, SOURCE_PIN
+    half = False
+
     def __init__(self, home, run):
         self.home, self.run = home, run
         self.phase, self.code = "pair", secrets.token_hex(8)
         self.nonce = self.pins = None
         self.until = monotonic() + 90
         self.authority = FixtureAuthority()
-        self.session = Session("operator", PROJECT)
+        self.session = Session("operator", self.project)
         self.authority.set_grant(self.session, read=True, write=True)
         self.epoch = self.authority.acl_revision
         self.state = State(home / "session.sqlite3", self.authority, create=True)
@@ -181,7 +188,7 @@ class _Panel:
         self.life = Lifecycle(self.state)
         self.task = "preview-" + secrets.token_hex(16)
         self.life.configure(self.session, global_limit=0, account_limits={"fixture": 0},
-                            project_limits={PROJECT: 0}, task_limit=0, attempt_limit=0,
+                            project_limits={self.project: 0}, task_limit=0, attempt_limit=0,
                             verification_reserve=0, max_active=1, max_attempts=1,
                             max_seconds=LIFETIME)
         self.policy.set_task(self.session, self.task, 1)
@@ -194,22 +201,23 @@ class _Panel:
         # actions; W03 write is required additionally for local creation.
         s = self.session
         _need(self.policy.authority is self.authority is self.life.a is self.state.authority
-              and self.life.state is self.state and s == Session("operator", PROJECT))
+              and self.life.state is self.state and s == Session("operator", self.project))
         for action in (("read", "write") if writing else ("read",)):
             op = Operation(s, self.task, 1, action, "workspace/" + event, 1,
-                           "synthetic_local_only", expected_digest=SOURCE_PIN)
+                           "synthetic_local_only", expected_digest=self.source_pin)
             self.policy._current(op)
         _need(self.authority.acl_revision == self.epoch
               and read_workspace_summary(self.state, s) == {"schema_version": "1", "revision": 0})
         self.state._assert_writer()
         t = self.life._task(self.life._load(), s, self.task)
-        _need(t["task"] == self.task and t["project"] == PROJECT
+        _need(t["task"] == self.task and t["project"] == self.project
               and t["principal"] == s.principal_id and type(t["revision"]) is int
               and t["revision"] == 1 and t["stopped"] is False
               and type(t["deadline"]) is float and math.isfinite(t["deadline"])
               and monotonic() < min(t["deadline"], self.until))
         self.authority._record(s, "workspace", "admitted", event=event,
                                task_revision=1, operation_digest=op.binding())
+        return t["deadline"]
 
     def stop(self):
         self.nonce = self.pins = self.code = None
@@ -330,10 +338,15 @@ _ROUTES = {
 }
 
 
-def _headers(raw, host):
+_HALF_ROUTES = {**_ROUTES, b"POST /apply HTTP/1.1": ("POST", "/apply"),
+                b"POST /test HTTP/1.1": ("POST", "/test")}
+
+
+def _headers(raw, host, *, half=False):
+    routes = _HALF_ROUTES if half else _ROUTES
     lines = raw.split(b"\r\n")
-    _need(1 < len(lines) <= 48 and lines[0] in _ROUTES)
-    method, path = _ROUTES[lines[0]]
+    _need(1 < len(lines) <= 48 and lines[0] in routes)
+    method, path = routes[lines[0]]
     fields = {}
     for line in lines[1:]:
         key, sep, value = line.partition(b":")
@@ -346,14 +359,14 @@ def _headers(raw, host):
     if method == "GET":
         _need(b"content-length" not in fields and b"origin" not in fields)
         return method, path, 0
-    size = 21 if path == "/pair" else 54
+    size = {"/pair": 21, "/apply": 126, "/test": 126}.get(path, 54)
     _need(fields.get(b"origin") == "http://" + host
           and fields.get(b"content-type") == "application/x-www-form-urlencoded"
           and fields.get(b"content-length") == str(size))
     return method, path, size
 
 
-def _receive(conn, host, deadline):
+def _receive(conn, host, deadline, *, half=False):
     end = min(monotonic() + 3, deadline)
 
     def read(n):
@@ -368,7 +381,7 @@ def _receive(conn, host, deadline):
     while b"\r\n\r\n" not in data:
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
-    method, path, length = _headers(raw, host)
+    method, path, length = _headers(raw, host, half=half)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
@@ -406,11 +419,16 @@ def _serve(listener, panel, deadline):
             break
         with conn:
             try:
-                method, path, body = _receive(conn, host, min(deadline, panel.until))
-                html = panel.handle(method, path, body)
+                method, path, body = _receive(conn, host, min(deadline, panel.until), half=panel.half)
+                if panel.half:
+                    html = panel.handle(method, path, body, peer=conn)
+                else:
+                    html = panel.handle(method, path, body)
                 status = "200 OK"
             except Exception:
-                html, status = _page("<h1>HOLD</h1><p>操作不可用。不要重放或覆盖已有工作。</p>"), "403 Forbidden"
+                msg = ("HOLD / UNKNOWN · 保留现场，不重试、不恢复。启动后不能确认取消或回滚。"
+                       if panel.half else "操作不可用。不要重放或覆盖已有工作。")
+                html, status = _page(f"<h1>HOLD</h1><p>{msg}</p>"), "403 Forbidden"
             try:
                 _respond(conn, status, html, deadline)
             except (OSError, _Deny):
@@ -422,13 +440,17 @@ def _serve(listener, panel, deadline):
 
 
 def main(argv, *, installed_root):
-    if argv or os.name != "nt" or not (
+    if argv not in ([], ["--half"]) or os.name != "nt" or not (
             sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         return 2
     try:
         deadline = monotonic() + LIFETIME
         home = _private_home(installed_root)
-        panel = _Panel(home, _runner(installed_root, deadline))
+        if argv:
+            from .workspace_half import HalfPanel
+            panel = HalfPanel(home, _runner(installed_root, deadline, half=True), deadline)
+        else:
+            panel = _Panel(home, _runner(installed_root, deadline))
         try:
             with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as server:
                 server.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)

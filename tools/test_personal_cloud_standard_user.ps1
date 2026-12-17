@@ -13,8 +13,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+$halfPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029'
 if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
-    $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024')) {
+    (!$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
     throw 'Offline workspace witness requires a separate fixed work-branch job.'
 }
 if ($IntentBindingBaseline -and $InstallKit) { throw 'Baseline proof and kit lanes are separate.' }
@@ -161,6 +162,10 @@ try {
         }
     
         if ($WorkspacePreview) {
+            if ($halfPanel) {
+                $source = 'check_personal_cloud_workspace_half.py'
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+            }
             $source = 'check_personal_cloud_workspace_preview.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         } else {
@@ -241,7 +246,8 @@ try {
         $ephemeralProfilePath = $expectedProfile
         $profileCleanup = 'pending'
         $phase = 'credentialed-start'
-        $arguments += 'workspace-preview-024'
+        if ($halfPanel) { $arguments += 'workspace-half-029' }
+        else { $arguments += 'workspace-preview-024' }
         # Never forward the runner PATH, browser profile or Actions environment.
         $launch.Environment['APPDATA'] = $testProfile
         $launch.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
@@ -306,6 +312,7 @@ try {
             $result['edit_intent_clarification']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS' -or
             $result['edit_intent_binding']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BINDING_PASS' -or
             $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
+            ($halfPanel -and $result['workspace']['half']['status'] -cne 'INSTALLED_W12_HALF_BROWSER_PASS') -or
             $result['workspace']['candidate_commit'] -cne $env:GITHUB_SHA -or
             $result['workspace']['bundle_sha256'] -cne $ExpectedBundleSha256) {
             throw 'Credentialed workspace witness HOLD.'

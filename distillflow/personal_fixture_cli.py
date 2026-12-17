@@ -126,11 +126,15 @@ def _inputs(args, fixture):
 
 
 def _require_unused_folder(root, txid, prior_id):
-    # _folder checks ID and the private canonical native root. Reuse native
-    # local path checks on the leaf spelling and use lstat without following it.
     new = txn._folder(root, txid)
     old = txn._folder(root, prior_id)
     require(new.parent == old.parent and new.name.casefold() != old.name.casefold(), "PRIOR_ALIAS")
+    _unused_leaf(new)
+    return old
+
+
+def _unused_leaf(new):
+    # Reuse native local path checks and lstat without following the leaf.
     path = txn._engine().local_path(new)
     require(path == new, "NEW_FOLDER_ALIAS")
     try:
@@ -141,7 +145,6 @@ def _require_unused_folder(root, txid, prior_id):
         require(getattr(exc, "winerror", None) == 2, "NEW_FOLDER_UNCONFIRMED")
     else:
         require(False, "NEW_FOLDER_OCCUPIED")
-    return old
 
 
 def _fixed_report(row, intent, *, baseline):
@@ -178,7 +181,7 @@ def _prior_advice(common, inputs, prior_id, prior_pin):
     return dict(status="FIXTURE_ADVICE", advice="REVIEW_EXISTING_RESULT_FIRST", release=False)
 
 
-def _run(args):
+def _run(args, *, _fresh_only=False):
     common = dict(root=_absolute(args.root), transaction_id=args.transaction_id)
     if args.action in ("fixture-status", "fixture-recover"):
         require(is_digest(args.intent_sha256), "INTENT_PIN")
@@ -200,11 +203,13 @@ def _run(args):
         return dict(reviewed, status="FIXTURE_PLAN", release=False,
                     diff=_display_diff(fixture["source_utf8"].encode(), inputs["candidate"],
                                        inputs["target"]))
+    if _fresh_only:
+        common["_fresh_only"] = True
     return txn.execute(**common, **inputs, approve_apply=args.approve_apply,
                        approve_test=args.approve_test)
 
 
-def main(argv=None):
+def main(argv=None, *, _fresh_only=False):
     parser = _Parser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
     for action in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
@@ -226,7 +231,7 @@ def main(argv=None):
         args = parser.parse_args(argv)
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _Stop()
-        result = _run(args)
+        result = _run(args, _fresh_only=True) if _fresh_only else _run(args)
     except _Stop:
         result = dict(status="HOLD", reason="ARGUMENTS", release=False)
     except (Exception, KeyboardInterrupt):

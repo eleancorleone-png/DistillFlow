@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.24.0"
+LABEL = "distillflow-personal-cloud@0.25.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -61,6 +61,7 @@ def checked_bodies(raw, pin):
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "distillflow/fixture_fallback.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/workspace.py",
+        "distillflow/workspace_preview.py", "distillflow/workspace_half.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
@@ -125,7 +126,8 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
-    if os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW") == "1":
+    panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
+    if panel_check in ("1", "29"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -146,13 +148,15 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        for prefix in ([], ["-c", audit]):
-            proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace"],
-                                  cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15,
-                                  capture_output=True)
-            need(proc.returncode == 2 and not proc.stdout and
-                 proc.stderr.strip() == b"WORKSPACE_WINDOWS_ONLY" and not list(cwd.iterdir()),
-                 "unexpected Linux workspace side effect or response")
+        modes = ([], ["--half"]) if panel_check == "29" else ([],)
+        for mode in modes:
+            for prefix in ([], ["-c", audit]):
+                proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace", *mode],
+                                      cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15,
+                                      capture_output=True)
+                need(proc.returncode == 2 and not proc.stdout and
+                     proc.stderr.strip() == b"WORKSPACE_WINDOWS_ONLY" and not list(cwd.iterdir()),
+                     "unexpected Linux workspace side effect or response")
         need(stat.S_IMODE(workspace.stat().st_mode) == 0o700 and
              receipt_file.read_bytes() == saved_receipt and
              all((installed / name).read_bytes() == body for name, body in bodies.items()),
@@ -162,11 +166,13 @@ finally:
                           "package": LABEL, "nonroot": True, "clean_builds_equal": True,
                           "tamper_and_reinstall_denied": True, "help_pass": True,
                           "observed_launcher_python_bind_or_spawn": 0,
+                          "exact_and_audited_workspace_modes": modes,
                           "linux_browser": "not_run"}, sort_keys=True))
-        if "GITHUB_OUTPUT" in os.environ:
-            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
-                output.write("bundle_sha256=" + pin + "\n")
-        return
+        if panel_check == "1":
+            if "GITHUB_OUTPUT" in os.environ:
+                with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
+                    output.write("bundle_sha256=" + pin + "\n")
+            return
     rt = run_python(
         TOOLS / "check_personal_cloud_rt_review.py",
         (installed, root, os.environ["GITHUB_SHA"], pin), cwd=root, isolated=True, capture=True,

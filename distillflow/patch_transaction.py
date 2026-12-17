@@ -312,7 +312,7 @@ def _run(folder, state, original, candidate, policy):
     return _report(state)
 
 
-def execute(*, approve_apply, approve_test, **inputs):
+def execute(*, approve_apply, approve_test, _fresh_only=False, **inputs):
     """Consume both explicit approvals once. Existing transactions are read-only."""
     plan = preview(**inputs)
     i, pin = plan["intent"], plan["intent_sha256"]
@@ -327,6 +327,8 @@ def execute(*, approve_apply, approve_test, **inputs):
             try:
                 folder.mkdir()
             except FileExistsError:
+                if _fresh_only:
+                    return _hold(i["transaction_id"], pin, "NEW_TRANSACTION_REQUIRED")
                 return status(root=i["root"], transaction_id=i["transaction_id"], intent_sha256=pin)
             with _lock(folder, fresh=True):
                 state = dict(intent=i, baseline=None, result=None, restored=False, reason=None)
