@@ -270,7 +270,7 @@ jobs:
       result_b64: ${{ steps.browser.outputs.result_b64 }}
       result_sha: ${{ steps.browser.outputs.result_sha }}
     runs-on: windows-2022
-    timeout-minutes: 12
+    timeout-minutes: ${{ github.ref == 'refs/heads/work/w06-installed-offline-proposal-scope-review-038' && 14 || 12 }}
     env:
       EXPECTED_BUNDLE_SHA256: ${{ needs.linux-package.outputs.bundle_sha }}
     steps:

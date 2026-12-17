@@ -310,7 +310,13 @@ try {
     $out = $process.StandardOutput.ReadToEndAsync()
     $err = $process.StandardError.ReadToEndAsync()
     $phase = 'credentialed-execution'
-    if (!$process.WaitForExit(300000)) { throw 'Credentialed test process timed out.' }
+    # The 038 ordinary CI job retains the real 037 sixty-second refusal and
+    # adds installed review cases. This is only a harness-wait bound.
+    $waitMs = if (!$WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-offline-proposal-scope-review-038') { 420000 } else { 300000 }
+    if (!$process.WaitForExit($waitMs)) {
+        $phase = 'credentialed-execution-timeout'
+        throw 'Credentialed test process timed out.'
+    }
     $phase = 'credentialed-result'
     $childExitCode = $process.ExitCode
     if (!$out.Wait(10000) -or !$err.Wait(10000)) { throw 'Credentialed process output did not close.' }
