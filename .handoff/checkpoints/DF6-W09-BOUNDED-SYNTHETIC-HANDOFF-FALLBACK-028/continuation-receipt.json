@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
+  "next_task": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
+  "engineering_archive": "d735101ebdcf8c5727749b5cf51dfe0b98bac199",
+  "product_base": "6c3b123f474c5b41ffe4c130e2746ba994012da4",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 028 A scorer after exact standalone seven readbacks",
+    "review": "separate new C reviewer, neither 028 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "public half session distinct from bump, authorization rechecked, preserve actual separate manual apply and test pin inputs, no auto-refill",
+    "existing approved fixed candidate path and genuine new transaction before status; no claim of killing in-flight operation, no unknown retry",
+    "real ordinary browser proof with reuse 024; local HOLD if exact conditions cannot be met, internal and HTTP evidence not equivalent"
+  ],
+  "limits": [
+    "no live host/production authority or verified actions outside fixed fixture",
+    "private requirements root read in part; new C directly reviewed public P2 and fixed product evidence",
+    "029 test/prerequisite compatibility not yet verified at runtime"
+  ]
+}
