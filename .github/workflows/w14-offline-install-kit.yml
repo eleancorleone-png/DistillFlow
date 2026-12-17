@@ -205,7 +205,7 @@ jobs:
           try {
             foreach ($name in @('PYTHONPATH','PYTHONHOME','GIT_DIR','GIT_WORK_TREE','GH_TOKEN','GITHUB_TOKEN','ACTIONS_RUNTIME_TOKEN','ACTIONS_ID_TOKEN_REQUEST_TOKEN')) { Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue }
             $harness = Join-Path $witness 'test_personal_cloud_standard_user.ps1'
-            & $harness -ExpectedBundleSha256 $kit['inner_sha256'] -PythonExe $pythonExe -InstallKit -PrebuiltKit $staged -ExpectedKitSha256 $kit['outer_sha256'] -ExpectedInstallerSha256 $kit['installer_sha256'] -KitCandidateCommit $env:INNER_CANDIDATE
+            & $harness -ExpectedBundleSha256 $kit['inner_sha256'] -PythonExe $pythonExe -InstallKit -PrebuiltKit $staged -FormerProductionCheckout $src -ExpectedKitSha256 $kit['outer_sha256'] -ExpectedInstallerSha256 $kit['installer_sha256'] -KitCandidateCommit $env:INNER_CANDIDATE
             if (!$?) { throw 'W14_036_WINDOWS_WITNESS_FAILED' }
             Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value ("outer=" + $kit['outer_sha256'])
           } finally {
@@ -268,9 +268,9 @@ jobs:
           trap 'if [[ -d "$away" && ! -e "$src" ]]; then mv -- "$away" "$src"; fi; rm -rf -- "$out" "$empty" "$witness" "$scratch"' EXIT
           py=$(python -B -S -c 'import sys; print(sys.executable)')
           # Never pass the relay payload into the production builder environment.
-          env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -B -S "$src/tools/check_personal_cloud_kit_036.py" --out "$out" > "$out/pins.json"
-          cat "$out/pins.json"
-          mapfile -t pins < <(env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -I -B -S -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["outer_sha256"],r["inner_sha256"],r["installer_sha256"],sep="\n")' "$out/pins.json")
+          env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -B -S "$src/tools/check_personal_cloud_kit_036.py" --out "$out" > "$witness/pins.json"
+          cat "$witness/pins.json"
+          mapfile -t pins < <(env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -I -B -S -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["outer_sha256"],r["inner_sha256"],r["installer_sha256"],sep="\n")' "$witness/pins.json")
           [[ ${#pins[@]} == 3 && ${pins[1]} == "$INNER_EXPECTED_SHA256" ]]
           for pin in "${pins[@]}"; do [[ $pin =~ ^[0-9a-f]{64}$ ]]; done
           staged="$empty/distillflow-0.31.0-kit.zip"

@@ -10,7 +10,8 @@ param(
     [string]$ExpectedKitSha256 = '',
     [string]$ExpectedInstallerSha256 = '',
     [string]$KitCandidateCommit = '',
-    [string]$PrebuiltKit = ''
+    [string]$PrebuiltKit = '',
+    [string]$FormerProductionCheckout = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -146,7 +147,11 @@ try {
         if ($prebuilt) {
             $phase = 'stage-native-pinned-existing-kit'
             if (![IO.Path]::IsPathFullyQualified($PrebuiltKit) -or $PrebuiltKit -cnotmatch '^[A-Za-z]:\\' -or
-                (Test-Path -LiteralPath $env:GITHUB_WORKSPACE) -or (Test-Path -LiteralPath $kit)) {
+                ![IO.Path]::IsPathFullyQualified($FormerProductionCheckout) -or
+                [IO.Path]::GetFullPath($FormerProductionCheckout) -ine (Join-Path $env:RUNNER_TEMP 'df036-source') -or
+                (Test-Path -LiteralPath $FormerProductionCheckout) -or
+                (Test-Path -LiteralPath (Join-Path $env:GITHUB_WORKSPACE '.git')) -or
+                (Test-Path -LiteralPath $kit)) {
                 throw 'Expected the staged kit outside the unavailable checkout.'
             }
             $stagedKit = Get-Item -LiteralPath $PrebuiltKit
