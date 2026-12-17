@@ -1,0 +1,246 @@
+{
+  "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+  "status": "INSTALLED_W08_LIVE_PUBLICATION_VALIDITY_VERIFIED",
+  "execution_prompt_archive": "09a2299f634f2b50080e693b9b68c13abcd51250",
+  "previous_fixed_engineering": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
+  "product": {
+    "commit": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "branch": "work/w08-live-publication-validity-031",
+    "label": "distillflow-personal-cloud@0.27.0",
+    "sha256": "e22062607853fd6c96bc4f12edbca21670dcd32fe65e4169f6c650a090528dc4",
+    "bytes": 746469,
+    "payload_files": 74
+  },
+  "implementation": {
+    "entry": "FixtureSharedMemory.publish(..., lifetime_ns=positive_int)",
+    "unlimited": "omitted or None keeps 006/025/026 historical API behavior",
+    "clock": "monotonic private current-process live fixture, no trust claim outside",
+    "current_at_exact_deadline": "refuse",
+    "W03_ticket_expiry": "separate",
+    "scope_routes": [
+      "ref",
+      "cache",
+      "index",
+      "restore"
+    ],
+    "routes_not_real_stores": true,
+    "finite_legacy_seal": "refuse before backup, enrolment, keeper calls",
+    "read_after_deadline": "no returned reference/content or task pack; cannot retract previously released bytes"
+  },
+  "actions": {
+    "run": 49974074148,
+    "attempt": 1,
+    "windows_regression": {
+      "job": 154039115631,
+      "passed": 592,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 154039115122,
+      "passed": 446,
+      "skipped": 146
+    },
+    "windows_install": {
+      "job": 154039594945,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "proof": {
+        "baseline_ir_sha256": "3df8cacca1d3ab335dfd7f3c1fbb4ac72f044d3694d78e19d895bf68d67ae544",
+        "bundle_sha256": "e22062607853fd6c96bc4f12edbca21670dcd32fe65e4169f6c650a090528dc4",
+        "candidate_commit": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+        "consume_calls": 1,
+        "context_bytes": 1744,
+        "context_sha256": "95f9fcf54bc0b977031377e715bcadc1e841f9860d043affa19c00beab0c52ee",
+        "data_field": "/context/published_note",
+        "denied": [
+          "same_bytes_other_source",
+          "non_allowlisted",
+          "wrong_purpose",
+          "other_instance",
+          "wrong_task",
+          "wrong_field",
+          "wrong_version",
+          "acl_loss",
+          "republished",
+          "enrolled",
+          "unknown",
+          "consume_denied",
+          "consume_substitution",
+          "range_substitution",
+          "range_offset",
+          "revoke_after_assembly",
+          "stop_after_assembly"
+        ],
+        "derive_calls": 1,
+        "dispatched": false,
+        "finite_checked": "W08_LIVE_VALIDITY_031",
+        "finite_injected_reads_before_denial": {
+          "publication": {
+            "assembly": 2,
+            "before": 0,
+            "consume": 2,
+            "derive": 1
+          },
+          "ticket": {
+            "assembly": 2,
+            "before": 0,
+            "consume": 2,
+            "derive": 1
+          }
+        },
+        "finite_seal": "DENIED_BEFORE_BACKUP_ENROLMENT_OR_KEEPER",
+        "finite_uninstrumented": {
+          "bytes": 1771,
+          "epochs": [
+            1,
+            2,
+            3
+          ],
+          "routes": [
+            "ref",
+            "cache",
+            "index",
+            "restore"
+          ],
+          "sha256": "ec47ac1514da2f127f789a8683696cd2c1c7b3f896dda4dd08b45f418e99d37f"
+        },
+        "formal_acceptance": false,
+        "linux_nonroot": false,
+        "loaded_bytes": 23,
+        "note_sha256": "072b5a84be7e1344c203b47667c9d02a8950c063fdc413acc6ace183c7df97d8",
+        "output_as_ticket_denied": true,
+        "reused_bytes": 0,
+        "span": [
+          0,
+          23
+        ],
+        "status": "INSTALLED_W08_PUBLISHED_CONTEXT_PASS",
+        "task_sha256": "97dc0faf255f8c2c2eec7dc037dd8017cf365d7af621881624bff7c16118fb49",
+        "ticket_replay_denied": true,
+        "uninstrumented_read_matches": true
+      }
+    },
+    "linux_install": {
+      "job": 154039115499,
+      "proof": {
+        "baseline_ir_sha256": "3df8cacca1d3ab335dfd7f3c1fbb4ac72f044d3694d78e19d895bf68d67ae544",
+        "bundle_sha256": "e22062607853fd6c96bc4f12edbca21670dcd32fe65e4169f6c650a090528dc4",
+        "candidate_commit": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+        "consume_calls": 1,
+        "context_bytes": 1744,
+        "context_sha256": "127253dea0200810851ae96255b0ec73a855e20d89435a3b11bfe1e7f4628300",
+        "data_field": "/context/published_note",
+        "denied": [
+          "same_bytes_other_source",
+          "non_allowlisted",
+          "wrong_purpose",
+          "other_instance",
+          "wrong_task",
+          "wrong_field",
+          "wrong_version",
+          "acl_loss",
+          "republished",
+          "enrolled",
+          "unknown",
+          "consume_denied",
+          "consume_substitution",
+          "range_substitution",
+          "range_offset",
+          "revoke_after_assembly",
+          "stop_after_assembly"
+        ],
+        "derive_calls": 1,
+        "dispatched": false,
+        "finite_checked": "W08_LIVE_VALIDITY_031",
+        "finite_injected_reads_before_denial": {
+          "publication": {
+            "assembly": 2,
+            "before": 0,
+            "consume": 2,
+            "derive": 1
+          },
+          "ticket": {
+            "assembly": 2,
+            "before": 0,
+            "consume": 2,
+            "derive": 1
+          }
+        },
+        "finite_seal": "DENIED_BEFORE_BACKUP_ENROLMENT_OR_KEEPER",
+        "finite_uninstrumented": {
+          "bytes": 1769,
+          "epochs": [
+            1,
+            2,
+            3
+          ],
+          "routes": [
+            "ref",
+            "cache",
+            "index",
+            "restore"
+          ],
+          "sha256": "58b5736c97e06cce7d19464f60d8eec85980c7c4765fbfd9eabb05cb1d82d4a1"
+        },
+        "formal_acceptance": false,
+        "linux_nonroot": true,
+        "loaded_bytes": 23,
+        "note_sha256": "072b5a84be7e1344c203b47667c9d02a8950c063fdc413acc6ace183c7df97d8",
+        "output_as_ticket_denied": true,
+        "reused_bytes": 0,
+        "span": [
+          0,
+          23
+        ],
+        "status": "INSTALLED_W08_PUBLISHED_CONTEXT_PASS",
+        "task_sha256": "97dc0faf255f8c2c2eec7dc037dd8017cf365d7af621881624bff7c16118fb49",
+        "ticket_replay_denied": true,
+        "uninstrumented_read_matches": true
+      },
+      "nonroot": true
+    },
+    "interim": {
+      "commit": "a11328c55506c5435805e18e1f932c32833d448d",
+      "run": 49973927058,
+      "windows_ubuntu_regressions": "passed",
+      "linux_install": "failed inherited 030 checker pinned previous package label",
+      "windows_install": "skipped after Linux installer error",
+      "fixed_semantics_changed": false
+    }
+  },
+  "authority": {
+    "whole_W07_closed": false,
+    "whole_W08_closed": false,
+    "whole_V1_delivered": false,
+    "formal_acceptance_delta": 0,
+    "real_stores_or_production_clock": false,
+    "real_data_models_or_queries": false,
+    "cross_restart_finite": false,
+    "atomic_timing_or_physical_io": false,
+    "original_machine": "not_run",
+    "OD02": "untouched",
+    "release": false,
+    "stage_seven": "not_authorized"
+  },
+  "independent_A": {
+    "scores_in_policy_order": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "actual_configuration": "unverified",
+    "lifecycle": "CONTINUE",
+    "B_triggered": false
+  }
+}

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
-  "status": "INSTALLED_W10_TASK_BOUND_LOCAL_REUSE_VERIFIED",
+  "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+  "status": "INSTALLED_W08_LIVE_PUBLICATION_VALIDITY_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
-    "status": "INSTALLED_W10_TASK_BOUND_LOCAL_REUSE_VERIFIED",
-    "product_commit": "d2f414e1a29a76c0d83c17f173798aa26ade4ae3",
-    "product_branch": "work/w10-task-bound-local-reuse-030",
-    "checkpoint": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
-    "scope": "fixed same-authority synthetic W10 local task-shaped discovery to actual selected historical reference, no external or general runtime",
+    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+    "status": "INSTALLED_W08_LIVE_PUBLICATION_VALIDITY_VERIFIED",
+    "product_commit": "da676ef33494215bb8d3c44b77c8abdce8cd34cd",
+    "product_branch": "work/w08-live-publication-validity-031",
+    "checkpoint": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/integration-receipt.json",
+    "scope": "optional fixed synthetic same-instance publication time separate from read ticket; finite legacy seal refused",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-LIVE-PUBLICATION-VALIDITY-031/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031：固定合成发布到期不再交付，不能换新读票或用旧格式续期。",
+  "recommended_next": "031 已验证同一活体发布有效期；按 C 独立选择实质能力并固定回读，未放行不启动。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,12 +388,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
-    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
-    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
-    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
-    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -409,12 +408,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
-    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
-    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
-    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
-    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -714,6 +712,19 @@
     "checkpoint": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
     "receipt": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
     "scope": "one installed fixed public half workspace from actual local plan through two manual approvals and verified isolated result, no live authority",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_live_publication_validity_031": {
+    "task_id": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
+    "status": "INSTALLED_W10_TASK_BOUND_LOCAL_REUSE_VERIFIED",
+    "product_commit": "d2f414e1a29a76c0d83c17f173798aa26ade4ae3",
+    "product_branch": "work/w10-task-bound-local-reuse-030",
+    "checkpoint": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
+    "scope": "fixed same-authority synthetic W10 local task-shaped discovery to actual selected historical reference, no external or general runtime",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
