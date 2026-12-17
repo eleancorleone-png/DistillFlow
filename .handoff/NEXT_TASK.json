@@ -24,7 +24,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "042 组件已验证，产品候选不变。下一轮的产品接入须经独立复审，041 不自动重开。",
+  "recommended_next": "043 已独立复审：仅推进已安装工作台的固定 half 纯数据模式，不重开 041。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -389,9 +389,14 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "reused_component_ref": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
+    "tool_branch": "work/v1-installed-pinned-data-verification-043",
+    "scope": "one opt-in installed fixture half no-exec path; same isolation and two bound confirmations; no legacy execution fallback or new authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -409,9 +414,14 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "reused_component_ref": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
+    "tool_branch": "work/v1-installed-pinned-data-verification-043",
+    "scope": "one opt-in installed fixture half no-exec path; same isolation and two bound confirmations; no legacy execution fallback or new authority",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
