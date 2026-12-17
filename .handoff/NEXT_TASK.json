@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
-  "status": "INSTALLED_SELECTED_FILE_FIRST_PREVIEW_VERIFIED",
+  "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+  "status": "INSTALLED_OFFLINE_PROPOSAL_SCOPE_REVIEW_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
-    "status": "INSTALLED_SELECTED_FILE_FIRST_PREVIEW_VERIFIED",
-    "product_commit": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
-    "product_branch": "work/w06-installed-selected-file-first-preview-037",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
-    "scope": "selected nonpreset local ordinary Python file; explicit current confirmation; exact bound offline preview, no dispatch",
+    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+    "status": "INSTALLED_OFFLINE_PROPOSAL_SCOPE_REVIEW_VERIFIED",
+    "product_commit": "63085cd7183ed621ab93572ea8f9ab64f51998a5",
+    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
+    "scope": "public nonpreset selected inputs, Windows/Linux static review of exact byte range within one function; no execution/apply/authority",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "038 已独立复审：双端只读核对已取得的候选是否只改指定函数正文，不执行、不应用。",
+  "recommended_next": "038 已验证双端已装静态候选范围审阅；按 C 选择下一真实能力，不能把静态匹配作执行或授权。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,13 +388,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
-    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
-    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
-    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose next actual V1 capacity or exact bounded HOLD; 036 binary delivery separate",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -412,13 +408,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/continuation-receipt.json",
-    "product_base": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
-    "product_branch": "work/w06-installed-offline-proposal-scope-review-038",
-    "scope": "Windows/Linux installed static review of separately selected local source and proposal, exact pinned inputs, no execution or authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose next actual V1 capacity or exact bounded HOLD; 036 binary delivery separate",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -814,6 +806,19 @@
     "receipt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/integration-receipt.json",
     "scope": "independent standard hosted local builds of same exact 0.31.0 kit installed from isolated consumer directories; same Windows task result read in Linux; ZIP not distributed",
     "public_binary_delivery": "HOLD_AWAITING_EXPLICIT_OWNER_PERMISSION",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_offline_proposal_scope_review_038": {
+    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+    "status": "INSTALLED_SELECTED_FILE_FIRST_PREVIEW_VERIFIED",
+    "product_commit": "fd6b7c4ad7fcaa73305151f3d81102ed619f8167",
+    "product_branch": "work/w06-installed-selected-file-first-preview-037",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037/integration-receipt.json",
+    "scope": "selected nonpreset local ordinary Python file; explicit current confirmation; exact bound offline preview, no dispatch",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

@@ -1,0 +1,190 @@
+{
+  "task_id": "DF6-W06-INSTALLED-OFFLINE-PROPOSAL-SCOPE-REVIEW-038",
+  "status": "INSTALLED_OFFLINE_PROPOSAL_SCOPE_REVIEW_VERIFIED",
+  "execution_prompt_archive": "56a7c7f7c0ea45b17384cb4d4b6f17ea413b679c",
+  "previous_fixed_engineering": "85357da43006cfc1809050d149ee22d55b32199d",
+  "product": {
+    "commit": "63085cd7183ed621ab93572ea8f9ab64f51998a5",
+    "branch": "work/w06-installed-offline-proposal-scope-review-038",
+    "label": "distillflow-personal-cloud@0.33.0",
+    "sha256": "cb0e68e453875f8cea9c3057136670b38e2da0b1d74502a3b580b50eebb7c243",
+    "bytes": 824487,
+    "payload_files": 79
+  },
+  "implementation": {
+    "entry": "proposal-scope-review installed Windows/Linux",
+    "scope": "strict local staged ordinary chosen source and two-field proposal, exact independent SHA-256 values, no runtime",
+    "checks": "exact UTF-8 literal offset, conservative body bounds both versions, full AST outside body, raw unaffected bytes and known output hash",
+    "output": "STATIC_SCOPE_MATCH; execution NOT_RUN; origin UNVERIFIED; no application, authority, release, or physical assurances",
+    "originals_unchanged": true
+  },
+  "actions": {
+    "run": 50055444834,
+    "attempt": 1,
+    "all_five_success": true,
+    "windows_regression": {
+      "job": 154312367125,
+      "passed": 634,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 154312366289,
+      "passed": 482,
+      "skipped": 152
+    },
+    "windows_install": {
+      "job": 154313031530,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "proposal_scope_review": {
+        "formal_acceptance": false,
+        "no_execution_observation": "TOP_LEVEL_HARMLESS_FAILURE_NOT_TRIGGERED_NOT_OS_TELEMETRY",
+        "private_fixture_bytes_unchanged": true,
+        "public_nonpreset_samples": [
+          {
+            "proposal_sha256": "3cbbf1bbe74ca4e2132471fb59b549043508b98c407d052964a96b684a9e4ca5",
+            "proposed_sha256": "b241e380e02ac83c08830c2fdb42ef1f417aa8e1312b29e55f40ca0d2612b81c",
+            "range": {
+              "after_end": 54,
+              "before_end": 54,
+              "start": 49
+            },
+            "source_sha256": "14605f91695f161904a4f7c9d13d30409dd2c4b04e4f03cb549de620703efbea"
+          },
+          {
+            "proposal_sha256": "541d019b5cca9fb34b04ce185ccd575ba3296c82c093285621817c3331ad05c9",
+            "proposed_sha256": "bf2d7dc2db0a2c512f2c1aed565b395d3c7e1c022faea6793f4f37e11a2a4fb4",
+            "range": {
+              "after_end": 73,
+              "before_end": 72,
+              "start": 70
+            },
+            "source_sha256": "5cc9ef48a80a5782cf482770bab020dbe16c33c99cfd5e0d37124f50d9d7d80f"
+          }
+        ],
+        "refusal_cases": [
+          "AMBIGUOUS",
+          "SOURCE_PIN",
+          "PROPOSAL_PIN",
+          "DUPLICATE_OPTION",
+          "DUPLICATE_KEY",
+          "EQUAL",
+          "HEADER",
+          "CROSS_BOUNDARY",
+          "TAIL",
+          "INVALID_JSON",
+          "NON_REGULAR"
+        ],
+        "release": false,
+        "status": "INSTALLED_PROPOSAL_SCOPE_REVIEW_038"
+      }
+    },
+    "linux_install": {
+      "job": 154312366841,
+      "nonroot": true,
+      "proposal_scope_review": {
+        "formal_acceptance": false,
+        "no_execution_observation": "TOP_LEVEL_HARMLESS_FAILURE_NOT_TRIGGERED_NOT_OS_TELEMETRY",
+        "private_fixture_bytes_unchanged": true,
+        "public_nonpreset_samples": [
+          {
+            "proposal_sha256": "3cbbf1bbe74ca4e2132471fb59b549043508b98c407d052964a96b684a9e4ca5",
+            "proposed_sha256": "b241e380e02ac83c08830c2fdb42ef1f417aa8e1312b29e55f40ca0d2612b81c",
+            "range": {
+              "after_end": 54,
+              "before_end": 54,
+              "start": 49
+            },
+            "source_sha256": "14605f91695f161904a4f7c9d13d30409dd2c4b04e4f03cb549de620703efbea"
+          },
+          {
+            "proposal_sha256": "541d019b5cca9fb34b04ce185ccd575ba3296c82c093285621817c3331ad05c9",
+            "proposed_sha256": "bf2d7dc2db0a2c512f2c1aed565b395d3c7e1c022faea6793f4f37e11a2a4fb4",
+            "range": {
+              "after_end": 73,
+              "before_end": 72,
+              "start": 70
+            },
+            "source_sha256": "5cc9ef48a80a5782cf482770bab020dbe16c33c99cfd5e0d37124f50d9d7d80f"
+          }
+        ],
+        "refusal_cases": [
+          "AMBIGUOUS",
+          "SOURCE_PIN",
+          "PROPOSAL_PIN",
+          "DUPLICATE_OPTION",
+          "DUPLICATE_KEY",
+          "EQUAL",
+          "HEADER",
+          "CROSS_BOUNDARY",
+          "TAIL",
+          "INVALID_JSON",
+          "NON_REGULAR",
+          "SYMLINK"
+        ],
+        "release": false,
+        "status": "INSTALLED_PROPOSAL_SCOPE_REVIEW_038"
+      }
+    },
+    "downstream_existing_035": {
+      "job": 154317782717,
+      "success": true
+    },
+    "prior_failure": {
+      "run": 50053810888,
+      "commit": "ebf7d21ca0ca0a6f46a49cbc2eaef40577ad4331",
+      "windows_job": 154307430765,
+      "phase": "credentialed-execution",
+      "no_child_result": true,
+      "downstream_skipped": true,
+      "elapsed_consistent_with_harness_cap_not_exact_diagnosis": true,
+      "final_fix": "038 only: CI parent wait 420s, job cap 14min; no product logic or consent timeout change"
+    }
+  },
+  "evidence_boundaries": {
+    "tests_added": 6,
+    "one_native_windows_only": true,
+    "fixture_no_execution_observation_is_not_os_telemetry": true,
+    "static_scope_does_not_certify_safety_or_correctness": true,
+    "license_and_producer_not_proven": true,
+    "actual_provider": false,
+    "owner_pc": "not_run",
+    "old_036_public_delivery_hold": true
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "self_scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false,
+    "actual_model_configuration": "unverified"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "stage7_authorized": false,
+  "automatic_transition": false
+}
