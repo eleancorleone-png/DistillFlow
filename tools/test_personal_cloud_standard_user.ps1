@@ -22,7 +22,7 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
     throw 'Prebuilt kit witness requires exact 036 profile and product.'
 }
 $profileNeeded = $WorkspacePreview -or $prebuilt
-$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-task-result-handoff-035')
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037'))
 $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
@@ -389,6 +389,7 @@ try {
             $result['token']['builtin_administrators_sid_present'] -or
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
+            $result['edit_intent_binding']['selected']['status'] -cne 'INSTALLED_SELECTED_PREVIEW_037' -or
             $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
             $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
             $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS' -or

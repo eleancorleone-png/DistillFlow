@@ -95,6 +95,23 @@ try { py -3 -I -B -S "$Bundle\preview\launch.py" workspace --research } finally 
 
 ## 2. 明确批准一份快照
 
+### 一次选文件，直接看本次离线请求（Windows 普通用户）
+
+仅限已有权限的公开、非敏感、非受保护单文件。本轮只用合成样例。选本地固定盘常规 `.py`（无链接、别名或重解析点，最多 8192 字节），确认其中有指定的未装饰顶层函数。先把 `$Source`、`$Work` 设为源文件和**新**输出目录的绝对路径，输出父目录必须是已存在的个人私有目录，不能是磁盘根，也不能在安装目录或 Git 工作树内。`$SourceSha256`（小写）和 `$SourceLength` 必须来自事先信任的版本记录；不知道就停，不从待核文件猜填。任务和路径会出现在本地命令行、历史和输出，别用秘密或共享终端。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" select-preview `
+  --source $Source --sha256 $SourceSha256 --length $SourceLength `
+  --project public_demo --symbol demo_function --task '  检查 demo_function 的边界  ' `
+  --work $Work
+```
+
+看到 `CONFIRM` 后，核对原任务（包括头尾空白）、项目、路径与标签、版本、符号和输出范围。JSON 转义只用于显示。仅在同意本次本地快照及预览时，60 秒内原样输入本次 `challenge` 字段的值（不带双引号）并回车，取消可输入 `CANCEL`。不改源文件；会在私有目录写入数据库、规格和预览，不发送、不执行、不应用。成功看 `PREVIEW` 的 `request_utf8` 和 `out`，不必再找规格、转抄清单和意图摘要或执行第二条命令。
+
+`NOT_APPROVED` 不是批准；`CLARIFICATION_REQUIRED` 先澄清任务。遇到 `REJECTED` 也不能推断没有写入。若 `prepared=true` 但未取得成功预览，只能确认准备阶段；`HOLD`、断流、异常退出或缺回执均按结果不明处理。只读核查这次私有目录，勿补写、覆盖、删除、重试或改用无钉路径。Linux 不开放此入口。
+
+### 原分步方式：仅准备
+
 在私有、非共享目录内选一份你有权读取的文件。云端回归只用合成文件，例如包含 `demo_function` 的短脚本。确认输入字节、项目标识、符号名和任务说明；将 `$Work` 指向私有目录下尚未使用的绝对路径，绝不要复用旧工作目录。任务说明不要写入凭证或其它秘密。
 
 ```powershell

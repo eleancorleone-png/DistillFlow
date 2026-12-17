@@ -87,6 +87,10 @@ def _reply(status, **fields):
 def _checked_options(args):
     if not args.approve_local_snapshot:
         raise _Stop("LOCAL_APPROVAL_REQUIRED")
+    return _checked_scope(args)
+
+
+def _checked_scope(args):
     if not re.fullmatch(r"[0-9a-f]{64}", args.sha256):
         raise _Stop("EXPECTED_HASH")
     if not re.fullmatch(r"[1-9][0-9]{0,3}", args.length) or int(args.length) > _MAX_VERSION:

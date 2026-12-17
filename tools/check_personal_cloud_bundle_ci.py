@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.31.0"
+LABEL = "distillflow-personal-cloud@0.32.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,7 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
-        "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/handoff_review_cli.py",
+        "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/selected_preview.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
         "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/task_result_handoff.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
@@ -165,6 +165,26 @@ finally:
     print(json.dumps({"status":"LINUX_RETAINED_PREVIEW_REFUSED_034",
                       "sha256":pin, "nonroot":True, "output_created":False,
                       "audited_python_launcher_project_open_db_or_spawn":0}, sort_keys=True))
+    # Reuse the same installed package, isolated launcher and audit observer.
+    sample = marker / "selected.py"
+    public = b"def extract(value):\n    return value[0]\n"
+    sample.write_bytes(public)
+    args = ["select-preview", "--source", str(sample), "--sha256", sha256(public).hexdigest(),
+            "--length", str(len(public)), "--project", "public037", "--symbol", "extract",
+            "--task", "  保留空格  ", "--work", str(cwd / "picked")]
+    for prefix in ([], ["-c", observe]):
+        proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix,
+                               installed / "preview" / "launch.py", *args],
+                              cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15, capture_output=True)
+        need(proc.returncode == 2 and not proc.stdout and not list(cwd.iterdir())
+             and json.loads(proc.stderr) == {"status":"REJECTED", "reason":"WINDOWS_REQUIRED",
+                                            "site_state":"NOT_STARTED", "authorized_dispatch":False,
+                                            "prepared":False}
+             and set(marker.iterdir()) == {spec, sample} and sample.read_bytes() == public
+             and spec.read_bytes() == b"{}", "Linux selected preview unexpectedly available")
+    print(json.dumps({"status":"LINUX_SELECTED_PREVIEW_REFUSED_037", "sha256":pin, "nonroot":True,
+                      "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
+                     sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
     if panel_check in ("1", "29", "32"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,

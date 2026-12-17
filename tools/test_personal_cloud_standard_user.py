@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.31.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.32.0"
 
 
 def need(ok, code):
@@ -391,9 +391,13 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     need(binding_previous_receipt["workspace_relative_path"] == binding_previous_label
          and binding_previous_receipt["sha256"] == binding_previous_pin, "HISTORICAL_BINDING_INSTALL_UNEXPECTED")
     evidence["phase"] = "installed-edit-intent-binding-comparison"
-    intent_binding = python(inputs / "tools" / "check_personal_cloud_intent_binding.py",
-                            installed, binding_previous_root / binding_previous_label,
-                            scratch, commit, pin, cwd=scratch)
+    # The ordinary-user lane waits through one real unanswered challenge.
+    # Do not repeat it in the separate Firefox regression.
+    intent_binding = run([sys.executable, "-I", "-B", "-S",
+                          inputs / "tools" / "check_personal_cloud_intent_binding.py",
+                          installed, binding_previous_root / binding_previous_label,
+                          scratch, commit, pin, *([] if workspace_mode else ["--selected-preview"])],
+                         scratch, timeout=90 if workspace_mode else 180)
     if intent_binding.returncode != 0:
         try:
             binding_reason = json.loads(intent_binding.stdout)["reason"]
@@ -431,6 +435,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_WORKSPACE_PASS"
         return
+    need(evidence["edit_intent_binding"]["selected"]["status"] == "INSTALLED_SELECTED_PREVIEW_037",
+         "SELECTED_PREVIEW_NOT_VERIFIED")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

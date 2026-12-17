@@ -1,6 +1,7 @@
 """DistillFlow offline preview, public trial, receipt review and installed source check."""
 
 import argparse
+import keyword
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,7 @@ package = "distillflow"
 init = "distillflow/__init__.py"
 preview = "distillflow/edit_cli.py"
 prepare = "distillflow/personal_prepare_cli.py"
+selection = "distillflow/selected_preview.py"
 fixture = "distillflow/personal_fixture_cli.py"
 handoff_review = "distillflow/handoff_review_cli.py"
 task_result = "distillflow/task_result_handoff.py"
@@ -81,7 +83,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, fixture, handoff_review, task_result, workspace, rt_review, rt_assessor,
+    modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, workspace, rt_review, rt_assessor,
                "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
@@ -118,7 +120,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "rt-review", "doctor", "handoff-review", "task-result-review", "workspace") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "workspace") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -148,6 +150,10 @@ if action == "preview":
     from distillflow import edit_cli as selected
     expected = preview
     args = ["preview", *sys.argv[3:]]
+elif action == "select-preview":
+    from distillflow import selected_preview as selected
+    expected = selection
+    args = sys.argv[3:]
 elif action == "prepare":
     from distillflow import personal_prepare_cli as selected
     expected = prepare
@@ -174,7 +180,7 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
-if action in ("rt-review", "handoff-review", "task-result-review", "workspace"):
+if action in ("rt-review", "handoff-review", "task-result-review", "workspace", "select-preview"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Internal narrowing only: an existing directory can never stand in
 # for fresh execution. The outer trial CLI retains its idempotent behavior.
@@ -269,8 +275,48 @@ def _intent_option_attempted(argv):
                for spelling in (token.partition("=")[0] for token in argv))
 
 
+_SELECT_FLAGS = ("--source", "--sha256", "--length", "--project", "--symbol", "--task", "--work")
+
+
+def _selection_ready(tokens):
+    # Shape, not permission. The verified module must separately preflight
+    # actual FILE metadata and the unchanged task before prompting.
+    if (len(tokens) != 2 * len(_SELECT_FLAGS) or set(tokens[::2]) != set(_SELECT_FLAGS)
+            or any(not v or v.startswith("-") for v in tokens[1::2])):
+        return False
+    picked = dict(zip(tokens[::2], tokens[1::2]))
+    try:
+        source, work = (Path(_absolute_path(picked[k])) for k in ("--source", "--work"))
+        for path, key in ((source, "--source"), (work, "--work")):
+            if (not re.fullmatch("[a-zA-Z]:", path.drive) or path == path.parent
+                    or str(path) != picked[key].replace("/", "\\")):
+                return False
+        symbol, task, count = (picked[k] for k in ("--symbol", "--task", "--length"))
+        symbol.encode("utf-8")
+        _pin(picked["--sha256"])
+        return bool(source.suffix.lower() == ".py" and not source.is_relative_to(work)
+                    and re.fullmatch("[1-9][0-9]{0,3}", count) and int(count) <= 8192
+                    and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", picked["--project"])
+                    and len(symbol) <= 256 and symbol.isidentifier() and not keyword.iskeyword(symbol)
+                    and task.strip() and len(task.encode("utf-8")) <= 8192)
+    except (argparse.ArgumentTypeError, ValueError):
+        return False
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    is_selected = raw[:1] == ["select-preview"]
+    if is_selected:
+        reason = None
+        if os.name != "nt":
+            reason = "WINDOWS_REQUIRED"
+        elif (sys.version_info < (3, 11) or not (sys.flags.isolated and sys.flags.no_site
+                                               and sys.dont_write_bytecode) or not _selection_ready(raw[1:])):
+            reason = "ARGUMENTS_OR_RUNTIME"
+        if reason:
+            print(json.dumps(dict(status="REJECTED", prepared=False, site_state="NOT_STARTED",
+                                  reason=reason, authorized_dispatch=False)), file=sys.stderr)
+            return 2
     if raw[:1] == ["workspace"]:
         if os.name != "nt":
             print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
@@ -323,6 +369,10 @@ def main(argv=None):
     preview.add_argument("--expected-edit-intent-sha256", action=_PreviewValueOnce, type=_pin)
     preview.add_argument(followup_option, action=_PreviewValueOnce,
                          help="one new public fixture task; requires both retained pins and fresh confirmation")
+    pick = verbs.add_parser("select-preview", allow_abbrev=False,
+                            help="confirm one versioned local Python file for a private offline preview")
+    for flag in _SELECT_FLAGS:
+        pick.add_argument(flag, required=True)
     prepare = verbs.add_parser("prepare", allow_abbrev=False)
     prepare.add_argument("--source", required=True, type=_absolute_path)
     prepare.add_argument("--sha256", required=True, type=_pin)
@@ -449,7 +499,7 @@ def main(argv=None):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=None if args.action == "workspace" else root,
-            stdin=None if args.action == "handoff-review" or followup else subprocess.DEVNULL,
+            stdin=None if args.action == "handoff-review" or followup or is_selected else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode

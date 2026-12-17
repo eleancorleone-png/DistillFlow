@@ -53,7 +53,7 @@ def _decode(raw):
     return value
 
 
-def _private_home(root):
+def _private_home(root, *, selected=None):
     """Create once with a protected DACL, including on Python before 3.13."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -70,9 +70,10 @@ def _private_home(root):
     free = kernel.LocalFree
     free.argtypes, free.restype = [w.LPVOID], w.LPVOID
 
-    parent = Path.cwd()
+    parent = Path.cwd() if selected is None else selected.parent
     _need(not parent.is_relative_to(root) and parent != parent.parent)
-    home = _engine().local_path(parent / ("df24-" + secrets.token_hex(8)))
+    home = _engine().local_path(parent / ("df24-" + secrets.token_hex(8)) if selected is None else selected)
+    _need(selected is None or str(home) == str(selected))
     _engine().require_long_path(parent)
     _need(parent.resolve(strict=True) == parent)
     for ancestor in (parent, *parent.parents):
