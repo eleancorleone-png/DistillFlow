@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.12.0"
+LABEL = "distillflow-personal-cloud@0.13.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()

@@ -9,9 +9,11 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 
 OWN = "fixture-own-meta-009"
@@ -79,6 +81,211 @@ def watch(core, *, command, allowed, denied=False):
     require(all(action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ)
                 for action, *_ in authz), "SQL_CONTAINS_NONREAD")
     return result
+
+
+
+def selected_progress(installed, scratch, contracts, recovery, state, workspace):
+    """Positive and opaque negatives through the actual installed SDK view."""
+    from distillflow import channels, fixture_handoff
+    for module in (channels, fixture_handoff):
+        require(Path(module.__file__).resolve(strict=True) == installed / "distillflow" /
+                (module.__name__.rsplit(".", 1)[1] + ".py"), "HANDOFF_IMPORT_NOT_INSTALLED")
+    select = workspace.SelectedHandoff
+    view = workspace.read_workspace_summary
+    stage_labels = {"SUSPENDED":"VIEW_ONLY", "HOLD_NO_REPLAY":"CHECK_MANUALLY",
+                    "FIXTURE_CONTINUED":"NO_ACTION", "UNAVAILABLE":"NONE"}
+    all_record = {("record", k) for k in ("project", "category", "id", "body")}
+    all_source = {("artifact", k) for k in ("project", "id", "digest", "bytes")}
+    sample = b"Goal: Continue the synthetic handoff.\n"
+    title = "fixture-private-source-015"
+    p = state.Session("fixture-owner-015", "fixture-project-015")
+    q = state.Session("fixture-different-owner-015", p.project_id)
+    outside = state.Session(p.principal_id, "fixture-elsewhere-015")
+    imported = state.Session(p.principal_id, "fixture-view-import-015")
+    auth = state.FixtureAuthority()
+    auth.set_grant(p, read=True, write=True, export=True)
+    auth.set_grant(q, read=True, write=True)
+    auth.set_grant(outside, read=True, write=True)
+    auth.set_grant(imported, read=True, write=True)
+
+    def adapter(channel, model):
+        return channels.AdapterCapability(channel, model, "1", "1", "fixture-zero", 0, 8192,
+                                          ("text_echo", "multiline_text"))
+    source, dest = adapter("fixture-src-015", "fixture-alpha-015"), adapter("fixture-dst-015", "fixture-beta-015")
+    endpoint = channels.SyntheticEndpoint(dest, channels.Qualification(dest.binding(),
+                                         "supported_and_authorized", "fixture:read-view-015", 1, 20))
+
+    def summary(label):
+        return {"schema_version":"1","handoff_progress":{
+                "status":label,"next_step":stage_labels[label],"synthetic_only":True}}
+
+    def freeze(core):
+        return (files(core.path), core._db.total_changes, core._db.in_transaction, core._water())
+
+    def observe(core, actor, selector, label, *, task=None, with_source=False, both=False):
+        con = core._db
+        before = freeze(core)
+        queried, sql = [], []
+        allow = (all_record if task is not None else set()) | (all_source if with_source else set())
+
+        def authorize(op, table, column, source, trigger):
+            if op == sqlite3.SQLITE_SELECT:
+                return sqlite3.SQLITE_OK
+            if op == sqlite3.SQLITE_READ and (table, column) in allow and source == "main" and not trigger:
+                queried.append((table, column))
+                return sqlite3.SQLITE_OK
+            return sqlite3.SQLITE_DENY
+
+        con.set_trace_callback(sql.append)
+        con.set_authorizer(authorize)
+        options = {"selected_handoff":selector}
+        if both:
+            options["selected_command"] = "fixture-command-must-not-be-queried"
+        try:
+            out = view(core, actor, **options)
+        finally:
+            con.set_authorizer(None)
+            con.set_trace_callback(None)
+        require(out == summary(label) and set(out) == {"schema_version", "handoff_progress"}
+                and set(out["handoff_progress"]) == {"status", "next_step", "synthetic_only"}
+                and out["handoff_progress"]["synthetic_only"] is True, "HANDOFF_PROJECTION_NOT_OPAQUE")
+        require(freeze(core) == before, "HANDOFF_VIEW_MUTATED_DURABLE_STORE")
+        require(len(sql) == int(task is not None) + int(with_source)
+                and set(queried) == allow, "HANDOFF_VIEW_READ_UNEXPECTED_COLUMNS")
+        for statement in sql:
+            low = " ".join(statement.lower().split())
+            require(low.startswith("select ") and " where " in low, "HANDOFF_VIEW_SWEPT_UNSCOPED_SOURCE")
+            values = set(re.findall(r"'([^']*)'", statement))
+            if " from record " in low:
+                require(task is not None and values == {actor.project_id, "history",
+                        *(f"w09-fixture:{task}:{phase}" for phase in ("stage", "claim", "result"))},
+                        "HANDOFF_VIEW_UNBOUND_RECORD_KEYS")
+            elif " from artifact " in low:
+                require(with_source and values == {actor.project_id, title}, "HANDOFF_VIEW_UNBOUND_SOURCE")
+            else:
+                raise RuntimeError("HANDOFF_VIEW_READ_UNEXPECTED_TABLE")
+        return out
+
+    def staged(core, task):
+        out = fixture_handoff.stage(core, p, task_id=task, source_artifact=title,
+               source_sha256=sha256(sample).hexdigest(), source=source, destination=dest)
+        return out, select(task, out["stage_sha256"])
+
+    def continuation(core, task, out):
+        approval = channels.RouteApproval("fixture:view-015", out["request"].binding(),
+                   (dest.binding(),), 0, 1, 20, channels.SyntheticRoute.POLICY_REVISION)
+        return fixture_handoff.continue_fixture(core, p, task_id=task,
+                  expected_stage_sha256=out["stage_sha256"], endpoint=endpoint, approval=approval, now=2)
+
+    paused_task, pending_task, recorded_task, corrupt_task = (
+        "fixture-paused-015", "fixture-pending-015", "fixture-recorded-015", "fixture-corrupt-015")
+    with TemporaryDirectory(prefix="installed-handoff-view-015-", dir=scratch) as tmp:
+        root = Path(tmp)
+        core = state.State(root / "main.sqlite", auth, create=True)
+        with closing(core):
+            core.create_project(p)
+            core.create_project(outside)
+            core.submit(p, contracts.Command("1", "fixture-add-source-015", p.principal_id, p.project_id,
+                  str(core.revision(p)), "put_artifact",
+                  {"id":title,"bytes_hex":sample.hex(),"content_type":"text/plain","source":"fixture-public",
+                   "retention_class":"synthetic_local_only"}))
+            _, paused = staged(core, paused_task)
+            pending_record, pending = staged(core, pending_task)
+            recorded_record, recorded = staged(core, recorded_task)
+            _, corrupt = staged(core, corrupt_task)
+            # Test fixture setup only: real W02 claim, deliberately stop before
+            # caller receives any W05 outcome. Positive recorded source uses W05's
+            # concrete zero-cost synthetic evaluator only in setup.
+            with patch.object(channels.SyntheticRoute, "evaluate", side_effect=RuntimeError("FIXTURE_AFTER_CLAIM")) as stop:
+                try:
+                    continuation(core, pending_task, pending_record)
+                except RuntimeError as exc:
+                    require(str(exc) == "FIXTURE_AFTER_CLAIM", "CLAIM_FAULT_NOT_EXERCISED")
+                else:
+                    raise RuntimeError("CLAIM_FAULT_DID_NOT_INTERRUPT")
+                require(stop.call_count == 1, "CLAIM_PRODUCER_BOUNDARY_COUNT")
+            result = continuation(core, recorded_task, recorded_record)
+            require(result["status"] == "FIXTURE_CONTINUED" and type(result["route_receipt"]) is str
+                    and result["synthetic_only"] is True and result["release"] is False,
+                    "REAL_SYNTHETIC_RESULT_NOT_PRODUCED_IN_SETUP")
+            package = core.export_project(p)
+            blob = state.digest(state.canonical(package))
+            core._db.execute("UPDATE record SET body=? WHERE project=? AND category='history' AND id=?",
+                    (b"{", p.project_id, f"w09-fixture:{corrupt_task}:stage"))
+            case = {}
+            with patch.object(channels.SyntheticRoute, "evaluate", side_effect=RuntimeError("VIEW_ROUTE_FORBIDDEN")) as route, \
+                 patch.object(channels.SyntheticEndpoint, "_evaluate", side_effect=RuntimeError("VIEW_ENDPOINT_FORBIDDEN")) as end:
+                for k, task, selector, status in (
+                      ("paused", paused_task, paused, "SUSPENDED"),
+                      ("claim_without_result", pending_task, pending, "HOLD_NO_REPLAY"),
+                      ("recorded_synthetic", recorded_task, recorded, "FIXTURE_CONTINUED")):
+                    one = observe(core, p, selector, status, task=task, with_source=True)
+                    two = observe(core, p, selector, status, task=task, with_source=True)
+                    require(one == two, "REVIEW_NOT_STABLE")
+                    case[k] = one["handoff_progress"]["status"]
+                bad = summary("UNAVAILABLE")
+                for k, actor, selector, task in (
+                    ("wrong_pin", p, select(paused_task, "0"*64), paused_task),
+                    ("missing", p, select("fixture-absent-015", "1"*64), "fixture-absent-015"),
+                    ("foreign_actor", q, paused, paused_task),
+                    ("foreign_project", outside, paused, paused_task),
+                    ("corrupted_stage", p, corrupt, corrupt_task),
+                    ("untyped_selection", p, {"task_id":paused_task}, None)):
+                    require(observe(core, actor, selector, "UNAVAILABLE", task=task) == bad,
+                            "HANDOFF_FAILURE_SURFACE_DIFFERS")
+                    case[k] = "UNAVAILABLE"
+                require(observe(core, p, paused, "UNAVAILABLE", both=True) == bad,
+                        "MIXED_WORKSPACE_SELECTORS_NOT_REFUSED")
+                case["mixed_selectors"] = "UNAVAILABLE"
+
+                restricted = root / "restricted.sqlite"
+                recovery.import_project(package, auth, imported, restricted, expected_digest=blob)
+                with closing(state.State(restricted, auth, restricted=True)) as target_db:
+                    require(observe(target_db, imported, paused, "UNAVAILABLE") == bad, "RESTRICTED_VIEW_DIFFERS")
+                case["restricted"] = "UNAVAILABLE"
+
+                result_key = f"w09-fixture:{recorded_task}:result"
+                update_result = "UPDATE record SET body=? WHERE project=? AND category='history' AND id=?"
+                core._db.execute(update_result, (state.canonical(dict(result, stage_sha256="0"*64)),
+                                                 p.project_id, result_key))
+                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
+                        "RESULT_WITH_WRONG_BOUND_STAGE_WAS_PROJECTED")
+                case["misbound_result_stage"] = "UNAVAILABLE"
+                core._db.execute(update_result, (state.canonical(result), p.project_id, result_key))
+                core._db.execute("DELETE FROM record WHERE project=? AND category='history' AND id=?",
+                                 (p.project_id, f"w09-fixture:{recorded_task}:claim"))
+                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
+                        "ORPHANED_RESULT_WAS_PROJECTED")
+                case["orphaned_result"] = "UNAVAILABLE"
+                read_before = freeze(core)
+                with patch.object(state.State, "_w09_history_records",
+                                  side_effect=RuntimeError("SYNTHETIC_ENGINEERING_FAULT")):
+                    try:
+                        view(core, p, selected_handoff=paused)
+                    except RuntimeError as exc:
+                        require(str(exc) == "SYNTHETIC_ENGINEERING_FAULT",
+                                "UNEXPECTED_ENGINEERING_FAULT_DISTORTED")
+                    else:
+                        raise RuntimeError("ENGINEERING_FAILURE_SWALLOWED")
+                require(freeze(core) == read_before, "ENGINEERING_FAULT_MUTATED_STATE")
+                case["unexpected_engineering_fault"] = "DISTINCT_EXCEPTION"
+                auth.set_grant(p, read=False, write=False, export=False)
+                require(observe(core, p, paused, "UNAVAILABLE") == bad, "REVOKED_VIEW_DIFFERS")
+                case["revoked"] = "UNAVAILABLE"
+                auth.set_grant(p, read=True, write=True, export=True)
+                require(route.call_count == end.call_count == 0, "VIEW_RAN_W05")
+            # Legacy no-selection SQL is exercised by the enclosing original W12 harness.
+        closed_bytes = files(core.path)
+        require(view(core, p, selected_handoff=paused) == summary("UNAVAILABLE") and
+                files(core.path) == closed_bytes, "CLOSED_VIEW_DIFFERS_OR_CHANGED")
+        case["closed"] = "UNAVAILABLE"
+
+    return {"cases":case,"repeated_observations_per_live_state":2,
+            "allowlisted_output":True,"opaque_unavailability":True,
+            "selected_scope_reads_anchored_w09_body":True,
+            "legacy_metadata_only":True,"no_durable_view_writes":True,
+            "no_evaluator_or_route_calls_during_view":True,
+            "not_bound_to_revision":True,"formal_acceptance":False}
 
 
 def main(installed, scratch):
@@ -175,7 +382,9 @@ def main(installed, scratch):
             require(len(auth.fixture_audit()) == audit + 1
                     and auth.fixture_audit()[-1]["outcome"] == "denied", "REVOKED_AUDIT_MISSING")
 
+    handoff_witness = selected_progress(installed, scratch, contracts, recovery, state, workspace)
     print(json.dumps({"status": "INSTALLED_W12_METADATA_PROJECTION_PASS",
+                      "selected_handoff_progress": handoff_witness,
                       "revision_before": before["revision"], "revision_after": current["revision"],
                       "command_cases": cases, "cross_project_denied": True,
                       "restricted_denied": True, "revoked_denied": True,

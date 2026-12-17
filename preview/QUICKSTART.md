@@ -125,3 +125,22 @@ W08 的合成演示可以用独立于旧归档留存的当前合成检查点验�
 此版本增加 W10 L0 固定合成资产的安装后内部检查：一个受控键调用已有 W03 只读票据获取固定 W06 历史公开测试素材，再由现成 W06 编译为有来源摘要的 JSON。没有对普通用户开放目录搜索命令；不能接真实目录或外部服务，也不会签发新授权。
 
 W12 的首个安装后合成检查只读当前项目 revision 和当前主体所选命令是否被记录。不显示标识或正文，不执行任务，未启动工作台服务。
+
+## 6. Windows/Linux：用安装 SDK 只读查看一个已选合成交接
+
+这是已安装 Python SDK 的入口，不是命令行命令，没有 GUI 或实际任务执行。先按前文从独立记录核验归档 SHA-256，再使用安装目录中的 `distillflow`。在已有的公开合成会话中，可信调用方应在 W09 `stage()` 成功时直接留存其返回的 `stage_sha256`，与当时选择的主体、项目和任务一起保存。不要从待检查的记录、数据库或其导出重新生成这个值。该值不是凭据，不能代替现行 W02 读权限，不能授予跨项目访问。
+
+```python
+from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+# core/session 是调用方既有的合成 State 及当前会话。
+# task_id 和 retained_stage_sha256 来自同一任务的可信 stage 回执场景。
+view = read_workspace_summary(
+    core, session, selected_handoff=SelectedHandoff(task_id, retained_stage_sha256)
+)
+progress = view["handoff_progress"]
+```
+
+`SUSPENDED / VIEW_ONLY` 表示暂停，仅供查看；`HOLD_NO_REPLAY / CHECK_MANUALLY` 表示不可重试，应人工核查；`FIXTURE_CONTINUED / NO_ACTION` 仅表示已经留存合成续接记录；`UNAVAILABLE / NONE` 不区分缺失、不匹配、无权和已识别的记录损坏，不建议任何操作。这些是固定展示文字，不是命令、凭据或实际执行结果。程序故障由 SDK 宿主另行诊断，不应将其原始异常显示给最终用户。
+
+此模式仅读 W09 的三个精确记录位置及阶段绑定的固定公开样例，不显示正文、任务标识、摘要或修订号。不写入持久状态、不发送请求，不继续或重放任务。不选交接时，原 W12 修订号和可选命令成员查询保持不变；不能混选 `selected_command` 和 `selected_handoff`。

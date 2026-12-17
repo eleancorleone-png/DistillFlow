@@ -116,6 +116,7 @@ def _open(state, actor, task, expected_stage_sha256):
                "FIXTURE_CLAIM_BINDING")
     if result is not None:
         _check(claim is not None and result.get("claim_sha256") == digest(canonical(claim))
+               and result.get("stage_sha256") == expected_stage_sha256
                and result.get("request_sha256") == request.binding()
                and result.get("status") == "FIXTURE_CONTINUED"
                and result.get("synthetic_only") is True and result.get("release") is False,

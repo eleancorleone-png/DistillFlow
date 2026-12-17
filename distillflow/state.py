@@ -448,7 +448,7 @@ class State:
         row=self._db.execute('SELECT digest,bytes FROM artifact WHERE project=? AND id=?',(session.project_id,artifact_id)).fetchone()
         if row is None:
             raise StateError('denied')
-        if digest(row[1]) != row[0]:
+        if type(row[1]) is not bytes or digest(row[1]) != row[0]:
             raise StateError('artifact_corrupt')
         self._check(session,'read')
         return row[1]

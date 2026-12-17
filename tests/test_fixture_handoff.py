@@ -246,3 +246,56 @@ class W09SyntheticHandoff(unittest.TestCase):
         finally:
             self.db._db.set_trace_callback(None)
         self.assertEqual(trace, [])
+
+    def test_workspace_progress_reads_exact_staged_task_and_never_runs_it(self):
+        from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+        staged = self.suspend()
+        selection = SelectedHandoff(**self.args(staged))
+        expected = {"schema_version": "1", "handoff_progress": {
+            "status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}}
+        revision = self.db.revision(self.actor)
+        with patch.object(SyntheticEndpoint, "_evaluate", autospec=True) as evaluator:
+            self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
+            self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
+            evaluator.assert_not_called()
+        self.assertEqual(read_workspace_summary(self.db, self.actor),
+                         {"schema_version": "1", "revision": revision})
+
+    def test_workspace_masks_wrong_result_stage_and_invalid_source_storage_type(self):
+        from distillflow.state import canonical
+        from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+        staged = self.suspend()
+        selection = SelectedHandoff(**self.args(staged))
+        expected = {"schema_version": "1", "handoff_progress": {
+            "status": "UNAVAILABLE", "next_step": "NONE", "synthetic_only": True}}
+        result = self.run_fixture(staged)
+        self.assertEqual(result["status"], "FIXTURE_CONTINUED")
+        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
+                           (canonical(dict(result, stage_sha256="0" * 64)), self.actor.project_id,
+                            "history", f"w09-fixture:{self.task}:result"))
+        self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
+        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
+                           (canonical(result), self.actor.project_id,
+                            "history", f"w09-fixture:{self.task}:result"))
+        self.db._db.execute("UPDATE artifact SET bytes=? WHERE project=? AND id=?",
+                           ("not a BLOB", self.actor.project_id, "fixture-artifact"))
+        self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
+
+    def test_workspace_hides_wrong_selector_but_does_not_suppress_engineering_failure(self):
+        from distillflow import fixture_handoff
+        from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+        staged = self.suspend()
+        selection = SelectedHandoff(**self.args(staged))
+        expected = {"schema_version": "1", "handoff_progress": {
+            "status": "UNAVAILABLE", "next_step": "NONE", "synthetic_only": True}}
+        with patch.object(fixture_handoff, "status", side_effect=StateError("fixture_engineering_error")) as broken:
+            self.assertEqual(read_workspace_summary(self.db, self.actor,
+                                                    selected_handoff=self.args(staged)), expected)
+            self.assertEqual(read_workspace_summary(self.db, self.actor, "fixture-command",
+                                                    selected_handoff=selection), expected)
+            broken.assert_not_called()
+            with self.assertRaisesRegex(StateError, "^fixture_engineering_error$"):
+                read_workspace_summary(self.db, self.actor, selected_handoff=selection)
