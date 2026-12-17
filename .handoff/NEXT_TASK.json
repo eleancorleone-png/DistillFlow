@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "024 工程通过。按 C 选择并单独复审下一项实质工作，未回读开工条件前不启动。",
+  "recommended_next": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025：验证一项获当前许可的公开样例实际进未发送上下文；拒绝时不返回旧资料。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,11 +388,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "choose only a material authorized V1 gap; no automatic panel expansion or repeat"
+    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+    "prompt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/next-execution-prompt.md",
+    "scope": "one installed W08 fixed synthetic publication actually consumed by a bound receiving task's unsent context; no real cross-project or runtime authority",
+    "fixed_engineering_archive": "2de3f2d7e8ed03e3416e1765f2612d638601d33c",
+    "continuation": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -408,11 +409,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "choose only a material authorized V1 gap; no automatic panel expansion or repeat"
+    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+    "prompt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/next-execution-prompt.md",
+    "scope": "one installed W08 fixed synthetic publication actually consumed by a bound receiving task's unsent context; no real cross-project or runtime authority",
+    "fixed_engineering_archive": "2de3f2d7e8ed03e3416e1765f2612d638601d33c",
+    "continuation": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
