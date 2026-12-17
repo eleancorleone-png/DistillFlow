@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.25.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.26.0"
 
 
 def need(ok, code):
@@ -310,6 +310,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["installed_w10_local_asset"] = reply(
             python(inputs / "tools" / "check_personal_cloud_w10.py", installed, cwd=scratch),
             "INSTALLED_W10_LOCAL_ASSET", "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS")
+        evidence["phase"] = "installed-w10-task-reuse"
+        trial = python(inputs / "tools" / "check_personal_cloud_task_reuse.py",
+                       installed, scratch, commit, pin, cwd=scratch)
+        if trial.returncode != 0:
+            line = json.loads(trial.stdout).get("witness_line")
+            if type(line) is int:
+                evidence["installed_task_reuse_failure_line"] = line
+        task = reply(trial, "INSTALLED_TASK_REUSE", "INSTALLED_W10_TASK_REUSE_PASS")
+        need(not trial.stderr and task["candidate_commit"] == commit and task["bundle_sha256"] == pin
+             and task["formal_acceptance"] is False and task["linux_nonroot"] is None,
+             "INSTALLED_TASK_REUSE_BINDING_FAILED")
+        evidence["installed_task_reuse"] = task
         evidence["phase"] = "installed-w12-workspace-metadata"
         evidence["installed_w12_metadata"] = reply(
             python(inputs / "tools" / "check_personal_cloud_w12.py", installed, scratch, cwd=scratch),

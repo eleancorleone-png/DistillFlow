@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.25.0"
+LABEL = "distillflow-personal-cloud@0.26.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -60,7 +60,7 @@ def checked_bodies(raw, pin):
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "distillflow/fixture_fallback.py", "distillflow/handoff_review_cli.py",
-        "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/workspace.py",
+        "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
         "distillflow/workspace_preview.py", "distillflow/workspace_half.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
@@ -256,6 +256,21 @@ finally:
     need(json.loads(l0.stdout)["status"] == "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS",
          "Linux local historical fixture reuse did not pass")
     print(l0.stdout, end="")
+    try:
+        task = run_python(TOOLS / "check_personal_cloud_task_reuse.py",
+                          (installed, root, os.environ["GITHUB_SHA"], pin),
+                          cwd=cwd, isolated=True, capture=True)
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout, end="")
+        raise
+    print(task.stdout, end="")
+    observed = json.loads(task.stdout)
+    need(not task.stderr and observed["status"] == "INSTALLED_W10_TASK_REUSE_PASS"
+         and observed["candidate_commit"] == os.environ["GITHUB_SHA"]
+         and observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True
+         and observed["formal_acceptance"] is False,
+         "Linux task-bound local reuse proof failed")
     workspace = run_python(TOOLS / "check_personal_cloud_w12.py", (installed, root),
                            cwd=root, isolated=True, capture=True)
     need(json.loads(workspace.stdout)["status"] == "INSTALLED_W12_METADATA_PROJECTION_PASS",

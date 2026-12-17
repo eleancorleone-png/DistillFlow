@@ -49,7 +49,7 @@ def _bound_read(operation, pin):
             and operation.destination == "" and operation.payload == b"")
 
 
-def _read_witness(operation, response):
+def _read_witness(operation, response, *, pin=PIN):
     r = response.get("receipt") if type(response) is dict else None
     if not (type(r) is dict and type(r.get("sequence")) is int and r["sequence"] > 0
             and type(r.get("approval_ref")) is int and r["approval_ref"] > 0
@@ -59,14 +59,14 @@ def _read_witness(operation, response):
             and r.get("principal") == operation.session.principal_id
             and r.get("task") == operation.task and r.get("task_revision") == operation.task_revision
             and r.get("policy_revision") == "W03-001"
-            and r.get("content_digest") == PIN.content_sha256
-            and r.get("before_revision") == r.get("after_revision") == PIN.version
-            and r.get("before_size") == r.get("after_size") == PIN.byte_count
-            and r.get("classification") == PIN.classification and r.get("destination") == ""
+            and r.get("content_digest") == pin.content_sha256
+            and r.get("before_revision") == r.get("after_revision") == pin.version
+            and r.get("before_size") == r.get("after_size") == pin.byte_count
+            and r.get("classification") == pin.classification and r.get("destination") == ""
             and r.get("external_effect") is False):
         return None
     return {"operation_sha256": operation.binding(), "content_sha256": r["content_digest"],
-            "read_receipt_ref": r["sequence"], "source": asdict(PIN)}
+            "read_receipt_ref": r["sequence"], "source": asdict(pin)}
 
 
 def review_local_asset(key, *, broker, operation, ticket, expected_pin):
