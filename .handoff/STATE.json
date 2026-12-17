@@ -1220,8 +1220,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022",
+    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/next-execution-prompt.md",
+    "scope": "verify catalog-only preview risk using exact old installation first; product guard contingent on evidence",
+    "fixed_engineering_archive": "4fb7906a1d362cf4d7459141e844d9a4c125e5b4",
+    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
@@ -1245,8 +1248,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022",
+    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/next-execution-prompt.md",
+    "scope": "verify catalog-only preview risk using exact old installation first; product guard contingent on evidence",
+    "fixed_engineering_archive": "4fb7906a1d362cf4d7459141e844d9a4c125e5b4",
+    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
