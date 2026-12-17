@@ -358,10 +358,16 @@ finally:
                  "INSTALLED_PAUSED_CONTEXT_CONTINUATION_PASS_055", "installed Linux 055 continuation failed")
         print(recovery_048.stdout, end="")
     if os.getenv("DISTILLFLOW_TASK_TEXT_056") == "1":
-        proof_056 = run_python(TOOLS / "check_personal_cloud_selected_task_text_056.py",
-                               (installed, root, os.environ["DISTILLFLOW_TASK_TEXT_BASELINE"],
-                                TOOLS / "bundle_installer.py"), cwd=cwd,
-                               isolated=True, capture=True, timeout=120)
+        try:
+            proof_056 = run_python(TOOLS / "check_personal_cloud_selected_task_text_056.py",
+                                   (installed, root, os.environ["DISTILLFLOW_TASK_TEXT_BASELINE"],
+                                    TOOLS / "bundle_installer.py"), cwd=cwd,
+                                   isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (TEXT_056_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", exc.stderr or "")
+            raise RuntimeError(category[1] if category else
+                               "TEXT_056_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN")) from None
         need(not proof_056.stderr and json.loads(proof_056.stdout)["status"] ==
              "INSTALLED_SELECTED_TASK_TEXT_PASS_056", "installed Linux 056 task text failed")
         print(proof_056.stdout, end="")
