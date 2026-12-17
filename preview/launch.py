@@ -192,8 +192,11 @@ if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
 if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview"):
     raise SystemExit(selected.main(args, installed_root=root))
-# Internal narrowing only: an existing directory can never stand in
-# for fresh execution. The outer trial CLI retains its idempotent behavior.
+# Explicit installed-workspace mode selection, with new confirmation pins.
+# An existing directory never stands in for fresh execution.
+if action in ("fixture-plan", "fixture-execute") and args[1:2] == ["--workspace-pinned-data"]:
+    raise SystemExit(selected.main([action, *args[2:]], _pinned_data=True,
+                                   _fresh_only=(action == "fixture-execute")))
 if action == "fixture-execute" and args[1:2] == ["--workspace-fresh-only"]:
     raise SystemExit(selected.main([action, *args[2:]], _fresh_only=True))
 raise SystemExit(selected.main(args))
@@ -354,7 +357,8 @@ def main(argv=None):
         if os.name != "nt":
             print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
             return 2
-        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
+        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"],
+                       ["workspace", "--half", "--pinned-data"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
@@ -409,6 +413,7 @@ def main(argv=None):
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
     pane.add_argument("--shadow", action="store_true", help="compare an observation-only shadow plan")
+    pane.add_argument("--pinned-data", action="store_true", help="check the fixed half expressions without running their source")
     pane.add_argument("--keep-result", action="store_true", help="retain only the verified public half result")
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)

@@ -93,15 +93,19 @@ def _private_home(root, *, selected=None):
     return home
 
 
-def _runner(root, deadline, *, half=False, keep_result=False, shadow=False):
+def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinned_data=False):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
     # that literal, not another import from the writable preview folder.
     args = sys.orig_argv
     _need(type(keep_result) is bool and (not keep_result or half is True))
-    _need(type(shadow) is bool and (not shadow or (half is True and not keep_result)))
+    _need(type(shadow) is bool and type(pinned_data) is bool
+          and (not (pinned_data or shadow) or half is True)
+          and sum((pinned_data, shadow, keep_result)) <= 1)
     suffix = [str(root), "workspace"] + (["--half"] if half else [])
+    if pinned_data:
+        suffix.append("--pinned-data")
     if shadow:
         suffix.append("--shadow")
     if keep_result:
@@ -114,7 +118,9 @@ def _runner(root, deadline, *, half=False, keep_result=False, shadow=False):
     def run(verb, *args):
         _need(verb in ("prepare", "preview") or
               (half and verb in ("fixture-plan", "fixture-execute", "fixture-status")))
-        if verb == "fixture-execute":
+        if pinned_data and verb in ("fixture-plan", "fixture-execute"):
+            args = ("--workspace-pinned-data", *args)
+        elif verb == "fixture-execute":
             args = ("--workspace-fresh-only", *args)
         budget = min(10 if verb == "fixture-status" else 20, deadline - monotonic())
         _need(budget > 0)
@@ -467,7 +473,8 @@ def _serve(listener, panel, deadline):
 
 
 def main(argv, *, installed_root):
-    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"], ["--research"]) or os.name != "nt" or not (
+    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
+                    ["--half", "--pinned-data"], ["--research"]) or os.name != "nt" or not (
             sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         return 2
     try:
@@ -480,8 +487,10 @@ def main(argv, *, installed_root):
             from .workspace_half import HalfPanel
             keep = argv == ["--half", "--keep-result"]
             shadow = argv == ["--half", "--shadow"]
-            panel = HalfPanel(home, _runner(installed_root, deadline, half=True, keep_result=keep, shadow=shadow),
-                              deadline, keep_result=keep, shadow=shadow)
+            pinned = argv == ["--half", "--pinned-data"]
+            runner = _runner(installed_root, deadline, half=True, keep_result=keep,
+                             shadow=shadow, pinned_data=pinned)
+            panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned)
         else:
             panel = _Panel(home, _runner(installed_root, deadline))
         try:

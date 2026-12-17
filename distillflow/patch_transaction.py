@@ -20,10 +20,12 @@ from .code_edit import _display_diff, _scope
 from .file_personal import _engine
 from .local_context import _label, _MAX_VERSION
 from .patch_test_policy import _freeze, _result, policy_sha256, run_policy
+from .pure_integer_data import half_binding, review_half_role
 
 _PROFILE = "DF.W07.PATCH.ISOLATED/1"
 _TERMINAL = {"VERIFIED", "RESTORED", "HOLD"}
 _HALF_PROFILE = "DF.W07.PUBLIC-HALF.FIXTURE/1"
+_PINNED_PASS = "PINNED_DATA_POLICY_PASS"
 
 
 def _half_fixture():
@@ -96,9 +98,10 @@ def _review(body, source, candidate, target, symbol, *, fixture=False):
 
 
 def preview(*, root, transaction_id, source_root, source, target, symbol, source_sha256, proposal,
-            candidate, policy, scope, fixture=False):
+            candidate, policy, scope, fixture=False, pinned_data=False):
     """Review-only: an exact R36 artifact or the one fixed public fixture."""
     require(type(fixture) is bool, "PROPOSAL_KIND")
+    require(type(pinned_data) is bool and (not pinned_data or fixture), "VERIFICATION_MODE")
     folder = _folder(root, transaction_id)
     source = _local(source)
     project = _local(source_root, directory=True)
@@ -130,6 +133,8 @@ def preview(*, root, transaction_id, source_root, source, target, symbol, source
                   case_count=len(policy["cases"]), release=False)
     if fixture:
         intent["fixture_profile"] = _HALF_PROFILE
+    if pinned_data:
+        intent["pinned_data"] = half_binding()
     pin = digest(wire(intent))
     return dict(intent=intent, intent_sha256=pin,
                 apply_sha256=digest(wire(["apply-isolated", pin])),
@@ -244,6 +249,8 @@ def _half_cases(intent):
                  candidate_sha256=digest(f["candidate_utf8"].encode()),
                  proposal_sha256=digest(_half_proposal()), policy_sha256=pin,
                  case_count=len(policy["cases"]), release=False)
+    if "pinned_data" in intent:
+        fixed["pinned_data"] = half_binding()
     variable = {"transaction_id", "root", "source_root", "source", "scope"}
     prefix = f["profile"] + ":"
     require(type(intent) is dict and intent.keys() == fixed.keys() | variable
@@ -276,7 +283,66 @@ def _half_report(row, intent, cases, *, baseline):
     return ok and (not baseline or tuple(v["observed"] for v in row["results"]) == (2, 2))
 
 
+def _pinned_observation(row, intent, *, baseline):
+    """Validate the ordered evidence without reevaluating retained source."""
+    cases = _half_cases(intent)
+    data = intent["pinned_data"]
+    role = "baseline" if baseline else "candidate"
+    checks = dict(mode=data["mode"], role=role, profile_sha256=data["profile_sha256"],
+                  fixture_sha256=data[role + "_fixture_sha256"], policy_sha256=data["policy_sha256"],
+                  source_sha256=intent["source_sha256" if baseline else "candidate_sha256"],
+                  case_count=len(cases))
+    require(type(row) is dict and row.keys() == checks.keys() | {"status", "passed", "failed", "results"}
+            and all(type(row[k]) is type(v) and row[k] == v for k, v in checks.items())
+            and type(row["results"]) is list and len(row["results"]) == len(cases)
+            and type(row["passed"]) is int and type(row["failed"]) is int, "PINNED_REPORT")
+    values = []
+    for p, (item, case) in enumerate(zip(row["results"], cases)):
+        require(type(item) is dict
+                and item.keys() == {"position", "args", "expected", "observed", "status", "passed"}
+                and type(item["position"]) is int and item["position"] == p
+                and wire(item["args"]) == wire(case["args"])
+                and type(item["expected"]) is int and item["expected"] == case["expected"]
+                and type(item["passed"]) is bool, "PINNED_CASE")
+        v = item["observed"]
+        if item["status"] == "rejected":
+            require(v is None and item["passed"] is False, "PINNED_REJECTION")
+        else:
+            require(type(v) is int and item["passed"] is (v == case["expected"])
+                    and item["status"] == ("matched" if item["passed"] else "mismatch"),
+                    "PINNED_OBSERVATION")
+        values.append(v)
+    passed = sum(v["passed"] for v in row["results"])
+    status = ("REJECTED" if None in values else "PASS" if passed == len(cases) else "FAIL")
+    require(row["status"] == status and row["passed"] == passed
+            and row["failed"] == len(cases) - passed, "PINNED_COUNTS")
+    return status != "REJECTED" and values == ([2, 2] if baseline else [2, 3])
+
+
+def _pinned_run(source, intent, *, baseline):
+    role = "baseline" if baseline else "candidate"
+    binding, observed = review_half_role(role, source)
+    require(binding == intent["pinned_data"], "PINNED_PROFILE")
+    rows = [dict(position=p, args=list(v.inputs), expected=v.expected, observed=v.actual,
+                 status=v.status, passed=v.status == "matched") for p, v in enumerate(observed)]
+    passed = sum(v["passed"] for v in rows)
+    status = ("REJECTED" if any(v["status"] == "rejected" for v in rows)
+              else "PASS" if passed == len(rows) else "FAIL")
+    return dict(mode=binding["mode"], role=role, profile_sha256=binding["profile_sha256"],
+                fixture_sha256=binding[role + "_fixture_sha256"], policy_sha256=binding["policy_sha256"],
+                source_sha256=digest(source), status=status, passed=passed, failed=len(rows) - passed,
+                case_count=len(rows), results=rows)
+
+
+def _test_arm(source, policy, intent, *, baseline):
+    if "pinned_data" in intent:
+        return _pinned_run(source, intent, baseline=baseline)
+    return run_policy(source, policy, expected_policy_sha256=intent["policy_sha256"])
+
+
 def _verdict(row, intent, *, baseline):
+    if "pinned_data" in intent:
+        return _pinned_observation(row, intent, baseline=baseline)
     if "fixture_profile" in intent:
         return _half_report(row, intent, _half_cases(intent), baseline=baseline)
     return _summary(row, intent, baseline=baseline)
@@ -288,8 +354,7 @@ def _run(folder, state, original, candidate, policy):
     _save(folder, state, "STAGING")
     _persist(folder, "work.py", original)
     _save(folder, state, "BASELINE")
-    before = run_policy(_verify(work, i["source_sha256"]), policy,
-                        expected_policy_sha256=i["policy_sha256"])
+    before = _test_arm(_verify(work, i["source_sha256"]), policy, i, baseline=True)
     state["baseline"] = before
     if not _verdict(before, i, baseline=True):
         return _restore(folder, state, "BASELINE_" + before["status"], uncertain=True)
@@ -297,8 +362,7 @@ def _run(folder, state, original, candidate, policy):
     _move(folder, "work.py", "before.bin", i["source_sha256"])
     _persist(folder, "work.py", candidate)
     _save(folder, state, "TESTING")
-    after = run_policy(_verify(work, i["candidate_sha256"]), policy,
-                       expected_policy_sha256=i["policy_sha256"])
+    after = _test_arm(_verify(work, i["candidate_sha256"]), policy, i, baseline=False)
     state["result"] = after
     if not _verdict(after, i, baseline=False):
         definitive = ("FAIL",) if "fixture_profile" in i else ("FAIL", "REJECTED")
@@ -308,7 +372,7 @@ def _run(folder, state, original, candidate, policy):
         require(_verdict(before, i, baseline=True), "FIXTURE_BASELINE_CHANGED")
     _verify(work, i["candidate_sha256"])
     _verify(folder / "before.bin", i["source_sha256"])
-    _save(folder, state, "VERIFIED", reason="FIXED_POLICY_PASS")
+    _save(folder, state, "VERIFIED", reason=_PINNED_PASS if "pinned_data" in i else "FIXED_POLICY_PASS")
     return _report(state)
 
 
@@ -356,11 +420,18 @@ def _inspect(root, transaction_id, pin, *, recover, fixture_only):
                     and i["root"] == str(folder.parent), "STATE_DRIFT")
             require(not fixture_only or i.get("fixture_profile") == _HALF_PROFILE,
                     "FIXTURE_SCOPE")
+            require("pinned_data" not in i or i.get("fixture_profile") == _HALF_PROFILE,
+                    "VERIFICATION_MODE")
             if "fixture_profile" in i:
                 _half_cases(i)
+                if "pinned_data" in i:
+                    for field, baseline in (("baseline", True), ("result", False)):
+                        if s[field] is not None:
+                            _pinned_observation(s[field], i, baseline=baseline)
                 if s["phase"] == "VERIFIED":
                     require(s.keys() == {"intent", "phase", "reason", "baseline", "result", "restored"}
-                            and s["reason"] == "FIXED_POLICY_PASS" and s["restored"] is False,
+                            and s["reason"] == (_PINNED_PASS if "pinned_data" in i else "FIXED_POLICY_PASS")
+                            and s["restored"] is False,
                             "FIXTURE_TERMINAL")
             if s["phase"] == "VERIFIED":
                 _verify(folder / "work.py", i["candidate_sha256"])

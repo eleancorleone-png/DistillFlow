@@ -108,11 +108,11 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False):
-    label = ("SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
-    data = report["shadow"] if shadow else report["handoff"] if keep else report["half"]
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None):
+    label = ("PINNED_DATA_" if bounded else "SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
+    data = report["pinned_data"] if bounded else report["shadow"] if shadow else report["handoff"] if keep else report["half"]
     report["phase"] = label + "PAIR"
-    with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow) as (child, url, code):
+    with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow, pinned_data=bounded is not None) as (child, url, code):
         (home,) = cwd.glob("df24-*")
         source = home / "source"
         work = home / "work"
@@ -140,6 +140,8 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
         driver.click("preview", "核对并预览")
         txid = driver.text("#txid")
         request, expected, intent, apply, test = _pins(ui, home, manifest, txid)
+        if bounded:
+            expected, intent, apply, test = bounded.bind(expected)
         artifact = ui.stamp(preview.parent)
         nonces = set()
 
@@ -148,6 +150,13 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             if driver.prop("details", "open") is False:
                 driver.call("POST", driver.element("details > summary") + "/click", {})
             visible = driver.text("body")
+            if bounded:
+                ui.need(driver.text("#verification-mode") == bounded.MODE, "PINNED_MODE_NOT_VISIBLE")
+                for label, field in (("profile", "profile_sha256"), ("policy", "policy_sha256"),
+                                     ("baseline", "baseline_fixture_sha256"),
+                                     ("candidate", "candidate_fixture_sha256")):
+                    ui.need(driver.text("#data-" + label) == bounded.BOUND[field],
+                            "PINNED_DISCLOSED_DIGEST_" + label.upper())
             for key, goal in (("project", oracle.PROJECT), ("txid", txid), ("intent", intent),
                               ("edit-intent", edit), ("manifest", manifest),
                               ("policy", expected["policy_sha256"]),
@@ -264,7 +273,8 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             data["browser_stop_between_approvals_no_transaction"] = True
         else:
             report["phase"] = label + "STATUS"
-            left, right = _result(ui, launcher, home, expected, intent, data)
+            read_result = bounded.browser_result if bounded else _result
+            left, right = read_result(ui, launcher, home, expected, intent, data)
             data.update(request_sha256=oracle.pin(request.encode()), diff_sha256=oracle.pin(oracle.DIFF.encode()),
                         file_receipt_sha256=receipt, manifest_sha256=manifest, edit_intent_sha256=edit,
                         distinct_stage_nonces=len(nonces), empty_inputs_typed_separately=True,

@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.35.0"
+LABEL = "distillflow-personal-cloud@0.36.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -198,7 +198,7 @@ finally:
                       "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
                      sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
-    if panel_check in ("1", "29", "32", "40"):
+    if panel_check in ("1", "29", "32", "40", "43"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -219,11 +219,13 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        modes = ([], ["--half"]) if panel_check in ("29", "32", "40") else ([],)
-        if panel_check in ("32", "40"):
+        modes = ([], ["--half"]) if panel_check in ("29", "32", "40", "43") else ([],)
+        if panel_check in ("32", "40", "43"):
             modes += (["--research"],)
-        if panel_check == "40":
+        if panel_check in ("40", "43"):
             modes += (["--half", "--shadow"],)
+        if panel_check == "43":
+            modes += (["--half", "--pinned-data"],)
         for mode in modes:
             for prefix in ([], ["-c", audit]):
                 proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace", *mode],

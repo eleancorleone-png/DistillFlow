@@ -181,7 +181,10 @@ def _prior_advice(common, inputs, prior_id, prior_pin):
     return dict(status="FIXTURE_ADVICE", advice="REVIEW_EXISTING_RESULT_FIRST", release=False)
 
 
-def _run(args, *, _fresh_only=False):
+def _run(args, *, _fresh_only=False, _pinned_data=False):
+    require(type(_pinned_data) is bool and (not _pinned_data or
+            args.action == "fixture-plan" or (args.action == "fixture-execute" and _fresh_only is True)),
+            "VERIFICATION_MODE")
     common = dict(root=_absolute(args.root), transaction_id=args.transaction_id)
     if args.action in ("fixture-status", "fixture-recover"):
         require(is_digest(args.intent_sha256), "INTENT_PIN")
@@ -196,6 +199,9 @@ def _run(args, *, _fresh_only=False):
     require((prior_id is None) == (prior_pin is None), "PRIOR_PAIR")
     fixture = txn._half_fixture()
     inputs = _inputs(args, fixture)
+    if _pinned_data:
+        require(prior_id is None, "PINNED_PRIOR_SCOPE")
+        inputs["pinned_data"] = True
     if args.action == "fixture-plan":
         if prior_id is not None:
             return _prior_advice(common, inputs, prior_id, prior_pin)
@@ -209,7 +215,7 @@ def _run(args, *, _fresh_only=False):
                        approve_test=args.approve_test)
 
 
-def main(argv=None, *, _fresh_only=False):
+def main(argv=None, *, _fresh_only=False, _pinned_data=False):
     parser = _Parser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
     for action in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
@@ -231,7 +237,10 @@ def main(argv=None, *, _fresh_only=False):
         args = parser.parse_args(argv)
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _Stop()
-        result = _run(args, _fresh_only=True) if _fresh_only else _run(args)
+        if _pinned_data:
+            result = _run(args, _fresh_only=_fresh_only, _pinned_data=_pinned_data)
+        else:
+            result = _run(args, _fresh_only=True) if _fresh_only else _run(args)
     except _Stop:
         result = dict(status="HOLD", reason="ARGUMENTS", release=False)
     except (Exception, KeyboardInterrupt):

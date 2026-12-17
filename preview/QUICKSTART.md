@@ -60,6 +60,8 @@ try { py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half } finally { Po
 
 如果只想比较观察结果，可从同一可信私有启动目录运行 `py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half --shadow`。仅限 Windows 普通账户的公开合成示例，不能与 `--keep-result` 同用。第一次隔离验证仍走原有分别确认；从已核验结果只读比较相符与不相符的后续示例。忽略对照后原计划不变；对照不会执行、应用、保存反馈策略、重用确认或授予任何权限。退出即失去本次观察范围。
 
+在同一私有启动目录加 `--half --pinned-data`，可改用纯数据核对，只适用同一固定公开 `half` 样例。它不运行原件或候选的 Python 源码。核对预览中的原件、候选、求值配置和有序用例摘要，再分别确认隔离应用意愿及开始核对。核对仅改隔离副本，不发布，不接受其他源文件或测试，也不会切回旧执行模式。退出后可按下文 `fixture-status` 方式使用本次事务 ID、根目录和意图摘要只读核对；这不重算或恢复。不能和 `--shadow`、`--keep-result` 一起用，默认行为不变。
+
 只有启动时选择 `--half --keep-result` 才额外保存。请把 `$PrivateLocalFolder` 指向你本人选定并保护的本地持久工作目录，不用临时、同步或共享目录，也不用安装目录。目录即使在工作台退出后也要保留。
 
 ```powershell

@@ -11,6 +11,7 @@ from ._ollama import digest, wire
 from .code_edit import _display_diff
 from .edit_intent_preflight import edit_intent_sha256
 from .personal_fixture_cli import _unused_leaf
+from .pure_integer_data import HALF_MODE
 from .workspace_preview import _Panel, _Deny, _decode, _need, _page, _pin
 
 
@@ -48,10 +49,10 @@ def _check_request(record, manifest):
 
 def _verified(row, plan, folder):
     i = plan["intent"]
-    cases = tx._half_cases(i)
-    _need(tx._half_report(row["baseline"], i, cases, baseline=True)
-          and tx._half_report(row["result"], i, cases, baseline=False))
-    expected = dict(status="VERIFIED", reason="FIXED_POLICY_PASS", release=False, restored=False,
+    _need(tx._verdict(row["baseline"], i, baseline=True)
+          and tx._verdict(row["result"], i, baseline=False))
+    reason = tx._PINNED_PASS if "pinned_data" in i else "FIXED_POLICY_PASS"
+    expected = dict(status="VERIFIED", reason=reason, release=False, restored=False,
                     transaction_id=i["transaction_id"], intent_sha256=plan["intent_sha256"],
                     delivery=str(folder / "work.py"), baseline=row["baseline"], result=row["result"])
     _need(wire(row) == wire(expected))
@@ -61,8 +62,10 @@ class HalfPanel(_Panel):
     project, source_pin = "public-half-fixture", _SOURCE
     half = True
 
-    def __init__(self, home, run, deadline, *, keep_result=False, shadow=False):
-        _need(type(keep_result) is bool and type(shadow) is bool and not (shadow and keep_result))
+    def __init__(self, home, run, deadline, *, keep_result=False, shadow=False, pinned_data=False):
+        _need(type(keep_result) is bool and type(shadow) is bool and type(pinned_data) is bool
+              and sum((keep_result, shadow, pinned_data)) <= 1)
+        self.pinned_data = pinned_data
         self.shadow = shadow
         self.shadow_input = 4
         self.shadow_view = self.shadow_stamp = None
@@ -153,7 +156,8 @@ class HalfPanel(_Panel):
         expected = tx.preview(root=self.root, transaction_id=self.txid, source_root=self.source.parent,
                               source=self.source, target=f["target"], symbol=f["symbol"],
                               source_sha256=_SOURCE, proposal=tx._half_proposal(), candidate=candidate,
-                              policy=f["policy"], scope=scope, fixture=True)
+                              policy=f["policy"], scope=scope, fixture=True,
+                              **({"pinned_data": True} if self.pinned_data else {}))
         expected.update(status="FIXTURE_PLAN", release=False,
                         diff=_display_diff(f["source_utf8"].encode(), candidate, f["target"]))
         _need(wire(expected) == wire(self.plan) and digest(wire(expected)) == self.plan_pin)
@@ -350,6 +354,9 @@ class HalfPanel(_Panel):
                    '<br>logic.py · 31 B · half'
                    f'<br>原件 SHA-256　<code>{_SOURCE}</code><br>任务原文　{escape(f["task"])}'
                    '<br>本次私有目录内分开保存 source、work、evidence、transactions。</aside>')
+        if self.pinned_data:
+            details += (f'<aside>验证模式：<code id="verification-mode">{HALF_MODE}</code>'
+                        '<br>仅核对固定整数表达式。不运行两个版本的 Python 源码。</aside>')
         if self.keep_result:
             details += ('<aside id="keep-result-notice">已选择本地留存。请从自己的安全持久目录启动。'
                         '验证成功后仅保存固定公开任务、差异、测试结果和边界，供停止后只读核对；'
@@ -384,8 +391,16 @@ class HalfPanel(_Panel):
                         f'<p>候选 SHA-256　<code id="proposed">{i["candidate_sha256"]}</code></p>'
                         f'<p>事务 ID　<code id="txid">{self.txid}</code>'
                         f'<br>事务 SHA-256　<code id="intent">{p["intent_sha256"]}</code></p>'
-                        '<p>固定策略：修改前后各测 half(4) == 2、half(5) == 3，每轮限 5 秒。'
-                        f'<br>策略 SHA-256　<code id="policy">{i["policy_sha256"]}</code></p>')
+                        + ('<p>纯数据固定用例：依序核对 half(4) == 2、half(5) == 3。' if self.pinned_data
+                           else '<p>固定策略：修改前后各测 half(4) == 2、half(5) == 3，每轮限 5 秒。')
+                        + f'<br>策略 SHA-256　<code id="policy">{i["policy_sha256"]}</code></p>')
+                if self.pinned_data:
+                    mode = i["pinned_data"]
+                    body += (
+                        f'<p>求值配置 SHA-256 <code id="data-profile">{mode["profile_sha256"]}</code>'
+                        f'<br>有序用例 SHA-256 <code id="data-policy">{mode["policy_sha256"]}</code>'
+                        f'<br>原件角色 SHA-256 <code id="data-baseline">{mode["baseline_fixture_sha256"]}</code>'
+                        f'<br>候选角色 SHA-256 <code id="data-candidate">{mode["candidate_fixture_sha256"]}</code></p>')
                 if not done:
                     body += ('<aside>不同意请点停止。摘要只绑定本次选择，不证明身份或独立来源。'
                              '双批准后仅改隔离副本，保留事务与测试证据，不发布。'
