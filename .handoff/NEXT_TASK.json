@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "040 已验证同次结果驱动非执行影子比较，实际计划未改；按 C 选择下一个实质能力。",
+  "recommended_next": "041 已独立复审：接通限定整数规则的隔离验证与只读回核，不运行任意 Python、不改原件。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,8 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_branch": "work/v1-selected-bounded-verification-041",
+    "scope": "selected nonpreset synthetic proposal, existing restricted integer interpreter, two current independent confirmations, only isolated copy and exact result readback",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -407,8 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_branch": "work/v1-selected-bounded-verification-041",
+    "scope": "selected nonpreset synthetic proposal, existing restricted integer interpreter, two current independent confirmations, only isolated copy and exact result readback",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

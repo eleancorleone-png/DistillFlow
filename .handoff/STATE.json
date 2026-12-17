@@ -1221,8 +1221,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_branch": "work/v1-selected-bounded-verification-041",
+    "scope": "selected nonpreset synthetic proposal, existing restricted integer interpreter, two current independent confirmations, only isolated copy and exact result readback",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1247,8 +1252,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_branch": "work/v1-selected-bounded-verification-041",
+    "scope": "selected nonpreset synthetic proposal, existing restricted integer interpreter, two current independent confirmations, only isolated copy and exact result readback",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

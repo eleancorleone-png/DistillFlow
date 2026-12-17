@@ -1,0 +1,23 @@
+{
+  "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+  "next_task": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+  "engineering_archive": "4663ccdb825602bc9ee14f32babd291a3b55aa44",
+  "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "040 A independent after standalone",
+    "review": "different fresh C reviewer",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "no _summary precedence bug; validate ordered observations of current frozen policy as new integration, not old exploit",
+    "restrict to existing positive integer AST interpreter and fenced hosted synthetic tests, no arbitrary execution, source write, historical authority or unverified plan ingestion",
+    "exact conditional HOLD if existing guard or meaningful benefit unavailable"
+  ],
+  "limits": [
+    "not implemented or executed at archive time",
+    "formal acceptance and runtime gates remain unchanged"
+  ]
+}
