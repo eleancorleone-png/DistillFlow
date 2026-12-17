@@ -25,7 +25,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "023 已验证；按 C 独立选择实质可执行的 V1 缺口，未回读前不开工。",
+  "recommended_next": "DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024：实装单一公共样例工作台，显式批准并预览，集成放行等普通 Windows 浏览器实证。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -390,11 +390,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose only an evidenced authorized V1 gap; no automatic kit repetition",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024",
+    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/next-execution-prompt.md",
+    "scope": "one default-off installed W12 interactive workspace for one fixed public fixture, no live host or integration claim before evidence",
+    "fixed_engineering_archive": "03924d34d9c6a1e58c9d356a02a62030ead6ddaa",
+    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -410,11 +411,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose only an evidenced authorized V1 gap; no automatic kit repetition",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024",
+    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/next-execution-prompt.md",
+    "scope": "one default-off installed W12 interactive workspace for one fixed public fixture, no live host or integration claim before evidence",
+    "fixed_engineering_archive": "03924d34d9c6a1e58c9d356a02a62030ead6ddaa",
+    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
