@@ -1,0 +1,44 @@
+name: Transfer the one approved exact 0.31.0 candidate
+on:
+  push:
+    branches: [work/w14-exact-approved-kit-transfer-036]
+    paths: ['.github/workflows/w14-approved-kit-transfer-036.yml']
+permissions: {}
+jobs:
+  approved-chunk:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Reproduce only the approved exact kit and emit one bounded part
+        shell: bash
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          fixed='36388bd376ca567066f8837a061c1a68df7aca85'
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c credential.helper= fetch --quiet --no-tags --depth=120 origin "$fixed"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$fixed"
+          out="$RUNNER_TEMP/approved-kit"
+          mkdir "$out"
+          GITHUB_SHA="$fixed" python3 -B -S tools/check_personal_cloud_kit_036.py --out "$out"
+          python3 -I -B -S - "$out/one/distillflow-0.31.0-kit.zip" "$PART" <<'PY'
+          import base64, hashlib, pathlib, sys
+          data = pathlib.Path(sys.argv[1]).read_bytes()
+          part = int(sys.argv[2])
+          assert 0 <= part < 12 and len(data) == 821387
+          assert hashlib.sha256(data).hexdigest() == "428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005"
+          assert hashlib.sha1(b"blob 821387\0" + data).hexdigest() == "153afd38aa0bc267715597ab281161435d843a35"
+          b = data[part*70000:(part+1)*70000]
+          print(f"APPROVED036_BEGIN {part} 12 {len(b)} {hashlib.sha256(b).hexdigest()}")
+          for i in range(0,len(b),600):
+              print(f"APPROVED036_PART {part} {i//600} " + base64.b64encode(b[i:i+600]).decode("ascii"))
+          print(f"APPROVED036_END {part}")
+          PY
