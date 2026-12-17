@@ -1,3 +1,5 @@
+# DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053
+
 # DF6 · 053 已安装 V1 合成预算选择 · 条款 C 独立冷复审终稿
 
 ## 裁决与实读依据
