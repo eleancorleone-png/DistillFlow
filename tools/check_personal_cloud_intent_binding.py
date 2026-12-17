@@ -16,7 +16,7 @@ from unittest.mock import patch
 OLD_COMMIT = "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed"
 OLD_ARCHIVE = "17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999"
 OLD_LABEL = "distillflow-personal-cloud@0.18.0"
-NEW_LABEL = "distillflow-personal-cloud@0.29.0"
+NEW_LABEL = "distillflow-personal-cloud@0.30.0"
 TARGET, HELPER, PROJECT = "main.py","helper.py","fixture-edit-binding-022"
 MAIN, DEP = b"def bump(n):\n    return n - 1\n", b"# Fixed public context only.\n"
 A = "Goal: 保留原文\r\nRequirement: Do 保留\r\nSuggestion: 检查"
@@ -122,6 +122,176 @@ def installed(folder,label,commit,sha,members):
              "BOUND_INTENT_INSTALLED_MEMBER_DRIFT")
     return folder
 
+
+
+def retained_followup(root, launcher, spec, manifest, prior, doc, old, source, cli, personal):
+    """Separate native launcher observations from controlled installed calls."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import check_personal_cloud_handoff_review as harness
+    finally:
+        sys.path.pop(0)
+    from distillflow import retained_followup as follow
+    engine = personal._engine()
+    need(Path(follow.__file__).resolve(strict=True)==launcher.parent.parent/"distillflow"/"retained_followup.py",
+         "BOUND_INTENT_FOLLOWUP_MODULE")
+    folder = root/"secondary"
+    folder.mkdir()
+    review = folder/"review.json"
+    option = "--retained-followup-task"
+    new_pin = retained_pin(dict(doc, task=B), manifest)
+    need(new_pin != prior and not source.exists(), "BOUND_INTENT_FOLLOWUP_ORIGIN")
+    original = snapshot(spec.parent)
+    baseline = (root/"new-single-bound.json").read_bytes()
+
+    def args(out, task=B, catalog=manifest, keep=prior, chosen=spec):
+        return (option, task, "--out", str(out), EXPECT, keep,
+                "--manifest-sha256", catalog, "--spec", str(chosen))
+
+    def prompt(first):
+        need(first["status"] == "RETAINED_CONFIRMATION_REQUIRED" and first["task"].encode() == B.encode()
+             and first["intent_sha256"] == new_pin and first["release"] is False
+             and first["synthetic_only"] is True and first["historical_snapshot"] is True
+             and first["authorized_dispatch"] is False and first["current_source_checked"] is False
+             and first["manifest_sha256"] == manifest and first["previous_intent_sha256"] == prior
+             and first["project"] == PROJECT and first["principal"] == "operator"
+             and first["receipt_sha256"] == doc["files"][TARGET]["receipt_sha256"]
+             and first["source_sha256"] == pin(MAIN) and first["target"] == TARGET and first["symbol"] == "bump"
+             and first["timeout_seconds"] > 0
+             and re.fullmatch(r"CONFIRM RETAINED [0-9a-f]{64} [0-9a-f]{64}", first["confirm"]),
+             "BOUND_INTENT_FOLLOWUP_BAD_CHALLENGE")
+        return first["confirm"]
+
+    def verified(row, out):
+        data = out.read_bytes()
+        artifact = exact(data)
+        raw = artifact["request_utf8"].encode()
+        actual = exact(raw)["messages"][0]["content"]
+        previous = exact(old)["messages"][0]["content"]
+        need(row["status"] == artifact["status"] == "RETAINED_REVIEW"
+             and row["intent_sha256"] == artifact["intent_sha256"] == new_pin
+             and row["artifact_sha256"] == pin(data)
+             and row["request_sha256"] == artifact["request_sha256"] == pin(raw) != pin(old)
+             and artifact["previous_intent_sha256"] == prior and artifact["manifest_sha256"] == manifest
+             and artifact["authorized_dispatch"] is False and artifact["release"] is False
+             and artifact["current_source_checked"] is False and artifact["synthetic_only"] is True
+             and artifact["historical_snapshot"] is True and artifact["source_sha256"] == pin(MAIN)
+             and artifact["target"] == TARGET and artifact["symbol"] == "bump"
+             and previous.count(SINGLE) == 1 and actual.count(B) == 1 and SINGLE not in actual
+             and actual.encode() == previous.replace(SINGLE, B, 1).encode(),
+             "BOUND_INTENT_FOLLOWUP_REPORT")
+        return pin(raw)
+
+    def pipe(kind, stale=None):
+        cmd = harness.app_args(launcher,"preview",*args(review))
+        with harness.live(cmd,root) as (child,events,diagnostics):
+            first = events.get(timeout=15)
+            need(first is not None, "BOUND_INTENT_FOLLOWUP_NO_PROMPT_" + kind)
+            fresh = prompt(exact(first))
+            need(fresh != stale and not review.exists() and not source.exists()
+                 and snapshot(spec.parent) == original, "BOUND_INTENT_FOLLOWUP_EARLY_EFFECT")
+            answer = {"CANCEL":"CANCEL","STALE":stale,"OK":fresh}[kind]
+            child.stdin.write(answer.encode("ascii")+b"\r\n")
+            child.stdin.flush()
+            child.stdin.close()
+            last = events.get(timeout=20)
+            rc = child.wait(timeout=5)
+            err = diagnostics.get(timeout=5)
+            if kind != "OK":
+                need(last is None and not review.exists(), "BOUND_INTENT_FOLLOWUP_EARLY_REPORT")
+                deny((rc, b"", err))
+            else:
+                need(last is not None and events.get(timeout=5) is None and rc==0 and not err,
+                     "BOUND_INTENT_FOLLOWUP_NATIVE_FAILED")
+                return verified(exact(last), review)
+            return fresh
+
+    # Missing or untrusted scope cannot even emit a confirmation challenge.
+    invalid = {
+        "missing_intent":args(review)[:4] + args(review)[6:],
+        "wrong_manifest":args(review,catalog=wrong(manifest)),
+        "wrong_intent":args(review,keep=wrong(prior)),
+        "conflict":args(review,task=CONFLICT),
+        "duplicate_task":args(review)+(option,B),
+        "repeat_prior":args(review,task=SINGLE),
+        "line_breaks":args(review,task=B.replace("\r\n","\n")),
+        "changed_scope":args(review,chosen=root/"new-pair"/"edit-spec.json"),
+    }
+    for values in invalid.values():
+        deny(invoke(launcher,root,"preview",*values))
+        need(not review.exists(), "BOUND_INTENT_FOLLOWUP_OUTPUT_EXISTS")
+    stale = pipe("CANCEL")
+    pipe("STALE", stale)
+    request = pipe("OK")
+    publication = review.read_bytes()
+    deny(invoke(launcher,root,"preview",*args(review)))
+    deny(invoke(launcher,root,"preview","--spec",review,"--manifest-sha256",manifest,
+                "--out",folder/"never.json",EXPECT,new_pin))
+    need(not (folder/"never.json").exists() and review.read_bytes() == publication,
+         "BOUND_INTENT_FOLLOWUP_OVERWROTE_OR_MISUSED_REVIEW")
+
+    # Same installed controller under observation, not subprocess/OS telemetry.
+    # Observe actual R30 accesses and prohibit acquisition before approval.
+    def observed(case):
+        output = folder/("observed-"+case+".json")
+        records, commands, db_calls = [], [], []
+        database, execute = engine.database, engine.execute
+        confirmed = False
+        def db(*a,**kw):
+            db_calls.append(confirmed)
+            need(confirmed and not kw.get("write") and not kw.get("fresh"),
+                 "BOUND_INTENT_FOLLOWUP_DB_NOT_APPROVED")
+            return database(*a,**kw)
+        def run(op):
+            commands.append(op.command)
+            need(confirmed and op.command in ("inspect","retrieve"),"BOUND_INTENT_FOLLOWUP_FILE_WRITE")
+            return execute(op)
+        def answer(wait):
+            nonlocal confirmed
+            need(wait > 0 and len(records) == 1 and not db_calls and not commands,
+                 "BOUND_INTENT_FOLLOWUP_DB_BEFORE_CONSENT")
+            line = prompt(records[0])
+            if case == "timeout":
+                raise TimeoutError()
+            if case == "eof":
+                return None
+            confirmed = True
+            return line.encode("ascii")
+        with ExitStack() as stack:
+            guards = [stack.enter_context(patch.object(obj,name,side_effect=AssertionError("source access")))
+                      for obj,name in ((engine,"read_source"),(personal.FilePersonal,"initialize"),
+                                       (personal.FilePersonal,"approve_new"),(personal.FilePersonal,"deliver"))]
+            stack.enter_context(patch.object(engine,"database",new=db))
+            stack.enter_context(patch.object(engine,"execute",new=run))
+            stack.enter_context(patch.object(follow.ui,"_emit",new=records.append))
+            stack.enter_context(patch.object(follow.ui,"_read_line",new=answer))
+            values = args(output,keep=wrong(prior) if case=="bad_pin" else prior)
+            reply = direct(cli.main,("preview",*values))
+            need(all(g.call_count == 0 for g in guards), "BOUND_INTENT_FOLLOWUP_SOURCE_TOUCHED")
+        if case == "read":
+            need(reply == (0,b"",b"") and len(records)==2 and confirmed and db_calls
+                 and all(db_calls) and "retrieve" in commands and verified(records[1],output)==request,
+                 "BOUND_INTENT_FOLLOWUP_OBSERVED_READ")
+        else:
+            deny(reply)
+            need(not output.exists() and not commands and not db_calls
+                 and len(records)==(0 if case=="bad_pin" else 1),
+                 "BOUND_INTENT_FOLLOWUP_BEFORE_APPROVAL_DB")
+        return dict(database_entries=len(db_calls), r30_commands=commands, read_source=0,
+                    initialize_approve_deliver=0)
+
+    measured = {case:observed(case) for case in ("bad_pin","timeout","eof","read")}
+    need(snapshot(spec.parent)==original and not source.exists() and
+         (root/"new-single-bound.json").read_bytes()==baseline and review.read_bytes()==publication,
+         "BOUND_INTENT_FOLLOWUP_CHANGED_BASELINE")
+    return dict(status="INSTALLED_RETAINED_FOLLOWUP_034", request_sha256=request,
+                original_request_sha256=pin(old), new_intent_sha256=new_pin, previous_intent_sha256=prior,
+                artifact_sha256=pin(publication), historical_snapshot=True, source_unavailable=True,
+                old_spec_store_and_preview_unchanged=True, native_pipe=["CANCEL","STALE","OK"],
+                native_refusals=[*invalid,"occupied","artifact_as_spec"], controlled_installed=measured,
+                timeout="CONTROLLED_READ_LINE_EXCEPTION_NOT_WALL_CLOCK",
+                system_telemetry="not_measured", physical_io="not_measured",
+                real_authorization=False, release=False)
 
 def exercise(new,old,root):
     sys.path.insert(0,str(new))
@@ -351,7 +521,18 @@ def exercise(new,old,root):
     need(no_pin is None and not refused.exists() and (snapshot(pair.parent),snapshot(single.parent))==previous
          and snapshot(originals)==old_orig and (snapshot(new),snapshot(old))==installations,
          "BOUND_INTENT_ORIGINALS_OR_STABLE_SCOPES_CHANGED")
-    return {"pair_native_receipts":pair_receipts,"single_native_receipts":single_receipts,
+    # This is the test's freshly created public source, not a user path.
+    parked = originals/"parked-public-example.txt"
+    source.rename(parked)
+    try:
+        addition = retained_followup(root,nlaunch,single,single_manifest,single_keep,seq,
+                                     pure1_req,source,edit_cli,file_personal)
+    finally:
+        parked.rename(source)
+    need((snapshot(pair.parent),snapshot(single.parent))==previous and
+         snapshot(originals)==old_orig and (snapshot(new),snapshot(old))==installations,
+         "BOUND_INTENT_FOLLOWUP_CHANGED_INPUTS")
+    return {"followup":addition,"pair_native_receipts":pair_receipts,"single_native_receipts":single_receipts,
             "old_B_request_sha256":pin(old_req_b),"bound_A_request_sha256":pin(pair_req),
             "bound_A_preview_sha256":pin(pair_raw),"bound_single_request_sha256":pin(pure1_req),
             "independent_pair_pin":keep,"independent_single_pin":single_keep,
@@ -369,7 +550,7 @@ def main(new,old,scratch,commit,bundle):
     need(re.fullmatch("[a-f0-9]{40}",commit) and re.fullmatch("[a-f0-9]{64}",bundle),
          "BOUND_INTENT_PINS_INVALID")
     base=("distillflow/edit_cli.py","distillflow/personal_prepare_cli.py","distillflow/file_personal.py")
-    new=installed(new,NEW_LABEL,commit,bundle,(*base,"distillflow/edit_intent_preflight.py"))
+    new=installed(new,NEW_LABEL,commit,bundle,(*base,"distillflow/edit_intent_preflight.py","distillflow/retained_followup.py"))
     old=installed(old,OLD_LABEL,OLD_COMMIT,OLD_ARCHIVE,base)
     scratch=Path(scratch).resolve(strict=True)
     need(not scratch.is_relative_to(new) and not scratch.is_relative_to(old) and

@@ -140,6 +140,20 @@ py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha25
 
 若缺少应该保留的摘要，或得到 `EDIT_INTENT_PIN_UNAVAILABLE`，停止核查，不要从待验件重算，也不要省参重试。若任务确要变更，用新的专用路径重新准备、明确批准且另行保留新钉。无参数仍是旧行为，不能发现整项被省略或文件与留存摘要同时替换。这是离线一致性核对，不证明独立授权、抗回滚或任何发送资格。
 
+### 3.1. 固定公开单文件样例：用同一份留存另批新任务（Windows）
+
+只适用于可信普通用户当前独占的合成样例目录。首次已按第 2 节保留双钉；项目为 `fixture-edit-binding-022`，没有依赖，唯一 `main.py` 的内容是 `def bump(n):`、`    return n - 1` 两行（UTF-8，无 BOM，LF，每行含结尾 LF），目标是 `bump`。首次任务是 U+FEFF、两个空格、`按原样保留，先检查函数。` 和一个 CRLF。不能换成双文件、用户库或旧规格的改写版本，不能从本次待验件重算两钉。
+
+仅在你有权审阅这份专用留存且没有其他写者时，指定原 `edit-spec.json`、另外保存的两枚原钉和原工作根、安装目录外一份全新的私有 `$NewOut`。当前仅接受下列公开任务（两处 CRLF，末尾无换行）。这一步不要再提交原源路径、长度或源摘要。
+
+```powershell
+$NextTask = "Goal: 检查另外的示例`r`nRequirement: Do 检查`r`nSuggestion: 保留"
+py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha256 $CatalogSha256 `
+  --expected-edit-intent-sha256 $RetainedEditIntentSha256 --out $NewOut --retained-followup-task $NextTask
+```
+
+先看本次任务和范围。只在你同意本次只读审计及预览时输入本次完整的 `CONFIRM RETAINED …` 一行；不同意输入 `CANCEL`，不要自动回填或复用上次确认。成功得到 `RETAINED_REVIEW`，仅供本地审阅；沿用历史快照而非核实现有源码，不发模型，不作为原规格、应用或执行凭据。原审计可能读取留存库内容，不能据此推断零物理读取。若无法确认当前授权、超时、摘要不符或输出状态不明，停止，保留现场，不降级到无钉路径重试。其他任务仍按第 2 节用新目录准备。
+
 ## 4. 可选：验证公开 `half` 隔离事务
 
 这条路径只接受下面的公开合成字节。需要普通用户控制的两个已存在私有绝对目录：`$FixtureWorkspace` 放原始样例，`$TransactionRoot` 放事务副本；两者互不包含。生成 `logic.py` 时请使用 UTF-8 无 BOM、LF 换行、末尾保留一个 LF。内容是：

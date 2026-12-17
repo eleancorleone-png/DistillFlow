@@ -38,7 +38,7 @@ def _path(raw, suffix, *, new=False):
     return path
 
 
-def _catalog(args, *, accept=None):
+def _catalog_inputs(args, *, accept=None):
     path = _path(args.spec, ".json")
     with _engine().held(path):
         with path.open("rb") as f:
@@ -55,6 +55,11 @@ def _catalog(args, *, accept=None):
     require(manifest_sha256(pin, entries) == args.manifest_sha256, "MANIFEST")
     if accept is not None:
         require(accept(spec, pin), "CATALOG_SCOPE")
+    return spec, pin, entries
+
+
+def _catalog(args, *, accept=None):
+    spec, pin, entries = _catalog_inputs(args, accept=accept)
     files = FilePersonal(pin, principal_id=pin.principal_id, project_id=pin.project_id,
                          mode=FileMode.RECOVERY)
     return spec, pin, entries, files
@@ -204,7 +209,16 @@ class _IntentArgParser(argparse.ArgumentParser):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
-    pin_attempted = edit_intent_option_attempted(raw)
+    followup = "--retained-followup-task"
+    retained = any(k.startswith("--retained-followup") or
+                   (k.startswith("--") and len(k) > 2 and followup.startswith(k))
+                   for k in (token.partition("=")[0] for token in raw))
+    pin_attempted = retained or edit_intent_option_attempted(raw)
+    if retained and (raw[:1] != ["preview"] or any(
+            token.partition("=")[0] not in ("--spec", "--out", "--manifest-sha256",
+                                           "--expected-edit-intent-sha256", followup)
+            for token in raw[1:] if token.startswith("--"))):
+        return report_edit_intent_hold()
     if pin_attempted and any(token in ("-h", "--help") for token in raw):
         return report_edit_intent_hold()
     factory = _IntentArgParser if pin_attempted else argparse.ArgumentParser
@@ -221,6 +235,9 @@ def main(argv=None):
     parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
     parser.add_argument("--expected-edit-intent-sha256", action=_TrackPreviewValue,
                         help="preview only: separately retained edit-intent SHA-256")
+    if retained:
+        parser.add_argument(followup, required=True, action=_TrackPreviewValue,
+                            help="separately consent to one fixed retained sample preview")
     try:
         args, extras = parser.parse_known_args(raw)
     except EditIntentPinError:
@@ -238,7 +255,14 @@ def main(argv=None):
         # Equivalent to ArgumentParser.parse_args for other invocations.
         parser.error(gettext("unrecognized arguments: %s") % " ".join(extras))
     try:
+        if retained:
+            from .retained_followup import run
+            return run(args)
         return _run(args)
+    except KeyboardInterrupt:
+        if retained:
+            return report_edit_intent_hold()
+        raise
     except ClarificationRequired as exc:
         return report_clarification(exc)
     except EditIntentPinError:

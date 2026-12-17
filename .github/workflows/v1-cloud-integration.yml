@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031, work/w12-installed-local-research-032, work/w09-retained-fallback-outcome-033]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031, work/w12-installed-local-research-032, work/w09-retained-fallback-outcome-033, work/w06-retained-snapshot-followup-034]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -98,7 +98,7 @@ jobs:
           test -s tools/check_personal_cloud_workspace_half.py
           test -s tools/check_personal_cloud_task_reuse.py
       - name: Check 031 lineage and required synthetic suites
-        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033'
+        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034'
         shell: bash
         run: |
           set -euo pipefail
@@ -114,7 +114,7 @@ jobs:
           test -s tools/check_personal_cloud_published_context.py
           grep -q "def test_finite_" tests/test_fixture_shared_memory.py
       - name: Check 032 product lineage and research controls
-        if: github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033'
+        if: github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,12 +122,21 @@ jobs:
           test -s tests/test_workspace_research.py
           test -s tools/check_personal_cloud_workspace_research.py
       - name: Check 033 lineage and installed fallback witness
-        if: github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033'
+        if: github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034'
         shell: bash
         run: |
           set -euo pipefail
           git merge-base --is-ancestor 30626fbee72f21194b3aba7f03e19bb3b7527527 HEAD
           grep -q "INSTALLED_W09_RETAINED_OUTCOME_033" tools/check_personal_cloud_handoff_review.py
+      - name: Check retained snapshot work and installed scope
+        if: github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 4536d52b449f06d636c1a391604134dad1bce58a HEAD
+          test -s distillflow/retained_followup.py
+          test -s tests/test_retained_followup.py
+          grep -q INSTALLED_RETAINED_FOLLOWUP_034 tools/check_personal_cloud_intent_binding.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |
@@ -227,7 +236,7 @@ jobs:
       - name: Install identical candidate from verified archive
         id: install
         env:
-          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ (github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033') && '32' || github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
+          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ (github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034') && '32' || github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
   windows-package:
     needs: linux-package
@@ -311,7 +320,7 @@ jobs:
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
           ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe
       - name: Installed Firefox workspace workflows as fresh ordinary user
-        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033'
+        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' || github.ref == 'refs/heads/work/w12-installed-local-research-032' || github.ref == 'refs/heads/work/w09-retained-fallback-outcome-033' || github.ref == 'refs/heads/work/w06-retained-snapshot-followup-034'
         shell: pwsh
         env:
           DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'

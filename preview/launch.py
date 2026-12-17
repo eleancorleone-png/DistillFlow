@@ -82,7 +82,7 @@ def verify_source():
     docs = {launcher, "preview/QUICKSTART.md"}
     modules = {init, preview, prepare, fixture, handoff_review, workspace, rt_review, rt_assessor,
                "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
-               "distillflow/edit_intent_preflight.py", "distillflow/patch_transaction.py",
+               "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
@@ -269,7 +269,13 @@ def main(argv=None):
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
-    edit_intent_input = _intent_option_attempted(raw)
+    followup_option = "--retained-followup-task"
+    followup_input = any(flag.startswith("--retained-followup") or
+                         (flag.startswith("--") and len(flag) > 2 and followup_option.startswith(flag))
+                         for flag in (arg.partition("=")[0] for arg in raw))
+    if followup_input and raw[:1] != ["preview"]:
+        return _edit_intent_argument_hold()
+    edit_intent_input = followup_input or _intent_option_attempted(raw)
     if edit_intent_input and (raw[0] not in ("prepare", "preview")
                               or any(token in ("-h", "--help") for token in raw[1:])):
         return _edit_intent_argument_hold()
@@ -294,6 +300,8 @@ def main(argv=None):
     preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)
     preview.add_argument("--out", required=True, action=_PreviewValueOnce)
     preview.add_argument("--expected-edit-intent-sha256", action=_PreviewValueOnce, type=_pin)
+    preview.add_argument(followup_option, action=_PreviewValueOnce,
+                         help="one new public fixture task; requires both retained pins and fresh confirmation")
     prepare = verbs.add_parser("prepare", allow_abbrev=False)
     prepare.add_argument("--source", required=True, type=_absolute_path)
     prepare.add_argument("--sha256", required=True, type=_pin)
@@ -345,6 +353,10 @@ def main(argv=None):
             return _edit_intent_argument_hold()
         print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
         return 2
+    followup = args.action == "preview" and args.retained_followup_task is not None
+    if followup_input and (not followup or args.expected_edit_intent_sha256 is None
+                           or not args.retained_followup_task):
+        return _edit_intent_argument_hold()
     if args.action == "preview":
         # Parse occurrences first; only genuine option tokens count. Validation
         # uses the same path/pin contract after no last-value choice is possible.
@@ -385,7 +397,11 @@ def main(argv=None):
             return _fixture_advice_argument_hold()
         parser.error("start this launcher with Python -I -B -S")
 
-    if args.action == "preview":
+    if followup:
+        # Preserve the exact flag values, spelling and order. Only the fully
+        # parsed new preview mode (two independent pins) can wait for stdin.
+        forwarded = raw[1:]
+    elif args.action == "preview":
         forwarded = ["--spec", args.spec, "--manifest-sha256", args.manifest_sha256,
                      "--out", args.out]
         if args.expected_edit_intent_sha256 is not None:
@@ -410,7 +426,7 @@ def main(argv=None):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=None if args.action == "workspace" else root,
-            stdin=None if args.action == "handoff-review" else subprocess.DEVNULL,
+            stdin=None if args.action == "handoff-review" or followup else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode

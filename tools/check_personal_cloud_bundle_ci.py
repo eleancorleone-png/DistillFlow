@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.29.0"
+LABEL = "distillflow-personal-cloud@0.30.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,7 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
-        "distillflow/fixture_fallback.py", "distillflow/handoff_review_cli.py",
+        "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
         "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
@@ -126,6 +126,45 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    # Exact isolated Linux launch, then an independently audited replay.
+    # The marker and source path are synthetic, not an authorized database.
+    marker = root / "linux-followup"
+    marker.mkdir(mode=0o700)
+    spec = marker / "edit-spec.json"
+    spec.write_bytes(b"{}")
+    output = cwd / "must-not-exist.json"
+    arguments = ["preview", "--spec", str(spec), "--manifest-sha256", "a"*64,
+                 "--out", str(output), "--expected-edit-intent-sha256", "b"*64,
+                 "--retained-followup-task", "Goal: 检查另外的示例\r\nRequirement: Do 检查\r\nSuggestion: 保留"]
+    observe = """
+import os, runpy, sys
+sys.argv = sys.argv[1:]
+root = os.path.dirname(sys.argv[3]) + os.sep
+seen = []
+def watch(event, args):
+    if event in ('subprocess.Popen', 'os.system', 'os.exec', 'os.posix_spawn', 'sqlite3.connect') or (
+            event == 'open' and isinstance(args[0], (bytes, str)) and os.fsdecode(args[0]).startswith(root)):
+        seen.append(event)
+        raise AssertionError('Linux FILE boundary')
+sys.addaudithook(watch)
+try:
+    runpy.run_path(sys.argv[0], run_name='__main__')
+finally:
+    if seen:
+        raise AssertionError('Linux FILE operation')
+"""
+    for prefix in ([], ["-c", observe]):
+        proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix,
+                               installed / "preview" / "launch.py", *arguments],
+                              cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15, capture_output=True)
+        need(proc.returncode == 2 and not proc.stdout and not list(cwd.iterdir())
+             and json.loads(proc.stderr) == {"status":"HOLD","error":"EDIT_INTENT_PIN_UNAVAILABLE",
+                                            "authorized_dispatch":False}
+             and list(marker.iterdir()) == [spec] and spec.read_bytes() == b"{}",
+             "Linux retained preview unexpectedly available")
+    print(json.dumps({"status":"LINUX_RETAINED_PREVIEW_REFUSED_034",
+                      "sha256":pin, "nonroot":True, "output_created":False,
+                      "audited_python_launcher_project_open_db_or_spawn":0}, sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
     if panel_check in ("1", "29", "32"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,

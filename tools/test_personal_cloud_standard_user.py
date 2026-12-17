@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.29.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.30.0"
 
 
 def need(ok, code):
@@ -389,6 +389,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["edit_intent_binding_failure_category"] = binding_reason
     evidence["edit_intent_binding"] = reply(
         intent_binding, "INSTALLED_EDIT_INTENT_BINDING", "INSTALLED_W06_EDIT_INTENT_BINDING_PASS")
+    need(evidence["edit_intent_binding"]["followup"]["status"] == "INSTALLED_RETAINED_FOLLOWUP_034",
+         "RETAINED_FOLLOWUP_NOT_VERIFIED")
     if workspace_mode:
         evidence["phase"] = ("installed-w12-research-browser" if research_panel else
                              "installed-w12-half-browser" if half_panel else "installed-w12-browser")

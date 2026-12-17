@@ -13,7 +13,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$researchPanel = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033')
+$researchPanel = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
 if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
     (!$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
