@@ -1,0 +1,91 @@
+{
+  "task_id": "DF6-W06-W10-INSTALLED-TWO-TURN-REFERENCE-CONTINUITY-054",
+  "status": "INSTALLED_FIXED_TWO_TURN_REFERENCE_CONTINUITY_VERIFIED",
+  "product_commit": "58676690649b504e812929cddd879cd3d03d2134",
+  "receipt": "checkpoints/DF6-W06-W10-INSTALLED-TWO-TURN-REFERENCE-CONTINUITY-054/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-W10-INSTALLED-TWO-TURN-REFERENCE-CONTINUITY-054/integration-receipt.json",
+  "scope": "Installed fixed-public two-turn reference preparation shares one live local catalogue; two current confirmations and scoped reads; reference packets remain UNSENT. No prior consent inheritance or restart claim.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w06-w10-installed-two-turn-reference-continuity-054",
+  "product_base": "48d7b29ec6c95d8987f07a2a29fb6bcd8582520f",
+  "reviewed_execution_prompt": "1cd7dd79560a18dd33afe1a2b57855e3b4c18447",
+  "prompt_archive_binding": {
+    "heading_only_prefix": true,
+    "reviewed_body_unchanged": true,
+    "original_path": ".handoff/checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/next-execution-prompt.md"
+  },
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.46.0",
+    "sha256": "f793b3c904201ee7b37d15cde71d97854e82832150052f97d8f4c85febf6292b",
+    "bytes": 941972,
+    "files": 82,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50160492016,
+    "success_attempt": 1,
+    "windows_install": 154684057285,
+    "linux_install": 154681786886,
+    "windows_regression": {
+      "job": 154681786851,
+      "pass": 679
+    },
+    "linux_regression": {
+      "job": 154681786200,
+      "pass": 526,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154693480546,
+    "prior_sentinels": "032 Firefox and 043–052 against same candidate",
+    "fixture_reference_lines": [
+      67,
+      68
+    ],
+    "independent_confirmations": 2,
+    "task_revisions": [
+      1,
+      2
+    ],
+    "seeds": 1,
+    "synthetic_setup_writes": 2,
+    "model_send": false
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS fixed synthetic only / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
