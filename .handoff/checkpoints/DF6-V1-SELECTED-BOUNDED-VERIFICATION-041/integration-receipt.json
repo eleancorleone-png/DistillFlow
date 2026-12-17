@@ -1,0 +1,33 @@
+{
+  "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+  "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+  "product_commit": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+  "product_commit_unchanged": true,
+  "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+  "receipt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+  "scope": "read-only precondition investigation; no 041 new source, installed product, CI or actual qualification; narrow evaluator prerequisite separate",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "execution_prompt_archive": "e59d0c7596847434541e1fac6f693aeba1c98e06",
+  "previous_fixed_engineering": "4663ccdb825602bc9ee14f32babd291a3b55aa44",
+  "branch_verified_at": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+  "program_changes": false,
+  "workflow_runs": [],
+  "blocker": {
+    "first_authoritative_source": "https://github.com/eleancorleone-png/DistillFlow/blob/e128196388334dcb40516215f0d6f3ef1c0cc47b/distillflow/patch_test_policy.py#L132-L145",
+    "transaction_callers": "https://github.com/eleancorleone-png/DistillFlow/blob/e128196388334dcb40516215f0d6f3ef1c0cc47b/distillflow/patch_transaction.py#L264-L285",
+    "reason": "existing fixed worker validates AST then compiles/execs original and candidate source; C steps 3–4 require AST as data with no code loading",
+    "no_repro_or_bypass_attempt": true,
+    "scope": "041 new selected input only; keep old fixed examples and their records unchanged",
+    "next_minimum": "independent review and bounded pure integer AST-as-data evaluator with no dispatch, then separately reviewed immutable evaluator-profile + approval + frozen ordered policy integration"
+  },
+  "a": {
+    "decision": "CONTINUE overall, local HOLD; no retirement",
+    "numerical_product_scores": "not observed on this investigation; review is qualitative",
+    "independent_review": "same-source plus separate product/witness evidence"
+  },
+  "formal_acceptance": false,
+  "original_pc": "not_run"
+}
