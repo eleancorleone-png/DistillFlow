@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014",
-  "status": "INSTALLED_EXPLICIT_READ_ONLY_DEPENDENCY_VERIFIED",
+  "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
+  "status": "INSTALLED_SELECTED_SYNTHETIC_HANDOFF_PROGRESS_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014",
-    "status": "INSTALLED_EXPLICIT_READ_ONLY_DEPENDENCY_VERIFIED",
-    "product_commit": "536db49b3dc45b8e5ac69e1e45e690ee47be344a",
-    "product_branch": "work/w07-explicit-preview-dependency-014",
-    "checkpoint": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
-    "scope": "Explicitly and independently approved read-only dependency inside the installed offline preview only",
+    "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
+    "status": "INSTALLED_SELECTED_SYNTHETIC_HANDOFF_PROGRESS_VERIFIED",
+    "product_commit": "8520e601ff3c61ce69c53e64fe79b8dc058624e1",
+    "product_branch": "work/w12-selected-handoff-progress-015",
+    "checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
+    "scope": "installed W12 selected synthetic handoff read; no authority/operation expansion",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015：已选 W09 合成交接的 W12 只读进度",
+  "recommended_next": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016：两份固定公开快照进入既有隔离试验，无通用权限",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
-    "prompt": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/next-execution-prompt.md",
-    "scope": "one selected synthetic W09 handoff progress projection through installed W12 read-only product boundary",
+    "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
+    "prompt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/next-execution-prompt.md",
+    "scope": "second exactly pinned public fixture using existing installed isolated half transaction; no generic execution",
     "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
@@ -407,9 +407,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
-    "prompt": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/next-execution-prompt.md",
-    "scope": "one selected synthetic W09 handoff progress projection through installed W12 read-only product boundary",
+    "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
+    "prompt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/next-execution-prompt.md",
+    "scope": "second exactly pinned public fixture using existing installed isolated half transaction; no generic execution",
     "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
@@ -498,6 +498,19 @@
     "checkpoint": "checkpoints/DF6-V1-PREVIEW-SINGLE-INPUT-013/integration-receipt.json",
     "receipt": "checkpoints/DF6-V1-PREVIEW-SINGLE-INPUT-013/integration-receipt.json",
     "scope": "Offline installed preview defensive input validation, no real authority or formal transition",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_selected_handoff_progress_015": {
+    "task_id": "DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014",
+    "status": "INSTALLED_EXPLICIT_READ_ONLY_DEPENDENCY_VERIFIED",
+    "product_commit": "536db49b3dc45b8e5ac69e1e45e690ee47be344a",
+    "product_branch": "work/w07-explicit-preview-dependency-014",
+    "checkpoint": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
+    "scope": "Explicitly and independently approved read-only dependency inside the installed offline preview only",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
