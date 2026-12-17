@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
-  "status": "INSTALLED_W08_PUBLISHED_CONTEXT_CONSUMER_VERIFIED",
+  "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+  "status": "INSTALLED_W08_RESTART_PUBLISHED_CONTEXT_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
-    "status": "INSTALLED_W08_PUBLISHED_CONTEXT_CONSUMER_VERIFIED",
-    "product_commit": "e244335356d985da4b644478dad30ed3c802ddc1",
-    "product_branch": "work/w08-published-context-consumer-025",
-    "checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
-    "scope": "bounded current W08 fixed synthetic publication consumed in actual offline receiving-context SDK; no dispatch, persistence or live rights",
+    "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+    "status": "INSTALLED_W08_RESTART_PUBLISHED_CONTEXT_VERIFIED",
+    "product_commit": "191d9a3f47721467d6ffd4937dc491d38811ce7f",
+    "product_branch": "work/w08-restart-published-context-026",
+    "checkpoint": "checkpoints/DF6-W08-RESTART-PUBLISHED-CONTEXT-026/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W08-RESTART-PUBLISHED-CONTEXT-026/integration-receipt.json",
+    "scope": "fixed trusted serialized synthetic W08 current-authority new-process offline prepare, no restored rights",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W08-RESTART-PUBLISHED-CONTEXT-026/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W08-RESTART-PUBLISHED-CONTEXT-026/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026：同一固定合成归档由当前权威在新进程重新准备，未知或已撤销时拒绝，不恢复旧权。",
+  "recommended_next": "026 已验证固定合成上下文跨重启；按 C 独立选实质关键路径，未回读前不开工。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,12 +388,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
-    "prompt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/next-execution-prompt.md",
-    "scope": "reuse existing synthetic 006 keeper and 025 SDK to prepare fixed unsent context in a fresh process, no restored authority",
-    "fixed_engineering_archive": "ed89c628dc5a0696657622d10e814a207913cb09",
-    "continuation": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose independently one substantive authorized V1 critical-path task, no automatic W08 repeat",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -409,12 +408,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
-    "prompt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/next-execution-prompt.md",
-    "scope": "reuse existing synthetic 006 keeper and 025 SDK to prepare fixed unsent context in a fresh process, no restored authority",
-    "fixed_engineering_archive": "ed89c628dc5a0696657622d10e814a207913cb09",
-    "continuation": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose independently one substantive authorized V1 critical-path task, no automatic W08 repeat",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -649,6 +647,19 @@
     "checkpoint": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
     "receipt": "checkpoints/DF6-W12-OFFLINE-WORKSPACE-PREVIEW-024/integration-receipt.json",
     "scope": "one fixed public synthetic Windows received-input offline interactive workspace; Linux unavailable without listener",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_restart_published_context_026": {
+    "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+    "status": "INSTALLED_W08_PUBLISHED_CONTEXT_CONSUMER_VERIFIED",
+    "product_commit": "e244335356d985da4b644478dad30ed3c802ddc1",
+    "product_branch": "work/w08-published-context-consumer-025",
+    "checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
+    "scope": "bounded current W08 fixed synthetic publication consumed in actual offline receiving-context SDK; no dispatch, persistence or live rights",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
