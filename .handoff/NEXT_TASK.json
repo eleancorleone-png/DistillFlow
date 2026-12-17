@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "039 已验证 Windows 隔离候选审阅件与 Linux 拒绝写入；按 C 选择下一真实能力。036 公开下载另行记录。",
+  "recommended_next": "040 已独立复审：用已核验的结果做影子对照；实际计划不改，不应用或执行。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,8 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/continuation-receipt.json",
+    "product_base": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
+    "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
+    "scope": "only observe-only non-executing fixed-version W13 shadow contrast from same verified synthetic result, stable plan unchanged",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -407,8 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/continuation-receipt.json",
+    "product_base": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
+    "product_branch": "work/w13-installed-verified-outcome-shadow-comparison-040",
+    "scope": "only observe-only non-executing fixed-version W13 shadow contrast from same verified synthetic result, stable plan unchanged",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

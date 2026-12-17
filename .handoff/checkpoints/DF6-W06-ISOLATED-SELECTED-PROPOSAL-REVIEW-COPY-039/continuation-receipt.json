@@ -1,0 +1,23 @@
+{
+  "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+  "next_task": "DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040",
+  "engineering_archive": "f51885f3128e1285f5a4b584535e1afd24f39a3e",
+  "product_base": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "039 independent A scorer after archive",
+    "review": "different fresh C reviewer",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "013-P1 restricts W13 personal MVP to observe only; do not change actual plan or policy",
+    "reuse same-live verified W11 outcome, do not use 035 origin-unverified or 039 unexecuted data as proof",
+    "require real two-stage comparable values and no second execute or reuse of authority"
+  ],
+  "limits": [
+    "not executed at archive time",
+    "036 separate exact download action not affected"
+  ]
+}
