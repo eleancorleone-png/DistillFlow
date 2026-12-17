@@ -1231,9 +1231,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
+    "task_id": "DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/continuation-receipt.json",
+    "product_base": "dfb55c7ddb8bb702397ff3faf3ce77a375f4f9fc",
+    "tool_branch": "work/w06-installed-proposal-review-copy-verify-045",
+    "scope": "W06 fixed 038/039 selected proposal static review-copy receiver; three supplied file pins, retained errors, no new schema, action, runtime authority or 041 reopening; preserve 044 and 043 regressions",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1258,9 +1262,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/integration-receipt.json",
+    "task_id": "DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044/continuation-receipt.json",
+    "product_base": "dfb55c7ddb8bb702397ff3faf3ce77a375f4f9fc",
+    "tool_branch": "work/w06-installed-proposal-review-copy-verify-045",
+    "scope": "W06 fixed 038/039 selected proposal static review-copy receiver; three supplied file pins, retained errors, no new schema, action, runtime authority or 041 reopening; preserve 044 and 043 regressions",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
