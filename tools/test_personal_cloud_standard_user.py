@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.47.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.48.0"
 
 
 def need(ok, code):
@@ -463,6 +463,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         proposal_copy, "INSTALLED_PROPOSAL_REVIEW_COPY", "INSTALLED_PROPOSAL_REVIEW_COPY_039")
     need(evidence["proposal_review_copy"]["receiver_045"]["status"] ==
          "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045", "INSTALLED_PROPOSAL_COPY_RECEIVER_NOT_VERIFIED")
+    task_text = inputs / "tools" / "check_personal_cloud_selected_task_text_056.py"
+    if task_text.is_file():
+        evidence["phase"] = "installed-selected-task-text-056"
+        result_056 = python(task_text, installed, scratch, inputs / "historical-task-text.zip",
+                            install, cwd=scratch)
+        if result_056.returncode != 0:
+            safe = re.search(r"\bTEXT_056_[A-Z_0-9]{3,70}\b", result_056.stderr)
+            evidence["task_text_056_failure"] = safe[0] if safe else "TEXT_056_UNCLASSIFIED"
+        evidence["task_text_056"] = reply(result_056, "TASK_TEXT_056", "INSTALLED_SELECTED_TASK_TEXT_PASS_056")
     suspension_tool = inputs / "tools" / "check_personal_cloud_suspension_recovery_048.py"
     if suspension_tool.is_file():
         evidence["phase"] = "installed-restricted-suspension-recovery-048"

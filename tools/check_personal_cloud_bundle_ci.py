@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.47.0"
+LABEL = "distillflow-personal-cloud@0.48.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -67,6 +67,7 @@ def checked_bodies(raw, pin):
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
         "distillflow/fixture_restart_context.py", "distillflow/personal_fixture_cli.py",
         "distillflow/patch_transaction.py", "distillflow/patch_test_policy.py",
+        "distillflow/selected_task_intent.py",
     }
     need(required <= bodies.keys(), "candidate runtime modules are missing from bundle")
     source = json.loads(bodies["SOURCE-PROVENANCE.json"])
@@ -356,6 +357,14 @@ finally:
             need(json.loads(recovery_048.stdout)["restage_050"].get("continuation_055", {}).get("status") ==
                  "INSTALLED_PAUSED_CONTEXT_CONTINUATION_PASS_055", "installed Linux 055 continuation failed")
         print(recovery_048.stdout, end="")
+    if os.getenv("DISTILLFLOW_TASK_TEXT_056") == "1":
+        proof_056 = run_python(TOOLS / "check_personal_cloud_selected_task_text_056.py",
+                               (installed, root, os.environ["DISTILLFLOW_TASK_TEXT_BASELINE"],
+                                TOOLS / "bundle_installer.py"), cwd=cwd,
+                               isolated=True, capture=True, timeout=120)
+        need(not proof_056.stderr and json.loads(proof_056.stdout)["status"] ==
+             "INSTALLED_SELECTED_TASK_TEXT_PASS_056", "installed Linux 056 task text failed")
+        print(proof_056.stdout, end="")
     if os.getenv("DISTILLFLOW_REFERENCE_051") == "1":
         try:
             reference = run_python(TOOLS / "check_personal_cloud_machine_reference_051.py", (installed, root / "reference-051"),
