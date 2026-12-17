@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "041 选定验证入口局部 HOLD：先独立复审纯数据求值前置，不接入现有执行源码 worker。其他授权内建设不停。",
+  "recommended_next": "042 已独立复审：验证纯整数 AST 数据组件，暂不开 041 或产品执行入口。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,8 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_COMPONENT_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "tool_branch": "work/v1-pure-integer-data-evaluator-042",
+    "scope": "narrow AST-as-data internal component for fixed reviewed public arithmetic artifacts only; no CLI, transaction, approval, product promotion or 041 reopen",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -407,8 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
+    "task_id": "DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_COMPONENT_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/continuation-receipt.json",
+    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "tool_branch": "work/v1-pure-integer-data-evaluator-042",
+    "scope": "narrow AST-as-data internal component for fixed reviewed public arithmetic artifacts only; no CLI, transaction, approval, product promotion or 041 reopen",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
