@@ -135,7 +135,7 @@ try {
             throw 'Windows kit does not match approved pins.'
         }
     } else {
-        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', $tester)) {
+        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
     
@@ -149,6 +149,12 @@ try {
             throw 'Historical W09 command comparison baseline must be a regular file.'
         }
         Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
+        $editingBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_EDIT_INTENT_BASELINE
+        if ($editingBaseline.PSIsContainer -or ($editingBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            (Get-FileHash -LiteralPath $editingBaseline.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d') {
+            throw 'Historical 020 edit archive is not the fixed ordinary-user comparison input.'
+        }
+        Copy-Item -LiteralPath $editingBaseline.FullName -Destination (Join-Path $inputs 'historical-preview.zip')
         $phase = 'build-pin-matched-bundle'
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'

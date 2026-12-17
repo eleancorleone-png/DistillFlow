@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import re
 
+from .edit_intent_preflight import ClarificationRequired, check_task, report_clarification
 from ._ollama import InferenceError, wire
 from .code_edit import CodeEdit
 from .file_personal import FilePersonal, FilePersonalError, _engine
@@ -139,6 +140,7 @@ def _prepare(args):
     picked = _checked_dependency(args, work)
     if os.name != "nt":
         raise _Stop("WINDOWS_REQUIRED")
+    check_task(args.task)
     engine = _engine()
     # Path and file metadata checks only. No source data opens before FILE has
     # consumed the explicit approval and committed its native reservation.
@@ -269,6 +271,8 @@ def main(argv=None):
                         help="approve only this dependency for read-only offline context")
     try:
         return _prepare(parser.parse_args(argv))
+    except ClarificationRequired as exc:
+        return report_clarification(exc)
     except _Stop as exc:
         return _reply("REJECTED", reason=exc.reason)
     except Exception:

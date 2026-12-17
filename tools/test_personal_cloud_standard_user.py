@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.17.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.18.0"
 
 
 def need(ok, code):
@@ -261,6 +261,34 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     evidence["installed_doctor"] = reply(
         python(inputs / "tools" / "check_personal_cloud_doctor.py", installed, scratch, cwd=scratch),
         "INSTALLED_W14_DOCTOR", "INSTALLED_W14_DOCTOR_PASS")
+    evidence["phase"] = "installed-edit-intent-baseline"
+    historical = inputs / "historical-preview.zip"
+    previous_pin = "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d"
+    need(sha256(historical.read_bytes()).hexdigest() == previous_pin, "HISTORICAL_EDIT_BUNDLE_PIN")
+    previous_root = scratch / "historical-workspace"
+    previous_root.mkdir()
+    reply(python(install, "init-workspace", previous_root, cwd=scratch),
+          "HISTORICAL_INSTALLER_INIT", "WORKSPACE_READY")
+    previously_installed = reply(
+        python(install, "install", historical, "--sha256", previous_pin,
+               "--workspace", previous_root, cwd=scratch),
+        "HISTORICAL_INSTALLER_INSTALL", "FILES_INSTALLED_NOT_EXECUTED")
+    previous_label = "distillflow-personal-cloud@0.17.0"
+    need(previously_installed["workspace_relative_path"] == previous_label
+         and previously_installed["sha256"] == previous_pin, "HISTORICAL_EDIT_INSTALL_UNEXPECTED")
+    previous = previous_root / previous_label
+    evidence["phase"] = "installed-edit-intent-comparison"
+    compare = python(inputs / "tools" / "check_personal_cloud_edit_intent.py",
+                     installed, previous, scratch, commit, pin, cwd=scratch)
+    if compare.returncode != 0:
+        try:
+            intent_reason = json.loads(compare.stdout)["reason"]
+        except (TypeError, KeyError, ValueError):
+            intent_reason = ""
+        if isinstance(intent_reason, str) and re.fullmatch(r"INTENT_[A-Z_0-9]{3,76}", intent_reason):
+            evidence["edit_intent_failure_category"] = intent_reason
+    evidence["edit_intent_clarification"] = reply(
+        compare, "INSTALLED_EDIT_INTENT", "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

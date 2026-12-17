@@ -14,8 +14,10 @@ from ._ollama import _invalid, _unique, digest, require
 from .code_edit import CodeEdit
 from .context_evidence import reconcile_context
 from .deepseek import Budget, DeepSeek
+from .edit_intent_preflight import ClarificationRequired, check_task, report_clarification
 from .file_personal import FileInstallation, FileMode, FilePersonal, _engine
 from .local_context import LocalContext, LocalEntry, LocalVersion, manifest_sha256
+from .python_selection import _validate_plan
 
 
 def _path(raw, suffix, *, new=False):
@@ -53,6 +55,16 @@ def _catalog(args, *, accept=None):
     return spec, pin, entries, files
 
 
+def _preview_accept(spec, installation):
+    # Reuse R36's static selection gate. Snapshot contents and actual
+    # selected scope are still validated by the original downstream path.
+    target, symbol = spec["target"], spec["symbol"]
+    require(type(symbol) is str and symbol.isidentifier(), "EDIT_INPUT")
+    _validate_plan(tuple(spec["files"]), ((target, symbol),), tuple(spec["required"]), spec["task"])
+    check_task(spec["task"])
+    return True
+
+
 def _record_bytes(record):
     return json.dumps(record, ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
 
@@ -83,9 +95,15 @@ def _run(args):
                 not args.approve_public_request, "RECONCILE_OPTIONS")
     else:
         require(not any((args.ledger, args.attempt_key, args.approve_public_request)), "PREVIEW")
-    spec, pin, entries, files = _catalog(args)
-    if args.action != "reconcile":
+    if args.action == "preview":
+        # Validate the output pathname without creating or opening it. The
+        # catalog verifies its own pinned scope before inspecting the task.
         out = _path(args.out, ".json", new=True)
+        spec, pin, entries, files = _catalog(args, accept=_preview_accept)
+    else:
+        spec, pin, entries, files = _catalog(args)
+        if args.action != "reconcile":
+            out = _path(args.out, ".json", new=True)
     with LocalContext.open(files, retained_installation=pin, entries=entries,
                            expected_manifest_sha256=args.manifest_sha256) as view:
         provider = None
@@ -177,6 +195,8 @@ def main(argv=None):
         parser.error(gettext("unrecognized arguments: %s") % " ".join(extras))
     try:
         return _run(args)
+    except ClarificationRequired as exc:
+        return report_clarification(exc)
     except Exception as exc:
         # Never dump exception text, source, task or provider output into logs.
         print(json.dumps(dict(status="HOLD", error=type(exc).__name__,

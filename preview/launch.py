@@ -79,7 +79,8 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, fixture, handoff_review, rt_review, rt_assessor, "distillflow/patch_transaction.py",
+    modules = {init, preview, prepare, fixture, handoff_review, rt_review, rt_assessor,
+               "distillflow/edit_intent_preflight.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
