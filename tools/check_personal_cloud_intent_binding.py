@@ -222,7 +222,8 @@ def exercise(new,old,root):
 
     # Only escape spelling differs from the real prepared A; catalogue order and
     # decoded raw UTF-8 content match. New equals-form pin must still accept it.
-    same=propose_spec("equivalent-unescaped",doc)
+    same=root/"equivalent-escaped.json"
+    same.write_bytes(wire(doc,ascii_only=True))
     rewritten,_=render(nlaunch,same,manifest,root/"new-equivalent.json",A,EXPECT+"="+keep)
     need(same.read_bytes()!=pair.read_bytes() and exact(same.read_bytes())==doc
          and rewritten==pair_raw,"BOUND_INTENT_ESCAPE_SPELLING_FALSE_POSITIVE")
@@ -234,8 +235,11 @@ def exercise(new,old,root):
     changed=propose_spec("changed-task",dict(doc,task=B))
     old_b,old_req_b=render(olaunch,changed,manifest,root/"historical-b.json",B)
     new_b,new_req_b=render(nlaunch,changed,manifest,root/"optional-unbound-b.json",B)
+    content_a=exact(pair_req)["messages"][0]["content"]
+    content_b=exact(old_req_b)["messages"][0]["content"]
     need(old_b==new_b and old_req_b==new_req_b and pin(old_req_b)!=pin(pair_req)
-         and pair_req.count(A.encode())==1 and B.encode() not in pair_req,
+         and content_a.count(A)==1 and content_b.count(B)==1 and B not in content_a and A not in content_b
+         and content_a.replace(A,B,1)==content_b,
          "BOUND_INTENT_BASELINE_REQUEST_B_NOT_REPRODUCED")
 
     conflicted_file=propose_spec("conflicted",dict(doc,task=CONFLICT))
