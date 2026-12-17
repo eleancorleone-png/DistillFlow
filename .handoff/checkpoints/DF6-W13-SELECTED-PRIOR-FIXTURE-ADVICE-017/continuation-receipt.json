@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W13-SELECTED-PRIOR-FIXTURE-ADVICE-017",
+  "next_task": "DF6-W09-HANDOFF-COMMIT-CONSISTENCY-018",
+  "engineering_archive": "7850d2b98675e75f3b50c0d39858f2460a7ecf17",
+  "product_base": "efc84de44a318dab599604f74bc90b146e7fc723",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_READY_SUBJECT_TO_FIXED_READBACK_AND_OWNER",
+  "seats": {
+    "draft": "same independent 017 A scorer, bound after fixed engine readback",
+    "review": "different independent cold C reviewer, neither 017 implementer nor scorer",
+    "requested_model": "GPT-6.3 Astra High"
+  },
+  "substantive_revisions": [
+    "detect asymmetric absence with at most three exact paired history/own-command reads; suppress other-principal body/ambiguity in public result",
+    "confirm positive canonical digest/commit revision and identify deliberately supported nonadjacent revisions",
+    "narrowly update exact authored 012/015 SQL and fixtures, preserve W12 opaque unavailable and zero additional source reads after early deny"
+  ],
+  "limits": [
+    "source-inferred old false success needs fixed actual controlled proof",
+    "same database consistency, not independent runtime authority, whole-source rollback protection or formal acceptance",
+    "public PRD/P1 underlying private originals read by initial A seat for task; independent C used fixed relevant handoff source, did not reread private originals"
+  ]
+}
