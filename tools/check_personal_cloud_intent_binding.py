@@ -16,7 +16,7 @@ from unittest.mock import patch
 OLD_COMMIT = "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed"
 OLD_ARCHIVE = "17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999"
 OLD_LABEL = "distillflow-personal-cloud@0.18.0"
-NEW_LABEL = "distillflow-personal-cloud@0.36.0"
+NEW_LABEL = "distillflow-personal-cloud@0.37.0"
 TARGET, HELPER, PROJECT = "main.py","helper.py","fixture-edit-binding-022"
 MAIN, DEP = b"def bump(n):\n    return n - 1\n", b"# Fixed public context only.\n"
 A = "Goal: 保留原文\r\nRequirement: Do 保留\r\nSuggestion: 检查"

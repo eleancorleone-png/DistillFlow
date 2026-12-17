@@ -366,9 +366,12 @@ _RESEARCH_ROUTES.update({f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
                          for name in ("discover", "unmatched")})
 
 
-def _headers(raw, host, *, half=False, research=False):
-    _need(not (half and research))
-    routes = _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES
+_REVIEW_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] in ("/", "/pair", "/stop")}
+
+
+def _headers(raw, host, *, half=False, research=False, review=False):
+    _need(sum((half, research, review)) <= 1)
+    routes = _REVIEW_ROUTES if review else _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES
     lines = raw.split(b"\r\n")
     _need(1 < len(lines) <= 48 and lines[0] in routes)
     method, path = routes[lines[0]]
@@ -391,7 +394,7 @@ def _headers(raw, host, *, half=False, research=False):
     return method, path, size
 
 
-def _receive(conn, host, deadline, *, half=False, research=False):
+def _receive(conn, host, deadline, *, half=False, research=False, review=False):
     end = min(monotonic() + 3, deadline)
 
     def read(n):
@@ -406,7 +409,7 @@ def _receive(conn, host, deadline, *, half=False, research=False):
     while b"\r\n\r\n" not in data:
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
-    method, path, length = _headers(raw, host, half=half, research=research)
+    method, path, length = _headers(raw, host, half=half, research=research, review=review)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
@@ -446,7 +449,8 @@ def _serve(listener, panel, deadline):
             try:
                 research = getattr(panel, "research", False)
                 method, path, body = _receive(conn, host, min(deadline, panel.until),
-                                              half=panel.half, research=research)
+                                              half=panel.half, research=research,
+                                              review=getattr(panel, "review", False))
                 if panel.half:
                     html = panel.handle(method, path, body, peer=conn)
                 else:
@@ -472,27 +476,98 @@ def _serve(listener, panel, deadline):
     return 2
 
 
+def _review_args(argv):
+    return (len(argv) == 5 and argv[:2] == ["--review-result", "--file"]
+            and type(argv[2]) is str and not argv[2].startswith("-")
+            and argv[3] == "--sha256" and _pin(argv[4]))
+
+
+def _review_body(record):
+    data = record["result"]
+    rows = []
+    for idx, (case, old, new) in enumerate(zip(
+            data["policy"]["cases"], data["baseline"]["results"], data["candidate"]["results"])):
+        fields = (case["args"][0], case["expected"], old["observed"],
+                  "MATCH" if old["passed"] else "MISMATCH", new["observed"],
+                  "MATCH" if new["passed"] else "MISMATCH")
+        rows.append(f'<tr id="review-case-{idx}">' +
+                    "".join(f"<td>{escape(str(value))}</td>" for value in fields) + "</tr>")
+    return ('<h1 id="task-result-review">已留存任务结果 · 仅供审阅</h1>'
+            f'<p id="review-task">{escape(data["task_utf8"])}</p>'
+            f'<pre id="review-diff">{escape(data["plan"]["diff"])}</pre>'
+            '<table><thead><tr><th>输入</th><th>期望</th><th>原件</th><th>匹配</th>'
+            '<th>候选</th><th>匹配</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>'
+            f'<p>文件 SHA-256 <code id="review-sha256">{escape(record["sha256"])}</code>'
+            ' <strong id="review-pin">MATCH</strong></p>'
+            '<p id="review-origin">UNVERIFIED / 来源未认证</p>'
+            '<p id="review-release">未发布</p>')
+
+
+class _ReviewPanel:
+    half = False
+    review = True
+
+    def __init__(self, record, deadline):
+        # Keep only escaped, verified display fields, never a path or reader.
+        self.body = _review_body(record)
+        self.code = secrets.token_hex(8)
+        self.nonce = None
+        self.phase = "pair"
+        self.until = min(deadline, monotonic() + 60)
+        self.deadline = deadline
+
+    def handle(self, method, path, body):
+        _need(monotonic() < min(self.deadline, self.until))
+        if method == "GET":
+            _need(self.phase == "pair" and path == "/" and not body)
+            return _pair_page()
+        _need(method == "POST")
+        if self.phase == "pair":
+            _need(path == "/pair" and secrets.compare_digest(body, b"code=" + self.code.encode("ascii")))
+            self.code = None
+            self.phase = "paired"
+            self.nonce = secrets.token_hex(24)
+            self.until = min(self.deadline, monotonic() + 60)
+            return _page(self.body + '<form method="post" action="/stop">'
+                         f'<input type="hidden" name="nonce" value="{self.nonce}">'
+                         '<button id="stop" type="submit">停止</button></form>')
+        _need(self.phase == "paired" and path == "/stop" and
+              secrets.compare_digest(body, b"nonce=" + self.nonce.encode("ascii")))
+        self.stop()
+        return _page("<h1>已停止</h1>")
+
+    def stop(self):
+        self.body = self.code = self.nonce = None
+        self.phase = "closed"
+
+
 def main(argv, *, installed_root):
-    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
-                    ["--half", "--pinned-data"], ["--research"]) or os.name != "nt" or not (
-            sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    review = _review_args(argv)
+    if ((not review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
+                                    ["--half", "--pinned-data"], ["--research"]))
+            or os.name != "nt" or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
         return 2
     try:
         deadline = monotonic() + LIFETIME
-        home = _private_home(installed_root)
-        if argv == ["--research"]:
-            from .workspace_research import ResearchPanel
-            panel = ResearchPanel(home, deadline)
-        elif argv:
-            from .workspace_half import HalfPanel
-            keep = argv == ["--half", "--keep-result"]
-            shadow = argv == ["--half", "--shadow"]
-            pinned = argv == ["--half", "--pinned-data"]
-            runner = _runner(installed_root, deadline, half=True, keep_result=keep,
-                             shadow=shadow, pinned_data=pinned)
-            panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned)
+        if review:
+            from .task_result_handoff import read_verified_result
+            panel = _ReviewPanel(read_verified_result(argv[2], installed_root,
+                                                      expected_sha256=argv[4]), deadline)
         else:
-            panel = _Panel(home, _runner(installed_root, deadline))
+            home = _private_home(installed_root)
+            if argv == ["--research"]:
+                from .workspace_research import ResearchPanel
+                panel = ResearchPanel(home, deadline)
+            elif argv:
+                from .workspace_half import HalfPanel
+                keep = argv == ["--half", "--keep-result"]
+                shadow = argv == ["--half", "--shadow"]
+                pinned = argv == ["--half", "--pinned-data"]
+                runner = _runner(installed_root, deadline, half=True, keep_result=keep,
+                                 shadow=shadow, pinned_data=pinned)
+                panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned)
+            else:
+                panel = _Panel(home, _runner(installed_root, deadline))
         try:
             with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as server:
                 server.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)

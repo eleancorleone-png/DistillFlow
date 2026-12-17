@@ -110,19 +110,26 @@ def _read(value, root):
     return _read_stable(_stage(value, root), _MAX)
 
 
+def read_verified_result(value, installed_root, *, expected_sha256=None):
+    """Read only one staged file and return the existing verified projection."""
+    require(expected_sha256 is None or is_digest(expected_sha256), "REVIEW_ARGUMENTS")
+    raw = _read(value, Path(installed_root))
+    sha = digest(raw)
+    require(expected_sha256 is None or sha == expected_sha256, "PIN_MISMATCH")
+    return dict(status="TASK_RESULT_REVIEW", sha256=sha,
+                pin="NOT_PROVIDED" if expected_sha256 is None else "MATCH",
+                origin="UNVERIFIED", authorized_dispatch=False, release=False,
+                result=validate_public(raw))
+
+
 def main(argv=None, *, installed_root=None):
     try:
         args = list(sys.argv[1:] if argv is None else argv)
         require(installed_root is not None and len(args) in (2, 4)
                 and args[0] == "--file" and (len(args) == 2 or
                 (args[2] == "--sha256" and is_digest(args[3]))), "REVIEW_ARGUMENTS")
-        raw = _read(args[1], Path(installed_root))
-        sha = digest(raw)
-        require(len(args) == 2 or sha == args[3], "PIN_MISMATCH")
-        result = validate_public(raw)
-        out = dict(status="TASK_RESULT_REVIEW", sha256=sha,
-                   pin="MATCH" if len(args) == 4 else "NOT_PROVIDED",
-                   origin="UNVERIFIED", authorized_dispatch=False, release=False, result=result)
+        out = read_verified_result(args[1], installed_root,
+                                   expected_sha256=args[3] if len(args) == 4 else None)
         print(wire(out).decode("utf-8"), flush=True)
         return 0
     except (Exception, KeyboardInterrupt):

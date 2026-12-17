@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.36.0"
+PACKAGE = "distillflow-personal-cloud@0.37.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,8 +265,12 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False):
-    cwd.mkdir()
+def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False, review=None):
+    if review is None:
+        cwd.mkdir()
+    else:
+        need(cwd.is_dir() and not list(cwd.iterdir()) and not any((half, research, keep, shadow, pinned_data)),
+             "RESULT_VIEW_CLEAN_MODE")
     need(not (half and research) and (not keep or half), "WORKSPACE_MODE")
     flags = ["--research"] if research else ["--half"] if half else []
     if shadow:
@@ -276,6 +280,9 @@ def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=Fal
     if pinned_data:
         need(half and not (keep or shadow or research), "PINNED_DATA_MODE")
         flags.append("--pinned-data")
+    if review is not None:
+        file, pin = review
+        flags = ["--review-result", "--file", str(file), "--sha256", pin]
     child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace", *flags],
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, bufsize=0,
                              stderr=subprocess.DEVNULL, cwd=cwd,
@@ -585,7 +592,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -628,10 +635,13 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                         import check_personal_cloud_pinned_data as bounded
                     if research:
                         import check_personal_cloud_workspace_research as study
+                    if review_result:
+                        import check_personal_cloud_result_view as receiver
                 finally:
                     sys.path.pop(0)
                 bump = stamp(root/"A"), stamp(root/"B")
-                witness.verify(sys.modules[__name__], visual, stage, root, modules, report, shadow=shadow)
+                witness.verify(sys.modules[__name__], visual, stage, root, modules, report, shadow=shadow,
+                               receiver=receiver if review_result else None)
                 if research:
                     stored = [stamp(root / key) for key in "CDEJK"]
                     study.verify(sys.modules[__name__], visual, stage, root, report)
@@ -658,9 +668,10 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"]), "WITNESS_ARGUMENTS")
-        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"]),
-             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"]), pinned_data=sys.argv[5:] == ["pinned-data"])
+        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"]),
+             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"]),
+             review_result=sys.argv[5:] == ["review-result"])
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

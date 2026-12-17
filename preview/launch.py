@@ -357,8 +357,11 @@ def main(argv=None):
         if os.name != "nt":
             print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
             return 2
-        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"],
-                       ["workspace", "--half", "--pinned-data"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
+        review_args = (len(raw) == 6 and raw[1:3] == ["--review-result", "--file"]
+                       and not raw[3].startswith("-") and raw[4] == "--sha256"
+                       and re.fullmatch("[0-9a-f]{64}", raw[5]) is not None)
+        if (not review_args and raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"],
+                       ["workspace", "--half", "--pinned-data"], ["workspace", "--research"])) or sys.version_info < (3, 11) or not (
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
@@ -412,6 +415,9 @@ def main(argv=None):
     verbs = parser.add_subparsers(dest="action", required=True)
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
+    pane.add_argument("--review-result", action="store_true", help="read a pinned public half result in the Windows workspace")
+    pane.add_argument("--file", help="absolute local result file for --review-result")
+    pane.add_argument("--sha256", help="independently obtained result digest for --review-result")
     pane.add_argument("--shadow", action="store_true", help="compare an observation-only shadow plan")
     pane.add_argument("--pinned-data", action="store_true", help="check the fixed half expressions without running their source")
     pane.add_argument("--keep-result", action="store_true", help="retain only the verified public half result")

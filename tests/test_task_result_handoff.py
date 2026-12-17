@@ -1,12 +1,14 @@
 """Synthetic data-only contract tests, not evidence for a browser or a producer."""
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from time import monotonic
 import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 from distillflow import patch_transaction as tx, task_result_handoff as handoff
+from distillflow import workspace_preview as pane
 from distillflow._ollama import digest, wire
 from distillflow.patch_test_policy import policy_sha256
 
@@ -99,3 +101,62 @@ class PublicResult(unittest.TestCase):
                 change(obj[arm])
                 with self.assertRaises(ValueError):
                     handoff.validate_public(wire(obj))
+
+class RetainedReviewPanel(unittest.TestCase):
+    def test_exact_workspace_option_envelope(self):
+        valid = ["--review-result", "--file", "fixture", "--sha256", "a" * 64]
+        self.assertTrue(pane._review_args(valid))
+        for invalid in [valid[:-1], valid[:-2], valid + valid[-2:],
+                        ["--half", *valid], [*valid[:2], "--sha256", *valid[3:]],
+                        [*valid[:-1], "A" * 64]]:
+            self.assertFalse(pane._review_args(invalid))
+
+    def test_review_routes_exclude_every_other_local_action(self):
+        host = "127.0.0.1:43210"
+        for path, length in (("/pair", 21), ("/stop", 54)):
+            raw = (f"POST {path} HTTP/1.1\r\nHost: {host}\r\nOrigin: http://{host}\r\n"
+                   f"Content-Type: application/x-www-form-urlencoded\r\nContent-Length: {length}").encode()
+            self.assertEqual(pane._headers(raw, host, review=True), ("POST", path, length))
+            for forbidden in ("/prepare", "/approve", "/preview", "/apply", "/test",
+                              "/discover", "/upload", "/restore"):
+                with self.assertRaises(pane._Deny):
+                    pane._headers(raw.replace(path.encode(), forbidden.encode(), 1), host, review=True)
+
+    def test_single_read_pair_render_order_replay_and_stop(self):
+        raw = _sample()
+        pin = digest(raw)
+        with patch.object(handoff, "_read", return_value=raw) as read:
+            verified = handoff.read_verified_result("private-staging-path", Path("."), expected_sha256=pin)
+            panel = pane._ReviewPanel(verified, monotonic() + 30)
+        read.assert_called_once()
+        start = panel.handle("GET", "/", b"")
+        self.assertNotIn(pin, start)
+        self.assertNotIn('id="task-result-review"', start)
+        with self.assertRaises(pane._Deny):
+            panel.handle("POST", "/pair", b"code=incorrect")
+        code = b"code=" + panel.code.encode()
+        html = panel.handle("POST", "/pair", code)
+        self.assertIn('id="review-sha256">' + pin, html)
+        self.assertIn('id="review-origin">UNVERIFIED / 来源未认证', html)
+        self.assertIn('<tr id="review-case-0"><td>4</td><td>2</td><td>2</td><td>MATCH</td>'
+                      '<td>2</td><td>MATCH</td></tr>', html)
+        self.assertIn('<tr id="review-case-1"><td>5</td><td>3</td><td>2</td><td>MISMATCH</td>'
+                      '<td>3</td><td>MATCH</td></tr>', html)
+        self.assertNotIn("private-staging-path", html)
+        self.assertEqual(html.count("<form "), 1)
+        with self.assertRaises(pane._Deny):
+            panel.handle("POST", "/pair", code)
+        nonce = b"nonce=" + panel.nonce.encode()
+        self.assertIn("已停止", panel.handle("POST", "/stop", nonce))
+        self.assertIsNone(panel.body)
+        with self.assertRaises(pane._Deny):
+            panel.handle("POST", "/stop", nonce)
+
+    def test_expired_pair_cannot_reveal_snapshot(self):
+        raw = _sample()
+        with patch.object(handoff, "_read", return_value=raw):
+            panel = pane._ReviewPanel(handoff.read_verified_result(
+                "staging", Path("."), expected_sha256=digest(raw)), monotonic() + 30)
+        panel.until = monotonic() - 1
+        with self.assertRaises(pane._Deny):
+            panel.handle("POST", "/pair", b"code=" + panel.code.encode())

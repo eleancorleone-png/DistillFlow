@@ -108,7 +108,7 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None):
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None, receiver=None):
     label = ("PINNED_DATA_" if bounded else "SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
     data = report["pinned_data"] if bounded else report["shadow"] if shadow else report["handoff"] if keep else report["half"]
     report["phase"] = label + "PAIR"
@@ -293,6 +293,10 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             retired = home.rename(cwd / "retired")
             ui.need(not home.exists() and not path.exists(), "OLD_ROOT_STILL_PRESENT")
             portable.review(launcher, cwd / "recipient", raw, pin)
+            if receiver is not None:
+                report["phase"] = "RESULT_VIEW"
+                receiver.verify(ui, driver, launcher, cwd / "view", cwd / "recipient/task-result.json",
+                                raw, pin, home, retired, report)
             ui.need(not home.exists() and before == ui.stamp(retired), "ORIGINAL_CHANGED")
             data.update(status="INSTALLED_WINDOWS_TASK_RESULT_PASS", result_sha256=pin,
                         bytes_received=len(raw), after_stop_exit=True, same_run_status_matched=True,
@@ -325,7 +329,7 @@ def _http(ui, launcher, cwd, report):
                                                    no_transaction=True)
 
 
-def verify(ui, driver, installed, root, modules, report, *, shadow=False):
+def verify(ui, driver, installed, root, modules, report, *, shadow=False, receiver=None):
     launcher = installed / "preview/launch.py"
     data = report["half"] = dict(status="HOLD", process_telemetry="not_measured")
     first = _visit(ui, driver, launcher, root/"C", modules, report, cancel=True)
@@ -336,7 +340,7 @@ def verify(ui, driver, installed, root, modules, report, *, shadow=False):
     report["handoff"] = dict(status="HOLD")
     cancelled = _visit(ui, driver, launcher, root/"J", modules, report, cancel=True, keep=True)
     stopped = ui.stamp(root/"J")
-    delivered = _visit(ui, driver, launcher, root/"K", modules, report, cancel=False, keep=True)
+    delivered = _visit(ui, driver, launcher, root/"K", modules, report, cancel=False, keep=True, receiver=receiver)
     ui.need(len({first, second, cancelled, delivered}) == 4 and stopped == ui.stamp(root/"J")
             and retained == ui.stamp(root/"C") and finished == ui.stamp(root/"D"),
             "HALF_CROSS_SESSION")

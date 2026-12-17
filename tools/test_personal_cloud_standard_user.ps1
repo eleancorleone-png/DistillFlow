@@ -22,9 +22,10 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
     throw 'Prebuilt kit witness requires exact 036 profile and product.'
 }
 $profileNeeded = $WorkspacePreview -or $prebuilt
-$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043'))
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
-$dataPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-pinned-data-verification-043'
+$reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-retained-result-review-044'
+$dataPanel = $reviewPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-pinned-data-verification-043')
 $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
@@ -203,6 +204,10 @@ try {
                 $source = 'check_personal_cloud_pinned_data.py'
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
             }
+            if ($reviewPanel) {
+                $source = 'check_personal_cloud_result_view.py'
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+            }
             if ($halfPanel) {
                 $source = 'check_personal_cloud_result_handoff.py'
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
@@ -295,7 +300,8 @@ try {
         $profileCleanup = 'pending'
         $phase = 'credentialed-start'
         if (!$prebuilt) {
-            if ($dataPanel) { $arguments += 'workspace-pinned-data-043' }
+            if ($reviewPanel) { $arguments += 'workspace-result-view-044' }
+            elseif ($dataPanel) { $arguments += 'workspace-pinned-data-043' }
             elseif ($shadowPanel) { $arguments += 'workspace-shadow-040' }
             elseif ($researchPanel) { $arguments += 'workspace-research-032' }
             elseif ($halfPanel) { $arguments += 'workspace-half-029' }
@@ -320,7 +326,7 @@ try {
     $phase = 'credentialed-execution'
     # The 038 ordinary CI job retains the real 037 sixty-second refusal and
     # adds installed review cases. This is only a harness-wait bound.
-    $waitMs = if ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043')) { 420000 } else { 300000 }
+    $waitMs = if ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044')) { 420000 } else { 300000 }
     if (!$process.WaitForExit($waitMs)) {
         $phase = 'credentialed-execution-timeout'
         throw 'Credentialed test process timed out.'
@@ -389,6 +395,7 @@ try {
             $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
             ($resultPanel -and $result['workspace']['handoff']['status'] -cne 'INSTALLED_WINDOWS_TASK_RESULT_PASS') -or
             ($researchPanel -and $result['workspace']['research']['status'] -cne 'INSTALLED_W12_RESEARCH_BROWSER_PASS') -or
+            ($reviewPanel -and $result['workspace']['result_view']['status'] -cne 'INSTALLED_RESULT_VIEW_PASS') -or
             ($dataPanel -and $result['workspace']['pinned_data']['status'] -cne 'INSTALLED_PINNED_DATA_PASS') -or
             ($shadowPanel -and $result['workspace']['shadow']['status'] -cne 'INSTALLED_W13_SHADOW_PASS') -or
             ($halfPanel -and $result['workspace']['half']['status'] -cne 'INSTALLED_W12_HALF_BROWSER_PASS') -or

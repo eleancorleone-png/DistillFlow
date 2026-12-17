@@ -84,6 +84,16 @@ python3 -I -B -S "$Bundle/preview/launch.py" task-result-review --file "$ResultF
 
 `MATCH` 只说明与所给摘要一致；`NOT_PROVIDED` 只检查内部一致性与固定公开样例。两者来源均为 `UNVERIFIED`，不证明签名、唯一执行或独立保管。错钉、文件不合规等返回 `HOLD`，请核查原件。仅这两例的隔离结果，不替换原件、不恢复执行、不授权调度或发布，不代表正式验收。
 
+### Windows 可选：只读查看这份留存结果
+
+发送会话退出后，用单一文件的本机绝对路径和另存的文件 SHA-256 启动查看。此模式必须提供摘要，不与其他工作台模式合并。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" workspace --review-result --file "$ResultFile" --sha256 "$SavedSHA256"
+```
+
+打开启动窗口所示的本机地址，输入一次性配对码。核对任务、差异、两例原件和候选结果、`MATCH` 及「来源未认证」，再点停止。页面不提供上传、准备、运行或恢复；不需要发送方工作目录，不会建立项目或另存结果。Linux 继续使用上面的命令行只读核对；这里的浏览器入口仅支持 Windows。
+
 ### Windows 可选：在工作台查一条本地参考
 
 沿用上面的私有目录、普通用户和一次性配对方式。单独启动研究模式，不与 `--half` 合用：
