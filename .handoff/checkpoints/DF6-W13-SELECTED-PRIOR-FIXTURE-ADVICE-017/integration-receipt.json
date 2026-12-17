@@ -1,0 +1,130 @@
+{
+  "task_id": "DF6-W13-SELECTED-PRIOR-FIXTURE-ADVICE-017",
+  "status": "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_VERIFIED",
+  "product_commit": "efc84de44a318dab599604f74bc90b146e7fc723",
+  "product_branch": "work/w13-selected-prior-fixture-advice-017",
+  "candidate": {
+    "commit": "efc84de44a318dab599604f74bc90b146e7fc723",
+    "branch": "work/w13-selected-prior-fixture-advice-017",
+    "version": "0.15.0",
+    "sha256": "20f93233b92a8ffc891b014121174abba9f61077dbf8461c08a4d65e4812fa62",
+    "payload": 66,
+    "bytes": 606537,
+    "release": false
+  },
+  "work": {
+    "base": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+    "scope": "read-only selected exact prior public fixture advice",
+    "actual_reuse": [
+      "016 exact FILE/R32/R36 fixed single/dual snapshot input validation",
+      "operator retained original plan intent, not recomputed from history",
+      "existing isolated transaction preview/status and native lock/double copy audit",
+      "exact returns from original fixed policy; no new worker or storage"
+    ],
+    "earlier_runs": [
+      {
+        "run": 49940217923,
+        "job": 153926208717,
+        "status": "WITNESS_UNAVAILABLE"
+      },
+      {
+        "run": 49940475055,
+        "job": 153927119804,
+        "status": "WITNESS_UNAVAILABLE"
+      }
+    ],
+    "earlier_root_cause": "unverified; no-follow checker change not proof of original failure reason",
+    "cold_defect": "front-position malformed selector values could escape protected parser; entire argv redaction and tests"
+  },
+  "verification": {
+    "run": 49940586659,
+    "jobs": [
+      153927276919,
+      153927277115,
+      153927277474,
+      153927507120
+    ],
+    "attempt": 1,
+    "windows_pass": 518,
+    "linux_actual_pass": 374,
+    "linux_platform_skip": 144,
+    "linux_nonroot": true,
+    "linux_windows_native_file": "not_exercised",
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup": [],
+    "prior_fixture_advice": {
+      "fixed_advice_count": 3,
+      "formal_acceptance": false,
+      "full_readonly_snapshots": true,
+      "installed_direct_effect_entrypoint_calls": 0,
+      "opaque_hold_cases": [
+        "new_wrong_prior_pin",
+        "old_wrong_prior_pin",
+        "casefold_old_new_alias",
+        "same_old_new_id",
+        "unknown_prior",
+        "new_to_old_cross_variant",
+        "old_to_new_cross_variant",
+        "id_missing_digest",
+        "digest_missing_id",
+        "duplicate_id",
+        "duplicate_pin",
+        "abbreviation",
+        "invalid_prior_value",
+        "invalid_prior_digest",
+        "selected_wrong_manifest",
+        "selected_wrong_preview",
+        "wrong_private_root",
+        "occupied_new_id",
+        "occupied_new_file",
+        "dangling_reparse_at_new_id",
+        "selector_unavailable_on_fixture-status",
+        "selector_unavailable_on_fixture-recover",
+        "selector_unavailable_on_execute",
+        "prior_native_busy",
+        "prior_copy_drift",
+        "prior_baseline_wrong_observation",
+        "prior_candidate_wrong_order",
+        "prior_candidate_numeric_type",
+        "prior_baseline_count_type",
+        "prior_nonterminal"
+      ],
+      "ordinary_plan_count": 3,
+      "retained_original_intent_pins_only": true,
+      "status": "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_PASS",
+      "system_process_telemetry": "not_measured"
+    },
+    "inherited_016_negative_count": 32
+  },
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "formal_W07_acceptance_delta": 0,
+  "stage_seven": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "trend": "no sustained decline versus fixed 015 and 016"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
