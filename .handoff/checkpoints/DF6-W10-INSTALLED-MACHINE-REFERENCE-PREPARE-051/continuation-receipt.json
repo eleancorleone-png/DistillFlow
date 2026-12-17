@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+  "execution_prompt": "checkpoints/DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051/continuation-receipt.json",
+  "product_base": "f3f08ea7c9ffd24a69d1fe1860c519ae76218225",
+  "tool_branch": "work/w06-w10-installed-reference-request-dryrun-052",
+  "scope": "installed validated native W06 unsent request dry run with separately pinned reference_only output from current approved W10 read; no W05 request/approval or dispatch",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "standalone_archive": "ae5c6688dda54c5fc0f78480b273255d9ba0ee04",
+  "reviewed": true,
+  "implementation_started": false,
+  "formal_acceptance_delta": 0
+}
