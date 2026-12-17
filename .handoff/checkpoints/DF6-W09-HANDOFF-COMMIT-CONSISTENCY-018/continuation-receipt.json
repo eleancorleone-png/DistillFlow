@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W09-HANDOFF-COMMIT-CONSISTENCY-018",
+  "next_task": "DF6-W14-OFFLINE-KIT-FIRST-PLAN-019",
+  "engineering_archive": "5de1f607df701274e67ae9fcf74172a434f603b7",
+  "product_base": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_READY_SUBJECT_TO_FIXED_READBACK_AND_OWNER",
+  "seats": {
+    "draft": "same 018 independent A scorer after fixed engine readback",
+    "review": "new independent C reviewer, neither 018 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High"
+  },
+  "substantive_revisions": [
+    "fixed independent outer, inner and installer pins and separated tooling/inner commit, no signature claim",
+    "run existing installed first plan before standard user test teardown, no full transaction or result replay",
+    "false claims excluded: applicability not Linux native FILE, temporary candidate not downloadable until separately authorized"
+  ],
+  "limits": [
+    "no public release or uploading candidate outside authorized workflow",
+    "requires supported Python, not bundled runtime",
+    "019 did not run and outer pin not known at review"
+  ]
+}
