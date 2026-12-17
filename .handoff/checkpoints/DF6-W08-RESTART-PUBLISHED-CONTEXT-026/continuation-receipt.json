@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+  "next_task": "DF6-W11-INSTALLED-ISOLATED-VERDICT-027",
+  "engineering_archive": "dad18129654c55bf863011a4c60f7e6a45433bc0",
+  "product_base": "191d9a3f47721467d6ffd4937dc491d38811ce7f",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 026 A scorer after exact standalone engineering readback",
+    "review": "different independent C reviewer, neither 026 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "both existing digest pins were verified in fixed source; the only targeted missing guard is per-case observed value and its actual label under the frozen fixed policy",
+    "match exact existing mixed baseline and candidate under preapproved fixed private-copy boundaries, reuse existing freeze/result, no arbitrary code/policy and no new schema or report signer",
+    "separate terminal read-only fail-closed HOLD from bounded existing nonterminal compensation; preserve true known failure and no rerun or rewrite of historical evidence"
+  ],
+  "limits": [
+    "static source gap only before new run, no historical real misjudgment proved",
+    "private PRD/P1 applicable paragraphs root-read; independent C reviewer used public P2 and fixed code",
+    "bounded fixed synthetic W11 decision only, no 11.live, formal or actual source qualification"
+  ]
+}
