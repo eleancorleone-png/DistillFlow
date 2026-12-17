@@ -1,0 +1,82 @@
+{
+  "task_id": "DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039",
+  "status": "INSTALLED_ISOLATED_PROPOSAL_REVIEW_COPY_VERIFIED",
+  "product_commit": "7358a16b8c1ac7a2395b1169e725736fd8d49499",
+  "product_branch": "work/w06-isolated-selected-proposal-review-copy-039",
+  "checkpoint": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+  "receipt": "checkpoints/DF6-W06-ISOLATED-SELECTED-PROPOSAL-REVIEW-COPY-039/integration-receipt.json",
+  "scope": "Windows ordinary explicit confirmation, exact private nonexecuting review copy; Linux write refused",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "execution_prompt_archive": "792fa5ba9e96ca84a564be60f7e6ddfc85b46721",
+  "previous_fixed_engineering": "21057c467a466517778864d8067a06771aa4ffa1",
+  "product": {
+    "label": "distillflow-personal-cloud@0.34.0",
+    "bytes": 836231,
+    "payload_files": 80,
+    "sha256": "fd847acc72534e1d7d99433f550a72287a44d592d5bf0901f856eea97786a0bd"
+  },
+  "actions": {
+    "run": 50058896446,
+    "windows_regression": {
+      "job": 154324197648,
+      "passed": 639
+    },
+    "linux_regression": {
+      "job": 154324198402,
+      "passed": 486,
+      "skipped": 153
+    },
+    "linux_package": {
+      "job": 154324198209,
+      "nonroot": true,
+      "write_refused": true
+    },
+    "windows_package": {
+      "job": 154324923728,
+      "ordinary": true,
+      "no_elevation": true,
+      "cleanup_failures": [],
+      "exact_distinct_copies": 2,
+      "old_preview_rejects_result": true
+    },
+    "existing_linux_result_read": {
+      "job": 154329975728
+    }
+  },
+  "scope_limits": {
+    "samples": "public synthetic",
+    "apply": false,
+    "execute": false,
+    "formal_acceptance": false,
+    "meaningful_UNKNOWN_no_retry": true,
+    "source_provenance": false,
+    "owner_pc": "not_run"
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "self_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false
+  }
+}
