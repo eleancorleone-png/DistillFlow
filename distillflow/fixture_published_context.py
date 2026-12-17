@@ -109,6 +109,37 @@ def bind_publication(memory, publication, policy):
     raise PublicationDenied("FIXTURE_PUBLICATION_UNAVAILABLE")
 
 
+def _source(lineage, generation, revision, publication_epoch, acl_epoch):
+    return dict(publisher=_ALICE.principal_id, project=_ALICE.project_id,
+                lineage=lineage, generation=generation, revision=revision,
+                artifact_id=_NOTE, source="fixture-w08", classification="synthetic_exportable",
+                sha256=_PIN, span=[0, _SIZE], purpose=_PURPOSE, route="ref",
+                publication_epoch=publication_epoch, acl_epoch=acl_epoch,
+                recipient=_BOB.principal_id, recipient_project=_BOB.project_id,
+                task=TASK_ID, task_revision=1, task_sha256=digest(TASK_BYTES),
+                field=_FIELD, binding_id=uuid4().hex)
+
+
+def _operation(source):
+    # Distinct trusted bindings, even to equal records, cannot share tickets.
+    stamp = digest(canonical(source))
+    op = control.Operation(_BOB, TASK_ID, 1, "read", _NOTE + ":" + stamp, source["revision"],
+                           "synthetic_exportable", destination=_FIELD, expected_digest=_PIN)
+    pin = op.binding()
+    scope = turn_reuse.Scope(_BOB.project_id, TASK_ID, _BOB.principal_id, stamp)
+    return op, pin, scope
+
+
+def _context(data, source, pin, approval):
+    ir = _intent()
+    # Only preparation correlation. No W04 dispatch, attempt or cost.
+    return dict(
+        profile="DF-W08-CONTEXT/1", task_utf8=TASK_BYTES.decode("utf-8"),
+        intent=json.loads(ir), context={"published_note": data.decode("utf-8")},
+        source=source, preparation=dict(operation_sha256=pin, approval_ref=approval,
+                                        dispatched=False))
+
+
 def _bind(memory, record, policy):
     authority, state, identity = memory._authority, memory._state, memory._identity
     required, fenced = memory._restart_required, memory._restart_fenced
@@ -128,20 +159,8 @@ def _bind(memory, record, policy):
     # immutable W02 artifact. Query the project revision only, never its bytes.
     revision = state.revision(_ALICE)
     _check(type(revision) is int and revision > 0)
-    source = dict(publisher=_ALICE.principal_id, project=_ALICE.project_id,
-                  lineage=state.lineage, generation=state.generation, revision=revision,
-                  artifact_id=_NOTE, source="fixture-w08", classification="synthetic_exportable",
-                  sha256=_PIN, span=[0, _SIZE], purpose=_PURPOSE, route="ref",
-                  publication_epoch=record.epoch, acl_epoch=record.acl_epoch,
-                  recipient=_BOB.principal_id, recipient_project=_BOB.project_id,
-                  task=TASK_ID, task_revision=1, task_sha256=digest(TASK_BYTES),
-                  field=_FIELD, binding_id=uuid4().hex)
-    # Distinct trusted bindings, even to equal records, cannot share tickets.
-    stamp = digest(canonical(source))
-    op = control.Operation(_BOB, TASK_ID, 1, "read", _NOTE + ":" + stamp, revision,
-                           "synthetic_exportable", destination=_FIELD, expected_digest=_PIN)
-    pin = op.binding()
-    scope = turn_reuse.Scope(_BOB.project_id, TASK_ID, _BOB.principal_id, stamp)
+    source = _source(state.lineage, state.generation, revision, record.epoch, record.acl_epoch)
+    op, pin, scope = _operation(source)
     key = (_NOTE, record.epoch)
 
     def current():
@@ -182,13 +201,7 @@ def _bind(memory, record, policy):
                 return memory.consume(_BOB, ref, purpose=_PURPOSE, route="ref")
 
             data = _read_once(scope, current_read, consume)
-            ir = _intent()
-            # Only preparation correlation. No W04 dispatch, attempt or cost.
-            payload = canonical(dict(
-                profile="DF-W08-CONTEXT/1", task_utf8=TASK_BYTES.decode("utf-8"),
-                intent=json.loads(ir), context={"published_note": data.decode("utf-8")},
-                source=source, preparation=dict(operation_sha256=pin, approval_ref=approval,
-                                                dispatched=False)))
+            payload = canonical(_context(data, source, pin, approval))
             # Recheck TTL after the final live/SQLite reads, not before them.
             current_read()
             return payload

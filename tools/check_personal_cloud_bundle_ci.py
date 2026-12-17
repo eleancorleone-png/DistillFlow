@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.21.0"
+LABEL = "distillflow-personal-cloud@0.22.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -63,6 +63,7 @@ def checked_bodies(raw, pin):
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
+        "distillflow/fixture_restart_context.py",
     }
     need(required <= bodies.keys(), "candidate runtime modules are missing from bundle")
     source = json.loads(bodies["SOURCE-PROVENANCE.json"])
@@ -200,6 +201,20 @@ finally:
          observed["candidate_commit"] == os.environ["GITHUB_SHA"] and
          observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True,
          "Linux installed published-context proof failed")
+    try:
+        context = run_python(TOOLS / "check_personal_cloud_restart_context.py",
+                             (installed, root, os.environ["GITHUB_SHA"], pin),
+                             cwd=cwd, isolated=True, capture=True)
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout, end="")
+        raise
+    print(context.stdout, end="")
+    observed = json.loads(context.stdout)
+    need(not context.stderr and observed["status"] == "INSTALLED_W08_RESTART_CONTEXT_PASS" and
+         observed["candidate_commit"] == os.environ["GITHUB_SHA"] and
+         observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True,
+         "Linux installed restart-context proof failed")
     handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin),
                          cwd=root, isolated=True, capture=True)

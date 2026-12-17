@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.21.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.22.0"
 
 
 def need(ok, code):
@@ -272,6 +272,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(observed.returncode == 0 and context["status"] == "INSTALLED_W08_PUBLISHED_CONTEXT_PASS"
              and context["candidate_commit"] == commit and context["bundle_sha256"] == pin,
              "INSTALLED_PUBLISHED_CONTEXT_BINDING_FAILED")
+        evidence["phase"] = "installed-w08-restart-context"
+        observed = python(inputs / "tools" / "check_personal_cloud_restart_context.py",
+                          installed, scratch, commit, pin, cwd=scratch)
+        need(not observed.stderr, "INSTALLED_RESTART_CONTEXT_STDERR")
+        context = json.loads(observed.stdout)
+        evidence["installed_restart_context"] = context
+        need(observed.returncode == 0 and context["status"] == "INSTALLED_W08_RESTART_CONTEXT_PASS"
+             and context["candidate_commit"] == commit and context["bundle_sha256"] == pin,
+             "INSTALLED_RESTART_CONTEXT_BINDING_FAILED")
         evidence["phase"] = "installed-w09-handoff"
         evidence["installed_w09_handoff"] = reply(
             python(inputs / "tools" / "check_personal_cloud_w09.py", installed, scratch, commit, pin, cwd=scratch),

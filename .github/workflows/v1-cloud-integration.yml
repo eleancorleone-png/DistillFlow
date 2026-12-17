@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -38,6 +38,15 @@ jobs:
           set -euo pipefail
           git merge-base --is-ancestor 7e8f278679165718953b57aaa481f201423a02fd HEAD
           for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context; do
+            test -s "tests/test_$suite.py"
+          done
+      - name: Check 026 lineage and required synthetic suites
+        if: github.ref == 'refs/heads/work/w08-restart-published-context-026'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor e244335356d985da4b644478dad30ed3c802ddc1 HEAD
+          for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context fixture_restart_context; do
             test -s "tests/test_$suite.py"
           done
       - name: Stage fixed legacy preview parser for no-effect comparison
