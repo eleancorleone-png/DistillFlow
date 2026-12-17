@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036",
+  "next_task": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+  "engineering_archive": "19ae167afedfab46eba820a8fae6b8b2e02eb442",
+  "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+  "checkout_base": "36388bd376ca567066f8837a061c1a68df7aca85",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 036 A scorer after exact seven-file standalone readback",
+    "review": "separate fresh C reviewer; neither 036 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "024 already eliminates manual relay for the built-in bump; new value is caller-selected non-preset allowed files and complete same-attempt pinned preview",
+    "prepare success and preview receipts are not treated as identical; existing branch if reject may leave a private snapshot; present checked preparatory state or unknown without retry",
+    "select known length/digest and require fresh local consent before reading source or creating workspace; separate read-only output from no-write claim",
+    "retain 036 lawful tooling ancestry, no new publication or real model authority"
+  ],
+  "limits": [
+    "not implemented or tested at C archival time",
+    "necessary PRD and P1 passages reviewed; complete source digest not recomputed",
+    "036 separate external kit approval is not affected by this task"
+  ]
+}

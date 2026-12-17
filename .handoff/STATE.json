@@ -1224,9 +1224,14 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD; 036 binary delivery limited separately",
+    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "checkout_base": "36388bd376ca567066f8837a061c1a68df7aca85",
+    "product_branch": "work/w06-installed-selected-file-first-preview-037",
+    "scope": "operator-selected local non-sensitive single-file controlled offline first preview, one current confirmation, both exact pins, no model/runtime changes",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1251,9 +1256,14 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD; 036 binary delivery limited separately",
+    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "checkout_base": "36388bd376ca567066f8837a061c1a68df7aca85",
+    "product_branch": "work/w06-installed-selected-file-first-preview-037",
+    "scope": "operator-selected local non-sensitive single-file controlled offline first preview, one current confirmation, both exact pins, no model/runtime changes",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

@@ -26,7 +26,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "036 已验证外包离线安装及首次可留结果；公开二进制与真实远端领取单独 HOLD。按 C 并行选择下一已授权能力，不等待原机或公开决定。",
+  "recommended_next": "037 已独立复审：将单次选文件、当前独立批准、带同次双钉的离线预览接成一个安装入口；不因 036 ZIP 待批停工。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -391,9 +391,14 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD; 036 binary delivery limited separately",
+    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "checkout_base": "36388bd376ca567066f8837a061c1a68df7aca85",
+    "product_branch": "work/w06-installed-selected-file-first-preview-037",
+    "scope": "operator-selected local non-sensitive single-file controlled offline first preview, one current confirmation, both exact pins, no model/runtime changes",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -411,9 +416,14 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD; 036 binary delivery limited separately",
+    "task_id": "DF6-W06-INSTALLED-SELECTED-FILE-FIRST-PREVIEW-037",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CHECKOUT-FREE-CANDIDATE-FIRST-RESULT-036/continuation-receipt.json",
+    "product_base": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "checkout_base": "36388bd376ca567066f8837a061c1a68df7aca85",
+    "product_branch": "work/w06-installed-selected-file-first-preview-037",
+    "scope": "operator-selected local non-sensitive single-file controlled offline first preview, one current confirmation, both exact pins, no model/runtime changes",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
