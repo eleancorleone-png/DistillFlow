@@ -93,7 +93,14 @@ def direct(method, args):
 
 
 def invoke(launch, cwd, verb, *args):
-    need(verb in ("prepare","preview"), "BOUND_INTENT_TEST_ROUTE_OUT_OF_SCOPE")
+    # In addition to the two offline verbs, admit exactly the four
+    # misplaced-option controls with this fixed public placeholder.
+    misplaced = {(option, "PUBLIC_TEST_INPUT", command)
+                 for option, command in ((EXPECT, "preview"), (FLAG, "prepare"))}
+    misplaced |= {(option + "=PUBLIC_TEST_INPUT", command)
+                  for option, command in ((EXPECT, "preview"), (FLAG, "prepare"))}
+    need(verb in ("prepare","preview") or (verb,*args) in misplaced,
+         "BOUND_INTENT_TEST_ROUTE_OUT_OF_SCOPE")
     call=subprocess.run([sys.executable,"-I","-B","-S",str(launch),verb,*map(str,args)],
                         cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True,check=False,timeout=25,
                         env={k:v for k,v in os.environ.items() if k.upper() in RUNTIME})
