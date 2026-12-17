@@ -10,6 +10,7 @@ import io
 import json
 import os
 from pathlib import Path
+from time import monotonic
 from queue import Empty, Queue
 import re
 import socket
@@ -67,8 +68,14 @@ def lines(stream):
             for _ in range(12):
                 data = stream.readline(1024)
                 if not data:
-                    break
+                    return
                 queue.put(data.strip())
+            # Prevent noisy child output from blocking a started process.
+            # Never queue or print anything else.
+            while stream.read(4096):
+                pass
+        except (OSError, ValueError):
+            pass
         finally:
             queue.put(None)
     Thread(target=pump, daemon=True).start()
@@ -83,27 +90,69 @@ def lines(stream):
 
 
 def stop_child(child):
+    # Stop the known fixture-owned tree before terminating its root. A
+    # new-session HTTP timeout can occur after the driver has spawned Chrome.
+    tree_clean = True
     if child.poll() is None:
-        child.terminate()
+        taskkill = Path(os.environ["SystemRoot"]) / "System32" / "taskkill.exe"
+        try:
+            result = subprocess.run([str(taskkill), "/PID", str(child.pid), "/T", "/F"],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL, timeout=5, check=False)
+            tree_clean = result.returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            tree_clean = False
+        if child.poll() is None:
+            child.terminate()
         child.wait(timeout=6)
     child.stdout.close()
+    return tree_clean
+
+
+def webdriver_failure(payload):
+    # Use only local driver startup replies to classify. Do not emit messages,
+    # process arguments, profiles, URLs, port numbers or browser content.
+    if not isinstance(payload, dict):
+        return "UNCLASSIFIED_DRIVER_ERROR"
+    message = payload.get("message")
+    message = message.lower() if isinstance(message, str) else ""
+    markers = (
+        ("DRIVER_VERSION_MISMATCH", ("only supports chrome version",)),
+        ("CHROME_NATIVE_LAUNCH_DENIED", ("failed to create chrome process","access is denied")),
+        ("CHROME_EXITED_ON_START", ("chrome instance exited","chrome failed to start","chrome not reachable")),
+        ("PROFILE_SETUP_FAILED", ("cannot create temp dir","user data directory is already in use",
+                                 "cannot create default profile directory","failed to write prefs")),
+        ("NO_INITIAL_TAB_OR_PIPE", ("unable to discover open pages","unable to connect to renderer",
+                                   "disconnected","pipe","failed to obtain browser info")),
+        ("DRIVER_STARTUP_TIMED_OUT", ("timed out","timeout")),
+        ("REJECTED_BROWSER_CAPABILITIES", ("unrecognized chrome option","cannot parse capability")),
+    )
+    return next((reason for reason, fragments in markers if any(f in message for f in fragments)),
+                "UNCLASSIFIED_DRIVER_ERROR")
 
 
 class Browser:
     def __init__(self, port):
         self.port, self.prefix = port, ""
 
-    def call(self, method, endpoint, data=None):
+    def call(self, method, endpoint, data=None, *, timeout=32, startup=False):
         # Fresh direct loopback connection. Never use proxy environment,
         # follow redirects, dump browser responses or put secrets into paths.
-        connection = HTTPConnection(LOCAL, self.port, timeout=32)
+        connection = HTTPConnection(LOCAL, self.port, timeout=timeout)
         try:
             connection.request(method, self.prefix + endpoint,
                                body=wire(data) if data is not None else None,
                                headers={"Content-Type":"application/json; charset=utf-8"})
             result = connection.getresponse()
-            need(result.status == 200, "DRIVER_RESPONSE_" + str(result.status))
-            return exact(result.read(262144))["value"]
+            if result.status == 200:
+                return exact(result.read(262144))["value"]
+            if startup:
+                try:
+                    code = webdriver_failure(exact(result.read(32768)).get("value"))
+                except (ValueError, AttributeError, Held):
+                    code = "INVALID_DRIVER_STARTUP_REPLY"
+                raise Held(code)
+            raise Held("DRIVER_RESPONSE_" + str(result.status))
         finally:
             connection.close()
 
@@ -139,55 +188,87 @@ def browser(root, report):
     need(driver.is_absolute() and driver.is_relative_to(drive) and driver.is_file()
          and driver.resolve(strict=True) == driver and not driver.is_relative_to(root)
          and not any((p / ".git").exists() for p in driver.parents), "NO_PREINSTALLED_DRIVER")
-    profile = root / "browser"
-    profile.mkdir()
+    profile_parent = root / "browser"
+    profile_parent.mkdir()
+    browser_env = dict(os.environ, TEMP=str(profile_parent), TMP=str(profile_parent))
     report["phase"] = "DRIVER_START"
     child = subprocess.Popen([str(driver), "--port=0"], cwd=root, stdin=subprocess.DEVNULL,
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=browser_env, bufsize=0)
     browser = None
     try:
         read = lines(child.stdout)
+        observed_version = None
+        start_deadline = monotonic() + 18
         for _ in range(10):
-            found = re.fullmatch(r"ChromeDriver was started successfully on port (\d+)\.?", read())
+            line = read()
+            need(monotonic() <= start_deadline, "DRIVER_START_DEADLINE")
+            version_line = re.match(r"Starting ChromeDriver (\d+(?:\.\d+){3})(?: |$)", line)
+            if version_line:
+                observed_version = version_line[1]
+            found = re.fullmatch(r"ChromeDriver was started successfully on port (\d+)\.?", line)
             if found:
                 break
         need(found and child.poll() is None and 1024 < int(found[1]) < 65536, "DRIVER_PORT")
         browser = Browser(int(found[1]))
         report["phase"] = "BROWSER_START"
-        settings = {"binary":str(chrome),
+        if observed_version:
+            report["driver_banner_version"] = observed_version
+        # No explicit user-data-dir: ChromeDriver creates a fresh directory
+        # below private TMP/TEMP and adds an explicit blank initial tab.
+        # Our watchdog waits longer than the driver's 60-second startup limit
+        # so a structured failure is distinguishable from no response.
+        settings = {"binary":str(chrome), "detach":False,
                     "excludeSwitches":["disable-popup-blocking","ignore-certificate-errors"],
                     "args":["--headless=new","--remote-debugging-pipe","--window-size=1440,1400",
-                            "--user-data-dir=" + str(profile),"--no-first-run","--no-default-browser-check",
+                            "--no-first-run","--no-default-browser-check",
                             "--disable-background-networking","--disable-component-update",
                             "--disable-sync","--disable-default-apps","--disable-extensions",
                             "--proxy-server=http://127.0.0.1:1","--proxy-bypass-list=127.0.0.1",
                             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]}
-        session = browser.call("POST", "/session", {"capabilities":{"alwaysMatch":{
-            "browserName":"chrome","acceptInsecureCerts":False,"goog:chromeOptions":settings,
-            "timeouts":{"pageLoad":28000,"implicit":750,"script":2000}}}})
+        created_at = monotonic()
+        try:
+            session = browser.call("POST", "/session", {"capabilities":{"alwaysMatch":{
+                "browserName":"chrome","acceptInsecureCerts":False,"goog:chromeOptions":settings,
+                "timeouts":{"pageLoad":28000,"implicit":750,"script":2000}}}},
+                timeout=68, startup=True)
+        finally:
+            report["startup_elapsed_s"] = round(monotonic() - created_at, 1)
         need(re.fullmatch(r"[a-zA-Z0-9-]{8,80}", session["sessionId"]), "DRIVER_SESSION")
         browser.prefix = "/session/" + session["sessionId"]
         caps = session["capabilities"]
         version = caps["browserVersion"]
         adapter = caps["chrome"]["chromedriverVersion"].split()[0]
+        profile = Path(caps["chrome"]["userDataDir"]).resolve(strict=True)
         need(caps["browserName"] == "chrome" and caps["acceptInsecureCerts"] is False
              and all(re.fullmatch(r"\d+(?:\.\d+){3}", x) for x in (version, adapter))
-             and version.split(".")[0] == adapter.split(".")[0], "UNMATCHED_BROWSER_DRIVER")
-        report.update(chrome=version, chromedriver=adapter, transport="W3C_HEADLESS")
+             and version.split(".")[:3] == adapter.split(".")[:3]
+             and (not observed_version or adapter == observed_version),
+             "UNMATCHED_BROWSER_DRIVER")
+        need(profile.is_relative_to(profile_parent) and profile != profile_parent, "PROFILE_OUTSIDE_FIXTURE")
+        report.update(chrome=version, chromedriver=adapter, transport="W3C_HEADLESS",
+                      profile="PRIVATE_DRIVER_TEMP_AND_INITIAL_BLANK")
         yield browser
     finally:
+        deleted = False
+        if browser is not None and browser.prefix:
+            try:
+                browser.call("DELETE", "", timeout=5)
+                deleted = True
+            except (Held, OSError, ValueError):
+                pass
         try:
-            if browser is not None and browser.prefix:
-                browser.call("DELETE", "")
-        finally:
-            stop_child(child)
+            tree_clean = stop_child(child)
+        except (OSError, subprocess.TimeoutExpired):
+            tree_clean = False
+        report["driver_cleanup"] = ("SESSION_DELETED_TREE_STOPPED" if deleted else "TREE_STOPPED") \
+            if tree_clean else "HOLD"
 
 
 @contextmanager
 def workspace(launch, cwd):
     cwd.mkdir()
     child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace"],
-                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, bufsize=0,
                              stderr=subprocess.DEVNULL, cwd=cwd,
                              env={k:v for k,v in os.environ.items() if k.upper() in RUNTIME})
     try:
@@ -198,7 +279,7 @@ def workspace(launch, cwd):
              and re.fullmatch(r"PAIR [0-9a-f]{16}", pairing), "LAUNCH_PROTOCOL")
         yield child, url, pairing[5:]
     finally:
-        stop_child(child)
+        need(stop_child(child), "WORKSPACE_TREE_CLEANUP")
 
 
 def denied(url, token):
@@ -392,6 +473,7 @@ def main(stage, scratch, commit, pin, report):
         frozen = stamp(root/"A")
         visit(visual,stage,root/"B","B",modules,report)
         need(stamp(root/"A") == frozen, "A_MODIFIED")
+    need(report["driver_cleanup"] != "HOLD", "DRIVER_TREE_CLEANUP")
     need(original == stamp(stage), "INSTALL_MODIFIED")
     report.update(status="INSTALLED_W12_BROWSER_PREVIEW_PASS",phase="COMPLETE")
 

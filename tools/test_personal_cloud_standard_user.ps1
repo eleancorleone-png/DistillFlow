@@ -338,8 +338,21 @@ finally {
         catch { $cleanup.Add('temporary-account') }
     }
     if ($fixtureCreated) {
-        try { [IO.Directory]::Delete($root, $true) }
-        catch { $cleanup.Add('temporary-fixture-directory') }
+        try {
+            # Let a terminated fixture-only Chrome tree release its handles.
+            # Keep the native no-reparse-traversal delete and never accept a
+            # cleanup failure as a standard-user witness pass.
+            $attempts = if ($WorkspacePreview) { 6 } else { 1 }
+            for ($i = 1; $i -le $attempts; $i++) {
+                try {
+                    [IO.Directory]::Delete($root, $true)
+                    break
+                } catch [IO.IOException] {
+                    if ($i -eq $attempts) { throw }
+                    Start-Sleep -Milliseconds 400
+                }
+            }
+        } catch { $cleanup.Add('temporary-fixture-directory') }
     }
     [Array]::Clear($bytes, 0, $bytes.Length)
     $rng.Dispose()
