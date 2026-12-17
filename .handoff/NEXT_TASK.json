@@ -33,7 +33,7 @@
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
   },
-  "recommended_next": "047 固定首任务已通过；048 按 V1 真实能力缺口独立拟稿，不计原机/正式完成，041 保持 HOLD。",
+  "recommended_next": "048 经独立复审：物化同项目固定暂停记录的受限恢复副本，不派发、不恢复权限、041 不重开。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -398,9 +398,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/integration-receipt.json",
+    "task_id": "DF6-W02-W09-INSTALLED-RESTRICTED-SUSPENSION-RECOVERY-048",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/continuation-receipt.json",
+    "product_base": "0cbdc3c75fd313bdb10bb5f76fe35a19818408da",
+    "tool_branch": "work/w02-w09-installed-restricted-suspension-recovery-048",
+    "scope": "fixed public suspended W09 task W02 atomic no-overwrite recovery to restricted same-project read-only copy under same live fixture authority; no handoff restart, dispatch or persistent authority; retain 041",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -418,9 +422,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/integration-receipt.json",
+    "task_id": "DF6-W02-W09-INSTALLED-RESTRICTED-SUSPENSION-RECOVERY-048",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/continuation-receipt.json",
+    "product_base": "0cbdc3c75fd313bdb10bb5f76fe35a19818408da",
+    "tool_branch": "work/w02-w09-installed-restricted-suspension-recovery-048",
+    "scope": "fixed public suspended W09 task W02 atomic no-overwrite recovery to restricted same-project read-only copy under same live fixture authority; no handoff restart, dispatch or persistent authority; retain 041",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
