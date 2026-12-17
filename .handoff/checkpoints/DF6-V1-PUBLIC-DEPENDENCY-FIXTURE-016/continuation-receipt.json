@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
+  "next_task": "DF6-W13-SELECTED-PRIOR-FIXTURE-ADVICE-017",
+  "engineering_archive": "5bfa48eb6f5bb097035aba818489f9de3eea4fa5",
+  "product_base": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_READY_SUBJECT_TO_FIXED_READBACK_AND_OWNER",
+  "seats": {
+    "draft": "same independent 016 Clause A scorer, bound draft after fixed engineering readback",
+    "review": "new independent C reviewer, did not implement or score 016",
+    "requested_model": "GPT-6.3 Astra High"
+  },
+  "substantive_revisions": [
+    "old independently retained pin checked against prior intent rebuilt from same validated inputs; not a self-reported outcome or credential",
+    "new transaction path positively observed absent without staging/reservation",
+    "exact fixed observation schema and values beyond W07 status aggregate",
+    "opt-in exposes only advisory allowlist or generic HOLD, no approval, effects or fallback"
+  ],
+  "limits": [
+    "same trusted private current root; not independent source, storage anti-rollback or worker attestation",
+    "13.observe bounded synthetic only; 014 HOLD pin acquisition lacks independent trusted path and is deferred, no new stores or authority"
+  ]
+}
