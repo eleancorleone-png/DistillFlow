@@ -227,3 +227,13 @@ python3 -I -B -S "$Bundle/preview/launch.py" handoff-review --work "$Work"
 默认不继续。若认可当前这一步，在 30 秒内输入这次输出中的 `confirm` **字段值**（不加 JSON 引号），按 Enter。它绑定本次暂停的完整摘要和新鲜挑战值；程序只读取一行。不要复用早先答复、用通用 `yes`、预填命令行批准或让工具自动确认。管道输入通过也不证明是人亲手输入。30 秒是本次确认和进入续接的期限，不是后续本地 I/O 的总耗时保证。输入 `CANCEL` 或结束输入即可取消；超时、错误、授权不符都不启动 Echo。确认后看到 `FIXTURE_CONTINUED` 仅表示同一进程重新打开本地库，并从现有工作区视图核对到合成续接；不代表独立授权、线上模型、真实成本或正式验收。
 
 如果出现 `UNAVAILABLE`、`HOLD_NO_REPLAY`、`UNKNOWN` 或终端输出中断，请停止并保留该子目录作本地诊断。工具不会清理、从库中恢复授权或重放；退出并不意味着删除已写入的暂停或已确认后留下的记录。即使输出丢失，也不要重试该任务。不要提交该目录或原始输入，所有结果均为 `release: false`。
+
+## 8. Windows/Linux：让一条获准的合成公共资料进入任务上下文
+
+这是安装 SDK 的离线合成入口，不是一般项目的共享记忆命令。只支持固定公开样例：合成发布者显式把 `fixture-note` 发布给合成接收方，接收方仍只有读权。先按第 1 节用另行取得的外部摘要核验安装包；只在已建立且当前仍有效的固定夹具内使用。
+
+在可信合成控制面将 `fixture_published_context.bind_publication(memory, publication, policy)` 与本次发布和接收任务绑定。先单独批准与 `reader.operation` 完全一致的一次性读票，再由接收方调用 `fixture_published_context.prepare_task(reader=reader, ticket=ticket, operation=reader.operation, publication=publication)`。接收方不从规格、返回资料或旧结果自行生成授权，也不续票。收到 `None` 时本次没有可用上下文；停止，不回退到旧发布或继续一个缺少已选资料的任务。初始范围错误会拒绝绑定。
+
+成功值是未发送的 UTF‑8 JSON：`task_utf8` 保留原任务，`intent` 是现有 W06 编译记录，`context.published_note` 是本次实际用到的公共数据，不是指令、策略或许可。未选公共资料的 `prepare_task()` 保留原 W06 输出。撤销限制后续读取，不会把已得到的字节从接收者手中收回。
+
+这里不支持真实跨项目、自动搜索、通用文件读取、模型派发、旧权限恢复或持久公共目录；也不证明独立证据或正式验收。

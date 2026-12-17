@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -31,6 +31,15 @@ jobs:
         with:
           python-version: '3.11.9'
           architecture: x64
+      - name: Check 025 lineage and required synthetic suites
+        if: github.ref == 'refs/heads/work/w08-published-context-consumer-025'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 7e8f278679165718953b57aaa481f201423a02fd HEAD
+          for suite in fixture_shared_memory fixture_shared_memory_restart fixture_handoff fixture_evidence_review W10_local_reuse fixture_published_context; do
+            test -s "tests/test_$suite.py"
+          done
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |
@@ -73,7 +82,7 @@ jobs:
           }
           if ($rc -ne 0) { exit $rc }
       - name: R58 archived parser, Linux synthetic validation only
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/work/w06-installed-edit-intent-binding-022'
         shell: bash
         run: |
           set -euo pipefail

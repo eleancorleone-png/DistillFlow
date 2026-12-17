@@ -1,0 +1,134 @@
+"""Focused fault paths for the single live binding, not real authorization."""
+from dataclasses import replace
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from distillflow import control, fixture_published_context as pc, intent, turn_reuse
+from distillflow.contracts import Command
+from distillflow.fixture_shared_memory import FixtureSharedMemory, PublicationDenied
+from distillflow.state import FixtureAuthority, Session, State, digest
+
+
+class PublishedContext(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.a = FixtureAuthority()
+        self.p = Session("fixture-alice", "fixture-p1")
+        self.q = Session("fixture-bob", "fixture-p2")
+        self.a.set_grant(self.p, read=True, write=True, export=True, backup=True)
+        self.a.set_grant(self.q, read=True)
+        self.db = State(Path(tmp.name) / "live.db", self.a, create=True)
+        self.addCleanup(self.db.close)
+        self.db.create_project(self.p)
+        self.raw = b"public synthetic memory"
+        self.memory = FixtureSharedMemory(self.db, publisher=self.p)
+        self.put("fixture-note")
+        self.pub = self.publish(0)
+        self.policy = control.FixturePolicy(self.a)
+        self.policy.set_task(self.q, pc.TASK_ID, 1)
+        self.reader = pc.bind_publication(self.memory, self.pub, self.policy)
+
+    def put(self, key):
+        self.db.submit(self.p, Command(
+            "1", key, self.p.principal_id, self.p.project_id, str(self.db.revision(self.p)),
+            "put_artifact", dict(id=key, bytes_hex=self.raw.hex(), content_type="text/plain",
+                                 source="fixture-w08", retention_class="synthetic_exportable")))
+
+    def publish(self, epoch):
+        return self.memory.publish(
+            self.p, artifact_id="fixture-note", source_sha256=digest(self.raw),
+            recipient=self.q, purpose="fixture-review", expected_epoch=epoch)
+
+    def approve(self):
+        return self.policy.approve(self.reader.operation, owner_scope_ref="fixture-review")
+
+    def use(self, ticket, reader=None):
+        reader = reader or self.reader
+        return pc.prepare_task(reader=reader, ticket=ticket, operation=reader.operation,
+                               publication=self.pub)
+
+    def test_baseline_is_not_a_fallback(self):
+        original = intent.Source.capture(pc.TASK_ID, pc.TASK_BYTES)
+        self.assertEqual(pc.prepare_task(), intent.render_intent(original, representation="json").payload)
+        for key in ("reader", "ticket", "operation", "publication"):
+            self.assertIsNone(pc.prepare_task(**{key: None}))
+        self.assertIsNone(pc.prepare_task(reader=self.reader))
+
+    def test_reader_cannot_be_constructed_or_replaced_with_a_callback(self):
+        def forged(*args):
+            return b"unapproved"
+
+        with self.assertRaises(TypeError):
+            type(self.reader)(self.reader.operation, forged)
+        with self.assertRaises(ValueError):
+            replace(self.reader, _prepare=forged)
+        with self.assertRaises(AttributeError):
+            self.reader._prepare = forged
+        self.assertIsNone(self.use(object()))
+        self.assertIsInstance(self.use(self.approve()), bytes)
+
+    def test_distinct_controller_bindings_do_not_share_read_approval(self):
+        second = pc.bind_publication(self.memory, self.pub, self.policy)
+        self.assertNotEqual(second.operation.binding(), self.reader.operation.binding())
+        token = self.approve()
+        self.assertIsNone(self.use(token, second))
+        self.assertIsInstance(self.use(token), bytes)
+        self.assertIsNone(self.use(token))
+
+    def test_an_overprivileged_recipient_is_not_this_fixture(self):
+        epoch = self.memory.revoke(self.p, artifact_id="fixture-note", expected_epoch=1)
+        self.a.set_grant(self.q, read=True, write=True)
+        other = self.publish(epoch)
+        with self.assertRaises(PublicationDenied):
+            pc.bind_publication(self.memory, other, self.policy)
+
+    def test_ticket_expires_during_render_even_without_an_acl_change(self):
+        now = [100.0]
+        render = intent.render_intent
+
+        def slow(*args, **kwargs):
+            now[0] += 61
+            return render(*args, **kwargs)
+
+        with patch.object(control, "monotonic", side_effect=lambda: now[0]):
+            token = self.approve()
+            with patch.object(intent, "render_intent", side_effect=slow) as observed:
+                self.assertIsNone(self.use(token))
+            observed.assert_called_once()
+            self.assertIsNone(self.use(token))
+
+    def test_reentrant_publisher_change_invalidates_snapshot(self):
+        render = intent.render_intent
+
+        def change(*args, **kwargs):
+            self.put("fixture-another")
+            return render(*args, **kwargs)
+
+        with patch.object(intent, "render_intent", side_effect=change):
+            self.assertIsNone(self.use(self.approve()))
+        self.assertEqual(self.db.revision(self.p), 2)
+        self.assertIsNone(self.use(self.approve()))
+
+    def test_plausible_return_without_loading_does_not_authorize(self):
+        fake = turn_reuse.Slice("fixture-note", 0, len(self.raw), self.raw, 0, len(self.raw))
+        with patch.object(turn_reuse.TurnStore, "read", return_value=(fake,)) as observed:
+            self.assertIsNone(self.use(self.approve()))
+        observed.assert_called_once()
+
+    def test_loaded_range_must_match_its_origin_exactly(self):
+        read = turn_reuse.TurnStore.read
+        for change in (dict(start=False), dict(end=22), dict(label="fixture-other"),
+                       dict(data=b"X" * 23), dict(reused_bytes=1, loaded_bytes=22)):
+            seen = []
+
+            def alter(*args, **kwargs):
+                part, = read(*args, **kwargs)
+                seen.append(part.label)
+                return (replace(part, **change),)
+
+            with self.subTest(change=change), patch.object(turn_reuse.TurnStore, "read", alter):
+                self.assertIsNone(self.use(self.approve()))
+                self.assertEqual(seen, ["fixture-note"])
