@@ -235,7 +235,7 @@ if action == "handoff-restore-preview":
             raise SystemExit(selected.restore_main(args[0], installed_root=root,
                                                   recheck=recheck_recovery_scope))
     except (OSError, ValueError, TypeError, AttributeError):
-        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
+        print('{"status":"HOLD","reason":"TARGET_DIRECTORY_RECHECK","dispatch":false,"release":false,"execution_eligible":false}')
         raise SystemExit(2)
 if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
@@ -614,7 +614,7 @@ def _recovery_launch(raw):
                  "handoff-restore-preview", raw[2], pin], cwd=raw[2],
                 stdin=None, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, AttributeError):
-        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
+        print('{"status":"HOLD","reason":"TARGET_DIRECTORY_SELECTION","dispatch":false,"release":false,"execution_eligible":false}')
         return 2
 
 

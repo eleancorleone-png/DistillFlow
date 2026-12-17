@@ -134,7 +134,14 @@ def execute(launch, cwd, area, label, old=None):
         with ThreadPoolExecutor(1) as pool:
             try:
                 first = output_json(pool.submit(child.stdout.readline).result(timeout=20), "FIRST_LINE")
-                need(first.get("status") == "CONFIRM", "PROMPT_" + label)
+                if first.get("status") != "CONFIRM":
+                    stage = first.get("reason")
+                    if stage not in {"TARGET_DIRECTORY_SELECTION", "TARGET_DIRECTORY_RECHECK",
+                                     "LOCAL_STAGING", "SOURCE_SETUP", "FIXED_CHECKPOINT",
+                                     "SOURCE_IDENTITY", "RESTRICTED_PREVIEW", "CONFIRM_DISPLAY",
+                                     "RECOVERY_UNAVAILABLE"}:
+                        stage = "UNCLASSIFIED"
+                    need(False, "PROMPT_" + label + "_" + stage)
                 positive_fields(first)
                 need(not any(str(p).encode() in canonical(first) for p in (area, cwd, launch.parent)),
                      "PROMPT_ABSOLUTE_PATH_NOT_EXPOSED")

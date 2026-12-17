@@ -352,7 +352,9 @@ def _restore_work(raw, installed_root):
     return work
 
 
-def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line):
+def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line,
+                 mark=lambda _: None):
+    mark("SOURCE_SETUP")
     oracle = FixtureAuthority()
     actor = Session("fixture-owner", "fixture-w09")
     source, target = work / _RESTORE_SOURCE, work / _RESTORE_COPY
@@ -377,10 +379,13 @@ def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line):
         _restore_need(_progress(initial, actor, selection) == suspended)
         oracle.set_grant(actor, read=True, backup=True)
         package = initial.backup_project(actor)
+    mark("FIXED_CHECKPOINT")
     _restore_checkpoint(package, actor, stage_pin, creation_epoch)
+    mark("SOURCE_IDENTITY")
     _restore_target(work, target)
     source_pin = _restore_file_pin(source)
     work_identity = work.lstat()
+    mark("RESTRICTED_PREVIEW")
     backup_pin = digest(canonical(package))
     preview = recovery.preview_backup(package, oracle, actor, expected_digest=backup_pin)
     _restore_need(preview.decision.state == "read_only_pending_reconciliation")
@@ -395,6 +400,7 @@ def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line):
                                 work_identity.st_ino, source_pin, epoch, deadline,
                                 _fresh_challenge()]))
     confirm = "CONFIRM RESTRICTED_RECOVERY " + binding
+    mark("CONFIRM_DISPLAY")
     emit(dict(public, status="CONFIRM", confirm=confirm, timeout_seconds=_INPUT_SECONDS,
               cancel="CANCEL"))
     try:
@@ -439,10 +445,14 @@ def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line):
 
 
 def restore_main(raw, *, installed_root, recheck):
+    phase = "LOCAL_STAGING"
+    def mark(value):
+        nonlocal phase
+        phase = value
     try:
-        result = _run_restore(_restore_work(raw, installed_root), recheck=recheck)
+        result = _run_restore(_restore_work(raw, installed_root), recheck=recheck, mark=mark)
     except (Exception, KeyboardInterrupt):
-        result = dict(_RESTORE_BASE, status="HOLD", reason="RECOVERY_UNAVAILABLE")
+        result = dict(_RESTORE_BASE, status="HOLD", reason=phase)
     try:
         _emit(result)
     except (OSError, ValueError):
