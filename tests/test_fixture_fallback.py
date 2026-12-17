@@ -12,7 +12,7 @@ from distillflow.state import FixtureAuthority, Session, State, StateError
 
 
 class BoundedFallback(TestCase):
-    def exercise(self, *, cancel=False):
+    def exercise(self, *, cancel=False, fail_output=False):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name).resolve() / "fixture.sqlite"
@@ -23,10 +23,17 @@ class BoundedFallback(TestCase):
         def answer(timeout):
             return b"CANCEL" if cancel else self.output[-1]["confirm"].encode("ascii")
 
+        def emit(row):
+            self.output.append(row)
+            if fail_output and row["status"] == "RETAINED_RESULT_VERIFIED":
+                raise BrokenPipeError("terminal output unavailable")
+
         with patch.object(fb.ui, "_new_store", return_value=self.path), \
                 patch.object(fb, "FixtureAuthority", return_value=self.authority), \
                 patch.object(fb.ui, "_read_line", side_effect=answer), \
-                patch.object(fb.ui, "_emit", side_effect=self.output.append):
+                patch.object(fb.ui, "_emit", side_effect=emit):
+            if fail_output:
+                return fb.ui.main(["--work", "unused", "--fallback"], installed_root=folder.name)
             return fb.run(None, None)
 
     def rows(self):
@@ -135,3 +142,153 @@ class BoundedFallback(TestCase):
             with self.subTest(case=case), patch.object(SyntheticRoute, "fallback", changed):
                 self.assertEqual(self.exercise()["status"], "HOLD_NO_REPLAY")
                 self.assertEqual(list(self.rows())[-1], "alternate-claim")
+
+    def test_exact_submit_outcome_is_separate_and_does_not_retry(self):
+        submit, fallback = State.submit, SyntheticRoute.fallback
+
+        def save(db, actor, cmd, **kwargs):
+            if not cmd.command_id.endswith(":result"):
+                return submit(db, actor, cmd, **kwargs)
+            attempts.append(cmd.command_id)
+            if case == "before":
+                raise OSError("unconfirmed")
+            ack = submit(db, actor, cmd, **kwargs)
+            if case == "after":
+                raise OSError("unconfirmed")
+            if case == "bad_ack":
+                return dict(ack, revision=5)
+            if case == "interrupted":
+                raise KeyboardInterrupt()
+            if case == "other_error":
+                raise RuntimeError("unconfirmed")
+            if case == "conflict":
+                raise StateError("command_conflict")
+            return ack
+
+        for case in ("normal", "before", "after", "bad_ack", "interrupted", "other_error", "conflict"):
+            attempts = []
+            with self.subTest(case=case), patch.object(State, "submit", save), \
+                    patch.object(SyntheticRoute, "fallback", autospec=True, side_effect=fallback) as call:
+                expected = {"normal": ("FIXTURE_CONTINUED", "CONFIRMED_SYNTHETIC_FALLBACK"),
+                            "after": ("RETAINED_RESULT_VERIFIED", "ACK_UNCONFIRMED_NO_REPLAY")}
+                status, reason = expected.get(case, ("UNKNOWN", "CONTINUATION_UNCONFIRMED"))
+                self.assertEqual(self.exercise(), dict(status=status, reason=reason,
+                                                       synthetic_only=True, release=False))
+                self.assertEqual(len(attempts), 1)
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual("result" in self.rows(), case != "before")
+
+    def test_retained_proof_requires_frozen_preimage_and_both_exact_rows(self):
+        submit = State.submit
+
+        def save(db, actor, cmd, **kwargs):
+            if not cmd.command_id.endswith(":result"):
+                return submit(db, actor, cmd, **kwargs)
+            if case == "linked_data":
+                # A linked Command body could otherwise change the expected
+                # result and the persisted command/history pair together.
+                cmd.payload["body"]["result_sha256"] = "0" * 64
+            submit(db, actor, cmd, **kwargs)
+            if case == "hash":
+                db._db.execute("UPDATE command SET request_hash=? WHERE id=?", ("0" * 64, cmd.command_id))
+            if case == "receipt":
+                db._db.execute("UPDATE command SET result=? WHERE id=?", (b"{}", cmd.command_id))
+            if case == "history":
+                db._db.execute("UPDATE record SET body=? WHERE id=?", (b"{}", cmd.command_id))
+            if case == "primary_missing":
+                db._db.execute("DELETE FROM command WHERE id=?", (legacy._key(fb._TASK, "claim"),))
+            if case == "water":
+                db.authority._high_water -= 1
+            if case == "transaction":
+                db._db.execute("BEGIN")
+            raise OSError("unconfirmed")
+
+        for case in ("linked_data", "hash", "receipt", "history", "primary_missing", "water", "transaction"):
+            with self.subTest(case=case), patch.object(State, "submit", save):
+                self.assertEqual(self.exercise()["status"], "UNKNOWN")
+
+    def test_delivery_checks_alternate_window_not_spent_primary(self):
+        submit = State.submit
+
+        def save(db, actor, cmd, **kwargs):
+            nonlocal now
+            ack = submit(db, actor, cmd, **kwargs)
+            if cmd.command_id.endswith(":no-effect"):
+                now += 24_000
+            if cmd.command_id.endswith(":result"):
+                # Primary expires at 31s; alternate at 55s.
+                now = {"primary_expired": 31_000, "alternate_expired": 55_000, "rollback": 24_999}[case]
+                if missing:
+                    raise OSError("unconfirmed")
+            return ack
+
+        for missing in (False, True):
+            for case in ("primary_expired", "alternate_expired", "rollback"):
+                now = 1_000
+                with self.subTest(case=case, missing=missing), patch.object(State, "submit", save), \
+                        patch.object(fb, "_now", lambda: now):
+                    status = self.exercise()["status"]
+                    good = "RETAINED_RESULT_VERIFIED" if missing else "FIXTURE_CONTINUED"
+                    self.assertEqual(status, good if case == "primary_expired" else "UNKNOWN")
+                    self.assertEqual(len(self.rows()), 5)
+
+    def test_current_authority_and_route_required_until_terminal_close(self):
+        submit, read, close, fallback = State.submit, fb._read, State.close, SyntheticRoute.fallback
+
+        def record(route, *args, **kwargs):
+            routes.append(route)
+            return fallback(route, *args, **kwargs)
+
+        def save(db, actor, cmd, **kwargs):
+            ack = submit(db, actor, cmd, **kwargs)
+            if cmd.command_id.endswith(":result") and missing:
+                raise OSError("unconfirmed")
+            return ack
+
+        def checked(db, actor, records, request, pin):
+            rows = read(db, actor, records, request, pin)
+            if "result" in rows:
+                final_reads.append(db)
+                if case == "revoked":
+                    db.authority.set_grant(actor, read=False, write=False)
+                if case == "new_epoch":
+                    db.authority.set_grant(actor, read=True, write=True)
+                if case == "route":
+                    routes[0]._fallback = None
+                if case == "endpoint":
+                    routes[0]._registry.clear()
+                if case == "interruption":
+                    raise KeyboardInterrupt()
+            return rows
+
+        def closing_store(db):
+            close(db)
+            if final_reads and final_reads[-1] is db and case == "close_failure":
+                raise OSError("unconfirmed")
+
+        for missing in (False, True):
+            for case in ("revoked", "new_epoch", "route", "endpoint", "interruption", "close_failure"):
+                routes, final_reads = [], []
+                with self.subTest(case=case, missing=missing), patch.object(State, "submit", save), \
+                        patch.object(fb, "_read", checked), patch.object(State, "close", closing_store), \
+                        patch.object(SyntheticRoute, "fallback", record):
+                    self.assertEqual(self.exercise()["status"], "UNKNOWN")
+                    self.assertEqual((len(routes), len(final_reads)), (1, 1))
+
+    def test_failed_terminal_write_is_not_retried(self):
+        submit = State.submit
+        attempts = []
+
+        def save(db, actor, cmd, **kwargs):
+            ack = submit(db, actor, cmd, **kwargs)
+            if cmd.command_id.endswith(":result"):
+                attempts.append(cmd.command_id)
+                raise OSError("unconfirmed")
+            return ack
+
+        with patch.object(State, "submit", save):
+            self.assertEqual(self.exercise(fail_output=True), 2)
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual([row["status"] for row in self.output],
+                         ["SUSPENDED", "PRIMARY_REVIEW", "NO_EFFECT", "RETAINED_RESULT_VERIFIED"])
+        self.assertEqual(len(self.rows()), 5)

@@ -564,6 +564,18 @@ def fallback_pipe(launch, root, case, prior=None):
     return alternate, final
 
 
+def _result_snapshot(work, count):
+    """Witness only: short-lived read-only connections to the fixed disposable sample."""
+    rows = history(work, count)
+    with closing(sqlite3.connect((work / DB).as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+        revision, = db.execute("SELECT revision FROM project WHERE id=?", (PROJECT,)).fetchone()
+        water, = db.execute("SELECT write_seq FROM instance").fetchone()
+        commands = db.execute("SELECT id, request_hash, hex(result) FROM command "
+                              "WHERE project=? AND principal=? ORDER BY id", (PROJECT, OWNER)).fetchall()
+        need(revision == count + 1 and len(commands) == revision, "REVIEW_RESULT_REVISION")
+    return dict(revision=revision, write_seq=water, logical_sha256=pin(wire([rows, commands])))
+
+
 def observed_fallback(installed, root, case):
     """Separate installed module run. Observe actual W05 results; never replace a successful call."""
     # Loaded by direct_cases above from the verified install, not the checkout.
@@ -577,6 +589,13 @@ def observed_fallback(installed, root, case):
     primary, alternate = channels.SyntheticRoute.evaluate, channels.SyntheticRoute.fallback
     evaluate, echo = channels.SyntheticEndpoint._evaluate, channels.EchoFixture.echo
     emitted, reads, calls, endpoints, echoes, injections = [], [], [], [], [], []
+    submissions, result_boundary, result_attempts = [], [], []
+    post_loss = ("lost_ack", "lost_expired", "lost_revoked")
+    expired = ("late", "result_expired", "lost_expired")
+    failed_before_submit = case == "before_commit"
+    reached = case not in ("late", "revoked", "interrupt")
+    retained = reached and not failed_before_submit
+    loss = "synthetic lost result acknowledgment"
 
     def read(wait):
         need(0 < wait <= 30 and len(reads) <= 1, "REVIEW_FALLBACK_WAIT")
@@ -622,6 +641,14 @@ def observed_fallback(installed, root, case):
         return echo(self, *a, **kw)
 
     def committed(store, actor, command, **kwargs):
+        submissions.append(command.command_id)
+        final = command.command_id.endswith(":result")
+        if final:
+            result_attempts.append((kwargs.get("_require_insert"), kwargs.get("fault")))
+            if failed_before_submit:
+                result_boundary.append(_result_snapshot(work, 4))
+                injections.append(case)
+                raise OSError(loss)
         out = submit(store, actor, command, **kwargs)
         if command.command_id.endswith(":alternate-claim") and case in ("late", "revoked", "interrupt"):
             injections.append(case)
@@ -629,15 +656,23 @@ def observed_fallback(installed, root, case):
                 store.authority.set_grant(actor, read=False, write=False)
             if case == "interrupt":
                 raise OSError("synthetic interruption after committed claim")
-        if command.command_id.endswith(":result") and case == "lost_ack":
-            injections.append(case)
-            raise OSError("synthetic lost result acknowledgment")
+        if final:
+            # Observe the actual commit before possible loss. Never fabricate a success.
+            result_boundary.append(_result_snapshot(work, 5))
+            if case != "success":
+                injections.append(case)
+            if case in ("result_revoked", "lost_revoked"):
+                store.authority.set_grant(actor, read=False, write=False)
+            if case in post_loss:
+                raise OSError(loss)
+            if case == "wrong_ack":
+                return dict(out, revision=out["revision"] + 1)
         return out
 
     with ExitStack() as scope:
         for obj, name, fn in (
             (ui, "_emit", lambda row: emitted.append(dict(row))), (ui, "_read_line", read),
-            (ui, "_now", lambda: clock() + (3600 if injections == ["late"] else 0)),
+            (ui, "_now", lambda: clock() + (3600 if injections and case in expired else 0)),
             (state.State, "submit", committed),
             (channels.SyntheticRoute, "evaluate", lambda s, *a, **kw: invoke(s, primary, *a, **kw)),
             (channels.SyntheticRoute, "fallback", lambda s, *a, **kw: invoke(s, alternate, *a, **kw)),
@@ -645,7 +680,17 @@ def observed_fallback(installed, root, case):
         ):
             scope.enter_context(patch.object(obj, name, new=fn))
         rc = ui.main(["--work", str(work), "--fallback"], installed_root=installed)
-    reached = case in ("success", "lost_ack")
+    expected = [ARTIFACT] + [f"w09-fixture:{F_TASK}:{phase}" for phase in F_STEPS[:5 if reached else 4]]
+    need(submissions == expected and len(result_boundary) == int(reached)
+         and result_attempts == ([(True, None)] if reached else []), "REVIEW_RESULT_SUBMIT_SEQUENCE")
+    boundary = {}
+    if reached:
+        after = _result_snapshot(work, 5 if retained else 4)
+        before = result_boundary[0]
+        need(before == after, "REVIEW_RESULT_CHANGED_WHILE_RECONCILING")
+        boundary = dict(submit_calls=len(result_attempts), revision=[before["revision"], after["revision"]],
+                        write_seq=[before["write_seq"], after["write_seq"]],
+                        logical_sha256=[before["logical_sha256"], after["logical_sha256"]])
     n = 2 if reached else 1
     need(len(reads) == 2 and len(emitted) == 4 and injections == ([] if case == "success" else [case])
          and [c[1:4] for c in calls] == [(0, 1, F_PRIMARY), (1, 2, F_ALT)][:n]
@@ -653,12 +698,12 @@ def observed_fallback(installed, root, case):
              (F_PRIMARY, True, "unavailable_before_effect"), (F_ALT, True, "echo")][:n]
          and echoes == ([2] if reached else []), "REVIEW_FALLBACK_CALL_COUNTS")
     route = calls[0][0]
-    rows = history(work, 5 if reached else 4)
+    rows = history(work, 5 if retained else 4)
     first, second = route._initial, route._fallback
     need(first.receipt.result is None and first.receipt.outcome == "no_effect"
          and first.receipt.attempt_cost_units == 0 and asdict(first.receipt.error) == rows["no-effect"]["error"]
          and (second is not None) == reached, "REVIEW_FALLBACK_PRIMARY")
-    for item, phase, claim in ((first, "no-effect", "claim"), (second, "result", "alternate-claim"))[:n]:
+    for item, phase, claim in ((first, "no-effect", "claim"), (second, "result", "alternate-claim"))[:1 + int(retained)]:
         receipt, approval = item.receipt, item.decision.approval
         need(pin(wire(asdict(item))) == rows[phase]["evaluation_sha256"]
              and receipt.receipt_ref == rows[phase]["route_receipt"]
@@ -671,21 +716,31 @@ def observed_fallback(installed, root, case):
     if reached:
         need(second.receipt.result.text == route._request.fixture.text
              and second.receipt.result.fixture_id == F_TASK
-             and pin(second.receipt.result.text.encode("utf-8")) == rows["result"]["result_sha256"]
-             and asdict(second.fallback) == rows["result"]["fallback"], "REVIEW_FALLBACK_ECHO")
+             and second.receipt.request_binding == route._request.binding()
+             and pin(wire(asdict(second.decision.approval))) == rows["alternate-claim"]["approval_sha256"],
+             "REVIEW_FALLBACK_ECHO")
+    if retained:
+        need(pin(second.receipt.result.text.encode("utf-8")) == rows["result"]["result_sha256"]
+             and asdict(second.fallback) == rows["result"]["fallback"], "REVIEW_FALLBACK_RETAINED_ECHO")
     if case == "success":
         need(rc == 0, "REVIEW_FALLBACK_EXIT")
         expect_result(emitted[-1], "FIXTURE_CONTINUED", {"CONFIRMED_SYNTHETIC_FALLBACK"})
+    elif case == "lost_ack":
+        need(rc == 2, "REVIEW_RETAINED_MUST_NOT_EXIT_SUCCESS")
+        expect_result(emitted[-1], "RETAINED_RESULT_VERIFIED", {"ACK_UNCONFIRMED_NO_REPLAY"})
     else:
         need(rc == 2 and emitted[-1]["status"] in ("UNAVAILABLE", "HOLD_NO_REPLAY", "UNKNOWN")
              and emitted[-1]["release"] is False and emitted[-1]["synthetic_only"] is True,
              "REVIEW_FALLBACK_UNCERTAIN_SUCCESS")
-        if case == "lost_ack":
+        if reached:
             expect_result(emitted[-1], "UNKNOWN", {"CONTINUATION_UNCONFIRMED"})
-        if case in ("interrupt", "lost_ack"):
-            no_reopen(installed / "preview" / "launch.py", work, len(rows))
-    return dict(status=emitted[-1]["status"], primary_calls=len(calls[:1]),
-                alternate_calls=len(calls[1:]), echoes=len(echoes), result_rows=int("result" in rows))
+        elif case == "interrupt":
+            expect_result(emitted[-1], "HOLD_NO_REPLAY", {"CLAIM_RETAINED_NO_REPLAY"})
+    if case in ("interrupt", "lost_ack", "before_commit"):
+        no_reopen(installed / "preview" / "launch.py", work, len(rows))
+    return dict(status=emitted[-1]["status"], reason=emitted[-1]["reason"], exit_code=rc,
+                primary_calls=len(calls[:1]), alternate_calls=len(calls[1:]), echoes=len(echoes),
+                result_rows=int("result" in rows), result_boundary=boundary)
 
 
 def fallback_cases(installed, scratch):
@@ -700,8 +755,13 @@ def fallback_cases(installed, scratch):
                              cwd=root, input=b"CANCEL\n", capture_output=True, env=clean_environment(), timeout=12)
         need(bad.returncode != 0 and not unused.exists(), "REVIEW_FALLBACK_DUPLICATE_FLAG")
         counters = {case: observed_fallback(installed, root, case)
-                    for case in ("success", "late", "revoked", "interrupt", "lost_ack")}
+                    for case in ("success", "late", "revoked", "interrupt", "lost_ack",
+                                 "before_commit", "wrong_ack", "result_expired", "result_revoked",
+                                 "lost_expired", "lost_revoked")}
         return dict(status="INSTALLED_W09_BOUNDED_FALLBACK_PASS",
+                    result_readback="INSTALLED_W09_RETAINED_OUTCOME_033",
+                    result_boundary_scope="INSTALLED_MODULE_INJECTION_SAME_IO_ERROR_BEFORE_OR_AFTER_SUBMIT",
+                    comparison="FIXED_SYNTHETIC_LOGICAL_STATE_AT_BOUNDARY_AND_AFTER_RETURN_NOT_OS_TELEMETRY",
                     actual_pipe=["two_fresh_confirmations", "second_cancel", "first_again_denied",
                                  "prefilled_old_alternate_denied", "duplicate_flag_denied"],
                     actual_pipe_retained_phase_sha256={p: pin(wire(rows[p])) for p in F_STEPS},

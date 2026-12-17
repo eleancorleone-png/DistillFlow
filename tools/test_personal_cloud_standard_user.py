@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.28.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.29.0"
 
 
 def need(ok, code):
@@ -429,6 +429,9 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     observed = evidence["interactive_handoff_review"]
     need(not handoff_review.stderr and observed["candidate_commit"] == commit and observed["bundle_sha256"] == pin
          and observed["fallback"]["status"] == "INSTALLED_W09_BOUNDED_FALLBACK_PASS"
+         and observed["fallback"]["result_readback"] == "INSTALLED_W09_RETAINED_OUTCOME_033"
+         and observed["fallback"]["installed_module_counters_and_faults"]["lost_ack"]["status"]
+             == "RETAINED_RESULT_VERIFIED"
          and observed["fallback"]["release"] is False, "INSTALLED_FALLBACK_REVIEW")
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(

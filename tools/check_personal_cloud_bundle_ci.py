@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.28.0"
+LABEL = "distillflow-personal-cloud@0.29.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -297,6 +297,9 @@ finally:
     need(not interactive.stderr and observed["status"] == "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS"
          and observed["candidate_commit"] == os.environ["GITHUB_SHA"] and observed["bundle_sha256"] == pin
          and observed["fallback"]["status"] == "INSTALLED_W09_BOUNDED_FALLBACK_PASS"
+         and observed["fallback"]["result_readback"] == "INSTALLED_W09_RETAINED_OUTCOME_033"
+         and observed["fallback"]["installed_module_counters_and_faults"]["lost_ack"]["status"]
+             == "RETAINED_RESULT_VERIFIED"
          and observed["fallback"]["release"] is False,
          "Linux installed interactive handoff review did not pass")
     precise = run_python(TOOLS / "check_personal_cloud_w09_precise_history.py",

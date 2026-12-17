@@ -127,10 +127,18 @@ def _insert(store, actor, records, phase, body):
     revision = len(records) + 1
     command = Command("1", key, actor.principal_id, actor.project_id, str(revision),
                       "put_record", dict(category="history", id=key, body=body))
-    ack = store.submit(actor, command, _require_insert=True)
+    # Only loss of the final submit's return can enter retained-result review.
+    # A bad acknowledgement, a CAS conflict or any other failure cannot.
+    try:
+        ack = store.submit(actor, command, _require_insert=True)
+    except OSError as exc:
+        if phase != "result" or type(exc) is not OSError:
+            raise
+        return False
     _need(canonical(ack) == canonical(dict(authorization="synthetic_fixture_only",
                                           evidence_ref=key, revision=revision + 1)))
     records[phase] = body
+    return True
 
 
 def _read(store, actor, records, request, pin):
@@ -142,7 +150,7 @@ def _read(store, actor, records, request, pin):
     return exact
 
 
-def _consent(index, pin, request, endpoint, facts, expires, previous):
+def _consent(index, pin, request, endpoint, facts, expires, previous, sample):
     name = ("PRIMARY", "ALTERNATE")[index]
     operation = ("PRIMARY_ONLY", "ALTERNATE_ECHO_ONCE")[index]
     details = dict(alternate="/".join(_ALTERNATE), operation=operation, cost_units=0,
@@ -153,7 +161,7 @@ def _consent(index, pin, request, endpoint, facts, expires, previous):
         ui._emit(dict(details, status="PRIMARY_REVIEW"))
     challenge = ui._fresh_challenge()
     _need(type(challenge) is str and handoff.HASH.fullmatch(challenge) and challenge != previous)
-    start = _now()
+    start = sample()
     end = min(expires, start + ui._INPUT_SECONDS * 1000)
     if start >= end:
         raise TimeoutError()
@@ -166,16 +174,17 @@ def _consent(index, pin, request, endpoint, facts, expires, previous):
                       start=start, end=end, policy=_POLICY))
     confirm = f"CONFIRM {name} {scope} {challenge}"
     ui._emit(dict(prompt, confirm=confirm))
-    choice = ui._read_line((end - _now()) / 1000)
+    choice = ui._read_line((end - sample()) / 1000)
     if choice is None or choice == b"CANCEL":
         return None
     if type(choice) is not bytes or not hmac.compare_digest(choice, confirm.encode("ascii")):
         raise ValueError("CONFIRMATION_REJECTED")
-    if not start <= _now() < end:
+    if not start <= sample() < end:
         raise TimeoutError()
     approval = w05.RouteApproval("fixture:consent:" + scope, request.binding(),
                                  (endpoint.capability.binding(),), 0, start, end, _POLICY)
     return challenge, scope, approval
+
 
 def run(work, installed_root):
     actor = Session("fixture-owner", "fixture-w09")
@@ -217,34 +226,49 @@ def run(work, installed_root):
           and stage["alternate_model"] == alt.model_id)
     route = w05.SyntheticRoute(request, endpoints)
     previous = prior = facts = None
-    first_at = start
+    first_at = last_at = start
 
-    def current(store):
-        _read(store, actor, records, request, pin)
+    def sample():
+        nonlocal last_at
+        now = _now()
+        _need(type(now) is int and last_at <= now)
+        last_at = now
+        return now
+
+    def check_route(alternate):
         _need(route._request is request and route.POLICY_REVISION == _POLICY
               and _sha(plan) == stage["plan_sha256"] and route._initial is prior
-              and route._fallback is None and len(route._registry) == 2)
+              and route._fallback is alternate and len(route._registry) == 2)
         _need(_sha([asdict(ep) for ep in endpoints]) == endpoints_pin)
         for ep in endpoints:
             _need(route._registry.get(ep.capability.channel_id) is ep)
         if prior is not None:
             _need(_sha(asdict(prior)) == facts["evaluation_sha256"])
+
+    def check_state(store):
+        _need(store.authority is oracle and oracle.acl_revision == epoch
+              and not store._closed and not store._db.in_transaction
+              and oracle._lease is store._lease and oracle.permits(actor, "read")
+              and oracle.permits(actor, "write"))
         store._assert_writer()
         oracle.check_water(store._water())
-        _need(store.authority is oracle and oracle.acl_revision == epoch
-              and oracle.permits(actor, "read") and oracle.permits(actor, "write"))
-        at = _now()
+
+    def current(store):
+        _read(store, actor, records, request, pin)
+        check_route(None)
+        check_state(store)
+        at = sample()
         _need(first_at <= at < expires)
         return at
 
-    saving_result = False
+    finalizing = False
     try:
         for index, endpoint in enumerate(endpoints):
             with closing(ui._reopen(path, oracle)) as store, oracle._lock:
                 current(store)
             # Never wait for input with the store open or the authority locked.
             try:
-                accepted = _consent(index, pin, request, endpoint, facts, expires, previous)
+                accepted = _consent(index, pin, request, endpoint, facts, expires, previous, sample)
             except TimeoutError:
                 return ui._terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
             except (ValueError, OSError):
@@ -282,29 +306,73 @@ def run(work, installed_root):
                 observed = call(approval, at, channel_id=endpoint.capability.channel_id)
                 _need(observed is (route._fallback if index else route._initial))
                 _verify(observed, request, endpoints, approval, at, prior)
-                _need(at <= _now() < approval.expires_at and oracle.acl_revision == epoch
+                _need(at <= sample() < approval.expires_at and oracle.acl_revision == epoch
                       and _sha(asdict(approval)) == claim["approval_sha256"])
                 if index:
                     _need(route._initial is prior and _sha(asdict(prior)) == facts["evaluation_sha256"])
                 data = _retain(observed, claim, facts)
-                saving_result = bool(index)
-                _insert(store, actor, records, ("no-effect", "result")[index], data)
-            with closing(ui._reopen(path, oracle)) as after, oracle._lock:
-                verified = _read(after, actor, records, request, pin)
-                _need(oracle.acl_revision == epoch)
                 if not index:
+                    _insert(store, actor, records, "no-effect", data)
+                else:
+                    # Freeze independently of the mutable Command payload before
+                    # crossing the sole result write boundary. No retry or repair.
+                    finalizing = True
+                    check_state(store)
+                    frozen = canonical(dict(records, result=data))
+                    identity = (store.path, store.lineage, store.generation)
+                    water = store._water() + 1
+                    acknowledged = _insert(store, actor, records, "result", data)
+                    _need(type(acknowledged) is bool)
+                    check_state(store)
+                    _need(store._water() == water)
+            if not index:
+                with closing(ui._reopen(path, oracle)) as after, oracle._lock:
+                    verified = _read(after, actor, records, request, pin)
+                    _need(oracle.acl_revision == epoch)
                     prior, facts, first_at = observed, verified["no-effect"], at
+                    primary_approval = approval
+                continue
+
+            # One readback on both paths. The W02 exact reader checks each
+            # command/receipt beside its own history row (revisions 2..6).
+            with oracle._lock:
+                _need(store._closed and oracle._lease is None)
+                with closing(ui._reopen(path, oracle)) as after:
+                    check_state(after)
+                    _need((after.path, after.lineage, after.generation) == identity)
+                    expected = dict(records, result=data)
+                    _need(len(expected) == 5 and canonical(expected) == frozen)
+                    verified = _read(after, actor, expected, request, pin)
+                    _need(canonical(verified) == frozen and after._water() == water)
+                    check_state(after)
+
+                # A clean close is part of the gate. The primary's historical
+                # approval was spent at first_at; only the alternate must still
+                # be current. No fresh approval or provider call occurs here.
+                _need(after._closed and oracle._lease is None and oracle.is_active(*identity)
+                      and oracle.acl_revision == epoch and oracle.permits(actor, "read"))
+                oracle.check_water(water)
+                check_route(observed)
+                _verify(prior, request, endpoints, primary_approval, first_at)
+                _verify(observed, request, endpoints, approval, at, prior)
+                _need(_sha(asdict(primary_approval)) == verified["claim"]["approval_sha256"]
+                      and _sha(asdict(approval)) == verified["alternate-claim"]["approval_sha256"]
+                      and canonical(_retain(prior, verified["claim"], None)) == canonical(verified["no-effect"])
+                      and canonical(_retain(observed, verified["alternate-claim"], verified["no-effect"]))
+                      == canonical(verified["result"]))
+                _need(at <= sample() < approval.expires_at <= expires)
+                if not acknowledged:
+                    return ui._terminal("RETAINED_RESULT_VERIFIED", "ACK_UNCONFIRMED_NO_REPLAY")
+                return ui._terminal("FIXTURE_CONTINUED", "CONFIRMED_SYNTHETIC_FALLBACK")
     except (Exception, KeyboardInterrupt):
-        # A committed result may be readable even if its acknowledgement
-        # never reached this call. A probe is not permission or success.
-        try:
-            with closing(ui._reopen(path, oracle)) as after:
-                rows = after._w09_history_records(actor, _TASK, _fallback=True)
-                if saving_result and "result" in rows:
-                    _read(after, actor, dict(records, result=data), request, pin)
-                if not saving_result and "claim" in rows and "result" not in rows:
-                    return ui._terminal("HOLD_NO_REPLAY", "CLAIM_RETAINED_NO_REPLAY")
-        except (Exception, KeyboardInterrupt):
-            pass
-        return ui._terminal("UNKNOWN", "CONTINUATION_UNCONFIRMED")
-    return ui._terminal("FIXTURE_CONTINUED", "CONFIRMED_SYNTHETIC_FALLBACK")
+        # An exception around readback, validation, close or output is not
+        # evidence of a committed result. Never attempt a second final read.
+        if not finalizing:
+            try:
+                with closing(ui._reopen(path, oracle)) as after:
+                    rows = after._w09_history_records(actor, _TASK, _fallback=True)
+                    if "claim" in rows and "result" not in rows:
+                        return ui._terminal("HOLD_NO_REPLAY", "CLAIM_RETAINED_NO_REPLAY")
+            except (Exception, KeyboardInterrupt):
+                pass
+    return ui._terminal("UNKNOWN", "CONTINUATION_UNCONFIRMED")
