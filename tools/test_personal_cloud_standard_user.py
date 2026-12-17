@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.18.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.19.0"
 
 
 def need(ok, code):
@@ -306,6 +306,35 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["edit_intent_failure_category"] = intent_reason
     evidence["edit_intent_clarification"] = reply(
         compare, "INSTALLED_EDIT_INTENT", "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS")
+    evidence["phase"] = "installed-edit-intent-binding-baseline"
+    previous_archive = inputs / "historical-intent-binding.zip"
+    binding_previous_pin = "17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999"
+    need(sha256(previous_archive.read_bytes()).hexdigest() == binding_previous_pin,
+         "HISTORICAL_BINDING_BUNDLE_PIN")
+    binding_previous_root = scratch / "historical-binding-workspace"
+    binding_previous_root.mkdir()
+    reply(python(install, "init-workspace", binding_previous_root, cwd=scratch),
+          "HISTORICAL_BINDING_INSTALLER_INIT", "WORKSPACE_READY")
+    binding_previous_label = "distillflow-personal-cloud@0.18.0"
+    binding_previous_receipt = reply(
+        python(install, "install", previous_archive, "--sha256", binding_previous_pin,
+               "--workspace", binding_previous_root, cwd=scratch),
+        "HISTORICAL_BINDING_INSTALLER_INSTALL", "FILES_INSTALLED_NOT_EXECUTED")
+    need(binding_previous_receipt["workspace_relative_path"] == binding_previous_label
+         and binding_previous_receipt["sha256"] == binding_previous_pin, "HISTORICAL_BINDING_INSTALL_UNEXPECTED")
+    evidence["phase"] = "installed-edit-intent-binding-comparison"
+    intent_binding = python(inputs / "tools" / "check_personal_cloud_intent_binding.py",
+                            installed, binding_previous_root / binding_previous_label,
+                            scratch, commit, pin, cwd=scratch)
+    if intent_binding.returncode != 0:
+        try:
+            binding_reason = json.loads(intent_binding.stdout)["reason"]
+        except (TypeError, KeyError, ValueError):
+            binding_reason = ""
+        if isinstance(binding_reason, str) and re.fullmatch(r"BOUND_INTENT_[A-Z_0-9]{3,68}", binding_reason):
+            evidence["edit_intent_binding_failure_category"] = binding_reason
+    evidence["edit_intent_binding"] = reply(
+        intent_binding, "INSTALLED_EDIT_INTENT_BINDING", "INSTALLED_W06_EDIT_INTENT_BINDING_PASS")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

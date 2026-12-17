@@ -4,6 +4,8 @@ Only existing R31 deliveries in an independently pinned R32 catalog. No source
 discovery, new FILE tasks, ledger initialization, patch application or execution.
 """
 import argparse
+from functools import partial
+from hmac import compare_digest
 from gettext import gettext
 import json
 import os
@@ -14,7 +16,10 @@ from ._ollama import _invalid, _unique, digest, require
 from .code_edit import CodeEdit
 from .context_evidence import reconcile_context
 from .deepseek import Budget, DeepSeek
-from .edit_intent_preflight import ClarificationRequired, check_task, report_clarification
+from .edit_intent_preflight import (
+    ClarificationRequired, EditIntentPinError, check_task, edit_intent_option_attempted,
+    edit_intent_sha256, report_clarification, report_edit_intent_hold, valid_edit_intent_pin,
+)
 from .file_personal import FileInstallation, FileMode, FilePersonal, _engine
 from .local_context import LocalContext, LocalEntry, LocalVersion, manifest_sha256
 from .python_selection import _validate_plan
@@ -55,12 +60,28 @@ def _catalog(args, *, accept=None):
     return spec, pin, entries, files
 
 
-def _preview_accept(spec, installation):
+def _require_new_intent_output(out):
+    # No following or opening the output. Refuse any existing leaf and any
+    # ambiguous error. The existing exclusive create remains the final guard.
+    try:
+        out.lstat()
+    except FileNotFoundError as exc:
+        if getattr(exc, "winerror", None) != 2:  # only Windows ERROR_FILE_NOT_FOUND
+            raise EditIntentPinError() from None
+    else:
+        raise EditIntentPinError()
+
+
+def _preview_accept(spec, installation, *, manifest_pin=None, expected_intent=None):
     # Reuse R36's static selection gate. Snapshot contents and actual
     # selected scope are still validated by the original downstream path.
     target, symbol = spec["target"], spec["symbol"]
     require(type(symbol) is str and symbol.isidentifier(), "EDIT_INPUT")
     _validate_plan(tuple(spec["files"]), ((target, symbol),), tuple(spec["required"]), spec["task"])
+    if expected_intent is not None:
+        if not valid_edit_intent_pin(expected_intent) or not compare_digest(
+                edit_intent_sha256(spec, manifest_pin), expected_intent):
+            raise EditIntentPinError()
     check_task(spec["task"])
     return True
 
@@ -99,7 +120,12 @@ def _run(args):
         # Validate the output pathname without creating or opening it. The
         # catalog verifies its own pinned scope before inspecting the task.
         out = _path(args.out, ".json", new=True)
-        spec, pin, entries, files = _catalog(args, accept=_preview_accept)
+        expected_intent = getattr(args, "expected_edit_intent_sha256", None)
+        if expected_intent is not None:
+            _require_new_intent_output(out)
+        accept = _preview_accept if expected_intent is None else partial(
+            _preview_accept, manifest_pin=args.manifest_sha256, expected_intent=expected_intent)
+        spec, pin, entries, files = _catalog(args, accept=accept)
     else:
         spec, pin, entries, files = _catalog(args)
         if args.action != "reconcile":
@@ -171,8 +197,18 @@ class _TrackPreviewValue(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+class _IntentArgParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise EditIntentPinError()
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    pin_attempted = edit_intent_option_attempted(raw)
+    if pin_attempted and any(token in ("-h", "--help") for token in raw):
+        return report_edit_intent_hold()
+    factory = _IntentArgParser if pin_attempted else argparse.ArgumentParser
+    parser = factory(description=__doc__, allow_abbrev=False)
     parser.add_argument("action", choices=("preview", "send", "reconcile"))
     parser.add_argument("--spec", required=True, action=_TrackPreviewValue,
                         help="absolute path to trusted JSON specification")
@@ -183,8 +219,16 @@ def main(argv=None):
     parser.add_argument("--ledger", help="existing current R34 campaign .sqlite3")
     parser.add_argument("--attempt-key", help="stable operator key (NEW for send), never a secret")
     parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
-    args, extras = parser.parse_known_args(argv)
+    parser.add_argument("--expected-edit-intent-sha256", action=_TrackPreviewValue,
+                        help="preview only: separately retained edit-intent SHA-256")
+    try:
+        args, extras = parser.parse_known_args(raw)
+    except EditIntentPinError:
+        return report_edit_intent_hold()
     repeated = vars(args).pop("_preview_input_repeated", False)
+    if pin_attempted and (args.action != "preview" or extras or repeated
+                          or not valid_edit_intent_pin(args.expected_edit_intent_sha256)):
+        return report_edit_intent_hold()
     if args.action == "preview" and repeated:
         # Refuse ambiguous preview first: the default unrecognized-argument
         # diagnostic would echo any unrelated value left by the parser.
@@ -197,7 +241,11 @@ def main(argv=None):
         return _run(args)
     except ClarificationRequired as exc:
         return report_clarification(exc)
+    except EditIntentPinError:
+        return report_edit_intent_hold()
     except Exception as exc:
+        if pin_attempted:
+            return report_edit_intent_hold()
         # Never dump exception text, source, task or provider output into logs.
         print(json.dumps(dict(status="HOLD", error=type(exc).__name__,
                               action="Check inputs and reconcile any attempt; do not resend.")),

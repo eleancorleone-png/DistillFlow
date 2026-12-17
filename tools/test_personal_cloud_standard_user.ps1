@@ -149,7 +149,7 @@ try {
             throw 'Unable to rebuild the exact 0.18.0 intent baseline.'
         }
     } else {
-        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', $tester)) {
+        foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', 'check_personal_cloud_intent_binding.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
     
@@ -169,6 +169,12 @@ try {
             throw 'Historical 020 edit archive is not the fixed ordinary-user comparison input.'
         }
         Copy-Item -LiteralPath $editingBaseline.FullName -Destination (Join-Path $inputs 'historical-preview.zip')
+        $bindingBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_INTENT_BINDING_V018
+        if ($bindingBaseline.PSIsContainer -or ($bindingBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            (Get-FileHash -LiteralPath $bindingBaseline.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999') {
+            throw 'Historical 021 archive is not the fixed native intent binding comparison input.'
+        }
+        Copy-Item -LiteralPath $bindingBaseline.FullName -Destination (Join-Path $inputs 'historical-intent-binding.zip')
         $phase = 'build-pin-matched-bundle'
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'

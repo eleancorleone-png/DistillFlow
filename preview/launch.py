@@ -228,15 +228,40 @@ def _doctor_hold(error, guidance):
     return 2
 
 
+def _edit_intent_argument_hold():
+    print('{"status":"HOLD","error":"EDIT_INTENT_PIN_UNAVAILABLE","authorized_dispatch":false}',
+          file=sys.stderr)
+    return 2
+
+
+class _RetainEditIntentOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, False):
+            raise _FixtureAdviceArguments()
+        setattr(namespace, self.dest, True)
+
+
+def _intent_option_attempted(argv):
+    options = ("--retain-edit-intent-pin", "--expected-edit-intent-sha256")
+    return any(spelling.startswith(("--retain-edit-intent", "--expected-edit-intent"))
+               or (spelling.startswith("--") and len(spelling) > 2
+                   and any(option.startswith(spelling) for option in options))
+               for spelling in (token.partition("=")[0] for token in argv))
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    edit_intent_input = _intent_option_attempted(raw[1:])
+    if edit_intent_input and (raw[0] not in ("prepare", "preview")
+                              or any(token in ("-h", "--help") for token in raw[1:])):
+        return _edit_intent_argument_hold()
     if raw and raw[0] == "doctor" and raw != ["doctor"]:
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
     review_input = bool(raw and raw[0] == "handoff-review")
     redact_advice = bool(raw and (raw[0] == "fixture-plan" or
                          any(token.startswith("--prior-") for token in raw)))
-    factory = _FixtureAdviceParser if redact_advice or review_input else argparse.ArgumentParser
+    factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
@@ -246,6 +271,7 @@ def main(argv=None):
     preview.add_argument("--spec", required=True, action=_PreviewValueOnce)
     preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)
     preview.add_argument("--out", required=True, action=_PreviewValueOnce)
+    preview.add_argument("--expected-edit-intent-sha256", action=_PreviewValueOnce, type=_pin)
     prepare = verbs.add_parser("prepare", allow_abbrev=False)
     prepare.add_argument("--source", required=True, type=_absolute_path)
     prepare.add_argument("--sha256", required=True, type=_pin)
@@ -261,6 +287,7 @@ def main(argv=None):
     prepare.add_argument("--dependency-sha256")
     prepare.add_argument("--dependency-length")
     prepare.add_argument("--approve-local-dependency", action="store_true")
+    prepare.add_argument("--retain-edit-intent-pin", action=_RetainEditIntentOnce, nargs=0, default=False)
     rt = verbs.add_parser("rt-review", allow_abbrev=False)
     rt.add_argument("--bundle-dir", required=True)
     rt.add_argument("--pins", required=True)
@@ -288,8 +315,12 @@ def main(argv=None):
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _FixtureAdviceArguments()
     except _FixtureAdviceArguments:
+        if edit_intent_input:
+            return _edit_intent_argument_hold()
         return _fixture_advice_argument_hold()
     except _DuplicatePreviewInput:
+        if edit_intent_input:
+            return _edit_intent_argument_hold()
         print('{"status":"HOLD","error":"DUPLICATE_PREVIEW_INPUT"}', file=sys.stderr)
         return 2
     if args.action == "preview":
@@ -302,6 +333,8 @@ def main(argv=None):
             try:
                 validate(value)
             except argparse.ArgumentTypeError as exc:
+                if edit_intent_input:
+                    return _edit_intent_argument_hold()
                 if redact_advice:
                     return _fixture_advice_argument_hold()
                 preview.error(f"argument {flag}: {exc}")
@@ -312,14 +345,20 @@ def main(argv=None):
         return _doctor_hold("DOCTOR_RUNTIME_REQUIREMENTS",
                             "USE_WINDOWS_OR_LINUX_WITH_PYTHON_311_AND_I_B_S")
     if sys.version_info < (3, 11):
+        if edit_intent_input:
+            return _edit_intent_argument_hold()
         if redact_advice or review_input:
             return _fixture_advice_argument_hold()
         parser.error("offline commands require Python 3.11 or newer")
     if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review") and sys.platform.startswith("linux")):
+        if edit_intent_input:
+            return _edit_intent_argument_hold()
         if redact_advice:
             return _fixture_advice_argument_hold()
         parser.error("offline FILE and trial commands require Windows; rt-review and doctor also support Linux")
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        if edit_intent_input:
+            return _edit_intent_argument_hold()
         if redact_advice:
             return _fixture_advice_argument_hold()
         parser.error("start this launcher with Python -I -B -S")
@@ -327,6 +366,8 @@ def main(argv=None):
     if args.action == "preview":
         forwarded = ["--spec", args.spec, "--manifest-sha256", args.manifest_sha256,
                      "--out", args.out]
+        if args.expected_edit_intent_sha256 is not None:
+            forwarded.extend(("--expected-edit-intent-sha256", args.expected_edit_intent_sha256))
     else:
         # Intake and trial parsers reject duplicate fields, as does RT review.
         # Preserve raw spelling instead of collapsing repeated values.

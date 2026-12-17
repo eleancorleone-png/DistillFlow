@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-clarification-021]
+    branches: [work/w06-installed-edit-intent-binding-022]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -189,6 +189,21 @@ jobs:
           actual="$(sha256sum < "$archive" | cut -d ' ' -f1)"
           test "$actual" = 9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d
           printf 'DISTILLFLOW_EDIT_INTENT_BASELINE=%s\n' "$archive" >> "$GITHUB_ENV"
+      - name: Rebuild and verify the exact historical 021 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=ae8fa1f5bcb623718e623f31e23ec93d4f8494ed
+          git merge-base --is-ancestor "$baseline" HEAD
+          old="$RUNNER_TEMP/df-historical-intent-binding-src"
+          archive="$RUNNER_TEMP/df-historical-intent-binding.zip"
+          git -c core.autocrlf=false worktree add --quiet --detach "$old" "$baseline"
+          trap 'git worktree remove --force "$old"' EXIT
+          test "$(git -C "$old" rev-parse HEAD)" = "$baseline"
+          env -u PYTHONPATH -u PYTHONHOME -u PYTHONSAFEPATH python -B -S "$old/tools/build_personal_cloud_bundle.py" --output "$archive" --candidate-commit "$baseline"
+          actual="$(sha256sum < "$archive" | cut -d ' ' -f1)"
+          test "$actual" = 17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999
+          printf 'DISTILLFLOW_INTENT_BINDING_V018=%s\n' "$archive" >> "$GITHUB_ENV"
       - name: Real installation and launch as disposable standard user
         shell: pwsh
         env:

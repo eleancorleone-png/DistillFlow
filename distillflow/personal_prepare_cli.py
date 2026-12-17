@@ -16,7 +16,10 @@ import os
 from pathlib import Path
 import re
 
-from .edit_intent_preflight import ClarificationRequired, check_task, report_clarification
+from .edit_intent_preflight import (
+    ClarificationRequired, EditIntentPinError, check_task, edit_intent_option_attempted,
+    edit_intent_sha256, report_clarification, report_edit_intent_hold,
+)
 from ._ollama import InferenceError, wire
 from .code_edit import CodeEdit
 from .file_personal import FilePersonal, FilePersonalError, _engine
@@ -135,6 +138,13 @@ def _label(path):
     return label
 
 
+class _RetainIntentOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, False):
+            raise EditIntentPinError()
+        setattr(namespace, self.dest, True)
+
+
 def _prepare(args):
     source, work, length = _checked_options(args)
     picked = _checked_dependency(args, work)
@@ -244,16 +254,23 @@ def _prepare(args):
                 return _reply("HOLD" if dependency is not None else "REJECTED", reason="EDIT_SCOPE")
         document = dict(installation=asdict(installation), files=deliveries, task=args.task,
                         target=label, symbol=args.symbol, required=list(required))
+        extra = {}
+        if getattr(args, "retain_edit_intent_pin", False):
+            extra["edit_intent_sha256"] = edit_intent_sha256(document, pin)
         if dependency is None:
             _save_new(spec, document)
         else:
             _publish_spec(spec, document)
     except (FilePersonalError, LocalContextError, OSError, ValueError, TypeError):
         return _reply("HOLD", reason="SPEC_UNAVAILABLE")
-    return _reply("PREPARED", spec=str(spec), manifest_sha256=pin)
+    return _reply("PREPARED", spec=str(spec), manifest_sha256=pin, **extra)
 
 
 def main(argv=None):
+    raw = list(sys.argv[1:] if argv is None else argv)
+    pin_attempted = edit_intent_option_attempted(raw)
+    if pin_attempted and any(token in ("-h", "--help") for token in raw):
+        return report_edit_intent_hold()
     parser = _Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--source", required=True, action=_Once, help="one absolute local .py path")
     parser.add_argument("--sha256", required=True, action=_Once, help="previously retained SHA-256")
@@ -269,11 +286,17 @@ def main(argv=None):
     parser.add_argument("--dependency-length", action=_Once, help="separately retained dependency byte count")
     parser.add_argument("--approve-local-dependency", action=_ApproveOnce, nargs=0, default=False,
                         help="approve only this dependency for read-only offline context")
+    parser.add_argument("--retain-edit-intent-pin", action=_RetainIntentOnce, nargs=0, default=False,
+                        help="include a separate edit-intent digest in the successful prepare receipt")
     try:
-        return _prepare(parser.parse_args(argv))
+        return _prepare(parser.parse_args(raw))
     except ClarificationRequired as exc:
         return report_clarification(exc)
+    except EditIntentPinError:
+        return report_edit_intent_hold()
     except _Stop as exc:
+        if pin_attempted and exc.reason == "ARGUMENTS":
+            return report_edit_intent_hold()
         return _reply("REJECTED", reason=exc.reason)
     except Exception:
         # Nothing leaks through unbounded exception text; not authority to retry.

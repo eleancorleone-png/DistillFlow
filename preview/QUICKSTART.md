@@ -86,6 +86,21 @@ py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha25
 
 候选的源码和归档可追溯到单一固定 Git 提交；包内源码一致性检查不能取代从可信发布记录校验外部归档 SHA-256。GitHub Actions Windows/Linux Runner 用于开发和中间验证；最终成品落地测试才使用原机，原机不是开发、提示词生成或云端回归的前置条件。
 
+### 可选：把本次预览和准备时的编辑意图核对
+
+如果希望在生成请求前发现任务、目标、符号或必读上下文是否和准备时不同，请在第 2 节 `prepare` 命令中额外明确给一次 `--retain-edit-intent-pin`（无值）。仅在 `PREPARED` 成功时，回执会多一个 `edit_intent_sha256`。把这个值和 `manifest_sha256` 一起保留在待检查文件之外的可信位置，不从规格、预览或另一个目录重算。原准备命令的批准仍然需要。
+
+在第 3 节 `preview` 命令中额外给一次 `--expected-edit-intent-sha256 $RetainedEditIntentSha256`。这不能代替原有的 `--manifest-sha256 $CatalogSha256`。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" preview --spec $Spec --manifest-sha256 $CatalogSha256 `
+  --expected-edit-intent-sha256 $RetainedEditIntentSha256 --out $Out
+```
+
+两枚摘要有不同用途：目录摘要核对保留的快照目录；意图摘要另外核对原任务的 UTF-8 字节、目标、符号及按原顺序的必读标签。空白、换行和 BOM 都算原文字节；JSON 转义写法不同但解析后的字节相同时不会变化。匹配后仍会走原澄清和快照范围验证。
+
+若缺少应该保留的摘要，或得到 `EDIT_INTENT_PIN_UNAVAILABLE`，停止核查，不要从待验件重算，也不要省参重试。若任务确要变更，用新的专用路径重新准备、明确批准且另行保留新钉。无参数仍是旧行为，不能发现整项被省略或文件与留存摘要同时替换。这是离线一致性核对，不证明独立授权、抗回滚或任何发送资格。
+
 ## 4. 可选：验证公开 `half` 隔离事务
 
 这条路径只接受下面的公开合成字节。需要普通用户控制的两个已存在私有绝对目录：`$FixtureWorkspace` 放原始样例，`$TransactionRoot` 放事务副本；两者互不包含。生成 `logic.py` 时请使用 UTF-8 无 BOM、LF 换行、末尾保留一个 LF。内容是：
