@@ -153,8 +153,9 @@ def _lock(folder, *, fresh=False):
     if h == e.w.HANDLE(-1).value:
         raise OSError(ctypes.get_last_error(), "LOCK")
     try:
-        e.match_path(path, e.snapshot(h)[0])
-        yield
+        snapshot = e.snapshot(h)
+        e.match_path(path, snapshot[0])
+        yield snapshot
     finally:
         require(e.close_file(h), "LOCK_CLOSE")
 
@@ -460,3 +461,77 @@ def recover(*, root, transaction_id, intent_sha256, fixture_only=False):
 
 def status(*, root, transaction_id, intent_sha256, fixture_only=False):
     return _inspect(root, transaction_id, intent_sha256, recover=False, fixture_only=fixture_only)
+
+
+_RESUME_FILES = frozenset(("active.lock", "state.json", "work.py", "before.bin"))
+_RESUME_KEYS = {"intent", "phase", "reason", "baseline", "result", "restored"}
+
+
+def _resume_dir(path):
+    require(_local(path, directory=True) == path, "RECOVERY_DIRECTORY")
+    info = path.lstat()
+    require(info.st_dev and info.st_ino, "RECOVERY_DIRECTORY_IDENTITY")
+    return (info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns)
+
+
+def _resume_read(path, maximum):
+    # Reuse the established no-write/no-delete shared handle; compare its
+    # complete snapshot before and after the bounded read, including identity.
+    e = _engine()
+    with e.held(_local(path)) as (handle, before):
+        with path.open("rb") as stream:
+            body = stream.read(maximum + 1)
+        require(len(body) <= maximum and e.snapshot(handle) == before,
+                "RECOVERY_FILE_CHANGED")
+    return body, before
+
+
+def _resume_folder(root, transaction_id, installed_root):
+    folder = _folder(root, transaction_id)
+    home, transactions = folder.parent.parent, folder.parent
+    install = Path(installed_root).resolve(strict=True)
+    require(str(transactions) == os.fspath(root)
+            and re.fullmatch(r"[0-9a-f]{32}", transaction_id)
+            and re.fullmatch(r"df24-[0-9a-f]{16}", home.name)
+            and transactions.name == "transactions"
+            and not home.is_relative_to(install) and not install.is_relative_to(home),
+            "RECOVERY_WORKSPACE")
+    return folder
+
+
+def _resume_snapshot(folder, txid, pin, lock_snapshot):
+    """Called only under the existing exclusive transaction handle."""
+    require(is_digest(pin), "RECOVERY_INTENT")
+    home = folder.parent.parent
+    source_dir = home / "source"
+    dirs = (home, folder.parent, folder, source_dir)
+    identities = tuple(_resume_dir(path) for path in dirs)
+    require({p.name for p in folder.iterdir()} == _RESUME_FILES, "RECOVERY_CONFLICT")
+    journal, journal_id = _resume_read(folder / "state.json", 524288)
+    s, checksum = json.loads(journal.decode(), object_pairs_hook=_unique,
+                             parse_constant=_invalid)
+    require(type(s) is dict and s.keys() == _RESUME_KEYS and s["phase"] == "APPLYING"
+            and s["restored"] is False and s["reason"] is None and s["result"] is None
+            and is_digest(checksum) and digest(wire(s)) == checksum
+            and journal == wire([s, checksum]), "RECOVERY_STATE")
+    i = s["intent"]
+    _half_cases(i)
+    require(i.get("pinned_data") == half_binding()
+            and digest(wire(i)) == pin and i["transaction_id"] == txid
+            and i["root"] == str(folder.parent) and i["source_root"] == str(source_dir)
+            and i["source"] == str(source_dir / "logic.py"),
+            "RECOVERY_MODE")
+    require(_verdict(s["baseline"], i, baseline=True), "RECOVERY_BASELINE")
+    sample = _half_fixture()
+    original, original_id = _resume_read(folder / "before.bin", 128)
+    candidate, candidate_id = _resume_read(folder / "work.py", 128)
+    require(original == sample["source_utf8"].encode("ascii")
+            and candidate == sample["candidate_utf8"].encode("ascii"),
+            "RECOVERY_ISOLATED_BYTES")
+    require(len({item[0] for item in (lock_snapshot, journal_id, original_id, candidate_id)}) == 4
+            and tuple(_resume_dir(path) for path in dirs) == identities
+            and {p.name for p in folder.iterdir()} == _RESUME_FILES,
+            "RECOVERY_IDENTITY")
+    fingerprint = digest(wire([digest(journal), identities, lock_snapshot, journal_id,
+                               original_id, candidate_id, digest(original), digest(candidate)]))
+    return s, fingerprint

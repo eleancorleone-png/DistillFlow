@@ -165,8 +165,16 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             for key, goal in (("#request", request), ("#diff", oracle.DIFF)):
                 ui.need(driver.prop(key, "textContent") == goal
                         and driver.text(key).split() == goal.split(), "HALF_VISIBLE_ARTIFACT")
+            scoped = visible
+            locator = driver.call("POST", "/elements", {"using":"css selector", "value":"#resume-root"})
+            if bounded and locator:
+                disclosed_root = driver.text("#resume-root")
+                ui.need(disclosed_root == str(home / "transactions")
+                        and driver.text("#resume-transaction-id") == txid
+                        and driver.text("#resume-intent-sha256") == intent, "HALF_PINNED_RESUME_LOCATOR")
+                scoped = scoped.replace(disclosed_root, "", 1)
             ui.need(all(t in visible for t in ("未发送", "隔离", "half(4) == 2", "half(5) == 3",
-                    "不发布", "不重试")) and str(home) not in visible, "HALF_SCOPE")
+                    "不发布", "不重试")) and str(home) not in scoped, "HALF_SCOPE")
             ui.need(not driver.call("POST", "/elements", {"using":"css selector",
                     "value":"#" + other + ",#" + other + "-input,#result"}), "HALF_STAGES")
             form = "form[action='/" + stage + "'] "

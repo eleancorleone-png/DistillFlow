@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.38.0"
+PACKAGE = "distillflow-personal-cloud@0.39.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -592,7 +592,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -637,6 +637,8 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                         import check_personal_cloud_workspace_research as study
                     if review_result:
                         import check_personal_cloud_result_view as receiver
+                    if resume:
+                        import check_personal_cloud_workspace_resume as recovery
                 finally:
                     sys.path.pop(0)
                 bump = stamp(root/"A"), stamp(root/"B")
@@ -648,6 +650,8 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                     need(stored == [stamp(root / key) for key in "CDEJK"], "HALF_MODIFIED")
                 if pinned_data:
                     bounded.verify(sys.modules[__name__], visual, stage, root, modules, report)
+                if resume:
+                    recovery.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 need(bump == (stamp(root/"A"), stamp(root/"B")), "BUMP_MODIFIED")
     except Exception:
         if not half and report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
@@ -668,10 +672,10 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"]), "WITNESS_ARGUMENTS")
-        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"]),
-             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"]),
-             review_result=sys.argv[5:] == ["review-result"])
+        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]),
+             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"], ["resume-recovery"]),
+             review_result=sys.argv[5:] in (["review-result"], ["resume-recovery"]), resume=sys.argv[5:] == ["resume-recovery"])
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

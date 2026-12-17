@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.38.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.39.0"
 
 
 def need(ok, code):
@@ -100,7 +100,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
-    review_panel = kit_args == ["workspace-result-view-044"]
+    resume_panel = kit_args == ["workspace-resume-recovery-046"]
+    review_panel = resume_panel or kit_args == ["workspace-result-view-044"]
     data_panel = review_panel or kit_args == ["workspace-pinned-data-043"]
     shadow_panel = data_panel or kit_args == ["workspace-shadow-040"]
     research_panel = shadow_panel or kit_args == ["workspace-research-032"]
@@ -418,9 +419,9 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         check = subprocess.run([sys.executable, "-I", "-B", "-S",
                                 str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
                                 str(installed), str(scratch), commit, pin,
-                                *(["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else [])],
+                                *(["resume-recovery"] if resume_panel else ["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else [])],
                                cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
-                               timeout=440 if data_panel else 225, check=False)
+                               timeout=610 if resume_panel else 440 if data_panel else 225, check=False)
         report = json.loads(check.stdout)
         if check.returncode != 0:
             reason = report.get("reason")
@@ -431,6 +432,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(not check.stderr and report["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS"
              and report["candidate_commit"] == commit and report["bundle_sha256"] == pin
              and (not research_panel or report["research"]["status"] == "INSTALLED_W12_RESEARCH_BROWSER_PASS")
+             and (not resume_panel or report["resume_046"]["status"] == "INSTALLED_WORKSPACE_RESUME_PASS_046")
              and (not review_panel or report["result_view"]["status"] == "INSTALLED_RESULT_VIEW_PASS")
              and (not data_panel or report["pinned_data"]["status"] == "INSTALLED_PINNED_DATA_PASS")
              and (not shadow_panel or report["shadow"]["status"] == "INSTALLED_W13_SHADOW_PASS")
@@ -494,7 +496,7 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"]),
+        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"], ["workspace-resume-recovery-046"]),
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:

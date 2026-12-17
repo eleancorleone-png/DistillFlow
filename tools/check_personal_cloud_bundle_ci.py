@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.38.0"
+LABEL = "distillflow-personal-cloud@0.39.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -204,7 +204,17 @@ finally:
                       "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
                      sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
-    if panel_check in ("1", "29", "32", "40", "43", "44"):
+    if panel_check == "46":
+        refuse_recover = subprocess.run([sys.executable, "-I", "-B", "-S",
+                         installed / "preview" / "launch.py", "fixture-resume-recovery",
+                         "--root", cwd, "--transaction-id", "0" * 32, "--intent-sha256", "0" * 64],
+                         cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
+        need(refuse_recover.returncode == 2 and not (refuse_recover.stdout and refuse_recover.stderr)
+             and json.loads(refuse_recover.stdout or refuse_recover.stderr)["status"] == "HOLD"
+             and not list(cwd.iterdir()), "Linux installed 046 recovery was not refused")
+        print(json.dumps({"status":"LINUX_INSTALLED_RESUME_REFUSED_046",
+                          "nonroot":not os.geteuid(), "no_file_created":True}, sort_keys=True))
+    if panel_check in ("1", "29", "32", "40", "43", "44", "46"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -225,14 +235,14 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        modes = ([], ["--half"]) if panel_check in ("29", "32", "40", "43", "44") else ([],)
-        if panel_check in ("32", "40", "43", "44"):
+        modes = ([], ["--half"]) if panel_check in ("29", "32", "40", "43", "44", "46") else ([],)
+        if panel_check in ("32", "40", "43", "44", "46"):
             modes += (["--research"],)
-        if panel_check in ("40", "43", "44"):
+        if panel_check in ("40", "43", "44", "46"):
             modes += (["--half", "--shadow"],)
-        if panel_check in ("43", "44"):
+        if panel_check in ("43", "44", "46"):
             modes += (["--half", "--pinned-data"],)
-        if panel_check == "44":
+        if panel_check in ("44", "46"):
             modes += (["--review-result", "--file", str(cwd / "synthetic-result-absent.json"),
                        "--sha256", "0"*64],)
         for mode in modes:

@@ -406,3 +406,26 @@ python -I -B -S <安装目录>/preview/launch.py proposal-review-copy-verify --s
 ```
 
 三个路径须是独立的本机暂存文件。即使副本摘要匹配，若该副本不对应固定原件与提案，仍返回 HOLD。MATCH 只说明规范字节对应本次选择，不认证来源，不证明程序正确，不执行、应用、发布或授权后续操作。此暂存检查不抵抗恶意同账户路径竞态。
+
+
+### Resume only a fixed pinned-data interruption (Windows)
+
+The paired `workspace --half --pinned-data` preview shows a transaction
+root, transaction ID and intent SHA-256 before triggering the isolated copy.
+Save those three fields if you need to locate that one attempt. They are
+not a confirmation. If the attempt is interrupted after writing the
+isolated candidate and before getting a terminal journal, do not rerun it.
+
+```powershell
+python -I -B -S .\preview\launch.py fixture-resume-recovery --root "<shown absolute root>" --transaction-id "<shown ID>" --intent-sha256 "<shown intent hash>"
+```
+
+On eligible current state, review the scope and separately type the new
+confirmation line within 30 seconds. Cancel, EOF, stale confirmation,
+state drift and terminal or ambiguous state do not authorize a write.
+A witnessed restore returns HOLD (exit 2), `restored=true` and
+`release=false`: it restores only the isolated copy, never reruns tests,
+never touches the original source, and cannot release the result. If
+effects are uncertain, preserve the existing state; do not retry.
+The existing expert command remains unchanged. This does not authenticate
+a person, prove power-loss recovery, or offer Linux recovery.

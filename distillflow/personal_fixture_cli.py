@@ -5,7 +5,14 @@ No arbitrary source/proposal/test/command selection, credentials, or dispatch.
 """
 
 import argparse
+import ctypes
+from hmac import compare_digest
 import json
+import os
+import re
+import secrets
+import sys
+from time import monotonic_ns
 
 from . import patch_transaction as txn
 from ._ollama import digest, is_digest, require, wire
@@ -251,3 +258,74 @@ def main(argv=None, *, _fresh_only=False, _pinned_data=False):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+_RESUME_FLAGS = {"--root", "--transaction-id", "--intent-sha256"}
+_RESUME_SECONDS = 30
+_RESUME_PREFIX = b"CONFIRM ISOLATED RECOVERY "
+
+
+def _resume_arguments(args):
+    require(len(args) == len(_RESUME_FLAGS) * 2 and set(args[::2]) == _RESUME_FLAGS
+            and all(type(v) is str and 0 < len(v) <= 4096
+                    and not v.startswith("-") and "\0" not in v for v in args[1::2]),
+            "RECOVERY_ARGUMENTS")
+    parsed = dict(zip(args[::2], args[1::2]))
+    root, txid, pin = (parsed[k] for k in ("--root", "--transaction-id", "--intent-sha256"))
+    require(re.match(r"^[A-Za-z]:[\\/]", root)
+            and re.fullmatch("[0-9a-f]{32}", txid) and is_digest(pin), "RECOVERY_ARGUMENTS")
+    return root, txid, pin
+
+
+def _resume_run(root, txid, pin, installed_root, *, emit, read):
+    entered_restore = False
+    try:
+        folder = txn._resume_folder(root, txid, installed_root)
+        with txn._lock(folder) as held:
+            _, expected = txn._resume_snapshot(folder, txid, pin, held)
+        deadline = monotonic_ns() + _RESUME_SECONDS * 10**9
+        token = _RESUME_PREFIX + digest(wire(["DF.W06.PINNED.ISOLATED.RECOVERY/1",
+                        root, txid, pin, expected, secrets.token_hex(32), deadline])).encode("ascii")
+        emit(dict(status="CONFIRM", scope="RESTORE_ONE_FIXED_PINNED_ISOLATED_COPY",
+                  phase="APPLYING", notice="Restore isolated copy only; no execution or release.",
+                  transaction_id=txid, intent_sha256=pin, snapshot_sha256=expected,
+                  timeout_seconds=_RESUME_SECONDS, challenge=token.decode("ascii"),
+                  restored=False, release=False))
+        try:
+            remaining = (deadline - monotonic_ns()) / 10**9
+            reply = read(remaining)
+            require(type(reply) is bytes and compare_digest(reply, token)
+                    and monotonic_ns() < deadline, "RECOVERY_CONFIRMATION")
+        except (Exception, KeyboardInterrupt):
+            return txn._hold(txid, pin, "RECOVERY_CONFIRMATION_REQUIRED")
+        with txn._lock(folder) as held:
+            require(monotonic_ns() < deadline, "RECOVERY_EXPIRED")
+            state, actual = txn._resume_snapshot(folder, txid, pin, held)
+            require(compare_digest(actual, expected) and monotonic_ns() < deadline,
+                    "RECOVERY_SNAPSHOT_CHANGED")
+            entered_restore = True
+            return txn._restore(folder, state, "INTERRUPTED_APPLYING", uncertain=True)
+    except (Exception, KeyboardInterrupt):
+        if entered_restore:
+            # The existing primitive may have already persisted RESTORING.
+            # Never retry or claim no effects or a completed recovery.
+            return dict(status="UNKNOWN", reason="RECOVERY_EFFECT_UNCERTAIN",
+                        transaction_id=txid, intent_sha256=pin, restored=None, release=False)
+        return txn._hold(txid, pin, "RECOVERY_UNAVAILABLE")
+
+
+def resume_main(argv, *, installed_root):
+    from .handoff_review_cli import _emit, _read_line
+    try:
+        require(os.name == "nt" and installed_root is not None
+                and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+                and not ctypes.windll.shell32.IsUserAnAdmin(), "RECOVERY_INSTALLED_ORDINARY")
+        root, txid, pin = _resume_arguments(argv)
+        result = _resume_run(root, txid, pin, installed_root, emit=_emit, read=_read_line)
+    except (Exception, KeyboardInterrupt):
+        result = dict(status="HOLD", reason="RECOVERY_UNAVAILABLE", restored=False, release=False)
+    try:
+        _emit(result)
+    except (Exception, KeyboardInterrupt):
+        pass  # Output loss does not authorize re-execution.
+    return 2

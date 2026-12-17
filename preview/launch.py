@@ -39,7 +39,7 @@ proposal_copy = "distillflow/proposal_review_copy.py"
 workspace = "distillflow/workspace_preview.py"
 rt_review = "distillflow/personal_rt_coverage_cli.py"
 rt_assessor = "distillflow/personal_rt_coverage.py"
-fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover")
+fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover", "fixture-resume-recovery")
 oid = re.compile(r"[0-9a-f]{40}")
 module_name = re.compile(r"distillflow/(?:[A-Za-z_][A-Za-z0-9_]*/)*[A-Za-z_][A-Za-z0-9_]*\.py")
 max_total = 32 * 1024 * 1024
@@ -129,6 +129,8 @@ except (OSError, ValueError, TypeError):
     if action == "doctor":
         print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY",'
               '"guidance":"REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE"}')
+    elif action == "fixture-resume-recovery":
+        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}')
     elif action == "proposal-review-copy-verify":
         print('{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}',
               file=sys.stderr)
@@ -193,6 +195,8 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
+if action == "fixture-resume-recovery":
+    raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
 if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview"):
@@ -351,8 +355,32 @@ def _selection_ready(tokens):
         return False
 
 
+def _resume_hold():
+    print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}', flush=True)
+    return 2
+
+
+def _resume_ready(tokens):
+    names = {"--root", "--transaction-id", "--intent-sha256"}
+    if (len(tokens) != 6 or set(tokens[::2]) != names
+            or any(not v or len(v) > 4096 or v.startswith("-") or "\0" in v for v in tokens[1::2])):
+        return False
+    values = dict(zip(tokens[::2], tokens[1::2]))
+    try:
+        return (re.match(r"^[A-Za-z]:[\\/]", _absolute_path(values["--root"])) is not None
+                and re.fullmatch(r"[0-9a-f]{32}", values["--transaction-id"]) is not None
+                and _pin(values["--intent-sha256"]) == values["--intent-sha256"])
+    except (argparse.ArgumentTypeError, ValueError):
+        return False
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    resume_recovery = raw[:1] == ["fixture-resume-recovery"]
+    if resume_recovery and not (os.name == "nt" and sys.version_info >= (3, 11)
+            and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+            and _resume_ready(raw[1:])):
+        return _resume_hold()
     is_selected = raw[:1] == ["select-preview"]
     if is_selected:
         reason = None
@@ -487,7 +515,7 @@ def main(argv=None):
     rt = verbs.add_parser("rt-review", allow_abbrev=False)
     rt.add_argument("--bundle-dir", required=True)
     rt.add_argument("--pins", required=True)
-    for verb in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
+    for verb in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover", "fixture-resume-recovery"):
         fixture = verbs.add_parser(verb, allow_abbrev=False)
         fixture.add_argument("--root", required=True, type=_absolute_path)
         fixture.add_argument("--transaction-id", required=True)
@@ -596,11 +624,13 @@ def main(argv=None):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=None if args.action == "workspace" else root,
-            stdin=None if args.action == "handoff-review" or followup or is_selected or copy_review else subprocess.DEVNULL,
+            stdin=None if args.action == "handoff-review" or followup or is_selected or copy_review or resume_recovery else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode
     except (OSError, ValueError):
+        if resume_recovery:
+            return _resume_hold()
         if args.action == "doctor":
             return _doctor_hold("OFFLINE_LAUNCH_FAILED", "CHECK_SUPPORTED_PYTHON_AND_VERIFIED_INSTALL")
         if scope_review or copy_review or copy_verify:

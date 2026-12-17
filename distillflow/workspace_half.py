@@ -401,6 +401,14 @@ class HalfPanel(_Panel):
                         f'<br>有序用例 SHA-256 <code id="data-policy">{mode["policy_sha256"]}</code>'
                         f'<br>原件角色 SHA-256 <code id="data-baseline">{mode["baseline_fixture_sha256"]}</code>'
                         f'<br>候选角色 SHA-256 <code id="data-candidate">{mode["candidate_fixture_sha256"]}</code></p>')
+                if self.pinned_data and not done:
+                    body += (
+                        '<aside id="resume-locator">仅供定位，不授予权限。若在写入隔离副本后'
+                        '中断且没有终态，可在新的已安装进程使用 fixture-resume-recovery，'
+                        '当次查看并单独确认。不要重跑原任务。'
+                        f'<br>事务根 <code id="resume-root">{escape(i["root"])}</code>'
+                        f'<br>事务 ID <code id="resume-transaction-id">{escape(i["transaction_id"])}</code>'
+                        f'<br>意图 SHA-256 <code id="resume-intent-sha256">{escape(p["intent_sha256"])}</code></aside>')
                 if not done:
                     body += ('<aside>不同意请点停止。摘要只绑定本次选择，不证明身份或独立来源。'
                              '双批准后仅改隔离副本，保留事务与测试证据，不发布。'

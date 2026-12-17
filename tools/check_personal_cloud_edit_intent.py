@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 OLD_COMMIT = "1ab554a65ecdcaccf7cabbeba8e517db70160df2"
 OLD_BUNDLE = "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d"
-OLD_LABEL, NEW_LABEL = "distillflow-personal-cloud@0.17.0", "distillflow-personal-cloud@0.38.0"
+OLD_LABEL, NEW_LABEL = "distillflow-personal-cloud@0.17.0", "distillflow-personal-cloud@0.39.0"
 PROJECT = "fixture-intent-021"
 PRIMARY = b"def bump(n):\n    return n - 1\n"
 DEP = b"# Public neutral fixture context.\n"
