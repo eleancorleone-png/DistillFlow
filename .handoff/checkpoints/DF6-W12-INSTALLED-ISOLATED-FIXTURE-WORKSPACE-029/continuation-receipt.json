@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
+  "next_task": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
+  "engineering_archive": "4b42ce5e833660f9f1f356b569c9d983f3c7f52c",
+  "product_base": "c6e98994ced5854634904b8db7a0ea45aedc20f4",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 029 A scorer after exact seven files read back",
+    "review": "separate fresh C reviewer, neither 029 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "same original task label but different exact text and role structure cannot share authorization; compare meaningful current constraints and same-role irrelevant negative, no title or source-ID lookup dispatch",
+    "W02 same-project same-principal precise command request/revision/result cross-check before bounded metadata, no full-body read_category or index authority; trusted separately scoped W03 one-read approval",
+    "actual W06 prepared payload shows one authorized historical reference without elevating content to instruction or changing current task; denied unknown handling independently visible without leaks"
+  ],
+  "limits": [
+    "only bounded fixed same-project synthetic tests; no quality/economic/physical evidence",
+    "private PRD/P1 related content root-reviewed, not viewed directly by C reviewer",
+    "browser/028 and existing original paths unchanged; exact new 030 engineering and validation not yet done"
+  ]
+}

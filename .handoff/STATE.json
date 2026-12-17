@@ -1220,11 +1220,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose one defensible authorized V1 gap; no automatic loop or new authority",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
+    "prompt": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/next-execution-prompt.md",
+    "scope": "one installed fixed synthetic task-bound same-project discovery and current authorized historical use, no user/external authority",
+    "fixed_engineering_archive": "4b42ce5e833660f9f1f356b569c9d983f3c7f52c",
+    "continuation": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1247,11 +1248,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose one defensible authorized V1 gap; no automatic loop or new authority",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030",
+    "prompt": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/next-execution-prompt.md",
+    "scope": "one installed fixed synthetic task-bound same-project discovery and current authorized historical use, no user/external authority",
+    "fixed_engineering_archive": "4b42ce5e833660f9f1f356b569c9d983f3c7f52c",
+    "continuation": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
