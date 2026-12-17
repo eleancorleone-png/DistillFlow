@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
-  "status": "INSTALLED_W06_RETAINED_SNAPSHOT_FOLLOWUP_VERIFIED",
+  "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
+  "status": "INSTALLED_W12_PORTABLE_TASK_RESULT_HANDOFF_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
-    "status": "INSTALLED_W06_RETAINED_SNAPSHOT_FOLLOWUP_VERIFIED",
-    "product_commit": "e5e41febee3826324103098056590cd06cb92908",
-    "product_branch": "work/w06-retained-snapshot-followup-034",
-    "checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
-    "scope": "fixed Windows dedicated public historical sample; new approval and review-only preview; Linux nonroot refusal",
+    "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
+    "status": "INSTALLED_W12_PORTABLE_TASK_RESULT_HANDOFF_VERIFIED",
+    "product_commit": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "product_branch": "work/v1-installed-task-result-handoff-035",
+    "checkpoint": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/integration-receipt.json",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/integration-receipt.json",
+    "scope": "opt-in fixed synthetic Windows isolated task result; independent process receives and reads same bytes on both OS, no runtime authority",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "035 已独立复审：把同次已核验隔离任务保存为本地交接件，Windows/Linux 新进程只读核对；先回读固定提示词。",
+  "recommended_next": "035 已验证真实退出后跨系统单件只读交接；按 C 独立选择下一实际能力、归档回读后才开始。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,13 +388,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/continuation-receipt.json",
-    "product_base": "e5e41febee3826324103098056590cd06cb92908",
-    "product_branch": "work/v1-installed-task-result-handoff-035",
-    "scope": "opt-in result handoff file for fixed installed synthetic isolation; offline cross-process Windows/Linux reading only",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -412,13 +408,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/continuation-receipt.json",
-    "product_base": "e5e41febee3826324103098056590cd06cb92908",
-    "product_branch": "work/v1-installed-task-result-handoff-035",
-    "scope": "opt-in result handoff file for fixed installed synthetic isolation; offline cross-process Windows/Linux reading only",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -772,6 +764,19 @@
     "checkpoint": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
     "receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
     "scope": "fixed synthetic same-live alternate outcome; retained readback distinct from normal confirmation, no repeat or repair",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_installed_task_result_handoff_035": {
+    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
+    "status": "INSTALLED_W06_RETAINED_SNAPSHOT_FOLLOWUP_VERIFIED",
+    "product_commit": "e5e41febee3826324103098056590cd06cb92908",
+    "product_branch": "work/w06-retained-snapshot-followup-034",
+    "checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "scope": "fixed Windows dedicated public historical sample; new approval and review-only preview; Linux nonroot refusal",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

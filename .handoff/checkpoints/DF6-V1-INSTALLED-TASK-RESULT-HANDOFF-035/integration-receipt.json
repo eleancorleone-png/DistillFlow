@@ -1,0 +1,188 @@
+{
+  "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
+  "status": "INSTALLED_W12_PORTABLE_TASK_RESULT_HANDOFF_VERIFIED",
+  "execution_prompt_archive": "a5c60ee27eb8f5d4936b0191a47a062a4ad2c1bf",
+  "previous_fixed_engineering": "69852e5daa93516c277b35bca23e97223bd5d08a",
+  "product": {
+    "commit": "b898165a4e5dff57dbfadcb7b02375e7522072b8",
+    "branch": "work/v1-installed-task-result-handoff-035",
+    "label": "distillflow-personal-cloud@0.31.0",
+    "sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+    "bytes": 796816,
+    "payload_files": 77
+  },
+  "implementation": {
+    "entry": "installed Windows workspace --half --keep-result; new task-result-review on installed Windows/Linux",
+    "opt_in_and_normal_stop": true,
+    "local_private_leaf": "task-result.json",
+    "public_file_fields": "original exact task, fixed logical diff and policy, observed ordered arms, source and candidate, limitations, review-only next action",
+    "once_after_same_transaction_VERIFIED": true,
+    "original_work_root_or_rerun_required": false,
+    "default_no_write": true,
+    "saved_failed_unknown_distinct": true,
+    "dispatch_or_restore_authority": false,
+    "external_byte_pin_only": true,
+    "origin": "UNVERIFIED"
+  },
+  "actions": {
+    "run": 49986753715,
+    "attempt": 1,
+    "all_five_success": true,
+    "windows_regression": {
+      "job": 154080536159,
+      "passed": 620,
+      "skipped": 0
+    },
+    "linux_regression": {
+      "job": 154080536528,
+      "passed": 469,
+      "skipped": 151
+    },
+    "windows_install": {
+      "job": 154080967837,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "cleanup_failures": [],
+      "firefox": "161.0.1",
+      "default_no_handoff": true,
+      "after_cancel_no_handoff": true,
+      "handoff": {
+        "after_stop_exit": true,
+        "approval_source": "CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY",
+        "authorized_dispatch": false,
+        "baseline": {
+          "case_count": 2,
+          "failed": 1,
+          "passed": 1,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 2,
+              "passed": false
+            }
+          ],
+          "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+          "status": "FAIL"
+        },
+        "browser_stop_between_approvals_no_transaction": true,
+        "bytes_received": 1799,
+        "candidate": {
+          "case_count": 2,
+          "failed": 0,
+          "passed": 2,
+          "results": [
+            {
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "observed": 3,
+              "passed": true
+            }
+          ],
+          "source_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+          "status": "PASS"
+        },
+        "candidate_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+        "diff_sha256": "9a89b29055a53d5dd1803fa551c55196c6ff760664c5cad9f76de4923b31420d",
+        "distinct_stage_nonces": 2,
+        "edit_intent_sha256": "accc3ec55a78b70f590ec2594e717a5c37c93f55dbb20d5e3789f1f2a42b9a16",
+        "empty_inputs_typed_separately": true,
+        "exact_request_and_diff_on_both_screens": true,
+        "file_receipt_sha256": "fb73952240cfa2029f7e5696db3a24526da59adb503e93ab34849a6842e39791",
+        "formal_acceptance": false,
+        "intent_sha256": "1aaf51785d3067a97138e496b0d89812b9529f3d1fbd5f499cac9c8f336320be",
+        "journal_sha256": "d58469af7d39f5a818b6f3fe76a4dcf9298980ea71daf48347fb98795a512d49",
+        "manifest_sha256": "5dab1835e81b147f08f7644e3fbe79e77a5478082a07b9adb2dc22f7d4ed8f1a",
+        "modified_input_rejected": true,
+        "no_result_after_cancel": true,
+        "origin": "UNVERIFIED",
+        "original_path_absent": true,
+        "pin": "MATCH",
+        "policy_sha256": "9c2106ed8cbc4fd5fe3c5631918da6fc6c359e4a1f6b2dce7f8ca38a4573c27b",
+        "read_only_installed_status": "VERIFIED",
+        "release": false,
+        "request_sha256": "c57eaa462e2d0757f94f3e3031aa3ea5f9380d6cf2705c4c3e9055e4e236f44a",
+        "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+        "same_run_status_matched": true,
+        "source_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+        "status": "INSTALLED_WINDOWS_TASK_RESULT_PASS",
+        "visible_verdict": true,
+        "wrong_pin_rejected": true
+      }
+    },
+    "linux_install": {
+      "job": 154080536531,
+      "nonroot": true,
+      "legacy_windows_pane_refused": true
+    },
+    "linux_same_bytes_consumer": {
+      "job": 154084160259,
+      "bundle_sha256": "1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b",
+      "bytes_received": 1799,
+      "formal_acceptance": false,
+      "linux_ui": false,
+      "modified_input_rejected": true,
+      "nonroot": true,
+      "origin": "UNVERIFIED",
+      "pin": "MATCH",
+      "release": false,
+      "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+      "same_run_windows_relay": true,
+      "status": "INSTALLED_LINUX_RESULT_READ_PASS",
+      "wrong_pin_rejected": true
+    }
+  },
+  "evidence_boundaries": {
+    "retained_result": {
+      "sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+      "bytes": 1799,
+      "origin": "UNVERIFIED"
+    },
+    "new_tests": 10,
+    "real_windows_browser_is_ci_approved_fixture_not_owner_identity": true,
+    "original_root_moved_aside_not_os_isolation": true,
+    "physical_io": "not_measured",
+    "failure_may_leave_private_staging": true,
+    "actual_model": false,
+    "owner_pc": "not_run"
+  },
+  "clause_A": {
+    "independent_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "self_scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "recommendation": "CONTINUE",
+    "clause_B_triggered": false,
+    "actual_model_configuration": "unverified"
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "stage7_authorized": false,
+  "automatic_transition": false
+}
