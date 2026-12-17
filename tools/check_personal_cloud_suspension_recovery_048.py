@@ -1,4 +1,5 @@
 """Independent hosted installed witness for the fixed 048 public suspension."""
+from base64 import b64decode, b64encode
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from contextlib import closing
 import csv
@@ -252,7 +253,139 @@ def restage_db(path, row, original):
         return lineage[0][0]
 
 
-def verify_restage(installed, cwd, scratch, archive, raw):
+CONTINUE_OK = "INSTALLED_PAUSED_CONTEXT_CONTINUATION_PASS_055"
+
+
+def verify_continuation(installed, cwd, scratch, archive, producer_area, raw):
+    # The caller has reaped the installed 050 producer and independently verified its DB.
+    line = output_json(raw, "ACTUAL_050_TERMINAL")
+    end = b"\r\n" if raw.endswith(b"\r\n") else b"\n"
+    restage_need(raw.endswith(end) and len(raw.splitlines()) == 1
+                 and line["status"] == "RESTAGED_PAUSED", "055_GENUINE_LINE")
+    retired = scratch / "retired-050-database"
+    project = producer_area / "restaged-task"
+    before_db = files(project)
+    project.rename(retired)
+    restage_need(not project.exists() and not (producer_area / "restaged-task" / SOURCE).exists()
+                 and files(retired) == before_db, "055_RETIRED_DATABASE")
+    area = scratch / "continue-055-inbox"
+    private(area)
+    selected = area / "retained-terminal.json"
+    selected.write_bytes(raw)
+    before_archive, before_caller = files(archive), files(cwd)
+    launch = installed / "preview/launch.py"
+
+    def call(*opts):
+        return subprocess.run([sys.executable, "-I", "-B", "-S", str(launch),
+                               "handoff-continue-prepare", *opts],
+                              cwd=cwd, env=ENV, stdin=subprocess.DEVNULL,
+                              capture_output=True, timeout=15)
+
+    def verify_unsent(result, pin):
+        restage_need(result.returncode == 0 and not result.stderr and
+                     len(result.stdout.splitlines()) == 1, "055_UNSENT_EXIT")
+        row = output_json(result.stdout, "055_UNSENT")
+        restage_need(set(row) == {"status", "origin", "dispatch", "release", "execution_eligible",
+                                 "formal_acceptance", "historical", "selected_sha256", "instruction_request"}
+                     and row["status"] == "UNSENT" and row["origin"] == "UNVERIFIED"
+                     and row["selected_sha256"] == pin
+                     and all(row[k] is False for k in ("dispatch", "release", "execution_eligible",
+                                                      "formal_acceptance"))
+                     and row["historical"] == {"state": "PAUSED_DECLARED", "current_state": "UNVERIFIED",
+                                               "pending": "UNKNOWN"}, "055_TRUTHFUL_STATUS")
+        packet = row["instruction_request"]
+        restage_need(set(packet) == {"original_b64", "sha256", "source_sha256"}, "055_REQUEST_FIELDS")
+        try:
+            payload = b64decode(packet["original_b64"], validate=True)
+        except (TypeError, ValueError):
+            raise RuntimeError("RESTAGE_050_055_REQUEST_BASE64") from None
+        actual = output_json(payload, "055_W06")
+        goal = "Continue the synthetic handoff."
+        restage_need(set(actual) == {"schema_version", "task_id", "source_sha256", "records",
+                                    "protected_spans", "ambiguities"}
+                     and actual["task_id"] == "public-paused-handoff"
+                     and payload == canonical(actual) and packet["sha256"] == digest(payload)
+                     and packet["source_sha256"] == actual["source_sha256"] == digest(TASK_ORIGINAL.encode())
+                     and actual["records"] == [{"role": "goal", "text": goal,
+                                                "ranges": [[6, 6 + len(goal)]]}]
+                     and actual["schema_version"] == "1" and actual["ambiguities"] == []
+                     and actual["protected_spans"] == [{"kind": "goal", "start": 6, "end": 6 + len(goal),
+                                                        "sha256": digest(goal.encode()),
+                                                        "bytes_b64": b64encode(goal.encode()).decode("ascii")}],
+                     "055_W06_GOAL_ONLY")
+        for forbidden in (str(selected), str(retired), line["snapshot_sha256"], line["stage_sha256"],
+                          line["task"], line["state_role"]):
+            restage_need(forbidden.encode() not in result.stdout + payload, "055_NO_OLD_METADATA")
+
+    pin = digest(raw)
+    valid_args = ("--file", str(selected), "--sha256", pin)
+    verify_unsent(call(*valid_args), pin)
+    # A shaped forgery is not distinguishable by a caller-supplied digest.
+    def encode(changes):
+        return json.dumps({**line, **changes}, sort_keys=True, allow_nan=False).encode("ascii") + end
+
+    lookalike = encode({"task": "fixture-restaged-" + "b" * 32, "stage_sha256": "c" * 64})
+    forged = area / "shape-only.json"
+    forged.write_bytes(lookalike)
+    verify_unsent(call("--file", str(forged), "--sha256", digest(lookalike)), digest(lookalike))
+
+    def reject(label, *opts):
+        result = call(*opts)
+        row = output_json(result.stdout, "055_" + label)
+        restage_need(result.returncode == 2 and not result.stderr and len(result.stdout.splitlines()) == 1
+                     and row.get("status") == "HOLD" and "instruction_request" not in row
+                     and not any(item in result.stdout for item in
+                                 (TASK_ORIGINAL.strip().encode(), line["task"].encode(), str(area).encode())),
+                     "055_DENIAL_" + label)
+
+    negative = []
+    for name, data in (
+        ("WRONG_GOAL", encode({"task_original": "Goal: Different public task.\n"})),
+        ("UNRESOLVED", encode({"status": "UNKNOWN"})),
+        ("COMPLETED", encode({"status": "COMPLETE"})),
+        ("DISPATCH", encode({"dispatch": True})),
+        ("WRONG_TYPE", encode({"release": 0})),
+        ("EXTRA_PERMISSION", encode({"authority": "fixture"})),
+        ("TRUNCATED", raw[:-len(end) - 1] + end),
+        ("DUPLICATE_KEY", raw.replace(b"{", b'{"dispatch": false, ', 1)),
+        ("TRANSCRIPT", b'{"status":"CONFIRM"}\n' + raw),
+        ("OVERSIZE", b" " * 65537 + end),
+    ):
+        fixture = area / (name + ".json")
+        fixture.write_bytes(data)
+        reject(name, "--file", str(fixture), "--sha256", digest(data))
+        restage_need(fixture.read_bytes() == data, "055_NEGATIVE_UNCHANGED")
+        negative.append(name)
+    linked = area / "hard-link.json"
+    os.link(selected, linked)
+    for name, opts in (
+        ("HARDLINK", ("--file", str(linked), "--sha256", pin)),
+        ("WRONG_PIN", ("--file", str(selected), "--sha256", "0" * 64)),
+        ("RELATIVE", ("--file", selected.name, "--sha256", pin)),
+        ("DIRECTORY", ("--file", str(area), "--sha256", pin)),
+        ("MISSING", ("--file", str(area / "missing.json"), "--sha256", pin)),
+        ("MISSING_FILE_OPTION", ("--sha256", pin)),
+        ("MISSING_PIN_OPTION", ("--file", str(selected))),
+        ("DUPLICATE_FILE_OPTION", (*valid_args, "--file", str(selected))),
+        ("DUPLICATE_PIN_OPTION", (*valid_args, "--sha256", pin)),
+    ):
+        reject(name, *opts)
+        negative.append(name)
+    linked.unlink()
+    restage_need(selected.read_bytes() == raw and forged.read_bytes() == lookalike
+                 and files(archive) == before_archive and files(retired) == before_db
+                 and not project.exists() and not list(producer_area.iterdir())
+                 and files(cwd) == before_caller, "055_OBSERVED_SCOPE_UNCHANGED")
+    return dict(status=CONTINUE_OK, genuine_050_terminal_bytes=True, producer_exited=True,
+                fresh_installed_child_file_and_pin_only=True, old_database_path_removed=True,
+                observed_database_and_caller_unchanged=True, w06_goal_records=1, w06_constraints=0,
+                unverified_lookalike_stays_unverified=True, negative_cases=negative,
+                historical_current_state="UNVERIFIED", historical_pending="UNKNOWN",
+                authority_restored=False, dispatch=False, release=False, formal_acceptance=False,
+                os_wide_telemetry=False)
+
+
+def verify_restage(installed, cwd, scratch, archive, raw, *, continue_055=False):
     launch = installed / "preview/launch.py"
     old = output_json(raw, "ACTUAL_048_TERMINAL")
     restage_snapshot(raw, old)
@@ -374,6 +507,7 @@ def verify_restage(installed, cwd, scratch, archive, raw):
                                      (label != "occupied" or
                                       (area / "unselected.txt").read_bytes() == b"witness-owned occupied target"),
                                      "NO_EFFECT_" + label.upper())
+                    return out
                 finally:
                     if proc.poll() is None:
                         proc.kill()
@@ -387,7 +521,10 @@ def verify_restage(installed, cwd, scratch, archive, raw):
         if label == "source_identity":
             current = inbox / "identity-source.json"
             current.write_bytes(raw)
-        interaction(label, current, workdir)
+        actual_terminal = interaction(label, current, workdir)
+        if label == "valid" and continue_055:
+            continuation_proof = verify_continuation(installed, cwd, scratch, archive,
+                                                     workdir, actual_terminal)
         if label != "valid":
             negatives.append(label)
 
@@ -434,15 +571,18 @@ def verify_restage(installed, cwd, scratch, archive, raw):
                      "OPTIONS_" + name.upper())
         negatives.append(name)
 
-    return dict(status=RESTAGE_OK, actual_048_terminal_and_exact_raw_pin=True,
+    report = dict(status=RESTAGE_OK, actual_048_terminal_and_exact_raw_pin=True,
                 snapshot_sha256=input_pin, old_directory_moved=True,
                 exact_new_stage_without_claim_result_ledger=True, no_preapproval_write=True,
                 fresh_process_without_restaged_authority=True, no_old_permission_recovered=True,
                 target_identity_probe=target_replacement, local_fixture_negatives=negatives,
                 synthetic_only=True, formal_acceptance=False, release=False)
+    if continue_055:
+        report["continuation_055"] = continuation_proof
+    return report
 
 
-def verify(installed, scratch, *, restage=False):
+def verify(installed, scratch, *, restage=False, continue_055=False):
     scratch.mkdir(mode=0o700)
     cwd = scratch / "caller"
     cwd.mkdir(mode=0o700)
@@ -457,7 +597,8 @@ def verify(installed, scratch, *, restage=False):
             if restage:
                 archived = scratch / "retired-048-databases"
                 area.rename(archived)
-                restage_proof = verify_restage(installed, cwd, scratch, archived, raw)
+                restage_proof = verify_restage(installed, cwd, scratch, archived, raw,
+                                                 continue_055=continue_055)
     invalid = scratch / "invalid_nonempty"
     private(invalid)
     (invalid / "neighbour.txt").write_bytes(b"only the witness's synthetic sentinel")
@@ -487,11 +628,12 @@ def verify(installed, scratch, *, restage=False):
 
 
 if __name__ == "__main__":
-    restage = sys.argv[3:] == ["--restage-050"]
+    continue_055 = sys.argv[3:] == ["--restage-050", "--continue-055"]
+    restage = continue_055 or sys.argv[3:] == ["--restage-050"]
     need((len(sys.argv) == 3 or restage) and sys.flags.isolated and sys.flags.no_site and
          sys.dont_write_bytecode, "INVOCATION")
     try:
         print(json.dumps(verify(Path(sys.argv[1]).resolve(strict=True),
-                                Path(sys.argv[2]).resolve(), restage=restage), sort_keys=True))
+                                Path(sys.argv[2]).resolve(), restage=restage, continue_055=continue_055), sort_keys=True))
     except (TimeoutError, subprocess.TimeoutExpired):
         raise RuntimeError("RECOVERY_048_WITNESS_WAIT_EXPIRED") from None

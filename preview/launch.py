@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -133,6 +133,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}')
     elif action == "first-task":
         print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+    elif action == "handoff-continue-prepare":
+        print('{"status":"HOLD","reason":"CONTINUATION_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "handoff-restage":
         print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
@@ -186,6 +188,10 @@ elif action in ("proposal-review-copy", "proposal-review-copy-verify"):
 elif action == "proposal-scope-review":
     from distillflow import proposal_scope_review as selected
     expected = proposal_scope
+    args = sys.argv[3:]
+elif action == "handoff-continue-prepare":
+    from distillflow import paused_continuation as selected
+    expected = "distillflow/paused_continuation.py"
     args = sys.argv[3:]
 elif action == "task-reference-prepare":
     from distillflow import workspace_research as selected
@@ -294,7 +300,7 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
-if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
 # An existing directory never stands in for fresh execution.
@@ -695,6 +701,25 @@ def _reference_launch(raw):
         return 2
 
 
+def _continuation_launch(raw):
+    try:
+        if (len(raw) != 5 or raw[1::2] != ["--file", "--sha256"]
+                or not raw[2] or "\0" in raw[2] or not Path(raw[2]).is_absolute()
+                or not re.fullmatch("[0-9a-f]{64}", raw[4])
+                or sys.version_info < (3, 11)
+                or not (os.name == "nt" or sys.platform.startswith("linux"))
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("continuation arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, KeyboardInterrupt):
+        print('{"status":"HOLD","reason":"CONTINUATION_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+        return 2
+
+
 def _restage_launch(raw):
     try:
         if (len(raw) != 7 or raw[1::2] != ["--snapshot", "--sha256", "--workdir"]
@@ -741,6 +766,8 @@ def main(argv=None):
         return _recovery_launch(raw)
     if raw[:1] == ["task-reference-prepare"]:
         return _reference_launch(raw)
+    if raw[:1] == ["handoff-continue-prepare"]:
+        return _continuation_launch(raw)
     if raw[:1] == ["handoff-restage"]:
         return _restage_launch(raw)
     if raw[:1] == ["first-task"]:
@@ -856,6 +883,10 @@ def main(argv=None):
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
     result.add_argument("--sha256", action=_AdviceValueOnce, type=_pin)
+    continuation = verbs.add_parser("handoff-continue-prepare", allow_abbrev=False,
+                                    help="compile one pinned public paused receipt without sending")
+    continuation.add_argument("--file", required=True, type=_absolute_path)
+    continuation.add_argument("--sha256", required=True, type=_pin)
     copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):

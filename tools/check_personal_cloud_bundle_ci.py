@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.46.0"
+LABEL = "distillflow-personal-cloud@0.47.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -335,11 +335,15 @@ finally:
          "Linux installed restart-context proof failed")
     if os.getenv("DISTILLFLOW_RECOVERY_048") == "1":
         restage_050 = os.getenv("DISTILLFLOW_RESTAGE_050") == "1"
+        continue_055 = os.getenv("DISTILLFLOW_CONTINUE_055") == "1"
+        need(not continue_055 or restage_050, "055 requires installed 050 producer proof")
         try:
             recovery_048 = run_python(TOOLS / "check_personal_cloud_suspension_recovery_048.py",
                                       (installed, root / "suspension-048",
-                                       *(["--restage-050"] if restage_050 else [])), cwd=cwd,
-                                      isolated=True, capture=True, timeout=165 if restage_050 else 120)
+                                       *(["--restage-050"] if restage_050 else []),
+                                       *(["--continue-055"] if continue_055 else [])), cwd=cwd,
+                                      isolated=True, capture=True,
+                                      timeout=210 if continue_055 else 165 if restage_050 else 120)
         except subprocess.CalledProcessError as exc:
             safe = re.search(r"(?m)^RuntimeError: ((?:RECOVERY_048|RESTAGE_050)_[A-Z_0-9]{3,75})$", exc.stderr or "")
             raise RuntimeError(safe[1] if safe else "RECOVERY_048_UNCLASSIFIED") from None
@@ -348,6 +352,9 @@ finally:
         if restage_050:
             need(json.loads(recovery_048.stdout).get("restage_050", {}).get("status") ==
                  "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050", "installed Linux 050 restage failed")
+        if continue_055:
+            need(json.loads(recovery_048.stdout)["restage_050"].get("continuation_055", {}).get("status") ==
+                 "INSTALLED_PAUSED_CONTEXT_CONTINUATION_PASS_055", "installed Linux 055 continuation failed")
         print(recovery_048.stdout, end="")
     if os.getenv("DISTILLFLOW_REFERENCE_051") == "1":
         try:

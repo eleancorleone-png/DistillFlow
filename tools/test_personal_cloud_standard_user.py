@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.46.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.47.0"
 
 
 def need(ok, code):
@@ -467,9 +467,12 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     if suspension_tool.is_file():
         evidence["phase"] = "installed-restricted-suspension-recovery-048"
         restage_050 = (inputs / "restage-050.mode").is_file()
+        continue_055 = (inputs / "continue-055.mode").is_file()
+        need(not continue_055 or restage_050, "CONTINUATION_055_PRODUCER_REQUIRED")
         proof = run([sys.executable, "-I", "-B", "-S", suspension_tool, installed,
-                     scratch / "suspension-048", *(["--restage-050"] if restage_050 else [])],
-                    scratch, timeout=165 if restage_050 else 90)
+                     scratch / "suspension-048", *(["--restage-050"] if restage_050 else []),
+                     *(["--continue-055"] if continue_055 else [])],
+                    scratch, timeout=210 if continue_055 else 165 if restage_050 else 90)
         if proof.returncode != 0:
             safe = re.search(r"(?m)^RuntimeError: ((?:RECOVERY_048|RESTAGE_050)_[A-Z_0-9]{3,75})$", proof.stderr)
             evidence["suspension_recovery_048_failure"] = safe[1] if safe else "RECOVERY_048_UNCLASSIFIED"
@@ -480,6 +483,10 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["restage_050"] = evidence["suspension_recovery_048"].get("restage_050", {})
             need(evidence["restage_050"].get("status") == "INSTALLED_PAUSED_WORK_RESTAGE_PASS_050",
                  "INSTALLED_PAUSED_WORK_RESTAGE_050_NOT_VERIFIED")
+        if continue_055:
+            evidence["continuation_055"] = evidence["restage_050"].get("continuation_055", {})
+            need(evidence["continuation_055"].get("status") == "INSTALLED_PAUSED_CONTEXT_CONTINUATION_PASS_055",
+                 "INSTALLED_PAUSED_CONTEXT_CONTINUATION_055_NOT_VERIFIED")
     ref_tool = inputs / "tools" / "check_personal_cloud_machine_reference_051.py"
     if ref_tool.is_file():
         evidence["phase"] = "installed-machine-reference-051"
