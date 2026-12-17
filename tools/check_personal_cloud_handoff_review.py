@@ -59,6 +59,12 @@ def exact(body):
 
 
 F_TASK = "fixture-fallback-028"
+F_SOURCE = (
+    b"Goal: Continue the public synthetic handoff.\n"
+    b"Requirement: Use only the fixed local fixture; no real provider, external send, or cost.\n"
+    b"Requirement: Carry forward recorded progress: the public example is selected; no echo has run at suspension.\n"
+    b"Requirement: Carry forward pending work: produce one explicitly confirmed synthetic echo.\n"
+)
 F_STEPS = ("stage", "claim", "no-effect", "alternate-claim", "result")
 
 
@@ -71,7 +77,8 @@ def fixture_entries(work, *, fallback=False):
     need({x.name for x in work.iterdir()} <= allowed, "REVIEW_ADDITIONAL_FIXTURE_FILE")
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
         stored = conn.execute("SELECT project,id,digest,bytes FROM artifact").fetchall()
-        need(stored == [(PROJECT, ARTIFACT, pin(PUBLIC), PUBLIC)], "REVIEW_PUBLIC_ORIGINAL_MISMATCH")
+        original = F_SOURCE if fallback else PUBLIC
+        need(stored == [(PROJECT, ARTIFACT, pin(original), original)], "REVIEW_PUBLIC_ORIGINAL_MISMATCH")
         phases = conn.execute("SELECT id,body FROM record WHERE project=? AND category='history'",
                              (PROJECT,)).fetchall()
         checked = {}
@@ -430,7 +437,7 @@ def history(work, count):
     stage = rows["stage"]
     need(stage["profile"] == "W09-FIXED-FALLBACK/1" and stage["task_id"] == F_TASK
          and stage["principal_id"] == OWNER and stage["project_id"] == PROJECT
-         and stage["source_artifact"] == ARTIFACT and stage["source_sha256"] == pin(PUBLIC)
+         and stage["source_artifact"] == ARTIFACT and stage["source_sha256"] == pin(F_SOURCE)
          and (stage["source_model"], stage["destination_model"], stage["alternate_model"])
              == ("fixture-alpha", "fixture-beta", "fixture-gamma")
          and len({stage[k + "_adapter"] for k in ("source", "destination", "alternate")}) == 3,
@@ -452,6 +459,7 @@ def history(work, count):
         rec = rows[phase]
         need(rec["claim_sha256"] == pin(wire(item)) and rec["stage_sha256"] == pin(wire(stage))
              and rec["request_sha256"] == stage["destination_request"]
+             and rec["source_sha256"] == stage["source_sha256"]
              and rec["synthetic_only"] is True and rec["release"] is False
              and rec["status"] == status and rec["outcome"] == outcome
              and type(rec["cost_units"]) is int and rec["cost_units"] == 0
@@ -487,7 +495,8 @@ def challenge_for(row, rows, second=False):
          rf"CONFIRM {step} [a-f0-9]{{64}} [a-f0-9]{{64}}", challenge), "REVIEW_FALLBACK_CHALLENGE")
     expected = dict(STAGE_FIELDS, task=F_TASK, alternate="fixture-alt/fixture-gamma",
                     operation="PRIMARY_ONLY", request_sha256=rows["stage"]["destination_request"],
-                    stage_sha256=pin(wire(rows["stage"])))
+                    stage_sha256=pin(wire(rows["stage"])), original=F_SOURCE.decode("ascii"),
+                    source_sha256=pin(F_SOURCE))
     del expected["next_step"]
     if second:
         expected.update(F_DISCLOSE, status="NO_EFFECT", facts_sha256=pin(wire(rows["no-effect"])))
@@ -580,8 +589,28 @@ def observed_fallback(installed, root, case):
     def invoke(route, method, *args, **kwargs):
         index = 0 if method is primary else 1
         # External read before W05: the corresponding claim already committed.
-        history(work, 2 + 2 * index)
-        calls.append((route, index, len(reads), kwargs.get("channel_id")))
+        rows = history(work, 2 + 2 * index)
+        request = route._request
+        payload = request.fixture.text.encode("utf-8")
+        ir = exact(payload)
+        expected = []
+        offset = 0
+        for i, line in enumerate(F_SOURCE.splitlines(keepends=True)):
+            label, value = line.removesuffix(b"\n").split(b": ", 1)
+            start = offset + len(label) + 2
+            expected.append(dict(role="confirmed" if i else "goal", text=value.decode("ascii"),
+                                 ranges=[[start, start + len(value)]]))
+            offset += len(line)
+        need(wire(ir) == payload and ir["records"] == expected and ir["ambiguities"] == []
+             and ir["task_id"] == request.task_id == request.fixture.fixture_id == F_TASK
+             and ir["source_sha256"] == request.task_revision == pin(F_SOURCE)
+             and rows["stage"]["intent_sha256"] == pin(payload)
+             and rows["stage"]["destination_request"] == request.binding(),
+             "REVIEW_FALLBACK_W06_CARRY_FORWARD")
+        if calls:
+            need(calls[0][4] is request and calls[0][5] == payload,
+                 "REVIEW_FALLBACK_REQUEST_CHANGED")
+        calls.append((route, index, len(reads), kwargs.get("channel_id"), request, payload))
         return method(route, *args, **kwargs)
 
     def endpoint(self, *a, **kw):
@@ -619,7 +648,7 @@ def observed_fallback(installed, root, case):
     reached = case in ("success", "lost_ack")
     n = 2 if reached else 1
     need(len(reads) == 2 and len(emitted) == 4 and injections == ([] if case == "success" else [case])
-         and [c[1:] for c in calls] == [(0, 1, F_PRIMARY), (1, 2, F_ALT)][:n]
+         and [c[1:4] for c in calls] == [(0, 1, F_PRIMARY), (1, 2, F_ALT)][:n]
          and calls[0][0] is calls[-1][0] and endpoints == [
              (F_PRIMARY, True, "unavailable_before_effect"), (F_ALT, True, "echo")][:n]
          and echoes == ([2] if reached else []), "REVIEW_FALLBACK_CALL_COUNTS")
@@ -677,6 +706,8 @@ def fallback_cases(installed, scratch):
                                  "prefilled_old_alternate_denied", "duplicate_flag_denied"],
                     actual_pipe_retained_phase_sha256={p: pin(wire(rows[p])) for p in F_STEPS},
                     actual_pipe_first_code=rows["no-effect"]["error"]["code"],
+                    actual_pipe_original_visible_before_both_choices=True,
+                    installed_w06_four_source_bound_records_and_one_unchanged_w05_request=True,
                     installed_module_counters_and_faults=counters, retained_directory_reexecution=False,
                     synthetic_only=True, release=False, formal_acceptance=False, w04_settlement="not_proven")
 

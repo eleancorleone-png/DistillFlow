@@ -13,8 +13,8 @@ from .contracts import Command, ErrorEnvelope, SyntheticResult
 from .state import FixtureAuthority, Session, State, canonical, digest
 
 
-_TASK = "fixture-fallback-028"
-_PROFILE = "W09-FIXED-FALLBACK/1"
+_TASK = handoff.FALLBACK_TASK
+_PROFILE = handoff.FALLBACK_PROFILE
 _POLICY = "W05-001-basic"
 _SOURCE = ("fixture-src", "fixture-alpha")
 _PRIMARY = ("fixture-dst", "fixture-beta")
@@ -113,7 +113,7 @@ def _retain(observed, claim, prior):
                 receipt_sha256=_sha(asdict(r)), decision_ref=r.decision_ref,
                 evaluated_at=observed.decision.evaluated_at,
                 qualification_sha256=_sha(asdict(r.qualification)),
-                policy_revision=r.policy_revision, source_sha256=digest(handoff.PUBLIC_SAMPLE))
+                policy_revision=r.policy_revision, source_sha256=digest(handoff.FALLBACK_SAMPLE))
     if prior is None:
         data["error"] = asdict(r.error)
     else:
@@ -160,7 +160,8 @@ def _consent(index, pin, request, endpoint, facts, expires, previous):
     prompt = dict(details, status="NO_EFFECT" if index else "SUSPENDED", task=_TASK,
                   source="/".join(_SOURCE), destination="/".join(_PRIMARY),
                   writes="LOCAL_FIXTURE_STORE_ONLY", timeout_seconds=ui._INPUT_SECONDS,
-                  cancel="CANCEL", request_sha256=request.binding(), stage_sha256=pin)
+                  cancel="CANCEL", request_sha256=request.binding(), stage_sha256=pin,
+                  original=handoff.FALLBACK_SAMPLE.decode("ascii"), source_sha256=request.task_revision)
     scope = _sha(dict(display=prompt, challenge=challenge, adapter=endpoint.capability.binding(),
                       start=start, end=end, policy=_POLICY))
     confirm = f"CONFIRM {name} {scope} {challenge}"
@@ -200,11 +201,11 @@ def run(work, installed_root):
         created.create_project(actor)
         created.submit(actor, Command("1", ui._ARTIFACT, actor.principal_id, actor.project_id,
                        "0", "put_artifact",
-                       dict(id=ui._ARTIFACT, bytes_hex=handoff.PUBLIC_SAMPLE.hex(),
+                       dict(id=ui._ARTIFACT, bytes_hex=handoff.FALLBACK_SAMPLE.hex(),
                             content_type="text/plain", source="fixture-public",
                             retention_class="synthetic_local_only")))
         staged = handoff.stage(created, actor, task_id=_TASK, source_artifact=ui._ARTIFACT,
-                               source_sha256=digest(handoff.PUBLIC_SAMPLE), source=source,
+                               source_sha256=digest(handoff.FALLBACK_SAMPLE), source=source,
                                destination=dst, _fallback_plan=plan)
         records = created._w09_history_records(actor, _TASK, _fallback=True)
     pin, request = staged["stage_sha256"], staged["request"]

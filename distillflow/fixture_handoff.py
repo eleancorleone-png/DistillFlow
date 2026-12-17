@@ -15,6 +15,14 @@ from .state import FixtureAuthority, Session, State, StateError, canonical, dige
 
 PUBLIC_SAMPLE = b"Goal: Continue the synthetic handoff.\n"
 PROFILE = "W09-SAME-PROJECT-SYNTHETIC/1"
+FALLBACK_PROFILE = "W09-FIXED-FALLBACK/1"
+FALLBACK_TASK = "fixture-fallback-028"
+FALLBACK_SAMPLE = (
+    b"Goal: Continue the public synthetic handoff.\n"
+    b"Requirement: Use only the fixed local fixture; no real provider, external send, or cost.\n"
+    b"Requirement: Carry forward recorded progress: the public example is selected; no echo has run at suspension.\n"
+    b"Requirement: Carry forward pending work: produce one explicitly confirmed synthetic echo.\n"
+)
 NAME = re.compile(r"fixture-[a-z0-9][a-z0-9-]{0,48}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 CLAIM = re.compile(r"[0-9a-f]{32}\Z")
@@ -62,14 +70,22 @@ def _write(state, actor, task, position, body, *, fault=None):
                                 {"category": "history", "id": key, "body": body}), fault=fault)
 
 
+def _public_source(task, profile):
+    if profile == PROFILE:
+        return PUBLIC_SAMPLE
+    _check(profile == FALLBACK_PROFILE and task == FALLBACK_TASK, "FIXTURE_BOUNDARY")
+    return FALLBACK_SAMPLE
+
+
 def _request(state, actor, task, body, *, _profile=PROFILE):
+    expected_source = _public_source(task, _profile)
     _check(type(body) is dict and body.get("profile") == _profile
            and body.get("project_id") == actor.project_id
            and body.get("principal_id") == actor.principal_id and body.get("task_id") == task
-           and body.get("source_sha256") == digest(PUBLIC_SAMPLE)
+           and body.get("source_sha256") == digest(expected_source)
            and _name(body.get("source_artifact")), "FIXTURE_BOUNDARY")
     raw = state.read_artifact(actor, body["source_artifact"])
-    _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
+    _check(raw == expected_source, "FIXTURE_SOURCE")
     render = render_intent(Source.capture(task, raw), representation="json", limit=8192)
     _check(bool(render.payload) and digest(render.payload) == body.get("intent_sha256"), "FIXTURE_INTENT")
     request = RouteRequest(actor.project_id, task, body["source_sha256"],
@@ -93,19 +109,21 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
           _fallback_plan=None):
     """Commit the exact source/intent and both fixed simulated identities."""
     _scope(state, actor, task_id)
+    profile = PROFILE if _fallback_plan is None else FALLBACK_PROFILE
+    expected_source = _public_source(task_id, profile)
     _check(_name(source_artifact) and type(source_sha256) is str
-           and source_sha256 == digest(PUBLIC_SAMPLE) and _cap(source) and _cap(destination)
+           and source_sha256 == digest(expected_source) and _cap(source) and _cap(destination)
            and source.channel_id != destination.channel_id
            and source.model_id != destination.model_id, "FIXTURE_DIRECTION")
     with state.authority._lock:  # same W02 authority; no second persistent ledger
         exact = _records(state, actor, task_id)
         raw = state.read_artifact(actor, source_artifact)
-        _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
+        _check(raw == expected_source, "FIXTURE_SOURCE")
         intent = render_intent(Source.capture(task_id, raw), representation="json", limit=8192)
         _check(bool(intent.payload), "FIXTURE_INTENT")
         request = RouteRequest(actor.project_id, task_id, source_sha256,
                                SyntheticRequest("1", task_id, intent.payload.decode("utf-8")), 0)
-        body = dict(profile=PROFILE, project_id=actor.project_id, principal_id=actor.principal_id,
+        body = dict(profile=profile, project_id=actor.project_id, principal_id=actor.principal_id,
                     task_id=task_id, source_artifact=source_artifact, source_sha256=source_sha256,
                     intent_sha256=digest(intent.payload), source_adapter=source.binding(),
                     destination_adapter=destination.binding(), source_model=source.model_id,
@@ -114,8 +132,7 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
             # Only a fresh stage; the legacy reader requires PROFILE and
             # cannot use this version even before the first claim exists.
             _check(not exact and state.revision(actor) == 1, "FIXTURE_STAGE_CONFLICT")
-            body.update(profile="W09-FIXED-FALLBACK/1",
-                        alternate_adapter=_fallback_plan["alternate_adapter"],
+            body.update(alternate_adapter=_fallback_plan["alternate_adapter"],
                         alternate_model=_fallback_plan["alternate_model"],
                         plan_sha256=digest(canonical(_fallback_plan)))
         prior = exact.get("stage")
