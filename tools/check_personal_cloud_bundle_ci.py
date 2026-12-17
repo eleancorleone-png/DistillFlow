@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.27.0"
+LABEL = "distillflow-personal-cloud@0.28.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -61,7 +61,7 @@ def checked_bodies(raw, pin):
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "distillflow/fixture_fallback.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
-        "distillflow/workspace_preview.py", "distillflow/workspace_half.py",
+        "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
@@ -127,7 +127,7 @@ def linux_proof(root):
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
-    if panel_check in ("1", "29"):
+    if panel_check in ("1", "29", "32"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -148,7 +148,9 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        modes = ([], ["--half"]) if panel_check == "29" else ([],)
+        modes = ([], ["--half"]) if panel_check in ("29", "32") else ([],)
+        if panel_check == "32":
+            modes += (["--research"],)
         for mode in modes:
             for prefix in ([], ["-c", audit]):
                 proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace", *mode],

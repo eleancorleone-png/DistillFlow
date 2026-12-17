@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.27.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.28.0"
 
 
 def need(ok, code):
@@ -100,7 +100,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
-    half_panel = kit_args == ["workspace-half-029"]
+    research_panel = kit_args == ["workspace-research-032"]
+    half_panel = research_panel or kit_args == ["workspace-half-029"]
     workspace_mode = half_panel or kit_args == ["workspace-preview-024"]
     if workspace_mode:
         evidence["phase"] = "ephemeral-windows-profile"
@@ -389,11 +390,12 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     evidence["edit_intent_binding"] = reply(
         intent_binding, "INSTALLED_EDIT_INTENT_BINDING", "INSTALLED_W06_EDIT_INTENT_BINDING_PASS")
     if workspace_mode:
-        evidence["phase"] = "installed-w12-half-browser" if half_panel else "installed-w12-browser"
+        evidence["phase"] = ("installed-w12-research-browser" if research_panel else
+                             "installed-w12-half-browser" if half_panel else "installed-w12-browser")
         check = subprocess.run([sys.executable, "-I", "-B", "-S",
                                 str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
                                 str(installed), str(scratch), commit, pin,
-                                *(["half"] if half_panel else [])],
+                                *(["research"] if research_panel else ["half"] if half_panel else [])],
                                cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
                                timeout=150, check=False)
         report = json.loads(check.stdout)
@@ -405,6 +407,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             raise RuntimeError("WORKSPACE_BROWSER_HOLD")
         need(not check.stderr and report["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS"
              and report["candidate_commit"] == commit and report["bundle_sha256"] == pin
+             and (not research_panel or report["research"]["status"] == "INSTALLED_W12_RESEARCH_BROWSER_PASS")
              and (not half_panel or report["half"]["status"] == "INSTALLED_W12_HALF_BROWSER_PASS")
              and archive.read_bytes() == original, "WORKSPACE_BROWSER_PROOF")
         evidence["workspace"] = report
@@ -443,7 +446,7 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"]),
+        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"]),
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:

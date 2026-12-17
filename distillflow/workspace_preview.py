@@ -169,6 +169,14 @@ button{cursor:pointer;color:white;background:#146453}#stop{color:#146453;backgro
 </style></head><body><main><small>DistillFlow　/　离线工作台</small>""" + content + "</main></body></html>"
 
 
+def _pair_page():
+    return _page('<h1>连接本次工作台</h1><p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>'
+                 '<form method="post" action="/pair" autocomplete="off">'
+                 '<label for="code">配对码</label><input id="code" name="code" type="password" '
+                 'required maxlength="16" pattern="[a-f0-9]{16}" autocomplete="one-time-code">'
+                 '<button id="pair" type="submit">配对</button></form>')
+
+
 class _Panel:
     project, source_pin = PROJECT, SOURCE_PIN
     half = False
@@ -264,11 +272,7 @@ class _Panel:
     def _render(self, request=None):
         self._gate("render")
         if self.phase == "pair":
-            return _page('<h1>连接本次工作台</h1><p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>'
-                         '<form method="post" action="/pair" autocomplete="off">'
-                         '<label for="code">配对码</label><input id="code" name="code" type="password" '
-                         'required maxlength="16" pattern="[a-f0-9]{16}" autocomplete="one-time-code">'
-                         '<button id="pair" type="submit">配对</button></form>')
+            return _pair_page()
         self.nonce = secrets.token_hex(24)
         self.until = monotonic() + 60
         details = (f'<aside>项目　{PROJECT}<br>文件　main.py　·　30 B　·　函数 bump'
@@ -342,8 +346,14 @@ _HALF_ROUTES = {**_ROUTES, b"POST /apply HTTP/1.1": ("POST", "/apply"),
                 b"POST /test HTTP/1.1": ("POST", "/test")}
 
 
-def _headers(raw, host, *, half=False):
-    routes = _HALF_ROUTES if half else _ROUTES
+_RESEARCH_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] != "/preview"}
+_RESEARCH_ROUTES.update({f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
+                         for name in ("discover", "unmatched")})
+
+
+def _headers(raw, host, *, half=False, research=False):
+    _need(not (half and research))
+    routes = _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES
     lines = raw.split(b"\r\n")
     _need(1 < len(lines) <= 48 and lines[0] in routes)
     method, path = routes[lines[0]]
@@ -366,7 +376,7 @@ def _headers(raw, host, *, half=False):
     return method, path, size
 
 
-def _receive(conn, host, deadline, *, half=False):
+def _receive(conn, host, deadline, *, half=False, research=False):
     end = min(monotonic() + 3, deadline)
 
     def read(n):
@@ -381,7 +391,7 @@ def _receive(conn, host, deadline, *, half=False):
     while b"\r\n\r\n" not in data:
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
-    method, path, length = _headers(raw, host, half=half)
+    method, path, length = _headers(raw, host, half=half, research=research)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
@@ -419,18 +429,23 @@ def _serve(listener, panel, deadline):
             break
         with conn:
             try:
-                method, path, body = _receive(conn, host, min(deadline, panel.until), half=panel.half)
+                research = getattr(panel, "research", False)
+                method, path, body = _receive(conn, host, min(deadline, panel.until),
+                                              half=panel.half, research=research)
                 if panel.half:
                     html = panel.handle(method, path, body, peer=conn)
                 else:
                     html = panel.handle(method, path, body)
+                budget = deadline
+                if research and panel.phase != "closed":
+                    budget = min(deadline, panel.present(html))
                 status = "200 OK"
             except Exception:
                 msg = ("HOLD / UNKNOWN · 保留现场，不重试、不恢复。启动后不能确认取消或回滚。"
                        if panel.half else "操作不可用。不要重放或覆盖已有工作。")
                 html, status = _page(f"<h1>HOLD</h1><p>{msg}</p>"), "403 Forbidden"
             try:
-                _respond(conn, status, html, deadline)
+                _respond(conn, status, html, budget if status == "200 OK" else deadline)
             except (OSError, _Deny):
                 if status == "200 OK" and method == "POST":
                     return 2
@@ -440,13 +455,16 @@ def _serve(listener, panel, deadline):
 
 
 def main(argv, *, installed_root):
-    if argv not in ([], ["--half"]) or os.name != "nt" or not (
+    if argv not in ([], ["--half"], ["--research"]) or os.name != "nt" or not (
             sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         return 2
     try:
         deadline = monotonic() + LIFETIME
         home = _private_home(installed_root)
-        if argv:
+        if argv == ["--research"]:
+            from .workspace_research import ResearchPanel
+            panel = ResearchPanel(home, deadline)
+        elif argv:
             from .workspace_half import HalfPanel
             panel = HalfPanel(home, _runner(installed_root, deadline, half=True), deadline)
         else:

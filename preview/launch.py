@@ -81,7 +81,8 @@ def verify_source():
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
     modules = {init, preview, prepare, fixture, handoff_review, workspace, rt_review, rt_assessor,
-               "distillflow/workspace_half.py", "distillflow/edit_intent_preflight.py", "distillflow/patch_transaction.py",
+               "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
+               "distillflow/edit_intent_preflight.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
@@ -264,7 +265,7 @@ def main(argv=None):
         if os.name != "nt":
             print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
             return 2
-        if raw not in (["workspace"], ["workspace", "--half"]) or sys.version_info < (3, 11) or not (
+        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
@@ -283,6 +284,7 @@ def main(argv=None):
     verbs = parser.add_subparsers(dest="action", required=True)
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
+    pane.add_argument("--research", action="store_true", help="check one local public reference separately")
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     review = verbs.add_parser("handoff-review", allow_abbrev=False)
     review.add_argument("--work", required=True, action=_AdviceValueOnce)

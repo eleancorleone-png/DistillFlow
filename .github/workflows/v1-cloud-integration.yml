@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031]
+    branches: [work/w06-installed-edit-intent-binding-022, work/w08-published-context-consumer-025, work/w08-restart-published-context-026, work/w11-installed-isolated-verdict-027, work/w09-bounded-synthetic-handoff-fallback-028, work/w12-isolated-fixture-workspace-029, work/w10-task-bound-local-reuse-030, work/w08-live-publication-validity-031, work/w12-installed-local-research-032]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -98,7 +98,7 @@ jobs:
           test -s tools/check_personal_cloud_workspace_half.py
           test -s tools/check_personal_cloud_task_reuse.py
       - name: Check 031 lineage and required synthetic suites
-        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031'
+        if: github.ref == 'refs/heads/work/w08-live-publication-validity-031' || github.ref == 'refs/heads/work/w12-installed-local-research-032'
         shell: bash
         run: |
           set -euo pipefail
@@ -113,6 +113,14 @@ jobs:
           test -s tools/check_personal_cloud_task_reuse.py
           test -s tools/check_personal_cloud_published_context.py
           grep -q "def test_finite_" tests/test_fixture_shared_memory.py
+      - name: Check 032 product lineage and research controls
+        if: github.ref == 'refs/heads/work/w12-installed-local-research-032'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor da676ef33494215bb8d3c44b77c8abdce8cd34cd HEAD
+          test -s tests/test_workspace_research.py
+          test -s tools/check_personal_cloud_workspace_research.py
       - name: Stage fixed legacy preview parser for no-effect comparison
         shell: bash
         run: |
@@ -212,7 +220,7 @@ jobs:
       - name: Install identical candidate from verified archive
         id: install
         env:
-          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
+          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: ${{ github.ref == 'refs/heads/work/w12-installed-local-research-032' && '32' || github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' && '29' || '0' }}
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
   windows-package:
     needs: linux-package
@@ -295,8 +303,8 @@ jobs:
         run: |
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
           ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe
-      - name: 029 installed Firefox workflow as fresh ordinary user
-        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029'
+      - name: Installed Firefox workspace workflows as fresh ordinary user
+        if: github.ref == 'refs/heads/work/w12-isolated-fixture-workspace-029' || github.ref == 'refs/heads/work/w12-installed-local-research-032'
         shell: pwsh
         env:
           DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'

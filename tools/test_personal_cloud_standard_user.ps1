@@ -13,7 +13,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$halfPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029'
+$researchPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032'
+$halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
 if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
     (!$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
     throw 'Offline workspace witness requires a separate fixed work-branch job.'
@@ -166,6 +167,10 @@ try {
                 $source = 'check_personal_cloud_workspace_half.py'
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
             }
+            if ($researchPanel) {
+                $source = 'check_personal_cloud_workspace_research.py'
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+            }
             $source = 'check_personal_cloud_workspace_preview.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         } else {
@@ -246,7 +251,8 @@ try {
         $ephemeralProfilePath = $expectedProfile
         $profileCleanup = 'pending'
         $phase = 'credentialed-start'
-        if ($halfPanel) { $arguments += 'workspace-half-029' }
+        if ($researchPanel) { $arguments += 'workspace-research-032' }
+        elseif ($halfPanel) { $arguments += 'workspace-half-029' }
         else { $arguments += 'workspace-preview-024' }
         # Never forward the runner PATH, browser profile or Actions environment.
         $launch.Environment['APPDATA'] = $testProfile
@@ -312,6 +318,7 @@ try {
             $result['edit_intent_clarification']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS' -or
             $result['edit_intent_binding']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BINDING_PASS' -or
             $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
+            ($researchPanel -and $result['workspace']['research']['status'] -cne 'INSTALLED_W12_RESEARCH_BROWSER_PASS') -or
             ($halfPanel -and $result['workspace']['half']['status'] -cne 'INSTALLED_W12_HALF_BROWSER_PASS') -or
             $result['workspace']['candidate_commit'] -cne $env:GITHUB_SHA -or
             $result['workspace']['bundle_sha256'] -cne $ExpectedBundleSha256) {
