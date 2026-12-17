@@ -105,7 +105,8 @@ $Plan = & $PythonExe -I -B -S $Launch fixture-plan --root $TransactionRoot --wor
 if ($LASTEXITCODE -ne 0) { throw 'Plan halted' }
 $Plan = $Plan | ConvertFrom-Json
 if ($Plan.status -cne 'FIXTURE_PLAN' -or $Plan.release -ne $false) { throw 'Unexpected plan' }
-$Plan | Select-Object status, release, diff
+$Plan | Format-List status, release
+$Plan.diff
 ```
 
 计划只应显示 `logic.py` 中 `n // 2` 变为 `(n + 1) // 2`。两份源文件仍保持原样，`fixture-plan` 不创建事务副本；准备阶段会写入本地 FILE 审计。没有最终规格时不继续；错误预览或摘要不能自行重算绕过。**到这里停止。** 计划中的 apply/test 摘要不是批准，不回填、不执行、不测试、不恢复、不连接模型；`release: false`。

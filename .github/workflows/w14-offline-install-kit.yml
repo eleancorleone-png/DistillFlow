@@ -100,7 +100,7 @@ jobs:
                             "kit_source_commit":d["kit_source_commit"]}, sort_keys=True))
           PY
           cd "$scratch"
-          env -u PYTHONPATH -u PYTHONHOME -u GIT_DIR -u GIT_WORK_TREE /bin/bash "$src/tools/check_personal_cloud_install_kit.sh" "$out/a.zip" "$outer" "$inner" "$installer" "$scratch" "$py" "$INNER_CANDIDATE"
+          env -u PYTHONPATH -u PYTHONHOME -u GIT_DIR -u GIT_WORK_TREE /bin/bash "$src/tools/check_personal_cloud_install_kit.sh" "$out/a.zip" "$outer" "$inner" "$installer" "$scratch" "$py" "$INNER_CANDIDATE" --check-embedded-negatives
           printf 'windows_native_first_plan=SKIPPED_LINUX\n'
           printf 'outer=%s\ninner=%s\ninstaller=%s\n' "$outer" "$inner" "$installer" >> "$GITHUB_OUTPUT"
 

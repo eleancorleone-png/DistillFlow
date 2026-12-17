@@ -2,8 +2,9 @@
 # CI-only installed consumer witness; not a shipped bootstrap or authenticator.
 set -euo pipefail
 die() { printf '%s\n' "$1" >&2; exit 3; }
-[[ $# -eq 7 ]] || die FIXTURE_ARGUMENTS
+[[ $# -eq 7 || ( $# -eq 8 && ${8:-} == --check-embedded-negatives ) ]] || die FIXTURE_ARGUMENTS
 kit=$1; outer=$2; inner=$3; helper=$4; scratch=$5; python=$6; source=$7
+embedded_negative_mode=${8:-}
 [[ $EUID != 0 && $(uname -s) == Linux ]] || die EXPECTED_LINUX_NONROOT
 [[ $kit == /* && -f $kit && ! -L $kit && $scratch == /* && -d $scratch &&
   ! -L $scratch && $python == /* && -x $python ]] || die EXPECTED_PRIVATE_ABSOLUTE_FIXTURES
@@ -64,8 +65,19 @@ rc=0; extract_verified "$base/changed.zip" "$outer" "$base/changed-extracted" ||
 
 image=$base/extracted
 extract_verified "$kit" "$outer" "$image" || die EXTERNAL_OUTER_PIN_INCORRECT
-[[ $(native_sha "$image/distillflow-product.zip") == "$inner" &&
-   $(native_sha "$image/bundle_installer.py") == "$helper" ]] || die EMBEDDED_ASSET_PIN_MISMATCH
+verify_embedded_pins() {
+  [[ $(native_sha "$image/distillflow-product.zip") == "$1" &&
+     $(native_sha "$image/bundle_installer.py") == "$2" ]]
+}
+if [[ $embedded_negative_mode == --check-embedded-negatives ]]; then
+  wrong_inner="0${inner:1}"; [[ $wrong_inner != "$inner" ]] || wrong_inner="1${inner:1}"
+  wrong_helper="0${helper:1}"; [[ $wrong_helper != "$helper" ]] || wrong_helper="1${helper:1}"
+  if verify_embedded_pins "$wrong_inner" "$helper"; then die WRONG_INNER_PIN_PASSED_NATIVE_GATE; fi
+  if verify_embedded_pins "$inner" "$wrong_helper"; then die WRONG_INSTALLER_PIN_PASSED_NATIVE_GATE; fi
+  [[ ! -e $base/workspace ]] || die WRONG_EMBEDDED_PIN_CHANGED_WORKSPACE
+  printf 'wrong_inner_or_installer_pin_blocked_at_native_gate=true\n'
+fi
+verify_embedded_pins "$inner" "$helper" || die EMBEDDED_ASSET_PIN_MISMATCH
 # First Python execution in this consumer follows independent native SHA checks.
 py() {
   "$ENV_EXE" -i HOME="$base/profile" TMPDIR="$base/temp" PATH="$base/no-search" LC_ALL=C     "$python" -I -B -S "$@"

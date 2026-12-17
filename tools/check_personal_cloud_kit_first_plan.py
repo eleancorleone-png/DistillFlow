@@ -197,6 +197,13 @@ def main(install, scratch, commit, bundle_pin):
         need(spec["task"] == TASK and spec["symbol"] == SYMBOL and spec["target"] == TARGET
              and spec["required"] == [DEP] and set(spec["files"]) == {TARGET,DEP},
              "FIRST_PLAN_SPEC_CHANGED_TARGET")
+        installation = spec["installation"]
+        catalog_record = ["DF.W07.Q02.PERSONAL.LOCAL-CONTEXT/1.0",
+                          [installation[k] for k in ("database", "principal_id", "project_id", "salt", "store")],
+                          [[name, proof, None] for name, proof in spec["files"].items()]]
+        canonical_catalog = json.dumps(catalog_record, ensure_ascii=True, sort_keys=True,
+                                       separators=(",", ":"), allow_nan=False).encode("ascii")
+        need(pin(canonical_catalog) == manifest, "FIRST_PLAN_CATALOG_DIGEST_MISMATCH")
         content = json_read(pre_doc["request_utf8"])["messages"][0]["content"]
         need({tuple(x) for x in pre_doc["selection"]} ==
              {(TARGET,0,len(PRIMARY)),(DEP,0,len(HELPER))} and len(pre_doc["selection"]) == 2
@@ -268,7 +275,9 @@ def main(install, scratch, commit, bundle_pin):
         negative.append("wrong_preview_pin")
         body = pre_doc["request_utf8"].replace(TASK, "Round odd values down.", 1)
         need(body != pre_doc["request_utf8"], "FIRST_PLAN_TAMPER_TARGET_ABSENT")
-        reminted = wire(dict(pre_doc, request_utf8=body, request_sha256=pin(body.encode("utf-8"))))
+        reminted = json.dumps(dict(pre_doc, request_utf8=body,
+                                   request_sha256=pin(body.encode("utf-8"))),
+                              ensure_ascii=True, allow_nan=False, indent=2).encode("ascii")
         altered = root / "tamper.json"
         altered.write_bytes(reminted)
         check_plan(pair_spec, manifest, altered, pin(reminted))

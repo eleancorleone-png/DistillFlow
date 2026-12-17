@@ -192,30 +192,7 @@ try {
     try {
      $negativePlan=$planProcess.out | ConvertFrom-Json -AsHashtable
      if ($negativePlan['status'] -ceq 'HOLD' -and
-         $negativePlan['reason'] -cmatch '^FIRST_PLAN_[A-Z_0-9]{3,62}
- [IO.File]::WriteAllText($marker,'fixture-do-not-overwrite')
- $again=Invoke-FixturePython @($installer,'install',$product,'--sha256',$InnerPin,'--workspace',$workspace)
- Need ($again.rc -eq 2 -and $again.err.Length -lt 4096) 'EXISTING_INSTALL_NOT_REFUSED'
- $hold=$again.err | ConvertFrom-Json -AsHashtable
- Need (($hold['status'] -ceq 'HOLD') -and ($hold['reason'] -cmatch 'not overwritten') -and
-       ([IO.File]::ReadAllText($marker) -ceq 'fixture-do-not-overwrite')) 'EXISTING_INSTALL_NOT_PRESERVED'
- $saved=Get-Content -Raw -LiteralPath (Join-Path $target 'bundle-manifest.json') | ConvertFrom-Json -AsHashtable
- Need (($saved['sha256'] -ceq $InnerPin) -and ($saved['workspace_relative_path'] -ceq $label)) 'INSTALLED_RECORD_CHANGED'
- $evidence=[ordered]@{status='INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS';platform='windows';
-   ordinary_windows_token_proof='OUTER_INSTALL_HARNESS';candidate_commit=$SourceCommit;
-   outer_sha256=$OuterPin;inner_sha256=$InnerPin;shipped_installer_sha256=$InstallerPin;
-   outer_check='native_Get-FileHash_before_archive_open_or_python';wrong_pin_and_altered_zip_blocked_before_extract=$true;
-   ordinary_no_checkout_or_git_path=$true;shipped_installer_used=$true;local_doctor='INSTALLED_SOURCE_CONSISTENT';
-   same_version_no_overwrite=$true;formal_acceptance=$false;owner_machine='not_run'}
- if ($FirstPlanWitness) {
-  $evidence['first_plan']=$firstPlan
-  $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
- }
- $evidence | ConvertTo-Json -Depth 10 -Compress
-} finally {
- if (Test-Path -LiteralPath $base) { Remove-Item -LiteralPath $base -Force -Recurse }
-}
-) { $reason=$negativePlan['reason'] }
+         $negativePlan['reason'] -cmatch '^FIRST_PLAN_[A-Z_0-9]{3,62}\z' ) { $reason=$negativePlan['reason'] }
     } catch {}
    }
    [ordered]@{status='HOLD';reason=$reason;release=$false} | ConvertTo-Json -Compress
@@ -244,12 +221,17 @@ try {
        ([IO.File]::ReadAllText($marker) -ceq 'fixture-do-not-overwrite')) 'EXISTING_INSTALL_NOT_PRESERVED'
  $saved=Get-Content -Raw -LiteralPath (Join-Path $target 'bundle-manifest.json') | ConvertFrom-Json -AsHashtable
  Need (($saved['sha256'] -ceq $InnerPin) -and ($saved['workspace_relative_path'] -ceq $label)) 'INSTALLED_RECORD_CHANGED'
- [ordered]@{status='INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS';platform='windows';
+ $evidence=[ordered]@{status='INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS';platform='windows';
    ordinary_windows_token_proof='OUTER_INSTALL_HARNESS';candidate_commit=$SourceCommit;
    outer_sha256=$OuterPin;inner_sha256=$InnerPin;shipped_installer_sha256=$InstallerPin;
    outer_check='native_Get-FileHash_before_archive_open_or_python';wrong_pin_and_altered_zip_blocked_before_extract=$true;
    ordinary_no_checkout_or_git_path=$true;shipped_installer_used=$true;local_doctor='INSTALLED_SOURCE_CONSISTENT';
-   same_version_no_overwrite=$true;formal_acceptance=$false;owner_machine='not_run'} | ConvertTo-Json -Compress
+   same_version_no_overwrite=$true;formal_acceptance=$false;owner_machine='not_run'}
+ if ($FirstPlanWitness) {
+  $evidence['first_plan']=$firstPlan
+  $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
+ }
+ $evidence | ConvertTo-Json -Depth 10 -Compress
 } finally {
  if (Test-Path -LiteralPath $base) { Remove-Item -LiteralPath $base -Force -Recurse }
 }
