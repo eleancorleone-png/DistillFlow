@@ -358,6 +358,23 @@ def main(installed, scratch, candidate, bundle_hash, baseline, historical_state)
                 inconsistent.append(refuse_inconsistent("owner_command_without_result_history"))
                 db._db.execute("INSERT INTO record(project,category,id,body) VALUES(?,'history',?,?)",
                                (*result_key, body))
+                previous_key = (PROJECT, OWNER, record_keys()[1])
+                prior_commit, = db._db.execute(
+                    "SELECT result FROM command WHERE project=? AND principal=? AND id=?",
+                    previous_key).fetchone()
+                prior_rev = json.loads(prior_commit)["revision"]
+                for invalid_revision in (prior_rev, prior_rev - 1):
+                    wrong_receipt = dict(json.loads(cmd[1]), revision=invalid_revision)
+                    request = {"kind": "put_record",
+                               "payload": {"category": "history", "id": result_key[1], "body": json.loads(body)},
+                               "expected_revision": str(invalid_revision - 1)}
+                    db._db.execute("UPDATE command SET request_hash=?,result=? "
+                                   "WHERE project=? AND principal=? AND id=?",
+                                   (state.digest(state.canonical(request)), state.canonical(wrong_receipt), *row_key))
+                    inconsistent.append(refuse_inconsistent(
+                        "out_of_order_equal_revision" if invalid_revision == prior_rev else "out_of_order_decreasing_revision"))
+                db._db.execute("UPDATE command SET request_hash=?,result=? "
+                               "WHERE project=? AND principal=? AND id=?", (*cmd, *row_key))
                 db._db.execute("UPDATE command SET request_hash=? WHERE project=? AND principal=? AND id=?",
                                ("0"*64, *row_key))
                 inconsistent.append(refuse_inconsistent("wrong_owner_command_request_hash"))
