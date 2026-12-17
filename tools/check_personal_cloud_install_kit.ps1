@@ -8,7 +8,8 @@ param(
  [Parameter(Mandatory,Position=4)][string]$Scratch,
  [Parameter(Mandatory,Position=5)][string]$PythonExe,
  [Parameter(Mandatory,Position=6)][string]$SourceCommit,
- [Parameter(Position=7)][string]$FirstPlanWitness = ''
+ [Parameter(Position=7)][string]$FirstPlanWitness = '',
+ [Parameter(Position=8)][string]$FirstResultWitness = ''
 )
 # CI-only witness. Invoke in ordinary-account worker via absolute pwsh.exe,
 # -NoProfile -NonInteractive -File; outer harness independently checks token.
@@ -34,6 +35,16 @@ if ($FirstPlanWitness) {
        [StringComparer]::OrdinalIgnoreCase.Equals($FirstPlanWitness,$expectedWitness)) 'FIRST_PLAN_WITNESS_SCOPE'
  $witnessItem=Get-Item -LiteralPath $FirstPlanWitness
  Need (!$witnessItem.PSIsContainer -and (($witnessItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)) 'FIRST_PLAN_WITNESS_FILE_KIND'
+}
+if ($FirstResultWitness) {
+ $expectedWitness=Join-Path $PSScriptRoot 'check_personal_cloud_workspace_preview.py'
+ Need (!$FirstPlanWitness -and [IO.Path]::IsPathFullyQualified($FirstResultWitness) -and
+       [StringComparer]::OrdinalIgnoreCase.Equals($FirstResultWitness,$expectedWitness) -and
+       $SourceCommit -ceq 'b898165a4e5dff57dbfadcb7b02375e7522072b8' -and
+       $InnerPin -ceq '1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b' -and
+       $InstallerPin -ceq '68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3') 'FIRST_RESULT_WITNESS_SCOPE'
+ $witnessItem=Get-Item -LiteralPath $FirstResultWitness
+ Need (!$witnessItem.PSIsContainer -and (($witnessItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)) 'FIRST_RESULT_WITNESS_FILE_KIND'
 }
 $kitEntry=Get-Item -LiteralPath $Kit
 $scratchEntry=Get-Item -LiteralPath $Scratch
@@ -70,6 +81,10 @@ function Expand-VerifiedFixture([string]$archive,[string]$expected,[string]$outp
   foreach ($e in $zip.Entries) {
    Need (($memberNames -ccontains $e.FullName) -and ($e.Name -ceq $e.FullName) -and
          $seen.Add($e.FullName)) 'OUTER_MEMBER_SCOPE'
+   if ($FirstResultWitness) {
+    Need ($e.Length -gt 0 -and $e.Length -lt 1572864 -and
+          ((($e.ExternalAttributes -shr 16) -band 0xF000) -eq 0x8000)) 'OUTER_MEMBER_KIND_OR_LENGTH'
+   }
   }
  } finally {$zip.Dispose()}
  [IO.Compression.ZipFile]::ExtractToDirectory($archive,$output)
@@ -97,13 +112,18 @@ function Invoke-FixturePython([string[]]$arguments) {
  $s.Environment['HOME']=$fakeHome
  $s.Environment['USERPROFILE']=$fakeHome
  $s.Environment['LOCALAPPDATA']=$fakeHome
+ if ($FirstResultWitness) {
+  $s.Environment['APPDATA']=$fakeHome
+  if ($env:GECKOWEBDRIVER) { $s.Environment['GECKOWEBDRIVER']=$env:GECKOWEBDRIVER }
+ }
  foreach ($arg in (@('-I','-B','-S') + $arguments)) { $s.ArgumentList.Add($arg) }
  $proc=[Diagnostics.Process]::Start($s)
  try {
   $proc.StandardInput.Close()
   $out=$proc.StandardOutput.ReadToEndAsync()
   $err=$proc.StandardError.ReadToEndAsync()
-  if (!$proc.WaitForExit(120000)) { $proc.Kill($true); throw 'FIXTURE_PYTHON_TIMEOUT' }
+  $timeLimit = if ($FirstResultWitness -and $arguments[0] -ceq $FirstResultWitness) { 210000 } else { 120000 }
+  if (!$proc.WaitForExit($timeLimit)) { $proc.Kill($true); throw 'FIXTURE_PYTHON_TIMEOUT' }
   Need ($out.Wait(5000) -and $err.Wait(5000)) 'FIXTURE_PYTHON_OUTPUT_INCOMPLETE'
   @{rc=$proc.ExitCode; out=$out.Result; err=$err.Result}
  } finally { $proc.Dispose() }
@@ -159,7 +179,7 @@ try {
   Need (($manifest['members'][$name]['bytes'] -eq $x.Length) -and
         ($manifest['members'][$name]['sha256'] -ceq (Native-Sha $x.FullName))) 'OUTER_MANIFEST_MEMBER_MISMATCH'
  }
- if ($FirstPlanWitness) {
+ if ($FirstPlanWitness -or $FirstResultWitness) {
   Need (!(Test-EmbeddedPins $product $installer (Change-Pin $InnerPin) $InstallerPin)) 'WRONG_INNER_PIN_PASSED_NATIVE_GATE'
   Need (!(Test-EmbeddedPins $product $installer $InnerPin (Change-Pin $InstallerPin))) 'WRONG_INSTALLER_PIN_PASSED_NATIVE_GATE'
   Need (!(Test-Path -LiteralPath $workspace)) 'WRONG_EMBEDDED_PIN_CHANGED_WORKSPACE'
@@ -212,6 +232,30 @@ try {
         ($firstPlan['formal_acceptance'] -ceq $false) -and ($firstPlan['release'] -ceq $false) -and
         ($firstPlan['negative_cases'].Count -eq 5)) 'FIRST_PLAN_EVIDENCE_NOT_BOUND'
  }
+ $firstResult=$null
+ if ($FirstResultWitness) {
+  $observed=Invoke-FixturePython @($FirstResultWitness,$target,$base,$SourceCommit,$InnerPin,'half')
+  if ($observed.rc -ne 0) {
+   $reason='FIRST_RESULT_WITNESS_UNAVAILABLE'
+   if ($observed.out.Length -gt 0 -and $observed.out.Length -le 16000) {
+    try {
+     $negative=$observed.out | ConvertFrom-Json -AsHashtable
+     if ($negative['reason'] -cmatch '^WORKSPACE_[A-Z_0-9]{3,78}\z') { $reason=$negative['reason'] }
+    } catch {}
+   }
+   [ordered]@{status='HOLD';reason=$reason;release=$false} | ConvertTo-Json -Compress
+   exit 2
+  }
+  $firstResult=Output-Json $observed 'FIRST_RESULT_BAD_PROCESS_OUTPUT'
+  Need (($firstResult['status'] -ceq 'INSTALLED_W12_BROWSER_PREVIEW_PASS') -and
+        ($firstResult['candidate_commit'] -ceq $SourceCommit) -and
+        ($firstResult['bundle_sha256'] -ceq $InnerPin) -and
+        ($firstResult['package'] -ceq $label) -and
+        ($firstResult['handoff']['status'] -ceq 'INSTALLED_WINDOWS_TASK_RESULT_PASS') -and
+        ($firstResult['handoff']['after_stop_exit'] -ceq $true) -and
+        ($firstResult['handoff']['same_run_status_matched'] -ceq $true) -and
+        ($firstResult['handoff']['release'] -ceq $false)) 'FIRST_RESULT_EVIDENCE_NOT_BOUND'
+ }
  $marker=Join-Path $target '.fixture-no-replace'
  [IO.File]::WriteAllText($marker,'fixture-do-not-overwrite')
  $again=Invoke-FixturePython @($installer,'install',$product,'--sha256',$InnerPin,'--workspace',$workspace)
@@ -231,7 +275,12 @@ try {
   $evidence['first_plan']=$firstPlan
   $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
  }
- $evidence | ConvertTo-Json -Depth 10 -Compress
+ if ($FirstResultWitness) {
+  $evidence['first_result']=$firstResult
+  $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
+  $evidence['first_result_scope']='same_ordinary_prebuilt_kit_install_before_cleanup'
+ }
+ $evidence | ConvertTo-Json -Depth 20 -Compress
 } finally {
  if (Test-Path -LiteralPath $base) { Remove-Item -LiteralPath $base -Force -Recurse }
 }

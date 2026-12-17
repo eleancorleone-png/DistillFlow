@@ -21,10 +21,10 @@ def need(ok, code):
         raise RuntimeError(code)
 
 
-def run(argv, cwd):
+def run(argv, cwd, *, timeout=90):
     return subprocess.run(
         list(map(str, argv)), cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True,
-        encoding="utf-8", errors="replace", timeout=90, check=False,
+        encoding="utf-8", errors="replace", timeout=timeout, check=False,
     )
 
 
@@ -103,14 +103,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     research_panel = kit_args == ["workspace-research-032"]
     half_panel = research_panel or kit_args == ["workspace-half-029"]
     workspace_mode = half_panel or kit_args == ["workspace-preview-024"]
-    if workspace_mode:
+    prebuilt_result = kit_args[-1:] == ["first-result-036"]
+    if workspace_mode or prebuilt_result:
         evidence["phase"] = "ephemeral-windows-profile"
         import winreg
         with winreg.OpenKey(winreg.HKEY_USERS, sid):
             evidence["ephemeral_windows_profile_hive_loaded"] = True
     if kit_args and not baseline_mode and not workspace_mode:
         outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
-        need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
+        need(required_plan in ([], ["first-plan-019"], ["first-result-036"]), "UNRECOGNIZED_KIT_WITNESS")
         need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
              and re.fullmatch(r"[a-f0-9]{40}", locked_candidate)
              and Path(pwsh).is_absolute() and Path(pwsh).name.lower() == "pwsh.exe",
@@ -122,18 +123,31 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             inputs / "consumer-kit.zip", outer_pin, pin, installer_pin, scratch,
             sys.executable, locked_candidate,
         ]
-        if required_plan:
+        if prebuilt_result:
+            need(locked_candidate == "b898165a4e5dff57dbfadcb7b02375e7522072b8", "UNEXPECTED_KIT_PRODUCT")
+            kit_options.extend(("-FirstResultWitness", str(inputs / "tools" / "check_personal_cloud_workspace_preview.py")))
+        elif required_plan:
             kit_options.append(inputs / "tools" / "check_personal_cloud_kit_first_plan.py")
-        attempt = run(kit_options, scratch)
+        attempt = run(kit_options, scratch, timeout=240 if prebuilt_result else 90)
         if required_plan and attempt.returncode != 0 and 0 < len(attempt.stdout) < 4000:
             try:
                 category = json.loads(attempt.stdout).get("reason")
             except (ValueError, AttributeError):
                 category = None
-            if isinstance(category, str) and re.fullmatch(r"FIRST_PLAN_[A-Z_0-9]{3,62}", category):
-                evidence["first_plan_failure_category"] = category
+            if isinstance(category, str):
+                if prebuilt_result and re.fullmatch(r"(?:FIRST_RESULT|WORKSPACE)_[A-Z_0-9]{3,78}", category):
+                    evidence["first_result_failure_category"] = category
+                elif re.fullmatch(r"FIRST_PLAN_[A-Z_0-9]{3,62}", category):
+                    evidence["first_plan_failure_category"] = category
         evidence["install_kit"] = reply(attempt, "OFFLINE_INSTALL_KIT", "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS")
-        if required_plan:
+        if prebuilt_result:
+            first = evidence["install_kit"].pop("first_result")
+            evidence["workspace"] = first
+            need(first["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS"
+                 and first["candidate_commit"] == locked_candidate and first["bundle_sha256"] == pin
+                 and first["package"] == EXPECTED_PACKAGE
+                 and first["handoff"]["status"] == "INSTALLED_WINDOWS_TASK_RESULT_PASS", "KIT_FIRST_RESULT_NOT_RETURNED")
+        elif required_plan:
             first = evidence["install_kit"].get("first_plan", {})
             need(first.get("status") == "INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS"
                  and first["candidate_commit"] == locked_candidate and first["bundle_sha256"] == pin

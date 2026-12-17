@@ -9,11 +9,19 @@ param(
     [switch]$ExpectFirstPlan,
     [string]$ExpectedKitSha256 = '',
     [string]$ExpectedInstallerSha256 = '',
-    [string]$KitCandidateCommit = ''
+    [string]$KitCandidateCommit = '',
+    [string]$PrebuiltKit = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$resultPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-task-result-handoff-035'
+$prebuilt = $PrebuiltKit -cne ''
+if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or $IntentBindingBaseline -or
+    $env:GITHUB_REF -cne 'refs/heads/work/w14-checkout-free-candidate-first-result-036' -or
+    $KitCandidateCommit -cne 'b898165a4e5dff57dbfadcb7b02375e7522072b8')) {
+    throw 'Prebuilt kit witness requires exact 036 profile and product.'
+}
+$profileNeeded = $WorkspacePreview -or $prebuilt
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-task-result-handoff-035')
 $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
@@ -130,22 +138,41 @@ try {
         }
         $kitInputs = @('check_personal_cloud_install_kit.ps1', $tester)
         if ($ExpectFirstPlan) { $kitInputs += 'check_personal_cloud_kit_first_plan.py' }
+        if ($prebuilt) { $kitInputs += @('check_personal_cloud_workspace_preview.py','check_personal_cloud_workspace_half.py','check_personal_cloud_half_transaction.py','check_personal_cloud_result_handoff.py') }
         foreach ($source in $kitInputs) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
-        $phase = 'build-pin-matched-install-kit'
         $kit = Join-Path $inputs 'consumer-kit.zip'
-        $builder = Join-Path $PSScriptRoot 'build_personal_cloud_install_kit.py'
-        $built = & $python -B -S $builder --output $kit --candidate-commit $KitCandidateCommit --kit-source-commit $env:GITHUB_SHA
-        if ($LASTEXITCODE -ne 0) { throw 'Building the exact kit on Windows failed.' }
-        $kitReport = $built | ConvertFrom-Json -AsHashtable
-        if ($kitReport['candidate_commit'] -cne $KitCandidateCommit -or
-            $kitReport['kit_source_commit'] -cne $env:GITHUB_SHA -or
-            $kitReport['inner_sha256'] -cne $ExpectedBundleSha256 -or
-            $kitReport['installer_sha256'] -cne $ExpectedInstallerSha256 -or
-            $kitReport['outer_sha256'] -cne $ExpectedKitSha256 -or
-            (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
-            throw 'Windows kit does not match approved pins.'
+        if ($prebuilt) {
+            $phase = 'stage-native-pinned-existing-kit'
+            if (![IO.Path]::IsPathFullyQualified($PrebuiltKit) -or $PrebuiltKit -cnotmatch '^[A-Za-z]:\\' -or
+                (Test-Path -LiteralPath $env:GITHUB_WORKSPACE) -or (Test-Path -LiteralPath $kit)) {
+                throw 'Expected the staged kit outside the unavailable checkout.'
+            }
+            $stagedKit = Get-Item -LiteralPath $PrebuiltKit
+            if ($stagedKit.PSIsContainer -or ($stagedKit.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                $stagedKit.Length -le 0 -or $stagedKit.Length -ge 1572864 -or
+                (Get-FileHash -LiteralPath $stagedKit.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
+                throw 'Existing kit failed native pin or size check.'
+            }
+            [IO.File]::Copy($stagedKit.FullName, $kit, $false)
+            if ((Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
+                throw 'Credentialed input differs from the prebuilt kit.'
+            }
+        } else {
+            $phase = 'build-pin-matched-install-kit'
+            $builder = Join-Path $PSScriptRoot 'build_personal_cloud_install_kit.py'
+            $built = & $python -B -S $builder --output $kit --candidate-commit $KitCandidateCommit --kit-source-commit $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) { throw 'Building the exact kit on Windows failed.' }
+            $kitReport = $built | ConvertFrom-Json -AsHashtable
+            if ($kitReport['candidate_commit'] -cne $KitCandidateCommit -or
+                $kitReport['kit_source_commit'] -cne $env:GITHUB_SHA -or
+                $kitReport['inner_sha256'] -cne $ExpectedBundleSha256 -or
+                $kitReport['installer_sha256'] -cne $ExpectedInstallerSha256 -or
+                $kitReport['outer_sha256'] -cne $ExpectedKitSha256 -or
+                (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
+                throw 'Windows kit does not match approved pins.'
+            }
         }
     } elseif ($IntentBindingBaseline) {
         foreach ($source in @('bundle_installer.py', 'check_personal_cloud_intent_binding_baseline.py', $tester)) {
@@ -214,7 +241,7 @@ try {
     $launch = [Diagnostics.ProcessStartInfo]::new()
     $launch.FileName = $python
     $launch.UseShellExecute = $false
-    $launch.LoadUserProfile = [bool]$WorkspacePreview
+    $launch.LoadUserProfile = [bool]$profileNeeded
     $launch.UserName = $userName
     $launch.Domain = $env:COMPUTERNAME
     $launch.Password = $secret
@@ -235,10 +262,11 @@ try {
     if ($InstallKit) {
         $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
         if ($ExpectFirstPlan) { $arguments += 'first-plan-019' }
+        if ($prebuilt) { $arguments += 'first-result-036' }
     } elseif ($IntentBindingBaseline) {
         $arguments += 'intent-binding-baseline-022'
     }
-    if ($WorkspacePreview) {
+    if ($profileNeeded) {
         # Load HKCU for the freshly created SID only; no existing user profile.
         $phase = 'disposable-profile-preflight'
         $usersRoot = Get-Item -LiteralPath (Join-Path ($env:SystemDrive + '\') 'Users')
@@ -255,9 +283,11 @@ try {
         $ephemeralProfilePath = $expectedProfile
         $profileCleanup = 'pending'
         $phase = 'credentialed-start'
-        if ($researchPanel) { $arguments += 'workspace-research-032' }
-        elseif ($halfPanel) { $arguments += 'workspace-half-029' }
-        else { $arguments += 'workspace-preview-024' }
+        if (!$prebuilt) {
+            if ($researchPanel) { $arguments += 'workspace-research-032' }
+            elseif ($halfPanel) { $arguments += 'workspace-half-029' }
+            else { $arguments += 'workspace-preview-024' }
+        }
         # Never forward the runner PATH, browser profile or Actions environment.
         $launch.Environment['APPDATA'] = $testProfile
         $launch.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
@@ -282,7 +312,7 @@ try {
     $report = $out.GetAwaiter().GetResult()
     $null = $err.GetAwaiter().GetResult()
     $result = $report | ConvertFrom-Json -AsHashtable
-    if ($WorkspacePreview -and $result -and $result.Contains('workspace') -and
+    if ($resultPanel -and $result -and $result.Contains('workspace') -and
         $result['workspace'].Contains('_relay_b64')) {
         $relay = $result['workspace']['_relay_b64']
         [void]$result['workspace'].Remove('_relay_b64')
@@ -298,6 +328,17 @@ try {
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['install_kit']['status'] -cne 'INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS') {
             throw 'Credentialed kit test HOLD; see result phase.'
+        }
+        if ($prebuilt -and (!$result['ephemeral_windows_profile_hive_loaded'] -or
+            $result['install_kit']['outer_sha256'] -cne $ExpectedKitSha256 -or
+            $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
+            $result['workspace']['candidate_commit'] -cne $KitCandidateCommit -or
+            $result['workspace']['bundle_sha256'] -cne $ExpectedBundleSha256 -or
+            $result['workspace']['handoff']['status'] -cne 'INSTALLED_WINDOWS_TASK_RESULT_PASS' -or
+            !$result['workspace']['handoff']['after_stop_exit'] -or
+            !$result['workspace']['half']['no_result_by_default'] -or
+            !$result['workspace']['half']['no_result_after_cancel'])) {
+            throw 'Current same-install first result is not bound to this kit.'
         }
         if ($ExpectFirstPlan) {
             $plan = $result['install_kit']['first_plan']
@@ -430,7 +471,7 @@ finally {
             # Let a terminated fixture-only browser tree release its handles.
             # Keep the native no-reparse-traversal delete and never accept a
             # cleanup failure as a standard-user witness pass.
-            $attempts = if ($WorkspacePreview) { 6 } else { 1 }
+            $attempts = if ($profileNeeded) { 6 } else { 1 }
             for ($i = 1; $i -le $attempts; $i++) {
                 try {
                     [IO.Directory]::Delete($root, $true)
@@ -473,6 +514,7 @@ if ($resultPanel -and !$holding) {
     }
 }
 $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
+          elseif ($prebuilt) { 'WINDOWS_STANDARD_USER_PREBUILT_KIT_RESULT_PASS' }
           elseif ($WorkspacePreview) { 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' }
           elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
           elseif ($IntentBindingBaseline) { 'WINDOWS_STANDARD_USER_BASELINE_PASS' }

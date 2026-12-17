@@ -1,7 +1,7 @@
 name: Verify checkout-free offline install kit and Windows first plan
 on:
   push:
-    branches: [work/w14-offline-kit-first-plan-019]
+    branches: [work/w14-offline-kit-first-plan-019, work/w14-checkout-free-candidate-first-result-036]
     paths: ['tools/**','tests/**','.github/workflows/w14-offline-install-kit.yml']
 permissions: {}
 env:
@@ -14,6 +14,7 @@ env:
   INSTALLER_EXPECTED_SHA256: 68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3
 jobs:
   linux-kit:
+    if: github.ref == 'refs/heads/work/w14-offline-kit-first-plan-019'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     outputs:
@@ -105,6 +106,7 @@ jobs:
           printf 'outer=%s\ninner=%s\ninstaller=%s\n' "$outer" "$inner" "$installer" >> "$GITHUB_OUTPUT"
 
   windows-kit:
+    if: github.ref == 'refs/heads/work/w14-offline-kit-first-plan-019'
     needs: linux-kit
     runs-on: windows-2022
     timeout-minutes: 14
@@ -139,3 +141,161 @@ jobs:
           if ($env:INNER_PIN -cne $env:INNER_EXPECTED_SHA256 -or $env:INSTALLER_PIN -cne $env:INSTALLER_EXPECTED_SHA256) { throw 'Incorrect historical archive or installer pin.' }
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
           ./tools/test_personal_cloud_standard_user.ps1 -InstallKit -ExpectFirstPlan -PythonExe $pythonExe -ExpectedBundleSha256 $env:INNER_PIN -ExpectedKitSha256 $env:OUTER_PIN -ExpectedInstallerSha256 $env:INSTALLER_PIN -KitCandidateCommit $env:INNER_CANDIDATE
+
+  windows-kit-036:
+    if: github.ref == 'refs/heads/work/w14-checkout-free-candidate-first-result-036'
+    runs-on: windows-2022
+    timeout-minutes: 16
+    outputs:
+      outer: ${{ steps.use.outputs.outer }}
+      result_b64: ${{ steps.use.outputs.result_b64 }}
+      result_sha: ${{ steps.use.outputs.result_sha }}
+    env:
+      INNER_CANDIDATE: b898165a4e5dff57dbfadcb7b02375e7522072b8
+      INNER_EXPECTED_SHA256: 1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b
+    steps:
+      - name: Fetch only the exact tooling into private production staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          src="$RUNNER_TEMP/df036-source"
+          mkdir "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -C "$src" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C "$src" merge-base --is-ancestor "$INNER_CANDIDATE" HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Build twice, remove the original checkout path, install and retain from the staged kit
+        id: use
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP 'df036-source'
+          $away = Join-Path $env:RUNNER_TEMP 'df036-source-moved'
+          $out = Join-Path $env:RUNNER_TEMP 'df036-production'
+          $empty = Join-Path $env:RUNNER_TEMP 'df036-recipient'
+          $witness = Join-Path $env:RUNNER_TEMP 'df036-witness'
+          foreach ($dir in @($out,$empty,$witness)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+          $list = @('test_personal_cloud_standard_user.ps1','test_personal_cloud_standard_user.py','check_personal_cloud_install_kit.ps1','check_personal_cloud_workspace_preview.py','check_personal_cloud_workspace_half.py','check_personal_cloud_half_transaction.py','check_personal_cloud_result_handoff.py')
+          foreach ($name in $list) { Copy-Item -LiteralPath (Join-Path (Join-Path $src 'tools') $name) -Destination (Join-Path $witness $name) }
+          $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_PATH' }
+          $record = & $pythonExe -B -S (Join-Path $src 'tools/check_personal_cloud_kit_036.py') --out $out
+          if ($LASTEXITCODE -ne 0) { throw 'FIXED_BUILD_FAILED' }
+          $kit = $record | ConvertFrom-Json -AsHashtable
+          $staged = Join-Path $empty 'distillflow-0.31.0-kit.zip'
+          Copy-Item -LiteralPath (Join-Path $out 'one/distillflow-0.31.0-kit.zip') -Destination $staged
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $staged).Hash.ToLowerInvariant() -cne $kit['outer_sha256'] -or $kit['inner_sha256'] -cne $env:INNER_EXPECTED_SHA256) { throw 'STAGED_PINS_MISMATCH' }
+          $record
+          Set-Location -LiteralPath $empty
+          [Environment]::CurrentDirectory = $empty
+          Rename-Item -LiteralPath $src -NewName (Split-Path -Leaf $away)
+          if (Test-Path -LiteralPath $src) { throw 'OLD_CHECKOUT_PATH_VISIBLE' }
+          try {
+            foreach ($name in @('PYTHONPATH','PYTHONHOME','GIT_DIR','GIT_WORK_TREE','GH_TOKEN','GITHUB_TOKEN','ACTIONS_RUNTIME_TOKEN','ACTIONS_ID_TOKEN_REQUEST_TOKEN')) { Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue }
+            $harness = Join-Path $witness 'test_personal_cloud_standard_user.ps1'
+            & $harness -ExpectedBundleSha256 $kit['inner_sha256'] -PythonExe $pythonExe -InstallKit -PrebuiltKit $staged -ExpectedKitSha256 $kit['outer_sha256'] -ExpectedInstallerSha256 $kit['installer_sha256'] -KitCandidateCommit $env:INNER_CANDIDATE
+            if (!$?) { throw 'W14_036_WINDOWS_WITNESS_FAILED' }
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value ("outer=" + $kit['outer_sha256'])
+          } finally {
+            Rename-Item -LiteralPath $away -NewName (Split-Path -Leaf $src)
+          }
+
+  linux-kit-036:
+    if: always() && github.ref == 'refs/heads/work/w14-checkout-free-candidate-first-result-036' && !cancelled()
+    needs: windows-kit-036
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      INNER_CANDIDATE: b898165a4e5dff57dbfadcb7b02375e7522072b8
+      INNER_EXPECTED_SHA256: 1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b
+    steps:
+      - name: Fetch only the exact tooling into private production staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          src="$RUNNER_TEMP/df036-source"
+          mkdir "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -C "$src" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C "$src" merge-base --is-ancestor "$INNER_CANDIDATE" HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Run targeted kit regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/df036-source"
+          python -B -S -m unittest discover -s tests -p 'test_*install_kit*.py' -v
+      - name: Suppress the fixed public result before the consuming step environment is displayed
+        shell: bash
+        run: python -I -B -S "$RUNNER_TEMP/df036-source/tools/check_personal_cloud_result_handoff.py" mask
+      - name: Independently rebuild twice and install offline; verify same-run result when available
+        shell: bash
+        env:
+          DF_WINDOWS_OUTER: ${{ needs.windows-kit-036.outputs.outer }}
+          DF_RESULT_B64: ${{ needs.windows-kit-036.outputs.result_b64 }}
+          DF_RESULT_SHA: ${{ needs.windows-kit-036.outputs.result_sha }}
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          src="$RUNNER_TEMP/df036-source"
+          away="$RUNNER_TEMP/df036-source-moved"
+          out=$(mktemp -d)
+          empty=$(mktemp -d)
+          witness=$(mktemp -d)
+          scratch=$(mktemp -d)
+          trap 'if [[ -d "$away" && ! -e "$src" ]]; then mv -- "$away" "$src"; fi; rm -rf -- "$out" "$empty" "$witness" "$scratch"' EXIT
+          py=$(python -B -S -c 'import sys; print(sys.executable)')
+          # Never pass the relay payload into the production builder environment.
+          env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -B -S "$src/tools/check_personal_cloud_kit_036.py" --out "$out" > "$out/pins.json"
+          cat "$out/pins.json"
+          mapfile -t pins < <(env -u DF_RESULT_B64 -u DF_RESULT_SHA "$py" -I -B -S -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["outer_sha256"],r["inner_sha256"],r["installer_sha256"],sep="\n")' "$out/pins.json")
+          [[ ${#pins[@]} == 3 && ${pins[1]} == "$INNER_EXPECTED_SHA256" ]]
+          for pin in "${pins[@]}"; do [[ $pin =~ ^[0-9a-f]{64}$ ]]; done
+          staged="$empty/distillflow-0.31.0-kit.zip"
+          cp -- "$out/one/distillflow-0.31.0-kit.zip" "$staged"
+          native=$(sha256sum < "$staged")
+          [[ ${native%% *} == "${pins[0]}" ]]
+          for file in check_personal_cloud_install_kit.sh check_personal_cloud_result_handoff.py check_personal_cloud_half_transaction.py; do
+            cp -- "$src/tools/$file" "$witness/$file"
+          done
+          cd "$empty"
+          mv -- "$src" "$away"
+          [[ ! -e "$src" ]]
+          compare=HOLD_NO_WINDOWS_OUTER
+          relay=${DF_RESULT_B64:-}
+          result=${DF_RESULT_SHA:-}
+          if [[ -n "${DF_WINDOWS_OUTER:-}" ]]; then
+            if [[ "$DF_WINDOWS_OUTER" == "${pins[0]}" ]]; then
+              compare=MATCH_INDEPENDENT_LOCAL_REBUILDS
+            else
+              compare=HOLD_DIFFERENT_OUTER
+              relay=; result=
+            fi
+          else
+            relay=; result=
+          fi
+          printf '{"status":"%s","downloaded_same_remote_zip":false,"binary_published":false}\n' "$compare"
+          env -i DF_RESULT_B64="$relay" DF_RESULT_SHA="$result" PATH=/usr/bin:/bin /bin/bash "$witness/check_personal_cloud_install_kit.sh" "$staged" "${pins[0]}" "${pins[1]}" "${pins[2]}" "$scratch" "$py" "$INNER_CANDIDATE" --review-same-run-result
+          [[ "$compare" != HOLD_DIFFERENT_OUTER ]]

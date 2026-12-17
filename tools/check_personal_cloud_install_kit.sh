@@ -2,9 +2,24 @@
 # CI-only installed consumer witness; not a shipped bootstrap or authenticator.
 set -euo pipefail
 die() { printf '%s\n' "$1" >&2; exit 3; }
-[[ $# -eq 7 || ( $# -eq 8 && ${8:-} == --check-embedded-negatives ) ]] || die FIXTURE_ARGUMENTS
+[[ $# -eq 7 || ( $# -eq 8 && ( ${8:-} == --check-embedded-negatives ||
+                               ${8:-} == --review-same-run-result ) ) ]] || die FIXTURE_ARGUMENTS
 kit=$1; outer=$2; inner=$3; helper=$4; scratch=$5; python=$6; source=$7
 embedded_negative_mode=${8:-}
+review_result=false
+if [[ $embedded_negative_mode == --review-same-run-result ]]; then
+  review_result=true
+  witness=${BASH_SOURCE[0]%/*}
+  [[ $witness == /* && -d $witness && ! -L $witness ]] || die EXPECTED_WITNESS_DIRECTORY
+  for name in check_personal_cloud_result_handoff.py check_personal_cloud_half_transaction.py; do
+    [[ -f $witness/$name && ! -L $witness/$name ]] || die EXPECTED_WITNESS_FILE
+  done
+  result_relay=${DF_RESULT_B64:-}; result_pin=${DF_RESULT_SHA:-}
+  [[ ( -z $result_relay && -z $result_pin ) ||
+     ( -n $result_relay && ${#result_relay} -le 10924 && $result_pin =~ ^[a-f0-9]{64}$ ) ]] ||
+    die PARTIAL_OR_INVALID_RESULT_RELAY
+fi
+unset DF_RESULT_B64 DF_RESULT_SHA
 [[ $EUID != 0 && $(uname -s) == Linux ]] || die EXPECTED_LINUX_NONROOT
 [[ $kit == /* && -f $kit && ! -L $kit && $scratch == /* && -d $scratch &&
   ! -L $scratch && $python == /* && -x $python ]] || die EXPECTED_PRIVATE_ABSOLUTE_FIXTURES
@@ -69,7 +84,7 @@ verify_embedded_pins() {
   [[ $(native_sha "$image/distillflow-product.zip") == "$1" &&
      $(native_sha "$image/bundle_installer.py") == "$2" ]]
 }
-if [[ $embedded_negative_mode == --check-embedded-negatives ]]; then
+if [[ $embedded_negative_mode == --check-embedded-negatives || $review_result == true ]]; then
   wrong_inner="0${inner:1}"; [[ $wrong_inner != "$inner" ]] || wrong_inner="1${inner:1}"
   wrong_helper="0${helper:1}"; [[ $wrong_helper != "$helper" ]] || wrong_helper="1${helper:1}"
   if verify_embedded_pins "$wrong_inner" "$helper"; then die WRONG_INNER_PIN_PASSED_NATIVE_GATE; fi
@@ -82,6 +97,42 @@ verify_embedded_pins "$inner" "$helper" || die EMBEDDED_ASSET_PIN_MISMATCH
 py() {
   "$ENV_EXE" -i HOME="$base/profile" TMPDIR="$base/temp" PATH="$base/no-search" LC_ALL=C     "$python" -I -B -S "$@"
 }
+if [[ $review_result == true ]]; then
+  # Independent local checks. The authoritative input has already passed the
+  # native outer and two embedded pins; the negatives are never executed.
+  py - "$kit" "$base" <<'PY'
+from pathlib import Path
+import sys
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
+outer, scratch = map(Path, sys.argv[1:])
+with ZipFile(outer) as z:
+    names = {i.filename for i in z.infolist()}
+    assert names == {"INSTALL.md", "bundle_installer.py", "distillflow-product.zip", "kit-manifest.json"}
+    assert len(z.infolist()) == 4 and z.testzip() is None
+    assert all(i.create_system == 3 and i.external_attr >> 16 == 0o100644
+               and i.compress_type == ZIP_STORED and 0 < i.file_size < 1500000 for i in z.infolist())
+
+def leaf(name):
+    i = ZipInfo(name)
+    i.create_system, i.external_attr = 3, 0o100644 << 16
+    return i
+
+for name, entries in (("extra", tuple(sorted(names)) + ("unexpected.txt",)),
+                      ("duplicate", ("INSTALL.md", "INSTALL.md", "bundle_installer.py", "kit-manifest.json"))):
+    # Manually repeat a named member only in this tiny local negative.
+    with ZipFile(scratch / (name + ".zip"), "x") as bad:
+        for entry in entries:
+            bad.writestr(leaf(entry), b"not a candidate")
+PY
+  for bad in extra duplicate; do
+    negative=$base/$bad.zip
+    rc=0
+    extract_verified "$negative" "$(native_sha "$negative")" "$base/$bad-extracted" || rc=$?
+    [[ $rc == 3 && ! -e $base/$bad-extracted && ! -e $base/workspace ]] ||
+      die NONUNIQUE_OR_EXTRA_MEMBER_PASSED
+  done
+  printf 'extra_or_nonunique_members_blocked_before_extract=true\n'
+fi
 label=$(py - "$image" "$source" "$inner" "$helper" <<'PY'
 import hashlib, json, pathlib, re, sys
 root, source, inner, installer = pathlib.Path(sys.argv[1]), *sys.argv[2:]
@@ -135,3 +186,13 @@ print(json.dumps({"status":"INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
                   "local_doctor":"INSTALLED_SOURCE_CONSISTENT","same_version_no_overwrite":True,
                   "formal_acceptance":False,"owner_machine":"not_run"},sort_keys=True))
 PY
+if [[ $review_result == true ]]; then
+  if [[ -z $result_relay ]]; then
+    printf '%s\n' '{"status":"LINUX_036_SAME_RUN_RESULT_HOLD","reason":"WINDOWS_RESULT_NOT_AVAILABLE","linux_install":"PASSED","formal_acceptance":false}'
+  else
+    "$ENV_EXE" -i HOME="$base/profile" TMPDIR="$base/temp" PATH="$base/no-search" LC_ALL=C \
+      DF_RESULT_B64="$result_relay" DF_RESULT_SHA="$result_pin" "$python" -I -B -S \
+      "$witness/check_personal_cloud_result_handoff.py" linux-installed \
+      "$target/preview/launch.py" "$base/recipient" "$inner" || die INSTALLED_RESULT_READ_FAILED
+  fi
+fi

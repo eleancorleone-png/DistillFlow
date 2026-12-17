@@ -70,16 +70,42 @@ def review(launcher, cwd, raw, pin):
     oracle.need(oracle.snapshot(cwd) == original, "READER_DRIFT")
 
 
-def linux():
+def _relay():
     oracle.need(sys.platform == "linux" and os.geteuid() != 0, "NOT_LINUX_NONROOT")
-    relay = os.environ.pop("DF_RESULT_B64")
-    pin = os.environ.pop("DF_RESULT_SHA")
-    bundle = os.environ.pop("DF_SAME_BUNDLE")
-    oracle.need(0 < len(relay) <= 10924 and re.fullmatch("[a-f0-9]{64}", pin)
-                and re.fullmatch("[a-f0-9]{64}", bundle), "MISSING_RELAY")
+    relay = os.environ.pop("DF_RESULT_B64", "")
+    pin = os.environ.pop("DF_RESULT_SHA", "")
+    oracle.need(0 < len(relay) <= 10924 and re.fullmatch("[a-f0-9]{64}", pin), "MISSING_RELAY")
     raw = b64decode(relay, validate=True)
     oracle.need(raw == allowed() and oracle.pin(raw) == pin
                 and b64encode(raw).decode("ascii") == relay, "UNEXPECTED_RELAY")
+    return raw, pin
+
+
+def linux_installed(launcher, recipient, bundle):
+    """036: review only against the just-verified offline-kit installation."""
+    raw, pin = _relay()
+    oracle.need(re.fullmatch("[a-f0-9]{64}", bundle), "PACKAGE_DIGEST")
+    launch, cwd = Path(launcher), Path(recipient)
+    oracle.need(launch.is_absolute() and cwd.is_absolute() and
+                launch.name == "launch.py" and launch.parent.name == "preview" and
+                launch.resolve(strict=True) == launch and
+                cwd.parent.resolve(strict=True) == cwd.parent and not cwd.exists() and
+                not cwd.is_symlink() and not cwd.is_relative_to(launch.parents[1]) and
+                not launch.is_relative_to(cwd),
+                "BOUND_INSTALLED_REVIEW")
+    review(launch, cwd, raw, pin)
+    print(oracle.wire(dict(status="INSTALLED_LINUX_036_RESULT_READ_PASS", nonroot=True,
+                           bundle_sha256=bundle, result_sha256=pin, bytes_received=len(raw),
+                           same_run_windows_relay=True, pin="MATCH", origin="UNVERIFIED",
+                           wrong_pin_rejected=True, modified_input_rejected=True,
+                           reader_uses_existing_offline_kit_install=True,
+                           linux_ui=False, release=False, formal_acceptance=False)).decode())
+
+
+def linux():
+    raw, pin = _relay()
+    bundle = os.environ.pop("DF_SAME_BUNDLE", "")
+    oracle.need(re.fullmatch("[a-f0-9]{64}", bundle), "PACKAGE_DIGEST")
     # Import only after removing the relay from the build's inherited env.
     import check_personal_cloud_bundle_ci as ci
     with TemporaryDirectory() as directory:
@@ -106,6 +132,8 @@ def linux():
 if __name__ == "__main__":
     if sys.argv[1:] == ["linux"]:
         linux()
+    elif len(sys.argv) == 5 and sys.argv[1] == "linux-installed":
+        linux_installed(*sys.argv[2:])
     elif sys.argv[1:] == ["expected-sha"]:
         print(oracle.pin(allowed()))
     elif sys.argv[1:] == ["mask"] and os.environ.get("GITHUB_ACTIONS") == "true":
