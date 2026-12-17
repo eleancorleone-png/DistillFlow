@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.34.0"
+PACKAGE = "distillflow-personal-cloud@0.35.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,10 +265,12 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd, *, half=False, research=False, keep=False):
+def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False):
     cwd.mkdir()
     need(not (half and research) and (not keep or half), "WORKSPACE_MODE")
     flags = ["--research"] if research else ["--half"] if half else []
+    if shadow:
+        flags.append("--shadow")
     if keep:
         flags.append("--keep-result")
     child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace", *flags],
@@ -580,7 +582,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -624,7 +626,7 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False):
                 finally:
                     sys.path.pop(0)
                 bump = stamp(root/"A"), stamp(root/"B")
-                witness.verify(sys.modules[__name__], visual, stage, root, modules, report)
+                witness.verify(sys.modules[__name__], visual, stage, root, modules, report, shadow=shadow)
                 if research:
                     stored = [stamp(root / key) for key in "CDEJK"]
                     study.verify(sys.modules[__name__], visual, stage, root, report)
@@ -649,8 +651,8 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False):
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"]), "WITNESS_ARGUMENTS")
-        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] == ["research"])
+        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"]), shadow=sys.argv[5:] == ["shadow"])
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

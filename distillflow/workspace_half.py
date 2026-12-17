@@ -61,8 +61,11 @@ class HalfPanel(_Panel):
     project, source_pin = "public-half-fixture", _SOURCE
     half = True
 
-    def __init__(self, home, run, deadline, *, keep_result=False):
-        _need(type(keep_result) is bool)
+    def __init__(self, home, run, deadline, *, keep_result=False, shadow=False):
+        _need(type(keep_result) is bool and type(shadow) is bool and not (shadow and keep_result))
+        self.shadow = shadow
+        self.shadow_input = 4
+        self.shadow_view = self.shadow_stamp = None
         self.keep_result = keep_result
         self.retention = self.result_pin = None
         if keep_result:
@@ -200,6 +203,39 @@ class HalfPanel(_Panel):
         _need(wire(row) == wire(status))
         self._review(unused=False)
         self.result = row
+        if self.shadow:
+            self.shadow_stamp = self._shadow_pin()
+
+    def _shadow_pin(self):
+        return digest(wire([self.txid, self.plan_pin, self.plan, self.result]))
+
+    def _compare_shadow(self, path):
+        from .workspace_shadow import compare
+        self._gate("shadow-observe")
+        _need(self.shadow_stamp is not None and self._shadow_pin() == self.shadow_stamp)
+        self._review(unused=False)
+        _verified(self.result, self.plan, self.root / ("tx-" + self.txid))
+        if path != "/shadow-ignore":
+            self.shadow_input = 4 if path == "/shadow-match" else 6
+        self.shadow_view = compare(self.result, self.shadow_input, ignore=path == "/shadow-ignore")
+        self._gate("shadow-present")
+
+    def _shadow_html(self):
+        if not self.shadow:
+            return ""
+        view = self.shadow_view
+        result = ""
+        if view is None:
+            from .workspace_shadow import compare
+            stable, _ = compare(self.result, self.shadow_input, ignore=True)
+            result = f'<pre id="shadow-stable">{escape(wire(stable).decode())}</pre>'
+        else:
+            result = (f'<pre id="shadow-stable">{escape(wire(view[0]).decode())}</pre>'
+                      f'<pre id="shadow-comparison">{escape(wire(view[1]).decode())}</pre>')
+        return ("<h2>经验影子对照 · 只读</h2><p>不修改原方案，也不会执行下一方案。</p>"
+                + result + self._form("shadow-match", "比较输入 4")
+                + self._form("shadow-other", "比较输入 6")
+                + self._form("shadow-ignore", "忽略影子，仅看稳定预览"))
 
     def _result_path(self):
         # A single new leaf of the original protected home, never a path
@@ -300,7 +336,7 @@ class HalfPanel(_Panel):
                 + "".join(rows)
                 + '<p>release=false · 不发布，不覆盖原件。不是独立来源或正式验收。</p>'
                 f'<p id="evidence">启动目录内证据：{escape(self.home.name)}/transactions/tx-{self.txid}'
-                '/state.json；同目录 before.bin、work.py。</p></section>' + self._kept_notice())
+                '/state.json；同目录 before.bin、work.py。</p></section>' + self._kept_notice() + self._shadow_html())
 
     def _render(self):
         if self.phase == "pair":
@@ -371,7 +407,9 @@ class HalfPanel(_Panel):
                 _need(path == "/pair" and self.code and secrets.compare_digest(body, b"code=" + self.code.encode()))
                 self.code = None
             else:
-                _need(self.nonce and path in ("/stop", "/" + self.phase)
+                shadow = (self.shadow and self.phase == "done"
+                          and path in ("/shadow-match", "/shadow-other", "/shadow-ignore"))
+                _need(self.nonce and (shadow or path in ("/stop", "/" + self.phase))
                       and secrets.compare_digest(body[:54], b"nonce=" + self.nonce.encode()))
                 self.nonce = None
             step, self.phase = self.phase, "closed"
@@ -390,6 +428,10 @@ class HalfPanel(_Panel):
                         self.phase = "done"
                         if self.keep_result:
                             self._retain()
+                elif path in ("/shadow-match", "/shadow-other", "/shadow-ignore"):
+                    _need(self.shadow and step == "done" and len(body) == 54)
+                    self._compare_shadow(path)
+                    self.phase = "done"
                 elif path == "/stop":
                     _need(len(body) == 54)
                     self.stop()

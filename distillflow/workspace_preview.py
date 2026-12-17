@@ -93,14 +93,17 @@ def _private_home(root, *, selected=None):
     return home
 
 
-def _runner(root, deadline, *, half=False, keep_result=False):
+def _runner(root, deadline, *, half=False, keep_result=False, shadow=False):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
     # that literal, not another import from the writable preview folder.
     args = sys.orig_argv
     _need(type(keep_result) is bool and (not keep_result or half is True))
+    _need(type(shadow) is bool and (not shadow or (half is True and not keep_result)))
     suffix = [str(root), "workspace"] + (["--half"] if half else [])
+    if shadow:
+        suffix.append("--shadow")
     if keep_result:
         suffix.append("--keep-result")
     _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == suffix)
@@ -348,6 +351,8 @@ _ROUTES = {
 
 _HALF_ROUTES = {**_ROUTES, b"POST /apply HTTP/1.1": ("POST", "/apply"),
                 b"POST /test HTTP/1.1": ("POST", "/test")}
+_HALF_ROUTES.update({f"POST /shadow-{name} HTTP/1.1".encode(): ("POST", "/shadow-" + name)
+                     for name in ("match", "other", "ignore")})
 
 
 _RESEARCH_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] != "/preview"}
@@ -462,7 +467,7 @@ def _serve(listener, panel, deadline):
 
 
 def main(argv, *, installed_root):
-    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--research"]) or os.name != "nt" or not (
+    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"], ["--research"]) or os.name != "nt" or not (
             sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         return 2
     try:
@@ -474,8 +479,9 @@ def main(argv, *, installed_root):
         elif argv:
             from .workspace_half import HalfPanel
             keep = argv == ["--half", "--keep-result"]
-            panel = HalfPanel(home, _runner(installed_root, deadline, half=True, keep_result=keep),
-                              deadline, keep_result=keep)
+            shadow = argv == ["--half", "--shadow"]
+            panel = HalfPanel(home, _runner(installed_root, deadline, half=True, keep_result=keep, shadow=shadow),
+                              deadline, keep_result=keep, shadow=shadow)
         else:
             panel = _Panel(home, _runner(installed_root, deadline))
         try:

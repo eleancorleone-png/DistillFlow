@@ -107,11 +107,11 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False):
-    label = ("KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
-    data = report["handoff"] if keep else report["half"]
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False):
+    label = ("SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
+    data = report["shadow"] if shadow else report["handoff"] if keep else report["half"]
     report["phase"] = label + "PAIR"
-    with ui.workspace(launcher, cwd, half=True, keep=keep) as (child, url, code):
+    with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow) as (child, url, code):
         (home,) = cwd.glob("df24-*")
         source = home / "source"
         work = home / "work"
@@ -197,6 +197,49 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False):
             else:
                 ui.need(not driver.call("POST", "/elements", {"using":"css selector",
                         "value":"#retention,#result-path,#result-sha256"}), "UNREQUESTED_RETENTION")
+        if shadow and not cancel:
+            report["phase"] = "SHADOW_COMPARISON"
+            before = ui.stamp(home)
+            initial = driver.prop("#shadow-stable", "textContent")
+            stable = json.loads(initial)
+            ui.need(stable["schema"] == "DF.W13.STABLE_PREVIEW/1"
+                    and stable["rule"] == "stable-observe-v1" and stable["input"] == 4
+                    and stable["execution"] == "NOT_RUN"
+                    and not driver.call("POST", "/elements", {"using":"css selector",
+                    "value":"#shadow-comparison"}), "SHADOW_INITIAL")
+
+            def choose(action, status):
+                driver.call("POST", driver.element("#shadow-" + action) + "/click", {})
+                output = json.loads(driver.prop("#shadow-comparison", "textContent"))
+                ui.need(output["status"] == status and output["execution"] == "NOT_RUN"
+                        and output["authorized_dispatch"] is False and output["applied"] is False
+                        and ui.stamp(home) == before
+                        and not driver.call("POST", "/elements", {"using":"css selector",
+                        "value":"#apply,#test,#apply-input,#test-input"}), "SHADOW_FENCE")
+                return output, driver.prop("#shadow-stable", "textContent")
+
+            match, same = choose("match", "SHADOW_DIFFERENCE")
+            ui.need(same == initial and type(match["difference"]) is dict
+                    and match["difference"]["member"] == 0
+                    and match["difference"]["before"] != match["difference"]["after"]
+                    and match["observation"] == {"input":4, "observed":2, "arm":"isolated_candidate"},
+                    "SHADOW_MATCH")
+            ignored, same = choose("ignore", "SHADOW_IGNORED")
+            ui.need(same == initial and ignored["difference"] is None, "SHADOW_IGNORE")
+            other, stable_other = choose("other", "NOT_APPLICABLE")
+            ui.need(json.loads(stable_other)["input"] == 6 and stable_other != initial
+                    and other["observation"] is None and other["difference"] is None,
+                    "SHADOW_NONMATCH")
+            repeat, same = choose("match", "SHADOW_DIFFERENCE")
+            ui.need(same == initial and repeat == match, "SHADOW_MATCH_DRIFT")
+            data.update(status="INSTALLED_W13_SHADOW_PASS", stable_byte_identity=True,
+                        stable_sha256=oracle.pin(initial.encode("utf-8")),
+                        second_execution_not_offered=True, no_persistent_change_observed=True,
+                        matched_input=4, nonmatching_input=6, formal_acceptance=False)
+        elif not cancel:
+            ui.need(not driver.call("POST", "/elements", {"using":"css selector",
+                    "value":"#shadow-stable,#shadow-comparison,#shadow-match,#shadow-other,#shadow-ignore"}),
+                    "SHADOW_NOT_REQUESTED")
         report["phase"] = label + "STOP"
         driver.click("stop", "停止")
         ui.need("已停止" in driver.text("body"), "HALF_STOP")
@@ -271,7 +314,7 @@ def _http(ui, launcher, cwd, report):
                                                    no_transaction=True)
 
 
-def verify(ui, driver, installed, root, modules, report):
+def verify(ui, driver, installed, root, modules, report, *, shadow=False):
     launcher = installed / "preview/launch.py"
     data = report["half"] = dict(status="HOLD", process_telemetry="not_measured")
     first = _visit(ui, driver, launcher, root/"C", modules, report, cancel=True)
@@ -286,4 +329,8 @@ def verify(ui, driver, installed, root, modules, report):
     ui.need(len({first, second, cancelled, delivered}) == 4 and stopped == ui.stamp(root/"J")
             and retained == ui.stamp(root/"C") and finished == ui.stamp(root/"D"),
             "HALF_CROSS_SESSION")
+    if shadow:
+        report["shadow"] = dict(status="HOLD")
+        extra = _visit(ui, driver, launcher, root/"N", modules, report, cancel=False, shadow=True)
+        ui.need(extra not in {first, second, cancelled, delivered}, "SHADOW_CROSS_SESSION")
     data.update(status="INSTALLED_W12_HALF_BROWSER_PASS", source_and_non_target_stores_unchanged=True)

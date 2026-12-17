@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.34.0"
+LABEL = "distillflow-personal-cloud@0.35.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -61,7 +61,7 @@ def checked_bodies(raw, pin):
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/selected_preview.py", "distillflow/proposal_scope_review.py", "distillflow/proposal_review_copy.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
-        "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/task_result_handoff.py", "distillflow/workspace_research.py",
+        "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/workspace_shadow.py", "distillflow/task_result_handoff.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",
@@ -198,7 +198,7 @@ finally:
                       "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
                      sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
-    if panel_check in ("1", "29", "32"):
+    if panel_check in ("1", "29", "32", "40"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -219,9 +219,11 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        modes = ([], ["--half"]) if panel_check in ("29", "32") else ([],)
-        if panel_check == "32":
+        modes = ([], ["--half"]) if panel_check in ("29", "32", "40") else ([],)
+        if panel_check in ("32", "40"):
             modes += (["--research"],)
+        if panel_check == "40":
+            modes += (["--half", "--shadow"],)
         for mode in modes:
             for prefix in ([], ["-c", audit]):
                 proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace", *mode],

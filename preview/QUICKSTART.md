@@ -58,6 +58,8 @@ try { py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half } finally { Po
 
 ### 可选：把已核验的公开样例留作一个只读结果文件
 
+如果只想比较观察结果，可从同一可信私有启动目录运行 `py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half --shadow`。仅限 Windows 普通账户的公开合成示例，不能与 `--keep-result` 同用。第一次隔离验证仍走原有分别确认；从已核验结果只读比较相符与不相符的后续示例。忽略对照后原计划不变；对照不会执行、应用、保存反馈策略、重用确认或授予任何权限。退出即失去本次观察范围。
+
 只有启动时选择 `--half --keep-result` 才额外保存。请把 `$PrivateLocalFolder` 指向你本人选定并保护的本地持久工作目录，不用临时、同步或共享目录，也不用安装目录。目录即使在工作台退出后也要保留。
 
 ```powershell

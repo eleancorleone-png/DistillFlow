@@ -86,7 +86,7 @@ def verify_source():
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
     modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, proposal_scope, proposal_copy, workspace, rt_review, rt_assessor,
-               "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
+               "distillflow/workspace_half.py", "distillflow/workspace_shadow.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
@@ -354,7 +354,7 @@ def main(argv=None):
         if os.name != "nt":
             print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
             return 2
-        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
+        if raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"], ["workspace", "--research"]) or sys.version_info < (3, 11) or not (
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
@@ -408,6 +408,7 @@ def main(argv=None):
     verbs = parser.add_subparsers(dest="action", required=True)
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
+    pane.add_argument("--shadow", action="store_true", help="compare an observation-only shadow plan")
     pane.add_argument("--keep-result", action="store_true", help="retain only the verified public half result")
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
