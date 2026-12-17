@@ -94,7 +94,9 @@ def main(installed, scratch, baseline, installer):
     need(provenance["candidate_commit"] == BASE, "BASELINE_SOURCE")
     historical = old_install / "preview/launch.py"
     doctor = invoke(historical, cwd, "doctor")
-    need(doctor.returncode == 0 and json.loads(doctor.stdout)["status"] == "INSTALLED_W14_DOCTOR_PASS", "BASELINE_DOCTOR")
+    need(check_json(doctor, 0, "BASELINE_DOCTOR") ==
+         {"status": "INSTALLED_SOURCE_CONSISTENT", "scope": "INSTALLED_SOURCE_RECORD_ONLY"},
+         "BASELINE_DOCTOR")
 
     goal = "整理市集库存".encode("utf-8")
     confirmed = b"Keep /exports/weekly and return 48 ms."
