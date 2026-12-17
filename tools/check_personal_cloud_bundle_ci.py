@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.37.0"
+LABEL = "distillflow-personal-cloud@0.38.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -133,9 +133,11 @@ def linux_proof(root):
          "installed Linux proposal-scope review did not pass")
     print(scope.stdout, end="")
     copy = run_python(TOOLS / "check_personal_cloud_proposal_review_copy.py",
-                      (installed / "preview" / "launch.py", root / "proposal-copy-039"),
+                      (installed / "preview" / "launch.py", root / "proposal-copy-039", "--verify-receiver"),
                       cwd=cwd, isolated=True, capture=True)
-    need(not copy.stderr and json.loads(copy.stdout)["status"] == "LINUX_REVIEW_COPY_REFUSED_039",
+    need(not copy.stderr and json.loads(copy.stdout)["status"] == "LINUX_REVIEW_COPY_REFUSED_039"
+         and json.loads(copy.stdout)["receiver_045"]["status"] ==
+         "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045",
          "installed Linux review-copy write refusal did not pass")
     print(copy.stdout, end="")
     # Exact isolated Linux launch, then an independently audited replay.

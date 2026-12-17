@@ -22,9 +22,9 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
     throw 'Prebuilt kit witness requires exact 036 profile and product.'
 }
 $profileNeeded = $WorkspacePreview -or $prebuilt
-$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044'))
+$resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
-$reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-retained-result-review-044'
+$reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045')
 $dataPanel = $reviewPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-pinned-data-verification-043')
 $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
@@ -326,7 +326,7 @@ try {
     $phase = 'credentialed-execution'
     # The 038 ordinary CI job retains the real 037 sixty-second refusal and
     # adds installed review cases. This is only a harness-wait bound.
-    $waitMs = if ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044')) { 420000 } else { 300000 }
+    $waitMs = if ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045')) { 420000 } else { 300000 }
     if (!$process.WaitForExit($waitMs)) {
         $phase = 'credentialed-execution-timeout'
         throw 'Credentialed test process timed out.'
@@ -415,6 +415,7 @@ try {
             $result['edit_intent_binding']['selected']['status'] -cne 'INSTALLED_SELECTED_PREVIEW_037' -or
             $result['proposal_scope_review']['status'] -cne 'INSTALLED_PROPOSAL_SCOPE_REVIEW_038' -or
             $result['proposal_review_copy']['status'] -cne 'INSTALLED_PROPOSAL_REVIEW_COPY_039' -or
+            $result['proposal_review_copy']['receiver_045']['status'] -cne 'INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045' -or
             $result['native_synthetic_transaction']['status'] -cne 'NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS' -or
             $result['installed_rt_review']['status'] -cne 'INSTALLED_RT_REVIEW_PASS' -or
             $result['installed_w08_synthetic']['status'] -cne 'W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS' -or

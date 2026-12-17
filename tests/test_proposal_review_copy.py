@@ -1,7 +1,9 @@
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 import base64
 import json
+import io
 import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -120,6 +122,77 @@ class ReviewCopyTests(unittest.TestCase):
                                   lambda: None, lambda: 5)
             attempted.assert_called_once()
             self.assertEqual(target.read_bytes(), b"existing")
+
+
+@unittest.skipUnless(os.name == "nt" or sys.platform.startswith("linux"), "installed platforms")
+class ReviewCopyReceiverTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.installed = self.root / "installed"
+        self.installed.mkdir()
+        self.source = self.root / "selected.py"
+        self.proposal = self.root / "change.json"
+        self.artifact = self.root / "review.json"
+        self.source.write_bytes(SRC)
+        self.proposal.write_bytes(PROPOSAL)
+        self.changed, self.report = scope._inspect_exact(SRC, PROPOSAL, "selected.py", "plus")
+        self.raw = copy._record(self.changed, self.report)
+        self.artifact.write_bytes(self.raw)
+        self.args = [
+            "--source", str(self.source), "--source-sha256", digest(SRC),
+            "--proposal", str(self.proposal), "--proposal-sha256", digest(PROPOSAL),
+            "--target", "selected.py", "--symbol", "plus",
+            "--copy", str(self.artifact), "--copy-sha256", digest(self.raw),
+        ]
+
+    def _assert_hold(self, args):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = copy.verify_main(args, installed_root=self.installed)
+        self.assertEqual(code, 2)
+        self.assertEqual(out.getvalue(), "")
+        self.assertEqual(err.getvalue().strip(), copy._RECEIVER_HOLD)
+
+    def test_exact_receiver_is_read_only_and_reports_no_body(self):
+        before = {f: f.read_bytes() for f in (self.source, self.proposal, self.artifact)}
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err), patch.object(copy, "_publish") as writer:
+            self.assertEqual(copy.verify_main(self.args, installed_root=self.installed), 0)
+            writer.assert_not_called()
+        self.assertFalse(err.getvalue())
+        row = json.loads(out.getvalue())
+        self.assertEqual(row, {"status": "MATCH", "origin": "UNVERIFIED", "execution": "NOT_RUN",
+                              "authorized_dispatch": False, "release": False, "target": "selected.py",
+                              "symbol": "plus", "range": self.report["range"],
+                              "copy_sha256": digest(self.raw), "source_sha256": digest(SRC),
+                              "proposal_sha256": digest(PROPOSAL), "proposed_sha256": digest(CHANGED)})
+        self.assertEqual(before, {f: f.read_bytes() for f in before})
+
+    def test_correct_outer_pin_does_not_accept_another_proposal(self):
+        other = wire({"before": "n + 1", "after": "n + 98"})
+        changed, report = scope._inspect_exact(SRC, other, "selected.py", "plus")
+        manufactured = copy._record(changed, report)
+        self.artifact.write_bytes(manufactured)
+        self._assert_hold(self.args[:-1] + [digest(manufactured)])
+
+    def test_rejects_duplicate_missing_wrong_pin_and_same_file(self):
+        self._assert_hold(self.args + self.args[-2:])
+        self._assert_hold(self.args[:-2])
+        self._assert_hold(self.args[:-1] + ["0" * 64])
+        self._assert_hold(self.args[:-3] + [str(self.proposal), "--copy-sha256", digest(PROPOSAL)])
+
+    def test_final_three_file_identity_recheck_rejects_local_drift(self):
+        rebuild = copy._record
+
+        def drift(changed, report):
+            content = rebuild(changed, report)
+            self.artifact.write_bytes(self.raw + b" ")
+            return content
+
+        with patch.object(copy, "_record", side_effect=drift):
+            self._assert_hold(self.args)
 
 
 if __name__ == "__main__":

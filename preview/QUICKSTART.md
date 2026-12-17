@@ -395,3 +395,14 @@ py -3 -I -B -S "$Bundle\preview\launch.py" handoff-review --work $NewWork --fall
 
 有唯一匹配时，可信控制端可另行核对并用当前 W03 策略批准一次精确读取；然后同一已绑定任务调用 `prepare(source)`。成功准备材料把旧内容标成独立的历史参考，原任务和硬约束不改，没有发送给模型。无匹配时不引用；歧义、失权、票过期或结果不明时停止，不外查、不重试、不从历史记录补发权限。两份内容只是公开历史样例，不证明策略、时长或模型收益。原来需要明确指定材料的 008 入口仍可照旧使用。
 
+
+
+### 独立只读核对已有审阅副本（Windows / Linux）
+
+发送端结束后，可在另一已安装进程给出已选定的原件、提案和审阅副本，分别提供此前取得的 SHA-256。只读核对与 039 生成保持分离：
+
+```text
+python -I -B -S <安装目录>/preview/launch.py proposal-review-copy-verify --source <原件绝对路径> --source-sha256 <原件SHA256> --proposal <提案绝对路径> --proposal-sha256 <提案SHA256> --target example.py --symbol example_function --copy <副本绝对路径> --copy-sha256 <副本SHA256>
+```
+
+三个路径须是独立的本机暂存文件。即使副本摘要匹配，若该副本不对应固定原件与提案，仍返回 HOLD。MATCH 只说明规范字节对应本次选择，不认证来源，不证明程序正确，不执行、应用、发布或授权后续操作。此暂存检查不抵抗恶意同账户路径竞态。

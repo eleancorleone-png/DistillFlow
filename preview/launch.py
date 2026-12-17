@@ -122,13 +122,16 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
     if action == "doctor":
         print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY",'
               '"guidance":"REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE"}')
+    elif action == "proposal-review-copy-verify":
+        print('{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}',
+              file=sys.stderr)
     else:
         print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY"}', file=sys.stderr)
     raise SystemExit(2)
@@ -168,7 +171,7 @@ elif action == "task-result-review":
     from distillflow import task_result_handoff as selected
     expected = task_result
     args = sys.argv[3:]
-elif action == "proposal-review-copy":
+elif action in ("proposal-review-copy", "proposal-review-copy-verify"):
     from distillflow import proposal_review_copy as selected
     expected = proposal_copy
     args = sys.argv[3:]
@@ -190,6 +193,8 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
+if action == "proposal-review-copy-verify":
+    raise SystemExit(selected.verify_main(args, installed_root=root))
 if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
@@ -275,8 +280,12 @@ def _scope_review_hold():
 _SCOPE_FLAGS = ("--source", "--source-sha256", "--proposal", "--proposal-sha256", "--target", "--symbol")
 
 
-def _scope_review_ready(tokens):
-    if (len(tokens) != 2 * len(_SCOPE_FLAGS) or set(tokens[::2]) != set(_SCOPE_FLAGS)
+_COPY_VERIFY_FLAGS = ("--copy", "--copy-sha256")
+
+
+def _scope_review_ready(tokens, *, verify_copy=False):
+    flags = (*_SCOPE_FLAGS, *_COPY_VERIFY_FLAGS) if verify_copy else _SCOPE_FLAGS
+    if (len(tokens) != 2 * len(flags) or set(tokens[::2]) != set(flags)
             or any(not v or v.startswith("-") or "\0" in v for v in tokens[1::2])):
         return False
     picked = dict(zip(tokens[::2], tokens[1::2]))
@@ -285,6 +294,9 @@ def _scope_review_ready(tokens):
         _absolute_path(picked["--proposal"])
         _pin(picked["--source-sha256"])
         _pin(picked["--proposal-sha256"])
+        if verify_copy:
+            _absolute_path(picked["--copy"])
+            _pin(picked["--copy-sha256"])
     except (argparse.ArgumentTypeError, ValueError):
         return False
     return True
@@ -382,6 +394,11 @@ def main(argv=None):
             return _scope_review_hold()
         if not _scope_review_ready(tokens[:i] + tokens[i + 2:]):
             return _scope_review_hold()
+    copy_verify = raw[:1] == ["proposal-review-copy-verify"]
+    if copy_verify and not (_scope_review_ready(raw[1:], verify_copy=True)
+            and sys.version_info >= (3, 11) and (os.name == "nt" or sys.platform.startswith("linux"))
+            and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        return _scope_review_hold()
     scope_review = raw[:1] == ["proposal-scope-review"]
     if scope_review and not (_scope_review_ready(raw[1:]) and sys.version_info >= (3, 11)
             and (os.name == "nt" or sys.platform.startswith("linux"))
@@ -407,7 +424,7 @@ def main(argv=None):
     if raw and raw[0] == "doctor" and raw != ["doctor"]:
         # argparse otherwise echoes unexpected values; doctor has no input.
         return _doctor_hold("DOCTOR_TAKES_NO_ARGUMENTS", "RUN_DOCTOR_WITH_NO_ARGUMENTS")
-    review_input = result_review or scope_review or bool(raw and raw[0] == "handoff-review")
+    review_input = result_review or scope_review or copy_verify or bool(raw and raw[0] == "handoff-review")
     redact_advice = bool(raw and (raw[0] == "fixture-plan" or
                          any(token.startswith("--prior-") for token in raw)))
     factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
@@ -428,6 +445,10 @@ def main(argv=None):
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):
         copy.add_argument(flag, required=True, action=_AdviceValueOnce)
+    copy_receiver = verbs.add_parser("proposal-review-copy-verify", allow_abbrev=False,
+                                     help="read only and verify one local proposal review copy")
+    for flag in (*_SCOPE_FLAGS, *_COPY_VERIFY_FLAGS):
+        copy_receiver.add_argument(flag, required=True, action=_AdviceValueOnce)
     scope = verbs.add_parser("proposal-scope-review", allow_abbrev=False, help="review one local Python proposal without execution")
     for flag in _SCOPE_FLAGS:
         scope.add_argument(flag, required=True, action=_AdviceValueOnce)
@@ -490,7 +511,7 @@ def main(argv=None):
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _FixtureAdviceArguments()
     except _FixtureAdviceArguments:
-        if scope_review:
+        if scope_review or copy_verify:
             return _scope_review_hold()
         if result_review:
             return _task_result_hold()
@@ -533,7 +554,7 @@ def main(argv=None):
         if redact_advice or review_input:
             return _fixture_advice_argument_hold()
         parser.error("offline commands require Python 3.11 or newer")
-    if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review") and sys.platform.startswith("linux")):
+    if os.name != "nt" and not (args.action in ("rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy-verify") and sys.platform.startswith("linux")):
         if edit_intent_input:
             return _edit_intent_argument_hold()
         if redact_advice:
@@ -582,7 +603,7 @@ def main(argv=None):
     except (OSError, ValueError):
         if args.action == "doctor":
             return _doctor_hold("OFFLINE_LAUNCH_FAILED", "CHECK_SUPPORTED_PYTHON_AND_VERIFIED_INSTALL")
-        if scope_review or copy_review:
+        if scope_review or copy_review or copy_verify:
             return _scope_review_hold()
         print(json.dumps({"status": "HOLD", "error": "OFFLINE_LAUNCH_FAILED"}), file=sys.stderr)
         return 2

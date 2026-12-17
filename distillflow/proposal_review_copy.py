@@ -13,6 +13,7 @@ from . import patch_transaction as txn
 from . import proposal_scope_review as scope
 from . import workspace_preview as pane
 from ._ollama import digest, is_digest, require, wire
+from .task_result_handoff import _read_stable, _stage
 
 
 _LEAF = "proposal-review-copy.json"
@@ -201,3 +202,56 @@ def main(argv=None, *, installed_root=None):
         # No more output and no retry if delivery cannot be confirmed.
         pass
     return 2
+
+
+_RECEIVER_FLAGS = ("--copy", "--copy-sha256")
+_RECEIVER_HOLD = '{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}'
+
+
+def _receiver_options(argv):
+    require(len(argv) == 2 * (len(scope._FLAGS) + len(_RECEIVER_FLAGS))
+            and set(argv[::2]) == scope._FLAGS.union(_RECEIVER_FLAGS)
+            and all(type(v) is str and v and not v.startswith("-") and "\0" not in v
+                    for v in argv[1::2]), "RECEIVER_OPTIONS")
+    tokens = dict(zip(argv[::2], argv[1::2]))
+    picked = scope._options([value for i in range(0, len(argv), 2)
+                             if argv[i] not in _RECEIVER_FLAGS for value in argv[i:i+2]])
+    require(is_digest(tokens["--copy-sha256"]), "COPY_PIN")
+    return picked, tokens["--copy"], tokens["--copy-sha256"]
+
+
+def _receive(argv, installed_root):
+    require(installed_root is not None, "INSTALLED_ONLY")
+    root = Path(installed_root)
+    picked, raw_path, expected_sha = _receiver_options(argv)
+    paths, identities, source, proposal = scope._read_pair(picked, root)
+    artifact = _stage(raw_path, root)
+    require(artifact.suffix.lower() == ".json", "COPY_TYPE")
+    initial = artifact.lstat()
+    identity = scope._identity(initial)
+    # Pair and third input must be distinct file objects, not just spellings.
+    require(initial.st_ino and identity[:2] not in tuple(i[:2] for i in identities), "COPY_IDENTITY")
+    data = _read_stable(artifact, _LIMIT, before=initial)
+    require(compare_digest(digest(data), expected_sha), "COPY_PIN")
+    changed, report = scope._inspect_exact(source, proposal, picked["--target"], picked["--symbol"])
+    require(compare_digest(data, _record(changed, report)), "COPY_CONTENT")
+    # Check all three identities again after reconstructing and comparing.
+    scope._check_pair_identity((*paths, artifact), (*identities, identity))
+    bounds = {k: report[k] for k in ("target", "symbol", "range", "source_sha256",
+                                    "proposal_sha256", "proposed_sha256")}
+    return dict(bounds, status="MATCH", origin="UNVERIFIED", execution="NOT_RUN",
+                authorized_dispatch=False, release=False, copy_sha256=expected_sha)
+
+
+def verify_main(argv=None, *, installed_root=None):
+    """Check the exact existing copy format without creating another file."""
+    try:
+        result = _receive(list(sys.argv[1:] if argv is None else argv), installed_root)
+        print(json.dumps(result, allow_nan=False, ensure_ascii=True, sort_keys=True), flush=True)
+        return 0
+    except (Exception, KeyboardInterrupt):
+        try:
+            print(_RECEIVER_HOLD, file=sys.stderr, flush=True)
+        except (OSError, ValueError, KeyboardInterrupt):
+            pass
+        return 2

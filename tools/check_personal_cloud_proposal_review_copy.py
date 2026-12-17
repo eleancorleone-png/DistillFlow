@@ -1,5 +1,5 @@
 """Actual installed 039 ordinary-account witness; never runs input Python."""
-from base64 import b64decode
+from base64 import b64decode, b64encode
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
@@ -91,13 +91,110 @@ def dialogue(command, root, output, answer, before_answer=None):
                     child.wait(timeout=5)
 
 
-def verify(launcher, root):
+def canonical(row):
+    return json.dumps(row, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+
+
+def independent_copy(expected, exact):
+    row = {key: value for key, value in expected.items() if key != "byte_count"}
+    return canonical(dict(row, proposed_utf8_b64=b64encode(exact).decode("ascii")))
+
+
+def verify_receiver(launcher, root, former, groups, platform):
+    receiver = root / "receiver"
+    receiver.mkdir()
+    cwd = receiver / "empty"
+    cwd.mkdir()
+    retired = root / "sender-retired"
+    former.rename(retired)
+    need(not former.exists(), "COPY_045_OLD_DIRECTORY_ABSENT")
+    staged = []
+    for idx, (source, patch, actual, expected, exact) in enumerate(groups, 1):
+        case = receiver / str(idx)
+        case.mkdir()
+        leaf, proposal, artifact = [case / name for name in ("original.py", "proposal.json", "copy.json")]
+        for path, body in ((leaf, source), (proposal, patch), (artifact, actual)):
+            path.write_bytes(body)
+        need(actual == independent_copy(expected, exact), "COPY_045_CANONICAL_BYTES")
+        flags = ["--source", str(leaf), "--source-sha256", pin(source),
+                 "--proposal", str(proposal), "--proposal-sha256", pin(patch),
+                 "--target", expected["target"], "--symbol", expected["symbol"],
+                 "--copy", str(artifact), "--copy-sha256", pin(actual)]
+        want = {k: expected[k] for k in ("target", "symbol", "range", "source_sha256",
+                                        "proposal_sha256", "proposed_sha256")}
+        want.update(status="MATCH", origin="UNVERIFIED", execution="NOT_RUN",
+                    authorized_dispatch=False, release=False, copy_sha256=pin(actual))
+        staged.append((flags, want, actual))
+    (receiver / "unselected.txt").write_bytes(b"unselected synthetic neighbor\n")
+
+    def call(flags, label, wanted=None):
+        before = inventory(root)
+        proc = subprocess.run([sys.executable, "-I", "-B", "-S", str(launcher),
+                               "proposal-review-copy-verify", *flags],
+                              cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+        need(inventory(root) == before and not list(cwd.iterdir()) and not former.exists(),
+             "COPY_045_FILES_" + label)
+        need(all(str(x).encode() not in proc.stdout + proc.stderr for x in (receiver, cwd, former, retired))
+             and b"proposed_utf8_b64" not in proc.stdout + proc.stderr
+             and b"STATIC_ONLY" not in proc.stdout + proc.stderr, "COPY_045_DISCLOSURE_" + label)
+        if wanted is None:
+            need(proc.returncode == 2 and not proc.stdout and json.loads(proc.stderr)
+                 == dict(status="HOLD", authorized_dispatch=False, release=False), "COPY_045_HOLD_" + label)
+        else:
+            need(proc.returncode == 0 and not proc.stderr and len(proc.stdout.splitlines()) == 1
+                 and json.loads(proc.stdout) == wanted, "COPY_045_MATCH_" + label)
+
+    for idx, (flags, want, _) in enumerate(staged, 1):
+        call(flags, str(idx), want)
+    first, _, raw = staged[0]
+    second, _, other = staged[1]
+    need(pin(raw) != pin(other), "COPY_045_DISTINCT_ARTIFACTS")
+    call([*first[:-4], *second[-4:]], "OTHER_VALID_COPY_CORRECT_PIN")
+    changed = b"# different synthetic static result\n"
+    mutated = json.loads(raw)
+    mutated.update(proposed_utf8_b64=b64encode(changed).decode("ascii"), proposed_sha256=pin(changed))
+    negative = ["OTHER_VALID_COPY_CORRECT_PIN"]
+    for label, body in (("INNER_CHANGED_OUTER_REPINNED", canonical(mutated)),
+                        ("OVERSIZE", b" " * 16385), ("BAD_FORMAT", b"not json")):
+        leaf = receiver / (label + ".json")
+        leaf.write_bytes(body)
+        call([*first[:-4], "--copy", str(leaf), "--copy-sha256", pin(body)], label)
+        negative.append(label)
+    for i, label in ((3, "WRONG_SOURCE_PIN"), (7, "WRONG_PROPOSAL_PIN"), (15, "WRONG_COPY_PIN")):
+        args = first.copy()
+        args[i] = ("0" if args[i][0] != "0" else "1") + args[i][1:]
+        call(args, label)
+        negative.append(label)
+    for label, args in (
+        ("SAME_ENTITY", [*first[:-4], "--copy", first[1], "--copy-sha256", first[3]]),
+        ("RELATIVE_COPY", [*first[:-4], "--copy", "copy.json", *first[-2:]]),
+        ("MISSING_PIN", first[:-2]), ("DUPLICATE_PIN", [*first, *first[-2:]]),
+        ("UNKNOWN_OPTION", [*first, "--output", str(receiver / "must-not-exist")]),
+    ):
+        call(args, label)
+        negative.append(label)
+    return {"status": "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045",
+            "input_source": platform, "independent_new_processes": True,
+            "former_directory_absent": True, "source_proposal_copy_and_neighbor_unchanged": True,
+            "process_file_telemetry": "not_measured", "positive": [want for _, want, _ in staged],
+            "negative": negative, "cross_host_same_run_transfer": False,
+            "release": False, "formal_acceptance": False}
+
+
+def verify(launcher, root, receiver=False):
     root.mkdir()
+    parent = root
+    if receiver:
+        root = parent / "sender"
+        root.mkdir()
     a = 'def store():\r\n    # 保留\r\n    return "例一"\r\n# 尾部\r\n'.encode()
     b = ('raise RuntimeError("STATIC_ONLY")\n'
          'def át(): return 41 # tail').encode()
     f1, e1, bytes1 = prepare(root, 1, a, '"例一"', '"结果一"', "alpha.py", "store")
     f2, e2, bytes2 = prepare(root, 2, b, "41", "203", "beta.py", "át")
+    inputs = [(a, Path(f1[5]).read_bytes(), e1, bytes1), (b, Path(f2[5]).read_bytes(), e2, bytes2)]
+    actual = []
     if sys.platform.startswith("linux"):
         need(os.geteuid() != 0, "COPY_039_LINUX_REAL_NONROOT")
         out = root / "must-not-exist"
@@ -106,8 +203,14 @@ def verify(launcher, root):
         record = json.loads(p.stderr)
         need(p.returncode == 2 and not p.stdout and record["status"] == "HOLD"
              and inventory(root) == snapshot and not out.exists(), "COPY_039_LINUX_WRITE_GATE")
-        return {"status":"LINUX_REVIEW_COPY_REFUSED_039","nonroot":True,
-                "no_new_files":True,"formal_acceptance":False}
+        receipt = {"status":"LINUX_REVIEW_COPY_REFUSED_039","nonroot":True,
+                   "no_new_files":True,"formal_acceptance":False}
+        if receiver:
+            groups = [(src, patch, independent_copy(expected, exact), expected, exact)
+                      for src, patch, expected, exact in inputs]
+            receipt["receiver_045"] = verify_receiver(launcher, parent, root, groups,
+                                                     "INDEPENDENT_LINUX_SYNTHETIC_BYTES")
+        return receipt
     need(os.name == "nt", "COPY_039_WINDOWS_REQUIRED")
     kept = []
     old = None
@@ -141,6 +244,7 @@ def verify(launcher, root):
                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
         need(refused.returncode != 0 and inventory(root) == before, "COPY_039_NOT_OLD_SPEC")
         kept.append({**expected, "artifact_sha256":row["artifact_sha256"]})
+        actual.append(leaf.read_bytes())
     for label, answer in (("BLANK", ""), ("CANCEL", "CANCEL"), ("STALE", old)):
         target = root / ("deny-" + label)
         snapshot = inventory(root)
@@ -160,13 +264,19 @@ def verify(launcher, root):
         p = subprocess.run(cmd(launcher, flags, target), cwd=root,
                            input=b"", capture_output=True, timeout=20)
         need(p.returncode == 2 and not p.stdout and inventory(root) == before, "COPY_039_" + label)
-    return {"status":"INSTALLED_PROPOSAL_REVIEW_COPY_039","samples":kept,
+    receipt = {"status":"INSTALLED_PROPOSAL_REVIEW_COPY_039","samples":kept,
             "scripted_current_challenge_not_identity":True,"readback_new_process":True,
             "no_old_spec_conversion":True,"negative":["BLANK","CANCEL","STALE","DRIFT","PIN","EXISTS","OVERLAP"],
             "formal_acceptance":False,"release":False}
+    if receiver:
+        groups = [(src, patch, raw, expected, exact)
+                  for (src, patch, expected, exact), raw in zip(inputs, actual)]
+        receipt["receiver_045"] = verify_receiver(launcher, parent, root, groups,
+                                                 "ACTUAL_039_ORDINARY_WINDOWS_GENERATION")
+    return receipt
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] != "--verify-receiver"):
         raise SystemExit(2)
-    print(json.dumps(verify(Path(sys.argv[1]), Path(sys.argv[2])), sort_keys=True))
+    print(json.dumps(verify(Path(sys.argv[1]), Path(sys.argv[2]), receiver=len(sys.argv) == 4), sort_keys=True))
