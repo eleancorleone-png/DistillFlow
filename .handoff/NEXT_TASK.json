@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "034 已验证另行同意后使用固定单文件留存预览；按 C 独立选择下一实际能力、归档回读后才开始。",
+  "recommended_next": "035 已独立复审：把同次已核验隔离任务保存为本地交接件，Windows/Linux 新进程只读核对；先回读固定提示词。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,9 +388,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/continuation-receipt.json",
+    "product_base": "e5e41febee3826324103098056590cd06cb92908",
+    "product_branch": "work/v1-installed-task-result-handoff-035",
+    "scope": "opt-in result handoff file for fixed installed synthetic isolation; offline cross-process Windows/Linux reading only",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -408,9 +412,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-V1-INSTALLED-TASK-RESULT-HANDOFF-035",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/continuation-receipt.json",
+    "product_base": "e5e41febee3826324103098056590cd06cb92908",
+    "product_branch": "work/v1-installed-task-result-handoff-035",
+    "scope": "opt-in result handoff file for fixed installed synthetic isolation; offline cross-process Windows/Linux reading only",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
