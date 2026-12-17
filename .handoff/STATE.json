@@ -1221,9 +1221,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/continuation-receipt.json",
+    "product_base": "4536d52b449f06d636c1a391604134dad1bce58a",
+    "product_branch": "work/w06-retained-snapshot-followup-034",
+    "scope": "one fixed public single-file historical snapshot, current separate local confirmation, offline research-only preview",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1248,9 +1252,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
+    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/continuation-receipt.json",
+    "product_base": "4536d52b449f06d636c1a391604134dad1bce58a",
+    "product_branch": "work/w06-retained-snapshot-followup-034",
+    "scope": "one fixed public single-file historical snapshot, current separate local confirmation, offline research-only preview",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
