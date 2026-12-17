@@ -1,0 +1,139 @@
+{
+  "task_id": "DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014",
+  "status": "INSTALLED_EXPLICIT_READ_ONLY_DEPENDENCY_VERIFIED",
+  "product_commit": "536db49b3dc45b8e5ac69e1e45e690ee47be344a",
+  "product_branch": "work/w07-explicit-preview-dependency-014",
+  "candidate": {
+    "commit": "536db49b3dc45b8e5ac69e1e45e690ee47be344a",
+    "branch": "work/w07-explicit-preview-dependency-014",
+    "version": "0.12.0",
+    "sha256": "2557756a8f1790a8b3a8ec1f16b13691db92e3fc61edcaaa8ec898cc8dbf014f",
+    "payload": 66,
+    "bytes": 589334,
+    "release": false
+  },
+  "work": {
+    "base": "91c3b1017f9256b9198d5dd51dc6a945819394e7",
+    "scope": "one separately approved dependency in offline preview only",
+    "changed_product_paths": [
+      "distillflow/personal_prepare_cli.py",
+      "preview/launch.py",
+      "preview/QUICKSTART.md"
+    ],
+    "actual_reuse": [
+      {
+        "asset": "R31 FilePersonal.initialize, approve_new, deliver and recovery receipts"
+      },
+      {
+        "asset": "R32 LocalContext and ordered manifest_sha256"
+      },
+      {
+        "asset": "R36 CodeEdit.prepare(required=…)"
+      }
+    ],
+    "fixed_differential": "R32 bound ordered rows; JSON wire sorted keys. Align writer before pinning; no weakening, old single-file equivalent.",
+    "earlier_runs": [
+      {
+        "run": 49936364216,
+        "job": 153912917460,
+        "result": "Windows installed dependency failed, initial harness suppressed category"
+      },
+      {
+        "run": 49936578272,
+        "job": 153913689411,
+        "result": "Windows native ordinary install prepared and retained two receipts, exact installed preview failed"
+      }
+    ]
+  },
+  "verification": {
+    "run": 49936783406,
+    "attempt": 1,
+    "jobs": [
+      153914223775,
+      153914224098,
+      153914224393,
+      153914391409
+    ],
+    "windows_pass": 504,
+    "linux_actual_pass": 360,
+    "linux_platform_skip": 144,
+    "linux_native_file_preview": "not_exercised",
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "installed_dependency": {
+      "both_full_ranges_present": true,
+      "durable_cross_time_file_identity_proven": false,
+      "faulted_final_spec_absent_no_replay": true,
+      "formal_acceptance": false,
+      "legacy_single_source_unchanged": true,
+      "native_task_statuses_by_primary_and_dependency": {
+        "before_final_publication": [
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "before_second_delivery": [
+          "DELIVERED",
+          "UNKNOWN"
+        ],
+        "valid_pair": [
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "wrong_second_sha": [
+          "DELIVERED",
+          "HOLD"
+        ]
+      },
+      "ordinary_windows_token_proof": "OUTER_INSTALL_HARNESS",
+      "owner_machine": "not_run",
+      "preflight_refusals_without_workspace": [
+        "missing_confirmation",
+        "missing_dependency_pin",
+        "repeated_dependency",
+        "invalid_dependency_length",
+        "wrong_dependency_length",
+        "missing_dependency_path",
+        "same_path",
+        "case_alias",
+        "same_digest",
+        "same_logical_label",
+        "hardlinked_dependency",
+        "reparse_ancestor"
+      ],
+      "primary_only_target": true,
+      "request_sha256": "f457d80a02ad8948940d28c81dfa7d90b8e82619b67af09ab9f8333ed54de59c",
+      "side_effect_entrypoint_calls_in_direct_preview": 0,
+      "source_bytes_unchanged": true,
+      "status": "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS"
+    },
+    "cleanup": []
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      "unverified",
+      8,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "prior_trend": "local engineering/efficiency dip, not sustained decline",
+    "review_scope": "engineering only"
+  },
+  "next_task": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
+  "next_prompt": "next-execution-prompt.md"
+}
