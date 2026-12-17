@@ -31,6 +31,7 @@ preview = "distillflow/edit_cli.py"
 prepare = "distillflow/personal_prepare_cli.py"
 fixture = "distillflow/personal_fixture_cli.py"
 handoff_review = "distillflow/handoff_review_cli.py"
+workspace = "distillflow/workspace_preview.py"
 rt_review = "distillflow/personal_rt_coverage_cli.py"
 rt_assessor = "distillflow/personal_rt_coverage.py"
 fixture_actions = ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover")
@@ -79,7 +80,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, fixture, handoff_review, rt_review, rt_assessor,
+    modules = {init, preview, prepare, fixture, handoff_review, workspace, rt_review, rt_assessor,
                "distillflow/edit_intent_preflight.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
@@ -115,7 +116,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "rt-review", "doctor", "handoff-review") + fixture_actions:
+    if action not in ("preview", "prepare", "rt-review", "doctor", "handoff-review", "workspace") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -153,6 +154,10 @@ elif action == "rt-review":
     from distillflow import personal_rt_coverage_cli as selected
     expected = rt_review
     args = sys.argv[3:]
+elif action == "workspace":
+    from distillflow import workspace_preview as selected
+    expected = workspace
+    args = sys.argv[3:]
 elif action == "handoff-review":
     from distillflow import handoff_review_cli as selected
     expected = handoff_review
@@ -163,7 +168,7 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
-if action in ("rt-review", "handoff-review"):
+if action in ("rt-review", "handoff-review", "workspace"):
     raise SystemExit(selected.main(args, installed_root=root))
 raise SystemExit(selected.main(args))
 """
@@ -251,6 +256,14 @@ def _intent_option_attempted(argv):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["workspace"]:
+        if os.name != "nt":
+            print("WORKSPACE_WINDOWS_ONLY", file=sys.stderr)
+            return 2
+        if raw != ["workspace"] or sys.version_info < (3, 11) or not (
+                sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+            print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
+            return 2
     edit_intent_input = _intent_option_attempted(raw)
     if edit_intent_input and (raw[0] not in ("prepare", "preview")
                               or any(token in ("-h", "--help") for token in raw[1:])):
@@ -264,6 +277,7 @@ def main(argv=None):
     factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
+    verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     review = verbs.add_parser("handoff-review", allow_abbrev=False)
     review.add_argument("--work", required=True, action=_AdviceValueOnce)
@@ -387,7 +401,8 @@ def main(argv=None):
         return subprocess.run(
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
-            cwd=root, stdin=None if args.action == "handoff-review" else subprocess.DEVNULL,
+            cwd=None if args.action == "workspace" else root,
+            stdin=None if args.action == "handoff-review" else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode

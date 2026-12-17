@@ -1,0 +1,167 @@
+name: W12 installed workspace preview 024
+on:
+  push:
+    branches: [work/w12-offline-workspace-preview-024]
+    paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/w12-installed-workspace-preview.yml']
+permissions: {}
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 3d8e1dba9a6acf8223941464a2e76a8d7e664898 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Stage fixed legacy preview parser for no-effect comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          prior='53ec7082e29f145778b97f8f2d0a5e85074c2227:distillflow/edit_cli.py'
+          test "$(git rev-parse "$prior")" = 77fa2bf9dcdefc2db2febeabe002f780d9e77367
+          mkdir "$RUNNER_TEMP/df-preview-baseline"
+          path="$RUNNER_TEMP/df-preview-baseline/edit_cli.py"
+          git show "$prior" > "$path"
+          test "$(git hash-object "$path")" = 77fa2bf9dcdefc2db2febeabe002f780d9e77367
+          printf 'DISTILLFLOW_PREVIEW_BASELINE_EDIT_CLI=%s\n' "$path" >> "$GITHUB_ENV"
+          old_launcher='53ec7082e29f145778b97f8f2d0a5e85074c2227:preview/launch.py'
+          test "$(git rev-parse "$old_launcher")" = 6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7
+          launch_path="$RUNNER_TEMP/df-preview-baseline/launch.py"
+          git show "$old_launcher" > "$launch_path"
+          test "$(git hash-object "$launch_path")" = 6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7
+          printf 'DISTILLFLOW_PREVIEW_BASELINE_LAUNCHER=%s\n' "$launch_path" >> "$GITHUB_ENV"
+      - name: Affected preview and offline workspace regression (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -S -m unittest -v tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_revision_exact_own_membership_and_no_identifier_echo tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_single_select_does_not_access_raw_result_or_any_other_body tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_after_select_current_authority_is_rechecked tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_selector_invalid_does_not_run_sql tests.test_edit_intent_binding tests.test_edit_intent_preflight tests.test_prepare_dependency_boundaries tests.test_preview_single_input tests.test_workspace_preview
+      - name: Affected preview and offline workspace regression (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = (Get-Item -LiteralPath $env:RUNNER_TEMP).FullName
+          if ($base.Contains('~')) { throw 'Runner fixture base must not be an 8.3 alias.' }
+          $fixture = New-Item -ItemType Directory -Path (Join-Path $base ([Guid]::NewGuid().ToString('N')))
+          if (($fixture.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Runner fixture must be a regular directory.' }
+          $env:TEMP = $fixture.FullName
+          $env:TMP = $fixture.FullName
+          try {
+            python -B -S -m unittest -v tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_revision_exact_own_membership_and_no_identifier_echo tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_single_select_does_not_access_raw_result_or_any_other_body tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_after_select_current_authority_is_rechecked tests.test_W12_workspace_metadata.PrivateWorkspaceSummaryTests.test_selector_invalid_does_not_run_sql tests.test_edit_intent_binding tests.test_edit_intent_preflight tests.test_prepare_dependency_boundaries tests.test_preview_single_input tests.test_workspace_preview
+            $rc = $LASTEXITCODE
+          } finally {
+            Remove-Item -LiteralPath $fixture.FullName -Recurse -Force
+          }
+          if ($rc -ne 0) { exit $rc }
+  linux-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    outputs:
+      bundle_sha: ${{ steps.install.outputs.bundle_sha256 }}
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 3d8e1dba9a6acf8223941464a2e76a8d7e664898 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Install identical candidate from verified archive
+        id: install
+        env:
+          DISTILLFLOW_LINUX_WORKSPACE_PREVIEW: '1'
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
+  windows-package:
+    needs: linux-package
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      EXPECTED_BUNDLE_SHA256: ${{ needs.linux-package.outputs.bundle_sha }}
+    steps:
+      - name: Fetch exact public candidate and historical checkout anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          # Keep the exact candidate's ancestry: a fixed shallow depth silently expires.
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 3d8e1dba9a6acf8223941464a2e76a8d7e664898 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Rebuild same SHA and verify offline Windows product staging
+        run: python -B -S tools/check_personal_cloud_bundle_ci.py windows
+      - name: Rebuild and verify the exact historical 020 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=1ab554a65ecdcaccf7cabbeba8e517db70160df2
+          git merge-base --is-ancestor "$baseline" HEAD
+          old="$RUNNER_TEMP/df-historical-edit-intent-src"
+          archive="$RUNNER_TEMP/df-historical-edit-intent.zip"
+          git -c core.autocrlf=false worktree add --quiet --detach "$old" "$baseline"
+          trap 'git worktree remove --force "$old"' EXIT
+          test "$(git -C "$old" rev-parse HEAD)" = "$baseline"
+          env -u PYTHONPATH -u PYTHONHOME -u PYTHONSAFEPATH python -B -S "$old/tools/build_personal_cloud_bundle.py" --output "$archive" --candidate-commit "$baseline"
+          actual="$(sha256sum < "$archive" | cut -d ' ' -f1)"
+          test "$actual" = 9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d
+          printf 'DISTILLFLOW_EDIT_INTENT_BASELINE=%s\n' "$archive" >> "$GITHUB_ENV"
+      - name: Rebuild and verify the exact historical 021 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=ae8fa1f5bcb623718e623f31e23ec93d4f8494ed
+          git merge-base --is-ancestor "$baseline" HEAD
+          old="$RUNNER_TEMP/df-historical-intent-binding-src"
+          archive="$RUNNER_TEMP/df-historical-intent-binding.zip"
+          git -c core.autocrlf=false worktree add --quiet --detach "$old" "$baseline"
+          trap 'git worktree remove --force "$old"' EXIT
+          test "$(git -C "$old" rev-parse HEAD)" = "$baseline"
+          env -u PYTHONPATH -u PYTHONHOME -u PYTHONSAFEPATH python -B -S "$old/tools/build_personal_cloud_bundle.py" --output "$archive" --candidate-commit "$baseline"
+          actual="$(sha256sum < "$archive" | cut -d ' ' -f1)"
+          test "$actual" = 17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999
+          printf 'DISTILLFLOW_INTENT_BINDING_V018=%s\n' "$archive" >> "$GITHUB_ENV"
+      - name: Real installation and launch as disposable standard user
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+          ./tools/test_personal_cloud_standard_user.ps1 -ExpectedBundleSha256 $env:EXPECTED_BUNDLE_SHA256 -PythonExe $pythonExe -WorkspacePreview

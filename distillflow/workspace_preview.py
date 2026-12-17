@@ -1,0 +1,442 @@
+"""One opt-in, short-lived Windows pane over the installed public A fixture.
+
+Only a trusted ordinary operator's empty private working area is supported.
+The in-process W03 and W04 authorities are synthetic, not OS authorization.
+No recovery, retry, model dispatch, user files, or persistent service.
+"""
+from contextlib import closing
+from html import escape
+import json
+import math
+import os
+from pathlib import Path
+import re
+import secrets
+import socket
+import subprocess
+import sys
+from time import monotonic
+
+from ._ollama import _unique, _invalid
+from .control import FixturePolicy, Operation
+from .file_personal import _engine
+from .lifecycle import Lifecycle
+from .state import FixtureAuthority, Session, State, digest
+from .workspace import read_workspace_summary
+
+
+PROJECT = "fixture-prepared-intent-022"
+SOURCE = b"def bump(n):\n    return n - 1\n"
+SOURCE_PIN = "1eaf1cc21713ab5447e61ce5337517a900e1c12b96855a5e3281fb6d710d488f"
+TASK = "Keep the public sample output unchanged."
+# Exact 023 public request, never a replacement for either fresh prepare pin.
+REQUEST_PIN = "26a3b84d9935287cfc922578b254b1b68e818b068f74d12f21ebce9c0806102a"
+LIFETIME = 180
+
+
+class _Deny(Exception):
+    """Invalid HTTP input offers no action; no raw diagnostics are forwarded."""
+
+
+def _need(ok):
+    if not ok:
+        raise _Deny()
+
+
+def _pin(value):
+    return type(value) is str and re.fullmatch("[0-9a-f]{64}", value) is not None
+
+
+def _decode(raw):
+    value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid)
+    _need(type(value) is dict)
+    return value
+
+
+def _private_home(root):
+    """Create once with a protected DACL, including on Python before 3.13."""
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    class Security(c.Structure):
+        _fields_ = [("length", w.DWORD), ("descriptor", w.LPVOID), ("inherit", w.BOOL)]
+
+    kernel, adv = c.WinDLL("kernel32"), c.WinDLL("advapi32")
+    create = kernel.CreateDirectoryW
+    create.argtypes, create.restype = [w.LPCWSTR, c.POINTER(Security)], w.BOOL
+    convert = adv.ConvertStringSecurityDescriptorToSecurityDescriptorW
+    convert.argtypes = [w.LPCWSTR, w.DWORD, c.POINTER(w.LPVOID), w.LPVOID]
+    convert.restype = w.BOOL
+    free = kernel.LocalFree
+    free.argtypes, free.restype = [w.LPVOID], w.LPVOID
+
+    parent = Path.cwd()
+    _need(not parent.is_relative_to(root) and parent != parent.parent)
+    home = _engine().local_path(parent / ("df24-" + secrets.token_hex(8)))
+    _engine().require_long_path(parent)
+    _need(parent.resolve(strict=True) == parent)
+    for ancestor in (parent, *parent.parents):
+        try:
+            (ancestor / ".git").lstat()
+        except FileNotFoundError:
+            continue
+        raise _Deny()
+    sd = w.LPVOID()
+    _need(convert("D:P(A;OICI;FA;;;OW)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)", 1, c.byref(sd), None))
+    try:
+        attrs = Security(c.sizeof(Security), sd, False)
+        _need(create(str(home), c.byref(attrs)))
+    finally:
+        free(sd)
+    _engine().require_long_path(home)
+    return home
+
+
+def _runner(root, deadline):
+    # Use this install's existing verified launcher bootstrap directly. This
+    # keeps one killable child per action; no intermediate launcher to orphan it.
+    # This process was started with -c by the verified launcher. Reuse
+    # that literal, not another import from the writable preview folder.
+    args = sys.orig_argv
+    _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == [str(root), "workspace"])
+    bootstrap = args[5]
+    env = {k: v for k, v in os.environ.items() if k.upper() in {
+        "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "TEMP", "TMP", "USERPROFILE", "LOCALAPPDATA"}}
+
+    def run(verb, *args):
+        _need(verb in ("prepare", "preview"))
+        budget = min(20, deadline - monotonic())
+        _need(budget > 0)
+        # Both pinned CLIs produce only a single bounded receipt on success.
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", bootstrap,
+             str(root), verb, *map(str, args)], cwd=root, env=env,
+            stdin=subprocess.DEVNULL, capture_output=True, timeout=budget, check=False)
+        _need(result.returncode == 0 and not result.stderr and len(result.stdout) <= 4096
+              and len(result.stdout.splitlines()) == 1)
+        return _decode(result.stdout)
+    return run
+
+
+def _checked_request(path, receipt, manifest):
+    _need(set(receipt) == {"status", "request_sha256", "artifact_sha256"}
+          and receipt["status"] == "PREVIEW" and receipt["request_sha256"] == REQUEST_PIN
+          and _pin(receipt["artifact_sha256"]))
+    engine = _engine()
+    _need(engine.local_path(path) == path)
+    engine.require_long_path(path)
+    with engine.held(path) as (_, info):
+        _need(0 < info[1] <= 16384)
+        with path.open("rb") as stream:
+            data = stream.read(16385)
+        _need(len(data) == info[1] and digest(data) == receipt["artifact_sha256"])
+    doc = _decode(data)
+    _need(set(doc) == {"manifest_sha256", "target", "symbol", "source_sha256", "context",
+                       "selection", "reason", "request_sha256", "settings_sha256",
+                       "status", "request_utf8"})
+    _need(doc["status"] == "PREVIEW" and doc["manifest_sha256"] == manifest
+          and doc["target"] == "main.py" and doc["symbol"] == "bump"
+          and doc["source_sha256"] == SOURCE_PIN and doc["context"] == "advised"
+          and doc["selection"] == [["main.py", 0, 30]]
+          and all(type(n) is int for n in doc["selection"][0][1:])
+          and doc["request_sha256"] == REQUEST_PIN and _pin(doc["settings_sha256"]))
+    request = doc["request_utf8"]
+    _need(type(request) is str and digest(request.encode()) == REQUEST_PIN)
+    prompt = _decode(request.encode())["messages"][0]["content"]
+    _need(prompt.startswith("--- main.py (current, byte 0) ---\n" + SOURCE.decode()
+                            + "\n--- Task ---\n" + TASK + "\n"))
+    return request
+
+
+def _page(content):
+    return """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DistillFlow · 本地预览</title><style>
+body{margin:0;background:#f2f5f3;color:#132f2a;font:17px/1.55 system-ui,sans-serif}
+main{max-width:48rem;margin:5vh auto;padding:clamp(1rem,4vw,3rem);background:white;
+border-top:5px solid #146453;border-radius:14px;overflow-wrap:anywhere}
+small{color:#41625a;letter-spacing:.06em}h1{font-size:1.55rem}
+pre,aside{margin:1em 0;padding:1rem;background:#eff6f3;border-radius:9px}
+pre{font-size:14px;white-space:pre-wrap;word-break:break-all}
+form{display:inline-block;margin:.5rem .6rem .5rem 0}
+button,input{padding:.6rem 1rem;font:inherit;border:1px solid #146453;border-radius:7px}
+input{max-width:14em;display:block;margin:.6rem 0}
+button{cursor:pointer;color:white;background:#146453}#stop{color:#146453;background:white}
+</style></head><body><main><small>DistillFlow　/　离线工作台</small>""" + content + "</main></body></html>"
+
+
+class _Panel:
+    def __init__(self, home, run):
+        self.home, self.run = home, run
+        self.phase, self.code = "pair", secrets.token_hex(8)
+        self.nonce = self.pins = None
+        self.until = monotonic() + 90
+        self.authority = FixtureAuthority()
+        self.session = Session("operator", PROJECT)
+        self.authority.set_grant(self.session, read=True, write=True)
+        self.epoch = self.authority.acl_revision
+        self.state = State(home / "session.sqlite3", self.authority, create=True)
+        self.state.create_project(self.session)
+        self.policy = FixturePolicy(self.authority)
+        self.life = Lifecycle(self.state)
+        self.task = "preview-" + secrets.token_hex(16)
+        self.life.configure(self.session, global_limit=0, account_limits={"fixture": 0},
+                            project_limits={PROJECT: 0}, task_limit=0, attempt_limit=0,
+                            verification_reserve=0, max_active=1, max_attempts=1,
+                            max_seconds=LIFETIME)
+        self.policy.set_task(self.session, self.task, 1)
+        self.life.task(self.session, self.task, 1, LIFETIME)
+        self.spec = self.home / "work" / "edit-spec.json"
+        self.out = self.home / "evidence" / "preview.json"
+
+    def _gate(self, event, *, writing=False):
+        # Called under this State and policy's common lock. Check read even on
+        # actions; W03 write is required additionally for local creation.
+        s = self.session
+        _need(self.policy.authority is self.authority is self.life.a is self.state.authority
+              and self.life.state is self.state and s == Session("operator", PROJECT))
+        for action in (("read", "write") if writing else ("read",)):
+            op = Operation(s, self.task, 1, action, "workspace/" + event, 1,
+                           "synthetic_local_only", expected_digest=SOURCE_PIN)
+            self.policy._current(op)
+        _need(self.authority.acl_revision == self.epoch
+              and read_workspace_summary(self.state, s) == {"schema_version": "1", "revision": 0})
+        self.state._assert_writer()
+        t = self.life._task(self.life._load(), s, self.task)
+        _need(t["task"] == self.task and t["project"] == PROJECT
+              and t["principal"] == s.principal_id and type(t["revision"]) is int
+              and t["revision"] == 1 and t["stopped"] is False
+              and type(t["deadline"]) is float and math.isfinite(t["deadline"])
+              and monotonic() < min(t["deadline"], self.until))
+        self.authority._record(s, "workspace", "admitted", event=event,
+                               task_revision=1, operation_digest=op.binding())
+
+    def stop(self):
+        self.nonce = self.pins = self.code = None
+        self.phase = "closed"
+        if not self.state._closed:
+            try:
+                self.policy.stop(self.session, self.task)
+                self.life.cancel(self.session, self.task)
+            finally:
+                self.state.close()
+
+    def _prepare(self):
+        source = self.home / "source" / "main.py"
+        _need(digest(SOURCE) == SOURCE_PIN and len(SOURCE) == 30)
+        source.parent.mkdir(mode=0o700)
+        with source.open("xb") as f:
+            _need(f.write(SOURCE) == 30)
+        self._gate("prepare", writing=True)
+        r = self.run("prepare", "--source", source, "--sha256", SOURCE_PIN,
+                     "--length", "30", "--project", PROJECT, "--symbol", "bump",
+                     "--task", TASK, "--work", self.spec.parent,
+                     "--approve-local-snapshot", "--retain-edit-intent-pin")
+        _need(set(r) == {"status", "spec", "authorized_dispatch", "manifest_sha256",
+                         "edit_intent_sha256"} and r["status"] == "PREPARED"
+              and r["authorized_dispatch"] is False and r["spec"] == str(self.spec)
+              and _pin(r["manifest_sha256"]) and _pin(r["edit_intent_sha256"]))
+        self.pins = (r["manifest_sha256"], r["edit_intent_sha256"])
+
+    def _preview(self):
+        _need(type(self.pins) is tuple and len(self.pins) == 2 and all(map(_pin, self.pins)))
+        manifest, intent = self.pins
+        self.out.parent.mkdir(mode=0o700)
+        self._gate("preview", writing=True)
+        r = self.run("preview", "--spec", self.spec, "--manifest-sha256", manifest,
+                     "--expected-edit-intent-sha256", intent, "--out", self.out)
+        self._gate("artifact")
+        return _checked_request(self.out, r, manifest)
+
+    def _form(self, name, label):
+        return (f'<form method="post" action="/{name}" autocomplete="off">'
+                f'<input type="hidden" name="nonce" value="{self.nonce}">'
+                f'<button id="{name}" type="submit">{label}</button></form>')
+
+    def _render(self, request=None):
+        self._gate("render")
+        if self.phase == "pair":
+            return _page('<h1>连接本次工作台</h1><p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>'
+                         '<form method="post" action="/pair" autocomplete="off">'
+                         '<label for="code">配对码</label><input id="code" name="code" type="password" '
+                         'required maxlength="16" pattern="[a-f0-9]{16}" autocomplete="one-time-code">'
+                         '<button id="pair" type="submit">配对</button></form>')
+        self.nonce = secrets.token_hex(24)
+        self.until = monotonic() + 60
+        details = (f'<aside>项目　{PROJECT}<br>文件　main.py　·　30 B　·　函数 bump'
+                   f'<br>源 SHA-256　<code>{SOURCE_PIN}</code>'
+                   f'<br>任务 A 原文　<span lang="en">{escape(TASK)}</span></aside>')
+        if self.phase == "approve":
+            body = ('<h1>1 / 2　核对公开样例</h1>' + details +
+                    '<p>尚未创建快照。批准后仅在本地新建此样例和快照，不发送、不应用修改。</p>'
+                    + self._form("approve", "批准本地快照"))
+        elif self.phase == "preview":
+            body = ('<h1>2 / 2　快照已准备</h1>' + details +
+                    '<p>已保留目录和任务摘要。下一步只在本地核对并生成请求，不发送。</p>'
+                    + self._form("preview", "核对并预览"))
+        else:
+            _need(self.phase == "done" and request)
+            body = ('<h1>本次请求 · 未发送</h1>' + details +
+                    '<p>以下是本次预览文件中的实际请求正文。未调用模型，未应用修改。</p>'
+                    f'<pre id="request">{escape(request)}</pre>')
+        return _page(body + self._form("stop", "停止") +
+                     '<p><small>请在 60 秒内操作。停止后保留本地证据。关闭网页不会停止服务。</small></p>')
+
+    def handle(self, method, path, body):
+        # One synchronous session, no reusable URLs, no cross-port cookies.
+        with self.authority._lock:
+            if method == "GET":
+                _need(self.phase == "pair" and path == "/" and not body)
+                return self._render()
+            _need(method == "POST")
+            if self.phase == "pair":
+                _need(path == "/pair" and self.code and secrets.compare_digest(
+                    body, b"code=" + self.code.encode("ascii")))
+                self.code = None
+            else:
+                _need(path in ("/stop", "/" + self.phase) and self.nonce
+                      and secrets.compare_digest(body, b"nonce=" + self.nonce.encode("ascii")))
+                self.nonce = None
+            try:
+                self._gate(path[1:], writing=path in ("/approve", "/preview"))
+                if path == "/stop":
+                    self.stop()
+                    return _page("<h1>已停止</h1>")
+                # Consume the step before creating anything. A failed or
+                # uncertain result cannot transition back to a usable page.
+                step, self.phase = self.phase, "closed"
+                request = None
+                if step == "pair":
+                    self.phase = "approve"
+                elif step == "approve":
+                    self._prepare()
+                    self.phase = "preview"
+                elif step == "preview":
+                    request = self._preview()
+                    self.phase = "done"
+                else:
+                    raise _Deny()
+                return self._render(request)
+            except Exception:
+                self.phase = "closed"
+                self.authority._record(self.session, "workspace", "hold")
+                raise
+
+
+_ROUTES = {
+    b"GET / HTTP/1.1": ("GET", "/"),
+    **{f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
+       for name in ("pair", "approve", "preview", "stop")},
+}
+
+
+def _headers(raw, host):
+    lines = raw.split(b"\r\n")
+    _need(1 < len(lines) <= 48 and lines[0] in _ROUTES)
+    method, path = _ROUTES[lines[0]]
+    fields = {}
+    for line in lines[1:]:
+        key, sep, value = line.partition(b":")
+        key = key.lower()
+        _need(sep and re.fullmatch(rb"[a-z0-9-]{1,64}", key) and key not in fields
+              and re.fullmatch(rb"[\x20-\x7e]{0,2048}", value))
+        fields[key] = value.strip(b" ").decode("ascii")
+    _need(fields.get(b"host") == host
+          and not fields.keys() & {b"transfer-encoding", b"expect", b"upgrade", b"content-encoding"})
+    if method == "GET":
+        _need(b"content-length" not in fields and b"origin" not in fields)
+        return method, path, 0
+    size = 21 if path == "/pair" else 54
+    _need(fields.get(b"origin") == "http://" + host
+          and fields.get(b"content-type") == "application/x-www-form-urlencoded"
+          and fields.get(b"content-length") == str(size))
+    return method, path, size
+
+
+def _receive(conn, host, deadline):
+    end = min(monotonic() + 3, deadline)
+
+    def read(n):
+        left = end - monotonic()
+        _need(left > 0 and n > 0)
+        conn.settimeout(left)
+        block = conn.recv(n)
+        _need(block)
+        return block
+
+    data = bytearray()
+    while b"\r\n\r\n" not in data:
+        data.extend(read(8192 - len(data)))
+    raw, _, body = bytes(data).partition(b"\r\n\r\n")
+    method, path, length = _headers(raw, host)
+    _need(len(body) <= length)
+    while len(body) < length:
+        body += read(length - len(body))
+    return method, path, body
+
+
+def _respond(conn, status, page, deadline):
+    data = page.encode("utf-8")
+    left = deadline - monotonic()
+    _need(left > 0 and len(data) <= 32768)
+    headers = (f"HTTP/1.1 {status}\r\nContent-Length: {len(data)}\r\n"
+               "Content-Type: text/html; charset=utf-8\r\nConnection: close\r\n"
+               "Cache-Control: no-store, max-age=0\r\nPragma: no-cache\r\n"
+               "Referrer-Policy: same-origin\r\nX-Content-Type-Options: nosniff\r\n"
+               "X-Frame-Options: DENY\r\nCross-Origin-Resource-Policy: same-origin\r\n"
+               "Cross-Origin-Opener-Policy: same-origin\r\n"
+               "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; "
+               "form-action 'self'; frame-ancestors 'none'; base-uri 'none'\r\n\r\n")
+    conn.settimeout(min(2, left))
+    conn.sendall(headers.encode("ascii") + data)
+
+
+def _serve(listener, panel, deadline):
+    host = f"127.0.0.1:{listener.getsockname()[1]}"
+    print("http://" + host + "/", flush=True)
+    print("PAIR " + panel.code, flush=True)
+    for _ in range(48):
+        left = min(deadline, panel.until) - monotonic()
+        if left <= 0:
+            break
+        listener.settimeout(left)
+        try:
+            conn, _ = listener.accept()
+        except TimeoutError:
+            break
+        with conn:
+            try:
+                method, path, body = _receive(conn, host, min(deadline, panel.until))
+                html = panel.handle(method, path, body)
+                status = "200 OK"
+            except Exception:
+                html, status = _page("<h1>HOLD</h1><p>操作不可用。不要重放或覆盖已有工作。</p>"), "403 Forbidden"
+            try:
+                _respond(conn, status, html, deadline)
+            except (OSError, _Deny):
+                if status == "200 OK" and method == "POST":
+                    return 2
+            if panel.phase == "closed":
+                return 0 if status == "200 OK" else 2
+    return 2
+
+
+def main(argv, *, installed_root):
+    if argv or os.name != "nt" or not (
+            sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        return 2
+    try:
+        deadline = monotonic() + LIFETIME
+        home = _private_home(installed_root)
+        panel = _Panel(home, _runner(installed_root, deadline))
+        try:
+            with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as server:
+                server.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                server.bind(("127.0.0.1", 0))
+                server.listen(4)
+                return _serve(server, panel, deadline)
+        finally:
+            panel.stop()
+    except (Exception, KeyboardInterrupt):
+        print("WORKSPACE_HOLD", file=sys.stderr)
+        return 2

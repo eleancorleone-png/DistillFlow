@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256,
     [Parameter(Mandatory)][string]$PythonExe,
     [switch]$InstallKit,
+    [switch]$WorkspacePreview,
     [switch]$IntentBindingBaseline,
     [switch]$ExpectFirstPlan,
     [string]$ExpectedKitSha256 = '',
@@ -12,6 +13,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
+    $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024')) {
+    throw 'Offline workspace witness requires a separate fixed work-branch job.'
+}
 if ($IntentBindingBaseline -and $InstallKit) { throw 'Baseline proof and kit lanes are separate.' }
 if ($ExpectFirstPlan -and !$InstallKit) { throw 'First plan requires the ordinary install-kit lane.' }
 
@@ -153,16 +158,21 @@ try {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
     
-        $baseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_REPAIR_BASELINE
-        if ($baseline.PSIsContainer -or ($baseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw 'Historical W09 baseline must be a regular file.'
+        if ($WorkspacePreview) {
+            $source = 'check_personal_cloud_workspace_preview.py'
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+        } else {
+            $baseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_REPAIR_BASELINE
+            if ($baseline.PSIsContainer -or ($baseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Historical W09 baseline must be a regular file.'
+            }
+            Copy-Item -LiteralPath $baseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_fixture_handoff.py')
+            $commitBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_COMMIT_BASELINE
+            if ($commitBaseline.PSIsContainer -or ($commitBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Historical W09 command comparison baseline must be a regular file.'
+            }
+            Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
         }
-        Copy-Item -LiteralPath $baseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_fixture_handoff.py')
-        $commitBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_COMMIT_BASELINE
-        if ($commitBaseline.PSIsContainer -or ($commitBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw 'Historical W09 command comparison baseline must be a regular file.'
-        }
-        Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
         $editingBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_EDIT_INTENT_BASELINE
         if ($editingBaseline.PSIsContainer -or ($editingBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
             (Get-FileHash -LiteralPath $editingBaseline.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d') {
@@ -212,6 +222,13 @@ try {
     } elseif ($IntentBindingBaseline) {
         $arguments += 'intent-binding-baseline-022'
     }
+    if ($WorkspacePreview) {
+        $arguments += 'workspace-preview-024'
+        # Never forward the runner PATH, browser profile or Actions environment.
+        $launch.Environment['APPDATA'] = $testProfile
+        $launch.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
+        if ($env:CHROMEWEBDRIVER) { $launch.Environment['CHROMEWEBDRIVER'] = $env:CHROMEWEBDRIVER }
+    }
     foreach ($arg in $arguments) {
         $launch.ArgumentList.Add($arg)
     }
@@ -260,6 +277,20 @@ try {
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['intent_binding_baseline']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BASELINE_CONFIRMED') {
             throw 'Credentialed baseline probe HOLD; see result phase.'
+        }
+    } elseif ($WorkspacePreview) {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' -or
+            !$result['installer_init'] -or !$result['installer_published'] -or
+            !$result['tamper_rejected_without_publish'] -or !$result['token']['sid_matches_ephemeral_account'] -or
+            !$result['token']['builtin_users_sid_present'] -or $result['token']['builtin_administrators_sid_present'] -or
+            $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+            $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
+            $result['edit_intent_clarification']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS' -or
+            $result['edit_intent_binding']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BINDING_PASS' -or
+            $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
+            $result['workspace']['candidate_commit'] -cne $env:GITHUB_SHA -or
+            $result['workspace']['bundle_sha256'] -cne $ExpectedBundleSha256) {
+            throw 'Credentialed workspace witness HOLD.'
         }
     } else {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
@@ -318,6 +349,7 @@ finally {
 
 $holding = ($null -ne $problem -or $cleanup.Count -ne 0)
 $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
+          elseif ($WorkspacePreview) { 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' }
           elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
           elseif ($IntentBindingBaseline) { 'WINDOWS_STANDARD_USER_BASELINE_PASS' }
           else { 'WINDOWS_STANDARD_USER_INSTALL_PASS' }

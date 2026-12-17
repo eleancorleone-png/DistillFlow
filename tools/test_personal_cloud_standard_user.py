@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.19.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.20.0"
 
 
 def need(ok, code):
@@ -100,7 +100,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
-    if kit_args and not baseline_mode:
+    workspace_mode = kit_args == ["workspace-preview-024"]
+    if kit_args and not baseline_mode and not workspace_mode:
         outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
         need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
         need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
@@ -205,79 +206,80 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         "prepare_status", "preview_status", "manifest_sha256", "artifact_sha256", "request_sha256",
         "prepare_refusals", "wrong_pin", "fixture_unchanged", "preview_single_input_guard",
     )}
-    evidence["phase"] = "installed-preview-approved-dependency"
-    dependency_check = python(inputs / "tools" / "check_personal_cloud_preview_dependency.py",
-                              installed, scratch, cwd=scratch)
-    if dependency_check.returncode != 0:
-        try:
-            dependency_reason = json.loads(dependency_check.stdout)["reason"]
-        except (TypeError, KeyError, ValueError):
-            dependency_reason = ""
-        if isinstance(dependency_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{1,76}", dependency_reason):
-            evidence["preview_dependency_failure_category"] = dependency_reason
-    evidence["native_synthetic_preview_dependency"] = reply(
-        dependency_check, "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
-    evidence["phase"] = "installed-native-transaction"
-    evidence["native_synthetic_transaction"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
-               installed, scratch, commit, pin, cwd=scratch),
-        "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
-    evidence["phase"] = "installed-public-half-dependency-trial"
-    required_trial = python(inputs / "tools" / "check_personal_cloud_public_half_dependency.py",
-                            installed, scratch, commit, pin, cwd=scratch)
-    if required_trial.returncode != 0:
-        try:
-            trial_reason = json.loads(required_trial.stdout)["reason"]
-        except (TypeError, KeyError, ValueError):
-            trial_reason = ""
-        if isinstance(trial_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{3,79}", trial_reason):
-            evidence["public_half_dependency_failure_category"] = trial_reason
-    evidence["public_half_dependency_trial"] = reply(
-        required_trial, "PUBLIC_HALF_DEPENDENCY_TRIAL", "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS")
-    need(evidence["public_half_dependency_trial"]["prior_fixture_advice"]["status"] ==
-         "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_PASS", "INSTALLED_PRIOR_ADVICE_NOT_EXERCISED")
-    evidence["phase"] = "installed-rt-review"
-    evidence["installed_rt_review"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_rt_review.py",
-               installed, scratch, commit, pin, cwd=scratch),
-        "INSTALLED_RT_REVIEW", "INSTALLED_RT_REVIEW_PASS")
-    need(evidence["installed_rt_review"]["bundle_sha256"] == pin and
-         evidence["installed_rt_review"]["ordinary_windows_token_proof"] == "OUTER_INSTALL_HARNESS",
-         "INSTALLED_RT_REVIEW_BINDING_FAILED")
-    evidence["phase"] = "installed-w08-synthetic"
-    evidence["installed_w08_synthetic"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_w08.py", installed, scratch, cwd=scratch),
-        "INSTALLED_W08_SYNTHETIC", "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS")
-    evidence["phase"] = "installed-w08-restart"
-    evidence["installed_w08_restart"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_shared_memory_restart.py",
-               "check", installed, commit, pin, scratch, cwd=scratch),
-        "INSTALLED_W08_RESTART", "INSTALLED_SYNTHETIC_RESTART_PASS")
-    need(evidence["installed_w08_restart"]["bundle_sha256"] == pin
-         and evidence["installed_w08_restart"]["candidate_commit"] == commit,
-         "INSTALLED_W08_RESTART_BINDING_FAILED")
-    evidence["phase"] = "installed-w09-handoff"
-    evidence["installed_w09_handoff"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_w09.py", installed, scratch, commit, pin, cwd=scratch),
-        "INSTALLED_W09_HANDOFF", "INSTALLED_W09_SYNTHETIC_HANDOFF_PASS")
-    need(evidence["installed_w09_handoff"]["fixture_evaluations"] == 1,
-         "INSTALLED_W09_DUPLICATE_EVALUATION")
-    evidence["phase"] = "installed-w11-review"
-    evidence["installed_w11_review"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_w11.py", installed, cwd=scratch),
-        "INSTALLED_W11_REVIEW", "INSTALLED_W11_SYNTHETIC_REVIEW_PASS")
-    evidence["phase"] = "installed-w10-local-asset"
-    evidence["installed_w10_local_asset"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_w10.py", installed, cwd=scratch),
-        "INSTALLED_W10_LOCAL_ASSET", "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS")
-    evidence["phase"] = "installed-w12-workspace-metadata"
-    evidence["installed_w12_metadata"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_w12.py", installed, scratch, cwd=scratch),
-        "INSTALLED_W12_METADATA", "INSTALLED_W12_METADATA_PROJECTION_PASS")
-    evidence["phase"] = "installed-w14-doctor"
-    evidence["installed_doctor"] = reply(
-        python(inputs / "tools" / "check_personal_cloud_doctor.py", installed, scratch, cwd=scratch),
-        "INSTALLED_W14_DOCTOR", "INSTALLED_W14_DOCTOR_PASS")
+    if not workspace_mode:
+        evidence["phase"] = "installed-preview-approved-dependency"
+        dependency_check = python(inputs / "tools" / "check_personal_cloud_preview_dependency.py",
+                                  installed, scratch, cwd=scratch)
+        if dependency_check.returncode != 0:
+            try:
+                dependency_reason = json.loads(dependency_check.stdout)["reason"]
+            except (TypeError, KeyError, ValueError):
+                dependency_reason = ""
+            if isinstance(dependency_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{1,76}", dependency_reason):
+                evidence["preview_dependency_failure_category"] = dependency_reason
+        evidence["native_synthetic_preview_dependency"] = reply(
+            dependency_check, "INSTALLED_PREVIEW_DEPENDENCY", "INSTALLED_W07_EXPLICIT_PREVIEW_DEPENDENCY_PASS")
+        evidence["phase"] = "installed-native-transaction"
+        evidence["native_synthetic_transaction"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_half_transaction.py",
+                   installed, scratch, commit, pin, cwd=scratch),
+            "INSTALLED_HALF_TRANSACTION", "NATIVE_WINDOWS_INSTALLED_FIXTURE_TRANSACTION_PASS")
+        evidence["phase"] = "installed-public-half-dependency-trial"
+        required_trial = python(inputs / "tools" / "check_personal_cloud_public_half_dependency.py",
+                                installed, scratch, commit, pin, cwd=scratch)
+        if required_trial.returncode != 0:
+            try:
+                trial_reason = json.loads(required_trial.stdout)["reason"]
+            except (TypeError, KeyError, ValueError):
+                trial_reason = ""
+            if isinstance(trial_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{3,79}", trial_reason):
+                evidence["public_half_dependency_failure_category"] = trial_reason
+        evidence["public_half_dependency_trial"] = reply(
+            required_trial, "PUBLIC_HALF_DEPENDENCY_TRIAL", "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS")
+        need(evidence["public_half_dependency_trial"]["prior_fixture_advice"]["status"] ==
+             "INSTALLED_SELECTED_PRIOR_FIXTURE_ADVICE_PASS", "INSTALLED_PRIOR_ADVICE_NOT_EXERCISED")
+        evidence["phase"] = "installed-rt-review"
+        evidence["installed_rt_review"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_rt_review.py",
+                   installed, scratch, commit, pin, cwd=scratch),
+            "INSTALLED_RT_REVIEW", "INSTALLED_RT_REVIEW_PASS")
+        need(evidence["installed_rt_review"]["bundle_sha256"] == pin and
+             evidence["installed_rt_review"]["ordinary_windows_token_proof"] == "OUTER_INSTALL_HARNESS",
+             "INSTALLED_RT_REVIEW_BINDING_FAILED")
+        evidence["phase"] = "installed-w08-synthetic"
+        evidence["installed_w08_synthetic"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_w08.py", installed, scratch, cwd=scratch),
+            "INSTALLED_W08_SYNTHETIC", "W08_INSTALLED_SYNTHETIC_PUBLICATION_PASS")
+        evidence["phase"] = "installed-w08-restart"
+        evidence["installed_w08_restart"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_shared_memory_restart.py",
+                   "check", installed, commit, pin, scratch, cwd=scratch),
+            "INSTALLED_W08_RESTART", "INSTALLED_SYNTHETIC_RESTART_PASS")
+        need(evidence["installed_w08_restart"]["bundle_sha256"] == pin
+             and evidence["installed_w08_restart"]["candidate_commit"] == commit,
+             "INSTALLED_W08_RESTART_BINDING_FAILED")
+        evidence["phase"] = "installed-w09-handoff"
+        evidence["installed_w09_handoff"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_w09.py", installed, scratch, commit, pin, cwd=scratch),
+            "INSTALLED_W09_HANDOFF", "INSTALLED_W09_SYNTHETIC_HANDOFF_PASS")
+        need(evidence["installed_w09_handoff"]["fixture_evaluations"] == 1,
+             "INSTALLED_W09_DUPLICATE_EVALUATION")
+        evidence["phase"] = "installed-w11-review"
+        evidence["installed_w11_review"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_w11.py", installed, cwd=scratch),
+            "INSTALLED_W11_REVIEW", "INSTALLED_W11_SYNTHETIC_REVIEW_PASS")
+        evidence["phase"] = "installed-w10-local-asset"
+        evidence["installed_w10_local_asset"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_w10.py", installed, cwd=scratch),
+            "INSTALLED_W10_LOCAL_ASSET", "INSTALLED_W10_LOCAL_ASSET_REUSE_PASS")
+        evidence["phase"] = "installed-w12-workspace-metadata"
+        evidence["installed_w12_metadata"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_w12.py", installed, scratch, cwd=scratch),
+            "INSTALLED_W12_METADATA", "INSTALLED_W12_METADATA_PROJECTION_PASS")
+        evidence["phase"] = "installed-w14-doctor"
+        evidence["installed_doctor"] = reply(
+            python(inputs / "tools" / "check_personal_cloud_doctor.py", installed, scratch, cwd=scratch),
+            "INSTALLED_W14_DOCTOR", "INSTALLED_W14_DOCTOR_PASS")
     evidence["phase"] = "installed-edit-intent-baseline"
     historical = inputs / "historical-preview.zip"
     previous_pin = "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d"
@@ -335,6 +337,27 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["edit_intent_binding_failure_category"] = binding_reason
     evidence["edit_intent_binding"] = reply(
         intent_binding, "INSTALLED_EDIT_INTENT_BINDING", "INSTALLED_W06_EDIT_INTENT_BINDING_PASS")
+    if workspace_mode:
+        evidence["phase"] = "installed-w12-browser"
+        check = subprocess.run([sys.executable, "-I", "-B", "-S",
+                                str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
+                                str(installed), str(scratch), commit, pin],
+                               cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
+                               timeout=150, check=False)
+        report = json.loads(check.stdout)
+        if check.returncode != 0:
+            reason = report.get("reason")
+            if isinstance(reason, str) and re.fullmatch(r"WORKSPACE_[A-Z0-9_]{2,70}", reason):
+                evidence["workspace_failure"] = reason
+                evidence["workspace"] = report
+            raise RuntimeError("WORKSPACE_BROWSER_HOLD")
+        need(not check.stderr and report["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS"
+             and report["candidate_commit"] == commit and report["bundle_sha256"] == pin
+             and archive.read_bytes() == original, "WORKSPACE_BROWSER_PROOF")
+        evidence["workspace"] = report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_WORKSPACE_PASS"
+        return
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)
@@ -363,13 +386,13 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5) or kit_args == ["intent-binding-baseline-022"],
+        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"]),
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         code = str(exc)
         evidence["reason"] = code if re.fullmatch(r"[A-Z_]{4,64}", code) else type(exc).__name__
     print(json.dumps(evidence, sort_keys=True))
-    raise SystemExit(0 if evidence["status"] in ("WINDOWS_STANDARD_USER_INSTALL_PASS",
+    raise SystemExit(0 if evidence["status"] in ("WINDOWS_STANDARD_USER_WORKSPACE_PASS", "WINDOWS_STANDARD_USER_INSTALL_PASS",
                                                  "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS",
                                                  "WINDOWS_STANDARD_USER_BASELINE_PASS") else 2)
