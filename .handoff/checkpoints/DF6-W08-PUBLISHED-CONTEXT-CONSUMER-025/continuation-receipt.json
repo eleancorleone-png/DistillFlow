@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025",
+  "next_task": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+  "engineering_archive": "ed89c628dc5a0696657622d10e814a207913cb09",
+  "product_base": "e244335356d985da4b644478dad30ed3c802ddc1",
+  "reviewed_prompt": "next-execution-prompt.md",
+  "policy": "DF-PROMPT-WORKFLOW-001 C §13",
+  "state": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
+  "seats": {
+    "draft": "same 025 A scorer after exact seven standalone engineering readbacks",
+    "review": "separate fresh C reviewer, neither 025 scorer nor implementer",
+    "requested_model": "GPT-6.3 Astra High",
+    "actual_configuration": "unverified"
+  },
+  "substantive_revisions": [
+    "reject original HOLD as global next choice after locating exact overlap of 006 installed fresh-process keeper fixture and 025 fixed task consumer; no duplicate byte-only or UI wrapper",
+    "leave live path rejection unchanged; new opt-in fresh read with separately current synthetic policy, exact snapshot metadata and one new ticket, no resurrected or archived authority",
+    "serialized trusted controller, recheck keeper and task/TTL, expose actual W07→W06 assembled artifact, preserve full rollback/production and historical UNKNOWN limits"
+  ],
+  "limits": [
+    "exact installed result and runner behavior currently untested",
+    "P1 relevant boundary root-read; public P2 and exact installed sources independently reviewed",
+    "fixed isolated synthetic only and no formal/live release/cross-project/09.public"
+  ]
+}

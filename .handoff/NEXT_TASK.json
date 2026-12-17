@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "025 已验证固定合成离线消费；按 C 独立选择下一项实质工程，再按定稿放行。",
+  "recommended_next": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026：同一固定合成归档由当前权威在新进程重新准备，未知或已撤销时拒绝，不恢复旧权。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,11 +388,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose one material authorized V1 capability after fixed review; no automatic repeat or external scope",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+    "prompt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/next-execution-prompt.md",
+    "scope": "reuse existing synthetic 006 keeper and 025 SDK to prepare fixed unsent context in a fresh process, no restored authority",
+    "fixed_engineering_archive": "ed89c628dc5a0696657622d10e814a207913cb09",
+    "continuation": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -408,11 +409,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "choose one material authorized V1 capability after fixed review; no automatic repeat or external scope",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-RESTART-PUBLISHED-CONTEXT-026",
+    "prompt": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/next-execution-prompt.md",
+    "scope": "reuse existing synthetic 006 keeper and 025 SDK to prepare fixed unsent context in a fresh process, no restored authority",
+    "fixed_engineering_archive": "ed89c628dc5a0696657622d10e814a207913cb09",
+    "continuation": "checkpoints/DF6-W08-PUBLISHED-CONTEXT-CONSUMER-025/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
