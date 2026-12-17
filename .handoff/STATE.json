@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only"
   },
@@ -92,13 +92,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
-    "status": "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_VERIFIED",
-    "product_commit": "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed",
-    "product_branch": "work/w06-installed-edit-intent-clarification-021",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/integration-receipt.json",
-    "scope": "strict installed Windows original-task W06 clarification prior to FILE at prepare and preview only",
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022",
+    "status": "INSTALLED_OPTIONAL_EDIT_INTENT_BINDING_VERIFIED",
+    "product_commit": "3d8e1dba9a6acf8223941464a2e76a8d7e664898",
+    "product_branch": "work/w06-installed-edit-intent-binding-022",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/integration-receipt.json",
+    "scope": "optional retained intent consistency at offline preview only",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1220,11 +1220,8 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022",
-    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/next-execution-prompt.md",
-    "scope": "verify catalog-only preview risk using exact old installation first; product guard contingent on evidence",
-    "fixed_engineering_archive": "4fb7906a1d362cf4d7459141e844d9a4c125e5b4",
-    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/continuation-receipt.json",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
@@ -1248,11 +1245,8 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022",
-    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/next-execution-prompt.md",
-    "scope": "verify catalog-only preview risk using exact old installation first; product guard contingent on evidence",
-    "fixed_engineering_archive": "4fb7906a1d362cf4d7459141e844d9a4c125e5b4",
-    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/continuation-receipt.json",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
@@ -1440,6 +1434,19 @@
     "checkpoint": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
     "receipt": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
     "scope": "explicit terminal review and at most one public synthetic handoff only",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_installed_edit_binding_022": {
+    "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
+    "status": "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_VERIFIED",
+    "product_commit": "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed",
+    "product_branch": "work/w06-installed-edit-intent-clarification-021",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021/integration-receipt.json",
+    "scope": "strict installed Windows original-task W06 clarification prior to FILE at prepare and preview only",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
