@@ -1,0 +1,83 @@
+{
+  "task_id": "DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055",
+  "status": "INSTALLED_FIXED_PAUSED_CONTEXT_CONTINUATION_VERIFIED",
+  "product_commit": "55ffef803b64c889079d28117591a4e0173e150c",
+  "receipt": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/integration-receipt.json",
+  "scope": "A genuine retained fixed-public 050 terminal line feeds a new local installed process into one W06 UNSENT request; paused history declared, origin/current unverified, pending unknown; no old database or authority restored.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w09-installed-paused-context-continuation-055",
+  "product_base": "58676690649b504e812929cddd879cd3d03d2134",
+  "reviewed_execution_prompt": "07c55963451f8ec066c12df194b254ff95a8afd4",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.47.0",
+    "sha256": "31973e52ee4306926d5524994916fa5a892006d0b7dce0aa959bb4b1668634e1",
+    "bytes": 948299,
+    "files": 83,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50165419266,
+    "success_attempt": 1,
+    "windows_install": 154701384395,
+    "linux_install": 154699199380,
+    "windows_regression": {
+      "job": 154699199789,
+      "pass": 682
+    },
+    "linux_regression": {
+      "job": 154699199948,
+      "pass": 529,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154711285806,
+    "prior_sentinels": "032 Firefox and 043–054 on same candidate",
+    "genuine_050_terminal": true,
+    "producer_exits_and_old_path_retired": true,
+    "fresh_process_file_and_digest_only": true,
+    "w06_goal_records": 1,
+    "w06_constraints": 0,
+    "denials_each_host": 19,
+    "unverified_lookalike_stays_unverified": true,
+    "os_wide_telemetry": false,
+    "model_send": false
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS fixed synthetic only / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
