@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json"
+    "latest_checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -93,13 +93,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-RETAINED-FALLBACK-OUTCOME-033",
-    "status": "INSTALLED_W09_RETAINED_FALLBACK_OUTCOME_VERIFIED",
-    "product_commit": "4536d52b449f06d636c1a391604134dad1bce58a",
-    "product_branch": "work/w09-retained-fallback-outcome-033",
-    "checkpoint": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
-    "scope": "fixed synthetic same-live alternate outcome; retained readback distinct from normal confirmation, no repeat or repair",
+    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
+    "status": "INSTALLED_W06_RETAINED_SNAPSHOT_FOLLOWUP_VERIFIED",
+    "product_commit": "e5e41febee3826324103098056590cd06cb92908",
+    "product_branch": "work/w06-retained-snapshot-followup-034",
+    "checkpoint": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034/integration-receipt.json",
+    "scope": "fixed Windows dedicated public historical sample; new approval and review-only preview; Linux nonroot refusal",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1221,13 +1221,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/continuation-receipt.json",
-    "product_base": "4536d52b449f06d636c1a391604134dad1bce58a",
-    "product_branch": "work/w06-retained-snapshot-followup-034",
-    "scope": "one fixed public single-file historical snapshot, current separate local confirmation, offline research-only preview",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1252,13 +1248,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W06-RETAINED-SNAPSHOT-FOLLOWUP-034",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/continuation-receipt.json",
-    "product_base": "4536d52b449f06d636c1a391604134dad1bce58a",
-    "product_branch": "work/w06-retained-snapshot-followup-034",
-    "scope": "one fixed public single-file historical snapshot, current separate local confirmation, offline research-only preview",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "independent selection of one meaningful next authorized V1 capacity or exact bounded HOLD",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1605,6 +1597,19 @@
     "checkpoint": "checkpoints/DF6-W12-INSTALLED-LOCAL-RESEARCH-032/integration-receipt.json",
     "receipt": "checkpoints/DF6-W12-INSTALLED-LOCAL-RESEARCH-032/integration-receipt.json",
     "scope": "one installed Windows fixed synthetic research pane with separate read approval and source; Linux nonroot SDK and refusal",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_retained_snapshot_followup_034": {
+    "task_id": "DF6-W09-RETAINED-FALLBACK-OUTCOME-033",
+    "status": "INSTALLED_W09_RETAINED_FALLBACK_OUTCOME_VERIFIED",
+    "product_commit": "4536d52b449f06d636c1a391604134dad1bce58a",
+    "product_branch": "work/w09-retained-fallback-outcome-033",
+    "checkpoint": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W09-RETAINED-FALLBACK-OUTCOME-033/integration-receipt.json",
+    "scope": "fixed synthetic same-live alternate outcome; retained readback distinct from normal confirmation, no repeat or repair",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
