@@ -56,6 +56,30 @@ try { py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half } finally { Po
 
 启动之前可以用页面的停止按钮。开始后，关闭网页或终端超时不能证明已取消或已回滚。会话丢失、回执不一致或结果不明时保留现场，不重试、不补测、不恢复。同次正常结束时同时核对只读结果；实际样例的固定预期是修改前 1/2、隔离修改后 2/2。仅限合成夹具，既不是实时独立来源资格，也不是正式验收。Linux 不启此面板或监听。
 
+### 可选：把已核验的公开样例留作一个只读结果文件
+
+只有启动时选择 `--half --keep-result` 才额外保存。请把 `$PrivateLocalFolder` 指向你本人选定并保护的本地持久工作目录，不用临时、同步或共享目录，也不用安装目录。目录即使在工作台退出后也要保留。
+
+```powershell
+Push-Location -LiteralPath $PrivateLocalFolder -ErrorAction Stop
+try { py -3 -I -B -S "$Bundle\preview\launch.py" workspace --half --keep-result } finally { Pop-Location }
+```
+
+配对和两次独立审批与上节相同。只在本次固定任务通过隔离核验并再次核对后尝试一次。保存的是公开任务、逻辑目标、差异、来源与候选摘要、策略和两组实测、限制及待办，不含本机路径、交易标识、批准或恢复权限。不会自动上传。留存不等于审批；验证成功也不等于留存成功。
+
+看到 `SAVED` 后，另行记下页面上的文件 SHA-256 和相对位置 `df24-…/task-result.json`，点停止，等待工作台退出。到启动目录下该位置找到文件，勿修改字节。只需这一份文件，无需复制原工作区、重输任务、重新批准或复跑。若显示 `FAILED`、`UNKNOWN` 或响应丢失，停下保留现场核查；不能假定未写、自动重试或按验证成功推断已留存。停止不会撤销已有结果。
+
+在 Windows 或 Linux 的同版已装启动器核读。以下变量分别指向已装目录、安装区外的本地普通文件绝对路径及另存的 64 位小写十六进制摘要。没有独立留存的文件摘要时，整段省去 `--sha256` 和它的值。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" task-result-review --file "$ResultFile" --sha256 "$SavedSHA256"
+```
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" task-result-review --file "$ResultFile" --sha256 "$SavedSHA256"
+```
+
+`MATCH` 只说明与所给摘要一致；`NOT_PROVIDED` 只检查内部一致性与固定公开样例。两者来源均为 `UNVERIFIED`，不证明签名、唯一执行或独立保管。错钉、文件不合规等返回 `HOLD`，请核查原件。仅这两例的隔离结果，不替换原件、不恢复执行、不授权调度或发布，不代表正式验收。
+
 ### Windows 可选：在工作台查一条本地参考
 
 沿用上面的私有目录、普通用户和一次性配对方式。单独启动研究模式，不与 `--half` 合用：

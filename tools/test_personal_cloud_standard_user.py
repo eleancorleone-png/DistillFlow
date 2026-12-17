@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.30.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.31.0"
 
 
 def need(ok, code):
@@ -399,7 +399,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
                                 str(installed), str(scratch), commit, pin,
                                 *(["research"] if research_panel else ["half"] if half_panel else [])],
                                cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
-                               timeout=150, check=False)
+                               timeout=225, check=False)
         report = json.loads(check.stdout)
         if check.returncode != 0:
             reason = report.get("reason")
@@ -411,6 +411,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and report["candidate_commit"] == commit and report["bundle_sha256"] == pin
              and (not research_panel or report["research"]["status"] == "INSTALLED_W12_RESEARCH_BROWSER_PASS")
              and (not half_panel or report["half"]["status"] == "INSTALLED_W12_HALF_BROWSER_PASS")
+             and (not half_panel or report["handoff"]["status"] == "INSTALLED_WINDOWS_TASK_RESULT_PASS")
              and archive.read_bytes() == original, "WORKSPACE_BROWSER_PROOF")
         evidence["workspace"] = report
         evidence["phase"] = "complete"

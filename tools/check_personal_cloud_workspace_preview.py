@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.30.0"
+PACKAGE = "distillflow-personal-cloud@0.31.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,10 +265,12 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd, *, half=False, research=False):
+def workspace(launch, cwd, *, half=False, research=False, keep=False):
     cwd.mkdir()
-    need(not (half and research), "WORKSPACE_MODE")
+    need(not (half and research) and (not keep or half), "WORKSPACE_MODE")
     flags = ["--research"] if research else ["--half"] if half else []
+    if keep:
+        flags.append("--keep-result")
     child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace", *flags],
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, bufsize=0,
                              stderr=subprocess.DEVNULL, cwd=cwd,
@@ -624,9 +626,9 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False):
                 bump = stamp(root/"A"), stamp(root/"B")
                 witness.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 if research:
-                    stored = [stamp(root / key) for key in "CDE"]
+                    stored = [stamp(root / key) for key in "CDEJK"]
                     study.verify(sys.modules[__name__], visual, stage, root, report)
-                    need(stored == [stamp(root / key) for key in "CDE"], "HALF_MODIFIED")
+                    need(stored == [stamp(root / key) for key in "CDEJK"], "HALF_MODIFIED")
                 need(bump == (stamp(root/"A"), stamp(root/"B")), "BUMP_MODIFIED")
     except Exception:
         if not half and report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \

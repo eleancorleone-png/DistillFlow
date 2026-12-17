@@ -1,5 +1,6 @@
 """One explicitly selected, private, offline public-half session. No dispatch."""
 from html import escape
+import os
 import re
 import secrets
 import select
@@ -60,7 +61,13 @@ class HalfPanel(_Panel):
     project, source_pin = "public-half-fixture", _SOURCE
     half = True
 
-    def __init__(self, home, run, deadline):
+    def __init__(self, home, run, deadline, *, keep_result=False):
+        _need(type(keep_result) is bool)
+        self.keep_result = keep_result
+        self.retention = self.result_pin = None
+        if keep_result:
+            self._private_root = home
+            self._root_stat = home.lstat()
         self.deadline = deadline
         f = _fixed()
         _need(f["project_id"] == self.project and f["target"] == "logic.py")
@@ -194,6 +201,75 @@ class HalfPanel(_Panel):
         self._review(unused=False)
         self.result = row
 
+    def _result_path(self):
+        # A single new leaf of the original protected home, never a path
+        # supplied by a receipt or request. Only the Windows runner publishes.
+        _need(os.name == "nt" and self.home == self._private_root
+              and re.fullmatch("df24-[0-9a-f]{16}", self.home.name)
+              and tx._local(self.home, directory=True) == self.home
+              and self._root_stat.st_ino and os.path.samestat(self.home.lstat(), self._root_stat))
+        return self.home / "task-result.json"
+
+    def _retain(self):
+        # Called only once, under the authority lock, after _execute verified
+        # both receipts and rechecked the plan. Rendering must never write.
+        _need(self.keep_result is True and self.phase == "done"
+              and self.retention is None and self.result is not None)
+        self.retention = "FAILED"
+        try:
+            from .task_result_handoff import encode_result
+            self._gate("keep-result", writing=True)
+            path = self._result_path()
+            _unused_leaf(path)
+            raw = encode_result(self.plan, self.result)
+            _need(type(raw) is bytes and 0 < len(raw) <= 8192)
+            staged = self.home / ("new-" + secrets.token_hex(12))
+            # Like tx._persist, but gate again after the potentially slow
+            # flush and before the no-replace publication. Leave any uncertain
+            # private staging file in place; it is not the handoff leaf.
+            _need(self._result_path() == path)
+            self._gate("keep-stage", writing=True)
+            with staged.open("xb") as fp:
+                _need(fp.write(raw) == len(raw))
+                fp.flush()
+                os.fsync(fp.fileno())
+            st = staged.lstat()
+            _need(st.st_ino and tx._read(staged, 8192) == raw)
+            _need(self._result_path() == path and os.path.samestat(st, staged.lstat()))
+            _unused_leaf(path)
+            self._gate("keep-publish", writing=True)
+            self.retention = "UNKNOWN"
+            os.rename(staged, path)  # Windows only: never replaces an existing leaf.
+            self._gate("keep-check")
+            _need(self._result_path() == path and os.path.samestat(st, path.lstat())
+                  and tx._read(path, 8192) == raw)
+            self._gate("keep-confirm")
+            self.result_pin = digest(raw)
+            self.retention = "SAVED"
+        except Exception:
+            # A storage failure does not change the transaction verdict.
+            # No second publish, transaction recovery or automatic resend.
+            self.result_pin = None
+
+    def _lost_response(self):
+        if self.retention == "SAVED":
+            self.retention, self.result_pin = "UNKNOWN", None
+
+    def _kept_notice(self):
+        if not self.keep_result:
+            return ""
+        _need(self.retention in ("SAVED", "FAILED", "UNKNOWN"))
+        heading = f'<p>本地交接件：<strong id="retention">{self.retention}</strong></p>'
+        if self.retention != "SAVED":
+            message = "未能发布新交接件。" if self.retention == "FAILED" else "可能已写入，无法确认。"
+            return heading + f'<p>{message}原隔离验证不变。保留现场，不重试。</p>'
+        _need(_pin(self.result_pin))
+        return (heading + '<p>请另存摘要。正常停止并等待工作台退出后，在启动目录取件：</p>'
+                f'<code id="result-path">{escape(self.home.name)}/task-result.json</code>'
+                f'<p>文件 SHA-256：<code id="result-sha256">{self.result_pin}</code></p>'
+                '<p>只读核对：task-result-review --file 文件绝对路径 --sha256 另存摘要。'
+                '仅核内容，不证明来源，不恢复执行或授权。</p>')
+
     def _confirmation(self):
         action = self.phase
         _need(action in ("apply", "test"))
@@ -224,7 +300,7 @@ class HalfPanel(_Panel):
                 + "".join(rows)
                 + '<p>release=false · 不发布，不覆盖原件。不是独立来源或正式验收。</p>'
                 f'<p id="evidence">启动目录内证据：{escape(self.home.name)}/transactions/tx-{self.txid}'
-                '/state.json；同目录 before.bin、work.py。</p></section>')
+                '/state.json；同目录 before.bin、work.py。</p></section>' + self._kept_notice())
 
     def _render(self):
         if self.phase == "pair":
@@ -238,6 +314,10 @@ class HalfPanel(_Panel):
                    '<br>logic.py · 31 B · half'
                    f'<br>原件 SHA-256　<code>{_SOURCE}</code><br>任务原文　{escape(f["task"])}'
                    '<br>本次私有目录内分开保存 source、work、evidence、transactions。</aside>')
+        if self.keep_result:
+            details += ('<aside id="keep-result-notice">已选择本地留存。请从自己的安全持久目录启动。'
+                        '验证成功后仅保存固定公开任务、差异、测试结果和边界，供停止后只读核对；'
+                        '不含原工程、批准或执行权限。未收到留存确认时保留现场，不重试。</aside>')
         if self.phase == "approve":
             body = ('<h1>1 / 4　确认样例与任务</h1>' + details +
                     f'<pre>{escape(f["source_utf8"])}</pre>'
@@ -308,6 +388,8 @@ class HalfPanel(_Panel):
                     else:
                         self._execute(submitted, peer)
                         self.phase = "done"
+                        if self.keep_result:
+                            self._retain()
                 elif path == "/stop":
                     _need(len(body) == 54)
                     self.stop()
@@ -324,6 +406,8 @@ class HalfPanel(_Panel):
                     raise _Deny()
                 return self._render()
             except Exception:
+                if path == "/test":
+                    self._lost_response()
                 self.phase = "closed"
                 self.agreed = self.nonce = None
                 self.authority._record(self.session, "workspace", "hold")

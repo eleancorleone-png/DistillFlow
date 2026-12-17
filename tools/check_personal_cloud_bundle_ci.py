@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.30.0"
+LABEL = "distillflow-personal-cloud@0.31.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -61,7 +61,7 @@ def checked_bodies(raw, pin):
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
         "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
-        "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/workspace_research.py",
+        "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/task_result_handoff.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
         "distillflow/r57_q01_protected.py", "distillflow/q04_live_review.py",
         "distillflow/paired_ledger.py", "distillflow/fixture_published_context.py",

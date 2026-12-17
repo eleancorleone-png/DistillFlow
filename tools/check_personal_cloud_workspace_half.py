@@ -3,7 +3,11 @@
 No browser scripting or plan-to-execute forwarding. The separate HTTP guard
 never requests an execution. All runs use fresh folders and fixed fixture data.
 """
+from base64 import b64encode
 import re
+import stat
+
+import check_personal_cloud_result_handoff as portable
 
 import check_personal_cloud_half_transaction as oracle
 
@@ -95,6 +99,7 @@ def _result(ui, launcher, home, expected, intent, evidence):
                     read_only_installed_status="VERIFIED", baseline=before, candidate=after,
                     source_sha256=oracle.pin(oracle.ORIGINAL), candidate_sha256=oracle.pin(oracle.CHANGED),
                     policy_sha256=policy, release=False)
+    return left, right
 
 
 def _empty(ui, home):
@@ -102,11 +107,11 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel):
-    label = "CANCEL_" if cancel else "RUN_"
-    data = report["half"]
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False):
+    label = ("KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
+    data = report["handoff"] if keep else report["half"]
     report["phase"] = label + "PAIR"
-    with ui.workspace(launcher, cwd, half=True) as (child, url, code):
+    with ui.workspace(launcher, cwd, half=True, keep=keep) as (child, url, code):
         (home,) = cwd.glob("df24-*")
         source = home / "source"
         work = home / "work"
@@ -116,6 +121,8 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel):
                 "HALF_UNPAIRED")
         driver.call("POST", driver.element("#code") + "/value", {"text": code})
         driver.click("pair", "配对")
+        ui.need(bool(driver.call("POST", "/elements", {"using":"css selector",
+                "value":"#keep-result-notice"})) == keep, "HALF_CONSENT_NOTICE")
         text = driver.text("body")
         ui.need(all(label in text for label in (oracle.PROJECT, oracle.TASK, oracle.TARGET,
                 oracle.SYMBOL, oracle.pin(oracle.ORIGINAL))) and ui.PROJECT not in text
@@ -180,16 +187,40 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel):
             ui.need("VERIFIED" in body and "release=false" in body and str(home) not in body
                     and txid in driver.text("#evidence") and "[2, 2] 1/2" in driver.text("#baseline")
                     and "[2, 3] 2/2" in driver.text("#candidate"), "HALF_VISIBLE_RESULT")
+            if keep:
+                shown = driver.text("#result-path")
+                pin = driver.text("#result-sha256")
+                ui.need(driver.text("#retention") == "SAVED"
+                        and re.fullmatch("df24-[0-9a-f]{16}/task-result[.]json", shown)
+                        and shown == home.name + "/task-result.json"
+                        and re.fullmatch("[0-9a-f]{64}", pin), "RESULT_DISCOVERY")
+            else:
+                ui.need(not driver.call("POST", "/elements", {"using":"css selector",
+                        "value":"#retention,#result-path,#result-sha256"}), "UNREQUESTED_RETENTION")
         report["phase"] = label + "STOP"
         driver.click("stop", "停止")
         ui.need("已停止" in driver.text("body"), "HALF_STOP")
         ui.closed(child, url, 0)
+        if keep and not cancel:
+            report["phase"] = "KEEP_AFTER_EXIT"
+            path = cwd / shown
+            meta = path.lstat()
+            ui.need(stat.S_ISREG(meta.st_mode) and meta.st_nlink == 1 and 0 < meta.st_size <= 8192
+                    and not meta.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                    and path.resolve(strict=True) == path, "HANDOFF_FILE")
+            with path.open("rb") as stream:
+                raw = stream.read(8193)
+            ui.need(len(raw) == meta.st_size and raw == portable.allowed()
+                    and oracle.pin(raw) == pin, "HANDOFF_PUBLIC_SHAPE")
+        else:
+            ui.need("task-result.json" not in {p.name for p in home.iterdir()}, "UNREQUESTED_RESULT")
+            data["no_result_after_cancel" if cancel else "no_result_by_default"] = True
         if cancel:
             _empty(ui, home)
             data["browser_stop_between_approvals_no_transaction"] = True
         else:
             report["phase"] = label + "STATUS"
-            _result(ui, launcher, home, expected, intent, data)
+            left, right = _result(ui, launcher, home, expected, intent, data)
             data.update(request_sha256=oracle.pin(request.encode()), diff_sha256=oracle.pin(oracle.DIFF.encode()),
                         file_receipt_sha256=receipt, manifest_sha256=manifest, edit_intent_sha256=edit,
                         distinct_stage_nonces=len(nonces), empty_inputs_typed_separately=True,
@@ -197,6 +228,26 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel):
                         approval_source="CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY")
         ui.need(frozen == (ui.stamp(source), ui.stamp(work)) and artifact == ui.stamp(preview.parent),
                 "HALF_INPUT_CHANGED")
+        if keep and not cancel:
+            report["phase"] = "KEEP_SEPARATE_READER"
+            doc = ui.exact(raw)
+            ui.need(oracle.wire([doc["baseline"], doc["candidate"]]) == oracle.wire([left, right])
+                    and doc["task_utf8"] == oracle.TASK and doc["plan"]["diff"] == oracle.DIFF
+                    and all(doc["plan"][k] == expected[k] for k in doc["plan"] if k != "diff"),
+                    "HANDOFF_OBSERVATIONS")
+            before = ui.stamp(home)
+            retired = home.rename(cwd / "retired")
+            ui.need(not home.exists() and not path.exists(), "OLD_ROOT_STILL_PRESENT")
+            portable.review(launcher, cwd / "recipient", raw, pin)
+            ui.need(not home.exists() and before == ui.stamp(retired), "ORIGINAL_CHANGED")
+            data.update(status="INSTALLED_WINDOWS_TASK_RESULT_PASS", result_sha256=pin,
+                        bytes_received=len(raw), after_stop_exit=True, same_run_status_matched=True,
+                        original_path_absent=True, pin="MATCH", origin="UNVERIFIED",
+                        wrong_pin_rejected=True, modified_input_rejected=True,
+                        authorized_dispatch=False, formal_acceptance=False)
+            # Captured pipe only. The trusted parent removes this from its receipt
+            # and performs a second independent allowlist check after clean-up.
+            report["_relay_b64"] = b64encode(raw).decode("ascii")
         return txid
 
 
@@ -228,6 +279,11 @@ def verify(ui, driver, installed, root, modules, report):
     second = _visit(ui, driver, launcher, root/"D", modules, report, cancel=False)
     finished = ui.stamp(root / "D")
     _http(ui, launcher, root/"E", report)
-    ui.need(first != second and retained == ui.stamp(root/"C") and finished == ui.stamp(root/"D"),
+    report["handoff"] = dict(status="HOLD")
+    cancelled = _visit(ui, driver, launcher, root/"J", modules, report, cancel=True, keep=True)
+    stopped = ui.stamp(root/"J")
+    delivered = _visit(ui, driver, launcher, root/"K", modules, report, cancel=False, keep=True)
+    ui.need(len({first, second, cancelled, delivered}) == 4 and stopped == ui.stamp(root/"J")
+            and retained == ui.stamp(root/"C") and finished == ui.stamp(root/"D"),
             "HALF_CROSS_SESSION")
     data.update(status="INSTALLED_W12_HALF_BROWSER_PASS", source_and_non_target_stores_unchanged=True)

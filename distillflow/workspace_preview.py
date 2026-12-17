@@ -92,13 +92,16 @@ def _private_home(root):
     return home
 
 
-def _runner(root, deadline, *, half=False):
+def _runner(root, deadline, *, half=False, keep_result=False):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
     # that literal, not another import from the writable preview folder.
     args = sys.orig_argv
+    _need(type(keep_result) is bool and (not keep_result or half is True))
     suffix = [str(root), "workspace"] + (["--half"] if half else [])
+    if keep_result:
+        suffix.append("--keep-result")
     _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == suffix)
     bootstrap = args[5]
     env = {k: v for k, v in os.environ.items() if k.upper() in {
@@ -448,6 +451,9 @@ def _serve(listener, panel, deadline):
                 _respond(conn, status, html, budget if status == "200 OK" else deadline)
             except (OSError, _Deny):
                 if status == "200 OK" and method == "POST":
+                    if path == "/test" and getattr(panel, "keep_result", False):
+                        panel._lost_response()
+                        print("WORKSPACE_HANDOFF_UNKNOWN", file=sys.stderr)
                     return 2
             if panel.phase == "closed":
                 return 0 if status == "200 OK" else 2
@@ -455,7 +461,7 @@ def _serve(listener, panel, deadline):
 
 
 def main(argv, *, installed_root):
-    if argv not in ([], ["--half"], ["--research"]) or os.name != "nt" or not (
+    if argv not in ([], ["--half"], ["--half", "--keep-result"], ["--research"]) or os.name != "nt" or not (
             sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
         return 2
     try:
@@ -466,7 +472,9 @@ def main(argv, *, installed_root):
             panel = ResearchPanel(home, deadline)
         elif argv:
             from .workspace_half import HalfPanel
-            panel = HalfPanel(home, _runner(installed_root, deadline, half=True), deadline)
+            keep = argv == ["--half", "--keep-result"]
+            panel = HalfPanel(home, _runner(installed_root, deadline, half=True, keep_result=keep),
+                              deadline, keep_result=keep)
         else:
             panel = _Panel(home, _runner(installed_root, deadline))
         try:

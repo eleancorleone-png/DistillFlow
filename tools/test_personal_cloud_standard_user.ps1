@@ -13,7 +13,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$researchPanel = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
+$resultPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/v1-installed-task-result-handoff-035'
+$relay = $null
+$researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
 if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
     (!$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
@@ -164,6 +166,8 @@ try {
     
         if ($WorkspacePreview) {
             if ($halfPanel) {
+                $source = 'check_personal_cloud_result_handoff.py'
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
                 $source = 'check_personal_cloud_workspace_half.py'
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
             }
@@ -278,6 +282,11 @@ try {
     $report = $out.GetAwaiter().GetResult()
     $null = $err.GetAwaiter().GetResult()
     $result = $report | ConvertFrom-Json -AsHashtable
+    if ($WorkspacePreview -and $result -and $result.Contains('workspace') -and
+        $result['workspace'].Contains('_relay_b64')) {
+        $relay = $result['workspace']['_relay_b64']
+        [void]$result['workspace'].Remove('_relay_b64')
+    }
     if (!$result -or $result['sha256'] -cne $ExpectedBundleSha256) {
         throw 'Credentialed test returned no valid pinned result.'
     }
@@ -318,6 +327,7 @@ try {
             $result['edit_intent_clarification']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS' -or
             $result['edit_intent_binding']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BINDING_PASS' -or
             $result['workspace']['status'] -cne 'INSTALLED_W12_BROWSER_PREVIEW_PASS' -or
+            ($resultPanel -and $result['workspace']['handoff']['status'] -cne 'INSTALLED_WINDOWS_TASK_RESULT_PASS') -or
             ($researchPanel -and $result['workspace']['research']['status'] -cne 'INSTALLED_W12_RESEARCH_BROWSER_PASS') -or
             ($halfPanel -and $result['workspace']['half']['status'] -cne 'INSTALLED_W12_HALF_BROWSER_PASS') -or
             $result['workspace']['candidate_commit'] -cne $env:GITHUB_SHA -or
@@ -439,6 +449,29 @@ finally {
 }
 
 $holding = ($null -ne $problem -or $cleanup.Count -ne 0)
+if ($resultPanel -and !$holding) {
+    try {
+        # No delegated runner file handle or runner environment. Compare the
+        # captured bytes to a separate fixed oracle in the trusted checkout.
+        $pin = $result['workspace']['handoff']['result_sha256']
+        if ($relay -isnot [string] -or $relay.Length -gt 10924 -or
+            $relay -cnotmatch '\A[A-Za-z0-9+/]+={0,2}\z' -or $pin -cnotmatch '\A[a-f0-9]{64}\z') {
+            throw 'Missing or malformed public relay'
+        }
+        $raw = [Convert]::FromBase64String($relay)
+        $expectedPin = & $python -I -B -S (Join-Path $PSScriptRoot 'check_personal_cloud_result_handoff.py') expected-sha
+        if ($LASTEXITCODE -ne 0 -or $expectedPin -isnot [string] -or $expectedPin -cne $pin -or
+            $raw.Length -gt 8192 -or $raw.Length -ne $result['workspace']['handoff']['bytes_received'] -or
+            [Convert]::ToBase64String($raw) -cne $relay -or
+            [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw)).ToLowerInvariant() -cne $pin) {
+            throw 'Public shape mismatch'
+        }
+        [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "result_b64=$relay`nresult_sha=$pin`n", [Text.UTF8Encoding]::new($false))
+    } catch {
+        $holding = $true
+        $problem = @{ phase = 'result-relay'; exception = 'PublicOutputHold' }
+    }
+}
 $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
           elseif ($WorkspacePreview) { 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' }
           elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
