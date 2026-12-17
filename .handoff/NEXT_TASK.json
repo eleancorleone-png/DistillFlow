@@ -1,17 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042",
-  "status": "COMPONENT_VERIFIED_NO_RUNTIME_INTEGRATION",
+  "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
+  "status": "INSTALLED_FIXED_PINNED_DATA_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042",
-    "status": "COMPONENT_VERIFIED_NO_RUNTIME_INTEGRATION",
-    "product_commit": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
-    "product_commit_unchanged": true,
-    "component_commit": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
-    "checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
-    "receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
-    "scope": "Fixed public fixtures; source component only. No installed application, CLI, legacy transaction or approval integration. 041 remains held.",
+    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
+    "status": "INSTALLED_FIXED_PINNED_DATA_VERIFIED",
+    "product_commit": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
+    "checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "scope": "installed Windows ordinary-user fixed public half pinned integer data mode; Linux install and explicit refusal; no general code, production or formal qualification; preserve 041 historical HOLD",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -19,12 +17,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "043 已独立复审：仅推进已安装工作台的固定 half 纯数据模式，不重开 041。",
+  "recommended_next": "043 已完成固定 half 的实装与回归。下一轮待独立评价人依据 V1 路径拟稿；041、原机及真实运行门禁不变。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -389,14 +387,9 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/continuation-receipt.json",
-    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
-    "reused_component_ref": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
-    "tool_branch": "work/v1-installed-pinned-data-verification-043",
-    "scope": "one opt-in installed fixture half no-exec path; same isolation and two bound confirmations; no legacy execution fallback or new authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -414,14 +407,9 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/continuation-receipt.json",
-    "product_base": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
-    "reused_component_ref": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
-    "tool_branch": "work/v1-installed-pinned-data-verification-043",
-    "scope": "one opt-in installed fixture half no-exec path; same isolation and two bound confirmations; no legacy execution fallback or new authority",
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "authority_source": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -882,6 +870,20 @@
     "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "receipt": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "scope": "read-only precondition investigation; no 041 new source, installed product, CI or actual qualification; narrow evaluator prerequisite separate",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_installed_pinned_data_verification_043": {
+    "task_id": "DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042",
+    "status": "COMPONENT_VERIFIED_NO_RUNTIME_INTEGRATION",
+    "product_commit": "e128196388334dcb40516215f0d6f3ef1c0cc47b",
+    "product_commit_unchanged": true,
+    "component_commit": "f5956ed44c5e0a03d0c86880cee5a3715a136cc2",
+    "checkpoint": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "receipt": "checkpoints/DF6-V1-PURE-INTEGER-DATA-EVALUATOR-042/integration-receipt.json",
+    "scope": "Fixed public fixtures; source component only. No installed application, CLI, legacy transaction or approval integration. 041 remains held.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
