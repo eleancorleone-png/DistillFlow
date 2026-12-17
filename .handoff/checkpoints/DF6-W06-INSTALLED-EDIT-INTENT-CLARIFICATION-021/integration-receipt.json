@@ -1,0 +1,119 @@
+{
+  "task_id": "DF6-W06-INSTALLED-EDIT-INTENT-CLARIFICATION-021",
+  "status": "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_VERIFIED",
+  "product_commit": "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed",
+  "product_branch": "work/w06-installed-edit-intent-clarification-021",
+  "candidate": {
+    "commit": "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed",
+    "branch": "work/w06-installed-edit-intent-clarification-021",
+    "version": "0.18.0",
+    "sha256": "17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999",
+    "payload": 68,
+    "bytes": 629584,
+    "release": false
+  },
+  "work": {
+    "base": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+    "scope": "existing installed Windows prepare and preview only; strict W06 rule, not general task classifier",
+    "actual_reuse": [
+      "W06 Source.capture and render_intent(auto), byte-equal direct and original offsets",
+      "R32 manifest and existing declared catalogue shape before preview outcome",
+      "existing R36 static target/required checks",
+      "untouched CodeEdit API and history reconcile/UNKNOWN",
+      "actual old exact digest-verified ordinary 0.17.0 installation"
+    ],
+    "unchanged": [
+      "send",
+      "reconcile",
+      "CodeEdit direct API",
+      "016 fixed fixture equality and approvals",
+      "plain/mixed text bytes"
+    ]
+  },
+  "verification": {
+    "run": 49947757290,
+    "jobs": [
+      153951644096,
+      153951644533,
+      153951644577,
+      153952137194
+    ],
+    "attempt": 1,
+    "windows_pass": 533,
+    "linux_actual_pass": 389,
+    "linux_platform_skip": 144,
+    "linux_nonroot": true,
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup": [],
+    "real_installed_ab": {
+      "baseline_installed_conflict_prepare_and_preview": "PASSED_BEFORE_CORRECTION",
+      "bundle_sha256": "17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999",
+      "candidate_commit": "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed",
+      "effect_boundary_calls_for_clarification": 0,
+      "fixed_old_catalogue_preview_pin": "88538680fcc68ac6feadd1ca0e4b4325111d2b6e1e5af263e96a5b7dc24c18c9",
+      "formal_acceptance": false,
+      "historical_bundle_sha256": "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d",
+      "historical_commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+      "multi_byte_and_overflow_cases": [
+        "ambiguous_utf8_crlf",
+        "literal_reversed_repeated",
+        "truncated_nine_issues"
+      ],
+      "native_file_receipt_sha256": {
+        "helper.py": "c4a3677f136af0b5b7bb279476b4a2bdb1454ec3dfe6dcb38db042785c5b281c",
+        "main.py": "e2bdcc8cceffd65c6ac9b9ff795fb6c476484e61bf747f4289c0824c4efd6554"
+      },
+      "new_corrected_flow_prepares_and_previews": true,
+      "new_prepare_folder_absent": true,
+      "new_preview_neither_created_nor_overwritten": true,
+      "old_preview_remained_byte_identical": true,
+      "ordinary_identity": "OUTER_HARNESS",
+      "owner_machine": "not_run",
+      "precondition_denials_before_clarification": true,
+      "provider_dispatch": false,
+      "release": false,
+      "scope": "PUBLIC_SYNTHETIC_WINDOWS_ONLY",
+      "shared_old_native_spec": true,
+      "status": "INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS",
+      "unchanged_compatible_preview_sha256": {
+        "bom_preserved_opaque": "106690bd0cfb4854d92ae889e424dce62e6553d002096bb45eda7f20a637911d",
+        "clear_structured_pair": "823fb0fdd77b803c85b833240971a7ccbf16f966a033887ce59c233b352d0af9",
+        "mixed_unknown_opaque": "fe9cb2b8bae5a11ae24011501e0208bafa04748ec1fb8f168cd8e489fde2fde6",
+        "plain_chinese": "e6bc4777a65431cc7f5e33368e8df99d375ca77252c356696fac1ec62fb07769"
+      }
+    },
+    "windows_native_comparison_exercised_linux": false,
+    "no_system_telemetry_claim": true
+  },
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "formal_W07_acceptance_delta": 0,
+  "stage_seven": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "trend": "019/020/021 efficiency 7/8/9; no sustained decline"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
