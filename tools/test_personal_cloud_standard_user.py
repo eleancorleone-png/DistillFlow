@@ -99,7 +99,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         "is_user_an_admin": False,
     }, "NOT_ORDINARY_USER_TOKEN")
 
-    if kit_args:
+    baseline_mode = kit_args == ["intent-binding-baseline-022"]
+    if kit_args and not baseline_mode:
         outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
         need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
         need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
@@ -169,6 +170,22 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    if baseline_mode:
+        evidence["phase"] = "installed-w06-intent-binding-baseline"
+        run_baseline = python(inputs / "tools" / "check_personal_cloud_intent_binding_baseline.py", installed,
+                              scratch, "ae8fa1f5bcb623718e623f31e23ec93d4f8494ed", pin, cwd=scratch)
+        if run_baseline.returncode != 0:
+            try:
+                baseline_reason = json.loads(run_baseline.stdout)["reason"]
+            except (TypeError, KeyError, ValueError):
+                baseline_reason = ""
+            if isinstance(baseline_reason, str) and re.fullmatch(r"BASELINE_INTENT_[A-Z_0-9]{3,72}", baseline_reason):
+                evidence["intent_binding_baseline_failure_category"] = baseline_reason
+        evidence["intent_binding_baseline"] = reply(
+            run_baseline, "INSTALLED_INTENT_BINDING_BASELINE", "INSTALLED_W06_EDIT_INTENT_BASELINE_CONFIRMED")
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
+        return
 
     evidence["phase"] = "installed-native-preview"
     smoke = reply(python(inputs / "tools" / "smoke_personal_cloud_windows.py", "--stage",
@@ -317,11 +334,13 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5), "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
+        need(len(kit_args) in (0, 4, 5) or kit_args == ["intent-binding-baseline-022"],
+             "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         code = str(exc)
         evidence["reason"] = code if re.fullmatch(r"[A-Z_]{4,64}", code) else type(exc).__name__
     print(json.dumps(evidence, sort_keys=True))
     raise SystemExit(0 if evidence["status"] in ("WINDOWS_STANDARD_USER_INSTALL_PASS",
-                                                 "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS") else 2)
+                                                 "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS",
+                                                 "WINDOWS_STANDARD_USER_BASELINE_PASS") else 2)

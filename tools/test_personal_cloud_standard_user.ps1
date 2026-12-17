@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{64}$')][string]$ExpectedBundleSha256,
     [Parameter(Mandatory)][string]$PythonExe,
     [switch]$InstallKit,
+    [switch]$IntentBindingBaseline,
     [switch]$ExpectFirstPlan,
     [string]$ExpectedKitSha256 = '',
     [string]$ExpectedInstallerSha256 = '',
@@ -11,6 +12,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if ($IntentBindingBaseline -and $InstallKit) { throw 'Baseline proof and kit lanes are separate.' }
 if ($ExpectFirstPlan -and !$InstallKit) { throw 'First plan requires the ordinary install-kit lane.' }
 
 # Do not run on pull requests or self-hosted runners, or change UAC/logon policy.
@@ -134,6 +136,18 @@ try {
             (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
             throw 'Windows kit does not match approved pins.'
         }
+    } elseif ($IntentBindingBaseline) {
+        foreach ($source in @('bundle_installer.py', 'check_personal_cloud_intent_binding_baseline.py', $tester)) {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+        }
+        $phase = 'build-pin-matched-intent-binding-baseline'
+        $bundle = Join-Path $inputs 'preview.zip'
+        $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
+        & $python -B -S $builder --output $bundle --candidate-commit 'ae8fa1f5bcb623718e623f31e23ec93d4f8494ed' | Out-Null
+        if ($LASTEXITCODE -ne 0 -or $ExpectedBundleSha256 -cne '17c51dfcb6bd76291864d230357ca716c9740480530730b39b668bac36f32999' -or
+            (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
+            throw 'Unable to rebuild the exact 0.18.0 intent baseline.'
+        }
     } else {
         foreach ($source in @('bundle_installer.py', 'smoke_personal_cloud_windows.py', 'check_personal_cloud_half_transaction.py', 'check_personal_cloud_public_half_dependency.py', 'check_personal_cloud_rt_review.py', 'check_personal_cloud_w08.py', 'check_personal_cloud_shared_memory_restart.py', 'check_personal_cloud_w09.py', 'check_personal_cloud_w11.py', 'check_personal_cloud_w10.py', 'check_personal_cloud_w12.py', 'check_personal_cloud_doctor.py', 'check_personal_cloud_w09_precise_history.py', 'check_personal_cloud_preview_dependency.py', 'check_personal_cloud_handoff_review.py', 'check_personal_cloud_edit_intent.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
@@ -189,6 +203,8 @@ try {
     if ($InstallKit) {
         $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
         if ($ExpectFirstPlan) { $arguments += 'first-plan-019' }
+    } elseif ($IntentBindingBaseline) {
+        $arguments += 'intent-binding-baseline-022'
     }
     foreach ($arg in $arguments) {
         $launch.ArgumentList.Add($arg)
@@ -230,6 +246,14 @@ try {
                 $plan['first_plan_scope'] -cne 'same_ordinary_kit_install_before_cleanup') {
                 throw 'Credentialed first-plan witness missing or not bound to the install kit.'
             }
+        }
+    } elseif ($IntentBindingBaseline) {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_BASELINE_PASS' -or
+            !$result['installer_published'] -or !$result['token']['sid_matches_ephemeral_account'] -or
+            !$result['token']['builtin_users_sid_present'] -or $result['token']['builtin_administrators_sid_present'] -or
+            $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+            $result['intent_binding_baseline']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BASELINE_CONFIRMED') {
+            throw 'Credentialed baseline probe HOLD; see result phase.'
         }
     } else {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
@@ -289,6 +313,7 @@ finally {
 $holding = ($null -ne $problem -or $cleanup.Count -ne 0)
 $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
           elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
+          elseif ($IntentBindingBaseline) { 'WINDOWS_STANDARD_USER_BASELINE_PASS' }
           else { 'WINDOWS_STANDARD_USER_INSTALL_PASS' }
 [ordered]@{
     status = $status
