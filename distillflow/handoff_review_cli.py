@@ -1,6 +1,7 @@
 """Installed review and explicit continuation of one fixed public W09 fixture."""
 import argparse
 from contextlib import closing
+from dataclasses import asdict
 import hmac
 import json
 import os
@@ -14,7 +15,9 @@ import time
 
 from . import fixture_handoff as handoff
 from . import recovery
-from .channels import AdapterCapability, Qualification, RouteApproval, RouteRequest, SyntheticEndpoint, SyntheticRoute
+from .channels import (AdapterCapability, Qualification, RouteApproval, RouteRequest,
+                       SyntheticEndpoint, SyntheticRoute, preview_disposition,
+                       required_fixture_capabilities)
 from .contracts import Command
 from .personal_rt_coverage_cli import _linux_local_paths, _local_stage_path, _path_components
 from .state import FixtureAuthority, Session, State, canonical, digest
@@ -155,6 +158,45 @@ def _progress(store, actor, selection):
     return out["handoff_progress"]
 
 
+def _fixed_route_endpoint(dst, opened_ms, expires_ms):
+    # Fixed local observation, not independent external qualification or authority.
+    return SyntheticEndpoint(dst, Qualification(dst.binding(), "supported_and_authorized",
+                                                 "fixture:review-echo", opened_ms, expires_ms))
+
+
+def _route_checkpoint(current, oracle, actor, destination, staged_request, stage_pin,
+                      opened_ms, expires_ms):
+    # Called while holding the same live FixtureAuthority lock as continuation.
+    if not (oracle.permits(actor, "read") and oracle.permits(actor, "write")):
+        raise ValueError("current scope unavailable")
+    stage, request, claim, result = handoff._open(current, actor, _TASK, stage_pin)
+    if (claim is not None or result is not None or request != staged_request
+            or stage["destination_adapter"] != destination.binding()
+            or stage["destination_model"] != destination.model_id):
+        raise ValueError("current suspension unavailable")
+    endpoint = _fixed_route_endpoint(destination, opened_ms, expires_ms)
+    revision = current.revision(actor)
+    now = int(_now() * 1000)
+    reason = preview_disposition(endpoint, request, now)
+    cap, qual = endpoint.capability, endpoint.qualification
+    if reason == "eligible" and (cap != destination or endpoint.fixture_outcome != "echo"
+                                or request.budget_units != 0 or cap.attempt_units != 0):
+        reason = "fixed_route_scope_mismatch"
+    pin = digest(canonical(["DF.049.FIXED_HANDOFF_DECISION", stage_pin, request.binding(),
+                            asdict(endpoint), actor.project_id, actor.principal_id,
+                            oracle.acl_revision, revision, opened_ms, expires_ms, reason]))
+    projection = dict(channel=destination.channel_id, model=destination.model_id,
+                      protocol_version=cap.protocol_version, capabilities=list(cap.capabilities),
+                      max_input_chars=cap.max_input_chars,
+                      required_capabilities=list(required_fixture_capabilities(request)),
+                      available=endpoint.available,
+                      qualification="unknown" if qual is None else qual.status,
+                      synthetic_budget_units=request.budget_units,
+                      synthetic_attempt_units=cap.attempt_units, reason=reason,
+                      decision_sha256=pin)
+    return request, endpoint, now, projection
+
+
 def _run(work, installed_root):
     oracle = FixtureAuthority()
     actor = Session("fixture-owner", "fixture-w09")
@@ -177,18 +219,32 @@ def _run(work, installed_root):
             and request.task_revision == digest(handoff.PUBLIC_SAMPLE) and request.budget_units == 0):
         return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
     selection = SelectedHandoff(_TASK, pin)
-    with closing(_reopen(path, oracle)) as reopened:
-        progress = _progress(reopened, actor, selection)
-    if progress != {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}:
+    opened = _now()
+    deadline = opened + _INPUT_SECONDS
+    opened_ms, expires_ms = int(opened * 1000), int(deadline * 1000)
+    try:
+        with closing(_reopen(path, oracle)) as reopened:
+            with oracle._lock:
+                progress = _progress(reopened, actor, selection)
+                if progress != {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}:
+                    return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
+                epoch = oracle.acl_revision
+                _, _, shown_now, decision = _route_checkpoint(reopened, oracle, actor, dst,
+                                                              request, pin, opened_ms, expires_ms)
+        if shown_now >= expires_ms:
+            return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
+    except (Exception, KeyboardInterrupt):
         return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
-
-    challenge = _fresh_challenge()
+    if decision["reason"] != "eligible":
+        return dict(_terminal("UNAVAILABLE", "ROUTE_UNAVAILABLE"), route_decision=decision)
+    challenge = digest(canonical(["DF.049.CURRENT_SYNTHETIC_ECHO", _fresh_challenge(),
+                                  pin, decision["decision_sha256"], deadline]))
     confirm = f"CONFIRM SYNTHETIC_ECHO {pin} {challenge}"
-    deadline = _now() + _INPUT_SECONDS
     _emit(dict(progress, release=False, task=_TASK,
                source="fixture-src/fixture-alpha", destination="fixture-dst/fixture-beta",
                operation="ONE_DESTINATION_ECHO", cost_units=0, writes="LOCAL_FIXTURE_STORE_ONLY",
-               timeout_seconds=_INPUT_SECONDS, confirm=confirm, cancel="CANCEL"))
+               timeout_seconds=_INPUT_SECONDS, confirm=confirm, cancel="CANCEL",
+               route_decision=decision))
     try:
         choice = _read_line(deadline - _now())
     except TimeoutError:
@@ -207,21 +263,29 @@ def _run(work, installed_root):
             with oracle._lock:
                 progress = _progress(current, actor, selection)
                 if (progress != {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}
-                        or not oracle.permits(actor, "write")):
+                        or not oracle.permits(actor, "read") or not oracle.permits(actor, "write")
+                        or oracle.acl_revision != epoch):
                     return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
-                now, expires = int(_now() * 1000), int(deadline * 1000)
-                if now >= expires:
+                selected_request, endpoint, now, current_decision = _route_checkpoint(
+                    current, oracle, actor, dst, request, pin, opened_ms, expires_ms)
+                if now >= expires_ms:
                     return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
-                approval = RouteApproval("fixture:review:" + challenge, request.binding(), (dst.binding(),),
-                                         0, now, expires, SyntheticRoute.POLICY_REVISION)
-                qualified = Qualification(dst.binding(), "supported_and_authorized",
-                                          "fixture:review-echo", now, expires)
+                if (current_decision["reason"] != "eligible"
+                        or not hmac.compare_digest(current_decision["decision_sha256"],
+                                                   decision["decision_sha256"])):
+                    return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
+                # Freeze the last valid time for the original approval and evaluator.
                 now = int(_now() * 1000)
-                if now >= expires:
+                if now >= expires_ms:
                     return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
+                if preview_disposition(endpoint, selected_request, now) != "eligible":
+                    return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
+                approval = RouteApproval("fixture:review:" + challenge, selected_request.binding(),
+                                         (endpoint.capability.binding(),), 0, now, expires_ms,
+                                         SyntheticRoute.POLICY_REVISION)
                 attempted = True
                 observed = handoff.continue_fixture(current, actor, task_id=_TASK,
-                                  expected_stage_sha256=pin, endpoint=SyntheticEndpoint(dst, qualified),
+                                  expected_stage_sha256=pin, endpoint=endpoint,
                                   approval=approval, now=now)
                 returned_continued = (observed.get("status") == "FIXTURE_CONTINUED"
                                       and observed.get("synthetic_only") is True and observed.get("release") is False)

@@ -229,7 +229,7 @@ class RouteEvaluation:
     fallback: FallbackRecord | None = None
 
 
-def _disposition(endpoint, request, approval, now, remaining):
+def _qualified_channel(endpoint, now):
     cap = endpoint.capability
     qualification = endpoint.qualification
     if (cap.channel_kind != "synthetic" or cap.protocol_version != "1"
@@ -242,18 +242,44 @@ def _disposition(endpoint, request, approval, now, remaining):
     if (qualification.scope != EVIDENCE_KIND or qualification.adapter_binding != cap.binding()
             or not qualification.valid_from <= now < qualification.expires_at):
         return "qualification_out_of_scope"
-    if cap.binding() not in approval.adapter_bindings:
-        return "approval_scope_denied"
+    return "eligible"
+
+
+def required_fixture_capabilities(request):
     required = {"text_echo", *request.required_capabilities}
     if any(boundary in request.fixture.text for boundary in _LINE_BOUNDARY_CHARS):
         required.add("multiline_text")
-    if not required <= set(cap.capabilities) or len(request.fixture.text) > cap.max_input_chars:
+    return tuple(sorted(required))
+
+
+def _available_within_budget(endpoint, request, remaining):
+    cap = endpoint.capability
+    if (not set(required_fixture_capabilities(request)) <= set(cap.capabilities)
+            or len(request.fixture.text) > cap.max_input_chars):
         return "capability_mismatch"
     if not endpoint.available:
         return "channel_unavailable"
     if cap.attempt_units > remaining:
         return "budget_exceeded"
     return "eligible"
+
+
+def preview_disposition(endpoint, request, now):
+    """Only synthetic availability. No ticket, route decision, counter or effect."""
+    _require(type(endpoint) is SyntheticEndpoint and type(request) is RouteRequest
+             and _number(now), "invalid fixture preview")
+    qualification = _qualified_channel(endpoint, now)
+    return (qualification if qualification != "eligible"
+            else _available_within_budget(endpoint, request, request.budget_units))
+
+
+def _disposition(endpoint, request, approval, now, remaining):
+    qualification = _qualified_channel(endpoint, now)
+    if qualification != "eligible":
+        return qualification
+    if endpoint.capability.binding() not in approval.adapter_bindings:
+        return "approval_scope_denied"
+    return _available_within_budget(endpoint, request, remaining)
 
 
 class SyntheticRoute:

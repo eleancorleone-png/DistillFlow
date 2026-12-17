@@ -1,5 +1,5 @@
 """Installed interactive W12/W09 witness: public synthetic content and no providers."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from contextlib import contextmanager, closing, ExitStack, redirect_stdout, redirect_stderr
 import ctypes
 from hashlib import sha256
@@ -29,6 +29,11 @@ STAGE_FIELDS = dict(status="SUSPENDED", next_step="VIEW_ONLY", synthetic_only=Tr
     operation="ONE_DESTINATION_ECHO", cost_units=0, writes="LOCAL_FIXTURE_STORE_ONLY",
     timeout_seconds=30, cancel="CANCEL")
 TERMINAL_FIELDS = {"status", "reason", "synthetic_only", "release"}
+ROUTE_FIELDS = dict(channel="fixture-dst", model="fixture-beta", protocol_version="1",
+    capabilities=["text_echo","multiline_text"], max_input_chars=8192,
+    required_capabilities=["multiline_text","text_echo"], available=True,
+    qualification="supported_and_authorized", synthetic_budget_units=0,
+    synthetic_attempt_units=0, reason="eligible")
 
 
 def need(ok, reason):
@@ -115,9 +120,19 @@ def fixture_entries(work, *, fallback=False):
     return checked
 
 
+def expect_decision(decision, expected):
+    need(type(decision) is dict, "REVIEW_ROUTE_DECISION_MISSING")
+    projection = dict(decision)
+    decision_pin = projection.pop("decision_sha256", None)
+    need(type(decision_pin) is str and re.fullmatch("[a-f0-9]{64}", decision_pin)
+         and decision_pin != "0" * 64 and wire(projection) == wire(expected),
+         "REVIEW_ROUTE_DECISION_PROJECTION")
+
+
 def expect_start(data):
     want = dict(data)
     allowed = want.pop("confirm", None)
+    expect_decision(want.pop("route_decision", None), ROUTE_FIELDS)
     need(type(allowed) is str and
          re.fullmatch(r"CONFIRM SYNTHETIC_ECHO [a-f0-9]{64} [a-f0-9]{64}", allowed),
          "REVIEW_INVALID_PENDING_CHALLENGE")
@@ -330,17 +345,32 @@ def direct_cases(installed, root):
     true_echo = channels.SyntheticEndpoint._evaluate
     true_stage = review.handoff.stage
     actual_approval = channels.RouteApproval
+    actual_endpoint = review._fixed_route_endpoint
     who = state.Session(OWNER, PROJECT)
     outcomes = {}
 
     def instrumented(label, wanted, reasons, phases, *, evaluator_count=0, approvals=0,
                      route_called=0, rc=2, stage_fault=False, should_read=True,
-                     cancel=False, revoke=False, timeout=False, fail_emit=False, fail_route=False):
+                     cancel=False, revoke=False, timeout=False, fail_emit=False, fail_route=False,
+                     endpoint_case=None):
         work = root / ("direct-" + label)
         authority = state.FixtureAuthority()
         events = []
         retained = []
         read_before = []
+        projection_reads = []
+        drift = False
+
+        def observe(*args, **kwargs):
+            value = actual_endpoint(*args, **kwargs)
+            need(type(value) is channels.SyntheticEndpoint, "REVIEW_FIXED_ECHO_OBSERVATION_TYPE")
+            if endpoint_case == "pre_unavailable" or (drift and endpoint_case == "availability"):
+                value = replace(value, available=False)
+            if drift and endpoint_case == "qualification_window":
+                value = replace(value, qualification=replace(
+                    value.qualification, expires_at=value.qualification.expires_at + 1000))
+            projection_reads.append(value)
+            return value
 
         def stage(*a, **kw):
             row = true_stage(*a, **kw)
@@ -354,9 +384,12 @@ def direct_cases(installed, root):
             return None
 
         def read(wait_s):
+            nonlocal drift
             need(type(wait_s) in (int,float) and 0 < wait_s <= 30, "REVIEW_INVALID_READ_DEADLINE")
             before = fixture_entries(work)
-            need(set(before) == {"stage"}, "REVIEW_DIRECT_READ_CALLED_AFTER_EFFECT")
+            need(set(before) == {"stage"} and make.call_count == endpoint.call_count == route.call_count == 0,
+                 "REVIEW_DIRECT_READ_CALLED_AFTER_EFFECT")
+            drift = True
             read_before.append(before)
             if timeout:
                 raise TimeoutError("synthetic timeout verdict")
@@ -366,6 +399,7 @@ def direct_cases(installed, root):
 
         with ExitStack() as operations:
             operations.enter_context(patch.object(review, "FixtureAuthority", return_value=authority))
+            operations.enter_context(patch.object(review, "_fixed_route_endpoint", side_effect=observe))
             operations.enter_context(patch.object(review, "_emit", side_effect=display))
             operations.enter_context(patch.object(review.handoff, "stage", side_effect=stage))
             read_spy = operations.enter_context(patch.object(review, "_read_line", side_effect=read))
@@ -394,17 +428,37 @@ def direct_cases(installed, root):
             if len(events) > 1:
                 need(events[-1]["status"] in {"UNAVAILABLE", "UNKNOWN"} and
                      events[-1]["release"] is False, "REVIEW_OUTPUT_FAILURE_REPORTED_SUCCESS")
+        elif endpoint_case == "pre_unavailable":
+            need(len(events) == 1 and "confirm" not in events[0], "REVIEW_BLOCKED_ROUTE_CHALLENGE")
+            terminal = dict(events[0])
+            expect_decision(terminal.pop("route_decision", None),
+                            dict(ROUTE_FIELDS, available=False, reason="channel_unavailable"))
+            expect_result(terminal, wanted, reasons)
         else:
             expect_result(events[-1], wanted, reasons)
+        if endpoint_case is not None:
+            need(len(projection_reads) == (1 if endpoint_case == "pre_unavailable" else 2),
+                 "REVIEW_CURRENT_OBSERVATION_COUNT")
+            need(all(type(row) is channels.SyntheticEndpoint for row in projection_reads),
+                 "REVIEW_FIXED_OBSERVATION_TYPE")
+            if endpoint_case != "pre_unavailable":
+                need(projection_reads[0] != projection_reads[1], "REVIEW_EXPECTED_REAL_OBSERVATION_DRIFT")
         outcomes[label] = {"status":wanted, "local_history_phases":sorted(phases),
                            "approval_count":approvals,"endpoint_evaluations":evaluator_count,
-                           "route_calls":route_called}
+                           "route_calls":route_called,
+                           "route_observations":len(projection_reads)}
 
     instrumented("success", "FIXTURE_CONTINUED", {"CONFIRMED_SYNTHETIC_ECHO"}, {"stage","claim","result"},
                  evaluator_count=1, approvals=1, route_called=1, rc=0)
     instrumented("cancel", "CANCELLED", {"NOT_CONFIRMED"}, {"stage"}, cancel=True, rc=0)
     instrumented("timed_out", "UNAVAILABLE", {"CONFIRMATION_TIMEOUT"}, {"stage"}, timeout=True)
     instrumented("revoked_after_display", "UNAVAILABLE", {"CURRENT_SCOPE_UNAVAILABLE"}, {"stage"}, revoke=True)
+    instrumented("unavailable_before_display", "UNAVAILABLE", {"ROUTE_UNAVAILABLE"}, {"stage"},
+                 endpoint_case="pre_unavailable", should_read=False)
+    instrumented("availability_drift_after_display", "UNAVAILABLE", {"ROUTE_DECISION_CHANGED"}, {"stage"},
+                 endpoint_case="availability")
+    instrumented("qualification_window_drift_after_display", "UNAVAILABLE", {"ROUTE_DECISION_CHANGED"},
+                 {"stage"}, endpoint_case="qualification_window")
     instrumented("different_retained_pin", "UNAVAILABLE", {"CURRENT_SCOPE_UNAVAILABLE","INPUT_OR_SCOPE_UNAVAILABLE"},
                  {"stage"}, stage_fault=True, should_read=False)
     instrumented("interactive_output_unwritable", "UNAVAILABLE", set(), {"stage"},
@@ -779,6 +833,8 @@ def main(installed, scratch, candidate, bundle):
             "candidate_commit":candidate,"bundle_sha256":bundle,
             "prerequisites":"DIGEST_VERIFIED_INSTALL_ORDINARY_USER",
             "actual_pipe_confirmation_after_flushed_pending_state":True,
+            "installed_route_gate_049":"EXACT_PUBLIC_DECISION_AND_PREFLIGHT_ZERO_EFFECT",
+            "controlled_live_observation_changes_not_external_provider":True,
             "actual_source_drift_denied_before_workspace":True,
             "actual_legacy_verbs_stdin_closed_at_launcher_boundary":old,
             "actual_new_process_inputs":["CANCEL","EOF","open_pipe_real_timeout","generic_yes","stale","non_ascii",
