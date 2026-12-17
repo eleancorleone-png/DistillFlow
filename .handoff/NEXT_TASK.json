@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "030 已验证固定本地旧例的任务驱动复用；按 C 独立选择实质下一步，未回读不启动。",
+  "recommended_next": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031：固定合成发布到期不再交付，不能换新读票或用旧格式续期。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,11 +388,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "select one meaningful authorized V1 critical-path capability independently",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
+    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
+    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
+    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -408,11 +409,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "select one meaningful authorized V1 critical-path capability independently",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
+    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
+    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
+    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",

@@ -1220,11 +1220,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "select one meaningful authorized V1 critical-path capability independently",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
+    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
+    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
+    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1247,11 +1248,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "select one meaningful authorized V1 critical-path capability independently",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W08-LIVE-PUBLICATION-VALIDITY-031",
+    "prompt": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/next-execution-prompt.md",
+    "scope": "one fixed optional synthetic live publication expiry, expiry cannot be downgraded into legacy restart, no new runtime authority",
+    "fixed_engineering_archive": "90b0471a41e82e5007f791ffa1b0c59ff9145bff",
+    "continuation": "checkpoints/DF6-W10-INSTALLED-TASK-BOUND-LOCAL-REUSE-030/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
