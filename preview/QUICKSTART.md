@@ -486,3 +486,6 @@ Run the installed `preview/launch.py` with isolated Python (`-I -B -S`), command
 
 
 Append `--unsent-request` after the private work directory option to validate a fixed W06 request offline instead of returning a preparation candidate. This asks for a new current confirmation. The `UNSENT` result keeps the checked instruction bytes and `reference_only` material separate; neither is routed or sent by this command.
+
+
+For a fixed two-turn example, run `task-reference-prepare --pair --workdir ABSOLUTE_DIRECTORY`. This reuses one local catalogue for two different public inputs; each turn requires its own exact current confirmation. Both packets are UNSENT. If the second turn stops, the first completed packet remains valid as an offline result; no authorization carries forward.

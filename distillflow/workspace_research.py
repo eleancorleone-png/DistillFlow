@@ -331,107 +331,148 @@ def _unsent_packet(source, doc, pin, reference):
     return packet
 
 
-def _machine_prepare(case, home, *, recheck, emit, read, unsent=False):
-    from contextlib import closing
+_MACHINE_PAIR = ("no-backups", "no-save")
+
+
+def _machine_turn(lane, source, home, *, authority, broker, policy, epoch, state_identity,
+                  before, deadline, recheck, emit, read, unsent, marker):
     from hmac import compare_digest
 
     observed = "NO_READ_REQUESTED"
-    deadline = monotonic() + 30
-    lane = None
     try:
-        _need(case in _MACHINE_CASES and recheck(()) and not any(home.iterdir()))
-        source = Source.capture(_TASK, _MACHINE_CASES[case])
+        with authority._lock:
+            found = lane.discover(source)
+            _need(not policy._tickets and len(broker.fixture_effects()) == before)
+            if found["status"] != "MATCH":
+                return found
+            example = lane._selected(source)
+            pin, selection = example.pin, lane._selection
+            if marker:
+                _need(pin == reuse._EXAMPLES[marker['turn'] - 1].pin)
+            asset = lane._file(pin)
+            operation = lane._read(pin)
+            reference = {key: getattr(pin, key) for key in
+                         ("resource", "version", "content_sha256", "history_commit", "history_path")}
+            reference["line"] = example.line
+
+        def gate():
+            _need(monotonic() < deadline and recheck(_MACHINE_STATE_FILES)
+                  and _machine_state_identity(home) == state_identity
+                  and authority.acl_revision == epoch
+                  and not authority.permits(_ACTOR, "write")
+                  and lane._selected(source) == example and lane._selection == selection
+                  and lane._file(pin) is asset)
+
+        prefix = "CONFIRM UNSENT REFERENCE REQUEST " if unsent else "CONFIRM REFERENCE PREPARE "
+        domain = "DF.052.UNSENT_REFERENCE_REQUEST" if unsent else "DF.051.REFERENCE_ONLY"
+        challenge = prefix + digest(canonical([
+            domain, secrets.token_hex(32), source.sha256, selection, epoch, deadline,
+            *([marker] if marker else [])]))
+        with authority._lock:
+            gate()
+            emit(dict(found, task_original=source.raw.decode(), task_sha256=source.sha256,
+                      reference=reference, confirm=challenge, timeout_seconds=30, **marker,
+                      **({"purpose": "READ_REFERENCE_AND_COMPILE_UNSENT"} if unsent else {})))
+        try:
+            answer = read(deadline - monotonic())
+        except (OSError, ValueError, TimeoutError):
+            answer = None
+        if type(answer) is not bytes or not compare_digest(answer, challenge.encode("ascii")):
+            return _machine_hold("NOT_CONFIRMED")
+        with authority._lock:
+            gate()
+            lane.approve(policy, ttl_seconds=max(1, min(30, int(deadline - monotonic()))))
+            gate()
+            observed = "UNVERIFIED"
+            out = lane.prepare(source)
+            if out.get("read_observation") in ("NO_READ_REQUESTED", "NO_ACCEPTED_READ",
+                                               "RECORDED", "UNVERIFIED"):
+                observed = out["read_observation"]
+            effects = broker.fixture_effects()
+            if (len(effects) == before + 1 and
+                    (not marker or effects[before].get("operation_digest") == operation.binding())):
+                observed = "RECORDED"
+            _need(out["status"] == "PREPARED" and observed == "RECORDED"
+                  and len(broker.fixture_effects()) == before + 1 and not policy._tickets)
+            gate()
+            lane._check_approval(operation)
+            raw = out["candidate"].encode("utf-8")
+            doc = _decode(raw)
+            history = b64decode(doc["history_reference"]["original_b64"], validate=True)
+            _need(raw == reuse._material(source, pin, history)
+                  and out["output_sha256"] == digest(raw)
+                  and out["selection_sha256"] == selection)
+            packet = (_unsent_packet(source, doc, pin, reference) if unsent else
+                      {k: out[k] for k in ("status", "reason", "read_observation",
+                                           "formal_acceptance", "candidate", "output_sha256")})
+            gate()
+            if unsent:
+                lane._check_approval(operation)
+            packet.update(marker)
+            _need(not marker or len(canonical(packet)) <= 65536)
+            emit(packet)
+            return None
+    except (Exception, KeyboardInterrupt):
+        return _machine_hold("REFERENCE_UNAVAILABLE", observed)
+
+
+def _machine_prepare(case, home, *, recheck, emit, read, unsent=False, pair=False):
+    from contextlib import closing
+
+    marker = dict(turn=1, sequence_sha256=secrets.token_hex(32)) if pair else {}
+    deadline = monotonic() + 30
+    observed = "NO_READ_REQUESTED"
+    try:
+        _need((case is None if pair else case in _MACHINE_CASES)
+              and recheck(()) and not any(home.iterdir()))
+        cases = _MACHINE_PAIR if pair else (case,)
         authority = FixtureAuthority()
         authority.set_grant(_ACTOR, read=True, write=True)
         with closing(State(home / _MACHINE_LEAF, authority, create=True)) as state:
             broker = SyntheticBroker(authority)
             _seed(state, broker)
-            # State keeps a WAL-mode connection open. Seeding writes the DB
-            # and creates both sidecars; require exactly these three objects.
+            # One live WAL connection, one keeper lease and one seeded catalogue.
             _need(recheck(_MACHINE_STATE_FILES))
             state_identity = _machine_state_identity(home)
             policy = broker.policy
             epoch = authority.acl_revision
-            lane = reuse.TaskReuse(state, broker, _ACTOR, source, 1)
-            try:
-                with authority._lock:
-                    found = lane.discover(source)
-                    _need(not policy._tickets and len(broker.fixture_effects()) == 2)
-                    if found["status"] != "MATCH":
-                        return found
-                    example = lane._selected(source)
-                    pin, selection = example.pin, lane._selection
-                    asset = lane._file(pin)
-                    operation = lane._read(pin)
-                    reference = {key: getattr(pin, key) for key in
-                                 ("resource", "version", "content_sha256", "history_commit", "history_path")}
-                    reference["line"] = example.line
-
-                def gate():
-                    _need(monotonic() < deadline and recheck(_MACHINE_STATE_FILES)
-                          and _machine_state_identity(home) == state_identity
-                          and authority.acl_revision == epoch
-                          and not authority.permits(_ACTOR, "write")
-                          and lane._selected(source) == example and lane._selection == selection
-                          and lane._file(pin) is asset)
-
-                prefix = "CONFIRM UNSENT REFERENCE REQUEST " if unsent else "CONFIRM REFERENCE PREPARE "
-                domain = "DF.052.UNSENT_REFERENCE_REQUEST" if unsent else "DF.051.REFERENCE_ONLY"
-                challenge = prefix + digest(canonical([
-                    domain, secrets.token_hex(32), source.sha256, selection, epoch, deadline]))
-                with authority._lock:
-                    gate()
-                    emit(dict(found, task_original=source.raw.decode(), task_sha256=source.sha256,
-                              reference=reference, confirm=challenge, timeout_seconds=30,
-                              **({"purpose": "READ_REFERENCE_AND_COMPILE_UNSENT"} if unsent else {})))
+            for ordinal, fixed_case in enumerate(cases, 1):
+                observed = "NO_READ_REQUESTED"
+                if pair:
+                    marker = dict(turn=ordinal, sequence_sha256=marker["sequence_sha256"])
+                    deadline = monotonic() + 30
+                source = Source.capture(_TASK, _MACHINE_CASES[fixed_case])
+                lane = reuse.TaskReuse(state, broker, _ACTOR, source, ordinal)
                 try:
-                    answer = read(deadline - monotonic())
-                except (OSError, ValueError, TimeoutError):
-                    answer = None
-                if type(answer) is not bytes or not compare_digest(answer, challenge.encode("ascii")):
-                    return _machine_hold("NOT_CONFIRMED")
-                with authority._lock:
-                    gate()
-                    lane.approve(policy, ttl_seconds=max(1, min(30, int(deadline - monotonic()))))
-                    gate()
-                    observed = "UNVERIFIED"
-                    out = lane.prepare(source)
-                    if out.get("read_observation") in ("NO_READ_REQUESTED", "NO_ACCEPTED_READ",
-                                                       "RECORDED", "UNVERIFIED"):
-                        observed = out["read_observation"]
-                    if len(broker.fixture_effects()) == 3:
-                        observed = "RECORDED"
-                    _need(out["status"] == "PREPARED" and observed == "RECORDED"
-                          and len(broker.fixture_effects()) == 3 and not policy._tickets)
-                    gate()
-                    lane._check_approval(operation)
-                    raw = out["candidate"].encode("utf-8")
-                    doc = _decode(raw)
-                    history = b64decode(doc["history_reference"]["original_b64"], validate=True)
-                    _need(raw == reuse._material(source, pin, history)
-                          and out["output_sha256"] == digest(raw)
-                          and out["selection_sha256"] == selection)
-                    packet = (_unsent_packet(source, doc, pin, reference) if unsent else
-                              {k: out[k] for k in ("status", "reason", "read_observation",
-                                                   "formal_acceptance", "candidate", "output_sha256")})
-                    gate()
-                    if unsent:
-                        lane._check_approval(operation)
-                    emit(packet)
-                    return None
-            finally:
-                lane._close()
+                    result = _machine_turn(
+                        lane, source, home, authority=authority, broker=broker,
+                        policy=policy, epoch=epoch, state_identity=state_identity,
+                        before=len(_MACHINE_PAIR) + ordinal - 1, deadline=deadline,
+                        recheck=recheck, emit=emit, read=read, unsent=unsent or pair,
+                        marker=marker)
+                finally:
+                    lane._close()
+                if result is not None:
+                    if pair and result["status"] != "HOLD":
+                        result = _machine_hold("REFERENCE_UNAVAILABLE", result["read_observation"])
+                    return dict(result, **marker)
+                observed = "RECORDED"
+                if pair:
+                    _need(not policy._tickets)
+                    # Only opaque sequence metadata passes to the next new lane.
+                    del source, lane, result
+        return None
     except (Exception, KeyboardInterrupt):
-        return _machine_hold("REFERENCE_UNAVAILABLE", observed)
+        return dict(_machine_hold("REFERENCE_UNAVAILABLE", observed), **marker)
 
 
-def machine_main(case, raw_work, *, recheck, unsent=False):
+def machine_main(case, raw_work, *, recheck, unsent=False, pair=False):
     from pathlib import Path
     from .handoff_review_cli import _emit, _read_line
 
     work = Path(raw_work)
     result = _machine_prepare(case, work, recheck=recheck, emit=_emit, read=_read_line,
-                              unsent=unsent)
+                              unsent=unsent, pair=pair)
     if result is None:
         return 0
     _emit(result)

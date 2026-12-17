@@ -246,6 +246,7 @@ if action == "handoff-restore-preview":
 if action == "task-reference-prepare":
     try:
         if (len(args) not in (3, 4) or (len(args) == 4 and args[3] != "--unsent-request")
+                or (args[0] == "--pair" and len(args) != 3)
                 or str(Path.cwd()) != args[1]):
             raise ValueError("reference scope")
         helper_spec = spec_from_file_location("_df_reference_verified", root / launcher)
@@ -259,8 +260,10 @@ if action == "task-reference-prepare":
             def recheck_reference(entries):
                 with helper._recovery_directory(args[1], root, expected_entries=entries) as current:
                     return current == live and str(Path.cwd()) == args[1]
-            raise SystemExit(selected.machine_main(args[0], args[1], recheck=recheck_reference,
-                                                   unsent=len(args) == 4))
+            pair = args[0] == "--pair"
+            raise SystemExit(selected.machine_main(None if pair else args[0], args[1],
+                                                   recheck=recheck_reference,
+                                                   unsent=len(args) == 4, pair=pair))
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')
         raise SystemExit(2)
@@ -670,20 +673,23 @@ def _recovery_launch(raw):
 
 def _reference_launch(raw):
     try:
-        if (len(raw) not in (5, 6) or raw[1:5:2] != ["--case", "--workdir"]
-                or (len(raw) == 6 and raw[5] != "--unsent-request")
-                or raw[2] not in ("no-backups", "no-save", "no-backups-variant", "unmatched",
-                                  "unknown-constraint")
+        pair = len(raw) == 4 and raw[1:3] == ["--pair", "--workdir"]
+        single = (len(raw) in (5, 6) and raw[1:5:2] == ["--case", "--workdir"]
+                  and (len(raw) != 6 or raw[5] == "--unsent-request")
+                  and raw[2] in ("no-backups", "no-save", "no-backups-variant", "unmatched",
+                                 "unknown-constraint"))
+        if (not (pair or single)
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
                 or sys.version_info < (3, 11)):
             raise ValueError("reference arguments")
+        case, work, extra = ("--pair", raw[3], []) if pair else (raw[2], raw[4], raw[5:])
         root = Path(__file__).resolve().parent.parent
         env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
-        with _recovery_directory(raw[4], root) as pin:
+        with _recovery_directory(work, root) as pin:
             return subprocess.run(
                 [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
-                 "task-reference-prepare", raw[2], raw[4], pin, *raw[5:]],
-                cwd=raw[4], stdin=None, env=env, check=False).returncode
+                 "task-reference-prepare", case, work, pin, *extra],
+                cwd=work, stdin=None, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","reason":"REFERENCE_UNAVAILABLE","read_observation":"NO_READ_REQUESTED","formal_acceptance":false}')
         return 2
@@ -825,8 +831,11 @@ def main(argv=None):
                                help="recover a restricted copy of one fixed paused sample")
     restore.add_argument("--workdir", required=True)
     reference = verbs.add_parser("task-reference-prepare", allow_abbrev=False,
-                                 help="prepare one local synthetic reference after confirmation")
-    reference.add_argument("--case", required=True)
+                                 help="prepare local synthetic references after confirmation")
+    reference_mode = reference.add_mutually_exclusive_group(required=True)
+    reference_mode.add_argument("--case")
+    reference_mode.add_argument("--pair", action="store_true")
+    reference.add_argument("--unsent-request", action="store_true")
     reference.add_argument("--workdir", required=True)
     restage = verbs.add_parser("handoff-restage", allow_abbrev=False,
                                help="prepare new fixed paused work from one pinned 048 success line")

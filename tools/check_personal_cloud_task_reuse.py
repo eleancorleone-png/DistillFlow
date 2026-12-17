@@ -16,7 +16,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-LABEL = "distillflow-personal-cloud@0.45.0"
+LABEL = "distillflow-personal-cloud@0.46.0"
 
 
 def check(value):

@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.45.0"
+LABEL = "distillflow-personal-cloud@0.46.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -359,6 +359,17 @@ finally:
         need(not reference.stderr and json.loads(reference.stdout)["status"] ==
              "INSTALLED_MACHINE_REFERENCE_PREPARE_PASS_051", "Linux 051 reference preparation failed")
         print(reference.stdout, end="")
+    if os.getenv("DISTILLFLOW_REFERENCE_054") == "1":
+        try:
+            pair = run_python(TOOLS / "check_personal_cloud_two_turn_reference_054.py",
+                              (installed, root / "reference-054"), cwd=cwd,
+                              isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            code = re.search(r"(?m)^RuntimeError: (REFERENCE_054_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(code[1] if code else "REFERENCE_054_UNCLASSIFIED") from None
+        need(not pair.stderr and json.loads(pair.stdout)["status"] ==
+             "INSTALLED_TWO_TURN_REFERENCE_PASS_054", "Linux 054 two-turn reference failed")
+        print(pair.stdout, end="")
     handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin),
                          cwd=root, isolated=True, capture=True)

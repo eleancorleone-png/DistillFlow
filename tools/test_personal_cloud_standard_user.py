@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.45.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.46.0"
 
 
 def need(ok, code):
@@ -489,6 +489,16 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             evidence["reference_051_failure"] = code[1] if code else "REFERENCE_051_UNCLASSIFIED"
         evidence["reference_051"] = reply(proof, "INSTALLED_MACHINE_REFERENCE_051",
                                           "INSTALLED_MACHINE_REFERENCE_PREPARE_PASS_051")
+    pair_tool = inputs / "tools" / "check_personal_cloud_two_turn_reference_054.py"
+    if pair_tool.is_file():
+        evidence["phase"] = "installed-two-turn-reference-054"
+        proof = run([sys.executable, "-I", "-B", "-S", pair_tool, installed,
+                     scratch / "reference-054"], scratch, timeout=120)
+        if proof.returncode != 0:
+            code = re.search(r"(?m)^RuntimeError: (REFERENCE_054_[A-Z_0-9]{3,75})$", proof.stderr)
+            evidence["reference_054_failure"] = code[1] if code else "REFERENCE_054_UNCLASSIFIED"
+        evidence["reference_054"] = reply(proof, "INSTALLED_TWO_TURN_REFERENCE_054",
+                                          "INSTALLED_TWO_TURN_REFERENCE_PASS_054")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)
