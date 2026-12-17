@@ -6,6 +6,7 @@ param(
     [switch]$InstallKit,
     [switch]$IntentBindingBaseline,
     [switch]$ExpectFirstPlan,
+    [switch]$ExpectIntentFirstUse,
     [string]$ExpectedKitSha256 = '',
     [string]$ExpectedInstallerSha256 = '',
     [string]$KitCandidateCommit = ''
@@ -13,7 +14,10 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if ($IntentBindingBaseline -and $InstallKit) { throw 'Baseline proof and kit lanes are separate.' }
-if ($ExpectFirstPlan -and !$InstallKit) { throw 'First plan requires the ordinary install-kit lane.' }
+if (($ExpectFirstPlan -or $ExpectIntentFirstUse) -and !$InstallKit) {
+    throw 'A first-use witness requires the ordinary install-kit lane.'
+}
+if ($ExpectFirstPlan -and $ExpectIntentFirstUse) { throw 'Kit witness modes are mutually exclusive.' }
 
 # Do not run on pull requests or self-hosted runners, or change UAC/logon policy.
 if (!$IsWindows -or $env:DISTILLFLOW_WINDOWS_STANDARD_USER_TEST -cne '1' -or
@@ -119,6 +123,7 @@ try {
         }
         $kitInputs = @('check_personal_cloud_install_kit.ps1', $tester)
         if ($ExpectFirstPlan) { $kitInputs += 'check_personal_cloud_kit_first_plan.py' }
+        if ($ExpectIntentFirstUse) { $kitInputs += 'check_personal_cloud_kit_intent_first_use.py' }
         foreach ($source in $kitInputs) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
         }
@@ -209,6 +214,7 @@ try {
     if ($InstallKit) {
         $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
         if ($ExpectFirstPlan) { $arguments += 'first-plan-019' }
+        if ($ExpectIntentFirstUse) { $arguments += 'intent-first-use-023' }
     } elseif ($IntentBindingBaseline) {
         $arguments += 'intent-binding-baseline-022'
     }
@@ -251,6 +257,19 @@ try {
                 $plan['approved_file_snapshots'] -ne 2 -or $plan['release'] -ne $false -or
                 $plan['first_plan_scope'] -cne 'same_ordinary_kit_install_before_cleanup') {
                 throw 'Credentialed first-plan witness missing or not bound to the install kit.'
+            }
+        }
+        if ($ExpectIntentFirstUse) {
+            $kitReceipt = $result['install_kit']
+            $use = $kitReceipt['intent_first_use']
+            if (!$use -or $kitReceipt.Contains('first_plan') -or
+                $kitReceipt['wrong_inner_or_installer_pin_blocked_at_native_gate'] -ne $true -or
+                $use['status'] -cne 'INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_PASS' -or
+                $use['candidate_commit'] -cne $KitCandidateCommit -or
+                $use['bundle_sha256'] -cne $ExpectedBundleSha256 -or
+                $use['release'] -ne $false -or $use['no_written_b_preview'] -ne $true -or
+                $use['first_use_scope'] -cne 'same_ordinary_kit_install_before_cleanup') {
+                throw 'Credentialed intent-first-use witness missing or not bound to the install kit.'
             }
         }
     } elseif ($IntentBindingBaseline) {

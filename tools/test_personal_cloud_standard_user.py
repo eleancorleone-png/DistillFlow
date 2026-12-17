@@ -102,7 +102,10 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
     if kit_args and not baseline_mode:
         outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
-        need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
+        need(required_plan in ([], ["first-plan-019"], ["intent-first-use-023"]),
+             "UNRECOGNIZED_KIT_WITNESS")
+        first_plan_mode = required_plan == ["first-plan-019"]
+        intent_first_use_mode = required_plan == ["intent-first-use-023"]
         need(all(re.fullmatch(r"[a-f0-9]{64}", p) for p in (outer_pin, installer_pin))
              and re.fullmatch(r"[a-f0-9]{40}", locked_candidate)
              and Path(pwsh).is_absolute() and Path(pwsh).name.lower() == "pwsh.exe",
@@ -114,23 +117,38 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             inputs / "consumer-kit.zip", outer_pin, pin, installer_pin, scratch,
             sys.executable, locked_candidate,
         ]
-        if required_plan:
+        if first_plan_mode:
             kit_options.append(inputs / "tools" / "check_personal_cloud_kit_first_plan.py")
+        if intent_first_use_mode:
+            kit_options.extend(("-IntentFirstUseWitness",
+                               inputs / "tools" / "check_personal_cloud_kit_intent_first_use.py"))
         attempt = run(kit_options, scratch)
         if required_plan and attempt.returncode != 0 and 0 < len(attempt.stdout) < 4000:
             try:
                 category = json.loads(attempt.stdout).get("reason")
             except (ValueError, AttributeError):
                 category = None
-            if isinstance(category, str) and re.fullmatch(r"FIRST_PLAN_[A-Z_0-9]{3,62}", category):
-                evidence["first_plan_failure_category"] = category
+            if isinstance(category, str):
+                if first_plan_mode and re.fullmatch(r"FIRST_PLAN_[A-Z_0-9]{3,62}", category):
+                    evidence["first_plan_failure_category"] = category
+                if intent_first_use_mode and re.fullmatch(r"INTENT_FIRST_USE_[A-Z_0-9]{3,58}", category):
+                    evidence["intent_first_use_failure_category"] = category
         evidence["install_kit"] = reply(attempt, "OFFLINE_INSTALL_KIT", "INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS")
-        if required_plan:
+        if first_plan_mode:
             first = evidence["install_kit"].get("first_plan", {})
             need(first.get("status") == "INSTALLED_W14_OFFLINE_KIT_FIRST_PLAN_PASS"
                  and first["candidate_commit"] == locked_candidate and first["bundle_sha256"] == pin
                  and first["approved_file_snapshots"] == 2 and first["release"] is False,
                  "FIRST_PLAN_WITNESS_NOT_RETURNED")
+        if intent_first_use_mode:
+            kit = evidence["install_kit"]
+            first = kit.get("intent_first_use", {})
+            need("first_plan" not in kit and kit.get("wrong_inner_or_installer_pin_blocked_at_native_gate") is True
+                 and first.get("status") == "INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_PASS"
+                 and first["candidate_commit"] == locked_candidate and first["bundle_sha256"] == pin
+                 and first["first_use_scope"] == "same_ordinary_kit_install_before_cleanup"
+                 and first["no_written_b_preview"] is True and first["release"] is False,
+                 "INTENT_FIRST_USE_WITNESS_NOT_RETURNED")
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_KIT_PASS"
         return

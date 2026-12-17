@@ -8,7 +8,8 @@ param(
  [Parameter(Mandatory,Position=4)][string]$Scratch,
  [Parameter(Mandatory,Position=5)][string]$PythonExe,
  [Parameter(Mandatory,Position=6)][string]$SourceCommit,
- [Parameter(Position=7)][string]$FirstPlanWitness = ''
+ [Parameter(Position=7)][string]$FirstPlanWitness = '',
+ [Parameter()][string]$IntentFirstUseWitness = ''
 )
 # CI-only witness. Invoke in ordinary-account worker via absolute pwsh.exe,
 # -NoProfile -NonInteractive -File; outer harness independently checks token.
@@ -34,6 +35,14 @@ if ($FirstPlanWitness) {
        [StringComparer]::OrdinalIgnoreCase.Equals($FirstPlanWitness,$expectedWitness)) 'FIRST_PLAN_WITNESS_SCOPE'
  $witnessItem=Get-Item -LiteralPath $FirstPlanWitness
  Need (!$witnessItem.PSIsContainer -and (($witnessItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)) 'FIRST_PLAN_WITNESS_FILE_KIND'
+}
+if ($IntentFirstUseWitness) {
+ Need (!$FirstPlanWitness) 'KIT_WITNESS_MODES_MUTUALLY_EXCLUSIVE'
+ $expected=Join-Path $PSScriptRoot 'check_personal_cloud_kit_intent_first_use.py'
+ Need ([IO.Path]::IsPathFullyQualified($IntentFirstUseWitness) -and
+       [StringComparer]::OrdinalIgnoreCase.Equals($IntentFirstUseWitness,$expected)) 'INTENT_FIRST_USE_WITNESS_SCOPE'
+ $item=Get-Item -LiteralPath $IntentFirstUseWitness
+ Need (!$item.PSIsContainer -and (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)) 'INTENT_FIRST_USE_WITNESS_FILE_KIND'
 }
 $kitEntry=Get-Item -LiteralPath $Kit
 $scratchEntry=Get-Item -LiteralPath $Scratch
@@ -159,7 +168,7 @@ try {
   Need (($manifest['members'][$name]['bytes'] -eq $x.Length) -and
         ($manifest['members'][$name]['sha256'] -ceq (Native-Sha $x.FullName))) 'OUTER_MANIFEST_MEMBER_MISMATCH'
  }
- if ($FirstPlanWitness) {
+ if ($FirstPlanWitness -or $IntentFirstUseWitness) {
   Need (!(Test-EmbeddedPins $product $installer (Change-Pin $InnerPin) $InstallerPin)) 'WRONG_INNER_PIN_PASSED_NATIVE_GATE'
   Need (!(Test-EmbeddedPins $product $installer $InnerPin (Change-Pin $InstallerPin))) 'WRONG_INSTALLER_PIN_PASSED_NATIVE_GATE'
   Need (!(Test-Path -LiteralPath $workspace)) 'WRONG_EMBEDDED_PIN_CHANGED_WORKSPACE'
@@ -212,6 +221,45 @@ try {
         ($firstPlan['formal_acceptance'] -ceq $false) -and ($firstPlan['release'] -ceq $false) -and
         ($firstPlan['negative_cases'].Count -eq 5)) 'FIRST_PLAN_EVIDENCE_NOT_BOUND'
  }
+ $intentUse=$null
+ if ($IntentFirstUseWitness) {
+  # Same already verified installed product directory and ordinary account.
+  # New mode does not call the 019 first-plan script.
+  $useProcess=Invoke-FixturePython @($IntentFirstUseWitness,$target,$temp,$SourceCommit,$InnerPin)
+  if ($useProcess.rc -ne 0 -or $useProcess.err -or $useProcess.out.Length -gt 20000) {
+   $reason='INTENT_FIRST_USE_WITNESS_UNAVAILABLE'
+   if ($useProcess.out.Length -gt 0 -and $useProcess.out.Length -le 4000) {
+    try {
+     $negativeUse=$useProcess.out | ConvertFrom-Json -AsHashtable
+     if ($negativeUse['status'] -ceq 'HOLD' -and
+         $negativeUse['reason'] -cmatch '^INTENT_FIRST_USE_[A-Z_0-9]{3,58}\z') {
+      $reason=$negativeUse['reason']
+     }
+    } catch {}
+   }
+   [ordered]@{status='HOLD';reason=$reason;release=$false} | ConvertTo-Json -Compress
+   exit 2
+  }
+  $intentUse=Output-Json $useProcess 'INTENT_FIRST_USE_BAD_PROCESS_OUTPUT'
+  Need (($intentUse['status'] -ceq 'INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_PASS') -and
+        ($intentUse['candidate_commit'] -ceq $SourceCommit) -and
+        ($intentUse['bundle_sha256'] -ceq $InnerPin) -and
+        ($intentUse['package_label'] -ceq $label) -and
+        ($intentUse['first_use_scope'] -ceq 'same_ordinary_kit_install_before_cleanup') -and
+        (($intentUse['launcher_verbs_exercised'] -join ',') -ceq 'prepare,preview') -and
+        ($intentUse['pins_retained_outside_selected_spec'] -ceq $true) -and
+        ($intentUse['native_file_receipt_sha256'] -cmatch '^[a-f0-9]{64}\z') -and
+        ($intentUse['manifest_sha256'] -cmatch '^[a-f0-9]{64}\z') -and
+        ($intentUse['edit_intent_sha256'] -cmatch '^[a-f0-9]{64}\z') -and
+        ($intentUse['manifest_sha256'] -cne $intentUse['edit_intent_sha256']) -and
+        ($intentUse['independent_intent_pin_verified'] -ceq $true) -and
+        ($intentUse['no_written_b_preview'] -ceq $true) -and
+        ($intentUse['task_only_copy_b_held'] -ceq $true) -and
+        ($intentUse['observed_late_calls_in_installed_direct_preview'] -eq 0) -and
+        ($intentUse['provider_dispatch'] -ceq $false) -and
+        ($intentUse['formal_acceptance'] -ceq $false) -and ($intentUse['release'] -ceq $false)
+       ) 'INTENT_FIRST_USE_EVIDENCE_NOT_BOUND'
+ }
  $marker=Join-Path $target '.fixture-no-replace'
  [IO.File]::WriteAllText($marker,'fixture-do-not-overwrite')
  $again=Invoke-FixturePython @($installer,'install',$product,'--sha256',$InnerPin,'--workspace',$workspace)
@@ -229,6 +277,9 @@ try {
    same_version_no_overwrite=$true;formal_acceptance=$false;owner_machine='not_run'}
  if ($FirstPlanWitness) {
   $evidence['first_plan']=$firstPlan
+ }
+ if ($IntentFirstUseWitness) { $evidence['intent_first_use']=$intentUse }
+ if ($FirstPlanWitness -or $IntentFirstUseWitness) {
   $evidence['wrong_inner_or_installer_pin_blocked_at_native_gate']=$true
  }
  $evidence | ConvertTo-Json -Depth 10 -Compress

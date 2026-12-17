@@ -1,15 +1,15 @@
-name: Verify checkout-free offline install kit and Windows first plan
+name: Verify checkout-free offline install kit and Windows intent first use
 on:
   push:
-    branches: [work/w14-offline-kit-first-plan-019]
+    branches: [work/w14-offline-kit-intent-first-use-023]
     paths: ['tools/**','tests/**','.github/workflows/w14-offline-install-kit.yml']
 permissions: {}
 env:
-  INNER_CANDIDATE: 31ac838cacb3a1d3cde8ea256638b0f2bfaa145a
-  INNER_EXPECTED_SHA256: 0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4
-  INNER_EXPECTED_BYTES: '609497'
-  INNER_EXPECTED_FILES: '66'
-  INNER_EXPECTED_LABEL: distillflow-personal-cloud@0.16.0
+  INNER_CANDIDATE: 3d8e1dba9a6acf8223941464a2e76a8d7e664898
+  INNER_EXPECTED_SHA256: bcd54a8ba276a2a75f1f4ee74ae5d4599ca9816eb0b497cefe20e3b190b0c09f
+  INNER_EXPECTED_BYTES: '638625'
+  INNER_EXPECTED_FILES: '68'
+  INNER_EXPECTED_LABEL: distillflow-personal-cloud@0.19.0
   INSTALLER_EXPECTED_BLOB: 024e02d6a50a38060976c290c11bd53efddc83fe
   INSTALLER_EXPECTED_SHA256: 68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3
 jobs:
@@ -33,6 +33,7 @@ jobs:
           git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" != "$INNER_CANDIDATE"
           git merge-base --is-ancestor "$INNER_CANDIDATE" HEAD
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -101,7 +102,7 @@ jobs:
           PY
           cd "$scratch"
           env -u PYTHONPATH -u PYTHONHOME -u GIT_DIR -u GIT_WORK_TREE /bin/bash "$src/tools/check_personal_cloud_install_kit.sh" "$out/a.zip" "$outer" "$inner" "$installer" "$scratch" "$py" "$INNER_CANDIDATE" --check-embedded-negatives
-          printf 'windows_native_first_plan=SKIPPED_LINUX\n'
+          printf 'windows_native_intent_first_use=SKIPPED_LINUX\n'
           printf 'outer=%s\ninner=%s\ninstaller=%s\n' "$outer" "$inner" "$installer" >> "$GITHUB_OUTPUT"
 
   windows-kit:
@@ -125,12 +126,13 @@ jobs:
           git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" != "$INNER_CANDIDATE"
           git merge-base --is-ancestor "$INNER_CANDIDATE" HEAD
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11.9'
           architecture: x64
-      - name: Rebuild identical kit and stop at first plan under Windows ordinary-user token
+      - name: Rebuild identical kit and stop at first preview under Windows ordinary-user token
         shell: pwsh
         env:
           DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
@@ -138,4 +140,20 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if ($env:INNER_PIN -cne $env:INNER_EXPECTED_SHA256 -or $env:INSTALLER_PIN -cne $env:INSTALLER_EXPECTED_SHA256) { throw 'Incorrect historical archive or installer pin.' }
           $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
-          ./tools/test_personal_cloud_standard_user.ps1 -InstallKit -ExpectFirstPlan -PythonExe $pythonExe -ExpectedBundleSha256 $env:INNER_PIN -ExpectedKitSha256 $env:OUTER_PIN -ExpectedInstallerSha256 $env:INSTALLER_PIN -KitCandidateCommit $env:INNER_CANDIDATE
+          $raw = @(& ./tools/test_personal_cloud_standard_user.ps1 -InstallKit -ExpectIntentFirstUse -PythonExe $pythonExe -ExpectedBundleSha256 $env:INNER_PIN -ExpectedKitSha256 $env:OUTER_PIN -ExpectedInstallerSha256 $env:INSTALLER_PIN -KitCandidateCommit $env:INNER_CANDIDATE)
+          $harnessExit = $LASTEXITCODE
+          $raw | Write-Output
+          if ($harnessExit -ne 0) { throw 'Ordinary Windows kit harness did not pass.' }
+          $report = ($raw -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
+          $kit = $report['child_receipt']['install_kit']
+          $witness = $kit['intent_first_use']
+          if ($report['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' -or
+              $report['commit'] -cne $env:GITHUB_SHA -or $report['sha256'] -cne $env:INNER_PIN -or
+              $report['kit_sha256'] -cne $env:OUTER_PIN -or @($report['cleanup_failures']).Count -ne 0 -or
+              $kit['candidate_commit'] -cne $env:INNER_CANDIDATE -or $kit['inner_sha256'] -cne $env:INNER_PIN -or
+              $kit['outer_sha256'] -cne $env:OUTER_PIN -or
+              $kit['shipped_installer_sha256'] -cne $env:INSTALLER_PIN -or
+              $kit['wrong_inner_or_installer_pin_blocked_at_native_gate'] -ne $true -or
+              $witness['status'] -cne 'INSTALLED_W14_OFFLINE_KIT_INTENT_FIRST_USE_PASS') {
+            throw 'Missing or differently scoped first-use evidence.'
+          }

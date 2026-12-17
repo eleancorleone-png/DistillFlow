@@ -1,6 +1,6 @@
-# DistillFlow 离线安装套件：到第一份双快照计划
+# DistillFlow 离线安装套件：核对第一份离线预览的编辑意图
 
-此套件装的是固定产品 `31ac838cacb3a1d3cde8ea256638b0f2bfaa145a`（0.16.0）。普通账户已安装 Python 3.11 或更新版本即可读这个离线流程；无需管理员、root、Git、仓库、模型账户或连接网络。Windows 还可以演示首份公开合成计划；Linux 到安装检查为止，没有 Windows 原生 FILE 演示。本套件不是安装程序、正式发布或 V1 验收。
+此套件装的是固定产品 `3d8e1dba9a6acf8223941464a2e76a8d7e664898`（0.19.0）。普通账户已安装 Python 3.11 或更新版本即可读这个离线流程；无需管理员、root、Git、仓库、模型账户或连接网络。Windows 可用一份固定公开合成样例，演示准备时的任务与预览时的任务是否一致；Linux 到安装检查为止，没有 Windows 原生 FILE 演示。本套件不是安装程序、正式发布或 V1 验收。
 
 ## 1. 先在套件之外取得三个固定摘要
 
@@ -8,11 +8,11 @@
 
 | 摘要 | 从哪里取得 |
 |---|---|
-| `OuterPin` | 同轮固定工程回执中的 019 外层 SHA-256（对照工具提交、内包提交和 Actions run）。先验这层，才查看或解开外层 ZIP。 |
-| `InnerPin` | 018 正式工程回执的固定内包 SHA-256：`0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4`。 |
+| `OuterPin` | 本轮 `DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023` 固定工程回执中的外层 SHA-256（对照工具提交、内包提交和 Actions run）。先验这层，才查看或解开外层 ZIP。 |
+| `InnerPin` | 022 固定工程回执的内包 SHA-256：`bcd54a8ba276a2a75f1f4ee74ae5d4599ca9816eb0b497cefe20e3b190b0c09f`。 |
 | `InstallerPin` | 固定原装 `bundle_installer.py` 的外部 SHA-256：`68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3`；对应 Git blob `024e02d6a50a38060976c290c11bd53efddc83fe`。 |
 
-外包只应有 `INSTALL.md`、`bundle_installer.py`、`distillflow-product.zip`、`kit-manifest.json`。外层 SHA-256 来自包外的可重复构建结果，不是签名。包内清单用于检查一致性，不能证明发布者或来源独立。
+外包只应有 `INSTALL.md`、`bundle_installer.py`、`distillflow-product.zip`、`kit-manifest.json`。外层 SHA-256 来自包外的可重复构建结果，不是签名。固定回执分别注明内包产品提交与套件工具提交；团队可用回执里的两枚提交复建，普通使用者不需要 Git。没有持续下载地址；可从可信提供方取得由这两枚提交复建的套件。包内清单用于检查一致性，不能证明发布者或来源独立。
 
 ## 2. 双平台：先核验，再安装，再单独运行 `doctor`
 
@@ -41,7 +41,7 @@ $Installed = & $PythonExe -I -B -S $Installer install $Product --sha256 $InnerPi
 if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
 $Installed = $Installed | ConvertFrom-Json
 if ($Installed.status -cne 'FILES_INSTALLED_NOT_EXECUTED' -or $Installed.sha256 -cne $InnerPin -or
-    $Installed.workspace_relative_path -cne 'distillflow-personal-cloud@0.16.0') { throw 'Unexpected installation' }
+    $Installed.workspace_relative_path -cne 'distillflow-personal-cloud@0.19.0') { throw 'Unexpected installation' }
 $Bundle = Join-Path $Workspace $Installed.workspace_relative_path
 $Launch = Join-Path $Bundle 'preview\launch.py'
 $Doctor = & $PythonExe -I -B -S $Launch doctor
@@ -68,45 +68,84 @@ mkdir -- "$Workspace" || exit 2
 python3 -I -B -S "$Installer" init-workspace "$Workspace" || exit 2
 python3 -I -B -S "$Installer" install "$Product" --sha256 "$InnerPin" --workspace "$Workspace" || exit 2
 # 确认回执是 FILES_INSTALLED_NOT_EXECUTED，摘要正确且相对路径为下列固定标签。
-Bundle=$Workspace/distillflow-personal-cloud@0.16.0
+Bundle=$Workspace/distillflow-personal-cloud@0.19.0
 python3 -I -B -S "$Bundle/preview/launch.py" doctor || exit 2
 ```
 
 Linux 应看到 `INSTALLED_SOURCE_CONSISTENT` / `INSTALLED_SOURCE_RECORD_ONLY`，然后停止。`doctor` 只核对已安装文件与包内来源记录，不认证启动器本身、签名、真实任务或正式资格。失败时保留现场；如需重装，用独立核验的套件和**新的**专用工作区，不移动或修改现有安装来让检查通过。
 
-## 3. 仅 Windows：到第一份双快照计划就停止
+## 3. 仅 Windows：用 A 核对首份预览，再验证替换后的 B 被拒绝
 
-新设 `$FixtureWorkspace`、`$TransactionRoot`（两个已存在、由普通用户独占、互不包含的绝对本地固定磁盘目录）、`$Work`（尚不存在的准备目录）、`$Out`（尚不存在的绝对 `.json` 路径，父目录已存在）。所有路径都在安装目录之外；不要用原项目。`$FixtureWorkspace` 必须是给这次演示的新空目录。代码块只写下述公开字节；依赖是预览中的固定注释，不是执行、测试或修改目标。
+使用同一次普通用户安装里的 `$Launch`，不改安装目录。把 `$Fixture` 指向新建的空私有文件夹，将 `$Evidence` 设为另一个空私有文件夹。两者是安装目录之外的绝对本地固定磁盘路径，不互相包含，也不使用项目目录或链接。下文在 `$Evidence` 内用独立新文件留存摘要和证据；它不属于准备目录。`$Work` 由 `prepare` 新建，不预先创建。
 
 ```powershell
-$Source = Join-Path $FixtureWorkspace 'logic.py'
-$Dependency = Join-Path $FixtureWorkspace 'half_context.py'
-if ((Test-Path -LiteralPath $Source) -or (Test-Path -LiteralPath $Dependency)) { throw 'Use a new fixture folder' }
-[IO.File]::WriteAllBytes($Source, [Text.Encoding]::ASCII.GetBytes("def half(n):`n    return n // 2`n"))
-[IO.File]::WriteAllBytes($Dependency, [Text.Encoding]::ASCII.GetBytes("# Public half fixture context only.`n"))
-$SourcePin = '247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730'
-$DependencyPin = 'acd850809cc337e7c3654ea59f4fca85d2e4fc149faf903b28ff883c7385c309'
-$FixturePin = '8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483'
-$P = & $PythonExe -I -B -S $Launch prepare `
-  --source $Source --sha256 $SourcePin --length 31 --approve-local-snapshot `
-  --dependency $Dependency --dependency-sha256 $DependencyPin --dependency-length 36 --approve-local-dependency `
-  --project public-half-fixture --symbol half --task 'Round odd values up.' --work $Work
-if ($LASTEXITCODE -ne 0) { throw 'Prepare halted; preserve its audit directory' }
+$Source = Join-Path $Fixture 'main.py'
+$Work = Join-Path $Fixture 'prepare-a'
+$PinRecord = Join-Path $Evidence 'retained-a.json'
+$PreviewA = Join-Path $Evidence 'preview-a.json'
+$SpecB = Join-Path $Evidence 'spec-b-copy.json'
+$BlockedB = Join-Path $Evidence 'preview-b-must-not-exist.json'
+foreach ($Path in @($Source,$Work,$PinRecord,$PreviewA,$SpecB,$BlockedB)) {
+  if (Test-Path -LiteralPath $Path) { throw 'Use unused private fixture and evidence locations' }
+}
+$A = 'Keep the public sample output unchanged.'
+$B = 'Increase the public sample output by one.'
+$SourcePin = '1eaf1cc21713ab5447e61ce5337517a900e1c12b96855a5e3281fb6d710d488f'
+$Utf8 = [Text.UTF8Encoding]::new($false)
+[IO.File]::WriteAllBytes($Source, $Utf8.GetBytes("def bump(n):`n    return n - 1`n"))
+if ((Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash.ToLowerInvariant() -cne $SourcePin) { throw 'Wrong fixed fixture' }
+$P = & $PythonExe -I -B -S $Launch prepare --source $Source --sha256 $SourcePin --length 30 `
+  --project fixture-prepared-intent-022 --symbol bump --task $A --work $Work `
+  --approve-local-snapshot --retain-edit-intent-pin
+if ($LASTEXITCODE -ne 0) { throw 'Prepare halted; keep any existing audit evidence' }
 $P = $P | ConvertFrom-Json
-if ($P.status -cne 'PREPARED') { throw 'No final reviewed catalog' }
-$V = & $PythonExe -I -B -S $Launch preview --spec $P.spec --manifest-sha256 $P.manifest_sha256 --out $Out
-if ($LASTEXITCODE -ne 0) { throw 'Preview halted' }
+if ($P.status -cne 'PREPARED' -or $P.authorized_dispatch -ne $false -or
+    $P.manifest_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $P.edit_intent_sha256 -cnotmatch '^[0-9a-f]{64}$') { throw 'No complete retained pins' }
+$Retained = @{manifest_sha256=$P.manifest_sha256; edit_intent_sha256=$P.edit_intent_sha256}
+$Bytes = $Utf8.GetBytes(($Retained | ConvertTo-Json -Compress))
+$Writer = [IO.File]::Open($PinRecord, [IO.FileMode]::CreateNew)
+try { $Writer.Write($Bytes, 0, $Bytes.Length) } finally { $Writer.Dispose() }
+$SpecAHash = (Get-FileHash -LiteralPath $P.spec -Algorithm SHA256).Hash.ToLowerInvariant()
+$V = & $PythonExe -I -B -S $Launch preview --spec $P.spec --manifest-sha256 $Retained.manifest_sha256 `
+  --expected-edit-intent-sha256 $Retained.edit_intent_sha256 --out $PreviewA
+if ($LASTEXITCODE -ne 0) { throw 'Bound preview halted; do not omit the pin to retry' }
 $V = $V | ConvertFrom-Json
-if ($V.status -cne 'PREVIEW' -or (Get-FileHash -LiteralPath $Out -Algorithm SHA256).Hash.ToLowerInvariant() -cne $V.artifact_sha256) { throw 'Bad preview' }
-# 保留准备返回的清单钉和预览返回的 artifact_sha256；不从被审阅文件重新取得钉。
-$Plan = & $PythonExe -I -B -S $Launch fixture-plan --root $TransactionRoot --workspace $FixtureWorkspace `
-  --transaction-id 'first-offline-plan' --spec $P.spec --manifest-sha256 $P.manifest_sha256 `
-  --preview $Out --preview-sha256 $V.artifact_sha256 --fixture-sha256 $FixturePin
-if ($LASTEXITCODE -ne 0) { throw 'Plan halted' }
-$Plan = $Plan | ConvertFrom-Json
-if ($Plan.status -cne 'FIXTURE_PLAN' -or $Plan.release -ne $false) { throw 'Unexpected plan' }
-$Plan | Format-List status, release
-$Plan.diff
+$Artifact = Get-Content -Raw -LiteralPath $PreviewA | ConvertFrom-Json
+$Request = $Artifact.request_utf8 | ConvertFrom-Json
+$LiteralTask = "--- Task ---`n$A`nEdit only the body of top-level function bump in main.py."
+$Sha = [Security.Cryptography.SHA256]::Create()
+try { $RequestSha = [BitConverter]::ToString($Sha.ComputeHash($Utf8.GetBytes($Artifact.request_utf8))).Replace("-", "").ToLowerInvariant() }
+finally { $Sha.Dispose() }
+if ($V.status -cne 'PREVIEW' -or $Request.messages.Count -ne 1 -or $Request.messages[0].role -cne 'user' -or
+    !$Request.messages[0].content.Contains($LiteralTask) -or $RequestSha -cne $V.request_sha256 -or
+    (Get-FileHash -LiteralPath $PreviewA -Algorithm SHA256).Hash.ToLowerInvariant() -cne $V.artifact_sha256) { throw 'Unexpected bounded preview' }
 ```
 
-计划只应显示 `logic.py` 中 `n // 2` 变为 `(n + 1) // 2`。两份源文件仍保持原样，`fixture-plan` 不创建事务副本；准备阶段会写入本地 FILE 审计。没有最终规格时不继续；错误预览或摘要不能自行重算绕过。**到这里停止。** 计划中的 apply/test 摘要不是批准，不回填、不执行、不测试、不恢复、不连接模型；`release: false`。
+接下来只对**此公开样例**的规格副本替换任务，不改原规格、两枚留存摘要、原件或快照。下方 Python 包装器仅用来分别检查启动器的 stdout、stderr 和退出码；它仍运行同一个已安装的 `preview`，不访问模型。
+
+```powershell
+$Copy = Get-Content -Raw -LiteralPath $P.spec | ConvertFrom-Json
+$Copy.task = $B
+$Bytes = $Utf8.GetBytes(($Copy | ConvertTo-Json -Depth 24 -Compress))
+$Writer = [IO.File]::Open($SpecB, [IO.FileMode]::CreateNew)
+try { $Writer.Write($Bytes, 0, $Bytes.Length) } finally { $Writer.Dispose() }
+@'
+import json, subprocess, sys
+from pathlib import Path
+launch, copied_spec, catalog, intent, output = sys.argv[1:]
+p = subprocess.run([sys.executable, "-I", "-B", "-S", launch, "preview",
+                    "--spec", copied_spec, "--manifest-sha256", catalog,
+                    "--expected-edit-intent-sha256", intent, "--out", output],
+                   stdin=subprocess.DEVNULL, capture_output=True, timeout=45)
+wanted = {"status": "HOLD", "error": "EDIT_INTENT_PIN_UNAVAILABLE", "authorized_dispatch": False}
+if (p.returncode != 2 or p.stdout or len(p.stderr.splitlines()) != 1
+        or json.loads(p.stderr) != wanted or Path(output).exists()):
+    raise SystemExit("Unexpected edited-task result")
+print("HOLD: EDIT_INTENT_PIN_UNAVAILABLE")
+'@ | & $PythonExe -I -B -S - $Launch $SpecB $Retained.manifest_sha256 $Retained.edit_intent_sha256 $BlockedB
+if ($LASTEXITCODE -ne 0) { throw 'Unexpected refusal outcome; stop and keep files' }
+if ((Get-FileHash -LiteralPath $P.spec -Algorithm SHA256).Hash.ToLowerInvariant() -cne $SpecAHash -or
+    (Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash.ToLowerInvariant() -cne $SourcePin) { throw 'Original fixture changed' }
+```
+
+预期 A 得到 `PREVIEW`，B 退出 2 且没有新预览。到这里停止：不执行隔离计划、不应用、不测试、不发送、不恢复、不连模型。若缺钉、校验不符或结果不明，停止核查；不要从待验件重算、换摘要或省参降级。两枚摘要用于显式一致性检查，不是实际授权、独立见证、抗回滚或正式验收；省略意图选项不会检测此变化。
