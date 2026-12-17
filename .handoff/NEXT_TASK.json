@@ -33,7 +33,7 @@
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
   },
-  "recommended_next": "050 固定公开原文新建暂停任务已核实；051 独立拟稿，避免把固定样例成功当通用能力，041 继续 HOLD。",
+  "recommended_next": "051 经独立复审：结构化一次性调用两条现有引用材料，实际准备不执行；041 保持 HOLD。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -398,9 +398,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/integration-receipt.json",
+    "task_id": "DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/continuation-receipt.json",
+    "product_base": "408665423796265a119d6c90e4ff98cd5db69e7e",
+    "tool_branch": "work/w10-installed-machine-reference-prepare-051",
+    "scope": "installed W10 machine-readable fixed two-case reference-only preparation via original W03/032 and current consent, no model or execution",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -418,9 +422,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/integration-receipt.json",
+    "task_id": "DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/continuation-receipt.json",
+    "product_base": "408665423796265a119d6c90e4ff98cd5db69e7e",
+    "tool_branch": "work/w10-installed-machine-reference-prepare-051",
+    "scope": "installed W10 machine-readable fixed two-case reference-only preparation via original W03/032 and current consent, no model or execution",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

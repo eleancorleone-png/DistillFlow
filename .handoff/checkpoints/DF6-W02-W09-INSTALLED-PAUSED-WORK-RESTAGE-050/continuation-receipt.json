@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-W10-INSTALLED-MACHINE-REFERENCE-PREPARE-051",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+  "execution_prompt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W02-W09-INSTALLED-PAUSED-WORK-RESTAGE-050/continuation-receipt.json",
+  "product_base": "408665423796265a119d6c90e4ff98cd5db69e7e",
+  "tool_branch": "work/w10-installed-machine-reference-prepare-051",
+  "scope": "installed W10 machine-readable fixed two-case reference-only preparation via original W03/032 and current consent, no model or execution",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "standalone_archive": "468d6347c6d7b101cc197e6d83e1cb18c4a0a23a",
+  "reviewed": true,
+  "implementation_started": false,
+  "formal_acceptance_delta": 0
+}
