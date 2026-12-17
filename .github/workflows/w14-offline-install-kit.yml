@@ -90,7 +90,7 @@ jobs:
           assert len(inner) == int(os.environ["INNER_EXPECTED_BYTES"])
           with ZipFile(BytesIO(inner)) as product:
               m = json.loads(product.read("bundle-manifest.json"))
-              assert f'{m["package_id"]}@{m["version"]}' == os.environ["INNER_EXPECTED_LABEL"]
+              assert f'{m["id"]}@{m["version"]}' == os.environ["INNER_EXPECTED_LABEL"]
               assert len(m["files"]) == int(os.environ["INNER_EXPECTED_FILES"])
               assert sorted(product.namelist()) == sorted([*m["files"], "bundle-manifest.json"])
           print(json.dumps({"status":"FIXED_OUTER_REBUILT_TWICE", "outer_sha256":outer,
