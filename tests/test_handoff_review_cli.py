@@ -1,4 +1,5 @@
 """Isolated control tests for the public handoff review; native install is separate."""
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -39,7 +40,7 @@ class HandoffReviewControl(unittest.TestCase):
         self.addCleanup(self.emit_patch.stop)
 
     def phases(self):
-        with sqlite3.connect(self.store.as_uri() + "?mode=ro", uri=True) as db:
+        with closing(sqlite3.connect(self.store.as_uri() + "?mode=ro", uri=True)) as db:
             values = db.execute("SELECT id FROM record WHERE category='history'").fetchall()
         return tuple(sorted(v[0].rsplit(":", 1)[1] for v in values))
 
