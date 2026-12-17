@@ -1220,9 +1220,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "task_id": "DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/continuation-receipt.json",
+    "product_base": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
+    "tool_branch": "work/w12-installed-retained-result-review-044",
+    "scope": "W12 12.read Windows installed loopback paired view for single fixed synthetic 035 retained result; no upload, dispatch, write, or trusted origin claim; keep 043 actual regression",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1247,9 +1251,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/integration-receipt.json",
+    "task_id": "DF6-W12-INSTALLED-RETAINED-RESULT-REVIEW-044",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-V1-INSTALLED-PINNED-DATA-VERIFICATION-043/continuation-receipt.json",
+    "product_base": "47f9cec27e2f16f2f3c76fd4149293eb128d00a1",
+    "tool_branch": "work/w12-installed-retained-result-review-044",
+    "scope": "W12 12.read Windows installed loopback paired view for single fixed synthetic 035 retained result; no upload, dispatch, write, or trusted origin claim; keep 043 actual regression",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
