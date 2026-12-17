@@ -63,6 +63,8 @@ $fixtureCreated = $false
 $account = $null
 $started = $false
 $process = $null
+$ephemeralProfilePath = $null
+$profileCleanup = 'not_requested'
 $childExitCode = $null
 $phase = 'temporary-account'
 $result = $null
@@ -198,7 +200,7 @@ try {
     $launch = [Diagnostics.ProcessStartInfo]::new()
     $launch.FileName = $python
     $launch.UseShellExecute = $false
-    $launch.LoadUserProfile = $false
+    $launch.LoadUserProfile = [bool]$WorkspacePreview
     $launch.UserName = $userName
     $launch.Domain = $env:COMPUTERNAME
     $launch.Password = $secret
@@ -223,11 +225,27 @@ try {
         $arguments += 'intent-binding-baseline-022'
     }
     if ($WorkspacePreview) {
+        # Load HKCU for the freshly created SID only; no existing user profile.
+        $phase = 'disposable-profile-preflight'
+        $usersRoot = Get-Item -LiteralPath (Join-Path ($env:SystemDrive + '\') 'Users')
+        if (!$usersRoot.PSIsContainer -or ($usersRoot.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            $userName -cnotmatch '^dfci-[0-9a-f]{14}$' -or $account.SID.Value -cnotmatch '^S-1-5-21(?:-\d+){4}$') {
+            throw 'HOLD: disposable profile home cannot be pinned.'
+        }
+        $expectedProfile = Join-Path $usersRoot.FullName $userName
+        $filter = "SID = '$($account.SID.Value)'"
+        if ((Test-Path -LiteralPath $expectedProfile) -or
+            @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4).Count) {
+            throw 'HOLD: profile already existed; no reuse permitted.'
+        }
+        $ephemeralProfilePath = $expectedProfile
+        $profileCleanup = 'pending'
+        $phase = 'credentialed-start'
         $arguments += 'workspace-preview-024'
         # Never forward the runner PATH, browser profile or Actions environment.
         $launch.Environment['APPDATA'] = $testProfile
         $launch.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
-        if ($env:CHROMEWEBDRIVER) { $launch.Environment['CHROMEWEBDRIVER'] = $env:CHROMEWEBDRIVER }
+        if ($env:GECKOWEBDRIVER) { $launch.Environment['GECKOWEBDRIVER'] = $env:GECKOWEBDRIVER }
     }
     foreach ($arg in $arguments) {
         $launch.ArgumentList.Add($arg)
@@ -282,7 +300,7 @@ try {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' -or
             !$result['installer_init'] -or !$result['installer_published'] -or
             !$result['tamper_rejected_without_publish'] -or !$result['token']['sid_matches_ephemeral_account'] -or
-            !$result['token']['builtin_users_sid_present'] -or $result['token']['builtin_administrators_sid_present'] -or
+            !$result['ephemeral_windows_profile_hive_loaded'] -or !$result['token']['builtin_users_sid_present'] -or $result['token']['builtin_administrators_sid_present'] -or
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['native_synthetic_preview']['preview_status'] -cne 'PREVIEW' -or
             $result['edit_intent_clarification']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_CLARIFICATION_PASS' -or
@@ -333,13 +351,50 @@ finally {
         } catch { $cleanup.Add('credentialed-process') }
     }
     if ($null -ne $process) { $process.Dispose() }
+    if ($null -ne $ephemeralProfilePath -and $null -ne $account) {
+        try {
+            # Remove only the Windows profile we proved did not exist before
+            # launching this exact temporary SID. Never recurse through a
+            # discovered profile path or touch profiles that are still loaded.
+            for ($i = 1; $i -le 5; $i++) {
+                $sameSid = @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4)
+                if ($sameSid.Count -ne 1 -or !$sameSid[0].Loaded) { break }
+                Start-Sleep -Milliseconds 400
+            }
+            if (!$sameSid.Count) {
+                if (Test-Path -LiteralPath $ephemeralProfilePath) { throw 'Unowned profile location.' }
+                $profileCleanup = 'not_present'
+            } else {
+                if ($sameSid.Count -ne 1 -or $sameSid[0].SID -cne $account.SID.Value -or
+                    $sameSid[0].Special -ne $false -or $sameSid[0].Loaded -ne $false -or
+                    $sameSid[0].LocalPath -ine $ephemeralProfilePath) {
+                    throw 'Refuse to remove an ambiguous or active profile.'
+                }
+                foreach ($path in @($ephemeralProfilePath, (Split-Path -Parent $ephemeralProfilePath))) {
+                    $object = Get-Item -LiteralPath $path -Force
+                    if (!$object.PSIsContainer -or ($object.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                        throw 'Refuse to remove an unsafe profile location.'
+                    }
+                }
+                Remove-CimInstance -InputObject $sameSid[0] -OperationTimeoutSec 4 -ErrorAction Stop
+                if ((Test-Path -LiteralPath $ephemeralProfilePath) -or
+                    @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4).Count) {
+                    throw 'Profile deletion could not be verified.'
+                }
+                $profileCleanup = 'exact_sid_and_path_removed'
+            }
+        } catch {
+            $profileCleanup = 'hold_not_removed_or_unverified'
+            $cleanup.Add('temporary-windows-profile')
+        }
+    }
     if ($null -ne $account) {
         try { Remove-LocalUser -SID $account.SID -ErrorAction Stop }
         catch { $cleanup.Add('temporary-account') }
     }
     if ($fixtureCreated) {
         try {
-            # Let a terminated fixture-only Chrome tree release its handles.
+            # Let a terminated fixture-only browser tree release its handles.
             # Keep the native no-reparse-traversal delete and never accept a
             # cleanup failure as a standard-user witness pass.
             $attempts = if ($WorkspacePreview) { 6 } else { 1 }
@@ -377,6 +432,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     child_receipt = $result
     setup_problem = $problem
     cleanup_failures = $cleanup.ToArray()
+    workspace_windows_profile_cleanup = $profileCleanup
     owner_machine_acceptance = 'not_run'
     formal_w07_acceptance = $false
 } | ConvertTo-Json -Depth 10 -Compress

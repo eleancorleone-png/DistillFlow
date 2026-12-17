@@ -4,6 +4,7 @@ injection, browser/driver logs, profile reuse, external navigation or product ho
 """
 from contextlib import ExitStack, contextmanager, redirect_stderr, redirect_stdout
 import ctypes
+from html.parser import HTMLParser
 from hashlib import sha256
 from http.client import HTTPConnection
 import io
@@ -91,7 +92,7 @@ def lines(stream):
 
 def stop_child(child):
     # Stop the known fixture-owned tree before terminating its root. A
-    # new-session HTTP timeout can occur after the driver has spawned Chrome.
+    # new-session HTTP timeout can occur after the driver has spawned Firefox.
     tree_clean = True
     if child.poll() is None:
         taskkill = Path(os.environ["SystemRoot"]) / "System32" / "taskkill.exe"
@@ -117,15 +118,13 @@ def webdriver_failure(payload):
     message = payload.get("message")
     message = message.lower() if isinstance(message, str) else ""
     markers = (
-        ("DRIVER_VERSION_MISMATCH", ("only supports chrome version",)),
-        ("CHROME_NATIVE_LAUNCH_DENIED", ("failed to create chrome process","access is denied")),
-        ("CHROME_EXITED_ON_START", ("chrome instance exited","chrome failed to start","chrome not reachable")),
-        ("PROFILE_SETUP_FAILED", ("cannot create temp dir","user data directory is already in use",
-                                 "cannot create default profile directory","failed to write prefs")),
-        ("NO_INITIAL_TAB_OR_PIPE", ("unable to discover open pages","unable to connect to renderer",
-                                   "disconnected","pipe","failed to obtain browser info")),
+        ("FIREFOX_NATIVE_LAUNCH_DENIED", ("access is denied","permission denied",
+                                           "failed to start browser")),
+        ("FIREFOX_EXITED_ON_START", ("process unexpectedly closed","browser process has stopped")),
+        ("PROFILE_SETUP_FAILED", ("profile cannot","create profile","profile is in use")),
         ("DRIVER_STARTUP_TIMED_OUT", ("timed out","timeout")),
-        ("REJECTED_BROWSER_CAPABILITIES", ("unrecognized chrome option","cannot parse capability")),
+        ("MARIONETTE_UNAVAILABLE", ("marionette","failed to decode response")),
+        ("REJECTED_BROWSER_CAPABILITIES", ("cannot parse capability","invalid argument")),
     )
     return next((reason for reason, fragments in markers if any(f in message for f in fragments)),
                 "UNCLASSIFIED_DRIVER_ERROR")
@@ -178,57 +177,59 @@ class Browser:
 def browser(root, report):
     report["phase"] = "BROWSER_AVAILABILITY"
     drive = Path(os.environ["SystemDrive"] + "\\")
-    chrome = next((drive / base / "Google/Chrome/Application/chrome.exe"
-                   for base in ("Program Files","Program Files (x86)")
-                   if (drive / base / "Google/Chrome/Application/chrome.exe").is_file()), None)
-    home = drive / "SeleniumWebDrivers/ChromeDriver"
-    path = Path(os.getenv("CHROMEWEBDRIVER") or home)
-    driver = path / "chromedriver.exe"
-    need(chrome and chrome.resolve(strict=True) == chrome, "NO_PREINSTALLED_CHROME")
+    firefox = next((drive / base / "Mozilla Firefox/firefox.exe"
+                    for base in ("Program Files","Program Files (x86)")
+                    if (drive / base / "Mozilla Firefox/firefox.exe").is_file()), None)
+    home = drive / "SeleniumWebDrivers/GeckoDriver"
+    path = Path(os.getenv("GECKOWEBDRIVER") or home)
+    driver = path / "geckodriver.exe"
+    need(firefox and firefox.resolve(strict=True) == firefox, "NO_PREINSTALLED_FIREFOX")
     need(driver.is_absolute() and driver.is_relative_to(drive) and driver.is_file()
          and driver.resolve(strict=True) == driver and not driver.is_relative_to(root)
          and not any((p / ".git").exists() for p in driver.parents), "NO_PREINSTALLED_DRIVER")
+    probe = subprocess.run([str(driver),"--version"], cwd=root, stdin=subprocess.DEVNULL,
+                           capture_output=True, timeout=5, check=False)
+    banner = re.match(rb"geckodriver (\d+\.\d+\.\d+)(?: |[\r\n])", probe.stdout)
+    need(probe.returncode == 0 and banner, "DRIVER_VERSION_UNAVAILABLE")
+    adapter = banner[1].decode("ascii")
+    need(tuple(map(int,adapter.split("."))) >= (0,37,1), "DRIVER_VERSION_UNSUPPORTED")
+    report["driver_banner_version"] = adapter
+
     profile_parent = root / "browser"
     profile_parent.mkdir()
     browser_env = dict(os.environ, TEMP=str(profile_parent), TMP=str(profile_parent))
     report["phase"] = "DRIVER_START"
-    child = subprocess.Popen([str(driver), "--port=0"], cwd=root, stdin=subprocess.DEVNULL,
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=browser_env, bufsize=0)
+    child = subprocess.Popen([str(driver), "--host", LOCAL, "--port", "0",
+                              "--marionette-host", LOCAL, "--profile-root", str(profile_parent)],
+                             cwd=root, stdin=subprocess.DEVNULL, bufsize=0,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=browser_env)
     browser = None
     try:
         read = lines(child.stdout)
-        observed_version = None
         start_deadline = monotonic() + 18
         for _ in range(10):
             line = read()
             need(monotonic() <= start_deadline, "DRIVER_START_DEADLINE")
-            version_line = re.match(r"Starting ChromeDriver (\d+(?:\.\d+){3})(?: |$)", line)
-            if version_line:
-                observed_version = version_line[1]
-            found = re.fullmatch(r"ChromeDriver was started successfully on port (\d+)\.?", line)
+            found = re.search(r"(?:^|\s)Listening on 127\.0\.0\.1:(\d+)$", line)
             if found:
                 break
         need(found and child.poll() is None and 1024 < int(found[1]) < 65536, "DRIVER_PORT")
         browser = Browser(int(found[1]))
         report["phase"] = "BROWSER_START"
-        if observed_version:
-            report["driver_banner_version"] = observed_version
-        # No explicit user-data-dir: ChromeDriver creates a fresh directory
-        # below private TMP/TEMP and adds an explicit blank initial tab.
-        # Our watchdog waits longer than the driver's 60-second startup limit
-        # so a structured failure is distinguishable from no response.
-        settings = {"binary":str(chrome), "detach":False,
-                    "excludeSwitches":["disable-popup-blocking","ignore-certificate-errors"],
-                    "args":["--headless=new","--remote-debugging-pipe","--window-size=1440,1400",
-                            "--no-first-run","--no-default-browser-check",
-                            "--disable-background-networking","--disable-component-update",
-                            "--disable-sync","--disable-default-apps","--disable-extensions",
-                            "--proxy-server=http://127.0.0.1:1","--proxy-bypass-list=127.0.0.1",
-                            "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]}
+        settings = {"binary":str(firefox), "args":["-headless"],
+                    "prefs":{"network.proxy.type":1,"network.proxy.http":LOCAL,
+                             "network.proxy.http_port":1,"network.proxy.ssl":LOCAL,
+                             "network.proxy.ssl_port":1,"network.proxy.socks":LOCAL,
+                             "network.proxy.socks_port":1,"network.proxy.socks_remote_dns":True,
+                             "network.proxy.no_proxies_on":LOCAL,"network.trr.mode":5,
+                             "network.dns.disablePrefetch":True,"network.prefetch-next":False,
+                             "network.http.speculative-parallel-limit":0,
+                             "network.captive-portal-service.enabled":False,
+                             "network.connectivity-service.enabled":False}}
         created_at = monotonic()
         try:
             session = browser.call("POST", "/session", {"capabilities":{"alwaysMatch":{
-                "browserName":"chrome","acceptInsecureCerts":False,"goog:chromeOptions":settings,
+                "browserName":"firefox","acceptInsecureCerts":False,"moz:firefoxOptions":settings,
                 "timeouts":{"pageLoad":28000,"implicit":750,"script":2000}}}},
                 timeout=68, startup=True)
         finally:
@@ -237,16 +238,15 @@ def browser(root, report):
         browser.prefix = "/session/" + session["sessionId"]
         caps = session["capabilities"]
         version = caps["browserVersion"]
-        adapter = caps["chrome"]["chromedriverVersion"].split()[0]
-        profile = Path(caps["chrome"]["userDataDir"]).resolve(strict=True)
-        need(caps["browserName"] == "chrome" and caps["acceptInsecureCerts"] is False
-             and all(re.fullmatch(r"\d+(?:\.\d+){3}", x) for x in (version, adapter))
-             and version.split(".")[:3] == adapter.split(".")[:3]
-             and (not observed_version or adapter == observed_version),
-             "UNMATCHED_BROWSER_DRIVER")
+        profile = Path(caps["moz:profile"]).resolve(strict=True)
+        adapter_cap = caps["moz:geckodriverVersion"]
+        need(caps["browserName"] == "firefox" and caps["acceptInsecureCerts"] is False
+             and caps["moz:headless"] is True and adapter_cap.split()[0] == adapter
+             and re.fullmatch(r"\d+(?:\.\d+){1,3}",version)
+             and int(version.split(".")[0]) >= 115, "UNMATCHED_BROWSER_DRIVER")
         need(profile.is_relative_to(profile_parent) and profile != profile_parent, "PROFILE_OUTSIDE_FIXTURE")
-        report.update(chrome=version, chromedriver=adapter, transport="W3C_HEADLESS",
-                      profile="PRIVATE_DRIVER_TEMP_AND_INITIAL_BLANK")
+        report.update(firefox=version, geckodriver=adapter, transport="W3C_FIREFOX_HEADLESS",
+                      profile="PRIVATE_DRIVER_TEMP", browser_sandbox_options="not_relaxed")
         yield browser
     finally:
         deleted = False
@@ -359,7 +359,7 @@ def direct_guard(edit_cli, spec, manifest, intent, target):
              and not target.exists() and not any(spy.call_count for spy in spies), "B_LATE_FILE")
 
 
-def visible_request(driver, path, catalog, report):
+def actual_request(path, catalog):
     raw = path.read_bytes()
     doc = exact(raw)
     request = doc["request_utf8"]
@@ -371,9 +371,14 @@ def visible_request(driver, path, catalog, report):
          doc["request_sha256"] == sha(request.encode("utf-8")) and doc["manifest_sha256"] == catalog
          and doc["source_sha256"] == sha(SOURCE) and doc["selection"] == [["main.py",0,30]]
          and doc["target"] == "main.py", "PREVIEW_ARTIFACT")
+    return request, sha(raw)
+
+
+def visible_request(driver, path, catalog, report):
+    request, digest = actual_request(path,catalog)
     need(driver.prop("#request","textContent") == request and driver.text("#request") == request
          and "未发送" in driver.text("body"), "VISIBLE_REQUEST")
-    report.update(actual_preview_sha256=sha(raw), request_sha256=sha(request.encode("utf-8")),
+    report.update(actual_preview_sha256=digest, request_sha256=sha(request.encode("utf-8")),
                   visible_exact_request=True, unsent_label=True)
 
 
@@ -441,6 +446,136 @@ def visit(driver, installed, cwd, case, modules, report):
         need(previous == (stamp(work),stamp(originals)), "UNEXPECTED_STORE_CHANGE")
 
 
+class Markup(HTMLParser):
+    """Collect minimal assertions from returned HTML, never browser evidence."""
+    def __init__(self, raw):
+        super().__init__(convert_charrefs=True)
+        self.ids, self.forms, self.nonces = set(), set(), {}
+        self.form = None
+        self.request = None
+        self.in_request = False
+        self.feed(raw.decode("utf-8","strict"))
+        self.close()
+
+    def handle_starttag(self, tag, fields):
+        attrs = dict(fields)
+        if "id" in attrs:
+            need(attrs["id"] not in self.ids, "HTTP_DUPLICATE_ID")
+            self.ids.add(attrs["id"])
+        if tag == "form":
+            self.form = attrs.get("action")
+            need(attrs.get("method") == "post" and self.form in {
+                "/pair","/approve","/preview","/stop"}, "HTTP_FORM_SCOPE")
+            self.forms.add(self.form)
+        if tag == "input" and attrs.get("name") == "nonce":
+            val = attrs.get("value","")
+            need(attrs.get("type") == "hidden" and self.form not in self.nonces
+                 and re.fullmatch(r"[0-9a-f]{48}",val), "HTTP_NONCE_MARKUP")
+            self.nonces[self.form] = val
+        if tag == "pre" and attrs.get("id") == "request":
+            self.request, self.in_request = "", True
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self.form = None
+        if tag == "pre":
+            self.in_request = False
+
+    def handle_data(self, text_value):
+        if self.in_request:
+            self.request += text_value
+
+
+def fetch_markup(url, path, status, values=None):
+    need((path == "/" and values is None) or (path in ("/pair","/approve","/preview","/stop")
+         and type(values) is dict), "HTTP_LOCAL_FIXED_ROUTE")
+    connection = HTTPConnection(LOCAL, urlsplit(url).port, timeout=25)
+    try:
+        if values is None:
+            connection.request("GET",path)
+        else:
+            connection.request("POST",path,body=urlencode(values),headers={
+                "Origin":url[:-1],"Content-Type":"application/x-www-form-urlencoded"})
+        response = connection.getresponse()
+        raw = response.read(32769)
+        need(response.status == status and 0 < len(raw) <= 32768
+             and response.getheader("Cache-Control") == "no-store, max-age=0"
+             and response.getheader("Content-Type") == "text/html; charset=utf-8",
+             "HTTP_FIXED_SCOPE_OR_STATUS")
+        return raw, Markup(raw)
+    finally:
+        connection.close()
+
+
+def supplemental_http(installed, cwd, modules, report):
+    evidence = {"status":"HOLD","scope":"RAW_HTTP_ACTUAL_INSTALLED_SERVER_NOT_BROWSER","phase":"start"}
+    report["supplemental_http"] = evidence
+    cwd.mkdir()
+    edit_cli, file_personal, local_context = modules
+    for case in ("A","B"):
+        evidence["phase"] = case + "_start"
+        with workspace(installed / "preview/launch.py", cwd/case) as (child,url,code):
+            roots = list((cwd/case).glob("df24-*"))
+            need(len(roots) == 1 and roots[0].is_dir(), "HTTP_SESSION_ROOT")
+            home = roots[0]
+            work, source, target = home/"work", home/"source", home/"evidence/preview.json"
+
+            def empty():
+                need(not work.exists() and not source.exists() and not target.exists(),
+                     "HTTP_EARLY_BUSINESS_EFFECT")
+
+            evidence["phase"] = case + "_pair"
+            empty()
+            raw, html = fetch_markup(url,"/",200)
+            need(TASK_A.encode() not in raw and html.forms == {"/pair"}
+                 and {"code","pair"} <= html.ids and not html.nonces, "HTTP_PAIR_ONLY")
+            denied(url,"0"*48)
+            empty()
+            raw, html = fetch_markup(url,"/pair",200,{"code":code})
+            need(all(x.encode() in raw for x in (TASK_A,"main.py","30 B","bump",PROJECT,sha(SOURCE),"本地"))
+                 and code.encode() not in raw and {"approve","stop"} <= html.ids,
+                 "HTTP_PUBLIC_FIRST_PANEL")
+            empty()
+
+            evidence["phase"] = case + "_approve"
+            nonce = html.nonces["/approve"]
+            _, html = fetch_markup(url,"/approve",200,{"nonce":nonce})
+            need("preview" in html.ids and not target.exists(), "HTTP_APPROVAL_BOUNDARY")
+            spec, raw, catalog, intent, digest = actual_prepared(home,file_personal,local_context)
+            evidence[case+"_file_receipt_sha256"] = digest
+            old = stamp(work), stamp(source)
+            denied(url,nonce)
+            need(old == (stamp(work),stamp(source)) and not target.exists(), "HTTP_REPLAY_MUTATION")
+
+            evidence["phase"] = case + "_preview"
+            if case == "A":
+                raw, end = fetch_markup(url,"/preview",200,{"nonce":html.nonces["/preview"]})
+                request, artifact = actual_request(target,catalog)
+                need(end.request == request and "未发送".encode() in raw, "HTTP_ACTUAL_REQUEST")
+                raw, stop = fetch_markup(url,"/stop",200,{"nonce":end.nonces["/stop"]})
+                need("已停止".encode() in raw and TASK_A.encode() not in raw and not stop.forms,
+                     "HTTP_STOP_RESPONSE")
+                closed(child,url,0)
+                evidence.update(artifact_sha256=artifact,request_sha256=sha(request.encode()),
+                                markup_matches_artifact=True,stopped=True)
+            else:
+                replace_task(spec,raw)
+                old = stamp(work), stamp(source)
+                body, end = fetch_markup(url,"/preview",403,{"nonce":html.nonces["/preview"]})
+                need(b"HOLD" in body and all(task.encode() not in body for task in (TASK_A,TASK_B))
+                     and not end.forms and end.request is None and not target.exists(), "HTTP_B_PREVIEW")
+                closed(child,url,2)
+                direct_guard(edit_cli,spec,catalog,intent,target)
+                evidence.update(task_only_B_no_preview=True,separate_direct_B_guard_late_calls=0)
+            need(old == (stamp(work),stamp(source)), "HTTP_UNEXPECTED_STORE_CHANGE")
+        if case == "A":
+            frozen = stamp(cwd/"A")
+        else:
+            need(stamp(cwd/"A") == frozen, "HTTP_A_MUTATED_BY_B")
+    evidence.update(status="INSTALLED_W12_RAW_HTTP_A_B_PASS",phase="complete",
+                    product_server_ordinary_user=True,browser_controls="not_exercised")
+
+
 def main(stage, scratch, commit, pin, report):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
@@ -468,11 +603,23 @@ def main(stage, scratch, commit, pin, report):
     report.update(candidate_commit=commit,bundle_sha256=pin,package=PACKAGE,source_sha256=sha(SOURCE))
     root = scratch / "UI"
     root.mkdir()
-    with browser(root,report) as visual:
-        visit(visual,stage,root/"A","A",modules,report)
-        frozen = stamp(root/"A")
-        visit(visual,stage,root/"B","B",modules,report)
-        need(stamp(root/"A") == frozen, "A_MODIFIED")
+    try:
+        with browser(root,report) as visual:
+            visit(visual,stage,root/"A","A",modules,report)
+            frozen = stamp(root/"A")
+            visit(visual,stage,root/"B","B",modules,report)
+            need(stamp(root/"A") == frozen, "A_MODIFIED")
+    except Exception:
+        if report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
+                and report.get("driver_cleanup") != "HOLD":
+            # Separate process sessions over exactly this install/token. Never
+            # turn a browser finding into PASS, even if the actual server works.
+            try:
+                supplemental_http(stage,root/"http-evidence",modules,report)
+            except Exception as e:
+                report["supplemental_http"]["reason"] = str(e) if isinstance(e,Held) else type(e).__name__
+            need(original == stamp(stage), "INSTALL_MODIFIED")
+        raise
     need(report["driver_cleanup"] != "HOLD", "DRIVER_TREE_CLEANUP")
     need(original == stamp(stage), "INSTALL_MODIFIED")
     report.update(status="INSTALLED_W12_BROWSER_PREVIEW_PASS",phase="COMPLETE")

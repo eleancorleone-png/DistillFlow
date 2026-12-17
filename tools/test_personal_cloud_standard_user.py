@@ -101,6 +101,11 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
     workspace_mode = kit_args == ["workspace-preview-024"]
+    if workspace_mode:
+        evidence["phase"] = "ephemeral-windows-profile"
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_USERS, sid):
+            evidence["ephemeral_windows_profile_hive_loaded"] = True
     if kit_args and not baseline_mode and not workspace_mode:
         outer_pin, installer_pin, locked_candidate, pwsh, *required_plan = kit_args
         need(required_plan in ([], ["first-plan-019"]), "UNRECOGNIZED_KIT_WITNESS")
