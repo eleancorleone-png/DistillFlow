@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "prompt_draft_pending: engineering archive fixed, independent C handoff pending",
+  "recommended_next": "DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023：用最新候选完成一次离线套件首用，不发布、不过验收",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,8 +388,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023",
+    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/next-execution-prompt.md",
+    "scope": "one current 022 kit offline install plus selected intent preflight first-use A/B; no permission or release",
+    "fixed_engineering_archive": "a31f397bb7e23b502b6435127fca3b25278ae70d",
+    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
@@ -406,8 +409,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "status": "prompt_draft_pending",
-    "scope": "no next active engineering until independent C and fixed readback",
+    "task_id": "DF6-W14-OFFLINE-KIT-INTENT-FIRST-USE-023",
+    "prompt": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/next-execution-prompt.md",
+    "scope": "one current 022 kit offline install plus selected intent preflight first-use A/B; no permission or release",
+    "fixed_engineering_archive": "a31f397bb7e23b502b6435127fca3b25278ae70d",
+    "continuation": "checkpoints/DF6-W06-INSTALLED-EDIT-INTENT-BINDING-022/continuation-receipt.json",
     "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
