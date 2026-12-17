@@ -1,18 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W14-OFFLINE-KIT-FIRST-PLAN-019",
-  "status": "OFFLINE_KIT_CURRENT_CANDIDATE_FIRST_PLAN_VERIFIED",
+  "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+  "status": "INSTALLED_INTERACTIVE_SYNTHETIC_HANDOFF_REVIEW_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W14-OFFLINE-KIT-FIRST-PLAN-019",
-    "status": "OFFLINE_KIT_CURRENT_CANDIDATE_FIRST_PLAN_VERIFIED",
-    "product_commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
-    "product_branch": "work/w09-handoff-commit-consistency-018",
-    "kit_tooling_commit": "34947ac876100fa2a86abc3b5ae93d0cb9677ca3",
-    "kit_tooling_branch": "work/w14-offline-kit-first-plan-019",
-    "checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
-    "scope": "rebuildable test kit only, same verified inner, synthetic first plan",
+    "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+    "status": "INSTALLED_INTERACTIVE_SYNTHETIC_HANDOFF_REVIEW_VERIFIED",
+    "product_commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+    "product_branch": "work/w12-installed-handoff-review-020",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
+    "scope": "explicit terminal review and at most one public synthetic handoff only",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -20,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-INSTALLED-HANDOFF-REVIEW-020/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020：安装版审阅、取消或明确继续一次合成交接",
+  "recommended_next": "prompt_draft_pending: engineering archive fixed, independent C handoff pending",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -390,11 +388,8 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
-    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/next-execution-prompt.md",
-    "scope": "one explicit installed offline synthetic handoff review interaction through W09 and W12, no real capability",
-    "fixed_engineering_archive": "b8405564fa0facfcbd2b46c30ba281a719734c6e",
-    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/continuation-receipt.json",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
@@ -411,11 +406,8 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
-    "prompt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/next-execution-prompt.md",
-    "scope": "one explicit installed offline synthetic handoff review interaction through W09 and W12, no real capability",
-    "fixed_engineering_archive": "b8405564fa0facfcbd2b46c30ba281a719734c6e",
-    "continuation": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/continuation-receipt.json",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
@@ -569,6 +561,21 @@
     "checkpoint": "checkpoints/DF6-W09-HANDOFF-COMMIT-CONSISTENCY-018/integration-receipt.json",
     "receipt": "checkpoints/DF6-W09-HANDOFF-COMMIT-CONSISTENCY-018/integration-receipt.json",
     "scope": "exact public synthetic W09 own-commit consistency only",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_installed_handoff_review_020": {
+    "task_id": "DF6-W14-OFFLINE-KIT-FIRST-PLAN-019",
+    "status": "OFFLINE_KIT_CURRENT_CANDIDATE_FIRST_PLAN_VERIFIED",
+    "product_commit": "31ac838cacb3a1d3cde8ea256638b0f2bfaa145a",
+    "product_branch": "work/w09-handoff-commit-consistency-018",
+    "kit_tooling_commit": "34947ac876100fa2a86abc3b5ae93d0cb9677ca3",
+    "kit_tooling_branch": "work/w14-offline-kit-first-plan-019",
+    "checkpoint": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W14-OFFLINE-KIT-FIRST-PLAN-019/integration-receipt.json",
+    "scope": "rebuildable test kit only, same verified inner, synthetic first plan",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

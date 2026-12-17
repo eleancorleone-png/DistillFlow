@@ -1,0 +1,265 @@
+{
+  "task_id": "DF6-W12-INSTALLED-HANDOFF-REVIEW-020",
+  "status": "INSTALLED_INTERACTIVE_SYNTHETIC_HANDOFF_REVIEW_VERIFIED",
+  "product_commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+  "product_branch": "work/w12-installed-handoff-review-020",
+  "candidate": {
+    "commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+    "branch": "work/w12-installed-handoff-review-020",
+    "version": "0.17.0",
+    "sha256": "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d",
+    "payload": 67,
+    "bytes": 624039,
+    "release": false
+  },
+  "work": {
+    "base": "34947ac876100fa2a86abc3b5ae93d0cb9677ca3",
+    "scope": "one explicit installed public synthetic review, no real continuation",
+    "actual_reuse": [
+      "W02 current FixtureAuthority and durable local State",
+      "W09 exact preserved staged binding and bounded continuation",
+      "W05 qualified fixture Echo via singular approval",
+      "W12 installed read-only handoff projection to display actual states",
+      "existing verified source launcher; legacy stdin stays DEVNULL"
+    ],
+    "earlier_run": {
+      "run": 49945580254,
+      "windows_regression": "5 cleanup failures from unclosed read-only SQLite test handles",
+      "linux_and_windows_install": "success",
+      "fix": "explicit close in unittest; guide 1-line input, no human identity assurance, confirmation deadline is not total IO time"
+    }
+  },
+  "verification": {
+    "run": 49945783339,
+    "jobs": [
+      153945022512,
+      153945022839,
+      153945022967,
+      153945463264
+    ],
+    "attempt": 1,
+    "windows_pass": 527,
+    "linux_actual_pass": 383,
+    "linux_platform_skip": 144,
+    "linux_nonroot": true,
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup": [],
+    "windows_interactive": {
+      "actual_legacy_verbs_stdin_closed_at_launcher_boundary": 8,
+      "actual_new_process_inputs": [
+        "CANCEL",
+        "EOF",
+        "open_pipe_real_timeout",
+        "generic_yes",
+        "stale",
+        "non_ascii",
+        "oversized",
+        "exact_CRLF_after_display"
+      ],
+      "actual_pipe_confirmation_after_flushed_pending_state": true,
+      "actual_source_drift_denied_before_workspace": true,
+      "bundle_sha256": "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d",
+      "candidate_commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+      "cross_process_authority": false,
+      "durable_setup_writes_observed": true,
+      "formal_acceptance": false,
+      "installed_fixture_internal_counter_and_fault_cases": {
+        "cancel": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "CANCELLED"
+        },
+        "different_retained_pin": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "interactive_output_unwritable": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "postclaim_fault": {
+          "approval_count": 1,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "claim",
+            "stage"
+          ],
+          "route_calls": 1,
+          "status": "HOLD_NO_REPLAY"
+        },
+        "revoked_after_display": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "success": {
+          "approval_count": 1,
+          "endpoint_evaluations": 1,
+          "local_history_phases": [
+            "claim",
+            "result",
+            "stage"
+          ],
+          "route_calls": 1,
+          "status": "FIXTURE_CONTINUED"
+        },
+        "timed_out": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        }
+      },
+      "owner_machine": "not_run",
+      "prerequisites": "DIGEST_VERIFIED_INSTALL_ORDINARY_USER",
+      "release": false,
+      "status": "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS",
+      "system_process_telemetry": "not_measured"
+    },
+    "linux_interactive": {
+      "actual_legacy_verbs_stdin_closed_at_launcher_boundary": 2,
+      "actual_new_process_inputs": [
+        "CANCEL",
+        "EOF",
+        "open_pipe_real_timeout",
+        "generic_yes",
+        "stale",
+        "non_ascii",
+        "oversized",
+        "exact_CRLF_after_display"
+      ],
+      "actual_pipe_confirmation_after_flushed_pending_state": true,
+      "actual_source_drift_denied_before_workspace": true,
+      "bundle_sha256": "9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d",
+      "candidate_commit": "1ab554a65ecdcaccf7cabbeba8e517db70160df2",
+      "cross_process_authority": false,
+      "durable_setup_writes_observed": true,
+      "formal_acceptance": false,
+      "installed_fixture_internal_counter_and_fault_cases": {
+        "cancel": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "CANCELLED"
+        },
+        "different_retained_pin": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "interactive_output_unwritable": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "postclaim_fault": {
+          "approval_count": 1,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "claim",
+            "stage"
+          ],
+          "route_calls": 1,
+          "status": "HOLD_NO_REPLAY"
+        },
+        "revoked_after_display": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        },
+        "success": {
+          "approval_count": 1,
+          "endpoint_evaluations": 1,
+          "local_history_phases": [
+            "claim",
+            "result",
+            "stage"
+          ],
+          "route_calls": 1,
+          "status": "FIXTURE_CONTINUED"
+        },
+        "timed_out": {
+          "approval_count": 0,
+          "endpoint_evaluations": 0,
+          "local_history_phases": [
+            "stage"
+          ],
+          "route_calls": 0,
+          "status": "UNAVAILABLE"
+        }
+      },
+      "owner_machine": "not_run",
+      "prerequisites": "DIGEST_VERIFIED_INSTALL_ORDINARY_USER",
+      "release": false,
+      "status": "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS",
+      "system_process_telemetry": "not_measured"
+    }
+  },
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "formal_W07_acceptance_delta": 0,
+  "stage_seven": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "trend": "018 efficiency 8, 019 7, 020 8; no sustained decline"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
