@@ -93,7 +93,8 @@ def _private_home(root, *, selected=None):
     return home
 
 
-def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinned_data=False):
+def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinned_data=False,
+            first_task=None):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
@@ -110,6 +111,11 @@ def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinn
         suffix.append("--shadow")
     if keep_result:
         suffix.append("--keep-result")
+    if first_task is not None:
+        _need(type(first_task) is tuple and len(first_task) == 2 and half and pinned_data
+              and not (keep_result or shadow) and str(Path.cwd()) == first_task[0]
+              and _pin(first_task[1]))
+        suffix = [str(root), "first-task", *first_task]
     _need(args[1:5] == ["-I", "-B", "-S", "-c"] and args[6:] == suffix)
     bootstrap = args[5]
     env = {k: v for k, v in os.environ.items() if k.upper() in {
@@ -541,7 +547,9 @@ class _ReviewPanel:
         self.phase = "closed"
 
 
-def main(argv, *, installed_root):
+def main(argv, *, installed_root, first_task=None):
+    if first_task is not None and argv != ["--half", "--pinned-data"]:
+        return 2
     review = _review_args(argv)
     if ((not review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
                                     ["--half", "--pinned-data"], ["--research"]))
@@ -554,6 +562,11 @@ def main(argv, *, installed_root):
             panel = _ReviewPanel(read_verified_result(argv[2], installed_root,
                                                       expected_sha256=argv[4]), deadline)
         else:
+            # Check the exact bootstrap routing before the one inherited
+            # initialization write when entering through first-task.
+            if first_task is not None:
+                runner = _runner(installed_root, deadline, half=True, pinned_data=True,
+                                 first_task=first_task)
             home = _private_home(installed_root)
             if argv == ["--research"]:
                 from .workspace_research import ResearchPanel
@@ -563,8 +576,9 @@ def main(argv, *, installed_root):
                 keep = argv == ["--half", "--keep-result"]
                 shadow = argv == ["--half", "--shadow"]
                 pinned = argv == ["--half", "--pinned-data"]
-                runner = _runner(installed_root, deadline, half=True, keep_result=keep,
-                                 shadow=shadow, pinned_data=pinned)
+                if first_task is None:
+                    runner = _runner(installed_root, deadline, half=True, keep_result=keep,
+                                     shadow=shadow, pinned_data=pinned)
                 panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned)
             else:
                 panel = _Panel(home, _runner(installed_root, deadline))

@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.39.0"
+PACKAGE = "distillflow-personal-cloud@0.40.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,8 +265,12 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False, review=None):
-    if review is None:
+def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False, review=None, first_launch_cwd=None):
+    if first_launch_cwd is not None:
+        need(cwd.is_dir() and not list(cwd.iterdir()) and first_launch_cwd.is_dir()
+             and first_launch_cwd != cwd and half and pinned_data and review is None
+             and not any((research, keep, shadow)), "FIRST_TASK_CLEAN_MODE")
+    elif review is None:
         cwd.mkdir()
     else:
         need(cwd.is_dir() and not list(cwd.iterdir()) and not any((half, research, keep, shadow, pinned_data)),
@@ -283,9 +287,11 @@ def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=Fal
     if review is not None:
         file, pin = review
         flags = ["--review-result", "--file", str(file), "--sha256", pin]
-    child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), "workspace", *flags],
+    command = (["first-task", "--workdir", str(cwd)] if first_launch_cwd is not None
+               else ["workspace", *flags])
+    child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), *command],
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, bufsize=0,
-                             stderr=subprocess.DEVNULL, cwd=cwd,
+                             stderr=subprocess.DEVNULL, cwd=first_launch_cwd or cwd,
                              env={k:v for k,v in os.environ.items() if k.upper() in RUNTIME})
     try:
         read = lines(child.stdout)
@@ -592,7 +598,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -639,6 +645,8 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                         import check_personal_cloud_result_view as receiver
                     if resume:
                         import check_personal_cloud_workspace_resume as recovery
+                    if first_task:
+                        import check_personal_cloud_first_task as onboarding
                 finally:
                     sys.path.pop(0)
                 bump = stamp(root/"A"), stamp(root/"B")
@@ -652,6 +660,8 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                     bounded.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 if resume:
                     recovery.verify(sys.modules[__name__], visual, stage, root, modules, report)
+                if first_task:
+                    onboarding.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 need(bump == (stamp(root/"A"), stamp(root/"B")), "BUMP_MODIFIED")
     except Exception:
         if not half and report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
@@ -672,10 +682,10 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]), "WITNESS_ARGUMENTS")
-        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]),
-             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"], ["resume-recovery"]),
-             review_result=sys.argv[5:] in (["review-result"], ["resume-recovery"]), resume=sys.argv[5:] == ["resume-recovery"])
+        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
+             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
+             review_result=sys.argv[5:] in (["review-result"], ["resume-recovery"], ["first-task"]), resume=sys.argv[5:] in (["resume-recovery"], ["first-task"]), first_task=sys.argv[5:] == ["first-task"])
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

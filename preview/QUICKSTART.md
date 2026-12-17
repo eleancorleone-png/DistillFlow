@@ -429,3 +429,14 @@ never touches the original source, and cannot release the result. If
 effects are uncertain, preserve the existing state; do not retry.
 The existing expert command remains unchanged. This does not authenticate
 a person, prove power-loss recovery, or offer Linux recovery.
+
+
+### 固定样例：从任意终端目录启动
+
+在 Windows 普通账户完成安装并运行 `doctor` 后，从当前终端目录直接运行：
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" first-task --workdir "$PrivateEmptyDirectory"
+```
+
+`$PrivateEmptyDirectory` 是你明确选定、已经存在且空的本机私有专用绝对目录，不能是账户资料根、安装目录/上下级、活动项目或检出目录。目录须由当前账户拥有，只有你及可选的系统和本机管理员能访问；命令不会替你改权限、找目录或启动浏览器。路径或权限不符会拒绝，且不会打印路径。有效启动只在该目录下面创建原工作台的一个隔离子目录；仍然需要配对、批准准备和两次分别确认才会产生验证结果。只运行固定公开样例，不读取或修改真实项目，也不自动重跑。Linux 不支持此入口。

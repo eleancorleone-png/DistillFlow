@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -131,6 +131,8 @@ except (OSError, ValueError, TypeError):
               '"guidance":"REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE"}')
     elif action == "fixture-resume-recovery":
         print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}')
+    elif action == "first-task":
+        print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
     elif action == "proposal-review-copy-verify":
         print('{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}',
               file=sys.stderr)
@@ -181,7 +183,7 @@ elif action == "proposal-scope-review":
     from distillflow import proposal_scope_review as selected
     expected = proposal_scope
     args = sys.argv[3:]
-elif action == "workspace":
+elif action in ("workspace", "first-task"):
     from distillflow import workspace_preview as selected
     expected = workspace
     args = sys.argv[3:]
@@ -195,6 +197,24 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
+if action == "first-task":
+    try:
+        if (len(args) != 2 or not re.fullmatch("[0-9a-f]{64}", args[1])
+                or str(Path.cwd()) != args[0]):
+            raise ValueError("workspace selection")
+        helper_spec = spec_from_file_location("_df_first_task_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        with helper._first_directory(args[0], root) as live:
+            if live != args[1] or str(Path.cwd()) != args[0]:
+                raise ValueError("workspace identity")
+            raise SystemExit(selected.main(["--half", "--pinned-data"], installed_root=root,
+                                           first_task=(args[0], args[1])))
+    except (OSError, ValueError, TypeError, AttributeError):
+        print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+        raise SystemExit(2)
 if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
@@ -374,8 +394,181 @@ def _resume_ready(tokens):
         return False
 
 
+def _first_hold():
+    print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+    return 2
+
+
+def _first_directory(raw, root):
+    """Hold and fingerprint the explicit directory; never repair its security."""
+    import ctypes as c
+    from ctypes import wintypes as w
+    from contextlib import contextmanager
+    from hashlib import sha256
+    import stat
+
+    def need(ok):
+        if not ok:
+            raise ValueError("FIRST_TASK_WORKDIR_HOLD")
+
+    @contextmanager
+    def held():
+        need(os.name == "nt" and type(raw) is str and 3 < len(raw) <= 4096 and
+             re.fullmatch(r"[A-Za-z]:\\[^<>:\"|?*\x00-\x1f/]+", raw))
+        path = Path(raw)
+        parts = raw[3:].split("\\")
+        need(all(v and v not in (".", "..") and not v.endswith((" ", "."))
+                 and not Path(v).is_reserved() for v in parts) and str(path) == raw)
+        need(not path.is_relative_to(root) and not root.is_relative_to(path))
+        kernel = c.WinDLL("kernel32", winmode=0x800)
+        adv = c.WinDLL("advapi32", winmode=0x800)
+        shell = c.WinDLL("shell32", winmode=0x800)
+        userenv = c.WinDLL("userenv", winmode=0x800)
+
+        def bind(dll, name, signature, result):
+            fn = getattr(dll, name)
+            fn.argtypes, fn.restype = signature, result
+            return fn
+
+        d, h, p = w.DWORD, w.HANDLE, w.LPVOID
+        pd, pp = c.POINTER(d), c.POINTER(p)
+        close = bind(kernel, "CloseHandle", [h], w.BOOL)
+        free = bind(kernel, "LocalFree", [p], p)
+        drive_type = bind(kernel, "GetDriveTypeW", [w.LPCWSTR], w.UINT)
+        long_name = bind(kernel, "GetLongPathNameW", [w.LPCWSTR, w.LPWSTR, d], d)
+        need(drive_type(path.anchor) == 3)
+        name = c.create_unicode_buffer(32768)
+        need(0 < long_name(raw, name, len(name)) < len(name) and name.value == raw)
+        for ancestor in (path, *path.parents):
+            item = ancestor.lstat()
+            need(stat.S_ISDIR(item.st_mode) and not item.st_file_attributes & 0x400)
+            for marker in (".git", ".distillflow"):
+                try:
+                    (ancestor / marker).lstat()
+                except FileNotFoundError:
+                    continue
+                raise ValueError("FIRST_TASK_WORKDIR_HOLD")
+
+        process = bind(kernel, "GetCurrentProcess", [], h)
+        admin = bind(shell, "IsUserAnAdmin", [], w.BOOL)
+        open_token = bind(adv, "OpenProcessToken", [h, d, c.POINTER(h)], w.BOOL)
+        get_token = bind(adv, "GetTokenInformation", [h, d, p, d, pd], w.BOOL)
+        get_profile = bind(userenv, "GetUserProfileDirectoryW", [h, w.LPWSTR, pd], w.BOOL)
+        valid_sid = bind(adv, "IsValidSid", [p], w.BOOL)
+        sid_len = bind(adv, "GetLengthSid", [p], d)
+        sid_string = bind(adv, "ConvertSidToStringSidW", [p, c.POINTER(w.LPWSTR)], w.BOOL)
+
+        def sid_text(ptr, limit=68):
+            need(ptr and limit >= 8)
+            size = 8 + 4 * c.c_ubyte.from_address(ptr + 1).value
+            need(size <= limit and size <= 68 and valid_sid(ptr) and sid_len(ptr) == size)
+            value = w.LPWSTR()
+            need(sid_string(ptr, c.byref(value)))
+            try:
+                return value.value
+            finally:
+                free(c.cast(value, p))
+
+        token = h()
+        need(not admin() and open_token(process(), 0x0008, c.byref(token)))
+        try:
+            elevation, length = d(), d()
+            need(get_token(token, 20, c.byref(elevation), c.sizeof(elevation), c.byref(length))
+                 and not elevation.value)
+            user = c.create_string_buffer(256)
+            need(get_token(token, 1, user, len(user), c.byref(length)))
+            own_sid = sid_text(c.cast(user, pp)[0])
+            profile_size = d(len(name))
+            need(get_profile(token, name, c.byref(profile_size)) and path != Path(name.value))
+        finally:
+            close(token)
+
+        create = bind(kernel, "CreateFileW", [w.LPCWSTR, d, d, p, d, d, h], h)
+        final_name = bind(kernel, "GetFinalPathNameByHandleW", [h, w.LPWSTR, d, d], d)
+
+        class Info(c.Structure):
+            _fields_ = [("attrs", d), ("created", w.FILETIME), ("accessed", w.FILETIME),
+                        ("written", w.FILETIME), ("volume", d), ("size_hi", d), ("size_lo", d),
+                        ("links", d), ("index_hi", d), ("index_lo", d)]
+
+        info = bind(kernel, "GetFileInformationByHandle", [h, c.POINTER(Info)], w.BOOL)
+        security = bind(adv, "GetSecurityInfo", [h, d, d, pp, pp, pp, pp, pp], d)
+        valid_acl = bind(adv, "IsValidAcl", [p], w.BOOL)
+        get_ace = bind(adv, "GetAce", [p, d, pp], w.BOOL)
+        handle = create(raw, 0x00020080, 3, None, 3, 0x02200000, None)
+        need(handle not in (None, h(-1).value))
+        try:
+            before = Info()
+            need(info(handle, c.byref(before)) and before.attrs & 16
+                 and not before.attrs & 0x400 and before.volume and (before.index_hi or before.index_lo))
+            need(0 < final_name(handle, name, len(name), 0) < len(name)
+                 and name.value == "\\\\?\\" + raw)
+            owner, acl, sd = p(), p(), p()
+            result = security(handle, 1, 5, c.byref(owner), None, c.byref(acl), None, c.byref(sd))
+            try:
+                need(result == 0 and sd.value and acl.value and owner.value
+                     and sid_text(owner.value) == own_sid and valid_acl(acl))
+                acl_size = c.c_ushort.from_address(acl.value + 2).value
+                count = c.c_ushort.from_address(acl.value + 4).value
+                need(8 <= acl_size <= 4096 and 1 <= count <= 32)
+                own_full = False
+                for ix in range(count):
+                    ace = p()
+                    need(get_ace(acl, ix, c.byref(ace)) and ace.value and
+                         acl.value + 8 <= ace.value <= acl.value + acl_size - 16)
+                    flags = (c.c_ubyte * 2).from_address(ace.value)
+                    size = c.c_ushort.from_address(ace.value + 2).value
+                    need(flags[0] == 0 and 16 <= size <= acl.value + acl_size - ace.value)
+                    who = sid_text(ace.value + 8, size - 8)
+                    need(who in (own_sid, "S-1-5-18", "S-1-5-32-544"))
+                    mask = d.from_address(ace.value + 4).value
+                    own_full |= who == own_sid and not flags[1] & 8 and (
+                        mask & 0x001f01ff == 0x001f01ff or bool(mask & 0x10000000))
+                need(own_full)
+                acl_hash = sha256(c.string_at(acl.value, acl_size)).hexdigest()
+            finally:
+                if sd.value:
+                    free(sd)
+            with os.scandir(path) as entries:
+                need(next(entries, None) is None)
+            after = Info()
+            need(info(handle, c.byref(after)) and
+                 (before.volume, before.index_hi, before.index_lo, before.attrs) ==
+                 (after.volume, after.index_hi, after.index_lo, after.attrs))
+            yield sha256(json.dumps([raw, own_sid, after.volume, after.index_hi, after.index_lo,
+                                     after.created.dwHighDateTime, after.created.dwLowDateTime,
+                                     acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
+        finally:
+            close(handle)
+
+    return held()
+
+
+def _first_launch(raw):
+    if (not _first_arguments(raw) or os.name != "nt" or sys.version_info < (3, 11)
+            or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+        return _first_hold()
+    root = Path(__file__).resolve().parent.parent
+    child_env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+    try:
+        with _first_directory(raw[2], root) as pin:
+            return subprocess.run(
+                [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
+                 "first-task", raw[2], pin], cwd=raw[2], stdin=subprocess.DEVNULL,
+                env=child_env, check=False).returncode
+    except (OSError, ValueError, TypeError, AttributeError):
+        return _first_hold()
+
+
+def _first_arguments(raw):
+    return (len(raw) == 3 and raw[:2] == ["first-task", "--workdir"]
+            and bool(raw[2]) and not raw[2].startswith("-"))
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["first-task"]:
+        return _first_launch(raw)
     resume_recovery = raw[:1] == ["fixture-resume-recovery"]
     if resume_recovery and not (os.name == "nt" and sys.version_info >= (3, 11)
             and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
@@ -458,6 +651,9 @@ def main(argv=None):
     factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
+    first = verbs.add_parser("first-task", allow_abbrev=False,
+                             help="start the fixed task in an explicitly chosen private directory")
+    first.add_argument("--workdir", required=True)
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
     pane.add_argument("--review-result", action="store_true", help="read a pinned public half result in the Windows workspace")

@@ -108,12 +108,17 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None, receiver=None):
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None, receiver=None, first_launch_cwd=None):
     label = ("PINNED_DATA_" if bounded else "SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
     data = report["pinned_data"] if bounded else report["shadow"] if shadow else report["handoff"] if keep else report["half"]
     report["phase"] = label + "PAIR"
-    with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow, pinned_data=bounded is not None) as (child, url, code):
+    with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow, pinned_data=bounded is not None,
+                      first_launch_cwd=first_launch_cwd) as (child, url, code):
         (home,) = cwd.glob("df24-*")
+        if first_launch_cwd is not None:
+            ui.need(set(cwd.iterdir()) == {home}, "FIRST_TASK_SELECTED_ROOT")
+            data["initial_isolation_directory_only_in_selected_root"] = True
+            data["observed_initial_entries"] = sorted(p.name for p in home.iterdir())
         source = home / "source"
         work = home / "work"
         preview = home / "evidence/preview.json"
@@ -130,12 +135,17 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
                 and not source.exists() and not work.exists() and not preview.exists(),
                 "HALF_BEFORE_SNAPSHOT")
         _empty(ui, home)
+        if first_launch_cwd is not None:
+            data["pre_snapshot_no_source_work_preview_or_transaction"] = True
         report["phase"] = label + "SNAPSHOT"
         driver.click("approve", "批准本地快照")
         manifest, edit, receipt = _prepared(ui, home, modules)
         frozen = ui.stamp(source), ui.stamp(work)
         ui.need(not preview.exists(), "HALF_EARLY_PREVIEW")
         _empty(ui, home)
+        if first_launch_cwd is not None:
+            data["snapshot_only_after_explicit_approval"] = True
+            data["observed_approved_entries"] = sorted(p.name for p in home.iterdir())
         report["phase"] = label + "PREVIEW"
         driver.click("preview", "核对并预览")
         txid = driver.text("#txid")

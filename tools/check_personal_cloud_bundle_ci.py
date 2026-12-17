@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.39.0"
+LABEL = "distillflow-personal-cloud@0.40.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -204,7 +204,7 @@ finally:
                       "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
                      sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
-    if panel_check == "46":
+    if panel_check in ("46", "47"):
         refuse_recover = subprocess.run([sys.executable, "-I", "-B", "-S",
                          installed / "preview" / "launch.py", "fixture-resume-recovery",
                          "--root", cwd, "--transaction-id", "0" * 32, "--intent-sha256", "0" * 64],
@@ -213,8 +213,8 @@ finally:
              and json.loads(refuse_recover.stdout or refuse_recover.stderr)["status"] == "HOLD"
              and not list(cwd.iterdir()), "Linux installed 046 recovery was not refused")
         print(json.dumps({"status":"LINUX_INSTALLED_RESUME_REFUSED_046",
-                          "nonroot":not os.geteuid(), "no_file_created":True}, sort_keys=True))
-    if panel_check in ("1", "29", "32", "40", "43", "44", "46"):
+                          "nonroot":os.geteuid() != 0, "no_file_created":True}, sort_keys=True))
+    if panel_check in ("1", "29", "32", "40", "43", "44", "46", "47"):
         need("workspace" in help_result.stdout and "distillflow/workspace_preview.py" in bodies,
              "installed workspace entry is missing")
         launcher = str(installed / "preview" / "launch.py")
@@ -235,16 +235,28 @@ finally:
     if seen:
         raise AssertionError("launcher attempted a forbidden operation")
 """
-        modes = ([], ["--half"]) if panel_check in ("29", "32", "40", "43", "44", "46") else ([],)
-        if panel_check in ("32", "40", "43", "44", "46"):
+        modes = ([], ["--half"]) if panel_check in ("29", "32", "40", "43", "44", "46", "47") else ([],)
+        if panel_check in ("32", "40", "43", "44", "46", "47"):
             modes += (["--research"],)
-        if panel_check in ("40", "43", "44", "46"):
+        if panel_check in ("40", "43", "44", "46", "47"):
             modes += (["--half", "--shadow"],)
-        if panel_check in ("43", "44", "46"):
+        if panel_check in ("43", "44", "46", "47"):
             modes += (["--half", "--pinned-data"],)
-        if panel_check in ("44", "46"):
+        if panel_check in ("44", "46", "47"):
             modes += (["--review-result", "--file", str(cwd / "synthetic-result-absent.json"),
                        "--sha256", "0"*64],)
+        if panel_check == "47":
+            for prefix in ([], ["-c", audit]):
+                first = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher,
+                                        "first-task", "--workdir", str(cwd)],
+                                       cwd=cwd, env={}, stdin=subprocess.DEVNULL, timeout=15,
+                                       capture_output=True)
+                need(first.returncode == 2 and not first.stdout and
+                     first.stderr.strip() == b"FIRST_TASK_WORKDIR_HOLD" and not list(cwd.iterdir()),
+                     "Linux installed first task launched or changed directory")
+            print(json.dumps({"status":"LINUX_INSTALLED_FIRST_TASK_REFUSED_047",
+                              "nonroot":os.geteuid() != 0, "observed_bind_or_spawn":0,
+                              "no_file_created":True}, sort_keys=True))
         for mode in modes:
             for prefix in ([], ["-c", audit]):
                 proc = subprocess.run([sys.executable, "-I", "-B", "-S", *prefix, launcher, "workspace", *mode],
