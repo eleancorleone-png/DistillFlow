@@ -130,8 +130,9 @@ def _operation(source):
     return op, pin, scope
 
 
-def _context(data, source, pin, approval):
-    ir = _intent()
+def _context(data, source, pin, approval, *, ir=None):
+    if ir is None:
+        ir = _intent()
     # Only preparation correlation. No W04 dispatch, attempt or cost.
     return dict(
         profile="DF-W08-CONTEXT/1", task_utf8=TASK_BYTES.decode("utf-8"),

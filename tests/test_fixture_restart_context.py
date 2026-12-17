@@ -163,3 +163,37 @@ class RestartContext(unittest.TestCase):
         with patch.object(pc, "canonical", side_effect=substitute):
             self.assertIsNone(r.prepare(token, operation=r.operation))
         self.assertEqual(changed, [True])
+
+    def test_composition_substitution_is_not_delivered(self):
+        r = self.bind()
+        assemble = pc._context
+
+        def extra_field(result):
+            result["extra"] = "fixture-extra"
+
+        def prepare_as_sent(result):
+            result["preparation"]["dispatched"] = 0  # False is not an integer on the wire.
+
+        cases = (
+            extra_field,
+            lambda result: result["context"].update(published_note="old note"),
+            lambda result: result.update(task_utf8="different task"),
+            lambda result: result["intent"]["protected_spans"].clear(),
+            lambda result: result["source"]["span"].__setitem__(1, 22),
+            lambda result: result["preparation"].update(approval_ref=999),
+            prepare_as_sent,
+        )
+        for corrupt in cases:
+            with self.subTest(corrupt=corrupt):
+                def bad(*args, **kwargs):
+                    result = assemble(*args, **kwargs)
+                    corrupt(result)
+                    return result
+
+                token = self.approve(r)
+                with patch.object(pc, "_context", side_effect=bad) as observed:
+                    self.assertIsNone(r.prepare(token, operation=r.operation))
+                    observed.assert_called_once()
+                self.assertNotIn(token, self.policy._tickets)
+        # In-place edits to the assembled provenance don't taint the binding.
+        self.assertIsInstance(r.prepare(self.approve(r), operation=r.operation), bytes)
