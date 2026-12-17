@@ -286,6 +286,16 @@ python -I -B -S <安装目录>/preview/launch.py proposal-scope-review --source 
 
 结果只写到本地标准输出，不改输入、不创建输出文件、不执行代码、不发送，不认证来源，也不是测试、安全评估或应用许可。遇到 `HOLD` 请核查已有信息，不自动重试。不要在共享终端展示内容；此入口依赖你控制的稳定本地暂存，不是同权限竞态隔离。
 
+### Windows：经当次确认保留隔离审阅件
+
+仅用本人有权读取的公开非敏感合成输入，先核安装包。把两份文件放在独立输入目录，选已有可信私有父目录下一个**尚不存在**且不在输入、原项目、安装区或检出区下的新输出目录。不能用候选内容指定路径。Linux 只保留上一节静态审阅，不开放此写入。
+
+```text
+python -I -B -S <安装目录>/preview/launch.py proposal-review-copy --source <原件绝对路径> --source-sha256 <原件SHA256> --proposal <候选绝对路径> --proposal-sha256 <候选SHA256> --target example.py --symbol example_function --output <新私有目录绝对路径>
+```
+
+先读本次差异、位置和摘要；仅同意时，在 60 秒内输入当次 `challenge` 的完整值，不加引号。空行、旧确认和预填不通过。报告 `REVIEW_COPY_SAVED` 后，另存实际文件 SHA-256。可以在另一进程用 `Get-FileHash -Algorithm SHA256 -LiteralPath <审阅件>` 和该值比对；JSON 的 `proposed_utf8_b64` 解码后再与 `proposed_sha256` 比对。不要保存为可执行脚本，不交给应用/执行入口。此审阅件不认证来源、不证明正确或安全，也不是应用许可。若输出丢失或报告 UNKNOWN，保留现场，不重试、不覆盖。
+
 ## 6. Windows/Linux：用安装 SDK 只读查看一个已选合成交接
 
 这是已安装 Python SDK 的入口，不是命令行命令，没有 GUI 或实际任务执行。先按前文从独立记录核验归档 SHA-256，再使用安装目录中的 `distillflow`。在已有的公开合成会话中，可信调用方应在 W09 `stage()` 成功时直接留存其返回的 `stage_sha256`，与当时选择的主体、项目和任务一起保存。不要从待检查的记录、数据库或其导出重新生成这个值。该值不是凭据，不能代替现行 W02 读权限，不能授予跨项目访问。

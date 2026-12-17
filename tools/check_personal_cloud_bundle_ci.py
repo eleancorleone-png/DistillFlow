@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.33.0"
+LABEL = "distillflow-personal-cloud@0.34.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -59,7 +59,7 @@ def checked_bodies(raw, pin):
     required = {
         "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py",
         "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
-        "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/selected_preview.py", "distillflow/proposal_scope_review.py", "distillflow/handoff_review_cli.py",
+        "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/selected_preview.py", "distillflow/proposal_scope_review.py", "distillflow/proposal_review_copy.py", "distillflow/handoff_review_cli.py",
         "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/task_reuse.py", "distillflow/workspace.py",
         "distillflow/workspace_preview.py", "distillflow/workspace_half.py", "distillflow/task_result_handoff.py", "distillflow/workspace_research.py",
         "preview/launch.py", "distillflow/personal_prepare_cli.py",
@@ -132,6 +132,12 @@ def linux_proof(root):
     need(not scope.stderr and json.loads(scope.stdout)["status"] == "INSTALLED_PROPOSAL_SCOPE_REVIEW_038",
          "installed Linux proposal-scope review did not pass")
     print(scope.stdout, end="")
+    copy = run_python(TOOLS / "check_personal_cloud_proposal_review_copy.py",
+                      (installed / "preview" / "launch.py", root / "proposal-copy-039"),
+                      cwd=cwd, isolated=True, capture=True)
+    need(not copy.stderr and json.loads(copy.stdout)["status"] == "LINUX_REVIEW_COPY_REFUSED_039",
+         "installed Linux review-copy write refusal did not pass")
+    print(copy.stdout, end="")
     # Exact isolated Linux launch, then an independently audited replay.
     # The marker and source path are synthetic, not an authorized database.
     marker = root / "linux-followup"

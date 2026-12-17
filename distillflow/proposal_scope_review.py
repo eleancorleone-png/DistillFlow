@@ -37,7 +37,7 @@ def _options(argv):
     return picked
 
 
-def _inspect(source, proposal, target, symbol):
+def _inspect_exact(source, proposal, target, symbol):
     require(type(source) is bytes and 0 < len(source) <= _SOURCE_LIMIT
             and type(proposal) is bytes and 0 < len(proposal) <= _PROPOSAL_LIMIT,
             "INPUT_LENGTH")
@@ -49,7 +49,7 @@ def _inspect(source, proposal, target, symbol):
             and source[old_end:] == changed[new_end:], "EXACT_RANGE")
     diff = _display_diff(source, changed, target)
     require(len(diff.encode("utf-8")) <= _DIFF_LIMIT, "DISPLAY_LIMIT")
-    return dict(status="STATIC_SCOPE_MATCH", target=target, symbol=symbol,
+    return changed, dict(status="STATIC_SCOPE_MATCH", target=target, symbol=symbol,
                 source_sha256=digest(source), proposal_sha256=digest(proposal),
                 proposed_sha256=digest(changed), range=dict(start=at, before_end=old_end,
                                                              after_end=new_end),
@@ -57,13 +57,16 @@ def _inspect(source, proposal, target, symbol):
                 authorized_dispatch=False, release=False, formal_acceptance=False)
 
 
+def _inspect(source, proposal, target, symbol):
+    return _inspect_exact(source, proposal, target, symbol)[1]
+
+
 def _identity(st):
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_nlink
 
 
-def _run(argv, root):
+def _read_pair(picked, root):
     require(root is not None, "INSTALLED_ONLY")
-    picked = _options(argv)
     source, proposal = (_stage(picked[key], Path(root)) for key in ("--source", "--proposal"))
     require(source.suffix.lower() == ".py" and proposal.suffix.lower() == ".json", "TYPE")
     a, b = source.lstat(), proposal.lstat()
@@ -74,11 +77,24 @@ def _run(argv, root):
     require(digest(before) == picked["--source-sha256"], "SOURCE_PIN")
     reply = _read_stable(proposal, _PROPOSAL_LIMIT, before=b)
     require(digest(reply) == picked["--proposal-sha256"], "PROPOSAL_PIN")
-    result = _inspect(before, reply, picked["--target"], picked["--symbol"])
     for path, initial in ((source, a), (proposal, b)):
         staging._path_components(path, directory=False)
         require(_identity(path.lstat()) == _identity(initial), "FILE_CHANGED")
+    return (source, proposal), (_identity(a), _identity(b)), before, reply
+
+
+def _run(argv, root):
+    picked = _options(argv)
+    paths, identities, before, reply = _read_pair(picked, root)
+    result = _inspect(before, reply, picked["--target"], picked["--symbol"])
+    _check_pair_identity(paths, identities)
     return result
+
+
+def _check_pair_identity(paths, identities):
+    for path, identity in zip(paths, identities):
+        staging._path_components(path, directory=False)
+        require(_identity(path.lstat()) == identity, "FILE_CHANGED")
 
 
 def main(argv=None, *, installed_root=None):

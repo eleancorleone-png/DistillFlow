@@ -35,6 +35,7 @@ fixture = "distillflow/personal_fixture_cli.py"
 handoff_review = "distillflow/handoff_review_cli.py"
 task_result = "distillflow/task_result_handoff.py"
 proposal_scope = "distillflow/proposal_scope_review.py"
+proposal_copy = "distillflow/proposal_review_copy.py"
 workspace = "distillflow/workspace_preview.py"
 rt_review = "distillflow/personal_rt_coverage_cli.py"
 rt_assessor = "distillflow/personal_rt_coverage.py"
@@ -84,7 +85,7 @@ def verify_source():
         raise ValueError("unknown source provenance")
     pins = record.get("blobs")
     docs = {launcher, "preview/QUICKSTART.md"}
-    modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, proposal_scope, workspace, rt_review, rt_assessor,
+    modules = {init, preview, prepare, selection, fixture, handoff_review, task_result, proposal_scope, proposal_copy, workspace, rt_review, rt_assessor,
                "distillflow/workspace_half.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
@@ -121,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "workspace") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -167,6 +168,10 @@ elif action == "task-result-review":
     from distillflow import task_result_handoff as selected
     expected = task_result
     args = sys.argv[3:]
+elif action == "proposal-review-copy":
+    from distillflow import proposal_review_copy as selected
+    expected = proposal_copy
+    args = sys.argv[3:]
 elif action == "proposal-scope-review":
     from distillflow import proposal_scope_review as selected
     expected = proposal_scope
@@ -185,7 +190,7 @@ else:
     args = [action, *sys.argv[3:]]
 if Path(selected.__file__).resolve() != root / expected:
     raise SystemExit("Unexpected packaged DistillFlow module location")
-if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "workspace", "select-preview"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Internal narrowing only: an existing directory can never stand in
 # for fresh execution. The outer trial CLI retains its idempotent behavior.
@@ -353,6 +358,23 @@ def main(argv=None):
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
+    copy_review = raw[:1] == ["proposal-review-copy"]
+    if copy_review:
+        tokens = raw[1:]
+        if (os.name != "nt" or sys.version_info < (3, 11)
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+                or len(tokens) != 14 or tokens[::2].count("--output") != 1):
+            return _scope_review_hold()
+        i = tokens[::2].index("--output") * 2
+        try:
+            output = Path(_absolute_path(tokens[i + 1]))
+            if (tokens[i + 1].startswith("-") or not re.fullmatch("[a-zA-Z]:", output.drive)
+                    or output == output.parent or str(output) != tokens[i + 1].replace("/", "\\")):
+                return _scope_review_hold()
+        except (argparse.ArgumentTypeError, ValueError):
+            return _scope_review_hold()
+        if not _scope_review_ready(tokens[:i] + tokens[i + 2:]):
+            return _scope_review_hold()
     scope_review = raw[:1] == ["proposal-scope-review"]
     if scope_review and not (_scope_review_ready(raw[1:]) and sys.version_info >= (3, 11)
             and (os.name == "nt" or sys.platform.startswith("linux"))
@@ -390,6 +412,10 @@ def main(argv=None):
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
     result.add_argument("--sha256", action=_AdviceValueOnce, type=_pin)
+    copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
+                            help="confirm a private non-executable review copy on Windows")
+    for flag in (*_SCOPE_FLAGS, "--output"):
+        copy.add_argument(flag, required=True, action=_AdviceValueOnce)
     scope = verbs.add_parser("proposal-scope-review", allow_abbrev=False, help="review one local Python proposal without execution")
     for flag in _SCOPE_FLAGS:
         scope.add_argument(flag, required=True, action=_AdviceValueOnce)
@@ -537,14 +563,14 @@ def main(argv=None):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=None if args.action == "workspace" else root,
-            stdin=None if args.action == "handoff-review" or followup or is_selected else subprocess.DEVNULL,
+            stdin=None if args.action == "handoff-review" or followup or is_selected or copy_review else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode
     except (OSError, ValueError):
         if args.action == "doctor":
             return _doctor_hold("OFFLINE_LAUNCH_FAILED", "CHECK_SUPPORTED_PYTHON_AND_VERIFIED_INSTALL")
-        if scope_review:
+        if scope_review or copy_review:
             return _scope_review_hold()
         print(json.dumps({"status": "HOLD", "error": "OFFLINE_LAUNCH_FAILED"}), file=sys.stderr)
         return 2
