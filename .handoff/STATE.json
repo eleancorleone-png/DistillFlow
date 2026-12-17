@@ -1231,9 +1231,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/integration-receipt.json",
+    "task_id": "DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/continuation-receipt.json",
+    "product_base": "fa3ebe90027285af5691504006766a4dc72deb03",
+    "tool_branch": "work/w06-pinned-workspace-interruption-resume-046",
+    "scope": "one opt-in pinned 043 fixed interrupted APPLYING isolated-copy recovery with independent current confirmation; no rerun, automatic restore, wider phase, or 041 reopen",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1258,9 +1262,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/integration-receipt.json",
+    "task_id": "DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-PROPOSAL-REVIEW-COPY-VERIFY-045/continuation-receipt.json",
+    "product_base": "fa3ebe90027285af5691504006766a4dc72deb03",
+    "tool_branch": "work/w06-pinned-workspace-interruption-resume-046",
+    "scope": "one opt-in pinned 043 fixed interrupted APPLYING isolated-copy recovery with independent current confirmation; no rerun, automatic restore, wider phase, or 041 reopen",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
