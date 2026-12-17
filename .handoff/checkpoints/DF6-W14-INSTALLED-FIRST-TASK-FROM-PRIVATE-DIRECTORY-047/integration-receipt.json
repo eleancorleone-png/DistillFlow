@@ -1,0 +1,78 @@
+{
+  "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+  "status": "INSTALLED_FIXED_FIRST_TASK_PRIVATE_DIRECTORY_VERIFIED",
+  "product_commit": "0cbdc3c75fd313bdb10bb5f76fe35a19818408da",
+  "receipt": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047/integration-receipt.json",
+  "scope": "installed Windows ordinary user launches a fixed public sample into one explicit empty owned private directory without changing caller cwd; no arbitrary task, new authority, or release",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "branch": "work/w14-installed-first-task-private-directory-047",
+  "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+  "reviewed_execution_prompt": "a6f706ee33dd096607a8f66647cb4ed0c11a653c",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.40.0",
+    "sha256": "deccf1db839c0647d9eda20b285cc1c77714e9bdebc3d9cdd0f8344ae348cfac",
+    "bytes": 894324,
+    "files": 82,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50120480241,
+    "windows_install": 154541861987,
+    "windows_regression": {
+      "job": 154541039772,
+      "pass": 660
+    },
+    "linux_install": 154541039511,
+    "linux_regression": {
+      "job": 154541040156,
+      "pass": 507,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result_read": 154549936492,
+    "first_failed_run": 50119835927,
+    "installed_first_task": {
+      "explicit_private_directory": true,
+      "caller_directory_unchanged": true,
+      "pair_and_two_confirmations": true,
+      "startup_refusal_cases": 12,
+      "early_writes": "protected child including local SQLite/SHM/WAL as in old workspace; no snapshot or transaction",
+      "fresh_read_only_status": true,
+      "release": false
+    },
+    "linux_first_task": false,
+    "linux_046_refusal_nonroot_label_corrected": true,
+    "same_candidate_043_044_045_046": true
+  },
+  "independent_A": {
+    "verdict": "PASS fixed synthetic installed scope / CONTINUE",
+    "scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "clause_B_triggered": false
+  },
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0,
+  "new_paid_resources": false,
+  "original_pc_used": false
+}
