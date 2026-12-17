@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [windows-2022, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
+    timeout-minutes: 13
     steps:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -45,6 +45,12 @@ jobs:
           assert sha(installer) == "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3"
           assert len(product) == 796816 and sha(product) == expected
           assert os.name == "nt" or os.geteuid() != 0
+          if os.name == "nt":
+              dest = pathlib.Path(os.environ["RUNNER_TEMP"]) / "approved-036-remote.zip"
+              with dest.open("xb") as stream:
+                  stream.write(data)
+              print(json.dumps({"status":"FIXED_PUBLIC_RAW_KIT_BYTES_VERIFIED","delivery_commit":ref,"outer_sha256":sha(data),"outer_bytes":len(data),"checkout":False,"rebuild":False}))
+              raise SystemExit(0)
           with tempfile.TemporaryDirectory(prefix="df036-remote-") as d:
               path = pathlib.Path(d).resolve()
               work = path / "private"
@@ -62,3 +68,40 @@ jobs:
               assert doctor["status"] == "INSTALLED_SOURCE_CONSISTENT" and doctor["scope"] == "INSTALLED_SOURCE_RECORD_ONLY"
           print(json.dumps({"status":"FIXED_PUBLIC_RAW_KIT_INSTALLED_AND_DOCTOR_PASS","delivery_commit":ref,"outer_sha256":sha(data),"inner_sha256":expected,"outer_bytes":len(data),"checkout":False,"rebuild":False,"windows_disposable_standard_user_proven_here":False,"task_run_here":False,"formal_acceptance":False}))
           PY
+      - name: Use the verified download as a disposable ordinary Windows user
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = Join-Path $env:RUNNER_TEMP 'df036-remote-witness'
+          New-Item -ItemType Directory -Path $base | Out-Null
+          $files = @{
+            'test_personal_cloud_standard_user.ps1' = 'b83dc4c4acfb6e46c8420fd7f8b9a1284885dc2f'
+            'test_personal_cloud_standard_user.py' = '0b74ed2562db1a96ab4fe4d459611e8b067ed033'
+            'check_personal_cloud_install_kit.ps1' = '8e6d6ee07618426a592f638cd77d926ee753bcf7'
+            'check_personal_cloud_workspace_preview.py' = '8667934fdc822b7f5ceba898c64b44874078348f'
+            'check_personal_cloud_workspace_half.py' = 'ea87187854e1921cefa868dd1cea4c327b1daa53'
+            'check_personal_cloud_half_transaction.py' = '463151f93317fb3ea4d90d8970904eaeefb27c77'
+            'check_personal_cloud_result_handoff.py' = '3671f8ced4e1071a241775dc130a44b05292d3a0'
+          }
+          foreach ($name in $files.Keys) {
+            $file = Join-Path $base $name
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/36388bd376ca567066f8837a061c1a68df7aca85/tools/$name" -MaximumRedirection 0 -OutFile $file
+            $id = (& git hash-object --no-filters $file).Trim()
+            if ($LASTEXITCODE -ne 0 -or $id -cne $files[$name]) { throw 'Unexpected witness bytes' }
+          }
+          $harness = Join-Path $base 'test_personal_cloud_standard_user.ps1'
+          $content = [IO.File]::ReadAllText($harness)
+          $old = "refs/heads/work/w14-checkout-free-candidate-first-result-036"
+          if ([regex]::Matches($content,[regex]::Escape($old)).Count -ne 1) { throw 'Unexpected branch guard' }
+          [IO.File]::WriteAllText($harness,$content.Replace($old,"refs/heads/work/w14-approved-kit-download-036"),[Text.UTF8Encoding]::new($false))
+          $empty = Join-Path $base 'recipient'
+          New-Item -ItemType Directory -Path $empty | Out-Null
+          Set-Location -LiteralPath $empty
+          [Environment]::CurrentDirectory = $empty
+          $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+          $zip = Join-Path $env:RUNNER_TEMP 'approved-036-remote.zip'
+          & $harness -InstallKit -PrebuiltKit $zip -FormerProductionCheckout (Join-Path $env:RUNNER_TEMP 'df036-source') -ExpectedBundleSha256 '1f4f4693fb886b47f9e221bd622c356657e9b00178dee66ca1cb945cac5f915b' -ExpectedKitSha256 '428d3572091ead3f8fa5e65dd0a4fbcc249fd8401711597d92573fe90112d005' -ExpectedInstallerSha256 '68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3' -KitCandidateCommit 'b898165a4e5dff57dbfadcb7b02375e7522072b8' -PythonExe $pythonExe
+          if (!$?) { throw 'Remote ordinary-user validation failed' }
