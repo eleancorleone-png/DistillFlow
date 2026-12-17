@@ -23,7 +23,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "027 已验证固定隔离终态；依 C 独立选择下一项实质工程，未回读前不启动。",
+  "recommended_next": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028：仅确定无效果且另行批准时，验证一次固定合成替代，不恢复旧批准。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,11 +388,12 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "one material authorized V1 goal based on actual dependency; no automatic repeated fixture hardening",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
+    "prompt": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/next-execution-prompt.md",
+    "scope": "one opt-in fixed synthetic handoff alternate after verified no effect and fresh separate approval; no runtime rights",
+    "fixed_engineering_archive": "330be2f95db8b0869acb09a19d06d65532bbaa71",
+    "continuation": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -408,11 +409,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "scope": "one material authorized V1 goal based on actual dependency; no automatic repeated fixture hardening",
-    "new_runtime_authority": false,
-    "automatic_transition": false
+    "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
+    "prompt": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/next-execution-prompt.md",
+    "scope": "one opt-in fixed synthetic handoff alternate after verified no effect and fresh separate approval; no runtime rights",
+    "fixed_engineering_archive": "330be2f95db8b0869acb09a19d06d65532bbaa71",
+    "continuation": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/continuation-receipt.json",
+    "new_runtime_authority": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
