@@ -1231,9 +1231,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/integration-receipt.json",
+    "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/continuation-receipt.json",
+    "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+    "tool_branch": "work/w14-installed-first-task-private-directory-047",
+    "scope": "first-task installed Windows fixed public fixture in explicitly chosen existing private empty workdir; no runtime or dependency broadening; retain actual 043–046",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -1258,9 +1262,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/integration-receipt.json",
+    "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/continuation-receipt.json",
+    "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+    "tool_branch": "work/w14-installed-first-task-private-directory-047",
+    "scope": "first-task installed Windows fixed public fixture in explicitly chosen existing private empty workdir; no runtime or dependency broadening; retain actual 043–046",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

@@ -33,7 +33,7 @@
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json"
   },
-  "recommended_next": "046 已验证固定同事务新进程恢复，047 独立拟稿；修正未来 Linux 证据布尔标签，勿改写 046 原日志。041 未重开。",
+  "recommended_next": "047 已独立复审：仅做普通用户安装后的明确私有目录首次任务，保留配对与两个当次确认。041 不重开。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -398,9 +398,13 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/integration-receipt.json",
+    "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/continuation-receipt.json",
+    "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+    "tool_branch": "work/w14-installed-first-task-private-directory-047",
+    "scope": "first-task installed Windows fixed public fixture in explicitly chosen existing private empty workdir; no runtime or dependency broadening; retain actual 043–046",
     "new_runtime_authority": false,
     "automatic_transition": false
   },
@@ -418,9 +422,13 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": null,
-    "status": "prompt_draft_pending",
-    "authority_source": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/integration-receipt.json",
+    "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/continuation-receipt.json",
+    "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+    "tool_branch": "work/w14-installed-first-task-private-directory-047",
+    "scope": "first-task installed Windows fixed public fixture in explicitly chosen existing private empty workdir; no runtime or dependency broadening; retain actual 043–046",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

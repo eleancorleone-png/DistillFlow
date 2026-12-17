@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-W14-INSTALLED-FIRST-TASK-FROM-PRIVATE-DIRECTORY-047",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_SYNTHETIC_INTEGRATION",
+  "execution_prompt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W06-PINNED-WORKSPACE-INTERRUPTION-RESUME-046/continuation-receipt.json",
+  "product_base": "a7ca5e70cbd68ba9db60e79c09333de9f2680602",
+  "tool_branch": "work/w14-installed-first-task-private-directory-047",
+  "scope": "first-task installed Windows fixed public fixture in explicitly chosen existing private empty workdir; no runtime or dependency broadening; retain actual 043–046",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "standalone_archive": "34fc0532a1f576e6c2cf88a7f2814db487d19ffd",
+  "reviewed": true,
+  "implementation_started": false,
+  "formal_acceptance_delta": 0
+}
