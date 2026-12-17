@@ -195,7 +195,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
             trial_reason = json.loads(required_trial.stdout)["reason"]
         except (TypeError, KeyError, ValueError):
             trial_reason = ""
-        if isinstance(trial_reason, str) and re.fullmatch(r"[A-Z_]{4,80}", trial_reason):
+        if isinstance(trial_reason, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{3,79}", trial_reason):
             evidence["public_half_dependency_failure_category"] = trial_reason
     evidence["public_half_dependency_trial"] = reply(
         required_trial, "PUBLIC_HALF_DEPENDENCY_TRIAL", "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS")

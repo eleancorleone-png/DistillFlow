@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
+import traceback
 import runpy
 import subprocess
 import sys
@@ -434,10 +436,31 @@ def _selected_prior_advice(stage, launcher, root, place, originals, transactions
                  "PRIOR_REFUSAL_UNSAFE_OR_ECHOED")
         return reply
 
+    def fixture_snapshot(directory):
+        # The dangling-junction refusal must not make the witness itself
+        # follow a reparse point. Record its entry, not the target directory.
+        result = {}
+        pending = [directory]
+        while pending:
+            parent = pending.pop()
+            for child in parent.iterdir():
+                meta = child.lstat()
+                name = child.relative_to(directory).as_posix()
+                if getattr(meta, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                    result[name] = ("reparse", os.readlink(child), meta.st_mtime_ns)
+                elif stat.S_ISDIR(meta.st_mode):
+                    result[name] = None
+                    pending.append(child)
+                elif stat.S_ISREG(meta.st_mode):
+                    result[name] = (child.read_bytes(), meta.st_mtime_ns)
+                else:
+                    raise RuntimeError("PRIOR_WITNESS_UNKNOWN_FILE_KIND")
+        return result
+
     def compare(label, av, *, expected="hold", action="fixture-plan", busy=None):
         # The old native lock is temporarily unopened to compare snapshots;
         # while locked its handle deliberately denies even reads to others.
-        baseline = snapshot(root)
+        baseline = fixture_snapshot(root)
         rc = 2 if expected == "hold" else 0
         with ExitStack() as obstruction:
             if busy is not None:
@@ -462,7 +485,7 @@ def _selected_prior_advice(stage, launcher, root, place, originals, transactions
                 need(all(item.call_count == 0 for item in forbidden), "PRIOR_CALLED_EFFECT_ENTRYPOINT")
                 if expected != "hold":
                     need(same == actual, "PRIOR_DIRECT_AND_LAUNCHER_DISAGREED")
-        need(snapshot(root) == baseline, "PRIOR_MUTATED_FIXTURE_OR_TRANSACTION")
+        need(fixture_snapshot(root) == baseline, "PRIOR_MUTATED_FIXTURE_OR_TRANSACTION")
         if expected == "hold":
             counts["refused"].append(label)
         elif expected == "ordinary":
@@ -616,9 +639,21 @@ def main(installed, scratch, commit, bundle_pin):
 if __name__ == "__main__":
     try:
         value = main(*sys.argv[1:])
-    except (OSError, TypeError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
-        detail = exc.args[0] if isinstance(exc, RuntimeError) and exc.args else None
-        reason = detail if isinstance(detail, str) and re.fullmatch(r"[A-Z_]{4,80}", detail) else "WITNESS_UNAVAILABLE"
+    except Exception as exc:
+        detail = exc.args[0] if type(exc) is RuntimeError and exc.args else None
+        if isinstance(detail, str) and re.fullmatch(r"[A-Z][A-Z_0-9]{3,79}", detail):
+            reason = detail
+        else:
+            category = {
+                FileNotFoundError: "FILE_NOT_FOUND", PermissionError: "PERMISSION",
+                OSError: "OS", TypeError: "TYPE", KeyError: "KEY", ValueError: "VALUE",
+                NameError: "NAME", AttributeError: "ATTRIBUTE", subprocess.TimeoutExpired: "TIMEOUT",
+            }.get(type(exc), "OTHER")
+            # Line number only from the test-owned stack frame. Never emit
+            # file paths, caught values, environment data or tracebacks.
+            line = next((frame.lineno for frame in reversed(traceback.extract_tb(exc.__traceback__))
+                         if frame.filename == __file__), 0)
+            reason = f"WITNESS_{category}_LINE_{line}"
         print(json.dumps({"status": "HOLD", "reason": reason}, sort_keys=True))
         raise SystemExit(2)
     print(json.dumps(value, sort_keys=True))
