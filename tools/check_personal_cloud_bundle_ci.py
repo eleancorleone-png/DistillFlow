@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.40.0"
+LABEL = "distillflow-personal-cloud@0.41.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -333,6 +333,17 @@ finally:
          observed["candidate_commit"] == os.environ["GITHUB_SHA"] and
          observed["bundle_sha256"] == pin and observed["linux_nonroot"] is True,
          "Linux installed restart-context proof failed")
+    if os.getenv("DISTILLFLOW_RECOVERY_048") == "1":
+        try:
+            recovery_048 = run_python(TOOLS / "check_personal_cloud_suspension_recovery_048.py",
+                                      (installed, root / "suspension-048"), cwd=cwd,
+                                      isolated=True, capture=True)
+        except subprocess.CalledProcessError as exc:
+            safe = re.search(r"(?m)^RuntimeError: (RECOVERY_048_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(safe[1] if safe else "RECOVERY_048_UNCLASSIFIED") from None
+        need(not recovery_048.stderr and json.loads(recovery_048.stdout)["status"] ==
+             "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048", "installed Linux 048 recovery failed")
+        print(recovery_048.stdout, end="")
     handoff = run_python(TOOLS / "check_personal_cloud_w09.py",
                          (installed, root, os.environ["GITHUB_SHA"], pin),
                          cwd=root, isolated=True, capture=True)

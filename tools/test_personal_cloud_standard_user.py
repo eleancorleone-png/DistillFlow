@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.40.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.41.0"
 
 
 def need(ok, code):
@@ -463,6 +463,16 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         proposal_copy, "INSTALLED_PROPOSAL_REVIEW_COPY", "INSTALLED_PROPOSAL_REVIEW_COPY_039")
     need(evidence["proposal_review_copy"]["receiver_045"]["status"] ==
          "INSTALLED_PROPOSAL_REVIEW_COPY_VERIFY_PASS_045", "INSTALLED_PROPOSAL_COPY_RECEIVER_NOT_VERIFIED")
+    suspension_tool = inputs / "tools" / "check_personal_cloud_suspension_recovery_048.py"
+    if suspension_tool.is_file():
+        evidence["phase"] = "installed-restricted-suspension-recovery-048"
+        proof = python(suspension_tool, installed, scratch / "suspension-048", cwd=scratch)
+        if proof.returncode != 0:
+            safe = re.search(r"(?m)^RuntimeError: (RECOVERY_048_[A-Z_0-9]{3,75})$", proof.stderr)
+            evidence["suspension_recovery_048_failure"] = safe[1] if safe else "RECOVERY_048_UNCLASSIFIED"
+        evidence["suspension_recovery_048"] = reply(
+            proof, "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_048",
+            "INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048")
     evidence["phase"] = "installed-interactive-handoff-review"
     handoff_review = python(inputs / "tools" / "check_personal_cloud_handoff_review.py",
                             installed, scratch, commit, pin, cwd=scratch)

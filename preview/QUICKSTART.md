@@ -440,3 +440,21 @@ py -3 -I -B -S "$Bundle\preview\launch.py" first-task --workdir "$PrivateEmptyDi
 ```
 
 `$PrivateEmptyDirectory` 是你明确选定、已经存在且空的本机私有专用绝对目录，不能是账户资料根、安装目录/上下级、活动项目或检出目录。目录须由当前账户拥有，只有你及可选的系统和本机管理员能访问；命令不会替你改权限、找目录或启动浏览器。路径或权限不符会拒绝，且不会打印路径。有效启动只在该目录下面创建原工作台的一个隔离子目录；仍然需要配对、批准准备和两次分别确认才会产生验证结果。只运行固定公开样例，不读取或修改真实项目，也不自动重跑。Linux 不支持此入口。
+
+
+## Recover one fixed paused handoff in this session
+
+Run the installed launcher with `handoff-restore-preview --workdir ABSOLUTE_DIRECTORY`.
+Choose an existing empty private directory, not a checkout, project, or part of the
+installation. On Windows use an ordinary user and a directory owned by that user
+with access limited to that user and optionally SYSTEM or Administrators. On
+Linux use a non-root user and an owned local mode-0700 directory.
+
+The command initializes the public sample in `fixture.sqlite`. After you enter
+the fresh recovery confirmation it creates a separate `recovered.sqlite`
+without replacing the first database. It reads the original task and the saved
+pause point from the restricted copy. This is a recovered snapshot, not a live
+handoff; it cannot dispatch, resume, or grant writer access. After the command
+exits the file remains local, but DistillFlow does not recover its live read
+authorization from disk. It is not an export or an encrypted file. Declining
+leaves the initialized sample without the recovered copy.

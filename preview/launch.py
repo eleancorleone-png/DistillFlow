@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -133,6 +133,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","restored":false,"release":false}')
     elif action == "first-task":
         print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+    elif action == "handoff-restore-preview":
+        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "proposal-review-copy-verify":
         print('{"status":"HOLD","execution":"NOT_RUN","authorized_dispatch":false,"release":false}',
               file=sys.stderr)
@@ -187,7 +189,7 @@ elif action in ("workspace", "first-task"):
     from distillflow import workspace_preview as selected
     expected = workspace
     args = sys.argv[3:]
-elif action == "handoff-review":
+elif action in ("handoff-review", "handoff-restore-preview"):
     from distillflow import handoff_review_cli as selected
     expected = handoff_review
     args = sys.argv[3:]
@@ -214,6 +216,26 @@ if action == "first-task":
                                            first_task=(args[0], args[1])))
     except (OSError, ValueError, TypeError, AttributeError):
         print("FIRST_TASK_WORKDIR_HOLD", file=sys.stderr)
+        raise SystemExit(2)
+if action == "handoff-restore-preview":
+    try:
+        if len(args) != 2 or not re.fullmatch("[0-9a-f]{64}", args[1]):
+            raise ValueError("recovery scope")
+        helper_spec = spec_from_file_location("_df_restore_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        with helper._recovery_directory(args[0], root) as live:
+            if live != args[1] or str(Path.cwd()) != args[0]:
+                raise ValueError("recovery scope")
+            def recheck_recovery_scope():
+                with helper._recovery_directory(args[0], root, expected_entries=("fixture.sqlite",)) as current:
+                    return current == live and str(Path.cwd()) == args[0]
+            raise SystemExit(selected.restore_main(args[0], installed_root=root,
+                                                  recheck=recheck_recovery_scope))
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
         raise SystemExit(2)
 if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
@@ -399,7 +421,7 @@ def _first_hold():
     return 2
 
 
-def _first_directory(raw, root):
+def _first_directory(raw, root, *, expected_entries=()):
     """Hold and fingerprint the explicit directory; never repair its security."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -530,7 +552,7 @@ def _first_directory(raw, root):
                 if sd.value:
                     free(sd)
             with os.scandir(path) as entries:
-                need(next(entries, None) is None)
+                need({entry.name for entry in entries} == set(expected_entries))
             after = Info()
             need(info(handle, c.byref(after)) and
                  (before.volume, before.index_hi, before.index_lo, before.attrs) ==
@@ -542,6 +564,58 @@ def _first_directory(raw, root):
             close(handle)
 
     return held()
+
+
+def _recovery_directory(raw, root, *, expected_entries=()):
+    if os.name == "nt":
+        return _first_directory(raw, root, expected_entries=expected_entries)
+    from contextlib import contextmanager
+    from hashlib import sha256
+    import stat
+
+    @contextmanager
+    def held():
+        path = Path(raw)
+        if (not sys.platform.startswith("linux") or os.geteuid() == 0
+                or not path.is_absolute() or path.anchor != "/" or str(path) != raw
+                or ".." in path.parts or path in (Path("/"), Path.home())
+                or path.is_relative_to(root) or root.is_relative_to(path)):
+            raise ValueError("recovery workspace")
+        for ancestor in (path, *path.parents):
+            if not stat.S_ISDIR(ancestor.lstat().st_mode):
+                raise ValueError("recovery workspace")
+            for marker in (".git", ".distillflow"):
+                if os.path.lexists(ancestor / marker):
+                    raise ValueError("recovery workspace")
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            st = os.fstat(fd)
+            if (st.st_uid != os.geteuid() or stat.S_IMODE(st.st_mode) != 0o700
+                    or not os.path.samestat(st, path.lstat())
+                    or set(os.listdir(fd)) != set(expected_entries)):
+                raise ValueError("recovery workspace")
+            yield sha256(json.dumps([raw, st.st_dev, st.st_ino, st.st_uid,
+                                     stat.S_IMODE(st.st_mode)]).encode()).hexdigest()
+        finally:
+            os.close(fd)
+    return held()
+
+
+def _recovery_launch(raw):
+    try:
+        if (len(raw) != 3 or raw[1] != "--workdir" or sys.version_info < (3, 11)
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("recovery arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        with _recovery_directory(raw[2], root) as pin:
+            return subprocess.run(
+                [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root),
+                 "handoff-restore-preview", raw[2], pin], cwd=raw[2],
+                stdin=None, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('{"status":"HOLD","reason":"RECOVERY_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false}')
+        return 2
 
 
 def _first_launch(raw):
@@ -567,6 +641,8 @@ def _first_arguments(raw):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["handoff-restore-preview"]:
+        return _recovery_launch(raw)
     if raw[:1] == ["first-task"]:
         return _first_launch(raw)
     resume_recovery = raw[:1] == ["fixture-resume-recovery"]
@@ -651,6 +727,9 @@ def main(argv=None):
     factory = _FixtureAdviceParser if redact_advice or review_input or edit_intent_input else argparse.ArgumentParser
     parser = factory(description=__doc__, allow_abbrev=False)
     verbs = parser.add_subparsers(dest="action", required=True)
+    restore = verbs.add_parser("handoff-restore-preview", allow_abbrev=False,
+                               help="recover a restricted copy of one fixed paused sample")
+    restore.add_argument("--workdir", required=True)
     first = verbs.add_parser("first-task", allow_abbrev=False,
                              help="start the fixed task in an explicitly chosen private directory")
     first.add_argument("--workdir", required=True)

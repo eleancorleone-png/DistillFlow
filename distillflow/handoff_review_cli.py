@@ -13,10 +13,11 @@ from threading import Thread
 import time
 
 from . import fixture_handoff as handoff
+from . import recovery
 from .channels import AdapterCapability, Qualification, RouteApproval, RouteRequest, SyntheticEndpoint, SyntheticRoute
 from .contracts import Command
 from .personal_rt_coverage_cli import _linux_local_paths, _local_stage_path, _path_components
-from .state import FixtureAuthority, Session, State, digest
+from .state import FixtureAuthority, Session, State, canonical, digest
 from .workspace import SelectedHandoff, read_workspace_summary
 
 
@@ -267,3 +268,183 @@ def main(argv=None, *, installed_root=None):
         # change any retained fixture state, or imply successful delivery.
         return 2
     return 0 if out["status"] in ("FIXTURE_CONTINUED", "CANCELLED") else 2
+
+
+_RESTORE_SOURCE = "fixture.sqlite"
+_RESTORE_COPY = "recovered.sqlite"
+_RESTORE_STAGE = f"w09-fixture:{_TASK}:stage"
+_RESTORE_BASE = dict(dispatch=False, release=False, execution_eligible=False,
+                     synthetic_only=True)
+
+
+def _restore_need(condition):
+    if not condition:
+        raise ValueError("recovery scope unavailable")
+
+
+def _restore_target(work, target):
+    _path_components(work, directory=True)
+    _restore_need(target == work / _RESTORE_COPY
+                  and {p.name for p in work.iterdir()} == {_RESTORE_SOURCE})
+
+
+def _restore_file_pin(path):
+    _path_components(path, directory=False)
+    before = path.lstat()
+    with path.open("rb") as handle:
+        _restore_need(os.path.samestat(before, os.fstat(handle.fileno())))
+        raw = handle.read(1024 * 1024 + 1)
+    after = path.lstat()
+    identity = lambda st: (st.st_dev, st.st_ino, st.st_size,
+                           st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
+    _restore_need(0 < before.st_size == len(raw) <= 1024 * 1024
+                  and identity(before) == identity(after))
+    return identity(after), digest(raw)
+
+
+def _restore_categories(artifact, history, stage_pin, actor, epoch):
+    _restore_need(artifact == [dict(
+        type="artifact", id=_ARTIFACT, digest=digest(handoff.PUBLIC_SAMPLE),
+        bytes_hex=handoff.PUBLIC_SAMPLE.hex(), content_type="text/plain",
+        source="fixture-public", retention_class="synthetic_local_only",
+        acl_revision=epoch)] and len(history) == 1)
+    row = history[0]
+    _restore_need(set(row) == {"type", "id", "body"} and row["type"] == "record"
+                  and row["id"] == _RESTORE_STAGE and digest(canonical(row["body"])) == stage_pin
+                  and row["body"].get("project_id") == actor.project_id
+                  and row["body"].get("task_id") == _TASK)
+
+
+def _restore_checkpoint(package, actor, stage_pin, creation_epoch):
+    categories = package["categories"]
+    _restore_need(set(categories) == {"user_data", "history", "memory", "configuration"}
+                  and categories["memory"] == categories["configuration"] == []
+                  and package["manifest"]["project_id"] == actor.project_id
+                  and package["manifest"]["project_revision"] == 2)
+    _restore_categories(categories["user_data"], categories["history"], stage_pin, actor,
+                        creation_epoch)
+    commands = package["commands"]
+    _restore_need(len(commands) == 2 and [c["id"] for c in commands] == [_ARTIFACT, _RESTORE_STAGE])
+    for revision, command in enumerate(commands, 1):
+        _restore_need(command["principal"] == actor.principal_id
+                      and command["result"] == dict(
+                          revision=revision, authorization="synthetic_fixture_only",
+                          evidence_ref=command["id"]))
+
+
+def _restore_work(raw, installed_root):
+    work = _local_stage_path(raw)
+    root = Path(installed_root).resolve(strict=True)
+    _path_components(work, directory=True)
+    _restore_need(str(work) == raw and str(Path.cwd()) == raw
+                  and work != work.parent and work != Path.home()
+                  and not work.is_relative_to(root) and not root.is_relative_to(work)
+                  and not any(os.path.lexists(p / name) for p in (work, *work.parents)
+                              for name in (".git", ".distillflow"))
+                  and not any(work.iterdir()))
+    if sys.platform.startswith("linux"):
+        _linux_local_paths((work,))
+        meta = work.lstat()
+        _restore_need(os.geteuid() != 0 and meta.st_uid == os.geteuid()
+                      and stat.S_IMODE(meta.st_mode) == 0o700)
+    else:
+        _restore_need(os.name == "nt")
+    return work
+
+
+def _run_restore(work, *, recheck=lambda: True, emit=_emit, read=_read_line):
+    oracle = FixtureAuthority()
+    actor = Session("fixture-owner", "fixture-w09")
+    source, target = work / _RESTORE_SOURCE, work / _RESTORE_COPY
+    _restore_need(not any(work.iterdir()))
+    oracle.set_grant(actor, read=True, write=True, backup=True)
+    creation_epoch = oracle.acl_revision
+    src = _adapter("fixture-src", "fixture-alpha")
+    dst = _adapter("fixture-dst", "fixture-beta")
+    with closing(State(source, oracle, create=True)) as initial:
+        initial.create_project(actor)
+        initial.submit(actor, Command("1", _ARTIFACT, actor.principal_id, actor.project_id,
+                        str(initial.revision(actor)), "put_artifact",
+                        dict(id=_ARTIFACT, bytes_hex=handoff.PUBLIC_SAMPLE.hex(),
+                             content_type="text/plain", source="fixture-public",
+                             retention_class="synthetic_local_only")))
+        staged = handoff.stage(initial, actor, task_id=_TASK, source_artifact=_ARTIFACT,
+                               source_sha256=digest(handoff.PUBLIC_SAMPLE), source=src,
+                               destination=dst)
+        stage_pin = staged["stage_sha256"]
+        selection = SelectedHandoff(_TASK, stage_pin)
+        suspended = {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}
+        _restore_need(_progress(initial, actor, selection) == suspended)
+        oracle.set_grant(actor, read=True, backup=True)
+        package = initial.backup_project(actor)
+    _restore_checkpoint(package, actor, stage_pin, creation_epoch)
+    _restore_target(work, target)
+    source_pin = _restore_file_pin(source)
+    work_identity = work.lstat()
+    backup_pin = digest(canonical(package))
+    preview = recovery.preview_backup(package, oracle, actor, expected_digest=backup_pin)
+    _restore_need(preview.decision.state == "read_only_pending_reconciliation")
+    epoch = oracle.acl_revision
+    public = dict(_RESTORE_BASE, task=_TASK, task_original=handoff.PUBLIC_SAMPLE.decode("ascii"),
+                  stage_sha256=stage_pin, backup_sha256=backup_pin,
+                  source_role=_RESTORE_SOURCE, recovery_role=_RESTORE_COPY,
+                  snapshot_status="SUSPENDED_HISTORY_ONLY")
+    deadline = _now() + _INPUT_SECONDS
+    binding = digest(canonical(["DF.048.RESTRICTED_RECOVERY", backup_pin, stage_pin,
+                                actor.project_id, str(target), work_identity.st_dev,
+                                work_identity.st_ino, source_pin, epoch, deadline,
+                                _fresh_challenge()]))
+    confirm = "CONFIRM RESTRICTED_RECOVERY " + binding
+    emit(dict(public, status="CONFIRM", confirm=confirm, timeout_seconds=_INPUT_SECONDS,
+              cancel="CANCEL"))
+    try:
+        reply = read(deadline - _now())
+    except (OSError, ValueError, TimeoutError):
+        reply = None
+    if (type(reply) is not bytes or not hmac.compare_digest(reply, confirm.encode("ascii"))
+            or _now() >= deadline):
+        return dict(_RESTORE_BASE, status="HOLD", reason="NOT_CONFIRMED")
+
+    attempted = False
+    try:
+        with oracle._lock:
+            _restore_target(work, target)
+            _restore_need(os.path.samestat(work_identity, work.lstat())
+                          and _restore_file_pin(source) == source_pin
+                          and oracle.acl_revision == epoch
+                          and oracle.permits(actor, "read") and oracle.permits(actor, "backup")
+                          and not any(oracle.permits(actor, action)
+                                      for action in ("write", "execute", "egress", "export")))
+            with closing(_reopen(source, oracle)) as current:
+                _restore_need(_progress(current, actor, selection) == suspended)
+            _restore_need(_restore_file_pin(source) == source_pin
+                          and digest(canonical(package)) == backup_pin and _now() < deadline)
+            _restore_target(work, target)
+            _restore_need(recheck() and _now() < deadline)
+            attempted = True
+            recovery.restore_backup(package, oracle, actor, target, expected_digest=backup_pin)
+            _restore_need(not os.path.samestat(source.lstat(), target.lstat())
+                          and _restore_file_pin(source) == source_pin)
+            with closing(State(target, oracle, restricted=True)) as view:
+                _restore_need(view.read_artifact(actor, _ARTIFACT) == handoff.PUBLIC_SAMPLE)
+                _restore_categories(view.read_category(actor, "user_data"),
+                                    view.read_category(actor, "history"), stage_pin, actor,
+                                    creation_epoch)
+                _restore_need(view.read_category(actor, "configuration") ==
+                              view.read_category(actor, "memory") == [])
+    except (Exception, KeyboardInterrupt):
+        return dict(_RESTORE_BASE, status="UNKNOWN" if attempted else "HOLD",
+                    reason="RECOVERY_UNCONFIRMED" if attempted else "RECOVERY_UNAVAILABLE")
+    return dict(public, status="RECOVERED_SNAPSHOT")
+
+
+def restore_main(raw, *, installed_root, recheck):
+    try:
+        result = _run_restore(_restore_work(raw, installed_root), recheck=recheck)
+    except (Exception, KeyboardInterrupt):
+        result = dict(_RESTORE_BASE, status="HOLD", reason="RECOVERY_UNAVAILABLE")
+    try:
+        _emit(result)
+    except (OSError, ValueError):
+        return 2
+    return 0 if result["status"] == "RECOVERED_SNAPSHOT" else 2
