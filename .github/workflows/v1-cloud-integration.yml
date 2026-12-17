@@ -1,7 +1,7 @@
 name: Cloud V1 candidate integration
 on:
   push:
-    branches: [work/w13-selected-prior-fixture-advice-017]
+    branches: [work/w09-handoff-commit-consistency-018]
     paths: ['distillflow/**', 'tests/**', 'tools/**', 'preview/**', '.github/workflows/v1-cloud-integration.yml']
 permissions: {}
 jobs:
@@ -121,6 +121,12 @@ jobs:
           git show "$baseline" > "$path"
           test "$(git hash-object "$path")" = b62da780e286b759b108491f0b82c09da2884358
           printf 'DISTILLFLOW_W09_REPAIR_BASELINE=%s\n' "$path" >> "$GITHUB_ENV"
+          state_baseline='efc84de44a318dab599604f74bc90b146e7fc723:distillflow/state.py'
+          test "$(git rev-parse "$state_baseline")" = 9d4aeaaceb446ecdb3053a43c0d383ea8f798d43
+          state_path="$RUNNER_TEMP/df-w09-old/w09_baseline_state_017.py"
+          git show "$state_baseline" > "$state_path"
+          test "$(git hash-object "$state_path")" = 9d4aeaaceb446ecdb3053a43c0d383ea8f798d43
+          printf 'DISTILLFLOW_W09_COMMIT_BASELINE=%s\n' "$state_path" >> "$GITHUB_ENV"
       - name: Install identical candidate from verified archive
         id: install
         run: python -B -S tools/check_personal_cloud_bundle_ci.py linux
@@ -162,6 +168,12 @@ jobs:
           git show "$baseline" > "$path"
           test "$(git hash-object "$path")" = b62da780e286b759b108491f0b82c09da2884358
           printf 'DISTILLFLOW_W09_REPAIR_BASELINE=%s\n' "$path" >> "$GITHUB_ENV"
+          state_baseline='efc84de44a318dab599604f74bc90b146e7fc723:distillflow/state.py'
+          test "$(git rev-parse "$state_baseline")" = 9d4aeaaceb446ecdb3053a43c0d383ea8f798d43
+          state_path="$RUNNER_TEMP/df-w09-old/w09_baseline_state_017.py"
+          git show "$state_baseline" > "$state_path"
+          test "$(git hash-object "$state_path")" = 9d4aeaaceb446ecdb3053a43c0d383ea8f798d43
+          printf 'DISTILLFLOW_W09_COMMIT_BASELINE=%s\n' "$state_path" >> "$GITHUB_ENV"
       - name: Real installation and launch as disposable standard user
         shell: pwsh
         env:

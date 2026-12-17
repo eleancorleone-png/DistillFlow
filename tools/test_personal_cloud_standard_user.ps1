@@ -140,6 +140,11 @@ try {
             throw 'Historical W09 baseline must be a regular file.'
         }
         Copy-Item -LiteralPath $baseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_fixture_handoff.py')
+        $commitBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_COMMIT_BASELINE
+        if ($commitBaseline.PSIsContainer -or ($commitBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Historical W09 command comparison baseline must be a regular file.'
+        }
+        Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
         $phase = 'build-pin-matched-bundle'
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'

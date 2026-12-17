@@ -204,7 +204,8 @@ class W09SyntheticHandoff(unittest.TestCase):
         self.assertEqual(observed, {"status":"SUSPENDED", "synthetic_only":True, "release":False})
         self.assertEqual((self.db.revision(self.actor), self.db._db.total_changes), before)
         self.assertEqual(len(trace), 2)
-        self.assertIn("SELECT id, body FROM record WHERE project=", trace[0])
+        self.assertIn("LEFT JOIN record AS r", trace[0])
+        self.assertIn("LEFT JOIN command AS c", trace[0])
         self.assertTrue(all(f"w09-fixture:{self.task}:{phase}" in trace[0]
                             for phase in ("stage", "claim", "result")))
         self.assertIn("SELECT digest,bytes FROM artifact WHERE project=", trace[1])
@@ -233,7 +234,7 @@ class W09SyntheticHandoff(unittest.TestCase):
         staged = self.suspend()
         with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_STAGE_BINDING$"):
             status(self.db, foreign, **self.args(staged))
-        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_BOUNDARY$"):
+        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_STAGE_BINDING$"):
             status(self.db, self.other, **self.args(staged))
         with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_STAGE_BINDING$"):
             status(self.db, self.actor, task_id=self.task, expected_stage_sha256="0"*64)
@@ -263,7 +264,6 @@ class W09SyntheticHandoff(unittest.TestCase):
                          {"schema_version": "1", "revision": revision})
 
     def test_workspace_masks_wrong_result_stage_and_invalid_source_storage_type(self):
-        from distillflow.state import canonical
         from distillflow.workspace import SelectedHandoff, read_workspace_summary
 
         staged = self.suspend()
@@ -272,22 +272,20 @@ class W09SyntheticHandoff(unittest.TestCase):
             "status": "UNAVAILABLE", "next_step": "NONE", "synthetic_only": True}}
         result = self.run_fixture(staged)
         self.assertEqual(result["status"], "FIXTURE_CONTINUED")
-        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
-                           (canonical(dict(result, stage_sha256="0" * 64)), self.actor.project_id,
-                            "history", f"w09-fixture:{self.task}:result"))
+        self._bind_test_result(dict(result, stage_sha256="0" * 64))
+        with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_RESULT_BINDING$"):
+            status(self.db, self.actor, **self.args(staged))
         self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
         variants = [dict(result, result_sha256="0" * 64), dict(result, route_receipt="invalid")]
         for key in ("source_sha256", "result_sha256", "route_receipt", "source_model", "destination_model"):
             variants.append({k: v for k, v in result.items() if k != key})
         for invalid_result in variants:
             with self.subTest(invalid_result=invalid_result):
-                self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
-                                   (canonical(invalid_result), self.actor.project_id,
-                                    "history", f"w09-fixture:{self.task}:result"))
+                self._bind_test_result(invalid_result)
+                with self.assertRaisesRegex(HandoffDenied, "^FIXTURE_RESULT_BINDING$"):
+                    status(self.db, self.actor, **self.args(staged))
                 self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
-        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category=? AND id=?",
-                           (canonical(result), self.actor.project_id,
-                            "history", f"w09-fixture:{self.task}:result"))
+        self._bind_test_result(result)
         self.db._db.execute("UPDATE artifact SET bytes=? WHERE project=? AND id=?",
                            ("not a BLOB", self.actor.project_id, "fixture-artifact"))
         self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection), expected)
@@ -308,3 +306,75 @@ class W09SyntheticHandoff(unittest.TestCase):
             broken.assert_not_called()
             with self.assertRaisesRegex(StateError, "^fixture_engineering_error$"):
                 read_workspace_summary(self.db, self.actor, selected_handoff=selection)
+    def _bind_test_result(self, body):
+        # Fixture tamper with coherent W02 receipt, to exercise original W09
+        # semantics instead of seeing the new commit-consistency refusal first.
+        import json
+        from distillflow.state import canonical
+
+        key = f"w09-fixture:{self.task}:result"
+        scope = self.actor.project_id, self.actor.principal_id, key
+        receipt, = self.db._db.execute(
+            "SELECT result FROM command WHERE project=? AND principal=? AND id=?", scope).fetchone()
+        self.db._db.execute("UPDATE record SET body=? WHERE project=? AND category='history' AND id=?",
+                           (canonical(body), self.actor.project_id, key))
+        bound = {"kind": "put_record", "payload": {"category": "history", "id": key, "body": body},
+                 "expected_revision": str(json.loads(receipt)["revision"] - 1)}
+        self.db._db.execute("UPDATE command SET request_hash=? WHERE project=? AND principal=? AND id=?",
+                           (digest(canonical(bound)), *scope))
+
+    def test_workspace_never_projects_history_only_or_command_only_as_success(self):
+        from distillflow.workspace import SelectedHandoff, read_workspace_summary
+
+        staged = self.suspend()
+        # Gaps occupied by legitimate unrelated commits are supported.
+        self.put("fixture-intervening-artifact", b"public synthetic extra")
+        self.assertEqual(self.run_fixture(staged)["status"], "FIXTURE_CONTINUED")
+        selection = SelectedHandoff(**self.args(staged))
+        self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection)
+                         ["handoff_progress"]["status"], "FIXTURE_CONTINUED")
+        result_id = f"w09-fixture:{self.task}:result"
+        scope = self.actor.project_id, self.actor.principal_id, result_id
+        entries = self.db._db.execute(
+            "SELECT request_hash,result FROM command WHERE project=? AND principal=? AND id=?",
+            scope).fetchone()
+        self.db._db.execute("DELETE FROM command WHERE project=? AND principal=? AND id=?", scope)
+        with patch.object(State, "read_artifact", autospec=True) as source, patch.object(
+                SyntheticEndpoint, "_evaluate", autospec=True) as evaluator:
+            for missing in ("command", "history"):
+                with self.subTest(missing=missing):
+                    if missing == "history":
+                        self.db._db.execute("INSERT INTO command VALUES(?,?,?,?,?)", (*scope, *entries))
+                        self.db._db.execute("DELETE FROM record WHERE project=? AND category='history' AND id=?",
+                                           (self.actor.project_id, result_id))
+                    with self.assertRaisesRegex(StateError, "^invalid_w09_history_record$"):
+                        status(self.db, self.actor, **self.args(staged))
+                    self.assertEqual(read_workspace_summary(self.db, self.actor, selected_handoff=selection),
+                                     {"schema_version": "1", "handoff_progress": {
+                                         "status": "UNAVAILABLE", "next_step": "NONE", "synthetic_only": True}})
+                    with self.assertRaisesRegex(StateError, "^invalid_w09_history_record$"):
+                        self.run_fixture(staged)
+            source.assert_not_called()
+            evaluator.assert_not_called()
+
+    def test_own_stage_receipt_must_be_canonical_exact_and_positive_int(self):
+        import json
+        from distillflow.state import canonical
+
+        staged = self.suspend()
+        key = f"w09-fixture:{self.task}:stage"
+        scope = self.actor.project_id, self.actor.principal_id, key
+        exact, = self.db._db.execute("SELECT result FROM command WHERE project=? AND principal=? AND id=?",
+                                    scope).fetchone()
+        r = json.loads(exact)
+        bad = (canonical(dict(r, revision=True)), canonical(dict(r, revision=0)),
+               canonical(dict(r, authorization="not_fixture")), canonical(dict(r, evidence_ref="different")),
+               canonical(dict(r, extra=True)), b" " + exact, exact.decode("ascii"))
+        with patch.object(State, "read_artifact", autospec=True) as source:
+            for value in bad:
+                with self.subTest(value=value):
+                    self.db._db.execute("UPDATE command SET result=? WHERE project=? AND principal=? AND id=?",
+                                       (value, *scope))
+                    with self.assertRaisesRegex(StateError, "^invalid_w09_history_record$"):
+                        status(self.db, self.actor, **self.args(staged))
+            source.assert_not_called()

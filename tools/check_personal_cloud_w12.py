@@ -4,6 +4,7 @@ Only synthetic fixture records are used. The SQLite authorizer/trace intercept
 only this call on the harness-owned database. It is not product policy or a
 claim about SQL, persistent permissions, or telemetry outside this fixture.
 """
+from collections import Counter
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -95,6 +96,7 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
     stage_labels = {"SUSPENDED":"VIEW_ONLY", "HOLD_NO_REPLAY":"CHECK_MANUALLY",
                     "FIXTURE_CONTINUED":"NO_ACTION", "UNAVAILABLE":"NONE"}
     all_record = {("record", k) for k in ("project", "category", "id", "body")}
+    command_columns = {("command", k) for k in ("project", "principal", "id", "request_hash", "result")}
     all_source = {("artifact", k) for k in ("project", "id", "digest", "bytes")}
     sample = b"Goal: Continue the synthetic handoff.\n"
     title = "fixture-private-source-015"
@@ -126,10 +128,12 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
         con = core._db
         before = freeze(core)
         queried, sql = [], []
-        allow = (all_record if task is not None else set()) | (all_source if with_source else set())
+        allow = (all_record | command_columns if task is not None else set()) | (all_source if with_source else set())
 
         def authorize(op, table, column, source, trigger):
             if op == sqlite3.SQLITE_SELECT:
+                return sqlite3.SQLITE_OK
+            if op == sqlite3.SQLITE_FUNCTION and task is not None and column == "length" and not trigger:
                 return sqlite3.SQLITE_OK
             if op == sqlite3.SQLITE_READ and (table, column) in allow and source == "main" and not trigger:
                 queried.append((table, column))
@@ -154,14 +158,19 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
                 and set(queried) == allow, "HANDOFF_VIEW_READ_UNEXPECTED_COLUMNS")
         for statement in sql:
             low = " ".join(statement.lower().split())
-            require(low.startswith("select ") and " where " in low, "HANDOFF_VIEW_SWEPT_UNSCOPED_SOURCE")
-            values = set(re.findall(r"'([^']*)'", statement))
-            if " from record " in low:
-                require(task is not None and values == {actor.project_id, "history",
-                        *(f"w09-fixture:{task}:{phase}" for phase in ("stage", "claim", "result"))},
-                        "HANDOFF_VIEW_UNBOUND_RECORD_KEYS")
+            require(low.startswith(("select ", "with wanted")), "HANDOFF_VIEW_SWEPT_UNSCOPED_SOURCE")
+            values = Counter(re.findall(r"'([^']*)'", statement))
+            if low.startswith("with wanted"):
+                require(task is not None and values == Counter([actor.project_id, actor.project_id,
+                    actor.principal_id, "history",
+                    *(f"w09-fixture:{task}:{phase}" for phase in ("stage", "claim", "result"))])
+                    and " left join record " in low and " left join command " in low
+                    and "c.principal='" + actor.principal_id + "'" in low
+                    and "case when c.id is not null" in low
+                    and "r.id=wanted.id" in low and "c.id=wanted.id" in low,
+                    "HANDOFF_VIEW_UNBOUND_RECORD_OR_COMMAND_KEYS")
             elif " from artifact " in low:
-                require(with_source and values == {actor.project_id, title}, "HANDOFF_VIEW_UNBOUND_SOURCE")
+                require(with_source and values == Counter([actor.project_id, title]) and " where " in low, "HANDOFF_VIEW_UNBOUND_SOURCE")
             else:
                 raise RuntimeError("HANDOFF_VIEW_READ_UNEXPECTED_TABLE")
         return out
@@ -246,20 +255,46 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
 
                 result_key = f"w09-fixture:{recorded_task}:result"
                 update_result = "UPDATE record SET body=? WHERE project=? AND category='history' AND id=?"
-                core._db.execute(update_result, (state.canonical(dict(result, stage_sha256="0"*64)),
-                                                 p.project_id, result_key))
+                command_key = (p.project_id, p.principal_id, result_key)
+                got = core._db.execute("SELECT request_hash,result FROM command "
+                                       "WHERE project=? AND principal=? AND id=?", command_key).fetchone()
+                require(got is not None, "HANDOFF_COMMAND_FIXTURE_MISSING")
+                valid_hash, command_result = got
+                committed_revision = json.loads(command_result)["revision"]
+                require(type(committed_revision) is int and committed_revision > 0, "HANDOFF_COMMAND_FIXTURE_REVISION")
+
+                def reset_result(data):
+                    # Test-only coherent two-table rewrite to challenge original
+                    # semantic guards, rather than only rediscovering the new
+                    # request-hash gate. No producer/authority is conferred.
+                    payload = dict(kind="put_record", payload={"category":"history","id":result_key,
+                                                               "body":data},
+                                   expected_revision=str(committed_revision - 1))
+                    rebound = state.digest(state.canonical(payload))
+                    core._db.execute(update_result, (state.canonical(data), p.project_id, result_key))
+                    core._db.execute("UPDATE command SET request_hash=? WHERE project=? AND principal=? AND id=?",
+                                     (rebound, *command_key))
+                    return rebound
+
+                reset_result(dict(result, stage_sha256="0"*64))
                 require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
                         "RESULT_WITH_WRONG_BOUND_STAGE_WAS_PROJECTED")
                 case["misbound_result_stage"] = "UNAVAILABLE"
                 shortened = {k: v for k, v in result.items() if k != "route_receipt"}
-                core._db.execute(update_result, (state.canonical(shortened), p.project_id, result_key))
+                reset_result(shortened)
                 require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
                         "INCOMPLETE_RECORDED_RESULT_WAS_PROJECTED")
                 case["truncated_result"] = "UNAVAILABLE"
-                core._db.execute(update_result, (state.canonical(result), p.project_id, result_key))
+                require(reset_result(result) == valid_hash, "HANDOFF_CONTROL_DID_NOT_RESTORE_HASH")
+                core._db.execute("DELETE FROM command WHERE project=? AND principal=? AND id=?", command_key)
+                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task) == bad,
+                        "RESULT_WITHOUT_OWNER_COMMAND_WAS_PROJECTED")
+                case["result_without_owner_commit"] = "UNAVAILABLE_NO_NAMED_SOURCE"
+                core._db.execute("INSERT INTO command(project,principal,id,request_hash,result) VALUES(?,?,?,?,?)",
+                                 (*command_key, valid_hash, command_result))
                 core._db.execute("DELETE FROM record WHERE project=? AND category='history' AND id=?",
                                  (p.project_id, f"w09-fixture:{recorded_task}:claim"))
-                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task, with_source=True) == bad,
+                require(observe(core, p, recorded, "UNAVAILABLE", task=recorded_task) == bad,
                         "ORPHANED_RESULT_WAS_PROJECTED")
                 case["orphaned_result"] = "UNAVAILABLE"
                 read_before = freeze(core)
@@ -288,6 +323,8 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
     return {"cases":case,"repeated_observations_per_live_state":2,
             "allowlisted_output":True,"opaque_unavailability":True,
             "selected_scope_reads_anchored_w09_body":True,
+            "exact_owner_command_reconciliation":True,
+            "missing_owner_commit_stops_before_source":True,
             "legacy_metadata_only":True,"no_durable_view_writes":True,
             "no_evaluator_or_route_calls_during_view":True,
             "not_bound_to_revision":True,"formal_acceptance":False}

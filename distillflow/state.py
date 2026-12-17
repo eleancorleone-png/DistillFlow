@@ -526,7 +526,7 @@ class State:
 
     @_state_locked
     def _w09_history_records(self, session, task_id):
-        """Select only the three exact W09 fixture records for the current project."""
+        """Read exact fixture history only beside its current actor's command receipt."""
         import re
         if type(task_id) is not str or not re.fullmatch(r"fixture-[a-z0-9][a-z0-9-]{0,48}", task_id):
             raise StateError('invalid_w09_task')
@@ -534,16 +534,33 @@ class State:
             self.authority._record(session, 'read', 'denied', reason='w09_history_unavailable')
             raise StateError('denied')
         self._check(session, 'read')
-        by_id = {f'w09-fixture:{task_id}:{phase}': phase for phase in ('stage', 'claim', 'result')}
+        phases = ('stage', 'claim', 'result')
+        keys = {f'w09-fixture:{task_id}:{phase}': phase for phase in phases}
+        # One SQLite statement observes both tables. An unmatched history
+        # contributes only an existence bit; its body never returns to Python.
         rows = self._db.execute(
-            "SELECT id, body FROM record WHERE project=? AND category='history' AND id IN (?, ?, ?)",
-            (session.project_id, *by_id),
+            "WITH wanted(id) AS (VALUES (?),(?),(?)) "
+            "SELECT wanted.id, r.id IS NOT NULL, c.id IS NOT NULL, "
+            "CASE WHEN c.id IS NOT NULL THEN "
+            "CASE WHEN length(r.body) BETWEEN 1 AND 8192 THEN r.body END END, "
+            "CASE WHEN length(c.request_hash)=64 THEN c.request_hash END, "
+            "CASE WHEN length(c.result) BETWEEN 1 AND 1024 THEN c.result END "
+            "FROM wanted "
+            "LEFT JOIN record AS r ON r.project=? AND r.category='history' AND r.id=wanted.id "
+            "LEFT JOIN command AS c ON c.project=? AND c.principal=? AND c.id=wanted.id",
+            (*keys, session.project_id, session.project_id, session.principal_id),
         ).fetchall()
-        exact = {}
-        for record_id, raw in rows:
-            if record_id not in by_id or by_id[record_id] in exact:
-                raise StateError('invalid_w09_history_record')
-            if type(raw) is not bytes or not 0 < len(raw) <= 8192:
+        self._check(session, 'read')
+        by_phase = {keys[row[0]]: row for row in rows}
+        stage = by_phase['stage']
+        if ((stage[1] and not stage[2])
+                or (any(row[1] for row in rows) and not any(row[2] for row in rows))):
+            # Older records have no principal column. Do not distinguish a
+            # foreign or otherwise unattributable stage from an absent stage.
+            raise StateError('w09_stage_unattributed')
+
+        def decoded(raw, maximum):
+            if type(raw) is not bytes or not 0 < len(raw) <= maximum:
                 raise StateError('invalid_w09_history_record')
             try:
                 body = json.loads(raw)
@@ -551,8 +568,32 @@ class State:
                     raise ValueError()
             except (ValueError, TypeError, RecursionError):
                 raise StateError('invalid_w09_history_record') from None
-            exact[by_id[record_id]] = body
-        self._check(session, 'read')
+            return body
+
+        exact = {}
+        last_revision = 0
+        gap = False
+        for phase in phases:
+            key, present, own, raw, request_hash, receipt = by_phase[phase]
+            if not present and not own:
+                gap = True
+                continue
+            if gap or not present or not own:
+                raise StateError('invalid_w09_history_record')
+            body = decoded(raw, 8192)
+            result = decoded(receipt, 1024)
+            revision = result.get('revision')
+            if (result.keys() != {'revision', 'authorization', 'evidence_ref'}
+                    or type(revision) is not int or revision <= last_revision
+                    or result['authorization'] != 'synthetic_fixture_only'
+                    or result['evidence_ref'] != key):
+                raise StateError('invalid_w09_history_record')
+            request = {'kind': 'put_record', 'payload': {'category': 'history', 'id': key, 'body': body},
+                       'expected_revision': str(revision - 1)}
+            if request_hash != digest(canonical(request)):
+                raise StateError('invalid_w09_history_record')
+            last_revision = revision
+            exact[phase] = body
         return exact
 
     @_state_locked

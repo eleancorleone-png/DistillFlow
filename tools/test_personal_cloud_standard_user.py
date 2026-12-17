@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.15.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.16.0"
 
 
 def need(ok, code):
@@ -247,7 +247,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",
                installed, scratch, commit, pin,
-               inputs / "tools" / "w09_baseline_fixture_handoff.py", cwd=scratch),
+               inputs / "tools" / "w09_baseline_fixture_handoff.py",
+               inputs / "tools" / "w09_baseline_state_017.py", cwd=scratch),
         "INSTALLED_W09_PRECISE_HISTORY", "INSTALLED_W09_PRECISE_HISTORY_PASS")
     evidence["phase"] = "complete"
     evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"

@@ -78,6 +78,15 @@ def _request(state, actor, task, body):
     return request
 
 
+def _records(state, actor, task):
+    try:
+        return state._w09_history_records(actor, task)
+    except StateError as exc:
+        if exc.args == ("w09_stage_unattributed",):
+            raise HandoffDenied("FIXTURE_STAGE_BINDING") from None
+        raise
+
+
 def stage(state, actor, *, task_id, source_artifact, source_sha256, source, destination):
     """Commit the exact source/intent and both fixed simulated identities."""
     _scope(state, actor, task_id)
@@ -86,6 +95,7 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
            and source.channel_id != destination.channel_id
            and source.model_id != destination.model_id, "FIXTURE_DIRECTION")
     with state.authority._lock:  # same W02 authority; no second persistent ledger
+        exact = _records(state, actor, task_id)
         raw = state.read_artifact(actor, source_artifact)
         _check(raw == PUBLIC_SAMPLE, "FIXTURE_SOURCE")
         intent = render_intent(Source.capture(task_id, raw), representation="json", limit=8192)
@@ -97,7 +107,7 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
                     intent_sha256=digest(intent.payload), source_adapter=source.binding(),
                     destination_adapter=destination.binding(), source_model=source.model_id,
                     destination_model=destination.model_id, destination_request=request.binding())
-        prior = state._w09_history_records(actor, task_id).get("stage")
+        prior = exact.get("stage")
         _check(prior is None or prior == body, "FIXTURE_STAGE_CONFLICT")
         if prior is None:
             _write(state, actor, task_id, "stage", body)
@@ -105,8 +115,8 @@ def stage(state, actor, *, task_id, source_artifact, source_sha256, source, dest
 
 
 def _open(state, actor, task, expected_stage_sha256):
-    _check(type(expected_stage_sha256) is str and HASH.fullmatch(expected_stage_sha256), "FIXTURE_PIN")
-    exact = state._w09_history_records(actor, task)
+    _check(type(expected_stage_sha256) is str and HASH.fullmatch(expected_stage_sha256), "FIXTURE_STAGE_BINDING")
+    exact = _records(state, actor, task)
     stage = exact.get("stage")
     _check(stage is not None and digest(canonical(stage)) == expected_stage_sha256, "FIXTURE_STAGE_BINDING")
     request = _request(state, actor, task, stage)

@@ -1,4 +1,6 @@
 """Independent W09 precise-record installed proof using public fixtures only."""
+import ast
+from collections import Counter
 from contextlib import closing
 from hashlib import sha1, sha256
 import json
@@ -13,6 +15,9 @@ from unittest.mock import patch
 
 BASELINE_SHA = "56064c07f3c3b056b1347db2f7d0988b3a58d03f"
 BASELINE_BLOB = "b62da780e286b759b108491f0b82c09da2884358"
+COMMIT_CHECK_BASELINE = "efc84de44a318dab599604f74bc90b146e7fc723"
+COMMIT_CHECK_BLOB = "9d4aeaaceb446ecdb3053a43c0d383ea8f798d43"
+OWNER = "fixture-owner-012"
 PUBLIC = b"Goal: Continue the synthetic handoff.\n"
 ARTIFACT = "fixture-named-source-012"
 OTHER = "fixture-unrelated-012"
@@ -21,6 +26,7 @@ OTHER_TASK = "fixture-unselected-012"
 PROJECT = "fixture-project-012"
 STAGES = ("stage", "claim", "result")
 REC_COLS = {("record", f) for f in ("project", "category", "id", "body")}
+COM_COLS = {("command", f) for f in ("project", "principal", "id", "request_hash", "result")}
 ART_COLS = {("artifact", f) for f in ("project", "id", "digest", "bytes")}
 
 
@@ -43,17 +49,19 @@ def record_keys():
     return [f"w09-fixture:{TASK}:{at}" for at in STAGES]
 
 
-def watch(db, call, *, project=PROJECT, record=False, artifact=False, error=None):
+def watch(db, call, *, project=PROJECT, principal=OWNER, record=False, artifact=False, error=None):
     """Fixture-only trace. Guard table/column access and inspect literal binds."""
     con = db._db
     statements, authz = [], []
-    allowed = (REC_COLS if record else set()) | (ART_COLS if artifact else set())
+    allowed = (REC_COLS | COM_COLS if record else set()) | (ART_COLS if artifact else set())
     before = frozen(db)
     need(before[2] is False, "UNEXPECTED_FIXTURE_TRANSACTION")
 
     def permit(action, table, column, source, trigger):
         authz.append((action, table, column, source, trigger))
         if action == sqlite3.SQLITE_SELECT:
+            return sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_FUNCTION and record and column == "length" and not trigger:
             return sqlite3.SQLITE_OK
         if action == sqlite3.SQLITE_READ and (table, column) in allowed and source == "main" and not trigger:
             return sqlite3.SQLITE_OK
@@ -81,12 +89,15 @@ def watch(db, call, *, project=PROJECT, record=False, artifact=False, error=None
           if action == sqlite3.SQLITE_READ} == allowed, "W09_READ_WRONG_COLUMNS")
     for statement in statements:
         low = " ".join(statement.lower().split())
-        need(low.startswith("select ") and "'" + project + "'" in low
+        need(low.startswith(("select ", "with wanted")) and "'" + project + "'" in low
              and OTHER not in low and OTHER_TASK not in low, "W09_QUERY_NOT_BOUND_TO_SCOPE")
-        if " from record " in low:
-            expected = set(record_keys()) | {project, "history"}
-            need(record and " where " in low and " in " in low and
-                 set(re.findall(r"'([^']*)'", statement)) == expected,
+        if low.startswith("with wanted"):
+            expected = Counter([*record_keys(), project, project, principal, "history"])
+            need(record and " left join record " in low and " left join command " in low and
+                 "c.principal='" + principal + "'" in low and
+                 "r.id=wanted.id" in low and "c.id=wanted.id" in low and
+                 "case when c.id is not null" in low and
+                 Counter(re.findall(r"'([^']*)'", statement)) == expected,
                  "W09_HISTORY_QUERY_NOT_BOUND_TO_EXACT_KEYS")
         elif " from artifact " in low:
             need(artifact and " where " in low and
@@ -97,7 +108,25 @@ def watch(db, call, *, project=PROJECT, record=False, artifact=False, error=None
     return out
 
 
-def main(installed, scratch, candidate, bundle_hash, baseline):
+def gitblob(raw):
+    return sha1(f"blob {len(raw)}\0".encode("ascii") + raw, usedforsecurity=False).hexdigest()
+
+
+def historical_commit_reader(path, state):
+    raw = path.read_bytes()
+    need(gitblob(raw) == COMMIT_CHECK_BLOB, "HISTORICAL_COMMIT_METHOD_SOURCE_DRIFT")
+    tree = ast.parse(raw, str(path))
+    classes = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "State"]
+    need(len(classes) == 1, "HISTORICAL_COMMIT_STATE_CLASS")
+    found = [node for node in classes[0].body if isinstance(node, ast.FunctionDef)
+             and node.name == "_w09_history_records"]
+    need(len(found) == 1, "HISTORICAL_EXACT_COMMIT_METHOD")
+    scope = dict(vars(state))
+    exec(compile(ast.Module(body=found, type_ignores=[]), str(path), "exec"), scope)
+    return raw, scope["_w09_history_records"]
+
+
+def main(installed, scratch, candidate, bundle_hash, baseline, historical_state):
     need(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and
          (os.name == "nt" or (sys.platform.startswith("linux") and os.geteuid() != 0)),
          "FIXTURE_ISOLATED_ORDINARY_REQUIRED")
@@ -112,18 +141,18 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
     checks = rec["package"]["files"]
     need(rec["sha256"] == bundle_hash and json.loads(prov)["candidate_commit"] == candidate
          and pin(prov) == checks["SOURCE-PROVENANCE.json"], "FIXTURE_INSTALL_BINDING")
-    names = ("fixture_handoff", "channels", "intent", "state", "contracts", "__init__")
+    names = ("fixture_handoff", "channels", "intent", "state", "contracts", "workspace", "__init__")
     for name in names:
         member = f"distillflow/{name}.py"
         need(pin((installed / member).read_bytes()) == checks[member], "FIXTURE_SOURCE_DRIFT")
 
     old = baseline.read_bytes()
-    old_blob = sha1(f"blob {len(old)}\0".encode("ascii") + old, usedforsecurity=False).hexdigest()
+    old_blob = gitblob(old)
     need(old_blob == BASELINE_BLOB, "FIXED_HISTORICAL_SOURCE_DRIFT")
     sys.path.insert(0, str(installed))
-    from distillflow import channels, contracts, fixture_handoff as handoff, state
+    from distillflow import channels, contracts, fixture_handoff as handoff, state, workspace
 
-    for mod in (channels, contracts, handoff, state):
+    for mod in (channels, contracts, handoff, state, workspace):
         path = installed / "distillflow" / (mod.__name__.rsplit(".", 1)[1] + ".py")
         need(Path(mod.__file__).resolve(strict=True) == path, "FIXTURE_IMPORT_SCOPE")
     global _StateError, _HandoffDenied
@@ -133,7 +162,9 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
     exec(compile(old, str(baseline), "exec"), old_w09.__dict__)
     need(old_w09.State is state.State, "BASELINE_REPLAY_NOT_USING_RETAINED_BROAD_STATE")
 
-    owner = state.Session("fixture-owner-012", PROJECT)
+    historical_bytes, old_commit_read = historical_commit_reader(historical_state, state)
+    owner = state.Session(OWNER, PROJECT)
+    same_project_other = state.Session("fixture-other-owner-018", PROJECT)
     other = state.Session(owner.principal_id, "fixture-wrong-project-012")
 
     def adapter(ch, model):
@@ -192,6 +223,7 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
         auth = state.FixtureAuthority()
         auth.set_grant(owner, read=True, write=True)
         auth.set_grant(other, read=True, write=True)
+        auth.set_grant(same_project_other, read=True, write=True)
         path = root / "fixture.sqlite"
         with closing(state.State(path, auth, create=True)) as db:
             stamped = prepare(db)
@@ -218,6 +250,9 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
                       error=(handoff.HandoffDenied, "FIXTURE_STAGE_BINDING"))
                 watch(db, lambda: handoff.status(db, other, **read_pin(stamped)),
                       project=other.project_id, record=True,
+                      error=(handoff.HandoffDenied, "FIXTURE_STAGE_BINDING"))
+                watch(db, lambda: handoff.status(db, same_project_other, **read_pin(stamped)),
+                      principal=same_project_other.principal_id, record=True,
                       error=(handoff.HandoffDenied, "FIXTURE_STAGE_BINDING"))
                 need(db.revision(owner) == revision, "SUSPENDED_READ_CHANGED_REVISION")
                 corrupt(db, ARTIFACT)
@@ -259,7 +294,75 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
                 need(pending == repeated == {"status":"HOLD_NO_REPLAY","synthetic_only":True,"release":False}
                      and replay.call_count == 0 and db.revision(owner) == revision,
                      "AMBIGUOUS_CLAIM_REPLAYED_OR_MUTATED")
-    need(baseline.read_bytes() == old and all(
+        paired_auth = state.FixtureAuthority()
+        paired_auth.set_grant(owner, read=True, write=True)
+        with closing(state.State(root / "commit-018.sqlite", paired_auth, create=True)) as db:
+            stage = prepare(db)
+            selector = workspace.SelectedHandoff(TASK, stage["stage_sha256"])
+            # Confirm stage/claim can legitimately have unrelated commits between them.
+            put(db, "fixture-revision-gap-018", b"public intervening artifact")
+            approval = channels.RouteApproval("fixture:commit-018", stage["request"].binding(),
+                                (dst.binding(),), 0, 1, 20, channels.SyntheticRoute.POLICY_REVISION)
+            inputs = dict(**read_pin(stage), endpoint=endpoint, approval=approval, now=2)
+            completed = handoff.continue_fixture(db, owner, **inputs)
+            need(completed["status"] == "FIXTURE_CONTINUED", "PAIRED_FIXTURE_SETUP_NOT_COMMITTED")
+            with patch.object(channels.SyntheticRoute, "evaluate", autospec=True,
+                              side_effect=AssertionError("PAIRED_READ_W05")) as route, \
+                 patch.object(channels.SyntheticEndpoint, "_evaluate", autospec=True,
+                              side_effect=AssertionError("PAIRED_READ_ENDPOINT")) as evaluator:
+                positives = watch(db, lambda: handoff.status(db, owner, **read_pin(stage)),
+                                  record=True, artifact=True)
+                need(positives == completed and watch(db, lambda:
+                     handoff.continue_fixture(db, owner, **inputs), record=True, artifact=True)
+                     == completed, "LEGITIMATE_REVISION_GAP_OR_REPLAY_REJECTED")
+                row_key = (PROJECT, OWNER, record_keys()[-1])
+                cmd = db._db.execute("SELECT request_hash,result FROM command "
+                                     "WHERE project=? AND principal=? AND id=?", row_key).fetchone()
+                need(cmd is not None, "PAIRED_AUDIT_SETUP_RESULT_COMMAND_MISSING")
+                result_key = (PROJECT, record_keys()[-1])
+                body = db._db.execute("SELECT body FROM record WHERE project=? AND category='history' AND id=?",
+                                      result_key).fetchone()[0]
+                before_corruption = db._water()
+                deleted = db._db.execute("DELETE FROM command WHERE project=? AND principal=? AND id=?", row_key)
+                need(deleted.rowcount == 1 and db._water() == before_corruption and
+                     db._db.execute("SELECT body FROM record WHERE project=? AND category='history' AND id=?",
+                                    result_key).fetchone() == (body,),
+                     "PAIRED_CONTROL_DID_NOT_REMOVE_ONLY_OWNER_RESULT_COMMAND")
+                frozen_missing = frozen(db)
+                with patch.object(state.State, "_w09_history_records", new=old_commit_read):
+                    historical_progress = handoff.status(db, owner, **read_pin(stage))
+                    historical_workspace = workspace.read_workspace_summary(db, owner, selected_handoff=selector)
+                need(historical_progress == completed and historical_workspace ==
+                     {"schema_version":"1","handoff_progress":{
+                       "status":"FIXTURE_CONTINUED","next_step":"NO_ACTION","synthetic_only":True}},
+                     "BASELINE_DID_NOT_REPORT_FALSE_CONTINUED")
+                need(frozen(db) == frozen_missing, "BASELINE_018_READ_CHANGED_FIXTURE")
+
+                def refuse_inconsistent(stage_label):
+                    expected = (state.StateError, "invalid_w09_history_record")
+                    watch(db, lambda: handoff.status(db, owner, **read_pin(stage)), record=True,
+                          error=expected)
+                    watch(db, lambda: handoff.continue_fixture(db, owner, **inputs), record=True,
+                          error=expected)
+                    unavailable = watch(db, lambda: workspace.read_workspace_summary(db, owner,
+                                             selected_handoff=selector), record=True)
+                    need(unavailable == {"schema_version":"1","handoff_progress":{
+                         "status":"UNAVAILABLE","next_step":"NONE","synthetic_only":True}},
+                         "INCONSISTENCY_STILL_PROJECTED_AS_SUCCESS")
+                    return stage_label
+
+                inconsistent = [refuse_inconsistent("result_history_without_owner_command")]
+                db._db.execute("INSERT INTO command(project,principal,id,request_hash,result) "
+                               "VALUES(?,?,?,?,?)", (*row_key, *cmd))
+                db._db.execute("DELETE FROM record WHERE project=? AND category='history' AND id=?", result_key)
+                inconsistent.append(refuse_inconsistent("owner_command_without_result_history"))
+                db._db.execute("INSERT INTO record(project,category,id,body) VALUES(?,'history',?,?)",
+                               (*result_key, body))
+                db._db.execute("UPDATE command SET request_hash=? WHERE project=? AND principal=? AND id=?",
+                               ("0"*64, *row_key))
+                inconsistent.append(refuse_inconsistent("wrong_owner_command_request_hash"))
+                need(route.call_count == evaluator.call_count == 0, "COMMIT_REVIEW_DISPATCHED_W05")
+    need(historical_state.read_bytes() == historical_bytes and baseline.read_bytes() == old and all(
          pin((installed / f"distillflow/{name}.py").read_bytes()) == checks[f"distillflow/{name}.py"]
          for name in names), "BOUND_HISTORICAL_OR_INSTALLED_SOURCE_CHANGED")
     return {"status":"INSTALLED_W09_PRECISE_HISTORY_PASS","candidate_commit":candidate,
@@ -270,12 +373,20 @@ def main(installed, scratch, candidate, bundle_hash, baseline):
             "wrong_project_or_stage_pin_denied":True,"revoked_denied":True,
             "history_queries_per_validated_read":1,"named_source_queries_per_validated_read":1,
             "no_observed_evaluator_calls":True,"no_observed_persistent_change":True,
+            "paired_commit_consistency":{"historical_state_commit":COMMIT_CHECK_BASELINE,
+                "historical_state_git_blob":COMMIT_CHECK_BLOB,
+                "historical_scope":"exact_method_only_in_current_verified_install",
+                "historical_status_on_missing_result_command":historical_progress["status"],
+                "historical_workspace_on_missing_result_command":historical_workspace["handoff_progress"]["status"],
+                "current_status_and_replay":"CONTROLLED_STATE_ERROR", "current_workspace":"UNAVAILABLE",
+                "inconsistent_fixture_cases":inconsistent, "artifact_reads_on_refusal":0,
+                "allowed_unrelated_revision_gap":True},
             "formal_acceptance":False,"real_model":False,"owner_machine":"not_run",
             "linux_nonroot":os.geteuid()!=0 if os.name!="nt" else None,
             "ordinary_windows_token_proof":"OUTER_INSTALL_HARNESS" if os.name=="nt" else None}
 
 
 if __name__ == "__main__":
-    _, installed, scratch, candidate, bundle_hash, baseline = sys.argv
-    print(json.dumps(main(Path(installed), Path(scratch), candidate, bundle_hash, Path(baseline)),
+    _, installed, scratch, candidate, bundle_hash, baseline, historical_state = sys.argv
+    print(json.dumps(main(Path(installed), Path(scratch), candidate, bundle_hash, Path(baseline), Path(historical_state)),
                      sort_keys=True))
