@@ -162,7 +162,7 @@ def selected_progress(installed, scratch, contracts, recovery, state, workspace)
             values = Counter(re.findall(r"'([^']*)'", statement))
             if low.startswith("with wanted"):
                 require(task is not None and values == Counter([actor.project_id, actor.project_id,
-                    actor.principal_id, "history",
+                    actor.principal_id, "history", "blob", "blob", "text",
                     *(f"w09-fixture:{task}:{phase}" for phase in ("stage", "claim", "result"))])
                     and " left join record " in low and " left join command " in low
                     and "c.principal='" + actor.principal_id + "'" in low

@@ -92,7 +92,7 @@ def watch(db, call, *, project=PROJECT, principal=OWNER, record=False, artifact=
         need(low.startswith(("select ", "with wanted")) and "'" + project + "'" in low
              and OTHER not in low and OTHER_TASK not in low, "W09_QUERY_NOT_BOUND_TO_SCOPE")
         if low.startswith("with wanted"):
-            expected = Counter([*record_keys(), project, project, principal, "history"])
+            expected = Counter([*record_keys(), project, project, principal, "history", "blob", "blob", "text"])
             need(record and " left join record " in low and " left join command " in low and
                  "c.principal='" + principal + "'" in low and
                  "r.id=wanted.id" in low and "c.id=wanted.id" in low and

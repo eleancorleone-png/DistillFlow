@@ -82,9 +82,11 @@ def _records(state, actor, task):
     try:
         return state._w09_history_records(actor, task)
     except StateError as exc:
-        if exc.args == ("w09_stage_unattributed",):
-            raise HandoffDenied("FIXTURE_STAGE_BINDING") from None
-        raise
+        if exc.args != ("w09_stage_unattributed",):
+            raise
+    # Outside the exception context: an SDK caller should not infer foreign
+    # ownership from the hidden cause of an otherwise opaque binding denial.
+    raise HandoffDenied("FIXTURE_STAGE_BINDING")
 
 
 def stage(state, actor, *, task_id, source_artifact, source_sha256, source, destination):
