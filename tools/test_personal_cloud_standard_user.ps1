@@ -21,7 +21,11 @@ if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or 
     $KitCandidateCommit -cne 'b898165a4e5dff57dbfadcb7b02375e7522072b8')) {
     throw 'Prebuilt kit witness requires exact 036 profile and product.'
 }
-$profileNeeded = $WorkspacePreview -or $prebuilt
+# The installed recovery command verifies an actual OS user profile through
+# the shared private-directory guard. Use the same disposable profile as the
+# browser proof, without switching this invocation to WorkspacePreview.
+$recoveryProfile = !$WorkspacePreview -and !$prebuilt -and ($env:GITHUB_REF -ceq 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048')
+$profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
 $resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
 $reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048')
@@ -314,7 +318,7 @@ try {
         $ephemeralProfilePath = $expectedProfile
         $profileCleanup = 'pending'
         $phase = 'credentialed-start'
-        if (!$prebuilt) {
+        if ($WorkspacePreview -and !$prebuilt) {
             if ($firstPanel) { $arguments += 'workspace-first-task-047' }
             elseif ($resumePanel) { $arguments += 'workspace-resume-recovery-046' }
             elseif ($reviewPanel) { $arguments += 'workspace-result-view-044' }
