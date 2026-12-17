@@ -6,7 +6,7 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only"
   },
@@ -92,13 +92,13 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
-    "status": "INSTALLED_SELECTED_SYNTHETIC_HANDOFF_PROGRESS_VERIFIED",
-    "product_commit": "8520e601ff3c61ce69c53e64fe79b8dc058624e1",
-    "product_branch": "work/w12-selected-handoff-progress-015",
-    "checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
-    "scope": "installed W12 selected synthetic handoff read; no authority/operation expansion",
+    "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
+    "status": "INSTALLED_PUBLIC_DEPENDENCY_FIXTURE_VERIFIED",
+    "product_commit": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+    "product_branch": "work/v1-public-dependency-fixture-016",
+    "checkpoint": "checkpoints/DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016/integration-receipt.json",
+    "receipt": "checkpoints/DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016/integration-receipt.json",
+    "scope": "installed fixed public dependency fixture only",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1220,9 +1220,8 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
-    "prompt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/next-execution-prompt.md",
-    "scope": "second exactly pinned public fixture using existing installed isolated half transaction; no generic execution",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "latest_w08_synthetic_restart": {
@@ -1246,9 +1245,8 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
-    "prompt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/next-execution-prompt.md",
-    "scope": "second exactly pinned public fixture using existing installed isolated half transaction; no generic execution",
+    "status": "prompt_draft_pending",
+    "scope": "no next active engineering until independent C and fixed readback",
     "new_runtime_authority": false
   },
   "latest_cross_generation_reuse": {
@@ -1356,6 +1354,19 @@
     "checkpoint": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
     "receipt": "checkpoints/DF6-W07-EXPLICIT-PREVIEW-DEPENDENCY-014/integration-receipt.json",
     "scope": "Explicitly and independently approved read-only dependency inside the installed offline preview only",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_public_dependency_fixture_016": {
+    "task_id": "DF6-W12-SELECTED-HANDOFF-PROGRESS-015",
+    "status": "INSTALLED_SELECTED_SYNTHETIC_HANDOFF_PROGRESS_VERIFIED",
+    "product_commit": "8520e601ff3c61ce69c53e64fe79b8dc058624e1",
+    "product_branch": "work/w12-selected-handoff-progress-015",
+    "checkpoint": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W12-SELECTED-HANDOFF-PROGRESS-015/integration-receipt.json",
+    "scope": "installed W12 selected synthetic handoff read; no authority/operation expansion",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

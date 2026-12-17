@@ -1,0 +1,135 @@
+{
+  "task_id": "DF6-V1-PUBLIC-DEPENDENCY-FIXTURE-016",
+  "status": "INSTALLED_PUBLIC_DEPENDENCY_FIXTURE_VERIFIED",
+  "product_commit": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+  "product_branch": "work/v1-public-dependency-fixture-016",
+  "candidate": {
+    "commit": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+    "branch": "work/v1-public-dependency-fixture-016",
+    "version": "0.14.0",
+    "sha256": "f3d7db5ef0e4054cbba6d1813ce89a3f94ea1db5c870961694713dfffe22c74c",
+    "payload": 66,
+    "bytes": 599459,
+    "release": false
+  },
+  "work": {
+    "previous": "8520e601ff3c61ce69c53e64fe79b8dc058624e1",
+    "scope": "only installed exact public half fixture with one separately approved inert dependency snapshot",
+    "actual_reuse": [
+      "014 R31/audited FILE and R32 catalogue",
+      "R36 CodeEdit required-context exact preview bytes",
+      "existing native held copy and split apply/test",
+      "fixed run_policy worker only for primary AST-reviewed integer function"
+    ],
+    "first_green": {
+      "commit": "fb9965d01855d8669a651537dd1b1e38ba587ea1",
+      "run": 49938644160,
+      "changes_before_final": "packaged Quickstart fixes variable and rebuild example; reverse wrong-intent recovery negative, no changed engine"
+    }
+  },
+  "verification": {
+    "run": 49938948379,
+    "attempt": 1,
+    "jobs": [
+      153921627449,
+      153921627852,
+      153921627904,
+      153921855448
+    ],
+    "windows_pass": 510,
+    "linux_actual_pass": 366,
+    "linux_platform_skip": 144,
+    "linux_nonroot": true,
+    "linux_windows_native_file": "not_exercised",
+    "ordinary_windows_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup": [],
+    "installed_public_dependency": {
+      "FILE_receipt_sha256": {
+        "half_context.py": "952553dc9102772ab702870569dbc7a60dad6f5e008633f922bbd54467bc8652",
+        "logic.py": "44d713446b62ca1c9874f0562746f7f4947b4e60cdbf47c98ab50fb5618da7fc"
+      },
+      "baseline_pass": "1/2",
+      "bundle_sha256": "f3d7db5ef0e4054cbba6d1813ce89a3f94ea1db5c870961694713dfffe22c74c",
+      "candidate_commit": "e25cd877f626cf536ceffe1623cd3215098e01c9",
+      "candidate_pass": "2/2",
+      "dependency_sha256": "acd850809cc337e7c3654ea59f4fca85d2e4fc149faf903b28ff883c7385c309",
+      "fixture_sha256": "8c380f59e141443652bd7a040eece19332337bb23b449e8c6e3b72639bda0483",
+      "formal_acceptance": false,
+      "intent_sha256": "a11edd6c4ac82fdadb6400f4625281a1ccdc1b3b61b56be5ecf8fff18d63ad2b",
+      "isolated_copy_sha256": "e42e659b717f574bf83cfce9f0dd2cdc77168c1765c44e65caadaccc945cb8d1",
+      "legacy_single_fixture_pass": true,
+      "manifest_sha256": "6735cc2a09f22b62d3b280d10cca0d12e2ba1fde0707945d1756f3649a4bbefb",
+      "negative_checks": [
+        "apply_as_test",
+        "duplicate_approval",
+        "wrong_apply",
+        "old_into_new_approvals",
+        "new_into_old_approvals",
+        "missing_explicit_approval",
+        "missing_required_snapshot",
+        "unapproved_required_snapshot",
+        "old_manifest_on_new",
+        "new_manifest_on_old",
+        "old_preview_on_new",
+        "new_preview_on_old",
+        "unrecognized_descriptor",
+        "wrong_preview_pin",
+        "tampered_preview_with_retained_redigest",
+        "spec_missing_required",
+        "spec_duplicate_required",
+        "spec_extra_file",
+        "spec_wrong_edit_target",
+        "spec_wrong_task",
+        "authoritatively_delivered_wrong_public_dependency",
+        "missing_dep_path",
+        "missing_dep_approval",
+        "wrong_retained_dep_pin",
+        "stale_primary_worksite",
+        "hardlinked_primary_worksite",
+        "reparse_worksite",
+        "old_intent_on_new",
+        "new_intent_on_old",
+        "old_intent_recover_new",
+        "new_intent_recover_old",
+        "unknown_result_never_reapplied"
+      ],
+      "original_sha256": "247b1b9b6d41200b8d422d793f53d8b58650ffc82169ea7a0c31be11675d6730",
+      "owner_machine": "not_run",
+      "preview_sha256": "69db141e5ce9c7a031fbd7a9eaf169019a3284e4f89b154aed6cb84d005bb21a",
+      "proof_scope": "ordinary_windows_CI_public_synthetic_only",
+      "release": false,
+      "request_sha256": "665b42f7e738b947a50642559392987c5602a23efafb5b9704246656f1d70fcb",
+      "status": "INSTALLED_PUBLIC_HALF_DEPENDENCY_TRIAL_PASS"
+    }
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "owner_machine": "not_run",
+  "real_model_or_data": false,
+  "od02": false,
+  "independent_a": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      "unverified",
+      9,
+      9,
+      9
+    ],
+    "decision": "CONTINUE",
+    "model_requested": "GPT-6.3 Astra High",
+    "model_actual_independent": "unverified",
+    "prior_trend": "014/015 9/9/8/9/unverified/8/9/9; improving bounded execution; no sustained descent"
+  },
+  "continuation_status": "PROMPT_DRAFT_PENDING_FIXED_ENGINEERING_READBACK",
+  "continuation_expected_link": "continuation-receipt.json"
+}
