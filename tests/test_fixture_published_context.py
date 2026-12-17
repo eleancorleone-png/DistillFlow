@@ -100,6 +100,54 @@ class PublishedContext(unittest.TestCase):
             observed.assert_called_once()
             self.assertIsNone(self.use(token))
 
+    def test_expired_derivation_never_reaches_consume(self):
+        now = [100.0]
+        derive = self.memory.derive
+
+        def slow_derivation(*args, **kwargs):
+            ref = derive(*args, **kwargs)
+            now[0] += 61
+            return ref
+
+        with patch.object(control, "monotonic", side_effect=lambda: now[0]):
+            token = self.approve()
+            with patch.object(self.memory, "derive", side_effect=slow_derivation) as observed, patch.object(
+                self.memory, "consume", wraps=self.memory.consume
+            ) as consume:
+                self.assertIsNone(self.use(token))
+            observed.assert_called_once()
+            consume.assert_not_called()
+
+    def test_ticket_expires_during_final_current_check(self):
+        now = [100.0]
+        serialized = []
+        expired_during_revision = []
+        encode = pc.canonical
+        revision = self.db.revision
+
+        def note_serialization(obj):
+            payload = encode(obj)
+            if type(obj) is dict and obj.get("profile") == "DF-W08-CONTEXT/1":
+                serialized.append(True)
+            return payload
+
+        def slow_revision(session):
+            actual = revision(session)
+            if serialized:
+                now[0] += 61
+                expired_during_revision.append(True)
+            return actual
+
+        with patch.object(control, "monotonic", side_effect=lambda: now[0]):
+            token = self.approve()
+            with patch.object(pc, "canonical", side_effect=note_serialization), patch.object(
+                self.db, "revision", side_effect=slow_revision
+            ):
+                self.assertIsNone(self.use(token))
+            self.assertEqual(serialized, [True])
+            self.assertEqual(expired_during_revision, [True])
+            self.assertIsNone(self.use(token))
+
     def test_reentrant_publisher_change_invalidates_snapshot(self):
         render = intent.render_intent
 

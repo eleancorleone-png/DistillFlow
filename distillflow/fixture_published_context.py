@@ -168,7 +168,12 @@ def _bind(memory, record, policy):
             expiry = policy._tickets[ticket][2]
             approval = policy._consume(op, ticket)
             _check(type(approval) is int and approval > 0 and ticket not in policy._tickets)
-            current()
+
+            def current_read():
+                current()
+                _check(control.monotonic() < expiry)
+
+            current_read()
             ref = memory.derive(_BOB, record, purpose=_PURPOSE, route="ref")
             _check(type(ref) is Reference and ref.publication is record
                    and ref.route == "ref" and ref._live_instance is identity)
@@ -176,7 +181,7 @@ def _bind(memory, record, policy):
             def consume():
                 return memory.consume(_BOB, ref, purpose=_PURPOSE, route="ref")
 
-            data = _read_once(scope, current, consume)
+            data = _read_once(scope, current_read, consume)
             ir = _intent()
             # Only preparation correlation. No W04 dispatch, attempt or cost.
             payload = canonical(dict(
@@ -184,8 +189,8 @@ def _bind(memory, record, policy):
                 intent=json.loads(ir), context={"published_note": data.decode("utf-8")},
                 source=source, preparation=dict(operation_sha256=pin, approval_ref=approval,
                                                 dispatched=False)))
-            _check(control.monotonic() < expiry)
-            current()
+            # Recheck TTL after the final live/SQLite reads, not before them.
+            current_read()
             return payload
 
     # Neither the constructor nor dataclasses.replace accepts a substitute
