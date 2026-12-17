@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
-  "status": "INSTALLED_W09_BOUNDED_SYNTHETIC_HANDOFF_FALLBACK_VERIFIED",
+  "task_id": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
+  "status": "INSTALLED_W12_ISOLATED_FIXTURE_WORKSPACE_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
-    "status": "INSTALLED_W09_BOUNDED_SYNTHETIC_HANDOFF_FALLBACK_VERIFIED",
-    "product_commit": "6c3b123f474c5b41ffe4c130e2746ba994012da4",
-    "product_branch": "work/w09-bounded-synthetic-handoff-fallback-028",
-    "checkpoint": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
-    "receipt": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
-    "scope": "installed public synthetic handoff, exact no_effect and separate fresh approval, one alternate, no restart; W04 HOLD",
+    "task_id": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
+    "status": "INSTALLED_W12_ISOLATED_FIXTURE_WORKSPACE_VERIFIED",
+    "product_commit": "c6e98994ced5854634904b8db7a0ea45aedc20f4",
+    "product_branch": "work/w12-isolated-fixture-workspace-029",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
+    "scope": "one installed fixed public half workspace from actual local plan through two manual approvals and verified isolated result, no live authority",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -18,12 +18,12 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only"
   },
-  "recommended_next": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029：同一已装面板实际审阅固定差异、分别批准并查验隔离结果。",
+  "recommended_next": "029 固定隔离工作台已验证；依 C 独立选择下一项实质工作，未经固定回读不开工。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -388,12 +388,11 @@
     "automatic_transition": false
   },
   "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
-    "prompt": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/next-execution-prompt.md",
-    "scope": "one fixed half private-workspace browser path with two distinct manual approvals and read-only verification; no live authority",
-    "fixed_engineering_archive": "d735101ebdcf8c5727749b5cf51dfe0b98bac199",
-    "continuation": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose one defensible authorized V1 gap; no automatic loop or new authority",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -409,12 +408,11 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-W12-INSTALLED-ISOLATED-FIXTURE-WORKSPACE-029",
-    "prompt": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/next-execution-prompt.md",
-    "scope": "one fixed half private-workspace browser path with two distinct manual approvals and read-only verification; no live authority",
-    "fixed_engineering_archive": "d735101ebdcf8c5727749b5cf51dfe0b98bac199",
-    "continuation": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/continuation-receipt.json",
-    "new_runtime_authority": false
+    "task_id": null,
+    "status": "prompt_draft_pending",
+    "scope": "choose one defensible authorized V1 gap; no automatic loop or new authority",
+    "new_runtime_authority": false,
+    "automatic_transition": false
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -688,6 +686,19 @@
     "checkpoint": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/integration-receipt.json",
     "receipt": "checkpoints/DF6-W11-INSTALLED-ISOLATED-VERDICT-027/integration-receipt.json",
     "scope": "fixed public installed isolated half transaction and candidate VERIFIED readback; no general different authority",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_isolated_fixture_workspace_029": {
+    "task_id": "DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028",
+    "status": "INSTALLED_W09_BOUNDED_SYNTHETIC_HANDOFF_FALLBACK_VERIFIED",
+    "product_commit": "6c3b123f474c5b41ffe4c130e2746ba994012da4",
+    "product_branch": "work/w09-bounded-synthetic-handoff-fallback-028",
+    "checkpoint": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W09-BOUNDED-SYNTHETIC-HANDOFF-FALLBACK-028/integration-receipt.json",
+    "scope": "installed public synthetic handoff, exact no_effect and separate fresh approval, one alternate, no restart; W04 HOLD",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
