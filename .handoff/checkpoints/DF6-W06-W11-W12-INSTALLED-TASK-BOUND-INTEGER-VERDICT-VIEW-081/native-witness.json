@@ -1,0 +1,102 @@
+{
+  "run": 50404654512,
+  "linux_package_job": 155515596934,
+  "windows_package_job": 155516197642,
+  "exact_package": {
+    "candidate_commit": "eea1675d94e85332903829ef3da944610963defc",
+    "candidate_tree": "c1ac370910f3995cae9cd18817747d16b5ca0910",
+    "file_count": 87,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.71.0",
+    "sha256": "7d33a4cd8c9df70a037e08c0c36b644599f6b568e2873d2d5d125afe77616ba8",
+    "size_bytes": 1058186,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.71.0"
+  },
+  "linux": {
+    "exact_cli_type_and_order": true,
+    "formal_acceptance": false,
+    "independently_generated": true,
+    "new_mode_no_bind": true,
+    "no_os_wide_telemetry": true,
+    "old_078_projection_preserved": true,
+    "old_078_status": "INSTALLED_TASK_BOUND_INTEGER_VERDICT_PASS_078",
+    "ordered_verdict_sha256": [
+      "3d4d8d108381ac379ce949c01c2dfb7fe708742ff6f49c61c29b0a64fae7e8e4",
+      "bc6053d53453ef0675ca3d032b1a63cc5c27a16ef54f36ad8f9f2d149545cd86"
+    ],
+    "platform": "linux",
+    "refusal_boundary_processes": {
+      "match": 1,
+      "miss": 1
+    },
+    "status": "INSTALLED_TASK_BOUND_INTEGER_VIEW_PASS_081"
+  },
+  "windows": {
+    "status": "WINDOWS_STANDARD_USER_WORKSPACE_PASS",
+    "commit": "eea1675d94e85332903829ef3da944610963defc",
+    "run_id": "50404654512",
+    "run_attempt": "1",
+    "sha256": "7d33a4cd8c9df70a037e08c0c36b644599f6b568e2873d2d5d125afe77616ba8",
+    "kit_sha256": null,
+    "child_exit_code": 0,
+    "child_receipt": {
+      "ephemeral_windows_profile_hive_loaded": true,
+      "formal_w07_acceptance": false,
+      "installer_init": true,
+      "installer_published": true,
+      "owner_machine_acceptance": "not_run",
+      "phase": "complete",
+      "sha256": "7d33a4cd8c9df70a037e08c0c36b644599f6b568e2873d2d5d125afe77616ba8",
+      "status": "WINDOWS_STANDARD_USER_WORKSPACE_PASS",
+      "tamper_rejected_without_publish": true,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      },
+      "workspace": {
+        "browser_sandbox_options": "not_relaxed",
+        "bundle_sha256": "7d33a4cd8c9df70a037e08c0c36b644599f6b568e2873d2d5d125afe77616ba8",
+        "candidate_commit": "eea1675d94e85332903829ef3da944610963defc",
+        "driver_banner_version": "0.37.1",
+        "driver_cleanup": "SESSION_DELETED_TREE_STOPPED",
+        "exact_cli_type_and_order": true,
+        "firefox": "162.0",
+        "formal_acceptance": false,
+        "geckodriver": "0.37.1",
+        "legacy_062_smoke": true,
+        "no_os_wide_telemetry": true,
+        "ordered_verdict_sha256": [
+          "3d4d8d108381ac379ce949c01c2dfb7fe708742ff6f49c61c29b0a64fae7e8e4",
+          "bc6053d53453ef0675ca3d032b1a63cc5c27a16ef54f36ad8f9f2d149545cd86"
+        ],
+        "ordinary_user": true,
+        "paired_expiry": true,
+        "paired_matches": 2,
+        "phase": "BROWSER_START",
+        "platform": "windows",
+        "profile": "PRIVATE_DRIVER_TEMP",
+        "redacted_http": true,
+        "refusal_boundary_processes": {
+          "changed_constraint": 2,
+          "clarify": 2,
+          "malformed_binding": 2,
+          "repinned_policy": 2,
+          "wrong_binding": 2
+        },
+        "startup_elapsed_s": 10.3,
+        "status": "INSTALLED_TASK_BOUND_INTEGER_VIEW_PASS_081",
+        "stopped": true,
+        "transport": "W3C_FIREFOX_HEADLESS"
+      }
+    },
+    "setup_problem": null,
+    "cleanup_failures": [],
+    "workspace_windows_profile_cleanup": "exact_sid_and_path_removed",
+    "owner_machine_acceptance": "not_run",
+    "formal_w07_acceptance": false
+  }
+}
