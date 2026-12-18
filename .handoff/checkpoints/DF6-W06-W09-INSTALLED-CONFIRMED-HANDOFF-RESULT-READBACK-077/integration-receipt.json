@@ -1,0 +1,253 @@
+{
+  "task_id": "DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077",
+  "status": "INSTALLED_CONFIRMED_HANDOFF_RESULT_READBACK_VERIFIED",
+  "product_commit": "754c0c894b786b2033831ed3f84a18ea78558bee",
+  "receipt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/integration-receipt.json",
+  "scope": "Explicit optional terminal result for original fixed-public W06→current-confirmed zero-unit W09 fixture; fresh exact-file and independently expected claim pins; read-only content MATCH, provenance UNVERIFIED. No replay/real scope/authority restoration.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "product_base": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+  "preflight_C": "2d08ff5c185d09ab045b2d537be1ca6b920286e6",
+  "package": {
+    "version": "0.67.0",
+    "files": 87,
+    "bytes": 1040257,
+    "sha256": "41eb2b2fed05df26adbbbdc6e3e6aa1b41f5c56bf7b18ed93332601b6cc173e0"
+  },
+  "workflow": {
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50389254346",
+    "id": 50389254346,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155462467500,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155462467947,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155462468008,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155463159247,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155466363606,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_regression": {
+    "windows": 730,
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "platforms": {
+    "windows": {
+      "bundle_sha256": "41eb2b2fed05df26adbbbdc6e3e6aa1b41f5c56bf7b18ed93332601b6cc173e0",
+      "candidate_commit": "754c0c894b786b2033831ed3f84a18ea78558bee",
+      "content": "MATCH",
+      "controlled_uncertainty": {
+        "access_revoked": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "UNKNOWN"
+        },
+        "postcall_uncertain": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "UNKNOWN"
+        },
+        "terminal_stdout_lost": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "FIXTURE_CONTINUED"
+        }
+      },
+      "correctly_repinned_incorrect_result_refused": true,
+      "correctly_repinned_malformed_forms": [
+        "crlf",
+        "duplicate",
+        "no-lf",
+        "noncanonical",
+        "trailing-blank"
+      ],
+      "cross_process_authority": false,
+      "exact_second_file_for_first_claim": "HOLD",
+      "existing_producer_workspace_refused": true,
+      "formal_acceptance": false,
+      "fresh_producer_count": 2,
+      "fresh_reader_match_count": 2,
+      "genuine_claim_sha256": [
+        "073be91b26d44913d13ebae0fb6137ff9725809d12d0456db28af0aea141ee0e",
+        "063fd752af9e527e6354fc16dc6638f44d402c0ffe10e0b853b88eb87cd5c7bb"
+      ],
+      "genuine_terminal_file_sha256": [
+        "53f379d8b71da0fa4dbbca14a697e72d91ec75f2795d1434aa9b9cbac8f32761",
+        "d4d80120e67f19005b9e329158ba973198c6875faefe2ffeab3a391c593ff451"
+      ],
+      "invalid_claim_pin_refused": true,
+      "manual_inputs_retained": false,
+      "missing_file_refused": true,
+      "native_observation": "ONE_COMMITTED_CLAIM_AND_RESULT_PER_PRODUCER_NOT_OS_TELEMETRY",
+      "native_refusals": {
+        "cancel": {
+          "result_rows": 0,
+          "status": "CANCELLED"
+        },
+        "invalid": {
+          "result_rows": 0,
+          "status": "UNAVAILABLE"
+        }
+      },
+      "original_databases_unavailable": true,
+      "owner_machine": "not_run",
+      "provenance": "UNVERIFIED",
+      "reader_mutation_observed": false,
+      "reader_mutation_scope": "ISOLATED_READER_SCRATCH_AND_CANDIDATE_BYTES_AND_PATHS",
+      "real_provider_called": false,
+      "release": false,
+      "safe_terminal_only_saved": true,
+      "same_body_sha256": "ddfe30180e5535a0b40d3a7cfc0e423a8e487c9ec7f7d43a19d658b733d1a48c",
+      "same_public_w06_request_sha256": "b00f8ff8550ebe147913316ec213a01b9fb090697e82a7f6daf3e89c89af9674",
+      "status": "INSTALLED_W09_CONFIRMED_HANDOFF_RESULT_READBACK_PASS_077",
+      "wrong_file_pin_refused": true
+    },
+    "linux": {
+      "bundle_sha256": "41eb2b2fed05df26adbbbdc6e3e6aa1b41f5c56bf7b18ed93332601b6cc173e0",
+      "candidate_commit": "754c0c894b786b2033831ed3f84a18ea78558bee",
+      "content": "MATCH",
+      "controlled_uncertainty": {
+        "access_revoked": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "UNKNOWN"
+        },
+        "postcall_uncertain": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "UNKNOWN"
+        },
+        "terminal_stdout_lost": {
+          "exit_code": 2,
+          "observed_echo_evaluations": 1,
+          "replayed": false,
+          "retained_result_rows": 1,
+          "terminal_emit_attempts": 1,
+          "terminal_status_attempted": "FIXTURE_CONTINUED"
+        }
+      },
+      "correctly_repinned_incorrect_result_refused": true,
+      "correctly_repinned_malformed_forms": [
+        "crlf",
+        "duplicate",
+        "no-lf",
+        "noncanonical",
+        "trailing-blank"
+      ],
+      "cross_process_authority": false,
+      "exact_second_file_for_first_claim": "HOLD",
+      "existing_producer_workspace_refused": true,
+      "formal_acceptance": false,
+      "fresh_producer_count": 2,
+      "fresh_reader_match_count": 2,
+      "genuine_claim_sha256": [
+        "aef73c92ee689d0c83cea718431f720ffa4d8b4a43957e9d01d381c2c9ab0979",
+        "3c39e414928f0be1d8bfff6339d5babbbf5545371a6c984ef78fc9d6e7df4aa5"
+      ],
+      "genuine_terminal_file_sha256": [
+        "712074c13663774a656337b59bc607b6dff17c38af36cd24d60c55e5576e36c4",
+        "309e74ee3ff3be454086a9f7ad59c3d6df4a7c58d828db5a1b55b828cdf14184"
+      ],
+      "invalid_claim_pin_refused": true,
+      "manual_inputs_retained": false,
+      "missing_file_refused": true,
+      "native_observation": "ONE_COMMITTED_CLAIM_AND_RESULT_PER_PRODUCER_NOT_OS_TELEMETRY",
+      "native_refusals": {
+        "cancel": {
+          "result_rows": 0,
+          "status": "CANCELLED"
+        },
+        "invalid": {
+          "result_rows": 0,
+          "status": "UNAVAILABLE"
+        }
+      },
+      "original_databases_unavailable": true,
+      "owner_machine": "not_run",
+      "provenance": "UNVERIFIED",
+      "reader_mutation_observed": false,
+      "reader_mutation_scope": "ISOLATED_READER_SCRATCH_AND_CANDIDATE_BYTES_AND_PATHS",
+      "real_provider_called": false,
+      "release": false,
+      "safe_terminal_only_saved": true,
+      "same_body_sha256": "ddfe30180e5535a0b40d3a7cfc0e423a8e487c9ec7f7d43a19d658b733d1a48c",
+      "same_public_w06_request_sha256": "b00f8ff8550ebe147913316ec213a01b9fb090697e82a7f6daf3e89c89af9674",
+      "status": "INSTALLED_W09_CONFIRMED_HANDOFF_RESULT_READBACK_PASS_077",
+      "wrong_file_pin_refused": true
+    }
+  },
+  "owner_machine": "not_run",
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "B": false
+  }
+}
