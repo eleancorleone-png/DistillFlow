@@ -1,6 +1,6 @@
 """Installed review and explicit continuation of one fixed public W09 fixture."""
 import argparse
-from contextlib import closing
+from contextlib import closing, nullcontext
 from dataclasses import asdict
 import hmac
 import json
@@ -18,13 +18,19 @@ from . import recovery
 from .channels import (AdapterCapability, Qualification, RouteApproval, RouteRequest,
                        SyntheticEndpoint, SyntheticRoute, preview_disposition,
                        required_fixture_capabilities)
-from .contracts import Command
+from .contracts import Command, SyntheticRequest
+from .intent import Source, render_intent
 from .personal_rt_coverage_cli import _linux_local_paths, _local_stage_path, _path_components
 from .state import FixtureAuthority, Session, State, canonical, digest
 from .workspace import SelectedHandoff, read_workspace_summary
 
 
 _TASK = "fixture-installed"
+_PROJECT = "fixture-w09"
+_SOURCE_ROUTE = "fixture-src/fixture-alpha"
+_DESTINATION_ROUTE = "fixture-dst/fixture-beta"
+_RESULT_SCHEMA = "DF.PUBLIC.W09.HANDOFF.RESULT/1"
+_RESULT_OUTPUT = "BOUNDED_TERMINAL_RECEIPT"
 _ARTIFACT = "fixture-artifact"
 _INPUT_SECONDS = 30
 _MAX_LINE = 160
@@ -49,6 +55,12 @@ class _Once(argparse.Action):
 def _emit(record):
     line = (json.dumps(record, sort_keys=True, allow_nan=False) + "\n").encode("ascii")
     fd = sys.stdout.fileno()
+    if os.name == "nt" and record.get("schema") == _RESULT_SCHEMA:
+        # The retained 077 wire is ASCII plus one LF, even if the inherited
+        # Windows descriptor normally translates newlines. Legacy output stays unchanged.
+        import msvcrt
+
+        msvcrt.setmode(fd, os.O_BINARY)
     # A raw complete write makes the prompt visible before input and leaves
     # nothing buffered to re-flush at teardown if the consumer closed output.
     while line:
@@ -197,9 +209,81 @@ def _route_checkpoint(current, oracle, actor, destination, staged_request, stage
     return request, endpoint, now, projection
 
 
-def _run(work, installed_root):
+def _fixed_result(request, claim_sha256):
+    if type(claim_sha256) is not str or not handoff.HASH.fullmatch(claim_sha256):
+        raise ValueError("claim occurrence required")
+    return dict(_terminal("FIXTURE_CONTINUED", "CONFIRMED_SYNTHETIC_ECHO"),
+                schema=_RESULT_SCHEMA, task=_TASK, source=_SOURCE_ROUTE,
+                destination=_DESTINATION_ROUTE, cost_units=0,
+                task_original=handoff.PUBLIC_SAMPLE.decode("utf-8"),
+                source_sha256=request.task_revision, request_sha256=request.binding(),
+                result_sha256=digest(request.fixture.text.encode("utf-8")),
+                result_text=request.fixture.text, result_kind="FIXED_REQUEST_TEXT_ECHO_PROJECTION",
+                claim_sha256=claim_sha256, next_action="REVIEW_ONLY_NO_REPLAY")
+
+
+def _result_receipt(store, oracle, actor, epoch, stage_pin, selected_request, approval_pin, observed):
+    from .paused_continuation import _MAX_TERMINAL, _terminal_wire
+
+    def live():
+        return store.authority is oracle and oracle.acl_revision == epoch and oracle.permits(actor, "read")
+
+    if not live():
+        raise ValueError("result read authority changed")
+    stage, request, claim, retained = handoff._open(store, actor, _TASK, stage_pin)
+    if (claim is None or retained is None or type(observed) is not dict
+            or canonical(retained) != canonical(observed) or request != selected_request
+            or stage["source_adapter"] != _adapter("fixture-src", "fixture-alpha").binding()
+            or stage["destination_adapter"] != _adapter("fixture-dst", "fixture-beta").binding()
+            or stage["source_model"] != "fixture-alpha" or stage["destination_model"] != "fixture-beta"
+            or not hmac.compare_digest(claim["approval_sha256"], approval_pin)):
+        raise ValueError("result not bound to the approved occurrence")
+    out = _fixed_result(request, retained["claim_sha256"])
+    if (out["result_sha256"] != retained["result_sha256"]
+            or out["request_sha256"] != retained["request_sha256"]
+            or out["source_sha256"] != retained["source_sha256"]
+            or not 0 < len(_terminal_wire(out)) <= _MAX_TERMINAL or not live()):
+        raise ValueError("result projection unavailable")
+    return out
+
+
+def _review_result_file(value, file_pin, claim_pin, installed_root):
+    from .paused_continuation import (_MAX_TERMINAL, _pinned_terminal, _read_stable,
+                                      _selected_terminal_path, _terminal_wire)
+
+    if not all(type(pin) is str and handoff.HASH.fullmatch(pin) for pin in (file_pin, claim_pin)):
+        raise ValueError("independent file and occurrence pins required")
+    if os.name == "nt":
+        import ctypes
+
+        if ctypes.WinDLL("shell32", use_last_error=True).IsUserAnAdmin():
+            raise ValueError("ordinary scope required")
+    elif not sys.platform.startswith("linux") or os.geteuid() == 0:
+        raise ValueError("ordinary scope required")
+    raw = _read_stable(_selected_terminal_path(value, installed_root), _MAX_TERMINAL)
+    selected = _pinned_terminal(raw, file_pin)
+    seen_claim = selected.get("claim_sha256")
+    if (type(seen_claim) is not str or not handoff.HASH.fullmatch(seen_claim)
+            or not hmac.compare_digest(seen_claim, claim_pin)):
+        raise ValueError("occurrence pin mismatch")
+    # Reconstruct the fixed installed W06 request without opening State,
+    # recreating an authority, or running the Echo. This checks content only.
+    original = Source.capture(_TASK, handoff.PUBLIC_SAMPLE)
+    rendered = render_intent(original, representation="json", limit=8192)
+    if rendered.mode != "json" or rendered.source_sha256 != original.sha256:
+        raise ValueError("fixed request unavailable")
+    fixed = RouteRequest(_PROJECT, _TASK, original.sha256,
+                         SyntheticRequest("1", _TASK, rendered.payload.decode("utf-8")), 0)
+    receipt = _fixed_result(fixed, claim_pin)
+    if raw != _terminal_wire(receipt):
+        raise ValueError("result receipt shape or fixed content mismatch")
+    return dict(status="HANDOFF_RESULT_REVIEW", synthetic_only=True, release=False,
+                content="MATCH", provenance="UNVERIFIED", result_file_sha256=file_pin, result=receipt)
+
+
+def _run(work, installed_root, *, include_result=False):
     oracle = FixtureAuthority()
-    actor = Session("fixture-owner", "fixture-w09")
+    actor = Session("fixture-owner", _PROJECT)
     src = _adapter("fixture-src", "fixture-alpha")
     dst = _adapter("fixture-dst", "fixture-beta")
     path = _new_store(work, installed_root)
@@ -237,14 +321,18 @@ def _run(work, installed_root):
         return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
     if decision["reason"] != "eligible":
         return dict(_terminal("UNAVAILABLE", "ROUTE_UNAVAILABLE"), route_decision=decision)
-    challenge = digest(canonical(["DF.049.CURRENT_SYNTHETIC_ECHO", _fresh_challenge(),
-                                  pin, decision["decision_sha256"], deadline]))
+    disclosure = {"result_output": _RESULT_OUTPUT} if include_result else {}
+    binding = ["DF.049.CURRENT_SYNTHETIC_ECHO", _fresh_challenge(),
+               pin, decision["decision_sha256"], deadline]
+    if include_result:
+        binding.append(disclosure)
+    challenge = digest(canonical(binding))
     confirm = f"CONFIRM SYNTHETIC_ECHO {pin} {challenge}"
     _emit(dict(progress, release=False, task=_TASK,
-               source="fixture-src/fixture-alpha", destination="fixture-dst/fixture-beta",
+               source=_SOURCE_ROUTE, destination=_DESTINATION_ROUTE,
                operation="ONE_DESTINATION_ECHO", cost_units=0, writes="LOCAL_FIXTURE_STORE_ONLY",
                timeout_seconds=_INPUT_SECONDS, confirm=confirm, cancel="CANCEL",
-               route_decision=decision))
+               route_decision=decision, **disclosure))
     try:
         choice = _read_line(deadline - _now())
     except TimeoutError:
@@ -259,40 +347,54 @@ def _run(work, installed_root):
     attempted = False
     returned_continued = False
     try:
-        with closing(_reopen(path, oracle)) as current:
-            with oracle._lock:
-                progress = _progress(current, actor, selection)
-                if (progress != {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}
-                        or not oracle.permits(actor, "read") or not oracle.permits(actor, "write")
-                        or oracle.acl_revision != epoch):
-                    return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
-                selected_request, endpoint, now, current_decision = _route_checkpoint(
-                    current, oracle, actor, dst, request, pin, opened_ms, expires_ms)
-                if now >= expires_ms:
-                    return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
-                if (current_decision["reason"] != "eligible"
-                        or not hmac.compare_digest(current_decision["decision_sha256"],
-                                                   decision["decision_sha256"])):
-                    return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
-                # Freeze the last valid time for the original approval and evaluator.
-                now = int(_now() * 1000)
-                if now >= expires_ms:
-                    return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
-                if preview_disposition(endpoint, selected_request, now) != "eligible":
-                    return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
-                approval = RouteApproval("fixture:review:" + challenge, selected_request.binding(),
-                                         (endpoint.capability.binding(),), 0, now, expires_ms,
-                                         SyntheticRoute.POLICY_REVISION)
-                attempted = True
-                observed = handoff.continue_fixture(current, actor, task_id=_TASK,
-                                  expected_stage_sha256=pin, endpoint=endpoint,
-                                  approval=approval, now=now)
-                returned_continued = (observed.get("status") == "FIXTURE_CONTINUED"
-                                      and observed.get("synthetic_only") is True and observed.get("release") is False)
+        # 077 holds the original live lock across connection close/reopen.
+        # The state permits one writer lease, so close current before re-opening.
+        with (oracle._lock if include_result else nullcontext()):
+            with closing(_reopen(path, oracle)) as current:
+                with oracle._lock:
+                    progress = _progress(current, actor, selection)
+                    if (progress != {"status": "SUSPENDED", "next_step": "VIEW_ONLY", "synthetic_only": True}
+                            or not oracle.permits(actor, "read") or not oracle.permits(actor, "write")
+                            or oracle.acl_revision != epoch):
+                        return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
+                    selected_request, endpoint, now, current_decision = _route_checkpoint(
+                        current, oracle, actor, dst, request, pin, opened_ms, expires_ms)
+                    if now >= expires_ms:
+                        return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
+                    if (current_decision["reason"] != "eligible"
+                            or not hmac.compare_digest(current_decision["decision_sha256"],
+                                                       decision["decision_sha256"])):
+                        return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
+                    # Freeze the last valid time for the original approval and evaluator.
+                    now = int(_now() * 1000)
+                    if now >= expires_ms:
+                        return _terminal("UNAVAILABLE", "CONFIRMATION_TIMEOUT")
+                    if preview_disposition(endpoint, selected_request, now) != "eligible":
+                        return _terminal("UNAVAILABLE", "ROUTE_DECISION_CHANGED")
+                    approval = RouteApproval("fixture:review:" + challenge, selected_request.binding(),
+                                             (endpoint.capability.binding(),), 0, now, expires_ms,
+                                             SyntheticRoute.POLICY_REVISION)
+                    if include_result:
+                        approval_pin = digest(canonical(asdict(approval)))
+                    attempted = True
+                    observed = handoff.continue_fixture(current, actor, task_id=_TASK,
+                                      expected_stage_sha256=pin, endpoint=endpoint,
+                                      approval=approval, now=now)
+                    returned_continued = (observed.get("status") == "FIXTURE_CONTINUED"
+                                          and observed.get("synthetic_only") is True and observed.get("release") is False)
+            if include_result and returned_continued:
+                with closing(_reopen(path, oracle)) as after:
+                    receipt = _result_receipt(after, oracle, actor, epoch, pin,
+                                              selected_request, approval_pin, observed)
+                return receipt
     except (Exception, KeyboardInterrupt):
         returned_continued = False
         if not attempted:
             return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
+        if include_result:
+            # An attempted effect with no safe projection is not undoable,
+            # successful delivery, or permission to try a second action.
+            return _terminal("UNKNOWN", "CONTINUATION_UNCONFIRMED")
 
     # One read-only observation, never use saved state to reacquire authorization
     # or to issue a second action. An exception after calling is not success.
@@ -310,26 +412,45 @@ def _run(work, installed_root):
 
 def main(argv=None, *, installed_root=None):
     parser = _Parser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--work", required=True, action=_Once)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--work", action=_Once)
+    mode.add_argument("--result-file", action=_Once)
     parser.add_argument("--fallback", action=_Once, nargs=0)
+    parser.add_argument("--include-result", action=_Once, nargs=0)
+    parser.add_argument("--result-sha256", action=_Once)
+    parser.add_argument("--claim-sha256", action=_Once)
+    reviewing = False
     try:
         args = parser.parse_args(argv)
+        reviewing = args.result_file is not None
         if installed_root is None:
             raise _BadArguments()
-        if args.fallback is not None:
+        if reviewing:
+            if args.fallback is not None or args.include_result is not None:
+                raise _BadArguments()
+            out = _review_result_file(args.result_file, args.result_sha256, args.claim_sha256,
+                                      installed_root)
+        elif args.result_sha256 is not None or args.claim_sha256 is not None:
+            raise _BadArguments()
+        elif args.fallback is not None:
+            if args.include_result is not None:
+                raise _BadArguments()
             from .fixture_fallback import run
             out = run(args.work, installed_root)
+        elif args.include_result is not None:
+            out = _run(args.work, installed_root, include_result=True)
         else:
             out = _run(args.work, installed_root)
     except (Exception, KeyboardInterrupt):
-        out = _terminal("UNAVAILABLE", "INPUT_OR_SCOPE_UNAVAILABLE")
+        out = (_terminal("HOLD", "RESULT_REVIEW_UNAVAILABLE") if reviewing
+               else _terminal("UNAVAILABLE", "INPUT_OR_SCOPE_UNAVAILABLE"))
     try:
         _emit(out)
     except (OSError, ValueError):
         # Once stdout is lost do not retry a prompt, emit raw diagnostics,
         # change any retained fixture state, or imply successful delivery.
         return 2
-    return 0 if out["status"] in ("FIXTURE_CONTINUED", "CANCELLED") else 2
+    return 0 if out["status"] in ("FIXTURE_CONTINUED", "CANCELLED", "HANDOFF_RESULT_REVIEW") else 2
 
 
 _RESTORE_SOURCE = "fixture.sqlite"

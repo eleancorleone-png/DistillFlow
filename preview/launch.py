@@ -1134,8 +1134,15 @@ def main(argv=None):
     pane.add_argument("--research", action="store_true", help="check one local public reference separately")
     verbs.add_parser("doctor", allow_abbrev=False, help="check installed source consistency")
     review = verbs.add_parser("handoff-review", allow_abbrev=False)
-    review.add_argument("--work", required=True, action=_AdviceValueOnce)
+    review_mode = review.add_mutually_exclusive_group(required=True)
+    review_mode.add_argument("--work", action=_AdviceValueOnce)
+    review_mode.add_argument("--result-file", action=_AdviceValueOnce,
+                             help="Read one exact retained terminal line without reopening the handoff")
     review.add_argument("--fallback", action="store_true", help="Review one fixed synthetic alternate separately")
+    review.add_argument("--include-result", action="store_true",
+                        help="Disclose and emit a bounded result after one current Echo confirmation")
+    review.add_argument("--result-sha256", action=_AdviceValueOnce, help="Independently retained file SHA-256")
+    review.add_argument("--claim-sha256", action=_AdviceValueOnce, help="Separately retained occurrence SHA-256")
     preview = verbs.add_parser("preview", allow_abbrev=False)
     preview.add_argument("--spec", required=True, action=_PreviewValueOnce)
     preview.add_argument("--manifest-sha256", required=True, action=_PreviewValueOnce)
@@ -1275,7 +1282,8 @@ def main(argv=None):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), args.action,
              *forwarded],
             cwd=None if args.action == "workspace" else root,
-            stdin=None if args.action == "handoff-review" or followup or is_selected or copy_review or resume_recovery else subprocess.DEVNULL,
+            stdin=None if ((args.action == "handoff-review" and args.work is not None)
+                           or followup or is_selected or copy_review or resume_recovery) else subprocess.DEVNULL,
             env=child_env,
             check=False,
         ).returncode

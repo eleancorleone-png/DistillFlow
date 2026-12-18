@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.66.0"
+LABEL = "distillflow-personal-cloud@0.67.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -591,6 +591,22 @@ finally:
             print(exc.stdout, end="")
         raise
     print(interactive.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w09-installed-confirmed-handoff-result-readback-077":
+        try:
+            tested_077 = run_python(TOOLS / "check_personal_cloud_handoff_result_readback_077.py",
+                                    (installed, root, os.environ["GITHUB_SHA"], pin), cwd=cwd, isolated=True, capture=True, timeout=150)
+        except subprocess.CalledProcessError as exc:
+            try:
+                tag_077 = json.loads(exc.stdout or "").get("reason", "")
+            except (ValueError, AttributeError, TypeError):
+                tag_077 = ""
+            raise RuntimeError(tag_077 if isinstance(tag_077, str) and re.fullmatch(r"REVIEW_[A-Z_0-9]{4,70}", tag_077)
+                               else "UNCLASSIFIED_077") from None
+        result_077 = json.loads(tested_077.stdout)
+        need(not tested_077.stderr and result_077["status"] == "INSTALLED_W09_CONFIRMED_HANDOFF_RESULT_READBACK_PASS_077"
+             and result_077["candidate_commit"] == os.environ["GITHUB_SHA"] and result_077["bundle_sha256"] == pin,
+             "INSTALLED_LINUX_W09_HANDOFF_RESULT_READBACK_077_BINDING")
+        print(tested_077.stdout, end="")
     observed = json.loads(interactive.stdout)
     need(not interactive.stderr and observed["status"] == "INSTALLED_W12_INTERACTIVE_HANDOFF_REVIEW_PASS"
          and observed["candidate_commit"] == os.environ["GITHUB_SHA"] and observed["bundle_sha256"] == pin

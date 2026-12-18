@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.66.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.67.0"
 
 
 def need(ok, code):
@@ -637,6 +637,23 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
          and observed["fallback"]["installed_module_counters_and_faults"]["lost_ack"]["status"]
              == "RETAINED_RESULT_VERIFIED"
          and observed["fallback"]["release"] is False, "INSTALLED_FALLBACK_REVIEW")
+    witness_077 = inputs / "tools" / "check_personal_cloud_handoff_result_readback_077.py"
+    if witness_077.is_file():
+        evidence["phase"] = "installed-w09-handoff-result-readback-077"
+        tested_077 = python(witness_077, installed, scratch, commit, pin, cwd=scratch)
+        if tested_077.returncode != 0:
+            try:
+                tag_077 = json.loads(tested_077.stdout).get("reason", "")
+            except (ValueError, AttributeError, TypeError):
+                tag_077 = ""
+            evidence["handoff_result_077_failure"] = (
+                tag_077 if isinstance(tag_077, str) and re.fullmatch(r"REVIEW_[A-Z_0-9]{4,70}", tag_077)
+                else "UNCLASSIFIED_077")
+        result_077 = reply(tested_077, "INSTALLED_W09_HANDOFF_RESULT_READBACK_077", "INSTALLED_W09_CONFIRMED_HANDOFF_RESULT_READBACK_PASS_077")
+        need(not tested_077.stderr and result_077["candidate_commit"] == commit
+             and result_077["bundle_sha256"] == pin,
+             "INSTALLED_W09_HANDOFF_RESULT_READBACK_077_BINDING")
+        evidence["handoff_result_readback_077"] = result_077
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",
