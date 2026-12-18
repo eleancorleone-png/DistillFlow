@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "078 已固定。有实际收益的 V1 横向关键路径继续，保留既有正式/局部限制。",
+  "recommended_next": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079 已独立定稿，按现行授权直接开工；不改正式授权。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/continuation-receipt.json",
+    "product_base": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
+    "tool_branch": "work/w06-w09-installed-selected-reference-draft-handoff-079",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Explicit local selected task+inert reference draft across process using entire capsule and separate role pins, same native 060 UNSENT. No product writes, new authority, transmission or provenance."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/continuation-receipt.json",
+    "product_base": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
+    "tool_branch": "work/w06-w09-installed-selected-reference-draft-handoff-079",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Explicit local selected task+inert reference draft across process using entire capsule and separate role pins, same native 060 UNSENT. No product writes, new authority, transmission or provenance."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
