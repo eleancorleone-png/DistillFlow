@@ -323,7 +323,7 @@ SELECTOR_064 = "form[action='/retain-result'] input[name=nonce]"
 STATUS_064 = "INSTALLED_PINNED_RESULT_KEEP_PASS_064"
 
 
-def _one_reader_064(launcher, cwd, saved, raw, left, right, *, check_old_browser=False):
+def _one_reader_064(launcher, cwd, saved, raw, left, right)
     """Real installed reader only, with exact bytes isolated from the producer."""
     cwd.mkdir(mode=0o700)
     path = cwd / LEAF_064
@@ -360,13 +360,87 @@ def _one_reader_064(launcher, cwd, saved, raw, left, right, *, check_old_browser
             stream.write(blob)
         refused(altered, "--sha256", stale_pin or fixed.pin(blob))
         altered.unlink()
-    if check_old_browser:
-        proc = fixed.run(launcher, cwd, "workspace", "--review-result", "--file", path, "--sha256", pin)
-        fixed.need(proc.returncode == 2 and not proc.stdout and
-                   proc.stderr.strip() == b"WORKSPACE_HOLD", "KEEP_064_NO_044_SCHEMA_EXPANSION")
     fixed.need(fixed.snapshot(cwd) == local and path.read_bytes() == raw
                and (saved is None or not saved.exists()), "KEEP_064_READER_DRIFT")
     return pin
+
+
+def _pinned_browser_069(ui, driver, launcher, cwd, missing, retired, raw, pin):
+    """Reopen the actual saved bytes in a fresh ordinary-user read-only panel."""
+    # The 044 client/oracle is present in this ordinary-user browser run only.
+    import check_personal_cloud_result_view as review_view
+
+    path = cwd / LEAF_064
+    parked = path.with_name("parked-069.json")
+    view = cwd / "view-069"
+    view.mkdir()
+
+    def no_paths(body):
+        return (all(str(item) not in body for item in (path, parked, missing, retired, launcher.parent))
+                and path.name not in body and parked.name not in body)
+
+    frozen = ui.stamp(cwd)
+    old = ui.stamp(retired)
+    with ui.workspace(launcher, view, review=(path, pin)) as (child, url, code):
+        path.rename(parked)
+        try:
+            ui.need(not path.exists() and not missing.exists() and not list(view.iterdir()),
+                    "KEEP_069_SNAPSHOT_PRECONDITION")
+            driver.call("POST", "/url", {"url": url})
+            unpaired = driver.text("body")
+            ui.need(pin not in unpaired and no_paths(unpaired), "KEEP_069_UNPAIRED")
+            driver.call("POST", driver.element("#code") + "/value", {"text": code})
+            driver.click("pair", "配对")
+            ui.need(no_paths(driver.text("body"))
+                    and driver.element("#task-result-review")
+                    and "固定合成 · 纯数据 · 仅供审阅" in driver.text("#review-pinned-scope")
+                    and driver.text("#review-pin") == "MATCH"
+                    and driver.text("#review-sha256") == pin
+                    and "UNVERIFIED" in driver.text("#review-origin")
+                    and "来源未认证" in driver.text("#review-origin")
+                    and "未发布" in driver.text("#review-release")
+                    and not driver.call("POST", "/elements", {"using": "css selector",
+                              "value": "#review-task,#review-diff,input[type=file]"}),
+                    "KEEP_069_VISIBLE_BINDING")
+            rows = tuple(tuple(driver.text(f"#review-case-{i} td:nth-child({n})")
+                               for n in range(1, 7)) for i in range(2))
+            ui.need(rows == review_view.ROWS, "KEEP_069_ORDERED_ROWS")
+            ui.need(len(driver.call("POST", "/elements", {"using": "css selector", "value": "form"})) == 1
+                    and driver.prop("form", "action").endswith("/stop"), "KEEP_069_STOP_ONLY")
+            driver.click("stop", "停止")
+            stopped = driver.text("body")
+            ui.need("已停止" in stopped and pin not in stopped and no_paths(stopped), "KEEP_069_STOP")
+            ui.closed(child, url, 0)
+        finally:
+            parked.rename(path)
+    ui.need(ui.stamp(cwd) == frozen and ui.stamp(retired) == old
+            and not missing.exists() and path.read_bytes() == raw, "KEEP_069_NO_FILE_DRIFT")
+
+    def refused(file, digest):
+        before = ui.stamp(cwd)
+        proc = fixed.run(launcher, view, "workspace", "--review-result",
+                         "--file", file, "--sha256", digest)
+        ui.need(proc.returncode == 2 and not proc.stdout
+                and proc.stderr.strip() == b"WORKSPACE_HOLD"
+                and before == ui.stamp(cwd), "KEEP_069_EXPECTED_BROWSER_DENIAL")
+
+    refused(path, fixed.wrong(pin))
+    doc = fixed.exact_json(raw)
+    doc["candidate"]["results"][1]["observed"] = 2
+    malformed = cwd / "repinned-069.json"
+    blob = fixed.wire(doc)
+    with malformed.open("xb") as stream:
+        stream.write(blob)
+    try:
+        refused(malformed, fixed.pin(blob))
+    finally:
+        malformed.unlink()
+    ui.need(ui.stamp(cwd) == frozen and ui.stamp(retired) == old,
+            "KEEP_069_REFUSALS_NO_FILE_DRIFT")
+    return dict(rows=[list(row) for row in rows], pin="MATCH", origin="UNVERIFIED",
+                wrong_pin_refused=True, repinned_wrong_observation_refused=True,
+                file_absent_during_review=True, stopped_and_listener_closed=True,
+                no_file_or_project_drift=True)
 
 
 class Retention064:
@@ -383,6 +457,7 @@ class Retention064:
                 "KEEP_064_EARLY_DENIAL")
 
     def keep(self, ui, driver, home, url, approval_nonces):
+        self.driver = driver
         file = home / LEAF_064
         ui.need(not file.exists() and "VERIFIED" in driver.text("#result"),
                 "KEEP_064_DEFAULT_CREATED")
@@ -424,12 +499,13 @@ class Retention064:
         before = ui.stamp(home)
         retired = home.rename(cwd / "retired-064")
         ui.need(not home.exists() and not file.exists(), "KEEP_064_OLD_PATH_STILL_PRESENT")
-        pin = _one_reader_064(launcher, cwd / "recipient-064", file, raw, left, right,
-                              check_old_browser=True)
+        receiver = cwd / "recipient-064"
+        pin = _one_reader_064(launcher, receiver, file, raw, left, right)
+        proof = _pinned_browser_069(ui, self.driver, launcher, receiver, file, retired, raw, pin)
         ui.need(before == ui.stamp(retired), "KEEP_064_ORIGINAL_CHANGED")
         self.data.update(status=STATUS_064, result_sha256=pin, bytes_retained=len(raw),
                          original_path_absent=True, after_stop_and_fresh_reader=True,
-                         no_044_browser_expansion=True, formal_acceptance=False,
+                         pinned_browser_snapshot_review_069=proof, formal_acceptance=False,
                          release=False, authorized_dispatch=False, packet_relay=False,
                          wrong_pin_rejected=True, missing_pin_rejected=True,
                          modified_input_rejected=True)
@@ -466,9 +542,14 @@ def linux_retention_064(installation, root):
     fixed.need(refusal.returncode == 2 and not refusal.stdout and
                refusal.stderr.strip() == b"WORKSPACE_WINDOWS_ONLY" and
                fixed.snapshot(outside) == before, "KEEP_064_LINUX_NO_WINDOWS_WRITER")
+    review = fixed.run(launch, outside, "workspace", "--review-result", "--file",
+                       outside / LEAF_064, "--sha256", pin)
+    fixed.need(review.returncode == 2 and not review.stdout
+               and review.stderr.strip() == b"WORKSPACE_WINDOWS_ONLY"
+               and fixed.snapshot(outside) == before, "KEEP_069_LINUX_NO_WINDOWS_REVIEW")
     print(fixed.wire(dict(status="INSTALLED_LINUX_PINNED_RESULT_READ_PASS_064",
                      result_sha256=pin, bytes_read=len(raw), independent_local_evaluation=True,
-                     windows_producer_used=False, no_windows_writer=True, nonroot=True,
+                     windows_producer_used=False, no_windows_writer=True, no_windows_review=True, nonroot=True,
                      packet_relay=False, release=False, formal_acceptance=False)).decode())
 
 

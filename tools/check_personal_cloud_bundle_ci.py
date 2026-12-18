@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.60.0"
+LABEL = "distillflow-personal-cloud@0.61.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -143,7 +143,7 @@ def linux_proof(root):
                                    ("--linux-retention-064", installed, root),
                                    cwd=cwd, isolated=True, capture=True, timeout=120)
         except subprocess.CalledProcessError as exc:
-            category = re.search(r"(?m)^RuntimeError: (KEEP_064_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            category = re.search(r"(?m)^RuntimeError: (KEEP_0(?:64|69)_[A-Z_0-9]{3,75})$", exc.stderr or "")
             raise RuntimeError(category[1] if category else "KEEP_064_UNCLASSIFIED") from None
         need(not proof_064.stderr and json.loads(proof_064.stdout)["status"] ==
              "INSTALLED_LINUX_PINNED_RESULT_READ_PASS_064", "installed Linux 064 pinned result witness failed")

@@ -508,19 +508,27 @@ def _review_args(argv):
 
 
 def _review_body(record):
+    from .task_result_handoff import _PINNED_SCHEMA
+
     data = record["result"]
+    baseline, candidate = data["baseline"]["results"], data["candidate"]["results"]
+    if data["schema"] == _PINNED_SCHEMA:
+        # Each verified fixed report already carries the ordered case inputs.
+        cases = baseline
+        intro = '<p id="review-pinned-scope">固定合成 · 纯数据 · 仅供审阅</p>'
+    else:
+        cases = data["policy"]["cases"]
+        intro = (f'<p id="review-task">{escape(data["task_utf8"])}</p>'
+                 f'<pre id="review-diff">{escape(data["plan"]["diff"])}</pre>')
     rows = []
-    for idx, (case, old, new) in enumerate(zip(
-            data["policy"]["cases"], data["baseline"]["results"], data["candidate"]["results"])):
+    for idx, (case, old, new) in enumerate(zip(cases, baseline, candidate)):
         fields = (case["args"][0], case["expected"], old["observed"],
                   "MATCH" if old["passed"] else "MISMATCH", new["observed"],
                   "MATCH" if new["passed"] else "MISMATCH")
         rows.append(f'<tr id="review-case-{idx}">' +
                     "".join(f"<td>{escape(str(value))}</td>" for value in fields) + "</tr>")
     return ('<h1 id="task-result-review">已留存任务结果 · 仅供审阅</h1>'
-            f'<p id="review-task">{escape(data["task_utf8"])}</p>'
-            f'<pre id="review-diff">{escape(data["plan"]["diff"])}</pre>'
-            '<table><thead><tr><th>输入</th><th>期望</th><th>原件</th><th>匹配</th>'
+            + intro + '<table><thead><tr><th>输入</th><th>期望</th><th>原件</th><th>匹配</th>'
             '<th>候选</th><th>匹配</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>'
             f'<p>文件 SHA-256 <code id="review-sha256">{escape(record["sha256"])}</code>'
             ' <strong id="review-pin">MATCH</strong></p>'
@@ -615,13 +623,24 @@ def _paired_review_page(body, nonce):
                  '<button id="stop" type="submit">停止</button></form>')
 
 
+def _result_review_panel(argv, installed_root, deadline):
+    from .task_result_handoff import read_paired_result
+
+    _need(_review_args(argv))
+    body = _review_body(read_paired_result(argv[2], installed_root, expected_sha256=argv[4]))
+    return _prepared_review_panel(body, deadline)
+
+
 def _integer_review_panel(argv, installed_root, deadline):
     from .selected_integer_review import _arguments, review
 
     _need(argv[:1] == ["--review-integer-proposal"])
     arguments = _arguments(argv[1:])
     _need("--proposal" in arguments and "--candidate" not in arguments)
-    body = _integer_review_body(review(arguments, installed_root))
+    return _prepared_review_panel(_integer_review_body(review(arguments, installed_root)), deadline)
+
+
+def _prepared_review_panel(body, deadline):
     # Check precisely the page which will be sent, with a nonce of the same
     # length as the real 24-byte hex nonce, before even making a socket.
     _need(len(_paired_review_page(body, "0" * 48).encode("utf-8")) <= _MAX_RESPONSE
@@ -681,9 +700,7 @@ def main(argv, *, installed_root, first_task=None):
         if integer_review:
             panel = _integer_review_panel(argv, installed_root, deadline)
         elif review:
-            from .task_result_handoff import read_verified_result
-            panel = _ReviewPanel(read_verified_result(argv[2], installed_root,
-                                                      expected_sha256=argv[4]), deadline)
+            panel = _result_review_panel(argv, installed_root, deadline)
         else:
             # Check the exact bootstrap routing before the one inherited
             # initialization write when entering through first-task.

@@ -122,8 +122,8 @@ def encode_pinned_result(baseline, candidate):
     return raw
 
 
-def _cli_result(raw, expected_sha256):
-    # One already staged read. Only the CLI accepts this additional version.
+def _review_result(raw, expected_sha256):
+    # Validate only the already staged bytes; pinned results always need an external pin.
     require(expected_sha256 is None or is_digest(expected_sha256), "REVIEW_ARGUMENTS")
     sha = digest(raw)
     require(expected_sha256 is None or sha == expected_sha256, "PIN_MISMATCH")
@@ -135,6 +135,10 @@ def _cli_result(raw, expected_sha256):
     else:
         result = _validate_public_obj(raw, obj)
     return _review_envelope(result, sha, expected_sha256)
+
+
+def _cli_result(raw, expected_sha256):
+    return _review_result(raw, expected_sha256)
 
 
 def _stage(value, root):
@@ -174,6 +178,12 @@ def read_verified_result(value, installed_root, *, expected_sha256=None):
     sha = digest(raw)
     require(expected_sha256 is None or sha == expected_sha256, "PIN_MISMATCH")
     return _review_envelope(validate_public(raw), sha, expected_sha256)
+
+
+def read_paired_result(value, installed_root, *, expected_sha256):
+    """Read one staged file for the existing browser with its mandatory pin."""
+    require(is_digest(expected_sha256), "REVIEW_ARGUMENTS")
+    return _review_result(_read(value, Path(installed_root)), expected_sha256)
 
 
 def _review_envelope(result, sha, expected_sha256):
