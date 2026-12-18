@@ -958,14 +958,18 @@ def main(argv=None):
         intent_review.add_argument("--" + field + "-sha256", required=field == "revised-source", type=_pin)
     integer_review = verbs.add_parser(
         "integer-data-review", allow_abbrev=False,
-        help="compare two explicit read-only integer function texts as data",
+        help="compare a selected candidate or single-expression proposal as integer data",
         epilog="Select three distinct local files and independent SHA-256 values. "
+               "Use either --candidate with --candidate-sha256 or --proposal with "
+               "--proposal-sha256, not both. Proposal JSON: before and after only. "
                "Policy schema: DF-INTEGER-REVIEW/1. Exit 0: all candidate cases match; "
                "3: completed comparison with candidate mismatch; 2: unavailable. "
                "No source execution, application, authorization or formal qualification.")
-    for field in ("baseline", "candidate", "policy"):
-        integer_review.add_argument("--" + field, required=True, type=_absolute_path)
-        integer_review.add_argument("--" + field + "-sha256", required=True, type=_pin)
+    for field in ("baseline", "candidate", "proposal", "policy"):
+        integer_review.add_argument("--" + field, required=field in ("baseline", "policy"),
+                                    type=_absolute_path)
+        integer_review.add_argument("--" + field + "-sha256", required=field in ("baseline", "policy"),
+                                    type=_pin)
     copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):

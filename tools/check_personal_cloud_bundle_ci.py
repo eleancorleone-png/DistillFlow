@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.52.0"
+LABEL = "distillflow-personal-cloud@0.53.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,20 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_INTEGER_PROPOSAL_061") == "1":
+        try:
+            proof_061 = run_python(TOOLS / "check_personal_cloud_integer_proposal_review_061.py",
+                                   (installed, root, os.environ["DISTILLFLOW_INTEGER_PROPOSAL_BASELINE"],
+                                    TOOLS / "bundle_installer.py"), cwd=cwd,
+                                   isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (PROPOSAL_061_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", exc.stderr or "")
+            raise RuntimeError(category[1] if category else
+                               "PROPOSAL_061_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN")) from None
+        need(not proof_061.stderr and json.loads(proof_061.stdout)["status"] ==
+             "INSTALLED_INTEGER_PROPOSAL_REVIEW_PASS_061", "installed Linux 061 integer proposal review failed")
+        print(proof_061.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

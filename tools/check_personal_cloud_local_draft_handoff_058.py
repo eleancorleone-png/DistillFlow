@@ -183,7 +183,8 @@ def check_relay_guard(ref):
     ps = (root / "tools" / "test_personal_cloud_standard_user.ps1").read_text(encoding="utf-8")
     need(ref in ("refs/heads/work/w09-installed-local-draft-handoff-058",
                  "refs/heads/work/w11-installed-selected-integer-data-review-059",
-                 "refs/heads/work/w06-w14-installed-explicit-local-reference-input-060"), "RELAY_UNEXPECTED_REF")
+                 "refs/heads/work/w06-w14-installed-explicit-local-reference-input-060",
+                 "refs/heads/work/w11-w14-installed-integer-proposal-review-061"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):

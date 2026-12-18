@@ -1,18 +1,29 @@
 """Selected integer comparison: read bounded local data, never load an arm."""
+import hmac
 import json
+import os
 from pathlib import Path
 import sys
 
 from . import pure_integer_data as integer
-from .selected_task_intent import _read_pinned
+from .selected_task_intent import _HEX, _read_pinned, _read_stable, _selected_path
 from .state import canonical, digest
 
 
 _ROLES = ("baseline", "candidate", "policy")
-_OPTIONS = {name for role in _ROLES for name in ("--" + role, "--" + role + "-sha256")}
+_PROPOSAL_ROLES = ("baseline", "proposal", "policy")
+
+def _options(roles):
+    return {name for role in roles for name in ("--" + role, "--" + role + "-sha256")}
+
+
+_OPTIONS = _options(_ROLES)
+_PROPOSAL_OPTIONS = _options(_PROPOSAL_ROLES)
 _POLICY_SCHEMA = "DF-INTEGER-REVIEW/1"
 _RESULT_SCHEMA = "DF-INTEGER-REVIEW-RESULT/1"
+_PROPOSAL_RESULT_SCHEMA = "DF-INTEGER-PROPOSAL-REVIEW-RESULT/1"
 _MAX_POLICY = 4096
+_MAX_PROPOSAL = 4096
 _MAX_CASES = 16
 _MAX_RESULT = 16384
 _SAFETY = dict(execution_eligible=False, dispatch=False, release=False,
@@ -21,7 +32,7 @@ _HOLD = dict(_SAFETY, status="HOLD", reason="INTEGER_DATA_REVIEW_UNAVAILABLE")
 
 
 def _arguments(argv):
-    if len(argv) != 2 * len(_OPTIONS) or set(argv[::2]) != _OPTIONS:
+    if len(argv) != 2 * len(_OPTIONS) or set(argv[::2]) not in (_OPTIONS, _PROPOSAL_OPTIONS):
         raise ValueError("select exactly three files and their independent digests")
     return dict(zip(argv[::2], argv[1::2]))
 
@@ -76,7 +87,101 @@ def _policy(raw):
     return document["target"], tuple(names), prepared
 
 
+def _proposal(raw):
+    if type(raw) is not bytes or not 1 <= len(raw) <= _MAX_PROPOSAL:
+        raise ValueError("proposal size")
+    doc = json.loads(raw.decode("utf-8"), object_pairs_hook=_object,
+                     parse_float=_non_integer, parse_constant=_non_integer)
+    if type(doc) is not dict or set(doc) != {"before", "after"}:
+        raise ValueError("proposal fields")
+    tokens = []
+    for key in ("before", "after"):
+        value = doc[key]
+        if (type(value) is not str or not value.strip() or len(value) > integer._MAX_SOURCE
+                or not all(32 <= ord(ch) <= 126 for ch in value)):
+            raise ValueError("proposal must be single-line printable ASCII")
+        tokens.append(value.encode("ascii"))
+    if tokens[0] == tokens[1]:
+        raise ValueError("unchanged proposal")
+    return tuple(tokens)
+
+
+def _expression_span(source, expr):
+    # AST columns index UTF-8 bytes. The unchanged 042 grammar is ASCII.
+    # Count original line endings so a CRLF never changes a byte coordinate.
+    crlfs = source.count(b"\r\n")
+    if source.count(b"\r") != crlfs or (crlfs and crlfs != source.count(b"\n")):
+        raise ValueError("unsupported line endings")
+    lines = source.split(b"\n")
+    starts = [0]
+    for line in lines[:-1]:
+        starts.append(starts[-1] + len(line) + 1)
+
+    def offset(line, column):
+        if (type(line) is not int or type(column) is not int
+                or not 1 <= line <= len(lines) or not 0 <= column <= len(lines[line - 1].rstrip(b"\r"))):
+            raise ValueError("expression coordinates")
+        return starts[line - 1] + column
+
+    start = offset(expr.lineno, expr.col_offset)
+    end = offset(expr.end_lineno, expr.end_col_offset)
+    if not 0 <= start < end <= len(source):
+        raise ValueError("expression coordinates")
+    return start, end
+
+
+def _pinned_proposal_inputs(arguments, installed_root):
+    limits = {"baseline": integer._MAX_SOURCE, "proposal": _MAX_PROPOSAL, "policy": _MAX_POLICY}
+    files = {}
+    for role in _PROPOSAL_ROLES:
+        expected = arguments["--" + role + "-sha256"]
+        if type(expected) is not str or not _HEX.fullmatch(expected):
+            raise ValueError("explicit SHA-256 required")
+        path = _selected_path(arguments["--" + role], installed_root)
+        stat = path.lstat()
+        if any(path == other or os.path.samestat(stat, identity)
+               for other, identity, _ in files.values()):
+            raise ValueError("distinct file identities required")
+        files[role] = path, stat, expected
+    selected = {}
+    for role, (path, stat, expected) in files.items():
+        raw = _read_stable(path, limits[role], before=stat)
+        if not hmac.compare_digest(digest(raw), expected):
+            raise ValueError("selected bytes did not match")
+        selected[role] = raw
+    return selected
+
+
+def _review_proposal(arguments, installed_root):
+    files = _pinned_proposal_inputs(arguments, installed_root)
+    target, signature, cases = _policy(files["policy"])
+    baseline = files["baseline"]
+    before, after = _proposal(files["proposal"])
+    checked_baseline = integer._prepare(baseline, target, signature)
+    first, last = _expression_span(baseline, checked_baseline)
+    start = baseline.find(before)
+    if start < first or start + len(before) > last or baseline.find(before, start + 1) >= 0:
+        raise ValueError("replacement missing, repeated, or outside expression")
+    old_end = start + len(before)
+    new_end = start + len(after)
+    candidate = baseline[:start] + after + baseline[old_end:]
+    checked_candidate = integer._prepare(candidate, target, signature)
+    first, last = _expression_span(candidate, checked_candidate)
+    if not first <= start < new_end <= last:
+        raise ValueError("replacement outside candidate expression")
+    result = _comparison(
+        {"baseline": checked_baseline, "candidate": checked_candidate},
+        signature, cases, {role: digest(raw) for role, raw in
+                           (("baseline", baseline), ("candidate", candidate), ("policy", files["policy"]))},
+    )
+    return dict(result, schema=_PROPOSAL_RESULT_SCHEMA,
+                proposal=dict(source_sha256=digest(files["proposal"]),
+                              baseline_range=[start, old_end], candidate_range=[start, new_end]))
+
+
 def review(arguments, installed_root):
+    if "--proposal" in arguments:
+        return _review_proposal(arguments, installed_root)
     selected = {role: arguments["--" + role] for role in _ROLES}
     if len({Path(value) for value in selected.values()}) != len(_ROLES):
         raise ValueError("distinct selections required")
@@ -86,11 +191,15 @@ def review(arguments, installed_root):
         return _read_pinned(selected[role], pins[role], installed_root, limit)
 
     target, signature, cases = _policy(read("policy", _MAX_POLICY))
-    sides = ("baseline", "candidate")
     expressions = {
         role: integer._prepare(read(role, integer._MAX_SOURCE), target, signature)
-        for role in sides
+        for role in ("baseline", "candidate")
     }
+    return _comparison(expressions, signature, cases, pins)
+
+
+def _comparison(expressions, signature, cases, pins):
+    sides = ("baseline", "candidate")
     totals = {role: dict(matched=0, mismatch=0) for role in sides}
     observations = []
     for number, (inputs, expected) in enumerate(cases, 1):
