@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.61.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.62.0"
 
 
 def need(ok, code):
@@ -232,8 +232,10 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     reviewed_draft = inputs / "tools" / "check_personal_cloud_use_reviewed_draft_063.py"
     if reviewed_draft.is_file():
         evidence["phase"] = "installed-explicit-reviewed-draft-063"
+        goal_archive = inputs / "historical-goal-review.zip"
+        goal_args = (goal_archive,) if goal_archive.is_file() else ()
         result_063 = python(reviewed_draft, installed, scratch, inputs / "historical-reviewed-draft.zip",
-                            install, cwd=scratch)
+                            install, *goal_args, cwd=scratch)
         if result_063.returncode != 0:
             category = re.search(r"(?m)^RuntimeError: (REVIEWED_063_[A-Z_0-9]{3,75})$", result_063.stderr)
             kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", result_063.stderr)
@@ -241,6 +243,9 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
                 "REVIEWED_063_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN"))
         evidence["reviewed_draft_063"] = reply(result_063, "REVIEWED_DRAFT_063",
                                              "INSTALLED_USE_REVIEWED_DRAFT_PASS_063")
+        if goal_args:
+            need(evidence["reviewed_draft_063"]["goal_change_070"]["native_unsent_bytes_equal"] is True,
+                 "REVIEWED_DRAFT_070")
     integer_proposal = inputs / "tools" / "check_personal_cloud_integer_proposal_review_061.py"
     if integer_proposal.is_file():
         evidence["phase"] = "installed-explicit-integer-proposal-061"

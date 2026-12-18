@@ -12,6 +12,8 @@ H = runpy.run_path(str(Path(__file__).with_name("check_personal_cloud_task_inten
 invoke, digest, FLAGS = (H[k] for k in ("invoke", "digest", "FLAGS"))
 BASE = "e4d3af2e660ccaba3607fa3446b8417edb7927aa"
 PIN = "ef1a705da44e446baf1e6397ac82484d78e92ca059448d93866ea1834fa3a182"
+GOAL_BASE = "4ac27ec1d20d74328f4318bd87223c6cf5a6c0bf"
+GOAL_PIN = "bda2ce50f09a38a94b2068920a20ad902b7d10199f110ad6f9acfd363aaaeddd"
 PASS = "INSTALLED_USE_REVIEWED_DRAFT_PASS_063"
 HOLD = dict(FLAGS, status="HOLD", reason="TASK_INTENT_REVIEW_UNAVAILABLE")
 
@@ -33,7 +35,7 @@ def body(raw):
     return raw[:-1]
 
 
-def verify(installed, scratch, archive, installer):
+def verify(installed, scratch, archive, installer, goal_archive=None):
     area = scratch / "reviewed-063"
     cwd, inputs, old_home = (area / name for name in ("caller", "inputs", "old"))
     area.mkdir(mode=0o700)
@@ -129,8 +131,8 @@ def verify(installed, scratch, archive, installer):
              in lowered["records"], "W06_INDEPENDENT_RANGE")
         fingerprints.append(digest(body(result.stdout)))
 
-        # The review's requirement/literal projection ignores a same-width goal
-        # text change, but full source pin and full native review must still bind.
+        # A same-width goal edit must not change requirement/literal rows;
+        # full source pin and the complete review still bind the selection.
         swapped = revised
         loc = len(b"Goal: ")
         end = swapped.index(b"\n")
@@ -146,6 +148,90 @@ def verify(installed, scratch, archive, installer):
              "SWAPPED_ORDINARY_PREPARES")
         rejected((*alternate_selection, *use), "OLD_PIN_NEW_GOAL")
         probes.append((selected, use, capsule_path, revised_path, baseline, revised))
+
+    extra = {}
+    if goal_archive is not None:
+        goal_home = area / "old-069"
+        goal_home.mkdir(mode=0o700)
+        need(digest(goal_archive.read_bytes()) == GOAL_PIN, "GOAL_070_OLD_BUNDLE_PIN")
+        need(line(invoke(installer, cwd, "init-workspace", goal_home, installer_profile=True),
+                  0, "GOAL_070_OLD_INIT") == {"status": "WORKSPACE_READY"}, "GOAL_070_OLD_INIT_STATUS")
+        got = line(invoke(installer, cwd, "install", goal_archive, "--sha256", GOAL_PIN,
+                          "--workspace", goal_home, installer_profile=True), 0, "GOAL_070_OLD_INSTALL")
+        goal_label = "distillflow-personal-cloud@0.61.0"
+        goal_root = goal_home / goal_label
+        need(got["status"] == "FILES_INSTALLED_NOT_EXECUTED"
+             and got["workspace_relative_path"] == goal_label and got["sha256"] == GOAL_PIN
+             and json.loads((goal_root / "SOURCE-PROVENANCE.json").read_bytes())["candidate_commit"] == GOAL_BASE,
+             "GOAL_070_OLD_INSTALL_PROVENANCE")
+        prior = goal_root / "preview" / "launch.py"
+        need(line(invoke(prior, cwd, "doctor"), 0, "GOAL_070_OLD_DOCTOR") ==
+             {"status": "INSTALLED_SOURCE_CONSISTENT", "scope": "INSTALLED_SOURCE_RECORD_ONLY"},
+             "GOAL_070_OLD_DOCTOR_STATUS")
+
+        before_goal, after_goal = "核对库存灯", "检查库存灯"
+        start = len(b"Goal: ")
+        before_bytes, after_bytes = before_goal.encode(), after_goal.encode()
+        end = start + len(before_bytes)
+        suffix = b"\r\nRequirement: Keep the tags\r\nInference: Check /demo/stock\r\n"
+        source = b"Goal: " + before_bytes + suffix
+        other = b"Goal: " + after_bytes + suffix
+        need(len(before_bytes) == len(after_bytes) and source[:start] == other[:start]
+             and source[end:] == other[end:] and source[start:end] != other[start:end],
+             "GOAL_070_EXACT_ONLY_GOAL_CHANGED")
+        original = save("goal-070-original", source)
+        changed = save("goal-070-revision", other)
+        producer = prep(prior, original, source, "--retain-draft")
+        producer_new = prep(new, original, source, "--retain-draft")
+        doc = line(producer, 0, "GOAL_070_RETAIN_OLD")
+        need(line(producer_new, 0, "GOAL_070_RETAIN_NEW") == doc and producer_new.stdout == producer.stdout
+             and base64.b64decode(doc["source_b64"], validate=True) == source,
+             "GOAL_070_SAME_CAPSULE")
+        selected_capsule = save("goal-070-capsule", producer.stdout)
+        selected = args(selected_capsule, producer.stdout, changed, other)
+        old_report, new_report = (call(launcher, *selected) for launcher in (prior, new))
+        old_doc = line(old_report, 0, "GOAL_070_ACTUAL_OLD_REVIEW")
+        new_doc = line(new_report, 0, "GOAL_070_ACTUAL_NEW_REVIEW")
+        expected_pins = dict(draft_capsule_sha256=digest(producer.stdout), baseline_source_sha256=digest(source),
+                             revised_source_sha256=digest(other))
+        expected_goal = dict(before=dict(text=before_goal, range=[start, end]),
+                             after=dict(text=after_goal, range=[start, end]))
+        def review_wire(doc):
+            return json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                              allow_nan=False).encode("utf-8") + b"\n"
+
+        need(old_report.stdout == review_wire(old_doc) and new_report.stdout == review_wire(new_doc)
+             and old_doc["inputs"] == new_doc["inputs"] == expected_pins
+             and old_doc["status"] == new_doc["status"] == "INTENT_CHANGE_REVIEW"
+             and old_doc["source_bytes_changed"] is True and old_doc["projected_content_changed"] is False
+             and "goal_change" not in old_doc
+             and new_doc == dict(old_doc, projected_content_changed=True, goal_change=expected_goal)
+             and all(new_doc[key] is False for key in FLAGS)
+             and all(row["change"] == "retained" for row in new_doc["requirements"] + new_doc["literals"]),
+             "GOAL_070_EXACT_REVIEW_DELTA")
+        same = args(selected_capsule, producer.stdout, original, source)
+        same_old, same_new = (call(launcher, *same) for launcher in (prior, new))
+        stable = line(same_old, 0, "GOAL_070_UNCHANGED_OLD")
+        need(line(same_new, 0, "GOAL_070_UNCHANGED_NEW") == stable and same_old.stdout == same_new.stdout
+             and "goal_change" not in stable and stable["projected_content_changed"] is False,
+             "GOAL_070_UNCHANGED_LF_AND_PIN")
+        old_pin, new_pin = digest(old_report.stdout), digest(new_report.stdout)
+        rejected((*selected, "--use-reviewed-sha256", old_pin), "GOAL_070_OLD_REVIEW_PIN")
+        with_old = call(prior, *selected, "--use-reviewed-sha256", old_pin)
+        with_new = call(new, *selected, "--use-reviewed-sha256", new_pin)
+        old_native, new_native = (prep(launcher, changed, other) for launcher in (prior, new))
+        packet = line(with_new, 0, "GOAL_070_NEW_PIN_NATIVE")
+        for run in (with_old, old_native, new_native):
+            need(line(run, 0, "GOAL_070_ORDINARY_NATIVE") == packet and run.stdout == with_new.stdout,
+                 "GOAL_070_EXACT_NATIVE_BYTES")
+        need(old_pin != new_pin and packet["status"] == "UNSENT" and all(packet[key] is False for key in FLAGS),
+             "GOAL_070_UNSENT_ONLY")
+        extra["goal_change_070"] = dict(baseline=GOAL_BASE, baseline_bundle_sha256=GOAL_PIN,
+                                      old_review_sha256=old_pin, new_review_sha256=new_pin,
+                                      former_projection_changed=False, current_projection_changed=True,
+                                      goal_ranges=[expected_goal[r]["range"] for r in ("before", "after")],
+                                      same_capsule_and_revision=True, unchanged_review_exact_lf=True,
+                                      stale_pin_refused=True, native_unsent_bytes_equal=True)
 
     orig, use, capsule_path, revision, _, revised = probes[0]
     reviewed = call(new, *orig).stdout
@@ -240,7 +326,7 @@ def verify(installed, scratch, archive, installer):
                           exact_native_unsent=True, real_handoffs=2, revised_output_sha256=fingerprints,
                           authored_goal_swap_rejected=True, lf_bound=True, native_refusal_controls=17,
                           observed_each_selected_read_once=True, observed_revision_prepared_once=True,
-                          observed_inputs_and_caller_unchanged=True, os_wide_telemetry=False),
+                          observed_inputs_and_caller_unchanged=True, os_wide_telemetry=False, **extra),
                      sort_keys=True))
 
 

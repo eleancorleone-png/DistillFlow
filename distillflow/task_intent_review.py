@@ -43,18 +43,33 @@ def _arguments(argv):
     return arguments
 
 
-def _projection(packet):
+def _projection(packet, source):
     # Only our locally regenerated W06 packet is decoded. External bytes are
     # compared to the canonical full envelope and never passed to this parser.
     doc = json.loads(b64decode(packet["instruction_request"]["original_b64"], validate=True))
     requirements = defaultdict(list)
     literals = defaultdict(list)
     records = []
+    goal = None
     for row in doc["records"]:
+        if row["role"] == "goal":
+            ranges, value = row.get("ranges"), row.get("text")
+            if (goal is not None or type(value) is not str
+                    or type(ranges) is not list or len(ranges) != 1
+                    or type(ranges[0]) is not list or len(ranges[0]) != 2):
+                raise ValueError("invalid goal record")
+            start, end = ranges[0]
+            if (type(start) is not int or type(end) is not int
+                    or not 0 <= start < end <= len(source)
+                    or source[start:end] != value.encode("utf-8")):
+                raise ValueError("invalid goal byte range")
+            goal = dict(text=value, range=[start, end])
         for start, end in row["ranges"]:
             records.append((start, end, row["role"]))
             if row["role"] == "confirmed":
                 requirements[row["text"]].append((start, end))
+    if goal is None:
+        raise ValueError("missing goal record")
     for atom in doc["protected_spans"]:
         kind = atom["kind"]
         if kind not in _LITERALS:
@@ -63,7 +78,7 @@ def _projection(packet):
         owners = [role for a, b, role in records if a <= start < end <= b]
         owner = owners[0] if len(owners) == 1 else "unclassified"
         literals[kind, atom["bytes_b64"], owner].append((start, end))
-    return requirements, literals
+    return requirements, literals, goal
 
 
 def _changes(baseline, revised, key_fields):
@@ -127,16 +142,20 @@ def _compare(baseline, baseline_packet, revised, revised_packet, inputs):
     if (baseline_packet["representation"] != "structured"
             or revised_packet["representation"] != "structured"):
         return _UNSUPPORTED
-    before_req, before_lit = _projection(baseline_packet)
-    after_req, after_lit = _projection(revised_packet)
+    before_req, before_lit, before_goal = _projection(baseline_packet, baseline)
+    after_req, after_lit, after_goal = _projection(revised_packet, revised)
     requirements = _changes(before_req, after_req, ("text",))
     literals = _changes(before_lit, after_lit, ("kind", "bytes_b64", "role"))
-    return dict(_SAFETY, status="INTENT_CHANGE_REVIEW", origin="UNVERIFIED",
-                inputs=inputs,
-                source_bytes_changed=baseline != revised,
-                projected_content_changed=any(row["change"] != "retained"
-                                              for row in requirements + literals),
-                requirements=requirements, literals=literals)
+    goal_changed = before_goal["text"] != after_goal["text"]
+    result = dict(_SAFETY, status="INTENT_CHANGE_REVIEW", origin="UNVERIFIED",
+                  inputs=inputs,
+                  source_bytes_changed=baseline != revised,
+                  projected_content_changed=goal_changed or any(
+                      row["change"] != "retained" for row in requirements + literals),
+                  requirements=requirements, literals=literals)
+    if goal_changed:
+        result["goal_change"] = dict(before=before_goal, after=after_goal)
+    return result
 
 
 def main(argv, *, installed_root):

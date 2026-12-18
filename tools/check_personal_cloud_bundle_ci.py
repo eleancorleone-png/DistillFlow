@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.61.0"
+LABEL = "distillflow-personal-cloud@0.62.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -160,10 +160,12 @@ def linux_proof(root):
              "INSTALLED_LINUX_INTEGER_WORKBENCH_REFUSED_062", "installed Linux 062 workbench boundary failed")
         print(proof_062.stdout, end="")
     if os.getenv("DISTILLFLOW_REVIEWED_DRAFT_063") == "1":
+        goal_archive = os.getenv("DISTILLFLOW_GOAL_REVIEW_BASELINE")
+        goal_args = (goal_archive,) if goal_archive else ()
         try:
             proof_063 = run_python(TOOLS / "check_personal_cloud_use_reviewed_draft_063.py",
                                    (installed, root, os.environ["DISTILLFLOW_REVIEWED_DRAFT_BASELINE"],
-                                    TOOLS / "bundle_installer.py"), cwd=cwd,
+                                    TOOLS / "bundle_installer.py", *goal_args), cwd=cwd,
                                    isolated=True, capture=True, timeout=120)
         except subprocess.CalledProcessError as exc:
             category = re.search(r"(?m)^RuntimeError: (REVIEWED_063_[A-Z_0-9]{3,75})$", exc.stderr or "")
@@ -172,6 +174,9 @@ def linux_proof(root):
                                "REVIEWED_063_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN")) from None
         need(not proof_063.stderr and json.loads(proof_063.stdout)["status"] ==
              "INSTALLED_USE_REVIEWED_DRAFT_PASS_063", "installed Linux 063 reviewed draft failed")
+        if goal_args:
+            need(json.loads(proof_063.stdout)["goal_change_070"]["native_unsent_bytes_equal"] is True,
+                 "installed Linux 070 goal change proof missing")
         print(proof_063.stdout, end="")
     if os.getenv("DISTILLFLOW_INTEGER_PROPOSAL_061") == "1":
         try:
