@@ -332,7 +332,7 @@ try {
         }
         if ($WorkspacePreview) {
             if ($boundPanel081) {
-                foreach ($source081 in @('check_personal_cloud_task_bound_integer_view_081.py', 'check_personal_cloud_workspace_preview.py', 'check_personal_cloud_integer_workbench_062.py', 'check_personal_cloud_task_bound_integer_verdict_078.py', 'check_personal_cloud_integer_proposal_review_061.py')) {
+                foreach ($source081 in @('check_personal_cloud_task_bound_integer_view_081.py', 'check_personal_cloud_workspace_preview.py', 'check_personal_cloud_integer_workbench_062.py', 'check_personal_cloud_task_bound_integer_verdict_078.py', 'check_personal_cloud_integer_proposal_review_061.py', 'check_personal_cloud_task_intent_review_057.py', 'check_personal_cloud_selected_task_text_056.py')) {
                     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source081) -Destination $inputTools
                 }
             }
