@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.53.0"
+LABEL = "distillflow-personal-cloud@0.54.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,17 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_INTEGER_WORKBENCH_062") == "1":
+        try:
+            proof_062 = run_python(TOOLS / "check_personal_cloud_integer_workbench_062.py",
+                                   (installed / "preview" / "launch.py", root / "integer-workbench-062"),
+                                   cwd=cwd, isolated=True, capture=True, timeout=90)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (WORKBENCH_062_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(category[1] if category else "WORKBENCH_062_UNCLASSIFIED") from None
+        need(not proof_062.stderr and json.loads(proof_062.stdout)["status"] ==
+             "INSTALLED_LINUX_INTEGER_WORKBENCH_REFUSED_062", "installed Linux 062 workbench boundary failed")
+        print(proof_062.stdout, end="")
     if os.getenv("DISTILLFLOW_INTEGER_PROPOSAL_061") == "1":
         try:
             proof_061 = run_python(TOOLS / "check_personal_cloud_integer_proposal_review_061.py",

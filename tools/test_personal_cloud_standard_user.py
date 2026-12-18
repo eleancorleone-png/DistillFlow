@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.53.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.54.0"
 
 
 def need(ok, code):
@@ -475,14 +475,16 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     need(evidence["edit_intent_binding"]["followup"]["status"] == "INSTALLED_RETAINED_FOLLOWUP_034",
          "RETAINED_FOLLOWUP_NOT_VERIFIED")
     if workspace_mode:
+        old062 = inputs / "historical-integer-workbench.zip"
+        integer_cli = ["integer-workbench-062", str(old062), str(install)] if old062.is_file() else []
         evidence["phase"] = ("installed-w12-research-browser" if research_panel else
                              "installed-w12-half-browser" if half_panel else "installed-w12-browser")
         check = subprocess.run([sys.executable, "-I", "-B", "-S",
                                 str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
                                 str(installed), str(scratch), commit, pin,
-                                *(["first-task"] if first_panel else ["resume-recovery"] if resume_panel else ["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else [])],
+                                *(["first-task"] if first_panel else ["resume-recovery"] if resume_panel else ["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else []), *integer_cli],
                                cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
-                               timeout=710 if first_panel else 610 if resume_panel else 440 if data_panel else 225, check=False)
+                               timeout=870 if integer_cli else 710 if first_panel else 610 if resume_panel else 440 if data_panel else 225, check=False)
         report = json.loads(check.stdout)
         if check.returncode != 0:
             reason = report.get("reason")
@@ -493,6 +495,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(not check.stderr and report["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS"
              and report["candidate_commit"] == commit and report["bundle_sha256"] == pin
              and (not research_panel or report["research"]["status"] == "INSTALLED_W12_RESEARCH_BROWSER_PASS")
+             and (not integer_cli or report["integer_workbench_062"]["status"] == "INSTALLED_INTEGER_PROPOSAL_WORKBENCH_PASS_062")
              and (not first_panel or report["first_047"]["status"] == "INSTALLED_FIRST_TASK_PASS_047")
              and (not resume_panel or report["resume_046"]["status"] == "INSTALLED_WORKSPACE_RESUME_PASS_046")
              and (not review_panel or report["result_view"]["status"] == "INSTALLED_RESULT_VIEW_PASS")

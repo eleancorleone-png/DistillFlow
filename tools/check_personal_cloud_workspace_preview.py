@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.53.0"
+PACKAGE = "distillflow-personal-cloud@0.54.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -265,12 +265,12 @@ def browser(root, report):
 
 
 @contextmanager
-def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False, review=None, first_launch_cwd=None):
+def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=False, pinned_data=False, review=None, first_launch_cwd=None, integer_args=None):
     if first_launch_cwd is not None:
         need(cwd.is_dir() and not list(cwd.iterdir()) and first_launch_cwd.is_dir()
              and first_launch_cwd != cwd and half and pinned_data and review is None
              and not any((research, keep, shadow)), "FIRST_TASK_CLEAN_MODE")
-    elif review is None:
+    elif review is None and integer_args is None:
         cwd.mkdir()
     else:
         need(cwd.is_dir() and not list(cwd.iterdir()) and not any((half, research, keep, shadow, pinned_data)),
@@ -287,6 +287,9 @@ def workspace(launch, cwd, *, half=False, research=False, keep=False, shadow=Fal
     if review is not None:
         file, pin = review
         flags = ["--review-result", "--file", str(file), "--sha256", pin]
+    if integer_args is not None:
+        need(review is None and first_launch_cwd is None, "INTEGER_REVIEW_MODE")
+        flags = ["--review-integer-proposal", *integer_args]
     command = (["first-task", "--workdir", str(cwd)] if first_launch_cwd is not None
                else ["workspace", *flags])
     child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launch), *command],
@@ -598,7 +601,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False, integer_inputs=None):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -627,6 +630,13 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
     root.mkdir()
     try:
         with browser(root,report) as visual:
+            if integer_inputs is not None:
+                sys.path.insert(0, str(Path(__file__).resolve(strict=True).parent))
+                try:
+                    from check_personal_cloud_integer_workbench_062 import windows
+                finally:
+                    sys.path.pop(0)
+                windows(sys.modules[__name__], visual, stage, root, *integer_inputs, report)
             visit(visual,stage,root/"A","A",modules,report)
             frozen = stamp(root/"A")
             visit(visual,stage,root/"B","B",modules,report)
@@ -682,10 +692,15 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
 if __name__ == "__main__":
     report = {"phase":"SETUP","status":"HOLD"}
     try:
-        need(len(sys.argv) >= 5 and sys.argv[5:] in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), "WITNESS_ARGUMENTS")
-        main(*sys.argv[1:5], report, half=bool(sys.argv[5:]), research=sys.argv[5:] in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
-             shadow=sys.argv[5:] in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), pinned_data=sys.argv[5:] in (["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
-             review_result=sys.argv[5:] in (["review-result"], ["resume-recovery"], ["first-task"]), resume=sys.argv[5:] in (["resume-recovery"], ["first-task"]), first_task=sys.argv[5:] == ["first-task"])
+        integer_inputs = None
+        options = sys.argv[5:]
+        if options[-3:-2] == ["integer-workbench-062"]:
+            integer_inputs = tuple(Path(path).resolve(strict=True) for path in options[-2:])
+            options = options[:-3]
+        need(len(sys.argv) >= 5 and options in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), "WITNESS_ARGUMENTS")
+        main(*sys.argv[1:5], report, half=bool(options), research=options in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
+             shadow=options in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), pinned_data=options in (["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
+             review_result=options in (["review-result"], ["resume-recovery"], ["first-task"]), resume=options in (["resume-recovery"], ["first-task"]), first_task=options == ["first-task"], integer_inputs=integer_inputs)
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

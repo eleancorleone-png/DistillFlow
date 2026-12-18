@@ -32,6 +32,7 @@ TASK = "Keep the public sample output unchanged."
 # Exact 023 public request, never a replacement for either fresh prepare pin.
 REQUEST_PIN = "26a3b84d9935287cfc922578b254b1b68e818b068f74d12f21ebce9c0806102a"
 LIFETIME = 180
+_MAX_RESPONSE = 32768
 
 
 class _Deny(Exception):
@@ -425,7 +426,7 @@ def _receive(conn, host, deadline, *, half=False, research=False, review=False):
 def _respond(conn, status, page, deadline):
     data = page.encode("utf-8")
     left = deadline - monotonic()
-    _need(left > 0 and len(data) <= 32768)
+    _need(left > 0 and len(data) <= _MAX_RESPONSE)
     headers = (f"HTTP/1.1 {status}\r\nContent-Length: {len(data)}\r\n"
                "Content-Type: text/html; charset=utf-8\r\nConnection: close\r\n"
                "Cache-Control: no-store, max-age=0\r\nPragma: no-cache\r\n"
@@ -509,13 +510,114 @@ def _review_body(record):
             '<p id="review-release">未发布</p>')
 
 
+def _integer_review_body(record):
+    from . import selected_integer_review as compare
+
+    def fields(value, keys):
+        _need(type(value) is dict and set(value) == set(keys.split()))
+
+    def number(value):
+        _need(type(value) is int and abs(value) <= compare.integer._MAX_VALUE)
+        return value
+
+    def pin(value):
+        _need(_pin(value))
+        return value
+
+    def show(value):
+        return escape(str(value))
+
+    def display(label, value):
+        return f'<p>{label} <code id="integer-review-{value[0]}">{show(value[1])}</code></p>'
+
+    fields(record, "schema status profile profile_sha256 policy_sha256 baseline candidate "
+                   "proposal cases execution_eligible dispatch release formal_acceptance")
+    _need(record["schema"] == compare._PROPOSAL_RESULT_SCHEMA and
+          record["profile"] == compare.integer._PROFILE[0] and
+          all(record[k] is False for k in ("execution_eligible", "dispatch", "release", "formal_acceptance")))
+    rows = record["cases"]
+    _need(type(rows) is list and 1 <= len(rows) <= compare._MAX_CASES)
+    sides = ("baseline", "candidate")
+    observed_totals = {side: {"matched": 0, "mismatch": 0} for side in sides}
+    cells = []
+    for index, row in enumerate(rows, 1):
+        fields(row, "number expected baseline candidate")
+        _need(number(row["number"]) == index)
+        expected = number(row["expected"])
+        values = [index, expected]
+        for side in sides:
+            observed = row[side]
+            fields(observed, "status actual")
+            actual = number(observed["actual"])
+            state = "matched" if expected == actual else "mismatch"
+            _need(observed["status"] == state)
+            observed_totals[side][state] += 1
+            values += [actual, "MATCH" if state == "matched" else "MISMATCH"]
+        cells.append(f'<tr id="integer-review-case-{index}">' +
+                     "".join(f"<td>{show(value)}</td>" for value in values) + "</tr>")
+    summary = []
+    for side, title in zip(sides, ("原文", "候选")):
+        info = record[side]
+        fields(info, "source_sha256 totals")
+        totals = info["totals"]
+        fields(totals, "matched mismatch")
+        for key, count in totals.items():
+            _need(number(count) == observed_totals[side][key])
+        summary += [display(title + " SHA-256", (side + "-sha256", pin(info["source_sha256"]))),
+                    display(title + " 计数", (side + "-totals",
+                            f"MATCH {totals['matched']} / MISMATCH {totals['mismatch']}"))]
+    status = "CANDIDATE_MISMATCH" if observed_totals["candidate"]["mismatch"] else "CANDIDATE_MATCHED"
+    _need(record["status"] == status)
+    proposal = record["proposal"]
+    fields(proposal, "source_sha256 baseline_range candidate_range")
+    starts = []
+    for side, title in zip(sides, ("原文字节区间", "候选字节区间")):
+        span = proposal[side + "_range"]
+        _need(type(span) is list and len(span) == 2)
+        lo, hi = map(number, span)
+        _need(0 <= lo < hi <= compare.integer._MAX_SOURCE)
+        starts.append(lo)
+        summary.append(display(title, (side + "-range", f"[{lo}, {hi})")))
+    _need(starts[0] == starts[1])
+    summary += [display("提案 SHA-256", ("proposal-sha256", pin(proposal["source_sha256"]))),
+                display("用例策略 SHA-256", ("policy-sha256", pin(record["policy_sha256"]))),
+                display("核验配置 SHA-256", ("profile-sha256", pin(record["profile_sha256"])))]
+    title = "候选用例不匹配" if status == "CANDIDATE_MISMATCH" else "候选用例均吻合"
+    return ('<h1 id="integer-proposal-review">整数提案 · 只读核验</h1>'
+            f'<p id="integer-review-status">{show(status)}</p><p>{show(title)}</p>'
+            '<p id="integer-review-scope">仅这些用例。仅供审阅，不应用改动、不执行源码、未授权。</p>'
+            '<table><thead><tr><th>序号</th><th>预期</th><th>原文实际</th><th>原文结果</th>'
+            '<th>候选实际</th><th>候选结果</th></tr></thead><tbody>' + "".join(cells) +
+            '</tbody></table>' + "".join(summary))
+
+
+def _paired_review_page(body, nonce):
+    return _page(body + '<form method="post" action="/stop">'
+                 f'<input type="hidden" name="nonce" value="{nonce}">'
+                 '<button id="stop" type="submit">停止</button></form>')
+
+
+def _integer_review_panel(argv, installed_root, deadline):
+    from .selected_integer_review import _arguments, review
+
+    _need(argv[:1] == ["--review-integer-proposal"])
+    arguments = _arguments(argv[1:])
+    _need("--proposal" in arguments and "--candidate" not in arguments)
+    body = _integer_review_body(review(arguments, installed_root))
+    # Check precisely the page which will be sent, with a nonce of the same
+    # length as the real 24-byte hex nonce, before even making a socket.
+    _need(len(_paired_review_page(body, "0" * 48).encode("utf-8")) <= _MAX_RESPONSE
+          and monotonic() < deadline)
+    return _ReviewPanel(None, deadline, prepared_body=body)
+
+
 class _ReviewPanel:
     half = False
     review = True
 
-    def __init__(self, record, deadline):
+    def __init__(self, record, deadline, *, prepared_body=None):
         # Keep only escaped, verified display fields, never a path or reader.
-        self.body = _review_body(record)
+        self.body = _review_body(record) if prepared_body is None else prepared_body
         self.code = secrets.token_hex(8)
         self.nonce = None
         self.phase = "pair"
@@ -534,9 +636,7 @@ class _ReviewPanel:
             self.phase = "paired"
             self.nonce = secrets.token_hex(24)
             self.until = min(self.deadline, monotonic() + 60)
-            return _page(self.body + '<form method="post" action="/stop">'
-                         f'<input type="hidden" name="nonce" value="{self.nonce}">'
-                         '<button id="stop" type="submit">停止</button></form>')
+            return _paired_review_page(self.body, self.nonce)
         _need(self.phase == "paired" and path == "/stop" and
               secrets.compare_digest(body, b"nonce=" + self.nonce.encode("ascii")))
         self.stop()
@@ -548,16 +648,21 @@ class _ReviewPanel:
 
 
 def main(argv, *, installed_root, first_task=None):
+    integer_review = "--review-integer-proposal" in argv
     if first_task is not None and argv != ["--half", "--pinned-data"]:
         return 2
     review = _review_args(argv)
-    if ((not review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
+    if ((not review and not integer_review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
                                     ["--half", "--pinned-data"], ["--research"]))
             or os.name != "nt" or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+        if integer_review:
+            print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
         return 2
     try:
         deadline = monotonic() + LIFETIME
-        if review:
+        if integer_review:
+            panel = _integer_review_panel(argv, installed_root, deadline)
+        elif review:
             from .task_result_handoff import read_verified_result
             panel = _ReviewPanel(read_verified_result(argv[2], installed_root,
                                                       expected_sha256=argv[4]), deadline)
@@ -591,5 +696,5 @@ def main(argv, *, installed_root, first_task=None):
         finally:
             panel.stop()
     except (Exception, KeyboardInterrupt):
-        print("WORKSPACE_HOLD", file=sys.stderr)
+        print("WORKSPACE_INTEGER_REVIEW_HOLD" if integer_review else "WORKSPACE_HOLD", file=sys.stderr)
         return 2

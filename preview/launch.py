@@ -141,6 +141,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "integer-data-review":
         print('{"status":"HOLD","reason":"INTEGER_DATA_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+    elif action == "workspace" and sys.argv[3:4] == ["--review-integer-proposal"]:
+        print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
     elif action == "handoff-restage":
         print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
@@ -806,8 +808,36 @@ def _first_arguments(raw):
             and bool(raw[2]) and not raw[2].startswith("-"))
 
 
+def _integer_workspace_launch(raw):
+    tokens = raw[2:]
+    roles = ("baseline", "proposal", "policy")
+    flags = {"--" + name for role in roles for name in (role, role + "-sha256")}
+    try:
+        if (raw[1:2] != ["--review-integer-proposal"] or os.name != "nt"
+                or sys.version_info < (3, 11)
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+                or len(tokens) != 12 or set(tokens[::2]) != flags):
+            raise ValueError()
+        options = dict(zip(tokens[::2], tokens[1::2]))
+        for role in roles:
+            path = options["--" + role]
+            if (not path or path.startswith("-") or "\0" in path or not Path(path).is_absolute()
+                    or re.fullmatch("[0-9a-f]{64}", options["--" + role + "-sha256"]) is None):
+                raise ValueError()
+        root = Path(__file__).resolve().parent.parent
+        env = {k: v for k, v in os.environ.items() if k.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, KeyboardInterrupt):
+        print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
+        return 2
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["workspace"] and "--review-integer-proposal" in raw[1:]:
+        return _integer_workspace_launch(raw)
     if raw[:1] == ["handoff-restore-preview"]:
         return _recovery_launch(raw)
     if raw[:1] == ["task-reference-prepare"]:
@@ -923,6 +953,11 @@ def main(argv=None):
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
     pane.add_argument("--review-result", action="store_true", help="read a pinned public half result in the Windows workspace")
+    pane.add_argument("--review-integer-proposal", action="store_true",
+                      help="read a selected integer proposal in the Windows workspace")
+    for field in ("baseline", "proposal", "policy"):
+        pane.add_argument("--" + field, help="absolute local selection for --review-integer-proposal")
+        pane.add_argument("--" + field + "-sha256", help="independent selection digest")
     pane.add_argument("--file", help="absolute local result file for --review-result")
     pane.add_argument("--sha256", help="independently obtained result digest for --review-result")
     pane.add_argument("--shadow", action="store_true", help="compare an observation-only shadow plan")
