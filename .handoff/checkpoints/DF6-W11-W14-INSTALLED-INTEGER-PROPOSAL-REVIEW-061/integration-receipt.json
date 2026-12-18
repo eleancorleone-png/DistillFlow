@@ -1,0 +1,91 @@
+{
+  "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
+  "status": "INSTALLED_INTEGER_PROPOSAL_REVIEW_VERIFIED",
+  "product_commit": "8432223d16484a74a238f134beb592bf409de442",
+  "receipt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
+  "scope": "One pinned inert ASCII replacement wholly inside two checked 042 integer expressions; compare exact in-memory candidate and selected baseline under one prior-style ordered policy, distinct actual mismatch/HOLD. No source compilation/execution, applying, writes, or qualification.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w11-w14-installed-integer-proposal-review-061",
+  "product_base": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+  "reviewed_execution_prompt": "3ba18e00741736bdbedfcb6df329318f189825ce",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.53.0",
+    "sha256": "f7b2d79a481fea8073499af1725c14533500e3e2bab2648c4fcb129c581a9a0c",
+    "bytes": 980603,
+    "files": 86,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50210927893,
+    "success_attempt": 1,
+    "windows_install": 154856754945,
+    "linux_install": 154854971784,
+    "windows_regression": {
+      "job": 154854971662,
+      "pass": 705
+    },
+    "linux_regression": {
+      "job": 154854971558,
+      "pass": 552,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154863580048,
+    "baseline": {
+      "commit": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+      "old_038_static_only": true,
+      "old_059_separate_witness_materialized": true,
+      "unchanged_pure_evaluator_blob": "34416980480acaf44d37d9f58769c93d4a6416d7"
+    },
+    "authored_proposals_per_host": 2,
+    "ordered_cases": 4,
+    "actual_mismatching_proposal": 1,
+    "hold_per_host": 28,
+    "crlf_original_byte_ranges": true,
+    "matching_review_digests": [
+      "f841f8f54dbaf3d062bb7d8c8717202533b5fe2d9c580c9e83d9ece5e3930a86",
+      "30a4699b7db573791ed268a6d05a4fd436e73d6be889a589db97880593c5ddaa"
+    ],
+    "legacy_result_relay_guard_both": true,
+    "os_wide_telemetry": false,
+    "model_send": false
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS bounded installed read-only integer proposal review / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}

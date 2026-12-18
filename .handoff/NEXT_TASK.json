@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
-  "status": "INSTALLED_EXPLICIT_LOCAL_REFERENCE_INPUT_VERIFIED",
+  "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
+  "status": "INSTALLED_INTEGER_PROPOSAL_REVIEW_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
-    "status": "INSTALLED_EXPLICIT_LOCAL_REFERENCE_INPUT_VERIFIED",
-    "product_commit": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
-    "receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
-    "scope": "Manual local file selection only: complete the exact W06 task first and append independently SHA-bound reference bytes as typed unverified reference-only data. No catalogue/project/asset, dispatch, or formal runtime eligibility.",
+    "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
+    "status": "INSTALLED_INTEGER_PROPOSAL_REVIEW_VERIFIED",
+    "product_commit": "8432223d16484a74a238f134beb592bf409de442",
+    "receipt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
+    "scope": "One pinned inert ASCII replacement wholly inside two checked 042 integer expressions; compare exact in-memory candidate and selected baseline under one prior-style ordered policy, distinct actual mismatch/HOLD. No source compilation/execution, applying, writes, or qualification.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -35,14 +35,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "061 已独立冷复审：仅在内存核对单处整数表达式改动；041/053 保持。",
+  "recommended_next": "061 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,17 +430,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_PROPOSAL",
-    "execution_prompt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/continuation-receipt.json",
-    "product_base": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
-    "tool_branch": "work/w11-w14-installed-integer-proposal-review-061",
-    "scope": "Prepare exact single selected ASCII substitution within checked 042 integer expression and compare same in-memory bytes with 059 policy; no candidate staging, source execution, actual apply, or 041/053 authorization.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -1315,6 +1305,36 @@
     "receipt": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/integration-receipt.json",
     "scope": "Read-only co-evaluation of two explicitly selected positive-grammar integer expressions with one ordered pinned case policy; unchanged 042 integer evaluator and existing read boundaries reused, match/mismatch distinct from unsupported hold; no source execution or qualification.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_integer_proposal_review_061": {
+    "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
+    "status": "INSTALLED_EXPLICIT_LOCAL_REFERENCE_INPUT_VERIFIED",
+    "product_commit": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+    "receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+    "scope": "Manual local file selection only: complete the exact W06 task first and append independently SHA-bound reference bytes as typed unverified reference-only data. No catalogue/project/asset, dispatch, or formal runtime eligibility.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
