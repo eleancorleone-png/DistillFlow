@@ -1,0 +1,17 @@
+{
+  "prior_task": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
+  "prior_archive": "fb76dd684e927f96688238aa856271cb3267aacc",
+  "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_COMPARISON",
+  "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/continuation-receipt.json",
+  "product_base": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
+  "tool_branch": "work/w06-installed-task-intent-change-review-057",
+  "scope": "Verify an exact baseline 056 UNSENT envelope against its selected original; report scoped W06 requirement and literal edits in a separately pinned revision. No generated request, project access or dispatch; 041/053 remain held.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "independent_c_review": "# 057 §13.3 独立冷复审\n\nPASS_AFTER_REVISION，只限离线、精确选件的受约束改稿差异，不是语义等价、任务执行或 FR-03 正式验收。核对 056 安装基线 784b00bba95d66c7ca958c56e2aa10d43984b0a2 的 selected_task_intent、intent、edit_intent_preflight、retained_followup、proposal_scope_review 与 workspace_shadow。022 验证单稿与旧摘要/清单绑定；034 基于固定旧编辑夹具重新准备；038 针对 Python 提案范围；040 是固定结果的影子建议。这些不交付用户可见的两个已选任务原文之间、含已保存初稿绑定的要求/字面量差异。FR-03 的可见变更与一致性校验在此有独立用户收益，并保留 FR-02 的角色与原件约束。\n\n实质修订：不导入任意包，用选定基准原文经既有 056 复算完整规范信封，字节比较原 stdout，并严格保留不认证/不授权边界。三个显式选件是验证已保存初稿的最小信息，本轮只加一条命令与原始 stdout 保存说明，不增导出/授权/平台。原文仅变坐标不得误报，重复计数不得丢，限定四种 W06 字面量且按所属记录角色归类；verbatim 与混合显式标志不输出有效差异。保留真实 056 基准、两个平台真实安装、旧哨兵、第一阶段集中见证、041/053 HOLD 与全部实际运行和验收禁区。未运行产品或改仓，实际旧/新安装对照仍待实施。",
+  "exact_reviewed_text": true
+}

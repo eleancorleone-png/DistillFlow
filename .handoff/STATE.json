@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_COMPARISON",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/continuation-receipt.json",
+    "product_base": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
+    "tool_branch": "work/w06-installed-task-intent-change-review-057",
+    "scope": "Verify an exact baseline 056 UNSENT envelope against its selected original; report scoped W06 requirement and literal edits in a separately pinned revision. No generated request, project access or dispatch; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
