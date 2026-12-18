@@ -1,0 +1,93 @@
+{
+  "task_id": "DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062",
+  "status": "INSTALLED_WINDOWS_READ_ONLY_INTEGER_PROPOSAL_WORKBENCH_VERIFIED",
+  "product_commit": "e4d3af2e660ccaba3607fa3446b8417edb7927aa",
+  "receipt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+  "scope": "Windows ordinary-user inherited paired loopback read-only view over real 061 typed values, exact digests and byte ranges; no raw file input via browser, source/args disclosure, or applying. Linux intentionally CLI only.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w12-w14-installed-integer-proposal-workbench-062",
+  "product_base": "8432223d16484a74a238f134beb592bf409de442",
+  "reviewed_execution_prompt": "8e01b692fb377a2aa44afd6146978196bc6e3039",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.54.0",
+    "sha256": "ef1a705da44e446baf1e6397ac82484d78e92ca059448d93866ea1834fa3a182",
+    "bytes": 987951,
+    "files": 86,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50214739576,
+    "success_attempt": 1,
+    "windows_install": 154869342448,
+    "linux_install": 154867587225,
+    "windows_regression": {
+      "job": 154867587309,
+      "pass": 709
+    },
+    "linux_regression": {
+      "job": 154867586954,
+      "pass": 556,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154877704533,
+    "baseline": {
+      "commit": "8432223d16484a74a238f134beb592bf409de442",
+      "old_cli_runs": true,
+      "old_panel_mode_absent": true
+    },
+    "windows_browser": "Firefox",
+    "windows_pairing_scope": "LOOPBACK_CAPABILITY",
+    "windows_real_proposals": 2,
+    "windows_actual_mismatch": 1,
+    "windows_native_refusals": 6,
+    "windows_prepared_view_unchanged_after_original_path_moved": true,
+    "linux_real_cli_cases": 2,
+    "linux_new_mode_no_bind_or_spawn_scoped": true,
+    "matching_review_digests": [
+      "889cbf752724fa9ca3be8fc5f10ca493a0d0eaa7b206247311c1f9630b0f6dc1",
+      "7de608fe483c2348c07c7bc7d700cbc703c2568da7ed9f198ebed765b48fb3f1"
+    ],
+    "legacy_result_relay_guard_both": true,
+    "os_wide_telemetry": false,
+    "model_send": false
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "verdict": "PASS bounded installed Windows read-only comparison / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
