@@ -1,0 +1,86 @@
+{
+  "task_id": "DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066",
+  "status": "INSTALLED_W08_EXACT_CONTEXT_DELIVERY_VERIFIED",
+  "product_commit": "66429a1a94b1c4367c5fb72b2d3bbd62ac5394e5",
+  "receipt": "checkpoints/DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066/integration-receipt.json",
+  "scope": "Existing fixed public synthetic live finite/unlimited and restart W08 UNSENT preparations share verification of actual final bytes, with current/expiry/keeper gating after check. No new entry, permission, model, data write, fallback or replay.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w08-installed-published-context-delivery-binding-066",
+  "product_base": "ccfecd6a62ef6614d8b5e23ffe045c082daaff73",
+  "reviewed_execution_prompt": "4ebebf0a78fb41de13b0f7a573e3109fcd496404",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.58.0",
+    "sha256": "2c684ecc634a8d5bd7b87f9f8db671d78d218686de27afe930cb228186c9a231",
+    "bytes": 1005354,
+    "files": 87,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50255718600,
+    "success_attempt": 1,
+    "windows_install": 155003987903,
+    "linux_install": 155001640607,
+    "windows_regression": {
+      "job": 155001641084,
+      "pass": 728
+    },
+    "linux_regression": {
+      "job": 155001640973,
+      "pass": 575,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 155012926637,
+    "finite_final_encoding_control": "WHOLLY_WITHHELD",
+    "unlimited_final_encoding_control": "WHOLLY_WITHHELD",
+    "restart_final_encoding_control": "WHOLLY_WITHHELD_BEFORE_FINAL_KEEPER",
+    "live_consumed_tickets_per_control": 1,
+    "live_selected_loads_per_control": 1,
+    "physical_io_observed": false,
+    "existing_source_read_semantics_unchanged": true,
+    "old_live_and_restart_current_expiry_revoke_controls": true,
+    "legacy_064_actual_firefox": true,
+    "legacy_035_relay_bytes": 1799,
+    "new_packet_or_log_transfer": false,
+    "real_model": false
+  },
+  "retained_failed_attempts": [],
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS bounded installed exact context delivery / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
