@@ -72,6 +72,8 @@ class ResearchTests(unittest.TestCase):
         html = p.handle("POST", "/approve", body)
         p.present(html)
         self.assertIn("reference_only", html)
+        self.assertIn('<details id="research-unsent">', html)
+        self.assertIn('id="research-instruction"', html)
         self.assertIn('id="constraints">Do not save backups\nKeep logs</pre>', html)
         self.assertNotIn("Do save", html)
         self.assertNotIn("approval_ref", html)
@@ -146,6 +148,7 @@ class ResearchTests(unittest.TestCase):
                        lambda p: p.authority.set_grant(p.session, read=False)):
             p = self.panel()
             html = p.handle("POST", "/approve", self.choose(p))
+            self.assertIn('id="research-instruction"', html)
             change(p)
             with self.assertRaises((StateError, ui._Deny)):
                 p.present(html)
@@ -171,6 +174,18 @@ class ResearchTests(unittest.TestCase):
             with patch.object(p.lane, "prepare", corrupt), self.assertRaises(ui._Deny):
                 p.handle("POST", "/approve", body)
             self.assertEqual((p.phase, p.observed), ("closed", "RECORDED"))
+
+    def test_oversize_full_page_keeps_read_without_delivery(self):
+        p = self.panel()
+        reads = self.track(p)
+        approve = self.choose(p)
+        with patch.object(research, "_MAX_RESPONSE", 512), self.assertRaises(ui._Deny):
+            p.handle("POST", "/approve", approve)
+        self.assertEqual((p.phase, p.observed, reads), ("closed", "RECORDED", [0]))
+        self.assertFalse(p.policy._tickets)
+        with self.assertRaises(ui._Deny):
+            p.handle("POST", "/approve", approve)
+        self.assertEqual(reads, [0])
 
     def test_exact_research_routes_only(self):
         host = "127.0.0.1:53859"

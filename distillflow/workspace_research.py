@@ -17,7 +17,7 @@ from .lifecycle import Lifecycle
 from .research import PIN, _read_witness
 from .state import FixtureAuthority, Session, State, canonical, digest
 from .workspace import read_workspace_summary
-from .workspace_preview import LIFETIME, _Panel, _decode, _need, _page, _pair_page
+from .workspace_preview import LIFETIME, _MAX_RESPONSE, _Panel, _decode, _need, _page, _pair_page
 
 
 _ACTOR = Session("fixture-operator", "fixture-w10")
@@ -54,6 +54,7 @@ class ResearchPanel:
         self.deadline, self.until = deadline, min(deadline, monotonic() + 90)
         self.phase, self.code = "pair", secrets.token_hex(8)
         self.nonce = self.lane = self.receipt_sha256 = self._page_pin = None
+        self._approval_seed = None
         self.observed = "NO_READ_REQUESTED"
         self.authority = FixtureAuthority()
         self.authority.set_grant(_ACTOR, read=True, write=True)
@@ -115,6 +116,7 @@ class ResearchPanel:
 
     def stop(self):
         self.phase, self.code, self.nonce, self._page_pin = "closed", None, None, None
+        self._approval_seed = None
         if self.state._closed:
             return
         try:
@@ -127,6 +129,12 @@ class ResearchPanel:
             finally:
                 self.state.close()
                 self.window.close()
+
+    def _approval_nonce(self):
+        _need(self._approval_seed is not None and self.case == "/discover")
+        return digest(canonical(["READ_REFERENCE_AND_COMPILE_UNSENT", self._approval_seed,
+                                 self.case, self.source.task_id, self.source.sha256,
+                                 self.selection, self.lane._read(PIN).binding(), self.epoch]))
 
     def _discover(self, path):
         self.case = path
@@ -146,11 +154,15 @@ class ResearchPanel:
         _need(path == "/discover" and result["status"] == "MATCH"
               and result["reason"] == reuse._EXAMPLES[0].purpose)
         self.selection = self.lane._selection
+        self._approval_seed = secrets.token_hex(24)
+        self.nonce = self._approval_nonce()
         self.phase = "approve"
         return ('<h1>找到一条参考 · MATCH</h1>' + task + notice +
-                f'<p>运行且不保存备份 · {escape(result["reason"])}。是否只读一次本地公开样例 '
-                'W06 第 67 行，用来对照当前约束？不同意请停止。</p>'
-                + self._form("approve", "批准只读一次"))
+                f'<p>运行且不保存备份 · {escape(result["reason"])}。</p>'
+                '<p id="research-unsent-purpose" data-purpose="READ_REFERENCE_AND_COMPILE_UNSENT">'
+                '是否批准一次读取这条本地公开样例（W06 第 67 行），并在本机配对页生成、预览 W06 离线指令？'
+                '旧例独立，仅供参考。不发送、不执行、不保存预览。不同意请停止。</p>'
+                + self._form("approve", "批准读取并预览离线指令"))
 
     def _verify_delivery(self):
         # The ticket is spent. Check live context, approval record and expiry,
@@ -195,6 +207,9 @@ class ResearchPanel:
         constraints = "\n".join(r["text"] for r in doc["current"]["records"] if r["role"] == "confirmed")
         source = ref["source"]
         locator = f'{source["history_commit"]}:{source["history_path"]}:{reuse._EXAMPLES[0].line}'
+        packet = _unsent_packet(self.source, doc, PIN, _reference_metadata(PIN, reuse._EXAMPLES[0].line))
+        request = packet["instruction_request"]
+        instruction = b64decode(request["original_b64"], validate=True).decode("utf-8")
         self.phase = "done"
         return ('<h1>本地研究报告 · PREPARED</h1><p>待验证，未发送。合成读回执不代表正式验证。</p>'
                 f'<h2>当前任务原文</h2><pre id="current">{escape(current.decode())}</pre>'
@@ -203,7 +218,10 @@ class ResearchPanel:
                 f'<h2>旧例 · {escape(ref["role"])}</h2><p>只作参考，不是当前指令。</p>'
                 f'<pre id="reference">{escape(old.decode())}</pre>'
                 f'<p>公开来源</p><pre id="history">{escape(locator)}</pre>'
-                f'<p>本次读取凭据摘要</p><code id="receipt">{self.receipt_sha256}</code>')
+                f'<p>本次读取凭据摘要</p><code id="receipt">{self.receipt_sha256}</code>'
+                '<details id="research-unsent"><summary>W06 离线指令预览 · UNSENT</summary>'
+                f'<pre id="research-instruction" data-sha256="{request["sha256"]}" '
+                f'data-source-sha256="{request["source_sha256"]}">{escape(instruction)}</pre></details>')
 
     def present(self, html):
         """Final one-shot gate before the transport sends; not an atomic send."""
@@ -238,7 +256,9 @@ class ResearchPanel:
                 _need(self.nonce and secrets.compare_digest(body, b"nonce=" + self.nonce.encode())
                       and (path == "/stop" or (self.phase == "choose" and path in _CASES)
                            or (self.phase == "approve" and path == "/approve")))
-                self.nonce = None
+                if path == "/approve":
+                    _need(secrets.compare_digest(self.nonce, self._approval_nonce()))
+                self.nonce = self._approval_seed = None
             self.phase = "closed"
             if path == "/stop":
                 self.stop()
@@ -260,6 +280,7 @@ class ResearchPanel:
                     content = self._report()
                 html = _page(content + self._form("stop", "停止") +
                              '<p><small>单步最多 60 秒，合计 180 秒。停止不撤回已读内容。</small></p>')
+                _need(len(html.encode("utf-8")) <= _MAX_RESPONSE)
                 if self.receipt_sha256:
                     self._verify_delivery()
                 else:
@@ -268,7 +289,7 @@ class ResearchPanel:
                 self._page_pin = digest(html.encode())
                 return html
             except Exception:
-                self.phase, self.nonce, self._page_pin = "closed", None, None
+                self.phase, self.nonce, self._page_pin, self._approval_seed = "closed", None, None, None
                 if self.lane is not None:
                     self.lane._close()
                 self.authority._record(_ACTOR, "workspace", "hold", read_observation=self.observed)
@@ -305,6 +326,12 @@ def _machine_state_identity(home):
 
 def _machine_hold(reason, observed="NO_READ_REQUESTED"):
     return dict(status="HOLD", reason=reason, read_observation=observed, formal_acceptance=False)
+
+
+def _reference_metadata(pin, line):
+    return dict({key: getattr(pin, key) for key in
+                 ("resource", "version", "content_sha256", "history_commit", "history_path")},
+                line=line)
 
 
 def _unsent_packet(source, doc, pin, reference):
@@ -351,9 +378,7 @@ def _machine_turn(lane, source, home, *, authority, broker, policy, epoch, state
                 _need(pin == reuse._EXAMPLES[marker['turn'] - 1].pin)
             asset = lane._file(pin)
             operation = lane._read(pin)
-            reference = {key: getattr(pin, key) for key in
-                         ("resource", "version", "content_sha256", "history_commit", "history_path")}
-            reference["line"] = example.line
+            reference = _reference_metadata(pin, example.line)
 
         def gate():
             _need(monotonic() < deadline and recheck(_MACHINE_STATE_FILES)
