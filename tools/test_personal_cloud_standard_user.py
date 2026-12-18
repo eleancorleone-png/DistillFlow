@@ -716,7 +716,7 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"], ["workspace-resume-recovery-046"], ["workspace-first-task-047"], ["workspace-pinned-result-064"], ["workspace-integer-pilot-074"], ["workspace-first-task-keep-072"], ["workspace-selected-task-075"]),
+        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"], ["workspace-resume-recovery-046"], ["workspace-first-task-047"], ["workspace-pinned-result-064"], ["workspace-integer-pilot-074"], ["workspace-first-task-keep-072"], ["workspace-selected-task-075"], ["workspace-bound-integer-081"]),
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
