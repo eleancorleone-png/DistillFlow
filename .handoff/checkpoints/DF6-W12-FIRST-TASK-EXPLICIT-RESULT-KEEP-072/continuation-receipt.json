@@ -1,0 +1,22 @@
+{
+  "from_task": "DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072",
+  "to_task": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
+  "author_role": "actual 072 Clause A scoring agent",
+  "reviewer_role": "separate fresh independent Clause C agent",
+  "model_identity_verified": false,
+  "verdict": "PASS_AFTER_REVISION_GO",
+  "product_base": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
+  "archive_parent": "270e2e20d2dcd8911eb5c9e3156a3dc2cb909d83",
+  "branch": "work/w06-w12-installed-selected-task-preview-075",
+  "changes": [
+    "rejected elevated before any read",
+    "local disclosure warning and explicit pairing limitations",
+    "exact native bytes plus normalized rendered text, inert reference",
+    "full packet/page caps; CLARIFY zero-ref, malformed before bind, Linux before spawn"
+  ],
+  "parked": [
+    "073",
+    "confirmed-order microfix"
+  ],
+  "formal_acceptance_delta": 0
+}
