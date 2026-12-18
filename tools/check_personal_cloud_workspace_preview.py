@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.64.0"
+PACKAGE = "distillflow-personal-cloud@0.65.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -635,7 +635,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False, integer_inputs=None, retain_064=False, integer_pilot_074=False):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False, integer_inputs=None, retain_064=False, integer_pilot_074=False, first_keep_072=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -716,7 +716,7 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                 if resume:
                     recovery.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 if first_task:
-                    onboarding.verify(sys.modules[__name__], visual, stage, root, modules, report)
+                    onboarding.verify(sys.modules[__name__], visual, stage, root, modules, report, keep_072=first_keep_072)
                 need(bump == (stamp(root/"A"), stamp(root/"B")), "BUMP_MODIFIED")
     except Exception:
         if not half and report["phase"] in {"BROWSER_AVAILABILITY","DRIVER_START","BROWSER_START"} \
@@ -739,6 +739,9 @@ if __name__ == "__main__":
     try:
         integer_inputs = None
         options = sys.argv[5:]
+        first_keep_072 = options[:1] == ["first-task-keep-072"]
+        if first_keep_072:
+            options = options[1:]
         integer_pilot_074 = options[:1] == ["integer-pilot-074"]
         if integer_pilot_074:
             options = options[1:]
@@ -751,7 +754,7 @@ if __name__ == "__main__":
         need(len(sys.argv) >= 5 and options in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), "WITNESS_ARGUMENTS")
         main(*sys.argv[1:5], report, half=bool(options), research=options in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
              shadow=options in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), pinned_data=options in (["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
-             review_result=options in (["review-result"], ["resume-recovery"], ["first-task"]), resume=options in (["resume-recovery"], ["first-task"]), first_task=options == ["first-task"], integer_inputs=integer_inputs, retain_064=retain_064, integer_pilot_074=integer_pilot_074)
+             review_result=options in (["review-result"], ["resume-recovery"], ["first-task"]), resume=options in (["resume-recovery"], ["first-task"]), first_task=options == ["first-task"], integer_inputs=integer_inputs, retain_064=retain_064, integer_pilot_074=integer_pilot_074, first_keep_072=first_keep_072)
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

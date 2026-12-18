@@ -54,6 +54,9 @@ def _decode(raw):
     return value
 
 
+_PRIVATE_HOME_DACL = "D:P(A;OICI;FA;;;OW)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)"
+
+
 def _private_home(root, *, selected=None):
     """Create once with a protected DACL, including on Python before 3.13."""
     import ctypes as c
@@ -84,7 +87,7 @@ def _private_home(root, *, selected=None):
             continue
         raise _Deny()
     sd = w.LPVOID()
-    _need(convert("D:P(A;OICI;FA;;;OW)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)", 1, c.byref(sd), None))
+    _need(convert(_PRIVATE_HOME_DACL, 1, c.byref(sd), None))
     try:
         attrs = Security(c.sizeof(Security), sd, False)
         _need(create(str(home), c.byref(attrs)))
@@ -92,6 +95,92 @@ def _private_home(root, *, selected=None):
         free(sd)
     _engine().require_long_path(home)
     return home
+
+
+def _first_keep_guard(root, home, selected):
+    """Recheck original parent authorization and the unchanged child protection."""
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    raw, pin = selected
+    parent = Path(raw)
+    _need(home.parent == parent and re.fullmatch(r"df24-[0-9a-f]{16}", home.name))
+    # The exact first-task bootstrap has already verified and loaded this
+    # launcher and holds the original parent handle until this session exits.
+    helper = getattr(sys.modules["__main__"], "helper", None)
+    _need(getattr(helper, "__name__", None) == "_df_first_task_verified"
+          and Path(helper.__file__) == root / "preview" / "launch.py"
+          and helper.__spec__.origin == str(root / "preview" / "launch.py"))
+    own_check = helper._first_directory
+    _need(own_check.__globals__ is vars(helper))
+    boot_stat = home.lstat()
+    _need(boot_stat.st_ino and not boot_stat.st_file_attributes & 0x400)
+    adv = c.WinDLL("advapi32", winmode=0x800)
+    kernel = c.WinDLL("kernel32", winmode=0x800)
+    ptr = w.LPVOID
+    dp = c.POINTER(w.DWORD)
+    pp = c.POINTER(ptr)
+    def api(dll, name, args, ret):
+        fn = getattr(dll, name)
+        fn.argtypes, fn.restype = args, ret
+        return fn
+
+    get = api(adv, "GetFileSecurityW", [w.LPCWSTR, w.DWORD, ptr, w.DWORD, dp], w.BOOL)
+    control = api(adv, "GetSecurityDescriptorControl",
+                  [ptr, c.POINTER(w.WORD), dp], w.BOOL)
+    get_acl = api(adv, "GetSecurityDescriptorDacl",
+                  [ptr, c.POINTER(w.BOOL), pp, c.POINTER(w.BOOL)], w.BOOL)
+    get_owner = api(adv, "GetSecurityDescriptorOwner",
+                    [ptr, pp, c.POINTER(w.BOOL)], w.BOOL)
+    valid_acl = api(adv, "IsValidAcl", [ptr], w.BOOL)
+    valid_sid = api(adv, "IsValidSid", [ptr], w.BOOL)
+    equal_sid = api(adv, "EqualSid", [ptr, ptr], w.BOOL)
+    convert = api(adv, "ConvertStringSecurityDescriptorToSecurityDescriptorW",
+                  [w.LPCWSTR, w.DWORD, pp, dp], w.BOOL)
+    free = api(kernel, "LocalFree", [ptr], ptr)
+
+    def descriptor(path):
+        # OWNER + DACL, bounded self-relative descriptor.
+        buf = c.create_string_buffer(8192)
+        size = w.DWORD()
+        _need(get(str(path), 5, buf, len(buf), c.byref(size)) and 0 < size.value <= len(buf))
+        return buf
+
+    def owner(sd):
+        sid, defaulted = ptr(), w.BOOL()
+        _need(get_owner(sd, c.byref(sid), c.byref(defaulted)) and sid.value and valid_sid(sid))
+        return sid
+
+    def protected_acl(sd):
+        flags, revision = w.WORD(), w.DWORD()
+        _need(control(sd, c.byref(flags), c.byref(revision)) and flags.value & 0x1000)
+        acl, present, defaulted = ptr(), w.BOOL(), w.BOOL()
+        _need(get_acl(sd, c.byref(present), c.byref(acl), c.byref(defaulted))
+              and present.value and acl.value and valid_acl(acl))
+        size = w.WORD.from_address(acl.value + 2).value
+        _need(8 <= size <= 4096)
+        return c.string_at(acl.value, size)
+
+    expected_sd = ptr()
+    _need(convert(_PRIVATE_HOME_DACL, 1, c.byref(expected_sd), None))
+    try:
+        expected_acl = protected_acl(expected_sd)
+    finally:
+        free(expected_sd)
+
+    def recheck():
+        _need(str(Path.cwd()) == raw and _engine().local_path(home) == home)
+        with own_check(raw, root, expected_entries=(home.name,)) as live:
+            _need(secrets.compare_digest(live, pin))
+            before = home.lstat()
+            _need(not before.st_file_attributes & 0x400 and os.path.samestat(before, boot_stat))
+            parent_sd, child_sd = descriptor(parent), descriptor(home)
+            after = home.lstat()
+            _need(not after.st_file_attributes & 0x400
+                  and equal_sid(owner(parent_sd), owner(child_sd))
+                  and protected_acl(child_sd) == expected_acl
+                  and os.path.samestat(after, boot_stat))
+    return recheck
 
 
 def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinned_data=False,
@@ -730,7 +819,9 @@ def main(argv, *, installed_root, first_task=None):
                                      shadow=shadow, pinned_data=pinned,
                                      **({"_pilot": True} if pilot else {}))
                 panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned,
-                                  pinned_retention=pinned and first_task is None and not pilot,
+                                  pinned_retention=pinned and not pilot,
+                                  **({"_first_keep": _first_keep_guard(installed_root, home, first_task)}
+                                     if first_task is not None else {}),
                                   **({"_pilot": True} if pilot else {}))
             else:
                 panel = _Panel(home, _runner(installed_root, deadline))

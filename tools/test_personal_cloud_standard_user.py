@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.64.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.65.0"
 
 
 def need(ok, code):
@@ -100,7 +100,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
-    integer_pilot_074 = kit_args == ["workspace-integer-pilot-074"]
+    first_keep_072 = kit_args == ["workspace-first-task-keep-072"]
+    integer_pilot_074 = first_keep_072 or kit_args == ["workspace-integer-pilot-074"]
     retain_pinned_064 = integer_pilot_074 or kit_args == ["workspace-pinned-result-064"]
     first_panel = retain_pinned_064 or kit_args == ["workspace-first-task-047"]
     resume_panel = first_panel or kit_args == ["workspace-resume-recovery-046"]
@@ -515,6 +516,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         check = subprocess.run([sys.executable, "-I", "-B", "-S",
                                 str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
                                 str(installed), str(scratch), commit, pin,
+                                *(["first-task-keep-072"] if first_keep_072 else []),
                                 *(["integer-pilot-074"] if integer_pilot_074 else []),
                                 *(["pinned-result-064"] if retain_pinned_064 else []),
                                 *(["first-task"] if first_panel else ["resume-recovery"] if resume_panel else ["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else []), *integer_cli],
@@ -649,7 +651,7 @@ if __name__ == "__main__":
                 "owner_machine_acceptance": "not_run", "formal_w07_acceptance": False}
     try:
         expected_sid, bundle_pin, input_root, scratch_root, expected_commit, *kit_args = sys.argv[1:]
-        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"], ["workspace-resume-recovery-046"], ["workspace-first-task-047"], ["workspace-pinned-result-064"], ["workspace-integer-pilot-074"]),
+        need(len(kit_args) in (0, 4, 5) or kit_args in (["intent-binding-baseline-022"], ["workspace-preview-024"], ["workspace-half-029"], ["workspace-research-032"], ["workspace-shadow-040"], ["workspace-pinned-data-043"], ["workspace-result-view-044"], ["workspace-resume-recovery-046"], ["workspace-first-task-047"], ["workspace-pinned-result-064"], ["workspace-integer-pilot-074"], ["workspace-first-task-keep-072"]),
              "UNEXPECTED_KIT_FIXTURE_ARGUMENTS")
         main(evidence, expected_sid, bundle_pin, Path(input_root), Path(scratch_root), expected_commit, kit_args)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:

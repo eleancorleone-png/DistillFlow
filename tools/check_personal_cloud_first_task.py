@@ -53,7 +53,7 @@ def _private(ui, path, sid):
     ui.need(not list(path.iterdir()), "FIRST_TASK_ACL_SETUP_WRITES")
 
 
-def verify(ui, driver, installed, parent, modules, report):
+def verify(ui, driver, installed, parent, modules, report, *, keep_072=False):
     report["phase"] = "FIRST_TASK_SETUP"
     root = parent / "first-047"
     root.mkdir()
@@ -165,3 +165,97 @@ def verify(ui, driver, installed, parent, modules, report):
         observed_approved_entries=data["observed_approved_entries"],
         baseline=data["baseline"]["results"], candidate=data["candidate"]["results"],
         full_system_telemetry=False, formal_acceptance=False, release=False)
+
+    if keep_072:
+        class ACLRefusal(bounded.Retention064):
+            def keep(self, ui, driver, home, url, approval_nonces):
+                nonce = driver.prop(bounded.SELECTOR_064, "value")
+                ui.need(nonce not in approval_nonces and
+                        re.fullmatch("[0-9a-f]{48}", nonce)
+                        and not (home / bounded.LEAF_064).exists(), "FIRST_KEEP_072_DRIFT_PRE")
+                # Introduce then remove a broad ACE on the witness-created
+                # synthetic parent only; product must never repair ACLs.
+                _windows(ui, ["icacls.exe", str(home.parent), "/grant:r", "*S-1-5-11:(RX)"], root)
+                try:
+                    driver.click("retain-result", "本地留存这次结果")
+                    ui.need(driver.text("#retention") == "FAILED"
+                            and not (home / bounded.LEAF_064).exists()
+                            and not driver.call("POST", "/elements", {"using":"css selector",
+                                     "value":"#retain-result,#result-path,#result-sha256"}),
+                            "FIRST_KEEP_072_DRIFT_REFUSED")
+                finally:
+                    _windows(ui, ["icacls.exe", str(home.parent), "/remove:g", "*S-1-5-11"], root)
+                return b""
+
+            def after(self, ui, launcher, cwd, home, raw, left, right):
+                ui.need(raw == b"" and not (home / bounded.LEAF_064).exists(),
+                        "FIRST_KEEP_072_DRIFT_NO_LEAF")
+                self.data["parent_acl_drift_refused"] = True
+
+        drift = root / "acl-drift-072"
+        _private(ui, drift, sid)
+        denied = {}
+        half._visit(ui, driver, launch, drift, modules,
+                    {"pinned_keep_064": denied}, cancel=False, bounded=bounded,
+                    first_launch_cwd=caller, retention=ACLRefusal(denied))
+        ui.need(denied.get("parent_acl_drift_refused") is True, "FIRST_KEEP_072_ACL_WITNESS")
+
+        class Expired(RuntimeError):
+            pass
+
+        class ExpiryRefusal(bounded.Retention064):
+            def keep(self, ui, driver, home, url, approval_nonces):
+                nonce = driver.prop(bounded.SELECTOR_064, "value")
+                leaf = home / bounded.LEAF_064
+                ui.need(re.fullmatch("[0-9a-f]{48}", nonce)
+                        and nonce not in approval_nonces and not leaf.exists(),
+                        "FIRST_KEEP_072_EXPIRY_PRE")
+                process.wait(timeout=75)
+                ui.closed(process, url, 2)
+                ui.need(not leaf.exists(), "FIRST_KEEP_072_EXPIRY_NO_LEAF")
+                raise Expired()
+
+        # Capture the real inherited spawned process, not a clock/TTY mock.
+        from contextlib import contextmanager
+        original_workspace = ui.workspace
+
+        @contextmanager
+        def observed_workspace(*args, **kwargs):
+            nonlocal process
+            with original_workspace(*args, **kwargs) as launch_receipt:
+                process = launch_receipt[0]
+                yield launch_receipt
+
+        expired = root / "expired-072"
+        _private(ui, expired, sid)
+        process = None
+        ui.workspace = observed_workspace
+        try:
+            try:
+                half._visit(ui, driver, launch, expired, modules,
+                            {"pinned_keep_064": {}}, cancel=False, bounded=bounded,
+                            first_launch_cwd=caller, retention=ExpiryRefusal({}))
+            except Expired:
+                pass
+            else:
+                ui.need(False, "FIRST_KEEP_072_EXPIRY_UNOBSERVED")
+        finally:
+            ui.workspace = original_workspace
+
+        chosen = root / "keep-072"
+        _private(ui, chosen, sid)
+        before = {v:ui.stamp(v) for v in (caller, selected, rejected, installed)}
+        report["phase"] = "FIRST_KEEP_072"
+        saved = {}
+        keep = bounded.Retention064(saved)
+        half._visit(ui, driver, launch, chosen, modules,
+                    {"pinned_keep_064": saved}, cancel=False, bounded=bounded,
+                    first_launch_cwd=caller, retention=keep)
+        ui.need(before == {v:ui.stamp(v) for v in before}
+                and Path.cwd() == original_process_cwd
+                and saved["pinned_browser_snapshot_review_069"]["no_file_or_project_drift"]
+                and saved["original_path_absent"] and saved["positive_browser_click"]
+                and data["no_result_by_default"], "FIRST_KEEP_072_SCOPE")
+        report["first_keep_072"] = dict(saved, status="INSTALLED_FIRST_TASK_KEEP_072_PASS",
+                                        no_click_no_file=True, same_047_startup=True,
+                                        parent_acl_drift_refused=True, expired_listener_no_leaf=True)

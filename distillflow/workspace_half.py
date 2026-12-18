@@ -64,11 +64,13 @@ class HalfPanel(_Panel):
     half = True
 
     def __init__(self, home, run, deadline, *, keep_result=False, shadow=False, pinned_data=False,
-                 pinned_retention=False, _pilot=False):
+                 pinned_retention=False, _pilot=False, _first_keep=None):
         _need(type(keep_result) is bool and type(shadow) is bool and type(pinned_data) is bool
               and sum((keep_result, shadow, pinned_data)) <= 1
               and type(pinned_retention) is bool and (not pinned_retention or pinned_data))
         _need(type(_pilot) is bool and (not _pilot or (pinned_data and not pinned_retention)))
+        _need(_first_keep is None or (callable(_first_keep) and pinned_retention and not _pilot))
+        self._first_keep = _first_keep
         self._pilot = _pilot
         self.fixture_pin = tx._PILOT_FIXTURE_PIN if _pilot else _FIXTURE
         if _pilot:
@@ -267,6 +269,8 @@ class HalfPanel(_Panel):
               and re.fullmatch("df24-[0-9a-f]{16}", self.home.name)
               and tx._local(self.home, directory=True) == self.home
               and self._root_stat.st_ino and os.path.samestat(self.home.lstat(), self._root_stat))
+        if self._first_keep is not None:
+            self._first_keep()
         return self.home / "task-result.json"
 
     def _verified_pinned_payload(self):
