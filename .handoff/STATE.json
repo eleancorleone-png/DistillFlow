@@ -1240,7 +1240,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W11-W12-INSTALLED-TASK-BOUND-INTEGER-VERDICT-VIEW-081",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/continuation-receipt.json",
+    "product_base": "1eb4af0f68abbe036c1c4a115f4eddbdb30bb20e",
+    "tool_branch": "work/w06-w11-w12-installed-task-bound-integer-verdict-view-081",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual installed Windows paired read-only task-bound integer verdict with 078 binding-first validation and existing 062/W12 display; no source execution, provenance or formal acceptance."
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1261,7 +1271,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W11-W12-INSTALLED-TASK-BOUND-INTEGER-VERDICT-VIEW-081",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/continuation-receipt.json",
+    "product_base": "1eb4af0f68abbe036c1c4a115f4eddbdb30bb20e",
+    "tool_branch": "work/w06-w11-w12-installed-task-bound-integer-verdict-view-081",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual installed Windows paired read-only task-bound integer verdict with 078 binding-first validation and existing 062/W12 display; no source execution, provenance or formal acceptance."
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

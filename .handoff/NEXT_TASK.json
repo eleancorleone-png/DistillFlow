@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "080 已固定归档。围绕 V1 实际使用链继续，不变更正式授权。",
+  "recommended_next": "DF6-W06-W11-W12-INSTALLED-TASK-BOUND-INTEGER-VERDICT-VIEW-081 已通过独立复审；按原授权接续云端工程。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W11-W12-INSTALLED-TASK-BOUND-INTEGER-VERDICT-VIEW-081",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/continuation-receipt.json",
+    "product_base": "1eb4af0f68abbe036c1c4a115f4eddbdb30bb20e",
+    "tool_branch": "work/w06-w11-w12-installed-task-bound-integer-verdict-view-081",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual installed Windows paired read-only task-bound integer verdict with 078 binding-first validation and existing 062/W12 display; no source execution, provenance or formal acceptance."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W11-W12-INSTALLED-TASK-BOUND-INTEGER-VERDICT-VIEW-081",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080/continuation-receipt.json",
+    "product_base": "1eb4af0f68abbe036c1c4a115f4eddbdb30bb20e",
+    "tool_branch": "work/w06-w11-w12-installed-task-bound-integer-verdict-view-081",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual installed Windows paired read-only task-bound integer verdict with 078 binding-first validation and existing 062/W12 display; no source execution, provenance or formal acceptance."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
