@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
-  "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
+  "task_id": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
+  "status": "INSTALLED_LOCAL_DRAFT_HANDOFF_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
-    "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
-    "product_commit": "1b407df154befd706499acc8ff149ec5497116b3",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
-    "scope": "Local pinned baseline 056 native UNSENT packet, original and revision: compare explicit W06 requirements and four recognized literal kinds by role/count and original ranges; no semantic equivalence, actual execution, project state or formal qualification.",
+    "task_id": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
+    "status": "INSTALLED_LOCAL_DRAFT_HANDOFF_VERIFIED",
+    "product_commit": "549ef1cf8a92bb7ed810afd58de06520bbff0a71",
+    "receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/integration-receipt.json",
+    "scope": "Explicit local retention of one original-only draft capsule, then fresh installed 057 review after original path removal; source integrity checked, history not authenticated, no work state/authority recovery, production, model or formal status.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -35,14 +35,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "058 已独立冷复审：跨进程用单份本地留存件续审任务草稿；041/053 均保留。",
+  "recommended_next": "058 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,17 +430,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_HANDOFF",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/continuation-receipt.json",
-    "product_base": "1b407df154befd706499acc8ff149ec5497116b3",
-    "tool_branch": "work/w09-installed-local-draft-handoff-058",
-    "scope": "One explicitly retained local original-only draft capsule feeds the existing installed 057 review from a fresh process, no old source path or state/authority, no files written by product or external transfers; 041/053 remain held.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -1225,6 +1215,36 @@
     "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
     "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_local_draft_handoff_058": {
+    "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+    "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
+    "product_commit": "1b407df154befd706499acc8ff149ec5497116b3",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "scope": "Local pinned baseline 056 native UNSENT packet, original and revision: compare explicit W06 requirements and four recognized literal kinds by role/count and original ranges; no semantic equivalence, actual execution, project state or formal qualification.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
