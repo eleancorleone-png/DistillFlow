@@ -367,8 +367,16 @@ def _one_reader_064(launcher, cwd, saved, raw, left, right):
 
 def _pinned_browser_069(ui, driver, launcher, cwd, missing, retired, raw, pin):
     """Reopen the actual saved bytes in a fresh ordinary-user read-only panel."""
-    # The 044 client/oracle is present in this ordinary-user browser run only.
-    import check_personal_cloud_result_view as review_view
+    # The 064 witness runs before the old 044 loader, after its caller has
+    # restored the isolated sys.path. Load only the explicitly staged sibling.
+    siblings = Path(__file__).resolve(strict=True).parent
+    sys.path.insert(0, str(siblings))
+    try:
+        import check_personal_cloud_result_view as review_view
+    finally:
+        sys.path.pop(0)
+    ui.need(Path(review_view.__file__).resolve(strict=True)
+            == siblings / "check_personal_cloud_result_view.py", "KEEP_069_044_STAGED_ORACLE")
 
     path = cwd / LEAF_064
     parked = path.with_name("parked-069.json")
