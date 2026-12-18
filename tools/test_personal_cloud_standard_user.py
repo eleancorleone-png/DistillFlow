@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.56.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.57.0"
 
 
 def need(ok, code):
@@ -215,6 +215,20 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
         return
 
+    occurrence_marker = inputs / "fixture-occurrence-065.mode"
+    if occurrence_marker.exists():
+        need(not workspace_mode and occurrence_marker.read_bytes() == b"fixed-065",
+             "OCCURRENCE_065_MODE")
+        evidence["phase"] = "installed-fixture-occurrence-065"
+        active = python(inputs / "tools" / "check_personal_cloud_fixture_occurrence_065.py",
+                        installed, scratch, cwd=scratch)
+        if active.returncode != 0:
+            code = re.search(r"(?m)^RuntimeError: (OCCURRENCE_065_[A-Z_0-9]{3,75})$",
+                             active.stderr or "")
+            evidence["occurrence_065_category"] = (
+                code[1] if code else "OCCURRENCE_065_UNCLASSIFIED")
+        evidence["occurrence_065"] = reply(active, "INSTALLED_FIXTURE_OCCURRENCE_065",
+                                          "INSTALLED_FIXTURE_OCCURRENCE_PASS_065")
     reviewed_draft = inputs / "tools" / "check_personal_cloud_use_reviewed_draft_063.py"
     if reviewed_draft.is_file():
         evidence["phase"] = "installed-explicit-reviewed-draft-063"

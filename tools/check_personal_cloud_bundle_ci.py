@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.56.0"
+LABEL = "distillflow-personal-cloud@0.57.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,16 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_FIXTURE_OCCURRENCE_065") == "1":
+        try:
+            proof_065 = run_python(TOOLS / "check_personal_cloud_fixture_occurrence_065.py",
+                                   (installed, root), cwd=cwd, isolated=True, capture=True, timeout=100)
+        except subprocess.CalledProcessError as exc:
+            code = re.search(r"(?m)^RuntimeError: (OCCURRENCE_065_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(code[1] if code else "OCCURRENCE_065_UNCLASSIFIED") from None
+        need(not proof_065.stderr and json.loads(proof_065.stdout)["status"] ==
+             "INSTALLED_FIXTURE_OCCURRENCE_PASS_065", "installed Linux 065 occurrence witness failed")
+        print(proof_065.stdout, end="")
     if os.getenv("DISTILLFLOW_PINNED_RESULT_064") == "1":
         try:
             proof_064 = run_python(TOOLS / "check_personal_cloud_pinned_data.py",

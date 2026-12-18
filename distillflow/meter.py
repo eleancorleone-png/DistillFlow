@@ -241,14 +241,20 @@ class IndependentCollector:
     def reconcile(self,candidate_events):
         with self._lock:
             need(self._sealed is not None,'unsealed_directory')
-            directory=json.loads(self._sealed); independent=directory['events']; seen={}; issues=['physical_observation_conflict:'+row['event_id'] for row in directory['conflicts'].values()]
-            for row in candidate_events:
-                if type(row) is not dict or not text(row.get('event_id')): issues.append('missing_event_id'); continue
-                eid=row['event_id']
-                if eid in seen and seen[eid]!=row: issues.append('candidate_conflict:'+eid)
-                seen[eid]=row
-                if eid not in independent: issues.append('candidate_only:'+eid)
-                elif row!=independent[eid]: issues.append('mismatch:'+eid)
-            issues.extend('missing_candidate:'+eid for eid in independent if eid not in seen)
-            issues.extend('unknown_tokens:'+eid for eid,r in independent.items() if r['tokens'] is None)
-            return dict(scope=list(self.scope),directory_sha256=digest(self._sealed),physical_count=len(independent),known_tokens=sum(r['tokens'] for r in independent.values() if r['tokens'] is not None),issues=sorted(set(issues)),comparison_eligible=not issues,formal_acceptance=False)
+            return _reconcile_directory(json.loads(self._sealed), self.scope,
+                                        digest(self._sealed), candidate_events)
+
+
+def _reconcile_directory(directory, scope, directory_sha256, candidate_events):
+    """Shared read-only reconciliation over a previously validated directory."""
+    independent=directory['events']; seen={}; issues=['physical_observation_conflict:'+row['event_id'] for row in directory['conflicts'].values()]
+    for row in candidate_events:
+        if type(row) is not dict or not text(row.get('event_id')): issues.append('missing_event_id'); continue
+        eid=row['event_id']
+        if eid in seen and seen[eid]!=row: issues.append('candidate_conflict:'+eid)
+        seen[eid]=row
+        if eid not in independent: issues.append('candidate_only:'+eid)
+        elif row!=independent[eid]: issues.append('mismatch:'+eid)
+    issues.extend('missing_candidate:'+eid for eid in independent if eid not in seen)
+    issues.extend('unknown_tokens:'+eid for eid,r in independent.items() if r['tokens'] is None)
+    return dict(scope=list(scope),directory_sha256=directory_sha256,physical_count=len(independent),known_tokens=sum(r['tokens'] for r in independent.values() if r['tokens'] is not None),issues=sorted(set(issues)),comparison_eligible=not issues,formal_acceptance=False)

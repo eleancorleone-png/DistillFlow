@@ -89,6 +89,8 @@ def verify_source():
                "distillflow/workspace_half.py", "distillflow/workspace_shadow.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
+    if action == "fixture-occurrence-review":
+        modules.add("distillflow/fixture_occurrence_review.py")
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
             or not all((name in docs or module_name.fullmatch(name))
@@ -122,7 +124,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -139,6 +141,10 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"TASK_INTENT_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "task-intent-review":
         print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+    elif action == "fixture-occurrence-review":
+        print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
+              '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
+              '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
     elif action == "integer-data-review":
         print('{"status":"HOLD","reason":"INTEGER_DATA_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "workspace" and sys.argv[3:4] == ["--review-integer-proposal"]:
@@ -184,6 +190,10 @@ elif action == "prepare":
 elif action == "rt-review":
     from distillflow import personal_rt_coverage_cli as selected
     expected = rt_review
+    args = sys.argv[3:]
+elif action == "fixture-occurrence-review":
+    from distillflow import fixture_occurrence_review as selected
+    expected = "distillflow/fixture_occurrence_review.py"
     args = sys.argv[3:]
 elif action == "task-result-review":
     from distillflow import task_result_handoff as selected
@@ -320,7 +330,7 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
-if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
 # An existing directory never stands in for fresh execution.
@@ -768,6 +778,26 @@ def _task_intent_review_launch(raw):
         return 2
 
 
+def _fixture_occurrence_launch(raw):
+    try:
+        if (len(raw) != 5 or set(raw[1::2]) != {"--bundle-dir", "--pins"}
+                or any(not p or "\0" in p or not Path(p).is_absolute() for p in raw[2::2])
+                or sys.version_info < (3, 11)
+                or not (os.name == "nt" or sys.platform.startswith("linux"))
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("fixture occurrence arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, KeyboardInterrupt):
+        print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
+              '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
+              '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+        return 2
+
+
 def _restage_launch(raw):
     try:
         if (len(raw) != 7 or raw[1::2] != ["--snapshot", "--sha256", "--workdir"]
@@ -846,6 +876,8 @@ def main(argv=None):
         return _selected_input_launch(raw)
     if raw and raw[0] in ("task-intent-review", "integer-data-review") and raw[1:] != ["--help"]:
         return _task_intent_review_launch(raw)
+    if raw[:1] == ["fixture-occurrence-review"]:
+        return _fixture_occurrence_launch(raw)
     if raw[:1] == ["handoff-restage"]:
         return _restage_launch(raw)
     if raw[:1] == ["first-task"]:
@@ -966,6 +998,8 @@ def main(argv=None):
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
     result.add_argument("--sha256", action=_AdviceValueOnce, type=_pin)
+    verbs.add_parser("fixture-occurrence-review", allow_abbrev=False,
+                     help="review one specified public fixture occurrence bundle offline")
     continuation = verbs.add_parser("handoff-continue-prepare", allow_abbrev=False,
                                     help="compile one pinned public paused receipt without sending")
     continuation.add_argument("--file", required=True, type=_absolute_path)

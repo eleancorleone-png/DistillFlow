@@ -35,10 +35,26 @@ def review_fixture_send(*, collector, scope, dispatch, directory_sha256, observe
     Pins and expected scope are trusted fixture inputs; no code here establishes
     their independence, proves real observations, or even accepts file paths.
     """
-    result = dict(status="HOLD", formal_acceptance=False, authority_proven=False,
-                  execution_authorized=False, retry_authorized=False,
-                  release_authorized=False, physical_tokens=None)
-    if (type(collector) is not IndependentCollector or type(scope) is not tuple
+    if type(collector) is not IndependentCollector:
+        return dict(_hold(), reason="FIXTURE_SCOPE")
+    return _review_fixture_data(reconcile=collector.reconcile, scope=scope, dispatch=dispatch,
+                               directory_sha256=directory_sha256, observer_sha256=observer_sha256,
+                               observer_receipt=observer_receipt, observed_body=observed_body,
+                               candidate_event=candidate_event, step=step, revision=revision,
+                               acl_epoch=acl_epoch)
+
+
+def _hold():
+    return dict(status="HOLD", formal_acceptance=False, authority_proven=False,
+                execution_authorized=False, retry_authorized=False,
+                release_authorized=False, physical_tokens=None)
+
+
+def _review_fixture_data(*, reconcile, scope, dispatch, directory_sha256, observer_sha256,
+                         observer_receipt, observed_body, candidate_event, step, revision,
+                         acl_epoch, exact_observation=False):
+    result = _hold()
+    if (type(scope) is not tuple
             or len(scope) != 4 or not all(_exact(_ID, scope[i]) for i in (0, 1, 3))
             or type(scope[2]) is not str or scope[2] not in _ARMS
             or not _exact(_ID, step) or not _exact(_ID, revision)
@@ -62,7 +78,7 @@ def review_fixture_send(*, collector, scope, dispatch, directory_sha256, observe
             or any(type(part) is not int for part in candidate_event["span"])):
         return dict(result, reason="EVENT_SCOPE_OR_WIRE_MISMATCH")
     try:
-        meter = collector.reconcile([expected])
+        meter = reconcile([expected])
     except (StateError, TypeError, ValueError, RecursionError, OverflowError):
         return dict(result, reason="SEALED_DIRECTORY_UNAVAILABLE")
     if (meter["directory_sha256"] != directory_sha256 or meter["scope"] != list(scope)
@@ -72,7 +88,8 @@ def review_fixture_send(*, collector, scope, dispatch, directory_sha256, observe
     observer = check_capture((dispatch,), receipt=observer_receipt,
                              observer_pin=observer_sha256, received={dispatch.event: observed_body})
     if (observer["status"] != "PINNED_OBSERVATION_RECONCILED_NOT_QUALIFIED"
-            or observer.get("events") != 1):
+            or observer.get("events") != 1
+            or (exact_observation and observer.get("duplicate_observations") != 0)):
         return dict(result, reason="OBSERVER_RECEIPT_MISMATCH")
     if observer["observer_reported_total"] != meter["known_tokens"]:
         return dict(result, reason="SCOPED_FIXTURE_COUNTER_DISAGREEMENT")

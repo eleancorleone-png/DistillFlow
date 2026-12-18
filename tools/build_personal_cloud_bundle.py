@@ -17,7 +17,7 @@ import bundle_installer as bundle
 PRODUCT_BASE = "532b6ab9e35512279f25d807ca8c55cce16fa4cf"
 PRODUCT_TREE = "76749a99cdbf737b6cc240a6dc216041a94146e5"
 PACKAGE_ID = "distillflow-personal-cloud"
-VERSION = "0.56.0"
+VERSION = "0.57.0"
 PREVIEW = ("preview/launch.py", "preview/QUICKSTART.md")
 REQUIRED_MODULES = frozenset({
     "distillflow/__init__.py", "distillflow/edit_cli.py", "distillflow/personal_prepare_cli.py",
@@ -26,7 +26,7 @@ REQUIRED_MODULES = frozenset({
     "distillflow/fixture_restart_context.py", "distillflow/task_reuse.py",
     "distillflow/handoff_review_cli.py", "distillflow/paused_continuation.py", "distillflow/selected_task_intent.py", "distillflow/task_intent_review.py", "distillflow/fixture_fallback.py", "distillflow/retained_followup.py", "distillflow/selected_preview.py", "distillflow/proposal_scope_review.py", "distillflow/proposal_review_copy.py", "distillflow/edit_intent_preflight.py",
     "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py", "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
-    "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/research.py", "distillflow/workspace.py",
+    "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/fixture_occurrence_review.py", "distillflow/research.py", "distillflow/workspace.py",
 })
 PROVENANCE = "SOURCE-PROVENANCE.json"
 OID = re.compile(r"[0-9a-f]{40}")

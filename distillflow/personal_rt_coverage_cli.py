@@ -118,9 +118,9 @@ def _path_components(path, *, directory, allow_missing_leaf=False):
         raise ValueError("noncanonical staging path")
 
 
-def _installed_inputs(bundle_arg, pins_arg, installed_root):
+def _installed_inputs(bundle_arg, pins_arg, installed_root, *, files=_FILES):
     bundle, pins = _local_stage_path(bundle_arg), _local_stage_path(pins_arg)
-    leaves = tuple(bundle / name for name in _FILES)
+    leaves = tuple(bundle / name for name in files)
     if (_inside(pins, bundle) or _inside(bundle, installed_root)
             or _inside(installed_root, bundle) or _inside(pins, installed_root)):
         raise ValueError("packet or pins overlap a protected root")
