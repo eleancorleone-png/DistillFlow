@@ -768,6 +768,17 @@ def _visit_pilot_074(ui, driver, launch, cwd, outcome):
                 controls["digest"] = apply if outcome == "swapped" else test
             body, _ = ui.fetch_markup(url, "/test", 403, controls)
             ui.need(b"HOLD" in body and not txdir.exists(), "PILOT_074_BROWSER_DENIAL")
+            if outcome == "swapped":
+                # The valid current nonce is consumed before the wrong
+                # digest is rejected; require natural terminal refusal.
+                ui.closed(child, url, 2)
+            else:
+                # Length and stale-nonce checks run before nonce
+                # consumption. Stop the still-open session explicitly.
+                stop, tail = ui.fetch_markup(url, "/stop", 200, {"nonce": test_nonce})
+                ui.need(b"HOLD" not in stop and not tail.forms and not txdir.exists(),
+                        "PILOT_074_DENIAL_STOP")
+                ui.closed(child, url, 0)
         ui.need(ui.stamp(source) == frozen and not list(home.glob("task-result*")),
                 "PILOT_074_ORIGINAL_SCOPE")
         if outcome == "positive":
