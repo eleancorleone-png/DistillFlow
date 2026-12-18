@@ -6,7 +6,7 @@ from contextlib import ExitStack, contextmanager, redirect_stderr, redirect_stdo
 import ctypes
 from html.parser import HTMLParser
 from hashlib import sha256
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 import io
 import json
 import os
@@ -33,6 +33,36 @@ RUNTIME = {"SYSTEMROOT","WINDIR","SYSTEMDRIVE","TEMP","TMP","USERPROFILE","LOCAL
 
 class Held(Exception):
     pass
+
+
+
+class TransportHeld(Held):
+    def __init__(self, channel, probe, stage, exc):
+        super().__init__(type(exc).__name__.upper())
+        self.evidence = dict(channel=channel, probe=probe, stage=stage)
+        for key in ("errno", "winerror"):
+            code = getattr(exc, key, None)
+            if type(code) is int and 0 <= code <= 65535:
+                self.evidence[key] = code
+
+
+def http_response(connection, channel, probe, method, endpoint, **kw):
+    stage = "connect"
+    try:
+        connection.connect()
+        stage = "write"
+        connection.request(method, endpoint, **kw)
+        stage = "read_head"
+        return connection.getresponse()
+    except (OSError, HTTPException) as exc:
+        raise TransportHeld(channel, probe, stage, exc) from None
+
+
+def http_body(response, limit, channel, probe):
+    try:
+        return response.read(limit)
+    except (OSError, HTTPException) as exc:
+        raise TransportHeld(channel, probe, "read_body", exc) from None
 
 
 def need(value, reason):
@@ -139,12 +169,11 @@ class Browser:
         # follow redirects, dump browser responses or put secrets into paths.
         connection = HTTPConnection(LOCAL, self.port, timeout=timeout)
         try:
-            connection.request(method, self.prefix + endpoint,
-                               body=wire(data) if data is not None else None,
-                               headers={"Content-Type":"application/json; charset=utf-8"})
-            result = connection.getresponse()
+            result = http_response(connection, "DRIVER", "WEBDRIVER", method, self.prefix + endpoint,
+                                   body=wire(data) if data is not None else None,
+                                   headers={"Content-Type":"application/json; charset=utf-8"})
             if result.status == 200:
-                return exact(result.read(262144))["value"]
+                return exact(http_body(result, 262144, "DRIVER", "WEBDRIVER"))["value"]
             if startup:
                 try:
                     code = webdriver_failure(exact(result.read(32768)).get("value"))
@@ -516,13 +545,15 @@ def fetch_markup(url, path, status, values=None):
          and type(values) is dict), "HTTP_LOCAL_FIXED_ROUTE")
     connection = HTTPConnection(LOCAL, urlsplit(url).port, timeout=25)
     try:
+        probe = "INDEX" if path == "/" else path[1:].upper()
         if values is None:
-            connection.request("GET",path)
+            response = http_response(connection, "PRODUCT", probe, "GET", path)
         else:
-            connection.request("POST",path,body=urlencode(values),headers={
-                "Origin":url[:-1],"Content-Type":"application/x-www-form-urlencoded"})
-        response = connection.getresponse()
-        raw = response.read(32769)
+            response = http_response(connection, "PRODUCT", probe, "POST", path,
+                                     body=urlencode(values), headers={
+                                         "Origin":url[:-1],
+                                         "Content-Type":"application/x-www-form-urlencoded"})
+        raw = http_body(response, 32769, "PRODUCT", probe)
         need(response.status == status and 0 < len(raw) <= 32768
              and response.getheader("Cache-Control") == "no-store, max-age=0"
              and response.getheader("Content-Type") == "text/html; charset=utf-8",
@@ -704,5 +735,7 @@ if __name__ == "__main__":
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail
+        if isinstance(exc, TransportHeld):
+            report["http_failure"] = exc.evidence
     print(json.dumps(report,sort_keys=True))
     raise SystemExit(0 if report["status"] == "INSTALLED_W12_BROWSER_PREVIEW_PASS" else 2)

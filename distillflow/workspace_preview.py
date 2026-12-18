@@ -376,7 +376,12 @@ _RESEARCH_ROUTES.update({f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
 _REVIEW_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] in ("/", "/pair", "/stop")}
 
 
-def _headers(raw, host, *, half=False, research=False, review=False):
+def _post_body_size(path):
+    return {"/pair": 21, "/apply": 126, "/test": 126}.get(path, 54)
+
+
+def _headers(raw, host, *, half=False, research=False, review=False,
+             complete_known_short=False):
     _need(sum((half, research, review)) <= 1)
     routes = _REVIEW_ROUTES if review else _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES
     lines = raw.split(b"\r\n")
@@ -394,10 +399,15 @@ def _headers(raw, host, *, half=False, research=False, review=False):
     if method == "GET":
         _need(b"content-length" not in fields and b"origin" not in fields)
         return method, path, 0
-    size = {"/pair": 21, "/apply": 126, "/test": 126}.get(path, 54)
+    size = _post_body_size(path)
+    length = fields.get(b"content-length")
     _need(fields.get(b"origin") == "http://" + host
-          and fields.get(b"content-type") == "application/x-www-form-urlencoded"
-          and fields.get(b"content-length") == str(size))
+          and fields.get(b"content-type") == "application/x-www-form-urlencoded")
+    # Complete only this known short apply form for a clean denial. Other
+    # invalid headers and lengths still fail without consuming more bytes.
+    if complete_known_short and path == "/apply" and length == "54":
+        return method, path, 54
+    _need(length == str(size))
     return method, path, size
 
 
@@ -416,10 +426,12 @@ def _receive(conn, host, deadline, *, half=False, research=False, review=False):
     while b"\r\n\r\n" not in data:
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
-    method, path, length = _headers(raw, host, half=half, research=research, review=review)
+    method, path, length = _headers(raw, host, half=half, research=research, review=review,
+                                    complete_known_short=True)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
+    _need(method != "POST" or length == _post_body_size(path))
     return method, path, body
 
 

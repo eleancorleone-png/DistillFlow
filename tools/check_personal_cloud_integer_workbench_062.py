@@ -115,7 +115,7 @@ def linux(launch, root):
                 nonroot=True, ordered_review_sha256=digests, browser="not_run", formal_acceptance=False)
 
 
-def denied(url, where, method, form, forbidden, *, host=None, origin=None):
+def denied(ui, url, where, method, form, forbidden, *, host=None, origin=None):
     c = HTTPConnection("127.0.0.1", urlsplit(url).port, timeout=10)
     try:
         headers = {}
@@ -124,9 +124,14 @@ def denied(url, where, method, form, forbidden, *, host=None, origin=None):
         if form is not None:
             headers.update(Origin=url[:-1] if origin is None else origin,
                            **{"Content-Type":"application/x-www-form-urlencoded"})
-        c.request(method, where, body=None if form is None else urlencode(form), headers=headers)
-        response = c.getresponse()
-        raw = response.read(32769)
+        probe = "DENIED_" + ("INDEX" if where == "/" else where[1:].upper())
+        if host is not None:
+            probe += "_HOST"
+        if origin is not None:
+            probe += "_ORIGIN"
+        response = ui.http_response(c, "PRODUCT", probe, method, where,
+                                    body=None if form is None else urlencode(form), headers=headers)
+        raw = ui.http_body(response, 32769, "PRODUCT", probe)
         need(response.status==403 and 0<len(raw)<=32768 and
              response.getheader("Cache-Control")=="no-store, max-age=0" and
              not any(x.encode("utf-8") in raw for x in forbidden), "ROUTE_DENIAL")
@@ -178,9 +183,9 @@ def windows(ui, driver, installed, root, archive, installer, report):
             _, form = ui.fetch_markup(url,"/",200)
             need(form.forms=={"/pair"}, "PAIR_ONLY")
             wrong = ("1" if code[0]=="0" else "0")+code[1:]
-            denied(url,"/pair","POST",{"code":wrong},(*watch,*hidden,code))
-            denied(url,"/pair","POST",{"code":code},(*watch,*hidden,code),origin="http://127.0.0.1:1")
-            denied(url,"/pair","POST",{"code":code},(*watch,*hidden,code),host="localhost:"+str(urlsplit(url).port))
+            denied(ui, url,"/pair","POST",{"code":wrong},(*watch,*hidden,code))
+            denied(ui, url,"/pair","POST",{"code":code},(*watch,*hidden,code),origin="http://127.0.0.1:1")
+            denied(ui, url,"/pair","POST",{"code":code},(*watch,*hidden,code),host="localhost:"+str(urlsplit(url).port))
             parked = files[0].with_name("parked-062.txt")
             files[0].rename(parked)
             try:
@@ -209,9 +214,9 @@ def windows(ui, driver, installed, root, archive, installer, report):
                 forms = driver.call("POST","/elements",{"using":"css selector","value":"form"})
                 inputs = driver.call("POST","/elements",{"using":"css selector","value":"input:not([type=hidden])"})
                 need(len(forms)==1 and not inputs and driver.prop("form","action").endswith("/stop"), "STOP_ONLY")
-                denied(url,"/","GET",None,(*watch,*hidden,code))
-                denied(url,"/pair","POST",{"code":code},(*watch,*hidden,code))
-                denied(url,"/stop","POST",{"nonce":"0"*48},(*watch,*hidden,code))
+                denied(ui, url,"/","GET",None,(*watch,*hidden,code))
+                denied(ui, url,"/pair","POST",{"code":code},(*watch,*hidden,code))
+                denied(ui, url,"/stop","POST",{"nonce":"0"*48},(*watch,*hidden,code))
                 driver.click("stop","停止")
                 stopped = driver.text("body")
                 need("已停止" in stopped and not any(v in stopped for v in (*watch,*hidden,code)), "STOP_PAGE")

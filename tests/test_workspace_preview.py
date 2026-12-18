@@ -9,6 +9,43 @@ from distillflow.state import StateError
 
 
 class PreviewGuards(unittest.TestCase):
+
+    def test_short_apply_frame_drains_only_for_denial(self):
+        host = "127.0.0.1:53217"
+        body = b"nonce=" + b"a" * 48
+        headers = (f"POST /apply HTTP/1.1\r\nHost: {host}\r\nOrigin: http://{host}\r\n"
+                   "Content-Type: application/x-www-form-urlencoded\r\nContent-Length: 54\r\n\r\n").encode()
+        for fragments, sizes in (
+                ([headers, body], [8192, 54]),
+                ([headers + body[:12], body[12:]], [8192, 42]),
+                ([headers, b""], [8192, 54]),
+                ([headers + body], [8192])):
+            with self.subTest(sizes=sizes, actual_tail=len(fragments[-1])):
+                peer = Mock()
+                peer.recv.side_effect = fragments
+                with self.assertRaises(pane._Deny):
+                    pane._receive(peer, host, float("inf"), half=True)
+                self.assertEqual([args.args[0] for args in peer.recv.call_args_list], sizes)
+        for raw in (
+                headers.replace(b"Host: 127.0.0.1", b"Host: localhost"),
+                headers.replace(b"Origin: http://", b"Origin: https://"),
+                headers.replace(b"Length: 54", b"Length: 054"),
+                headers.replace(b"Length: 54", b"Length: 127"),
+                headers.replace(b"Length: 54", b"Length: 54\r\nTransfer-Encoding: chunked"),
+                headers.replace(b"Length: 54", b"Length: 54\r\nContent-Length: 54"),
+                headers.replace(b"/apply ", b"/test ")):
+            with self.subTest(raw=raw):
+                peer = Mock()
+                peer.recv.return_value = raw
+                with self.assertRaises(pane._Deny):
+                    pane._receive(peer, host, float("inf"), half=True)
+                peer.recv.assert_called_once_with(8192)
+        valid = headers.replace(b"Length: 54", b"Length: 126")
+        peer = Mock()
+        exact = b"a" * 126
+        peer.recv.side_effect = [valid, exact]
+        self.assertEqual(pane._receive(peer, host, float("inf"), half=True), ("POST", "/apply", exact))
+
     def panel(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
