@@ -1,0 +1,16 @@
+{
+  "prior_task": "DF6-W06-INSTALLED-REVIEW-GOAL-CHANGE-070",
+  "prior_archive": "6a99b9b896f317215b08a385721178817c779b0a",
+  "task_id": "DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_INSTALLED_CORRECTION",
+  "execution_prompt": "checkpoints/DF6-W06-INSTALLED-REVIEW-GOAL-CHANGE-070/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-REVIEW-GOAL-CHANGE-070/continuation-receipt.json",
+  "product_base": "d365aa2bc3c2bf402e1f46be12f0ce6a57d01f0c",
+  "tool_branch": "work/w10-w12-installed-research-unsent-preview-071",
+  "scope": "Explicit fresh consent for local public synthetic fixed fixture read-and-offline UNSENT preview; existing once-only W03 read, paired browser and final delivery integrity. No dispatch, execution, writes, route or added rights.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "exact_reviewed_text": true
+}
