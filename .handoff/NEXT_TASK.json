@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "077 已固定；后续只推进原 V1 交付关键路径，局部 HOLD 和正式边界不变。",
+  "recommended_next": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078 已独立定稿，在现行边界内开工。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/continuation-receipt.json",
+    "product_base": "754c0c894b786b2033831ed3f84a18ea78558bee",
+    "tool_branch": "work/w06-w11-installed-task-bound-integer-verdict-078",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual fixed bounded W06 task through existing data-only W11 verification with explicit retained role pins; no file write, execution or semantic qualification."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/continuation-receipt.json",
+    "product_base": "754c0c894b786b2033831ed3f84a18ea78558bee",
+    "tool_branch": "work/w06-w11-installed-task-bound-integer-verdict-078",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Actual fixed bounded W06 task through existing data-only W11 verification with explicit retained role pins; no file write, execution or semantic qualification."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
