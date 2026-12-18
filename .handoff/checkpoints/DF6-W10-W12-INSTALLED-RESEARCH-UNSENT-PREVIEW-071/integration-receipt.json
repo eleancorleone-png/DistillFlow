@@ -1,0 +1,91 @@
+{
+  "task_id": "DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071",
+  "status": "INSTALLED_LOCAL_RESEARCH_UNSENT_BROWSER_VERIFIED",
+  "product_commit": "4c28c229e75799d38112ec14b37eff2f7472146b",
+  "receipt": "checkpoints/DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071/integration-receipt.json",
+  "scope": "Existing installed Windows paired workbench offers explicit current consent for one fixed public synthetic read and one offline UNSENT preview in the same browser; no extra authority, read, request for fold, dispatch or execution.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w10-w12-installed-research-unsent-preview-071",
+  "product_base": "d365aa2bc3c2bf402e1f46be12f0ce6a57d01f0c",
+  "reviewed_execution_prompt": "4e55c30fd67b5875c20902d47548b9fbc0afc1e2",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.63.0",
+    "sha256": "de138d8946b3d2baad6e8c87ab751241c5aef524e2df86907e201f6ca9585b1c",
+    "files": 87,
+    "bytes": 1008823,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50296451370,
+    "success_attempt": 1,
+    "windows_install_and_browser": 155141591370,
+    "linux_machine_install": 155139293894,
+    "windows_regression": {
+      "job": 155139294262,
+      "pass": 730
+    },
+    "linux_regression": {
+      "job": 155139294237,
+      "pass": 577,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 155150602383,
+    "collapsed": true,
+    "explicit_local_purpose": true,
+    "independent_reference": true,
+    "previous_phase_nonce_refused": true,
+    "instruction_sha256": "baff2b656a82073a2717750a85e40fb99dd6b28c4ea3c5bf19a562b5be3b4d10",
+    "protected_source_sha256": "2cad04811192ccbc0c92365f97ef0e60006749404f9f8daac0e91de9c1b2437d",
+    "broker_read_count_proof": "Separate controlled source tests on the same path; browser witness does not measure counts or physical I/O.",
+    "final_cap_32768": true,
+    "legacy_035_relay_bytes": 1799,
+    "new_transfer": false
+  },
+  "retained_failed_attempts": [
+    {
+      "run": 50293040374,
+      "commit": "c5e47d5d2408d27d5481e3ee826000fa2daed420",
+      "windows_job": 155130049830,
+      "reason": "R_CANCEL_CHECK_R_NONCE: new bound token used 64 rather than existing 48 hex; candidate restored 192-bit wire shape without weakening purpose or context binding."
+    }
+  ],
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0,
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS fixed local synthetic installed offline instruction review / CONTINUE",
+    "clause_B_triggered": false
+  }
+}
