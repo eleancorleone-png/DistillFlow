@@ -637,7 +637,10 @@ def _review_body(record):
 def _integer_review_body(record, *, bound=False):
     from .selected_integer_review import _validate_proposal_verdict
 
-    status = _validate_proposal_verdict(record, bound=bound)
+    try:
+        status = _validate_proposal_verdict(record, bound=bound)
+    except ValueError:
+        raise _Deny() from None
 
     def show(value):
         return escape(str(value))

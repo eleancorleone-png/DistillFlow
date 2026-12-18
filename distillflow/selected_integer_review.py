@@ -285,8 +285,8 @@ def _validate_proposal_verdict(record, *, bound=False):
                    + (" binding binding_sha256" if bound else ""))
     need(record["schema"] == _PROPOSAL_RESULT_SCHEMA and
          record["profile"] == integer._PROFILE[0] and
-         record["profile_sha256"] == digest(canonical(integer._PROFILE)) and
          all(record[k] is False for k in ("execution_eligible", "dispatch", "release", "formal_acceptance")))
+    pin(record["profile_sha256"])
     pin(record["policy_sha256"])
     rows = record["cases"]
     need(type(rows) is list and 1 <= len(rows) <= _MAX_CASES)
@@ -354,6 +354,8 @@ def main_readback(argv, *, installed_root):
         if canonical(record) + b"\n" != raw:
             raise ValueError("not canonical 078 verdict bytes")
         status = _validate_proposal_verdict(record, bound=True)
+        if record["profile_sha256"] != digest(canonical(integer._PROFILE)):
+            raise ValueError("not the retained proposal profile")
     except (OSError, ValueError, TypeError, OverflowError, RecursionError, MemoryError, KeyboardInterrupt):
         print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
         return 2
