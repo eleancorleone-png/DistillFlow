@@ -1240,7 +1240,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/continuation-receipt.json",
+    "product_base": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "tool_branch": "work/w06-w09-installed-confirmed-handoff-result-readback-077",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Fixed public W06 → existing current-confirmed zero-unit W09 Echo → same-occurrence read-only result with distinct trusted pins; no replay, rehydration, arbitrary task or provenance qualification."
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1261,7 +1271,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/continuation-receipt.json",
+    "product_base": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "tool_branch": "work/w06-w09-installed-confirmed-handoff-result-readback-077",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Fixed public W06 → existing current-confirmed zero-unit W09 Echo → same-occurrence read-only result with distinct trusted pins; no replay, rehydration, arbitrary task or provenance qualification."
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
