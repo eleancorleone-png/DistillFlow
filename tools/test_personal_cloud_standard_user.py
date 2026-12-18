@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.71.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.72.0"
 
 
 def need(ok, code):
@@ -202,6 +202,22 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    witness_082 = inputs / "tools" / "check_personal_cloud_task_bound_verdict_readback_082.py"
+    if not kit_args and witness_082.is_file():
+        evidence["phase"] = "installed-task-bound-verdict-readback-082"
+        ran = run([sys.executable, "-I", "-B", "-S", witness_082, installed, scratch],
+                  scratch, timeout=170)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["retained_verdict_082_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "RETAINED_VERDICT_READBACK_082", "INSTALLED_TASK_BOUND_VERDICT_READBACK_PASS_082")
+        need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
+             and archive.read_bytes() == original, "RETAINED_VERDICT_READBACK_082_PROOF")
+        evidence["retained_verdict_readback_082"] = report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
     if bound_panel_081:
         evidence["phase"] = "installed-w12-task-bound-integer-view-081"
         ran = run([sys.executable, "-I", "-B", "-S", inputs / "tools" / "check_personal_cloud_task_bound_integer_view_081.py",

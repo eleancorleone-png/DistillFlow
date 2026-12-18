@@ -635,18 +635,9 @@ def _review_body(record):
 
 
 def _integer_review_body(record, *, bound=False):
-    from . import selected_integer_review as compare
+    from .selected_integer_review import _validate_proposal_verdict
 
-    def fields(value, keys):
-        _need(type(value) is dict and set(value) == set(keys.split()))
-
-    def number(value):
-        _need(type(value) is int and abs(value) <= compare.integer._MAX_VALUE)
-        return value
-
-    def pin(value):
-        _need(_pin(value))
-        return value
+    status = _validate_proposal_verdict(record, bound=bound)
 
     def show(value):
         return escape(str(value))
@@ -654,75 +645,39 @@ def _integer_review_body(record, *, bound=False):
     def display(label, value):
         return f'<p>{label} <code id="integer-review-{value[0]}">{show(value[1])}</code></p>'
 
-    fields(record, "schema status profile profile_sha256 policy_sha256 baseline candidate "
-                   "proposal cases execution_eligible dispatch release formal_acceptance"
-                   + (" binding binding_sha256" if bound else ""))
-    _need(record["schema"] == compare._PROPOSAL_RESULT_SCHEMA and
-          record["profile"] == compare.integer._PROFILE[0] and
-          all(record[k] is False for k in ("execution_eligible", "dispatch", "release", "formal_acceptance")))
-    rows = record["cases"]
-    _need(type(rows) is list and 1 <= len(rows) <= compare._MAX_CASES)
     sides = ("baseline", "candidate")
-    observed_totals = {side: {"matched": 0, "mismatch": 0} for side in sides}
     cells = []
-    for index, row in enumerate(rows, 1):
-        fields(row, "number expected baseline candidate")
-        _need(number(row["number"]) == index)
-        expected = number(row["expected"])
-        values = [index, expected]
+    for row in record["cases"]:
+        index = row["number"]
+        values = [index, row["expected"]]
         for side in sides:
             observed = row[side]
-            fields(observed, "status actual")
-            actual = number(observed["actual"])
-            state = "matched" if expected == actual else "mismatch"
-            _need(observed["status"] == state)
-            observed_totals[side][state] += 1
-            values += [actual, "MATCH" if state == "matched" else "MISMATCH"]
+            values += [observed["actual"], "MATCH" if observed["status"] == "matched" else "MISMATCH"]
         cells.append(f'<tr id="integer-review-case-{index}">' +
                      "".join(f"<td>{show(value)}</td>" for value in values) + "</tr>")
     summary = []
     for side, title in zip(sides, ("原文", "候选")):
         info = record[side]
-        fields(info, "source_sha256 totals")
         totals = info["totals"]
-        fields(totals, "matched mismatch")
-        for key, count in totals.items():
-            _need(number(count) == observed_totals[side][key])
-        summary += [display(title + " SHA-256", (side + "-sha256", pin(info["source_sha256"]))),
+        summary += [display(title + " SHA-256", (side + "-sha256", info["source_sha256"])),
                     display(title + " 计数", (side + "-totals",
                             f"MATCH {totals['matched']} / MISMATCH {totals['mismatch']}"))]
-    status = "CANDIDATE_MISMATCH" if observed_totals["candidate"]["mismatch"] else "CANDIDATE_MATCHED"
-    _need(record["status"] == status)
     proposal = record["proposal"]
-    fields(proposal, "source_sha256 baseline_range candidate_range")
-    starts = []
     for side, title in zip(sides, ("原文字节区间", "候选字节区间")):
-        span = proposal[side + "_range"]
-        _need(type(span) is list and len(span) == 2)
-        lo, hi = map(number, span)
-        _need(0 <= lo < hi <= compare.integer._MAX_SOURCE)
-        starts.append(lo)
+        lo, hi = proposal[side + "_range"]
         summary.append(display(title, (side + "-range", f"[{lo}, {hi})")))
-    _need(starts[0] == starts[1])
-    summary += [display("提案 SHA-256", ("proposal-sha256", pin(proposal["source_sha256"]))),
-                display("用例策略 SHA-256", ("policy-sha256", pin(record["policy_sha256"]))),
-                display("核验配置 SHA-256", ("profile-sha256", pin(record["profile_sha256"])))]
+    summary += [display("提案 SHA-256", ("proposal-sha256", proposal["source_sha256"])),
+                display("用例策略 SHA-256", ("policy-sha256", record["policy_sha256"])),
+                display("核验配置 SHA-256", ("profile-sha256", record["profile_sha256"]))]
     if bound:
         binding = record["binding"]
-        fields(binding, "domain task_source_sha256 task_request_sha256 verification_roles")
-        _need(binding["domain"] == compare._BINDING_DOMAIN)
-        ordered = [("baseline", record["baseline"]["source_sha256"]),
-                   ("proposal", proposal["source_sha256"]), ("policy", record["policy_sha256"])]
-        _need(binding["verification_roles"] == ordered)
-        binding_pin = pin(record["binding_sha256"])
-        _need(binding_pin == compare.digest(compare.canonical(binding)))
         summary += [
-            display("完整任务绑定 SHA-256", ("binding-sha256", binding_pin)),
-            display("任务原文 SHA-256", ("task-source-sha256", pin(binding["task_source_sha256"]))),
-            display("任务请求 SHA-256", ("task-request-sha256", pin(binding["task_request_sha256"]))),
+            display("完整任务绑定 SHA-256", ("binding-sha256", record["binding_sha256"])),
+            display("任务原文 SHA-256", ("task-source-sha256", binding["task_source_sha256"])),
+            display("任务请求 SHA-256", ("task-request-sha256", binding["task_request_sha256"])),
         ]
-        summary += [display("绑定角色 " + role + " SHA-256", ("binding-" + role + "-sha256", pin(value)))
-                    for role, value in ordered]
+        summary += [display("绑定角色 " + role + " SHA-256", ("binding-" + role + "-sha256", value))
+                    for role, value in binding["verification_roles"]]
         summary.append('<p>绑定不证明任务意图、覆盖率、来源或正式资格。</p>')
     title = "候选用例不匹配" if status == "CANDIDATE_MISMATCH" else "候选用例均吻合"
     return ('<h1 id="integer-proposal-review">整数提案 · 只读核验</h1>'

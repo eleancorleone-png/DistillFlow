@@ -17,7 +17,7 @@ import bundle_installer as bundle
 PRODUCT_BASE = "532b6ab9e35512279f25d807ca8c55cce16fa4cf"
 PRODUCT_TREE = "76749a99cdbf737b6cc240a6dc216041a94146e5"
 PACKAGE_ID = "distillflow-personal-cloud"
-VERSION = "0.71.0"
+VERSION = "0.72.0"
 PREVIEW = ("preview/launch.py", "preview/QUICKSTART.md")
 REQUIRED_MODULES = frozenset({
     "distillflow/__init__.py", "distillflow/edit_cli.py", "distillflow/personal_prepare_cli.py",

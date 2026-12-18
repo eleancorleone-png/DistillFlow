@@ -511,3 +511,13 @@ python3 -I -B -S "$Bundle/preview/launch.py" integer-data-review --bound-evaluat
 Add `--emit-reference-draft-capsule` as the final option to the installed launcher command `task-intent-prepare --file ABS_TASK --sha256 TASK_SHA --reference-file ABS_REF --reference-sha256 REF_SHA`. Run `preview/launch.py` with isolated Python (`-I -B -S`) as above. Only a valid task and reference produce the capsule on stdout. The capsule contains both original texts; Base64 is **not encryption**. If you choose to keep it, capture the exact stdout bytes in trusted local storage. Do not re-encode the file or put it in logs, shared storage, or a repository. Keep the SHA-256 of those exact bytes (including the single LF) and the two original file digests separately.
 
 To rebuild the same offline `UNSENT` request after the original files have moved, run `task-intent-prepare --reference-draft-capsule ABS_CAPSULE --capsule-sha256 CAPSULE_SHA --task-sha256 TASK_SHA --reference-sha256 REF_SHA` through the same launcher. The reference remains inert and separate. The digests check the selected bytes, not their authorship, file identity, or prior send status. Neither mode saves or transfers data for you, sends a request, or restores permissions.
+
+### 回读操作者自行留存的任务绑定判定
+
+Windows 普通用户或 Linux 非 root 可回读一份自行留存的 078 `integer-data-review --bound-evaluate` 成功或不匹配原始 stdout。在受信任的普通本地路径保留精确字节（包括单个末尾 LF，不要经文本模式转码），另行保留该整文件的 SHA-256；不要使用从待回读文件临时重算的摘要代替原先独立保留的值。
+
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" task-bound-verdict-readback --file "$VerdictFile" --expected-sha256 "$RetainedVerdictSHA256"
+```
+
+`$VerdictFile` 是绝对路径，摘要为 64 位小写十六进制字符。通过后 stdout 返回与留存文件完全相同的字节，`CANDIDATE_MATCHED` 退出码为 0，`CANDIDATE_MISMATCH` 为 3；拒绝则退出 2，不输出判定。即使任务、基线、提案和用例策略不在场，也只读取所选判定文件，不重新评价、不应用、不写文件。摘要匹配和内部一致不证明原生产过程、输入真实身份、任务意图、用例覆盖率、当前有效性、授权或正式资格；旧判定可能已过时。

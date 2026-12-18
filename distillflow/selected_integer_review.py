@@ -264,6 +264,107 @@ def _bound_review(argv, installed_root):
     return dict(result, binding=binding, binding_sha256=binding_sha256)
 
 
+def _validate_proposal_verdict(record, *, bound=False):
+    """Validate the existing 061/078 verdict without evaluation or rendering."""
+    def need(ok):
+        if not ok:
+            raise ValueError("invalid integer proposal verdict")
+
+    def fields(value, keys):
+        need(type(value) is dict and set(value) == set(keys.split()))
+
+    def number(value):
+        need(type(value) is int and abs(value) <= integer._MAX_VALUE)
+        return value
+
+    def pin(value):
+        need(type(value) is str and _HEX.fullmatch(value))
+
+    fields(record, "schema status profile profile_sha256 policy_sha256 baseline candidate "
+                   "proposal cases execution_eligible dispatch release formal_acceptance"
+                   + (" binding binding_sha256" if bound else ""))
+    need(record["schema"] == _PROPOSAL_RESULT_SCHEMA and
+         record["profile"] == integer._PROFILE[0] and
+         record["profile_sha256"] == digest(canonical(integer._PROFILE)) and
+         all(record[k] is False for k in ("execution_eligible", "dispatch", "release", "formal_acceptance")))
+    pin(record["policy_sha256"])
+    rows = record["cases"]
+    need(type(rows) is list and 1 <= len(rows) <= _MAX_CASES)
+    sides = ("baseline", "candidate")
+    observed_totals = {side: {"matched": 0, "mismatch": 0} for side in sides}
+    for index, row in enumerate(rows, 1):
+        fields(row, "number expected baseline candidate")
+        need(number(row["number"]) == index)
+        expected = number(row["expected"])
+        for side in sides:
+            observed = row[side]
+            fields(observed, "status actual")
+            state = "matched" if expected == number(observed["actual"]) else "mismatch"
+            need(observed["status"] == state)
+            observed_totals[side][state] += 1
+    for side in sides:
+        info = record[side]
+        fields(info, "source_sha256 totals")
+        pin(info["source_sha256"])
+        totals = info["totals"]
+        fields(totals, "matched mismatch")
+        for key, count in totals.items():
+            need(number(count) == observed_totals[side][key])
+    status = "CANDIDATE_MISMATCH" if observed_totals["candidate"]["mismatch"] else "CANDIDATE_MATCHED"
+    need(record["status"] == status)
+    proposal = record["proposal"]
+    fields(proposal, "source_sha256 baseline_range candidate_range")
+    pin(proposal["source_sha256"])
+    starts = []
+    for side in sides:
+        span = proposal[side + "_range"]
+        need(type(span) is list and len(span) == 2)
+        lo, hi = map(number, span)
+        need(0 <= lo < hi <= integer._MAX_SOURCE)
+        starts.append(lo)
+    need(starts[0] == starts[1])
+    if bound:
+        binding = record["binding"]
+        fields(binding, "domain task_source_sha256 task_request_sha256 verification_roles")
+        need(binding["domain"] == _BINDING_DOMAIN)
+        pin(binding["task_source_sha256"])
+        pin(binding["task_request_sha256"])
+        ordered = [("baseline", record["baseline"]["source_sha256"]),
+                   ("proposal", proposal["source_sha256"]), ("policy", record["policy_sha256"])]
+        # Producer memory contains tuples; an exact JSON round trip contains lists.
+        roles = binding["verification_roles"]
+        need(type(roles) is list and len(roles) == len(ordered))
+        for pair, expected in zip(roles, ordered):
+            need(type(pair) in (list, tuple) and tuple(pair) == expected)
+        pin(record["binding_sha256"])
+        need(record["binding_sha256"] == digest(canonical(binding)))
+    return status
+
+
+def main_readback(argv, *, installed_root):
+    """Read exact retained 078 bytes; their history, source and scope stay unverified."""
+    try:
+        if len(argv) != 4 or set(argv[::2]) != {"--file", "--expected-sha256"}:
+            raise ValueError("select one retained verdict and its independent SHA-256")
+        args = dict(zip(argv[::2], argv[1::2]))
+        raw = _read_pinned(args["--file"], args["--expected-sha256"], installed_root, _MAX_RESULT)
+        record = json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=_object,
+                            parse_int=_decimal, parse_float=_non_integer,
+                            parse_constant=_non_integer)
+        if canonical(record) + b"\n" != raw:
+            raise ValueError("not canonical 078 verdict bytes")
+        status = _validate_proposal_verdict(record, bound=True)
+    except (OSError, ValueError, TypeError, OverflowError, RecursionError, MemoryError, KeyboardInterrupt):
+        print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
+        return 2
+    try:
+        sys.stdout.buffer.write(raw)
+        sys.stdout.buffer.flush()
+    except (OSError, ValueError):
+        return 2
+    return 0 if status == "CANDIDATE_MATCHED" else 3
+
+
 def main(argv, *, installed_root):
     bound = bool(argv and argv[0] in _BINDING_MODES)
     try:

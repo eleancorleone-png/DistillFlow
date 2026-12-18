@@ -91,6 +91,9 @@ def verify_source():
                "distillflow/workspace_half.py", "distillflow/workspace_shadow.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
+    if action == "task-bound-verdict-readback":
+        modules.update(("distillflow/selected_integer_review.py", "distillflow/selected_task_intent.py",
+                        "distillflow/pure_integer_data.py", task_result))
     if action == "fixture-occurrence-review":
         modules.add("distillflow/fixture_occurrence_review.py")
     if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
@@ -128,10 +131,10 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
-    if bound_integer:
+    if bound_integer or action == "task-bound-verdict-readback":
         import os
         if os.name == "nt":
             helper_spec = spec_from_file_location("_df_task_bound_integer_verified", root / launcher)
@@ -169,6 +172,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "task-bound-verdict-readback":
+        print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
     elif action == "integer-data-review":
         reason = ("TASK_BOUND_INTEGER_REVIEW_UNAVAILABLE" if bound_integer
                   else "INTEGER_DATA_REVIEW_UNAVAILABLE")
@@ -248,7 +253,7 @@ elif action == "task-intent-review":
     from distillflow import task_intent_review as selected
     expected = "distillflow/task_intent_review.py"
     args = sys.argv[3:]
-elif action == "integer-data-review":
+elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
     args = sys.argv[3:]
@@ -357,6 +362,8 @@ if action == "handoff-restage":
         raise SystemExit(2)
 if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
+if action == "task-bound-verdict-readback":
+    raise SystemExit(selected.main_readback(args, installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
 if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review"):
@@ -824,6 +831,28 @@ def _task_intent_review_launch(raw):
         return 2
 
 
+def _task_bound_verdict_readback_launch(raw):
+    try:
+        if (len(raw) != 5 or set(raw[1::2]) != {"--file", "--expected-sha256"}
+                or sys.version_info < (3, 11)
+                or not (os.name == "nt" or sys.platform.startswith("linux"))
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("verdict readback arguments")
+        args = dict(zip(raw[1::2], raw[2::2]))
+        value = args["--file"]
+        if (not value or "\0" in value or not Path(value).is_absolute()
+                or not re.fullmatch("[0-9a-f]{64}", args["--expected-sha256"])):
+            raise ValueError("verdict path or pin")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, KeyboardInterrupt):
+        print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
+        return 2
+
+
 def _fixture_occurrence_launch(raw):
     try:
         if (len(raw) != 5 or set(raw[1::2]) != {"--bundle-dir", "--pins"}
@@ -995,6 +1024,8 @@ def main(argv=None):
         return _selected_input_launch(raw)
     if raw and raw[0] in ("task-intent-review", "integer-data-review") and raw[1:] != ["--help"]:
         return _task_intent_review_launch(raw)
+    if raw[:1] == ["task-bound-verdict-readback"] and raw[1:] != ["--help"]:
+        return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["fixture-occurrence-review"]:
         return _fixture_occurrence_launch(raw)
     if raw[:1] == ["handoff-restage"]:
@@ -1127,6 +1158,10 @@ def main(argv=None):
     result = verbs.add_parser("task-result-review", allow_abbrev=False, help="read one public half result offline")
     result.add_argument("--file", required=True, action=_AdviceValueOnce, type=_absolute_path)
     result.add_argument("--sha256", action=_AdviceValueOnce, type=_pin)
+    verdict = verbs.add_parser("task-bound-verdict-readback", allow_abbrev=False,
+                              help="read one independently pinned retained 078 verdict offline")
+    verdict.add_argument("--file", required=True, type=_absolute_path)
+    verdict.add_argument("--expected-sha256", required=True, type=_pin)
     verbs.add_parser("fixture-occurrence-review", allow_abbrev=False,
                      help="review one specified public fixture occurrence bundle offline")
     continuation = verbs.add_parser("handoff-continue-prepare", allow_abbrev=False,
