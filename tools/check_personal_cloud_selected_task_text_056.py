@@ -22,8 +22,13 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
-def invoke(launcher, cwd, *args):
+def invoke(launcher, cwd, *args, installer_profile=False):
     env = {"SYSTEMROOT": os.environ["SYSTEMROOT"]} if os.name == "nt" else {}
+    # The installer must resolve the actual standard user's home. Do not use
+    # this environment exception for the installed offline task entry point.
+    if installer_profile and os.name == "nt":
+        env.update({k: os.environ[k] for k in ("USERPROFILE", "HOMEDRIVE", "HOMEPATH")
+                    if k in os.environ})
     return subprocess.run(
         [sys.executable, "-I", "-B", "-S", str(launcher), *map(str, args)],
         cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=15,
@@ -81,11 +86,11 @@ def main(installed, scratch, baseline, installer):
     old = area / "old-workspace"
     old.mkdir(mode=0o700)
     need(digest(baseline.read_bytes()) == PIN, "BASELINE_ARCHIVE")
-    init = invoke(installer, cwd, "init-workspace", old)
-    install = invoke(installer, cwd, "install", baseline, "--sha256", PIN, "--workspace", old)
-    need(init.returncode == 0 and not init.stderr
-         and install.returncode == 0 and not install.stderr, "BASELINE_INSTALL")
-    receipt = json.loads(install.stdout)
+    init = invoke(installer, cwd, "init-workspace", old, installer_profile=True)
+    need(check_json(init, 0, "BASELINE_INIT") == {"status": "WORKSPACE_READY"}, "BASELINE_INIT")
+    install = invoke(installer, cwd, "install", baseline, "--sha256", PIN,
+                     "--workspace", old, installer_profile=True)
+    receipt = check_json(install, 0, "BASELINE_INSTALL")
     name = "distillflow-personal-cloud@0.47.0"
     need(receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED" and receipt["workspace_relative_path"] == name
          and receipt["sha256"] == PIN, "BASELINE_RECEIPT")
