@@ -51,13 +51,17 @@ def _text(raw):
     return text
 
 
-def prepare(value, expected, installed_root):
+def _read_pinned(value, expected, installed_root, limit):
     if type(expected) is not str or not _HEX.fullmatch(expected):
         raise ValueError("explicit SHA-256 required")
     path = _selected_path(value, installed_root)
-    raw = _read_stable(path, _MAX_INPUT)
+    raw = _read_stable(path, limit)
     if not hmac.compare_digest(digest(raw), expected):
         raise ValueError("selected bytes did not match")
+    return raw
+
+
+def _prepare_raw(raw, expected):
     text = _text(raw)
     source = Source.capture("selected-local-task", raw)
     rendered = render_intent(source, representation="json", limit=_MAX_RENDER,
@@ -82,6 +86,10 @@ def prepare(value, expected, installed_root):
         instruction_request=dict(original_b64=base64.b64encode(rendered.payload).decode("ascii"),
                                  sha256=digest(rendered.payload), source_sha256=expected),
     )
+
+
+def prepare(value, expected, installed_root):
+    return _prepare_raw(_read_pinned(value, expected, installed_root, _MAX_INPUT), expected)
 
 
 def main(argv, *, installed_root):

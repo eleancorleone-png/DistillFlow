@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.48.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.49.0"
 
 
 def need(ok, code):
@@ -214,6 +214,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
         return
 
+    task_review = inputs / "tools" / "check_personal_cloud_task_intent_review_057.py"
+    if task_review.is_file():
+        evidence["phase"] = "installed-task-intent-review-057"
+        result_057 = python(task_review, installed, scratch, inputs / "historical-task-review.zip",
+                            install, cwd=scratch)
+        if result_057.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: (TEXT_057_[A-Z_0-9]{3,75})$", result_057.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", result_057.stderr)
+            evidence["task_review_057_failure"] = (category[1] if category else
+                "TEXT_057_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN"))
+        evidence["task_review_057"] = reply(result_057, "TASK_REVIEW_057",
+                                             "INSTALLED_TASK_INTENT_CHANGE_REVIEW_PASS_057")
     evidence["phase"] = "installed-native-preview"
     smoke = reply(python(inputs / "tools" / "smoke_personal_cloud_windows.py", "--stage",
                          installed, "--installed", "--install-receipt",

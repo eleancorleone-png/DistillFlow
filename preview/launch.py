@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -137,6 +137,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"CONTINUATION_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "task-intent-prepare":
         print('{"status":"HOLD","reason":"TASK_INTENT_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+    elif action == "task-intent-review":
+        print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "handoff-restage":
         print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
@@ -198,6 +200,10 @@ elif action == "handoff-continue-prepare":
 elif action == "task-intent-prepare":
     from distillflow import selected_task_intent as selected
     expected = "distillflow/selected_task_intent.py"
+    args = sys.argv[3:]
+elif action == "task-intent-review":
+    from distillflow import task_intent_review as selected
+    expected = "distillflow/task_intent_review.py"
     args = sys.argv[3:]
 elif action == "task-reference-prepare":
     from distillflow import workspace_research as selected
@@ -306,7 +312,7 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
-if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
 # An existing directory never stands in for fresh execution.
@@ -728,6 +734,22 @@ def _selected_input_launch(raw):
         return 2
 
 
+def _task_intent_review_launch(raw):
+    try:
+        if (len(raw) != 13 or sys.version_info < (3, 11)
+                or not (os.name == "nt" or sys.platform.startswith("linux"))
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("task intent review arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, KeyboardInterrupt):
+        print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+        return 2
+
+
 def _restage_launch(raw):
     try:
         if (len(raw) != 7 or raw[1::2] != ["--snapshot", "--sha256", "--workdir"]
@@ -776,6 +798,8 @@ def main(argv=None):
         return _reference_launch(raw)
     if raw and raw[0] in ("handoff-continue-prepare", "task-intent-prepare"):
         return _selected_input_launch(raw)
+    if raw[:1] == ["task-intent-review"] and raw != ["task-intent-review", "--help"]:
+        return _task_intent_review_launch(raw)
     if raw[:1] == ["handoff-restage"]:
         return _restage_launch(raw)
     if raw[:1] == ["first-task"]:
@@ -899,6 +923,13 @@ def main(argv=None):
                               help="compile one pinned local UTF-8 task without sending")
     intent.add_argument("--file", required=True, type=_absolute_path)
     intent.add_argument("--sha256", required=True, type=_pin)
+    intent_review = verbs.add_parser(
+        "task-intent-review", allow_abbrev=False,
+        help="compare a saved unsent task with a separately selected revision offline",
+        epilog="Use the baseline packet saved directly from task-intent-prepare stdout as raw bytes (LF or CRLF). Avoid text redirection that re-encodes the file.")
+    for field in ("baseline-packet", "baseline-source", "revised-source"):
+        intent_review.add_argument("--" + field, required=True, type=_absolute_path)
+        intent_review.add_argument("--" + field + "-sha256", required=True, type=_pin)
     copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):

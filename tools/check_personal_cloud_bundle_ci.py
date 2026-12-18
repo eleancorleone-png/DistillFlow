@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.48.0"
+LABEL = "distillflow-personal-cloud@0.49.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,20 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_TASK_REVIEW_057") == "1":
+        try:
+            proof_057 = run_python(TOOLS / "check_personal_cloud_task_intent_review_057.py",
+                                   (installed, root, os.environ["DISTILLFLOW_TASK_REVIEW_BASELINE"],
+                                    TOOLS / "bundle_installer.py"), cwd=cwd,
+                                   isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (TEXT_057_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", exc.stderr or "")
+            raise RuntimeError(category[1] if category else
+                               "TEXT_057_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN")) from None
+        need(not proof_057.stderr and json.loads(proof_057.stdout)["status"] ==
+             "INSTALLED_TASK_INTENT_CHANGE_REVIEW_PASS_057", "installed Linux 057 task review failed")
+        print(proof_057.stdout, end="")
     scope = run_python(TOOLS / "check_personal_cloud_proposal_scope_review.py",
                        (installed / "preview" / "launch.py", root / "proposal-review-038"),
                        cwd=cwd, isolated=True, capture=True)
