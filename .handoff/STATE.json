@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_HANDOFF",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/continuation-receipt.json",
+    "product_base": "1b407df154befd706499acc8ff149ec5497116b3",
+    "tool_branch": "work/w09-installed-local-draft-handoff-058",
+    "scope": "One explicitly retained local original-only draft capsule feeds the existing installed 057 review from a fresh process, no old source path or state/authority, no files written by product or external transfers; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

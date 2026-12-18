@@ -42,7 +42,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "057 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
+  "recommended_next": "058 已独立冷复审：跨进程用单份本地留存件续审任务草稿；041/053 均保留。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,7 +430,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_HANDOFF",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/continuation-receipt.json",
+    "product_base": "1b407df154befd706499acc8ff149ec5497116b3",
+    "tool_branch": "work/w09-installed-local-draft-handoff-058",
+    "scope": "One explicitly retained local original-only draft capsule feeds the existing installed 057 review from a fresh process, no old source path or state/authority, no files written by product or external transfers; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
