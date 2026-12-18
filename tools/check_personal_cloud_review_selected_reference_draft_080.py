@@ -185,8 +185,13 @@ def verify(installed, scratch):
          source=clarify, expect_capsule=False)
     plain_raw = b"Unstructured synthetic revision.\n"
     plain = fixture("plain.txt", plain_raw)
-    stop(adopt(review(source=plain, pin=digest(plain_raw)), digest(report)), "UNSTRUCTURED_REVISION",
-         status="UNSUPPORTED_COMPARISON", source=plain, expect_capsule=False)
+    preview_plain = review(source=plain, pin=digest(plain_raw))
+    plain_obj, plain_report = run(preview_plain, 2, "UNSTRUCTURED_PREVIEW")
+    inert(plain_obj, plain_report, "UNSTRUCTURED_PREVIEW")
+    need(plain_obj.get("status") == "UNSUPPORTED_COMPARISON", "UNSTRUCTURED_PREVIEW_STATUS")
+    observe(preview_plain, 2, plain_report, "UNSTRUCTURED_PREVIEW", source=plain, expect_capsule=False)
+    stop(adopt(preview_plain, digest(report)), "UNSTRUCTURED_REVISION",
+         source=plain, expect_capsule=False)
 
     after_doctor, _ = run(["doctor"], 0, "DOCTOR_AFTER")
     need(after_doctor == before_doctor, "INSTALL_RECORD_AFTER")
