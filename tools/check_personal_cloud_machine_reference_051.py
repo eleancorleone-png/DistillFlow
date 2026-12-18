@@ -149,10 +149,13 @@ def controlled(installed, scratch, *, unsent=False):
     scenarios = ("lawful","revoked_before_read","revoked_after_read")
     if unsent:
         scenarios += ("malformed_proposed_json", "native_byte_limit")
+    else:
+        scenarios += ("final_approval_expiry_068",)
     for scenario in scenarios:
         home = scratch / (("dryrun-module-" if unsent else "module-") + scenario)
         private(home)
         prompts, captured = [], []
+        expiry = {}
         original_discover, original_prepare = reuse.TaskReuse.discover, reuse.TaskReuse.prepare
         def discover(lane, source):
             captured.append(lane)
@@ -169,6 +172,19 @@ def controlled(installed, scratch, *, unsent=False):
             return prompts[0]["confirm"].encode("ascii")
         def prepare(lane, source):
             out = original_prepare(lane,source)
+            if scenario == "final_approval_expiry_068":
+                need(out["status"] == "PREPARED" and out["read_observation"] == "RECORDED"
+                     and not lane._policy._tickets, "068_REAL_READ")
+                audit = lane._authority._audit
+                approval = audit[lane._approval - 1]
+                linked = [row for row in audit if row.get("approval_ref") == lane._approval
+                          and row.get("action") == "read" and row.get("outcome") == "allowed_synthetic"]
+                need(approval["sequence"] == lane._approval and approval["outcome"] == "approved_fixture"
+                     and len(linked) == 1 and linked[0]["operation_digest"] == approval["operation_digest"],
+                     "068_BOUND_APPROVAL_AND_READ_AUDIT")
+                expiry.update(candidate=out["candidate"].encode("utf-8"),
+                              audit=product.canonical(lane._authority._audit),
+                              effects=product.canonical(lane._broker.fixture_effects()))
             if scenario == "revoked_after_read":
                 need(out["read_observation"] == "RECORDED","REAL_READ_BEFORE_REVOKE")
                 lane._authority.set_grant(lane._actor)
@@ -178,6 +194,23 @@ def controlled(installed, scratch, *, unsent=False):
         with ExitStack() as patches:
             patches.enter_context(patch.object(reuse.TaskReuse,"discover",discover))
             patches.enter_context(patch.object(reuse.TaskReuse,"prepare",prepare))
+            if scenario == "final_approval_expiry_068":
+                clock, original_decode = reuse.control.monotonic, product._decode
+                def approval_clock():
+                    if "boundary" in expiry:
+                        expiry["clock_checks"] += 1
+                        return expiry["boundary"]
+                    return clock()
+                def decode_after_preassembly(raw):
+                    doc = original_decode(raw)
+                    if raw == expiry.get("candidate"):
+                        lane = captured[0]
+                        need("boundary" not in expiry and clock() < lane._expires,
+                             "068_CURRENT_BEFORE_ASSEMBLY")
+                        expiry.update(boundary=lane._expires, clock_checks=0, final_gates=0)
+                    return doc
+                patches.enter_context(patch.object(reuse.control, "monotonic", approval_clock))
+                patches.enter_context(patch.object(product, "_decode", decode_after_preassembly))
             if scenario in ("malformed_proposed_json", "native_byte_limit"):
                 render = product.render_intent
                 def deliberately_invalid(source, **kwargs):
@@ -192,7 +225,11 @@ def controlled(installed, scratch, *, unsent=False):
                         return measured
                     return render(source, **kwargs)
                 patches.enter_context(patch.object(product, "render_intent", deliberately_invalid))
-            out = product._machine_prepare("no-backups",home,recheck=lambda _:True,emit=prompts.append,
+            def shell_recheck(_):
+                if "boundary" in expiry:
+                    expiry["final_gates"] += 1
+                return True
+            out = product._machine_prepare("no-backups",home,recheck=shell_recheck,emit=prompts.append,
                                            read=answer,unsent=unsent)
             if out is None:
                 need(len(prompts) == 2, "MODULE_TERMINAL")
@@ -210,6 +247,15 @@ def controlled(installed, scratch, *, unsent=False):
         if scenario == "revoked_after_read":
             need(out["read_observation"] == "RECORDED","RECORDED_NOT_REWRITTEN")
         result[scenario] = dict(broker_reads=count, delivered=scenario == "lawful")
+        if scenario == "final_approval_expiry_068":
+            need(expiry.get("clock_checks") == expiry.get("final_gates") == 1
+                 and expiry["audit"] == product.canonical(lane._authority._audit)
+                 and expiry["effects"] == product.canonical(lane._broker.fixture_effects())
+                 and len(prompts) == 1 and out == dict(status="HOLD", reason="REFERENCE_UNAVAILABLE",
+                                                      read_observation="RECORDED", formal_acceptance=False),
+                 "068_WITHHELD_AT_FINAL_APPROVAL")
+            result[scenario].update(read_observation="RECORDED", approval_clock_checks=1,
+                                    global_gate_reached=True, approval_audit_unchanged=True)
     return result
 
 

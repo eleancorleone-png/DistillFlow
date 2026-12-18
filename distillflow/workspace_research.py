@@ -406,10 +406,9 @@ def _machine_turn(lane, source, home, *, authority, broker, policy, epoch, state
                       {k: out[k] for k in ("status", "reason", "read_observation",
                                            "formal_acceptance", "candidate", "output_sha256")})
             gate()
-            if unsent:
-                lane._check_approval(operation)
             packet.update(marker)
             _need(not marker or len(canonical(packet)) <= 65536)
+            lane._check_approval(operation)
             emit(packet)
             return None
     except (Exception, KeyboardInterrupt):
