@@ -125,8 +125,11 @@ def verify(installed, scratch, archive, installer):
     oversized = save("large-ref.txt", b"r" * 4097)
     bad_refs = [save("ref-bad-"+str(n)+".txt", raw) for n, raw in enumerate(
         (b"\xff", b"\xef\xbb\xbfA", b"\x01A", "\u3000".encode(), b""))]
-    managed = inputs / ".handoff"
+    # Keep the managed negative in its own tree; marking the common input
+    # directory would rightfully block every later ordinary positive probe.
+    managed = inputs / "controlled-managed"
     managed.mkdir()
+    (managed / ".handoff").mkdir()
     bad_managed = managed / "ref.txt"
     bad_managed.write_bytes(b"public test fixture")
     given[bad_managed] = b"public test fixture"
@@ -186,28 +189,6 @@ def verify(installed, scratch, archive, installer):
         try:
             with contextlib.redirect_stdout(io.StringIO()) as capture:
                 status = product.main(list(map(str, attached(task, reference))), installed_root=installed)
-            if label == "POSITIVE" and status != expected_code:
-                # Re-enter only this fixed synthetic, effect-free helper to
-                # classify a failing witness without logging text or paths.
-                argv = list(map(str, attached(task, reference)))
-                try:
-                    product._prepare_with_reference(argv[1], argv[3], argv[5], argv[7], installed)
-                except Exception as error:
-                    safe = {"select ordinary text outside managed roots": "MANAGED",
-                            "selected task bytes did not match": "TASK_SHA",
-                            "selected reference bytes did not match": "REFERENCE_SHA",
-                            "task packet limit": "TASK_SIZE",
-                            "task and reference must be different files": "ALIAS",
-                            "INSTALL_DIRECTORY": "INSTALL_ROOT", "FILE_SIZE": "SIZE",
-                            "FILE_CHANGED": "FILE_CHANGED", "nonlocal or unsupported staging filesystem": "FS",
-                            "request unavailable": "INTENT"}
-                    name = safe.get(str(error))
-                    if name is None:
-                        name = type(error).__name__.upper()
-                        if not name.isascii() or not name.isalpha():
-                            name = "UNKNOWN"
-                    raise RuntimeError("REFERENCE_060_SPY_POSITIVE_" + name) from None
-                raise RuntimeError("REFERENCE_060_SPY_POSITIVE_MAIN_ONLY")
         finally:
             product._read_stable = original
             product._MAX_PACKET = original_limit
