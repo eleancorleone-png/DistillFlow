@@ -766,15 +766,22 @@ def _reference_launch(raw):
 
 def _selected_input_launch(raw):
     try:
-        reference = (len(raw) == 9 and raw[0] == "task-intent-prepare"
-                     and raw[5::2] == ["--reference-file", "--reference-sha256"]
+        intent = raw[0] == "task-intent-prepare"
+        emit_reference = intent and len(raw) == 10 and raw[-1] == "--emit-reference-draft-capsule"
+        reference = ((len(raw) == 9 or emit_reference) and intent
+                     and raw[5:9:2] == ["--reference-file", "--reference-sha256"]
                      and bool(raw[6]) and "\0" not in raw[6]
                      and Path(raw[6]).is_absolute() and re.fullmatch("[0-9a-f]{64}", raw[8]))
+        receive_reference = (len(raw) == 9 and intent and raw[1::2] == [
+            "--reference-draft-capsule", "--capsule-sha256", "--task-sha256", "--reference-sha256"]
+            and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
+            and all(re.fullmatch("[0-9a-f]{64}", pin) for pin in raw[4::2]))
         valid_count = len(raw) == 5 or reference or (
-            len(raw) == 6 and raw[0] == "task-intent-prepare" and raw[5] == "--retain-draft")
-        if (not valid_count or raw[1:5:2] != ["--file", "--sha256"]
-                or not raw[2] or "\0" in raw[2] or not Path(raw[2]).is_absolute()
-                or not re.fullmatch("[0-9a-f]{64}", raw[4])
+            len(raw) == 6 and intent and raw[5] == "--retain-draft")
+        local_input = (valid_count and raw[1:5:2] == ["--file", "--sha256"]
+                       and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
+                       and re.fullmatch("[0-9a-f]{64}", raw[4]))
+        if (not (local_input or receive_reference)
                 or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):

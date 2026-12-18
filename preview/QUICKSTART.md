@@ -505,3 +505,9 @@ python3 -I -B -S "$Bundle/preview/launch.py" integer-data-review --bound-evaluat
 ```
 
 改动任务或任一角色摘要都不能沿用旧绑定。退出 0 表示候选匹配这组用例，3 表示实际比较后不匹配，2 表示拒绝或需要澄清。结果不是任务语义符合、用例覆盖、批准或正式验收的证明；此模式不发送请求、不执行源码、不写文件。
+
+### Carry a locally selected task and reference to a new process
+
+Add `--emit-reference-draft-capsule` as the final option to the installed launcher command `task-intent-prepare --file ABS_TASK --sha256 TASK_SHA --reference-file ABS_REF --reference-sha256 REF_SHA`. Run `preview/launch.py` with isolated Python (`-I -B -S`) as above. Only a valid task and reference produce the capsule on stdout. The capsule contains both original texts; Base64 is **not encryption**. If you choose to keep it, capture the exact stdout bytes in trusted local storage. Do not re-encode the file or put it in logs, shared storage, or a repository. Keep the SHA-256 of those exact bytes (including the single LF) and the two original file digests separately.
+
+To rebuild the same offline `UNSENT` request after the original files have moved, run `task-intent-prepare --reference-draft-capsule ABS_CAPSULE --capsule-sha256 CAPSULE_SHA --task-sha256 TASK_SHA --reference-sha256 REF_SHA` through the same launcher. The reference remains inert and separate. The digests check the selected bytes, not their authorship, file identity, or prior send status. Neither mode saves or transfers data for you, sends a request, or restores permissions.

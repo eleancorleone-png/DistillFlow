@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.68.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.69.0"
 
 
 def need(ok, code):
@@ -663,6 +663,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and result_078["match_exit"] == 0 and result_078["mismatch_exit"] == 3
              and result_078["zero_verifier_boundary"], "INSTALLED_TASK_BOUND_INTEGER_VERDICT_078_OUTPUT")
         evidence["task_bound_integer_verdict_078"] = result_078
+    witness_079 = inputs / "tools" / "check_personal_cloud_selected_reference_draft_handoff_079.py"
+    if witness_079.is_file():
+        evidence["phase"] = "installed-selected-reference-draft-handoff-079"
+        tested_079 = python(witness_079, installed, scratch, cwd=scratch)
+        result_079 = reply(tested_079, "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_079", "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079")
+        need(not tested_079.stderr and result_079["native_byte_and_exit_parity"] is True
+             and result_079["native_stdout_eol"] == "0d0a" and result_079["originals_removed"] is True
+             and result_079["inert_role"] is True and result_079["refusal_count"] == 15
+             and result_079["producer_zero_reference_access"] is True
+             and result_079["receiver_no_reference_decode_or_emit"] is True,
+             "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_079_OUTPUT")
+        evidence["selected_reference_draft_handoff_079"] = result_079
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",

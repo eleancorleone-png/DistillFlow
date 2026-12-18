@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.68.0"
+LABEL = "distillflow-personal-cloud@0.69.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -201,6 +201,18 @@ def linux_proof(root):
              and result_078["mismatch_exit"] == 3 and result_078["zero_verifier_boundary"],
              "installed Linux task-bound integer verdict failed")
         print(tested_078.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079":
+        tested_079 = run_python(TOOLS / "check_personal_cloud_selected_reference_draft_handoff_079.py",
+                                (installed, root), cwd=cwd, isolated=True, capture=True, timeout=120)
+        result_079 = json.loads(tested_079.stdout)
+        need(not tested_079.stderr and result_079["status"] == "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079"
+             and result_079["native_byte_and_exit_parity"] is True
+             and result_079["native_stdout_eol"] == "0a" and result_079["originals_removed"] is True
+             and result_079["inert_role"] is True and result_079["refusal_count"] == 15
+             and result_079["producer_zero_reference_access"] is True
+             and result_079["receiver_no_reference_decode_or_emit"] is True,
+             "installed Linux selected reference draft handoff failed")
+        print(tested_079.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

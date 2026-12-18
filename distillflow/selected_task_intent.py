@@ -5,6 +5,7 @@ import hmac
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 from .intent import Source, render_intent
@@ -19,6 +20,20 @@ _MAX_DRAFT = 12 * 1024
 _MAX_REFERENCE = 4096
 _REFERENCE_SCHEMA = "DF-LOCAL-REFERENCE-INPUT/1"
 _DRAFT_SCHEMA = "DF-LOCAL-DRAFT/1"
+_REFERENCE_DRAFT_SCHEMA = "DF.W06.SELECTED_REFERENCE_DRAFT/1"
+_REFERENCE_DRAFT_OPTIONS = ("--reference-draft-capsule", "--capsule-sha256",
+                            "--task-sha256", "--reference-sha256")
+
+
+def _b64_limit(raw_limit):
+    return 4 * ((raw_limit + 2) // 3)
+
+
+# Compact canonical ASCII JSON plus its one binary LF. This carries both
+# maximum-size original members without imposing a smaller 060 input bound.
+_MAX_REFERENCE_DRAFT = (len(canonical(dict(schema=_REFERENCE_DRAFT_SCHEMA,
+                                          task_b64="", reference_b64=""))) + 1
+                        + _b64_limit(_MAX_INPUT) + _b64_limit(_MAX_REFERENCE))
 _HEX = re.compile(r"[0-9a-f]{64}")
 _PROTECTED_MARKERS = (".git", ".distillflow", ".handoff")
 _MANAGED_PARTS = {*_PROTECTED_MARKERS, "restaged-task"}
@@ -96,30 +111,16 @@ def prepare(value, expected, installed_root):
     return _prepare_raw(_read_pinned(value, expected, installed_root, _MAX_INPUT), expected)
 
 
-def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root):
-    """Build the same bounded 060 packet for either the CLI or local preview."""
-    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, reference_expected)):
-        raise ValueError("independent SHA-256 values required")
-    # Stage the task first. The reference path is not even examined until W06
-    # yields a complete, independently emit-able 056 request.
-    task = _selected_path(value, installed_root)
-    task_stat = task.lstat()
-    raw = _read_stable(task, _MAX_INPUT, before=task_stat)
+def _prepare_reference_task(raw, expected):
     if not hmac.compare_digest(digest(raw), expected):
         raise ValueError("selected task bytes did not match")
     packet = _prepare_raw(raw, expected)
     if len(canonical(packet)) + len(os.linesep) > _MAX_PACKET:
         raise ValueError("task packet limit")
-    if packet["status"] != "UNSENT":
-        return packet
+    return packet
 
-    reference = _selected_path(reference_value, installed_root)
-    reference_stat = reference.lstat()
-    # Path handles Windows case-folding; identity also covers aliases whose
-    # spellings differ but are backed by the same selected file.
-    if task == reference or os.path.samestat(task_stat, reference_stat):
-        raise ValueError("task and reference must be different files")
-    original = _read_stable(reference, _MAX_REFERENCE, before=reference_stat)
+
+def _assemble_reference(packet, original, reference_expected):
     if len(original) > _MAX_REFERENCE or not hmac.compare_digest(digest(original), reference_expected):
         raise ValueError("selected reference bytes did not match")
     _text(original)  # Validate ordinary UTF-8 text, never interpret its roles.
@@ -130,6 +131,74 @@ def _prepare_with_reference(value, expected, reference_value, reference_expected
     if len(canonical(result)) + len(os.linesep) > _MAX_PACKET:
         raise ValueError("machine packet limit")
     return result
+
+
+def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root,
+                            *, emit_capsule=False):
+    """Build the same bounded 060 packet for the CLI, preview or explicit handoff."""
+    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, reference_expected)):
+        raise ValueError("independent SHA-256 values required")
+    # Stage the task first. The reference path is not even examined until W06
+    # yields a complete, independently emit-able 056 request.
+    task = _selected_path(value, installed_root)
+    task_stat = task.lstat()
+    raw = _read_stable(task, _MAX_INPUT, before=task_stat)
+    packet = _prepare_reference_task(raw, expected)
+    if packet["status"] != "UNSENT":
+        return packet
+
+    reference = _selected_path(reference_value, installed_root)
+    reference_stat = reference.lstat()
+    # Path handles Windows case-folding; identity also covers aliases whose
+    # spellings differ but are backed by the same selected file.
+    if task == reference or os.path.samestat(task_stat, reference_stat):
+        raise ValueError("task and reference must be different files")
+    original = _read_stable(reference, _MAX_REFERENCE, before=reference_stat)
+    result = _assemble_reference(packet, original, reference_expected)
+    if emit_capsule:
+        return dict(schema=_REFERENCE_DRAFT_SCHEMA,
+                    task_b64=base64.b64encode(raw).decode("ascii"),
+                    reference_b64=result["reference_only"]["original_b64"])
+    return result
+
+
+def _unique_draft_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate capsule key")
+    return obj
+
+
+def _decode_draft_member(encoded, limit):
+    raw = base64.b64decode(encoded, validate=True)
+    if not 0 < len(raw) <= limit or base64.b64encode(raw).decode("ascii") != encoded:
+        raise ValueError("draft member bound or encoding")
+    return raw
+
+
+def _receive_reference_draft(value, wire_expected, task_expected, reference_expected, installed_root):
+    if not all(type(pin) is str and _HEX.fullmatch(pin)
+               for pin in (wire_expected, task_expected, reference_expected)):
+        raise ValueError("three independent SHA-256 values required")
+    wire = _read_pinned(value, wire_expected, installed_root, _MAX_REFERENCE_DRAFT)
+    body = wire[:-1]
+    parsed = json.loads(body.decode("ascii"), object_pairs_hook=_unique_draft_object)
+    if (not wire.endswith(b"\n") or type(parsed) is not dict
+            or set(parsed) != {"schema", "task_b64", "reference_b64"}
+            or any(type(member) is not str for member in parsed.values())
+            or parsed["schema"] != _REFERENCE_DRAFT_SCHEMA
+            or not 0 < len(parsed["task_b64"]) <= _b64_limit(_MAX_INPUT)
+            or not 0 < len(parsed["reference_b64"]) <= _b64_limit(_MAX_REFERENCE)
+            or body != canonical(parsed)):
+        raise ValueError("selected reference draft capsule shape")
+    # The bounded wire pin and shape are checked first; the reference member
+    # itself isn't decoded or validated until this task yields native UNSENT.
+    raw = _decode_draft_member(parsed["task_b64"], _MAX_INPUT)
+    packet = _prepare_reference_task(raw, task_expected)
+    if packet["status"] != "UNSENT":
+        return packet
+    original = _decode_draft_member(parsed["reference_b64"], _MAX_REFERENCE)
+    return _assemble_reference(packet, original, reference_expected)
 
 
 def _draft_capsule(raw, expected, packet):
@@ -169,32 +238,53 @@ def _load_draft(wire):
 
 def main(argv, *, installed_root):
     capsule = False
+    reference_capsule = False
     try:
         retain = len(argv) == 5 and argv[-1] == "--retain-draft"
-        reference = len(argv) == 8 and argv[4::2] == ["--reference-file", "--reference-sha256"]
+        emit_reference = len(argv) == 9 and argv[-1] == "--emit-reference-draft-capsule"
+        reference = (len(argv) == 8 or emit_reference) and argv[4:8:2] == [
+            "--reference-file", "--reference-sha256"]
+        receive_reference = len(argv) == 8 and tuple(argv[::2]) == _REFERENCE_DRAFT_OPTIONS
         args = argv[:4] if retain or reference else argv
-        if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
-            raise ValueError("select exactly one text file and digest")
-        if reference:
-            result = _prepare_with_reference(args[1], args[3], argv[5], argv[7], installed_root)
-        elif retain:
-            raw = _read_pinned(args[1], args[3], installed_root, _MAX_INPUT)
-            result = _prepare_raw(raw, args[3])
-            if result["status"] != "CLARIFY":
-                result = _draft_capsule(raw, args[3], result)
-                capsule = True
+        if receive_reference:
+            result = _receive_reference_draft(*argv[1::2], installed_root)
         else:
-            result = prepare(args[1], args[3], installed_root)
+            if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
+                raise ValueError("select exactly one text file and digest")
+            if reference:
+                result = _prepare_with_reference(args[1], args[3], argv[5], argv[7], installed_root,
+                                                 emit_capsule=emit_reference)
+                reference_capsule = result.get("schema") == _REFERENCE_DRAFT_SCHEMA
+            elif retain:
+                raw = _read_pinned(args[1], args[3], installed_root, _MAX_INPUT)
+                result = _prepare_raw(raw, args[3])
+                if result["status"] != "CLARIFY":
+                    result = _draft_capsule(raw, args[3], result)
+                    capsule = True
+            else:
+                result = prepare(args[1], args[3], installed_root)
         wire = canonical(result)
-        ending = 2 if capsule else len(os.linesep) if reference else 1
-        if len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
+        if reference_capsule:
+            limit, ending = _MAX_REFERENCE_DRAFT, 1
+        elif capsule:
+            limit, ending = _MAX_DRAFT, 2
+        else:
+            limit = _MAX_PACKET
+            ending = len(os.linesep) if reference or receive_reference else 1
+        if len(wire) + ending > limit:
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
-        capsule = False
+        capsule = reference_capsule = False
         result = _HOLD
         wire = canonical(result)
     try:
-        print(wire.decode("ascii"), flush=True)
+        if reference_capsule:
+            # Make the exact wire stable on both operating systems. Keep native
+            # 058/060 output and 060 receiver output on their existing pathways.
+            sys.stdout.buffer.write(wire + b"\n")
+            sys.stdout.buffer.flush()
+        else:
+            print(wire.decode("ascii"), flush=True)
     except (OSError, ValueError):
         return 2
-    return 0 if capsule or result["status"] == "UNSENT" else 2
+    return 0 if capsule or reference_capsule or result["status"] == "UNSENT" else 2
