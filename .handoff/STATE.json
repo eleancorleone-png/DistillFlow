@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W13-W14-INSTALLED-PINNED-RESULT-KEEP-064",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_POST_VERIFICATION_LOCAL_RETENTION",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/continuation-receipt.json",
+    "product_base": "d03694eed8b746d8351b9554a3b48f34fea12984",
+    "tool_branch": "work/w13-w14-installed-pinned-result-keep-064",
+    "scope": "Explicit one-shot local retention after real dedicated 043 fixed data-only verification; reuse existing writer and bounded verification, new strict CLI reading only; no authority, transfer, legacy schema, or 041/053 change.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
