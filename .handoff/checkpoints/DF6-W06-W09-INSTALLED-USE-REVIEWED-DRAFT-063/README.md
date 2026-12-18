@@ -1,0 +1,9 @@
+# 063 · Resume a reviewed local draft without sending
+
+The installed CLI can now turn one explicitly pinned local draft review into the same **UNSENT** revised request as ordinary task preparation. The original source does not need to stay at its old path: the command uses the retained original-only capsule and the separately selected revised source.
+
+1. Run the existing capsule-based `task-intent-review` with the capsule and revised source paths and their SHA-256 values. Keep and review the exact UTF-8 report stdout, including its one final LF. Do not hash a reformatted copy or replace the LF with a Windows CRLF. Review stdout is local; the capsule is not encrypted.
+2. In the same invocation shape add `--use-reviewed-sha256 HEX` with the exact SHA-256 of that report. The full five pairs are `--draft-capsule ABS --draft-capsule-sha256 HEX --revised-source ABS --revised-source-sha256 HEX --use-reviewed-sha256 HEX`. The tool rechecks both files, recomputes the report, and reuses the already checked revised request only on exact match. The emitted request uses the ordinary native preparation output format, distinct from the canonical review format. No arbitrary report file is accepted.
+3. Changed or stale inputs, wrong digest, ambiguous command shape, or out-of-bounds input/output yield a denial with no request; a task conflict still takes the existing clarification path. The selected files are unchanged. The digest binds bytes only: it does not prove who reviewed them, current approval, permission to send, or authority to run.
+
+Reuses W06 task preparation and the existing 057/058 change comparison and capsule. It does not invoke a model, open a project, advance W09 state, update a ledger, or grant formal acceptance. The 041 and 053 local HOLDs are unchanged. See [hosted tests](test-logs.md) and [independent evaluation](independent-review.md).

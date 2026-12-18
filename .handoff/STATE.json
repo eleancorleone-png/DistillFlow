@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/integration-receipt.json",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
@@ -95,12 +95,12 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062",
-    "status": "INSTALLED_WINDOWS_READ_ONLY_INTEGER_PROPOSAL_WORKBENCH_VERIFIED",
-    "product_commit": "e4d3af2e660ccaba3607fa3446b8417edb7927aa",
-    "receipt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
-    "scope": "Windows ordinary-user inherited paired loopback read-only view over real 061 typed values, exact digests and byte ranges; no raw file input via browser, source/args disclosure, or applying. Linux intentionally CLI only.",
+    "task_id": "DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063",
+    "status": "INSTALLED_REVIEWED_LOCAL_DRAFT_TO_UNSENT_VERIFIED",
+    "product_commit": "d03694eed8b746d8351b9554a3b48f34fea12984",
+    "receipt": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063/integration-receipt.json",
+    "scope": "Windows ordinary-user and Linux non-root: exact retained local draft review digest gates ordinary revised UNSENT bytes; no project state, trust, model dispatch, or approval. Bounded historical short-form HTTP refusal corrected.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -1270,17 +1270,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_USE_OF_REVIEWED_LOCAL_DRAFT",
-    "execution_prompt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/continuation-receipt.json",
-    "product_base": "e4d3af2e660ccaba3607fa3446b8417edb7927aa",
-    "tool_branch": "work/w06-w09-installed-use-reviewed-draft-063",
-    "scope": "Bind exact recomputed prior 057/058 review stdout plus LF to explicit caller pin and reuse already checked revised W06 bytes for ordinary UNSENT; no approval, identity, W10/route or 041/053 change.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -2221,6 +2211,36 @@
     "receipt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/integration-receipt.json",
     "scope": "One pinned inert ASCII replacement wholly inside two checked 042 integer expressions; compare exact in-memory candidate and selected baseline under one prior-style ordered policy, distinct actual mismatch/HOLD. No source compilation/execution, applying, writes, or qualification.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_use_reviewed_draft_063": {
+    "task_id": "DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062",
+    "status": "INSTALLED_WINDOWS_READ_ONLY_INTEGER_PROPOSAL_WORKBENCH_VERIFIED",
+    "product_commit": "e4d3af2e660ccaba3607fa3446b8417edb7927aa",
+    "receipt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/integration-receipt.json",
+    "scope": "Windows ordinary-user inherited paired loopback read-only view over real 061 typed values, exact digests and byte ranges; no raw file input via browser, source/args disclosure, or applying. Linux intentionally CLI only.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
