@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W10-INSTALLED-REFERENCE-DELIVERY-EXPIRY-068",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_INSTALLED_CORRECTION",
+    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067/continuation-receipt.json",
+    "product_base": "b33886b43142f78423f45dd5cb04a72bd9cadaa6",
+    "tool_branch": "work/w10-installed-reference-delivery-expiry-068",
+    "scope": "Reuse existing consumed approval deadline recheck as final defensive W10 pinned fixed local reference/report boundary; derive no new rights and retain actual prior read receipt without showing a final payload when no longer current.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
