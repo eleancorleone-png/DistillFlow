@@ -352,14 +352,34 @@ def direct_cases(installed, root):
     def instrumented(label, wanted, reasons, phases, *, evaluator_count=0, approvals=0,
                      route_called=0, rc=2, stage_fault=False, should_read=True,
                      cancel=False, revoke=False, timeout=False, fail_emit=False, fail_route=False,
-                     endpoint_case=None):
+                     endpoint_case=None, postcall_unavailable=False):
         work = root / ("direct-" + label)
         authority = state.FixtureAuthority()
         events = []
         retained = []
         read_before = []
         projection_reads = []
+        after_observations, postcall_rows = [], []
+        did_continue = False
         drift = False
+
+        def continue_once(*args, **kwargs):
+            nonlocal did_continue
+            need(not did_continue, "REVIEW_CONTINUATION_REPEATED")
+            row = actual_continue(*args, **kwargs)
+            need(row.get("status") == "FIXTURE_CONTINUED", "REVIEW_EXPECTED_REAL_CONTINUATION")
+            did_continue = True
+            return row
+
+        def observe_progress(*args, **kwargs):
+            row = actual_progress(*args, **kwargs)
+            after_observations.append(did_continue)
+            if not did_continue:
+                return row
+            need(row == {"status":"FIXTURE_CONTINUED", "next_step":"NO_ACTION", "synthetic_only":True},
+                 "REVIEW_EXPECTED_REAL_RESULT_OBSERVATION")
+            postcall_rows.append(fixture_entries(work))
+            return {"status":"UNAVAILABLE", "next_step":"NONE", "synthetic_only":True}
 
         def observe(*args, **kwargs):
             value = actual_endpoint(*args, **kwargs)
@@ -398,6 +418,11 @@ def direct_cases(installed, root):
             return b"CANCEL" if cancel else expect_start(events[0]).encode("ascii")
 
         with ExitStack() as operations:
+            if postcall_unavailable:
+                actual_continue, actual_progress = review.handoff.continue_fixture, review._progress
+                continuation = operations.enter_context(patch.object(review.handoff, "continue_fixture",
+                                                      side_effect=continue_once))
+                operations.enter_context(patch.object(review, "_progress", side_effect=observe_progress))
             operations.enter_context(patch.object(review, "FixtureAuthority", return_value=authority))
             operations.enter_context(patch.object(review, "_fixed_route_endpoint", side_effect=observe))
             operations.enter_context(patch.object(review, "_emit", side_effect=display))
@@ -419,6 +444,13 @@ def direct_cases(installed, root):
                  endpoint.call_count == evaluator_count and make.call_count == approvals and
                  route.call_count == route_called and not stdout.getvalue() and not stderr.getvalue(),
                  "REVIEW_FAULT_OR_EFFECT_COUNT_WRONG")
+            if postcall_unavailable:
+                need(did_continue and continuation.call_count == 1
+                     and after_observations == [False, False, True]
+                     and len(postcall_rows) == 1 and set(postcall_rows[0]) == phases,
+                     "REVIEW_POSTCALL_OBSERVATION_ORDER")
+        if postcall_unavailable:
+            need(fixture_entries(work) == postcall_rows[0], "REVIEW_POSTCALL_ROWS_CHANGED")
         need(len(retained) == 1 and set(fixture_entries(work)) == phases,
              "REVIEW_DIRECT_TERMINAL_HISTORY_WRONG")
         if should_read:
@@ -447,6 +479,9 @@ def direct_cases(installed, root):
                            "approval_count":approvals,"endpoint_evaluations":evaluator_count,
                            "route_calls":route_called,
                            "route_observations":len(projection_reads)}
+        if postcall_unavailable:
+            outcomes[label].update(continuation_calls=continuation.call_count, postcall_observations=1,
+                                   projection_only=True, postcall_rows_unchanged=True, release=False)
 
     instrumented("success", "FIXTURE_CONTINUED", {"CONFIRMED_SYNTHETIC_ECHO"}, {"stage","claim","result"},
                  evaluator_count=1, approvals=1, route_called=1, rc=0)
@@ -463,6 +498,9 @@ def direct_cases(installed, root):
                  {"stage"}, stage_fault=True, should_read=False)
     instrumented("interactive_output_unwritable", "UNAVAILABLE", set(), {"stage"},
                  fail_emit=True, should_read=False)
+    instrumented("postcall_projection_unavailable_067", "UNKNOWN", {"CONTINUATION_UNCONFIRMED"},
+                 {"stage","claim","result"}, evaluator_count=1, approvals=1, route_called=1,
+                 postcall_unavailable=True)
     instrumented("postclaim_fault", "HOLD_NO_REPLAY", {"CLAIM_RETAINED_NO_REPLAY"}, {"stage","claim"},
                  approvals=1, route_called=1, fail_route=True)
     # Fresh launcher run over the retained unknown directory may not reopen /

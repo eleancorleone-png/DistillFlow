@@ -189,7 +189,8 @@ def check_relay_guard(ref):
                  "refs/heads/work/w06-w09-installed-use-reviewed-draft-063",
                  "refs/heads/work/w13-w14-installed-pinned-result-keep-064",
                  "refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065",
-                 "refs/heads/work/w08-installed-published-context-delivery-binding-066"), "RELAY_UNEXPECTED_REF")
+                 "refs/heads/work/w08-installed-published-context-delivery-binding-066",
+                 "refs/heads/work/w09-installed-attempt-outcome-boundary-067"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):

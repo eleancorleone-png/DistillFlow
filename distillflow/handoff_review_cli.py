@@ -305,8 +305,6 @@ def _run(work, installed_root):
         return _terminal("FIXTURE_CONTINUED", "CONFIRMED_SYNTHETIC_ECHO")
     if progress == {"status": "HOLD_NO_REPLAY", "next_step": "CHECK_MANUALLY", "synthetic_only": True}:
         return _terminal("HOLD_NO_REPLAY", "CLAIM_RETAINED_NO_REPLAY")
-    if progress == {"status": "UNAVAILABLE", "next_step": "NONE", "synthetic_only": True}:
-        return _terminal("UNAVAILABLE", "CURRENT_SCOPE_UNAVAILABLE")
     return _terminal("UNKNOWN", "CONTINUATION_UNCONFIRMED")
 
 
