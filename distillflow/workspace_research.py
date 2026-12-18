@@ -134,7 +134,7 @@ class ResearchPanel:
         _need(self._approval_seed is not None and self.case == "/discover")
         return digest(canonical(["READ_REFERENCE_AND_COMPILE_UNSENT", self._approval_seed,
                                  self.case, self.source.task_id, self.source.sha256,
-                                 self.selection, self.lane._read(PIN).binding(), self.epoch]))
+                                 self.selection, self.lane._read(PIN).binding(), self.epoch]))[:48]
 
     def _discover(self, path):
         self.case = path
