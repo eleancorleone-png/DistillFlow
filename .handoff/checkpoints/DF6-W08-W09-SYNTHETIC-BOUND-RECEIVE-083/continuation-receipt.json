@@ -1,0 +1,15 @@
+{
+  "author_role": "083 Clause A reviewer selected the first-use candidate from independent first-use and integration explorations",
+  "reviewer_role": "fresh Clause C",
+  "verdict": "PASS_AFTER_REVISION_SYNTHETIC",
+  "archive_083": "6342fab9e10e25c25b1b3368c025cbd2e3c008a0",
+  "product": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+  "aem": "da9b2da7576adfae77d9a25234387a8e9af18541",
+  "review_changes": [
+    "positive OS pipe classification only; existing FILE path guard unchanged",
+    "single direct-worker deadline plus bounded closed return",
+    "distinguish observed digest and independent file pin"
+  ],
+  "not_selected": "W05 status-only route proposal lacking an existing task-specific pure read-only decision path.",
+  "formal_acceptance_delta": 0
+}

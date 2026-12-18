@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "083 已固定归档；按 V1 实际交付关键路径继续，写入、发送及正式资格保持关闭。",
+  "recommended_next": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084 独立复审通过；原权限内接续双平台。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/continuation-receipt.json",
+    "product_base": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+    "tool_branch": "work/w06-installed-explicit-task-pipe-084",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Explicit local pipe-only caller-authored W06 task bytes in a finite isolated run, native UNSENT instruction with unverified source; no extra reads/writes/dispatch or formal qualification."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/continuation-receipt.json",
+    "product_base": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+    "tool_branch": "work/w06-installed-explicit-task-pipe-084",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Explicit local pipe-only caller-authored W06 task bytes in a finite isolated run, native UNSENT instruction with unverified source; no extra reads/writes/dispatch or formal qualification."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
