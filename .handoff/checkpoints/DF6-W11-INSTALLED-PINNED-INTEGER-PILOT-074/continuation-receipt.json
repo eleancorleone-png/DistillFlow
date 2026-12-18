@@ -1,0 +1,17 @@
+{
+  "prior_task": "DF6-W11-INSTALLED-PINNED-INTEGER-PILOT-074",
+  "prior_archive": "4920b065a40da1ee02e117edf10daacbdcc8ca49",
+  "task_id": "DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_FIRST_TASK_RETENTION",
+  "execution_prompt": "checkpoints/DF6-W11-INSTALLED-PINNED-INTEGER-PILOT-074/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W11-INSTALLED-PINNED-INTEGER-PILOT-074/continuation-receipt.json",
+  "contract_delta": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/047-write-contract-delta-v1.0.md",
+  "product_base": "ebcf49e790066e2611e51199e2cb48c945280596",
+  "tool_branch": "work/w12-first-task-explicit-result-keep-072",
+  "scope": "Owner-approved narrow prospective 047 exception: one live fixed public synthetic first-task result, fresh explicit terminal confirmation, same originally protected random child, existing 064 create-new leaf only. No ACL, launcher or install changes; 074 excluded and all formal holds retained.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "exact_reviewed_text": true
+}
