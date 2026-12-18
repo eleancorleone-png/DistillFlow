@@ -1,0 +1,20 @@
+# DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065
+
+## 唯一目标
+让产品在固定公开、无网络、零额度的 W05 EchoFixture 见证进程退出后，从单独选中的本地证据文件只读核对一次 W11 合成发生项。成功仅表达“本地指定的同一合成标签下，固定请求及封存/捕获证据相符”；不证明谁实际执行、外部独立性、保管、物理计量、观测真实性、运行许可或验收。新入口不必先模拟生产者，不读项目状态，也不重跑任务。
+
+## 固定事实与复用
+- 归档 `cfcd3927a5453b7a000b479dd188cfc18b381816`，0.56.0 产品 `7c4b5fa5ced23a6d710d826f7c1707e1b0342988`，CI 50235867829。读实时合法增量、STATE/NEXT_TASK、AGENTS、A–G、相关 PRD V1.0/013-P1/P2 及 Owner 决议；若已合法完成同一能力，复用证据。
+- `fixture_evidence_review.review_fixture_send` 当前只接 exact `IndependentCollector`，`check_personal_cloud_w11` 在一个进程手填候选和观察包；保留旧正负见证，不当作新正例。`meter.IndependentCollector` 的 canonical 封存粒度为 scope、events、conflicts；`r40_q01_observation.check_capture` 可验证原回执与固定预期，但会合并内容相同的重复观察；其“一个去重后事件”不能充当这条新契约的一个原始观察。
+- `channels.SyntheticRoute.evaluate` 可在 `budget_units=limit_units=attempt_units=0` 以及有效的固定、合成资格/审批范围内选择一个 `SyntheticEndpoint` 并调用未修改的 `EchoFixture`。它回显 `SyntheticRequest.fixture_id` 与 text；路由引用是确定性内容引用，不是调用 ID 或独立来源。W09 只作为查重背景，不强绑其他固定字节或改状态机。
+- 复用 R48 精确选件/安装根外本地 staging guard 与 035/064 原有限长稳定读取。不要将 065 塞进 R48、035/044、064 的旧文件协议或扩大这些入口。004/007/R40 的外部资格口径不变。
+
+## 实施
+1. 增加一个窄安装只读入口 `fixture-occurrence-review --bundle-dir ABS --pins ABS`，同一选项只出现一次，不接 stdin、额外参数或多项任务；仅 Windows/Linux 既有受支持安装路径。Pins 文件由操作者从 bundle 外单独选定，不从事件、接收端或候选伴随字段自授。定义严格小版本的 pins schema：固定 profile，`occurrence` 为 `fixture-065-` 加 32 个小写十六进制字符，以及一个恰含四个固定 leaf 名的 SHA-256 映射。四 leaf 只读一次：`candidate-event.json`、`sealed-directory.json`、`observer-receipt.json`、`observed-body.bin`。分别设 4 KiB、8 KiB、8 KiB 和固定请求字节数上限；pins 最多 4 KiB。仅解码已完成外部 pin 的三个证据 JSON；拒绝重复键、不合规常量、错类型、缺字段、额外字段、非法 UTF-8、错误摘要、短/长读取及路径别名。目录只查固定叶，不枚举/跟随额外目录；拒绝符号/硬链接、reparse、非本地或安装根/选件重叠，保留现有 trusted-local staging 限制，不声称防同账号恶意竞态。目录原始字节必须等于 W04 的 canonical 编码，不重存，不用接收端自己从候选计算预期哈希来代替 pins。没有安装/工作/证据文件写入、数据库、网络、浏览器、环境批准恢复，错误可固定输出 HOLD，不回显路径、包、标签或请求。
+2. 只有该版本固定的预期 scope、step、revision、ACL epoch、请求字节与三种语义明确的纯合成派发摘要进入比较，取自安装代码约束，不读候选来决定；请求固定等于已用的 UTF-8 `public-fixture:installed W11`，不是允许此前缀的任意字节。预期发生标签取外单选 pins 的约束值；跨四槽验证一致，固定合成计数与完整单段字节的计量语义是测试标签，不是 token/费用。最小提取 W04 已有 reconcile 的只读纯数据核心和 W11 共用同一检查；旧 live collector 语义/锁/封存不变，新入口既不 instantiate collector 来重造历史，也不调用 observe/seal、W05/任何执行器或导入记录。离线封存必须正好一个指定事件、无冲突，event map key 与 row ID 相同，精确验证字段、合法 scope/类型/范围和候选对账，再调用原 R40 check_capture 校验原回执和观察 bytes。新入口对 R40 还要求 `events == 1`、`duplicate_observations == 0`，原回执只一条真实见证合成记录、完整固定一段与固定合成计数；不要修改或复制原 R40 对重复的通用处理。通过只输出固定有界投影并标注 `origin=UNVERIFIED`、`pin_provenance=NOT_VERIFIED`、`physical_tokens=null`；`authority_proven`、`execution_authorized`、`retry_authorized`、`release_authorized`、`formal_acceptance` 一律 false。输出不含候选原件或“独立认证”措辞。
+3. 真实安装正例在两 OS 各自本地生产，绝不跨 runner 分发新记录或 raw 日志。给**每次**本地合成调用发行新 128-bit fixture 标签，作为实际 `SyntheticRequest.fixture_id`，文本恒定；标签提前作测试编排输入、由操作者见证留在单选 pins，而不是读出候选再接受其声明。从已安装 W05 确切零额、有资格、单路 evaluate 调用一次未修改 EchoFixture。见证可以只包裹原 `EchoFixture.echo` 边界记录一次参数及实际返回、原样调用原实现，不能替换返回；当场核对真实成功 receipt/capability/request binding、费用 0、同一个 fixture_id 和实际回显。W04 原 seal 与 R40 原回执从该同次边界观察生成，候选 event 从真实成功 receipt 返回身份和实际请求绑定。承认这是一个 CI 进程内的合成观察者，不是独立机构也没有产品对外 credential/信任根。该 witness 结束并可观察退出后，在新 OS 进程实际调用安装 CLI；CI 明确观察期间无二次 Echo、项目/调用器写入或重演，并保留只限见证范围的文件不变记录。两 OS 标签可以不同，不执着跨平台包摘要相同。旧 035 合法的窄中继按原样，不借给这次。
+4. 实际安装负例在同一入口完成：缺叶、改字节保留 pin，错 pin、重叠或链接边界、歧义 JSON/重复键、重新 pin 后的额外目录事件、冲突、重复 R40 原始行、变更计数/范围或固定正文（连关联摘要重新 pin 也不通过）。另用一次同正文、另一标签的真实合成对照发生项（单独新场景，勿混入正例的“一次”计数），将其候选、W04 目录或 R40 原件分别错置入第一场景并重新 pin 这项，必须 HOLD；仅字节相同不算同次。说明第二次测试只用于错配反例，不是运行中的回退/重试，也不要求接收端证明外部唯一性。二次共造一整套互相一致证据只能提示内容一致，不能自行升级来源/审批资格。
+5. 继续 Windows 普通用户与 Linux 非 root 原有五项工作流，沿用早期短安装见证，不增额外 job 或多层框架。一次性机械核对精确分支、Windows 外/内参数、018/058 等既有见证判据及 035 允许的公开同仓真值表（原拒绝面不动）；不删原门槛、不并入输出新包。若没有真实零额度 W05 边界和单次标签绑定，或需新信任根/持久写侧/网络/扩大权限才能证明，局部 HOLD 报出最小缺口，不以手造 PASS 替代，不冻结其他能力。失败证据留档；按 A 终评、定档、STATE/NEXT_TASK/AEM 以及后续 C 复审正常接续。
+
+## 条款 C 结论
+PASS_AFTER_REVISION，仅限以上合成只读切片。已核对固定产品的 `fixture_evidence_review`、W04 collector、R40 check_capture、W05 channels/synthetic、R48 和 035/064 staging。实质修订：用不同 fixture_id 区分等文本的发生项，固定配置/观察值不从候选学习；要求原回执零重复并沿用通用 dedup；补充严格有限包、退出后读回、跨同文不同次的反例；不将 W05 回执、相同摘要或本地合成观察说成外部来源/独立身份资格。041/053、原机、付费/OD02、真实人/模型/数据/跨项目、阶段七与 V1 正式验收均不变。未改动 Git 仓或运行产品。
