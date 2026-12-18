@@ -334,6 +334,10 @@ if action in ("rt-review", "handoff-review", "task-result-review", "proposal-sco
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
 # An existing directory never stands in for fresh execution.
+if action in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover") and args[1:2] == ["--workspace-integer-pilot-074"]:
+    raise SystemExit(selected.main([action, *args[2:]], _pilot=True,
+                                   _pinned_data=action in ("fixture-plan", "fixture-execute"),
+                                   _fresh_only=(action == "fixture-execute")))
 if action in ("fixture-plan", "fixture-execute") and args[1:2] == ["--workspace-pinned-data"]:
     raise SystemExit(selected.main([action, *args[2:]], _pinned_data=True,
                                    _fresh_only=(action == "fixture-execute")))
@@ -907,7 +911,8 @@ def main(argv=None):
                        and not raw[3].startswith("-") and raw[4] == "--sha256"
                        and re.fullmatch("[0-9a-f]{64}", raw[5]) is not None)
         if (not review_args and raw not in (["workspace"], ["workspace", "--half"], ["workspace", "--half", "--keep-result"], ["workspace", "--half", "--shadow"],
-                       ["workspace", "--half", "--pinned-data"], ["workspace", "--research"])) or sys.version_info < (3, 11) or not (
+                       ["workspace", "--half", "--pinned-data"], ["workspace", "--research"],
+                       ["workspace", "--integer-pilot-074"])) or sys.version_info < (3, 11) or not (
                 sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
             print("WORKSPACE_ARGUMENTS_OR_RUNTIME", file=sys.stderr)
             return 2
@@ -983,6 +988,7 @@ def main(argv=None):
                              help="start the fixed task in an explicitly chosen private directory")
     first.add_argument("--workdir", required=True)
     pane = verbs.add_parser("workspace", allow_abbrev=False, help="pair an offline public sample pane")
+    pane.add_argument("--integer-pilot-074", action="store_true", help="review the one fixed public integer pilot")
     pane.add_argument("--half", action="store_true", help="review the fixed public half trial")
     pane.add_argument("--review-result", action="store_true", help="read a pinned public half result in the Windows workspace")
     pane.add_argument("--review-integer-proposal", action="store_true",

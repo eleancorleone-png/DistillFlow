@@ -59,7 +59,7 @@ def _exact_snapshot(view, label, content, expected_length, expected_sha256):
             and observed["data"] == content, "FIXTURE_SNAPSHOT")
 
 
-def _inputs(args, fixture):
+def _inputs(args, fixture, *, _pilot=False):
     f = fixture
     source_bytes = f["source_utf8"].encode()
     candidate = f["candidate_utf8"].encode()
@@ -68,6 +68,7 @@ def _inputs(args, fixture):
     if args.fixture_sha256 == half_pin:
         profile, fixed_pin = f["profile"], half_pin
     else:
+        require(not _pilot, "PILOT_FIXTURE_PIN")
         descriptor = _dependency_fixture(half_pin)
         require(args.fixture_sha256 == _DEPENDENCY_FIXTURE_SHA256
                 and digest(wire(descriptor)) == _DEPENDENCY_FIXTURE_SHA256, "FIXTURE_PIN")
@@ -128,7 +129,7 @@ def _inputs(args, fixture):
                                              fixed_pin]))
     workspace = _absolute(args.workspace)
     return dict(source_root=workspace, source=workspace / f["target"], source_sha256=plan.source_sha256,
-                target=f["target"], symbol=f["symbol"], proposal=txn._half_proposal(),
+                target=f["target"], symbol=f["symbol"], proposal=txn._pilot_proposal() if _pilot else txn._half_proposal(),
                 candidate=candidate, policy=f["policy"], scope=scope, fixture=True)
 
 
@@ -188,13 +189,19 @@ def _prior_advice(common, inputs, prior_id, prior_pin):
     return dict(status="FIXTURE_ADVICE", advice="REVIEW_EXISTING_RESULT_FIRST", release=False)
 
 
-def _run(args, *, _fresh_only=False, _pinned_data=False):
+def _run(args, *, _fresh_only=False, _pinned_data=False, _pilot=False):
     require(type(_pinned_data) is bool and (not _pinned_data or
             args.action == "fixture-plan" or (args.action == "fixture-execute" and _fresh_only is True)),
             "VERIFICATION_MODE")
+    require(type(_pilot) is bool and (not _pilot or
+            (os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+             and not ctypes.windll.shell32.IsUserAnAdmin())), "PILOT_INSTALLED_ORDINARY")
     common = dict(root=_absolute(args.root), transaction_id=args.transaction_id)
     if args.action in ("fixture-status", "fixture-recover"):
         require(is_digest(args.intent_sha256), "INTENT_PIN")
+        if _pilot:
+            return txn._inspect(common["root"], common["transaction_id"], args.intent_sha256,
+                                recover=False, fixture_only=True, _pilot=True)
         action = txn.status if args.action == "fixture-status" else txn.recover
         return action(**common, intent_sha256=args.intent_sha256, fixture_only=True)
     require(all(is_digest(v) for v in (args.manifest_sha256, args.preview_sha256,
@@ -204,8 +211,11 @@ def _run(args, *, _fresh_only=False, _pinned_data=False):
     prior_id = getattr(args, "prior_transaction_id", None)
     prior_pin = getattr(args, "prior_intent_sha256", None)
     require((prior_id is None) == (prior_pin is None), "PRIOR_PAIR")
-    fixture = txn._half_fixture()
-    inputs = _inputs(args, fixture)
+    fixture = txn._pilot_fixture() if _pilot else txn._half_fixture()
+    inputs = _inputs(args, fixture, _pilot=True) if _pilot else _inputs(args, fixture)
+    if _pilot:
+        require(_pinned_data is True and prior_id is None, "PILOT_APPROVAL_SCOPE")
+        inputs["_pilot"] = True
     if _pinned_data:
         require(prior_id is None, "PINNED_PRIOR_SCOPE")
         inputs["pinned_data"] = True
@@ -222,7 +232,7 @@ def _run(args, *, _fresh_only=False, _pinned_data=False):
                        approve_test=args.approve_test)
 
 
-def main(argv=None, *, _fresh_only=False, _pinned_data=False):
+def main(argv=None, *, _fresh_only=False, _pinned_data=False, _pilot=False):
     parser = _Parser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
     for action in ("fixture-plan", "fixture-execute", "fixture-status", "fixture-recover"):
@@ -244,7 +254,9 @@ def main(argv=None, *, _fresh_only=False, _pinned_data=False):
         args = parser.parse_args(argv)
         if args.action == "fixture-plan" and ((args.prior_transaction_id is None) != (args.prior_intent_sha256 is None)):
             raise _Stop()
-        if _pinned_data:
+        if _pilot:
+            result = _run(args, _fresh_only=_fresh_only, _pinned_data=_pinned_data, _pilot=True)
+        elif _pinned_data:
             result = _run(args, _fresh_only=_fresh_only, _pinned_data=_pinned_data)
         else:
             result = _run(args, _fresh_only=True) if _fresh_only else _run(args)

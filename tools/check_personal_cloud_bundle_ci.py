@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.63.0"
+LABEL = "distillflow-personal-cloud@0.64.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -364,6 +364,8 @@ finally:
             modes += (["--half", "--shadow"],)
         if panel_check in ("43", "44", "46", "47"):
             modes += (["--half", "--pinned-data"],)
+        if os.getenv("GITHUB_REF") == "refs/heads/work/w11-installed-pinned-integer-pilot-074":
+            modes += (["--integer-pilot-074"],)
         if panel_check in ("44", "46", "47"):
             modes += (["--review-result", "--file", str(cwd / "synthetic-result-absent.json"),
                        "--sha256", "0"*64],)

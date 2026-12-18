@@ -313,3 +313,42 @@ def review_half_role(role, source):
     _require(type(source) is bytes and source == fixture.source
              and digest(source) == fixture.source_pin, "half_source")
     return binding, _observations(source, fixture)
+
+
+# No registry or caller-chosen selector: only the two literal pilot roles.
+_PILOT_CASES = (((-2,), -6), ((3,), 9))
+_PILOT_ROLES = MappingProxyType({
+    "baseline": ("triple-074-original", _Fixture(
+        b"def triple(n):\n    return n * 2\n", "triple", ("n",), _PILOT_CASES,
+        "3a035f1d9cdfa69675d04465bf1a62c523101140eb0be6560b540bb06f945740",
+        "e61874dd6493ae86cba6e8d345755d4982dc9faaa055b24def00b7bd0a86b2cd")),
+    "candidate": ("triple-074-candidate", _Fixture(
+        b"def triple(n):\n    return n * 3\n", "triple", ("n",), _PILOT_CASES,
+        "02059db45f36bd3bacc6a1f345b96439ca66b4d7efe2435b8ae64b6030d154ad",
+        "cbc28ee569e42bf44719f2c3e9b5f7188296788b24262b3d3e30fbdfa20b2795")),
+})
+PILOT_MODE = "PINNED_TRIPLE_DATA_074"
+
+
+def pilot_binding():
+    for key, sample in _PILOT_ROLES.values():
+        _verify_pins(key, sample)
+        _require((sample.target, sample.signature, sample.cases) ==
+                 ("triple", ("n",), _PILOT_CASES), "pilot_profile")
+    profile = digest(canonical(_PROFILE))
+    before, after = (_PILOT_ROLES[role][1].fixture_pin for role in ("baseline", "candidate"))
+    pin = "053045524c966fc41b5e1acd085468cd94214098465bfde122643b29cb6cdf20"
+    _require(profile == _HALF_PROFILE_PIN and digest(canonical(
+        (PILOT_MODE, profile, "triple", ("n",), _PILOT_CASES, before, after))) == pin,
+        "pilot_policy")
+    return dict(mode=PILOT_MODE, profile_sha256=profile, policy_sha256=pin,
+                baseline_fixture_sha256=before, candidate_fixture_sha256=after)
+
+
+def review_pilot_role(role, source):
+    _require(type(role) is str and role in _PILOT_ROLES, "pilot_role")
+    binding = pilot_binding()
+    _, sample = _PILOT_ROLES[role]
+    _require(type(source) is bytes and source == sample.source
+             and digest(source) == sample.source_pin, "pilot_source")
+    return binding, _observations(source, sample)

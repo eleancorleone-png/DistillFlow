@@ -561,6 +561,239 @@ def linux_retention_064(installation, root):
                      packet_relay=False, release=False, formal_acceptance=False)).decode())
 
 
+PILOT_SOURCE = b"def triple(n):\n    return n * 2\n"
+PILOT_CANDIDATE = b"def triple(n):\n    return n * 3\n"
+PILOT_CASES = (((-2,), -6), ((3,), 9))
+PILOT_MODE = "PINNED_TRIPLE_DATA_074"
+PILOT_PROFILE = "DF.W11.PUBLIC-TRIPLE-074.FIXTURE/1"
+PILOT_POLICY_PIN = "053045524c966fc41b5e1acd085468cd94214098465bfde122643b29cb6cdf20"
+PILOT_SOURCE_PIN = "3a035f1d9cdfa69675d04465bf1a62c523101140eb0be6560b540bb06f945740"
+PILOT_CANDIDATE_PIN = "02059db45f36bd3bacc6a1f345b96439ca66b4d7efe2435b8ae64b6030d154ad"
+
+
+def _pilot_rows(result, *, baseline):
+    observed = (-4, 6) if baseline else (-6, 9)
+    expected = [dict(position=i, args=list(args), expected=goal, observed=got,
+                     status="mismatch" if baseline else "matched", passed=not baseline)
+                for i, ((args, goal), got) in enumerate(zip(PILOT_CASES, observed))]
+    return (result["role"] == ("baseline" if baseline else "candidate")
+            and result["source_sha256"] == (PILOT_SOURCE_PIN if baseline else PILOT_CANDIDATE_PIN)
+            and result["mode"] == PILOT_MODE and result["policy_sha256"] == PILOT_POLICY_PIN
+            and result["case_count"] == 2 and result["passed"] == (0 if baseline else 2)
+            and result["failed"] == (2 if baseline else 0)
+            and result["status"] == ("FAIL" if baseline else "PASS")
+            and result["results"] == expected)
+
+
+def _pilot_status(launcher, cwd, args, expected, action="fixture-status"):
+    before = fixed.snapshot(cwd)
+    # Borrow only the exact installed child's existing source-verifying bootstrap.
+    # Reading the immutable known literal is data handling, not importing the
+    # launcher or running fixture source.
+    boot = launcher.read_text(encoding="utf-8").split('_BOOTSTRAP = r"""', 1)[1].split('"""', 1)[0]
+    env = {k: v for k, v in os.environ.items() if k.upper() in fixed.RUNTIME}
+    proc = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", boot,
+                           str(launcher.parent.parent), action, "--workspace-integer-pilot-074",
+                           *map(str, args)], cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                          capture_output=True, timeout=20, check=False)
+    row = fixed.exact_json(proc.stdout)
+    fixed.need(proc.returncode == (0 if expected == "VERIFIED" else 2)
+               and not proc.stderr and row.get("status") == expected
+               and row.get("release") is False and before == fixed.snapshot(cwd), "PILOT_074_COLD_READ_ONLY")
+    return row
+
+
+def _pilot_native_child(stage, root):
+    fixed.need(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+               and sys.platform == "win32" and not ctypes.windll.shell32.IsUserAnAdmin(),
+               "PILOT_074_NATIVE_TOKEN")
+    stage, root = (Path(x).resolve(strict=True) for x in (stage, root))
+    tx, policy_module, _ = fixed.installed_modules(stage)
+    sample = tx._pilot_fixture()
+    proposal = tx._pilot_proposal()
+    fixed.need(sample["source_utf8"].encode() == PILOT_SOURCE
+               and sample["candidate_utf8"].encode() == PILOT_CANDIDATE
+               and fixed.sha(sample) == "8db3815af192abd0ef13446612e3c9a5c1af63bb80fcb1ce242a8e08aedd9770",
+               "PILOT_074_NATIVE_FIXTURE")
+    source_root, sandbox = root / "source", root / "transactions"
+    scope = PILOT_PROFILE + ":" + fixed.pin(b"074 sealed independent synthetic test witness")
+    base = dict(root=sandbox, source_root=source_root, source=source_root / "logic.py",
+                target="logic.py", symbol="triple", source_sha256=PILOT_SOURCE_PIN,
+                proposal=proposal, candidate=PILOT_CANDIDATE, policy=sample["policy"],
+                scope=scope, fixture=True, pinned_data=True, _pilot=True)
+
+    def no_worker(*args, **kwargs):
+        os._exit(75)
+    tx.run_policy = policy_module.run_policy = no_worker
+    for label, args in (
+            ("wrong-source", {"source_sha256": fixed.pin(b"unrelated public source")}),
+            ("wrong-proposal", {"proposal": b'{"different":true}'}),
+            ("wrong-policy", {"policy": fixed.POLICY}),
+            ("wrong-candidate", {"candidate": PILOT_SOURCE}),
+            ("absent-binding", {"pinned_data": False})):
+        altered = dict(base, transaction_id=label, **args)
+        frozen = fixed.snapshot(root)
+        try:
+            tx.preview(**altered)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError("PILOT_074_BAD_PLAN_ACCEPTED")
+        try:
+            tx.execute(**altered, approve_apply="0"*64, approve_test="1"*64, _fresh_only=True)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError("PILOT_074_NATIVE_WRONG_INPUT_ACCEPTED")
+        fixed.need(frozen == fixed.snapshot(root) and not list(sandbox.iterdir()), "PILOT_074_NATIVE_REFUSAL_WRITE")
+
+    normal = dict(base, transaction_id="pilot-positive")
+    plan = tx.preview(**normal)
+    intent = plan["intent"]
+    fixed.need(intent["fixture_profile"] == PILOT_PROFILE
+               and intent["source_sha256"] == PILOT_SOURCE_PIN and intent["candidate_sha256"] == PILOT_CANDIDATE_PIN
+               and intent["pinned_data"]["mode"] == PILOT_MODE
+               and intent["pinned_data"]["policy_sha256"] == PILOT_POLICY_PIN
+               and plan["intent_sha256"] == fixed.sha(intent)
+               and plan["apply_sha256"] == fixed.sha(["apply-isolated", plan["intent_sha256"]])
+               and plan["test_sha256"] == fixed.sha(["test-before-and-after", plan["intent_sha256"]]),
+               "PILOT_074_NATIVE_BOUND_PLAN")
+    result = tx.execute(**normal, approve_apply=plan["apply_sha256"], approve_test=plan["test_sha256"],
+                        _fresh_only=True)
+    fixed.need(result["status"] == "VERIFIED" and result["release"] is False
+               and _pilot_rows(result["baseline"], baseline=True)
+               and _pilot_rows(result["result"], baseline=False), "PILOT_074_LEGACY_TRIPWIRE")
+    crash = dict(base, transaction_id="pilot-interrupted")
+    plan = tx.preview(**crash)
+    persist = tx._persist
+
+    def hard_exit(directory, name, data, **kwargs):
+        result = persist(directory, name, data, **kwargs)
+        if name == "work.py" and data == PILOT_CANDIDATE:
+            row, pin = fixed.exact_json((directory / "state.json").read_bytes())
+            fixed.need(pin == fixed.sha(row) and row["phase"] == "APPLYING" and row["result"] is None
+                       and (directory / name).read_bytes() == PILOT_CANDIDATE,
+                       "PILOT_074_NOT_GENUINELY_AFTER_WRITE")
+            os._exit(74)
+        return result
+    tx._persist = hard_exit
+    tx.execute(**crash, approve_apply=plan["apply_sha256"], approve_test=plan["test_sha256"], _fresh_only=True)
+    raise RuntimeError("PILOT_074_HARD_EXIT_NOT_REACHED")
+
+
+def _pilot_native(stage, root):
+    root.mkdir()
+    (root / "source").mkdir()
+    (root / "transactions").mkdir()
+    (root / "source/logic.py").write_bytes(PILOT_SOURCE)
+    (root / "source/neighbor.txt").write_bytes(b"unchanged public witness\n")
+    frozen = fixed.snapshot(root / "source")
+    env = {k: v for k, v in os.environ.items() if k.upper() in fixed.RUNTIME}
+    proc = subprocess.run([sys.executable, "-I", "-B", "-S", str(Path(__file__).resolve(strict=True)),
+                           "--pilot-074-hard-exit", str(stage), str(root)], cwd=root, env=env,
+                          stdin=subprocess.DEVNULL, capture_output=True, timeout=65, check=False)
+    fixed.need(proc.returncode == 74 and not proc.stdout and not proc.stderr, "PILOT_074_NATIVE_INTERRUPT")
+    launch, sandbox = stage / "preview/launch.py", root / "transactions"
+    folder = sandbox / "tx-pilot-interrupted"
+    row, pin = fixed.exact_json((folder / "state.json").read_bytes())
+    fixed.need(pin == fixed.sha(row) and row["phase"] == "APPLYING" and row["result"] is None
+               and (folder / "work.py").read_bytes() == PILOT_CANDIDATE
+               and (folder / "before.bin").read_bytes() == PILOT_SOURCE and frozen == fixed.snapshot(root / "source"),
+               "PILOT_074_NATIVE_INTERRUPTED_STATE")
+    args = ("--root", sandbox, "--transaction-id", "pilot-interrupted", "--intent-sha256", fixed.sha(row["intent"]))
+    for action in ("fixture-status", "fixture-recover"):
+        cold = _pilot_status(launch, root, args, "HOLD", action=action)
+        fixed.need(cold["reason"] == "PILOT_INTERRUPTION_NO_REPLAY" and not cold.get("delivery")
+                   and cold["restored"] is False and cold["result"] is None, "PILOT_074_INTERRUPTED_HOLD")
+    return dict(hard_exit=74, native_fail_on_legacy=True, initial_phase="APPLYING",
+                fresh_installed_status="HOLD", fresh_installed_recovery="HOLD_NO_REPLAY",
+                source_and_neighbor_unchanged=True, no_resume_or_retry=True)
+
+
+def _visit_pilot_074(ui, driver, launch, cwd, outcome):
+    ui.need(fixed.pin(PILOT_SOURCE) == PILOT_SOURCE_PIN
+            and fixed.pin(PILOT_CANDIDATE) == PILOT_CANDIDATE_PIN, "PILOT_074_BYTE_ORACLE")
+    with ui.workspace(launch, cwd, integer_pilot=True) as (child, url, code):
+        (home,) = cwd.glob("df24-*")
+        driver.call("POST", "/url", {"url": url})
+        driver.call("POST", driver.element("#code") + "/value", {"text": code})
+        driver.click("pair", "配对")
+        ui.need("Correct the integer triple result." in driver.text("body")
+                and "public-triple-074-fixture" in driver.text("body")
+                and not (home / "source").exists() and not list((home / "transactions").glob("tx-*")),
+                "PILOT_074_NO_UNPAIRED_EFFECT")
+        driver.click("approve", "批准本地快照")
+        source = home / "source"
+        selected = source / "logic.py"
+        ui.need(selected.read_bytes() == PILOT_SOURCE, "PILOT_074_SOURCE")
+        frozen = ui.stamp(source)
+        driver.click("preview", "核对并预览")
+        if driver.prop("details", "open") is False:
+            driver.call("POST", driver.element("details > summary") + "/click", {})
+        txid = driver.text("#txid")
+        intent = driver.text("#intent")
+        apply = fixed.sha(["apply-isolated", intent])
+        test = fixed.sha(["test-before-and-after", intent])
+        sandbox = home / "transactions"
+        txdir = sandbox / ("tx-" + txid)
+        ui.need(re.fullmatch("[a-f0-9]{32}", txid) and re.fullmatch("[a-f0-9]{64}", intent)
+                and driver.text("#proposed") == PILOT_CANDIDATE_PIN
+                and driver.text("#verification-mode") == PILOT_MODE and not txdir.exists(),
+                "PILOT_074_PREVIEW_PINS")
+        apply_nonce = driver.prop("form[action='/apply'] input[name=nonce]", "value")
+        ui.need(driver.text("#apply-sha256") == apply and driver.prop("#apply-input", "value") == "",
+                "PILOT_074_APPLY_CONFIRMATION")
+        driver.call("POST", driver.element("#apply-input") + "/value", {"text": apply})
+        driver.click("apply", "确认隔离应用意愿")
+        if driver.prop("details", "open") is False:
+            driver.call("POST", driver.element("details > summary") + "/click", {})
+        test_nonce = driver.prop("form[action='/test'] input[name=nonce]", "value")
+        ui.need(re.fullmatch("[a-f0-9]{48}", apply_nonce) and re.fullmatch("[a-f0-9]{48}", test_nonce)
+                and apply_nonce != test_nonce and apply != test and not txdir.exists()
+                and driver.text("#test-sha256") == test and driver.prop("#test-input", "value") == "",
+                "PILOT_074_SEPARATE_CONFIRMATIONS")
+        if outcome == "positive":
+            driver.call("POST", driver.element("#test-input") + "/value", {"text": test})
+            driver.click("test", "批准测试并执行一次")
+            ui.need("VERIFIED" in driver.text("#result") and "release=false" in driver.text("#result")
+                    and "[-4, 6] 0/2" in driver.text("#baseline")
+                    and "[-6, 9] 2/2" in driver.text("#candidate")
+                    and (txdir / "work.py").read_bytes() == PILOT_CANDIDATE
+                    and (txdir / "before.bin").read_bytes() == PILOT_SOURCE
+                    and list(sandbox.iterdir()) == [txdir], "PILOT_074_BROWSER_POSITIVE")
+        else:
+            nonce = apply_nonce if outcome == "stale" else test_nonce
+            controls = {"nonce": nonce}
+            if outcome != "missing":
+                controls["digest"] = apply if outcome == "swapped" else test
+            body, _ = ui.fetch_markup(url, "/test", 403, controls)
+            ui.need(b"HOLD" in body and not txdir.exists(), "PILOT_074_BROWSER_DENIAL")
+        ui.need(ui.stamp(source) == frozen and not list(home.glob("task-result*")),
+                "PILOT_074_ORIGINAL_SCOPE")
+        if outcome == "positive":
+            driver.click("stop", "停止")
+            ui.closed(child, url, 0)
+    if outcome == "positive":
+        args = ("--root", sandbox, "--transaction-id", txid, "--intent-sha256", intent)
+        row = _pilot_status(launch, home, args, "VERIFIED")
+        ui.need(row["release"] is False and _pilot_rows(row["baseline"], baseline=True)
+                and _pilot_rows(row["result"], baseline=False), "PILOT_074_COLD_ROWS")
+        return dict(baseline=row["baseline"], candidate=row["result"],
+                    intent_sha256=intent, release=False, fresh_installed_status=True)
+    return True
+
+
+def verify_pilot_074(ui, driver, installed, under, report):
+    out = report["integer_pilot_074"] = dict(status="HOLD")
+    launch = installed / "preview" / "launch.py"
+    report["phase"] = "PILOT_074_BROWSER_APPROVALS"
+    for control in ("missing", "swapped", "stale"):
+        out[control + "_refused"] = _visit_pilot_074(ui, driver, launch, under / ("N-" + control), control)
+    out.update(_visit_pilot_074(ui, driver, launch, under / "P74", "positive"))
+    out["native"] = _pilot_native(installed, under / "Native74")
+    out.update(status="INSTALLED_INTEGER_PILOT_074_PASS", formal_acceptance=False)
+
+
 def verify(ui, driver, installed, under, modules, report, *, retain_064=False):
     out = report["pinned_data"] = dict(status="HOLD")
     mode = sys.modules[__name__]
@@ -596,6 +829,8 @@ def verify(ui, driver, installed, under, modules, report, *, retain_064=False):
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "--linux-retention-064":
         linux_retention_064(*sys.argv[2:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "--pilot-074-hard-exit":
+        _pilot_native_child(*sys.argv[2:])
     else:
         fixed.need(len(sys.argv) == 4 and sys.argv[1] == "--hard-exit", "PINNED_CHILD_ARGS")
         child(*sys.argv[2:])

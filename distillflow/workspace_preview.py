@@ -95,7 +95,7 @@ def _private_home(root, *, selected=None):
 
 
 def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinned_data=False,
-            first_task=None):
+            first_task=None, _pilot=False):
     # Use this install's existing verified launcher bootstrap directly. This
     # keeps one killable child per action; no intermediate launcher to orphan it.
     # This process was started with -c by the verified launcher. Reuse
@@ -112,6 +112,9 @@ def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinn
         suffix.append("--shadow")
     if keep_result:
         suffix.append("--keep-result")
+    _need(type(_pilot) is bool and (not _pilot or (half and pinned_data and first_task is None)))
+    if _pilot:
+        suffix = [str(root), "workspace", "--integer-pilot-074"]
     if first_task is not None:
         _need(type(first_task) is tuple and len(first_task) == 2 and half and pinned_data
               and not (keep_result or shadow) and str(Path.cwd()) == first_task[0]
@@ -125,7 +128,9 @@ def _runner(root, deadline, *, half=False, keep_result=False, shadow=False, pinn
     def run(verb, *args):
         _need(verb in ("prepare", "preview") or
               (half and verb in ("fixture-plan", "fixture-execute", "fixture-status")))
-        if pinned_data and verb in ("fixture-plan", "fixture-execute"):
+        if _pilot and verb in ("fixture-plan", "fixture-execute", "fixture-status"):
+            args = ("--workspace-integer-pilot-074", *args)
+        elif pinned_data and verb in ("fixture-plan", "fixture-execute"):
             args = ("--workspace-pinned-data", *args)
         elif verb == "fixture-execute":
             args = ("--workspace-fresh-only", *args)
@@ -690,13 +695,17 @@ def main(argv, *, installed_root, first_task=None):
         return 2
     review = _review_args(argv)
     if ((not review and not integer_review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
-                                    ["--half", "--pinned-data"], ["--research"]))
+                                    ["--half", "--pinned-data"], ["--research"], ["--integer-pilot-074"]))
             or os.name != "nt" or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
         if integer_review:
             print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
         return 2
     try:
         deadline = monotonic() + LIFETIME
+        pilot = argv == ["--integer-pilot-074"]
+        if pilot:
+            import ctypes
+            _need(not ctypes.windll.shell32.IsUserAnAdmin())
         if integer_review:
             panel = _integer_review_panel(argv, installed_root, deadline)
         elif review:
@@ -715,12 +724,14 @@ def main(argv, *, installed_root, first_task=None):
                 from .workspace_half import HalfPanel
                 keep = argv == ["--half", "--keep-result"]
                 shadow = argv == ["--half", "--shadow"]
-                pinned = argv == ["--half", "--pinned-data"]
+                pinned = pilot or argv == ["--half", "--pinned-data"]
                 if first_task is None:
                     runner = _runner(installed_root, deadline, half=True, keep_result=keep,
-                                     shadow=shadow, pinned_data=pinned)
+                                     shadow=shadow, pinned_data=pinned,
+                                     **({"_pilot": True} if pilot else {}))
                 panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned,
-                                  pinned_retention=pinned and first_task is None)
+                                  pinned_retention=pinned and first_task is None and not pilot,
+                                  **({"_pilot": True} if pilot else {}))
             else:
                 panel = _Panel(home, _runner(installed_root, deadline))
         try:

@@ -20,7 +20,7 @@ from .code_edit import _display_diff, _scope
 from .file_personal import _engine
 from .local_context import _label, _MAX_VERSION
 from .patch_test_policy import _freeze, _result, policy_sha256, run_policy
-from .pure_integer_data import half_binding, review_half_role
+from .pure_integer_data import half_binding, pilot_binding, review_half_role, review_pilot_role
 
 _PROFILE = "DF.W07.PATCH.ISOLATED/1"
 _TERMINAL = {"VERIFIED", "RESTORED", "HOLD"}
@@ -47,6 +47,42 @@ def _half_proposal():
                      target=f["target"], symbol=f["symbol"], source_sha256=digest(original),
                      proposed_sha256=digest(candidate), proposed_utf8=f["candidate_utf8"],
                      diff=_display_diff(original, candidate, f["target"])))
+
+
+_PILOT_PROFILE = "DF.W11.PUBLIC-TRIPLE-074.FIXTURE/1"
+_PILOT_FIXTURE_PIN = "8db3815af192abd0ef13446612e3c9a5c1af63bb80fcb1ce242a8e08aedd9770"
+
+
+def _pilot_fixture():
+    f = json.loads("{\"candidate_utf8\":\"def triple(n):\\n    return n * 3\\n\",\"policy\":{\"cases\":[{\"args\":[-2],\"expected\":-6},{\"args\":[3],\"expected\":9}],\"symbol\":\"triple\",\"timeout_ms\":5000},\"profile\":\"DF.W11.PUBLIC-TRIPLE-074.FIXTURE/1\",\"project_id\":\"public-triple-074-fixture\",\"source_utf8\":\"def triple(n):\\n    return n * 2\\n\",\"symbol\":\"triple\",\"target\":\"logic.py\",\"task\":\"Correct the integer triple result.\"}")
+    require(digest(wire(f)) == _PILOT_FIXTURE_PIN, "PILOT_FIXTURE_PIN")
+    return f
+
+
+def _pilot_proposal():
+    f = _pilot_fixture()
+    a, b = f["source_utf8"].encode(), f["candidate_utf8"].encode()
+    return wire(dict(profile=_PILOT_PROFILE, status="SYNTHETIC_FIXTURE",
+                     decision="FIXED_PUBLIC_FIXTURE", fixture_sha256=_PILOT_FIXTURE_PIN,
+                     target=f["target"], symbol=f["symbol"], source_sha256=digest(a),
+                     proposed_sha256=digest(b), proposed_utf8=f["candidate_utf8"],
+                     diff=_display_diff(a, b, f["target"])))
+
+
+def _pilot_identity(source):
+    st = source.stat()
+    require(type(st.st_dev) is int and type(st.st_ino) is int and st.st_ino > 0,
+            "PILOT_SOURCE_IDENTITY")
+    return [st.st_dev, st.st_ino]
+
+
+def _pilot_directory_identity(root):
+    path = _local(root, directory=True)
+    st = path.lstat()
+    require(stat.S_ISDIR(st.st_mode) and not st.st_file_attributes & 0x400
+            and type(st.st_dev) is int and type(st.st_ino) is int and st.st_ino > 0,
+            "PILOT_ROOT_IDENTITY")
+    return [st.st_dev, st.st_ino]
 
 
 def _local(arg, *, directory=False):
@@ -98,10 +134,11 @@ def _review(body, source, candidate, target, symbol, *, fixture=False):
 
 
 def preview(*, root, transaction_id, source_root, source, target, symbol, source_sha256, proposal,
-            candidate, policy, scope, fixture=False, pinned_data=False):
+            candidate, policy, scope, fixture=False, pinned_data=False, _pilot=False):
     """Review-only: an exact R36 artifact or the one fixed public fixture."""
     require(type(fixture) is bool, "PROPOSAL_KIND")
     require(type(pinned_data) is bool and (not pinned_data or fixture), "VERIFICATION_MODE")
+    require(type(_pilot) is bool and (not _pilot or (fixture and pinned_data)), "PILOT_MODE")
     folder = _folder(root, transaction_id)
     source = _local(source)
     project = _local(source_root, directory=True)
@@ -117,14 +154,15 @@ def preview(*, root, transaction_id, source_root, source, target, symbol, source
     original = _read(source)
     require(is_digest(source_sha256) and digest(original) == source_sha256, "SOURCE_CHANGED")
     if fixture:
-        f = _half_fixture()
-        require(scope.startswith(_HALF_PROFILE + ":")
-                and is_digest(scope.removeprefix(_HALF_PROFILE + ":"))
+        f = _pilot_fixture() if _pilot else _half_fixture()
+        prefix = f["profile"] + ":"
+        require(scope.startswith(prefix)
+                and is_digest(scope.removeprefix(prefix))
                 and target == f["target"] and symbol == f["symbol"]
                 and original == f["source_utf8"].encode()
                 and candidate == f["candidate_utf8"].encode()
                 and wire(policy) == wire(f["policy"])
-                and proposal == _half_proposal(), "FIXTURE_SCOPE")
+                and proposal == (_pilot_proposal() if _pilot else _half_proposal()), "FIXTURE_SCOPE")
     _review(proposal, original, candidate, target, symbol, fixture=fixture)
     intent = dict(profile=_PROFILE, root=str(folder.parent), transaction_id=transaction_id,
                   scope=scope, source_root=str(project), source=str(source), target=target, symbol=symbol,
@@ -132,9 +170,15 @@ def preview(*, root, transaction_id, source_root, source, target, symbol, source
                   candidate_sha256=digest(candidate), policy_sha256=policy_pin,
                   case_count=len(policy["cases"]), release=False)
     if fixture:
-        intent["fixture_profile"] = _HALF_PROFILE
+        intent["fixture_profile"] = f["profile"]
     if pinned_data:
-        intent["pinned_data"] = half_binding()
+        intent["pinned_data"] = pilot_binding() if _pilot else half_binding()
+    if _pilot:
+        require(source == project / "logic.py" and project == sandbox.parent / "source"
+                and sandbox.name == "transactions", "PILOT_HOME")
+        intent["source_identity"] = _pilot_identity(source)
+        intent["root_identity"] = _pilot_directory_identity(sandbox)
+        _pilot_cases(intent)
     pin = digest(wire(intent))
     return dict(intent=intent, intent_sha256=pin,
                 apply_sha256=digest(wire(["apply-isolated", pin])),
@@ -262,6 +306,32 @@ def _half_cases(intent):
     return policy["cases"]
 
 
+def _pilot_cases(intent):
+    # Compare the pinned intent with this installed fixture, not with claims
+    # from either arm. Do not reopen paths from a retained intent.
+    f = _pilot_fixture()
+    policy, pin = _freeze(f["policy"])
+    fixed = dict(profile=_PROFILE, fixture_profile=f["profile"], target=f["target"],
+                 symbol=f["symbol"], source_sha256=digest(f["source_utf8"].encode()),
+                 candidate_sha256=digest(f["candidate_utf8"].encode()),
+                 proposal_sha256=digest(_pilot_proposal()), policy_sha256=pin,
+                 case_count=len(policy["cases"]), release=False)
+    fixed["pinned_data"] = pilot_binding()
+    for key in ("source_identity", "root_identity"):
+        identity = intent.get(key)
+        require(type(identity) is list and len(identity) == 2
+                and all(type(v) is int for v in identity) and identity[1] > 0, "PILOT_IDENTITY")
+        fixed[key] = identity
+    variable = {"transaction_id", "root", "source_root", "source", "scope"}
+    prefix = f["profile"] + ":"
+    require(type(intent) is dict and intent.keys() == fixed.keys() | variable
+            and all(type(intent[k]) is type(v) and intent[k] == v for k, v in fixed.items())
+            and all(type(intent[k]) is str and intent[k] for k in variable)
+            and intent["scope"].startswith(prefix)
+            and is_digest(intent["scope"][len(prefix):]), "FIXTURE_INTENT")
+    return policy["cases"]
+
+
 def _half_report(row, intent, cases, *, baseline):
     """Shared with prior advice. Check internal consistency, not provenance."""
     fields = {"status", "policy_sha256", "source_sha256", "case_count", "passed", "failed", "results"}
@@ -286,13 +356,14 @@ def _half_report(row, intent, cases, *, baseline):
 
 def _pinned_observation(row, intent, *, baseline):
     """Validate the ordered evidence without reevaluating retained source."""
-    cases = _half_cases(intent)
+    pilot = intent.get("fixture_profile") == _PILOT_PROFILE
+    cases = _pilot_cases(intent) if pilot else _half_cases(intent)
     return _pinned_observation_bound(row, cases, intent["pinned_data"],
                                      intent["source_sha256" if baseline else "candidate_sha256"],
-                                     baseline=baseline)
+                                     baseline=baseline, _pilot=pilot)
 
 
-def _pinned_observation_bound(row, cases, data, source_sha256, *, baseline):
+def _pinned_observation_bound(row, cases, data, source_sha256, *, baseline, _pilot=False):
     """Validate fixed half observations from already trusted path-free anchors."""
     role = "baseline" if baseline else "candidate"
     checks = dict(mode=data["mode"], role=role, profile_sha256=data["profile_sha256"],
@@ -323,12 +394,16 @@ def _pinned_observation_bound(row, cases, data, source_sha256, *, baseline):
     status = ("REJECTED" if None in values else "PASS" if passed == len(cases) else "FAIL")
     require(row["status"] == status and row["passed"] == passed
             and row["failed"] == len(cases) - passed, "PINNED_COUNTS")
-    return status != "REJECTED" and values == ([2, 2] if baseline else [2, 3])
+    return status != "REJECTED" and values == (([-4, 6] if baseline else [-6, 9])
+                                                if _pilot else ([2, 2] if baseline else [2, 3]))
 
 
 def _pinned_run(source, intent, *, baseline):
     role = "baseline" if baseline else "candidate"
-    binding, observed = review_half_role(role, source)
+    pilot = intent.get("fixture_profile") == _PILOT_PROFILE
+    if pilot:
+        _pilot_cases(intent)
+    binding, observed = (review_pilot_role if pilot else review_half_role)(role, source)
     require(binding == intent["pinned_data"], "PINNED_PROFILE")
     rows = [dict(position=p, args=list(v.inputs), expected=v.expected, observed=v.actual,
                  status=v.status, passed=v.status == "matched") for p, v in enumerate(observed)]
@@ -342,6 +417,9 @@ def _pinned_run(source, intent, *, baseline):
 
 
 def _test_arm(source, policy, intent, *, baseline):
+    if intent.get("fixture_profile") == _PILOT_PROFILE:
+        _pilot_cases(intent)
+        return _pinned_run(source, intent, baseline=baseline)
     if "pinned_data" in intent:
         return _pinned_run(source, intent, baseline=baseline)
     return run_policy(source, policy, expected_policy_sha256=intent["policy_sha256"])
@@ -357,6 +435,8 @@ def _verdict(row, intent, *, baseline):
 
 def _run(folder, state, original, candidate, policy):
     i = state["intent"]
+    if i.get("fixture_profile") == _PILOT_PROFILE:
+        _pilot_cases(i)  # Before any staging, including if its pinned_data key is missing.
     work = folder / "work.py"
     _save(folder, state, "STAGING")
     _persist(folder, "work.py", original)
@@ -394,6 +474,10 @@ def execute(*, approve_apply, approve_test, _fresh_only=False, **inputs):
     try:
         # Deny writes and deletes for the entire transaction, including baseline.
         with _engine().held(source):
+            if i.get("fixture_profile") == _PILOT_PROFILE:
+                require(_fresh_only is True and _pilot_identity(source) == i["source_identity"]
+                        and _pilot_directory_identity(folder.parent) == i["root_identity"],
+                        "PILOT_SCOPE_DRIFT")
             original = _verify(source, i["source_sha256"])
             try:
                 folder.mkdir()
@@ -402,6 +486,9 @@ def execute(*, approve_apply, approve_test, _fresh_only=False, **inputs):
                     return _hold(i["transaction_id"], pin, "NEW_TRANSACTION_REQUIRED")
                 return status(root=i["root"], transaction_id=i["transaction_id"], intent_sha256=pin)
             with _lock(folder, fresh=True):
+                if i.get("fixture_profile") == _PILOT_PROFILE:
+                    require(_pilot_directory_identity(folder.parent) == i["root_identity"],
+                            "PILOT_ROOT_DRIFT")
                 state = dict(intent=i, baseline=None, result=None, restored=False, reason=None)
                 try:
                     return _run(folder, state, original, inputs["candidate"], inputs["policy"])
@@ -414,10 +501,11 @@ def execute(*, approve_apply, approve_test, _fresh_only=False, **inputs):
         return _hold(i["transaction_id"], pin, "CHECK_STATE_AND_RECOVER")
 
 
-def _inspect(root, transaction_id, pin, *, recover, fixture_only):
+def _inspect(root, transaction_id, pin, *, recover, fixture_only, _pilot=False):
     require(is_digest(pin) and type(fixture_only) is bool, "INTENT_SHA256")
     try:
         folder = _folder(root, transaction_id)
+        observed_root = _pilot_directory_identity(folder.parent) if _pilot else None
         with _lock(folder):
             s, checksum = json.loads(_read(folder / "state.json", 524288).decode(),
                                      object_pairs_hook=_unique, parse_constant=_invalid)
@@ -425,12 +513,16 @@ def _inspect(root, transaction_id, pin, *, recover, fixture_only):
             require(digest(wire(s)) == checksum and digest(wire(i)) == pin and
                     i["profile"] == _PROFILE and i["transaction_id"] == transaction_id
                     and i["root"] == str(folder.parent), "STATE_DRIFT")
-            require(not fixture_only or i.get("fixture_profile") == _HALF_PROFILE,
-                    "FIXTURE_SCOPE")
-            require("pinned_data" not in i or i.get("fixture_profile") == _HALF_PROFILE,
-                    "VERIFICATION_MODE")
+            require(type(_pilot) is bool and
+                    _pilot is (i.get("fixture_profile") == _PILOT_PROFILE), "PILOT_SCOPE")
+            profile = _PILOT_PROFILE if _pilot else _HALF_PROFILE
+            require(not fixture_only or i.get("fixture_profile") == profile, "FIXTURE_SCOPE")
+            require("pinned_data" not in i or i.get("fixture_profile") == profile, "VERIFICATION_MODE")
             if "fixture_profile" in i:
-                _half_cases(i)
+                (_pilot_cases if _pilot else _half_cases)(i)
+                if _pilot:
+                    require(observed_root == i["root_identity"]
+                            == _pilot_directory_identity(folder.parent), "PILOT_ROOT_DRIFT")
                 if "pinned_data" in i:
                     for field, baseline in (("baseline", True), ("result", False)):
                         if s[field] is not None:
@@ -449,12 +541,18 @@ def _inspect(root, transaction_id, pin, *, recover, fixture_only):
                 require(s["restored"] is True, "RESTORATION")
                 _verify(folder / "work.py", i["source_sha256"])
             elif s["phase"] in ("STAGING", "BASELINE", "APPLYING", "TESTING", "RESTORING"):
+                if _pilot:
+                    # No pilot resume route may change an uncertain copy.
+                    return _hold(transaction_id, pin, "PILOT_INTERRUPTION_NO_REPLAY")
                 if recover:
                     if s["phase"] == "RESTORING":
                         return _restore(folder, s, s["reason"], uncertain=s["uncertain"])
                     return _restore(folder, s, "INTERRUPTED_" + s["phase"], uncertain=True)
             else:
                 raise ValueError("STATE")
+            if _pilot:
+                require(_pilot_directory_identity(folder.parent) == i["root_identity"],
+                        "PILOT_ROOT_DRIFT")
             return _report(s)
     except (Exception, KeyboardInterrupt):
         return _hold(transaction_id, pin, "BUSY_MISSING_OR_CONFLICT")
