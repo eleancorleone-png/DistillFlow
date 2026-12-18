@@ -179,7 +179,7 @@ def verify(installed, scratch, archive, installer):
         observed.append(path)
         return original(path, limit, **kwargs)
 
-    def observe(task, expected_code, expected_reads, reference=ref_b, limit=None):
+    def observe(label, task, expected_code, expected_reads, reference=ref_b, limit=None):
         observed.clear()
         product._read_stable = monitored
         product._MAX_PACKET = original_limit if limit is None else limit
@@ -189,24 +189,25 @@ def verify(installed, scratch, archive, installer):
         finally:
             product._read_stable = original
             product._MAX_PACKET = original_limit
-        need(status == expected_code and observed == expected_reads, "SCOPED_BODY_READ_ORDER")
+        need(status == expected_code, "SPY_" + label + "_STATUS_" + str(status))
+        need(observed == expected_reads, "SPY_" + label + "_READ_COUNT_" + str(len(observed)))
         return json.loads(capture.getvalue())
 
-    need(observe(task_a, 0, [task_a, ref_b])["schema"] == "DF-LOCAL-REFERENCE-INPUT/1",
+    need(observe("POSITIVE", task_a, 0, [task_a, ref_b])["schema"] == "DF-LOCAL-REFERENCE-INPUT/1",
          "SPY_POSITIVE")
     native_clarify = row(run(task_args(conflict)), 2, "BASE_CLARIFY")
     need(native_clarify["status"] == "CLARIFY" and row(run(attached(conflict, ref_b)), 2,
-         "ATTACHED_CLARIFY") == native_clarify and observe(conflict, 2, [conflict]) == native_clarify,
+         "ATTACHED_CLARIFY") == native_clarify and observe("CLARIFY", conflict, 2, [conflict]) == native_clarify,
          "CLARIFY_ZERO_REFERENCE")
     need(row(run(attached(unusable, ref_b)), 2, "INVALID_TASK") == HOLD and
-         observe(unusable, 2, [unusable]) == HOLD, "INVALID_ZERO_REFERENCE")
+         observe("INVALID", unusable, 2, [unusable]) == HOLD, "INVALID_ZERO_REFERENCE")
     need(row(run(task_args(large)), 2, "TASK_RENDER_CAP") == HOLD and
          row(run(attached(large, ref_b)), 2, "ATTACHED_RENDER_CAP") == HOLD and
-         observe(large, 2, [large]) == HOLD, "RENDER_CAP_ZERO_REFERENCE")
+         observe("RENDER", large, 2, [large]) == HOLD, "RENDER_CAP_ZERO_REFERENCE")
     # Controlled cap forces both otherwise hard-to-reach outer envelope guards
     # without manufacturing a source or relaxing any installed limit.
-    need(observe(task_a, 2, [task_a], limit=1) == HOLD, "OUTER_TASK_CAP_ZERO_REFERENCE")
-    need(observe(task_a, 2, [task_a, ref_b], limit=len(wire(ordinary[task_a])) + 4) == HOLD,
+    need(observe("OUTER_TASK", task_a, 2, [task_a], limit=1) == HOLD, "OUTER_TASK_CAP_ZERO_REFERENCE")
+    need(observe("OUTER_COMBINED", task_a, 2, [task_a, ref_b], limit=len(wire(ordinary[task_a])) + 4) == HOLD,
          "OUTER_COMBINED_CAP")
     need(not any(part in new for new in set(sys.modules) - original_modules
                  for part in ("workspace_research", "protected_send", "distillflow.route")),
