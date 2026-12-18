@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W09-INSTALLED-USE-REVIEWED-DRAFT-063",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_USE_OF_REVIEWED_LOCAL_DRAFT",
+    "execution_prompt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062/continuation-receipt.json",
+    "product_base": "e4d3af2e660ccaba3607fa3446b8417edb7927aa",
+    "tool_branch": "work/w06-w09-installed-use-reviewed-draft-063",
+    "scope": "Bind exact recomputed prior 057/058 review stdout plus LF to explicit caller pin and reuse already checked revised W06 bytes for ordinary UNSENT; no approval, identity, W10/route or 041/053 change.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
