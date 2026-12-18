@@ -14,6 +14,8 @@ import bundle_installer as bundle
 
 INSTALLER_SOURCE = "tools/bundle_installer.py"
 GUIDE_SOURCE = "tools/OFFLINE_INSTALL_KIT.md"
+GUIDE_SOURCE_076 = "tools/OFFLINE_INSTALL_KIT_076.md"
+GUIDE_SOURCES = (GUIDE_SOURCE, GUIDE_SOURCE_076)
 INSTALLER_NAME = "bundle_installer.py"
 GUIDE_NAME = "INSTALL.md"
 PRODUCT_NAME = "distillflow-product.zip"
@@ -58,7 +60,7 @@ def _assemble(inner, receipt, installer, guide, kit_source_commit):
     return output.getvalue()
 
 
-def build(repo, output, candidate_commit, *, kit_source_commit=None):
+def build(repo, output, candidate_commit, *, kit_source_commit=None, guide_source=GUIDE_SOURCE):
     target = Path(os.path.abspath(output))
     bundle.plain_path(target.parent, directory=True)
     bundle.need(not os.path.lexists(target), "output already exists")
@@ -69,6 +71,7 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None):
     bundle.need(type(kit_source_commit) is str and product.OID.fullmatch(kit_source_commit)
                 and product.object_id(repo, f"{kit_source_commit}^{{commit}}") == kit_source_commit,
                 "kit source must be a full immutable Git commit")
+    bundle.need(guide_source in GUIDE_SOURCES, "unapproved offline kit guide")
     guide_tree = product.object_id(repo, f"{kit_source_commit}^{{tree}}")
 
     with tempfile.TemporaryDirectory(prefix="df-offline-kit-") as scratch:
@@ -80,11 +83,11 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None):
         # instructions come from the separately pinned tooling commit, so
         # either can be reconstructed even when the inner product is older.
         product_sources = product.tree_files(repo, receipt["candidate_tree"], (INSTALLER_SOURCE,))
-        kit_sources = product.tree_files(repo, guide_tree, (GUIDE_SOURCE,))
-        bundle.need(product_sources.keys() == {INSTALLER_SOURCE} and kit_sources.keys() == {GUIDE_SOURCE},
+        kit_sources = product.tree_files(repo, guide_tree, (guide_source,))
+        bundle.need(product_sources.keys() == {INSTALLER_SOURCE} and kit_sources.keys() == {guide_source},
                     "fixed commit lacks the standalone installer or offline guide")
         installer = product.read_blob(repo, product_sources[INSTALLER_SOURCE], _INSTALLER_LIMIT)
-        guide = product.read_blob(repo, kit_sources[GUIDE_SOURCE], _GUIDE_LIMIT)
+        guide = product.read_blob(repo, kit_sources[guide_source], _GUIDE_LIMIT)
         kit = _assemble(inner_raw, receipt, installer, guide, kit_source_commit)
 
     with target.open("xb") as stream:
@@ -107,6 +110,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True, help="new kit ZIP path")
     parser.add_argument("--candidate-commit", required=True, help="full approved inner product Git commit")
     parser.add_argument("--kit-source-commit", help="full instructions/tooling commit; defaults to Actions SHA or HEAD")
+    parser.add_argument("--guide-source", choices=GUIDE_SOURCES, default=GUIDE_SOURCE,
+                        help="committed guide in the pinned tooling commit")
     args = parser.parse_args(argv)
     try:
         ref = args.kit_source_commit
@@ -114,7 +119,7 @@ def main(argv=None):
             ref = os.environ.get("GITHUB_SHA", "")
             bundle.need(product.OID.fullmatch(ref), "Actions requires a full kit source commit ID")
         result = build(Path(__file__).resolve().parents[1], args.output, args.candidate_commit,
-                       kit_source_commit=ref)
+                       kit_source_commit=ref, guide_source=args.guide_source)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
         print(json.dumps({"status": "HOLD", "reason": str(exc)}, sort_keys=True), file=sys.stderr)
         return 2

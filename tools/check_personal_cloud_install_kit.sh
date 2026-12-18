@@ -3,10 +3,19 @@
 set -euo pipefail
 die() { printf '%s\n' "$1" >&2; exit 3; }
 [[ $# -eq 7 || ( $# -eq 8 && ( ${8:-} == --check-embedded-negatives ||
-                               ${8:-} == --review-same-run-result ) ) ]] || die FIXTURE_ARGUMENTS
+                               ${8:-} == --review-same-run-result || ${8:-} == --first-task-076 ) ) ]] || die FIXTURE_ARGUMENTS
 kit=$1; outer=$2; inner=$3; helper=$4; scratch=$5; python=$6; source=$7
 embedded_negative_mode=${8:-}
 review_result=false
+current_076=false
+if [[ $embedded_negative_mode == --first-task-076 ]]; then
+  current_076=true
+  expected_tool=${DF_EXPECTED_TOOL_076:-}
+  [[ $expected_tool =~ ^[a-f0-9]{40}$ ]] || die BAD_FIXED_TOOL
+else
+  expected_tool=
+fi
+unset DF_EXPECTED_TOOL_076
 if [[ $embedded_negative_mode == --review-same-run-result ]]; then
   review_result=true
   witness=${BASH_SOURCE[0]%/*}
@@ -84,7 +93,7 @@ verify_embedded_pins() {
   [[ $(native_sha "$image/distillflow-product.zip") == "$1" &&
      $(native_sha "$image/bundle_installer.py") == "$2" ]]
 }
-if [[ $embedded_negative_mode == --check-embedded-negatives || $review_result == true ]]; then
+if [[ $embedded_negative_mode == --check-embedded-negatives || $review_result == true || $current_076 == true ]]; then
   wrong_inner="0${inner:1}"; [[ $wrong_inner != "$inner" ]] || wrong_inner="1${inner:1}"
   wrong_helper="0${helper:1}"; [[ $wrong_helper != "$helper" ]] || wrong_helper="1${helper:1}"
   if verify_embedded_pins "$wrong_inner" "$helper"; then die WRONG_INNER_PIN_PASSED_NATIVE_GATE; fi
@@ -133,12 +142,14 @@ PY
   done
   printf 'extra_or_nonunique_members_blocked_before_extract=true\n'
 fi
-label=$(py - "$image" "$source" "$inner" "$helper" <<'PY'
+label=$(py - "$image" "$source" "$inner" "$helper" "$expected_tool" <<'PY'
 import hashlib, json, pathlib, re, sys
-root, source, inner, installer = pathlib.Path(sys.argv[1]), *sys.argv[2:]
+root, source, inner, installer, tool = pathlib.Path(sys.argv[1]), *sys.argv[2:]
 m = json.loads((root / "kit-manifest.json").read_bytes())
 assert m["schema"] == "DF-PERSONAL-CLOUD-INSTALL-KIT/1" and m["candidate_commit"] == source
 assert m["inner_sha256"] == inner
+if tool:
+    assert m["kit_source_commit"] == tool and m["package_label"] == "distillflow-personal-cloud@0.66.0"
 assert set(m["members"]) == {"INSTALL.md", "bundle_installer.py", "distillflow-product.zip"}
 for name, pin in m["members"].items():
     raw = (root / name).read_bytes()
@@ -158,14 +169,44 @@ py "$installer" install "$product" --sha256 "$inner" --workspace "$workspace" > 
   die SHIPPED_INSTALL_FAILED
 target=$workspace/$label; [[ -d $target ]] || die INSTALLED_LOCATION_MISSING
 py "$target/preview/launch.py" doctor > "$base/doctor.json" || die INSTALLED_DOCTOR_FAILED
+if [[ $current_076 == true ]]; then
+  task_dir=$base/explicit-private-task
+  "$MKDIR" "$task_dir"
+  rc=0
+  (
+    cd "$base"
+    # This is the real installed entrypoint under an audit hook, as in 047.
+    py - "$target/preview/launch.py" first-task --workdir "$task_dir" <<'PY'
+import runpy
+import sys
+sys.argv = sys.argv[1:]
+def forbid_side_effect(event, args):
+    if event in ("socket.bind", "subprocess.Popen", "os.system", "os.exec", "os.posix_spawn"):
+        raise AssertionError("Windows-only command attempted bind or spawn")
+sys.addaudithook(forbid_side_effect)
+runpy.run_path(sys.argv[0], run_name="__main__")
+PY
+  ) > "$base/first.out" 2> "$base/first.err" || rc=$?
+  [[ $rc == 2 && ! -s $base/first.out &&
+     $(< "$base/first.err") == FIRST_TASK_WORKDIR_HOLD ]] || die LINUX_FIRST_TASK_NOT_REFUSED
+  py - "$task_dir" "$workspace" "$label" <<'PY'
+from pathlib import Path
+import sys
+task, workspace = map(Path, sys.argv[1:3])
+assert not any(task.iterdir())
+assert sorted(x.name for x in workspace.iterdir()) == sorted([".df-workspace-bundles-v1", sys.argv[3]])
+PY
+  py "$target/preview/launch.py" doctor > "$base/after-first.json" || die LINUX_FIRST_TASK_CHANGED_INSTALL
+  [[ $(< "$base/after-first.json") == $(< "$base/doctor.json") ]] || die LINUX_FIRST_TASK_CHANGED_DOCTOR_RESULT
+fi
 printf '%s' 'fixture-do-not-overwrite' > "$target/.fixture-no-replace"
 rc=0
 py "$installer" install "$product" --sha256 "$inner" --workspace "$workspace" > "$base/reinstall.out"   2> "$base/reinstall.err" || rc=$?
 [[ $rc == 2 ]] || die SAME_VERSION_OVERWRITE_NOT_REJECTED
-py - "$base" "$target" "$label" "$source" "$outer" "$inner" "$helper" <<'PY'
+py - "$base" "$target" "$label" "$source" "$outer" "$inner" "$helper" "$expected_tool" <<'PY'
 import json, pathlib, sys
 root, target = map(pathlib.Path, sys.argv[1:3])
-label, source, outer, inner, helper = sys.argv[3:]
+label, source, outer, inner, helper, tool = sys.argv[3:]
 def read(name):
     return json.loads((root / name).read_bytes())
 assert read("verify.json")["status"] == "VERIFIED_NOT_INSTALLED"
@@ -177,14 +218,21 @@ assert read("reinstall.err")["status"] == "HOLD" and "not overwritten" in read("
 assert json.loads((target / "SOURCE-PROVENANCE.json").read_bytes())["candidate_commit"] == source
 assert (target / ".fixture-no-replace").read_bytes() == b"fixture-do-not-overwrite"
 assert json.loads((target / "bundle-manifest.json").read_bytes()) == p
-print(json.dumps({"status":"INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
+record = {"status":"INSTALLED_W14_OFFLINE_INSTALL_KIT_PASS",
                   "platform":"linux","linux_nonroot":True,"candidate_commit":source,
                   "outer_sha256":outer,"inner_sha256":inner,"shipped_installer_sha256":helper,
                   "outer_check":"native_sha256sum_before_archive_open_or_python",
                   "wrong_pin_and_altered_zip_blocked_before_extract":True,
                   "ordinary_no_checkout_or_git_path":True,"shipped_installer_used":True,
                   "local_doctor":"INSTALLED_SOURCE_CONSISTENT","same_version_no_overwrite":True,
-                  "formal_acceptance":False,"owner_machine":"not_run"},sort_keys=True))
+                  "formal_acceptance":False,"owner_machine":"not_run"}
+if tool:
+    record.update(status="INSTALLED_W14_076_OFFLINE_INSTALL_KIT_LINUX_PASS",
+                  kit_source_commit=tool, installed_label=label,
+                  windows_first_task_refused=True, first_task_no_bind_or_spawn=True,
+                  explicit_task_directory_untouched=True,
+                  consumed_no_cross_job_zip_or_result=True)
+print(json.dumps(record, sort_keys=True))
 PY
 if [[ $review_result == true ]]; then
   if [[ -z $result_relay ]]; then

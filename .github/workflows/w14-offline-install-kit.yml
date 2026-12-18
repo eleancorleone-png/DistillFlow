@@ -1,7 +1,7 @@
 name: Verify checkout-free offline install kit and Windows first plan
 on:
   push:
-    branches: [work/w14-offline-kit-first-plan-019, work/w14-checkout-free-candidate-first-result-036]
+    branches: [work/w14-offline-kit-first-plan-019, work/w14-checkout-free-candidate-first-result-036, work/w14-current-offline-kit-first-verified-result-076]
     paths: ['tools/**','tests/**','.github/workflows/w14-offline-install-kit.yml']
 permissions: {}
 env:
@@ -299,3 +299,179 @@ jobs:
           printf '{"status":"%s","downloaded_same_remote_zip":false,"binary_published":false}\n' "$compare"
           env -i DF_RESULT_B64="$relay" DF_RESULT_SHA="$result" PATH=/usr/bin:/bin /bin/bash "$witness/check_personal_cloud_install_kit.sh" "$staged" "${pins[0]}" "${pins[1]}" "${pins[2]}" "$scratch" "$py" "$INNER_CANDIDATE" --review-same-run-result
           [[ "$compare" != HOLD_DIFFERENT_OUTER ]]
+
+  kit-076-metadata:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event_name == 'push' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/work/w14-current-offline-kit-first-verified-result-076'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      outer: ${{ steps.metadata.outputs.outer }}
+      outer_bytes: ${{ steps.metadata.outputs.outer_bytes }}
+      product: ${{ steps.metadata.outputs.product }}
+      tool: ${{ steps.metadata.outputs.tool }}
+    steps:
+      - name: Fetch the exact detached 076 toolkit for metadata production
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_REF" == 'refs/heads/work/w14-current-offline-kit-first-verified-result-076' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test -z "$(ls -A -- "$GITHUB_WORKSPACE")"
+          base="$RUNNER_TEMP/df076"
+          src="$base/source"
+          mkdir -- "$base"
+          mkdir -- "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$src" rev-parse --abbrev-ref HEAD)" = HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Check affected historical builder tests without changing their source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/df076/source"
+          python -B -S -m unittest discover -s tests -p 'test_*install_kit*.py' -v
+      - name: Produce and relay only fixed kit metadata O
+        id: metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          base="$RUNNER_TEMP/df076"
+          mkdir -- "$base/production"
+          trap 'rm -rf -- "$base/production" "$base/metadata.json"' EXIT
+          env -u PYTHONPATH -u PYTHONHOME python -E -B -S "$base/source/tools/check_personal_cloud_kit_076.py" --out "$base/production" > "$base/metadata.json"
+          python -I -B -S - "$base/metadata.json" <<'PY'
+          import json, os, re, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              o = json.load(f)
+          assert set(o) == {"outer_sha256", "outer_bytes", "candidate_commit", "kit_source_commit"}
+          assert o["kit_source_commit"] == os.environ["GITHUB_SHA"]
+          assert re.fullmatch(r"[0-9a-f]{40}", o["candidate_commit"])
+          assert re.fullmatch(r"[0-9a-f]{64}", o["outer_sha256"])
+          assert type(o["outer_bytes"]) is int and 0 < o["outer_bytes"] < 1572864
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              print("outer=" + o["outer_sha256"], "outer_bytes=" + str(o["outer_bytes"]),
+                    "product=" + o["candidate_commit"], "tool=" + o["kit_source_commit"], sep="\n", file=f)
+          print(json.dumps(dict(o, status="W14_076_OUT_OF_BAND_METADATA_ONLY"), sort_keys=True))
+          PY
+
+  kit-076-native-consumers:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event_name == 'push' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/work/w14-current-offline-kit-first-verified-result-076'
+    needs: kit-076-metadata
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      DF_O_OUTER: ${{ needs.kit-076-metadata.outputs.outer }}
+      DF_O_BYTES: ${{ needs.kit-076-metadata.outputs.outer_bytes }}
+      DF_O_P: ${{ needs.kit-076-metadata.outputs.product }}
+      DF_O_T: ${{ needs.kit-076-metadata.outputs.tool }}
+      DF_INNER_076: f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51
+      DF_INSTALLER_076: 68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3
+    steps:
+      - name: Fetch the exact detached 076 toolkit independently on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_REF" == 'refs/heads/work/w14-current-offline-kit-first-verified-result-076' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test -z "$(ls -A -- "$GITHUB_WORKSPACE")"
+          base="$RUNNER_TEMP/df076"
+          src="$base/source"
+          mkdir -- "$base"
+          mkdir -- "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$src" rev-parse --abbrev-ref HEAD)" = HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Rebuild on this runner and require all four fields of O before staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DF_O_T" == "$GITHUB_SHA" && "$DF_O_P" == 'eca4147052618cc6786e718a5e75dffb1a1f337b' ]]
+          [[ "$DF_O_OUTER" =~ ^[0-9a-f]{64}$ && "$DF_O_BYTES" =~ ^[1-9][0-9]{0,6}$ ]]
+          base="$RUNNER_TEMP/df076"
+          mkdir -- "$base/production" "$base/recipient"
+          env -u DF_O_OUTER -u DF_O_BYTES -u DF_O_P -u DF_O_T -u PYTHONPATH -u PYTHONHOME \
+            python -E -B -S "$base/source/tools/check_personal_cloud_kit_076.py" --out "$base/production" > "$base/local.json"
+          python -I -B -S - "$base/local.json" <<'PY'
+          import json, os, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              rebuilt = json.load(f)
+          expected = {"outer_sha256": os.environ["DF_O_OUTER"], "outer_bytes": int(os.environ["DF_O_BYTES"]),
+                      "candidate_commit": os.environ["DF_O_P"], "kit_source_commit": os.environ["DF_O_T"]}
+          assert rebuilt == expected, "LOCAL_REBUILD_MISMATCHED_OUT_OF_BAND_O"
+          print(json.dumps(dict(expected, status="W14_076_LOCAL_REBUILD_MATCHED_O"), sort_keys=True))
+          PY
+          name=distillflow-0.66.0-kit.zip
+          mv -- "$base/production/$name" "$base/recipient/$name"
+          rmdir -- "$base/production"
+          rm -- "$base/local.json"
+      - name: Windows ordinary-user consume the staged kit through first verified result and stopped-process readback
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = Join-Path $env:RUNNER_TEMP 'df076'
+          $src = Join-Path $base 'source'
+          $empty = Join-Path $base 'recipient'
+          $kit = Join-Path $empty 'distillflow-0.66.0-kit.zip'
+          if (@(Get-ChildItem -Force -LiteralPath $empty).Count -ne 1 -or
+              (Get-Item -LiteralPath $kit).Length -ne [int]$env:DF_O_BYTES -or
+              (Get-FileHash -Algorithm SHA256 -LiteralPath $kit).Hash.ToLowerInvariant() -cne $env:DF_O_OUTER) { throw 'W14_076_O_NATIVE_MISMATCH' }
+          $pythonExe = (& python -I -B -S -c 'import sys; print(sys.executable)').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_PATH' }
+          foreach ($name in @('PYTHONPATH','PYTHONHOME','GIT_DIR','GIT_WORK_TREE','GH_TOKEN','GITHUB_TOKEN','ACTIONS_RUNTIME_TOKEN','ACTIONS_ID_TOKEN_REQUEST_TOKEN')) {
+            Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
+          }
+          Set-Location -LiteralPath $empty
+          [Environment]::CurrentDirectory = $empty
+          & (Join-Path $src 'tools/test_personal_cloud_standard_user.ps1') -CurrentKit076 -CurrentKitPath $kit -ExpectedKitSha256 $env:DF_O_OUTER -ExpectedKitBytes ([int]$env:DF_O_BYTES) -ExpectedInstallerSha256 $env:DF_INSTALLER_076 -ExpectedBundleSha256 $env:DF_INNER_076 -KitCandidateCommit $env:DF_O_P -FormerProductionCheckout $src -PythonExe $pythonExe
+          if (!$?) { throw 'W14_076_WINDOWS_WITNESS_FAILED' }
+      - name: Linux nonroot consume the staged kit after deleting the only producer checkout
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          base="$RUNNER_TEMP/df076"
+          src="$base/source"
+          empty="$base/recipient"
+          staged="$empty/distillflow-0.66.0-kit.zip"
+          witness="$base/witness"
+          scratch="$base/scratch"
+          mkdir -- "$witness" "$scratch"
+          cp -- "$src/tools/check_personal_cloud_install_kit.sh" "$witness/"
+          py=$(python -I -B -S -c 'import sys; print(sys.executable)')
+          native=$(sha256sum < "$staged")
+          [[ ${native%% *} == "$DF_O_OUTER" && "$(stat -c%s -- "$staged")" == "$DF_O_BYTES" ]]
+          cd "$empty"
+          rm -rf -- "$src"
+          [[ ! -e "$src" && ! -L "$src" && ! -e "$GITHUB_WORKSPACE/.git" && ! -L "$GITHUB_WORKSPACE/.git" ]]
+          env -i PATH=/usr/bin:/bin DF_EXPECTED_TOOL_076="$DF_O_T" /bin/bash \
+            "$witness/check_personal_cloud_install_kit.sh" "$staged" "$DF_O_OUTER" "$DF_INNER_076" \
+            "$DF_INSTALLER_076" "$scratch" "$py" "$DF_O_P" --first-task-076

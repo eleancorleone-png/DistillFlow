@@ -11,11 +11,28 @@ param(
     [string]$ExpectedInstallerSha256 = '',
     [string]$KitCandidateCommit = '',
     [string]$PrebuiltKit = '',
-    [string]$FormerProductionCheckout = ''
+    [string]$FormerProductionCheckout = '',
+    [switch]$CurrentKit076,
+    [string]$CurrentKitPath = '',
+    [int]$ExpectedKitBytes = 0
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $prebuilt = $PrebuiltKit -cne ''
+if ($CurrentKit076 -and ($prebuilt -or $InstallKit -or $WorkspacePreview -or
+    $ExpectFirstPlan -or $IntentBindingBaseline -or
+    $env:GITHUB_REF -cne 'refs/heads/work/w14-current-offline-kit-first-verified-result-076' -or
+    $env:GITHUB_SHA -cnotmatch '^[a-f0-9]{40}$' -or
+    $KitCandidateCommit -cne 'eca4147052618cc6786e718a5e75dffb1a1f337b' -or
+    $ExpectedBundleSha256 -cne 'f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51' -or
+    $ExpectedInstallerSha256 -cne '68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3' -or
+    $ExpectedKitSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+    $ExpectedKitBytes -le 1031845 -or $ExpectedKitBytes -gt 1572864)) {
+    throw 'Current kit requires exact 076 profile and fixed P, installer and O inputs.'
+}
+if (!$CurrentKit076 -and ($CurrentKitPath -cne '' -or $ExpectedKitBytes -ne 0)) {
+    throw 'Current-kit inputs require the exact 076 profile.'
+}
 if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or $IntentBindingBaseline -or
     $env:GITHUB_REF -cne 'refs/heads/work/w14-checkout-free-candidate-first-result-036' -or
     $KitCandidateCommit -cne 'b898165a4e5dff57dbfadcb7b02375e7522072b8')) {
@@ -28,7 +45,7 @@ $recoveryProfile = !$WorkspacePreview -and !$prebuilt -and (($env:GITHUB_REF -ce
 $integerPanel062 = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w13-w14-installed-pinned-result-keep-064' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w08-installed-published-context-delivery-binding-066' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-attempt-outcome-boundary-067' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-reference-delivery-expiry-068' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-pinned-result-view-069' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-review-goal-change-070' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-w12-installed-research-unsent-preview-071' -or $env:GITHUB_REF -ceq 'refs/heads/work/w11-installed-pinned-integer-pilot-074' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w12-first-task-explicit-result-keep-072' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w12-installed-selected-task-preview-075')))))))
 $occurrence065 = !$WorkspacePreview -and !$prebuilt -and ($env:GITHUB_REF -ceq 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w08-installed-published-context-delivery-binding-066' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-attempt-outcome-boundary-067' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-reference-delivery-expiry-068' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-pinned-result-view-069' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-review-goal-change-070' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-w12-installed-research-unsent-preview-071' -or $env:GITHUB_REF -ceq 'refs/heads/work/w11-installed-pinned-integer-pilot-074' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w12-first-task-explicit-result-keep-072' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))))
 $retainPinned064 = $WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w13-w14-installed-pinned-result-keep-064' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w08-installed-published-context-delivery-binding-066' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-attempt-outcome-boundary-067' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-reference-delivery-expiry-068' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-pinned-result-view-069' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-review-goal-change-070' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-w12-installed-research-unsent-preview-071' -or $env:GITHUB_REF -ceq 'refs/heads/work/w11-installed-pinned-integer-pilot-074' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w12-first-task-explicit-result-keep-072' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w12-installed-selected-task-preview-075')))))
-$profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
+$profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile -or $CurrentKit076
 $resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
 $reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075')
@@ -105,6 +122,7 @@ $phase = 'temporary-account'
 $result = $null
 $problem = $null
 $cleanup = [Collections.Generic.List[string]]::new()
+$restoreCheckoutAcl = $null
 
 try {
     # The password stays in SecureString; never argv, env, logs, or a file.
@@ -149,7 +167,57 @@ try {
     $testProfile = Join-Path $scratch 'profile'
     $null = New-Item -Path $testProfile -ItemType Directory
     $tester = 'test_personal_cloud_standard_user.py'
-    if ($InstallKit) {
+    if ($CurrentKit076) {
+        $phase = 'stage-current-kit'
+        $producerCheckout = Join-Path $env:RUNNER_TEMP 'df076\source'
+        $prebuiltCurrent = Join-Path $env:RUNNER_TEMP 'df076\recipient\distillflow-0.66.0-kit.zip'
+        if (![IO.Path]::IsPathFullyQualified($FormerProductionCheckout) -or
+            ![IO.Path]::IsPathFullyQualified($CurrentKitPath) -or
+            [IO.Path]::GetFullPath($FormerProductionCheckout) -ine [IO.Path]::GetFullPath($producerCheckout) -or
+            [IO.Path]::GetFullPath($CurrentKitPath) -ine [IO.Path]::GetFullPath($prebuiltCurrent) -or
+            $PSScriptRoot -ine (Join-Path $producerCheckout 'tools') -or
+            (Test-Path -LiteralPath (Join-Path $env:GITHUB_WORKSPACE '.git'))) {
+            throw 'The only producer checkout must be the pinned T worktree.'
+        }
+        $checkoutItem = Get-Item -LiteralPath $producerCheckout
+        $probe = Get-Item -LiteralPath (Join-Path $producerCheckout 'tools\bundle_installer.py')
+        $stagedKit = Get-Item -LiteralPath $CurrentKitPath
+        if (!$checkoutItem.PSIsContainer -or $probe.PSIsContainer -or $stagedKit.PSIsContainer -or
+            (($checkoutItem.Attributes -bor $probe.Attributes -bor $stagedKit.Attributes) -band
+              [IO.FileAttributes]::ReparsePoint) -or $stagedKit.Length -ne $ExpectedKitBytes -or
+            (Get-FileHash -LiteralPath $stagedKit.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedKitSha256) {
+            throw 'Pinned and bounded ordinary kit required.'
+        }
+        $tester = 'check_personal_cloud_current_kit_076.py'
+        foreach ($source in @($tester, 'test_personal_cloud_standard_user.py',
+                              'check_personal_cloud_workspace_preview.py', 'check_personal_cloud_first_task.py',
+                              'check_personal_cloud_workspace_half.py', 'check_personal_cloud_pinned_data.py',
+                              'check_personal_cloud_half_transaction.py', 'check_personal_cloud_result_handoff.py',
+                              'check_personal_cloud_result_view.py')) {
+            [IO.File]::Copy((Join-Path $PSScriptRoot $source), (Join-Path $inputTools $source), $false)
+        }
+        [IO.File]::Copy($stagedKit.FullName, (Join-Path $inputs 'consumer-kit.zip'), $false)
+        $phase = 'isolate-current-kit-producer'
+        # Deny this one fresh SID access to the producer root, all normal
+        # inherited descendants and the exact existing probe file. Retain the
+        # originals for restoration after the ordinary process exits.
+        $restoreCheckoutAcl = [ordered]@{}
+        $targetAcls = @(
+            @{ path = $checkoutItem.FullName; inheritance = $inherit },
+            @{ path = $probe.FullName; inheritance = [Security.AccessControl.InheritanceFlags]::None }
+        )
+        foreach ($targetAcl in $targetAcls) {
+            $restoreCheckoutAcl[$targetAcl.path] = Get-Acl -LiteralPath $targetAcl.path
+        }
+        foreach ($targetAcl in $targetAcls) {
+            $path = $targetAcl.path
+            $limited = Get-Acl -LiteralPath $path
+            $limited.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+                $account.SID, [Security.AccessControl.FileSystemRights]::FullControl, $targetAcl.inheritance,
+                [Security.AccessControl.PropagationFlags]::None, [Security.AccessControl.AccessControlType]::Deny))
+            Set-Acl -LiteralPath $path -AclObject $limited
+        }
+    } elseif ($InstallKit) {
         if ($ExpectedKitSha256 -cnotmatch '^[a-f0-9]{64}$' -or
             $ExpectedInstallerSha256 -cnotmatch '^[a-f0-9]{64}$' -or
             $KitCandidateCommit -cnotmatch '^[a-f0-9]{40}$') {
@@ -408,7 +476,9 @@ try {
     $launch.Environment['LOCALAPPDATA'] = $testProfile
     $arguments = @('-I', '-B', '-S', (Join-Path $inputTools $tester),
                    $account.SID.Value, $ExpectedBundleSha256, $inputs, $scratch, $env:GITHUB_SHA)
-    if ($InstallKit) {
+    if ($CurrentKit076) {
+        $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, [string]$ExpectedKitBytes, $producerCheckout)
+    } elseif ($InstallKit) {
         $arguments += @($ExpectedKitSha256, $ExpectedInstallerSha256, $KitCandidateCommit, $pwsh)
         if ($ExpectFirstPlan) { $arguments += 'first-plan-019' }
         if ($prebuilt) { $arguments += 'first-result-036' }
@@ -482,7 +552,22 @@ try {
     if (!$result -or $result['sha256'] -cne $ExpectedBundleSha256) {
         throw 'Credentialed test returned no valid pinned result.'
     }
-    if ($InstallKit) {
+    if ($CurrentKit076) {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_CURRENT_KIT_076_PASS' -or
+            $result['outer_sha256'] -cne $ExpectedKitSha256 -or $result['outer_bytes'] -ne $ExpectedKitBytes -or
+            $result['inner_sha256'] -cne $ExpectedBundleSha256 -or $result['installer_sha256'] -cne $ExpectedInstallerSha256 -or
+            $result['candidate_commit'] -cne $KitCandidateCommit -or $result['tool_commit'] -cne $env:GITHUB_SHA -or
+            !$result['ordinary_user'] -or !$result['native_checkout_denied'] -or !$result['fresh_profile'] -or
+            !$result['wrong_pin_refused_before_unpack'] -or !$result['existing_install_not_overwritten'] -or
+            $result['doctor'] -cne 'INSTALLED_SOURCE_CONSISTENT' -or
+            !$result['first_result']['producer_stopped_before_fresh_reader'] -or
+            !$result['first_result']['original_saved_leaf_read'] -or
+            $result['first_result']['fresh_reader_browser_pin'] -cne 'MATCH' -or
+            $result['first_result']['distinct_stage_nonces'] -ne 2 -or
+            !$result['first_result']['positive_browser_click'] -or $result['result_payload_transferred']) {
+            throw 'Current same-install witness HOLD; see receipt phase.'
+        }
+    } elseif ($InstallKit) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' -or
             !$result['token']['sid_matches_ephemeral_account'] -or
             !$result['token']['builtin_users_sid_present'] -or
@@ -616,6 +701,15 @@ finally {
         } catch { $cleanup.Add('credentialed-process') }
     }
     if ($null -ne $process) { $process.Dispose() }
+    if ($null -ne $restoreCheckoutAcl) {
+        try {
+            # Root rule is restored first to remove its propagated ACE before
+            # reclaiming the exact original DACL of the probe.
+            foreach ($path in $restoreCheckoutAcl.Keys) {
+                Set-Acl -LiteralPath $path -AclObject $restoreCheckoutAcl[$path] -ErrorAction Stop
+            }
+        } catch { $cleanup.Add('production-checkout-acl') }
+    }
     if ($null -ne $ephemeralProfilePath -and $null -ne $account) {
         try {
             # Remove only the Windows profile we proved did not exist before
@@ -705,6 +799,7 @@ if ($resultPanel -and !$holding) {
     }
 }
 $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
+          elseif ($CurrentKit076) { 'WINDOWS_STANDARD_USER_CURRENT_KIT_076_PASS' }
           elseif ($prebuilt) { 'WINDOWS_STANDARD_USER_PREBUILT_KIT_RESULT_PASS' }
           elseif ($WorkspacePreview) { 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' }
           elseif ($InstallKit) { 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' }
@@ -716,7 +811,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     run_id = $env:GITHUB_RUN_ID
     run_attempt = $env:GITHUB_RUN_ATTEMPT
     sha256 = $ExpectedBundleSha256
-    kit_sha256 = $(if ($InstallKit) { $ExpectedKitSha256 } else { $null })
+    kit_sha256 = $(if ($InstallKit -or $CurrentKit076) { $ExpectedKitSha256 } else { $null })
     child_exit_code = $childExitCode
     child_receipt = $result
     setup_problem = $problem
