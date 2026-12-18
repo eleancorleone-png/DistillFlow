@@ -186,8 +186,8 @@ def main(argv, *, installed_root):
         else:
             result = prepare(args[1], args[3], installed_root)
         wire = canonical(result)
-        ending = 2 if capsule else 1
-        if not reference and len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
+        ending = 2 if capsule else len(os.linesep) if reference else 1
+        if len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
         capsule = False
