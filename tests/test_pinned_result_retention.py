@@ -177,6 +177,11 @@ class PinnedRetention(unittest.TestCase):
                 with self.bounded_writer(p, leaf, read), \
                         patch.object(half.os, "rename", wraps=half.os.rename) as publish:
                     if failure == "send":
+                        # done() has already exercised pairing directly. This
+                        # harness enters only the response-send phase, so feed
+                        # _serve's startup announcement a non-secret placeholder.
+                        # It is never submitted and cannot affect the done nonce.
+                        p.code = "0" * 16
                         listener, peer = Mock(), Mock()
                         peer.__enter__, peer.__exit__ = Mock(return_value=peer), Mock(return_value=False)
                         listener.getsockname.return_value = ("127.0.0.1", 41414)
