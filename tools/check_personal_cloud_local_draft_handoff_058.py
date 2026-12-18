@@ -196,7 +196,8 @@ def check_relay_guard(ref):
                  "refs/heads/work/w06-installed-review-goal-change-070",
                  "refs/heads/work/w10-w12-installed-research-unsent-preview-071",
                  "refs/heads/work/w11-installed-pinned-integer-pilot-074",
-                 "refs/heads/work/w12-first-task-explicit-result-keep-072"), "RELAY_UNEXPECTED_REF")
+                 "refs/heads/work/w12-first-task-explicit-result-keep-072",
+                 "refs/heads/work/w06-w12-installed-selected-task-preview-075"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):
