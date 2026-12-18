@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
@@ -95,12 +95,12 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
-    "status": "INSTALLED_SELECTED_LOCAL_TASK_TEXT_VERIFIED",
-    "product_commit": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
-    "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status.",
+    "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+    "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
+    "product_commit": "1b407df154befd706499acc8ff149ec5497116b3",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json",
+    "scope": "Local pinned baseline 056 native UNSENT packet, original and revision: compare explicit W06 requirements and four recognized literal kinds by role/count and original ranges; no semantic equivalence, actual execution, project state or formal qualification.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -1270,17 +1270,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_LOCAL_DRAFT_COMPARISON",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/continuation-receipt.json",
-    "product_base": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
-    "tool_branch": "work/w06-installed-task-intent-change-review-057",
-    "scope": "Verify an exact baseline 056 UNSENT envelope against its selected original; report scoped W06 requirement and literal edits in a separately pinned revision. No generated request, project access or dispatch; 041/053 remain held.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -2041,6 +2031,36 @@
     "receipt": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W09-INSTALLED-PAUSED-CONTEXT-CONTINUATION-055/integration-receipt.json",
     "scope": "A genuine retained fixed-public 050 terminal line feeds a new local installed process into one W06 UNSENT request; paused history declared, origin/current unverified, pending unknown; no old database or authority restored.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_task_intent_change_review_057": {
+    "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
+    "status": "INSTALLED_SELECTED_LOCAL_TASK_TEXT_VERIFIED",
+    "product_commit": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+    "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
