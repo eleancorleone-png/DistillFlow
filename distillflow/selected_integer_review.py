@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from . import pure_integer_data as integer
+from . import selected_task_intent
 from .selected_task_intent import _HEX, _read_pinned, _read_stable, _selected_path
 from .state import canonical, digest
 
@@ -221,18 +222,62 @@ def _comparison(expressions, signature, cases, pins):
     )
 
 
+_BINDING_PREVIEW = "--binding-preview"
+_BOUND_EVALUATE = "--bound-evaluate"
+_BINDING_MODES = (_BINDING_PREVIEW, _BOUND_EVALUATE)
+_BINDING_DOMAIN = "DF-TASK-BOUND-INTEGER-REVIEW/1"
+_BOUND_HOLD = dict(_SAFETY, status="HOLD", reason="TASK_BOUND_INTEGER_REVIEW_UNAVAILABLE")
+
+
+def _bound_review(argv, installed_root):
+    mode, *tokens = argv
+    options = {"--task-file", "--task-sha256"} | {
+        "--" + role + "-sha256" for role in _PROPOSAL_ROLES
+    }
+    if mode == _BOUND_EVALUATE:
+        options |= _PROPOSAL_OPTIONS | {"--expected-binding-sha256"}
+    if len(tokens) != 2 * len(options) or set(tokens[::2]) != options:
+        raise ValueError("invalid task binding arguments")
+    args = dict(zip(tokens[::2], tokens[1::2]))
+    prepared = selected_task_intent.prepare(args["--task-file"], args["--task-sha256"], installed_root)
+    if len(canonical(prepared)) + 1 > selected_task_intent._MAX_PACKET:
+        raise ValueError("task packet limit")
+    if prepared["status"] != "UNSENT":
+        return prepared
+
+    pins = [(role, args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES]
+    if any(not _HEX.fullmatch(pin) for _, pin in pins):
+        raise ValueError("explicit SHA-256 required for every role")
+    binding = dict(domain=_BINDING_DOMAIN, task_source_sha256=prepared["selected_sha256"],
+                   task_request_sha256=prepared["instruction_request"]["sha256"],
+                   verification_roles=pins)
+    binding_sha256 = digest(canonical(binding))
+    if mode == _BINDING_PREVIEW:
+        return dict(_SAFETY, status="BINDING_PREVIEW", binding=binding, binding_sha256=binding_sha256)
+
+    retained = args["--expected-binding-sha256"]
+    if not _HEX.fullmatch(retained) or not hmac.compare_digest(retained, binding_sha256):
+        raise ValueError("retained task binding did not match")
+    # The three path values remain opaque until both the original W06 request
+    # and the complete domain-separated, ordered role binding have matched.
+    result = _review_proposal(args, installed_root)
+    return dict(result, binding=binding, binding_sha256=binding_sha256)
+
+
 def main(argv, *, installed_root):
+    bound = bool(argv and argv[0] in _BINDING_MODES)
     try:
-        result = review(_arguments(argv), installed_root)
+        result = _bound_review(argv, installed_root) if bound else review(_arguments(argv), installed_root)
         wire = canonical(result)
         if len(wire) + 1 > _MAX_RESULT:
             raise ValueError("result size")
     except (OSError, ValueError, TypeError, OverflowError, RecursionError, MemoryError, KeyboardInterrupt):
-        result = _HOLD
+        result = _BOUND_HOLD if bound else _HOLD
         wire = canonical(result)
     try:
         sys.stdout.buffer.write(wire + b"\n")
         sys.stdout.buffer.flush()
     except (OSError, ValueError):
         return 2
-    return {"CANDIDATE_MATCHED": 0, "CANDIDATE_MISMATCH": 3, "HOLD": 2}[result["status"]]
+    return {"CANDIDATE_MATCHED": 0, "CANDIDATE_MISMATCH": 3, "HOLD": 2,
+            "BINDING_PREVIEW": 0, "CLARIFY": 2}[result["status"]]

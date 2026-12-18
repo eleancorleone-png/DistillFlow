@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.67.0"
+LABEL = "distillflow-personal-cloud@0.68.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -192,6 +192,15 @@ def linux_proof(root):
         need(not proof_061.stderr and json.loads(proof_061.stdout)["status"] ==
              "INSTALLED_INTEGER_PROPOSAL_REVIEW_PASS_061", "installed Linux 061 integer proposal review failed")
         print(proof_061.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w11-installed-task-bound-integer-verdict-078":
+        tested_078 = run_python(TOOLS / "check_personal_cloud_task_bound_integer_verdict_078.py",
+                                (installed, root), cwd=cwd, isolated=True, capture=True, timeout=120)
+        result_078 = json.loads(tested_078.stdout)
+        need(not tested_078.stderr and result_078["status"] == "INSTALLED_TASK_BOUND_INTEGER_VERDICT_PASS_078"
+             and result_078["real_cases"] == 2 and result_078["match_exit"] == 0
+             and result_078["mismatch_exit"] == 3 and result_078["zero_verifier_boundary"],
+             "installed Linux task-bound integer verdict failed")
+        print(tested_078.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

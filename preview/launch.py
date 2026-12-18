@@ -25,6 +25,8 @@ import sys
 
 root = Path(sys.argv[1])
 action = sys.argv[2]
+bound_integer = action == "integer-data-review" and sys.argv[3:4] in (
+    ["--binding-preview"], ["--bound-evaluate"])
 launcher = "preview/launch.py"
 package = "distillflow"
 init = "distillflow/__init__.py"
@@ -129,6 +131,18 @@ try:
     if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
+    if bound_integer:
+        import os
+        if os.name == "nt":
+            helper_spec = spec_from_file_location("_df_task_bound_integer_verified", root / launcher)
+            if helper_spec is None or helper_spec.loader is None:
+                raise ValueError("launcher location")
+            helper = module_from_spec(helper_spec)
+            helper_spec.loader.exec_module(helper)
+            if not helper._ordinary_windows_token():
+                raise ValueError("ordinary Windows token required")
+        elif not sys.platform.startswith("linux") or os.geteuid() == 0:
+            raise ValueError("non-root Linux runtime required")
     if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
         helper_spec = spec_from_file_location("_df_task_preview_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
@@ -156,7 +170,10 @@ except (OSError, ValueError, TypeError, AttributeError):
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
     elif action == "integer-data-review":
-        print('{"status":"HOLD","reason":"INTEGER_DATA_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+        reason = ("TASK_BOUND_INTEGER_REVIEW_UNAVAILABLE" if bound_integer
+                  else "INTEGER_DATA_REVIEW_UNAVAILABLE")
+        print('{"status":"HOLD","reason":"' + reason
+              + '","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "workspace" and sys.argv[3:4] == ["--review-integer-proposal"]:
         print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
     elif action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
@@ -775,8 +792,13 @@ def _selected_input_launch(raw):
 
 
 def _task_intent_review_launch(raw):
+    integer = raw[0] == "integer-data-review"
+    bound = integer and raw[1:2] in (["--binding-preview"], ["--bound-evaluate"])
     try:
-        lengths = (13,) if raw[0] == "integer-data-review" else (9, 11, 13)
+        if bound:
+            lengths = (12,) if raw[1] == "--binding-preview" else (20,)
+        else:
+            lengths = (13,) if integer else (9, 11, 13)
         if (len(raw) not in lengths or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -787,7 +809,8 @@ def _task_intent_review_launch(raw):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
             cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, KeyboardInterrupt):
-        reason = ("INTEGER_DATA_REVIEW_UNAVAILABLE" if raw[0] == "integer-data-review"
+        reason = ("TASK_BOUND_INTEGER_REVIEW_UNAVAILABLE" if bound
+                  else "INTEGER_DATA_REVIEW_UNAVAILABLE" if integer
                   else "TASK_INTENT_REVIEW_UNAVAILABLE")
         print('{"status":"HOLD","reason":"' + reason
               + '","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')

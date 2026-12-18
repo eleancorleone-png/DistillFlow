@@ -489,3 +489,19 @@ Append `--unsent-request` after the private work directory option to validate a 
 
 
 For a fixed two-turn example, run `task-reference-prepare --pair --workdir ABSOLUTE_DIRECTORY`. This reuses one local catalogue for two different public inputs; each turn requires its own exact current confirmation. Both packets are UNSENT. If the second turn stops, the first completed packet remains valid as an offline result; no authorization carries forward.
+
+### Windows/Linux：把已选任务绑定到一组公开合成整数用例
+
+仅用 Windows 普通用户或 Linux 非 root，选择安装区、项目目录之外的公开合成本地文件。先取得任务原文、基线、单表达式提案和 `DF-INTEGER-REVIEW/1` 用例策略的独立 SHA-256。下面的文件变量为绝对路径，摘要变量为 64 位小写十六进制值。Windows 可用 `py -3 -I -B -S "$Bundle\preview\launch.py"` 替换每条命令的启动前缀。
+
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" integer-data-review --binding-preview --task-file "$TaskFile" --task-sha256 "$TaskSHA256" --baseline-sha256 "$BaselineSHA256" --proposal-sha256 "$ProposalSHA256" --policy-sha256 "$PolicySHA256"
+```
+
+在受控位置另行记下 `BINDING_PREVIEW` 的 `binding_sha256` 为 `$RetainedBindingSHA256`。预览不接受三份验证材料的路径，不读取它们、不求值，也不输出任务原文。评估时保留原任务和各角色摘要，再指定三份验证材料：
+
+```sh
+python3 -I -B -S "$Bundle/preview/launch.py" integer-data-review --bound-evaluate --task-file "$TaskFile" --task-sha256 "$TaskSHA256" --baseline-sha256 "$BaselineSHA256" --proposal-sha256 "$ProposalSHA256" --policy-sha256 "$PolicySHA256" --expected-binding-sha256 "$RetainedBindingSHA256" --baseline "$BaselineFile" --proposal "$ProposalFile" --policy "$PolicyFile"
+```
+
+改动任务或任一角色摘要都不能沿用旧绑定。退出 0 表示候选匹配这组用例，3 表示实际比较后不匹配，2 表示拒绝或需要澄清。结果不是任务语义符合、用例覆盖、批准或正式验收的证明；此模式不发送请求、不执行源码、不写文件。

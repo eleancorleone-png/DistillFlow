@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.67.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.68.0"
 
 
 def need(ok, code):
@@ -654,6 +654,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and result_077["bundle_sha256"] == pin,
              "INSTALLED_W09_HANDOFF_RESULT_READBACK_077_BINDING")
         evidence["handoff_result_readback_077"] = result_077
+    witness_078 = inputs / "tools" / "task-bound-078" / "check_personal_cloud_task_bound_integer_verdict_078.py"
+    if witness_078.is_file():
+        evidence["phase"] = "installed-task-bound-integer-verdict-078"
+        tested_078 = python(witness_078, installed, scratch, cwd=scratch)
+        result_078 = reply(tested_078, "INSTALLED_TASK_BOUND_INTEGER_VERDICT_078", "INSTALLED_TASK_BOUND_INTEGER_VERDICT_PASS_078")
+        need(not tested_078.stderr and result_078["real_cases"] == 2
+             and result_078["match_exit"] == 0 and result_078["mismatch_exit"] == 3
+             and result_078["zero_verifier_boundary"], "INSTALLED_TASK_BOUND_INTEGER_VERDICT_078_OUTPUT")
+        evidence["task_bound_integer_verdict_078"] = result_078
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",
