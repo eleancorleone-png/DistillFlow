@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078",
-  "status": "INSTALLED_TASK_BOUND_INTEGER_VERDICT_VERIFIED",
+  "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
+  "status": "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078",
-    "status": "INSTALLED_TASK_BOUND_INTEGER_VERDICT_VERIFIED",
-    "product_commit": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
-    "receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
-    "scope": "Installed W06 pinned task native UNSENT to existing read-only W11 ordered integer verdict and prior explicit binding; same-goal replacements and repinned policy drift refused before validation file reads; no task semantics, authority, persistence or execution extension.",
+    "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
+    "status": "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_VERIFIED",
+    "product_commit": "acc0b1d8863f2d5b3549eb5378e4f5cd46de1810",
+    "receipt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
+    "scope": "Explicit local selected task+one inert reference capsule and fresh revalidation after both selected paths removed; exact full-wire and separate task/reference pins; native 060 UNSENT bytes, no new trust/writes/effects.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -36,14 +36,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079 已独立定稿，按现行授权直接开工；不改正式授权。",
+  "recommended_next": "079 已固定归档；沿 V1 实际使用链继续，维持原授权与正式验收。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,17 +407,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/continuation-receipt.json",
-    "product_base": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
-    "tool_branch": "work/w06-w09-installed-selected-reference-draft-handoff-079",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "Explicit local selected task+inert reference draft across process using entire capsule and separate role pins, same native 060 UNSENT. No product writes, new authority, transmission or provenance."
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -431,17 +421,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/continuation-receipt.json",
-    "product_base": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
-    "tool_branch": "work/w06-w09-installed-selected-reference-draft-handoff-079",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "Explicit local selected task+inert reference draft across process using entire capsule and separate role pins, same native 060 UNSENT. No product writes, new authority, transmission or provenance."
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -1838,6 +1818,37 @@
     "receipt": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-CONFIRMED-HANDOFF-RESULT-READBACK-077/integration-receipt.json",
     "scope": "Explicit optional terminal result for original fixed-public W06→current-confirmed zero-unit W09 fixture; fresh exact-file and independently expected claim pins; read-only content MATCH, provenance UNVERIFIED. No replay/real scope/authority restoration.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75"
+  },
+  "historical_current_before_selected_reference_draft_handoff_079": {
+    "task_id": "DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078",
+    "status": "INSTALLED_TASK_BOUND_INTEGER_VERDICT_VERIFIED",
+    "product_commit": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
+    "receipt": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W11-INSTALLED-TASK-BOUND-INTEGER-VERDICT-078/integration-receipt.json",
+    "scope": "Installed W06 pinned task native UNSENT to existing read-only W11 ordered integer verdict and prior explicit binding; same-goal replacements and repinned policy drift refused before validation file reads; no task semantics, authority, persistence or execution extension.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",

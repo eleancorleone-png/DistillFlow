@@ -1,0 +1,126 @@
+{
+  "task_id": "DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079",
+  "status": "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_VERIFIED",
+  "product_commit": "acc0b1d8863f2d5b3549eb5378e4f5cd46de1810",
+  "receipt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/integration-receipt.json",
+  "scope": "Explicit local selected task+one inert reference capsule and fresh revalidation after both selected paths removed; exact full-wire and separate task/reference pins; native 060 UNSENT bytes, no new trust/writes/effects.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "product_base": "ae8c28fc7bd616b9a53eb073367e84ca322b61f8",
+  "preflight_C": "0d961a8e63ecdca533c023eda64abb51bf6af8e7",
+  "package": {
+    "version": "0.69.0",
+    "bytes": 1051390,
+    "files": 87,
+    "sha256": "e75cfbc8834f279e1d1e48860cd0f59ff04299b3cdc878d21799f5793e9ce3b6"
+  },
+  "workflow": {
+    "id": 50397735617,
+    "attempt": 1,
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50397735617",
+    "jobs": [
+      {
+        "id": 155491944069,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155491944390,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155491944426,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155492647936,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155495424338,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_regression": {
+    "windows": {
+      "passed": 730
+    },
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "platforms": {
+    "windows": {
+      "caller_fixture_unchanged": true,
+      "equal_content_distinct_files": true,
+      "exact_role_limits_exercised": true,
+      "inert_role": true,
+      "install_record_unchanged": true,
+      "native_byte_and_exit_parity": true,
+      "native_stdout_eol": "0d0a",
+      "originals_removed": true,
+      "producer_zero_reference_access": true,
+      "receiver_no_reference_decode_or_emit": true,
+      "refusal_count": 15,
+      "status": "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079"
+    },
+    "linux": {
+      "caller_fixture_unchanged": true,
+      "equal_content_distinct_files": true,
+      "exact_role_limits_exercised": true,
+      "inert_role": true,
+      "install_record_unchanged": true,
+      "native_byte_and_exit_parity": true,
+      "native_stdout_eol": "0a",
+      "originals_removed": true,
+      "producer_zero_reference_access": true,
+      "receiver_no_reference_decode_or_emit": true,
+      "refusal_count": 15,
+      "status": "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079"
+    }
+  },
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "B": false,
+    "reviewer_model_verified": false
+  },
+  "owner_machine": "not_run"
+}
