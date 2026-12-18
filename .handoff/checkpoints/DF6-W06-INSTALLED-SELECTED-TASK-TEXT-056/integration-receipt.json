@@ -1,0 +1,104 @@
+{
+  "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
+  "status": "INSTALLED_SELECTED_LOCAL_TASK_TEXT_VERIFIED",
+  "product_commit": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
+  "receipt": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json",
+  "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w06-installed-selected-task-text-056",
+  "product_base": "55ffef803b64c889079d28117591a4e0173e150c",
+  "reviewed_execution_prompt": "e770b0c72c6556a381ff3620f5e2bf74fbb5bace",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.48.0",
+    "sha256": "3b7ac40cb7b3938387a26dd0645c92a6e0d23526505df724ad9342d60f6095df",
+    "bytes": 954064,
+    "files": 84,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50188515021,
+    "success_attempt": 1,
+    "windows_install": 154781249555,
+    "linux_install": 154779457786,
+    "windows_regression": {
+      "job": 154779458015,
+      "pass": 686
+    },
+    "linux_regression": {
+      "job": 154779458133,
+      "pass": 533,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154788833853,
+    "prior_sentinels": "032 Firefox and 043–055 on same candidate",
+    "baseline": {
+      "commit": "55ffef803b64c889079d28117591a4e0173e150c",
+      "installed_and_new_verb_absent_on_both": true
+    },
+    "independent_public_documents": 2,
+    "accepted_input_revisions": 3,
+    "clarification_cases": 3,
+    "holds_windows": 24,
+    "holds_linux": 25,
+    "shared_output_digest_count": 3,
+    "os_wide_telemetry": false,
+    "model_send": false,
+    "retained_failures": [
+      {
+        "run": 50169999766,
+        "what": "Introduced 055 argument forwarding regression; fixed 49e2a65."
+      },
+      {
+        "run": 50170482330,
+        "what": "Known good old install's native doctor output compared to wrong wrapper status."
+      },
+      {
+        "run": 50170991024,
+        "what": "Redacted diagnostic confirms TEXT_056_BASELINE_DOCTOR."
+      },
+      {
+        "run": 50171108738,
+        "what": "Linux 056 installed passed; Windows old comparison installer lacked standard-profile context, fixed only witness in final product commit."
+      }
+    ]
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      7,
+      9,
+      8,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS bounded installed local text / WATCH integration churn",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
