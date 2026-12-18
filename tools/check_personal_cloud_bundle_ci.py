@@ -214,8 +214,12 @@ def linux_proof(root):
              "installed Linux selected reference draft handoff failed")
         print(tested_079.stdout, end="")
     if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w09-installed-review-selected-reference-draft-080":
-        tested_080 = run_python(TOOLS / "check_personal_cloud_review_selected_reference_draft_080.py", (installed, root),
-                                cwd=cwd, isolated=True, capture=True, timeout=120)
+        try:
+            tested_080 = run_python(TOOLS / "check_personal_cloud_review_selected_reference_draft_080.py", (installed, root),
+                                    cwd=cwd, isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            # Fixed public synthetic witness only. Preserve its exact failing assertion in CI.
+            raise RuntimeError(f"080 installed witness failed: {exc.stderr[-4000:]}") from exc
         result_080 = json.loads(tested_080.stdout)
         need(not tested_080.stderr and result_080["status"] == "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_PASS_080" and result_080["native_byte_and_exit_parity"] is True
              and result_080["native_stdout_eol"] == "0a" and result_080["originals_removed"] is True
