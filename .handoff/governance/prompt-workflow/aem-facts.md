@@ -1,9 +1,9 @@
-> DF-AEM 发布：覆盖 `a889051bad833417a9558e80efa40d18a2ccdbe7`；工具 `6f597877308498224ffb74e97264086f1e2ec2f5`。 [发布记录](https://github.com/eleancorleone-png/DistillFlow/commits/dev-handoff/.handoff/governance/prompt-workflow/aem-facts-meta.json) · [当前分支](https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff)。
+> DF-AEM 发布：覆盖 `8fc6241e7748c7331881a48e0312417caa7f5a81`；工具 `6f597877308498224ffb74e97264086f1e2ec2f5`。 [发布记录](https://github.com/eleancorleone-png/DistillFlow/commits/dev-handoff/.handoff/governance/prompt-workflow/aem-facts-meta.json) · [当前分支](https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff)。
 > 静态包仅覆盖所示提交；核实更新与失败后再用于当前判断。
 
 # DF-AEM-002 · 工程事实包
 
-- 固定事实截面：[a889051bad833417a9558e80efa40d18a2ccdbe7](https://github.com/eleancorleone-png/DistillFlow/commit/a889051bad833417a9558e80efa40d18a2ccdbe7)
+- 固定事实截面：[8fc6241e7748c7331881a48e0312417caa7f5a81](https://github.com/eleancorleone-png/DistillFlow/commit/8fc6241e7748c7331881a48e0312417caa7f5a81)
 - 新鲜度：fixed_historical_or_explicit；增量：compared；阶段：independent_first
 - 这是证据，不是建议或运行授权。用作当前材料前核对 dev-handoff 的 STATE/NEXT_TASK。
 
@@ -11,10 +11,10 @@
 
 ```json
 {
-  "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
-  "status": "INSTALLED_SELECTED_LOCAL_TASK_TEXT_VERIFIED",
+  "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+  "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
   "formal_W07_acceptance_delta": 0,
-  "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status."
+  "scope": "Local pinned baseline 056 native UNSENT packet, original and revision: compare explicit W06 requirements and four recognized literal kinds by role/count and original ranges; no semantic equivalence, actual execution, project state or formal qualification."
 }
 ```
 
@@ -23,106 +23,90 @@
 
 ```json
 {
-  "task_id": "DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056",
-  "status": "INSTALLED_SELECTED_LOCAL_TASK_TEXT_VERIFIED",
+  "task_id": "DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057",
+  "status": "INSTALLED_PINNED_TASK_INTENT_CHANGE_REVIEW_VERIFIED",
   "formal_acceptance_delta": 0,
   "formal_W07_acceptance_delta": 0,
-  "scope": "Explicit one bounded local UTF-8 file and independent pin produces W06 structured or verbatim UNSENT input without a product text allowlist; no actual dispatch, project access, general semantic detection or formal status.",
+  "scope": "Local pinned baseline 056 native UNSENT packet, original and revision: compare explicit W06 requirements and four recognized literal kinds by role/count and original ranges; no semantic equivalence, actual execution, project state or formal qualification.",
   "validation": {
-    "run": 50188515021,
+    "run": 50194980785,
     "success_attempt": 1,
-    "windows_install": 154781249555,
-    "linux_install": 154779457786,
+    "windows_install": 154803360816,
+    "linux_install": 154801555214,
     "windows_regression": {
-      "job": 154779458015,
-      "pass": 686
+      "job": 154801554967,
+      "pass": 692
     },
     "linux_regression": {
-      "job": 154779458133,
-      "pass": 533,
+      "job": 154801554695,
+      "pass": 539,
       "platform_skipped": 153
     },
-    "linux_legacy_result": 154788833853,
-    "prior_sentinels": "032 Firefox and 043–055 on same candidate",
+    "linux_legacy_result": 154810728782,
     "baseline": {
-      "commit": "55ffef803b64c889079d28117591a4e0173e150c",
-      "installed_and_new_verb_absent_on_both": true
+      "commit": "784b00bba95d66c7ca958c56e2aa10d43984b0a2",
+      "real_installed_056_producer_both_hosts": true,
+      "review_verb_absent": true
     },
-    "independent_public_documents": 2,
-    "accepted_input_revisions": 3,
-    "clarification_cases": 3,
-    "holds_windows": 24,
-    "holds_linux": 25,
-    "shared_output_digest_count": 3,
+    "comparison_rejections_per_host": 11,
+    "shared_normalized_review_sha256": "4736cf6b74b7f21cdd38fb791cfefcb07e582b4d4979f50dbd2bd770ea856407",
     "os_wide_telemetry": false,
     "model_send": false,
-    "retained_failures": [
-      {
-        "run": 50169999766,
-        "what": "Introduced 055 argument forwarding regression; fixed 49e2a65."
-      },
-      {
-        "run": 50170482330,
-        "what": "Known good old install's native doctor output compared to wrong wrapper status."
-      },
-      {
-        "run": 50170991024,
-        "what": "Redacted diagnostic confirms TEXT_056_BASELINE_DOCTOR."
-      },
-      {
-        "run": 50171108738,
-        "what": "Linux 056 installed passed; Windows old comparison installer lacked standard-profile context, fixed only witness in final product commit."
-      }
-    ]
+    "retained_first": {
+      "run": 50192252200,
+      "linux_legacy_result": 154801270284,
+      "conclusion": "skipped",
+      "reason": "positive exact branch was omitted; both product lanes and regressions passed; fixed allowlist only"
+    }
   }
 }
 ```
-- [DF-AEM-002-R1](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002-R1/integration-receipt.json) · IMPLEMENTATION_AND_FIXED_EVIDENCE_VERIFIED_PHONE_PUBLICATION_PENDING_AT_THIS_CUT (delta_receipt)
-- [DF-AEM-002-R2](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002-R2/integration-receipt.json) · IMPLEMENTED_AND_INDEPENDENTLY_VERIFIED_AT_FIXED_SOURCE_PHONE_PUBLICATION_PENDING_AT_THIS_CUT (delta_receipt)
-- [DF-AEM-002](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002/integration-receipt.json) · INTEGRATED_FIXED_READBACK_VERIFIED (delta_receipt)
-- [DF6-PERSONAL-CLOUD-INSTALLABLE-001](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-PERSONAL-CLOUD-INSTALLABLE-001/integration-receipt.json) · 见原文 (delta_receipt)
-- [DF6-V1-CLOUD-EDIT-TRANSACTION-003](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/integration-receipt.json) · CLOUD_INSTALLED_SYNTHETIC_EDIT_TRANSACTION_VERIFIED_NOT_FORMAL (delta_receipt)
-- [DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json) · INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED (delta_receipt)
-- [DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057/integration-receipt.json) · SDK_OPT_IN_PROTECTED_PATH_LAB_VERIFIED_NATIVE_ADMISSION_HOLD (delta_receipt)
-- [DF6-W07-V1-CLOUD-INTEGRATION-002](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json) · CLOUD_INSTALLABLE_INTEGRATED_PREVIEW_VERIFIED_NOT_FORMAL_V1 (delta_receipt)
-- [DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json) · INSTALLED_W13_VERIFIED_OUTCOME_SHADOW_COMPARISON_VERIFIED (delta_receipt)
+- [DF-AEM-002-R1](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002-R1/integration-receipt.json) · IMPLEMENTATION_AND_FIXED_EVIDENCE_VERIFIED_PHONE_PUBLICATION_PENDING_AT_THIS_CUT (delta_receipt)
+- [DF-AEM-002-R2](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002-R2/integration-receipt.json) · IMPLEMENTED_AND_INDEPENDENTLY_VERIFIED_AT_FIXED_SOURCE_PHONE_PUBLICATION_PENDING_AT_THIS_CUT (delta_receipt)
+- [DF-AEM-002](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002/integration-receipt.json) · INTEGRATED_FIXED_READBACK_VERIFIED (delta_receipt)
+- [DF6-PERSONAL-CLOUD-INSTALLABLE-001](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-PERSONAL-CLOUD-INSTALLABLE-001/integration-receipt.json) · 见原文 (delta_receipt)
+- [DF6-V1-CLOUD-EDIT-TRANSACTION-003](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/integration-receipt.json) · CLOUD_INSTALLED_SYNTHETIC_EDIT_TRANSACTION_VERIFIED_NOT_FORMAL (delta_receipt)
+- [DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json) · INSTALLED_FIXED_NATIVE_UNSENT_REFERENCE_REQUEST_VERIFIED (delta_receipt)
+- [DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057/integration-receipt.json) · SDK_OPT_IN_PROTECTED_PATH_LAB_VERIFIED_NATIVE_ADMISSION_HOLD (delta_receipt)
+- [DF6-W07-V1-CLOUD-INTEGRATION-002](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json) · CLOUD_INSTALLABLE_INTEGRATED_PREVIEW_VERIFIED_NOT_FORMAL_V1 (delta_receipt)
+- [DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json) · INSTALLED_W13_VERIFIED_OUTCOME_SHADOW_COMPARISON_VERIFIED (delta_receipt)
 
 ## 工程评价依据（回执摘录）
 
 以下为固定截面内的归档自述，非本次独立复验或授权。缺项未核实，不按零推算。历史回执按当时范围解读，不覆盖后续合法决议；同轮不同回执分列。
-- current · a889051bad833417a9558e80efa40d18a2ccdbe7:.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json · SHA-256 d8f6189228c9af29dea971dfd83bf7a52cde6f734cba582b7c0b0d820f9ec174 · archive_report_not_independent_verification
+- current · 8fc6241e7748c7331881a48e0312417caa7f5a81:.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json · SHA-256 ee1ae04b0ad96b281439c0835b47edd327f5524bdeecb57fa376046959cf47c5 · archive_report_not_independent_verification
 
 ## 待对账（发布覆盖不等于完成对账）
 
-- [DF-AEM-002](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002/integration-receipt.json) · SHA-256 5cebb3c8e23356de0d60e57d3586dd3718a1faadb898a4a1decda07ff44218b8
-- [DF-AEM-002-R1](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002-R1/integration-receipt.json) · SHA-256 9c2da6acbaf966f163da2e5b27d0efbd695b09bfa42bdd8c1cb966349a3a7098
-- [DF-AEM-002-R2](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002-R2/integration-receipt.json) · SHA-256 44de88a638aa0dff8e83e3ac82d3cd634a3061a58a612ff1334f15202f577a06
-- [DF-AEM-002-R2.1](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF-AEM-002-R2.1/integration-receipt.json) · SHA-256 549c9c8f3c6687428f16c81fcf9bfee2f7b9a41ba4ef9da235adbe7e722cc839
-- [DF6-PERSONAL-CLOUD-INSTALLABLE-001](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-PERSONAL-CLOUD-INSTALLABLE-001/integration-receipt.json) · SHA-256 ebb94d9e056b347ee97edd5f548ff6b9140c5eb6ae8f68b02b182c2e5630573c
-- [DF6-V1-CLOUD-EDIT-TRANSACTION-003](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/integration-receipt.json) · SHA-256 ba5eb94d6e455a552ce802dcbb3358b568f1f33585bd725eeb2bb9ae58912cf7
-- [DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json) · SHA-256 b3e0a1a5ce16e284667ced581e4d32ba8da33fdd06c689e97f3594c107b68f80
-- [DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057/integration-receipt.json) · SHA-256 46a931398addfe12512dd3add55e58ca0fbdf6ea29f0184389a909ae0077821a
-- [DF6-W07-V1-CLOUD-INTEGRATION-002](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json) · SHA-256 6d53774fbf15ced8dd7bce7213916bdad70d5867b04a46bd5530ab3075b770b6
-- [DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json) · SHA-256 d440ad7e6096dbb7e988269bbc0e90b51583aa5ae01c31b7422470b9b1e538f2
+- [DF-AEM-002](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002/integration-receipt.json) · SHA-256 5cebb3c8e23356de0d60e57d3586dd3718a1faadb898a4a1decda07ff44218b8
+- [DF-AEM-002-R1](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002-R1/integration-receipt.json) · SHA-256 9c2da6acbaf966f163da2e5b27d0efbd695b09bfa42bdd8c1cb966349a3a7098
+- [DF-AEM-002-R2](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002-R2/integration-receipt.json) · SHA-256 44de88a638aa0dff8e83e3ac82d3cd634a3061a58a612ff1334f15202f577a06
+- [DF-AEM-002-R2.1](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF-AEM-002-R2.1/integration-receipt.json) · SHA-256 549c9c8f3c6687428f16c81fcf9bfee2f7b9a41ba4ef9da235adbe7e722cc839
+- [DF6-PERSONAL-CLOUD-INSTALLABLE-001](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-PERSONAL-CLOUD-INSTALLABLE-001/integration-receipt.json) · SHA-256 ebb94d9e056b347ee97edd5f548ff6b9140c5eb6ae8f68b02b182c2e5630573c
+- [DF6-V1-CLOUD-EDIT-TRANSACTION-003](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-V1-CLOUD-EDIT-TRANSACTION-003/integration-receipt.json) · SHA-256 ba5eb94d6e455a552ce802dcbb3358b568f1f33585bd725eeb2bb9ae58912cf7
+- [DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W06-W10-INSTALLED-REFERENCE-REQUEST-DRYRUN-052/integration-receipt.json) · SHA-256 b3e0a1a5ce16e284667ced581e4d32ba8da33fdd06c689e97f3594c107b68f80
+- [DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W07-PERSONAL-PROTECTED-INTEGRATION-057/integration-receipt.json) · SHA-256 46a931398addfe12512dd3add55e58ca0fbdf6ea29f0184389a909ae0077821a
+- [DF6-W07-V1-CLOUD-INTEGRATION-002](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json) · SHA-256 6d53774fbf15ced8dd7bce7213916bdad70d5867b04a46bd5530ab3075b770b6
+- [DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W13-INSTALLED-VERIFIED-OUTCOME-SHADOW-COMPARISON-040/integration-receipt.json) · SHA-256 d440ad7e6096dbb7e988269bbc0e90b51583aa5ae01c31b7422470b9b1e538f2
 
 ## 增量（最多展示二十条；JSON 保留采集结果）
 
 - modified: `.handoff/NEXT_TASK.json`
 - modified: `.handoff/STATE.json`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/README.md`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/continuation-receipt.json`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/execution-prompt.md`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/independent-review.md`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/next-execution-prompt.md`
-- added: `.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/test-logs.md`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/README.md`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/continuation-receipt.json`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/execution-prompt.md`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/independent-review.md`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/next-execution-prompt.md`
+- added: `.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/test-logs.md`
 - modified: `.handoff/governance/prompt-workflow/aem-facts-meta.json`
 - modified: `.handoff/governance/prompt-workflow/aem-facts.json`
 - modified: `.handoff/governance/prompt-workflow/aem-facts.md`
 
 ## 工程候选
 
-- [784b00bb](https://github.com/eleancorleone-png/DistillFlow/commit/784b00bba95d66c7ca958c56e2aa10d43984b0a2) · product · object_verified
+- [1b407df1](https://github.com/eleancorleone-png/DistillFlow/commit/1b407df154befd706499acc8ff149ec5497116b3) · product · object_verified
 
 ## 治理引用核验
 
@@ -180,10 +164,10 @@
 
 ## 来源清单（原文按需展开）
 
-- [.handoff/AGENTS.md](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/AGENTS.md) · a889051b · fetched
-- [.handoff/NEXT_TASK.json](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/NEXT_TASK.json) · a889051b · fetched
-- [.handoff/STATE.json](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/STATE.json) · a889051b · fetched
-- [.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json](https://github.com/eleancorleone-png/DistillFlow/blob/a889051bad833417a9558e80efa40d18a2ccdbe7/.handoff/checkpoints/DF6-W06-INSTALLED-SELECTED-TASK-TEXT-056/integration-receipt.json) · a889051b · fetched
+- [.handoff/AGENTS.md](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/AGENTS.md) · 8fc6241e · fetched
+- [.handoff/NEXT_TASK.json](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/NEXT_TASK.json) · 8fc6241e · fetched
+- [.handoff/STATE.json](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/STATE.json) · 8fc6241e · fetched
+- [.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json](https://github.com/eleancorleone-png/DistillFlow/blob/8fc6241e7748c7331881a48e0312417caa7f5a81/.handoff/checkpoints/DF6-W06-INSTALLED-TASK-INTENT-CHANGE-REVIEW-057/integration-receipt.json) · 8fc6241e · fetched
 
 手机阅读版展示 4/32 条来源。完整来源与哈希见统一入口发布的机器包或本工具 JSON 输出。
 
