@@ -122,7 +122,7 @@ def verify_source():
         remaining -= len(data)
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
 except (OSError, ValueError, TypeError):
@@ -139,6 +139,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"TASK_INTENT_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "task-intent-review":
         print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+    elif action == "integer-data-review":
+        print('{"status":"HOLD","reason":"INTEGER_DATA_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "handoff-restage":
         print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
@@ -204,6 +206,10 @@ elif action == "task-intent-prepare":
 elif action == "task-intent-review":
     from distillflow import task_intent_review as selected
     expected = "distillflow/task_intent_review.py"
+    args = sys.argv[3:]
+elif action == "integer-data-review":
+    from distillflow import selected_integer_review as selected
+    expected = "distillflow/selected_integer_review.py"
     args = sys.argv[3:]
 elif action == "task-reference-prepare":
     from distillflow import workspace_research as selected
@@ -312,7 +318,7 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
-if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review"):
+if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
 # An existing directory never stands in for fresh execution.
@@ -738,7 +744,8 @@ def _selected_input_launch(raw):
 
 def _task_intent_review_launch(raw):
     try:
-        if (len(raw) not in (9, 13) or sys.version_info < (3, 11)
+        lengths = (13,) if raw[0] == "integer-data-review" else (9, 13)
+        if (len(raw) not in lengths or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
             raise ValueError("task intent review arguments")
@@ -748,7 +755,10 @@ def _task_intent_review_launch(raw):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
             cwd=root, stdin=subprocess.DEVNULL, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, KeyboardInterrupt):
-        print('{"status":"HOLD","reason":"TASK_INTENT_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
+        reason = ("INTEGER_DATA_REVIEW_UNAVAILABLE" if raw[0] == "integer-data-review"
+                  else "TASK_INTENT_REVIEW_UNAVAILABLE")
+        print('{"status":"HOLD","reason":"' + reason
+              + '","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
         return 2
 
 
@@ -800,7 +810,7 @@ def main(argv=None):
         return _reference_launch(raw)
     if raw and raw[0] in ("handoff-continue-prepare", "task-intent-prepare"):
         return _selected_input_launch(raw)
-    if raw[:1] == ["task-intent-review"] and raw != ["task-intent-review", "--help"]:
+    if raw and raw[0] in ("task-intent-review", "integer-data-review") and raw[1:] != ["--help"]:
         return _task_intent_review_launch(raw)
     if raw[:1] == ["handoff-restage"]:
         return _restage_launch(raw)
@@ -938,6 +948,16 @@ def main(argv=None):
     for field in ("baseline-packet", "baseline-source", "draft-capsule", "revised-source"):
         intent_review.add_argument("--" + field, required=field == "revised-source", type=_absolute_path)
         intent_review.add_argument("--" + field + "-sha256", required=field == "revised-source", type=_pin)
+    integer_review = verbs.add_parser(
+        "integer-data-review", allow_abbrev=False,
+        help="compare two explicit read-only integer function texts as data",
+        epilog="Select three distinct local files and independent SHA-256 values. "
+               "Policy schema: DF-INTEGER-REVIEW/1. Exit 0: all candidate cases match; "
+               "3: completed comparison with candidate mismatch; 2: unavailable. "
+               "No source execution, application, authorization or formal qualification.")
+    for field in ("baseline", "candidate", "policy"):
+        integer_review.add_argument("--" + field, required=True, type=_absolute_path)
+        integer_review.add_argument("--" + field + "-sha256", required=True, type=_pin)
     copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):

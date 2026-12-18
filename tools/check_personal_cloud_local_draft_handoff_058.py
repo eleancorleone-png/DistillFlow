@@ -174,14 +174,15 @@ def verify(installed, scratch, archive, installer):
                           **FLAGS), sort_keys=True))
 
 
-def check_relay_guard():
+def check_relay_guard(ref):
     """Evaluate the exact checked-in relay predicates for the 058 ref only."""
     import re
 
     root = Path(__file__).resolve().parent.parent
     workflow = (root / ".github" / "workflows" / "v1-cloud-integration.yml").read_text(encoding="utf-8")
     ps = (root / "tools" / "test_personal_cloud_standard_user.ps1").read_text(encoding="utf-8")
-    ref = "refs/heads/work/w09-installed-local-draft-handoff-058"
+    need(ref in ("refs/heads/work/w09-installed-local-draft-handoff-058",
+                 "refs/heads/work/w11-installed-selected-integer-data-review-059"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):
@@ -229,7 +230,8 @@ def check_relay_guard():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--check-relay-guard"]:
-        check_relay_guard()
+    if len(sys.argv) in (2, 3) and sys.argv[1] == "--check-relay-guard":
+        check_relay_guard(sys.argv[2] if len(sys.argv) == 3 else
+                          "refs/heads/work/w09-installed-local-draft-handoff-058")
     else:
         verify(*map(lambda opt: Path(opt).resolve(), sys.argv[1:]))
