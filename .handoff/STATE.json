@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_DATA_COMPARISON",
+    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/continuation-receipt.json",
+    "product_base": "549ef1cf8a92bb7ed810afd58de06520bbff0a71",
+    "tool_branch": "work/w11-installed-selected-integer-data-review-059",
+    "scope": "Choose two pinned source texts and a pinned small ordered policy, interpreted only as positive integer AST data; per-case match/mismatch, incomplete HOLD, no source execution, apply, evidence qualification or authorization. 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

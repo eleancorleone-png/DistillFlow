@@ -42,7 +42,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "058 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
+  "recommended_next": "059 已独立冷复审：选定两份纯整数文本和一份用例表，逐项审阅结果；041/053 均保留。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,7 +430,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_DATA_COMPARISON",
+    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/continuation-receipt.json",
+    "product_base": "549ef1cf8a92bb7ed810afd58de06520bbff0a71",
+    "tool_branch": "work/w11-installed-selected-integer-data-review-059",
+    "scope": "Choose two pinned source texts and a pinned small ordered policy, interpreted only as positive integer AST data; per-case match/mismatch, incomplete HOLD, no source execution, apply, evidence qualification or authorization. 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",

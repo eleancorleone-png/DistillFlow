@@ -1,0 +1,17 @@
+{
+  "prior_task": "DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058",
+  "prior_archive": "3d8ee84e442f417d73a048760546206d47cb27d2",
+  "task_id": "DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_DATA_COMPARISON",
+  "execution_prompt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-DRAFT-HANDOFF-058/continuation-receipt.json",
+  "product_base": "549ef1cf8a92bb7ed810afd58de06520bbff0a71",
+  "tool_branch": "work/w11-installed-selected-integer-data-review-059",
+  "scope": "Choose two pinned source texts and a pinned small ordered policy, interpreted only as positive integer AST data; per-case match/mismatch, incomplete HOLD, no source execution, apply, evidence qualification or authorization. 041/053 remain held.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "independent_c_review": "# 059 §13.3 独立冷复审\n\nPASS_AFTER_REVISION，仅限本地选择的固定字节、选件纯整数数据对照，而非代码执行、独立外部运行观察、完整 FR-11 或正式 W11 资格。核对 058 工程归档 3d8ee84e442f417d73a048760546206d47cb27d2 的 STATE，以及固定产品 549ef1cf8a92bb7ed810afd58de06520bbff0a71 的 preview/launch.py、pure_integer_data.py、patch_transaction.py、patch_test_policy.py、workspace_half.py、proposal_scope_review.py、task_result_handoff.py。042 的 _prepare 仅生成 AST 数据、正向检查后将返回表达式交给 _evaluate；其整数额度是 1024 字节源、最多四个参数、64 节点、16 深度、16 运算及 64 位绝对值。043 通过 review_half_role 仅绑定固定半数样例，运行于另一闭环；038 仅结构审阅。旧通用策略模块中的 _WORKER 确实有 exec(compile(...))，不复用、不触达、不作为兜底；保持旧模块及资格原状。固定启动器未见等价选件入口，实际旧安装对照仍为验收条件。\n\n实质修订：不扩大 042 语法，显式区分 ast.parse 和编译执行代码对象；限制并钉住单一小 JSON 策略、严格类型和范围、拒绝含歧义的重复输入与重复键；策略摘要不是来源或用例正确性的证明，两臂必须用同一输入顺序。候选算出实际不匹配必须判失败，不能伪装通过；越界、除零和观测不齐是无可用结论，与完整不匹配区分。两平台真实安装，至少两对非预置正负算例和独立手算、负数 floor、非法节点/上下限，保证非复述摘要。延续 058 早期守卫和原有证据；不记录原文，不接真实数据、模型、派发、写盘、恢复或权限；不重新开启 041/053。未运行选件或改仓。",
+  "exact_reviewed_text": true
+}
