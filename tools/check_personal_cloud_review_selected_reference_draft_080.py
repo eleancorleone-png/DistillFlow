@@ -100,13 +100,13 @@ def verify(installed, scratch):
                 "--revised-source", source, "--revised-source-sha256", pin]
 
     def observe(args, code, output, label, *, path=cap, source=rev, ref_bytes=reference,
-                expect_capsule=True, decodes=()):
+                expect_capsule=True, expect_revision=True, decodes=()):
         obs, stdout = run(args, code, label + "_TRACE", trace={
             "paths": [[str(p), role] for p, role in [(task, "old-task"), (ref, "old-reference"),
                                                      (path, "capsule"), (source, "revision")]],
             "b64": [(b64(baseline), "task"), (b64(ref_bytes), "reference")],
         })
-        expected_reads = ["revision"] + (["capsule"] if expect_capsule else [])
+        expected_reads = (["revision"] if expect_revision else []) + (["capsule"] if expect_capsule else [])
         need(stdout == output and obs["reads"] == obs["opens"] == expected_reads
              and not {"old-task", "old-reference"}.intersection(obs["selected"])
              and obs["decodes"] == list(decodes), label + "_BOUNDARY")
@@ -149,7 +149,7 @@ def verify(installed, scratch):
         refusals[label] = obs["decodes"].count("reference")
         receipts[label] = digest(raw)
 
-    stop(adopt(args, ""), "EMPTY_REVIEW_PIN", expect_capsule=False)
+    stop(adopt(args, ""), "EMPTY_REVIEW_PIN", expect_capsule=False, expect_revision=False)
     stop(adopt(args, "0" * 64), "WRONG_REVIEW_PIN", decodes=("task",))
     _, old = run(review(source=alt, pin=digest(alternate)), 0, "OTHER_REVIEW")
     need(old != report, "SAME_GOAL_REPORT_DISTINCT")
