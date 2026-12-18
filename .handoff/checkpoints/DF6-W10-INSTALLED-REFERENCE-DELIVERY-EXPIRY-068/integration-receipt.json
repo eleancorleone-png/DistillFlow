@@ -1,0 +1,88 @@
+{
+  "task_id": "DF6-W10-INSTALLED-REFERENCE-DELIVERY-EXPIRY-068",
+  "status": "INSTALLED_REFERENCE_WITHHELD_AFTER_APPROVAL_EXPIRY_VERIFIED",
+  "product_commit": "0c383ff44a0fabbf604c5a8810e41e24d5d7ed85",
+  "receipt": "checkpoints/DF6-W10-INSTALLED-REFERENCE-DELIVERY-EXPIRY-068/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W10-INSTALLED-REFERENCE-DELIVERY-EXPIRY-068/integration-receipt.json",
+  "scope": "Installed fixed synthetic W10 task-reference-prepare suppresses final data when consumed approval expires before delivery; keeps prior lawful read and audit, without new authority.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w10-installed-reference-delivery-expiry-068",
+  "product_base": "b33886b43142f78423f45dd5cb04a72bd9cadaa6",
+  "reviewed_execution_prompt": "dbce49ca30e5df35266e9a0340847fa249843b4f",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.60.0",
+    "sha256": "8ec93e8785a6db76bb75e6227aa7aa68429b5dfadb3b4d316018af95c1b96988",
+    "bytes": 1005167,
+    "files": 87,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50265940333,
+    "success_attempt": 1,
+    "windows_install": 155038307480,
+    "linux_install": 155035859579,
+    "windows_regression": {
+      "job": 155035859980,
+      "pass": 728
+    },
+    "linux_regression": {
+      "job": 155035859977,
+      "pass": 575,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 155048347603,
+    "final_approval_expiry_068": {
+      "approval_audit_unchanged": true,
+      "approval_clock_checks": 1,
+      "broker_reads": 1,
+      "delivered": false,
+      "global_gate_reached": true,
+      "read_observation": "RECORDED"
+    },
+    "controlled_clock_only": true,
+    "real_expiry_qualification": false,
+    "legacy_064_actual_firefox": true,
+    "legacy_035_relay_bytes": 1799,
+    "new_packet_or_log_transfer": false,
+    "real_model": false
+  },
+  "retained_failed_attempts": [],
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0,
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS bounded installed local fixed synthetic reference delivery / CONTINUE",
+    "clause_B_triggered": false
+  }
+}
