@@ -14,7 +14,12 @@ _peer_spec = spec_from_file_location("_df079_witness", _peer_path)
 _peer = module_from_spec(_peer_spec)
 _peer_spec.loader.exec_module(_peer)
 CHILD_TRACE, ENTRY_TRACE, FLAGS, TRACE = (_peer.CHILD_TRACE, _peer.ENTRY_TRACE, _peer.FLAGS, _peer.TRACE)
-b64, digest, snapshot, wire = (_peer.b64, _peer.digest, _peer.snapshot, _peer.wire)
+b64, digest, snapshot = (_peer.b64, _peer.digest, _peer.snapshot)
+
+def wire(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8") + b"\n"
+
 
 PASS = "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_PASS_080"
 
