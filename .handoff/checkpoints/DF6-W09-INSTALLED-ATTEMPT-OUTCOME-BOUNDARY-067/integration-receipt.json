@@ -1,0 +1,89 @@
+{
+  "task_id": "DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067",
+  "status": "INSTALLED_HANDOFF_UNKNOWN_AFTER_ATTEMPT_VERIFIED",
+  "product_commit": "b33886b43142f78423f45dd5cb04a72bd9cadaa6",
+  "receipt": "checkpoints/DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067/integration-receipt.json",
+  "scope": "Installed default local fixed synthetic W09 attempts remain UNKNOWN if the post-attempt observation is unavailable; no effect assertion, retry, or new authority.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w09-installed-attempt-outcome-boundary-067",
+  "product_base": "66429a1a94b1c4367c5fb72b2d3bbd62ac5394e5",
+  "reviewed_execution_prompt": "9ff9552587b0e755e43b7735416e9dddf24ad38b",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.59.0",
+    "sha256": "e075ef2c6c3bcd780b4ff112138d70416ac343ba588d30e7d14fe17f479031e7",
+    "bytes": 1005194,
+    "files": 87,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50260913308,
+    "success_attempt": 1,
+    "windows_install": 155021032453,
+    "linux_install": 155019050805,
+    "windows_regression": {
+      "job": 155019051183,
+      "pass": 728
+    },
+    "linux_regression": {
+      "job": 155019051209,
+      "pass": 575,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 155030636574,
+    "post_attempt_result": "UNKNOWN",
+    "reason": "CONTINUATION_UNCONFIRMED",
+    "exit": 2,
+    "original_fixture_continuations_per_os": 1,
+    "actual_fixed_local_echo_evaluations_per_os": 1,
+    "postcall_observations_per_os": 1,
+    "retained_claim_result_stage_unchanged_after_observation": true,
+    "controlled_projection_only": true,
+    "actual_external_loss": false,
+    "release": false,
+    "early_no_call_unavailable_and_claim_no_replay_unchanged": true,
+    "legacy_064_actual_firefox": true,
+    "legacy_035_relay_bytes": 1799,
+    "new_packet_or_log_transfer": false,
+    "real_model": false
+  },
+  "retained_failed_attempts": [],
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS bounded installed terminal interpretation / CONTINUE",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
