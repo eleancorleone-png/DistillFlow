@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_FIXTURE_OCCURRENCE_READBACK",
+    "execution_prompt": "checkpoints/DF6-W13-W14-INSTALLED-PINNED-RESULT-KEEP-064/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W13-W14-INSTALLED-PINNED-RESULT-KEEP-064/continuation-receipt.json",
+    "product_base": "7c4b5fa5ced23a6d710d826f7c1707e1b0342988",
+    "tool_branch": "work/w11-w14-installed-fixture-occurrence-readback-065",
+    "scope": "Fixed public zero-unit W05 EchoFixture occurrence: read the four separately pinned original leaves after process expiry, verify with existing W04/W11/R40. No replay, network, model, external origin/custody/qualification, or new transfer.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
