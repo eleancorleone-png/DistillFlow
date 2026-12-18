@@ -323,7 +323,7 @@ SELECTOR_064 = "form[action='/retain-result'] input[name=nonce]"
 STATUS_064 = "INSTALLED_PINNED_RESULT_KEEP_PASS_064"
 
 
-def _one_reader_064(launcher, cwd, saved, raw, left, right)
+def _one_reader_064(launcher, cwd, saved, raw, left, right):
     """Real installed reader only, with exact bytes isolated from the producer."""
     cwd.mkdir(mode=0o700)
     path = cwd / LEAF_064
