@@ -62,16 +62,20 @@ class HalfPanel(_Panel):
     project, source_pin = "public-half-fixture", _SOURCE
     half = True
 
-    def __init__(self, home, run, deadline, *, keep_result=False, shadow=False, pinned_data=False):
+    def __init__(self, home, run, deadline, *, keep_result=False, shadow=False, pinned_data=False,
+                 pinned_retention=False):
         _need(type(keep_result) is bool and type(shadow) is bool and type(pinned_data) is bool
-              and sum((keep_result, shadow, pinned_data)) <= 1)
+              and sum((keep_result, shadow, pinned_data)) <= 1
+              and type(pinned_retention) is bool and (not pinned_retention or pinned_data))
         self.pinned_data = pinned_data
+        self.pinned_retention = pinned_retention
+        self.verified_retention_pin = None
         self.shadow = shadow
         self.shadow_input = 4
         self.shadow_view = self.shadow_stamp = None
         self.keep_result = keep_result
         self.retention = self.result_pin = None
-        if keep_result:
+        if keep_result or pinned_retention:
             self._private_root = home
             self._root_stat = home.lstat()
         self.deadline = deadline
@@ -207,6 +211,8 @@ class HalfPanel(_Panel):
         _need(wire(row) == wire(status))
         self._review(unused=False)
         self.result = row
+        if self.pinned_retention:
+            self.verified_retention_pin = digest(wire([self.plan_pin, row]))
         if self.shadow:
             self.shadow_stamp = self._shadow_pin()
 
@@ -250,10 +256,28 @@ class HalfPanel(_Panel):
               and self._root_stat.st_ino and os.path.samestat(self.home.lstat(), self._root_stat))
         return self.home / "task-result.json"
 
+    def _verified_pinned_payload(self):
+        # Reopen only bounded isolated transaction evidence through the same
+        # fixture-status path. The original source/spec/preview is irrelevant.
+        from .task_result_handoff import encode_pinned_result
+        _need(self.pinned_retention is True and self.pinned_data is True
+              and "pinned_data" in self.plan["intent"]
+              and digest(wire(self.plan)) == self.plan_pin
+              and digest(wire([self.plan_pin, self.result])) == self.verified_retention_pin)
+        result = wire(self.result)
+        self._gate("keep-pinned-status", writing=True)
+        status = self.run("fixture-status", *self._common(), "--intent-sha256", self.plan["intent_sha256"])
+        self._gate("keep-pinned-verify", writing=True)
+        _verified(status, self.plan, self.root / ("tx-" + self.txid))
+        _need(wire(status) == result and wire(self.result) == result
+              and digest(wire(self.plan)) == self.plan_pin
+              and digest(wire([self.plan_pin, status])) == self.verified_retention_pin)
+        return encode_pinned_result(status["baseline"], status["result"])
+
     def _retain(self):
-        # Called only once, under the authority lock, after _execute verified
-        # both receipts and rechecked the plan. Rendering must never write.
-        _need(self.keep_result is True and self.phase == "done"
+        # Called only once under the authority lock. The legacy path follows
+        # _execute immediately; pinned mode needs a separate done-only click.
+        _need((self.keep_result is True or self.pinned_retention is True) and self.phase == "done"
               and self.retention is None and self.result is not None)
         self.retention = "FAILED"
         try:
@@ -261,7 +285,8 @@ class HalfPanel(_Panel):
             self._gate("keep-result", writing=True)
             path = self._result_path()
             _unused_leaf(path)
-            raw = encode_result(self.plan, self.result)
+            raw = (self._verified_pinned_payload() if self.pinned_retention
+                   else encode_result(self.plan, self.result))
             _need(type(raw) is bytes and 0 < len(raw) <= 8192)
             staged = self.home / ("new-" + secrets.token_hex(12))
             # Like tx._persist, but gate again after the potentially slow
@@ -296,8 +321,13 @@ class HalfPanel(_Panel):
             self.retention, self.result_pin = "UNKNOWN", None
 
     def _kept_notice(self):
-        if not self.keep_result:
+        if not (self.keep_result or self.pinned_retention):
             return ""
+        if self.pinned_retention and self.retention is None:
+            _need(self.phase == "done" and _pin(self.verified_retention_pin))
+            return ('<p>按需生成一份本地只读交接件，不重新测试或发布。'
+                    '未收到留存确认时保留现场，不重试。</p>'
+                    + self._form("retain-result", "本地留存这次结果"))
         _need(self.retention in ("SAVED", "FAILED", "UNKNOWN"))
         heading = f'<p>本地交接件：<strong id="retention">{self.retention}</strong></p>'
         if self.retention != "SAVED":
@@ -432,12 +462,14 @@ class HalfPanel(_Panel):
             else:
                 shadow = (self.shadow and self.phase == "done"
                           and path in ("/shadow-match", "/shadow-other", "/shadow-ignore"))
-                _need(self.nonce and (shadow or path in ("/stop", "/" + self.phase))
+                retain = (self.pinned_retention and self.phase == "done"
+                          and self.retention is None and path == "/retain-result" and len(body) == 54)
+                _need(self.nonce and (retain or shadow or path in ("/stop", "/" + self.phase))
                       and secrets.compare_digest(body[:54], b"nonce=" + self.nonce.encode()))
                 self.nonce = None
             step, self.phase = self.phase, "closed"
             try:
-                self._gate(path[1:], writing=path in ("/approve", "/preview", "/apply", "/test"))
+                self._gate(path[1:], writing=path in ("/approve", "/preview", "/apply", "/test", "/retain-result"))
                 if path in ("/apply", "/test"):
                     _need(re.fullmatch(rb"&digest=[a-f0-9]{64}", body[54:]))
                     submitted = body[-64:].decode("ascii")
@@ -451,6 +483,10 @@ class HalfPanel(_Panel):
                         self.phase = "done"
                         if self.keep_result:
                             self._retain()
+                elif path == "/retain-result":
+                    _need(self.pinned_retention and step == "done" and len(body) == 54)
+                    self.phase = "done"
+                    self._retain()
                 elif path in ("/shadow-match", "/shadow-other", "/shadow-ignore"):
                     _need(self.shadow and step == "done" and len(body) == 54)
                     self._compare_shadow(path)
@@ -471,7 +507,7 @@ class HalfPanel(_Panel):
                     raise _Deny()
                 return self._render()
             except Exception:
-                if path == "/test":
+                if path in ("/test", "/retain-result"):
                     self._lost_response()
                 self.phase = "closed"
                 self.agreed = self.nonce = None

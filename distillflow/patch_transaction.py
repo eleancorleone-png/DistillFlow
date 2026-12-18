@@ -287,11 +287,17 @@ def _half_report(row, intent, cases, *, baseline):
 def _pinned_observation(row, intent, *, baseline):
     """Validate the ordered evidence without reevaluating retained source."""
     cases = _half_cases(intent)
-    data = intent["pinned_data"]
+    return _pinned_observation_bound(row, cases, intent["pinned_data"],
+                                     intent["source_sha256" if baseline else "candidate_sha256"],
+                                     baseline=baseline)
+
+
+def _pinned_observation_bound(row, cases, data, source_sha256, *, baseline):
+    """Validate fixed half observations from already trusted path-free anchors."""
     role = "baseline" if baseline else "candidate"
     checks = dict(mode=data["mode"], role=role, profile_sha256=data["profile_sha256"],
                   fixture_sha256=data[role + "_fixture_sha256"], policy_sha256=data["policy_sha256"],
-                  source_sha256=intent["source_sha256" if baseline else "candidate_sha256"],
+                  source_sha256=source_sha256,
                   case_count=len(cases))
     require(type(row) is dict and row.keys() == checks.keys() | {"status", "passed", "failed", "results"}
             and all(type(row[k]) is type(v) and row[k] == v for k, v in checks.items())

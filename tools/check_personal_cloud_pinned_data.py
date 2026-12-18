@@ -7,6 +7,8 @@ call tripwire; neither modifies the installed package or claims OS telemetry.
 from copy import deepcopy
 import ctypes
 import os
+import re
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -314,13 +316,184 @@ def http_missing_approval(ui, launcher, cwd, modules):
         ui.need(frozen == (ui.stamp(home / "source"), ui.stamp(home / "work")), "PINNED_NO_APPROVAL_DRIFT")
 
 
-def verify(ui, driver, installed, under, modules, report):
+
+NEW_SCHEMA_064 = "DF.PUBLIC.HALF.PINNED.RESULT/1"
+LEAF_064 = "task-result.json"
+SELECTOR_064 = "form[action='/retain-result'] input[name=nonce]"
+STATUS_064 = "INSTALLED_PINNED_RESULT_KEEP_PASS_064"
+
+
+def _one_reader_064(launcher, cwd, saved, raw, left, right, *, check_old_browser=False):
+    """Real installed reader only, with exact bytes isolated from the producer."""
+    cwd.mkdir(mode=0o700)
+    path = cwd / LEAF_064
+    with path.open("xb") as stream:
+        stream.write(raw)
+    pin = fixed.pin(raw)
+    doc = fixed.exact_json(raw)
+    fixed.need(doc["schema"] == NEW_SCHEMA_064 and doc["baseline"] == left
+               and doc["candidate"] == right and left["role"] == "baseline"
+               and right["role"] == "candidate", "KEEP_064_BOUND_ACTUAL_ROWS")
+    local = fixed.snapshot(cwd)
+    args = ("task-result-review", "--file", path, "--sha256", pin)
+    proc = fixed.run(launcher, cwd, *args)
+    out = fixed.report(proc, "TASK_RESULT_REVIEW", "KEEP_064_READER")
+    fixed.need(not proc.stderr and out == dict(status="TASK_RESULT_REVIEW", sha256=pin,
+               pin="MATCH", origin="UNVERIFIED", authorized_dispatch=False, release=False,
+               result=doc) and fixed.snapshot(cwd) == local, "KEEP_064_READER_DRIFT")
+
+    def refused(*arguments):
+        result = fixed.run(launcher, cwd, "task-result-review", "--file", *arguments)
+        fixed.need(result.returncode == 2 and not result.stdout and fixed.exact_json(result.stderr)
+                   == dict(status="HOLD", authorized_dispatch=False, release=False),
+                   "KEEP_064_EXPECTED_READER_DENIAL")
+
+    refused(path)
+    refused(path, "--sha256", fixed.wrong(pin))
+    altered = cwd / "invalid-064.json"
+    false_rows = deepcopy(doc)
+    false_rows["candidate"]["results"][1]["observed"] = 2
+    controls = [(raw + b" ", pin), (fixed.wire(false_rows), None),
+                (fixed.wire({**doc, "unexpected": True}), None)]
+    for blob, stale_pin in controls:
+        with altered.open("xb") as stream:
+            stream.write(blob)
+        refused(altered, "--sha256", stale_pin or fixed.pin(blob))
+        altered.unlink()
+    if check_old_browser:
+        proc = fixed.run(launcher, cwd, "workspace", "--review-result", "--file", path, "--sha256", pin)
+        fixed.need(proc.returncode == 2 and not proc.stdout and
+                   proc.stderr.strip() == b"WORKSPACE_HOLD", "KEEP_064_NO_044_SCHEMA_EXPANSION")
+    fixed.need(fixed.snapshot(cwd) == local and path.read_bytes() == raw
+               and (saved is None or not saved.exists()), "KEEP_064_READER_DRIFT")
+    return pin
+
+
+class Retention064:
+    def __init__(self, data):
+        self.data = data
+
+    def early(self, ui, driver, home, url):
+        ui.need(not driver.call("POST", "/elements", {"using":"css selector",
+                "value":"#retain-result"}) and not (home / LEAF_064).exists(),
+                "KEEP_064_ACTION_TOO_EARLY")
+        before = ui.stamp(home)
+        body, end = ui.fetch_markup(url, "/retain-result", 403, {"nonce":"0"*48})
+        ui.need(b"HOLD" in body and not end.forms and ui.stamp(home) == before,
+                "KEEP_064_EARLY_DENIAL")
+
+    def keep(self, ui, driver, home, url, approval_nonces):
+        file = home / LEAF_064
+        ui.need(not file.exists() and "VERIFIED" in driver.text("#result"),
+                "KEEP_064_DEFAULT_CREATED")
+        nonce = driver.prop(SELECTOR_064, "value")
+        ui.need(type(nonce) is str and re.fullmatch("[0-9a-f]{48}", nonce)
+                and nonce not in approval_nonces and nonce not in driver.text("body"),
+                "KEEP_064_DISTINCT_NONCE")
+        frozen = ui.stamp(home)
+        wrong = ("1" if nonce[0] == "0" else "0") + nonce[1:]
+        for invalid in (wrong, sorted(approval_nonces)[0]):
+            body, end = ui.fetch_markup(url, "/retain-result", 403, {"nonce":invalid})
+            ui.need(b"HOLD" in body and not end.forms and ui.stamp(home) == frozen,
+                    "KEEP_064_CURRENT_NONCE_DENIAL")
+        driver.click("retain-result", "本地留存这次结果")
+        ui.need("VERIFIED" in driver.text("#result") and driver.text("#retention") == "SAVED"
+                and driver.text("#result-path") == home.name + "/" + LEAF_064
+                and not driver.call("POST", "/elements", {"using":"css selector",
+                "value":"#retain-result,#apply,#test"}), "KEEP_064_BROWSER_SAVE")
+        meta = file.lstat()
+        ui.need(stat.S_ISREG(meta.st_mode) and meta.st_nlink == 1 and 0 < meta.st_size <= 8192
+                and not meta.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                and file.resolve(strict=True) == file, "KEEP_064_SAFE_LEAF")
+        with file.open("rb") as stream:
+            raw = stream.read(8193)
+        ui.need(len(raw) == meta.st_size and driver.text("#result-sha256") == fixed.pin(raw),
+                "KEEP_064_SAVED_BYTES")
+        published = ui.stamp(home)
+        body, end = ui.fetch_markup(url, "/retain-result", 403, {"nonce":nonce})
+        ui.need(b"HOLD" in body and not end.forms and ui.stamp(home) == published
+                and file.read_bytes() == raw, "KEEP_064_REPEAT_DENIAL")
+        self.data.update(early_refused=True, wrong_nonce_refused=True, old_approval_nonce_refused=True,
+                         duplicate_refused=True, file_missing_until_click=True,
+                         positive_browser_click=True, bounded_private_file=True)
+        return raw
+
+    def after(self, ui, launcher, cwd, home, raw, left, right):
+        file = home / LEAF_064
+        ui.need(file.read_bytes() == raw, "KEEP_064_AFTER_STOP")
+        before = ui.stamp(home)
+        retired = home.rename(cwd / "retired-064")
+        ui.need(not home.exists() and not file.exists(), "KEEP_064_OLD_PATH_STILL_PRESENT")
+        pin = _one_reader_064(launcher, cwd / "recipient-064", file, raw, left, right,
+                              check_old_browser=True)
+        ui.need(before == ui.stamp(retired), "KEEP_064_ORIGINAL_CHANGED")
+        self.data.update(status=STATUS_064, result_sha256=pin, bytes_retained=len(raw),
+                         original_path_absent=True, after_stop_and_fresh_reader=True,
+                         no_044_browser_expansion=True, formal_acceptance=False,
+                         release=False, authorized_dispatch=False, packet_relay=False,
+                         wrong_pin_rejected=True, missing_pin_rejected=True,
+                         modified_input_rejected=True)
+
+
+def linux_retention_064(installation, root):
+    fixed.need(sys.platform.startswith("linux") and os.geteuid() != 0,
+               "KEEP_064_LINUX_NONROOT")
+    installed, root = (Path(value).resolve(strict=True) for value in (installation, root))
+    fixed.need(not root.is_relative_to(installed) and not installed.is_relative_to(root / "read-064"),
+               "KEEP_064_LINUX_OUTSIDE_INSTALL")
+    sys.path.insert(0, str(installed))
+    try:
+        from distillflow import patch_transaction as tx, task_result_handoff as retained
+    finally:
+        sys.path.pop(0)
+    for module in (tx, retained):
+        fixed.need(Path(module.__file__).resolve(strict=True).parent == installed / "distillflow",
+                   "KEEP_064_LINUX_INSTALLED_MODULES")
+    fixture = tx._half_fixture()
+    source, candidate = (fixture[key].encode("utf-8") for key in ("source_utf8", "candidate_utf8"))
+    fixed.need(source == fixed.ORIGINAL and candidate == fixed.CHANGED, "KEEP_064_LINUX_PUBLIC_FIXTURE")
+    binding = tx.half_binding()
+    left = tx._pinned_run(source, {"pinned_data":binding}, baseline=True)
+    right = tx._pinned_run(candidate, {"pinned_data":binding}, baseline=False)
+    fixed.need(binding == BOUND and left == expected_arm(True) and right == expected_arm(False),
+               "KEEP_064_LINUX_ACTUAL_EVALUATION")
+    raw = retained.encode_pinned_result(left, right)
+    launch = installed / "preview" / "launch.py"
+    outside = root / "read-064"
+    pin = _one_reader_064(launch, outside, None, raw, left, right)
+    before = fixed.snapshot(outside)
+    refusal = fixed.run(launch, outside, "workspace", "--half", "--pinned-data")
+    fixed.need(refusal.returncode == 2 and not refusal.stdout and
+               refusal.stderr.strip() == b"WORKSPACE_WINDOWS_ONLY" and
+               fixed.snapshot(outside) == before, "KEEP_064_LINUX_NO_WINDOWS_WRITER")
+    print(fixed.wire(dict(status="INSTALLED_LINUX_PINNED_RESULT_READ_PASS_064",
+                     result_sha256=pin, bytes_read=len(raw), independent_local_evaluation=True,
+                     windows_producer_used=False, no_windows_writer=True, nonroot=True,
+                     packet_relay=False, release=False, formal_acceptance=False)).decode())
+
+
+def verify(ui, driver, installed, under, modules, report, *, retain_064=False):
     out = report["pinned_data"] = dict(status="HOLD")
-    canceled = browser._visit(ui, driver, installed/"preview/launch.py", under/"P43",
-                              modules, report, cancel=True, bounded=sys.modules[__name__])
-    frozen = ui.stamp(under/"P43")
-    completed = browser._visit(ui, driver, installed/"preview/launch.py", under/"R43",
-                               modules, report, cancel=False, bounded=sys.modules[__name__])
+    mode = sys.modules[__name__]
+    launch = installed / "preview/launch.py"
+    if retain_064:
+        completed = browser._visit(ui, driver, launch, under/"R43",
+                                   modules, report, cancel=False, bounded=mode)
+        evidence = report["pinned_keep_064"] = dict(status="HOLD")
+        kept = browser._visit(ui, driver, launch, under/"S64", modules, report, cancel=False,
+                              bounded=mode, retention=Retention064(evidence))
+        ui.need(out.get("no_result_by_default") is True and completed != kept,
+                "KEEP_064_INDEPENDENT_NO_SAVE")
+        evidence["separate_completed_no_save_control"] = True
+        canceled = browser._visit(ui, driver, launch, under/"P43",
+                                  modules, report, cancel=True, bounded=mode)
+        frozen = ui.stamp(under/"P43")
+    else:
+        canceled = browser._visit(ui, driver, launch, under/"P43",
+                                  modules, report, cancel=True, bounded=mode)
+        frozen = ui.stamp(under/"P43")
+        completed = browser._visit(ui, driver, launch, under/"R43",
+                                   modules, report, cancel=False, bounded=mode)
     ui.need(canceled != completed and ui.stamp(under/"P43") == frozen, "PINNED_SESSION_SEPARATION")
     report["phase"] = "PINNED_HTTP_MISSING"
     http_missing_approval(ui, installed/"preview/launch.py", under/"G43", modules)
@@ -332,5 +505,8 @@ def verify(ui, driver, installed, under, modules, report):
 
 
 if __name__ == "__main__":
-    fixed.need(len(sys.argv) == 4 and sys.argv[1] == "--hard-exit", "PINNED_CHILD_ARGS")
-    child(*sys.argv[2:])
+    if len(sys.argv) == 4 and sys.argv[1] == "--linux-retention-064":
+        linux_retention_064(*sys.argv[2:])
+    else:
+        fixed.need(len(sys.argv) == 4 and sys.argv[1] == "--hard-exit", "PINNED_CHILD_ARGS")
+        child(*sys.argv[2:])

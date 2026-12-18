@@ -70,14 +70,71 @@ def encode_result(plan, row):
 
 def validate_public(raw):
     """Strict single-document wire contract. Never dereference data from the file."""
+    return _validate_public_obj(raw, _decode_result(raw))
+
+
+def _decode_result(raw):
     require(type(raw) is bytes and 0 < len(raw) <= _MAX, "INPUT_LENGTH")
     obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid)
     require(type(obj) is dict, "INVALID_RECORD")
+    return obj
+
+
+def _validate_public_obj(raw, obj):
     expected = _project(obj.get("plan"), obj.get("baseline"), obj.get("candidate"))
     # Exact canonical bytes also reject unknown metadata, wrong scalar types,
     # extra fields, duplicate/noncanonical encodings and unrecognized versions.
     require(raw == wire(expected), "UNEXPECTED_RECORD")
     return expected
+
+
+
+_PINNED_SCHEMA = "DF.PUBLIC.HALF.PINNED.RESULT/1"
+
+
+def _pinned_project(baseline, candidate):
+    """Check exact fixed 043 roles against installed, path-free anchors."""
+    from .pure_integer_data import half_binding
+    sample = tx._half_fixture()
+    binding = half_binding()
+    policy, _ = _freeze(sample["policy"])
+    plan = dict(fixture="PUBLIC_HALF_FIXED_INTEGER", task_sha256=digest(sample["task"].encode()),
+                target=sample["target"], symbol=sample["symbol"], case_count=len(policy["cases"]),
+                source_sha256=digest(sample["source_utf8"].encode()),
+                candidate_sha256=digest(sample["candidate_utf8"].encode()),
+                proposal_sha256=digest(tx._half_proposal()), pinned_data=binding)
+    for row, source, old in ((baseline, plan["source_sha256"], True),
+                             (candidate, plan["candidate_sha256"], False)):
+        require(tx._pinned_observation_bound(row, policy["cases"], binding, source,
+                                             baseline=old), "INVALID_PINNED_REPORT")
+    return dict(schema=_PINNED_SCHEMA, status="ISOLATED_VERIFIED", plan=plan,
+                plan_sha256=digest(wire(plan)), baseline=baseline, candidate=candidate,
+                synthetic_only=True, release=False, authorized_dispatch=False,
+                restore_authority=False, formal_acceptance=False, origin="UNVERIFIED",
+                limits=["ISOLATED_COPY_ONLY", "TWO_ORDERED_CASES_ONLY", "ORIGINAL_NOT_REPLACED"],
+                next_action="REVIEW_ONLY_NO_REPLAY")
+
+
+def encode_pinned_result(baseline, candidate):
+    """Encode checked report content, not the producer's identity or authority."""
+    raw = wire(_pinned_project(baseline, candidate))
+    require(0 < len(raw) <= _MAX, "OVERSIZE")
+    return raw
+
+
+def _cli_result(raw, expected_sha256):
+    # One already staged read. Only the CLI accepts this additional version.
+    require(expected_sha256 is None or is_digest(expected_sha256), "REVIEW_ARGUMENTS")
+    sha = digest(raw)
+    require(expected_sha256 is None or sha == expected_sha256, "PIN_MISMATCH")
+    obj = _decode_result(raw)
+    if obj.get("schema") == _PINNED_SCHEMA:
+        require(expected_sha256 is not None, "PIN_REQUIRED")
+        result = _pinned_project(obj.get("baseline"), obj.get("candidate"))
+        require(raw == wire(result), "UNEXPECTED_RECORD")
+    else:
+        result = _validate_public_obj(raw, obj)
+    return _review_envelope(result, sha, expected_sha256)
 
 
 def _stage(value, root):
@@ -116,10 +173,13 @@ def read_verified_result(value, installed_root, *, expected_sha256=None):
     raw = _read(value, Path(installed_root))
     sha = digest(raw)
     require(expected_sha256 is None or sha == expected_sha256, "PIN_MISMATCH")
+    return _review_envelope(validate_public(raw), sha, expected_sha256)
+
+
+def _review_envelope(result, sha, expected_sha256):
     return dict(status="TASK_RESULT_REVIEW", sha256=sha,
                 pin="NOT_PROVIDED" if expected_sha256 is None else "MATCH",
-                origin="UNVERIFIED", authorized_dispatch=False, release=False,
-                result=validate_public(raw))
+                origin="UNVERIFIED", authorized_dispatch=False, release=False, result=result)
 
 
 def main(argv=None, *, installed_root=None):
@@ -128,8 +188,7 @@ def main(argv=None, *, installed_root=None):
         require(installed_root is not None and len(args) in (2, 4)
                 and args[0] == "--file" and (len(args) == 2 or
                 (args[2] == "--sha256" and is_digest(args[3]))), "REVIEW_ARGUMENTS")
-        out = read_verified_result(args[1], installed_root,
-                                   expected_sha256=args[3] if len(args) == 4 else None)
+        out = _cli_result(_read(args[1], Path(installed_root)), args[3] if len(args) == 4 else None)
         print(wire(out).decode("utf-8"), flush=True)
         return 0
     except (Exception, KeyboardInterrupt):

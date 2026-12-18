@@ -108,9 +108,11 @@ def _empty(ui, home):
     ui.need(not tx.exists() or (tx.is_dir() and not list(tx.iterdir())), "HALF_EARLY_TX")
 
 
-def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None, receiver=None, first_launch_cwd=None):
+def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, shadow=False, bounded=None, receiver=None, first_launch_cwd=None, retention=None):
     label = ("PINNED_DATA_" if bounded else "SHADOW_" if shadow else "KEEP_" if keep else "") + ("CANCEL_" if cancel else "RUN_")
-    data = report["pinned_data"] if bounded else report["shadow"] if shadow else report["handoff"] if keep else report["half"]
+    data = (report["pinned_keep_064"] if retention else report["pinned_data"] if bounded else
+            report["shadow"] if shadow else report["handoff"] if keep else report["half"])
+    retained_raw = None
     report["phase"] = label + "PAIR"
     with ui.workspace(launcher, cwd, half=True, keep=keep, shadow=shadow, pinned_data=bounded is not None,
                       first_launch_cwd=first_launch_cwd) as (child, url, code):
@@ -137,6 +139,9 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
         _empty(ui, home)
         if first_launch_cwd is not None:
             data["pre_snapshot_no_source_work_preview_or_transaction"] = True
+        if retention:
+            report["phase"] = "KEEP_064_EARLY"
+            retention.early(ui, driver, home, url)
         report["phase"] = label + "SNAPSHOT"
         driver.click("approve", "批准本地快照")
         manifest, edit, receipt = _prepared(ui, home, modules)
@@ -186,7 +191,7 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             ui.need(all(t in visible for t in ("未发送", "隔离", "half(4) == 2", "half(5) == 3",
                     "不发布", "不重试")) and str(home) not in scoped, "HALF_SCOPE")
             ui.need(not driver.call("POST", "/elements", {"using":"css selector",
-                    "value":"#" + other + ",#" + other + "-input,#result"}), "HALF_STAGES")
+                    "value":"#" + other + ",#" + other + "-input,#result,#retain-result"}), "HALF_STAGES")
             form = "form[action='/" + stage + "'] "
             nonce = driver.prop(form + "input[name=nonce]", "value")
             ui.need(re.fullmatch("[0-9a-f]{48}", nonce) and nonce not in nonces
@@ -225,6 +230,9 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
             else:
                 ui.need(not driver.call("POST", "/elements", {"using":"css selector",
                         "value":"#retention,#result-path,#result-sha256"}), "UNREQUESTED_RETENTION")
+            if retention:
+                report["phase"] = "KEEP_064_DONE_SAVE"
+                retained_raw = retention.keep(ui, driver, home, url, nonces)
         if shadow and not cancel:
             report["phase"] = "SHADOW_COMPARISON"
             before = ui.stamp(home)
@@ -283,7 +291,7 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
                 raw = stream.read(8193)
             ui.need(len(raw) == meta.st_size and raw == portable.allowed()
                     and oracle.pin(raw) == pin, "HANDOFF_PUBLIC_SHAPE")
-        else:
+        elif not retention:
             ui.need("task-result.json" not in {p.name for p in home.iterdir()}, "UNREQUESTED_RESULT")
             data["no_result_after_cancel" if cancel else "no_result_by_default"] = True
         if cancel:
@@ -300,6 +308,10 @@ def _visit(ui, driver, launcher, cwd, modules, report, *, cancel, keep=False, sh
                         approval_source="CI_027_ORACLE_NEW_SESSION_NOT_HUMAN_OR_EXTERNAL_AUTHORITY")
         ui.need(frozen == (ui.stamp(source), ui.stamp(work)) and artifact == ui.stamp(preview.parent),
                 "HALF_INPUT_CHANGED")
+        if retention:
+            report["phase"] = "KEEP_064_FRESH_READER"
+            ui.need(retained_raw is not None, "KEEP_064_NO_SAVED_OUTPUT")
+            retention.after(ui, launcher, cwd, home, retained_raw, left, right)
         if keep and not cancel:
             report["phase"] = "KEEP_SEPARATE_READER"
             doc = ui.exact(raw)

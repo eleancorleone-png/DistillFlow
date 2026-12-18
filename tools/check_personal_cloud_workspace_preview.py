@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.55.0"
+PACKAGE = "distillflow-personal-cloud@0.56.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."
@@ -541,7 +541,7 @@ class Markup(HTMLParser):
 
 
 def fetch_markup(url, path, status, values=None):
-    need((path == "/" and values is None) or (path in ("/pair","/approve","/preview","/apply","/test","/stop","/discover","/unmatched")
+    need((path == "/" and values is None) or (path in ("/pair","/approve","/preview","/apply","/test","/stop","/discover","/unmatched","/retain-result")
          and type(values) is dict), "HTTP_LOCAL_FIXED_ROUTE")
     connection = HTTPConnection(LOCAL, urlsplit(url).port, timeout=25)
     try:
@@ -632,7 +632,7 @@ def supplemental_http(installed, cwd, modules, report):
                     product_server_ordinary_user=True,browser_controls="not_exercised")
 
 
-def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False, integer_inputs=None):
+def main(stage, scratch, commit, pin, report, *, half=False, research=False, shadow=False, pinned_data=False, review_result=False, resume=False, first_task=False, integer_inputs=None, retain_064=False):
     need(sys.platform == "win32" and sys.flags.isolated and sys.flags.no_site
          and sys.dont_write_bytecode and not ctypes.windll.shell32.IsUserAnAdmin(), "WINDOWS_USER")
     stage, scratch = Path(stage).resolve(strict=True), Path(scratch).resolve(strict=True)
@@ -661,6 +661,15 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
     root.mkdir()
     try:
         with browser(root,report) as visual:
+            if retain_064:
+                need(pinned_data and first_task, "KEEP_064_HISTORICAL_SCOPE")
+                sys.path.insert(0, str(Path(__file__).resolve(strict=True).parent))
+                try:
+                    import check_personal_cloud_pinned_data as early_064
+                finally:
+                    sys.path.pop(0)
+                early_064.verify(sys.modules[__name__], visual, stage, root, modules, report,
+                                 retain_064=True)
             if integer_inputs is not None:
                 sys.path.insert(0, str(Path(__file__).resolve(strict=True).parent))
                 try:
@@ -697,7 +706,7 @@ def main(stage, scratch, commit, pin, report, *, half=False, research=False, sha
                     stored = [stamp(root / key) for key in "CDEJK"]
                     study.verify(sys.modules[__name__], visual, stage, root, report)
                     need(stored == [stamp(root / key) for key in "CDEJK"], "HALF_MODIFIED")
-                if pinned_data:
+                if pinned_data and not retain_064:
                     bounded.verify(sys.modules[__name__], visual, stage, root, modules, report)
                 if resume:
                     recovery.verify(sys.modules[__name__], visual, stage, root, modules, report)
@@ -725,13 +734,16 @@ if __name__ == "__main__":
     try:
         integer_inputs = None
         options = sys.argv[5:]
+        retain_064 = options[:1] == ["pinned-result-064"]
+        if retain_064:
+            options = options[1:]
         if options[-3:-2] == ["integer-workbench-062"]:
             integer_inputs = tuple(Path(path).resolve(strict=True) for path in options[-2:])
             options = options[:-3]
         need(len(sys.argv) >= 5 and options in ([], ["half"], ["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), "WITNESS_ARGUMENTS")
         main(*sys.argv[1:5], report, half=bool(options), research=options in (["research"], ["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
              shadow=options in (["shadow"], ["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]), pinned_data=options in (["pinned-data"], ["review-result"], ["resume-recovery"], ["first-task"]),
-             review_result=options in (["review-result"], ["resume-recovery"], ["first-task"]), resume=options in (["resume-recovery"], ["first-task"]), first_task=options == ["first-task"], integer_inputs=integer_inputs)
+             review_result=options in (["review-result"], ["resume-recovery"], ["first-task"]), resume=options in (["resume-recovery"], ["first-task"]), first_task=options == ["first-task"], integer_inputs=integer_inputs, retain_064=retain_064)
     except Exception as exc:
         detail = str(exc) if isinstance(exc,Held) else type(exc).__name__.upper()
         report["reason"] = "WORKSPACE_" + report["phase"] + "_" + detail

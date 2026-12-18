@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.55.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.56.0"
 
 
 def need(ok, code):
@@ -100,7 +100,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     }, "NOT_ORDINARY_USER_TOKEN")
 
     baseline_mode = kit_args == ["intent-binding-baseline-022"]
-    first_panel = kit_args == ["workspace-first-task-047"]
+    retain_pinned_064 = kit_args == ["workspace-pinned-result-064"]
+    first_panel = retain_pinned_064 or kit_args == ["workspace-first-task-047"]
     resume_panel = first_panel or kit_args == ["workspace-resume-recovery-046"]
     review_panel = resume_panel or kit_args == ["workspace-result-view-044"]
     data_panel = review_panel or kit_args == ["workspace-pinned-data-043"]
@@ -494,6 +495,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         check = subprocess.run([sys.executable, "-I", "-B", "-S",
                                 str(inputs / "tools" / "check_personal_cloud_workspace_preview.py"),
                                 str(installed), str(scratch), commit, pin,
+                                *(["pinned-result-064"] if retain_pinned_064 else []),
                                 *(["first-task"] if first_panel else ["resume-recovery"] if resume_panel else ["review-result"] if review_panel else ["pinned-data"] if data_panel else ["shadow"] if shadow_panel else ["research"] if research_panel else ["half"] if half_panel else []), *integer_cli],
                                cwd=scratch, stdin=subprocess.DEVNULL, capture_output=True,
                                timeout=870 if integer_cli else 710 if first_panel else 610 if resume_panel else 440 if data_panel else 225, check=False)
@@ -509,6 +511,7 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and (not research_panel or report["research"]["status"] == "INSTALLED_W12_RESEARCH_BROWSER_PASS")
              and (not integer_cli or report["integer_workbench_062"]["status"] == "INSTALLED_INTEGER_PROPOSAL_WORKBENCH_PASS_062")
              and (not first_panel or report["first_047"]["status"] == "INSTALLED_FIRST_TASK_PASS_047")
+             and (not retain_pinned_064 or report["pinned_keep_064"]["status"] == "INSTALLED_PINNED_RESULT_KEEP_PASS_064")
              and (not resume_panel or report["resume_046"]["status"] == "INSTALLED_WORKSPACE_RESUME_PASS_046")
              and (not review_panel or report["result_view"]["status"] == "INSTALLED_RESULT_VIEW_PASS")
              and (not data_panel or report["pinned_data"]["status"] == "INSTALLED_PINNED_DATA_PASS")

@@ -368,6 +368,9 @@ _HALF_ROUTES.update({f"POST /shadow-{name} HTTP/1.1".encode(): ("POST", "/shadow
                      for name in ("match", "other", "ignore")})
 
 
+_PINNED_RETENTION_ROUTES = {**_HALF_ROUTES, b"POST /retain-result HTTP/1.1": ("POST", "/retain-result")}
+
+
 _RESEARCH_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] != "/preview"}
 _RESEARCH_ROUTES.update({f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
                          for name in ("discover", "unmatched")})
@@ -381,9 +384,10 @@ def _post_body_size(path):
 
 
 def _headers(raw, host, *, half=False, research=False, review=False,
-             complete_known_short=False):
-    _need(sum((half, research, review)) <= 1)
-    routes = _REVIEW_ROUTES if review else _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES
+             complete_known_short=False, pinned_retention=False):
+    _need(sum((half, research, review)) <= 1 and (not pinned_retention or half))
+    routes = (_PINNED_RETENTION_ROUTES if pinned_retention else _REVIEW_ROUTES if review
+              else _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES)
     lines = raw.split(b"\r\n")
     _need(1 < len(lines) <= 48 and lines[0] in routes)
     method, path = routes[lines[0]]
@@ -411,7 +415,7 @@ def _headers(raw, host, *, half=False, research=False, review=False,
     return method, path, size
 
 
-def _receive(conn, host, deadline, *, half=False, research=False, review=False):
+def _receive(conn, host, deadline, *, half=False, research=False, review=False, pinned_retention=False):
     end = min(monotonic() + 3, deadline)
 
     def read(n):
@@ -427,7 +431,7 @@ def _receive(conn, host, deadline, *, half=False, research=False, review=False):
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
     method, path, length = _headers(raw, host, half=half, research=research, review=review,
-                                    complete_known_short=True)
+                                    complete_known_short=True, pinned_retention=pinned_retention)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
@@ -469,7 +473,8 @@ def _serve(listener, panel, deadline):
                 research = getattr(panel, "research", False)
                 method, path, body = _receive(conn, host, min(deadline, panel.until),
                                               half=panel.half, research=research,
-                                              review=getattr(panel, "review", False))
+                                              review=getattr(panel, "review", False),
+                                              pinned_retention=getattr(panel, "pinned_retention", False))
                 if panel.half:
                     html = panel.handle(method, path, body, peer=conn)
                 else:
@@ -486,7 +491,8 @@ def _serve(listener, panel, deadline):
                 _respond(conn, status, html, budget if status == "200 OK" else deadline)
             except (OSError, _Deny):
                 if status == "200 OK" and method == "POST":
-                    if path == "/test" and getattr(panel, "keep_result", False):
+                    if ((path == "/test" and getattr(panel, "keep_result", False))
+                            or (path == "/retain-result" and getattr(panel, "pinned_retention", False))):
                         panel._lost_response()
                         print("WORKSPACE_HANDOFF_UNKNOWN", file=sys.stderr)
                     return 2
@@ -696,7 +702,8 @@ def main(argv, *, installed_root, first_task=None):
                 if first_task is None:
                     runner = _runner(installed_root, deadline, half=True, keep_result=keep,
                                      shadow=shadow, pinned_data=pinned)
-                panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned)
+                panel = HalfPanel(home, runner, deadline, keep_result=keep, shadow=shadow, pinned_data=pinned,
+                                  pinned_retention=pinned and first_task is None)
             else:
                 panel = _Panel(home, _runner(installed_root, deadline))
         try:

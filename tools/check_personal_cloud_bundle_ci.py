@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.55.0"
+LABEL = "distillflow-personal-cloud@0.56.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,17 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_PINNED_RESULT_064") == "1":
+        try:
+            proof_064 = run_python(TOOLS / "check_personal_cloud_pinned_data.py",
+                                   ("--linux-retention-064", installed, root),
+                                   cwd=cwd, isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (KEEP_064_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            raise RuntimeError(category[1] if category else "KEEP_064_UNCLASSIFIED") from None
+        need(not proof_064.stderr and json.loads(proof_064.stdout)["status"] ==
+             "INSTALLED_LINUX_PINNED_RESULT_READ_PASS_064", "installed Linux 064 pinned result witness failed")
+        print(proof_064.stdout, end="")
     if os.getenv("DISTILLFLOW_INTEGER_WORKBENCH_062") == "1":
         try:
             proof_062 = run_python(TOOLS / "check_personal_cloud_integer_workbench_062.py",
