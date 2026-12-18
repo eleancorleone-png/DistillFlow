@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.69.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.70.0"
 
 
 def need(ok, code):
@@ -675,6 +675,15 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and result_079["receiver_no_reference_decode_or_emit"] is True,
              "INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_079_OUTPUT")
         evidence["selected_reference_draft_handoff_079"] = result_079
+    witness_080 = inputs / "tools" / "check_personal_cloud_review_selected_reference_draft_080.py"
+    if witness_080.is_file():
+        evidence["phase"] = "installed-review-selected-reference-draft-080"
+        tested_080 = python(witness_080, installed, scratch, cwd=scratch)
+        result_080 = reply(tested_080, "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_080", "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_PASS_080")
+        need(not tested_080.stderr and result_080["native_byte_and_exit_parity"] is True
+             and result_080["native_stdout_eol"] == "0d0a" and result_080["originals_removed"] is True
+             and result_080["review_reference_decodes"] == 0 and result_080["adoption_reference_decodes"] == 1, "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_080_STDERR")
+        evidence["installed_review_selected_reference_draft_080"] = result_080
     evidence["phase"] = "installed-w09-precise-history"
     evidence["installed_w09_precise_history"] = reply(
         python(inputs / "tools" / "check_personal_cloud_w09_precise_history.py",

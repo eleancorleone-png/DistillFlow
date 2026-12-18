@@ -9,7 +9,10 @@ import re
 import sys
 
 from .selected_task_intent import (
-    _MAX_DRAFT, _MAX_INPUT, _MAX_PACKET, _load_draft, _prepare_raw, _read_pinned,
+    _MAX_DRAFT, _MAX_INPUT, _MAX_PACKET, _REFERENCE_DRAFT_OPTIONS,
+    _assemble_reference_draft, _load_draft, _prepare_raw,
+    _prepare_reference_draft_baseline, _prepare_reference_task, _read_pinned,
+    _read_reference_draft,
 )
 from .state import canonical, digest
 
@@ -20,6 +23,8 @@ _DRAFT_OPTIONS = {name for role in ("draft-capsule", "revised-source")
                   for name in ("--" + role, "--" + role + "-sha256")}
 _USE_REVIEW_PIN = "--use-reviewed-sha256"
 _USE_DRAFT_OPTIONS = _DRAFT_OPTIONS | {_USE_REVIEW_PIN}
+_REFERENCE_REVIEW_OPTIONS = {*_REFERENCE_DRAFT_OPTIONS, "--revised-source", "--revised-source-sha256"}
+_USE_REFERENCE_REVIEW_OPTIONS = _REFERENCE_REVIEW_OPTIONS | {_USE_REVIEW_PIN}
 _HEX = re.compile(r"[0-9a-f]{64}")
 _LITERALS = {"code", "path", "formula", "number"}
 _SAFETY = dict(dispatch=False, release=False, execution_eligible=False, formal_acceptance=False)
@@ -29,10 +34,18 @@ _UNSUPPORTED = dict(_SAFETY, status="UNSUPPORTED_COMPARISON")
 
 def _arguments(argv):
     if not any(len(argv) == 2 * len(options) and set(argv[::2]) == options
-               for options in (_OPTIONS, _DRAFT_OPTIONS, _USE_DRAFT_OPTIONS)):
+               for options in (_OPTIONS, _DRAFT_OPTIONS, _USE_DRAFT_OPTIONS,
+                               _REFERENCE_REVIEW_OPTIONS, _USE_REFERENCE_REVIEW_OPTIONS)):
         raise ValueError("select exactly one comparison mode and its digests")
     arguments = dict(zip(argv[::2], argv[1::2]))
-    if _USE_REVIEW_PIN in arguments:
+    if "--reference-draft-capsule" in arguments:
+        pins = ["--capsule-sha256", "--task-sha256", "--reference-sha256",
+                "--revised-source-sha256"]
+        if _USE_REVIEW_PIN in arguments:
+            pins.append(_USE_REVIEW_PIN)
+        if any(not _HEX.fullmatch(arguments[name]) for name in pins):
+            raise ValueError("explicit lowercase SHA-256 values required")
+    elif _USE_REVIEW_PIN in arguments:
         pins = (_USE_REVIEW_PIN, "--draft-capsule-sha256", "--revised-source-sha256")
         if any(not _HEX.fullmatch(arguments[name]) for name in pins):
             raise ValueError("explicit lowercase SHA-256 values required")
@@ -100,8 +113,36 @@ def _changes(baseline, revised, key_fields):
     return rows
 
 
+def _review_reference_draft(arguments, installed_root):
+    revised_pin = arguments["--revised-source-sha256"]
+    revised = _read_pinned(arguments["--revised-source"], revised_pin, installed_root, _MAX_INPUT)
+    revised_packet = _prepare_reference_task(revised, revised_pin)
+    if revised_packet["status"] != "UNSENT":
+        return revised_packet, None, None
+    if revised_packet["representation"] != "structured":
+        return _UNSUPPORTED, None, None
+
+    capsule_pin, baseline_pin, reference_pin = (
+        arguments[name] for name in ("--capsule-sha256", "--task-sha256", "--reference-sha256")
+    )
+    retained = _read_reference_draft(arguments["--reference-draft-capsule"], capsule_pin,
+                                     baseline_pin, reference_pin, installed_root)
+    baseline, baseline_packet = _prepare_reference_draft_baseline(retained, baseline_pin)
+    if baseline_packet["status"] != "UNSENT":
+        raise ValueError("structured baseline request required")
+    inputs = dict(draft_capsule_sha256=capsule_pin, baseline_source_sha256=baseline_pin,
+                  reference_source_sha256=reference_pin, revised_source_sha256=revised_pin)
+    result = _compare(baseline, baseline_packet, revised, revised_packet, inputs)
+    if result["status"] == "INTENT_CHANGE_REVIEW":
+        result["reference_verified"] = False
+    return result, revised_packet, retained
+
+
 def review(arguments, installed_root):
-    result, _ = _review_with_packet(arguments, installed_root)
+    if "--reference-draft-capsule" in arguments:
+        result, _, _ = _review_reference_draft(arguments, installed_root)
+    else:
+        result, _ = _review_with_packet(arguments, installed_root)
     return result
 
 
@@ -162,7 +203,10 @@ def main(argv, *, installed_root):
     try:
         arguments = _arguments(argv)
         reviewed_pin = arguments.get(_USE_REVIEW_PIN)
-        if reviewed_pin is None:
+        with_reference = "--reference-draft-capsule" in arguments
+        if with_reference:
+            result, revised_packet, retained = _review_reference_draft(arguments, installed_root)
+        elif reviewed_pin is None:
             result = review(arguments, installed_root)
         else:
             # The comparison and the deliverable share this one read and
@@ -177,8 +221,12 @@ def main(argv, *, installed_root):
                     or revised_packet["status"] != "UNSENT"
                     or not hmac.compare_digest(digest(wire), reviewed_pin)):
                 raise ValueError("selected review does not match a complete comparison")
-            # Match ordinary 056 text stdout's native terminator, not the
-            # fixed LF that is part of the comparison's digest contract.
+            if with_reference:
+                # Only a pin matching the entire current LF-terminated review
+                # can unlock the old reference member. Use the reviewed packet.
+                revised_packet = _assemble_reference_draft(
+                    revised_packet, retained, arguments["--reference-sha256"])
+            # Match native 056/060 stdout, not the review pin's fixed LF.
             wire = canonical(revised_packet) + os.linesep.encode("ascii")
             if len(wire) > _MAX_PACKET:
                 raise ValueError("prepared output exceeds bound")

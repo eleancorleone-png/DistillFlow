@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.69.0"
+LABEL = "distillflow-personal-cloud@0.70.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -201,7 +201,7 @@ def linux_proof(root):
              and result_078["mismatch_exit"] == 3 and result_078["zero_verifier_boundary"],
              "installed Linux task-bound integer verdict failed")
         print(tested_078.stdout, end="")
-    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079":
+    if os.getenv("GITHUB_REF") in ("refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079", "refs/heads/work/w06-w09-installed-review-selected-reference-draft-080"):
         tested_079 = run_python(TOOLS / "check_personal_cloud_selected_reference_draft_handoff_079.py",
                                 (installed, root), cwd=cwd, isolated=True, capture=True, timeout=120)
         result_079 = json.loads(tested_079.stdout)
@@ -213,6 +213,15 @@ def linux_proof(root):
              and result_079["receiver_no_reference_decode_or_emit"] is True,
              "installed Linux selected reference draft handoff failed")
         print(tested_079.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w09-installed-review-selected-reference-draft-080":
+        tested_080 = run_python(TOOLS / "check_personal_cloud_review_selected_reference_draft_080.py", (installed, root),
+                                cwd=cwd, isolated=True, capture=True, timeout=120)
+        result_080 = json.loads(tested_080.stdout)
+        need(not tested_080.stderr and result_080["status"] == "INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_PASS_080" and result_080["native_byte_and_exit_parity"] is True
+             and result_080["native_stdout_eol"] == "0a" and result_080["originals_removed"] is True
+             and result_080["review_reference_decodes"] == 0 and result_080["adoption_reference_decodes"] == 1,
+             "installed Linux retained reference draft revision failed")
+        print(tested_080.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

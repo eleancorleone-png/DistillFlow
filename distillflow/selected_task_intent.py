@@ -176,7 +176,7 @@ def _decode_draft_member(encoded, limit):
     return raw
 
 
-def _receive_reference_draft(value, wire_expected, task_expected, reference_expected, installed_root):
+def _read_reference_draft(value, wire_expected, task_expected, reference_expected, installed_root):
     if not all(type(pin) is str and _HEX.fullmatch(pin)
                for pin in (wire_expected, task_expected, reference_expected)):
         raise ValueError("three independent SHA-256 values required")
@@ -191,14 +191,27 @@ def _receive_reference_draft(value, wire_expected, task_expected, reference_expe
             or not 0 < len(parsed["reference_b64"]) <= _b64_limit(_MAX_REFERENCE)
             or body != canonical(parsed)):
         raise ValueError("selected reference draft capsule shape")
-    # The bounded wire pin and shape are checked first; the reference member
-    # itself isn't decoded or validated until this task yields native UNSENT.
+    return parsed
+
+
+def _prepare_reference_draft_baseline(parsed, task_expected):
     raw = _decode_draft_member(parsed["task_b64"], _MAX_INPUT)
-    packet = _prepare_reference_task(raw, task_expected)
-    if packet["status"] != "UNSENT":
-        return packet
+    return raw, _prepare_reference_task(raw, task_expected)
+
+
+def _assemble_reference_draft(packet, parsed, reference_expected):
     original = _decode_draft_member(parsed["reference_b64"], _MAX_REFERENCE)
     return _assemble_reference(packet, original, reference_expected)
+
+
+def _receive_reference_draft(value, wire_expected, task_expected, reference_expected, installed_root):
+    parsed = _read_reference_draft(value, wire_expected, task_expected, reference_expected,
+                                   installed_root)
+    # The reference remains encoded until the baseline task yields native UNSENT.
+    _, packet = _prepare_reference_draft_baseline(parsed, task_expected)
+    if packet["status"] != "UNSENT":
+        return packet
+    return _assemble_reference_draft(packet, parsed, reference_expected)
 
 
 def _draft_capsule(raw, expected, packet):

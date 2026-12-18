@@ -214,9 +214,12 @@ try {
             throw 'Unable to rebuild the exact 0.18.0 intent baseline.'
         }
     } else {
-        if ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079') {
+        if ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080') {
             $source079 = 'check_personal_cloud_selected_reference_draft_handoff_079.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source079) -Destination $inputTools
+        }
+        if ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080') {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'check_personal_cloud_review_selected_reference_draft_080.py') -Destination $inputTools
         }
         if ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w11-installed-task-bound-integer-verdict-078') {
             $bound078 = Join-Path $inputTools 'task-bound-078'
@@ -586,7 +589,8 @@ try {
             $result['installed_restart_context']['candidate_commit'] -cne $env:GITHUB_SHA -or
             $result['installed_restart_context']['bundle_sha256'] -cne $ExpectedBundleSha256 -or
             $result['installed_w09_handoff']['status'] -cne 'INSTALLED_W09_SYNTHETIC_HANDOFF_PASS' -or
-            ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079' -and $result['selected_reference_draft_handoff_079']['status'] -cne 'INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079') -or
+            (($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080') -and $result['selected_reference_draft_handoff_079']['status'] -cne 'INSTALLED_SELECTED_REFERENCE_DRAFT_HANDOFF_PASS_079') -or
+            ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080' -and $result['installed_review_selected_reference_draft_080']['status'] -cne 'INSTALLED_REVIEW_SELECTED_REFERENCE_DRAFT_PASS_080') -or
             ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w11-installed-task-bound-integer-verdict-078' -and $result['task_bound_integer_verdict_078']['status'] -cne 'INSTALLED_TASK_BOUND_INTEGER_VERDICT_PASS_078') -or
             ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-confirmed-handoff-result-readback-077' -and $result['handoff_result_readback_077']['status'] -cne 'INSTALLED_W09_CONFIRMED_HANDOFF_RESULT_READBACK_PASS_077') -or
             ($suspension048 -and $result['suspension_recovery_048']['status'] -cne 'INSTALLED_RESTRICTED_SUSPENSION_RECOVERY_PASS_048') -or

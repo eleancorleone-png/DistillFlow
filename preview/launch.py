@@ -805,7 +805,7 @@ def _task_intent_review_launch(raw):
         if bound:
             lengths = (12,) if raw[1] == "--binding-preview" else (20,)
         else:
-            lengths = (13,) if integer else (9, 11, 13)
+            lengths = (13,) if integer else (9, 11, 13, 15)
         if (len(raw) not in lengths or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -1127,7 +1127,9 @@ def main(argv=None):
         "task-intent-review", allow_abbrev=False,
         help="compare a saved unsent task with a separately selected revision offline",
         epilog="Select either a saved baseline packet and its original, or an explicit retained "
-               "draft capsule, plus a revised source. Save raw task-intent-prepare stdout (LF or CRLF); "
+               "draft capsule, plus a revised source. For a selected reference draft, use "
+               "--reference-draft-capsule, --capsule-sha256, --task-sha256, and --reference-sha256. "
+               "Save raw task-intent-prepare stdout (LF or CRLF); "
                "avoid text redirection that re-encodes bytes. A capsule contains the full original. "
                "With a capsule only, --use-reviewed-sha256 explicitly selects the SHA-256 of the "
                "entire raw prior review output, including its single LF. Save those bytes locally "
@@ -1135,6 +1137,9 @@ def main(argv=None):
     for field in ("baseline-packet", "baseline-source", "draft-capsule", "revised-source"):
         intent_review.add_argument("--" + field, required=field == "revised-source", type=_absolute_path)
         intent_review.add_argument("--" + field + "-sha256", required=field == "revised-source", type=_pin)
+    intent_review.add_argument("--reference-draft-capsule", type=_absolute_path)
+    for field in ("capsule-sha256", "task-sha256", "reference-sha256"):
+        intent_review.add_argument("--" + field, type=_pin)
     intent_review.add_argument("--use-reviewed-sha256", type=_pin)
     integer_review = verbs.add_parser(
         "integer-data-review", allow_abbrev=False,
