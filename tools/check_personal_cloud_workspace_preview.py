@@ -21,7 +21,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlencode, urlsplit
 
-PACKAGE = "distillflow-personal-cloud@0.54.0"
+PACKAGE = "distillflow-personal-cloud@0.55.0"
 PROJECT = "fixture-prepared-intent-022"
 SOURCE = b"def bump(n):\n    return n - 1\n"
 TASK_A = "Keep the public sample output unchanged."

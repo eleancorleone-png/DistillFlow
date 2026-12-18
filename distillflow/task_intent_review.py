@@ -3,18 +3,24 @@ from base64 import b64decode
 from collections import defaultdict
 import hmac
 import json
+import os
+from pathlib import Path
+import re
 import sys
 
 from .selected_task_intent import (
     _MAX_DRAFT, _MAX_INPUT, _MAX_PACKET, _load_draft, _prepare_raw, _read_pinned,
 )
-from .state import canonical
+from .state import canonical, digest
 
 
 _ROLES = ("baseline-packet", "baseline-source", "revised-source")
 _OPTIONS = {name for role in _ROLES for name in ("--" + role, "--" + role + "-sha256")}
 _DRAFT_OPTIONS = {name for role in ("draft-capsule", "revised-source")
                   for name in ("--" + role, "--" + role + "-sha256")}
+_USE_REVIEW_PIN = "--use-reviewed-sha256"
+_USE_DRAFT_OPTIONS = _DRAFT_OPTIONS | {_USE_REVIEW_PIN}
+_HEX = re.compile(r"[0-9a-f]{64}")
 _LITERALS = {"code", "path", "formula", "number"}
 _SAFETY = dict(dispatch=False, release=False, execution_eligible=False, formal_acceptance=False)
 _HOLD = dict(_SAFETY, status="HOLD", reason="TASK_INTENT_REVIEW_UNAVAILABLE")
@@ -23,9 +29,18 @@ _UNSUPPORTED = dict(_SAFETY, status="UNSUPPORTED_COMPARISON")
 
 def _arguments(argv):
     if not any(len(argv) == 2 * len(options) and set(argv[::2]) == options
-               for options in (_OPTIONS, _DRAFT_OPTIONS)):
+               for options in (_OPTIONS, _DRAFT_OPTIONS, _USE_DRAFT_OPTIONS)):
         raise ValueError("select exactly one comparison mode and its digests")
-    return dict(zip(argv[::2], argv[1::2]))
+    arguments = dict(zip(argv[::2], argv[1::2]))
+    if _USE_REVIEW_PIN in arguments:
+        pins = (_USE_REVIEW_PIN, "--draft-capsule-sha256", "--revised-source-sha256")
+        if any(not _HEX.fullmatch(arguments[name]) for name in pins):
+            raise ValueError("explicit lowercase SHA-256 values required")
+        for name in ("--draft-capsule", "--revised-source"):
+            value = arguments[name]
+            if "\0" in value or not Path(value).is_absolute():
+                raise ValueError("explicit absolute selections required")
+    return arguments
 
 
 def _projection(packet):
@@ -71,6 +86,11 @@ def _changes(baseline, revised, key_fields):
 
 
 def review(arguments, installed_root):
+    result, _ = _review_with_packet(arguments, installed_root)
+    return result
+
+
+def _review_with_packet(arguments, installed_root):
     def selected(role, limit):
         flag = "--" + role
         pin = arguments[flag + "-sha256"]
@@ -98,7 +118,7 @@ def review(arguments, installed_root):
     if draft and result["status"] == "INTENT_CHANGE_REVIEW":
         result["historical"] = dict(state="LOCAL_DRAFT_PREPARED_UNSENT",
                                     current_state="UNKNOWN", pending="UNKNOWN")
-    return result
+    return result, revised_packet
 
 
 def _compare(baseline, baseline_packet, revised, revised_packet, inputs):
@@ -121,16 +141,34 @@ def _compare(baseline, baseline_packet, revised, revised_packet, inputs):
 
 def main(argv, *, installed_root):
     try:
-        result = review(_arguments(argv), installed_root)
-        wire = canonical(result)
-        if len(wire) + 1 > _MAX_PACKET:
+        arguments = _arguments(argv)
+        reviewed_pin = arguments.get(_USE_REVIEW_PIN)
+        if reviewed_pin is None:
+            result = review(arguments, installed_root)
+        else:
+            # The comparison and the deliverable share this one read and
+            # compilation of the selected revision. Never parse a saved report.
+            result, revised_packet = _review_with_packet(arguments, installed_root)
+        wire = canonical(result) + b"\n"
+        if len(wire) > _MAX_PACKET:
             raise ValueError("review output exceeds bound")
+        code = 0 if result["status"] == "INTENT_CHANGE_REVIEW" else 2
+        if reviewed_pin is not None and result["status"] != "CLARIFY":
+            if (result["status"] != "INTENT_CHANGE_REVIEW"
+                    or revised_packet["status"] != "UNSENT"
+                    or not hmac.compare_digest(digest(wire), reviewed_pin)):
+                raise ValueError("selected review does not match a complete comparison")
+            # Match ordinary 056 text stdout's native terminator, not the
+            # fixed LF that is part of the comparison's digest contract.
+            wire = canonical(revised_packet) + os.linesep.encode("ascii")
+            if len(wire) > _MAX_PACKET:
+                raise ValueError("prepared output exceeds bound")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
-        result = _HOLD
-        wire = canonical(result)
+        wire = canonical(_HOLD) + b"\n"
+        code = 2
     try:
-        sys.stdout.buffer.write(wire + b"\n")
+        sys.stdout.buffer.write(wire)
         sys.stdout.buffer.flush()
     except (OSError, ValueError):
         return 2
-    return 0 if result["status"] == "INTENT_CHANGE_REVIEW" else 2
+    return code

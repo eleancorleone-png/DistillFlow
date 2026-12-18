@@ -750,7 +750,7 @@ def _selected_input_launch(raw):
 
 def _task_intent_review_launch(raw):
     try:
-        lengths = (13,) if raw[0] == "integer-data-review" else (9, 13)
+        lengths = (13,) if raw[0] == "integer-data-review" else (9, 11, 13)
         if (len(raw) not in lengths or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -987,10 +987,14 @@ def main(argv=None):
         help="compare a saved unsent task with a separately selected revision offline",
         epilog="Select either a saved baseline packet and its original, or an explicit retained "
                "draft capsule, plus a revised source. Save raw task-intent-prepare stdout (LF or CRLF); "
-               "avoid text redirection that re-encodes bytes. A capsule contains the full original.")
+               "avoid text redirection that re-encodes bytes. A capsule contains the full original. "
+               "With a capsule only, --use-reviewed-sha256 explicitly selects the SHA-256 of the "
+               "entire raw prior review output, including its single LF. Save those bytes locally "
+               "without re-encoding. This prepares the same revision offline; it is not approval.")
     for field in ("baseline-packet", "baseline-source", "draft-capsule", "revised-source"):
         intent_review.add_argument("--" + field, required=field == "revised-source", type=_absolute_path)
         intent_review.add_argument("--" + field + "-sha256", required=field == "revised-source", type=_pin)
+    intent_review.add_argument("--use-reviewed-sha256", type=_pin)
     integer_review = verbs.add_parser(
         "integer-data-review", allow_abbrev=False,
         help="compare a selected candidate or single-expression proposal as integer data",

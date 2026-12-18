@@ -185,7 +185,8 @@ def check_relay_guard(ref):
                  "refs/heads/work/w11-installed-selected-integer-data-review-059",
                  "refs/heads/work/w06-w14-installed-explicit-local-reference-input-060",
                  "refs/heads/work/w11-w14-installed-integer-proposal-review-061",
-                 "refs/heads/work/w12-w14-installed-integer-proposal-workbench-062"), "RELAY_UNEXPECTED_REF")
+                 "refs/heads/work/w12-w14-installed-integer-proposal-workbench-062",
+                 "refs/heads/work/w06-w09-installed-use-reviewed-draft-063"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):

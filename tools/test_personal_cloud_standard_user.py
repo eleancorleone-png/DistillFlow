@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.54.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.55.0"
 
 
 def need(ok, code):
@@ -214,6 +214,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
         return
 
+    reviewed_draft = inputs / "tools" / "check_personal_cloud_use_reviewed_draft_063.py"
+    if reviewed_draft.is_file():
+        evidence["phase"] = "installed-explicit-reviewed-draft-063"
+        result_063 = python(reviewed_draft, installed, scratch, inputs / "historical-reviewed-draft.zip",
+                            install, cwd=scratch)
+        if result_063.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: (REVIEWED_063_[A-Z_0-9]{3,75})$", result_063.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", result_063.stderr)
+            evidence["reviewed_draft_063_failure"] = (category[1] if category else
+                "REVIEWED_063_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN"))
+        evidence["reviewed_draft_063"] = reply(result_063, "REVIEWED_DRAFT_063",
+                                             "INSTALLED_USE_REVIEWED_DRAFT_PASS_063")
     integer_proposal = inputs / "tools" / "check_personal_cloud_integer_proposal_review_061.py"
     if integer_proposal.is_file():
         evidence["phase"] = "installed-explicit-integer-proposal-061"
