@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W09-INSTALLED-ATTEMPT-OUTCOME-BOUNDARY-067",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_INSTALLED_CORRECTION",
+    "execution_prompt": "checkpoints/DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066/continuation-receipt.json",
+    "product_base": "66429a1a94b1c4367c5fb72b2d3bbd62ac5394e5",
+    "tool_branch": "work/w09-installed-attempt-outcome-boundary-067",
+    "scope": "Differentiate pre-call unavailable from post-attempt unknown in existing installed fixed synthetic W09 UI without changing permissions, order, retries, or existing fallback.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
