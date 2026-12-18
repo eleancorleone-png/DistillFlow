@@ -42,7 +42,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "059 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
+  "recommended_next": "060 已独立冷复审：手动提供两份本地输入，参考与原任务分层，未发送；041/053 保持。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,7 +430,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_EXPLICIT_LOCAL_REFERENCE_COMPOSITION",
+    "execution_prompt": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/continuation-receipt.json",
+    "product_base": "5295e86db0ee875be27ea977a6013b644e82c363",
+    "tool_branch": "work/w06-w14-installed-explicit-local-reference-input-060",
+    "scope": "Manual selected pinned local reference, separate typed untrusted data alongside exact W06 task. No W10/W03 asset reading, implicit authority, model consumption or route reuse; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",

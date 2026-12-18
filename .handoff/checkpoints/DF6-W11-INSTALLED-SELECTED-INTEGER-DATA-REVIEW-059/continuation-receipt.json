@@ -1,0 +1,17 @@
+{
+  "prior_task": "DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059",
+  "prior_archive": "decc0d93f86b654ab0c7689058cc16102a50d524",
+  "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_EXPLICIT_LOCAL_REFERENCE_COMPOSITION",
+  "execution_prompt": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W11-INSTALLED-SELECTED-INTEGER-DATA-REVIEW-059/continuation-receipt.json",
+  "product_base": "5295e86db0ee875be27ea977a6013b644e82c363",
+  "tool_branch": "work/w06-w14-installed-explicit-local-reference-input-060",
+  "scope": "Manual selected pinned local reference, separate typed untrusted data alongside exact W06 task. No W10/W03 asset reading, implicit authority, model consumption or route reuse; 041/053 remain held.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "independent_c_review": "# 060 §13.3 独立冷复审\n\nPASS_AFTER_REVISION，只限一轮、一次明确选择的本地离线输入准备，不算 W10/W03 审批、W14 正式验收、真实发送或模型消费。核对固定产品 5295e86db0ee875be27ea977a6013b644e82c363 的 preview/launch.py（任务准备只接受文件＋摘要和 058 留存模式）、selected_task_intent.py（056 原始渲染/稳定选件/96 KiB 封套、058 留存），workspace_research.py 的 _unsent_packet / _machine_turn（052/054 的参考通过活授权、W03 读取和已登记历史资产，具有来源及效果证据），task_intent_review.py（057 对无参考的 056 原生封套做全字节对照，不得改变）。读 059 固定归档的 013-P2，10.local 实际接入仍依赖 W03 允许的读取。此处不能将显式文件调用转成资产授权；若必须访问受保护来源，则本轮不接。\n\n不因输出是工件就否决，也不把工件说成任务闭环。实际用户收益只在单次真实已装调用能用用户选的两份独立钉住的本地文本生成紧凑的分离结果、免人工拼装且能独立机器读取时成立；要求对照旧固定安装、两个新任务/两个参考及交换矩阵，另有独立 JSON 读方验证两部分，不新增下游。手选结果单独标明类型/来源未认证，保持原 W06 instruction_request 逐字节相同，不伪造历史资产凭据，不被原 057/058/路由当作旧输入。先完成任务及其独立输出限额，才读参考；含精确冲突、无效或自身过限任务在实际模式边界的参考正文读取次数必须为零，并有正常读取正对照。路径别名、链接、托管目录与摘要、大小和编码均须检查。不声称目录过滤等于数据分类，或惰性分隔防得住一切下游提示注入。早期双平台安装试验，保持旧验证及合成 relay 的精确边界；绝不记录或外发此次选件字节。041/053 的明确 HOLD 不变。未运行产品或改仓。\n",
+  "exact_reviewed_text": true
+}
