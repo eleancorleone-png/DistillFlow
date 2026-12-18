@@ -50,7 +50,7 @@ $relay = $null
 $researchPanel = $WorkspacePreview -and ($resultPanel -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-local-research-032' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-retained-fallback-outcome-033' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-retained-snapshot-followup-034')
 $halfPanel = $researchPanel -or ($WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-isolated-fixture-workspace-029')
 if ($WorkspacePreview -and ($InstallKit -or $IntentBindingBaseline -or
-    (!$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
+    (!$boundPanel081 -and !$halfPanel -and $env:GITHUB_REF -cne 'refs/heads/work/w12-offline-workspace-preview-024'))) {
     throw 'Offline workspace witness requires a separate fixed work-branch job.'
 }
 if ($IntentBindingBaseline -and $InstallKit) { throw 'Baseline proof and kit lanes are separate.' }
