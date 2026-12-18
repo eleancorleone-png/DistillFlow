@@ -9,8 +9,6 @@ custody, whole-keeper rollback detection or authorization recovery is provided.
 Only the returned bytes, not this binding, are for the fixture recipient.
 """
 from dataclasses import dataclass, field
-import json
-
 from . import control, fixture_published_context as pc
 from .fixture_shared_memory import PublicationDenied, _check
 from .fixture_shared_memory_restart import RestartReview
@@ -69,6 +67,7 @@ def _bind(archive, policy, authority, current):
     source["backup_sha256"] = binding["backup_sha256"]
     op, pin, scope = pc._operation(source)
     source_wire = canonical(source)
+    _check(op.resource == pc._NOTE + ":" + digest(source_wire))
 
     def local():
         _check(policy.authority is authority and op.binding() == pin
@@ -112,25 +111,7 @@ def _bind(archive, policy, authority, current):
                 return read.consume(pc._BOB, ref, purpose=pc._PURPOSE, route="ref")
 
             data = pc._read_once(scope, check_read, consume)
-            ir = pc._intent()
-            context = pc._context(data, json.loads(source_wire), pin, approval, ir=ir)
-            # Validate the assembled object against the original read, W06 IR,
-            # the pre-assembly provenance pin, and this W03 consumption. A
-            # second serialization alone would repeat a composition error.
-            _check(type(context) is dict
-                   and set(context) == {"profile", "task_utf8", "intent", "context",
-                                        "source", "preparation"}
-                   and context["profile"] == "DF-W08-CONTEXT/1"
-                   and context["task_utf8"] == pc.TASK_BYTES.decode("utf-8")
-                   and canonical(context["intent"]) == ir
-                   and canonical(context["context"]) == canonical(
-                       {"published_note": data.decode("utf-8")})
-                   and canonical(context["source"]) == source_wire
-                   and canonical(context["preparation"]) == canonical(dict(
-                       operation_sha256=pin, approval_ref=approval, dispatched=False)))
-            expected = canonical(context)
-            payload = pc.canonical(context)
-            _check(type(payload) is bytes and payload == expected)
+            payload = pc._checked_payload(data, source_wire, pin, approval)
             check_read()
             return payload
 

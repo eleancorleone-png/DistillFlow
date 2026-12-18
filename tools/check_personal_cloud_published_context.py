@@ -23,7 +23,7 @@ BODY = b"public synthetic memory"
 NOTE = "fixture-note"
 PURPOSE = "fixture-review"
 FIELD = "/context/published_note"
-LABEL = "distillflow-personal-cloud@0.57.0"
+LABEL = "distillflow-personal-cloud@0.58.0"
 
 
 def check(value):
@@ -46,6 +46,16 @@ def parse(raw):
         return dict(pairs)
     check(type(raw) is bytes and raw)
     return json.loads(raw.decode(), object_pairs_hook=unique)
+
+
+def observe_final_066(canonical, item, observed, *, disagree=False):
+    """Witness only the existing delivery encoder, not expected encoding."""
+    raw = canonical(item)
+    if type(item) is dict and item.get("profile") == "DF-W08-CONTEXT/1":
+        if disagree:
+            raw = encode(dict(item, task_utf8=item["task_utf8"] + " "))
+        observed.append(raw)
+    return raw
 
 
 def verify(install, work, commit, bundle):
@@ -289,6 +299,38 @@ def run(install, work, commit, bundle):
             who: {phase: boundary(who, phase) for phase in ("before", "derive", "consume", "assembly")}
             for who in ("publication", "ticket")}
         evidence["finite_checked"] = "W08_LIVE_VALIDITY_031"
+
+        def delivery_066(limited):
+            memory = FixtureSharedMemory(db, publisher=alice)
+            pub = (issue(memory, 60) if limited else
+                   memory.publish(alice, artifact_id=NOTE, recipient=bob, purpose=PURPOSE,
+                                  source_sha256=pin(BODY), expected_epoch=0))
+            reader = sdk.bind_publication(memory, pub, policy)
+            args, _ = approved(pub, reader)
+            encoded, selected_loads = [], []
+            emit, read = sdk.canonical, turn.TurnStore.read
+
+            def observe_read(store, scope, sources, requests, *, authorize, load):
+                def observed_load(*pos):
+                    raw = load(*pos)
+                    selected_loads.append(raw)
+                    return raw
+                return read(store, scope, sources, requests, authorize=authorize, load=observed_load)
+
+            with patch.object(sdk, "canonical", lambda item:
+                              observe_final_066(emit, item, encoded, disagree=True)), \
+                 patch.object(turn.TurnStore, "read", observe_read), \
+                 patch.object(policy, "_consume", wraps=policy._consume) as consumed:
+                check(sdk.prepare_task(**args) is None)
+            check(len(encoded) == 1 and parse(encoded[0])["task_utf8"] == RAW.decode() + " "
+                  and selected_loads == [BODY] and consumed.call_count == 1
+                  and args["ticket"] not in policy._tickets)
+            return "WHOLLY_WITHHELD"
+
+        evidence["delivery_binding_066"] = dict(
+            finite_encoding=delivery_066(True), unlimited_encoding=delivery_066(False),
+            old_assembly_expiry_controls_retained=True, selected_loads_per_case=1,
+            consumed_tickets_per_case=1, physical_reads_not_counted=True)
 
     def exercise(case, db, authority):
         policy = FixturePolicy(authority)

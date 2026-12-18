@@ -13,6 +13,7 @@ from .fixture_shared_memory import (
     FixtureSharedMemory, Publication, PublicationDenied, Reference, _check, _session,
 )
 from .state import FixtureAuthority, Session, State, canonical, digest
+from .state import canonical as _expected_canonical
 
 
 TASK_ID = "fixture-review-note"
@@ -141,6 +142,26 @@ def _context(data, source, pin, approval, *, ir=None):
                                         dispatched=False))
 
 
+def _checked_payload(data, source_wire, pin, approval):
+    """Use the 026 delivery check for both live and restart preparations."""
+    ir = _intent()
+    # Keep expected encodings apart from the assembler's mutable provenance
+    # copy and from the final encoder. Inputs come from the completed read.
+    expected = dict(
+        profile="DF-W08-CONTEXT/1", task_utf8=TASK_BYTES.decode("utf-8"),
+        intent=json.loads(ir), context={"published_note": data.decode("utf-8")},
+        source=json.loads(source_wire),
+        preparation=dict(operation_sha256=pin, approval_ref=approval, dispatched=False))
+    expected_wire = _expected_canonical(expected)
+    assembled = _context(data, json.loads(source_wire), pin, approval, ir=ir)
+    _check(type(assembled) is dict and assembled.keys() == expected.keys()
+           and all(_expected_canonical(assembled[key]) == _expected_canonical(value)
+                   for key, value in expected.items()))
+    payload = canonical(assembled)
+    _check(type(payload) is bytes and payload == expected_wire)
+    return payload
+
+
 def _bind(memory, record, policy):
     authority, state, identity = memory._authority, memory._state, memory._identity
     required, fenced = memory._restart_required, memory._restart_fenced
@@ -168,6 +189,8 @@ def _bind(memory, record, policy):
         _check(type(deadline) is int and deadline > 0)
         source["deadline_ns"] = deadline
     op, pin, scope = _operation(source)
+    source_wire = _expected_canonical(source)
+    _check(op.resource == _NOTE + ":" + digest(source_wire))
     key = (_NOTE, record.epoch)
 
     def current(ticket_deadline=None):
@@ -214,13 +237,7 @@ def _bind(memory, record, policy):
 
             data = _read_once(scope, current_read, consume)
             current_read()
-            payload = canonical(_context(data, source, pin, approval))
-            if deadline is not None:
-                # Check the delivered provenance against the operation pin,
-                # not an alias to mutable metadata inside the assembler.
-                provenance = json.loads(payload)["source"]
-                _check(provenance.get("deadline_ns") == deadline
-                       and _NOTE + ":" + digest(canonical(provenance)) == op.resource)
+            payload = _checked_payload(data, source_wire, pin, approval)
             # Recheck TTL after the final live/SQLite reads, not before them.
             current_read()
             return payload

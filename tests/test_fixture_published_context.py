@@ -116,8 +116,8 @@ class PublishedContext(unittest.TestCase):
     def test_finite_result_cannot_omit_deadline(self):
         compose = pc._context
 
-        def omit(*args):
-            value = compose(*args)
+        def omit(*args, **kwargs):
+            value = compose(*args, **kwargs)
             value["source"] = dict(value["source"])
             del value["source"]["deadline_ns"]
             return value
@@ -128,6 +128,55 @@ class PublishedContext(unittest.TestCase):
                 self.assertIsNone(self.use(self.approve()))
                 observed.assert_called_once()
             self.assertEqual(json.loads(self.use(self.approve()))["source"]["deadline_ns"], 60)
+
+    def test_live_delivery_matches_selected_inputs_for_both_lifetimes(self):
+        assemble = pc._context
+        encode = pc.canonical
+        cases = (
+            lambda row: row.update(extra="unused"),
+            lambda row: row.update(task_utf8=pc.TASK_BYTES.decode().strip()),
+            lambda row: row["intent"]["protected_spans"].clear(),
+            lambda row: row["context"].update(published_note="different fixture note"),
+            lambda row: row["source"]["span"].__setitem__(1, 1),
+            lambda row: row["preparation"].update(approval_ref=0),
+            lambda row: row["preparation"].update(dispatched=0),
+        )
+
+        def alter_final_encoding(value):
+            payload = encode(value)
+            if type(value) is dict and value.get("profile") == "DF-W08-CONTEXT/1":
+                changed.append(True)
+                return payload + b" "
+            return payload
+
+        with patch.object(shared, "monotonic_ns", return_value=10):
+            for finite in (False, True):
+                if finite:
+                    self.finite_binding()
+                for index, change in enumerate(cases):
+                    with self.subTest(finite=finite, case=index):
+                        def alter(*args, **kwargs):
+                            row = assemble(*args, **kwargs)
+                            change(row)
+                            return row
+
+                        ticket = self.approve()
+                        with patch.object(pc, "_context", side_effect=alter) as observed:
+                            self.assertIsNone(self.use(ticket))
+                        observed.assert_called_once()
+                        self.assertNotIn(ticket, self.policy._tickets)
+                changed = []
+                token = self.approve()
+                with patch.object(pc, "canonical", side_effect=alter_final_encoding):
+                    self.assertIsNone(self.use(token))
+                self.assertEqual(changed, [True])
+                self.assertNotIn(token, self.policy._tickets)
+                # In-place source edits were isolated from the live binding.
+                row = json.loads(self.use(self.approve()))
+                self.assertEqual(row["task_utf8"], pc.TASK_BYTES.decode())
+                self.assertEqual(row["context"], {"published_note": self.raw.decode()})
+                self.assertIs(row["preparation"]["dispatched"], False)
+                self.assertEqual("deadline_ns" in row["source"], finite)
 
     def test_baseline_is_not_a_fallback(self):
         original = intent.Source.capture(pc.TASK_ID, pc.TASK_BYTES)

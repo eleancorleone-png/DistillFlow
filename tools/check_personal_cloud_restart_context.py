@@ -123,9 +123,10 @@ def host(api, base, case):
         return result
 
     def observe_assembly(item):
-        encoded = canonical(item)
-        if isinstance(item, dict) and item.get("profile") == "DF-W08-CONTEXT/1":
-            assembled.append(encoded)
+        count = len(assembled)
+        encoded = live.observe_final_066(canonical, item, assembled,
+                                         disagree=case == "encoded_mismatch_066")
+        if len(assembled) != count:
             if case == "stop":
                 policy.stop(bob, TASK)
                 faults.append(case)
@@ -141,6 +142,13 @@ def host(api, base, case):
         payload = reader.prepare(token, operation=op)
 
     check(preview.call_count >= 2 and consumed and consumed[0][-1] == BODY and token not in policy._tickets)
+    if case == "encoded_mismatch_066":
+        check(payload is None and len(assembled) == 1
+              and live.parse(assembled[0])["task_utf8"] == RAW.decode() + " "
+              and len(ranges) == len(consumed) == 1
+              and not any(calls))
+        report["delivery_binding_066"] = "WHOLLY_WITHHELD_BEFORE_FINAL_KEEPER"
+        return report
     if case in ("truncate", "substitute", "stop", "revoke", "expiry"):
         check(payload is None and faults and set(faults) == {case})
         return report
@@ -237,7 +245,7 @@ def controller(api, install, scratch, commit, bundle):
                 six.write(base / "other.json", other)
                 for case in ("wrong_backup", "wrong-authority", "epoch-drift", "absent_task",
                              "stopped", "missing", "unreadable", "truncate", "substitute",
-                             "stop", "revoke", "expiry"):
+                             "stop", "revoke", "expiry", "encoded_mismatch_066"):
                     results[case] = launch(case)
                 rt.revoke(memory, alice, claim, current=current, retain=retain)
             else:
