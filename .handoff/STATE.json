@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_WINDOWS_READ_ONLY_COMPARISON_VIEW",
+    "execution_prompt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/continuation-receipt.json",
+    "product_base": "8432223d16484a74a238f134beb592bf409de442",
+    "tool_branch": "work/w12-w14-installed-integer-proposal-workbench-062",
+    "scope": "Read-only Windows local review through inherited loopback pairing, only validated 061 typed results, no raw paths or input in browser, no apply/dispatch; Linux keeps CLI; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

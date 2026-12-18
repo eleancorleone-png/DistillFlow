@@ -42,7 +42,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "061 已归档；接续待独立评估。041、053 局部 HOLD 保持。",
+  "recommended_next": "062 已独立冷复审：Windows 工作台只读查看 061 结构化结果；041/053 保持。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,7 +430,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W12-W14-INSTALLED-INTEGER-PROPOSAL-WORKBENCH-062",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_WINDOWS_READ_ONLY_COMPARISON_VIEW",
+    "execution_prompt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061/continuation-receipt.json",
+    "product_base": "8432223d16484a74a238f134beb592bf409de442",
+    "tool_branch": "work/w12-w14-installed-integer-proposal-workbench-062",
+    "scope": "Read-only Windows local review through inherited loopback pairing, only validated 061 typed results, no raw paths or input in browser, no apply/dispatch; Linux keeps CLI; 041/053 remain held.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
