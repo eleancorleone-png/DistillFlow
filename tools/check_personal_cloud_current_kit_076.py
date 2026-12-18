@@ -1,4 +1,6 @@
 """Hosted 076 witness: verified kit -> one install -> one browser result."""
+import ctypes
+from ctypes import wintypes
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -73,20 +75,32 @@ def unpack(raw, pin, length, staging, workspace, tool):
 
 
 def checkout_denial(checkout):
-    # Parent knows the checkout and this ordinary file exist. Require access
-    # denial, not merely a missing path or absent GITHUB_WORKSPACE environment.
-    def probe():
-        with (checkout / "tools" / "bundle_installer.py").open("rb") as f:
-            return f.read(1)
-
-    for action in (lambda: list(checkout.iterdir()), probe):
-        try:
-            action()
-        except PermissionError as exc:
-            NEED(exc.winerror == 5, "CHECKOUT_NOT_NATIVE_ACCESS_DENIED")
-        else:
-            NEED(False, "PRODUCTION_CHECKOUT_READABLE")
-
+    # Python's Windows CRT can surface PermissionError/errno without a
+    # winerror. Ask Win32 for just FILE_LIST_DIRECTORY or FILE_READ_DATA,
+    # not a broader generic-read mask that could fail on unrelated rights.
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                       ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE)
+    create.restype = wintypes.HANDLE
+    close = kernel.CloseHandle
+    close.argtypes = (wintypes.HANDLE,)
+    close.restype = wintypes.BOOL
+    invalid = ctypes.c_void_p(-1).value
+    for label, path, flags in (
+        ("ROOT", checkout, 0x02000000),  # FILE_FLAG_BACKUP_SEMANTICS: open a directory
+        ("PROBE", checkout / "tools" / "bundle_installer.py", 0),
+    ):
+        ctypes.set_last_error(0)
+        # Exact checkout and ordinary file were resolved by the trusted parent.
+        # OPEN_EXISTING, share read/write/delete, no create or write access.
+        handle = create(str(path), 0x0001, 0x0007, None, 3, flags, None)
+        code = ctypes.get_last_error()
+        if handle != invalid:
+            NEED(close(handle), "CHECKOUT_NATIVE_CLOSE_FAILED")
+            NEED(False, "CHECKOUT_" + label + "_READABLE")
+        # Missing paths, sharing violations and generic OSError do not pass.
+        NEED(code == 5, "CHECKOUT_" + label + "_NATIVE_" + str(code))
 
 class ActualLeaf(bounded.Retention064):
     """Reuse explicit keep and the 069 receiver, but read the original leaf."""
@@ -150,7 +164,7 @@ def main(data, sid, inner, passed_inputs, passed_scratch, tool, outer, installer
     data["phase"] = "producer-checkout-denial"
     checkout_denial(checkout)
     data.update(ordinary_user=True, fresh_profile=True, native_checkout_denied=True,
-                credential_environment_not_inherited=True)
+                credential_environment_not_inherited=True, checkout_denial_api="CreateFileW_READ_DATA")
     data["phase"] = "outer-gate"
     kit = inputs / "consumer-kit.zip"
     NEED(kit.resolve(strict=True) == kit and kit.stat().st_size == int(size), "OUTER_SIZE")
