@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072",
-  "status": "INSTALLED_FIRST_TASK_EXPLICIT_RESULT_KEEP_VERIFIED",
+  "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
+  "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072",
-    "status": "INSTALLED_FIRST_TASK_EXPLICIT_RESULT_KEEP_VERIFIED",
-    "product_commit": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
-    "receipt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
-    "scope": "Only the fixed public synthetic Windows first-task via original 047 installation and private directory contract, two existing approvals followed by one fresh explicit retention approval, create-new in the same protected child, with fresh read-only 069 review. No expanded real or formal authority.",
+    "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
+    "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
+    "product_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "scope": "Windows ordinary-user paired read-only selected task/reference preview, reuses 056/060 validation and 062/069 loopback view; UNSENT and UNVERIFIED separate, no writes or added authority.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -35,14 +35,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075 已独立定稿；按现行授权直接工程接续。历史局部 HOLD 不变。",
+  "recommended_next": "075 已归档；下轮依 Owner 04:31 +08 指令优先 V1 整体交付关键路径，正式范围与局部 HOLD 不变。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -406,17 +406,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/continuation-receipt.json",
-    "product_base": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
-    "tool_branch": "work/w06-w12-installed-selected-task-preview-075",
-    "scope": "Windows installed read-only paired UNSENT preview for one explicitly selected and independently pinned local task/reference, reusing 060 and 062/069. No added authority or writes.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -430,17 +420,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/continuation-receipt.json",
-    "product_base": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
-    "tool_branch": "work/w06-w12-installed-selected-task-preview-075",
-    "scope": "Windows installed read-only paired UNSENT preview for one explicitly selected and independently pinned local task/reference, reusing 060 and 062/069. No added authority or writes.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -1716,6 +1696,36 @@
     "receipt": "checkpoints/DF6-W11-INSTALLED-PINNED-INTEGER-PILOT-074/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W11-INSTALLED-PINNED-INTEGER-PILOT-074/integration-receipt.json",
     "scope": "One fixed public synthetic local integer proposal; same plan, paired distinct current approvals, data-only isolated copy verification, witnessed no replay on interruption. 041 unchanged; no general write/execute scope.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_selected_task_reference_preview_075": {
+    "task_id": "DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072",
+    "status": "INSTALLED_FIRST_TASK_EXPLICIT_RESULT_KEEP_VERIFIED",
+    "product_commit": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
+    "receipt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
+    "scope": "Only the fixed public synthetic Windows first-task via original 047 installation and private directory contract, two existing approvals followed by one fresh explicit retention approval, create-new in the same protected child, with fresh read-only 069 review. No expanded real or formal authority.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",

@@ -1,0 +1,144 @@
+{
+  "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
+  "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
+  "product_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+  "receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+  "scope": "Windows ordinary-user paired read-only selected task/reference preview, reuses 056/060 validation and 062/069 loopback view; UNSENT and UNVERIFIED separate, no writes or added authority.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "product_base": "630a6ec8152e69618e5bcc1f0ecdbcc8dab23231",
+  "preflight_C": "f095ca7a11c2046e5abe954602356258c81b1f7c",
+  "package": {
+    "version": "0.66.0",
+    "files": 87,
+    "bytes": 1031845,
+    "sha256": "f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51"
+  },
+  "workflow": {
+    "id": 50381935143,
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50381935143",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155436790388,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155436791000,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155436791080,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155439548987,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155450610661,
+        "name": "linux-result-read",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "source_regression": {
+    "windows": 730,
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "windows_selected_preview": {
+    "audit_os_wide": false,
+    "dispatch": false,
+    "exact_056_060_instruction_bytes": true,
+    "execution_eligible": false,
+    "formal_acceptance": false,
+    "native_refusals": 16,
+    "native_request_sha256": "c75b64df6385328042fd3f2123dfc64a930adac46a4d131948a25351fd8a07d0",
+    "observed_fixture_unchanged": true,
+    "paired_dom_separate_inert_text": true,
+    "prepair_no_disclosure": true,
+    "reference_sha256": "035cd3515cc23b623f54b89e8c4aade368ff94e573abc3ca2941539b777ddb69",
+    "release": false,
+    "retained_listener_closed": true,
+    "scoped_reads": {
+      "clarify_reference": 0,
+      "combined_cap_reads": 2,
+      "escaped_page_cap_reads": 2,
+      "invalid_task_reference": 0,
+      "render_cap_reference": 0,
+      "task_cap_reference": 0
+    },
+    "status": "INSTALLED_SELECTED_TASK_PREVIEW_PASS_075",
+    "task_sha256": "0dfd37277dd7f1146ce993f2e28df1349e72dd1c406d97f5c3b176fd96bb379b"
+  },
+  "linux_selected_preview": {
+    "audit_no_bind_or_spawn": true,
+    "audit_no_selected_read": true,
+    "browser": "not_run",
+    "dispatch": false,
+    "execution_eligible": false,
+    "formal_acceptance": false,
+    "nonroot": true,
+    "observed_fixture_unchanged": true,
+    "release": false,
+    "status": "INSTALLED_LINUX_SELECTED_TASK_PREVIEW_REFUSED_075"
+  },
+  "legacy_same_repo_relay": {
+    "bytes": 1799,
+    "result_sha256": "041703b9a64d3efc0d3215fca37ee5048fcb6ff63d9c0eb4d27450be8f23cda6",
+    "new_075_packet": false
+  },
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "B": false
+  },
+  "prior_failures": [
+    {
+      "id": 50381511160,
+      "cause": "058 exact ref was missing; prior 062 also observed HTTP connection reset, cause not verified"
+    },
+    {
+      "id": 50381629089,
+      "cause": "existing 060 final CLI packet cap regression, restored unchanged expectation"
+    }
+  ],
+  "owner_machine": "not_run"
+}
