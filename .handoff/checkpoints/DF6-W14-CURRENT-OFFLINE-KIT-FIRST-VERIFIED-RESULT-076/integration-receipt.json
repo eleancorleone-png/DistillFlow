@@ -1,0 +1,148 @@
+{
+  "task_id": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076",
+  "status": "CURRENT_OFFLINE_KIT_FIRST_VERIFIED_RESULT_VERIFIED",
+  "product_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+  "receipt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
+  "scope": "Current 0.66.0 offline kit built locally on Windows and Linux to a fixed outer pin; same Windows ordinary-user install from doctor through explicit synthetic first-result keep and fresh pinned readback; Linux nonroot install and Windows-only refusal. Product source unchanged; not released.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "preflight_C": "6015f0fe68298a84f5f7ad6b054acb88838b7924",
+  "outer": {
+    "bytes": 1056353,
+    "sha256": "7d04de0864fc77748c0df373d0827ffb805b09447356bfb4e11e36f7a4a0fa0e",
+    "members": 4,
+    "only_metadata_across_jobs": true,
+    "published": false
+  },
+  "inner": {
+    "version": "0.66.0",
+    "bytes": 1031845,
+    "files": 87,
+    "sha256": "f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51"
+  },
+  "workflow": {
+    "id": 50387536075,
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50387536075",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155456485686,
+        "name": "kit-076-metadata",
+        "conclusion": "success"
+      },
+      {
+        "id": 155456643589,
+        "name": "kit-076-native-consumers (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155456643644,
+        "name": "kit-076-native-consumers (windows-2022)",
+        "conclusion": "success"
+      }
+    ],
+    "first_failed_run": 50386860908
+  },
+  "windows": {
+    "browser_scope": "one_047_072_positive_chain_and_069_reader",
+    "candidate_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "checkout_denial_api": "CreateFileW_READ_DATA",
+    "credential_environment_not_inherited": true,
+    "doctor": "INSTALLED_SOURCE_CONSISTENT",
+    "existing_install_not_overwritten": true,
+    "first_result": {
+      "bytes_retained": 2506,
+      "distinct_stage_nonces": 2,
+      "file_missing_until_click": true,
+      "fresh_reader_browser_pin": "MATCH",
+      "fresh_reader_stopped": true,
+      "origin": "UNVERIFIED",
+      "original_saved_leaf_read": true,
+      "positive_browser_click": true,
+      "producer_stopped_before_fresh_reader": true,
+      "receiver_no_result_reexecution": true,
+      "result_sha256": "8cb9590e38b651c478f8e3da6fd70c9afa80baa9abac4c92cd77fdaec89e2e8a"
+    },
+    "formal_acceptance": false,
+    "fresh_profile": true,
+    "inner_bytes": 1031845,
+    "inner_sha256": "f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51",
+    "install_target": "distillflow-personal-cloud@0.66.0",
+    "installed_bytes_unchanged": true,
+    "installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "native_checkout_denied": true,
+    "ordinary_user": true,
+    "outer_bytes": 1056353,
+    "outer_sha256": "7d04de0864fc77748c0df373d0827ffb805b09447356bfb4e11e36f7a4a0fa0e",
+    "payload_files": 87,
+    "phase": "complete",
+    "release": false,
+    "result_payload_transferred": false,
+    "sha256": "f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51",
+    "status": "WINDOWS_STANDARD_USER_CURRENT_KIT_076_PASS",
+    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+    "wrong_pin_refused_before_unpack": true
+  },
+  "linux": {
+    "candidate_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "consumed_no_cross_job_zip_or_result": true,
+    "explicit_task_directory_untouched": true,
+    "first_task_no_bind_or_spawn": true,
+    "formal_acceptance": false,
+    "inner_sha256": "f8ee200c0c73c70b5c65105178f6a01cff3a334b33de13f2e3c290cf343d9b51",
+    "installed_label": "distillflow-personal-cloud@0.66.0",
+    "kit_source_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+    "linux_nonroot": true,
+    "local_doctor": "INSTALLED_SOURCE_CONSISTENT",
+    "ordinary_no_checkout_or_git_path": true,
+    "outer_check": "native_sha256sum_before_archive_open_or_python",
+    "outer_sha256": "7d04de0864fc77748c0df373d0827ffb805b09447356bfb4e11e36f7a4a0fa0e",
+    "owner_machine": "not_run",
+    "platform": "linux",
+    "same_version_no_overwrite": true,
+    "shipped_installer_sha256": "68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3",
+    "shipped_installer_used": true,
+    "status": "INSTALLED_W14_076_OFFLINE_INSTALL_KIT_LINUX_PASS",
+    "windows_first_task_refused": true,
+    "wrong_pin_and_altered_zip_blocked_before_extract": true
+  },
+  "owner_machine": "not_run",
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "B": false,
+    "external_provenance": false,
+    "reviewer_model_verified": false
+  }
+}

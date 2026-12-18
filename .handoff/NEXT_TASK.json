@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
-  "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
+  "task_id": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076",
+  "status": "CURRENT_OFFLINE_KIT_FIRST_VERIFIED_RESULT_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
-    "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
+    "task_id": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076",
+    "status": "CURRENT_OFFLINE_KIT_FIRST_VERIFIED_RESULT_VERIFIED",
     "product_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
-    "receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
-    "scope": "Windows ordinary-user paired read-only selected task/reference preview, reuses 056/060 validation and 062/069 loopback view; UNSENT and UNVERIFIED separate, no writes or added authority.",
+    "receipt": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
+    "scope": "Current 0.66.0 offline kit built locally on Windows and Linux to a fixed outer pin; same Windows ordinary-user install from doctor through explicit synthetic first-result keep and fresh pinned readback; Linux nonroot install and Windows-only refusal. Product source unchanged; not released.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -31,18 +31,19 @@
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75"
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076 已独立定稿，按现行授权开工。真实及正式边界不变。",
+  "recommended_next": "076 固定现版套件工程链已接通；按 04:31 决议继续打通横向关键路径，不启动正式验收。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -406,17 +407,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/continuation-receipt.json",
-    "product_base": "eca4147052618cc6786e718a5e75dffb1a1f337b",
-    "tool_branch": "work/w14-current-offline-kit-first-verified-result-076",
-    "scope": "Current fixed offline install kit to same-install standard-user first verified result and fresh readback; independent matched Windows/Linux local rebuilds, no binary or result transfer, no authority expansion.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -430,17 +421,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W14-CURRENT-OFFLINE-KIT-FIRST-VERIFIED-RESULT-076",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/continuation-receipt.json",
-    "product_base": "eca4147052618cc6786e718a5e75dffb1a1f337b",
-    "tool_branch": "work/w14-current-offline-kit-first-verified-result-076",
-    "scope": "Current fixed offline install kit to same-install standard-user first verified result and fresh readback; independent matched Windows/Linux local rebuilds, no binary or result transfer, no authority expansion.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -1746,6 +1727,36 @@
     "receipt": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W12-FIRST-TASK-EXPLICIT-RESULT-KEEP-072/integration-receipt.json",
     "scope": "Only the fixed public synthetic Windows first-task via original 047 installation and private directory contract, two existing approvals followed by one fresh explicit retention approval, create-new in the same protected child, with fresh read-only 069 review. No expanded real or formal authority.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_current_offline_kit_076": {
+    "task_id": "DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075",
+    "status": "INSTALLED_SELECTED_TASK_REFERENCE_PREVIEW_VERIFIED",
+    "product_commit": "eca4147052618cc6786e718a5e75dffb1a1f337b",
+    "receipt": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-W12-INSTALLED-SELECTED-TASK-PREVIEW-075/integration-receipt.json",
+    "scope": "Windows ordinary-user paired read-only selected task/reference preview, reuses 056/060 validation and 062/069 loopback view; UNSENT and UNVERIFIED separate, no writes or added authority.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
