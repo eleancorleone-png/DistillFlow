@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.65.0"
+LABEL = "distillflow-personal-cloud@0.66.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -325,6 +325,15 @@ finally:
     print(json.dumps({"status":"LINUX_SELECTED_PREVIEW_REFUSED_037", "sha256":pin, "nonroot":True,
                       "output_created":False, "audited_python_launcher_project_open_db_or_spawn":0},
                      sort_keys=True))
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w12-installed-selected-task-preview-075":
+        from check_personal_cloud_selected_task_preview_075 import linux_refusal
+        boundary_075 = linux_refusal(installed, root)
+        need(boundary_075["status"] == "INSTALLED_LINUX_SELECTED_TASK_PREVIEW_REFUSED_075"
+             and boundary_075["audit_no_bind_or_spawn"] is True
+             and boundary_075["audit_no_selected_read"] is True
+             and boundary_075["nonroot"] is True and boundary_075["formal_acceptance"] is False,
+             "installed Linux selected-task browser boundary failed")
+        print(json.dumps(boundary_075, sort_keys=True))
     panel_check = os.getenv("DISTILLFLOW_LINUX_WORKSPACE_PREVIEW")
     if panel_check in ("46", "47"):
         refuse_recover = subprocess.run([sys.executable, "-I", "-B", "-S",
@@ -364,7 +373,7 @@ finally:
             modes += (["--half", "--shadow"],)
         if panel_check in ("43", "44", "46", "47"):
             modes += (["--half", "--pinned-data"],)
-        if os.getenv("GITHUB_REF") in ("refs/heads/work/w11-installed-pinned-integer-pilot-074", "refs/heads/work/w12-first-task-explicit-result-keep-072"):
+        if os.getenv("GITHUB_REF") in ("refs/heads/work/w11-installed-pinned-integer-pilot-074", "refs/heads/work/w12-first-task-explicit-result-keep-072", "refs/heads/work/w06-w12-installed-selected-task-preview-075"):
             modes += (["--integer-pilot-074"],)
         if panel_check in ("44", "46", "47"):
             modes += (["--review-result", "--file", str(cwd / "synthetic-result-absent.json"),

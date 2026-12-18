@@ -1,9 +1,10 @@
-"""One opt-in, short-lived Windows pane over the installed public A fixture.
+"""Opt-in short-lived Windows panes for fixed trials and paired local review.
 
-Only a trusted ordinary operator's empty private working area is supported.
-The in-process W03 and W04 authorities are synthetic, not OS authorization.
-No recovery, retry, model dispatch, user files, or persistent service.
+Trial authorities are synthetic, not OS authorization. Selected-task review
+uses only explicitly pinned files and does not create a project or trial state.
+No model dispatch or persistent service.
 """
+from base64 import b64decode
 from contextlib import closing
 from html import escape
 import json
@@ -283,8 +284,11 @@ button{cursor:pointer;color:white;background:#146453}#stop{color:#146453;backgro
 </style></head><body><main><small>DistillFlow　/　离线工作台</small>""" + content + "</main></body></html>"
 
 
-def _pair_page():
-    return _page('<h1>连接本次工作台</h1><p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>'
+def _pair_page(*, selected_task=False):
+    disclosure = ('<p id="selected-task-disclosure">配对后会显示你选中的本地任务和参考资料。'
+                  '配对只控制显示，不核验操作者或浏览器身份。输入启动窗口中的一次性配对码。</p>'
+                  if selected_task else '<p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>')
+    return _page('<h1>连接本次工作台</h1>' + disclosure +
                  '<form method="post" action="/pair" autocomplete="off">'
                  '<label for="code">配对码</label><input id="code" name="code" type="password" '
                  'required maxlength="16" pattern="[a-f0-9]{16}" autocomplete="one-time-code">'
@@ -734,21 +738,58 @@ def _integer_review_panel(argv, installed_root, deadline):
     return _prepared_review_panel(_integer_review_body(review(arguments, installed_root)), deadline)
 
 
-def _prepared_review_panel(body, deadline):
+def _selected_task_panel(argv, installed_root, deadline):
+    from .intent import _LABELS
+    from .selected_task_intent import _prepare_with_reference
+
+    _need(len(argv) == 9 and argv[:1] == ["--preview-task"]
+          and argv[1::2] == ["--file", "--sha256", "--reference-file", "--reference-sha256"])
+    packet = _prepare_with_reference(argv[2], argv[4], argv[6], argv[8], installed_root)
+    if packet["status"] == "CLARIFY":
+        return None
+    _need(packet["status"] == "UNSENT")
+    request = packet["instruction_request"]
+    records = json.loads(b64decode(request["original_b64"], validate=True))["records"]
+    if packet["representation"] == "verbatim":
+        instruction = records[0]["text"]
+    else:
+        labels = {role: label.decode("ascii") for label, role in _LABELS.items()}
+        instruction = "\n".join(f'{labels[record["role"]]}: {record["text"]}' for record in records)
+    reference = packet["reference_only"]
+    reference_text = b64decode(reference["original_b64"], validate=True).decode("utf-8")
+    # A static child span preserves leading newlines under HTML's <pre> rule.
+    # The digests describe original bytes, not this human-readable projection.
+    body = (
+        '<h1 id="selected-task-preview">本地任务 · 只读预览</h1>'
+        '<section aria-labelledby="task-instruction-title"><h2 id="task-instruction-title">离线指令</h2>'
+        '<p><strong id="task-instruction-status">UNSENT</strong> · 未发送</p>'
+        f'<pre id="task-instruction"><span>{escape(instruction)}</span></pre>'
+        f'<p>W06 原生请求 SHA-256 <code id="task-instruction-sha256">{escape(request["sha256"])}</code></p>'
+        f'<p>任务原文 SHA-256 <code id="task-source-sha256">{escape(request["source_sha256"])}</code></p></section>'
+        '<section aria-labelledby="task-reference-title"><h2 id="task-reference-title">独立参考资料</h2>'
+        '<p><strong id="task-reference-status">UNVERIFIED</strong> · 未核实，不属于指令</p>'
+        f'<pre id="task-reference"><span>{escape(reference_text)}</span></pre>'
+        f'<p>参考原文 SHA-256 <code id="task-reference-sha256">{escape(reference["sha256"])}</code></p></section>'
+    )
+    return _prepared_review_panel(body, deadline, selected_task=True)
+
+
+def _prepared_review_panel(body, deadline, *, selected_task=False):
     # Check precisely the page which will be sent, with a nonce of the same
     # length as the real 24-byte hex nonce, before even making a socket.
     _need(len(_paired_review_page(body, "0" * 48).encode("utf-8")) <= _MAX_RESPONSE
           and monotonic() < deadline)
-    return _ReviewPanel(None, deadline, prepared_body=body)
+    return _ReviewPanel(None, deadline, prepared_body=body, selected_task=selected_task)
 
 
 class _ReviewPanel:
     half = False
     review = True
 
-    def __init__(self, record, deadline, *, prepared_body=None):
+    def __init__(self, record, deadline, *, prepared_body=None, selected_task=False):
         # Keep only escaped, verified display fields, never a path or reader.
         self.body = _review_body(record) if prepared_body is None else prepared_body
+        self.selected_task = selected_task
         self.code = secrets.token_hex(8)
         self.nonce = None
         self.phase = "pair"
@@ -759,7 +800,7 @@ class _ReviewPanel:
         _need(monotonic() < min(self.deadline, self.until))
         if method == "GET":
             _need(self.phase == "pair" and path == "/" and not body)
-            return _pair_page()
+            return _pair_page(selected_task=self.selected_task)
         _need(method == "POST")
         if self.phase == "pair":
             _need(path == "/pair" and secrets.compare_digest(body, b"code=" + self.code.encode("ascii")))
@@ -779,14 +820,19 @@ class _ReviewPanel:
 
 
 def main(argv, *, installed_root, first_task=None):
+    task_preview = "--preview-task" in argv
     integer_review = "--review-integer-proposal" in argv
+    task_hold = "WORKSPACE_TASK_PREVIEW_HOLD"
     if first_task is not None and argv != ["--half", "--pinned-data"]:
         return 2
     review = _review_args(argv)
-    if ((not review and not integer_review and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
-                                    ["--half", "--pinned-data"], ["--research"], ["--integer-pilot-074"]))
+    if ((not review and not integer_review and not task_preview
+         and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
+                          ["--half", "--pinned-data"], ["--research"], ["--integer-pilot-074"]))
             or os.name != "nt" or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
-        if integer_review:
+        if task_preview:
+            print(task_hold, file=sys.stderr)
+        elif integer_review:
             print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
         return 2
     try:
@@ -795,7 +841,12 @@ def main(argv, *, installed_root, first_task=None):
         if pilot:
             import ctypes
             _need(not ctypes.windll.shell32.IsUserAnAdmin())
-        if integer_review:
+        if task_preview:
+            panel = _selected_task_panel(argv, installed_root, deadline)
+            if panel is None:
+                print("WORKSPACE_TASK_PREVIEW_CLARIFY", file=sys.stderr)
+                return 2
+        elif integer_review:
             panel = _integer_review_panel(argv, installed_root, deadline)
         elif review:
             panel = _result_review_panel(argv, installed_root, deadline)
@@ -834,5 +885,6 @@ def main(argv, *, installed_root, first_task=None):
         finally:
             panel.stop()
     except (Exception, KeyboardInterrupt):
-        print("WORKSPACE_INTEGER_REVIEW_HOLD" if integer_review else "WORKSPACE_HOLD", file=sys.stderr)
+        print(task_hold if task_preview else "WORKSPACE_INTEGER_REVIEW_HOLD" if integer_review
+              else "WORKSPACE_HOLD", file=sys.stderr)
         return 2

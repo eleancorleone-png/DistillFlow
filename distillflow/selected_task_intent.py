@@ -97,6 +97,9 @@ def prepare(value, expected, installed_root):
 
 
 def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root):
+    """Build the same bounded 060 packet for either the CLI or local preview."""
+    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, reference_expected)):
+        raise ValueError("independent SHA-256 values required")
     # Stage the task first. The reference path is not even examined until W06
     # yields a complete, independently emit-able 056 request.
     task = _selected_path(value, installed_root)
@@ -120,10 +123,13 @@ def _prepare_with_reference(value, expected, reference_value, reference_expected
     if len(original) > _MAX_REFERENCE or not hmac.compare_digest(digest(original), reference_expected):
         raise ValueError("selected reference bytes did not match")
     _text(original)  # Validate ordinary UTF-8 text, never interpret its roles.
-    return dict(packet, schema=_REFERENCE_SCHEMA, reference_only=dict(
+    result = dict(packet, schema=_REFERENCE_SCHEMA, reference_only=dict(
         role="reference_only", source="manually_selected_local_file",
         origin="UNVERIFIED", original_b64=base64.b64encode(original).decode("ascii"),
         sha256=reference_expected))
+    if len(canonical(result)) + len(os.linesep) > _MAX_PACKET:
+        raise ValueError("machine packet limit")
+    return result
 
 
 def _draft_capsule(raw, expected, packet):
@@ -170,8 +176,6 @@ def main(argv, *, installed_root):
         if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
             raise ValueError("select exactly one text file and digest")
         if reference:
-            if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (args[3], argv[7])):
-                raise ValueError("independent SHA-256 values required")
             result = _prepare_with_reference(args[1], args[3], argv[5], argv[7], installed_root)
         elif retain:
             raw = _read_pinned(args[1], args[3], installed_root, _MAX_INPUT)
@@ -182,8 +186,8 @@ def main(argv, *, installed_root):
         else:
             result = prepare(args[1], args[3], installed_root)
         wire = canonical(result)
-        ending = 2 if capsule else len(os.linesep) if reference else 1
-        if len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
+        ending = 2 if capsule else 1
+        if not reference and len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
         capsule = False

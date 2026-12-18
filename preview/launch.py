@@ -91,6 +91,8 @@ def verify_source():
                "distillflow/patch_test_policy.py"}
     if action == "fixture-occurrence-review":
         modules.add("distillflow/fixture_occurrence_review.py")
+    if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
+        modules.add("distillflow/selected_task_intent.py")
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
             or not all((name in docs or module_name.fullmatch(name))
@@ -127,7 +129,15 @@ try:
     if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
-except (OSError, ValueError, TypeError):
+    if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
+        helper_spec = spec_from_file_location("_df_task_preview_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        if not helper._ordinary_windows_token():
+            raise ValueError("ordinary Windows token required")
+except (OSError, ValueError, TypeError, AttributeError):
     if action == "doctor":
         print('{"status":"HOLD","error":"BUNDLE_SOURCE_INTEGRITY",'
               '"guidance":"REINSTALL_FROM_INDEPENDENTLY_SHA256_VERIFIED_ARCHIVE"}')
@@ -149,6 +159,8 @@ except (OSError, ValueError, TypeError):
         print('{"status":"HOLD","reason":"INTEGER_DATA_REVIEW_UNAVAILABLE","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "workspace" and sys.argv[3:4] == ["--review-integer-proposal"]:
         print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
+    elif action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
+        print("WORKSPACE_TASK_PREVIEW_HOLD", file=sys.stderr)
     elif action == "handoff-restage":
         print('{"status":"HOLD","reason":"RESTAGE_UNAVAILABLE","synthetic_only":true,"dispatch":false,"release":false,"execution_eligible":false}')
     elif action == "handoff-restore-preview":
@@ -842,6 +854,60 @@ def _first_arguments(raw):
             and bool(raw[2]) and not raw[2].startswith("-"))
 
 
+def _ordinary_windows_token():
+    """Reject elevated/administrator tokens and fail closed if not observable."""
+    if os.name != "nt":
+        return False
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    def bind(dll, name, signature, result):
+        fn = getattr(dll, name)
+        fn.argtypes, fn.restype = signature, result
+        return fn
+
+    kernel = c.WinDLL("kernel32", winmode=0x800)
+    adv = c.WinDLL("advapi32", winmode=0x800)
+    shell = c.WinDLL("shell32", winmode=0x800)
+    process = bind(kernel, "GetCurrentProcess", [], w.HANDLE)
+    close = bind(kernel, "CloseHandle", [w.HANDLE], w.BOOL)
+    admin = bind(shell, "IsUserAnAdmin", [], w.BOOL)
+    open_token = bind(adv, "OpenProcessToken", [w.HANDLE, w.DWORD, c.POINTER(w.HANDLE)], w.BOOL)
+    get_token = bind(adv, "GetTokenInformation",
+                     [w.HANDLE, w.DWORD, w.LPVOID, w.DWORD, c.POINTER(w.DWORD)], w.BOOL)
+    token = w.HANDLE()
+    if admin() or not open_token(process(), 0x0008, c.byref(token)):
+        return False
+    try:
+        elevation, length = w.DWORD(), w.DWORD()
+        return bool(get_token(token, 20, c.byref(elevation), c.sizeof(elevation), c.byref(length))
+                    and length.value == c.sizeof(elevation) and not elevation.value)
+    finally:
+        close(token)
+
+
+def _task_preview_launch(raw):
+    try:
+        if (os.name != "nt" or sys.version_info < (3, 11)
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+                or len(raw) != 10 or raw[1:2] != ["--preview-task"]
+                or raw[2::2] != ["--file", "--sha256", "--reference-file", "--reference-sha256"]
+                or not all(re.fullmatch(r"[0-9a-f]{64}", pin) for pin in (raw[5], raw[9]))
+                or not _ordinary_windows_token()):
+            raise ValueError("selected workspace arguments")
+        for value in (raw[3], raw[7]):
+            if "\0" in value or not _absolute_path(value):
+                raise ValueError("selected workspace path")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            stdin=subprocess.DEVNULL, env=env, check=False).returncode
+    except (OSError, ValueError, TypeError, AttributeError, argparse.ArgumentTypeError, KeyboardInterrupt):
+        print("WORKSPACE_TASK_PREVIEW_HOLD", file=sys.stderr)
+        return 2
+
+
 def _integer_workspace_launch(raw):
     tokens = raw[2:]
     roles = ("baseline", "proposal", "policy")
@@ -870,6 +936,8 @@ def _integer_workspace_launch(raw):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["workspace"] and any(v.partition("=")[0] == "--preview-task" for v in raw[1:]):
+        return _task_preview_launch(raw)
     if raw[:1] == ["workspace"] and "--review-integer-proposal" in raw[1:]:
         return _integer_workspace_launch(raw)
     if raw[:1] == ["handoff-restore-preview"]:
@@ -996,8 +1064,11 @@ def main(argv=None):
     for field in ("baseline", "proposal", "policy"):
         pane.add_argument("--" + field, help="absolute local selection for --review-integer-proposal")
         pane.add_argument("--" + field + "-sha256", help="independent selection digest")
-    pane.add_argument("--file", help="absolute local result file for --review-result")
-    pane.add_argument("--sha256", help="independently obtained result digest for --review-result")
+    pane.add_argument("--preview-task", action="store_true", help="read one pinned task and reference in the Windows workspace")
+    pane.add_argument("--file", help="absolute local selection for --review-result or --preview-task")
+    pane.add_argument("--sha256", help="independently obtained digest for --file")
+    pane.add_argument("--reference-file", help="absolute local reference selection for --preview-task")
+    pane.add_argument("--reference-sha256", help="independently obtained digest for --reference-file")
     pane.add_argument("--shadow", action="store_true", help="compare an observation-only shadow plan")
     pane.add_argument("--pinned-data", action="store_true", help="check the fixed half expressions without running their source")
     pane.add_argument("--keep-result", action="store_true", help="retain only the verified public half result")
