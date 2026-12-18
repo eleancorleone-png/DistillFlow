@@ -143,8 +143,8 @@ try:
                 raise ValueError("ordinary Windows token required")
         elif not sys.platform.startswith("linux") or os.geteuid() == 0:
             raise ValueError("non-root Linux runtime required")
-    if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
-        helper_spec = spec_from_file_location("_df_task_preview_verified", root / launcher)
+    if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-task-bound-integer-proposal"]):
+        helper_spec = spec_from_file_location("_df_workspace_token_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
             raise ValueError("launcher location")
         helper = module_from_spec(helper_spec)
@@ -174,7 +174,7 @@ except (OSError, ValueError, TypeError, AttributeError):
                   else "INTEGER_DATA_REVIEW_UNAVAILABLE")
         print('{"status":"HOLD","reason":"' + reason
               + '","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
-    elif action == "workspace" and sys.argv[3:4] == ["--review-integer-proposal"]:
+    elif action == "workspace" and sys.argv[3:4] in (["--review-integer-proposal"], ["--review-task-bound-integer-proposal"]):
         print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
     elif action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
         print("WORKSPACE_TASK_PREVIEW_HOLD", file=sys.stderr)
@@ -938,22 +938,34 @@ def _task_preview_launch(raw):
         return 2
 
 
+_TASK_BOUND_INTEGER_WORKSPACE = "--review-task-bound-integer-proposal"
+
+
 def _integer_workspace_launch(raw):
     tokens = raw[2:]
     roles = ("baseline", "proposal", "policy")
     flags = {"--" + name for role in roles for name in (role, role + "-sha256")}
+    bound = raw[1:2] == [_TASK_BOUND_INTEGER_WORKSPACE]
+    if bound:
+        flags |= {"--task-file", "--task-sha256", "--expected-binding-sha256"}
     try:
-        if (raw[1:2] != ["--review-integer-proposal"] or os.name != "nt"
+        if ((not bound and raw[1:2] != ["--review-integer-proposal"]) or os.name != "nt"
                 or sys.version_info < (3, 11)
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
-                or len(tokens) != 12 or set(tokens[::2]) != flags):
+                or len(tokens) != 2 * len(flags) or set(tokens[::2]) != flags):
             raise ValueError()
-        options = dict(zip(tokens[::2], tokens[1::2]))
-        for role in roles:
-            path = options["--" + role]
-            if (not path or path.startswith("-") or "\0" in path or not Path(path).is_absolute()
-                    or re.fullmatch("[0-9a-f]{64}", options["--" + role + "-sha256"]) is None):
+        if bound:
+            # Do not inspect role path values, even for absolute path shape.
+            # The verified child delegates them verbatim to the retained binding.
+            if not _ordinary_windows_token():
                 raise ValueError()
+        else:
+            options = dict(zip(tokens[::2], tokens[1::2]))
+            for role in roles:
+                path = options["--" + role]
+                if (not path or path.startswith("-") or "\0" in path or not Path(path).is_absolute()
+                        or re.fullmatch("[0-9a-f]{64}", options["--" + role + "-sha256"]) is None):
+                    raise ValueError()
         root = Path(__file__).resolve().parent.parent
         env = {k: v for k, v in os.environ.items() if k.upper() in _RUNTIME_ENV}
         return subprocess.run(
@@ -966,6 +978,11 @@ def _integer_workspace_launch(raw):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["workspace"] and (
+        raw[1:2] == [_TASK_BOUND_INTEGER_WORKSPACE]
+        or any(v.partition("=")[0] == _TASK_BOUND_INTEGER_WORKSPACE for v in raw[1:])
+    ):
+        return _integer_workspace_launch(raw)
     if raw[:1] == ["workspace"] and any(v.partition("=")[0] == "--preview-task" for v in raw[1:]):
         return _task_preview_launch(raw)
     if raw[:1] == ["workspace"] and "--review-integer-proposal" in raw[1:]:
@@ -1091,6 +1108,11 @@ def main(argv=None):
     pane.add_argument("--review-result", action="store_true", help="read a pinned public half result in the Windows workspace")
     pane.add_argument("--review-integer-proposal", action="store_true",
                       help="read a selected integer proposal in the Windows workspace")
+    pane.add_argument(_TASK_BOUND_INTEGER_WORKSPACE, action="store_true",
+                      help="read a task-bound integer proposal in the Windows workspace")
+    pane.add_argument("--task-file", help="absolute local task selection for the bound review")
+    pane.add_argument("--task-sha256", help="independently obtained task digest")
+    pane.add_argument("--expected-binding-sha256", help="complete retained task binding digest")
     for field in ("baseline", "proposal", "policy"):
         pane.add_argument("--" + field, help="absolute local selection for --review-integer-proposal")
         pane.add_argument("--" + field + "-sha256", help="independent selection digest")

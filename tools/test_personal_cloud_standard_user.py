@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.70.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.71.0"
 
 
 def need(ok, code):
@@ -111,7 +111,8 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
     shadow_panel = data_panel or kit_args == ["workspace-shadow-040"]
     research_panel = shadow_panel or kit_args == ["workspace-research-032"]
     half_panel = research_panel or kit_args == ["workspace-half-029"]
-    workspace_mode = half_panel or kit_args == ["workspace-preview-024"]
+    bound_panel_081 = kit_args == ["workspace-bound-integer-081"]
+    workspace_mode = bound_panel_081 or half_panel or kit_args == ["workspace-preview-024"]
     prebuilt_result = kit_args[-1:] == ["first-result-036"]
     if workspace_mode or prebuilt_result:
         evidence["phase"] = "ephemeral-windows-profile"
@@ -201,6 +202,21 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    if bound_panel_081:
+        evidence["phase"] = "installed-w12-task-bound-integer-view-081"
+        ran = run([sys.executable, "-I", "-B", "-S", inputs / "tools" / "check_personal_cloud_task_bound_integer_view_081.py",
+                   "--windows", installed, scratch], scratch, timeout=360)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["workspace_081_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "WORKSPACE_TASK_BOUND_INTEGER_VIEW_081", "INSTALLED_TASK_BOUND_INTEGER_VIEW_PASS_081")
+        need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
+             and archive.read_bytes() == original, "WORKSPACE_TASK_BOUND_INTEGER_VIEW_081_PROOF")
+        evidence["workspace"] = dict(report, candidate_commit=commit, bundle_sha256=pin)
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_WORKSPACE_PASS"
+        return
     if baseline_mode:
         evidence["phase"] = "installed-w06-intent-binding-baseline"
         run_baseline = python(inputs / "tools" / "check_personal_cloud_intent_binding_baseline.py", installed,

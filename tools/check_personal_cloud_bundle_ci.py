@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.70.0"
+LABEL = "distillflow-personal-cloud@0.71.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -226,6 +226,17 @@ def linux_proof(root):
              and result_080["review_reference_decodes"] == 0 and result_080["adoption_reference_decodes"] == 1,
              "installed Linux retained reference draft revision failed")
         print(tested_080.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-w11-w12-installed-task-bound-integer-verdict-view-081":
+        try:
+            tested_081 = run_python(TOOLS / "check_personal_cloud_task_bound_integer_view_081.py", ("--linux", installed, root),
+                                    cwd=cwd, isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"081 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
+        result_081 = json.loads(tested_081.stdout)
+        need(not tested_081.stderr and result_081["status"] == "INSTALLED_TASK_BOUND_INTEGER_VIEW_PASS_081"
+             and result_081["platform"] == "linux" and result_081["formal_acceptance"] is False,
+             "installed Linux 081 refusal or legacy bound CLI regression failed")
+        print(tested_081.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

@@ -634,7 +634,7 @@ def _review_body(record):
             '<p id="review-release">未发布</p>')
 
 
-def _integer_review_body(record):
+def _integer_review_body(record, *, bound=False):
     from . import selected_integer_review as compare
 
     def fields(value, keys):
@@ -655,7 +655,8 @@ def _integer_review_body(record):
         return f'<p>{label} <code id="integer-review-{value[0]}">{show(value[1])}</code></p>'
 
     fields(record, "schema status profile profile_sha256 policy_sha256 baseline candidate "
-                   "proposal cases execution_eligible dispatch release formal_acceptance")
+                   "proposal cases execution_eligible dispatch release formal_acceptance"
+                   + (" binding binding_sha256" if bound else ""))
     _need(record["schema"] == compare._PROPOSAL_RESULT_SCHEMA and
           record["profile"] == compare.integer._PROFILE[0] and
           all(record[k] is False for k in ("execution_eligible", "dispatch", "release", "formal_acceptance")))
@@ -706,6 +707,23 @@ def _integer_review_body(record):
     summary += [display("提案 SHA-256", ("proposal-sha256", pin(proposal["source_sha256"]))),
                 display("用例策略 SHA-256", ("policy-sha256", pin(record["policy_sha256"]))),
                 display("核验配置 SHA-256", ("profile-sha256", pin(record["profile_sha256"])))]
+    if bound:
+        binding = record["binding"]
+        fields(binding, "domain task_source_sha256 task_request_sha256 verification_roles")
+        _need(binding["domain"] == compare._BINDING_DOMAIN)
+        ordered = [("baseline", record["baseline"]["source_sha256"]),
+                   ("proposal", proposal["source_sha256"]), ("policy", record["policy_sha256"])]
+        _need(binding["verification_roles"] == ordered)
+        binding_pin = pin(record["binding_sha256"])
+        _need(binding_pin == compare.digest(compare.canonical(binding)))
+        summary += [
+            display("完整任务绑定 SHA-256", ("binding-sha256", binding_pin)),
+            display("任务原文 SHA-256", ("task-source-sha256", pin(binding["task_source_sha256"]))),
+            display("任务请求 SHA-256", ("task-request-sha256", pin(binding["task_request_sha256"]))),
+        ]
+        summary += [display("绑定角色 " + role + " SHA-256", ("binding-" + role + "-sha256", pin(value)))
+                    for role, value in ordered]
+        summary.append('<p>绑定不证明任务意图、覆盖率、来源或正式资格。</p>')
     title = "候选用例不匹配" if status == "CANDIDATE_MISMATCH" else "候选用例均吻合"
     return ('<h1 id="integer-proposal-review">整数提案 · 只读核验</h1>'
             f'<p id="integer-review-status">{show(status)}</p><p>{show(title)}</p>'
@@ -729,9 +747,19 @@ def _result_review_panel(argv, installed_root, deadline):
     return _prepared_review_panel(body, deadline)
 
 
-def _integer_review_panel(argv, installed_root, deadline):
-    from .selected_integer_review import _arguments, review
+_TASK_BOUND_INTEGER_WORKSPACE = "--review-task-bound-integer-proposal"
 
+
+def _integer_review_panel(argv, installed_root, deadline):
+    from . import selected_integer_review as compare
+
+    if argv[:1] == [_TASK_BOUND_INTEGER_WORKSPACE]:
+        record = compare._bound_review([compare._BOUND_EVALUATE, *argv[1:]], installed_root)
+        _need(record["status"] in ("CANDIDATE_MATCHED", "CANDIDATE_MISMATCH"))
+        _need(len(compare.canonical(record)) + 1 <= compare._MAX_RESULT)
+        return _prepared_review_panel(_integer_review_body(record, bound=True), deadline)
+
+    _arguments, review = compare._arguments, compare.review
     _need(argv[:1] == ["--review-integer-proposal"])
     arguments = _arguments(argv[1:])
     _need("--proposal" in arguments and "--candidate" not in arguments)
@@ -820,12 +848,13 @@ class _ReviewPanel:
 
 
 def main(argv, *, installed_root, first_task=None):
-    task_preview = "--preview-task" in argv
-    integer_review = "--review-integer-proposal" in argv
+    bound_integer = argv[:1] == [_TASK_BOUND_INTEGER_WORKSPACE]
+    task_preview = not bound_integer and "--preview-task" in argv
+    integer_review = bound_integer or "--review-integer-proposal" in argv
     task_hold = "WORKSPACE_TASK_PREVIEW_HOLD"
     if first_task is not None and argv != ["--half", "--pinned-data"]:
         return 2
-    review = _review_args(argv)
+    review = not bound_integer and _review_args(argv)
     if ((not review and not integer_review and not task_preview
          and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
                           ["--half", "--pinned-data"], ["--research"], ["--integer-pilot-074"]))
