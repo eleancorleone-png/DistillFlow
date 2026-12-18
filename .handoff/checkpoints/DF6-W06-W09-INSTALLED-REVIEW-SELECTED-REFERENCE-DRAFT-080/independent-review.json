@@ -1,0 +1,47 @@
+{
+  "status": "PASS_CONTINUE",
+  "scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8
+  ],
+  "dimensions": [
+    "instructions",
+    "inheritance",
+    "advance",
+    "independent_problem_solving",
+    "scheduling_integration",
+    "implementation_correction",
+    "evidence",
+    "continuous_execution"
+  ],
+  "B": false,
+  "reviewer_model_verified": false,
+  "independent": true,
+  "prior_HOLD_retained": true,
+  "comparison": [
+    "078 9/10/9/9/9/9/9/8",
+    "079 9/10/9/9/9/9/9/8"
+  ],
+  "raw_windows_hold_utc": "2026-12-18T22:22:46.5649369Z",
+  "raw_windows_pass_utc": "2026-12-18T22:29:43.8247878Z",
+  "continuity_observation": "Repeated synthetic witness corrections and the first Windows timeout caused delay; one branch-only non-workspace harness wait change, not product or security change.",
+  "formal_increment": 0,
+  "review_basis": {
+    "actual_native_linux": 155503021299,
+    "actual_native_windows": 155503846894,
+    "prior_windows_hold_job": 155499786496,
+    "candidate": "1eb4af0f68abbe036c1c4a115f4eddbdb30bb20e",
+    "workflow_run": 50400968638
+  },
+  "limits": [
+    "Four intended successful jobs, gated Linux relay skipped; browser step skipped.",
+    "Native LF/CRLF raw stdout differs; parity is each host versus its own native 060 oracle. Additional instrumented run documents decode counts without replacing ordinary execution. Role mismatch decodes once only after a matched review pin and still withholds output.",
+    "No Owner device, real model, external effects, authority/provenance, release or formal W07/V1 claim."
+  ]
+}
