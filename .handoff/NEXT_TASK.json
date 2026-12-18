@@ -42,7 +42,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "065 已归档；下一轮待独立评估。041/053 局部 HOLD 原样。",
+  "recommended_next": "066 提示词已独立复审；原授权、正式验收和 041/053 局部 HOLD 保持。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -430,7 +430,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_W08_DELIVERY_INTEGRITY",
+    "execution_prompt": "checkpoints/DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065/continuation-receipt.json",
+    "product_base": "ccfecd6a62ef6614d8b5e23ffe045c082daaff73",
+    "tool_branch": "work/w08-installed-published-context-delivery-binding-066",
+    "scope": "Reuse installed W08 restart final checks for exact live bounded synthetic prepared UNSENT output; preserve original current/expiry/keeper/ticket/permission gates and no replay/fallback.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",

@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W08-INSTALLED-PUBLISHED-CONTEXT-DELIVERY-BINDING-066",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_W08_DELIVERY_INTEGRITY",
+    "execution_prompt": "checkpoints/DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W11-W14-INSTALLED-FIXTURE-OCCURRENCE-READBACK-065/continuation-receipt.json",
+    "product_base": "ccfecd6a62ef6614d8b5e23ffe045c082daaff73",
+    "tool_branch": "work/w08-installed-published-context-delivery-binding-066",
+    "scope": "Reuse installed W08 restart final checks for exact live bounded synthetic prepared UNSENT output; preserve original current/expiry/keeper/ticket/permission gates and no replay/fallback.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
