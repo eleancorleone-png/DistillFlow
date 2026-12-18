@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.49.0"
+LABEL = "distillflow-personal-cloud@0.50.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -127,6 +127,20 @@ def linux_proof(root):
                              cwd=cwd, isolated=True, capture=True)
     need("usage:" in help_result.stdout.lower(), "installed launcher did not show usage")
     print(help_result.stdout, end="")
+    if os.getenv("DISTILLFLOW_DRAFT_HANDOFF_058") == "1":
+        try:
+            proof_058 = run_python(TOOLS / "check_personal_cloud_local_draft_handoff_058.py",
+                                   (installed, root, os.environ["DISTILLFLOW_DRAFT_HANDOFF_BASELINE"],
+                                    TOOLS / "bundle_installer.py"), cwd=cwd,
+                                   isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            category = re.search(r"(?m)^RuntimeError: (DRAFT_058_[A-Z_0-9]{3,75})$", exc.stderr or "")
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", exc.stderr or "")
+            raise RuntimeError(category[1] if category else
+                               "DRAFT_058_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN")) from None
+        need(not proof_058.stderr and json.loads(proof_058.stdout)["status"] ==
+             "INSTALLED_LOCAL_DRAFT_HANDOFF_PASS_058", "installed Linux 058 draft handoff failed")
+        print(proof_058.stdout, end="")
     if os.getenv("DISTILLFLOW_TASK_REVIEW_057") == "1":
         try:
             proof_057 = run_python(TOOLS / "check_personal_cloud_task_intent_review_057.py",

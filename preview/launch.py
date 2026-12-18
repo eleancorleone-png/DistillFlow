@@ -715,7 +715,9 @@ def _reference_launch(raw):
 
 def _selected_input_launch(raw):
     try:
-        if (len(raw) != 5 or raw[1::2] != ["--file", "--sha256"]
+        valid_count = len(raw) == 5 or (
+            len(raw) == 6 and raw[0] == "task-intent-prepare" and raw[5] == "--retain-draft")
+        if (not valid_count or raw[1:5:2] != ["--file", "--sha256"]
                 or not raw[2] or "\0" in raw[2] or not Path(raw[2]).is_absolute()
                 or not re.fullmatch("[0-9a-f]{64}", raw[4])
                 or sys.version_info < (3, 11)
@@ -736,7 +738,7 @@ def _selected_input_launch(raw):
 
 def _task_intent_review_launch(raw):
     try:
-        if (len(raw) != 13 or sys.version_info < (3, 11)
+        if (len(raw) not in (9, 13) or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
             raise ValueError("task intent review arguments")
@@ -923,13 +925,19 @@ def main(argv=None):
                               help="compile one pinned local UTF-8 task without sending")
     intent.add_argument("--file", required=True, type=_absolute_path)
     intent.add_argument("--sha256", required=True, type=_pin)
+    intent.add_argument("--retain-draft", action="store_true",
+                        help="opt in to stdout with full original text; Base64 is not encryption. "
+                             "Capture raw bytes only in a trusted separate local location, never logs, "
+                             "a public repository or shared storage. Shell redirection is caller-controlled.")
     intent_review = verbs.add_parser(
         "task-intent-review", allow_abbrev=False,
         help="compare a saved unsent task with a separately selected revision offline",
-        epilog="Use the baseline packet saved directly from task-intent-prepare stdout as raw bytes (LF or CRLF). Avoid text redirection that re-encodes the file.")
-    for field in ("baseline-packet", "baseline-source", "revised-source"):
-        intent_review.add_argument("--" + field, required=True, type=_absolute_path)
-        intent_review.add_argument("--" + field + "-sha256", required=True, type=_pin)
+        epilog="Select either a saved baseline packet and its original, or an explicit retained "
+               "draft capsule, plus a revised source. Save raw task-intent-prepare stdout (LF or CRLF); "
+               "avoid text redirection that re-encodes bytes. A capsule contains the full original.")
+    for field in ("baseline-packet", "baseline-source", "draft-capsule", "revised-source"):
+        intent_review.add_argument("--" + field, required=field == "revised-source", type=_absolute_path)
+        intent_review.add_argument("--" + field + "-sha256", required=field == "revised-source", type=_pin)
     copy = verbs.add_parser("proposal-review-copy", allow_abbrev=False,
                             help="confirm a private non-executable review copy on Windows")
     for flag in (*_SCOPE_FLAGS, "--output"):

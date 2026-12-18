@@ -15,6 +15,8 @@ from .task_result_handoff import _read_stable, _stage
 _MAX_INPUT = 8192
 _MAX_RENDER = 65536
 _MAX_PACKET = 96 * 1024
+_MAX_DRAFT = 12 * 1024
+_DRAFT_SCHEMA = "DF-LOCAL-DRAFT/1"
 _HEX = re.compile(r"[0-9a-f]{64}")
 _PROTECTED_MARKERS = (".git", ".distillflow", ".handoff")
 _MANAGED_PARTS = {*_PROTECTED_MARKERS, "restaged-task"}
@@ -92,19 +94,65 @@ def prepare(value, expected, installed_root):
     return _prepare_raw(_read_pinned(value, expected, installed_root, _MAX_INPUT), expected)
 
 
+def _draft_capsule(raw, expected, packet):
+    if (packet["status"] != "UNSENT" or packet["representation"] != "structured"
+            or len(canonical(packet)) + 1 > _MAX_PACKET):
+        raise ValueError("structured prepared draft required")
+    return dict(schema=_DRAFT_SCHEMA, source_b64=base64.b64encode(raw).decode("ascii"),
+                source_sha256=expected, prepared_sha256=digest(canonical(packet)))
+
+
+def _load_draft(wire):
+    if not 0 < len(wire) <= _MAX_DRAFT:
+        raise ValueError("draft capsule limit")
+    body = wire[:-2] if wire.endswith(b"\r\n") else wire[:-1] if wire.endswith(b"\n") else wire
+    if b"\n" in body or b"\r" in body:
+        raise ValueError("single draft capsule required")
+    parsed = json.loads(body.decode("ascii"))
+    if (type(parsed) is not dict
+            or set(parsed) != {"schema", "source_b64", "source_sha256", "prepared_sha256"}
+            or any(type(value) is not str for value in parsed.values())
+            or parsed["schema"] != _DRAFT_SCHEMA
+            or not _HEX.fullmatch(parsed["source_sha256"])
+            or not _HEX.fullmatch(parsed["prepared_sha256"])
+            or len(parsed["source_b64"]) > 4 * ((_MAX_INPUT + 2) // 3)
+            or body != canonical(parsed)):
+        raise ValueError("draft capsule shape")
+    raw = base64.b64decode(parsed["source_b64"], validate=True)
+    pin = parsed["source_sha256"]
+    if not hmac.compare_digest(digest(raw), pin):
+        raise ValueError("draft source digest")
+    prepared = _prepare_raw(raw, pin)
+    rebuilt = _draft_capsule(raw, pin, prepared)
+    if not hmac.compare_digest(canonical(rebuilt), body):
+        raise ValueError("draft prepared binding")
+    return raw, pin, prepared
+
+
 def main(argv, *, installed_root):
+    capsule = False
     try:
-        if len(argv) != 4 or argv[::2] != ["--file", "--sha256"]:
+        retain = len(argv) == 5 and argv[-1] == "--retain-draft"
+        args = argv[:4] if retain else argv
+        if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
             raise ValueError("select exactly one text file and digest")
-        result = prepare(argv[1], argv[3], installed_root)
+        if retain:
+            raw = _read_pinned(args[1], args[3], installed_root, _MAX_INPUT)
+            result = _prepare_raw(raw, args[3])
+            if result["status"] != "CLARIFY":
+                result = _draft_capsule(raw, args[3], result)
+                capsule = True
+        else:
+            result = prepare(args[1], args[3], installed_root)
         wire = canonical(result)
-        if len(wire) + 1 > _MAX_PACKET:
+        if len(wire) + (2 if capsule else 1) > (_MAX_DRAFT if capsule else _MAX_PACKET):
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
+        capsule = False
         result = _HOLD
         wire = canonical(result)
     try:
         print(wire.decode("ascii"), flush=True)
     except (OSError, ValueError):
         return 2
-    return 0 if result["status"] == "UNSENT" else 2
+    return 0 if capsule or result["status"] == "UNSENT" else 2

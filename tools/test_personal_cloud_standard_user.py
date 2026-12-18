@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.49.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.50.0"
 
 
 def need(ok, code):
@@ -214,6 +214,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
         return
 
+    draft_handoff = inputs / "tools" / "check_personal_cloud_local_draft_handoff_058.py"
+    if draft_handoff.is_file():
+        evidence["phase"] = "installed-local-draft-handoff-058"
+        result_058 = python(draft_handoff, installed, scratch, inputs / "historical-draft-handoff.zip",
+                            install, cwd=scratch)
+        if result_058.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: (DRAFT_058_[A-Z_0-9]{3,75})$", result_058.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", result_058.stderr)
+            evidence["draft_handoff_058_failure"] = (category[1] if category else
+                "DRAFT_058_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN"))
+        evidence["draft_handoff_058"] = reply(result_058, "DRAFT_HANDOFF_058",
+                                             "INSTALLED_LOCAL_DRAFT_HANDOFF_PASS_058")
     task_review = inputs / "tools" / "check_personal_cloud_task_intent_review_057.py"
     if task_review.is_file():
         evidence["phase"] = "installed-task-intent-review-057"
