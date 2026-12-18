@@ -1,0 +1,440 @@
+{
+  "task_id": "DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083",
+  "status": "INSTALLED_SYNTHETIC_W08_W09_BOUND_RECEIVE_VERIFIED",
+  "product_commit": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+  "receipt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/integration-receipt.json",
+  "scope": "Same live synthetic W08 exact context field to separate W09 in-process read-only receiver under W03; no general recipient, project writes, payload export, send or formal qualification.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "product_base": "2de98e2089e98981877c0899494111e3200641cf",
+  "preflight_C": "4e9e2a69e4e03b69bccb949491cbb34a6f79cb57",
+  "package": {
+    "version": "0.73.0",
+    "files": 88,
+    "bytes": 1067386,
+    "sha256": "b4db4fb084df4af66171d03aee9540a6c0ab9f286c95050f2f5e405883e6fe3b"
+  },
+  "workflow": {
+    "id": 50412369532,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155541784319,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155541784627,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155541784702,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155542245014,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155542452416,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_regression": {
+    "windows": {
+      "passed": 730
+    },
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "native_windows": {
+    "cases": {
+      "late-revoke": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "late-stop": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": true
+      },
+      "nonfinite": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "positive": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "project": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "publication-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "purpose": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "recipient": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "revoked": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "route": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "stopped": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "task": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-binding": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "version": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      }
+    },
+    "durable_state_changes": 0,
+    "external_effect_attempts": 0,
+    "formal_acceptance": false,
+    "platform": "windows",
+    "status": "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083"
+  },
+  "native_linux": {
+    "cases": {
+      "late-revoke": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "late-stop": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": true
+      },
+      "nonfinite": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "positive": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "project": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "publication-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "purpose": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "recipient": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "revoked": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "route": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "stopped": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "task": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-binding": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "version": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      }
+    },
+    "durable_state_changes": 0,
+    "external_effect_attempts": 0,
+    "formal_acceptance": false,
+    "platform": "linux",
+    "status": "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083"
+  },
+  "owner_machine": "not_run",
+  "authorized_destination": "Exactly unchanged W03-approved W08 _BOB task context field in the same live synthetic run; not the old model-route destination.",
+  "limits": [
+    "No cross-process recipient or private real cross-project data.",
+    "Final receipt contains only status and dispatched=false, no bytes or authority. Consumption of the existing transient one-use ticket/TurnStore is not a durable write.",
+    "Old W08 installed context check observed on Linux, coexistence with older W09 source regression; no new deployment of old package or qualification."
+  ],
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "dimensions": [
+      "instructions",
+      "inheritance",
+      "advance",
+      "independent_problem_solving",
+      "scheduling_integration",
+      "implementation_correction",
+      "evidence",
+      "continuous_execution"
+    ],
+    "B": false,
+    "independent": true,
+    "reviewer_model_verified": false,
+    "comparison": [
+      "081 9/10/9/9/9/9/9/7",
+      "082 9/10/9/9/9/9/9/8"
+    ],
+    "assessment": "Exact installed synthetic W08→W09 receiver; finite and nonfinite accepted, 11 early cases zero derive/read/receiver, two late revocation/STOP receiver entered and returned but no success receipt. Late-revoke counter represents an intermediate current check, not terminal proof. Same existing context-field contract, no W09 adapter, real external recipient or writes.",
+    "formal_increment": 0
+  }
+}

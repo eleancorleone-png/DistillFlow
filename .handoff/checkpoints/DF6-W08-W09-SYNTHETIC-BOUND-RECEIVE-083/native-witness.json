@@ -1,0 +1,366 @@
+{
+  "linux": {
+    "cases": {
+      "late-revoke": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "late-stop": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": true
+      },
+      "nonfinite": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "positive": {
+        "consume": 1,
+        "derive": 1,
+        "reads": 2,
+        "receiver_entries": 1,
+        "receiver_returns": 1,
+        "replay_zero_reads": true,
+        "success": true,
+        "successful_current_after_receiver": 1,
+        "ticket_consumed": true
+      },
+      "project": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "publication-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "purpose": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "recipient": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "revoked": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "route": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "stopped": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "task": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-binding": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "ticket-expired": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      },
+      "version": {
+        "consume": 0,
+        "derive": 0,
+        "reads": 0,
+        "receiver_entries": 0,
+        "receiver_returns": 0,
+        "success": false,
+        "successful_current_after_receiver": 0,
+        "ticket_consumed": false
+      }
+    },
+    "durable_state_changes": 0,
+    "external_effect_attempts": 0,
+    "formal_acceptance": false,
+    "platform": "linux",
+    "status": "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083"
+  },
+  "windows": {
+    "status": "WINDOWS_STANDARD_USER_INSTALL_PASS",
+    "commit": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+    "run_id": "50412369532",
+    "run_attempt": "1",
+    "sha256": "b4db4fb084df4af66171d03aee9540a6c0ab9f286c95050f2f5e405883e6fe3b",
+    "kit_sha256": null,
+    "child_exit_code": 0,
+    "child_receipt": {
+      "bound_receive_083": {
+        "cases": {
+          "late-revoke": {
+            "consume": 1,
+            "derive": 1,
+            "reads": 2,
+            "receiver_entries": 1,
+            "receiver_returns": 1,
+            "success": false,
+            "successful_current_after_receiver": 1,
+            "ticket_consumed": true
+          },
+          "late-stop": {
+            "consume": 1,
+            "derive": 1,
+            "reads": 2,
+            "receiver_entries": 1,
+            "receiver_returns": 1,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": true
+          },
+          "nonfinite": {
+            "consume": 1,
+            "derive": 1,
+            "reads": 2,
+            "receiver_entries": 1,
+            "receiver_returns": 1,
+            "replay_zero_reads": true,
+            "success": true,
+            "successful_current_after_receiver": 1,
+            "ticket_consumed": true
+          },
+          "positive": {
+            "consume": 1,
+            "derive": 1,
+            "reads": 2,
+            "receiver_entries": 1,
+            "receiver_returns": 1,
+            "replay_zero_reads": true,
+            "success": true,
+            "successful_current_after_receiver": 1,
+            "ticket_consumed": true
+          },
+          "project": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "publication-expired": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "purpose": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "recipient": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "revoked": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "route": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "stopped": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "task": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "ticket-binding": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "ticket-expired": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          },
+          "version": {
+            "consume": 0,
+            "derive": 0,
+            "reads": 0,
+            "receiver_entries": 0,
+            "receiver_returns": 0,
+            "success": false,
+            "successful_current_after_receiver": 0,
+            "ticket_consumed": false
+          }
+        },
+        "durable_state_changes": 0,
+        "external_effect_attempts": 0,
+        "formal_acceptance": false,
+        "platform": "windows",
+        "status": "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083"
+      },
+      "formal_w07_acceptance": false,
+      "installer_init": true,
+      "installer_published": true,
+      "owner_machine_acceptance": "not_run",
+      "phase": "complete",
+      "sha256": "b4db4fb084df4af66171d03aee9540a6c0ab9f286c95050f2f5e405883e6fe3b",
+      "status": "WINDOWS_STANDARD_USER_INSTALL_PASS",
+      "tamper_rejected_without_publish": true,
+      "token": {
+        "builtin_administrators_sid_present": false,
+        "builtin_users_sid_present": true,
+        "is_user_an_admin": false,
+        "sid_matches_ephemeral_account": true,
+        "token_elevation": 0
+      }
+    },
+    "setup_problem": null,
+    "cleanup_failures": [],
+    "workspace_windows_profile_cleanup": "not_requested",
+    "owner_machine_acceptance": "not_run",
+    "formal_w07_acceptance": false
+  },
+  "package": {
+    "candidate_commit": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+    "candidate_tree": "67e8932c1a58651ec39f0282124ce57c65cc427e",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.73.0",
+    "sha256": "b4db4fb084df4af66171d03aee9540a6c0ab9f286c95050f2f5e405883e6fe3b",
+    "size_bytes": 1067386,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.73.0"
+  }
+}
