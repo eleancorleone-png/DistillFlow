@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.51.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.52.0"
 
 
 def need(ok, code):
@@ -214,6 +214,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_BASELINE_PASS"
         return
 
+    local_reference = inputs / "tools" / "check_personal_cloud_explicit_local_reference_060.py"
+    if local_reference.is_file():
+        evidence["phase"] = "installed-explicit-local-reference-060"
+        result_060 = python(local_reference, installed, scratch, inputs / "historical-local-reference.zip",
+                            install, cwd=scratch)
+        if result_060.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: (REFERENCE_060_[A-Z_0-9]{3,75})$", result_060.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", result_060.stderr)
+            evidence["local_reference_060_failure"] = (category[1] if category else
+                "REFERENCE_060_UNCLASSIFIED_" + (kind[1].upper() if kind else "UNKNOWN"))
+        evidence["local_reference_060"] = reply(result_060, "LOCAL_REFERENCE_060",
+                                             "INSTALLED_EXPLICIT_LOCAL_REFERENCE_INPUT_PASS_060")
     integer_review = inputs / "tools" / "check_personal_cloud_selected_integer_review_059.py"
     if integer_review.is_file():
         evidence["phase"] = "installed-local-integer-review-059"

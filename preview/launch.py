@@ -721,7 +721,11 @@ def _reference_launch(raw):
 
 def _selected_input_launch(raw):
     try:
-        valid_count = len(raw) == 5 or (
+        reference = (len(raw) == 9 and raw[0] == "task-intent-prepare"
+                     and raw[5::2] == ["--reference-file", "--reference-sha256"]
+                     and bool(raw[6]) and "\0" not in raw[6]
+                     and Path(raw[6]).is_absolute() and re.fullmatch("[0-9a-f]{64}", raw[8]))
+        valid_count = len(raw) == 5 or reference or (
             len(raw) == 6 and raw[0] == "task-intent-prepare" and raw[5] == "--retain-draft")
         if (not valid_count or raw[1:5:2] != ["--file", "--sha256"]
                 or not raw[2] or "\0" in raw[2] or not Path(raw[2]).is_absolute()
@@ -935,6 +939,10 @@ def main(argv=None):
                               help="compile one pinned local UTF-8 task without sending")
     intent.add_argument("--file", required=True, type=_absolute_path)
     intent.add_argument("--sha256", required=True, type=_pin)
+    intent.add_argument("--reference-file", type=_absolute_path,
+                        help="optionally include one separately pinned inert local reference in stdout")
+    intent.add_argument("--reference-sha256", type=_pin,
+                        help="required with --reference-file; Base64 is not encryption")
     intent.add_argument("--retain-draft", action="store_true",
                         help="opt in to stdout with full original text; Base64 is not encryption. "
                              "Capture raw bytes only in a trusted separate local location, never logs, "

@@ -1,4 +1,4 @@
-"""Prepare an offline W06 input from one explicitly selected local text file."""
+"""Prepare an offline W06 input from explicit local task and optional reference text."""
 import base64
 import codecs
 import hmac
@@ -16,6 +16,8 @@ _MAX_INPUT = 8192
 _MAX_RENDER = 65536
 _MAX_PACKET = 96 * 1024
 _MAX_DRAFT = 12 * 1024
+_MAX_REFERENCE = 4096
+_REFERENCE_SCHEMA = "DF-LOCAL-REFERENCE-INPUT/1"
 _DRAFT_SCHEMA = "DF-LOCAL-DRAFT/1"
 _HEX = re.compile(r"[0-9a-f]{64}")
 _PROTECTED_MARKERS = (".git", ".distillflow", ".handoff")
@@ -94,6 +96,36 @@ def prepare(value, expected, installed_root):
     return _prepare_raw(_read_pinned(value, expected, installed_root, _MAX_INPUT), expected)
 
 
+def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root):
+    # Stage the task first. The reference path is not even examined until W06
+    # yields a complete, independently emit-able 056 request.
+    task = _selected_path(value, installed_root)
+    task_stat = task.lstat()
+    raw = _read_stable(task, _MAX_INPUT, before=task_stat)
+    if not hmac.compare_digest(digest(raw), expected):
+        raise ValueError("selected task bytes did not match")
+    packet = _prepare_raw(raw, expected)
+    if len(canonical(packet)) + len(os.linesep) > _MAX_PACKET:
+        raise ValueError("task packet limit")
+    if packet["status"] != "UNSENT":
+        return packet
+
+    reference = _selected_path(reference_value, installed_root)
+    reference_stat = reference.lstat()
+    # Path handles Windows case-folding; identity also covers aliases whose
+    # spellings differ but are backed by the same selected file.
+    if task == reference or os.path.samestat(task_stat, reference_stat):
+        raise ValueError("task and reference must be different files")
+    original = _read_stable(reference, _MAX_REFERENCE, before=reference_stat)
+    if len(original) > _MAX_REFERENCE or not hmac.compare_digest(digest(original), reference_expected):
+        raise ValueError("selected reference bytes did not match")
+    _text(original)  # Validate ordinary UTF-8 text, never interpret its roles.
+    return dict(packet, schema=_REFERENCE_SCHEMA, reference_only=dict(
+        role="reference_only", source="manually_selected_local_file",
+        origin="UNVERIFIED", original_b64=base64.b64encode(original).decode("ascii"),
+        sha256=reference_expected))
+
+
 def _draft_capsule(raw, expected, packet):
     if (packet["status"] != "UNSENT" or packet["representation"] != "structured"
             or len(canonical(packet)) + 1 > _MAX_PACKET):
@@ -133,10 +165,15 @@ def main(argv, *, installed_root):
     capsule = False
     try:
         retain = len(argv) == 5 and argv[-1] == "--retain-draft"
-        args = argv[:4] if retain else argv
+        reference = len(argv) == 8 and argv[4::2] == ["--reference-file", "--reference-sha256"]
+        args = argv[:4] if retain or reference else argv
         if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
             raise ValueError("select exactly one text file and digest")
-        if retain:
+        if reference:
+            if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (args[3], argv[7])):
+                raise ValueError("independent SHA-256 values required")
+            result = _prepare_with_reference(args[1], args[3], argv[5], argv[7], installed_root)
+        elif retain:
             raw = _read_pinned(args[1], args[3], installed_root, _MAX_INPUT)
             result = _prepare_raw(raw, args[3])
             if result["status"] != "CLARIFY":
@@ -145,7 +182,8 @@ def main(argv, *, installed_root):
         else:
             result = prepare(args[1], args[3], installed_root)
         wire = canonical(result)
-        if len(wire) + (2 if capsule else 1) > (_MAX_DRAFT if capsule else _MAX_PACKET):
+        ending = 2 if capsule else len(os.linesep) if reference else 1
+        if len(wire) + ending > (_MAX_DRAFT if capsule else _MAX_PACKET):
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):
         capsule = False

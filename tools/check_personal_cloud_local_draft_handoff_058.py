@@ -175,14 +175,15 @@ def verify(installed, scratch, archive, installer):
 
 
 def check_relay_guard(ref):
-    """Evaluate the exact checked-in relay predicates for the 058 ref only."""
+    """Evaluate the exact checked-in relay predicates for the exact scoped ref."""
     import re
 
     root = Path(__file__).resolve().parent.parent
     workflow = (root / ".github" / "workflows" / "v1-cloud-integration.yml").read_text(encoding="utf-8")
     ps = (root / "tools" / "test_personal_cloud_standard_user.ps1").read_text(encoding="utf-8")
     need(ref in ("refs/heads/work/w09-installed-local-draft-handoff-058",
-                 "refs/heads/work/w11-installed-selected-integer-data-review-059"), "RELAY_UNEXPECTED_REF")
+                 "refs/heads/work/w11-installed-selected-integer-data-review-059",
+                 "refs/heads/work/w06-w14-installed-explicit-local-reference-input-060"), "RELAY_UNEXPECTED_REF")
     repo = "eleancorleone-png/DistillFlow"
 
     def section(name):
