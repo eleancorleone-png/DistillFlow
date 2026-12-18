@@ -1,0 +1,16 @@
+{
+  "prior_task": "DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071",
+  "prior_archive": "68b9582620a226f18c24832d3f30d8ecdc609c6e",
+  "task_id": "DF6-W06-INSTALLED-CLARIFICATION-EDITOR-LOCATIONS-072B",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_INSTALLED_CORRECTION",
+  "execution_prompt": "checkpoints/DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W10-W12-INSTALLED-RESEARCH-UNSENT-PREVIEW-071/continuation-receipt.json",
+  "product_base": "4c28c229e75799d38112ec14b37eff2f7472146b",
+  "tool_branch": "work/w06-installed-clarification-editor-locations-072b",
+  "scope": "Only existing Windows selected-preview dual-TTY clarification human stderr location from fixed public synthetic task text; byte-identical original machine outputs and no read, approval, write or execution.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "exact_reviewed_text": true
+}
