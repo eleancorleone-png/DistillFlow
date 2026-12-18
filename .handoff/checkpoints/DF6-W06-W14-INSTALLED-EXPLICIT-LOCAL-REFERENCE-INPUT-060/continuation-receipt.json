@@ -1,0 +1,17 @@
+{
+  "prior_task": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
+  "prior_archive": "d9879945d6d4afecd5ceb9004ecec64a13c778c2",
+  "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_PROPOSAL",
+  "execution_prompt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/next-execution-prompt.md",
+  "continuation_receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/continuation-receipt.json",
+  "product_base": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+  "tool_branch": "work/w11-w14-installed-integer-proposal-review-061",
+  "scope": "Prepare exact single selected ASCII substitution within checked 042 integer expression and compare same in-memory bytes with 059 policy; no candidate staging, source execution, actual apply, or 041/053 authorization.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "section": "13.3",
+  "independent_c_verdict": "PASS_AFTER_REVISION",
+  "independent_c_review": "# 061 §13.3 独立冷复审\n\nPASS_AFTER_REVISION，仅限已安装的只读整数提案核对，不是运行通用代码、应用、批准或正式 W11。固定工程 d9879945d6d4afecd5ceb9004ecec64a13c778c2 的 NEXT_TASK 仍保留 041/053 的精确触发条件。核对安装基线 a095c282859f7f1ce31e2349a876475c3b9ab5bc 的 distillflow/proposal_scope_review.py、code_edit.py、selected_integer_review.py、pure_integer_data.py：038 虽验证原文和提案的唯一替换，但只返回 STATIC_SCOPE_MATCH / NOT_RUN，并经 _scope 进行字节码编译；059 的用例对照则实际读取另选候选。单条安装入口把来源绑定的确切内存候选直接交给同一有界求值核心，能发现「范围合规但实际算错」，且不再要求用户自己另存候选，非重复。\n\n实质修订：唯一命中须检查重叠；单行可打印 ASCII 替换；按实际原始字节将现有正向 AST 的表达式起止坐标映射为半开区间，明确 LF/CRLF 与裸 CR/混用拒绝、旧新段各自都须完全被表达式包含，不把外层括号或缩进误纳入。042 现有 _prepare 可返回已检验表达式对象，其 ASCII/节点/步数/运算边界和整数约束不变；不得用旧 038 _scope、exec/eval、字节码编译或事务兜底。实际文件身份及真实读取字节摘要必须一致；输出只给关联摘要、范围、真实完整观察或全无观察的 HOLD。保留旧版实际 038/059 对照、独立算值和仅在见证侧物化，分开观察新版无候选文件，保持历史守卫。未执行源码或写 Git；两平台真实验证仍待实施。",
+  "exact_reviewed_text": true
+}

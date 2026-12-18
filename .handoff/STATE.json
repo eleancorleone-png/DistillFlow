@@ -1270,7 +1270,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-W14-INSTALLED-INTEGER-PROPOSAL-REVIEW-061",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_READ_ONLY_INTEGER_PROPOSAL",
+    "execution_prompt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/continuation-receipt.json",
+    "product_base": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+    "tool_branch": "work/w11-w14-installed-integer-proposal-review-061",
+    "scope": "Prepare exact single selected ASCII substitution within checked 042 integer expression and compare same in-memory bytes with 059 policy; no candidate staging, source execution, actual apply, or 041/053 authorization.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
