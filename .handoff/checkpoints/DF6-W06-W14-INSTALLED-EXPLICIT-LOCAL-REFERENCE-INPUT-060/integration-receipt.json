@@ -1,0 +1,101 @@
+{
+  "task_id": "DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060",
+  "status": "INSTALLED_EXPLICIT_LOCAL_REFERENCE_INPUT_VERIFIED",
+  "product_commit": "a095c282859f7f1ce31e2349a876475c3b9ab5bc",
+  "receipt": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-W14-INSTALLED-EXPLICIT-LOCAL-REFERENCE-INPUT-060/integration-receipt.json",
+  "scope": "Manual local file selection only: complete the exact W06 task first and append independently SHA-bound reference bytes as typed unverified reference-only data. No catalogue/project/asset, dispatch, or formal runtime eligibility.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "branch": "work/w06-w14-installed-explicit-local-reference-input-060",
+  "product_base": "5295e86db0ee875be27ea977a6013b644e82c363",
+  "reviewed_execution_prompt": "a29f3649078493375b29d60d1dc46051fa2cb58b",
+  "bundle": {
+    "label": "distillflow-personal-cloud@0.52.0",
+    "sha256": "6c2727598ed19c08b7d2c8c4e72776995eb40a2581a5a132dcb1589f6d12d96f",
+    "bytes": 975401,
+    "files": 86,
+    "public_delivery": false
+  },
+  "validation": {
+    "run": 50207243992,
+    "success_attempt": 1,
+    "windows_install": 154844380694,
+    "linux_install": 154842655132,
+    "windows_regression": {
+      "job": 154842655194,
+      "pass": 700
+    },
+    "linux_regression": {
+      "job": 154842654856,
+      "pass": 547,
+      "platform_skipped": 153
+    },
+    "linux_legacy_result": 154851412248,
+    "baseline": {
+      "commit": "5295e86db0ee875be27ea977a6013b644e82c363",
+      "existing_ordinary_mode_unchanged": true,
+      "combined_mode_absent": true
+    },
+    "selected_tasks_per_host": 2,
+    "selected_references_per_host": 2,
+    "matching_combinations": 4,
+    "refusal_controls_each": 16,
+    "zero_reference_body_on_task_invalid_clarify_or_size": true,
+    "combined_limit_reference_read_controlled": true,
+    "actual_OS_telemetry": false,
+    "model_send": false,
+    "retained_first_runs": [
+      {
+        "run": 50205989708,
+        "what": "initial scoped spy order failed"
+      },
+      {
+        "run": 50206448184,
+        "what": "sanitized diagnosis localizes first positive status 2"
+      },
+      {
+        "run": 50206975338,
+        "what": "managed path refusal proved; negative fixture .handoff marker mis-scoped under shared input ancestor"
+      }
+    ],
+    "corrected_change_witness_only": true
+  },
+  "independent_A": {
+    "scores": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      8
+    ],
+    "verdict": "PASS bounded installed manual reference / CONTINUE; witness efficiency WATCH",
+    "clause_B_triggered": false
+  },
+  "original_pc_used": false,
+  "new_runtime_authority": false,
+  "formal_acceptance_delta": 0
+}
