@@ -1,0 +1,25 @@
+{
+  "author_role": "actual 079 Clause A reviewer",
+  "reviewer_role": "separate fresh Clause C",
+  "verdict": "PASS_AFTER_REVISION_GO",
+  "product": "acc0b1d8863f2d5b3549eb5378e4f5cd46de1810",
+  "archive_079": "9dfdbe5deb490334e5a72ff9130e2f9b28b25a7f",
+  "aem": "a93994248afcb31cfaeaec3bc869e29f881b78c2",
+  "review_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8
+  ],
+  "review_changes": [
+    "revised pinned task before capsule read",
+    "strict finite capsule read with opaque reference",
+    "four bound digests and full LF review pin before any reference body decode",
+    "real installed parity with native controls, no historic package deployment"
+  ],
+  "formal_acceptance_delta": 0
+}

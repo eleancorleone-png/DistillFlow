@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "079 已固定归档；沿 V1 实际使用链继续，维持原授权与正式验收。",
+  "recommended_next": "DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080 已通过独立复审；按既有授权开展云端工程，不改变正式验收。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/continuation-receipt.json",
+    "product_base": "acc0b1d8863f2d5b3549eb5378e4f5cd46de1810",
+    "tool_branch": "work/w06-w09-installed-review-selected-reference-draft-080",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Offline review and explicitly adopt a selected task revision from retained 079 two-part draft; preserve its selected, inert reference in native 060 UNSENT. No external effects or provenance claim."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-W09-INSTALLED-REVIEW-SELECTED-REFERENCE-DRAFT-080",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/next-execution-prompt.md",
+    "continuation_receipt": "checkpoints/DF6-W06-W09-INSTALLED-SELECTED-REFERENCE-DRAFT-HANDOFF-079/continuation-receipt.json",
+    "product_base": "acc0b1d8863f2d5b3549eb5378e4f5cd46de1810",
+    "tool_branch": "work/w06-w09-installed-review-selected-reference-draft-080",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Offline review and explicitly adopt a selected task revision from retained 079 two-part draft; preserve its selected, inert reference in native 060 UNSENT. No external effects or provenance claim."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
