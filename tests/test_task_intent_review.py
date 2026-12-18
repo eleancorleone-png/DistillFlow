@@ -55,12 +55,24 @@ class TaskIntentReviewTest(TestCase):
 
     def test_moved_requirements_do_not_imply_projected_content_change(self):
         a = b"Goal: G\r\nRequirement: Keep 20 ms\r\nSuggestion: Keep /data\r\n"
-        b = b"Goal: H\nSuggestion: Keep /data\nRequirement: Keep 20 ms\n"
+        b = b"Goal: G\nSuggestion: Keep /data\nRequirement: Keep 20 ms\n"
         result = self.run_review(a, b)
         self.assertTrue(result["source_bytes_changed"])
         self.assertFalse(result["projected_content_changed"])
         self.assertNotEqual(result["requirements"][0]["baseline_ranges"], result["requirements"][0]["revised_ranges"])
         self.assertFalse(self.run_review(a, a)["source_bytes_changed"])
+
+    def test_goal_only_change_projects_exact_source_bytes(self):
+        before = "Goal: 核对库存灯\r\nRequirement: Keep 20 ms\r\n".encode()
+        after = "Goal: 检查库存灯\r\nRequirement: Keep 20 ms\r\n".encode()
+        result = self.run_review(before, after)
+        self.assertTrue(result["projected_content_changed"])
+        self.assertEqual(result["goal_change"], {
+            "before": {"text": "核对库存灯", "range": [6, 21]},
+            "after": {"text": "检查库存灯", "range": [6, 21]},
+        })
+        self.assertTrue(all(row["change"] == "retained"
+                            for row in result["requirements"] + result["literals"]))
 
     def test_noncanonical_or_forged_envelope_even_if_outer_pin_matches(self):
         with self.assertRaises(ValueError):
