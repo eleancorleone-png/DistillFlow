@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.72.0"
+LABEL = "distillflow-personal-cloud@0.73.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -248,6 +248,17 @@ def linux_proof(root):
              and result_082["platform"] == "linux" and result_082["formal_acceptance"] is False,
              "installed Linux 082 pinned verdict readback failed")
         print(tested_082.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w08-w09-synthetic-bound-receive-083":
+        try:
+            tested_083 = run_python(TOOLS / "check_personal_cloud_w08_w09_bound_receive_083.py", (installed, root),
+                                    cwd=cwd, isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"083 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
+        result_083 = json.loads(tested_083.stdout)
+        need(not tested_083.stderr and result_083["status"] == "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083"
+             and result_083["platform"] == "linux" and result_083["formal_acceptance"] is False,
+             "installed Linux 083 bound W08/W09 receive failed")
+        print(tested_083.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

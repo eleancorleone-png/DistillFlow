@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.72.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.73.0"
 
 
 def need(ok, code):
@@ -215,6 +215,22 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
              and archive.read_bytes() == original, "RETAINED_VERDICT_READBACK_082_PROOF")
         evidence["retained_verdict_readback_082"] = report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
+    witness_083 = inputs / "tools" / "check_personal_cloud_w08_w09_bound_receive_083.py"
+    if not kit_args and witness_083.is_file():
+        evidence["phase"] = "installed-w08-w09-bound-receive-083"
+        ran = run([sys.executable, "-I", "-B", "-S", witness_083, installed, scratch],
+                  scratch, timeout=170)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["bound_receive_083_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "BOUND_RECEIVE_083", "INSTALLED_W08_W09_BOUND_RECEIVE_PASS_083")
+        need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
+             and archive.read_bytes() == original, "BOUND_RECEIVE_083_PROOF")
+        evidence["bound_receive_083"] = report
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return

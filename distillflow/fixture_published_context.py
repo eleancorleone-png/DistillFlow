@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 import json
 from uuid import uuid4
 
-from . import control, intent, turn_reuse
+from . import control, fixture_handoff_receive, intent, turn_reuse
 from .fixture_shared_memory import (
     FixtureSharedMemory, Publication, PublicationDenied, Reference, _check, _session,
 )
@@ -46,6 +46,13 @@ def prepare_task(*, reader=_ABSENT, ticket=_ABSENT, operation=_ABSENT, publicati
     if type(reader) is not _Reader:
         return None
     return reader.prepare(ticket, operation=operation, publication=publication)
+
+
+def receive_task(*, reader, ticket, operation, publication):
+    """Receive in the exact bound W09 context field; never deliver bytes."""
+    if type(reader) is not _Reader:
+        return None
+    return reader.receive(ticket, operation=operation, publication=publication)
 
 
 def _read_once(scope, current, consume):
@@ -91,9 +98,16 @@ class _Reader:
 
     def prepare(self, ticket, *, operation, publication):
         try:
-            return self._prepare(ticket, operation, publication)
+            return self._prepare(ticket, operation, publication, receive=False)
         except Exception:
             # Do not propagate provider messages, partial data or exception causes.
+            return None
+
+    def receive(self, ticket, *, operation, publication):
+        try:
+            return self._prepare(ticket, operation, publication, receive=True)
+        except Exception:
+            # The receipt is all or nothing, including after receiver validation.
             return None
 
 
@@ -211,7 +225,7 @@ def _bind(memory, record, policy):
 
     current()
 
-    def prepare(ticket, selected, publication):
+    def prepare(ticket, selected, publication, *, receive):
         with authority._lock:
             _check(publication is record and selected is op and type(ticket) is object)
             current()
@@ -238,8 +252,12 @@ def _bind(memory, record, policy):
             data = _read_once(scope, current_read, consume)
             current_read()
             payload = _checked_payload(data, source_wire, pin, approval)
-            # Recheck TTL after the final live/SQLite reads, not before them.
+            if receive:
+                _check(fixture_handoff_receive._receive(payload, source_wire, pin, approval) is True)
+            # Recheck after receiver validation or final live/SQLite reads.
             current_read()
+            if receive:
+                return {"status": "RECEIVED_UNSENT", "dispatched": False}
             return payload
 
     # Neither the constructor nor dataclasses.replace accepts a substitute
