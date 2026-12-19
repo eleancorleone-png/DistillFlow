@@ -542,11 +542,11 @@ After external installation verification, use a Windows standard account and exp
 
 ```powershell
 py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft create --directory "$PrivateFolder" --confirm-create
-py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft save --directory "$PrivateFolder" --project-id "$ProjectId" --file "$TaskFile" --sha256 "$TaskSHA256" --confirm-save
+py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft save --directory "$PrivateFolder" --project-id "$ProjectId" --draft-capsule "$CapsuleFile" --draft-capsule-sha256 "$CapsuleSHA256" --confirm-save
 py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft open --directory "$PrivateFolder" --project-id "$ProjectId"
 ```
 
-Use the `project_id` printed by create. The two confirmations are separate. Save takes one currently selected structured task, uses its exact source pin, and never overwrites. After the original moves, open selects this same directory and project UUID without a digest. It returns the exact retained 058 capsule and current native `UNSENT` projection; it does not send, run or restore approvals. Keep output private. A HOLD does not authorize repair or retry; an uncertain write must be left alone.
+Use the `project_id` printed by create. The two confirmations are separate. Before save, use the existing 058 `--retain-draft` command to capture exact stdout bytes for your structured task, and keep its complete SHA-256 separately. Save requires that independent full-wire pin at ingress and retains those exact selected capsule bytes without overwriting. After the original moves, open selects this same directory and project UUID without a digest. It returns the exact retained 058 capsule and current native `UNSENT` projection; it does not send, run or restore approvals. Keep output private. A HOLD does not authorize repair or retry; an uncertain write must be left alone.
 
 `LOCAL_CONSISTENCY_ONLY` is not independent provenance or a defense against compromise of your own Windows account. A locally stored checksum does not satisfy the separate independent full-wire pin required by the review entry below. The older protected project entries are unchanged.
 

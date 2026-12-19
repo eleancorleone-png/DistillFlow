@@ -718,29 +718,9 @@ def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
         security = bind(adv, "GetSecurityInfo", [h, d, d, pp, pp, pp, pp, pp], d)
         valid_acl = bind(adv, "IsValidAcl", [p], w.BOOL)
         get_ace = bind(adv, "GetAce", [p, d, pp], w.BOOL)
-        # 106 additionally pins every ancestor against path replacement; the
-        # original 047 route keeps its existing exact open style.
-        ancestors = []
-        handle = None
-        try:
-            if personal_draft:
-                for parent in reversed(path.parents):
-                    anchor = create(str(parent), 0x81, 3, None, 3, 0x02200000, None)
-                    need(anchor not in (None, h(-1).value))
-                    ancestors.append(anchor)
-                    facts = Info()
-                    need(info(anchor, c.byref(facts)) and facts.attrs & 16
-                         and not facts.attrs & 0x400)
-            handle = create(raw, 0x00020081 if personal_draft else 0x00020080,
-                            3, None, 3, 0x02200000, None)
-            need(handle not in (None, h(-1).value))
-            before = Info()
-            need(info(handle, c.byref(before)) and before.attrs & 16
-                 and not before.attrs & 0x400 and before.volume and (before.index_hi or before.index_lo))
-            need(0 < final_name(handle, name, len(name), 0) < len(name)
-                 and name.value == "\\\\?\\" + raw)
+        def checked_private_acl(subject):
             owner, acl, sd = p(), p(), p()
-            result = security(handle, 1, 5, c.byref(owner), None, c.byref(acl), None, c.byref(sd))
+            result = security(subject, 1, 5, c.byref(owner), None, c.byref(acl), None, c.byref(sd))
             try:
                 need(result == 0 and sd.value and acl.value and owner.value
                      and sid_text(owner.value) == own_sid and valid_acl(acl))
@@ -765,8 +745,49 @@ def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
             finally:
                 if sd.value:
                     free(sd)
+            return acl_hash
+
+        # 106 additionally pins every ancestor against path replacement; the
+        # original 047 route keeps its existing exact open style.
+        ancestors = []
+        leaves = []
+        handle = None
+        try:
+            if personal_draft:
+                for parent in reversed(path.parents):
+                    anchor = create(str(parent), 0x81, 3, None, 3, 0x02200000, None)
+                    need(anchor not in (None, h(-1).value))
+                    ancestors.append(anchor)
+                    facts = Info()
+                    need(info(anchor, c.byref(facts)) and facts.attrs & 16
+                         and not facts.attrs & 0x400)
+            handle = create(raw, 0x00020081 if personal_draft else 0x00020080,
+                            3, None, 3, 0x02200000, None)
+            need(handle not in (None, h(-1).value))
+            before = Info()
+            need(info(handle, c.byref(before)) and before.attrs & 16
+                 and not before.attrs & 0x400 and before.volume and (before.index_hi or before.index_lo))
+            need(0 < final_name(handle, name, len(name), 0) < len(name)
+                 and name.value == "\\\\?\\" + raw)
+            acl_hash = checked_private_acl(handle)
             with os.scandir(path) as entries:
                 need({entry.name for entry in entries} == set(expected_entries))
+            if personal_draft:
+                # Hold each selected product control leaf without delete or
+                # write sharing while its private owner/DACL is verified and
+                # it is read. No ACL is granted, replaced or repaired.
+                for leaf in sorted(expected_entries):
+                    child = path / leaf
+                    file_handle = create(str(child), 0x00020081, 1, None, 3, 0x00200000, None)
+                    need(file_handle not in (None,h(-1).value))
+                    leaves.append(file_handle)
+                    facts = Info()
+                    need(info(file_handle,c.byref(facts)) and not facts.attrs & (16 | 0x400)
+                         and facts.links == 1 and facts.volume == before.volume
+                         and (facts.index_hi or facts.index_lo))
+                    need(0 < final_name(file_handle,name,len(name),0) < len(name)
+                         and name.value == "\\\\?\\" + str(child))
+                    checked_private_acl(file_handle)
             after = Info()
             need(info(handle, c.byref(after)) and
                  (before.volume, before.index_hi, before.index_lo, before.attrs) ==
@@ -775,6 +796,8 @@ def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
                                      after.created.dwHighDateTime, after.created.dwLowDateTime,
                                      acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
         finally:
+            for file_handle in reversed(leaves):
+                close(file_handle)
             if handle not in (None, h(-1).value):
                 close(handle)
             for anchor in reversed(ancestors):

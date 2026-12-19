@@ -10,8 +10,7 @@ import stat
 import sys
 from uuid import UUID, uuid4
 
-from .selected_task_intent import (_MAX_DRAFT, _MAX_INPUT, _draft_capsule,
-                                  _load_draft, _prepare_raw, _read_pinned, _selected_path)
+from .selected_task_intent import _MAX_DRAFT, _load_draft, _read_pinned, _selected_path
 from .state import canonical, digest
 from .task_result_handoff import _read_stable
 
@@ -22,6 +21,9 @@ _DRAFT_SCHEMA = "DF-PERSONAL-OFFLINE-DRAFT/1"
 _SCOPE = "LOCAL_CONSISTENCY_ONLY"
 _HEX = re.compile(r"[0-9a-f]{64}")
 _PENDING = ".df-personal-offline-pending-"
+_MANAGED = {_PROJECT, _DRAFT, ".df-workspace-bundles-v1", "protected-head.json",
+            "protected-pending.json", "protected-transition.lock", "protected-writer.lock",
+            "project.sqlite3"}
 _MAX_PROJECT = 512
 _MAX_ENVELOPE = 4 * ((_MAX_DRAFT + 2) // 3) + 768
 _HOLD = "PERSONAL_DRAFT_WORKSPACE_HOLD"
@@ -71,21 +73,30 @@ def _publish(root, name, raw, limit, entries, recheck):
     stage = root / (_PENDING + token_hex(16))
     recheck(entries)
     _need(not os.path.lexists(target) and os.name == "nt")
+    # Create empty first. Before writing any draft bytes, independently
+    # verify the child's actual inherited private ACL and pinned root.
     stream = stage.open("xb")
     try:
         with stream:
-            _need(stream.write(raw) == len(raw))
-            stream.flush()
-            os.fsync(stream.fileno())
+            initial = os.fstat(stream.fileno())
+            _need(_plain_file(initial) and initial.st_size == 0)
+        recheck(entries | {stage.name})
+        with stage.open("r+b") as writable:
+            staged = os.fstat(writable.fileno())
+            _need(_plain_file(staged) and os.path.samestat(staged, initial) and staged.st_size == 0)
+            _need(writable.write(raw) == len(raw))
+            writable.flush()
+            os.fsync(writable.fileno())
+        recheck(entries | {stage.name})
         data, info = _read_file(stage, limit)
         _need(data == raw)
-        recheck(entries | {stage.name})
         current = stage.lstat()
         _need(_plain_file(current) and os.path.samestat(current, info)
               and current.st_size == info.st_size and current.st_mtime_ns == info.st_mtime_ns
               and not os.path.lexists(target))
         # Windows os.rename rejects an already existing destination.
         os.rename(stage, target)
+        recheck(entries | {name})
         saved, final = _read_file(target, limit)
         _need(saved == raw and os.path.samestat(info, final))
         recheck(entries | {name})
@@ -106,7 +117,7 @@ def _open_envelope(path, expected):
           and type(pin) is str and _HEX.fullmatch(pin))
     wire = b64decode(encoded, validate=True)
     _need(b64encode(wire).decode("ascii") == encoded and len(wire) == size and digest(wire) == pin
-          and wire.endswith(b"\r\n"))
+          )
     _, _, prepared = _load_draft(wire)
     _need(prepared["status"] == "UNSENT" and prepared["representation"] == "structured")
     return {"draft": prepared, "draft_size": size, "draft_sha256": pin,
@@ -123,7 +134,7 @@ def operate(argv, installed_root, *, guard):
         project = str(uuid4())
         entries = set()
     elif verb == "save":
-        _need(len(argv) == 10 and argv[3:9:2] == ["--project-id","--file","--sha256"]
+        _need(len(argv) == 10 and argv[3:9:2] == ["--project-id","--draft-capsule","--draft-capsule-sha256"]
               and argv[9] == "--confirm-save")
         project = _project_id(argv[4])
         entries = {_PROJECT}
@@ -148,14 +159,21 @@ def operate(argv, installed_root, *, guard):
         envelope = {**expected, "schema": _DRAFT_SCHEMA}
         if verb == "save":
             source, pin = argv[6], argv[8]
-            _need(not _selected_path(source, installed_root).is_relative_to(root))
-            selected = _read_pinned(source, pin, installed_root, _MAX_INPUT)
-            packet = _prepare_raw(selected, pin)
-            # This is precisely 058's retained structured packet plus its
-            # native Windows stdout terminator. No external capsule ingress.
-            wire = canonical(_draft_capsule(selected, pin, packet)) + b"\r\n"
-            _need(len(wire) <= _MAX_DRAFT)
-            _load_draft(wire)
+            chosen = _selected_path(source, installed_root)
+            _need(not chosen.is_relative_to(root) and chosen.name.casefold() not in _MANAGED
+                  and not chosen.name.casefold().startswith(_PENDING))
+            for parent in chosen.parents:
+                for marker in _MANAGED:
+                    try:
+                        (parent / marker).lstat()
+                    except FileNotFoundError:
+                        continue
+                    raise ValueError(_HOLD)
+            # Independent whole-wire pin is necessary at external ingress;
+            # keep exact validated bytes, including any accepted line ending.
+            wire = _read_pinned(source, pin, installed_root, _MAX_DRAFT)
+            _, _, prepared = _load_draft(wire)
+            _need(prepared["status"] == "UNSENT" and prepared["representation"] == "structured")
             whole = digest(wire)
             safe_wire = b64encode(wire).decode("ascii")
             envelope.update(wire_b64=safe_wire, wire_sha256=whole, wire_size=len(wire))
