@@ -19,6 +19,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $prebuilt = $PrebuiltKit -cne ''
+$ci089NormalArchive = $Bundle
 if ($prebuilt -and (!$InstallKit -or $WorkspacePreview -or $ExpectFirstPlan -or $IntentBindingBaseline -or
     $env:GITHUB_REF -cne 'refs/heads/work/w14-checkout-free-candidate-first-result-036' -or
     $KitCandidateCommit -cne 'b898165a4e5dff57dbfadcb7b02375e7522072b8')) {
@@ -471,7 +472,7 @@ try {
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
         if ($focused089) {
-            $normalZip = Get-Item -LiteralPath $Bundle
+            $normalZip = Get-Item -LiteralPath $ci089NormalArchive
             if ($normalZip.PSIsContainer -or ($normalZip.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 throw 'HOLD: 089 normal archive must be a regular file.'
             }
