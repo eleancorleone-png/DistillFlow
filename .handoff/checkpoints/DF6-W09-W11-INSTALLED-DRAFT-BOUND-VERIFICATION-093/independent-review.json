@@ -1,0 +1,54 @@
+{
+  "task_id": "DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093",
+  "candidate": "1a109aea00d607fe49f98037220326a06335f579",
+  "run_id": 50436067882,
+  "clause": "A V1.0",
+  "independent": true,
+  "disposition": "PASS_NARROW_INSTALLED_OFFLINE_DRAFT_BOUND_VERIFICATION",
+  "recommendation": "CONTINUE",
+  "scores_order": "original Clause A at 879c2a5c1e76d185602f96d26f9bee48823284fd",
+  "scores": [
+    9,
+    10,
+    8,
+    9,
+    8,
+    9,
+    9,
+    9
+  ],
+  "B_triggered": false,
+  "prior_two_rounds": {
+    "091": [
+      9,
+      10,
+      9,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "092": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9
+    ]
+  },
+  "B_basis": "No sustained decline and no rotation/retirement requirement.",
+  "findings": [
+    "Independent direct raw read of Windows and Linux native logs; same exact package and canonical verdict, Windows ordinary un-elevated child exit 0 and successful outer proof.",
+    "Actual new selector reached the existing ordered bounded evaluator after originals moved; independent task/role binding and old file mode preserve scope.",
+    "Efficiency 8 for avoidable Linux guard omission; coordination 8 because C and native integration evidence exist but complete delegation attribution is not independently verified.",
+    "22 tested refusal assertions supported by success projection and fixed witness (5 outer, 17 worker). 082 input captured before relocation and proven raw-byte identical to new output, not independently passed directly from new process."
+  ],
+  "limits": [
+    "No OS-wide or public per-arm raw trace custody, and no separate dynamic PIPE case in 093.",
+    "Does not confer authority or production/history credentials. 090, external gates and formal acceptance unchanged."
+  ]
+}
