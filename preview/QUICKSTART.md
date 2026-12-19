@@ -606,6 +606,28 @@ independent receipt and cannot be used for authorization or adoption.
 The evaluator does not execute your source code, apply the proposal, save
 results, or send anything.
 
+### Keep one local integer verification result (Windows)
+
+Use the same verified install, selected private project, and the three explicit
+file selections and their digest options from the preceding bound evaluation example.
+Replace `current-offline-draft-verify --bound-evaluate` with `local-verify-result
+retain`. Use the existing binding preview first. The command computes and
+displays one real verdict, then prints a fresh `CONFIRM_KEEP_LOCAL_VERIFY_RESULT`
+line. To keep that exact verdict enter `CONFIRM KEEP <challenge>` within 60
+seconds. EOF or any other line declines without leaving a result. This is not
+another runtime authorization or an independent evidence record.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open --directory "$PrivateFolder" --project-id "$ProjectId"
+```
+
+The new read-only command returns the retained verdict and current draft
+without rerunning integer evaluation or needing the three external files.
+Append `--original` to view the original draft instead; the result remains
+bound to the current verified lineage. No overwrite or second result is
+supported. Older exact-layout commands can refuse this extended layout.
+If any write or receipt is uncertain, do not replay the retain command.
+
 ### Retain one reviewed offline revision, then reopen it (Windows)
 
 First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:

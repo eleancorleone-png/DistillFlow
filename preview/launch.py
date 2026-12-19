@@ -106,7 +106,9 @@ def verify_source():
                         "distillflow/pure_integer_data.py", task_result))
     if action == "synthetic-project-verdict-readback":
         modules.add("distillflow/synthetic_project_verdict_client.py")
-    if action == "current-offline-draft-verify":
+    if action == "local-verify-result":
+        modules.add("distillflow/local_verify_result.py")
+    if action in ("current-offline-draft-verify", "local-verify-result"):
         modules.update(("distillflow/current_offline_draft_verify.py", "distillflow/one_local_reviewed_revision.py",
                         "distillflow/personal_draft_workspace.py", "distillflow/local_draft_revision_review.py",
                         "distillflow/task_intent_review.py", "distillflow/selected_task_intent.py",
@@ -172,7 +174,7 @@ def verify_source():
     return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft", "local-draft-revision-review", "local-draft-revision-v2", "guided-first-offline-draft", "current-offline-draft-verify") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft", "local-draft-revision-review", "local-draft-revision-v2", "guided-first-offline-draft", "current-offline-draft-verify", "local-verify-result") + fixture_actions:
         raise ValueError("unknown offline action")
     verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
@@ -221,6 +223,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "local-verify-result":
+        print("LOCAL_VERIFY_RESULT_HOLD", file=sys.stderr)
     elif action == "current-offline-draft-verify":
         print("CURRENT_OFFLINE_DRAFT_VERIFY_HOLD", file=sys.stderr)
     elif action == "guided-first-offline-draft":
@@ -321,6 +325,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "local-verify-result":
+    from distillflow import local_verify_result as selected
+    expected = "distillflow/local_verify_result.py"
     args = sys.argv[3:]
 elif action == "current-offline-draft-verify":
     from distillflow import current_offline_draft_verify as selected
@@ -457,9 +465,10 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
-if action in ("personal-draft", "local-draft-revision-review", "local-draft-revision-v2", "guided-first-offline-draft", "current-offline-draft-verify"):
+if action in ("personal-draft", "local-draft-revision-review", "local-draft-revision-v2", "guided-first-offline-draft", "current-offline-draft-verify", "local-verify-result"):
     hold = {"personal-draft":"PERSONAL_DRAFT_WORKSPACE_HOLD",
             "local-draft-revision-review":"LOCAL_DRAFT_INTENT_REVIEW_HOLD",
+            "local-verify-result":"LOCAL_VERIFY_RESULT_HOLD",
             "current-offline-draft-verify":"CURRENT_OFFLINE_DRAFT_VERIFY_HOLD",
             "guided-first-offline-draft":"GUIDED_FIRST_OFFLINE_DRAFT_HOLD",
             "local-draft-revision-v2":"LOCAL_DRAFT_REVISION_HOLD"}[action]
@@ -1399,10 +1408,11 @@ def main(argv=None):
         return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
         return _synthetic_project_verdict_readback_launch(raw)
-    if raw[:1] in (["personal-draft"],["local-draft-revision-review"],["local-draft-revision-v2"],["guided-first-offline-draft"],["current-offline-draft-verify"]):
+    if raw[:1] in (["personal-draft"],["local-draft-revision-review"],["local-draft-revision-v2"],["guided-first-offline-draft"],["current-offline-draft-verify"],["local-verify-result"]):
         hold = {"personal-draft":"PERSONAL_DRAFT_WORKSPACE_HOLD",
                 "local-draft-revision-review":"LOCAL_DRAFT_INTENT_REVIEW_HOLD",
-                "current-offline-draft-verify":"CURRENT_OFFLINE_DRAFT_VERIFY_HOLD",
+                "local-verify-result":"LOCAL_VERIFY_RESULT_HOLD",
+            "current-offline-draft-verify":"CURRENT_OFFLINE_DRAFT_VERIFY_HOLD",
             "guided-first-offline-draft":"GUIDED_FIRST_OFFLINE_DRAFT_HOLD",
             "local-draft-revision-v2":"LOCAL_DRAFT_REVISION_HOLD"}[raw[0]]
         try:
@@ -1586,6 +1596,8 @@ def main(argv=None):
     associated.add_argument("--occurrence-id", required=True, type=_pin)
     associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
     associated.add_argument("--stdin", action="store_true", required=True)
+    verbs.add_parser("local-verify-result", allow_abbrev=False,
+                     help="explicitly keep one local integer verdict, or open it read-only")
     verbs.add_parser("current-offline-draft-verify", allow_abbrev=False,
                      help="evaluate selected integer data against a bound current offline draft")
     verbs.add_parser("guided-first-offline-draft", allow_abbrev=False,

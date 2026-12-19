@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from .one_local_reviewed_revision import (
-    _BASE, _EXTENDED, _LIMIT, _REVISION, _decode_current_revision, _eligible_revision, _opened,
+    _BASE, _EXTENDED, _LIMIT, _REVISION, _decode_current_revision, _eligible_revision, _identity, _opened,
 )
 from .personal_draft_workspace import _SCOPE, _document, _need, _plain_file, _project_id
 from .selected_integer_review import (
@@ -32,7 +32,7 @@ def _arguments(argv):
     return mode, dict(zip(tokens[::2], tokens[1::2]))
 
 
-def _current_snapshot(root, seal, project_id, entries):
+def _read_current(root, seal, project_id, entries):
     project, original_pin, original, baseline = _opened(root, seal, project_id)
     current, active, revision_pin = "ORIGINAL", original, None
     if entries == _EXTENDED:
@@ -40,14 +40,24 @@ def _current_snapshot(root, seal, project_id, entries):
         active = _decode_current_revision(row, project, original_pin, baseline)
         current, revision_pin = "REVISION", digest(canonical(row))
     packet = active["draft"]
-    return dict(project=project, original_envelope_sha256=original_pin,
-                revision_envelope_sha256=revision_pin, current=current,
-                draft_sha256=active["draft_sha256"], task_source_sha256=packet["selected_sha256"],
-                task_request_sha256=packet["instruction_request"]["sha256"])
+    snapshot = dict(project=project, original_envelope_sha256=original_pin,
+                    revision_envelope_sha256=revision_pin, current=current,
+                    draft_sha256=active["draft_sha256"], task_source_sha256=packet["selected_sha256"],
+                    task_request_sha256=packet["instruction_request"]["sha256"])
+    return snapshot, original["draft"], active["draft"]
 
 
-def _evaluate(argv, installed_root, guard):
+def _current_snapshot(root, seal, project_id, entries):
+    return _read_current(root, seal, project_id, entries)[0]
+
+
+def _binding_sha256(snapshot, roles):
+    return digest(canonical(dict(domain=_BINDING, workspace=snapshot, verification_roles=roles)))
+
+
+def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None):
     mode, args = _arguments(argv)
+    _need(keep is None or mode == _VERIFY)
     project_id, directory = _project_id(args["--project-id"]), args["--directory"]
     roles = [(role, args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES]
     _need(all(_HEX.fullmatch(pin) for _, pin in roles))
@@ -55,8 +65,7 @@ def _evaluate(argv, installed_root, guard):
     with guard(directory, installed_root, personal_draft=True,
                expected_entry_sets=(_BASE, _EXTENDED)) as (seal, entries):
         first = _current_snapshot(root, seal, project_id, entries)
-        digestible = dict(domain=_BINDING, workspace=first, verification_roles=roles)
-        binding_sha256 = digest(canonical(digestible))
+        binding_sha256 = _binding_sha256(first, roles)
         scope = dict(_SAFETY, origin="UNVERIFIED", scope=_SCOPE, project_id=project_id,
                      current=first["current"], binding_sha256=binding_sha256)
         if mode == _PREVIEW:
@@ -66,12 +75,31 @@ def _evaluate(argv, installed_root, guard):
             retained = args["--expected-binding-sha256"]
             _need(_HEX.fullmatch(retained) and compare_digest(retained, binding_sha256))
 
+            observed_inputs = []
+
             def select(value, installed):
                 chosen = _eligible_revision(value, installed, directory)
                 _need(_plain_file(chosen.lstat()))
+                if keep_reserved is not None:
+                    _need(chosen.name.casefold() != keep_reserved)
+                    for ancestor in chosen.parents:
+                        try:
+                            (ancestor / keep_reserved).lstat()
+                        except FileNotFoundError:
+                            continue
+                        _need(False)
+                if keep is not None:
+                    observed_inputs.append((chosen, _identity(chosen)))
                 return chosen
 
             inputs = _pinned_proposal_inputs(args, installed_root, select=select)
+            selection = tuple(observed_inputs)
+
+            def recheck_inputs():
+                observed_inputs.clear()
+                fresh = _pinned_proposal_inputs(args, installed_root, select=select)
+                _need(tuple(observed_inputs) == selection and fresh == inputs)
+
             result = _evaluate_proposal(inputs)
             _need(result["status"] in ("CANDIDATE_MATCHED", "CANDIDATE_MISMATCH"))
             # Do not return the older evidence or binding shape, even nested.
@@ -84,6 +112,8 @@ def _evaluate(argv, installed_root, guard):
         _need(len(wire) <= _MAX_RESULT)
         with guard(directory, installed_root, expected_entries=entries, personal_draft=True) as observed:
             _need(observed == seal and _current_snapshot(root, seal, project_id, entries) == first)
+        if keep is not None:
+            return keep(root, first, entries, roles, wire, code, recheck_inputs)
         # Return while the original native root handle is still held; the
         # command emits one bounded record after the final consistency check.
         _need(sys.stdout.buffer.write(wire) == len(wire))

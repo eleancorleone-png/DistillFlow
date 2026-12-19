@@ -1,0 +1,160 @@
+"""Explicitly keep and reopen one real 110 locally bound verdict."""
+
+from hmac import compare_digest
+import json
+import os
+from pathlib import Path
+from secrets import token_hex
+import sys
+from time import monotonic
+
+from .current_offline_draft_verify import (
+    _MAX_RESULT, _RESULT, _SAFETY, _VERIFY, _binding_sha256, _current_snapshot, _evaluate,
+    _read_current,
+)
+from .handoff_review_cli import _read_line
+from .one_local_reviewed_revision import _BASE, _EXTENDED
+from .personal_draft_workspace import _SCOPE, _WriteUnknown, _document, _need, _project_id, _publish
+from .pure_integer_data import _MAX_VALUE
+from .selected_integer_review import _MAX_CASES, _PROPOSAL_ROLES
+from .selected_task_intent import _HEX, _MAX_PACKET
+from .state import canonical, digest
+
+_LEAF = ".df-personal-offline-verify-result.json"
+_ENVELOPE = "DF-LOCAL-OFFLINE-VERIFY-KEEP/1"
+_HOLD = "LOCAL_VERIFY_RESULT_HOLD"
+_UNKNOWN = "LOCAL_VERIFY_RESULT_WRITE_UNKNOWN"
+_LIMIT = _MAX_RESULT + 4096
+
+
+def _line(wire):
+    _need(sys.stdout.buffer.write(wire) == len(wire))
+    sys.stdout.buffer.flush()
+
+
+def _emit(record):
+    _line(canonical(record) + b"\n")
+
+
+def _validate_result(row, snapshot, roles):
+    current = snapshot["current"]
+    const = dict(_SAFETY, schema=_RESULT, scope=_SCOPE, origin="UNVERIFIED", current=current,
+                 project_id=snapshot["project"]["project_id"],
+                 binding_sha256=_binding_sha256(snapshot, roles))
+    _need(type(row) is dict and row.keys() == const.keys() | {"status", "comparison"}
+          and all(type(row[key]) is type(value) and row[key] == value
+                  for key, value in const.items()))
+    comparison = row["comparison"]
+    _need(type(comparison) is dict and set(comparison) == {"cases", "baseline_totals", "candidate_totals"})
+    cases = comparison["cases"]
+    _need(type(cases) is list and 1 <= len(cases) <= _MAX_CASES)
+    totals = {role: {"matched": 0, "mismatch": 0} for role in ("baseline", "candidate")}
+
+    def bounded(number):
+        return type(number) is int and abs(number) <= _MAX_VALUE
+
+    for number, case in enumerate(cases, 1):
+        _need(type(case) is dict and set(case) == {"number", "expected", "baseline", "candidate"}
+              and type(case["number"]) is int and case["number"] == number and bounded(case["expected"]))
+        for role, tally in totals.items():
+            observed = case[role]
+            _need(type(observed) is dict and set(observed) == {"actual", "status"}
+                  and bounded(observed["actual"]))
+            status = "matched" if observed["actual"] == case["expected"] else "mismatch"
+            _need(observed["status"] == status)
+            tally[status] += 1
+    for role, tally in totals.items():
+        actual = comparison[role + "_totals"]
+        _need(type(actual) is dict and actual == tally and all(type(x) is int for x in actual.values()))
+    _need(row["status"] == ("LOCAL_CANDIDATE_MISMATCH" if totals["candidate"]["mismatch"]
+                            else "LOCAL_CANDIDATE_MATCHED"))
+
+
+def _open_record(root, snapshot):
+    saved = _document(root / _LEAF, _LIMIT)
+    _need(saved.keys() == {"schema", "workspace", "roles", "result", "result_sha256"}
+          and saved["schema"] == _ENVELOPE and saved["workspace"] == snapshot)
+    roles = saved["roles"]
+    _need(type(roles) is list and len(roles) == len(_PROPOSAL_ROLES)
+          and all(type(pair) is list and len(pair) == 2 and pair[0] == role
+                  and type(pair[1]) is str and _HEX.fullmatch(pair[1])
+                  for pair, role in zip(roles, _PROPOSAL_ROLES)))
+    result = saved["result"]
+    wire = canonical(result) + b"\n"
+    _need(len(wire) <= _MAX_RESULT and digest(wire) == saved["result_sha256"])
+    _validate_result(result, snapshot, roles)
+    return saved
+
+
+def _open(argv, installed_root, guard):
+    _need(len(argv) in (4, 5) and argv[:4:2] == ["--directory", "--project-id"]
+          and argv[4:] in ([], ["--original"]))
+    directory, project_id = argv[1], _project_id(argv[3])
+    root = Path(directory)
+    with guard(directory, installed_root, personal_draft=True,
+               expected_entry_sets=(_BASE | {_LEAF}, _EXTENDED | {_LEAF})) as (seal, entries):
+        lineage = entries - {_LEAF}
+        snapshot, original, active = _read_current(root, seal, project_id, lineage)
+        record = _open_record(root, snapshot)
+        current = snapshot["current"]
+        selected = "ORIGINAL" if argv[4:] else current
+        response = dict(status="LOCAL_VERIFY_RESULT_OPENED", project_id=project_id, current=current,
+                        selected=selected, draft=original if selected == "ORIGINAL" else active,
+                        result=record["result"])
+        wire = canonical(response) + b"\n"
+        _need(len(wire) <= _MAX_PACKET + _MAX_RESULT + 512)
+        with guard(directory, installed_root, personal_draft=True, expected_entries=entries) as observed:
+            _need(observed == seal and _current_snapshot(root, seal, project_id, lineage) == snapshot
+                  and _open_record(root, snapshot) == record)
+        _line(wire)
+    return 0
+
+
+def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_root, guard):
+    project = snapshot["project"]
+    project_id, seal = project["project_id"], project["root_binding"]
+    row = json.loads(wire)
+    _validate_result(row, snapshot, roles)
+    pin = digest(wire)
+    envelope = canonical(dict(schema=_ENVELOPE, workspace=snapshot, roles=roles,
+                              result=row, result_sha256=pin))
+    _need(len(envelope) <= _LIMIT)
+    _line(wire)
+    # A fresh action-specific token is minted only after the full verdict flush.
+    challenge = digest(canonical([_ENVELOPE, snapshot, roles, pin, token_hex(32)]))
+    stop = monotonic() + 60
+    _emit(dict(status="CONFIRM_KEEP_LOCAL_VERIFY_RESULT", project_id=project_id, challenge=challenge))
+    response = _read_line(stop - monotonic())
+    _need(type(response) is bytes and compare_digest(response, f"CONFIRM KEEP {challenge}".encode("ascii"))
+          and monotonic() < stop)
+
+    def check(layout):
+        with guard(str(root), installed_root, personal_draft=True, expected_entries=layout) as current:
+            _need(seal == current and _current_snapshot(root, seal, project_id, entries) == snapshot)
+            recheck_inputs()
+            _need(monotonic() < stop)
+
+    _publish(root, _LEAF, envelope, _LIMIT, entries, check)
+    try:
+        _emit(dict(status="LOCAL_VERIFY_RESULT_KEPT", project_id=project_id))
+    except (Exception, KeyboardInterrupt):
+        print("LOCAL_VERIFY_RESULT_RECEIPT_UNKNOWN", file=sys.stderr)
+        return 2
+    return code
+
+
+def main(argv, *, installed_root, guard):
+    try:
+        _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+        if argv[:1] == ["open"]:
+            return _open(argv[1:], installed_root, guard)
+        _need(argv[:1] == ["retain"])
+        return _evaluate([_VERIFY] + argv[1:], installed_root, guard,
+                         keep=lambda *data: _keep(*data, installed_root, guard),
+                         keep_reserved=_LEAF)
+    except _WriteUnknown:
+        print(_UNKNOWN, file=sys.stderr)
+        return 2
+    except (Exception, KeyboardInterrupt):
+        print(_HOLD, file=sys.stderr)
+        return 2
