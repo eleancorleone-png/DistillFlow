@@ -4,14 +4,14 @@
   "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
   "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
-    "status": "INSTALLED_PINNED_TASK_ONLY_DRAFT_RESUME_VERIFIED_OFFLINE_ONLY",
-    "product_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
-    "product_branch": "work/w09-installed-task-only-draft-resume-091",
-    "source_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "scope": "Existing exact task-only capsule plus independently pinned full bytes restores same native W06 UNSENT in a fresh installed process without original path; no history or authority restored.",
-    "receipt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/README.md",
+    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
+    "status": "INSTALLED_TASK_BOUND_MISMATCH_CONTINUATION_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+    "product_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
+    "source_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "scope": "With user selected exact task and independently pinned 082 mismatched verdict for that same native W06 request, preserve original instructions and attach exact verdict bytes as inert UNVERIFIED reference to UNSENT output only.",
+    "receipt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/README.md",
     "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
@@ -20,14 +20,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "优先实际 V1 交付路径；090 写入仍未知不重试，W10 受控正文读取另行最小范围；当前无正式阶段自动过渡。",
+  "recommended_next": "从 V1 已安装核心链路找下一个实际交付断点；090 保持 UNKNOWN 不重试，外部授权/正式资格另行处理。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -178,19 +178,19 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W07-V1-CLOUD-INTEGRATION-002",
-    "candidate_commit": "f0fb1593e2859dec32df28a3a24c052cdbcb22e8",
-    "ref": "work/v1-cloud-integration-002",
-    "status": "CLOUD_INSTALLABLE_INTEGRATED_PREVIEW_VERIFIED_NOT_FORMAL_V1",
-    "receipt": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json",
-    "owner_scope": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md",
-    "continuation": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/next-execution-prompt.md",
-    "r51_cloud_engineering": "IN_SCOPE_NO_OWNER_HOST_DEVELOPMENT_GATE",
-    "original_host": "FINAL_COMPLETE_V1_LANDING_TEST_ONLY",
-    "formal_w07_acceptance_delta": 0,
-    "whole_w07_closed": false,
-    "whole_v1_delivered": false,
-    "automatic_formal_transition": false
+    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
+    "status": "INSTALLED_TASK_BOUND_MISMATCH_CONTINUATION_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+    "product_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
+    "source_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "scope": "With user selected exact task and independently pinned 082 mismatched verdict for that same native W06 request, preserve original instructions and attach exact verdict bytes as inert UNVERIFIED reference to UNSENT output only.",
+    "receipt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/README.md",
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   },
   "latest_installed_synthetic_edit_transaction": {
     "task_id": "DF6-V1-CLOUD-EDIT-TRANSACTION-003",
@@ -391,16 +391,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
-    "status": "INDEPENDENTLY_REVIEWED_BOUND_MISMATCH_REFERENCE_ONLY",
-    "product_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
-    "tool_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
-    "execution_prompt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/execution-prompt.md",
-    "scope": "Explicit independently pinned same-task CANDIDATE_MISMATCH as exact existing 060 inert local reference in native UNSENT. No evaluation/routing/write/090 retry.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -414,16 +405,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
-    "status": "INDEPENDENTLY_REVIEWED_BOUND_MISMATCH_REFERENCE_ONLY",
-    "product_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
-    "tool_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
-    "execution_prompt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/execution-prompt.md",
-    "scope": "Explicit independently pinned same-task CANDIDATE_MISMATCH as exact existing 060 inert local reference in native UNSENT. No evaluation/routing/write/090 retry.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2175,6 +2157,21 @@
     "scope": "A installed process-bound no-effect proved. B fixed result name observed but success acknowledgement and independent 082 not verified; no retry.",
     "receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_bound_mismatch_continuation_092": {
+    "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
+    "status": "INSTALLED_PINNED_TASK_ONLY_DRAFT_RESUME_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "product_branch": "work/w09-installed-task-only-draft-resume-091",
+    "source_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "scope": "Existing exact task-only capsule plus independently pinned full bytes restores same native W06 UNSENT in a fresh installed process without original path; no history or authority restored.",
+    "receipt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/README.md",
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,

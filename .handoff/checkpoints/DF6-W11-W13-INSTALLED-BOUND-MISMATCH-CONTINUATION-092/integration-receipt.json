@@ -1,0 +1,122 @@
+{
+  "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
+  "status": "INSTALLED_TASK_BOUND_MISMATCH_CONTINUATION_VERIFIED_OFFLINE_ONLY",
+  "product_commit": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+  "product_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
+  "source_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+  "scope": "With user selected exact task and independently pinned 082 mismatched verdict for that same native W06 request, preserve original instructions and attach exact verdict bytes as inert UNVERIFIED reference to UNSENT output only.",
+  "receipt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/README.md",
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "reviewed_C": "7a047199ea57b59d0c4170b1f50a5a4ce7f71263",
+  "package": {
+    "candidate_commit": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+    "candidate_tree": "12713711033879993c2f972484284df724963900",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.78.0",
+    "sha256": "71fb483960e4934159517517833ab47f07745e90033981f8c61843f04ea150cc",
+    "size_bytes": 1088141,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.78.0"
+  },
+  "exact_prior_package": {
+    "candidate_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "candidate_tree": "7472ea35950514e5095198cceb7240ce33440577",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.77.0",
+    "sha256": "11e85126970f0d2844f42d9b68e815f31be788365146e242420a55ed04bd977e",
+    "size_bytes": 1083885,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.77.0"
+  },
+  "ci": {
+    "id": 50434062573,
+    "attempt": 1,
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50434062573",
+    "jobs": [
+      {
+        "id": 155614280979,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155614281153,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155614281225,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155614686742,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155614964783,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_tests": {
+    "windows": {
+      "passed": 730
+    },
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "failures": [
+    {
+      "run": 50433048686,
+      "head": "53a511ecbc2874acd3463ebfd56827c49fa1b1ac",
+      "stage": "WORKFLOW_VALIDATION",
+      "jobs_run": 0,
+      "observed": "Duplicate mapping key if on existing Firefox step",
+      "correction": "Remove redundant key only; 092 excluded by original branch whitelist."
+    },
+    {
+      "run": 50433230897,
+      "head": "261034c6b3b471fa59475ae1b81368872e1e4bc5",
+      "linux_package_job": 155611568924,
+      "stage": "NATIVE_LINUX_WITNESS_SETUP",
+      "observed": "Existing ordinary file reader refused 060 positive after witness created a second link to its task file (CONTINUATION_092_PRIMARY_060_EXIT_2). Both source regressions passed; Windows install not run.",
+      "correction": "Create alias immediately before its own real negative, verify native identity and link count, then remove it and restore single link. No product rule relaxed."
+    }
+  ],
+  "comparison": {
+    "refusals_each": 23,
+    "canonical_payload_sha256": "0c0a9dd73dd4b71d942655d15498a457bbed80eeabb1c729117a27a5b4e1ec0c",
+    "canonical_payload_identical_across_platforms": true,
+    "native_stdout_hashes_differ_expected_line_endings": true,
+    "prior_shipping_option_refusal": true,
+    "exact_060_same_platform": true,
+    "retained_082_bytes_preserved": true,
+    "genuine_082_sizes_bytes": [
+      1606,
+      4087,
+      4183
+    ]
+  },
+  "retained_local_holds": {
+    "selected_source_execution_041": "unchanged",
+    "budget_053": "unchanged",
+    "ci090_result_keep": "UNKNOWN_NO_REPLAY_NO_NEW_AUTHORITY"
+  },
+  "limits": [
+    "Named-path/evaluator evidence is separately instrumented; snapshots are scoped, not system-wide. Native hardlink refusal does not isolate the identity branch; same-byte identity drift not independently established.",
+    "Linux historical Windows-result relay and legacy Windows Firefox job were out of scope; neither claimed passed.",
+    "No proof of trusted origin, past execution history, dispatch eligibility, model behavior, or formal acceptance. No publication or original PC."
+  ],
+  "formal_acceptance": false
+}
