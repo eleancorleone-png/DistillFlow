@@ -1,0 +1,39 @@
+name: Non-publishing fixed kit pin regression
+on:
+  push:
+    branches: [work/w14-nonpublishing-kit-pin-regression-115]
+permissions: {}
+jobs:
+  proof:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/work/w14-nonpublishing-kit-pin-regression-115' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read fixed regression and tooling ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 7b78ce9841bf5952e92a3c9247943d00b066ca87 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Exercise only kit manifest provenance without publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "${DF114_APPROVED_CHANNEL:-}"
+          scratch="$(mktemp -d "$RUNNER_TEMP/df115-XXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir -m 700 "$scratch/proof"
+          python -B -S tools/build_personal_cloud_install_kit.py --output "$scratch/kit.zip" \
+            --candidate-commit 8d0f3a6eb33a83409773f3266664c0872d5a7e2d \
+            --kit-source-commit c8ec97fb3548548e64733e0c0ef78e18a1836ae1 > /dev/null
+          python -B -S tools/check_nonpublishing_kit_pin_115.py "$scratch/kit.zip" "$scratch/proof"

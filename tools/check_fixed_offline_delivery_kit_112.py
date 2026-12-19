@@ -363,7 +363,9 @@ def diagnostic_attempt(expected, operation):
         raise Hold("PREEXEC_MUST_REFUSE")
 
 
-def unpack(kit,outer,inner,installer,destination):
+def unpack(kit,outer,inner,installer,destination,*,expected_kit_source_commit):
+    need(type(expected_kit_source_commit) is str
+         and re.fullmatch(r"[0-9a-f]{40}",expected_kit_source_commit),"EXPECTED_KIT_SOURCE_COMMIT")
     from io import BytesIO
     need(0<plain(kit).st_size<=34*1024*1024,"OUTER_BOUND")
     with kit.open("rb") as f:
@@ -382,7 +384,7 @@ def unpack(kit,outer,inner,installer,destination):
     need(sha(payload["distillflow-product.zip"])==inner,"EXTERNAL_INNER_PIN")
     need(sha(payload["bundle_installer.py"])==installer,"EXTERNAL_INSTALLER_PIN")
     info=row(payload["kit-manifest.json"])
-    need(info["candidate_commit"]==PRODUCT_COMMIT and info["kit_source_commit"]==os.environ["GITHUB_SHA"]
+    need(info["candidate_commit"]==PRODUCT_COMMIT and info["kit_source_commit"]==expected_kit_source_commit
          and info["package_label"]==PRODUCT_LABEL and info["inner_sha256"]==inner and
          info["members"]=={name:{"bytes":len(body),"sha256":sha(body)} for name,body in payload.items()
                            if name!="kit-manifest.json"},"MANIFEST_INFORMATION_MATCH")
@@ -465,6 +467,24 @@ GOAL_114 = "Check that a ticket tally preserves blue-label arrival order, not ju
 REQ_114 = "Preserve the arrival order of blue labels and exclude red labels."
 BRANCH_114 = "refs/heads/work/w09-one-synthetic-model-handoff-114"
 CHANNEL_114 = "ONE_PUBLIC_SYNTHETIC_OUTPUT"
+KIT_TOOLING_114 = "c8ec97fb3548548e64733e0c0ef78e18a1836ae1"
+LEGACY_WITNESS_BRANCHES = (
+    "refs/heads/work/w14-fixed-offline-delivery-kit-112",
+    "refs/heads/work/w09-model-first-local-continuation-witness-113",
+)
+
+
+def expected_kit_source(environment, *, windows):
+    """Resolve the exact transport provenance, separately from witness HEAD."""
+    execution = environment.get("GITHUB_SHA","")
+    branch = environment.get("GITHUB_REF","")
+    channel = environment.get("DF114_APPROVED_CHANNEL","")
+    need(type(execution) is str and re.fullmatch(r"[0-9a-f]{40}",execution),"HOST_SOURCE_SHA")
+    if branch == BRANCH_114:
+        need(windows and channel==CHANNEL_114,"APPROVED_114_CHANNEL_SCOPE")
+        return KIT_TOOLING_114
+    need(branch in LEGACY_WITNESS_BRANCHES and not channel,"APPROVED_114_CHANNEL_SCOPE")
+    return execution
 
 
 def windows_flow(launcher,scratch,clean,candidate_version):
@@ -604,9 +624,7 @@ def exercise(a):
                                            "refs/heads/work/w09-model-first-local-continuation-witness-113",BRANCH_114)
          and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")),"HOST_SCOPE")
     handoff=os.environ.get("GITHUB_REF")==BRANCH_114
-    channel=os.environ.get("DF114_APPROVED_CHANNEL","")
-    need((handoff and os.name=="nt" and channel==CHANNEL_114)
-         or (not handoff and not channel),"APPROVED_114_CHANNEL_SCOPE")
+    expected_source=expected_kit_source(os.environ,windows=os.name=="nt")
     need(a.kit.is_absolute() and a.scratch.is_absolute() and a.checkout_probe.is_absolute()
          and checkout_unavailable(a.checkout_probe),"SOURCE_REACHABLE")
     need(a.inner_sha256==INNER_PIN and a.installer_sha256==INSTALLER_PIN
@@ -628,9 +646,11 @@ def exercise(a):
     if not handoff:
         for failure,outer,inner in (("EXTERNAL_OUTER_PIN",flip(a.outer_sha256),a.inner_sha256),
                                     ("EXTERNAL_INNER_PIN",a.outer_sha256,flip(a.inner_sha256))):
-            diagnostic_attempt(failure,lambda:unpack(a.kit,outer,inner,a.installer_sha256,stage))
+            diagnostic_attempt(failure,lambda:unpack(a.kit,outer,inner,a.installer_sha256,stage,
+                                                     expected_kit_source_commit=expected_source))
             need(not os.path.lexists(stage),"REFUSED_KIT_CREATED_NO_STAGING")
-    result=unpack(a.kit,a.outer_sha256,a.inner_sha256,a.installer_sha256,stage)
+    result=unpack(a.kit,a.outer_sha256,a.inner_sha256,a.installer_sha256,stage,
+                  expected_kit_source_commit=expected_source)
     installer=stage/"bundle_installer.py"
     bundle=stage/"distillflow-product.zip"
     ns=SimpleNamespace(installer=installer,bundle=bundle,sha256=INNER_PIN,scratch=a.scratch,package_label=PRODUCT_LABEL)
