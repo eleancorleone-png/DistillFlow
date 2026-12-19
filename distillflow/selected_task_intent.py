@@ -107,6 +107,60 @@ def _prepare_raw(raw, expected):
     )
 
 
+def _pipe_fd():
+    import stat
+
+    fd = sys.stdin.fileno()
+    if os.name == "nt":
+        import ctypes
+        import msvcrt
+        from ctypes import wintypes
+
+        handle = msvcrt.get_osfhandle(fd)
+        if handle in (-1, -2, 0):
+            raise ValueError("stdin has no native pipe handle")
+        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        file_type = api.GetFileType
+        file_type.argtypes = (wintypes.HANDLE,)
+        file_type.restype = wintypes.DWORD
+        pipe_info = api.GetNamedPipeInfo
+        pipe_info.argtypes = (wintypes.HANDLE,) + (ctypes.POINTER(wintypes.DWORD),) * 4
+        pipe_info.restype = wintypes.BOOL
+        flags = wintypes.DWORD()
+        if file_type(handle) != 3 or not pipe_info(handle, ctypes.byref(flags), None, None, None):
+            raise ValueError("stdin is not an identified Windows pipe")
+        msvcrt.setmode(fd, os.O_BINARY)
+    elif not sys.platform.startswith("linux") or not stat.S_ISFIFO(os.fstat(fd).st_mode):
+        raise ValueError("stdin is not an identified Linux pipe")
+    return fd
+
+
+def pipe_main():
+    """Private worker entry. The installed launcher verifies sources first."""
+    try:
+        fd = _pipe_fd()
+        raw = bytearray()
+        while len(raw) <= _MAX_INPUT:
+            chunk = os.read(fd, _MAX_INPUT + 1 - len(raw))
+            if not chunk:
+                break
+            raw.extend(chunk)
+        raw = bytes(raw)
+        observed = digest(raw)
+        packet = _prepare_raw(raw, observed)
+        packet.pop("selected_sha256", None)
+        packet.update(schema="DF.W06.TASK.INTENT.PIPE/1",
+                      source_kind="EXPLICIT_STDIN_PIPE", observed_sha256=observed,
+                      independent_pin="NOT_PROVIDED")
+        wire = canonical(packet) + b"\n"
+        if len(wire) > _MAX_PACKET:
+            raise ValueError("pipe response exceeds bound")
+    except (OSError, ValueError, TypeError, AttributeError, RecursionError):
+        return 2
+    sys.stdout.buffer.write(wire)
+    return 0 if packet["status"] == "UNSENT" else 2
+
+
 def prepare(value, expected, installed_root):
     return _prepare_raw(_read_pinned(value, expected, installed_root, _MAX_INPUT), expected)
 

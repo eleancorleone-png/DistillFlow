@@ -91,6 +91,9 @@ def verify_source():
                "distillflow/workspace_half.py", "distillflow/workspace_shadow.py", "distillflow/workspace_research.py", "distillflow/task_reuse.py",
                "distillflow/edit_intent_preflight.py", "distillflow/retained_followup.py", "distillflow/patch_transaction.py",
                "distillflow/patch_test_policy.py"}
+    if action == "task-intent-prepare" and sys.argv[3:] == ["--stdin"]:
+        modules.update(("distillflow/selected_task_intent.py", "distillflow/intent.py",
+                        "distillflow/state.py"))
     if action == "task-bound-verdict-readback":
         modules.update(("distillflow/selected_integer_review.py", "distillflow/selected_task_intent.py",
                         "distillflow/pure_integer_data.py", task_result))
@@ -366,6 +369,8 @@ if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
+if action == "task-intent-prepare" and args == ["--stdin"]:
+    raise SystemExit(selected.pipe_main())
 if action in ("rt-review", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "workspace", "select-preview", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review"):
     raise SystemExit(selected.main(args, installed_root=root))
 # Explicit installed-workspace mode selection, with new confirmation pins.
@@ -771,6 +776,166 @@ def _reference_launch(raw):
         return 2
 
 
+_PIPE_LIMIT = 96 * 1024
+_PIPE_INPUT_LIMIT = 8192
+_PIPE_DEADLINE = 5.0
+_PIPE_SAFETY = dict(dispatch=False, release=False, execution_eligible=False,
+                    formal_acceptance=False)
+
+
+def _pipe_ranges(value):
+    return (type(value) is list and bool(value)
+            and all(type(pair) is list and len(pair) == 2
+                    and all(type(n) is int for n in pair)
+                    and 0 <= pair[0] < pair[1] <= _PIPE_INPUT_LIMIT for pair in value))
+
+
+def _pipe_wire(wire, returncode):
+    import base64
+    from hashlib import sha256
+
+    def parse(data):
+        value = json.loads(data.decode("utf-8"))
+        if (type(value) is not dict or data != json.dumps(
+                value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                allow_nan=False).encode("utf-8")):
+            raise ValueError("invalid worker JSON")
+        return value
+
+    def b64(s):
+        if type(s) is not str:
+            raise ValueError("invalid worker binary field")
+        data = base64.b64decode(s, validate=True)
+        if base64.b64encode(data).decode("ascii") != s:
+            raise ValueError("noncanonical worker binary field")
+        return data
+
+    def sha(s):
+        return type(s) is str and re.fullmatch("[0-9a-f]{64}", s) is not None
+
+    if not 0 < len(wire) <= _PIPE_LIMIT or not wire.endswith(b"\n"):
+        raise ValueError("invalid worker framing")
+    packet = parse(wire[:-1])
+    fixed = dict(_PIPE_SAFETY, schema="DF.W06.TASK.INTENT.PIPE/1",
+                 source_kind="EXPLICIT_STDIN_PIPE", independent_pin="NOT_PROVIDED")
+    common = set(fixed) | {"observed_sha256", "status"}
+    observed = packet.get("observed_sha256")
+    if not sha(observed) or any(packet.get(k) is not v if type(v) is bool
+                                else packet.get(k) != v for k, v in fixed.items()):
+        raise ValueError("invalid worker source contract")
+    if returncode == 2 and packet.get("status") == "CLARIFY":
+        if (set(packet) != common | {"reason", "clarification_ranges"}
+                or packet["reason"] != "CONFLICTING_OR_UNSPECIFIED_INTENT"
+                or not _pipe_ranges(packet["clarification_ranges"])):
+            raise ValueError("invalid worker clarification")
+        return
+    if (returncode != 0 or packet.get("status") != "UNSENT"
+            or set(packet) != common | {"origin", "representation", "instruction_request"}
+            or packet["origin"] != "UNVERIFIED"
+            or packet["representation"] not in ("structured", "verbatim")):
+        raise ValueError("invalid worker status")
+    request = packet["instruction_request"]
+    if (type(request) is not dict or set(request) != {"original_b64", "sha256", "source_sha256"}
+            or not sha(request["sha256"]) or request["source_sha256"] != observed):
+        raise ValueError("invalid worker request")
+    payload = b64(request["original_b64"])
+    if not 0 < len(payload) <= 65536 or sha256(payload).hexdigest() != request["sha256"]:
+        raise ValueError("invalid worker request bytes")
+    native = parse(payload)
+    if (set(native) != {"schema_version", "task_id", "source_sha256", "records",
+                        "protected_spans", "ambiguities"}
+            or native["schema_version"] != "1" or native["task_id"] != "selected-local-task"
+            or native["source_sha256"] != observed or native["ambiguities"] != []
+            or type(native["records"]) is not list or not native["records"]
+            or type(native["protected_spans"]) is not list):
+        raise ValueError("invalid worker native shape")
+    roles = ("goal", "confirmed", "inferred", "suggested")
+    verbatim = packet["representation"] == "verbatim"
+    for record in native["records"]:
+        if (type(record) is not dict or set(record) != {"role", "text", "ranges"}
+                or record["role"] not in (("verbatim",) if verbatim else roles)
+                or type(record["text"]) is not str or not record["text"]
+                or not _pipe_ranges(record["ranges"])
+                or any(len(record["text"].encode("utf-8")) != end - start
+                       for start, end in record["ranges"])):
+            raise ValueError("invalid worker native record")
+    if (verbatim and (len(native["records"]) != 1
+                      or native["records"][0]["ranges"] != [
+                          [0, len(native["records"][0]["text"].encode("utf-8"))]]
+                      or sha256(native["records"][0]["text"].encode("utf-8")).hexdigest() != observed)
+            or not verbatim and (native["records"][0]["role"] != "goal"
+                                 or any(r["role"] == "goal" for r in native["records"][1:]))):
+        raise ValueError("invalid worker representation")
+    for span in native["protected_spans"]:
+        if (type(span) is not dict or set(span) != {"kind", "start", "end", "sha256", "bytes_b64"}
+                or span["kind"] not in roles + ("verbatim", "code", "path", "formula", "number")
+                or not _pipe_ranges([[span["start"], span["end"]]]) or not sha(span["sha256"])):
+            raise ValueError("invalid worker span")
+        fragment = b64(span["bytes_b64"])
+        if len(fragment) != span["end"] - span["start"] or sha256(fragment).hexdigest() != span["sha256"]:
+            raise ValueError("invalid worker span bytes")
+
+
+def _task_pipe_launch(raw):
+    import queue
+    import threading
+    import time
+
+    deadline = time.monotonic() + _PIPE_DEADLINE
+    child = reader = None
+
+    def remaining():
+        budget = deadline - time.monotonic()
+        if budget <= 0:
+            raise ValueError("task pipe deadline")
+        return budget
+
+    try:
+        if (raw != ["task-intent-prepare", "--stdin"] or sys.version_info < (3, 11)
+                or not (os.name == "nt" or sys.platform.startswith("linux"))
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("task pipe arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        result = queue.Queue(maxsize=1)
+        remaining()
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=None, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+
+        def read_response():
+            try:
+                result.put(child.stdout.read(_PIPE_LIMIT + 1))
+            except (OSError, ValueError):
+                result.put(None)
+
+        reader = threading.Thread(target=read_response, daemon=True)
+        reader.start()
+        wire = result.get(timeout=remaining())
+        if wire is None or len(wire) > _PIPE_LIMIT:
+            raise ValueError("task pipe output")
+        status = child.wait(timeout=remaining())
+        _pipe_wire(wire, status)
+        remaining()
+    except (OSError, ValueError, TypeError, RecursionError, RuntimeError,
+            subprocess.TimeoutExpired, queue.Empty, KeyboardInterrupt):
+        wire = None
+        status = 2
+    finally:
+        if child is not None:
+            if child.poll() is None:
+                child.kill()
+            child.wait()
+            if reader is not None and reader.ident is not None:
+                reader.join()
+            child.stdout.close()
+    if wire is None:
+        print(json.dumps(dict(_PIPE_SAFETY, status="HOLD", reason="TASK_INTENT_UNAVAILABLE")))
+    else:
+        sys.stdout.buffer.write(wire)
+    return status
+
+
 def _selected_input_launch(raw):
     try:
         intent = raw[0] == "task-intent-prepare"
@@ -1020,6 +1185,8 @@ def main(argv=None):
         return _recovery_launch(raw)
     if raw[:1] == ["task-reference-prepare"]:
         return _reference_launch(raw)
+    if raw == ["task-intent-prepare", "--stdin"]:
+        return _task_pipe_launch(raw)
     if raw and raw[0] in ("handoff-continue-prepare", "task-intent-prepare"):
         return _selected_input_launch(raw)
     if raw and raw[0] in ("task-intent-review", "integer-data-review") and raw[1:] != ["--help"]:

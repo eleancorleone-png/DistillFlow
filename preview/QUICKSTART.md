@@ -521,3 +521,18 @@ python3 -I -B -S "$Bundle/preview/launch.py" task-bound-verdict-readback --file 
 ```
 
 `$VerdictFile` 是绝对路径，摘要为 64 位小写十六进制字符。通过后 stdout 返回与留存文件完全相同的字节，`CANDIDATE_MATCHED` 退出码为 0，`CANDIDATE_MISMATCH` 为 3；拒绝则退出 2，不输出判定。即使任务、基线、提案和用例策略不在场，也只读取所选判定文件，不重新评价、不应用、不写文件。摘要匹配和内部一致不证明原生产过程、输入真实身份、任务意图、用例覆盖率、当前有效性、授权或正式资格；旧判定可能已过时。
+
+### Windows/Linux：把主动输入的任务文字准备成离线请求（084）
+
+安装验证通过后，可以主动从真正的管道提供自己有权处理的 UTF-8 任务文字，不用先创建文件或记录独立文件摘要。以下仅是合成输入示例，不要把凭据或受管项目文件经管道交给这个入口。
+
+```powershell
+# PowerShell 7；从已经验证的安装目录启动
+'Goal: Review this synthetic task.' | py -3 -I -B -S "$Bundle\preview\launch.py" task-intent-prepare --stdin
+```
+
+```sh
+printf '%s\n' 'Goal: Review this synthetic task.' | python3 -I -B -S "$Bundle/preview/launch.py" task-intent-prepare --stdin
+```
+
+这里只接受经识别的管道，不接受文件重定向或交互终端。输入要在同一次有限读取中以 EOF 结束；上限 8192 字节，严格 UTF-8，不带 BOM。完成后得到未发送的 W06 请求，或得到澄清/拒绝。观察到的摘要只描述收到的字节；`independent_pin=NOT_PROVIDED` 不证明上游来源或许可。原有文件、草稿及参考入口继续使用各自的路径和独立摘要规则。此入口不写入、无模型调用、不发送。
