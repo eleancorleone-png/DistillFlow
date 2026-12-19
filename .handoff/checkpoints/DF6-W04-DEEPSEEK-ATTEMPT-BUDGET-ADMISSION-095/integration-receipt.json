@@ -1,0 +1,68 @@
+{
+  "task_id": "DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095",
+  "status": "SOURCE_ATTEMPT_BUDGET_ADMISSION_VERIFIED_MOCK_ONLY",
+  "scope": "Source-only opt-in DeepSeek attempt cap tied to reviewed request/model and same ledger; known denial before CLI output, key, balance and request; native mocks only.",
+  "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
+  "product_branch": "work/w04-deepseek-attempt-budget-admission-095",
+  "source_base": "1a109aea00d607fe49f98037220326a06335f579",
+  "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
+  "last_packaged_product_version": "0.79.0",
+  "receipt": "checkpoints/DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": "7f5248ab54e0e628da98f9a26a497d6d02e73d17",
+  "source_git_tree": "0b58e009baee1f0dbfb8d46b7f8aee1130a55583",
+  "source_and_test_blobs": {
+    "distillflow/deepseek.py": "3a27b36969efc99df44ddb190b2562a50604b56c",
+    "distillflow/code_edit.py": "9790e0638c9f343f448e5158d1bb9c4afd366861",
+    "distillflow/edit_cli.py": "fe784068f5343223f2f1e8b0edb2d39f0255b1ad",
+    "tests/test_edit_cli.py": "10fc9c67fa7d7d563c6c66b34a0d8481a8b72d21",
+    "tests/test_deepseek.py": "b509f5654870f076237ba9687bd0316455ab347f",
+    ".github/workflows/v1-cloud-integration.yml": "a8d2fec1352e7fce8da989f3e4b6bc1fe5958766"
+  },
+  "review": "checkpoints/DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095/independent-review.json",
+  "ci": {
+    "run": 50445761760,
+    "windows": {
+      "id": 155652327807,
+      "passed": 738,
+      "skipped": 0,
+      "new_native_cap_tests": 8
+    },
+    "linux": {
+      "id": 155652327620,
+      "passed": 577,
+      "skipped": 161,
+      "new_windows_native_cap_tests_skipped": 8
+    },
+    "packaging_and_relay_skipped": true,
+    "actual_provider_requests": 0,
+    "actual_credentials_read": 0,
+    "actual_cost_cny": 0
+  },
+  "admission": {
+    "scoped_attempt_cap_nano": 20000000,
+    "existing_flash_reserve_nano": 2250000000,
+    "known_cap_reject_with_no_credential_get_post_or_write": true,
+    "exact_boundary_only_mock_post": true,
+    "late_cumulative_change_blocked_before_unknown_and_post": true,
+    "legacy_no_cap_unchanged": true
+  },
+  "limits": [
+    "Not a new packaged candidate; latest packaged 0.79.0 remains the 094 tested artifact.",
+    "No new installed command, R57 migration, external price guarantee, real credential/transport, provider billing or custody qualification.",
+    "A late rejection or already-used attempt after valid precheck may leave a review artifact; zero writes scope is known budget denial.",
+    "Existing balance-only limit 100 CNY is not live authorization; pilot 0.02 CNY is still less than conservative reserve."
+  ],
+  "holds": {
+    "live_deepseek": "HOLD_INDEPENDENT_CUSTODY_AND_HARD_CAP",
+    "round_041": "HOLD",
+    "round_053": "HOLD",
+    "round_090": "UNKNOWN_HOLD_NO_REPLAY",
+    "formal_U_E_Stage7": "UNCHANGED"
+  }
+}
