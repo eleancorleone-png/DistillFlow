@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-V1-INSTALLED-SYNTHETIC-PROJECT-VERDICT-REOPEN-100",
+  "disposition": "PASS_INSTALLED_SYNTHETIC_SCOPE",
+  "review": "independent cold Clause A",
+  "decision": "CONTINUE",
+  "scores_ordered": [
+    9,
+    10,
+    8,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "clause_B_triggered": false,
+  "comparison": "098 and 099 scores 9/10/9/9/9/9/10/9; no sustained decline.",
+  "efficiency": "One avoidable first-run witness handling failure; final change was witness only.",
+  "limits": [
+    "Actual installed synthetic relay, not production project transport or live independent model evidence.",
+    "Raw verdict was captured and hashed at current occurrence; reopened installed client read exact bounded association (including verdict digest/status), not raw verdict bytes.",
+    "Windows-only native proof; Linux applicable regression; no candidate distribution or formal acceptance."
+  ]
+}
