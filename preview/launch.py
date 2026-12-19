@@ -106,6 +106,10 @@ def verify_source():
                         "distillflow/pure_integer_data.py", task_result))
     if action == "synthetic-project-verdict-readback":
         modules.add("distillflow/synthetic_project_verdict_client.py")
+    if action == "local-draft-revision-review":
+        modules.update(("distillflow/local_draft_revision_review.py", "distillflow/personal_draft_workspace.py",
+                        "distillflow/task_intent_review.py", "distillflow/selected_task_intent.py",
+                        "distillflow/task_result_handoff.py", "distillflow/state.py"))
     if action == "personal-draft":
         modules.update(("distillflow/personal_draft_workspace.py", "distillflow/selected_task_intent.py",
                         "distillflow/task_result_handoff.py", "distillflow/state.py"))
@@ -150,7 +154,7 @@ def verify_source():
     return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft", "local-draft-revision-review") + fixture_actions:
         raise ValueError("unknown offline action")
     verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
@@ -199,6 +203,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "local-draft-revision-review":
+        print("LOCAL_DRAFT_INTENT_REVIEW_HOLD", file=sys.stderr)
     elif action == "personal-draft":
         print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
     elif action == "local-project":
@@ -291,6 +297,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "local-draft-revision-review":
+    from distillflow import local_draft_revision_review as selected
+    expected = "distillflow/local_draft_revision_review.py"
     args = sys.argv[3:]
 elif action == "personal-draft":
     from distillflow import personal_draft_workspace as selected
@@ -411,7 +421,9 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
-if action == "personal-draft":
+if action in ("personal-draft", "local-draft-revision-review"):
+    hold = ("LOCAL_DRAFT_INTENT_REVIEW_HOLD" if action == "local-draft-revision-review"
+            else "PERSONAL_DRAFT_WORKSPACE_HOLD")
     try:
         helper_spec = spec_from_file_location("_df_personal_draft_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
@@ -421,7 +433,7 @@ if action == "personal-draft":
         if not helper._ordinary_windows_token():
             raise ValueError("ordinary Windows token required")
     except (OSError, ValueError, TypeError, AttributeError):
-        print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
+        print(hold, file=sys.stderr)
         raise SystemExit(2)
     raise SystemExit(selected.main(args, installed_root=root, guard=helper._first_directory))
 if action == "local-project":
@@ -1337,7 +1349,9 @@ def main(argv=None):
         return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
         return _synthetic_project_verdict_readback_launch(raw)
-    if raw[:1] == ["personal-draft"]:
+    if raw[:1] in (["personal-draft"],["local-draft-revision-review"]):
+        hold = ("LOCAL_DRAFT_INTENT_REVIEW_HOLD" if raw[0] == "local-draft-revision-review"
+                else "PERSONAL_DRAFT_WORKSPACE_HOLD")
         try:
             if (os.name != "nt" or sys.version_info < (3, 11)
                     or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -1346,11 +1360,11 @@ def main(argv=None):
             previous = sys.argv
             try:
                 sys.argv = [str(root / "preview" / "launch.py"), str(root), *raw]
-                exec(compile(_BOOTSTRAP, "<installed personal draft source check>", "exec"), {})
+                exec(compile(_BOOTSTRAP, "<installed ordinary draft source check>", "exec"), {})
             finally:
                 sys.argv = previous
         except (OSError, ValueError, KeyboardInterrupt):
-            print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
+            print(hold, file=sys.stderr)
             return 2
         return 2
     if raw[:1] == ["local-project"]:
@@ -1519,6 +1533,8 @@ def main(argv=None):
     associated.add_argument("--occurrence-id", required=True, type=_pin)
     associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
     associated.add_argument("--stdin", action="store_true", required=True)
+    verbs.add_parser("local-draft-revision-review", allow_abbrev=False,
+                     help="compare one pinned revision against a selected personal draft, read-only")
     verbs.add_parser("personal-draft", allow_abbrev=False,
                      help="create, retain once and reopen one ordinary personal offline draft")
     verbs.add_parser("local-project", allow_abbrev=False,

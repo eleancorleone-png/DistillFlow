@@ -550,6 +550,16 @@ Use the `project_id` printed by create. The two confirmations are separate. Befo
 
 `LOCAL_CONSISTENCY_ONLY` is not independent provenance or a defense against compromise of your own Windows account. A locally stored checksum does not satisfy the separate independent full-wire pin required by the review entry below. The older protected project entries are unchanged.
 
+### Compare a revision with a saved personal draft (Windows, read-only)
+
+After reopening the same personal project, explicitly choose one current structured revision and its independently retained exact source SHA-256:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-draft-revision-review --directory "$PrivateFolder" --project-id "$ProjectId" --revised-source "$RevisedFile" --revised-source-sha256 "$RevisedSHA256"
+```
+
+`LOCAL_DRAFT_INTENT_REVIEW` shows the existing W06 semantic comparison fields. The saved baseline is `LOCAL_CONSISTENCY_ONLY` and its independent origin is `UNVERIFIED`; the other pin only checks the selected revision bytes. This is not an independent review receipt or an input to `--use-reviewed-sha256`. `LOCAL_DRAFT_INTENT_CLARIFY` stops before any adoption. Nothing is saved, executed, sent or granted; the old original and external capsule are not needed.
+
 ### Review a retained task-only draft without sending it (Windows)
 
 From a verified installed package and as a Windows standard user, explicitly select the exact local capsule you retained. Use the independent SHA-256 of its full bytes, including its original line ending:
