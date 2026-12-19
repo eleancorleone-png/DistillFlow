@@ -285,7 +285,7 @@ def reader_oracle(launcher,cwd,wire,expected,path):
 
 
 def windows_exercise(a,launcher,work):
-    global PHASE
+    global PHASE,FAULT
     import base64
     root=a.scratch/"local-draft-proof"
     root.mkdir()
@@ -349,9 +349,11 @@ def windows_exercise(a,launcher,work):
     assert_hold(launcher,caller,protected,*save_opts(folders[0],ia,capsules[0],"0"*64))
 
     PHASE="RESERVED_AND_MANAGED_CAPSULES_BEFORE_READ"
-    reserved=selected/DRAFT_FILE
-    managed=selected/"managed-fixture"
+    reserved_root=root/"reserved-fixture"
+    managed=root/"managed-fixture"
+    reserved_root.mkdir()
     managed.mkdir()
+    reserved=reserved_root/DRAFT_FILE
     (managed/".distillflow").mkdir()
     under_marker=managed/"otherwise-valid.json"
     for selected_fixture in (reserved,under_marker):
@@ -370,7 +372,16 @@ def windows_exercise(a,launcher,work):
     for folder,ident,capsule,pin,(wire,expected) in zip(folders,(ia,ib),capsules,pins,oracles):
         prior=capture(root)
         parent_marker=(folder/PROJECT_FILE).read_bytes()
-        draft=accepted(run_draft(launcher,caller,*save_opts(folder,ident,capsule,pin)))
+        save_result=run_draft(launcher,caller,*save_opts(folder,ident,capsule,pin))
+        if save_result.returncode != 0 or save_result.stderr:
+            code=save_result.stderr.rstrip(b"\r\n")
+            status=("HOLD" if code==HOLD else "WRITE_UNKNOWN" if
+                    code==b"PERSONAL_DRAFT_WORKSPACE_WRITE_UNKNOWN" else "OTHER")
+            entries={path.name for path in folder.iterdir()}
+            stage=any(name.startswith(".df-personal-offline-pending-") for name in entries)
+            draft_file=DRAFT_FILE in entries
+            FAULT=f"{status}_STAGE_{int(stage)}_DRAFT_{int(draft_file)}"
+        draft=accepted(save_result)
         need(draft == {"status":"LOCAL_DRAFT_SAVED","project_id":ident,"scope":SCOPE,
                         "draft_sha256":sha(wire)},"EXACT_SAVE_RECEIPT")
         after=capture(root)
