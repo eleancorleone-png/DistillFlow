@@ -488,12 +488,14 @@ try {
 
     if ($focused089) {
         $phase = 'ci089-privileged-provision'
+        $phase = 'ci089-provision-archive-pin'
         $pilotZip = Get-Item -LiteralPath $PilotBundle
         if ($pilotZip.PSIsContainer -or ($pilotZip.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
             $ExpectedPilotBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $ExpectedPilotBundleSha256 -ceq $ExpectedBundleSha256 -or
             (Get-FileHash -LiteralPath $pilotZip.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedPilotBundleSha256) {
             throw 'HOLD: 089 requires its separate exact pilot archive.'
         }
+        $phase = 'ci089-provision-native-ancestor'
         $base = Get-Item -LiteralPath 'C:\ProgramData'
         if (!$base.PSIsContainer -or ($base.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
             throw 'HOLD: fixed 089 ancestor is not a native directory.'
@@ -502,16 +504,21 @@ try {
             throw 'HOLD: fixed 089 anchor already exists; no reuse or cleanup.'
         }
         # New-Item without -Force must fail rather than claim an existing directory.
+        $phase = 'ci089-provision-anchor-create'
         $null = New-Item -Path $ci089Root -ItemType Directory -ErrorAction Stop
         $ci089Probe = Join-Path $inputTools 'check_personal_cloud_ci_admission_089.py'
+        $phase = 'ci089-provision-anchor-id'
         $ci089OwnedId = & $python -I -B -S $ci089Probe object-id $ci089Root
         if ($LASTEXITCODE -ne 0 -or $ci089OwnedId -cnotmatch '^\d+:\d+$') { throw 'HOLD: 089 anchor identity not pinned.' }
+        $phase = 'ci089-provision-anchor-acl'
         Set-CI089Acl $ci089Root $true $account.SID $false
+        $phase = 'ci089-provision-offline-workspace'
         $install089 = Join-Path $ci089Root 'install'
         $null = New-Item -Path $install089 -ItemType Directory
         $installer089 = Join-Path $inputTools 'bundle_installer.py'
         & $python -I -B -S $installer089 init-workspace $install089 | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot initialize 089 installation.' }
+        $phase = 'ci089-provision-offline-install'
         $iReceipt = & $python -I -B -S $installer089 install $pilotZip.FullName --sha256 $ExpectedPilotBundleSha256 --workspace $install089 |
             ConvertFrom-Json -AsHashtable
         if ($LASTEXITCODE -ne 0 -or $iReceipt['status'] -cne 'FILES_INSTALLED_NOT_EXECUTED' -or
@@ -519,26 +526,34 @@ try {
             $iReceipt['sha256'] -cne $ExpectedPilotBundleSha256) { throw 'HOLD: exact 089 offline installation not proven.' }
         $pilot089 = Join-Path $install089 $iReceipt['workspace_relative_path']
         $runtime089 = Join-Path $install089 'python'
+        $phase = 'ci089-provision-runtime-source'
         $basePython = & $python -I -B -S -c 'import sys; print(sys.base_prefix)'
         if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath (Join-Path $basePython 'python.exe') -PathType Leaf) -or
             @(Get-ChildItem -LiteralPath $basePython -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
             throw 'HOLD: cannot seal a verified plain base Python runtime.'
         }
+        $phase = 'ci089-provision-runtime-copy'
         Copy-Item -LiteralPath $basePython -Destination $runtime089 -Recurse
         $sealedPython = Join-Path $runtime089 'python.exe'
+        $phase = 'ci089-provision-target-create'
         $parent089 = Join-Path $scratch 'target-parent-089'
         $child089 = Join-Path $parent089 'empty-keep-089'
         $null = New-Item -Path $parent089 -ItemType Directory
         $null = New-Item -Path $child089 -ItemType Directory
+        $phase = 'ci089-provision-target-acl'
         Set-CI089Acl $parent089 $true $account.SID $true
         Set-CI089Acl $child089 $true $account.SID $true
         $pilotEntry = Join-Path $pilot089 'preview\launch.py'
+        $phase = 'ci089-provision-manifest-provision'
         & $sealedPython -I -B -S $ci089Probe provision $pilotEntry $parent089 $child089 $account.SID.Value $env:GITHUB_SHA
         if ($LASTEXITCODE -ne 0) { throw 'HOLD: 089 fixture cannot be pinned.' }
         $manifest089 = Join-Path $ci089Root 'admission.json'
+        $phase = 'ci089-provision-manifest-acl'
         Set-CI089Acl $manifest089 $false $account.SID $false
+        $phase = 'ci089-provision-seal-native-ownership'
         & icacls.exe $ci089Root /setowner '*S-1-5-32-544' /T /Q | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot pin the native issuer owner.' }
+        $phase = 'ci089-provision-parent-before-snapshot'
         $ci089Receipt = [ordered]@{ installed_pin = $ExpectedPilotBundleSha256
             fixed_anchor_id = $ci089OwnedId; no_product_writer = $true
             admission_sha256_before = (Get-FileHash -LiteralPath $manifest089 -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -829,6 +844,10 @@ catch {
     $inner = $_.Exception.GetBaseException()
     # Never log credentials, invocation lines, or everything in stderr.
     $problem = @{ phase = $phase; exception = $inner.GetType().Name }
+    if ($focused089) {
+        $problem['script_line'] = $_.InvocationInfo.ScriptLineNumber
+        $problem['hresult'] = ('0x{0:X8}' -f $inner.HResult)
+    }
     if ($inner -is [ComponentModel.Win32Exception]) {
         $problem.native_error = $inner.NativeErrorCode
     }
