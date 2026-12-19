@@ -1224,7 +1224,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093",
+    "status": "INDEPENDENTLY_REVIEWED_DRAFT_BOUND_VERIFICATION",
+    "product_base": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+    "tool_branch": "work/w09-w11-installed-draft-bound-verification-093",
+    "execution_prompt": "checkpoints/DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093/execution-prompt.md",
+    "scope": "Use pinned strict 091 task-only draft as a mutually exclusive input to existing 078 offline evaluator without original file. No new authority/write/090.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1245,7 +1254,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093",
+    "status": "INDEPENDENTLY_REVIEWED_DRAFT_BOUND_VERIFICATION",
+    "product_base": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+    "tool_branch": "work/w09-w11-installed-draft-bound-verification-093",
+    "execution_prompt": "checkpoints/DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093/execution-prompt.md",
+    "scope": "Use pinned strict 091 task-only draft as a mutually exclusive input to existing 078 offline evaluator without original file. No new authority/write/090.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

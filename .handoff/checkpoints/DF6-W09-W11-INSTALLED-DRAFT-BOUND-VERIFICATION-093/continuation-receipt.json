@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W09-W11-INSTALLED-DRAFT-BOUND-VERIFICATION-093",
+  "clause": "C §13.3",
+  "disposition": "PASS_AFTER_REVISION",
+  "independent": true,
+  "product_base": "d74af7f2b64c3709012d2f80ab1b374d27898e39",
+  "intake_archive": "588e8f2e3738f29a17088d8205105e39787cfb28",
+  "aem": "a5bdbbaf09ba83eadd0087c417486d421bdcb95b",
+  "branch": "work/w09-w11-installed-draft-bound-verification-093",
+  "alternate_candidates": [
+    {
+      "scope": "W05 route wrapper",
+      "why_deferred": "No authorized native selected-task route; a constant HOLD panel is not product value."
+    },
+    {
+      "scope": "091→092 typed continuation",
+      "why_deferred": "Useful but only another transport option; selected task actually reaches existing bounded evaluator in 093."
+    },
+    {
+      "scope": "PREVIEW-associated static proposal",
+      "why_deferred": "Optional NFR-08 provenance usability, not response authenticity or a proven gate."
+    }
+  ],
+  "observed": "091 strict draft reconstructs W06 but 078 only accepts task file; 092 accepts only task-file original selector.",
+  "limits": "C verified source/governance only; full original PRD/013-P1 not independently reacquired by this reviewer; no model/configuration equivalence or native execution claim."
+}
