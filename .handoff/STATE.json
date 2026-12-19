@@ -1221,7 +1221,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+    "status": "INDEPENDENTLY_REVIEWED_INSTALLED_NO_RESULT_EFFECT_PREFLIGHT",
+    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "tool_branch": "work/w12-installed-selected-result-keep-089",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/execution-prompt.md",
+    "scope": "Actual installed 081 admission pilot; no result or staging writes under current C. Contract prospectively bounded by Owner; writer still HOLD.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1242,7 +1251,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+    "status": "INDEPENDENTLY_REVIEWED_INSTALLED_NO_RESULT_EFFECT_PREFLIGHT",
+    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "tool_branch": "work/w12-installed-selected-result-keep-089",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/execution-prompt.md",
+    "scope": "Actual installed 081 admission pilot; no result or staging writes under current C. Contract prospectively bounded by Owner; writer still HOLD.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
