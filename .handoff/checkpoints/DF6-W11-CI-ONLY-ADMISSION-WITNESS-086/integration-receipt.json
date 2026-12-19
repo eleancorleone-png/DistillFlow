@@ -1,0 +1,152 @@
+{
+  "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
+  "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
+  "product_commit": "cab499608d46b2576acca691cf3a6bd1c095e020",
+  "receipt": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+  "scope": "Unshipped nonmutating Windows hosted admission witness for two synthetic input sets. Runtime product blobs identical to 085; actual write and durable one-use admission remain HOLD.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+  "preflight_C": "38b230296b0e8d3a2b7903018840890529d2be12",
+  "prior_write_hold": "ff144aad498afa8b044ed4024727d312f0c96e8e",
+  "package": {
+    "version": "0.75.0",
+    "files": 88,
+    "bytes": 1081558,
+    "sha256": "129a7b4fe416e128e234ff033daa70df88cbf036db14d256a7b859dff19c5743",
+    "product_blobs_unchanged_vs_085": 87,
+    "witness_packaged": false
+  },
+  "workflow": {
+    "id": 50419786969,
+    "latest_attempt": 2,
+    "conclusion": "failure",
+    "latest_jobs": [
+      {
+        "id": 155569749436,
+        "name": "regression (windows-2022)",
+        "conclusion": "failure"
+      },
+      {
+        "id": 155569750476,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155569751077,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155569751101,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155569751256,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ],
+    "native_witness_executed_job": 155567414531,
+    "native_linux_verified_job": 155566924530
+  },
+  "native_windows": {
+    "status": "PASS",
+    "scope": "NONMUTATING_CI_ONLY",
+    "formal_acceptance": false,
+    "effectful_writer_invoked": false,
+    "case_sets": 2,
+    "identity_anchors_measured": true,
+    "protected_paths_access_denied": 15,
+    "unreadable_leaf_access_denied": true,
+    "actual_caller_manifest_argument_rejected": true,
+    "predicate_negatives": {
+      "PRIOR_ATTEMPT": "LAUNCH_RUN_ATTEMPT",
+      "PRIOR_RUN": "LAUNCH_RUN_ID",
+      "REPLACED_SAME_BYTES": "ORDER_ROOT_INPUT",
+      "WRONG_ANCHOR": "ANCHOR",
+      "WRONG_DIGEST": "ORDER_ROOT_INPUT",
+      "WRONG_NONCE": "LAUNCH_NONCE",
+      "WRONG_ORDER": "ORDER_ROOT_INPUT",
+      "WRONG_ROOT": "ORDER_ROOT_INPUT",
+      "WRONG_SID": "LAUNCH_SID"
+    },
+    "plan_sha256": "984095c8b7f17da16406777b197d35430b932dd6ca522fe891b91d3adf139cf9",
+    "launch_sha256": "a652b4a32645acb6a058a86bda0c337263df3db920ed53f5b34c2c1dfdcb342e",
+    "parent_snapshot_entries": 21,
+    "parent_snapshots_exactly_unchanged": true,
+    "native_standard_user": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup_failures": []
+  },
+  "native_linux": {
+    "formal_acceptance": false,
+    "platform": "linux",
+    "product_blob_count": 87,
+    "release": false,
+    "status": "CI_ADMISSION_086_NOT_IN_PRODUCT_BUNDLE"
+  },
+  "owner_machine": "not_run",
+  "limits": [
+    "Native proof confined to actual provisioner's protected startup environment; no public product writer, production admission, passive process provenance or independently durable consumed grant.",
+    "Parent before/after pinned exact selected control/pilot leaf snapshots; not OS-wide telemetry or a proof of immutable ordinary-user scratch.",
+    "Actual Windows protected access refusals and extra CLI argument refusal separate from in-process predicate substitutions (including run/attempt/nonce)—not live file replacement or same-run replay."
+  ],
+  "source_regression": {
+    "windows": {
+      "status": "BLOCKED_NETWORK",
+      "tests": "NOT_RUN",
+      "attempts": [
+        {
+          "attempt": 1,
+          "job_id": 155566924797,
+          "step": "Stage fixed legacy preview parser for no-effect comparison",
+          "promisor_object": "6aef3a4a5646c21b6f6fce2c3e655b05e75c21b7",
+          "elapsed_ms": 300058,
+          "exit_code": 128
+        },
+        {
+          "attempt": 2,
+          "job_id": 155569749436,
+          "step": "Fetch exact public candidate and historical checkout anchor",
+          "promisor_object": "aa5cac8cc0e01f86745bb7ef5e4eea4299bf2c9f",
+          "elapsed_ms": 300019,
+          "exit_code": 128
+        }
+      ]
+    },
+    "linux": {
+      "status": "PASS",
+      "latest_job_id": 155569751077
+    }
+  },
+  "archive_disposition": "LIMITED_WITNESS_ONLY_NO_PRODUCT_PROMOTION"
+}

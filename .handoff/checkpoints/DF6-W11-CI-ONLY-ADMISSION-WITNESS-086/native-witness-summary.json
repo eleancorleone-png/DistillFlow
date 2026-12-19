@@ -1,0 +1,54 @@
+{
+  "linux": {
+    "formal_acceptance": false,
+    "platform": "linux",
+    "product_blob_count": 87,
+    "release": false,
+    "status": "CI_ADMISSION_086_NOT_IN_PRODUCT_BUNDLE"
+  },
+  "windows": {
+    "status": "PASS",
+    "scope": "NONMUTATING_CI_ONLY",
+    "formal_acceptance": false,
+    "effectful_writer_invoked": false,
+    "case_sets": 2,
+    "identity_anchors_measured": true,
+    "protected_paths_access_denied": 15,
+    "unreadable_leaf_access_denied": true,
+    "actual_caller_manifest_argument_rejected": true,
+    "predicate_negatives": {
+      "PRIOR_ATTEMPT": "LAUNCH_RUN_ATTEMPT",
+      "PRIOR_RUN": "LAUNCH_RUN_ID",
+      "REPLACED_SAME_BYTES": "ORDER_ROOT_INPUT",
+      "WRONG_ANCHOR": "ANCHOR",
+      "WRONG_DIGEST": "ORDER_ROOT_INPUT",
+      "WRONG_NONCE": "LAUNCH_NONCE",
+      "WRONG_ORDER": "ORDER_ROOT_INPUT",
+      "WRONG_ROOT": "ORDER_ROOT_INPUT",
+      "WRONG_SID": "LAUNCH_SID"
+    },
+    "plan_sha256": "984095c8b7f17da16406777b197d35430b932dd6ca522fe891b91d3adf139cf9",
+    "launch_sha256": "a652b4a32645acb6a058a86bda0c337263df3db920ed53f5b34c2c1dfdcb342e",
+    "parent_snapshot_entries": 21,
+    "parent_snapshots_exactly_unchanged": true,
+    "native_standard_user": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "cleanup_failures": []
+  },
+  "package": {
+    "candidate_commit": "cab499608d46b2576acca691cf3a6bd1c095e020",
+    "candidate_tree": "e8f78f6f71057547a5e68c2a8d256fb6c7756a0d",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.75.0",
+    "sha256": "129a7b4fe416e128e234ff033daa70df88cbf036db14d256a7b859dff19c5743",
+    "size_bytes": 1081558,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.75.0"
+  }
+}
