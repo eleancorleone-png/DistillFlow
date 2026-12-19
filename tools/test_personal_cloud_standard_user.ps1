@@ -496,7 +496,7 @@ try {
             throw 'HOLD: 089 requires its separate exact pilot archive.'
         }
         $phase = 'ci089-provision-native-ancestor'
-        $base = Get-Item -LiteralPath 'C:\ProgramData'
+        $base = Get-Item -LiteralPath 'C:\ProgramData' -Force
         if (!$base.PSIsContainer -or ($base.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
             throw 'HOLD: fixed 089 ancestor is not a native directory.'
         }
