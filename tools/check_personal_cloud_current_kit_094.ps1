@@ -164,16 +164,27 @@ try {
     $child.StandardInput.Close()
     $stdout = $child.StandardOutput.ReadToEndAsync()
     $stderr = $child.StandardError.ReadToEndAsync()
-    $phase = 'credentialed-proof'
-    if (!$child.WaitForExit(300000) -or !$stdout.Wait(10000) -or !$stderr.Wait(10000)) {
-        throw 'W14_094_CHILD_TIMEOUT'
-    }
+    $phase = 'credentialed-child-wait'
+    if (!$child.WaitForExit(300000)) { throw 'W14_094_CHILD_TIMEOUT' }
+    $phase = 'credentialed-pipe-wait'
+    if (!$stdout.Wait(10000) -or !$stderr.Wait(10000)) { throw 'W14_094_PIPE_TIMEOUT' }
+    $phase = 'credentialed-decode'
     $report = $stdout.GetAwaiter().GetResult().Trim()
     $reason = $stderr.GetAwaiter().GetResult().Trim()
-    if ($child.ExitCode -ne 0 -and $reason -cmatch '\AW14_094_KIT_SELECTED_VERDICT_HOLD:[A-Z0-9_]{1,64}\z') {
-        $phase = $reason
+    if ($child.ExitCode -ne 0) {
+        $phase = 'credentialed-child-exit-' + [string]$child.ExitCode
+        if ($reason -cmatch '\AW14_094_KIT_SELECTED_VERDICT_HOLD:[A-Z0-9_]{1,64}\z') {
+            $phase = $reason
+        } elseif ($reason -match '(?m)^(TypeError|AttributeError|NameError|ModuleNotFoundError|ImportError|PermissionError|FileNotFoundError|OSError|KeyError|ValueError|RuntimeError|AssertionError|OverflowError|UnicodeEncodeError|UnicodeDecodeError|SyntaxError|TimeoutExpired):') {
+            $phase += '-' + $Matches[1]
+        }
+        throw 'W14_094_CHILD_NOT_VERIFIED'
     }
-    if ($child.ExitCode -ne 0 -or $report.Length -gt 4096 -or $report -cnotmatch '\AW14_094_KIT_SELECTED_VERDICT_PASS \{[A-Za-z0-9_",:{}.-]+\}\z') {
+    if ($report.Length -gt 4096 -or $report -cnotmatch '\AW14_094_KIT_SELECTED_VERDICT_PASS \{[A-Za-z0-9_",:{}.-]+\}\z') {
+        $phase = 'credentialed-invalid-report-length-' + [string]$report.Length
+        if ($report.StartsWith('W14_094_KIT_SELECTED_VERDICT_PASS ', [StringComparison]::Ordinal)) {
+            $phase += '-marked'
+        }
         throw 'W14_094_CHILD_NOT_VERIFIED'
     }
     $passed = $true
