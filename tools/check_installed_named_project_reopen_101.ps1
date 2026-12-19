@@ -214,7 +214,6 @@ function Local-Case($PeerObserver,[int]$ObserverPid,[string]$Channel,[string]$Op
         Write-Row $PeerObserver $binding
     }
     $client.P.StandardInput.Close()
-    $row=Product-Result $client $Allow
     if ($null -ne $PeerObserver) {
         $result=Read-Row $PeerObserver
         if ($result.kind -cne 'served' -or $result.ok -ne $Allow -or $PeerObserver.P.HasExited) {
@@ -222,6 +221,7 @@ function Local-Case($PeerObserver,[int]$ObserverPid,[string]$Channel,[string]$Op
             throw 'DF101_OBSERVER_CASE'
         }
     }
+    $row=Product-Result $client $Allow
     if ($Allow -and ($row.project_id -cne $Identity -or $row.name -cne $Name)) { throw 'DF101_PROJECT_SELECTION' }
     return @{row=$row;pid=$client.P.Id}
 }
@@ -358,6 +358,9 @@ try {
 
 } catch {
     $failure=$_.Exception
+    if ($script:reason -ceq 'NONE' -and $failure.Message -cmatch '\ADF101_[A-Z0-9_]{1,90}\z') {
+        $script:reason=$failure.Message
+    }
     $known=@('Win32Exception','ArgumentException','InvalidOperationException','UnauthorizedAccessException',
              'IOException','RuntimeException','MethodInvocationException','SetValueInvocationException','ParameterBindingException')
     for($i=0;$null -ne $failure -and $i -lt 8;$i++) {
