@@ -4,18 +4,18 @@
   "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
   "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
-    "status": "CI_ONLY_SYNTHETIC_ONE_TIME_CONSUMPTION_WITNESSED_ACTUAL_WRITER_HOLD",
-    "tool_commit": "803d53d0897cbfa1513cb9d60f8487972327f7e5",
-    "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
+    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+    "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
     "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "receipt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/README.md",
+    "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+    "tool_branch": "work/w12-installed-selected-result-keep-089",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
+    "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false,
-    "scope": "Temporary synthetic authorization record only, Windows hosted CI; native CREATE_NEW and certain terminal readback under trusted provisioner. Actual product writer and runtime authority remain HOLD."
+    "automatic_transition": false
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
@@ -26,7 +26,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "真实 writer 仍 HOLD；转向不依赖真实效果的 V1 交付关键路径，独立证据不得自动推广。",
+  "recommended_next": "现有 089 明确限定批准下先独立确定实际留存的可信一次性进程绑定、持久目标身份及无覆盖发布方案；另行固定执行提示词，不从 WOULD_KEEP 推定通过。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -390,16 +390,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
-    "status": "INDEPENDENTLY_REVIEWED_INSTALLED_NO_RESULT_EFFECT_PREFLIGHT",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w12-installed-selected-result-keep-089",
-    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/execution-prompt.md",
-    "scope": "Actual installed 081 admission pilot; no result or staging writes under current C. Contract prospectively bounded by Owner; writer still HOLD.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -413,16 +404,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
-    "status": "INDEPENDENTLY_REVIEWED_INSTALLED_NO_RESULT_EFFECT_PREFLIGHT",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w12-installed-selected-result-keep-089",
-    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/execution-prompt.md",
-    "scope": "Actual installed 081 admission pilot; no result or staging writes under current C. Contract prospectively bounded by Owner; writer still HOLD.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2136,5 +2118,19 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
+  },
+  "historical_current_before_selected_result_preflight_089": {
+    "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
+    "status": "CI_ONLY_SYNTHETIC_ONE_TIME_CONSUMPTION_WITNESSED_ACTUAL_WRITER_HOLD",
+    "tool_commit": "803d53d0897cbfa1513cb9d60f8487972327f7e5",
+    "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "receipt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "scope": "Temporary synthetic authorization record only, Windows hosted CI; native CREATE_NEW and certain terminal readback under trusted provisioner. Actual product writer and runtime authority remain HOLD."
   }
 }

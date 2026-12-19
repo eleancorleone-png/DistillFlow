@@ -1,0 +1,106 @@
+{
+  "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+  "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
+  "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+  "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+  "tool_branch": "work/w12-installed-selected-result-keep-089",
+  "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
+  "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "revised_C": "043874e15a7bf904cdf57cb8522bfca915c68a7b",
+  "workflow": {
+    "id": 50429029497,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155597575060,
+        "conclusion": "success"
+      },
+      {
+        "id": 155597574835,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "candidate_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+      "candidate_tree": "dd62c92beec98129570e248d3249214ab29da2e2",
+      "file_count": 88,
+      "package_id": "distillflow-personal-cloud",
+      "package_label": "distillflow-personal-cloud@0.76.0",
+      "sha256": "7aff9c2dea5fb7282cddc2eabb104ec11c9193404b2735ad32fe49c9135fd6ba",
+      "size_bytes": 1085249,
+      "status": "PACKED_FILE_ONLY",
+      "version": "0.76.0"
+    },
+    {
+      "candidate_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+      "candidate_tree": "dd62c92beec98129570e248d3249214ab29da2e2",
+      "file_count": 89,
+      "package_id": "distillflow-windows-ci-preflight-089",
+      "package_label": "distillflow-windows-ci-preflight-089@0.76.0",
+      "sha256": "e404e444fb2531887ed7b9042192f67faffae1ddf3f0a9e13ba4717b0fb26541",
+      "size_bytes": 1099355,
+      "status": "PACKED_FILE_ONLY",
+      "version": "0.76.0"
+    }
+  ],
+  "failed_windows_attempts": [
+    {
+      "candidate": "f78167e9af90fd17df29e2cd11afd5b1d511ee81",
+      "run": 50427352053,
+      "job": 155592072692,
+      "reason": "Normal archive argument overwritten by case-insensitive PowerShell lvalue.",
+      "status": "HOLD"
+    },
+    {
+      "candidate": "30fdff8ea22ef93639c49c116fa40d778af16aab",
+      "run": 50427449460,
+      "job": 155592402397,
+      "reason": "IOException in privilege-side provision before stage specified.",
+      "status": "HOLD"
+    },
+    {
+      "candidate": "74ddfc83bfe6b3252e2b6f43e4db2923043b1794",
+      "run": 50427538575,
+      "job": 155592700664,
+      "reason": "Bounded diagnostic isolated Get-Item of hidden ProgramData before any child.",
+      "status": "HOLD"
+    },
+    {
+      "candidate": "4e19590f09df2379c83c9a7748d59e9187311f13",
+      "run": 50427619061,
+      "job": 155592964174,
+      "reason": "Existing installer correctly denies elevated workspace initialization.",
+      "status": "HOLD"
+    },
+    {
+      "candidate": "00e568a82b926553c0917630f878b2553737db3b",
+      "run": 50428758227,
+      "job": 155596727428,
+      "reason": "Ordinary install/verified materialization advance; full runtime-source preflight combined check held; exact original condition unknown.",
+      "status": "HOLD"
+    }
+  ],
+  "normal_product_promoted": false,
+  "owner_machine": "not_run",
+  "effects": {
+    "result_write": false,
+    "result_temporary_stage": false,
+    "model": false,
+    "formal_acceptance": false,
+    "publication": false
+  },
+  "pending": [
+    "Trust binding to actual before-effect native writer",
+    "Durable prevention of same issuer grant being reused by a fresh process",
+    "Dedicated wrong-SID and issuer-manifest wall-clock-expiry negative cases not run in this preflight",
+    "Tested isolated session stop/expiry/replay, not complete external authorization or same-SID hostile process control",
+    "087 product remains canonical shipping candidate"
+  ]
+}
