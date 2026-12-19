@@ -1,0 +1,38 @@
+{
+  "task_id": "DF6-V1-INSTALLED-LOCAL-PROJECT-REOPEN-101",
+  "review": "independent cold Clause A",
+  "disposition": "PASS_INSTALLED_NAMED_PROJECT_REOPEN",
+  "decision": "CONTINUE",
+  "axes_ordered": [
+    "指令理解与执行准确性",
+    "历史上下文及归档继承能力",
+    "实质工程推进效率",
+    "独立解决问题的能力",
+    "子 Agent 调度与成果整合能力",
+    "源码实现及缺陷整改质量",
+    "证据真实性与幻觉控制",
+    "连续执行能力及无必要停工情况"
+  ],
+  "scores_ordered": [
+    9,
+    10,
+    7,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "clause_B_triggered": false,
+  "comparison": "099 9/10/9/9/9/9/10/9; 100 9/10/8/9/9/9/10/9. Local efficiency drop; no general regression or rotation.",
+  "efficiency": "Fix native diagnostics at the first attempt: safe stage, class, Win32 code and pre/post-effect checks. Parallelize targeted diagnosis rather than repeat.",
+  "reviewed_product": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+  "reviewed_ci": 50462947871,
+  "limits": [
+    "CI provisions the separate trusted Windows identity, launches installed client and supplies connection parameters; general owner-ready bootstrap/discovery and production deployment are not implemented or evidenced.",
+    "Reopen is metadata-only from a closed project. No body, editable session, reused grant or file mutation.",
+    "No installed Linux product claim. Post-commit receipt loss, contention, still-alive close producer and full protected-directory fingerprint were not independently runtime-qualified by the witness.",
+    "No real data/model or original PC, package distribution, W07/Stage Seven acceptance or completed V1. 097 remains separate HOLD."
+  ],
+  "next_direction": "下一项优先审查正式安装能否由 Owner 显式、安全地配置一个可信的本地协调器和私有根，随后普通用户无需手填底层参数。这里只记录选题方向，不授权部署或权限扩张，不耦合 097。"
+}

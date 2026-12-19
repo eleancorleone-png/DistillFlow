@@ -1,0 +1,92 @@
+{
+  "task_id": "DF6-V1-INSTALLED-LOCAL-PROJECT-REOPEN-101",
+  "status": "PASS_INSTALLED_NAMED_PROJECT_REOPEN",
+  "product_commit": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+  "product_branch": "work/v1-installed-local-project-reopen-101",
+  "source_base": "7ff6b029fa524ee062e8e9124df66be175722a4e",
+  "cloud_packaged_candidate_version": "0.81.0",
+  "cloud_packaged_candidate_sha256": "cce66fcbff09e18961fdb5e974bd06cd20d87e2a512ad2dee9d5b41ee4842ae2",
+  "scope": "Hosted source-free ordinary Windows installation, two user-named synthetic projects, trusted CI-provisioned authorization and clean close with fresh metadata-only reopen. No owner-default provisioning, production deployment or formal acceptance.",
+  "receipt": "checkpoints/DF6-V1-INSTALLED-LOCAL-PROJECT-REOPEN-101/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-V1-INSTALLED-LOCAL-PROJECT-REOPEN-101/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": "fd64bf033596038d25bc2ac991027bf6a14e4180",
+  "source_tree": "50738fde98f5ae72bdab79cf3011f637069283be",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "7939aedd76baa02cc68db4eecb2b17af2369a697",
+    "distillflow/_local_project_win.py": "9905481440197b35ee654520e99fc366110d44db",
+    "distillflow/local_project.py": "276ac7149f3d850ee65decc66263ce34fdee7e55",
+    "preview/QUICKSTART.md": "20e1a00d6a21717a616469ae0aa8e439e9d2f727",
+    "preview/launch.py": "726fddb71f9724ca892b117050b8c293e05c408e",
+    "tools/build_personal_cloud_bundle.py": "6a67afb0db32b3e3e9fa252815ea920a496475f8",
+    "tools/check_installed_named_project_reopen_101.ps1": "be3b3890887f3763e9cecf60adea31c16e0959e1",
+    "tools/check_installed_named_project_reopen_101.py": "1cbb9bbb3b7ba8bd71d31c26ba9ac559164082ae"
+  },
+  "ci": {
+    "run": 50462947871,
+    "windows": {
+      "job": 155706463379,
+      "passed": 738,
+      "skipped": 0,
+      "native": {
+        "wrong_project_denied": true,
+        "stale_reopen_denied": true,
+        "duplicate_create_denied_no_overwrite": true,
+        "protected_head_and_revision_store_unchanged_after_reopen": true,
+        "unavailable_reopen_denied": true,
+        "ordinary_unelevated": true,
+        "selected_project_count": 2,
+        "fresh_installed_processes": true,
+        "reopened_metadata_only_count": 2,
+        "status": "PASS_INSTALLED_NAMED_PROJECT_REOPEN",
+        "prior_observer_exited": true,
+        "same_installed_bytes": true,
+        "source_free": true,
+        "protected_root_acl_denied": true
+      }
+    },
+    "linux": {
+      "job": 155706463638,
+      "passed": 577,
+      "skipped": 161,
+      "native_windows_not_applicable": true
+    },
+    "packaging_other_jobs_skipped": 3
+  },
+  "prior_failures": [
+    {
+      "commit": "690c6d6d9fd8db07fb1e33bc2416ffc3035ebce0",
+      "run": 50462262978,
+      "job": 155704311976,
+      "bundle_sha256": "4941d859833f98dec6be220a4282ea2ea2c4d49f456d4f8f6c97491dedc5c617",
+      "native": "ordinary-create:NONE",
+      "create_effect": "UNKNOWN_NO_REPLAY"
+    },
+    {
+      "commit": "e4762dc032e25865a5fd2fbe58439662684baa51",
+      "run": 50462435479,
+      "job": 155704857668,
+      "bundle_sha256": "4660fbed1aef60768ea655c813647a19e121237c193799bafc562f747080561c",
+      "native": "ordinary-create:UNKNOWN",
+      "create_effect": "UNKNOWN_NO_REPLAY"
+    },
+    {
+      "commit": "8e688357af1010c6a674e63ab8087591261fc53c",
+      "run": 50462746030,
+      "job": 155705851689,
+      "bundle_sha256": "29a55a629dcbe5db4a6cd0c72eba0f21c8d5b92be3f665e05031a6b9ca928de4",
+      "native": "CONNECT_WIN32_0; CLIENT_GENERIC_HOLD; root=1,project=0,guard=0,pending=0,head=0,sqlite=0",
+      "create_effect": "NO_PROJECT_OBJECT_IN_OBSERVED_ROOT_AFTER_REFUSAL"
+    }
+  ],
+  "limitations": [
+    "CI provisions the separate trusted Windows identity, launches installed client and supplies connection parameters; general owner-ready bootstrap/discovery and production deployment are not implemented or evidenced.",
+    "Reopen is metadata-only from a closed project. No body, editable session, reused grant or file mutation.",
+    "No installed Linux product claim. Post-commit receipt loss, contention, still-alive close producer and full protected-directory fingerprint were not independently runtime-qualified by the witness.",
+    "No real data/model or original PC, package distribution, W07/Stage Seven acceptance or completed V1. 097 remains separate HOLD."
+  ]
+}
