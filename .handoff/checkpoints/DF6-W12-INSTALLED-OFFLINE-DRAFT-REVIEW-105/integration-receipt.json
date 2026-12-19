@@ -1,0 +1,93 @@
+{
+  "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+  "status": "PASS_INSTALLED_OFFLINE_DRAFT_REVIEW",
+  "product_commit": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+  "product_branch": "work/w12-installed-offline-draft-review-105",
+  "source_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+  "cloud_packaged_candidate_version": "0.83.0",
+  "cloud_packaged_candidate_sha256": "909646bdd2568d6822c20f0293b98a505179f39420662efeb773b0b2741ef480",
+  "scope": "Hosted source-free ordinary Windows installed Firefox paired preview of an explicitly retained offline synthetic task draft after exporter exit/original absent; three native roles, digests and UNSENT only. Linux safe UI refusal.",
+  "receipt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": "393adcbc174a099fa6efc781d65d7a014b850c15",
+  "source_tree": "2e7cf4c4302d9dbd7d04f9ac085840e311d0e566",
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "ee2595b0f8a385d8449433be503778e609795003",
+    "distillflow/workspace_preview.py": "0f5d270b33c8a464ad1901f3af04c5b1424f4217",
+    "preview/QUICKSTART.md": "5fd87527d4257da0c2ca7c58e214f41ff0a48cba",
+    "preview/launch.py": "a65f21561ebe6766431f036af024046dd6607e4a",
+    "tools/build_personal_cloud_bundle.py": "8497db742788bde0e809576bd32526314741eda0",
+    "tools/check_installed_offline_draft_review_105.ps1": "bac7472f8c4159adb46e265df914a2cb6fd64618",
+    "tools/check_installed_offline_draft_review_105.py": "3eed4208d8239fae62a8f525cd4ecba1ad342aea"
+  },
+  "ci": {
+    "run": 50471288286,
+    "windows": {
+      "job": 155732746327,
+      "passed": 738,
+      "skipped": 0,
+      "native": {
+        "actual_models": false,
+        "browser": "WINDOWS_FIREFOX_REAL_PAIR_AND_STOP",
+        "bundle_sha256": "909646bdd2568d6822c20f0293b98a505179f39420662efeb773b0b2741ef480",
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "native_roles": 3,
+        "native_status": "UNSENT",
+        "ordinary": true,
+        "original_path_absent": true,
+        "prelisten_negatives": 4,
+        "prior_exporter_exited": true,
+        "protected_scope_observed_only": true,
+        "source_free": true,
+        "status": "DF105_INSTALLED_OFFLINE_DRAFT_REVIEW_PASS",
+        "workspace_observed_unchanged": true
+      }
+    },
+    "linux": {
+      "job": 155732746598,
+      "passed": 577,
+      "skipped": 161,
+      "native": {
+        "actual_models": false,
+        "browser": "NOT_RUN_NOT_APPLICABLE",
+        "bundle_sha256": "909646bdd2568d6822c20f0293b98a505179f39420662efeb773b0b2741ef480",
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "native_roles": 3,
+        "native_status": "UNSENT",
+        "ordinary": true,
+        "original_path_absent": true,
+        "prelisten_negatives": 4,
+        "prior_exporter_exited": true,
+        "protected_scope_observed_only": true,
+        "source_free": true,
+        "status": "DF105_LINUX_REFUSAL_PASS",
+        "workspace_observed_unchanged": true
+      }
+    },
+    "packaging_other_jobs_skipped": 3
+  },
+  "prior_failure": {
+    "commit": "1acb6b05efdded6fbc395c32bcd14f94130375e8",
+    "run": 50471053096,
+    "windows": 155732034268,
+    "linux": 155732034171,
+    "native_windows": "PRELISTEN_NEGATIVES:REFUSED_BEFORE_LISTENER_OR_SPAWN:EXIT_2:0",
+    "root_cause": "Witness blocked the expected isolated child before browser; product CLI had refused invalid input. Corrective diff only witness: normal product exit and pinned child-source no-bind/connect audit separated; no OS tracing claim.",
+    "firefox_witness_reached": false
+  },
+  "limitations": [
+    "Windows source-free hosted synthetic only; Linux UI refused by design. Pairing is not real caller/account authentication.",
+    "Four pre-listen rejection cases combine exact actual caller refusals and separate audit of exact isolated child source, not OS-wide proof. Observed no workspace changes; no guarantee outside observed app/browser.",
+    "No source creation recovered authority, write/save/send/execute, model/real data, original PC, ZIP publication, deployment or formal acceptance. 104/102/097 and identity experiment conclusions unchanged."
+  ]
+}

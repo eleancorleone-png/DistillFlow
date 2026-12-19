@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
-  "status": "PASS_INSTALLED_TREE_VERIFY_BOUNDED",
+  "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+  "status": "PASS_INSTALLED_OFFLINE_DRAFT_REVIEW",
   "current_w07_personal": {
-    "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
-    "status": "PASS_INSTALLED_TREE_VERIFY_BOUNDED",
-    "product_commit": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/v1-independent-installed-tree-verify-103",
-    "source_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
-    "cloud_packaged_candidate_version": "0.82.0",
-    "cloud_packaged_candidate_sha256": "b4d279ac0c4b182a7c26ac763d2cb565f86ca71fa1e3f62deb034adae10feda8",
-    "scope": "Trusted external verifier before target launch. Hosted ordinary Windows/Linux, observed whole installed tree and exact expected receipt against independently pinned ZIP; no writes, publication, deployment or formal acceptance.",
-    "receipt": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/README.md",
+    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+    "status": "PASS_INSTALLED_OFFLINE_DRAFT_REVIEW",
+    "product_commit": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+    "product_branch": "work/w12-installed-offline-draft-review-105",
+    "source_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "cloud_packaged_candidate_version": "0.83.0",
+    "cloud_packaged_candidate_sha256": "909646bdd2568d6822c20f0293b98a505179f39420662efeb773b0b2741ef480",
+    "scope": "Hosted source-free ordinary Windows installed Firefox paired preview of an explicitly retained offline synthetic task draft after exporter exit/original absent; three native roles, digests and UNSENT only. Linux safe UI refusal.",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -22,14 +22,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "104 未通过原生门，103 保持已证产品候选；仅在认证前置有独立依据后恢复 104，其它合法 V1 目标不等待。",
+  "recommended_next": "回到 V1 真实使用链选择独立交付阻塞，不循环增加草稿投影。104、097 与身份试验保持原证据边界。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -180,16 +180,16 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
-    "status": "PASS_INSTALLED_TREE_VERIFY_BOUNDED",
-    "product_commit": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/v1-independent-installed-tree-verify-103",
-    "source_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
-    "cloud_packaged_candidate_version": "0.82.0",
-    "cloud_packaged_candidate_sha256": "b4d279ac0c4b182a7c26ac763d2cb565f86ca71fa1e3f62deb034adae10feda8",
-    "scope": "Trusted external verifier before target launch. Hosted ordinary Windows/Linux, observed whole installed tree and exact expected receipt against independently pinned ZIP; no writes, publication, deployment or formal acceptance.",
-    "receipt": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/README.md",
+    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+    "status": "PASS_INSTALLED_OFFLINE_DRAFT_REVIEW",
+    "product_commit": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+    "product_branch": "work/w12-installed-offline-draft-review-105",
+    "source_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "cloud_packaged_candidate_version": "0.83.0",
+    "cloud_packaged_candidate_sha256": "909646bdd2568d6822c20f0293b98a505179f39420662efeb773b0b2741ef480",
+    "scope": "Hosted source-free ordinary Windows installed Firefox paired preview of an explicitly retained offline synthetic task draft after exporter exit/original absent; three native roles, digests and UNSENT only. Linux safe UI refusal.",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -395,16 +395,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
-    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
-    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/w12-installed-offline-draft-review-105",
-    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/execution-prompt.md",
-    "scope": "Windows installed user-selected previously retained task-only draft with independent exact byte pin; existing pairing/offline visual W06 review only. No fake reference, writes, execution, sending, recovered authority or real data.",
-    "automatic_transition": false,
-    "new_runtime_authority": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -418,16 +409,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
-    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
-    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/w12-installed-offline-draft-review-105",
-    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/execution-prompt.md",
-    "scope": "Windows installed user-selected previously retained task-only draft with independent exact byte pin; existing pairing/offline visual W06 review only. No fake reference, writes, execution, sending, recovered authority or real data.",
-    "automatic_transition": false,
-    "new_runtime_authority": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2381,5 +2363,22 @@
     "ci_run": null,
     "formal_acceptance_delta": 0,
     "automatic_transition": false
+  },
+  "historical_current_before_installed_offline_draft_review_105": {
+    "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
+    "status": "PASS_INSTALLED_TREE_VERIFY_BOUNDED",
+    "product_commit": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "product_branch": "work/v1-independent-installed-tree-verify-103",
+    "source_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "cloud_packaged_candidate_version": "0.82.0",
+    "cloud_packaged_candidate_sha256": "b4d279ac0c4b182a7c26ac763d2cb565f86ca71fa1e3f62deb034adae10feda8",
+    "scope": "Trusted external verifier before target launch. Hosted ordinary Windows/Linux, observed whole installed tree and exact expected receipt against independently pinned ZIP; no writes, publication, deployment or formal acceptance.",
+    "receipt": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
   }
 }
