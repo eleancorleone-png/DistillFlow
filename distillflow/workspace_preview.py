@@ -284,10 +284,12 @@ button{cursor:pointer;color:white;background:#146453}#stop{color:#146453;backgro
 </style></head><body><main><small>DistillFlow　/　离线工作台</small>""" + content + "</main></body></html>"
 
 
-def _pair_page(*, selected_task=False):
+def _pair_page(*, selected_task=False, retained_draft=False):
     disclosure = ('<p id="selected-task-disclosure">配对后会显示你选中的本地任务和参考资料。'
                   '配对只控制显示，不核验操作者或浏览器身份。输入启动窗口中的一次性配对码。</p>'
                   if selected_task else '<p>仅限本机公开样例。输入启动窗口中的一次性配对码。</p>')
+    if retained_draft:
+        disclosure = '<p>配对只控制这次本机视图的显示。输入启动窗口中的一次性配对码。</p>'
     return _page('<h1>连接本次工作台</h1>' + disclosure +
                  '<form method="post" action="/pair" autocomplete="off">'
                  '<label for="code">配对码</label><input id="code" name="code" type="password" '
@@ -724,6 +726,12 @@ def _integer_review_panel(argv, installed_root, deadline):
     return _prepared_review_panel(_integer_review_body(review(arguments, installed_root)), deadline)
 
 
+def _request_records(packet):
+    _need(packet["status"] == "UNSENT")
+    request = packet["instruction_request"]
+    return request, json.loads(b64decode(request["original_b64"], validate=True))["records"]
+
+
 def _selected_task_panel(argv, installed_root, deadline):
     from .intent import _LABELS
     from .selected_task_intent import _prepare_with_reference
@@ -733,9 +741,7 @@ def _selected_task_panel(argv, installed_root, deadline):
     packet = _prepare_with_reference(argv[2], argv[4], argv[6], argv[8], installed_root)
     if packet["status"] == "CLARIFY":
         return None
-    _need(packet["status"] == "UNSENT")
-    request = packet["instruction_request"]
-    records = json.loads(b64decode(request["original_b64"], validate=True))["records"]
+    request, records = _request_records(packet)
     if packet["representation"] == "verbatim":
         instruction = records[0]["text"]
     else:
@@ -760,22 +766,56 @@ def _selected_task_panel(argv, installed_root, deadline):
     return _prepared_review_panel(body, deadline, selected_task=True)
 
 
-def _prepared_review_panel(body, deadline, *, selected_task=False):
+def _retained_draft_panel(argv, installed_root, deadline):
+    from .intent import _LABELS
+    from .selected_task_intent import _read_draft
+
+    _need(len(argv) == 5 and argv[0] == "--review-draft" and
+          argv[1::2] == ["--draft-capsule", "--draft-capsule-sha256"])
+    # The 091 loader verifies the full selected bytes and rebuilds the W06
+    # request against the capsule's canonical seal before any listener exists.
+    _, _, packet = _read_draft(argv[2], argv[4], installed_root)
+    _need(packet["representation"] == "structured")
+    request, records = _request_records(packet)
+    labels = {role:label.decode("ascii") for label,role in _LABELS.items()}
+    sections = []
+    for index, record in enumerate(records):
+        role = record["role"]
+        _need(role in labels)
+        sections.append(
+            f'<section id="task-draft-record-{index}" data-role="{escape(role)}" '
+            f'aria-labelledby="task-draft-role-{index}">'
+            f'<h3 id="task-draft-role-{index}">{escape(labels[role])}</h3>'
+            f'<pre id="task-draft-text-{index}"><span>{escape(record["text"])}</span></pre></section>'
+        )
+    body = (
+        '<h1 id="retained-draft-review">已保留任务草稿 · 只读审阅</h1>'
+        '<p><strong id="task-instruction-status">UNSENT</strong> · 未发送</p>'
+        f'<p>W06 原生请求 SHA-256 <code id="task-instruction-sha256">{escape(request["sha256"])}</code></p>'
+        f'<p>任务原文 SHA-256 <code id="task-source-sha256">{escape(request["source_sha256"])}</code></p>'
+        '<h2>离线指令</h2>' + "".join(sections)
+    )
+    return _prepared_review_panel(body, deadline, retained_draft=True)
+
+
+def _prepared_review_panel(body, deadline, *, selected_task=False, retained_draft=False):
     # Check precisely the page which will be sent, with a nonce of the same
     # length as the real 24-byte hex nonce, before even making a socket.
     _need(len(_paired_review_page(body, "0" * 48).encode("utf-8")) <= _MAX_RESPONSE
           and monotonic() < deadline)
-    return _ReviewPanel(None, deadline, prepared_body=body, selected_task=selected_task)
+    return _ReviewPanel(None, deadline, prepared_body=body, selected_task=selected_task,
+                        retained_draft=retained_draft)
 
 
 class _ReviewPanel:
     half = False
     review = True
 
-    def __init__(self, record, deadline, *, prepared_body=None, selected_task=False):
+    def __init__(self, record, deadline, *, prepared_body=None, selected_task=False, retained_draft=False):
         # Keep only escaped, verified display fields, never a path or reader.
         self.body = _review_body(record) if prepared_body is None else prepared_body
         self.selected_task = selected_task
+        self.retained_draft = retained_draft
         self.code = secrets.token_hex(8)
         self.nonce = None
         self.phase = "pair"
@@ -786,7 +826,7 @@ class _ReviewPanel:
         _need(monotonic() < min(self.deadline, self.until))
         if method == "GET":
             _need(self.phase == "pair" and path == "/" and not body)
-            return _pair_page(selected_task=self.selected_task)
+            return _pair_page(selected_task=self.selected_task, retained_draft=self.retained_draft)
         _need(method == "POST")
         if self.phase == "pair":
             _need(path == "/pair" and secrets.compare_digest(body, b"code=" + self.code.encode("ascii")))
@@ -806,6 +846,9 @@ class _ReviewPanel:
 
 
 def main(argv, *, installed_root, first_task=None):
+    draft_review = any(arg.partition("=")[0] in ("--review-draft", "--draft-capsule", "--draft-capsule-sha256")
+                       for arg in argv)
+    draft_hold = "WORKSPACE_DRAFT_REVIEW_HOLD"
     bound_integer = argv[:1] == [_TASK_BOUND_INTEGER_WORKSPACE]
     task_preview = not bound_integer and "--preview-task" in argv
     integer_review = bound_integer or "--review-integer-proposal" in argv
@@ -813,11 +856,13 @@ def main(argv, *, installed_root, first_task=None):
     if first_task is not None and argv != ["--half", "--pinned-data"]:
         return 2
     review = not bound_integer and _review_args(argv)
-    if ((not review and not integer_review and not task_preview
+    if ((not review and not integer_review and not task_preview and not draft_review
          and argv not in ([], ["--half"], ["--half", "--keep-result"], ["--half", "--shadow"],
                           ["--half", "--pinned-data"], ["--research"], ["--integer-pilot-074"]))
             or os.name != "nt" or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
-        if task_preview:
+        if draft_review:
+            print(draft_hold, file=sys.stderr)
+        elif task_preview:
             print(task_hold, file=sys.stderr)
         elif integer_review:
             print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
@@ -828,7 +873,9 @@ def main(argv, *, installed_root, first_task=None):
         if pilot:
             import ctypes
             _need(not ctypes.windll.shell32.IsUserAnAdmin())
-        if task_preview:
+        if draft_review:
+            panel = _retained_draft_panel(argv, installed_root, deadline)
+        elif task_preview:
             panel = _selected_task_panel(argv, installed_root, deadline)
             if panel is None:
                 print("WORKSPACE_TASK_PREVIEW_CLARIFY", file=sys.stderr)
@@ -872,6 +919,6 @@ def main(argv, *, installed_root, first_task=None):
         finally:
             panel.stop()
     except (Exception, KeyboardInterrupt):
-        print(task_hold if task_preview else "WORKSPACE_INTEGER_REVIEW_HOLD" if integer_review
+        print(draft_hold if draft_review else task_hold if task_preview else "WORKSPACE_INTEGER_REVIEW_HOLD" if integer_review
               else "WORKSPACE_HOLD", file=sys.stderr)
         return 2

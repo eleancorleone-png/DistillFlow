@@ -111,7 +111,7 @@ def verify_source():
                         "distillflow/protected_project_reopen.py", "distillflow/state.py"))
     if action == "fixture-occurrence-review":
         modules.add("distillflow/fixture_occurrence_review.py")
-    if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
+    if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-draft"]):
         modules.add("distillflow/selected_task_intent.py")
     if (not isinstance(pins, dict) or not (docs | modules) <= pins.keys()
             or len(pins) > 1023
@@ -170,7 +170,7 @@ try:
         helper_spec.loader.exec_module(helper)
         if not helper._ordinary_windows_token():
             raise ValueError("ordinary Windows token required")
-    if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-task-bound-integer-proposal"]):
+    if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-draft"], ["--review-task-bound-integer-proposal"]):
         helper_spec = spec_from_file_location("_df_workspace_token_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
             raise ValueError("launcher location")
@@ -209,6 +209,8 @@ except (OSError, ValueError, TypeError, AttributeError):
               + '","dispatch":false,"release":false,"execution_eligible":false,"formal_acceptance":false}')
     elif action == "workspace" and sys.argv[3:4] in (["--review-integer-proposal"], ["--review-task-bound-integer-proposal"]):
         print("WORKSPACE_INTEGER_REVIEW_HOLD", file=sys.stderr)
+    elif action == "workspace" and sys.argv[3:4] == ["--review-draft"]:
+        print("WORKSPACE_DRAFT_REVIEW_HOLD", file=sys.stderr)
     elif action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
         print("WORKSPACE_TASK_PREVIEW_HOLD", file=sys.stderr)
     elif action == "handoff-restage":
@@ -1174,16 +1176,20 @@ def _ordinary_windows_token():
         close(token)
 
 
-def _task_preview_launch(raw):
+def _task_preview_launch(raw, *, draft=False):
+    option = "--review-draft" if draft else "--preview-task"
+    hold = "WORKSPACE_DRAFT_REVIEW_HOLD" if draft else "WORKSPACE_TASK_PREVIEW_HOLD"
+    flags = (["--draft-capsule", "--draft-capsule-sha256"] if draft else
+             ["--file", "--sha256", "--reference-file", "--reference-sha256"])
     try:
         if (os.name != "nt" or sys.version_info < (3, 11)
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
-                or len(raw) != 10 or raw[1:2] != ["--preview-task"]
-                or raw[2::2] != ["--file", "--sha256", "--reference-file", "--reference-sha256"]
-                or not all(re.fullmatch(r"[0-9a-f]{64}", pin) for pin in (raw[5], raw[9]))
+                or len(raw) != 2 + 2 * len(flags) or raw[1:2] != [option]
+                or raw[2::2] != flags
+                or not all(re.fullmatch(r"[0-9a-f]{64}", pin) for pin in raw[5::4])
                 or not _ordinary_windows_token()):
             raise ValueError("selected workspace arguments")
-        for value in (raw[3], raw[7]):
+        for value in raw[3::4]:
             if "\0" in value or not _absolute_path(value):
                 raise ValueError("selected workspace path")
         root = Path(__file__).resolve().parent.parent
@@ -1192,7 +1198,7 @@ def _task_preview_launch(raw):
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
             stdin=subprocess.DEVNULL, env=env, check=False).returncode
     except (OSError, ValueError, TypeError, AttributeError, argparse.ArgumentTypeError, KeyboardInterrupt):
-        print("WORKSPACE_TASK_PREVIEW_HOLD", file=sys.stderr)
+        print(hold, file=sys.stderr)
         return 2
 
 
@@ -1236,6 +1242,10 @@ def _integer_workspace_launch(raw):
 
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["workspace"] and any(v.partition("=")[0] in
+                                         ("--review-draft", "--draft-capsule", "--draft-capsule-sha256")
+                                         for v in raw[1:]):
+        return _task_preview_launch(raw, draft=True)
     if raw[:1] == ["workspace"] and (
         raw[1:2] == [_TASK_BOUND_INTEGER_WORKSPACE]
         or any(v.partition("=")[0] == _TASK_BOUND_INTEGER_WORKSPACE for v in raw[1:])
@@ -1402,6 +1412,9 @@ def main(argv=None):
     for field in ("baseline", "proposal", "policy"):
         pane.add_argument("--" + field, help="absolute local selection for --review-integer-proposal")
         pane.add_argument("--" + field + "-sha256", help="independent selection digest")
+    pane.add_argument("--review-draft", action="store_true", help="review one retained task-only draft in Windows")
+    pane.add_argument("--draft-capsule", help="absolute local capsule for --review-draft")
+    pane.add_argument("--draft-capsule-sha256", help="independently retained full capsule SHA-256")
     pane.add_argument("--preview-task", action="store_true", help="read one pinned task and reference in the Windows workspace")
     pane.add_argument("--file", help="absolute local selection for --review-result or --preview-task")
     pane.add_argument("--sha256", help="independently obtained digest for --file")

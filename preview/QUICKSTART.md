@@ -536,6 +536,16 @@ task-intent-prepare --file TASK_ABS --sha256 TASK_SHA --mismatch-verdict VERDICT
 
 通过已验证安装目录中的 `preview/launch.py`，使用 `-I -B -S` 启动。输入两份独立预先留存的摘要。仅接受不超过 4096 字节、绑定本次任务原文及请求的 078 不匹配判定；精确判定字节放在惰性参考，原任务指令不变。该操作不重算、不应用改动、不写入或发送，不证明原判定的历史或授权。
 
+### Review a retained task-only draft without sending it (Windows)
+
+From a verified installed package and as a Windows standard user, explicitly select the exact local capsule you retained. Use the independent SHA-256 of its full bytes, including its original line ending:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" workspace --review-draft --draft-capsule "$CapsuleFile" --draft-capsule-sha256 "$CapsuleSHA256"
+```
+
+After pairing on the printed localhost URL, the read-only panel shows the separate W06 roles, the original source and native request SHA-256, and `UNSENT`. The original task file is not required. No reference file is assumed. The panel does not save, execute, send, or restore approvals. Pairing limits display; it does not authenticate your identity. A wrong pin, malformed capsule or unsupported platform stops before opening a listener.
+
 ### Resume a retained task-only draft offline
 
 After the original moves, run `task-intent-prepare --draft-capsule ABS_CAPSULE --draft-capsule-sha256 CAPSULE_SHA` through the installed launcher with `-I -B -S`. Use exact stdout bytes previously captured from `task-intent-prepare --file ABS_TASK --sha256 TASK_SHA --retain-draft` for a structured task. Use a separately recorded SHA-256 of the complete capsule, including any original line ending. The capsule holds the full task text. Base64 is not encryption; keep the exact bytes in trusted local storage, not logs, repositories, or shared storage.
