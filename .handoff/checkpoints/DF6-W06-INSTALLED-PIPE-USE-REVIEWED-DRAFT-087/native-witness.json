@@ -1,0 +1,90 @@
+{
+  "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+  "scope": "hosted native ordinary Windows / non-root Linux",
+  "windows": {
+    "witness": {
+      "formal_acceptance": false,
+      "installed_and_witness_state_unchanged": true,
+      "negative_cases": [
+        "085 historical PIPE adoption 0",
+        "malformed review pin",
+        "uppercase review pin",
+        "wrong review pin",
+        "different authentic PIPE",
+        "wrong baseline source",
+        "all selections valid, old review from changed revision",
+        "all selections valid, old review from line-ending change",
+        "mixed baseline mode",
+        "missing revision pin",
+        "missing review pin value",
+        "repeated review pin",
+        "repeated original selector",
+        "exact CLARIFY review pin cannot adopt",
+        "085 historical PIPE adoption 1"
+      ],
+      "ordinary_or_nonroot": true,
+      "platform": "windows",
+      "positive_comparisons": [
+        {
+          "adopted_equals_native_sha256": "d7eaa67ee33162f1b768f1191659fb7648e696247ee5adac1a364e0d5924232d",
+          "pipe_sha256": "c21add583092f725a5d155890ab61eb3e67327e8592c5f43bd50fb4578f0d3b2",
+          "review_sha256": "62f51003fadd55055c1e2b90929601e940c8ad328607624e0384a23bf667a65f"
+        },
+        {
+          "adopted_equals_native_sha256": "314e379abaa9c3381fcdff7d10646f832ebee014aef0538bc40ad37f29d5911f",
+          "pipe_sha256": "cc97749c48cdc075f721f5280c6651f72a69a6c2964b675c90f89cdd4fd56d58",
+          "review_sha256": "c4942f9f9d126c4daf46e4be50e7318e8efbcd0fe6d779947864719f75a39af3"
+        }
+      ],
+      "status": "INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087",
+      "unpinned_085_stdout_equal": true
+    },
+    "token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "child_cleanup_failures": []
+  },
+  "linux": {
+    "formal_acceptance": false,
+    "installed_and_witness_state_unchanged": true,
+    "negative_cases": [
+      "085 historical PIPE adoption 0",
+      "malformed review pin",
+      "uppercase review pin",
+      "wrong review pin",
+      "different authentic PIPE",
+      "wrong baseline source",
+      "all selections valid, old review from changed revision",
+      "all selections valid, old review from line-ending change",
+      "mixed baseline mode",
+      "missing revision pin",
+      "missing review pin value",
+      "repeated review pin",
+      "repeated original selector",
+      "exact CLARIFY review pin cannot adopt",
+      "085 historical PIPE adoption 1"
+    ],
+    "ordinary_or_nonroot": true,
+    "platform": "linux",
+    "positive_comparisons": [
+      {
+        "adopted_equals_native_sha256": "f5b1ad2ff38fd71fe6f14d88a4c2a3be23ab1ceaa8442785b9621d642fcf9e86",
+        "pipe_sha256": "c21add583092f725a5d155890ab61eb3e67327e8592c5f43bd50fb4578f0d3b2",
+        "review_sha256": "62f51003fadd55055c1e2b90929601e940c8ad328607624e0384a23bf667a65f"
+      },
+      {
+        "adopted_equals_native_sha256": "09a30f14a9d85b3489cea72efff77e98ecbade4317f97c7b53e763f3d503265e",
+        "pipe_sha256": "cc97749c48cdc075f721f5280c6651f72a69a6c2964b675c90f89cdd4fd56d58",
+        "review_sha256": "c4942f9f9d126c4daf46e4be50e7318e8efbcd0fe6d779947864719f75a39af3"
+      }
+    ],
+    "status": "INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087",
+    "unpinned_085_stdout_equal": true
+  },
+  "old_085_witness_reran_both": true,
+  "source_and_package_proofs_distinct": true
+}

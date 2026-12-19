@@ -95,37 +95,17 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
-    "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
-    "product_commit": "cab499608d46b2576acca691cf3a6bd1c095e020",
-    "receipt": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
-    "scope": "Unshipped nonmutating Windows hosted admission witness for two synthetic input sets. Runtime product blobs identical to 085; actual write and durable one-use admission remain HOLD.",
-    "retained_041_hold": {
-      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
-      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
-      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
-      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
-      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
-      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
-      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
-      "automatic_reopen": false
-    },
-    "retained_053_hold": {
-      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
-      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
-      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
-      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
-      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
-      "automatic_reopen": false
-    },
+    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+    "status": "INSTALLED_PIPE_REVIEWED_DRAFT_ADOPTION_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "product_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/README.md",
+    "scope": "From a real explicit retained PIPE draft, exact current full-review digest explicitly adopts the same revision as native offline UNSENT. Origin unverified; no worktree write, model, dispatch or release.",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false,
-    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
-    "windows_source_regression": "BLOCKED_NETWORK_NOT_RUN",
-    "archive_disposition": "LIMITED_WITNESS_ONLY_NO_PRODUCT_PROMOTION"
+    "automatic_transition": false
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -1083,19 +1063,17 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W07-V1-CLOUD-INTEGRATION-002",
-    "candidate_commit": "f0fb1593e2859dec32df28a3a24c052cdbcb22e8",
-    "ref": "work/v1-cloud-integration-002",
-    "status": "CLOUD_INSTALLABLE_INTEGRATED_PREVIEW_VERIFIED_NOT_FORMAL_V1",
-    "receipt": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/integration-receipt.json",
-    "owner_scope": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md",
-    "continuation": "checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/next-execution-prompt.md",
-    "r51_cloud_engineering": "IN_SCOPE_NO_OWNER_HOST_DEVELOPMENT_GATE",
-    "original_host": "FINAL_COMPLETE_V1_LANDING_TEST_ONLY",
-    "formal_w07_acceptance_delta": 0,
-    "whole_w07_closed": false,
-    "whole_v1_delivered": false,
-    "automatic_formal_transition": false
+    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+    "status": "INSTALLED_PIPE_REVIEWED_DRAFT_ADOPTION_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "product_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/README.md",
+    "scope": "From a real explicit retained PIPE draft, exact current full-review digest explicitly adopts the same revision as native offline UNSENT. Origin unverified; no worktree write, model, dispatch or release.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   },
   "latest_installed_synthetic_edit_transaction": {
     "task_id": "DF6-V1-CLOUD-EDIT-TRANSACTION-003",
@@ -1242,16 +1220,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_OFFLINE_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/execution-prompt.md",
-    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
-    "tool_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
-    "scope": "Existing installed PIPE review accepts exact already-supported whole-review pin; produces only equivalent offline UNSENT request. 086 write remains HOLD.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1272,16 +1241,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_OFFLINE_INTEGRATION",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/execution-prompt.md",
-    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
-    "tool_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
-    "scope": "Existing installed PIPE review accepts exact already-supported whole-review pin; produces only equivalent offline UNSENT request. 086 write remains HOLD.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -2955,5 +2915,38 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75"
+  },
+  "historical_current_before_pipe_use_reviewed_draft_087": {
+    "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
+    "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
+    "product_commit": "cab499608d46b2576acca691cf3a6bd1c095e020",
+    "receipt": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-CI-ONLY-ADMISSION-WITNESS-086/integration-receipt.json",
+    "scope": "Unshipped nonmutating Windows hosted admission witness for two synthetic input sets. Runtime product blobs identical to 085; actual write and durable one-use admission remain HOLD.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+    "windows_source_regression": "BLOCKED_NETWORK_NOT_RUN",
+    "archive_disposition": "LIMITED_WITNESS_ONLY_NO_PRODUCT_PROMOTION"
   }
 }

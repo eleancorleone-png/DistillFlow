@@ -1,0 +1,94 @@
+{
+  "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+  "status": "INSTALLED_PIPE_REVIEWED_DRAFT_ADOPTION_VERIFIED_OFFLINE_ONLY",
+  "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+  "product_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+  "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/README.md",
+  "scope": "From a real explicit retained PIPE draft, exact current full-review digest explicitly adopts the same revision as native offline UNSENT. Origin unverified; no worktree write, model, dispatch or release.",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "source_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+  "preflight_C": "b3d3901e82dd697830e7a80dc32ac0a9f3408f24",
+  "previous_archive": "dda316341c90538b22ca1a8569be88359579495f",
+  "prior_086_windows_source": "BLOCKED_NETWORK_NOT_RUN_HISTORICAL_UNCHANGED",
+  "retained_086_write_hold": true,
+  "retained_041_hold": true,
+  "retained_053_hold": true,
+  "package": {
+    "candidate_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "candidate_tree": "645f0514e6edb21977f671f13c453cbdafd60695",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.76.0",
+    "sha256": "af1654425f812eda67b865311f38d35447fec4596537a805d9bd91a4c56993c8",
+    "size_bytes": 1082483,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.76.0"
+  },
+  "old_exact_package": {
+    "candidate_commit": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "candidate_tree": "815749b80d85313d3f52790e7fd01d5e583f8ae6",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.75.0",
+    "sha256": "6074bdcc3beabb824a7274d55d771d0d50720645c8328303cac654d80f16d7d8",
+    "size_bytes": 1081558,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.75.0"
+  },
+  "verified_old_windows_sha": "6074bdcc3beabb824a7274d55d771d0d50720645c8328303cac654d80f16d7d8",
+  "run": {
+    "id": 50422685018,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155576595048,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155576595392,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155576595544,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155577122026,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155577513699,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "regression": {
+    "windows": {
+      "executed": 730,
+      "passed": 730
+    },
+    "linux": {
+      "discovered": 730,
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "outs": {
+    "Windows_positive_count": 2,
+    "Linux_positive_count": 2,
+    "rejections_each": 15,
+    "legacy_relay": "unrelated_skipped"
+  },
+  "authorization": false,
+  "owner_machine": "not_run",
+  "real_model": "not_run"
+}
