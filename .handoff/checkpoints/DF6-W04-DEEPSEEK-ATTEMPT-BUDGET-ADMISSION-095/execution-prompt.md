@@ -1,4 +1,4 @@
-# 095：DeepSeek 单次费用准入（不发送实单）
+# DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095 | DeepSeek 单次费用准入（不发送实单）
 
 固定读取 094 归档 `b30e3a645acd4f888eb52f1544bb3a8c7d4c0654`、AEM/nav `88c18dd599aa7cdd340c8c64f555e026fa1a12ac`、产品 `1a109aea00d607fe49f98037220326a06335f579`。只改现有源端 `edit_cli send` → `CodeEdit` → `DeepSeek`/R34 账本，复用 `_price(model,None)` 的现行保守预留（Flash ¥2.25）。不按输出长度重新估价、不调低预留、不更改累计 ¥100 总上限；以精确纳元表示可选单次硬上限，拒绝无效、重复、布尔、超界值，不让 preview/reconcile 或安装版 launcher 获得新发送入口。
 
