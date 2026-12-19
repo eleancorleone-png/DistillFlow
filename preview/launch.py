@@ -948,12 +948,16 @@ def _selected_input_launch(raw):
             "--reference-draft-capsule", "--capsule-sha256", "--task-sha256", "--reference-sha256"]
             and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
             and all(re.fullmatch("[0-9a-f]{64}", pin) for pin in raw[4::2]))
+        receive_draft = (intent and len(raw) == 5 and raw[1::2] == [
+            "--draft-capsule", "--draft-capsule-sha256"]
+            and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
+            and re.fullmatch("[0-9a-f]{64}", raw[4]))
         valid_count = len(raw) == 5 or reference or (
             len(raw) == 6 and intent and raw[5] == "--retain-draft")
         local_input = (valid_count and raw[1:5:2] == ["--file", "--sha256"]
                        and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
                        and re.fullmatch("[0-9a-f]{64}", raw[4]))
-        if (not (local_input or receive_reference)
+        if (not (local_input or receive_reference or receive_draft)
                 or sys.version_info < (3, 11)
                 or not (os.name == "nt" or sys.platform.startswith("linux"))
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):

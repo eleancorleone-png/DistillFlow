@@ -34,6 +34,7 @@ $focused083 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$Intent
 $focused084 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-explicit-task-pipe-084'
 $focused085 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-draft-revision-review-085'
 $focused087 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-use-reviewed-draft-087'
+$focused091 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-task-only-draft-resume-091'
 $profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
 $resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
@@ -345,11 +346,15 @@ try {
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source084) -Destination $inputTools
             }
         }
-        if ($focused087) {
+        if ($focused087 -or $focused091) {
             Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'df-historical-pipe-review-085.zip') -Destination $inputs
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'check_personal_cloud_pipe_use_reviewed_draft_087.py') -Destination $inputTools
         }
-        if ($focused085 -or $focused087) {
+        if ($focused091) {
+            Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'df-historical-pipe-review-087.zip') -Destination $inputs
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'check_personal_cloud_task_only_draft_resume_091.py') -Destination $inputTools
+        }
+        if ($focused085 -or $focused087 -or $focused091) {
             foreach ($source085 in @('check_personal_cloud_pipe_revision_review_085.py')) {
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source085) -Destination $inputTools
             }
@@ -406,7 +411,7 @@ try {
             }
             $source = 'check_personal_cloud_workspace_preview.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
-        } elseif (!$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087) {
+        } elseif (!$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087 -and !$focused091) {
             $baseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_REPAIR_BASELINE
             if ($baseline.PSIsContainer -or ($baseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 throw 'Historical W09 baseline must be a regular file.'
@@ -418,7 +423,7 @@ try {
             }
             Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
         }
-        if (!$boundPanel081 -and !$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087) {
+        if (!$boundPanel081 -and !$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087 -and !$focused091) {
             $editingBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_EDIT_INTENT_BASELINE
             if ($editingBaseline.PSIsContainer -or ($editingBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
                 (Get-FileHash -LiteralPath $editingBaseline.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d') {
@@ -519,7 +524,7 @@ try {
     $phase = 'credentialed-execution'
     # The 038 ordinary CI job retains the real 037 sixty-second refusal and
     # adds installed review cases. This is only a harness-wait bound.
-    $waitMs = if ($focused087) { 420000 } elseif ($focused085 -or $focused084 -or $focused083 -or $focused082) { 240000 } elseif ($boundPanel081) { 480000 } elseif ($integerPanel062) { 930000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080') { 540000 } elseif (($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-confirmed-handoff-result-readback-077' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w11-installed-task-bound-integer-verdict-078' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079')) { 420000 } elseif (($env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-machine-reference-prepare-051' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060'))) -and !$WorkspacePreview) { 810000 } elseif (!$WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w13-w14-installed-pinned-result-keep-064' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w08-installed-published-context-delivery-binding-066' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-attempt-outcome-boundary-067' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-reference-delivery-expiry-068' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-pinned-result-view-069' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-review-goal-change-070' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-w12-installed-research-unsent-preview-071' -or $env:GITHUB_REF -ceq 'refs/heads/work/w11-installed-pinned-integer-pilot-074' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))))))) { 810000 } elseif ($restage050 -and !$WorkspacePreview) { 570000 } elseif ($firstPanel) { 780000 } elseif ($resumePanel) { 690000 } elseif ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050')) { 420000 } else { 300000 }
+    $waitMs = if ($focused091) { 480000 } elseif ($focused087) { 420000 } elseif ($focused085 -or $focused084 -or $focused083 -or $focused082) { 240000 } elseif ($boundPanel081) { 480000 } elseif ($integerPanel062) { 930000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-review-selected-reference-draft-080') { 540000 } elseif (($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-confirmed-handoff-result-readback-077' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w11-installed-task-bound-integer-verdict-078' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-selected-reference-draft-handoff-079')) { 420000 } elseif (($env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-machine-reference-prepare-051' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054' -or $env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060'))) -and !$WorkspacePreview) { 810000 } elseif (!$WorkspacePreview -and ($env:GITHUB_REF -ceq 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w13-w14-installed-pinned-result-keep-064' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w08-installed-published-context-delivery-binding-066' -or ($env:GITHUB_REF -ceq 'refs/heads/work/w09-installed-attempt-outcome-boundary-067' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-installed-reference-delivery-expiry-068' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-pinned-result-view-069' -or $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-review-goal-change-070' -or $env:GITHUB_REF -ceq 'refs/heads/work/w10-w12-installed-research-unsent-preview-071' -or $env:GITHUB_REF -ceq 'refs/heads/work/w11-installed-pinned-integer-pilot-074' -or $env:GITHUB_REF -ceq 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))))))) { 810000 } elseif ($restage050 -and !$WorkspacePreview) { 570000 } elseif ($firstPanel) { 780000 } elseif ($resumePanel) { 690000 } elseif ($dataPanel) { 540000 } elseif (!$WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050')) { 420000 } else { 300000 }
     if (!$process.WaitForExit($waitMs)) {
         $phase = 'credentialed-execution-timeout'
         throw 'Credentialed test process timed out.'
@@ -600,7 +605,7 @@ try {
             $result['task_pipe_084']['status'] -cne 'INSTALLED_EXPLICIT_TASK_PIPE_PASS_084' -or $result['task_pipe_084']['formal_acceptance'] -ne $false) {
             throw 'Credentialed 084 explicit task pipe test HOLD; see result phase.'
         }
-    } elseif ($focused085 -or $focused087) {
+    } elseif ($focused085 -or $focused087 -or $focused091) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
             !$result['installer_init'] -or !$result['installer_published'] -or !$result['tamper_rejected_without_publish'] -or
             !$result['token']['sid_matches_ephemeral_account'] -or !$result['token']['builtin_users_sid_present'] -or
@@ -608,9 +613,13 @@ try {
             $result['pipe_review_085']['status'] -cne 'INSTALLED_PIPE_DRAFT_REVISION_REVIEW_PASS_085' -or $result['pipe_review_085']['formal_acceptance'] -ne $false) {
             throw 'Credentialed 085 pipe revision review test HOLD; see result phase.'
         }
-        if ($focused087 -and ($result['pipe_use_reviewed_087']['status'] -cne 'INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087' -or
+        if (($focused087 -or $focused091) -and ($result['pipe_use_reviewed_087']['status'] -cne 'INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087' -or
             $result['pipe_use_reviewed_087']['formal_acceptance'] -ne $false)) {
             throw 'Credentialed 087 pipe reviewed draft adoption test HOLD; see result phase.'
+        }
+        if ($focused091 -and ($result['task_only_draft_resume_091']['status'] -cne 'INSTALLED_TASK_ONLY_DRAFT_RESUME_091_PASS' -or
+            $result['task_only_draft_resume_091']['formal_acceptance'] -ne $false)) {
+            throw 'Credentialed 091 task-only draft resume test HOLD; see result phase.'
         }
     } elseif ($boundPanel081) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_WORKSPACE_PASS' -or

@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.76.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.77.0"
 
 
 def need(ok, code):
@@ -294,6 +294,34 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
                  and proof_087["formal_acceptance"] is False and archive.read_bytes() == original
                  and archive_085.read_bytes() == raw_085, "PIPE_USE_REVIEWED_087_PROOF")
             evidence["pipe_use_reviewed_087"] = proof_087
+        witness_091 = inputs / "tools" / "check_personal_cloud_task_only_draft_resume_091.py"
+        if witness_091.is_file():
+            evidence["phase"] = "install-exact-087-contrast"
+            archive_087 = inputs / "df-historical-pipe-review-087.zip"
+            pin_087 = "af1654425f812eda67b865311f38d35447fec4596537a805d9bd91a4c56993c8"
+            raw_087 = archive_087.read_bytes()
+            need(len(raw_087) == 1082483 and sha256(raw_087).hexdigest() == pin_087, "ARCHIVE_087_MISMATCH")
+            old_workspace = scratch / "workspace-087"
+            old_workspace.mkdir()
+            reply(python(install, "init-workspace", old_workspace, cwd=scratch),
+                  "INSTALLER_INIT_087", "WORKSPACE_READY")
+            old_result = reply(python(install, "install", archive_087, "--sha256", pin_087,
+                                      "--workspace", old_workspace, cwd=scratch),
+                               "INSTALLER_INSTALL_087", "FILES_INSTALLED_NOT_EXECUTED")
+            old_label = "distillflow-personal-cloud@0.76.0"
+            need(old_result["workspace_relative_path"] == old_label
+                 and old_result["sha256"] == pin_087, "INSTALLER_PROOF_087")
+            evidence["phase"] = "installed-task-only-draft-resume-091"
+            resumed = run([sys.executable, "-I", "-B", "-S", witness_091,
+                           installed, old_workspace / old_label, scratch], scratch, timeout=170)
+            if resumed.returncode != 0:
+                category = re.search(r"(?m)^(?:AssertionError|RuntimeError): ([A-Z_0-9]{3,90})\r?$", resumed.stderr)
+                evidence["task_only_draft_resume_091_failure"] = category[1] if category else "UNKNOWN"
+            proof_091 = reply(resumed, "TASK_ONLY_DRAFT_RESUME_091", "INSTALLED_TASK_ONLY_DRAFT_RESUME_091_PASS")
+            need(not resumed.stderr and proof_091["platform"] == "windows"
+                 and proof_091["formal_acceptance"] is False and archive.read_bytes() == original
+                 and archive_087.read_bytes() == raw_087, "TASK_ONLY_DRAFT_RESUME_091_PROOF")
+            evidence["task_only_draft_resume_091"] = proof_091
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return

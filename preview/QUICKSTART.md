@@ -506,6 +506,12 @@ python3 -I -B -S "$Bundle/preview/launch.py" integer-data-review --bound-evaluat
 
 改动任务或任一角色摘要都不能沿用旧绑定。退出 0 表示候选匹配这组用例，3 表示实际比较后不匹配，2 表示拒绝或需要澄清。结果不是任务语义符合、用例覆盖、批准或正式验收的证明；此模式不发送请求、不执行源码、不写文件。
 
+### Resume a retained task-only draft offline
+
+After the original moves, run `task-intent-prepare --draft-capsule ABS_CAPSULE --draft-capsule-sha256 CAPSULE_SHA` through the installed launcher with `-I -B -S`. Use exact stdout bytes previously captured from `task-intent-prepare --file ABS_TASK --sha256 TASK_SHA --retain-draft` for a structured task. Use a separately recorded SHA-256 of the complete capsule, including any original line ending. The capsule holds the full task text. Base64 is not encryption; keep the exact bytes in trusted local storage, not logs, repositories, or shared storage.
+
+This outputs the same native offline `UNSENT` request without reopening the original, saving anything, or sending anything. Matching bytes do not prove historical execution, identity, or authorization. Do not combine this mode with a source file, reference, pipe, or revision.
+
 ### Carry a locally selected task and reference to a new process
 
 Add `--emit-reference-draft-capsule` as the final option to the installed launcher command `task-intent-prepare --file ABS_TASK --sha256 TASK_SHA --reference-file ABS_REF --reference-sha256 REF_SHA`. Run `preview/launch.py` with isolated Python (`-I -B -S`) as above. Only a valid task and reference produce the capsule on stdout. The capsule contains both original texts; Base64 is **not encryption**. If you choose to keep it, capture the exact stdout bytes in trusted local storage. Do not re-encode the file or put it in logs, shared storage, or a repository. Keep the SHA-256 of those exact bytes (including the single LF) and the two original file digests separately.

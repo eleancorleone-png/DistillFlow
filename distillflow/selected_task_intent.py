@@ -319,9 +319,13 @@ def main(argv, *, installed_root):
         reference = (len(argv) == 8 or emit_reference) and argv[4:8:2] == [
             "--reference-file", "--reference-sha256"]
         receive_reference = len(argv) == 8 and tuple(argv[::2]) == _REFERENCE_DRAFT_OPTIONS
+        receive_draft = len(argv) == 4 and argv[::2] == [
+            "--draft-capsule", "--draft-capsule-sha256"]
         args = argv[:4] if retain or reference else argv
         if receive_reference:
             result = _receive_reference_draft(*argv[1::2], installed_root)
+        elif receive_draft:
+            _, _, result = _load_draft(_read_pinned(argv[1], argv[3], installed_root, _MAX_DRAFT))
         else:
             if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
                 raise ValueError("select exactly one text file and digest")
