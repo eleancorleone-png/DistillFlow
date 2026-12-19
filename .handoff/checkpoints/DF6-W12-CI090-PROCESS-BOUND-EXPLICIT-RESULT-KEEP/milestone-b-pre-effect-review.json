@@ -1,0 +1,33 @@
+{
+  "status": "C_PASS_EXACT_SINGLE_CI_TRIAL",
+  "independent": true,
+  "scope": "One expressly approved synthetic result retention trial only, hosted Windows; no actual effect asserted by review",
+  "candidate": "f687c508f5e103ff74d6bb4906524868abf0b242",
+  "tree": "a5bcb70d64cc740f1943e0476f0f44faed72f323",
+  "branch": "work/w12-ci090-synthetic-result-keep-b",
+  "base": "d766993dd9fce4da448ae3c38dedea55e8164811",
+  "milestone_A_receipt": "e6cb45730824cf289114c3c725bde91b4829339f",
+  "paths": [
+    "distillflow/_ci090_keep_io.py",
+    "tools/check_personal_cloud_ci_result_keep_090.py",
+    "tools/check_personal_cloud_ci_result_keep_090.ps1",
+    "tools/test_personal_cloud_standard_user.ps1",
+    ".github/workflows/selected-result-keep-preflight-089.yml",
+    "tools/build_personal_cloud_bundle.py",
+    "tools/check_personal_cloud_default_refusal_089.py",
+    "distillflow/_ci089_origin.py",
+    "distillflow/workspace_preview.py",
+    "preview/launch.py"
+  ],
+  "reviewed_fixes": [
+    "Paired no-confirm observation does not send forbidden GET",
+    "Only fixed temporary write handle requests required generic write to flush; final reopen is read-only",
+    "Same-directory rename uses fixed leaf with NULL RootDirectory from the held staged file, no replace or fallback"
+  ],
+  "limits": [
+    "Cannot infer actual effect/native success from this review",
+    "Unknown or after effect no retry",
+    "No target drift after pairing or post-effect unknown injection claim",
+    "No default/production writer, broader privilege, user data/models/fees/owner machine/qualification"
+  ]
+}
