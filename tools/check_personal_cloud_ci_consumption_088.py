@@ -19,13 +19,14 @@ STATE = ANCHOR / "consumption-088"
 GROUPS = {"race": "a", "interruption": "b"}
 prior = None
 phase = "launch"
-last_native_move_error = None
+native_event = None
+native_events = []
 
 
 class ChildHold(Exception):
     def __init__(self, row, scenario, mode, milestone):
         self.detail = dict(pid=row["pid"], reason=row["reason"], winerror=row.get("winerror"),
-                           phase=row.get("phase"), move_error=row.get("move_error"), scenario=scenario, mode=mode,
+                           phase=row.get("phase"), native_event=row.get("native_event"), scenario=scenario, mode=mode,
                            expected_milestone=list(milestone))
 
 
@@ -123,8 +124,6 @@ def exact(f, scenario, state, expected, pin):
     prior.need(item[0] == pin, "EXPECTED_" + state + "_WRONG_ID")
     prior.need(item[1] == expected, "STATE_ID_OR_CONTENT" if state == "READY"
                else "EXPECTED_SPENT_WRONG_CONTENT")
-    prior.need(snapshot(f, scenario, "SPENT" if state == "READY" else "READY") is None,
-               "AMBIGUOUS_STATE")
     return dict(identity=pin, sha256=hashlib.sha256(expected).hexdigest(),
                 security_sha256=security_hash(leaf(scenario, state)))
 
@@ -142,7 +141,7 @@ def elevated_runner(f):
 
 
 def worker(f, scenario, mode, pin):
-    global phase, last_native_move_error
+    global phase, native_event
     phase = "worker-binding"
     with ExitStack() as stack:
         held_state = []
@@ -155,12 +154,15 @@ def worker(f, scenario, mode, pin):
             presented = packed(wrong)
         else:
             presented = expected
-        if snapshot(f, scenario, "READY") is None:
-            prior.need(mode == "fresh", "READY_REQUIRED")
-            emit(status="DENY_SPENT", pid=pid, native_error=None,
-                 state=exact(f, scenario, "SPENT", expected, pin))
+        if mode == "fresh":
+            ready = exact(f, scenario, "READY", expected, pin)
+            item = snapshot(f, scenario, "SPENT")
+            prior.need(item is not None and item[0] != pin and item[1] == expected,
+                       "FRESH_MARKER_MISSING_OR_INVALID")
+            emit(status="DENY_SPENT", pid=pid, native_error=None, ready=ready,
+                 state=exact(f, scenario, "SPENT", expected, item[0]))
             return
-        phase = "worker-ready-gate"
+        prior.need(snapshot(f, scenario, "SPENT") is None, "MARKER_ALREADY_PRESENT")
         try:
             ready = exact(f, scenario, "READY", presented, pin)
         except prior.Reject as exc:
@@ -175,22 +177,45 @@ def worker(f, scenario, mode, pin):
         prior.need(sys.stdin.readline() == "GO\n", "BARRIER_RELEASE")
         prior.need(prior.identity(f, STATE, held_state[0], directory=True) ==
                    binding["state_id"], "PRE_MOVE_STATE_DIRECTORY_CHANGED")
-        move = prior.api(C.WinDLL("kernel32", use_last_error=True), "MoveFileExW",
-                         W.BOOL, W.LPCWSTR, W.LPCWSTR, W.DWORD)
-        phase = "worker-native-move"
-        # No REPLACE_EXISTING, COPY_ALLOWED, or DELAY_UNTIL_REBOOT.
+        phase = "worker-native-claim"
+        win = C.WinDLL("kernel32", use_last_error=True)
+        write = prior.api(win, "WriteFile", W.BOOL, W.HANDLE, C.c_void_p, W.DWORD,
+                          C.POINTER(W.DWORD), C.c_void_p)
+        flush = prior.api(win, "FlushFileBuffers", W.BOOL, W.HANDLE)
         C.set_last_error(0)
-        moved = bool(move(str(leaf(scenario, "READY")), str(leaf(scenario, "SPENT")), 0))
-        native_error = 0 if moved else C.get_last_error()
-        last_native_move_error = native_error
+        path = leaf(scenario, "SPENT")
+        handle = f["CreateFileW"](str(path), 0xC0000000, 1, None, 1, 0x00200000, None)
+        raw_error = C.get_last_error()
+        created = handle not in (None, prior.BAD)
+        native_error = 0 if created else raw_error
+        native_event = dict(pid=pid, status="NATIVE_CLAIM", created=created,
+                            native_error=native_error, win32_last_error=raw_error)
+        try:
+            emit(**native_event)
+            if not created:
+                prior.need(native_error in (80, 183) and mode == "race",
+                           "UNEXPECTED_NATIVE_CLAIM_FAILURE")
+                emit(status="DENY_SPENT", pid=pid, native_error=native_error, state=None)
+                return
+            phase = "worker-write-flush"
+            marker_id = prior.identity(f, path, handle, directory=False)
+            prior.need(marker_id != pin, "MARKER_REUSES_READY_ID")
+            payload = C.create_string_buffer(expected)
+            written = W.DWORD()
+            prior.wincheck(write(handle, payload, len(expected), C.byref(written), None))
+            prior.need(written.value == len(expected), "MARKER_SHORT_WRITE")
+            prior.wincheck(flush(handle))
+        finally:
+            if created:
+                prior.wincheck(f["CloseHandle"](handle))
         phase = "worker-spent-readback"
         prior.need(prior.identity(f, STATE, held_state[0], directory=True) ==
-                   binding["state_id"], "POST_MOVE_STATE_DIRECTORY_CHANGED")
-        state = exact(f, scenario, "SPENT", expected, pin)
-        if not moved:
-            prior.need(native_error in (2, 80, 183) and mode == "race", "AMBIGUOUS_NATIVE_MOVE")
-            emit(status="DENY_SPENT", pid=pid, native_error=native_error, state=state)
-        elif mode == "pause":
+                   binding["state_id"], "POST_CREATE_STATE_DIRECTORY_CHANGED")
+        prior.need(exact(f, scenario, "READY", expected, pin) == ready, "READY_CHANGED")
+        state = exact(f, scenario, "SPENT", expected, marker_id)
+        state["bytes_written"] = written.value
+        state["flush_succeeded"] = True
+        if mode == "pause":
             emit(status="POST_TRANSITION", pid=pid, native_error=0, state=state)
             # No input can publish success: this process is deliberately terminated.
             threading.Event().wait(60)
@@ -226,6 +251,8 @@ class Child:
         if row.get("status") == "HOLD":
             raise ChildHold(row, self.scenario, self.mode, expected)
         prior.need(row.get("status") in expected, "CHILD_VERDICT")
+        if row["status"] == "NATIVE_CLAIM":
+            native_events.append(row)
         return row
 
     def release(self):
@@ -260,7 +287,8 @@ def orchestrate(f, stack):
     wrong = Child(stack, "race", "wrong", pin)
     rejected = wrong.row("DENY_BINDING")
     wrong.finish()
-    prior.need(before == rejected["state"] == exact(f, "race", "READY", expected, pin),
+    prior.need(snapshot(f, "race", "SPENT") is None and
+               before == rejected["state"] == exact(f, "race", "READY", expected, pin),
                "WRONG_BINDING_TRANSITION")
     contenders = [Child(stack, "race", "race", pin) for _ in range(2)]
     staged = [c.row("STAGED") for c in contenders]
@@ -268,7 +296,14 @@ def orchestrate(f, stack):
                all(r["state"] == before for r in staged), "DISTINCT_BARRIER")
     for contender in contenders:
         contender.release()
+    claims = [c.row("NATIVE_CLAIM") for c in contenders]
     results = [c.row("CONSUMED", "DENY_SPENT") for c in contenders]
+    prior.need(sorted(c["created"] for c in claims) == [False, True] and
+               all(c["native_error"] == 0 if c["created"] else c["native_error"] in (80, 183)
+                   for c in claims), "NOT_EXACTLY_ONE_NATIVE_CLAIM")
+    prior.need(all(r["status"] == ("CONSUMED" if c["created"] else "DENY_SPENT")
+                   and r["native_error"] == c["native_error"]
+                   for c, r in zip(claims, results, strict=True)), "OUTCOME_CLAIM_MISMATCH")
     for contender in contenders:
         contender.finish()
     prior.need(sorted(r["status"] for r in results) == ["CONSUMED", "DENY_SPENT"],
@@ -276,33 +311,48 @@ def orchestrate(f, stack):
     reopened = Child(stack, "race", "fresh", pin)
     race_restart = reopened.row("DENY_SPENT")
     reopened.finish()
-    prior.need(all(r["state"] == before for r in [*results, race_restart])
-               and exact(f, "race", "SPENT", expected, pin) == before, "RACE_END_STATE")
+    winner = next(row for row in results if row["status"] == "CONSUMED")
+    race_state = exact(f, "race", "SPENT", expected, winner["state"]["identity"])
+    prior.need(winner["state"] == dict(race_state, bytes_written=len(expected),
+                                       flush_succeeded=True) and
+               race_restart["state"] == race_state and race_restart["ready"] == before and
+               exact(f, "race", "READY", expected, pin) == before, "RACE_END_STATE")
+    race_ready = before
     expected, pin, before = grants["interruption"]
     paused = Child(stack, "interruption", "pause", pin)
     pause_staged = paused.row("STAGED")
     paused.release()
+    interruption_claim = paused.row("NATIVE_CLAIM")
     pending = paused.row("POST_TRANSITION")
-    prior.need(pending["native_error"] == 0 and paused.proc.poll() is None
-               and pause_staged["state"] == pending["state"] == before,
+    paused_state = exact(f, "interruption", "SPENT", expected, pending["state"]["identity"])
+    prior.need(interruption_claim["created"] is True and
+               interruption_claim["native_error"] == pending["native_error"] == 0
+               and paused.proc.poll() is None and pause_staged["state"] == before
+               and pending["state"] == dict(paused_state, bytes_written=len(expected),
+                                            flush_succeeded=True),
                "INTERRUPTION_NOT_LIVE")
     paused.proc.kill()
     exit_code = paused.proc.wait(30)
     prior.need(exit_code != 0 and paused.rows.get(timeout=30) is None,
                "INTERRUPTION_NOT_TERMINATED")
-    after_kill = exact(f, "interruption", "SPENT", expected, pin)
+    after_kill = exact(f, "interruption", "SPENT", expected, paused_state["identity"])
     restart = Child(stack, "interruption", "fresh", pin)
     after_restart = restart.row("DENY_SPENT")
     restart.finish()
-    prior.need(after_kill == before == after_restart["state"]
-               and exact(f, "interruption", "SPENT", expected, pin) == before,
+    prior.need(after_kill == paused_state == after_restart["state"]
+               and after_restart["ready"] == before
+               and exact(f, "interruption", "READY", expected, pin) == before
+               and exact(f, "interruption", "SPENT", expected, paused_state["identity"])
+                   == paused_state,
                "INTERRUPTION_END_STATE")
     prior.need(context(f, stack) == binding, "PROTECTED_BINDING_CHANGED")
     emit(status="CONSUMPTION_PASS", admission=binding,
          wrong_binding=rejected,
          race=dict(staged=staged, outcomes=results, restart=race_restart,
+                   native_claims=claims, state=race_state, ready=race_ready,
                    success_count=1, exact_spent_denial_count=1),
          interruption=dict(staged=pause_staged, post_transition=pending,
+                           native_claim=interruption_claim, ready=before,
                            exit_code=exit_code, state_after_kill=after_kill,
                            restart=after_restart, success_published=False),
          real_writer_invoked=False, formal_acceptance=False)
@@ -357,12 +407,14 @@ def main():
             raise ValueError("ARGUMENTS")
         return 0
     except ChildHold as exc:
-        emit(status="HOLD", pid=os.getpid(), reason="CHILD_HOLD", child_hold=exc.detail)
+        emit(status="HOLD", pid=os.getpid(), reason="CHILD_HOLD", child_hold=exc.detail,
+             native_claims=native_events)
         return 2
     except Exception as exc:
         cause = str(exc) if prior is not None and isinstance(exc, prior.Reject) else type(exc).__name__
         emit(status="HOLD", pid=os.getpid(), reason=cause, phase=phase,
-             winerror=getattr(exc, "winerror", None), move_error=last_native_move_error)
+             winerror=getattr(exc, "winerror", None), native_event=native_event,
+             native_claims=native_events)
         return 2
 
 

@@ -836,6 +836,59 @@ public static class Admission086Identity {
                         ($b['id'] | ConvertTo-Json -Compress -AsArray)) { throw 'Trusted input binding or order drift.' }
             }
         }
+        $phase = 'trusted-consumption-terminal-files-088'
+        $race = $consumerResult['race']
+        $interrupt = $consumerResult['interruption']
+        $outcomes = @($race['outcomes'])
+        $winners = @($outcomes | Where-Object {
+            $_['status'] -ceq 'CONSUMED' -and $null -ne $_['native_error'] -and $_['native_error'] -eq 0
+        })
+        $losers = @($outcomes | Where-Object {
+            $_['status'] -ceq 'DENY_SPENT' -and $_['native_error'] -in @(80, 183) -and
+            $_.Contains('state') -and $null -eq $_['state']
+        })
+        if ($outcomes.Count -ne 2 -or $winners.Count -ne 1 -or $losers.Count -ne 1 -or
+            $race['restart']['status'] -cne 'DENY_SPENT' -or
+            $interrupt['restart']['status'] -cne 'DENY_SPENT' -or $interrupt['success_published'] -ne $false) {
+            throw 'Trusted CREATE_NEW outcome mismatch.'
+        }
+        $terminalReports = [ordered]@{
+            'race.READY' = $race['ready']
+            'race.SPENT' = $race['state']
+            'interruption.READY' = $interrupt['ready']
+            'interruption.SPENT' = $interrupt['state_after_kill']
+        }
+        $recordMembers = @(Get-ChildItem -LiteralPath $consumptionRoot -Force)
+        if ($recordMembers.Count -ne $terminalReports.Count) {
+            throw 'Unexpected terminal record count.'
+        }
+        $terminalChecked = [ordered]@{}
+        foreach ($leaf in $recordMembers) {
+            if ($leaf.PSIsContainer -or ($leaf.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                $leaf.Name -cnotin @($terminalReports.Keys)) {
+                throw 'Unexpected terminal record member.'
+            }
+            $description = $terminalReports[$leaf.Name]
+            $claimedId = @($description['identity'])
+            $nativeId = Get-Admission086Identity $leaf.FullName
+            $sha256 = (Get-FileHash -LiteralPath $leaf.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($claimedId.Count -ne 2 -or $nativeId.Count -ne 2 -or
+                [string]$claimedId[0] -cnotmatch '\A[1-9][0-9]*\z' -or
+                [string]$claimedId[1] -cnotmatch '\A[1-9][0-9]*\z' -or
+                [uint64]$claimedId[0] -ne $nativeId[0] -or [uint64]$claimedId[1] -ne $nativeId[1] -or
+                $description['sha256'] -cne $sha256 -or $description['security_sha256'] -cnotmatch '\A[a-f0-9]{64}\z') {
+                throw 'Terminal record identity or content mismatch.'
+            }
+            $terminalChecked[$leaf.Name] = [ordered]@{ identity = $nativeId; sha256 = $sha256 }
+        }
+        foreach ($scenario in @('race', 'interruption')) {
+            $readyId = $terminalChecked["$scenario.READY"]['identity']
+            $spentId = $terminalChecked["$scenario.SPENT"]['identity']
+            if ($readyId[0] -ne $spentId[0] -or $readyId[1] -eq $spentId[1]) {
+                throw 'READY and SPENT are not distinct native files on the same volume.'
+            }
+        }
+        $consumptionParent['terminal_records_parent_verified'] = $terminalChecked
     } elseif ($InstallKit) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' -or
             !$result['token']['sid_matches_ephemeral_account'] -or
@@ -1111,21 +1164,13 @@ finally {
             for ($i = 1; $i -le $attempts; $i++) {
                 try {
                     [IO.Directory]::Delete($root, $true)
-                    if ($null -ne $consumptionCleanup) {
-                        $consumptionCleanup['fixture_root_absent_after_cleanup'] = !(Test-Path -LiteralPath $root)
-                    }
                     break
                 } catch [IO.IOException] {
                     if ($i -eq $attempts) { throw }
                     Start-Sleep -Milliseconds 400
                 }
             }
-        } catch {
-            $cleanup.Add('temporary-fixture-directory')
-            if ($null -ne $consumptionCleanup) {
-                $consumptionCleanup['fixture_root_absent_after_cleanup'] = $false
-            }
-        }
+        } catch { $cleanup.Add('temporary-fixture-directory') }
     }
     [Array]::Clear($bytes, 0, $bytes.Length)
     $rng.Dispose()
