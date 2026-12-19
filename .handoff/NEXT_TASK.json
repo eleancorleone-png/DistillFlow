@@ -395,7 +395,15 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112",
+    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
+    "branch": "work/w14-fixed-offline-delivery-kit-112",
+    "product_base": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+    "execution_prompt": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/prompt-review.json",
+    "formal_acceptance_delta": 0
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -409,7 +417,15 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112",
+    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
+    "branch": "work/w14-fixed-offline-delivery-kit-112",
+    "product_base": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+    "execution_prompt": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/prompt-review.json",
+    "formal_acceptance_delta": 0
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
