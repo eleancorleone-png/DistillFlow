@@ -60,6 +60,7 @@ $cleanupOk = $true
 $phase = 'account'
 $passed = $false
 $report = $null
+$failureCode = 'UNCLASSIFIED'
 
 function Set-PrivateDirectory([string]$Path, [string]$OrdinaryRights,
                               [Security.AccessControl.InheritanceFlags]$Inherit) {
@@ -116,7 +117,7 @@ try {
     [IO.File]::Copy($kit.FullName, (Join-Path $inputs $kitName), $false)
     [IO.File]::Copy($driver.FullName, (Join-Path $inputs $driverName), $false)
 
-    $phase = 'credentialed-start'
+    $phase = 'credentialed-config'
     $start = [Diagnostics.ProcessStartInfo]::new()
     $start.FileName = $python.FullName
     $start.UseShellExecute = $false
@@ -128,12 +129,14 @@ try {
     $start.RedirectStandardOutput = $true
     $start.RedirectStandardError = $true
     $start.RedirectStandardInput = $true
+    $phase = 'credentialed-env'
     $start.Environment.Clear()
     $start.Environment['SystemRoot'] = $env:SystemRoot
     $start.Environment['WINDIR'] = $env:SystemRoot
     $start.Environment['SystemDrive'] = $env:SystemDrive
     $start.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
     foreach ($key in @('TEMP', 'TMP', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE')) { $start.Environment[$key] = $local }
+    $phase = 'credentialed-argv'
     $bootstrap = 'import os, runpy, sys; p = sys.argv[1]; os.mkdir(p); os.chdir(p); sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name="__main__")'
     foreach ($argument in @('-I', '-B', '-S', '-c', $bootstrap, $work, (Join-Path $inputs $driverName),
                              '--kit', (Join-Path $inputs $kitName), '--python', $python.FullName, '--workdir', $work,
@@ -144,10 +147,12 @@ try {
                              '--absent-probe', (Join-Path $formerBuild $kitName))) {
         $start.ArgumentList.Add($argument)
     }
+    $phase = 'credentialed-start'
     $child = [Diagnostics.Process]::new()
     $child.StartInfo = $start
     $started = $child.Start()
     if (!$started) { throw 'W14_094_CREDENTIAL_START' }
+    $phase = 'credentialed-pipes'
     $child.StandardInput.Close()
     $stdout = $child.StandardOutput.ReadToEndAsync()
     $stderr = $child.StandardError.ReadToEndAsync()
@@ -165,7 +170,24 @@ try {
     }
     $passed = $true
 } catch {
-    # No credentials, account names, raw input/results, paths, or child stderr.
+    # Emit only known exception kinds and numbers, never messages, paths or stderr.
+    $failure = $_.Exception
+    $known = @('Win32Exception', 'ArgumentException', 'ArgumentNullException',
+               'InvalidOperationException', 'UnauthorizedAccessException', 'IOException',
+               'DirectoryNotFoundException', 'FileNotFoundException', 'RuntimeException',
+               'MethodInvocationException', 'SetValueInvocationException', 'PropertyNotFoundException',
+               'ParameterBindingException', 'NotSupportedException')
+    for ($depth = 0; $null -ne $failure -and $depth -lt 8; $depth++) {
+        $kind = $failure.GetType().Name
+        if ($kind -cin $known) {
+            $failureCode = '{0}:0x{1:X8}' -f $kind, [int]$failure.HResult
+            if ($failure -is [ComponentModel.Win32Exception]) {
+                $failureCode += ':WIN32=' + [string]$failure.NativeErrorCode
+                break
+            }
+        }
+        $failure = $failure.InnerException
+    }
 } finally {
     try {
         if ($started -and !$child.HasExited) {
@@ -211,5 +233,5 @@ try {
     $runner.Dispose()
 }
 if (!$cleanupOk) { throw 'W14_094_WINDOWS_CLEANUP_HOLD' }
-if (!$passed) { throw "W14_094_WINDOWS_CONSUMER_HOLD:$phase" }
+if (!$passed) { throw "W14_094_WINDOWS_CONSUMER_HOLD:${phase}:$failureCode" }
 Write-Output $report
