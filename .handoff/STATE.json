@@ -1228,7 +1228,15 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111",
+    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
+    "branch": "work/w11-keep-current-local-verify-result-111",
+    "product_base": "35c06c4c216275ee361b4afc36427e2625b220cb",
+    "execution_prompt": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/prompt-review.json",
+    "formal_acceptance_delta": 0
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1249,7 +1257,15 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111",
+    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
+    "branch": "work/w11-keep-current-local-verify-result-111",
+    "product_base": "35c06c4c216275ee361b4afc36427e2625b220cb",
+    "execution_prompt": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/prompt-review.json",
+    "formal_acceptance_delta": 0
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
