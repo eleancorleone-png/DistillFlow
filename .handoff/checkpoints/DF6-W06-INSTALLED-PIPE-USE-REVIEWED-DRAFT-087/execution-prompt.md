@@ -1,0 +1,7 @@
+# DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087
+
+Dot 主责，在 DistillFlow 独立 087 分支以 085 产品 `c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187` 为基线；GitHub Actions 原生验证，执行/复核优先 Astra 6.3 High（或可用配置，如实登记）。读 dev-handoff `eeced69327ded73e100cb56e7c2139ec1d0e250e` 的 AGENTS/STATE/NEXT_TASK、`dda316341c90538b22ca1a8569be88359579495f` 的 085/086 回执、`distillflow/task_intent_review.py`，继承 A–G、C §§13–14。086 `cab499608d46b2576acca691cf3a6bd1c095e020` 是未随包交付的见证工具，不是新产品基线。
+
+只补用户自选任务在 084 通过显式管道准备、085 校对后不能直接使用当前审过版本的断点。仅给已安装 `task-intent-review --pipe-baseline` 的严格三对现有绝对选择/小写 SHA-256 增加精确 `--use-reviewed-sha256` 模式；沿用现有限长读取及校验，按原有 `_pipe_projection` 从固定原文重算真 PIPE 包并精确比对，单次准备修订，重用 063/080 已有完整审阅门：先得到含三输入 pin 和 `UNVERIFIED`/`NOT_PROVIDED` 来源标记的完整现行 canonical LF 审阅，只有 pin 匹配、审阅状态为 INTENT_CHANGE_REVIEW 且同一内存修订包为 UNSENT 才输出该包（与 056 平台原生 stdout 字节完全一致）。不读/解析旧审阅报告作为授权或发包来源，不二次读修订；保留无 pin 085 审阅字节、CLARIFY 原状（无请求）、其他模式、受管路径/大小限制、失败状态及不证明历史来源的语义。
+
+在同一新固定包的 Windows 普通用户和 Linux 非 root，以两组不同的自拟结构化任务各走真实 084 OS 管道→调用方临时留存→085 式审阅→显式采用→比对同一修订 056 的精确 stdout，并在原 085 固定已安装包验证新组合拒绝、逐字比对无 pin 审阅。验证格式错误/错误 pin、改动后合法重新 pin 三输入仍不得用旧完整审阅 pin（至少包含语义改变的修订，优先另加同投影不同字节）、真实不同 PIPE/错原文、CLARIFY、混用/遗漏/重复参数均无请求；沿用原见证和相关回归，085 的拒绝断言限定旧安装，不得静默删除。采用现有流水线及最小分支布线，留每件证据、固定包/提交和未跑状态；086 Windows 源码两次在测试前 Git 超时，不能当回归通过或为此盲改历史检出。无工作区写入、保存、派发、执行、权限新增、费用、真实模型/数据、Owner 机器、086 writer 或正式验收；041/053、W07 及 V1 状态不解锁。出现真正边界冲突或无可验证路径则局部 HOLD 并保留可恢复证据；完成做 A 八维及独立冷评、固定归档回读。

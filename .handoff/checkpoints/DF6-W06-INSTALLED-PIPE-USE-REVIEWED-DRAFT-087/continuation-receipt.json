@@ -1,0 +1,23 @@
+{
+  "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_OFFLINE_INTEGRATION",
+  "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/execution-prompt.md",
+  "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+  "tool_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+  "scope": "Existing installed PIPE review accepts exact already-supported whole-review pin; produces only equivalent offline UNSENT request. 086 write remains HOLD.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "clause_C": "PASS_AFTER_REVISION",
+  "source_archive": "dda316341c90538b22ca1a8569be88359579495f",
+  "aem_publication": "eeced69327ded73e100cb56e7c2139ec1d0e250e",
+  "findings": [
+    "Exact selector gap, not equivalent to independent 056 preparation",
+    "Reuse whole-review LF pin, once-read packet and native line ending",
+    "Old refusal belongs on 085 installation, no 086 authority expansion"
+  ],
+  "unverified": [
+    "implementation",
+    "installed verification",
+    "run and package"
+  ]
+}

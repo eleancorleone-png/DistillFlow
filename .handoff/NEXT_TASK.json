@@ -409,7 +409,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_OFFLINE_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/execution-prompt.md",
+    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "tool_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+    "scope": "Existing installed PIPE review accepts exact already-supported whole-review pin; produces only equivalent offline UNSENT request. 086 write remains HOLD.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -423,7 +432,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_OFFLINE_INTEGRATION",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/execution-prompt.md",
+    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "tool_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+    "scope": "Existing installed PIPE review accepts exact already-supported whole-review pin; produces only equivalent offline UNSENT request. 086 write remains HOLD.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
