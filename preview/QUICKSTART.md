@@ -541,4 +541,6 @@ printf '%s\n' 'Goal: Review this synthetic task.' | python3 -I -B -S "$Bundle/pr
 
 如果调用方已经独立保存了 084 的整份原始 stdout、产生请求的原文和修订文，可在安装后的 `task-intent-review` 选用 `--pipe-baseline PATH --pipe-baseline-sha256 SHA --baseline-source PATH --baseline-source-sha256 SHA --revised-source PATH --revised-source-sha256 SHA`。三个路径均应是显式选定的可读普通文件，摘要需独立于各文件的自报内容。保留原始 stdout 字节，勿复制为重新格式化的 JSON。  
 
+确认审阅结果是 `INTENT_CHANGE_REVIEW` 后，可对当前审阅的完整原始 stdout（含末尾 LF，不重新格式化）独立计算小写 SHA-256；用相同三组路径和摘要再次调用，并加 `--use-reviewed-sha256 SHA`。只有完整审阅摘要匹配且修订已可作为离线请求时，本次 stdout 才是修订后的 `UNSENT` 请求；输入变动后请重新校对。此操作不发送、不执行、不自动保存，也不证明历史来源。
+
 复核先核对留存产物确与当前选定原文一致，再显示既有类型的修订差异。它不恢复原文、不重新从 stdin 读取、不采用也不发送；准备时没有独立钉和来源未核验的事实不变。若原输出或原文已经丢失，可用适用的正常入口另行准备新任务，但那不是复核旧产物。

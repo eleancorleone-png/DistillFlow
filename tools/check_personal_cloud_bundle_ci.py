@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.75.0"
+LABEL = "distillflow-personal-cloud@0.76.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -270,9 +270,25 @@ def linux_proof(root):
              and result_084["platform"] == "linux" and result_084["formal_acceptance"] is False,
              "installed Linux 084 explicit task pipe failed")
         print(tested_084.stdout, end="")
-    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-installed-pipe-draft-revision-review-085":
+    focused_087 = os.getenv("GITHUB_REF") == "refs/heads/work/w06-installed-pipe-use-reviewed-draft-087"
+    if focused_087:
+        archive_085 = Path(os.environ["RUNNER_TEMP"]) / "df-historical-pipe-review-085.zip"
+        pin_085 = "6074bdcc3beabb824a7274d55d771d0d50720645c8328303cac654d80f16d7d8"
+        old_raw = archive_085.read_bytes()
+        need(len(old_raw) == 1081558, "085 package size differs")
+        old_workspace = root / "private-workspace-085"
+        old_workspace.mkdir(mode=0o700)
+        installer.consent_workspace(old_workspace, initialize=True)
+        old_receipt = installer.install(old_workspace, old_raw, pin_085)
+        old_label = "distillflow-personal-cloud@0.75.0"
+        need(old_receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED"
+             and old_receipt["workspace_relative_path"] == old_label and old_receipt["sha256"] == pin_085,
+             "085 installation receipt differs")
+        installed_085 = old_workspace / old_label
+    if focused_087 or os.getenv("GITHUB_REF") == "refs/heads/work/w06-installed-pipe-draft-revision-review-085":
         try:
-            tested_085 = run_python(TOOLS / "check_personal_cloud_pipe_revision_review_085.py", (installed, root),
+            tested_085 = run_python(TOOLS / "check_personal_cloud_pipe_revision_review_085.py",
+                                    (installed_085 if focused_087 else installed, root),
                                     cwd=cwd, isolated=True, capture=True, timeout=120)
         except subprocess.CalledProcessError as exc:
             raise RuntimeError(f"085 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
@@ -281,6 +297,18 @@ def linux_proof(root):
              and result_085["platform"] == "linux" and result_085["formal_acceptance"] is False,
              "installed Linux 085 pipe draft revision review failed")
         print(tested_085.stdout, end="")
+    if focused_087:
+        try:
+            tested_087 = run_python(TOOLS / "check_personal_cloud_pipe_use_reviewed_draft_087.py",
+                                    (installed, installed_085, root), cwd=cwd,
+                                    isolated=True, capture=True, timeout=150)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"087 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
+        result_087 = json.loads(tested_087.stdout)
+        need(not tested_087.stderr and result_087["status"] == "INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087"
+             and result_087["platform"] == "linux" and result_087["formal_acceptance"] is False
+             and archive_085.read_bytes() == old_raw, "installed Linux 087 review adoption failed")
+        print(tested_087.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

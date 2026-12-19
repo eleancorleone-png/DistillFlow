@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.75.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.76.0"
 
 
 def need(ok, code):
@@ -251,9 +251,28 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return
     witness_085 = inputs / "tools" / "check_personal_cloud_pipe_revision_review_085.py"
+    witness_087 = inputs / "tools" / "check_personal_cloud_pipe_use_reviewed_draft_087.py"
     if not kit_args and witness_085.is_file():
+        installed_085 = installed
+        if witness_087.is_file():
+            evidence["phase"] = "install-exact-085-contrast"
+            archive_085 = inputs / "df-historical-pipe-review-085.zip"
+            pin_085 = "6074bdcc3beabb824a7274d55d771d0d50720645c8328303cac654d80f16d7d8"
+            raw_085 = archive_085.read_bytes()
+            need(len(raw_085) == 1081558 and sha256(raw_085).hexdigest() == pin_085, "ARCHIVE_085_MISMATCH")
+            old_workspace = scratch / "workspace-085"
+            old_workspace.mkdir()
+            reply(python(install, "init-workspace", old_workspace, cwd=scratch),
+                  "INSTALLER_INIT_085", "WORKSPACE_READY")
+            old_result = reply(python(install, "install", archive_085, "--sha256", pin_085,
+                                      "--workspace", old_workspace, cwd=scratch),
+                               "INSTALLER_INSTALL_085", "FILES_INSTALLED_NOT_EXECUTED")
+            old_label = "distillflow-personal-cloud@0.75.0"
+            need(old_result["workspace_relative_path"] == old_label
+                 and old_result["sha256"] == pin_085, "INSTALLER_PROOF_085")
+            installed_085 = old_workspace / old_label
         evidence["phase"] = "installed-pipe-draft-review-085"
-        ran = run([sys.executable, "-I", "-B", "-S", witness_085, installed, scratch],
+        ran = run([sys.executable, "-I", "-B", "-S", witness_085, installed_085, scratch],
                   scratch, timeout=170)
         if ran.returncode != 0:
             category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
@@ -263,6 +282,18 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
              and archive.read_bytes() == original, "PIPE_REVIEW_085_PROOF")
         evidence["pipe_review_085"] = report
+        if witness_087.is_file():
+            evidence["phase"] = "installed-pipe-use-reviewed-draft-087"
+            adopted = run([sys.executable, "-I", "-B", "-S", witness_087, installed, installed_085, scratch],
+                          scratch, timeout=170)
+            if adopted.returncode != 0:
+                category = re.search(r"(?m)^(?:AssertionError|RuntimeError): ([A-Z_0-9]{3,90})\r?$", adopted.stderr)
+                evidence["pipe_use_reviewed_087_failure"] = category[1] if category else "UNKNOWN"
+            proof_087 = reply(adopted, "PIPE_USE_REVIEWED_087", "INSTALLED_PIPE_USE_REVIEWED_DRAFT_PASS_087")
+            need(not adopted.stderr and proof_087["platform"] == "windows"
+                 and proof_087["formal_acceptance"] is False and archive.read_bytes() == original
+                 and archive_085.read_bytes() == raw_085, "PIPE_USE_REVIEWED_087_PROOF")
+            evidence["pipe_use_reviewed_087"] = proof_087
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return
