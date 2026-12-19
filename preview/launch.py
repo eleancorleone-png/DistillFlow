@@ -106,6 +106,10 @@ def verify_source():
                         "distillflow/pure_integer_data.py", task_result))
     if action == "synthetic-project-verdict-readback":
         modules.add("distillflow/synthetic_project_verdict_client.py")
+    if action == "local-project-view":
+        modules.update(("distillflow/foreground_project_reopen.py", "distillflow/local_project.py",
+                        "distillflow/_local_project_win.py", "distillflow/protected_project_reopen.py",
+                        "distillflow/state.py"))
     if action == "local-project":
         modules.update(("distillflow/local_project.py", "distillflow/_local_project_win.py",
                         "distillflow/protected_project_reopen.py", "distillflow/state.py"))
@@ -147,7 +151,7 @@ def verify_source():
     return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "local-project-view") + fixture_actions:
         raise ValueError("unknown offline action")
     verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
@@ -196,6 +200,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "local-project-view":
+        print("LOCAL_PROJECT_VIEW_UNAVAILABLE", file=sys.stderr)
     elif action == "local-project":
         print("LOCAL_PROJECT_UNAVAILABLE", file=sys.stderr)
     elif action == "synthetic-project-verdict-readback":
@@ -284,6 +290,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "local-project-view":
+    from distillflow import foreground_project_reopen as selected
+    expected = "distillflow/foreground_project_reopen.py"
     args = sys.argv[3:]
 elif action == "local-project":
     from distillflow import local_project as selected
@@ -400,6 +410,8 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
+if action == "local-project-view":
+    raise SystemExit(selected.candidate_main(args))
 if action == "local-project":
     raise SystemExit(selected.main(args))
 if action == "synthetic-project-verdict-readback":
@@ -1260,6 +1272,25 @@ def main(argv=None):
         return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
         return _synthetic_project_verdict_readback_launch(raw)
+    if raw[:1] == ["local-project-view"]:
+        if raw == ["local-project-view", "--help"]:
+            print("local-project-view <project UUID>: request an independently approved Windows metadata view")
+            return 0
+        try:
+            if (os.name != "nt" or sys.version_info < (3, 11)
+                    or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+                raise ValueError("isolated Windows process required")
+            root = Path(__file__).resolve().parent.parent
+            previous = sys.argv
+            try:
+                sys.argv = [str(root / "preview" / "launch.py"), str(root), *raw]
+                exec(compile(_BOOTSTRAP, "<installed foreground project source check>", "exec"), {})
+            finally:
+                sys.argv = previous
+        except (OSError, ValueError, KeyboardInterrupt):
+            print("LOCAL_PROJECT_VIEW_UNAVAILABLE", file=sys.stderr)
+            return 2
+        return 2
     if raw[:1] == ["local-project"]:
         if raw == ["local-project", "--help"]:
             print("local-project {create,close,reopen}: use only with a trusted Windows coordinator")
@@ -1423,6 +1454,8 @@ def main(argv=None):
     associated.add_argument("--occurrence-id", required=True, type=_pin)
     associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
     associated.add_argument("--stdin", action="store_true", required=True)
+    verbs.add_parser("local-project-view", allow_abbrev=False,
+                     help="request one independently approved Windows project metadata view")
     verbs.add_parser("local-project", allow_abbrev=False,
                      help="metadata-only Windows project lifecycle via an approved local coordinator")
     verbs.add_parser("fixture-occurrence-review", allow_abbrev=False,

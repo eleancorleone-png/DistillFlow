@@ -599,3 +599,29 @@ pending effect blocks all access to that project. If the trusted coordinator
 committed a clean close but its final receipt was not confirmed, the ordinary
 client still reports HOLD. The only confirmation path is a newly authorized,
 read-only reopen of the proven closed project; it does not replay the close.
+
+
+### Foreground project metadata request (Windows; preconfigured roles only)
+
+From a previously verified ordinary installation:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-project-view <project-uuid>
+```
+
+The separate trusted operator starts `tools/foreground_project_coordinator.py
+--root <already-approved-private-root>` from the **existing protected trusted
+code copy**, with `-I -B -S` and the actual trusted Windows console. Never run
+that trusted entry from the ordinary installation or a folder the ordinary
+principal can write. It requires an existing independently protected 64-bit
+HKLM binding for the exact distinct role identities, local endpoint and
+protected root object. Nothing here creates a profile, account, permissions or
+service. Without that binding, both sides fail closed.
+
+The trusted console displays the exact live UUID, observed ordinary principal
+and read-only scope, and accepts only an explicit current decision. No lookup
+occurs before consent. The original connection receives only ID, name and
+revision if still live and bound to the same roles. A failed or uncertain
+request does not replay. The new entry does not prove client binary provenance,
+trust against compromise of the same ordinary account/session, or actual lab
+provisioning. The 101 coordinator entry is unchanged.
