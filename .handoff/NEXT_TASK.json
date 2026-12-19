@@ -395,7 +395,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
+    "status": "INDEPENDENTLY_REVIEWED_OBSERVATION_ONLY_VERSION_ROLLBACK",
+    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "product_branch": "work/w13-shadow-observation-version-rollback-096",
+    "execution_prompt": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/execution-prompt.md",
+    "scope": "Scoped W13 shadow-observation version selection and explicit rollback, existing synthetic W02 CAS and 040 source comparison only.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -409,7 +418,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
+    "status": "INDEPENDENTLY_REVIEWED_OBSERVATION_ONLY_VERSION_ROLLBACK",
+    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "product_branch": "work/w13-shadow-observation-version-rollback-096",
+    "execution_prompt": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/execution-prompt.md",
+    "scope": "Scoped W13 shadow-observation version selection and explicit rollback, existing synthetic W02 CAS and 040 source comparison only.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
