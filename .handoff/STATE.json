@@ -1245,7 +1245,13 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097",
+    "status": "READ_ONLY_ADMISSION_SCOPE_WAITING_FOR_RESOURCE_IDENTIFICATION",
+    "execution_prompt": "checkpoints/DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097/execution-prompt.md",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",

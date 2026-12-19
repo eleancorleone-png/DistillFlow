@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_READ_ONLY_ADMISSION_ONLY",
+  "prior_archive": "359a568c0f6ee26d51c980666a7103ad00319c4b",
+  "fact_base": "0b7f2b9448b79fcb1f1398fa9aa16be5d4438169",
+  "drafter_role": "096 terminal A",
+  "reviewer_role": "independent cold C",
+  "verified_existing_protected_sender": false,
+  "verified_independent_raw_custody": false,
+  "absence_proven": false,
+  "live_authorized": false,
+  "package_change": false,
+  "formal_acceptance_delta": 0
+}

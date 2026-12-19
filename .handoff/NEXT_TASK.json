@@ -405,7 +405,13 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097",
+    "status": "READ_ONLY_ADMISSION_SCOPE_WAITING_FOR_RESOURCE_IDENTIFICATION",
+    "execution_prompt": "checkpoints/DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097/execution-prompt.md",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
