@@ -194,33 +194,63 @@ def _assemble_reference(packet, original, reference_expected):
     return result
 
 
-def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root,
-                            *, emit_capsule=False):
-    """Build the same bounded 060 packet for the CLI, preview or explicit handoff."""
-    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, reference_expected)):
-        raise ValueError("independent SHA-256 values required")
-    # Stage the task first. The reference path is not even examined until W06
-    # yields a complete, independently emit-able 056 request.
+def _selected_reference_task(value, expected, installed_root):
     task = _selected_path(value, installed_root)
     task_stat = task.lstat()
     raw = _read_stable(task, _MAX_INPUT, before=task_stat)
-    packet = _prepare_reference_task(raw, expected)
-    if packet["status"] != "UNSENT":
-        return packet
+    return task, task_stat, raw, _prepare_reference_task(raw, expected)
 
+
+def _read_distinct_reference(task, task_stat, reference_value, installed_root):
     reference = _selected_path(reference_value, installed_root)
     reference_stat = reference.lstat()
     # Path handles Windows case-folding; identity also covers aliases whose
     # spellings differ but are backed by the same selected file.
     if task == reference or os.path.samestat(task_stat, reference_stat):
         raise ValueError("task and reference must be different files")
-    original = _read_stable(reference, _MAX_REFERENCE, before=reference_stat)
+    return _read_stable(reference, _MAX_REFERENCE, before=reference_stat)
+
+
+def _prepare_with_reference(value, expected, reference_value, reference_expected, installed_root,
+                            *, emit_capsule=False):
+    """Build the same bounded 060 packet for the CLI, preview or explicit handoff."""
+    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, reference_expected)):
+        raise ValueError("independent SHA-256 values required")
+    # Do not examine the reference path until W06 yields a complete request.
+    task, task_stat, raw, packet = _selected_reference_task(value, expected, installed_root)
+    if packet["status"] != "UNSENT":
+        return packet
+
+    original = _read_distinct_reference(task, task_stat, reference_value, installed_root)
     result = _assemble_reference(packet, original, reference_expected)
     if emit_capsule:
         return dict(schema=_REFERENCE_DRAFT_SCHEMA,
                     task_b64=base64.b64encode(raw).decode("ascii"),
                     reference_b64=result["reference_only"]["original_b64"])
     return result
+
+
+def _prepare_with_mismatch_verdict(value, expected, verdict_value, verdict_expected, installed_root):
+    """Carry only an explicit mismatch bound to the freshly prepared W06 request."""
+    if not all(type(pin) is str and _HEX.fullmatch(pin) for pin in (expected, verdict_expected)):
+        raise ValueError("independent SHA-256 values required")
+    task, task_stat, _, packet = _selected_reference_task(value, expected, installed_root)
+    if packet["status"] != "UNSENT":
+        return packet
+
+    original = _read_distinct_reference(task, task_stat, verdict_value, installed_root)
+    if not hmac.compare_digest(digest(original), verdict_expected):
+        raise ValueError("selected verdict bytes did not match")
+    # The shared 082 parser only validates bytes. It does not reopen role files
+    # or reevaluate the proposal; the local import avoids a module import cycle.
+    from .selected_integer_review import _validate_bound_verdict_bytes
+    record, status = _validate_bound_verdict_bytes(original)
+    binding = record["binding"]
+    if (status != "CANDIDATE_MISMATCH"
+            or binding["task_source_sha256"] != packet["selected_sha256"]
+            or binding["task_request_sha256"] != packet["instruction_request"]["sha256"]):
+        raise ValueError("mismatch verdict is not bound to the selected task")
+    return _assemble_reference(packet, original, verdict_expected)
 
 
 def _unique_draft_object(pairs):
@@ -321,8 +351,12 @@ def main(argv, *, installed_root):
         receive_reference = len(argv) == 8 and tuple(argv[::2]) == _REFERENCE_DRAFT_OPTIONS
         receive_draft = len(argv) == 4 and argv[::2] == [
             "--draft-capsule", "--draft-capsule-sha256"]
+        mismatch_verdict = len(argv) == 8 and argv[::2] == [
+            "--file", "--sha256", "--mismatch-verdict", "--mismatch-verdict-sha256"]
         args = argv[:4] if retain or reference else argv
-        if receive_reference:
+        if mismatch_verdict:
+            result = _prepare_with_mismatch_verdict(*argv[1::2], installed_root)
+        elif receive_reference:
             result = _receive_reference_draft(*argv[1::2], installed_root)
         elif receive_draft:
             _, _, result = _load_draft(_read_pinned(argv[1], argv[3], installed_root, _MAX_DRAFT))
@@ -348,7 +382,7 @@ def main(argv, *, installed_root):
             limit, ending = _MAX_DRAFT, 2
         else:
             limit = _MAX_PACKET
-            ending = len(os.linesep) if reference or receive_reference else 1
+            ending = len(os.linesep) if reference or receive_reference or mismatch_verdict else 1
         if len(wire) + ending > limit:
             raise ValueError("machine packet limit")
     except (OSError, ValueError, TypeError, RecursionError, KeyboardInterrupt):

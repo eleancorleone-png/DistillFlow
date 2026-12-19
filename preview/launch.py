@@ -27,6 +27,9 @@ root = Path(sys.argv[1])
 action = sys.argv[2]
 bound_integer = action == "integer-data-review" and sys.argv[3:4] in (
     ["--binding-preview"], ["--bound-evaluate"])
+mismatch_verdict = (action == "task-intent-prepare" and len(sys.argv[3:]) == 8
+                    and sys.argv[3::2] == [
+                        "--file", "--sha256", "--mismatch-verdict", "--mismatch-verdict-sha256"])
 launcher = "preview/launch.py"
 package = "distillflow"
 init = "distillflow/__init__.py"
@@ -94,6 +97,10 @@ def verify_source():
     if action == "task-intent-prepare" and sys.argv[3:] == ["--stdin"]:
         modules.update(("distillflow/selected_task_intent.py", "distillflow/intent.py",
                         "distillflow/state.py"))
+    if mismatch_verdict:
+        modules.update(("distillflow/selected_task_intent.py", "distillflow/selected_integer_review.py",
+                        "distillflow/pure_integer_data.py", task_result,
+                        "distillflow/intent.py", "distillflow/state.py"))
     if action == "task-bound-verdict-readback":
         modules.update(("distillflow/selected_integer_review.py", "distillflow/selected_task_intent.py",
                         "distillflow/pure_integer_data.py", task_result))
@@ -137,7 +144,7 @@ try:
     if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback") + fixture_actions:
         raise ValueError("unknown offline action")
     verify_source()
-    if bound_integer or action == "task-bound-verdict-readback":
+    if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
         import os
         if os.name == "nt":
             helper_spec = spec_from_file_location("_df_task_bound_integer_verified", root / launcher)
@@ -952,7 +959,11 @@ def _selected_input_launch(raw):
             "--draft-capsule", "--draft-capsule-sha256"]
             and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
             and re.fullmatch("[0-9a-f]{64}", raw[4]))
-        valid_count = len(raw) == 5 or reference or (
+        mismatch_verdict = (intent and len(raw) == 9 and raw[1::2] == [
+            "--file", "--sha256", "--mismatch-verdict", "--mismatch-verdict-sha256"]
+            and bool(raw[6]) and "\0" not in raw[6] and Path(raw[6]).is_absolute()
+            and re.fullmatch("[0-9a-f]{64}", raw[8]))
+        valid_count = len(raw) == 5 or reference or mismatch_verdict or (
             len(raw) == 6 and intent and raw[5] == "--retain-draft")
         local_input = (valid_count and raw[1:5:2] == ["--file", "--sha256"]
                        and bool(raw[2]) and "\0" not in raw[2] and Path(raw[2]).is_absolute()
@@ -1191,7 +1202,8 @@ def main(argv=None):
         return _reference_launch(raw)
     if raw == ["task-intent-prepare", "--stdin"]:
         return _task_pipe_launch(raw)
-    if raw and raw[0] in ("handoff-continue-prepare", "task-intent-prepare"):
+    if (raw and raw[0] in ("handoff-continue-prepare", "task-intent-prepare")
+            and raw != ["task-intent-prepare", "--help"]):
         return _selected_input_launch(raw)
     if raw and raw[0] in ("task-intent-review", "integer-data-review") and raw[1:] != ["--help"]:
         return _task_intent_review_launch(raw)
@@ -1347,6 +1359,13 @@ def main(argv=None):
                         help="optionally include one separately pinned inert local reference in stdout")
     intent.add_argument("--reference-sha256", type=_pin,
                         help="required with --reference-file; Base64 is not encryption")
+    intent.add_argument("--mismatch-verdict", type=_absolute_path,
+                        help="optionally include one pinned mismatch bound to this exact task "
+                             "and W06 request as inert reference_only")
+    intent.add_argument("--mismatch-verdict-sha256", type=_pin,
+                        help="required with --mismatch-verdict; use this exact option order: "
+                             "--file ABS --sha256 PIN --mismatch-verdict ABS "
+                             "--mismatch-verdict-sha256 PIN")
     intent.add_argument("--retain-draft", action="store_true",
                         help="opt in to stdout with full original text; Base64 is not encryption. "
                              "Capture raw bytes only in a trusted separate local location, never logs, "

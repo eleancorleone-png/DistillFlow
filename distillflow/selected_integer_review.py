@@ -341,6 +341,19 @@ def _validate_proposal_verdict(record, *, bound=False):
     return status
 
 
+def _validate_bound_verdict_bytes(raw):
+    """Verify exact retained 078 bytes without consulting paths, roles or state."""
+    record = json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=_object,
+                        parse_int=_decimal, parse_float=_non_integer,
+                        parse_constant=_non_integer)
+    if canonical(record) + b"\n" != raw:
+        raise ValueError("not canonical 078 verdict bytes")
+    status = _validate_proposal_verdict(record, bound=True)
+    if record["profile_sha256"] != digest(canonical(integer._PROFILE)):
+        raise ValueError("not the retained proposal profile")
+    return record, status
+
+
 def main_readback(argv, *, installed_root):
     """Read exact retained 078 bytes; their history, source and scope stay unverified."""
     try:
@@ -348,14 +361,7 @@ def main_readback(argv, *, installed_root):
             raise ValueError("select one retained verdict and its independent SHA-256")
         args = dict(zip(argv[::2], argv[1::2]))
         raw = _read_pinned(args["--file"], args["--expected-sha256"], installed_root, _MAX_RESULT)
-        record = json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=_object,
-                            parse_int=_decimal, parse_float=_non_integer,
-                            parse_constant=_non_integer)
-        if canonical(record) + b"\n" != raw:
-            raise ValueError("not canonical 078 verdict bytes")
-        status = _validate_proposal_verdict(record, bound=True)
-        if record["profile_sha256"] != digest(canonical(integer._PROFILE)):
-            raise ValueError("not the retained proposal profile")
+        _, status = _validate_bound_verdict_bytes(raw)
     except (OSError, ValueError, TypeError, OverflowError, RecursionError, MemoryError, KeyboardInterrupt):
         print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
         return 2

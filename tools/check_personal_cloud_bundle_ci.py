@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.77.0"
+LABEL = "distillflow-personal-cloud@0.78.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -334,6 +334,36 @@ def linux_proof(root):
              and result_091["platform"] == "linux" and result_091["formal_acceptance"] is False
              and archive_087.read_bytes() == raw_087, "installed Linux 091 draft resume failed")
         print(tested_091.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w11-w13-installed-bound-mismatch-continuation-092":
+        archive_091 = Path(os.environ["RUNNER_TEMP"]) / "df-historical-bound-mismatch-091.zip"
+        pin_091 = "11e85126970f0d2844f42d9b68e815f31be788365146e242420a55ed04bd977e"
+        raw_091 = archive_091.read_bytes()
+        need(len(raw_091) == 1083885 and sha256(raw_091).hexdigest() == pin_091,
+             "092 historical contrast archive differs")
+        old_workspace = root / "private-workspace-091"
+        old_workspace.mkdir(mode=0o700)
+        installer.consent_workspace(old_workspace, initialize=True)
+        old_receipt = installer.install(old_workspace, raw_091, pin_091)
+        old_label = "distillflow-personal-cloud@0.77.0"
+        need(old_receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED"
+             and old_receipt["workspace_relative_path"] == old_label and old_receipt["sha256"] == pin_091,
+             "092 historical contrast installation receipt differs")
+        try:
+            tested_092 = run_python(TOOLS / "check_personal_cloud_bound_mismatch_continuation_092.py",
+                                    (installed, old_workspace / old_label, root), cwd=cwd,
+                                    isolated=True, capture=True, timeout=230)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"092 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
+        result_092 = json.loads(tested_092.stdout)
+        continuation_sha = result_092.get("continuation_sha256", "")
+        need(not tested_092.stderr and result_092["status"] == "INSTALLED_BOUND_MISMATCH_CONTINUATION_092_PASS"
+             and result_092["platform"] == "linux" and result_092["formal_acceptance"] is False
+             and re.fullmatch(r"[a-f0-9]{64}", continuation_sha)
+             and archive_091.read_bytes() == raw_091, "installed Linux 092 mismatch continuation failed")
+        print(tested_092.stdout, end="")
+        if "GITHUB_OUTPUT" in os.environ:
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
+                output.write("continuation_092_sha256=" + continuation_sha + "\n")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",
