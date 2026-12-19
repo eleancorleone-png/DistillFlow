@@ -1,0 +1,12 @@
+{
+  "task_id": "DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108",
+  "status": "PASS_AFTER_REVISION",
+  "scope": "Owner-approved one append-only UNSENT revision in one ordinary private offline workspace pilot; same explicit bound confirmation, old original unchanged, versioned readback and no external effect.",
+  "must_keep": [
+    "Raw 107 review pin lacks project identity; current same-operation confirmation binds verified root, UUID, original envelope SHA, external revised SHA and canonical 107 review SHA.",
+    "Exactly one native no-replace current-owner private revision leaf; no mutable head and no silent fallback on any anomalous existing revision or pending state.",
+    "Read and use the same verified revised bytes; preserve legacy 106/107/063 contracts; local only, no independent provenance or new protected authorization.",
+    "Known-cause bounded corrective CI may use fresh hosted synthetic fixtures; do not replay unknown write or expand scope."
+  ],
+  "formal_acceptance_delta": 0
+}
