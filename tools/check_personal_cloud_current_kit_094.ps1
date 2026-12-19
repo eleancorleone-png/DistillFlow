@@ -150,7 +150,7 @@ try {
     $launchRecord = ConvertTo-Json -InputObject $witnessArgs -Compress
     if (!$launchRecord -or $launchRecord.Length -gt 8192) { throw 'W14_094_LAUNCH_RECORD_BOUND' }
     $start.Environment['DF094_WITNESS_ARGV'] = $launchRecord
-    $bootstrap = 'import json, os, runpy, sys; a = json.loads(os.environ.pop("DF094_WITNESS_ARGV")); p = a[0]; os.mkdir(p); os.chdir(p); sys.argv = a[1:]; runpy.run_path(sys.argv[0], run_name="__main__")'
+    $bootstrap = 'import json, os, runpy, sys; a = json.loads(os.environ.pop("DF094_WITNESS_ARGV")); p = a[0]; os.mkdir(p); os.chdir(p); sys.argv = a[1:]; print("DF094_PROGRESS_BOOT", file=sys.stderr, flush=True); runpy.run_path(sys.argv[0], run_name="__main__")'
     if (($python.FullName.Length + $bootstrap.Length + 32) -gt 900) { throw 'W14_094_LAUNCH_COMMAND_BOUND' }
     foreach ($argument in @('-I', '-B', '-S', '-c', $bootstrap)) {
         $start.ArgumentList.Add($argument)
@@ -173,11 +173,19 @@ try {
     $reason = $stderr.GetAwaiter().GetResult().Trim()
     if ($child.ExitCode -ne 0) {
         $phase = 'credentialed-child-exit-' + [string]$child.ExitCode
-        if ($reason -cmatch '\AW14_094_KIT_SELECTED_VERDICT_HOLD:[A-Z0-9_]{1,64}\z') {
-            $phase = $reason
-        } elseif ($reason -match '(?m)^(TypeError|AttributeError|NameError|ModuleNotFoundError|ImportError|PermissionError|FileNotFoundError|OSError|KeyError|ValueError|RuntimeError|AssertionError|OverflowError|UnicodeEncodeError|UnicodeDecodeError|SyntaxError|TimeoutExpired):') {
-            $phase += '-' + $Matches[1]
+        $safeProgress = @('DF094_PROGRESS_BOOT', 'DF094_PROGRESS_MAIN', 'DF094_PROGRESS_IDENTITY',
+                          'DF094_PROGRESS_INSTALL', 'DF094_PROGRESS_DOCTOR', 'DF094_PROGRESS_DRAFT',
+                          'DF094_PROGRESS_EVALUATE', 'DF094_PROGRESS_READBACK', 'DF094_PROGRESS_REPORT')
+        $lines = @($reason -split '\r?\n')
+        $hold = @($lines | Where-Object { $_ -cmatch '\AW14_094_KIT_SELECTED_VERDICT_HOLD:[A-Z0-9_]{1,64}\z' })
+        $seenProgress = @($lines | Where-Object { $_ -cin $safeProgress })
+        if ($hold.Count -eq 1) {
+            $phase = $hold[0]
+        } elseif ($reason -match '(?m)^(TypeError|AttributeError|NameError|ModuleNotFoundError|ImportError|PermissionError|FileNotFoundError|OSError|KeyError|ValueError|RuntimeError|AssertionError|OverflowError|UnicodeEncodeError|UnicodeDecodeError|SyntaxError|TimeoutExpired|KeyboardInterrupt|Fatal Python error):') {
+            $phase += '-' + $Matches[1].Replace(' ', '_')
         }
+        if ($seenProgress.Count) { $phase += '-' + $seenProgress[-1] }
+        $phase += '-out' + [string]$report.Length + '-err' + [string]$reason.Length
         throw 'W14_094_CHILD_NOT_VERIFIED'
     }
     if ($report.Length -gt 4096 -or $report -cnotmatch '\AW14_094_KIT_SELECTED_VERDICT_PASS \{[A-Za-z0-9_",:{}.-]+\}\z') {

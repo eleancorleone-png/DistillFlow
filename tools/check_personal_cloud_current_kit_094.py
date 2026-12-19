@@ -36,6 +36,11 @@ def need(value, code):
         raise Hold(code)
 
 
+def progress(name):
+    if os.name == "nt":
+        print("DF094_PROGRESS_" + name, file=sys.stderr, flush=True)
+
+
 def digest(raw):
     return sha256(raw).hexdigest()
 
@@ -167,6 +172,7 @@ def run(args):
     consumer_paths = (root, archive, python.resolve(strict=True), Path(__file__).resolve(strict=True))
     need(all(path != anchor and anchor not in path.parents for anchor in anchors for path in consumer_paths),
          "CONSUMER_UNDER_PRODUCER_ANCHOR")
+    progress("IDENTITY")
     platform = identity(args)
     absent(anchors + probes)
     with archive.open("rb") as stream:
@@ -217,6 +223,7 @@ def run(args):
     installer, bundle = stage / NAMES[1], stage / NAMES[2]
     def installer_run(*words):
         return checked(invoke(installer, *words, install_env=True), 0, "INSTALLER")
+    progress("INSTALL")
     verify = installer_run("verify", bundle, "--sha256", INNER)
     package = verify["package"]
     need(verify["status"] == "VERIFIED_NOT_INSTALLED" and package["id"] + "@" + package["version"] == LABEL
@@ -241,6 +248,7 @@ def run(args):
 
     def product(*words):
         return invoke(launch, *words)
+    progress("DOCTOR")
     doctor = {"status": "INSTALLED_SOURCE_CONSISTENT", "scope": "INSTALLED_SOURCE_RECORD_ONLY"}
     need(checked(product("doctor"), 0, "DOCTOR") == doctor, "DOCTOR_SCOPE")
 
@@ -252,6 +260,7 @@ def run(args):
     baseline = write_new(originals / "baseline.txt", b"def level(n):\n    return n - 7\n")
     proposal = write_new(originals / "proposal.json", wire({"before": "n - 7", "after": "n + 6"}))
     capsule_path = saved / "current.capsule"
+    progress("DRAFT")
     cap, cap_pin = capture(product("task-intent-prepare", "--file", task,
                                    "--sha256", digest(task_raw), "--retain-draft"), 0, capsule_path, "DRAFT")
     need(cap == dict(schema="DF-LOCAL-DRAFT/1", source_b64=base64.b64encode(task_raw).decode("ascii"),
@@ -263,6 +272,7 @@ def run(args):
     def observation(actual, expected):
         return dict(actual=actual, status="matched" if actual == expected else "mismatch")
 
+    progress("EVALUATE")
     verdicts = {}
     for name, code, expected in (("match", 0, 4), ("mismatch", 3, 5)):
         rule = dict(schema="DF-INTEGER-REVIEW/1", target="level", signature=["n"],
@@ -312,6 +322,7 @@ def run(args):
     # Remove the draft from its original path too. Reader receives only result path and pin.
     capsule_path.rename(moved / capsule_path.name)
     need(not capsule_path.exists(), "CAPSULE_MOVED_BEFORE_READBACK")
+    progress("READBACK")
     before_readback = snapshot(cwd)
     for path, code, raw_verdict, retained_pin, _ in verdicts.values():
         words = ("task-bound-verdict-readback", "--file", path, "--expected-sha256")
@@ -351,6 +362,7 @@ def main():
     for key in ("absent-anchor", "absent-probe"):
         parser.add_argument("--" + key, action="append", type=Path, default=[])
     parser.add_argument("--expected-windows-sid")
+    progress("MAIN")
     args = parser.parse_args()
     try:
         summary = run(args)
@@ -361,6 +373,7 @@ def main():
         # No paths, raw task bytes, raw stdout, credentials, or process command lines.
         print("W14_094_KIT_SELECTED_VERDICT_HOLD:" + "CONSUMER_INPUT_OR_PROCESS", file=sys.stderr)
         return 2
+    progress("REPORT")
     print(MARK + " " + wire(summary).decode("ascii"))
     return 0
 
