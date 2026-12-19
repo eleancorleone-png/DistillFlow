@@ -1,0 +1,98 @@
+{
+  "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
+  "status": "PASS_CLEAN_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+  "product_commit": "014cc7618c8323cf9e726f5851bbbfc2f8c7e9f5",
+  "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
+  "source_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+  "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
+  "last_packaged_product_version": "0.79.0",
+  "scope": "One synthetic hosted Windows project, trusted planned broker exit, distinct new trusted process and fresh ordinary candidate under current explicit approval. No deployment or packaging.",
+  "receipt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": "2df92ef3e62cc3e3cced8ed9f34bfe1a0a20321a",
+  "tree": "a651737f67f0e7077c3b834967d03f8c428cfb02",
+  "source_and_witness_blobs": {
+    "distillflow/protected_project_reopen.py": "27a96c8dde865f4dcac80518db9023f197db8fb3",
+    "distillflow/state.py": "60e0f0fcd8d6479e5f4165431df5184908a787d0",
+    "tools/check_protected_clean_shutdown_099.ps1": "a464eb5ca228033d1906ce26d880ad47995c0962",
+    "tools/check_protected_clean_shutdown_099.py": "9b6c7d8fd63e9899abdd0b33050315566c7ab11f",
+    ".github/workflows/v1-cloud-integration.yml": "84958f789b2a5bd27ded2c2012410a474134a000"
+  },
+  "ci": {
+    "run": 50452365262,
+    "windows": {
+      "job": 155673173560,
+      "passed": 738,
+      "skipped": 0,
+      "native": {
+        "kind": "report",
+        "status": "PASS_CLEAN_SYNTHETIC_NATIVE",
+        "cold_reopen_revision": 1,
+        "protected_db_head_access_denied": true,
+        "clean_checkpoint_observed_and_consumed": true,
+        "old_ticket_denied": true,
+        "older_authentic_db_denied": true,
+        "pending_unknown_unmodified": true,
+        "shutdown_while_leased_denied": true,
+        "broker_sid_enforced_in_both_processes": true,
+        "non_planned_crash_recovery": false,
+        "formal_acceptance": false,
+        "distinct_verified_broker_processes": true,
+        "native_rival_before_and_after": true,
+        "clean_shutdown_old_broker_exited": true,
+        "fresh_ordinary_candidate_process": true
+      }
+    },
+    "linux": {
+      "job": 155673173436,
+      "passed": 577,
+      "skipped": 161,
+      "native_windows_not_applicable": true
+    },
+    "packaging_and_relay_skipped": 3
+  },
+  "independent_A": {
+    "receipt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/independent-review.json",
+    "scores_ordered": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "clause_B_triggered": false
+  },
+  "acceptance": {
+    "prior_broker_actually_exited": true,
+    "reopen_revision": 1,
+    "separate_trusted_process_and_ordinary_principal": true,
+    "actual_live_rival_denied": true,
+    "one_use_protected_checkpoint": true,
+    "not_importing_old_grants": true,
+    "actual_fault_injection_after_sql_revision": 2,
+    "pending_and_replay_no_effect": true,
+    "old_DB_test": "Authentic closed rev0 presented after B admitted rev1; unchanged independently protected current head; refused without effect."
+  },
+  "limits": [
+    "Controlled test relay and two broker processes, not an installed UI or production transport.",
+    "Actual old DB substitution check executed after B independently admitted the current closed project, not a separate old-DB-at-B-start run.",
+    "No actual ACK loss, kill, power loss, non-planned restart, cross-host or rollback of the entire protected control domain. No real-model independent custody or formal acceptance."
+  ],
+  "preserved": {
+    "models_used": 0,
+    "cash_spent_cny": 0,
+    "original_machine": false,
+    "package_published": false,
+    "round_090": "UNKNOWN_HOLD_NO_REPLAY",
+    "round_097": "HOLD_NO_QUALIFIED_EXISTING_INDEPENDENT_DEPLOYMENT",
+    "formal_W07_W11_U_E_Stage7": "UNCHANGED"
+  }
+}

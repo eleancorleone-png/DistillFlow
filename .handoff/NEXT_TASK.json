@@ -4,16 +4,16 @@
   "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
   "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
-    "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
-    "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
-    "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
-    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
-    "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
+    "status": "PASS_CLEAN_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+    "product_commit": "014cc7618c8323cf9e726f5851bbbfc2f8c7e9f5",
+    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
+    "source_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
     "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
     "last_packaged_product_version": "0.79.0",
-    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
+    "scope": "One synthetic hosted Windows project, trusted planned broker exit, distinct new trusted process and fresh ordinary candidate under current explicit approval. No deployment or packaging.",
+    "receipt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -22,9 +22,9 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
@@ -180,16 +180,16 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
-    "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
-    "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
-    "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
-    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
-    "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
+    "status": "PASS_CLEAN_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+    "product_commit": "014cc7618c8323cf9e726f5851bbbfc2f8c7e9f5",
+    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
+    "source_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
     "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
     "last_packaged_product_version": "0.79.0",
-    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
+    "scope": "One synthetic hosted Windows project, trusted planned broker exit, distinct new trusted process and fresh ordinary candidate under current explicit approval. No deployment or packaging.",
+    "receipt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -395,16 +395,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
-    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLEAN_SHUTDOWN_PROTOTYPE",
-    "product_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
-    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
-    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/execution-prompt.md",
-    "scope": "Cloud Windows single synthetic project, clean protected broker shutdown, independent protected checkpoint, new broker and fresh explicit approval. No production authority.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -418,16 +409,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
-    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLEAN_SHUTDOWN_PROTOTYPE",
-    "product_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
-    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
-    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/execution-prompt.md",
-    "scope": "Cloud Windows single synthetic project, clean protected broker shutdown, independent protected checkpoint, new broker and fresh explicit approval. No production authority.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2287,5 +2269,22 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
+  },
+  "historical_current_before_protected_clean_shutdown_reopen_099": {
+    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+    "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+    "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
+    "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+    "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
+    "last_packaged_product_version": "0.79.0",
+    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
   }
 }
