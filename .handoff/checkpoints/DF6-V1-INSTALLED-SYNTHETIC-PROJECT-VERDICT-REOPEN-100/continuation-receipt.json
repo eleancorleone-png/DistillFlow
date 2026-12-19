@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-V1-INSTALLED-SYNTHETIC-PROJECT-VERDICT-REOPEN-100",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_OWNER_SCOPE_APPROVED",
+  "source_archive": "de096f9ff496d3902d7a994f6fef4d32e06118da",
+  "facts": "fdb62ff970aea255678284b81950a2aa88da9d80",
+  "product_base": "014cc7618c8323cf9e726f5851bbbfc2f8c7e9f5",
+  "branch": "work/v1-installed-synthetic-project-verdict-reopen-100",
+  "owner_scope": "14:15:16 UTC+08 approval of installed single cloud synthetic trial; one fixed result association only.",
+  "drafter_role": "099 terminal Clause A reviewer",
+  "reviewer_role": "new independent cold Clause C reviewer",
+  "requirements": [
+    "Actual installed front door and actual current verdict bytes tied to one project, not two independent old tests.",
+    "Trusted occurrence-bound result provenance and separate protected project write path.",
+    "Explicit hold if no safe narrow binding or new broader grants would be required."
+  ],
+  "formal_acceptance_delta": 0
+}
