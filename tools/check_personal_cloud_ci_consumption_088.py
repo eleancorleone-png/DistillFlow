@@ -18,6 +18,14 @@ ANCHOR = OWN.parent.parent
 STATE = ANCHOR / "consumption-088"
 GROUPS = {"race": "a", "interruption": "b"}
 prior = None
+phase = "launch"
+
+
+class ChildHold(Exception):
+    def __init__(self, row, scenario, mode, milestone):
+        self.detail = dict(pid=row["pid"], reason=row["reason"], winerror=row.get("winerror"),
+                           phase=row.get("phase"), scenario=scenario, mode=mode,
+                           expected_milestone=list(milestone))
 
 
 def emit(**result):
@@ -127,6 +135,8 @@ def elevated_runner(f):
 
 
 def worker(f, scenario, mode, pin):
+    global phase
+    phase = "worker-binding"
     with ExitStack() as stack:
         binding = context(f, stack)
         expected = record(binding, scenario)
@@ -142,6 +152,7 @@ def worker(f, scenario, mode, pin):
             emit(status="DENY_SPENT", pid=pid, native_error=None,
                  state=exact(f, scenario, "SPENT", expected, pin))
             return
+        phase = "worker-ready-gate"
         try:
             ready = exact(f, scenario, "READY", presented, pin)
         except prior.Reject as exc:
@@ -151,14 +162,17 @@ def worker(f, scenario, mode, pin):
                  state=exact(f, scenario, "READY", expected, pin))
             return
         prior.need(mode in ("race", "pause"), "UNEXPECTED_READY_ACCEPTANCE")
+        phase = "worker-barrier"
         emit(status="STAGED", pid=pid, state=ready)
         prior.need(sys.stdin.readline() == "GO\n", "BARRIER_RELEASE")
         move = prior.api(C.WinDLL("kernel32", use_last_error=True), "MoveFileExW",
                          W.BOOL, W.LPCWSTR, W.LPCWSTR, W.DWORD)
+        phase = "worker-native-move"
         # No REPLACE_EXISTING, COPY_ALLOWED, or DELAY_UNTIL_REBOOT.
         C.set_last_error(0)
         moved = bool(move(str(leaf(scenario, "READY")), str(leaf(scenario, "SPENT")), 0))
         native_error = 0 if moved else C.get_last_error()
+        phase = "worker-spent-readback"
         state = exact(f, scenario, "SPENT", expected, pin)
         if not moved:
             prior.need(native_error in (2, 80, 183) and mode == "race", "AMBIGUOUS_NATIVE_MOVE")
@@ -174,6 +188,7 @@ def worker(f, scenario, mode, pin):
 
 class Child:
     def __init__(self, stack, scenario, mode, pin):
+        self.scenario, self.mode = scenario, mode
         self.proc = subprocess.Popen(
             [sys.executable, "-I", "-B", "-S", str(OWN), "--worker", scenario,
              mode, str(pin[0]), str(pin[1])],
@@ -193,8 +208,11 @@ class Child:
         raw = self.rows.get(timeout=30)
         prior.need(raw is not None, "CHILD_EOF")
         row = json.loads(raw)
-        prior.need(row.get("marker") == MARKER and row.get("pid") == self.proc.pid
-                   and row.get("status") in expected, "CHILD_VERDICT")
+        prior.need(row.get("marker") == MARKER and row.get("pid") == self.proc.pid,
+                   "CHILD_IDENTITY")
+        if row.get("status") == "HOLD":
+            raise ChildHold(row, self.scenario, self.mode, expected)
+        prior.need(row.get("status") in expected, "CHILD_VERDICT")
         return row
 
     def release(self):
@@ -325,9 +343,13 @@ def main():
         else:
             raise ValueError("ARGUMENTS")
         return 0
+    except ChildHold as exc:
+        emit(status="HOLD", pid=os.getpid(), reason="CHILD_HOLD", child_hold=exc.detail)
+        return 2
     except Exception as exc:
         cause = str(exc) if prior is not None and isinstance(exc, prior.Reject) else type(exc).__name__
-        emit(status="HOLD", pid=os.getpid(), reason=cause, winerror=getattr(exc, "winerror", None))
+        emit(status="HOLD", pid=os.getpid(), reason=cause, phase=phase,
+             winerror=getattr(exc, "winerror", None))
         return 2
 
 

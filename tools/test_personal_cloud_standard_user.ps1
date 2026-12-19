@@ -125,6 +125,7 @@ $admissionParent = $null
 $consumptionParent = $null
 $consumptionRoot = $null
 $consumptionRootId = $null
+$consumptionCleanup = $null
 
 function Get-Consumption088Tree([string]$Path) {
     $item = Get-Item -LiteralPath $Path -Force
@@ -1063,14 +1064,43 @@ finally {
         catch { $cleanup.Add('temporary-account') }
     }
     if ($null -ne $consumptionRoot) {
+        $recordCleanupPhase = 'check-native-directory-identity'
+        $consumptionCleanup = [ordered]@{ status = 'NOT_REMOVED'; phase = $recordCleanupPhase }
         try {
-            if ((Get-Admission086Identity $consumptionRoot | ConvertTo-Json -Compress -AsArray) -cne
-                ($consumptionRootId | ConvertTo-Json -Compress -AsArray)) { throw 'Record directory identity drift.' }
-            $null = @(Get-Consumption088Tree $consumptionRoot)
+            # Compare the two native identity components, not ConvertTo-Json
+            # pipeline shapes (function-emitted arrays may remain nested).
+            $currentRecordId = Get-Admission086Identity $consumptionRoot
+            if ($currentRecordId.Count -ne 2 -or $consumptionRootId.Count -ne 2 -or
+                $currentRecordId[0] -ne $consumptionRootId[0] -or
+                $currentRecordId[1] -ne $consumptionRootId[1]) {
+                throw 'Record directory identity drift.'
+            }
+            $recordCleanupPhase = 'check-fixed-record-leaves'
+            foreach ($leaf in Get-ChildItem -LiteralPath $consumptionRoot -Force) {
+                if ($leaf.PSIsContainer -or ($leaf.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    $leaf.Name -cnotmatch '\A(?:race|interruption)\.(?:READY|SPENT)\z') {
+                    throw 'Unexpected consumption cleanup member.'
+                }
+            }
+            $recordCleanupPhase = 'delete-exact-record-directory'
             [IO.Directory]::Delete($consumptionRoot, $true)
+            $recordCleanupPhase = 'verify-record-directory-absent'
             if (Test-Path -LiteralPath $consumptionRoot) { throw 'Record directory remained.' }
+            $consumptionCleanup['status'] = 'EXACT_RECORD_DIRECTORY_REMOVED'
+            $consumptionCleanup['phase'] = 'complete'
             if ($null -ne $consumptionParent) { $consumptionParent['record_directory_removed'] = $true }
-        } catch { $cleanup.Add('temporary-consumption-088-directory') }
+        } catch {
+            $cleanup.Add('temporary-consumption-088-directory')
+            $cause = $_.Exception.GetBaseException()
+            $consumptionCleanup['phase'] = $recordCleanupPhase
+            $consumptionCleanup['exception'] = $cause.GetType().Name
+            $consumptionCleanup['hresult'] = $cause.HResult
+            if ($cause -is [ComponentModel.Win32Exception]) {
+                $consumptionCleanup['native_error'] = $cause.NativeErrorCode
+            } elseif (($cause.HResult -band 0xFFFF0000) -eq 0x80070000) {
+                $consumptionCleanup['native_error'] = $cause.HResult -band 0x0000FFFF
+            }
+        }
     }
     if ($fixtureCreated) {
         try {
@@ -1081,13 +1111,21 @@ finally {
             for ($i = 1; $i -le $attempts; $i++) {
                 try {
                     [IO.Directory]::Delete($root, $true)
+                    if ($null -ne $consumptionCleanup) {
+                        $consumptionCleanup['fixture_root_absent_after_cleanup'] = !(Test-Path -LiteralPath $root)
+                    }
                     break
                 } catch [IO.IOException] {
                     if ($i -eq $attempts) { throw }
                     Start-Sleep -Milliseconds 400
                 }
             }
-        } catch { $cleanup.Add('temporary-fixture-directory') }
+        } catch {
+            $cleanup.Add('temporary-fixture-directory')
+            if ($null -ne $consumptionCleanup) {
+                $consumptionCleanup['fixture_root_absent_after_cleanup'] = $false
+            }
+        }
     }
     [Array]::Clear($bytes, 0, $bytes.Length)
     $rng.Dispose()
@@ -1135,6 +1173,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     child_exit_code = $childExitCode
     admission_parent_086 = $admissionParent
     consumption_parent_088 = $consumptionParent
+    consumption_cleanup_088 = $consumptionCleanup
     child_receipt = $result
     setup_problem = $problem
     cleanup_failures = $cleanup.ToArray()
