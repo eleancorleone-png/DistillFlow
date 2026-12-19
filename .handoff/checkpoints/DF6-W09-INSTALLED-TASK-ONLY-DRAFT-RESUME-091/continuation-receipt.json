@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
+  "status": "INDEPENDENTLY_REVIEWED_EXACT_OFFLINE_TASK_DRAFT_RESUME",
+  "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+  "tool_branch": "work/w09-installed-task-only-draft-resume-091",
+  "execution_prompt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/execution-prompt.md",
+  "scope": "One explicit pinned task-only 058 capsule resumes matching native UNSENT stdout; no writes or authorization; 090 not retried.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "clause_C": "PASS_AFTER_REVISION",
+  "archive_090": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "w10_alternative": "deferred requires a real W03 authorized local content broker; no fixture substitution",
+  "findings": [
+    "058 already validates full canonical packet and owns source bytes",
+    "087 task-only review requires extra revision, not equivalent",
+    "Preserve canonical capsule existing compatibility and OS-native stdout"
+  ],
+  "formal_acceptance": false
+}
