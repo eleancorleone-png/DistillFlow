@@ -1,0 +1,13 @@
+{
+  "task_id": "DF6-W09-ONE-SYNTHETIC-MODEL-HANDOFF-114",
+  "kind": "independent_cold_clause_A",
+  "status": "HOLD_TERMINAL_CAPTURE_FAILED",
+  "clause_B_triggered": true,
+  "clause_B_disposition": "Static defect diagnosis recorded; no fix, rerun, or further publication/consumer authorized by this one-shot run.",
+  "head": "7b78ce9841bf5952e92a3c9247943d00b066ca87",
+  "run": 50555663833,
+  "job": 155994395525,
+  "raw_observation": "2026-12-19T23:48:27.5795748Z      | DF112_HOLD:ordinary-verify:RuntimeException:0x80131501:DF112_HOLD:OUTER_AND_INNER_PIN_BEFORE_STAGING_OR_TARGET:MANIFEST_INFORMATION_MATCH:UNCLASSIFIED:0",
+  "root_cause": "The workflow deliberately rebuilds the frozen outer kit using `c8ec97fb3548548e64733e0c0ef78e18a1836ae1` as kit tooling provenance. The ordinary consumer's inherited comparison instead requires that field to equal witness GITHUB_SHA `7b78ce9841bf5952e92a3c9247943d00b066ca87`. The verified domains were incorrectly conflated.",
+  "formal_acceptance_delta": 0
+}
