@@ -16,6 +16,7 @@ import secrets
 import socket
 import subprocess
 import sys
+from threading import RLock
 from time import monotonic
 
 from ._ollama import _unique, _invalid
@@ -475,6 +476,7 @@ _RESEARCH_ROUTES.update({f"POST /{name} HTTP/1.1".encode(): ("POST", "/" + name)
 
 
 _REVIEW_ROUTES = {k: v for k, v in _ROUTES.items() if v[1] in ("/", "/pair", "/stop")}
+_CI090_ROUTES = {**_REVIEW_ROUTES, b"POST /keep-090 HTTP/1.1": ("POST", "/keep-090")}
 _CI089_ROUTES = {**_REVIEW_ROUTES, b"POST /admit-089 HTTP/1.1": ("POST", "/admit-089")}
 
 
@@ -483,10 +485,10 @@ def _post_body_size(path):
 
 
 def _headers(raw, host, *, half=False, research=False, review=False,
-             complete_known_short=False, pinned_retention=False, ci089=False):
+             complete_known_short=False, pinned_retention=False, ci089=False, ci090=False):
     _need(sum((half, research, review)) <= 1 and (not pinned_retention or half)
-          and (not ci089 or review))
-    routes = (_CI089_ROUTES if ci089 else _PINNED_RETENTION_ROUTES if pinned_retention else _REVIEW_ROUTES if review
+          and (not (ci089 or ci090) or review) and not (ci089 and ci090))
+    routes = (_CI090_ROUTES if ci090 else _CI089_ROUTES if ci089 else _PINNED_RETENTION_ROUTES if pinned_retention else _REVIEW_ROUTES if review
               else _RESEARCH_ROUTES if research else _HALF_ROUTES if half else _ROUTES)
     lines = raw.split(b"\r\n")
     _need(1 < len(lines) <= 48 and lines[0] in routes)
@@ -516,7 +518,7 @@ def _headers(raw, host, *, half=False, research=False, review=False,
 
 
 def _receive(conn, host, deadline, *, half=False, research=False, review=False, pinned_retention=False,
-             ci089=False):
+             ci089=False, ci090=False):
     end = min(monotonic() + 3, deadline)
 
     def read(n):
@@ -532,7 +534,7 @@ def _receive(conn, host, deadline, *, half=False, research=False, review=False, 
         data.extend(read(8192 - len(data)))
     raw, _, body = bytes(data).partition(b"\r\n\r\n")
     method, path, length = _headers(raw, host, half=half, research=research, review=review,
-                                    complete_known_short=True, pinned_retention=pinned_retention, ci089=ci089)
+                                    complete_known_short=True, pinned_retention=pinned_retention, ci089=ci089, ci090=ci090)
     _need(len(body) <= length)
     while len(body) < length:
         body += read(length - len(body))
@@ -576,7 +578,8 @@ def _serve(listener, panel, deadline):
                                               half=panel.half, research=research,
                                               review=getattr(panel, "review", False),
                                               pinned_retention=getattr(panel, "pinned_retention", False),
-                                              ci089=getattr(panel, "ci089", False))
+                                              ci089=getattr(panel, "ci089", False),
+                                              ci090=getattr(panel, "ci090", False))
                 if panel.half:
                     html = panel.handle(method, path, body, peer=conn)
                 else:
@@ -695,11 +698,15 @@ def _integer_review_body(record, *, bound=False):
             '</tbody></table>' + "".join(summary))
 
 
-def _paired_review_page(body, nonce, *, ci089=False):
+def _paired_review_page(body, nonce, *, ci089=False, ci090=False):
     confirm = (('<p>仅预验，不保存也不暂存结果。</p>'
                 '<form method="post" action="/admit-089">'
                 f'<input type="hidden" name="nonce" value="{nonce}">'
                 '<button id="ci089-confirm" type="submit">确认预验留存</button></form>') if ci089 else '')
+    if ci090:
+        confirm = ('<p>仅保存本次固定合成结果。</p><form method="post" action="/keep-090">'
+                   f'<input type="hidden" name="nonce" value="{nonce}">'
+                   '<button id="ci090-keep" type="submit">确认保存结果</button></form>')
     return _page(body + confirm + '<form method="post" action="/stop">'
                  f'<input type="hidden" name="nonce" value="{nonce}">'
                  '<button id="stop" type="submit">停止</button></form>')
@@ -723,12 +730,13 @@ def _integer_review_panel(argv, installed_root, deadline):
         admission = None
         try:
             selected = argv[1:]
-            if argv[-1:] == ["--ci090-admission"]:
+            if argv[-1:] in (["--ci090-admission"], ["--ci090-result-keep"]):
                 from ._ci089_origin import Admission
 
                 selected = argv[1:-1]
                 helper = getattr(sys.modules["__main__"], "helper", None)
-                admission = Admission(helper, installed_root, selected)
+                admission = Admission(helper, installed_root, selected,
+                                      keep=argv[-1:] == ["--ci090-result-keep"])
             record = compare._bound_review([compare._BOUND_EVALUATE, *selected], installed_root)
             _need(record["status"] in ("CANDIDATE_MATCHED", "CANDIDATE_MISMATCH"))
             _need(len(compare.canonical(record)) + 1 <= compare._MAX_RESULT)
@@ -740,7 +748,7 @@ def _integer_review_panel(argv, installed_root, deadline):
         except BaseException:
             if admission is not None:
                 admission.close()
-            if argv[-1:] == ["--ci090-admission"]:
+            if argv[-1:] in (["--ci090-admission"], ["--ci090-result-keep"]):
                 # Only these exact bounded diagnostic reason codes may escape.
                 exc = sys.exception()
                 if type(exc).__module__ == "distillflow._ci089_origin" and str(exc) in {
@@ -795,7 +803,8 @@ def _selected_task_panel(argv, installed_root, deadline):
 def _prepared_review_panel(body, deadline, *, selected_task=False, admission=None, verified=None):
     # Check precisely the page which will be sent, with a nonce of the same
     # length as the real 24-byte hex nonce, before even making a socket.
-    _need(len(_paired_review_page(body, "0" * 48, ci089=admission is not None).encode("utf-8"))
+    _need(len(_paired_review_page(body, "0" * 48, ci089=admission is not None and not admission.keep,
+                                 ci090=admission is not None and admission.keep).encode("utf-8"))
           <= _MAX_RESPONSE and monotonic() < deadline)
     return _ReviewPanel(None, deadline, prepared_body=body, selected_task=selected_task,
                         admission=admission, verified=verified)
@@ -810,7 +819,9 @@ class _ReviewPanel:
         # Ordinary review retains display fields only. Pilot retains the exact
         # typed in-memory verdict, never a re-read or external record.
         self.admission, self.verified = admission, verified
-        self.ci089 = admission is not None
+        self.ci089 = admission is not None and not admission.keep
+        self.ci090 = admission is not None and admission.keep
+        self.keep_lock = RLock() if self.ci090 else None
         self.body = _review_body(record) if prepared_body is None else prepared_body
         self.selected_task = selected_task
         self.code = secrets.token_hex(8)
@@ -820,6 +831,12 @@ class _ReviewPanel:
         self.deadline = deadline
 
     def handle(self, method, path, body):
+        if self.keep_lock is None:
+            return self._handle_review(method, path, body)
+        with self.keep_lock:
+            return self._handle_review(method, path, body)
+
+    def _handle_review(self, method, path, body):
         _need(monotonic() < min(self.deadline, self.until))
         if method == "GET":
             _need(self.phase == "pair" and path == "/" and not body)
@@ -831,13 +848,29 @@ class _ReviewPanel:
             self.phase = "paired"
             self.nonce = secrets.token_hex(24)
             self.until = min(self.deadline, monotonic() + 60)
-            if self.ci089:
+            if self.ci089 or self.ci090:
                 try:
                     self.admission.ready()
                 except Exception:
                     self.stop()
                     raise
-            return _paired_review_page(self.body, self.nonce, ci089=self.ci089)
+            return _paired_review_page(self.body, self.nonce, ci089=self.ci089, ci090=self.ci090)
+        if self.ci090 and path == "/keep-090":
+            try:
+                nonce, admission = self.nonce, self.admission
+                _need(self.phase == "paired" and nonce is not None and
+                      secrets.compare_digest(body, b"nonce=" + nonce.encode("ascii")))
+                self.phase = "keeping"
+
+                def current():
+                    return (self.phase == "keeping" and self.admission is admission and
+                            self.nonce == nonce and monotonic() < min(self.deadline, self.until))
+
+                status, digest = admission.publish(self.verified, current)
+            finally:
+                self.stop()
+            detail = f'<code id="ci090-result-sha256">{digest}</code>' if status == "KEPT" else ""
+            return _page(f'<strong id="ci090-result-keep">{status}</strong>' + detail)
         if self.ci089 and path == "/admit-089":
             try:
                 _need(self.phase == "paired" and
@@ -854,6 +887,13 @@ class _ReviewPanel:
         return _page("<h1>已停止</h1>")
 
     def stop(self):
+        if self.keep_lock is None:
+            self._stop_review()
+        else:
+            with self.keep_lock:
+                self._stop_review()
+
+    def _stop_review(self):
         self.body = self.code = self.nonce = self.verified = None
         self.phase = "closed"
         if self.admission is not None:

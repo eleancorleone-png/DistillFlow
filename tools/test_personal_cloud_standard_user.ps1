@@ -38,7 +38,8 @@ $focused083 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$Intent
 $focused084 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-explicit-task-pipe-084'
 $focused085 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-draft-revision-review-085'
 $focusedCI089 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-selected-result-keep-089'
-$focused090 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-process-bound-explicit-result-keep'
+$focused090 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -cin @('refs/heads/work/w12-ci090-process-bound-explicit-result-keep', 'refs/heads/work/w12-ci090-synthetic-result-keep-b')
+$focused090B = $focused090 -and $env:GITHUB_ACTIONS -ceq 'true' -and $env:GITHUB_EVENT_NAME -ceq 'push' -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-synthetic-result-keep-b' -and $env:GITHUB_REPOSITORY -ceq 'eleancorleone-png/DistillFlow'
 $focused089 = $focusedCI089 -or $focused090
 if (($Bundle -cne '' -or $PilotBundle -cne '' -or $ExpectedPilotBundleSha256 -cne '') -and !$focused089) {
     throw 'HOLD: 089 proof arguments are isolated to the exact Windows witness branch.'
@@ -91,6 +92,8 @@ $ci089Root = 'C:\ProgramData\DistillFlowCI089'
 $ci089OwnedId = $null
 $ci089Receipt = $null
 $ci090Receipt = $null
+$ci090BReceipt = $null
+$ci090BRetainScratch = $false
 
 function Set-CI089Acl([string]$Target, [bool]$Directory,
                      [Security.Principal.SecurityIdentifier]$User, [bool]$Private) {
@@ -761,6 +764,13 @@ try {
         if ($focused090) {
             . (Join-Path $PSScriptRoot 'check_personal_cloud_ci_process_090.ps1')
             if ($ci090Receipt.status -cne 'WINDOWS_NATIVE_PROCESS_ADMISSION_090_PASS') { throw 'HOLD: 090 evidence missing.' }
+            if ($focused090B) {
+                . (Join-Path $PSScriptRoot 'check_personal_cloud_ci_result_keep_090.ps1')
+                if ($ci090BReceipt.status -cne 'WINDOWS_NATIVE_SYNTHETIC_RESULT_KEEP_090_PASS') {
+                    throw 'HOLD: 090 B evidence missing.'
+                }
+                $ci089Receipt['no_product_writer'] = $false
+            }
         }
     } elseif ($focused082) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
@@ -962,7 +972,7 @@ finally {
         try { Remove-LocalUser -SID $account.SID -ErrorAction Stop }
         catch { $cleanup.Add('temporary-account') }
     }
-    if ($fixtureCreated) {
+    if ($fixtureCreated -and !$ci090BRetainScratch) {
         try {
             # Let a terminated fixture-only browser tree release its handles.
             # Keep the native no-reparse-traversal delete and never accept a
@@ -1029,6 +1039,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     workspace_windows_profile_cleanup = $profileCleanup
     ci089_issuer = $ci089Receipt
     ci090_issuer = $ci090Receipt
+    ci090_result_keep = $ci090BReceipt
     owner_machine_acceptance = 'not_run'
     formal_w07_acceptance = $false
 } | ConvertTo-Json -Depth 10 -Compress

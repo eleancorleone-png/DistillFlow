@@ -1,7 +1,7 @@
 name: Installed protected result-retention preflight
 on:
   push:
-    branches: [work/w12-installed-selected-result-keep-089, work/w12-ci090-process-bound-explicit-result-keep]
+    branches: [work/w12-installed-selected-result-keep-089, work/w12-ci090-process-bound-explicit-result-keep, work/w12-ci090-synthetic-result-keep-b]
 permissions: {}
 jobs:
   windows-native-preflight:
@@ -55,9 +55,13 @@ jobs:
             if ($proofExit -ne 0 -or $receipt.status -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS') {
               throw 'Protected native installed witness held'
             }
-            if ($env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-process-bound-explicit-result-keep') {
+            if ($env:GITHUB_REF -cin @('refs/heads/work/w12-ci090-process-bound-explicit-result-keep', 'refs/heads/work/w12-ci090-synthetic-result-keep-b')) {
               if ($receipt.ci090_issuer.status -cne 'WINDOWS_NATIVE_PROCESS_ADMISSION_090_PASS') {
                 throw '090 process admission witness missing or held'
+              }
+              if ($env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-synthetic-result-keep-b' -and
+                  $receipt.ci090_result_keep.status -cne 'WINDOWS_NATIVE_SYNTHETIC_RESULT_KEEP_090_PASS') {
+                throw '090 B native result keep witness missing or held'
               }
             } elseif ($receipt.child_receipt.ci_admission_089.status -cne 'INSTALLED_CI_ADMISSION_PASS_089') {
               throw '089 native installed witness missing or held'

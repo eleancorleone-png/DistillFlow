@@ -244,7 +244,8 @@ def _private_check(helper, root, parent, child, expected, stack):
 
 
 class Admission:
-    def __init__(self, helper, root, tokens):
+    def __init__(self, helper, root, tokens, *, keep=False):
+        self.keep = keep
         self.stack = ExitStack()
         self.consumed = False
         try:
@@ -281,7 +282,7 @@ class Admission:
         until = monotonic() + 10
         while True:
             try:
-                self.manifest = _check_tree(f, anchor / "admission-090.json", self.sid,
+                self.manifest = _check_tree(f, anchor / ("result-keep-090.json" if self.keep else "admission-090.json"), self.sid,
                                             protected=True, directory=False, stack=self.stack)
                 break
             except OSError as exc:
@@ -289,10 +290,11 @@ class Admission:
                     raise
                 sleep(0.05)
         manifest = _json(read(f, self.manifest))
+        extras = {"leaf", "source_provenance_sha256", "bundle_sha256"} if self.keep else set()
         need(set(manifest) == {"schema", "candidate_commit", "sid", "issued_unix", "expires_unix",
                               "args", "parent", "child", "parent_identity", "child_identity",
-                              "process_id", "process_creation_filetime"}
-             and manifest["schema"] == "DF.CI.090.ADMISSION/1"
+                              "process_id", "process_creation_filetime"} | extras
+             and manifest["schema"] == ("DF.CI.090.RESULT_KEEP/1" if self.keep else "DF.CI.090.ADMISSION/1")
              and manifest["args"] == list(tokens)
              and all(type(manifest[k]) is int for k in ("issued_unix", "expires_unix",
                                                         "process_id", "process_creation_filetime"))
@@ -321,6 +323,23 @@ class Admission:
         with opened(f, provenance) as h:
             need(re.fullmatch(r"[0-9a-f]{40}", manifest["candidate_commit"]) and
                  _json(read(f, h))["candidate_commit"] == manifest["candidate_commit"], "CANDIDATE")
+        if self.keep:
+            need(manifest["leaf"] == "task-result.json" and
+                 all(type(manifest[k]) is str and re.fullmatch("[0-9a-f]{64}", manifest[k])
+                     for k in ("source_provenance_sha256", "bundle_sha256")), "KEEP_SCOPE")
+            path = root / "bundle-manifest.json"
+            bundle = _check_tree(f, path, self.sid, stack=self.stack, directory=False)
+            receipt = _json(read(f, bundle))
+            package = receipt["package"]
+            package_id = "distillflow-windows-ci-preflight-089"
+            need(receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED" and
+                 package["id"] == package_id and
+                 root.name == receipt["workspace_relative_path"] == package_id + "@" + package["version"] and
+                 receipt["sha256"] == manifest["bundle_sha256"], "KEEP_BUNDLE")
+            source = _check_tree(f, provenance, self.sid, stack=self.stack, directory=False)
+            need(sha256(read(f, source)).hexdigest() == manifest["source_provenance_sha256"],
+                 "KEEP_SOURCE")
+            self.keep_files = (bundle, source)
         self.helper, self.root = helper, root
         self.parent, self.child = Path(manifest["parent"]), Path(manifest["child"])
         need(str(self.parent) == manifest["parent"] and str(self.child) == manifest["child"] and
@@ -331,10 +350,25 @@ class Admission:
                  for s in self.expected), "DESTINATION_PROOF")
         for directory in reversed(self.parent.parents):
             _local_dir(f, directory, self.stack)
-        _private_check(helper, root, self.parent, self.child, self.expected, self.stack)
+        if self.keep:
+            from ._ci090_keep_io import inventory
+            self.inventory = inventory
+            self.target_handles = []
+            for path, entries, expected in zip((self.parent, self.child),
+                                                ((self.child.name,), ()), self.expected, strict=True):
+                proof, handle = self.stack.enter_context(helper._first_directory(
+                    str(path), root, expected_entries=entries, inventory=inventory, return_handle=True,
+                    add_file=path == self.child))
+                need(secrets.compare_digest(proof, expected), "DESTINATION_IDENTITY")
+                self.target_handles.append(handle)
+        else:
+            _private_check(helper, root, self.parent, self.child, self.expected, self.stack)
 
     def ready(self):
         need(not self.consumed, "REVOKED")
+        self._live("empty")
+
+    def _live(self, phase):
         need(self.issued <= time() < self.expires, "CI090_MANIFEST_EXPIRY")
         need(token(self.native) == self.sid, "TOKEN_CHANGED")
         need(identity(self.native, Path(ANCHOR), self.anchor, directory=True) == self.anchor_id,
@@ -342,8 +376,20 @@ class Admission:
         _security(self.native, self.anchor, self.sid, protected=True)
         _security(self.native, self.install, self.sid)
         _security(self.native, self.manifest, self.sid, protected=True)
-        with ExitStack() as recheck:
-            _private_check(self.helper, self.root, self.parent, self.child, self.expected, recheck)
+        if self.keep:
+            for h in self.keep_files:
+                _security(self.native, h, self.sid)
+            names = {"empty": (), "stage": ("_ci090-stage.tmp",), "result": ("task-result.json",)}
+            for path, entries, expected, handle in zip(
+                (self.parent, self.child), ((self.child.name,), names[phase]),
+                self.expected, self.target_handles, strict=True
+            ):
+                with self.helper._first_directory(str(path), self.root, expected_entries=entries,
+                                                  inventory=self.inventory, held_handle=handle) as proof:
+                    need(secrets.compare_digest(proof, expected), "DESTINATION_IDENTITY")
+        else:
+            with ExitStack() as recheck:
+                _private_check(self.helper, self.root, self.parent, self.child, self.expected, recheck)
         # Only give this reason after checking all other live admission
         # predicates. The first call follows actual 078 evaluation.
         need(hasattr(self, "verdict"), "VERDICT_NOT_CURRENT")
@@ -356,12 +402,54 @@ class Admission:
         self.verdict_pin = sha256(canonical(verdict)).digest()
 
     def consume(self, verdict):
+        need(not self.keep, "KEEP_REQUIRES_CONFIRMATION")
         try:
             self.ready()
             need(verdict is self.verdict and secrets.compare_digest(
                 sha256(self.canonical(verdict)).digest(), self.verdict_pin), "VERDICT_CHANGED")
         finally:
             self.consumed = True
+
+    def publish(self, verdict, still_current):
+        from ._ci090_keep_io import KeepHold, KeepUnknown, publish
+        from .selected_integer_review import _MAX_RESULT, _validate_proposal_verdict
+
+        try:
+            need(self.keep and not self.consumed, "REVOKED")
+        except Reject:
+            return "HOLD", None
+        self.consumed = True
+
+        def current_raw():
+            status = _validate_proposal_verdict(verdict, bound=True)
+            need(status in ("CANDIDATE_MATCHED", "CANDIDATE_MISMATCH"), "VERDICT_STATUS")
+            raw = self.canonical(verdict)
+            need(verdict is self.verdict and len(raw) <= min(_MAX_RESULT, 65536)
+                 and secrets.compare_digest(sha256(raw).digest(), self.verdict_pin), "VERDICT_CHANGED")
+            return raw
+
+        def guard(phase):
+            try:
+                need(still_current(), "SESSION_EXPIRED")
+                current_raw()
+                self._live(phase)
+                need(still_current() and self.issued <= time() < self.expires, "SESSION_EXPIRED")
+            except Exception as exc:
+                raise KeepHold() from exc
+
+        try:
+            raw = current_raw()
+        except (Reject, ValueError, TypeError, KeyError):
+            return "HOLD", None
+        try:
+            digest = publish(self.native, self.target_handles[1], self.child, raw, guard)
+            if not secrets.compare_digest(digest, sha256(raw).hexdigest()):
+                return "UNKNOWN", None
+            return "KEPT", digest
+        except KeepHold:
+            return "HOLD", None
+        except KeepUnknown:
+            return "UNKNOWN", None
 
     def close(self):
         self.consumed = True

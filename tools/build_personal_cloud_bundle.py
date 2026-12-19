@@ -29,6 +29,7 @@ REQUIRED_MODULES = frozenset({
     "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/fixture_occurrence_review.py", "distillflow/research.py", "distillflow/workspace.py",
 })
 WINDOWS_CI_089_ORIGIN = "distillflow/_ci089_origin.py"
+WINDOWS_CI_090_KEEP_IO = "distillflow/_ci090_keep_io.py"
 WINDOWS_CI_089_PACKAGE_ID = "distillflow-windows-ci-preflight-089"
 PROVENANCE = "SOURCE-PROVENANCE.json"
 OID = re.compile(r"[0-9a-f]{40}")
@@ -112,6 +113,7 @@ def build(repo, output, candidate_commit=None, *, windows_ci_089_pilot=False):
                     "Windows CI 089 pilot requires its committed origin module")
     else:
         product.pop(WINDOWS_CI_089_ORIGIN, None)
+        product.pop(WINDOWS_CI_090_KEEP_IO, None)
     package_id = WINDOWS_CI_089_PACKAGE_ID if windows_ci_089_pilot else PACKAGE_ID
     preview = tree_files(repo, candidate_tree, PREVIEW)
     bundle.need(REQUIRED_MODULES <= product.keys()

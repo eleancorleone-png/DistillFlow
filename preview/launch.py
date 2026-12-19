@@ -150,7 +150,7 @@ try:
         elif not sys.platform.startswith("linux") or os.geteuid() == 0:
             raise ValueError("non-root Linux runtime required")
     if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-task-bound-integer-proposal"]):
-        if sys.argv[-1:] == ["--ci090-admission"]:
+        if sys.argv[-1:] in (["--ci090-admission"], ["--ci090-result-keep"]):
             helper = sys.modules["__main__"]
             if (Path(getattr(helper, "__file__", "")).resolve() != root / launcher
                     or helper._first_directory.__globals__ is not vars(helper)):
@@ -562,7 +562,8 @@ def _first_hold():
     return 2
 
 
-def _first_directory(raw, root, *, expected_entries=()):
+def _first_directory(raw, root, *, expected_entries=(), inventory=None, held_handle=None, return_handle=False,
+                     add_file=False):
     """Hold and fingerprint the explicit directory; never repair its security."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -658,7 +659,8 @@ def _first_directory(raw, root, *, expected_entries=()):
         security = bind(adv, "GetSecurityInfo", [h, d, d, pp, pp, pp, pp, pp], d)
         valid_acl = bind(adv, "IsValidAcl", [p], w.BOOL)
         get_ace = bind(adv, "GetAce", [p, d, pp], w.BOOL)
-        handle = create(raw, 0x00020080, 3, None, 3, 0x02200000, None)
+        handle = held_handle if held_handle is not None else create(
+            raw, 0x00020080 | (1 if inventory else 0) | (2 if add_file else 0), 3, None, 3, 0x02200000, None)
         need(handle not in (None, h(-1).value))
         try:
             before = Info()
@@ -692,17 +694,22 @@ def _first_directory(raw, root, *, expected_entries=()):
             finally:
                 if sd.value:
                     free(sd)
-            with os.scandir(path) as entries:
-                need({entry.name for entry in entries} == set(expected_entries))
+            if inventory is None:
+                with os.scandir(path) as entries:
+                    need({entry.name for entry in entries} == set(expected_entries))
+            else:
+                need(sorted(inventory(handle)) == sorted(expected_entries))
             after = Info()
             need(info(handle, c.byref(after)) and
                  (before.volume, before.index_hi, before.index_lo, before.attrs) ==
                  (after.volume, after.index_hi, after.index_lo, after.attrs))
-            yield sha256(json.dumps([raw, own_sid, after.volume, after.index_hi, after.index_lo,
-                                     after.created.dwHighDateTime, after.created.dwLowDateTime,
-                                     acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
+            proof = sha256(json.dumps([raw, own_sid, after.volume, after.index_hi, after.index_lo,
+                                       after.created.dwHighDateTime, after.created.dwLowDateTime,
+                                       acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
+            yield (proof, handle) if return_handle else proof
         finally:
-            close(handle)
+            if held_handle is None:
+                close(handle)
 
     return held()
 
@@ -1143,7 +1150,7 @@ _TASK_BOUND_INTEGER_WORKSPACE = "--review-task-bound-integer-proposal"
 
 
 def _integer_workspace_launch(raw):
-    admission = raw[-1:] == ["--ci090-admission"]
+    admission = raw[-1:] in (["--ci090-admission"], ["--ci090-result-keep"])
     tokens = raw[2:-1] if admission else raw[2:]
     roles = ("baseline", "proposal", "policy")
     flags = {"--" + name for role in roles for name in (role, role + "-sha256")}
