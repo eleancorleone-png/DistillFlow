@@ -1,0 +1,54 @@
+{
+  "task_id": "DF6-W14-CURRENT-KIT-FIRST-SELECTED-VERDICT-094",
+  "status": "PASS_NARROW_HOSTED_OFFLINE_KIT_FIRST_SELECTED_VERDICT",
+  "review": "independent cold Clause A",
+  "reviewed_C": "90e6b83f79700cd1489608601075056c3a3e26b4",
+  "governing_source": {
+    "commit": "879c2a5c1e76d185602f96d26f9bee48823284fd",
+    "path": "history/DF-AGENT-LIFECYCLE-PROMPTS-001.md"
+  },
+  "scores_ordered": [
+    9,
+    10,
+    7,
+    9,
+    8,
+    8,
+    10,
+    9
+  ],
+  "clause_B_triggered": false,
+  "prior_ordered_scores": {
+    "092": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "093": [
+      9,
+      10,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9
+    ]
+  },
+  "decision": "CONTINUE",
+  "risk": "LOW_WITHIN_FIXED_HOSTED_SCOPE",
+  "material_holds_in_094_scope": [],
+  "strength": "Fixed evidence supports source-free hosted consumption by ordinary Windows and non-root Linux; current match/mismatch bytes and binding digests agree, fresh readback agrees within platform.",
+  "weakness": "Five Windows witness failures caused avoidable iterations; launch/input transport and pointer-width signatures should be reused as fixed scoped infrastructure. Exact native error mechanisms not fully traced.",
+  "limits": [
+    "Windows and Linux draft digests differ; no byte-identity claim for drafts.",
+    "The guide bytes were read and pinned; a standalone witness reproduced the supported flow. CI did not run the guide snippets verbatim.",
+    "No direct distribution, whole-OS telemetry, signed provenance, prior unknown replay, real external authority or formal verification."
+  ],
+  "model_tier_independently_attested": false
+}
