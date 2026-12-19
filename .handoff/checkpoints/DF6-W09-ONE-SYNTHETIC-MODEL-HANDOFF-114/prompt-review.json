@@ -1,0 +1,13 @@
+{
+  "task_id": "DF6-W09-ONE-SYNTHETIC-MODEL-HANDOFF-114",
+  "review_kind": "independent_cold_clause_C",
+  "status": "PASS_AFTER_EXACT_READBACK",
+  "one_shot_public_synthetic_and_native_consumer": true,
+  "requirements": [
+    "Four public synthetic literal fields only, validated before emit and again at exact GitHub raw readback.",
+    "Blank native agent gets exact JSON once, no tools, no expected result. Deliver a new counterexample, independently recomputed.",
+    "If publication or model handoff is uncertain stop, no replay.",
+    "Record actual synthetic model consumption via explicit root relay, not product automation/native integration or formal qualification."
+  ],
+  "formal_acceptance_delta": 0
+}
