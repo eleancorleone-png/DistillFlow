@@ -566,3 +566,22 @@ printf '%s\n' 'Goal: Review this synthetic task.' | python3 -I -B -S "$Bundle/pr
 确认审阅结果是 `INTENT_CHANGE_REVIEW` 后，可对当前审阅的完整原始 stdout（含末尾 LF，不重新格式化）独立计算小写 SHA-256；用相同三组路径和摘要再次调用，并加 `--use-reviewed-sha256 SHA`。只有完整审阅摘要匹配且修订已可作为离线请求时，本次 stdout 才是修订后的 `UNSENT` 请求；输入变动后请重新校对。此操作不发送、不执行、不自动保存，也不证明历史来源。
 
 复核先核对留存产物确与当前选定原文一致，再显示既有类型的修订差异。它不恢复原文、不重新从 stdin 读取、不采用也不发送；准备时没有独立钉和来源未核验的事实不变。若原输出或原文已经丢失，可用适用的正常入口另行准备新任务，但那不是复核旧产物。
+
+
+### Named local project lifecycle (Windows candidate 101)
+
+The installed local-project entry supports create, close and metadata-only
+reopen only with a separate trusted Windows coordinator. The ordinary client
+cannot authorize itself and does not access the protected store. Create takes
+a display name and a new project UUID; it never overwrites. Close confirms the
+selected project, and reopening requires a fresh selection for the same UUID.
+Readback is limited to project ID, display name and revision.
+
+The GitHub Actions witness provisions both roles and the protected root.
+This candidate does not install a privileged service or discover a broker at
+user sign-in. Do not substitute caller-supplied paths, emulate the trusted
+peer, or treat a HOLD as permission to try the operation again. An unresolved
+pending effect blocks all access to that project. If the trusted coordinator
+committed a clean close but its final receipt was not confirmed, the ordinary
+client still reports HOLD. The only confirmation path is a newly authorized,
+read-only reopen of the proven closed project; it does not replay the close.
