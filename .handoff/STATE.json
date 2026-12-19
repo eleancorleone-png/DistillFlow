@@ -1222,13 +1222,14 @@
   },
   "active_cloud_product_engineering": {
     "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_CI_SYNTHETIC_CONSUMPTION",
+    "status": "INDEPENDENTLY_REVISED_ATOMIC_CI_SYNTHETIC_MARKER",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
     "execution_prompt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/execution-prompt.md",
     "scope": "Unshipped Windows hosted test-helper may change only the protected ephemeral synthetic grant records, no pilot/product write.",
     "new_runtime_authority": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "method_amendment": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/native-marker-amendment.md"
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1252,13 +1253,14 @@
   },
   "next_reviewed_action": {
     "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
-    "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_CI_SYNTHETIC_CONSUMPTION",
+    "status": "INDEPENDENTLY_REVISED_ATOMIC_CI_SYNTHETIC_MARKER",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
     "execution_prompt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/execution-prompt.md",
     "scope": "Unshipped Windows hosted test-helper may change only the protected ephemeral synthetic grant records, no pilot/product write.",
     "new_runtime_authority": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "method_amendment": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/native-marker-amendment.md"
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
