@@ -1136,14 +1136,16 @@ _TASK_BOUND_INTEGER_WORKSPACE = "--review-task-bound-integer-proposal"
 
 
 def _integer_workspace_launch(raw):
-    tokens = raw[2:]
+    admission = raw[-1:] == ["--ci089-admission"]
+    tokens = raw[2:-1] if admission else raw[2:]
     roles = ("baseline", "proposal", "policy")
     flags = {"--" + name for role in roles for name in (role, role + "-sha256")}
     bound = raw[1:2] == [_TASK_BOUND_INTEGER_WORKSPACE]
     if bound:
         flags |= {"--task-file", "--task-sha256", "--expected-binding-sha256"}
     try:
-        if ((not bound and raw[1:2] != ["--review-integer-proposal"]) or os.name != "nt"
+        if ((admission and not bound) or
+                (not bound and raw[1:2] != ["--review-integer-proposal"]) or os.name != "nt"
                 or sys.version_info < (3, 11)
                 or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
                 or len(tokens) != 2 * len(flags) or set(tokens[::2]) != flags):

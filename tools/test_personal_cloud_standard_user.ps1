@@ -11,7 +11,10 @@ param(
     [string]$ExpectedInstallerSha256 = '',
     [string]$KitCandidateCommit = '',
     [string]$PrebuiltKit = '',
-    [string]$FormerProductionCheckout = ''
+    [string]$FormerProductionCheckout = '',
+    [string]$Bundle = '',
+    [string]$PilotBundle = '',
+    [string]$ExpectedPilotBundleSha256 = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -33,8 +36,12 @@ $focused082 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$Intent
 $focused083 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w08-w09-synthetic-bound-receive-083'
 $focused084 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-explicit-task-pipe-084'
 $focused085 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-draft-revision-review-085'
+$focused089 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-selected-result-keep-089'
+if (($Bundle -cne '' -or $PilotBundle -cne '' -or $ExpectedPilotBundleSha256 -cne '') -and !$focused089) {
+    throw 'HOLD: 089 proof arguments are isolated to the exact Windows witness branch.'
+}
 $focused087 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-use-reviewed-draft-087'
-$profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
+$profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile -or $focused089
 $resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))
 $shadowPanel = $WorkspacePreview -and $env:GITHUB_REF -ceq 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040'
 $reviewPanel = $WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075')
@@ -75,6 +82,25 @@ $users = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
 $runner = [Security.Principal.WindowsIdentity]::GetCurrent()
 if (!([Security.Principal.WindowsPrincipal]::new($runner)).IsInRole($admin)) {
     throw 'HOLD: cannot provision a temporary local account; no installer test ran.'
+}
+
+$ci089Root = 'C:\ProgramData\DistillFlowCI089'
+$ci089OwnedId = $null
+$ci089Receipt = $null
+
+function Set-CI089Acl([string]$Target, [bool]$Directory,
+                     [Security.Principal.SecurityIdentifier]$User, [bool]$Private) {
+    $acl = if ($Directory) { [Security.AccessControl.DirectorySecurity]::new() }
+           else { [Security.AccessControl.FileSecurity]::new() }
+    if ($Private) { $acl.SetOwner($User) } else { $acl.SetOwner($admin) }
+    $acl.SetAccessRuleProtection($true, $false)
+    $inheritFlags = if ($Directory) { 'ContainerInherit, ObjectInherit' } else { 'None' }
+    foreach ($who in @($system, $admin, $User)) {
+        $rights = if ($Private -or $who -ne $User) { 'FullControl' } else { 'ReadAndExecute' }
+        $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+            $who, $rights, $inheritFlags, 'None', 'Allow'))
+    }
+    Set-Acl -LiteralPath $Target -AclObject $acl
 }
 
 function Protect-FixtureDirectory(
@@ -345,6 +371,15 @@ try {
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source084) -Destination $inputTools
             }
         }
+        if ($focused089) {
+            foreach ($source089 in @('check_personal_cloud_ci_admission_089.py',
+                'check_personal_cloud_task_bound_integer_view_081.py', 'check_personal_cloud_workspace_preview.py',
+                'check_personal_cloud_integer_workbench_062.py', 'check_personal_cloud_task_bound_integer_verdict_078.py',
+                'check_personal_cloud_integer_proposal_review_061.py', 'check_personal_cloud_task_intent_review_057.py',
+                'check_personal_cloud_selected_task_text_056.py')) {
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source089) -Destination $inputTools
+            }
+        }
         if ($focused087) {
             Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'df-historical-pipe-review-085.zip') -Destination $inputs
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'check_personal_cloud_pipe_use_reviewed_draft_087.py') -Destination $inputTools
@@ -406,7 +441,7 @@ try {
             }
             $source = 'check_personal_cloud_workspace_preview.py'
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
-        } elseif (!$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087) {
+        } elseif (!$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087 -and !$focused089) {
             $baseline = Get-Item -LiteralPath $env:DISTILLFLOW_W09_REPAIR_BASELINE
             if ($baseline.PSIsContainer -or ($baseline.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 throw 'Historical W09 baseline must be a regular file.'
@@ -418,7 +453,7 @@ try {
             }
             Copy-Item -LiteralPath $commitBaseline.FullName -Destination (Join-Path $inputTools 'w09_baseline_state_017.py')
         }
-        if (!$boundPanel081 -and !$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087) {
+        if (!$boundPanel081 -and !$focused082 -and !$focused083 -and !$focused084 -and !$focused085 -and !$focused087 -and !$focused089) {
             $editingBaseline = Get-Item -LiteralPath $env:DISTILLFLOW_EDIT_INTENT_BASELINE
             if ($editingBaseline.PSIsContainer -or ($editingBaseline.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
                 (Get-FileHash -LiteralPath $editingBaseline.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '9b5b0ee8e1cc7cba914e5c8edcf87f84569b59019f9652fcde386cf4f9f1517d') {
@@ -435,10 +470,79 @@ try {
         $phase = 'build-pin-matched-bundle'
         $bundle = Join-Path $inputs 'preview.zip'
         $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
-        & $python -B -S $builder --output $bundle | Out-Null
-        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
+        if ($focused089) {
+            $normalZip = Get-Item -LiteralPath $Bundle
+            if ($normalZip.PSIsContainer -or ($normalZip.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'HOLD: 089 normal archive must be a regular file.'
+            }
+            Copy-Item -LiteralPath $normalZip.FullName -Destination $bundle
+        } else {
+            & $python -B -S $builder --output $bundle | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw 'Building the same pinned archive on Windows failed.' }
+        }
+        if ((Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
             throw 'Building the same pinned archive on Windows failed.'
         }
+    }
+
+    if ($focused089) {
+        $phase = 'ci089-privileged-provision'
+        $pilotZip = Get-Item -LiteralPath $PilotBundle
+        if ($pilotZip.PSIsContainer -or ($pilotZip.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            $ExpectedPilotBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $ExpectedPilotBundleSha256 -ceq $ExpectedBundleSha256 -or
+            (Get-FileHash -LiteralPath $pilotZip.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedPilotBundleSha256) {
+            throw 'HOLD: 089 requires its separate exact pilot archive.'
+        }
+        $base = Get-Item -LiteralPath 'C:\ProgramData'
+        if (!$base.PSIsContainer -or ($base.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'HOLD: fixed 089 ancestor is not a native directory.'
+        }
+        if (Get-Item -LiteralPath $ci089Root -Force -ErrorAction SilentlyContinue) {
+            throw 'HOLD: fixed 089 anchor already exists; no reuse or cleanup.'
+        }
+        # New-Item without -Force must fail rather than claim an existing directory.
+        $null = New-Item -Path $ci089Root -ItemType Directory -ErrorAction Stop
+        $ci089Probe = Join-Path $inputTools 'check_personal_cloud_ci_admission_089.py'
+        $ci089OwnedId = & $python -I -B -S $ci089Probe object-id $ci089Root
+        if ($LASTEXITCODE -ne 0 -or $ci089OwnedId -cnotmatch '^\d+:\d+$') { throw 'HOLD: 089 anchor identity not pinned.' }
+        Set-CI089Acl $ci089Root $true $account.SID $false
+        $install089 = Join-Path $ci089Root 'install'
+        $null = New-Item -Path $install089 -ItemType Directory
+        $installer089 = Join-Path $inputTools 'bundle_installer.py'
+        & $python -I -B -S $installer089 init-workspace $install089 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot initialize 089 installation.' }
+        $iReceipt = & $python -I -B -S $installer089 install $pilotZip.FullName --sha256 $ExpectedPilotBundleSha256 --workspace $install089 |
+            ConvertFrom-Json -AsHashtable
+        if ($LASTEXITCODE -ne 0 -or $iReceipt['status'] -cne 'FILES_INSTALLED_NOT_EXECUTED' -or
+            $iReceipt['workspace_relative_path'] -cne 'distillflow-windows-ci-preflight-089@0.76.0' -or
+            $iReceipt['sha256'] -cne $ExpectedPilotBundleSha256) { throw 'HOLD: exact 089 offline installation not proven.' }
+        $pilot089 = Join-Path $install089 $iReceipt['workspace_relative_path']
+        $runtime089 = Join-Path $install089 'python'
+        $basePython = & $python -I -B -S -c 'import sys; print(sys.base_prefix)'
+        if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath (Join-Path $basePython 'python.exe') -PathType Leaf) -or
+            @(Get-ChildItem -LiteralPath $basePython -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
+            throw 'HOLD: cannot seal a verified plain base Python runtime.'
+        }
+        Copy-Item -LiteralPath $basePython -Destination $runtime089 -Recurse
+        $sealedPython = Join-Path $runtime089 'python.exe'
+        $parent089 = Join-Path $scratch 'target-parent-089'
+        $child089 = Join-Path $parent089 'empty-keep-089'
+        $null = New-Item -Path $parent089 -ItemType Directory
+        $null = New-Item -Path $child089 -ItemType Directory
+        Set-CI089Acl $parent089 $true $account.SID $true
+        Set-CI089Acl $child089 $true $account.SID $true
+        $pilotEntry = Join-Path $pilot089 'preview\launch.py'
+        & $sealedPython -I -B -S $ci089Probe provision $pilotEntry $parent089 $child089 $account.SID.Value $env:GITHUB_SHA
+        if ($LASTEXITCODE -ne 0) { throw 'HOLD: 089 fixture cannot be pinned.' }
+        $manifest089 = Join-Path $ci089Root 'admission.json'
+        Set-CI089Acl $manifest089 $false $account.SID $false
+        & icacls.exe $ci089Root /setowner '*S-1-5-32-544' /T /Q | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot pin the native issuer owner.' }
+        $ci089Receipt = [ordered]@{ installed_pin = $ExpectedPilotBundleSha256
+            fixed_anchor_id = $ci089OwnedId; no_product_writer = $true
+            admission_sha256_before = (Get-FileHash -LiteralPath $manifest089 -Algorithm SHA256).Hash.ToLowerInvariant()
+            destination_empty_before = (@(Get-ChildItem -Force -LiteralPath $child089).Count -eq 0) }
+        if (!$ci089Receipt.destination_empty_before) { throw 'HOLD: 089 fixture not empty.' }
     }
 
     $phase = 'credentialed-start'
@@ -575,6 +679,20 @@ try {
             $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
             $result['intent_binding_baseline']['status'] -cne 'INSTALLED_W06_EDIT_INTENT_BASELINE_CONFIRMED') {
             throw 'Credentialed baseline probe HOLD; see result phase.'
+        }
+    } elseif ($focused089) {
+        $phase = 'ci089-result-and-parent-observation'
+        $ci089Receipt['destination_empty_after'] = (@(Get-ChildItem -Force -LiteralPath $child089).Count -eq 0)
+        $ci089Receipt['admission_sha256_after'] = (Get-FileHash -LiteralPath $manifest089 -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
+            !$result['installer_init'] -or !$result['installer_published'] -or !$result['tamper_rejected_without_publish'] -or
+            !$result['token']['sid_matches_ephemeral_account'] -or !$result['token']['builtin_users_sid_present'] -or
+            $result['token']['builtin_administrators_sid_present'] -or $result['token']['is_user_an_admin'] -or
+            $result['token']['token_elevation'] -ne 0 -or
+            $result['ci_admission_089']['status'] -cne 'INSTALLED_CI_ADMISSION_PASS_089' -or
+            !$ci089Receipt.destination_empty_after -or
+            $ci089Receipt.admission_sha256_before -cne $ci089Receipt.admission_sha256_after) {
+            throw 'HOLD: 089 protected installed evidence incomplete.'
         }
     } elseif ($focused082) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
@@ -724,6 +842,13 @@ finally {
         } catch { $cleanup.Add('credentialed-process') }
     }
     if ($null -ne $process) { $process.Dispose() }
+    if ($null -ne $ci089OwnedId) {
+        try {
+            $probeId = & $python -I -B -S $ci089Probe object-id $ci089Root
+            if ($LASTEXITCODE -ne 0 -or $probeId -cne $ci089OwnedId) { throw '089 anchor drift.' }
+            Remove-Item -LiteralPath $ci089Root -Recurse -Force -ErrorAction Stop
+        } catch { $cleanup.Add('ci089-fixed-anchor') }
+    }
     if ($null -ne $ephemeralProfilePath -and $null -ne $account) {
         try {
             # Remove only the Windows profile we proved did not exist before
@@ -830,6 +955,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     setup_problem = $problem
     cleanup_failures = $cleanup.ToArray()
     workspace_windows_profile_cleanup = $profileCleanup
+    ci089_issuer = $ci089Receipt
     owner_machine_acceptance = 'not_run'
     formal_w07_acceptance = $false
 } | ConvertTo-Json -Depth 10 -Compress

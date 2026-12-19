@@ -202,6 +202,24 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    witness_089 = inputs / "tools" / "check_personal_cloud_ci_admission_089.py"
+    if not kit_args and witness_089.is_file():
+        evidence["phase"] = "installed-ci-admission-089"
+        protected = Path(r"C:\ProgramData\DistillFlowCI089\install")
+        ran = run([sys.executable, "-I", "-B", "-S", witness_089, "witness", installed,
+                   protected / "distillflow-windows-ci-preflight-089@0.76.0",
+                   protected / "python" / "python.exe", scratch, sid], scratch, timeout=200)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^(?:RuntimeError|Reject): ([A-Z_0-9]{3,90})\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["ci_admission_089_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "CI_ADMISSION_089", "INSTALLED_CI_ADMISSION_PASS_089")
+        need(not ran.stderr and report["formal_acceptance"] is False and report["no_result_no_stage"] is True
+             and archive.read_bytes() == original, "CI_ADMISSION_089_PROOF")
+        evidence["ci_admission_089"] = report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
     witness_082 = inputs / "tools" / "check_personal_cloud_task_bound_verdict_readback_082.py"
     if not kit_args and witness_082.is_file():
         evidence["phase"] = "installed-task-bound-verdict-readback-082"

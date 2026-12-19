@@ -28,6 +28,8 @@ REQUIRED_MODULES = frozenset({
     "distillflow/personal_rt_coverage_cli.py", "distillflow/personal_rt_coverage.py", "distillflow/fixture_shared_memory.py", "distillflow/fixture_shared_memory_restart.py",
     "distillflow/fixture_handoff.py", "distillflow/fixture_evidence_review.py", "distillflow/fixture_occurrence_review.py", "distillflow/research.py", "distillflow/workspace.py",
 })
+WINDOWS_CI_089_ORIGIN = "distillflow/_ci089_origin.py"
+WINDOWS_CI_089_PACKAGE_ID = "distillflow-windows-ci-preflight-089"
 PROVENANCE = "SOURCE-PROVENANCE.json"
 OID = re.compile(r"[0-9a-f]{40}")
 MODULE = re.compile(r"distillflow/(?:[A-Za-z_][A-Za-z0-9_]*/)*[A-Za-z_][A-Za-z0-9_]*\.py")
@@ -88,7 +90,7 @@ def read_blob(repo, oid, remaining):
     return data
 
 
-def build(repo, output, candidate_commit=None):
+def build(repo, output, candidate_commit=None, *, windows_ci_089_pilot=False):
     output = Path(os.path.abspath(output))
     bundle.plain_path(output.parent, directory=True)
     bundle.need(not os.path.lexists(output), "output already exists")
@@ -105,6 +107,12 @@ def build(repo, output, candidate_commit=None):
     candidate_tree = object_id(repo, f"{candidate_commit}^{{tree}}")
     # Enumerate and read only immutable Git objects, not working-tree files.
     product = tree_files(repo, candidate_tree, ("distillflow",))
+    if windows_ci_089_pilot:
+        bundle.need(sys.platform == "win32" and WINDOWS_CI_089_ORIGIN in product,
+                    "Windows CI 089 pilot requires its committed origin module")
+    else:
+        product.pop(WINDOWS_CI_089_ORIGIN, None)
+    package_id = WINDOWS_CI_089_PACKAGE_ID if windows_ci_089_pilot else PACKAGE_ID
     preview = tree_files(repo, candidate_tree, PREVIEW)
     bundle.need(REQUIRED_MODULES <= product.keys()
                 and all(MODULE.fullmatch(name) for name in product),
@@ -137,11 +145,11 @@ def build(repo, output, candidate_commit=None):
             remaining -= len(data)
         (source / PROVENANCE).write_bytes(provenance)
         verified = root / "verified.zip"
-        packed = bundle.pack(source, verified, PACKAGE_ID, VERSION)
+        packed = bundle.pack(source, verified, package_id, VERSION)
         raw = bundle.small_file(verified, bundle.MAX_ARCHIVE)
         pin = packed["sha256"]
         manifest, members = bundle.verify(raw, pin)
-        bundle.need(manifest["id"] == PACKAGE_ID and manifest["version"] == VERSION
+        bundle.need(manifest["id"] == package_id and manifest["version"] == VERSION
                     and set(members) == set(files) | {PROVENANCE}
                     and members[PROVENANCE] == provenance,
                     "verified archive provenance or package label mismatch")
@@ -150,9 +158,9 @@ def build(repo, output, candidate_commit=None):
             stream.write(raw)
     return {
         "status": packed["status"],
-        "package_id": PACKAGE_ID,
+        "package_id": package_id,
         "version": VERSION,
-        "package_label": f"{PACKAGE_ID}@{VERSION}",
+        "package_label": f"{package_id}@{VERSION}",
         "size_bytes": len(raw),
         "sha256": pin,
         "file_count": packed["file_count"],
@@ -167,13 +175,16 @@ def main(argv=None):
                         help="new archive path; relative paths use the caller's directory")
     parser.add_argument("--candidate-commit",
                         help="full Git commit ID; otherwise use GITHUB_SHA in Actions or snapshot local HEAD")
+    parser.add_argument("--windows-ci-089-pilot", action="store_true",
+                        help="build only the isolated Windows Actions 089 witness package; not authority")
     args = parser.parse_args(argv)
     try:
         candidate_commit = args.candidate_commit
         if candidate_commit is None and os.environ.get("GITHUB_ACTIONS") == "true":
             candidate_commit = os.environ.get("GITHUB_SHA", "")
             bundle.need(OID.fullmatch(candidate_commit), "Actions requires a full candidate commit ID")
-        result = build(Path(__file__).resolve().parents[1], args.output, candidate_commit)
+        result = build(Path(__file__).resolve().parents[1], args.output, candidate_commit,
+                       windows_ci_089_pilot=args.windows_ci_089_pilot)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
         print(json.dumps({"status": "HOLD", "reason": str(exc)}, sort_keys=True),
               file=sys.stderr)

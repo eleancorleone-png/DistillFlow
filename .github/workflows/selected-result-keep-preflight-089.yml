@@ -1,0 +1,84 @@
+name: Installed 089 zero-effect preflight
+on:
+  push:
+    branches: [work/w12-installed-selected-result-keep-089]
+permissions: {}
+jobs:
+  windows-native-preflight:
+    if: github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact candidate and ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor e481016591d6f117c36dc9bff7c62b549315a2e2 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Installed Windows ordinary account, separate pilot and default contrast
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $normal = Join-Path $env:RUNNER_TEMP 'df-089-normal.zip'
+          $pilot = Join-Path $env:RUNNER_TEMP 'df-089-pilot.zip'
+          try {
+            $normalReport = & python -B -S tools/build_personal_cloud_bundle.py --candidate-commit $env:GITHUB_SHA --output $normal
+            if ($LASTEXITCODE -ne 0) { throw '089 normal package build failed' }
+            $pilotReport = & python -B -S tools/build_personal_cloud_bundle.py --candidate-commit $env:GITHUB_SHA --windows-ci-089-pilot --output $pilot
+            if ($LASTEXITCODE -ne 0) { throw '089 pilot package build failed' }
+            $normalRecord = $normalReport | ConvertFrom-Json
+            $pilotRecord = $pilotReport | ConvertFrom-Json
+            if ($normalRecord.candidate_commit -cne $env:GITHUB_SHA -or $pilotRecord.candidate_commit -cne $env:GITHUB_SHA -or
+                $normalRecord.candidate_tree -cne $pilotRecord.candidate_tree -or
+                $normalRecord.package_id -cne 'distillflow-personal-cloud' -or
+                $pilotRecord.package_id -cne 'distillflow-windows-ci-preflight-089' -or
+                $normalRecord.sha256 -ceq $pilotRecord.sha256) { throw '089 candidate or archive separation failed' }
+            $pythonExe = (& python -B -S -c 'import sys; print(sys.executable)').Trim()
+            $report = ./tools/test_personal_cloud_standard_user.ps1 -Bundle $normal -ExpectedBundleSha256 $normalRecord.sha256 -PilotBundle $pilot -ExpectedPilotBundleSha256 $pilotRecord.sha256 -PythonExe $pythonExe
+            $proofExit = $LASTEXITCODE
+            Write-Output $normalReport
+            Write-Output $pilotReport
+            Write-Output $report
+            $receipt = ($report -join "`n") | ConvertFrom-Json
+            if ($proofExit -ne 0 -or $receipt.status -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
+                $receipt.child_receipt.ci_admission_089.status -cne 'INSTALLED_CI_ADMISSION_PASS_089') {
+              throw '089 native installed witness missing or held'
+            }
+          } finally {
+            Remove-Item -LiteralPath $normal, $pilot -ErrorAction SilentlyContinue
+          }
+  linux-default-preflight-refusal:
+    if: github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact candidate and ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor e481016591d6f117c36dc9bff7c62b549315a2e2 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Installed non-root default pilot exclusion and unchanged 081 refusal
+        run: python -B -S tools/check_personal_cloud_default_refusal_089.py
