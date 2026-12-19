@@ -364,7 +364,7 @@ def linux_proof(root):
         if "GITHUB_OUTPUT" in os.environ:
             with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
                 output.write("continuation_092_sha256=" + continuation_sha + "\n")
-    if os.getenv("GITHUB_REF") == "refs/heads/work/w11-w13-installed-draft-bound-verification-093":
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w09-w11-installed-draft-bound-verification-093":
         archive_092 = Path(os.environ["RUNNER_TEMP"]) / "df-historical-draft-bound-092.zip"
         pin_092 = "71fb483960e4934159517517833ab47f07745e90033981f8c61843f04ea150cc"
         raw_092 = archive_092.read_bytes()
