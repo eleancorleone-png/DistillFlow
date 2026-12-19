@@ -6,6 +6,7 @@ Neither a request body nor an on-disk project can authenticate a caller.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
+import json
 import os
 from pathlib import Path
 import re
@@ -281,10 +282,13 @@ class SyntheticProjectBroker:
             _require(seal == known, "STORE_MISMATCH")
         return seal
 
-    def _write_head(self, phase, action, seal):
+    def _write_head(self, phase, action, seal, *, checkpoint=None):
         self._guard_directory()
-        raw = canonical({"schema": "SYNTHETIC-PROJECT-HEAD/1", "phase": phase,
-                         "action": action, "serial": self._serial, "sealed": seal})
+        record = {"schema": "SYNTHETIC-PROJECT-HEAD/1", "phase": phase,
+                  "action": action, "serial": self._serial, "sealed": seal}
+        if checkpoint is not None:
+            record["checkpoint"] = checkpoint
+        raw = canonical(record)
         replace = self._head is not None
         if replace:
             old, _ = _read_small(self.head_path, _HEAD_LIMIT)
@@ -304,6 +308,10 @@ class SyntheticProjectBroker:
             if _present(temp):
                 temp.unlink()
 
+    def _before_writable(self, op, prior):
+        # 098 has no cold-rebind path.
+        pass
+
     def _effect(self, op, *, expected=None, fault=False):
         # Persistent unresolved marker goes down BEFORE the first possible
         # writable SQLite action, including a PRAGMA during a normal W02 open.
@@ -313,6 +321,7 @@ class SyntheticProjectBroker:
         self._serial += 1
         try:
             self._write_head("PENDING", op, prior)
+            self._before_writable(op, prior)
             if op != "cas":
                 self._authority.set_grant(self._session, read=True, write=True)
             db = State(self.database, self._authority, create=op == "create")
@@ -416,3 +425,187 @@ class SyntheticProjectBroker:
             if not self._effect("cas", expected=expected, fault=fault_after_commit):
                 return _hold("UNKNOWN")
             return {"status": "UPDATED", "revision": self._sealed["revision"]}
+
+
+def _native_process_exited(pid):
+    if type(pid) is not int or not 0 < pid <= 0xffffffff or pid == os.getpid():
+        return False
+    if os.name == "nt":
+        from ctypes import get_last_error, WinDLL, wintypes
+        kernel = WinDLL("kernel32", use_last_error=True)
+        open_process = kernel.OpenProcess
+        open_process.argtypes = wintypes.DWORD, wintypes.BOOL, wintypes.DWORD
+        open_process.restype = wintypes.HANDLE
+        wait = kernel.WaitForSingleObject
+        wait.argtypes = wintypes.HANDLE, wintypes.DWORD
+        wait.restype = wintypes.DWORD
+        close = kernel.CloseHandle
+        close.argtypes = (wintypes.HANDLE,)
+        close.restype = wintypes.BOOL
+        handle = open_process(0x00100000, False, pid)  # SYNCHRONIZE only
+        if not handle:
+            return get_last_error() == 87  # invalid/nonexistent PID; other errors HOLD
+        exited = wait(handle, 0) == 0
+        return bool(close(handle)) and exited
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:
+        pass
+    return False
+
+
+def _decode_clean_head(raw):
+    try:
+        row = json.loads(raw.decode("utf-8"))
+        _require(type(row) is dict and raw == canonical(row), "STORE_MISMATCH")
+    except (UnicodeError, ValueError, RecursionError) as exc:
+        raise StateError("STORE_MISMATCH") from exc
+    _require(set(row) == {"schema", "phase", "action", "serial", "sealed", "checkpoint"}
+             and row["schema"] == "SYNTHETIC-PROJECT-HEAD/1"
+             and row["phase"] == "CLEAN_SHUTDOWN" and row["action"] == "shutdown_clean"
+             and type(row["serial"]) is int and 0 < row["serial"] <= 0x7fffffff,
+             "STORE_MISMATCH")
+    seal = row["sealed"]
+    checkpoint = row["checkpoint"]
+    _require(type(seal) is dict and set(seal) == {"project", "lineage", "generation",
+             "write_seq", "revision", "sha256", "object"}
+             and _valid(_TOKEN, seal["sha256"])
+             and type(checkpoint) is dict and set(checkpoint) == {
+                 "producer_pid", "broker_sid", "candidate_sid", "root_object", "nonce"}
+             and _valid(_TOKEN, checkpoint["nonce"]), "STORE_MISMATCH")
+    return row
+
+
+class CleanShutdownProjectBroker(SyntheticProjectBroker):
+    """099 opt-in: one synthetic project, an untouched protected control domain.
+
+    The trusted Windows harness checks actual OS SIDs, the ACL, channels, and a
+    true prior process exit. Native PID liveness is an extra veto, not authority.
+    A crash leaves the exclusive marker and/or PENDING; neither is reclaimable.
+    """
+
+    def __init__(self, root, *, broker_sid, candidate_sid, project_id=_PROJECT):
+        super().__init__(root, broker_sid=broker_sid,
+                         candidate_sid=candidate_sid, project_id=project_id)
+        self._broker_sid = broker_sid
+        self._owner_pid = os.getpid()
+        self._writer_path = self._root / "protected-writer.lock"
+        self._retired = False
+        self._awaiting_rebind = False
+        self._take_writer()
+        if self._blocked:
+            try:
+                self._load_clean()
+            except (OSError, sqlite3.Error, StateError):
+                # No unsafe recovery or cleanup of an ambiguous fencing marker.
+                self._blocked = True
+
+    def _take_writer(self):
+        self._guard_directory()
+        raw = canonical({"schema": "SYNTHETIC-PROJECT-WRITER/1", "pid": self._owner_pid,
+                         "nonce": secrets.token_hex(32)})
+        fd, name = tempfile.mkstemp(prefix=".project-writer-", suffix=".tmp", dir=self._root)
+        temp = Path(name)
+        try:
+            with os.fdopen(fd, "wb") as output:
+                output.write(raw)
+                output.flush()
+                os.fsync(output.fileno())
+            try:
+                _publish(temp, self._writer_path, replace=False)
+            except OSError as exc:
+                if _present(self._writer_path):
+                    raise StateError("WRITER_HELD") from exc
+                raise
+            observed, info = _read_small(self._writer_path, _HEAD_LIMIT)
+            _require(observed == raw, "STORE_MISMATCH")
+            self._writer_pin = raw, _identity(info)
+        finally:
+            if _present(temp):
+                temp.unlink()
+
+    def _guard_writer(self):
+        _require(not self._retired and self._owner_pid == os.getpid(), "PROCESS_FENCED")
+        self._guard_directory()
+        raw, info = _read_small(self._writer_path, _HEAD_LIMIT)
+        _require((raw, _identity(info)) == self._writer_pin, "PROCESS_FENCED")
+
+    def _load_clean(self):
+        self._guard_writer()
+        _require(not any(self._root.glob(".project-head-*.tmp")), "STORE_MISMATCH")
+        raw, _ = _read_small(self.head_path, _HEAD_LIMIT)
+        row = _decode_clean_head(raw)
+        cp = row["checkpoint"]
+        _require(cp["broker_sid"] == self._broker_sid and cp["candidate_sid"] == self._candidate_sid
+                 and cp["root_object"] == list(self._root_id)
+                 and _native_process_exited(cp["producer_pid"]), "STORE_MISMATCH")
+        self._seal(known=row["sealed"])
+        self._head, self._sealed, self._serial = raw, row["sealed"], row["serial"]
+        self._awaiting_rebind, self._blocked = True, False
+
+    def _before_writable(self, op, prior):
+        self._guard_writer()
+        if self._awaiting_rebind:
+            _require(op == "open" and prior is not None, "STORE_MISMATCH")
+            # The parent has already checked fresh approval and closed bytes,
+            # and durably consumed the external clean head as PENDING.
+            self._seal(known=prior)
+            self._authority._rebind_099_clean_fixture(
+                self.database, lineage=prior["lineage"], generation=prior["generation"],
+                write_seq=prior["write_seq"], revision=prior["revision"])
+            self._awaiting_rebind = False
+
+    def approve(self, peer, *, operation, project_id, selection):
+        with self._lock:
+            self._guard_writer()
+            return super().approve(peer, operation=operation,
+                                   project_id=project_id, selection=selection)
+
+    def handle(self, peer, request, *, fault_after_commit=False):
+        with self._lock:
+            try:
+                self._guard_writer()
+            except (OSError, StateError):
+                return _hold("PROCESS_FENCED")
+            return super().handle(peer, request, fault_after_commit=fault_after_commit)
+
+    def mark_unknown(self, peer):
+        with self._lock:
+            try:
+                self._guard_writer()
+            except (OSError, StateError):
+                return _hold("PROCESS_FENCED")
+            return super().mark_unknown(peer)
+
+    def shutdown_clean(self):
+        """Explicit trusted stop; no implicit lease abandonment or stale breaking."""
+        with self._lock:
+            if self._blocked or self._awaiting_rebind:
+                return _hold("UNKNOWN")
+            if self._lease is not None:
+                return _hold("WRITER_HELD")
+            if self._sealed is None:
+                return _hold("NOT_FOUND")
+            try:
+                self._guard_writer()
+                self._current_head()
+                self._seal(known=self._sealed)
+                self._tickets.clear()
+                self._authority.set_grant(self._session)
+                self._authority.fence()
+                self._serial += 1
+                self._write_head("CLEAN_SHUTDOWN", "shutdown_clean", self._sealed,
+                                 checkpoint={"producer_pid": self._owner_pid,
+                                             "broker_sid": self._broker_sid,
+                                             "candidate_sid": self._candidate_sid,
+                                             "root_object": list(self._root_id),
+                                             "nonce": secrets.token_hex(32)})
+                self._guard_writer()
+                self._retired = True
+                self._writer_path.unlink()
+            except (OSError, sqlite3.Error, StateError):
+                self._blocked = True
+                return _hold("UNKNOWN")
+            return {"status": "CLEAN_SHUTDOWN", "revision": self._sealed["revision"]}

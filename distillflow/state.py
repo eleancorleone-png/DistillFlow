@@ -175,6 +175,30 @@ class FixtureAuthority:
         return 1
 
     @_locked
+    def _rebind_099_clean_fixture(self, path, *, lineage, generation, write_seq, revision):
+        """Only for the trusted 099 coordinator AFTER protected one-use admission.
+
+        It supplies values from its independently verified external checkpoint,
+        not from SQLite. This method does not open a DB or grant permissions.
+        It is not recovery or a persistence API for other fixture callers.
+        """
+        path = Path(path)
+        if (self._bootstrapped or self._active is not None or self._fenced is not None
+                or self._lease is not None or self._high_water is not None
+                or self._grants or self._audit or self._checkpoints or self._restricted
+                or self._takeover_grant is not None or not path.is_absolute()
+                or path.name != 'project.sqlite3' or path.resolve() != path
+                or type(lineage) is not str or len(lineage) != 32
+                or any(c not in '0123456789abcdef' for c in lineage)
+                or type(generation) is not int or generation != 1
+                or type(revision) is not int or not 0 <= revision <= 2
+                or type(write_seq) is not int or write_seq != revision + 1):
+            raise StateError('clean_fixture_rebind_denied')
+        self._bootstrapped = True
+        self._active = (str(path), lineage, generation)
+        self._high_water = write_seq
+
+    @_locked
     def is_active(self, path, lineage, generation):
         return self._active == (str(Path(path).resolve()), lineage, generation)
 
