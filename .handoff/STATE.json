@@ -95,17 +95,18 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
-    "status": "INSTALLED_PIPE_REVIEWED_DRAFT_ADOPTION_VERIFIED_OFFLINE_ONLY",
+    "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
+    "status": "CI_ONLY_SYNTHETIC_ONE_TIME_CONSUMPTION_WITNESSED_ACTUAL_WRITER_HOLD",
+    "tool_commit": "803d53d0897cbfa1513cb9d60f8487972327f7e5",
+    "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
     "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "product_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/README.md",
-    "scope": "From a real explicit retained PIPE draft, exact current full-review digest explicitly adopts the same revision as native offline UNSENT. Origin unverified; no worktree write, model, dispatch or release.",
+    "receipt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "scope": "Temporary synthetic authorization record only, Windows hosted CI; native CREATE_NEW and certain terminal readback under trusted provisioner. Actual product writer and runtime authority remain HOLD."
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -1220,17 +1221,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
-    "status": "INDEPENDENTLY_REVISED_ATOMIC_CI_SYNTHETIC_MARKER",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
-    "execution_prompt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/execution-prompt.md",
-    "scope": "Unshipped Windows hosted test-helper may change only the protected ephemeral synthetic grant records, no pilot/product write.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "method_amendment": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/native-marker-amendment.md"
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1251,17 +1242,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
-    "status": "INDEPENDENTLY_REVISED_ATOMIC_CI_SYNTHETIC_MARKER",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
-    "execution_prompt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/execution-prompt.md",
-    "scope": "Unshipped Windows hosted test-helper may change only the protected ephemeral synthetic grant records, no pilot/product write.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "method_amendment": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/native-marker-amendment.md"
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -2968,5 +2949,18 @@
     "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
     "windows_source_regression": "BLOCKED_NETWORK_NOT_RUN",
     "archive_disposition": "LIMITED_WITNESS_ONLY_NO_PRODUCT_PROMOTION"
+  },
+  "historical_current_before_synthetic_consumption_088": {
+    "task_id": "DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087",
+    "status": "INSTALLED_PIPE_REVIEWED_DRAFT_ADOPTION_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "product_branch": "work/w06-installed-pipe-use-reviewed-draft-087",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-USE-REVIEWED-DRAFT-087/README.md",
+    "scope": "From a real explicit retained PIPE draft, exact current full-review digest explicitly adopts the same revision as native offline UNSENT. Origin unverified; no worktree write, model, dispatch or release.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   }
 }

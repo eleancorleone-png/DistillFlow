@@ -1,0 +1,33 @@
+{
+  "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
+  "clause": "A",
+  "cold_independent": true,
+  "disposition": "PASS_BOUNDED_CI_ONLY_SYNTHETIC_CONSUMPTION",
+  "recommendation": "CONTINUE",
+  "scores_order": "A original",
+  "scores": [
+    9,
+    9,
+    8,
+    9,
+    8,
+    9,
+    9,
+    9
+  ],
+  "B_triggered": false,
+  "verified": [
+    "Scope limited to existing protected hosted Windows CI; Linux independent packaging evidence.",
+    "Tooling-only exact five changed files against 087; 087 product runtime unchanged.",
+    "One native exclusive creation and one observed collision from distinct processes. Exact READY preservation and independent parent real file SHA/native-ID proof.",
+    "Hard process kill after full state but before success reply and same-grant retry denied; normal new-process retry denied.",
+    "Actual ordinary account preseed ACL 11 refusal observations, not a spent leaf native access test.",
+    "All three prior failed Windows attempts recorded. Rename winner status pair and root cause remain unknown; no full broad regression claim."
+  ],
+  "retained": [
+    "actual writer HOLD",
+    "W07 and formal acceptance unchanged",
+    "no product/pilot write or target guard proof",
+    "no power-loss or production durability claim"
+  ]
+}
