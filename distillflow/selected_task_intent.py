@@ -135,6 +135,21 @@ def _pipe_fd():
     return fd
 
 
+def _pipe_projection(raw):
+    """Return the native comparison packet and its exact 084 PIPE/1 wire bytes."""
+    observed = digest(raw)
+    packet = _prepare_raw(raw, observed)
+    envelope = dict(packet)
+    envelope.pop("selected_sha256", None)
+    envelope.update(schema="DF.W06.TASK.INTENT.PIPE/1",
+                    source_kind="EXPLICIT_STDIN_PIPE", observed_sha256=observed,
+                    independent_pin="NOT_PROVIDED")
+    wire = canonical(envelope) + b"\n"
+    if len(wire) > _MAX_PACKET:
+        raise ValueError("pipe response exceeds bound")
+    return packet, wire
+
+
 def pipe_main():
     """Private worker entry. The installed launcher verifies sources first."""
     try:
@@ -146,15 +161,7 @@ def pipe_main():
                 break
             raw.extend(chunk)
         raw = bytes(raw)
-        observed = digest(raw)
-        packet = _prepare_raw(raw, observed)
-        packet.pop("selected_sha256", None)
-        packet.update(schema="DF.W06.TASK.INTENT.PIPE/1",
-                      source_kind="EXPLICIT_STDIN_PIPE", observed_sha256=observed,
-                      independent_pin="NOT_PROVIDED")
-        wire = canonical(packet) + b"\n"
-        if len(wire) > _MAX_PACKET:
-            raise ValueError("pipe response exceeds bound")
+        packet, wire = _pipe_projection(raw)
     except (OSError, ValueError, TypeError, AttributeError, RecursionError):
         return 2
     sys.stdout.buffer.write(wire)

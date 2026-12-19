@@ -11,7 +11,7 @@ import sys
 from .selected_task_intent import (
     _MAX_DRAFT, _MAX_INPUT, _MAX_PACKET, _REFERENCE_DRAFT_OPTIONS,
     _assemble_reference_draft, _load_draft, _prepare_raw,
-    _prepare_reference_draft_baseline, _prepare_reference_task, _read_pinned,
+    _pipe_projection, _prepare_reference_draft_baseline, _prepare_reference_task, _read_pinned,
     _read_reference_draft,
 )
 from .state import canonical, digest
@@ -19,6 +19,8 @@ from .state import canonical, digest
 
 _ROLES = ("baseline-packet", "baseline-source", "revised-source")
 _OPTIONS = {name for role in _ROLES for name in ("--" + role, "--" + role + "-sha256")}
+_PIPE_ROLES = ("pipe-baseline", "baseline-source", "revised-source")
+_PIPE_OPTIONS = {name for role in _PIPE_ROLES for name in ("--" + role, "--" + role + "-sha256")}
 _DRAFT_OPTIONS = {name for role in ("draft-capsule", "revised-source")
                   for name in ("--" + role, "--" + role + "-sha256")}
 _USE_REVIEW_PIN = "--use-reviewed-sha256"
@@ -34,11 +36,19 @@ _UNSUPPORTED = dict(_SAFETY, status="UNSUPPORTED_COMPARISON")
 
 def _arguments(argv):
     if not any(len(argv) == 2 * len(options) and set(argv[::2]) == options
-               for options in (_OPTIONS, _DRAFT_OPTIONS, _USE_DRAFT_OPTIONS,
+               for options in (_OPTIONS, _PIPE_OPTIONS, _DRAFT_OPTIONS, _USE_DRAFT_OPTIONS,
                                _REFERENCE_REVIEW_OPTIONS, _USE_REFERENCE_REVIEW_OPTIONS)):
         raise ValueError("select exactly one comparison mode and its digests")
     arguments = dict(zip(argv[::2], argv[1::2]))
-    if "--reference-draft-capsule" in arguments:
+    if "--pipe-baseline" in arguments:
+        for role in _PIPE_ROLES:
+            flag = "--" + role
+            value = arguments[flag]
+            if not _HEX.fullmatch(arguments[flag + "-sha256"]):
+                raise ValueError("explicit lowercase SHA-256 values required")
+            if "\0" in value or not Path(value).is_absolute():
+                raise ValueError("explicit absolute selections required")
+    elif "--reference-draft-capsule" in arguments:
         pins = ["--capsule-sha256", "--task-sha256", "--reference-sha256",
                 "--revised-source-sha256"]
         if _USE_REVIEW_PIN in arguments:
@@ -138,7 +148,34 @@ def _review_reference_draft(arguments, installed_root):
     return result, revised_packet, retained
 
 
+def _review_pipe_baseline(arguments, installed_root):
+    def selected(role, limit):
+        flag = "--" + role
+        pin = arguments[flag + "-sha256"]
+        return _read_pinned(arguments[flag], pin, installed_root, limit), pin
+
+    retained, packet_pin = selected("pipe-baseline", _MAX_PACKET)
+    baseline, baseline_pin = selected("baseline-source", _MAX_INPUT)
+    baseline_packet, wire = _pipe_projection(baseline)
+    if (baseline_packet["status"] != "UNSENT"
+            or not hmac.compare_digest(retained, wire)):
+        raise ValueError("PIPE baseline does not match the pinned original")
+    if baseline_packet["representation"] != "structured":
+        return _UNSUPPORTED
+
+    revised, revised_pin = selected("revised-source", _MAX_INPUT)
+    revised_packet = _prepare_raw(revised, revised_pin)
+    inputs = dict(pipe_baseline_sha256=packet_pin, baseline_source_sha256=baseline_pin,
+                  revised_source_sha256=revised_pin)
+    result = _compare(baseline, baseline_packet, revised, revised_packet, inputs)
+    if result["status"] == "INTENT_CHANGE_REVIEW":
+        result["preparation"] = dict(origin="UNVERIFIED", independent_pin="NOT_PROVIDED")
+    return result
+
+
 def review(arguments, installed_root):
+    if "--pipe-baseline" in arguments:
+        return _review_pipe_baseline(arguments, installed_root)
     if "--reference-draft-capsule" in arguments:
         result, _, _ = _review_reference_draft(arguments, installed_root)
     else:

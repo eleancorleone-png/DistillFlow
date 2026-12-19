@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.74.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.75.0"
 
 
 def need(ok, code):
@@ -247,6 +247,22 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
              and archive.read_bytes() == original, "TASK_PIPE_084_PROOF")
         evidence["task_pipe_084"] = report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
+    witness_085 = inputs / "tools" / "check_personal_cloud_pipe_revision_review_085.py"
+    if not kit_args and witness_085.is_file():
+        evidence["phase"] = "installed-pipe-draft-review-085"
+        ran = run([sys.executable, "-I", "-B", "-S", witness_085, installed, scratch],
+                  scratch, timeout=170)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["pipe_review_085_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "PIPE_REVIEW_085", "INSTALLED_PIPE_DRAFT_REVISION_REVIEW_PASS_085")
+        need(not ran.stderr and report["platform"] == "windows" and report["formal_acceptance"] is False
+             and archive.read_bytes() == original, "PIPE_REVIEW_085_PROOF")
+        evidence["pipe_review_085"] = report
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return

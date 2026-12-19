@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.74.0"
+LABEL = "distillflow-personal-cloud@0.75.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -270,6 +270,17 @@ def linux_proof(root):
              and result_084["platform"] == "linux" and result_084["formal_acceptance"] is False,
              "installed Linux 084 explicit task pipe failed")
         print(tested_084.stdout, end="")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w06-installed-pipe-draft-revision-review-085":
+        try:
+            tested_085 = run_python(TOOLS / "check_personal_cloud_pipe_revision_review_085.py", (installed, root),
+                                    cwd=cwd, isolated=True, capture=True, timeout=120)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"085 installed synthetic witness failed: {exc.stderr[-4000:]}") from exc
+        result_085 = json.loads(tested_085.stdout)
+        need(not tested_085.stderr and result_085["status"] == "INSTALLED_PIPE_DRAFT_REVISION_REVIEW_PASS_085"
+             and result_085["platform"] == "linux" and result_085["formal_acceptance"] is False,
+             "installed Linux 085 pipe draft revision review failed")
+        print(tested_085.stdout, end="")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",
