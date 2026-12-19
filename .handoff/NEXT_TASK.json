@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
-  "status": "INSTALLED_EXPLICIT_USER_TASK_PIPE_VERIFIED",
+  "task_id": "DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085",
+  "status": "INSTALLED_PIPE_DRAFT_REVISION_REVIEW_VERIFIED",
   "current_w07_personal": {
-    "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
-    "status": "INSTALLED_EXPLICIT_USER_TASK_PIPE_VERIFIED",
-    "product_commit": "0eebe3e68a33f8c26890ebf5813de462338b087c",
-    "receipt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
-    "scope": "Explicit OS pipe only, observed digest rather than authority, exact native W06 instruction bytes, finite verified child on installed Windows/Linux; no task-path access, writes, egress or formal acceptance.",
+    "task_id": "DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085",
+    "status": "INSTALLED_PIPE_DRAFT_REVISION_REVIEW_VERIFIED",
+    "product_commit": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/integration-receipt.json",
+    "scope": "Read-only installed correction review of actual caller-retained W06 pipe result with exact pinned original and revision. No adoption, automatic retention, proven historic origin or release.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
@@ -36,14 +36,14 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/integration-receipt.json",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085 独立复审通过；接续双平台只读修订复核。",
+  "recommended_next": "085 已固定归档；继续按 V1 交付断点选题，原有范围与验收不变。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,17 +407,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/continuation-receipt.json",
-    "product_base": "0eebe3e68a33f8c26890ebf5813de462338b087c",
-    "tool_branch": "work/w06-installed-pipe-draft-revision-review-085",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "Explicit read-only review of caller-retained actual 084 PIPE result and two independent source files; no adoption, lineage proof or execution."
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -431,17 +421,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085",
-    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
-    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/next-execution-prompt.md",
-    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/continuation-receipt.json",
-    "product_base": "0eebe3e68a33f8c26890ebf5813de462338b087c",
-    "tool_branch": "work/w06-installed-pipe-draft-revision-review-085",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "scope": "Explicit read-only review of caller-retained actual 084 PIPE result and two independent source files; no adoption, lineage proof or execution."
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2024,6 +2004,37 @@
     "receipt": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W08-W09-SYNTHETIC-BOUND-RECEIVE-083/integration-receipt.json",
     "scope": "Same live synthetic W08 exact context field to separate W09 in-process read-only receiver under W03; no general recipient, project writes, payload export, send or formal qualification.",
+    "retained_041_hold": {
+      "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+      "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+      "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+      "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+      "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+      "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+      "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+      "automatic_reopen": false
+    },
+    "retained_053_hold": {
+      "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+      "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+      "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+      "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+      "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+      "automatic_reopen": false
+    },
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false,
+    "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75"
+  },
+  "historical_current_before_pipe_draft_review_085": {
+    "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
+    "status": "INSTALLED_EXPLICIT_USER_TASK_PIPE_VERIFIED",
+    "product_commit": "0eebe3e68a33f8c26890ebf5813de462338b087c",
+    "receipt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+    "scope": "Explicit OS pipe only, observed digest rather than authority, exact native W06 instruction bytes, finite verified child on installed Windows/Linux; no task-path access, writes, egress or formal acceptance.",
     "retained_041_hold": {
       "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
       "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
