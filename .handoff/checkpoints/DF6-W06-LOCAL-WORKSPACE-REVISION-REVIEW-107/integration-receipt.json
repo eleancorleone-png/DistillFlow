@@ -1,0 +1,82 @@
+{
+  "task_id": "DF6-W06-LOCAL-WORKSPACE-REVISION-REVIEW-107",
+  "status": "PASS_INSTALLED_LOCAL_WORKSPACE_REVISION_REVIEW_BOUNDED",
+  "product_commit": "b0e8ac641c1a9df7c0377a3e2f8568cfd57f56b6",
+  "product_branch": "work/w06-local-workspace-revision-review-107",
+  "source_base": "b9e4a91ab3e69c4752c3de26b419f810738b4eef",
+  "cloud_packaged_candidate_version": "0.85.0",
+  "cloud_packaged_candidate_sha256": "d62243dfe7203d698028e6582023b94534285a02642e04722e3e49dffe030ca4",
+  "scope": "Hosted Windows ordinary-user source-free installed comparison from saved 106 draft to independently pinned current structured revision; independent 057 semantic parity; local result not authority for 063 adoption. Hosted Linux Windows-only refusal.",
+  "receipt": "checkpoints/DF6-W06-LOCAL-WORKSPACE-REVISION-REVIEW-107/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-LOCAL-WORKSPACE-REVISION-REVIEW-107/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "source_tree": "bcc08ab756067e6df2b0f2c366f4c7e778e2e3e5",
+  "reviewed_C": {
+    "commit": "097316f98cf8398b4ce7510a97b05a7ed0934773",
+    "prompt": "checkpoints/DF6-W06-LOCAL-WORKSPACE-REVISION-REVIEW-107/execution-prompt.md"
+  },
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "b6f63890b8b2ee5773dddb94eea9bebbe82c4864",
+    "distillflow/local_draft_revision_review.py": "35112a9732ab7af99b2bb75259859f1fabfb809f",
+    "preview/QUICKSTART.md": "66d769d5220c2e8e3ecc13cafb2309514f92ec5f",
+    "preview/launch.py": "e28363b8026487839601fc30c25d5dee5c57dcb5",
+    "tools/build_personal_cloud_bundle.py": "7c79740c011e732ce0c93b65c125c925c1729c79",
+    "tools/check_installed_local_workspace_revision_review_107.ps1": "baab55ab9f32a7eaf90b2ec7236637d980f8e0d2",
+    "tools/check_installed_local_workspace_revision_review_107.py": "a2e7bc4668f0cb76d9c800ab807b0a0d3a22321b"
+  },
+  "ci": {
+    "run_id": 50490069519,
+    "windows": {
+      "job_id": 155790560899,
+      "passed": 738,
+      "platform_skips": 0,
+      "native": {
+        "bundle_sha256": "d62243dfe7203d698028e6582023b94534285a02642e04722e3e49dffe030ca4",
+        "external_old_adoption_pin_accepted_control": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "independent_comparison_match": 2,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "local_consistency_only": true,
+        "local_result_pin_rejected_for_adoption": true,
+        "observed_workspace_unchanged": true,
+        "old_external_oracle_sha256": "da2bb9faec774afa60ff74877bc315c2f72d1eecb27e0208b00dd35d21fea52a",
+        "ordinary": true,
+        "originals_and_capsules_absent": true,
+        "source_free": true,
+        "status": "DF107_LOCAL_WORKSPACE_REVISION_REVIEW_PASS"
+      }
+    },
+    "linux": {
+      "job_id": 155790561127,
+      "passed": 577,
+      "platform_skips": 161,
+      "native": {
+        "bundle_sha256": "d62243dfe7203d698028e6582023b94534285a02642e04722e3e49dffe030ca4",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF107_LINUX_REFUSAL_PASS"
+      }
+    },
+    "unused_separate_jobs": [
+      "windows-package",
+      "linux-package",
+      "linux-result-read"
+    ],
+    "native_steps_in_regression_jobs": true
+  },
+  "limitations": [
+    "Pre-payload wrong UUID and managed-path ordering is supported by static code inspection, not OS-level tracing or a runtime selected-read audit; the final witness's helper was defined but not invoked on these paths. Wrong digest requires reading selected bytes.",
+    "No independent provenance for local baseline, no authorization restoration, write or adoption from local result, no real model/send, release, owner-machine/production validation or formal acceptance.",
+    "Scope is structured task text, not arbitrary project diffs, reference restoration, GUI editing or protected project authentication."
+  ]
+}

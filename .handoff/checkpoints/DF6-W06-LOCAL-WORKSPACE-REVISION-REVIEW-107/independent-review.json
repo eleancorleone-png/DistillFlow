@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W06-LOCAL-WORKSPACE-REVISION-REVIEW-107",
+  "candidate_commit": "b0e8ac641c1a9df7c0377a3e2f8568cfd57f56b6",
+  "disposition": "PASS_INSTALLED_LOCAL_WORKSPACE_REVISION_REVIEW_BOUNDED",
+  "decision": "CONTINUE",
+  "clause_B_triggered": false,
+  "clause_A_scores_in_governing_order": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "formal_W07_acceptance_delta": 0,
+  "formal_stage_7_acceptance_delta": 0,
+  "reviewed_run": 50490069519,
+  "notes": "Independent defensive pre-review of fixed candidate source, then cold readback of final seven-path delta and raw Windows/Linux jobs. Two independent semantic comparisons match; old 063 accepts valid external review pin and refuses local output pin on same legitimate inputs. Wrong UUID, incorrect revision pin, protected path, unsafe root and ambiguity refused by native witness. 106 store and legacy 057/063 implementations unchanged.",
+  "limits": [
+    "Pre-payload wrong UUID and managed-path ordering is supported by static code inspection, not OS-level tracing or a runtime selected-read audit; the final witness's helper was defined but not invoked on these paths. Wrong digest requires reading selected bytes.",
+    "No independent provenance for local baseline, no authorization restoration, write or adoption from local result, no real model/send, release, owner-machine/production validation or formal acceptance.",
+    "Scope is structured task text, not arbitrary project diffs, reference restoration, GUI editing or protected project authentication."
+  ]
+}
