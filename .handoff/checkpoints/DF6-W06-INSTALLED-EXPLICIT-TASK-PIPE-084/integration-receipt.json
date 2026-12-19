@@ -1,0 +1,149 @@
+{
+  "task_id": "DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084",
+  "status": "INSTALLED_EXPLICIT_USER_TASK_PIPE_VERIFIED",
+  "product_commit": "0eebe3e68a33f8c26890ebf5813de462338b087c",
+  "receipt": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-INSTALLED-EXPLICIT-TASK-PIPE-084/integration-receipt.json",
+  "scope": "Explicit OS pipe only, observed digest rather than authority, exact native W06 instruction bytes, finite verified child on installed Windows/Linux; no task-path access, writes, egress or formal acceptance.",
+  "retained_041_hold": {
+    "task_id": "DF6-V1-SELECTED-BOUNDED-VERIFICATION-041",
+    "status": "LOCAL_HOLD_NO_EXEC_DATA_EVALUATOR_PREREQUISITE",
+    "fixed_archive_commit": "36c691df8aad317339b0fcbddd7565be85adc858",
+    "checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
+    "affected_scope": "041 original selected-proposal verification; unrelated work and fixed 043 fixture unaffected",
+    "revisit_if": "A separately reviewed in-scope selected-proposal verifier preserves locked source, distinguishable approved profiles, exact two-arm policy and recovery without executing source or falling back to the legacy worker.",
+    "not_reopened_by": "042 standalone component, 043 fixed half and 044 legacy report read-only display",
+    "automatic_reopen": false
+  },
+  "retained_053_hold": {
+    "task_id": "DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053",
+    "status": "LOCAL_HOLD_NO_ELIGIBLE_INSTALLED_W04_CANDIDATE_CONSUMER",
+    "checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
+    "affected_scope": "only installed W04 budget precheck affecting exposure-bearing next step",
+    "revisit_if": "An independently reviewed usable installed path already offers an authorized bounded nonzero synthetic candidate plus legitimate local fallback/defer and binds a current prepared W04 attempt to its ledger; no provider or spend needed.",
+    "automatic_reopen": false
+  },
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "tool_commit": "dd1955683880ba62654ebe6986ea22035629cd75",
+  "product_base": "2c07e208f5a59a73cb300d407602c5ff49b20a82",
+  "preflight_C": "b62bc9673dff95d12b27eb22adce96a72fcad2e1",
+  "package": {
+    "version": "0.74.0",
+    "files": 88,
+    "bytes": 1078564,
+    "sha256": "19bc49d0ef6ded10921d97d4c221390d8f17876b71d1692e83afa31a7931eb03"
+  },
+  "workflow": {
+    "id": 50414920902,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155550359762,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155550360036,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155550360132,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155550920856,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155551261610,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_regression": {
+    "windows": {
+      "passed": 730
+    },
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "native_windows": {
+    "actual_open_producer_deadline_ms": 5062,
+    "direct_worker_gone_at_outer_exit_before_eof": true,
+    "formal_acceptance": false,
+    "independent_pin": "NOT_PROVIDED",
+    "installed_and_witness_state_unchanged": true,
+    "native_request_sha256": [
+      "ec721bdb639147d871b8968da7f338fe41d99996544f17741fc236e67e24a259",
+      "f4849881584335a43e02ea3d6b25301a95f15f0d7a6ab070bacaa906d9d7c026"
+    ],
+    "ordinary_or_nonroot": true,
+    "original_file_guard_preserved": true,
+    "platform": "windows",
+    "provenance": "UNVERIFIED",
+    "status": "INSTALLED_EXPLICIT_TASK_PIPE_PASS_084"
+  },
+  "native_linux": {
+    "actual_open_producer_deadline_ms": 5066,
+    "direct_worker_gone_at_outer_exit_before_eof": true,
+    "formal_acceptance": false,
+    "independent_pin": "NOT_PROVIDED",
+    "installed_and_witness_state_unchanged": true,
+    "native_request_sha256": [
+      "ec721bdb639147d871b8968da7f338fe41d99996544f17741fc236e67e24a259",
+      "f4849881584335a43e02ea3d6b25301a95f15f0d7a6ab070bacaa906d9d7c026"
+    ],
+    "ordinary_or_nonroot": true,
+    "original_file_guard_preserved": true,
+    "platform": "linux",
+    "provenance": "UNVERIFIED",
+    "status": "INSTALLED_EXPLICIT_TASK_PIPE_PASS_084"
+  },
+  "owner_machine": "not_run",
+  "limits": [
+    "An allowed pipe is not authenticated upstream source provenance or proof it was never sourced from a managed location; only caller-supplied synthetic authored data tested.",
+    "Native worker deadline 5s, elapsed including exit 5.062 s Windows and 5.066 s Linux in tested stall; no claim OS process creation can always be interrupted.",
+    "No model, API, charge, external dispatch or formal qualification."
+  ],
+  "review": {
+    "status": "PASS_CONTINUE",
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+    ],
+    "dimensions": [
+      "instructions",
+      "inheritance",
+      "advance",
+      "independent_problem_solving",
+      "scheduling_integration",
+      "implementation_correction",
+      "evidence",
+      "continuous_execution"
+    ],
+    "B": false,
+    "independent": true,
+    "reviewer_model_verified": false,
+    "comparison": [
+      "082 9/10/9/9/9/9/9/8",
+      "083 9/10/9/9/9/9/9/8"
+    ],
+    "notes": "Dual native 0.74.0 installed success; same binary request digests for both pinned-file oracles, observed direct worker gone before producer EOF on both. Explicit pipe type and distinct source metadata, not upstream provenance. Absolute budget checked before spawn and after wire validation; OS process creation/cleanup and final stdout delivery are not independently preemptible. No expired success, no disclosure of partial data, no OS-wide telemetry or qualification.",
+    "formal_increment": 0
+  }
+}
