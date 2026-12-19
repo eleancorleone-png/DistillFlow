@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
+  "clause": "A",
+  "independent": true,
+  "lifecycle_disposition": "WATCH",
+  "engineering_disposition": "PRESERVE_A_PASS_B_UNKNOWN_HOLD_NO_RETRY",
+  "scores_order": "A original",
+  "scores": [
+    9,
+    10,
+    7,
+    8,
+    9,
+    7,
+    9,
+    9
+  ],
+  "B_triggered": false,
+  "formally_accepted": false,
+  "findings": [
+    "Exact native A independently re-read and retained, including wrong-process and default rejection.",
+    "Prior B witness held before grant/effect; corrected B entered actual Keep and potential effect exhausts single-trial allowance.",
+    "Result name present and stage name not observed under known child; HTTP predicate failed without separate values; no exact digest or 082 occurred.",
+    "Native publisher can return UNKNOWN after rename when flush/close/reopen/identity/or exact bytes fail; immediate root cause unconfirmed.",
+    "No requested automatic retry, product promotion, formal or real environment native authority."
+  ]
+}

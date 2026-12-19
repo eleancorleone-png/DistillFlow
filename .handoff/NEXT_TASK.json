@@ -4,14 +4,14 @@
   "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
   "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
-    "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
+    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
+    "status": "INSTALLED_A_PROCESS_GATE_PASS_B_POSSIBLE_EFFECT_UNKNOWN_HOLD",
     "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-installed-selected-result-keep-089",
-    "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
-    "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+    "trial_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
+    "trial_branch": "work/w12-ci090-synthetic-result-keep-b",
+    "scope": "A installed process-bound no-effect proved. B fixed result name observed but success acknowledgement and independent 082 not verified; no retry.",
+    "receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -26,7 +26,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "现有 089 明确限定批准下先独立确定实际留存的可信一次性进程绑定、持久目标身份及无覆盖发布方案；另行固定执行提示词，不从 WOULD_KEEP 推定通过。",
+  "recommended_next": "090 实际结果可能已写但未确认；不重试，先保留只读诊断。把 V1 其他独立交付关键路径继续推进；进一步效果需另行明确批准。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -390,23 +390,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "REVIEWED_EXACT_SINGLE_SYNTHETIC_KEEP_TRIAL",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
-    "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
-    "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
-    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
-    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -420,23 +404,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "REVIEWED_EXACT_SINGLE_SYNTHETIC_KEEP_TRIAL",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
-    "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
-    "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
-    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
-    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2164,5 +2132,19 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "scope": "Temporary synthetic authorization record only, Windows hosted CI; native CREATE_NEW and certain terminal readback under trusted provisioner. Actual product writer and runtime authority remain HOLD."
+  },
+  "historical_current_before_process_bound_result_keep_090": {
+    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+    "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+    "tool_branch": "work/w12-installed-selected-result-keep-089",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
+    "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   }
 }

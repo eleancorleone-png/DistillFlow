@@ -95,14 +95,14 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
-    "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
+    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
+    "status": "INSTALLED_A_PROCESS_GATE_PASS_B_POSSIBLE_EFFECT_UNKNOWN_HOLD",
     "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-installed-selected-result-keep-089",
-    "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
-    "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+    "trial_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
+    "trial_branch": "work/w12-ci090-synthetic-result-keep-b",
+    "scope": "A installed process-bound no-effect proved. B fixed result name observed but success acknowledgement and independent 082 not verified; no retry.",
+    "receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1221,23 +1221,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "REVIEWED_EXACT_SINGLE_SYNTHETIC_KEEP_TRIAL",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
-    "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
-    "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
-    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
-    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1258,23 +1242,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "REVIEWED_EXACT_SINGLE_SYNTHETIC_KEEP_TRIAL",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
-    "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
-    "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
-    "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
-    "new_runtime_authority": false,
-    "automatic_transition": false,
-    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
-    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
-    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -3008,5 +2976,19 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "scope": "Temporary synthetic authorization record only, Windows hosted CI; native CREATE_NEW and certain terminal readback under trusted provisioner. Actual product writer and runtime authority remain HOLD."
+  },
+  "historical_current_before_process_bound_result_keep_090": {
+    "task_id": "DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089",
+    "status": "INSTALLED_CI_NO_RESULT_EFFECT_PREFLIGHT_VERIFIED_ACTUAL_KEEP_HOLD",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "tool_commit": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
+    "tool_branch": "work/w12-installed-selected-result-keep-089",
+    "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
+    "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   }
 }
