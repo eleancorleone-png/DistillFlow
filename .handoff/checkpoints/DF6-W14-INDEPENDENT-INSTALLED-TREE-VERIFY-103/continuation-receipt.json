@@ -1,0 +1,12 @@
+{
+  "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_EXISTING_SCOPE",
+  "source_archive": "d9b9ccc14b29b55382d206f4d09c651b7ff04118",
+  "facts": "fca95b18d710adca98e66edfc5a4db2ca5c4960c",
+  "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+  "branch": "work/v1-independent-installed-tree-verify-103",
+  "scope": "Independent pinned bundle versus existing installed tree before first launch; trusted external verifier, no installed code execution, writes, repair, network, formal readiness or release.",
+  "reviewer_role": "independent cold Clause C",
+  "formal_acceptance_delta": 0
+}

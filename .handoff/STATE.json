@@ -1228,7 +1228,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
+    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
+    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "product_branch": "work/v1-independent-installed-tree-verify-103",
+    "execution_prompt": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/execution-prompt.md",
+    "scope": "Independent pinned bundle versus existing installed tree before first launch; trusted external verifier, no installed code execution, writes, repair, network, formal readiness or release.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1249,7 +1258,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103",
+    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
+    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "product_branch": "work/v1-independent-installed-tree-verify-103",
+    "execution_prompt": "checkpoints/DF6-W14-INDEPENDENT-INSTALLED-TREE-VERIFY-103/execution-prompt.md",
+    "scope": "Independent pinned bundle versus existing installed tree before first launch; trusted external verifier, no installed code execution, writes, repair, network, formal readiness or release.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
