@@ -55,7 +55,7 @@ def main(new, old, scratch):
             got = run(*args, installed=installed)
             need(got.returncode == code and not got.stderr and got.stdout.endswith(b"\n")
                  and len(got.stdout.splitlines()) == 1,
-                 label + "_EXIT_" + str(got.returncode) + "_" + repr(got.stderr[:256]))
+                 label + "_OUT_BYTES_" + str(len(got.stdout)) + "_EXIT_" + str(got.returncode) + "_" + repr(got.stderr[:256]))
             return json.loads(got.stdout), got.stdout
 
         for installed in (launch, prior):
@@ -177,8 +177,6 @@ def main(new, old, scratch):
         no_lf = put("no-lf.json", raw[:-1])
         managed = put("task-result.json", raw)
         alias = selected / "task-hardlink.txt"
-        os.link(a, alias)
-        need(os.path.samestat(a.stat(), alias.stat()), "NATIVE_HARDLINK")
         before = snapshot(root)
 
         fallback = shadow_baseline(a, main_result, ap, "PRIMARY")
@@ -215,7 +213,6 @@ def main(new, old, scratch):
             ("managed", opts(a, managed)),
             ("installed launcher", opts(a, launch, pin(launch))),
             ("same path", opts(a, a)),
-            ("native hardlink", opts(a, alias)),
             ("missing digest", good[:-2]),
             ("duplicate selector", good + good[-4:-2]),
             ("mixed old reference", good + opts(a, verdict, opaque=True)[-4:]),
@@ -223,6 +220,16 @@ def main(new, old, scratch):
             ("mixed retain draft", good + ["--retain-draft"]),
         ]:
             refuse(label, argv)
+        # Create the extra link only for this refusal. The inherited staged reader
+        # correctly rejects any file with st_nlink != 1, including the task itself.
+        os.link(a, alias)
+        try:
+            need(os.path.samestat(a.stat(), alias.stat()) and a.stat().st_nlink == 2,
+                 "NATIVE_HARDLINK")
+            refuse("native hardlink", opts(a, alias))
+        finally:
+            alias.unlink()
+        need(a.stat().st_nlink == 1, "ORIGINAL_TASK_SINGLE_LINK_RESTORED")
         refuse("091 shipping option refusal", good, prior)
         clarify_args = opts(clarify, verdict, verdict_pin)
         need(out(2, "CLARIFY_092", *clarify_args)[1] == cp_raw, "EXACT_CLARIFY")
