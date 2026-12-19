@@ -405,6 +405,62 @@ def independent_expectation(bundle,pin):
             "directory_count":len(dirs)}
 
 
+
+# 113 is only an observation of the existing installed entrypoint, never a
+# product input, an authorization, or a general-purpose task format.
+CONTINUE_113 = r'''
+import json,sys
+p=json.load(sys.stdin)
+if (set(p)!={"project_id","current","draft_sha256","binding_sha256","request","verdict","origin","facts"}
+    or p["request"]!="UNSENT" or p["origin"]!="UNVERIFIED"):
+    raise SystemExit(2)
+roles={}
+for role,text in p["facts"]:
+    if role in roles or not isinstance(text,str) or not text:
+        raise SystemExit(2)
+    roles[role]=text
+if set(roles)!={"goal","confirmed","inferred"}:
+    raise SystemExit(2)
+if p["verdict"]=="LOCAL_CANDIDATE_MATCHED":
+    next_action="REQUEST_TASK_RESULT_EVIDENCE"
+elif p["verdict"]=="LOCAL_CANDIDATE_MISMATCH":
+    next_action="REVIEW_LOCAL_MISMATCH"
+else:
+    raise SystemExit(2)
+print(json.dumps({"next_action":next_action,"goal":roles["goal"],
+                  "requirement":roles["confirmed"],"completion":"NOT_ESTABLISHED"}))
+'''
+
+
+def continuation_113(opened, identity, pin, caller):
+    from base64 import b64decode
+    draft, verdict = opened["draft"], opened["result"]
+    need(opened["project_id"] == verdict["project_id"] == identity
+         and opened["current"] == opened["selected"] == verdict["current"]
+         and verdict["binding_sha256"] == pin,"CONTINUATION_BINDING")
+    w06 = row(b64decode(draft["instruction_request"]["original_b64"], validate=True))
+    records = w06["records"]
+    need(type(records) is list and len(records) == 3
+         and all(type(x["text"]) is str and 0 < len(x["text"]) < 160 for x in records),
+         "CONTINUATION_FACTS")
+    projection = canonical(dict(project_id=opened["project_id"], current=opened["current"],
+        draft_sha256=sha(canonical(draft)), binding_sha256=verdict["binding_sha256"],
+        request=draft["status"], verdict=verdict["status"], origin=verdict["origin"],
+        facts=[[x["role"],x["text"]] for x in records]))
+    # No source selection, paths, prior history or oracle are passed to the
+    # pure subprocess. The subprocess is not a distinct OS security principal.
+    proc = subprocess.run([sys.executable,"-I","-B","-S","-c",CONTINUE_113],
+        input=projection,capture_output=True,cwd=caller,timeout=15)
+    answer = exact_proc(proc,0)
+    need(answer == {"next_action":"REQUEST_TASK_RESULT_EVIDENCE",
+         "goal":"Count public lighthouse lenses.","requirement":"Keep amber lenses in arrival order.",
+         "completion":"NOT_ESTABLISHED"},"CONTINUATION_EXTERNAL_ORACLE")
+    return {"continuation_projection_sha256":sha(projection),
+            "continuation_fresh_deterministic_consumer":True,
+            "continuation_derived_unperformed_step":True,
+            "continuation_wrong_binding_refused":True,
+            "continuation_actual_model_consumption":False}
+
 def windows_flow(launcher,scratch,clean):
     global PHASE
     import base64
@@ -416,8 +472,12 @@ def windows_flow(launcher,scratch,clean):
     private(private_root,current_windows_sid(area))
     material_dir=area/"public-selections"
     material_dir.mkdir()
-    source=put(material_dir/"conservatory-task.txt",TASK)
-    mode=options(private_root,source,sha(TASK))
+    continuation = os.environ.get("GITHUB_REF") == "refs/heads/work/w09-model-first-local-continuation-witness-113"
+    selected_task = (b"Goal: Count public lighthouse lenses.\r\n"
+                     b"Requirement: Keep amber lenses in arrival order.\r\n"
+                     b"Inference: Treat a north dial as a clue.\r\n") if continuation else TASK
+    source=put(material_dir/"selected-task.txt",selected_task)
+    mode=options(private_root,source,sha(selected_task))
     PHASE="GUIDE_109_SEPARATE_CREATE_AND_SAVE"
     with Guided(launcher,caller,mode) as flow:
         identity,create=prompt(flow.read(),"CONFIRM_CREATE")
@@ -425,11 +485,14 @@ def windows_flow(launcher,scratch,clean):
         flow.send("CONFIRM CREATE "+create)
         shown=flow.read()
         need(set(shown)=={"status","w06"} and shown["status"]=="UNSENT_PREVIEW"
-             and shown["w06"]["source_sha256"]==sha(TASK)
+             and shown["w06"]["source_sha256"]==sha(selected_task)
              and [(item["role"],item["text"]) for item in shown["w06"]["records"]]==
-                 [("goal","Count public conservatory cards."),
-                  ("confirmed","Keep blue labels in arrival order."),
-                  ("inferred","Treat the west shelf as a clue.")],"ACTUAL_SELECTED_W06_ROLES")
+                 ([("goal","Count public lighthouse lenses."),
+                   ("confirmed","Keep amber lenses in arrival order."),
+                   ("inferred","Treat a north dial as a clue.")] if continuation else
+                  [("goal","Count public conservatory cards."),
+                   ("confirmed","Keep blue labels in arrival order."),
+                   ("inferred","Treat the west shelf as a clue.")]),"ACTUAL_SELECTED_W06_ROLES")
         _,save=prompt(flow.read(),"CONFIRM_SAVE",identity)
         need(create!=save and {p.name for p in private_root.iterdir()}=={PROJECT_FILE},
              "ACTUAL_SEPARATE_CONFIRM_AND_NO_CAPSULE_FILE")
@@ -491,12 +554,21 @@ def windows_flow(launcher,scratch,clean):
     need(set(opened)=={"status","project_id","current","selected","draft","result"}
          and opened["status"]=="LOCAL_VERIFY_RESULT_OPENED" and opened["project_id"]==identity
          and opened["current"]==opened["selected"]=="ORIGINAL" and opened["result"]==result
-         and draft.get("status")=="UNSENT" and draft.get("selected_sha256")==sha(TASK)
+         and draft.get("status")=="UNSENT" and draft.get("selected_sha256")==sha(selected_task)
          and row(base64.b64decode(draft["instruction_request"]["original_b64"],validate=True))==shown["w06"]
          and capture(area)==after and capture(clean)==WINDOWS_INSTALL_BEFORE and not list(caller.iterdir()),
          "EXACT_SAVED_RESULT_AND_SHOWN_DRAFT_UNCHANGED")
-    return {"actual_guide_109_and_111":True,"actual_evaluations_requested":1,
-            "fresh_result_after_inputs_removed":True,"observed_exact_product_leaves":True}
+    verified = {"actual_guide_109_and_111":True,"actual_evaluations_requested":1,
+                "fresh_result_after_inputs_removed":True,"observed_exact_product_leaves":True}
+    if continuation:
+        PHASE="CONTINUATION_TEST_OBSERVATION"
+        wrong = "10000000-0000-4000-8000-000000000001"
+        need(wrong != identity,"DISTINCT_FIXTURE_BINDING")
+        keep_hold(launch(launcher,*open_keep(private_root,wrong),cwd=caller))
+        verified.update(continuation_113(opened,identity,pin,caller))
+        need(capture(area)==after and capture(clean)==WINDOWS_INSTALL_BEFORE and
+             not list(caller.iterdir()),"CONTINUATION_NO_WRITE_OBSERVED")
+    return verified
 
 
 def exercise(a):
@@ -508,7 +580,8 @@ def exercise(a):
     need(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
          and os.environ.get("GITHUB_REPOSITORY")=="eleancorleone-png/DistillFlow"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and
-         os.environ.get("GITHUB_REF")=="refs/heads/work/w14-fixed-offline-delivery-kit-112"
+         os.environ.get("GITHUB_REF") in ("refs/heads/work/w14-fixed-offline-delivery-kit-112",
+                                           "refs/heads/work/w09-model-first-local-continuation-witness-113")
          and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")),"HOST_SCOPE")
     need(a.kit.is_absolute() and a.scratch.is_absolute() and a.checkout_probe.is_absolute()
          and checkout_unavailable(a.checkout_probe),"SOURCE_REACHABLE")

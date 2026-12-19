@@ -2,7 +2,7 @@ param([Parameter(Mandatory)][string]$PythonExe,[Parameter(Mandatory)][string]$Ki
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
-    $env:GITHUB_REF -cne 'refs/heads/work/w14-fixed-offline-delivery-kit-112' -or
+    $env:GITHUB_REF -cnotin @('refs/heads/work/w14-fixed-offline-delivery-kit-112', 'refs/heads/work/w09-model-first-local-continuation-witness-113') -or
     $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'DF112_HOST_GUARD' }
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF112_SOURCE' }
@@ -152,6 +152,12 @@ try {
         $row.actual_guide_109_and_111 -ne $true -or $row.outer_sha256 -cne $ExpectedOuterSha256 -or
         $row.inner_sha256 -cne $ExpectedInnerSha256 -or
         $row.installer_sha256 -cne $ExpectedInstallerSha256) { throw 'DF112_ORDINARY_RESULT' }
+    if ($env:GITHUB_REF -ceq 'refs/heads/work/w09-model-first-local-continuation-witness-113' -and
+        ($row.continuation_projection_sha256 -cnotmatch '^[0-9a-f]{64}$' -or
+         $row.continuation_fresh_deterministic_consumer -ne $true -or
+         $row.continuation_derived_unperformed_step -ne $true -or
+         $row.continuation_wrong_binding_refused -ne $true -or
+         $row.continuation_actual_model_consumption -ne $false)) { throw 'DF112_CONTINUATION_RECEIPT' }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {
