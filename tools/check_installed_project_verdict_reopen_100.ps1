@@ -111,12 +111,24 @@ function Write-Row($Handle,[hashtable]$Message) {
     $Handle.P.StandardInput.WriteLine($json)
     $Handle.P.StandardInput.Flush()
 }
-function Bytes($Handle) {
+function Bytes($Handle,[bool]$ExpectedReadbackHold=$false) {
     $bytes=[IO.MemoryStream]::new()
     try {
         $pending=$Handle.P.StandardOutput.BaseStream.CopyToAsync($bytes)
         if (!$pending.Wait(35000) -or !$Handle.P.WaitForExit(35000) -or !$Handle.Err.Wait(10000)) { throw 'DF100_PRODUCT_TIMEOUT' }
-        if ($bytes.Length -lt 1 -or $bytes.Length -gt 8192 -or $Handle.Err.GetAwaiter().GetResult()) { throw 'DF100_PRODUCT_WIRE' }
+        $errorText=$Handle.Err.GetAwaiter().GetResult()
+        if ($ExpectedReadbackHold) {
+            if ($Handle.P.ExitCode -ne 2 -or $bytes.Length -ne 0 -or
+                $errorText.TrimEnd() -cne 'SYNTHETIC_PROJECT_VERDICT_READBACK_UNAVAILABLE') {
+                $script:reason = 'DF100_EXPECTED_TAMPER_DENIAL_NOT_OBSERVED'
+                throw 'DF100_TAMPER_PRODUCT_WIRE'
+            }
+        } elseif ($bytes.Length -lt 1 -or $bytes.Length -gt 8192 -or $errorText) {
+            if ($errorText.TrimEnd() -ceq 'SYNTHETIC_PROJECT_VERDICT_READBACK_UNAVAILABLE') {
+                $script:reason = 'DF100_UNEXPECTED_READBACK_HOLD'
+            }
+            throw 'DF100_PRODUCT_WIRE'
+        }
         return @{stdout_b64=[Convert]::ToBase64String($bytes.ToArray());exit=$Handle.P.ExitCode}
     } finally { $bytes.Dispose() }
 }
@@ -268,7 +280,7 @@ try {
         $wire=Broker @{kind='read';pid=$fresh.P.Id;reader_pid=$reader.P.Id;channel=$fresh.Ch;request=$readOffer;tamper=$change}
         if($wire.kind -cne 'envelope') { throw 'DF100_ENVELOPE' }
         Raw-Input $reader $wire.wire_b64
-        $reply=Bytes $reader
+        $reply=Bytes $reader $change
         if ($change) {
             if ($reply.exit -ne 2) { throw 'DF100_TAMPER_DENIAL' }
         } elseif ($reply.exit -ne 0 -or $reply.stdout_b64 -cne $wire.wire_b64) { throw 'DF100_REOPEN_BYTES' }
