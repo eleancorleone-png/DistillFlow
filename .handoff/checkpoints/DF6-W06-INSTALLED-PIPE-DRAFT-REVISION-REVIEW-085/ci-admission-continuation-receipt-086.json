@@ -1,0 +1,14 @@
+{
+  "owner_approval": [
+    "Sentinel_babef4c59ea881918705c563fc523ec7",
+    "Sentinel_311faa4c2e988191bffa69232fba595a"
+  ],
+  "author_role": "actual 085 Clause A reviewer",
+  "reviewer_role": "fresh independent C",
+  "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+  "archive_085": "82a04af890e7150580a3674cadafc08caee4874c",
+  "prior_hold": "ff144aad498afa8b044ed4024727d312f0c96e8e",
+  "verdict": "PASS_NONMUTATING_CI_WITNESS_ONLY",
+  "effectful_pilot": "HOLD",
+  "formal_acceptance_delta": 0
+}

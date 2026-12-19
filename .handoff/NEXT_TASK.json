@@ -43,7 +43,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "085 已固定归档；继续按 V1 交付断点选题，原有范围与验收不变。",
+  "recommended_next": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086；只做 CI 专用只读准入见证，实际写入保持 HOLD。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -407,7 +407,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/ci-admission-execution-prompt-086.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/ci-admission-continuation-receipt-086.json",
+    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "tool_branch": "work/w11-ci-only-admission-witness-086",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Unshipped native ordinary CI-only nonmutating witness of protected issuer anchor and exact selected two sets; actual pilot writes and durable one-use remain HOLD."
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -421,7 +431,17 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
+    "status": "INDEPENDENTLY_REVIEWED_READY_FOR_CLOUD_DEVELOPMENT",
+    "execution_prompt": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/ci-admission-execution-prompt-086.md",
+    "continuation_receipt": "checkpoints/DF6-W06-INSTALLED-PIPE-DRAFT-REVISION-REVIEW-085/ci-admission-continuation-receipt-086.json",
+    "product_base": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "tool_branch": "work/w11-ci-only-admission-witness-086",
+    "new_runtime_authority": false,
+    "automatic_transition": false,
+    "scope": "Unshipped native ordinary CI-only nonmutating witness of protected issuer anchor and exact selected two sets; actual pilot writes and durable one-use remain HOLD."
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
