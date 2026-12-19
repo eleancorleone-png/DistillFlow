@@ -56,6 +56,12 @@ def review_local(argv, *, installed_root, guard):
 
     chosen = _revision_path(source, installed_root, directory)
     revised = _read_pinned(str(chosen), revised_pin, installed_root, _MAX_INPUT)
+    result, _, code = compare_captured(baseline, baseline_pin, baseline_packet, revised, revised_pin)
+    return result, code
+
+
+def compare_captured(baseline, baseline_pin, baseline_packet, revised, revised_pin):
+    """Keep the exact 107 output and the prepared revision on the same bytes."""
     revised_packet = _prepare_raw(revised, revised_pin)
     inputs = dict(baseline_source_sha256=baseline_pin, revised_source_sha256=revised_pin)
     compared = _compare(baseline, baseline_packet, revised, revised_packet, inputs)
@@ -63,13 +69,13 @@ def review_local(argv, *, installed_root, guard):
     base = dict(_SAFETY, scope="LOCAL_CONSISTENCY_ONLY", origin="UNVERIFIED", inputs=inputs)
     if compared["status"] == "CLARIFY":
         return dict(base, status="LOCAL_DRAFT_INTENT_CLARIFY", reason=compared["reason"],
-                    clarification_ranges=compared["clarification_ranges"]), 2
+                    clarification_ranges=compared["clarification_ranges"]), revised_packet, 2
     _need(compared["status"] == "INTENT_CHANGE_REVIEW")
     keys = _DIFF_KEYS | ({"goal_change"} if "goal_change" in compared else set())
     # Emit the existing comparison projection inside a distinctly local,
     # non-adoptable envelope, never the external review or a revised request.
     return dict(base, status="LOCAL_DRAFT_INTENT_REVIEW",
-                comparison={key:compared[key] for key in keys}), 0
+                comparison={key:compared[key] for key in keys}), revised_packet, 0
 
 
 def main(argv, *, installed_root, guard):

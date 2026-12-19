@@ -560,6 +560,17 @@ py -3 -I -B -S "$Bundle\preview\launch.py" local-draft-revision-review --directo
 
 `LOCAL_DRAFT_INTENT_REVIEW` shows the existing W06 semantic comparison fields. The saved baseline is `LOCAL_CONSISTENCY_ONLY` and its independent origin is `UNVERIFIED`; the other pin only checks the selected revision bytes. This is not an independent review receipt or an input to `--use-reviewed-sha256`. `LOCAL_DRAFT_INTENT_CLARIFY` stops before any adoption. Nothing is saved, executed, sent or granted; the old original and external capsule are not needed.
 
+### Retain one reviewed offline revision, then reopen it (Windows)
+
+First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-draft-revision-v2 retain --directory "$PrivateFolder" --project-id "$ProjectId" --revised-source "$RevisedFile" --revised-source-sha256 "$RevisedSHA256" --review-sha256 "$ReviewSHA256"
+py -3 -I -B -S "$Bundle\preview\launch.py" local-draft-revision-v2 open --directory "$PrivateFolder" --project-id "$ProjectId"
+```
+
+Use `--original` as the last open option to inspect the untouched original after the full layout is verified. There is no active-version pointer, overwrite, second retained revision, automatic retry or repair. An uncertain write or inconsistent layout must HOLD, not fall back. Earlier exact-layout commands can reject a folder containing the revision. The two versions only establish current local consistency; no local hash is external authority, and nothing is sent or restored.
+
 ### Review a retained task-only draft without sending it (Windows)
 
 From a verified installed package and as a Windows standard user, explicitly select the exact local capsule you retained. Use the independent SHA-256 of its full bytes, including its original line ending:

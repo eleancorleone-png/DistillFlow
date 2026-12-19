@@ -106,6 +106,11 @@ def verify_source():
                         "distillflow/pure_integer_data.py", task_result))
     if action == "synthetic-project-verdict-readback":
         modules.add("distillflow/synthetic_project_verdict_client.py")
+    if action == "local-draft-revision-v2":
+        modules.update(("distillflow/one_local_reviewed_revision.py", "distillflow/personal_draft_workspace.py",
+                        "distillflow/local_draft_revision_review.py", "distillflow/task_intent_review.py",
+                        "distillflow/selected_task_intent.py", "distillflow/handoff_review_cli.py",
+                        "distillflow/task_result_handoff.py", "distillflow/state.py"))
     if action == "local-draft-revision-review":
         modules.update(("distillflow/local_draft_revision_review.py", "distillflow/personal_draft_workspace.py",
                         "distillflow/task_intent_review.py", "distillflow/selected_task_intent.py",
@@ -154,7 +159,7 @@ def verify_source():
     return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft", "local-draft-revision-review") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft", "local-draft-revision-review", "local-draft-revision-v2") + fixture_actions:
         raise ValueError("unknown offline action")
     verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
@@ -203,6 +208,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "local-draft-revision-v2":
+        print("LOCAL_DRAFT_REVISION_HOLD", file=sys.stderr)
     elif action == "local-draft-revision-review":
         print("LOCAL_DRAFT_INTENT_REVIEW_HOLD", file=sys.stderr)
     elif action == "personal-draft":
@@ -297,6 +304,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "local-draft-revision-v2":
+    from distillflow import one_local_reviewed_revision as selected
+    expected = "distillflow/one_local_reviewed_revision.py"
     args = sys.argv[3:]
 elif action == "local-draft-revision-review":
     from distillflow import local_draft_revision_review as selected
@@ -421,9 +432,10 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
-if action in ("personal-draft", "local-draft-revision-review"):
-    hold = ("LOCAL_DRAFT_INTENT_REVIEW_HOLD" if action == "local-draft-revision-review"
-            else "PERSONAL_DRAFT_WORKSPACE_HOLD")
+if action in ("personal-draft", "local-draft-revision-review", "local-draft-revision-v2"):
+    hold = {"personal-draft":"PERSONAL_DRAFT_WORKSPACE_HOLD",
+            "local-draft-revision-review":"LOCAL_DRAFT_INTENT_REVIEW_HOLD",
+            "local-draft-revision-v2":"LOCAL_DRAFT_REVISION_HOLD"}[action]
     try:
         helper_spec = spec_from_file_location("_df_personal_draft_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
@@ -628,7 +640,7 @@ def _first_hold():
     return 2
 
 
-def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
+def _first_directory(raw, root, *, expected_entries=(), personal_draft=False, expected_entry_sets=None):
     """Hold and fingerprint the explicit directory; never repair its security."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -783,12 +795,22 @@ def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
                  and name.value == "\\\\?\\" + raw)
             acl_hash = checked_private_acl(handle)
             with os.scandir(path) as entries:
-                need({entry.name for entry in entries} == set(expected_entries))
+                if expected_entry_sets is None:
+                    chosen = frozenset(expected_entries)
+                    need({entry.name for entry in entries} == chosen)
+                else:
+                    need(personal_draft and len(expected_entry_sets) == 2)
+                    actual = set()
+                    for entry in entries:
+                        actual.add(entry.name)
+                        need(any(actual <= allowed for allowed in expected_entry_sets))
+                    chosen = frozenset(actual)
+                    need(chosen in expected_entry_sets)
             if personal_draft:
                 # Hold each selected product control leaf without delete or
                 # write sharing while its private owner/DACL is verified and
                 # it is read. No ACL is granted, replaced or repaired.
-                for leaf in sorted(expected_entries):
+                for leaf in sorted(chosen):
                     child = path / leaf
                     file_handle = create(str(child), 0x00020081, 1, None, 3, 0x00200000, None)
                     need(file_handle not in (None,h(-1).value))
@@ -804,9 +826,10 @@ def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
             need(info(handle, c.byref(after)) and
                  (before.volume, before.index_hi, before.index_lo, before.attrs) ==
                  (after.volume, after.index_hi, after.index_lo, after.attrs))
-            yield sha256(json.dumps([raw, own_sid, after.volume, after.index_hi, after.index_lo,
-                                     after.created.dwHighDateTime, after.created.dwLowDateTime,
-                                     acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
+            root_binding = sha256(json.dumps([raw, own_sid, after.volume, after.index_hi, after.index_lo,
+                                             after.created.dwHighDateTime, after.created.dwLowDateTime,
+                                             acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
+            yield root_binding if expected_entry_sets is None else (root_binding, chosen)
         finally:
             for file_handle in reversed(leaves):
                 close(file_handle)
@@ -1349,9 +1372,10 @@ def main(argv=None):
         return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
         return _synthetic_project_verdict_readback_launch(raw)
-    if raw[:1] in (["personal-draft"],["local-draft-revision-review"]):
-        hold = ("LOCAL_DRAFT_INTENT_REVIEW_HOLD" if raw[0] == "local-draft-revision-review"
-                else "PERSONAL_DRAFT_WORKSPACE_HOLD")
+    if raw[:1] in (["personal-draft"],["local-draft-revision-review"],["local-draft-revision-v2"]):
+        hold = {"personal-draft":"PERSONAL_DRAFT_WORKSPACE_HOLD",
+                "local-draft-revision-review":"LOCAL_DRAFT_INTENT_REVIEW_HOLD",
+                "local-draft-revision-v2":"LOCAL_DRAFT_REVISION_HOLD"}[raw[0]]
         try:
             if (os.name != "nt" or sys.version_info < (3, 11)
                     or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
@@ -1533,6 +1557,8 @@ def main(argv=None):
     associated.add_argument("--occurrence-id", required=True, type=_pin)
     associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
     associated.add_argument("--stdin", action="store_true", required=True)
+    verbs.add_parser("local-draft-revision-v2", allow_abbrev=False,
+                     help="explicitly retain one reviewed offline revision, or reopen read-only")
     verbs.add_parser("local-draft-revision-review", allow_abbrev=False,
                      help="compare one pinned revision against a selected personal draft, read-only")
     verbs.add_parser("personal-draft", allow_abbrev=False,

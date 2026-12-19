@@ -106,7 +106,10 @@ def _publish(root, name, raw, limit, entries, recheck):
 
 
 def _open_envelope(path, expected):
-    row = _document(path, _MAX_ENVELOPE)
+    return _decode_envelope(_document(path, _MAX_ENVELOPE), expected)
+
+
+def _decode_envelope(row, expected):
     _need(row.keys() == expected.keys() | {"wire_b64", "wire_sha256", "wire_size"}
           and all(row[key] == val for key, val in expected.items()))
     encoded = row["wire_b64"]
