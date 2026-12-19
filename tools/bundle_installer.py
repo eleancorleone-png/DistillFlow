@@ -4,6 +4,7 @@ Derived from R12's verify-all-then-stage design. This tool never executes a
 bundle member, runs an installer hook, elevates, or creates a service.
 """
 import argparse
+from contextlib import ExitStack, contextmanager
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -247,10 +248,256 @@ def fetch(url):
     return raw
 
 
+
+def _installed_receipt(data, pin):
+    label = data["id"] + "@" + data["version"]
+    return {"status": "FILES_INSTALLED_NOT_EXECUTED", "sha256": pin,
+            "package": data, "workspace_relative_path": label}
+
+
+class _VerifyInstalledHold(Held):
+    pass
+
+
+def _check_installed(ok, reason):
+    if not ok:
+        raise _VerifyInstalledHold(reason)
+
+
+def _plain_installed(st, directory):
+    return (st.st_ino != 0 and not getattr(st, "st_file_attributes", 0) & 0x400
+            and (stat.S_ISDIR(st.st_mode) if directory else
+                 stat.S_ISREG(st.st_mode) and st.st_nlink == 1))
+
+
+def _file_signature(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_nlink, st.st_size,
+            st.st_mtime_ns, st.st_ctime_ns, getattr(st, "st_file_attributes", 0))
+
+
+class _ReadOnlyTree:
+    """Read under pinned directory objects; never use install-tree code."""
+
+    def __init__(self):
+        self.windows = os.name == "nt"
+        if self.windows:
+            import ctypes as c
+            from ctypes import wintypes as w
+            self.c, self.w = c, w
+            kernel = c.WinDLL("kernel32", winmode=0x800, use_last_error=True)
+            self.create = kernel.CreateFileW
+            self.create.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID,
+                                    w.DWORD, w.DWORD, w.HANDLE]
+            self.create.restype = w.HANDLE
+            self.close = kernel.CloseHandle
+            self.close.argtypes, self.close.restype = [w.HANDLE], w.BOOL
+            self.drive = kernel.GetDriveTypeW
+            self.drive.argtypes, self.drive.restype = [w.LPCWSTR], w.UINT
+            self.info = kernel.GetFileInformationByHandle
+            self.info.argtypes, self.info.restype = [w.HANDLE, w.LPVOID], w.BOOL
+
+            class Info(c.Structure):
+                _fields_ = [("attrs", w.DWORD), ("created", w.FILETIME),
+                            ("accessed", w.FILETIME), ("modified", w.FILETIME),
+                            ("dev", w.DWORD), ("size_hi", w.DWORD), ("size_lo", w.DWORD),
+                            ("links", w.DWORD), ("index_hi", w.DWORD), ("index_lo", w.DWORD)]
+            self.Info = Info
+        else:
+            _check_installed(os.name == "posix" and hasattr(os, "O_NOFOLLOW")
+                             and os.open in os.supports_dir_fd and os.scandir in os.supports_fd,
+                             "VERIFY_INSTALLED_OBJECT")
+
+    def _win_open(self, path, directory):
+        # Open the reparse object itself, not its target. A held directory
+        # handle requests list access and denies delete sharing.
+        flags = 0x00200000 | (0x02000000 if directory else 0)
+        access = 0x00000081 if directory else 0x80000000
+        share = 3 if directory else 1
+        handle = self.create(str(path), access, share, None, 3, flags, None)
+        _check_installed(handle not in (None, self.c.c_void_p(-1).value),
+                         "VERIFY_INSTALLED_OBJECT")
+        return handle
+
+    def _win_id(self, handle, directory):
+        info = self.Info()
+        _check_installed(self.info(handle,self.c.byref(info))
+                         and not info.attrs & 0x400 and bool(info.attrs & 16) == directory
+                         and (directory or info.links == 1),
+                         "VERIFY_INSTALLED_OBJECT")
+        value = (info.index_hi << 32) | info.index_lo
+        _check_installed(value != 0,"VERIFY_INSTALLED_OBJECT")
+        return value
+
+    def _stat(self, path, parent):
+        return path.lstat() if self.windows or parent is None else os.stat(
+            path.name, dir_fd=parent, follow_symlinks=False)
+
+    @contextmanager
+    def directory(self, path, parent=None):
+        before = self._stat(path,parent)
+        _check_installed(_plain_installed(before,True),"VERIFY_INSTALLED_OBJECT")
+        if self.windows:
+            handle = self._win_open(path,True)
+            try:
+                native = self._win_id(handle,True)
+                _check_installed(native == before.st_ino and
+                                 os.path.samestat(before,path.lstat()),"VERIFY_INSTALLED_OBJECT")
+                yield path, before
+                _check_installed(self._win_id(handle,True) == native and
+                                 _plain_installed(path.lstat(),True) and
+                                 os.path.samestat(before,path.lstat()),"VERIFY_INSTALLED_OBJECT")
+            finally:
+                self.close(handle)
+        else:
+            fd = os.open(path if parent is None else path.name,
+                         os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            try:
+                opened = os.fstat(fd)
+                _check_installed(_plain_installed(opened,True) and os.path.samestat(opened,before),
+                                 "VERIFY_INSTALLED_OBJECT")
+                yield fd, opened
+                last = self._stat(path,parent)
+                _check_installed(_plain_installed(last,True) and os.path.samestat(opened,last),
+                                 "VERIFY_INSTALLED_OBJECT")
+            finally:
+                os.close(fd)
+
+    @contextmanager
+    def absolute_parent(self, path):
+        provided = Path(path)
+        _check_installed(".." not in provided.parts,"VERIFY_INSTALLED_OBJECT")
+        path = Path(os.path.abspath(provided))
+        _check_installed(path != Path(path.anchor),"VERIFY_INSTALLED_OBJECT")
+        if self.windows:
+            _check_installed(re.fullmatch(r"[A-Za-z]:\\",path.anchor)
+                             and self.drive(path.anchor) == 3
+                             and all(":" not in part and not part.endswith((" ", "."))
+                                     and not Path(part).is_reserved() for part in path.parts[1:]),
+                             "VERIFY_INSTALLED_OBJECT")
+        with ExitStack() as held:
+            parent = None
+            for component in reversed(path.parents):
+                parent,_ = held.enter_context(self.directory(component,parent))
+            yield path,parent
+
+    def read(self, path, parent, limit):
+        before = self._stat(path,parent)
+        _check_installed(_plain_installed(before,False) and before.st_size <= limit,
+                         "VERIFY_INSTALLED_OBJECT")
+        if self.windows:
+            import msvcrt
+            handle = self._win_open(path,False)
+            try:
+                _check_installed(self._win_id(handle,False) == before.st_ino,
+                                 "VERIFY_INSTALLED_OBJECT")
+                fd = msvcrt.open_osfhandle(handle,os.O_RDONLY | os.O_BINARY)
+            except BaseException:
+                self.close(handle)
+                raise
+        else:
+            fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,dir_fd=parent)
+        with os.fdopen(fd,"rb") as stream:
+            opened = os.fstat(stream.fileno())
+            _check_installed(_plain_installed(opened,False)
+                             and _file_signature(opened) == _file_signature(before),
+                             "VERIFY_INSTALLED_OBJECT")
+            raw = stream.read(limit + 1)
+            after = os.fstat(stream.fileno())
+            final = self._stat(path,parent)
+            _check_installed(len(raw) == before.st_size and _plain_installed(final,False)
+                             and _file_signature(before) == _file_signature(after)
+                             == _file_signature(final),"VERIFY_INSTALLED_OBJECT")
+        return raw,_file_signature(before)
+
+    def names(self, parent, expected):
+        seen = set()
+        with os.scandir(parent) as rows:
+            for entry in rows:
+                _check_installed(entry.name in expected and entry.name not in seen,
+                                 "VERIFY_INSTALLED_TREE")
+                seen.add(entry.name)
+        _check_installed(seen == expected,"VERIFY_INSTALLED_TREE")
+        return seen
+
+
+def verify_installed(workspace, archive, pin):
+    fs = _ReadOnlyTree()
+    try:
+        _check_installed(type(pin) is str and HASH.fullmatch(pin),"VERIFY_INSTALLED_ARCHIVE")
+        with fs.absolute_parent(archive) as (source,parent):
+            raw,_ = fs.read(source,parent,MAX_ARCHIVE)
+        data,bodies = verify(raw,pin)
+    except _VerifyInstalledHold:
+        raise
+    except (ValueError,OSError,BadZipFile,RuntimeError) as error:
+        raise _VerifyInstalledHold("VERIFY_INSTALLED_ARCHIVE") from error
+    try:
+        require_standard_user()
+        record = _installed_receipt(data,pin)
+        label = record["workspace_relative_path"]
+        bodies[MANIFEST] = json.dumps(record,sort_keys=True).encode("utf-8")
+        expected = {}
+        directory_count = 0
+        for name, body in bodies.items():
+            parts = name.split("/")
+            current = expected
+            for segment in parts[:-1]:
+                if segment not in current:
+                    current[segment] = {}
+                    directory_count += 1
+                current = current[segment]
+            current[parts[-1]] = body
+
+        def scan(path, parent, plan, previous=None):
+            with fs.directory(path,parent) as (view,facts):
+                out = {"":_file_signature(facts)}
+                _check_installed(previous is None or out[""] == previous[""],
+                                 "VERIFY_INSTALLED_OBJECT")
+                fs.names(view,set(plan))
+                for name,node in plan.items():
+                    leaf = path / name
+                    if isinstance(node,dict):
+                        out[name] = scan(leaf,view,node,None if previous is None else previous[name])
+                    elif previous is None:
+                        raw, signature = fs.read(leaf,view,min(MAX_ITEM,len(node)))
+                        _check_installed(raw == node, "VERIFY_INSTALLED_RECEIPT" if name == MANIFEST
+                                         else "VERIFY_INSTALLED_CONTENT")
+                        out[name] = signature
+                    else:
+                        observed = fs._stat(leaf,view)
+                        _check_installed(_plain_installed(observed,False) and
+                                         _file_signature(observed) == previous[name],
+                                         "VERIFY_INSTALLED_OBJECT")
+                        out[name] = previous[name]
+                fs.names(view,set(plan))
+                final = fs._stat(path,parent)
+                _check_installed(_file_signature(final) == out[""],"VERIFY_INSTALLED_OBJECT")
+                return out
+
+        with fs.absolute_parent(workspace) as (root,parent):
+            _check_installed(root != Path.home() and root != Path.home().parent,
+                             "VERIFY_INSTALLED_WORKSPACE")
+            with fs.directory(root,parent) as (view,_):
+                marker = root / MARKER
+                first, pin_marker = fs.read(marker,view,len(MARK_BYTES))
+                _check_installed(first == MARK_BYTES,"VERIFY_INSTALLED_WORKSPACE")
+                inventory = scan(root / label,view,expected)
+                scan(root / label,view,expected,inventory)
+                _check_installed(fs.read(marker,view,len(MARK_BYTES)) == (first,pin_marker),
+                                 "VERIFY_INSTALLED_WORKSPACE")
+    except _VerifyInstalledHold:
+        raise
+    except (ValueError,OSError,RuntimeError) as error:
+        raise _VerifyInstalledHold("VERIFY_INSTALLED_OBJECT") from error
+    return {"status": "INSTALLED_TREE_MATCH", "scope": "PINNED_PACKAGE_TREE_AT_CHECK_TIME",
+            "sha256": pin, "workspace_relative_path": label, "file_count": len(bodies),
+            "directory_count": directory_count}
+
 def install(workspace, raw, pin):
     root = consent_workspace(workspace)
     data, bodies = verify(raw, pin)
-    label = data["id"] + "@" + data["version"]
+    record = _installed_receipt(data,pin)
+    label = record["workspace_relative_path"]
     destination = root / label
     lock = root / (".df-publish-" + label + ".lock")
     # Workspace is explicitly trusted and privately controlled. The exclusive
@@ -268,8 +515,6 @@ def install(workspace, raw, pin):
                 leaf.parent.mkdir(parents=True, exist_ok=True)
                 with leaf.open("xb") as f:
                     f.write(body)
-            record = {"status": "FILES_INSTALLED_NOT_EXECUTED", "sha256": pin,
-                      "package": data, "workspace_relative_path": label}
             with (stage / MANIFEST).open("x", encoding="utf-8") as f:
                 json.dump(record, f, sort_keys=True)
             need(not os.path.lexists(destination), "destination appeared during staging")
@@ -286,7 +531,7 @@ def main(argv=None):
     build = sub.add_parser("pack")
     for arg in ("source", "output", "package_id", "version"):
         build.add_argument(arg)
-    for verb in ("verify", "install", "fetch-install"):
+    for verb in ("verify", "install", "fetch-install", "verify-installed"):
         cmd = sub.add_parser(verb)
         cmd.add_argument("source")
         cmd.add_argument("--sha256", required=True)
@@ -299,6 +544,8 @@ def main(argv=None):
             result = {"status": "WORKSPACE_READY"}
         elif a.verb == "pack":
             result = pack(a.source, a.output, a.package_id, a.version)
+        elif a.verb == "verify-installed":
+            result = verify_installed(a.workspace,a.source,a.sha256)
         else:
             need(HASH.fullmatch(a.sha256), "expected external SHA-256 required")
             if a.verb != "verify":
@@ -310,7 +557,8 @@ def main(argv=None):
             else:
                 result = install(a.workspace, raw, a.sha256)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
-        print(json.dumps({"status": "HOLD", "reason": str(exc)}), file=sys.stderr)
+        print(json.dumps({"status": "HOLD", "reason": (str(exc) if a.verb != "verify-installed" or
+                          isinstance(exc,_VerifyInstalledHold) else "VERIFY_INSTALLED_OBJECT")}), file=sys.stderr)
         return 2
     print(json.dumps(result, sort_keys=True))
     return 0

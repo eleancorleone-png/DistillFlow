@@ -4,7 +4,7 @@
 
 ## 1. 验证并安装
 
-用原有的 `bundle_installer.py` 和从可信发布记录另行取得的归档 SHA-256。不要把下载包中自报的哈希作为信任依据。以下 PowerShell 示例须以普通用户运行。先将变量指向实际文件和你控制的专用本地目录。安装器不覆盖旧安装；若工作区里已有同名同版本目录，请为这次验证选择新的专用工作区。
+用从可信来源独立取得、支持 `verify-installed` 的 `bundle_installer.py` 和从可信发布记录另行取得的归档 SHA-256。不要把下载包中自报的哈希作为信任依据。以下 PowerShell 示例须以普通用户运行。先将变量指向实际文件和你控制的专用本地目录。安装器不覆盖旧安装；若工作区里已有同名同版本目录，请为这次验证选择新的专用工作区。
 
 ```powershell
 py -3 -I -B -S $Installer verify $Archive --sha256 $ArchiveSha256
@@ -14,7 +14,21 @@ py -3 -I -B -S $Installer install $Archive --sha256 $ArchiveSha256 --workspace $
 
 确认回执为 `FILES_INSTALLED_NOT_EXECUTED`，将 `$Bundle` 指向工作区内回执字段 `workspace_relative_path` 指定的目录。安装只写入文件，不自动执行。Linux 可独立验证与安装归档；这里的原生 FILE 命令需要 Windows 本地固定磁盘和 Python 3.11 或更新版本。
 
-### 安装后先检查：`doctor`
+### 第一次运行前：用外部安装器校验已安装整树
+
+使用第 1 节同一份可信外部安装器、原归档与另行取得的 SHA-256，不要从待检查的安装树运行验证器。
+
+```powershell
+py -3 -I -B -S $Installer verify-installed $Archive --sha256 $ArchiveSha256 --workspace $Workspace
+```
+
+```sh
+python3 -I -B -S "$Installer" verify-installed "$Archive" --sha256 "$ArchiveSha256" --workspace "$Workspace"
+```
+
+只有 `INSTALLED_TREE_MATCH` 才表示当次观察的选定版本整树、精确文件和重算安装回执与固定 ZIP 一致。`HOLD` 时不要启动该安装，也不要改清单让检查通过。验证器不运行安装树或发起文件写入；操作系统可能记录读取时间。它不是持续监控、并发隔离、完整命名空间/ADS 检查或以后启动仍可信的证明。
+
+### 之后可在安装内运行：`doctor`
 
 不必准备项目、任务、文件、账户或密钥。用普通用户在 Windows 或 Linux 启动**已安装目录**里的程序。Python 需要 3.11 或更新版本；不要添加参数。
 
