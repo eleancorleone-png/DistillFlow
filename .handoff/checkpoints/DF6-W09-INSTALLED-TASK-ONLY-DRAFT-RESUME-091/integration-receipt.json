@@ -1,0 +1,80 @@
+{
+  "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
+  "status": "INSTALLED_PINNED_TASK_ONLY_DRAFT_RESUME_VERIFIED_OFFLINE_ONLY",
+  "product_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+  "product_branch": "work/w09-installed-task-only-draft-resume-091",
+  "source_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+  "scope": "Existing exact task-only capsule plus independently pinned full bytes restores same native W06 UNSENT in a fresh installed process without original path; no history or authority restored.",
+  "receipt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/README.md",
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "reviewed_C": "bae042a7a937914612957772ab908cf3bb85c70f",
+  "package": {
+    "candidate_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "candidate_tree": "7472ea35950514e5095198cceb7240ce33440577",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.77.0",
+    "sha256": "11e85126970f0d2844f42d9b68e815f31be788365146e242420a55ed04bd977e",
+    "size_bytes": 1083885,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.77.0"
+  },
+  "ci": {
+    "id": 50432041348,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 155607666355,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155607666613,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155607666665,
+        "name": "linux-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155608138269,
+        "name": "windows-package",
+        "conclusion": "success"
+      },
+      {
+        "id": 155608711363,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "source_tests": {
+    "windows": {
+      "passed": 730
+    },
+    "linux": {
+      "passed": 577,
+      "skipped": 153
+    }
+  },
+  "comparison": {
+    "positive_each": 2,
+    "negative_total_each": 27,
+    "of_which_old_entry_refusal": 2,
+    "legacy_capsule_endings_each": 3,
+    "canonical_packets_identical_across_os": true
+  },
+  "limits": [
+    "Offline task reconstruction only, no proof of old execution/current permission/dispatch",
+    "No original read after move, no real user data, no model, no original machine, no publication.",
+    "No 090 write retry."
+  ],
+  "formal_acceptance": false
+}

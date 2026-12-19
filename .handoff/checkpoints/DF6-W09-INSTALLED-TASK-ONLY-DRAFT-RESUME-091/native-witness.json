@@ -1,0 +1,157 @@
+{
+  "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
+  "windows": {
+    "ordinary": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "proof": {
+      "existing_056_058_079_084_wire_parity": true,
+      "formal_acceptance": false,
+      "installed_and_witness_state_unchanged": true,
+      "legacy_capsule_endings_preserved": 3,
+      "negative_cases": [
+        "087 missing direct resume entry",
+        "087 missing direct resume entry",
+        "noncanonical whitespace",
+        "re-pinned duplicate key",
+        "extra terminal lines",
+        "re-pinned inner source digest",
+        "re-pinned inner packet digest",
+        "re-pinned changed embedded source",
+        "re-pinned malformed base64",
+        "unknown draft schema",
+        "oversized file",
+        "wrong outer pin",
+        "uppercase pin",
+        "reference capsule as plain draft",
+        "relative capsule",
+        "missing file",
+        "directory as input",
+        "managed filename",
+        "installed path",
+        "missing pin",
+        "missing pin value",
+        "duplicate select",
+        "duplicate pin",
+        "mixed task file",
+        "mixed pipe",
+        "mixed retain-draft",
+        "mixed reference"
+      ],
+      "ordinary_or_nonroot": true,
+      "original_paths_absent": true,
+      "platform": "windows",
+      "positive_comparisons": [
+        {
+          "canonical_packet_sha256": "cc7db70d5aed9ee926298db559ef4bd17e8cf264abb1382a6e0098e6f0cefed4",
+          "capsule_sha256": "a88e39f6183dc64b682ca149f60b21dd87342ceb86fd54523b11e6f6f9b46d5c",
+          "request_sha256": "51470d814fa41c2cea66b755a026071c25f97e22ee1accfd6525630fa6e20d0d",
+          "same_platform_stdout_sha256": "5bad0490f59c7f7ed93b5c7488436c7b0e705148c0f1c9399b5b8382ebb73b17",
+          "source_sha256": "9af48a6951737d12384cf2c9c1e08b5dcab3299d2278b561a878e439a0530f52"
+        },
+        {
+          "canonical_packet_sha256": "2d3d8d7fb5f41a87c21b7edbeb862efb67baf34ff1fc5c2c9be12999a42f264d",
+          "capsule_sha256": "d718e20da1299e535ee99ef2369a090ad6bded95d0cd9ebee9c867fe2e346577",
+          "request_sha256": "e32f460229d33d5f59f8ef556846367d8b494f171f80690157074bf5d5377e8b",
+          "same_platform_stdout_sha256": "aed24edb59f6d6c1f78b25117a85b35964b05767ebdb72194f047c6e945bc06f",
+          "source_sha256": "0914a2f55f9091c541135391735278a8c140ac9013f1e0773174c538279d6b53"
+        }
+      ],
+      "status": "INSTALLED_TASK_ONLY_DRAFT_RESUME_091_PASS"
+    },
+    "cleanup_failures": []
+  },
+  "linux": {
+    "existing_056_058_079_084_wire_parity": true,
+    "formal_acceptance": false,
+    "installed_and_witness_state_unchanged": true,
+    "legacy_capsule_endings_preserved": 3,
+    "negative_cases": [
+      "087 missing direct resume entry",
+      "087 missing direct resume entry",
+      "noncanonical whitespace",
+      "re-pinned duplicate key",
+      "extra terminal lines",
+      "re-pinned inner source digest",
+      "re-pinned inner packet digest",
+      "re-pinned changed embedded source",
+      "re-pinned malformed base64",
+      "unknown draft schema",
+      "oversized file",
+      "wrong outer pin",
+      "uppercase pin",
+      "reference capsule as plain draft",
+      "relative capsule",
+      "missing file",
+      "directory as input",
+      "managed filename",
+      "installed path",
+      "missing pin",
+      "missing pin value",
+      "duplicate select",
+      "duplicate pin",
+      "mixed task file",
+      "mixed pipe",
+      "mixed retain-draft",
+      "mixed reference"
+    ],
+    "ordinary_or_nonroot": true,
+    "original_paths_absent": true,
+    "platform": "linux",
+    "positive_comparisons": [
+      {
+        "canonical_packet_sha256": "cc7db70d5aed9ee926298db559ef4bd17e8cf264abb1382a6e0098e6f0cefed4",
+        "capsule_sha256": "c9feaea50152e27ef30665f12efa39f891ceb8290c091f6b3bb4c55042858382",
+        "request_sha256": "51470d814fa41c2cea66b755a026071c25f97e22ee1accfd6525630fa6e20d0d",
+        "same_platform_stdout_sha256": "dd361f030f51eee70e4413319556471e7a5310de2fdb162d0fe55b49402a7b87",
+        "source_sha256": "9af48a6951737d12384cf2c9c1e08b5dcab3299d2278b561a878e439a0530f52"
+      },
+      {
+        "canonical_packet_sha256": "2d3d8d7fb5f41a87c21b7edbeb862efb67baf34ff1fc5c2c9be12999a42f264d",
+        "capsule_sha256": "5a717a3bec792be06cd8c8a2ea6d4631c6074a1a565d40fbcd4c3912f0216830",
+        "request_sha256": "e32f460229d33d5f59f8ef556846367d8b494f171f80690157074bf5d5377e8b",
+        "same_platform_stdout_sha256": "01f4771c396d1a5d0c4ff4f9006a386fa188282f454c2f02a8afffc74b38c01d",
+        "source_sha256": "0914a2f55f9091c541135391735278a8c140ac9013f1e0773174c538279d6b53"
+      }
+    ],
+    "status": "INSTALLED_TASK_ONLY_DRAFT_RESUME_091_PASS"
+  },
+  "wire_scope": "Same-platform exact bytes; cross-platform canonical packet digest matches; no claim equal terminal line ending",
+  "old_program_contrast_package": {
+    "candidate_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "candidate_tree": "645f0514e6edb21977f671f13c453cbdafd60695",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.76.0",
+    "sha256": "af1654425f812eda67b865311f38d35447fec4596537a805d9bd91a4c56993c8",
+    "size_bytes": 1082483,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.76.0"
+  },
+  "reference_085_regression": {
+    "candidate_commit": "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187",
+    "candidate_tree": "815749b80d85313d3f52790e7fd01d5e583f8ae6",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.75.0",
+    "sha256": "6074bdcc3beabb824a7274d55d771d0d50720645c8328303cac654d80f16d7d8",
+    "size_bytes": 1081558,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.75.0"
+  },
+  "package": {
+    "candidate_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "candidate_tree": "7472ea35950514e5095198cceb7240ce33440577",
+    "file_count": 88,
+    "package_id": "distillflow-personal-cloud",
+    "package_label": "distillflow-personal-cloud@0.77.0",
+    "sha256": "11e85126970f0d2844f42d9b68e815f31be788365146e242420a55ed04bd977e",
+    "size_bytes": 1083885,
+    "status": "PACKED_FILE_ONLY",
+    "version": "0.77.0"
+  }
+}

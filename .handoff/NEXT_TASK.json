@@ -4,14 +4,15 @@
   "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
   "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "INSTALLED_A_PROCESS_GATE_PASS_B_POSSIBLE_EFFECT_UNKNOWN_HOLD",
-    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "trial_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
-    "trial_branch": "work/w12-ci090-synthetic-result-keep-b",
-    "scope": "A installed process-bound no-effect proved. B fixed result name observed but success acknowledgement and independent 082 not verified; no retry.",
-    "receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/README.md",
+    "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
+    "status": "INSTALLED_PINNED_TASK_ONLY_DRAFT_RESUME_VERIFIED_OFFLINE_ONLY",
+    "product_commit": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "product_branch": "work/w09-installed-task-only-draft-resume-091",
+    "source_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "scope": "Existing exact task-only capsule plus independently pinned full bytes restores same native W06 UNSENT in a fresh installed process without original path; no history or authority restored.",
+    "receipt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/README.md",
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -26,7 +27,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "090 实际结果可能已写但未确认；不重试，先保留只读诊断。把 V1 其他独立交付关键路径继续推进；进一步效果需另行明确批准。",
+  "recommended_next": "优先实际 V1 交付路径；090 写入仍未知不重试，W10 受控正文读取另行最小范围；当前无正式阶段自动过渡。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -390,16 +391,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
-    "status": "INDEPENDENTLY_REVIEWED_EXACT_OFFLINE_TASK_DRAFT_RESUME",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w09-installed-task-only-draft-resume-091",
-    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/execution-prompt.md",
-    "scope": "One explicit pinned task-only 058 capsule resumes matching native UNSENT stdout; no writes or authorization; 090 not retried.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -413,16 +405,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091",
-    "status": "INDEPENDENTLY_REVIEWED_EXACT_OFFLINE_TASK_DRAFT_RESUME",
-    "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
-    "tool_branch": "work/w09-installed-task-only-draft-resume-091",
-    "execution_prompt": "checkpoints/DF6-W09-INSTALLED-TASK-ONLY-DRAFT-RESUME-091/execution-prompt.md",
-    "scope": "One explicit pinned task-only 058 capsule resumes matching native UNSENT stdout; no writes or authorization; 090 not retried.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2160,6 +2143,20 @@
     "receipt": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W12-INSTALLED-SELECTED-RESULT-KEEP-089/README.md",
     "scope": "Actual special installed paired 081/078 synthetic Windows preflight through WOULD_KEEP, no result creation or staging. Default package cannot arm. Real save not implemented/authorized by this proof.",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_task_only_draft_resume_091": {
+    "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
+    "status": "INSTALLED_A_PROCESS_GATE_PASS_B_POSSIBLE_EFFECT_UNKNOWN_HOLD",
+    "product_commit": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+    "trial_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
+    "trial_branch": "work/w12-ci090-synthetic-result-keep-b",
+    "scope": "A installed process-bound no-effect proved. B fixed result name observed but success acknowledgement and independent 082 not verified; no retry.",
+    "receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
