@@ -231,15 +231,21 @@ _BOUND_HOLD = dict(_SAFETY, status="HOLD", reason="TASK_BOUND_INTEGER_REVIEW_UNA
 
 def _bound_review(argv, installed_root):
     mode, *tokens = argv
-    options = {"--task-file", "--task-sha256"} | {
-        "--" + role + "-sha256" for role in _PROPOSAL_ROLES
-    }
+    task_options = {"--task-file", "--task-sha256"}
+    draft_options = {"--draft-capsule", "--draft-capsule-sha256"}
+    options = {"--" + role + "-sha256" for role in _PROPOSAL_ROLES}
     if mode == _BOUND_EVALUATE:
         options |= _PROPOSAL_OPTIONS | {"--expected-binding-sha256"}
-    if len(tokens) != 2 * len(options) or set(tokens[::2]) != options:
+    selected_options = set(tokens[::2])
+    if (len(tokens) != 2 * (len(options) + len(task_options))
+            or selected_options not in (options | task_options, options | draft_options)):
         raise ValueError("invalid task binding arguments")
     args = dict(zip(tokens[::2], tokens[1::2]))
-    prepared = selected_task_intent.prepare(args["--task-file"], args["--task-sha256"], installed_root)
+    if "--draft-capsule" in args:
+        _, _, prepared = selected_task_intent._read_draft(
+            args["--draft-capsule"], args["--draft-capsule-sha256"], installed_root)
+    else:
+        prepared = selected_task_intent.prepare(args["--task-file"], args["--task-sha256"], installed_root)
     if len(canonical(prepared)) + 1 > selected_task_intent._MAX_PACKET:
         raise ValueError("task packet limit")
     if prepared["status"] != "UNSENT":

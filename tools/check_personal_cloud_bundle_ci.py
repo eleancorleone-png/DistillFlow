@@ -15,7 +15,7 @@ import bundle_installer as installer
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = REPO / "tools"
-LABEL = "distillflow-personal-cloud@0.78.0"
+LABEL = "distillflow-personal-cloud@0.79.0"
 RUNNER_ENV = {
     name: val
     for name, val in os.environ.items()
@@ -364,6 +364,37 @@ def linux_proof(root):
         if "GITHUB_OUTPUT" in os.environ:
             with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
                 output.write("continuation_092_sha256=" + continuation_sha + "\n")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w11-w13-installed-draft-bound-verification-093":
+        archive_092 = Path(os.environ["RUNNER_TEMP"]) / "df-historical-draft-bound-092.zip"
+        pin_092 = "71fb483960e4934159517517833ab47f07745e90033981f8c61843f04ea150cc"
+        raw_092 = archive_092.read_bytes()
+        need(len(raw_092) == 1088141 and sha256(raw_092).hexdigest() == pin_092,
+             "093 historical contrast archive differs")
+        old_workspace = root / "private-workspace-092"
+        old_workspace.mkdir(mode=0o700)
+        installer.consent_workspace(old_workspace, initialize=True)
+        old_receipt = installer.install(old_workspace, raw_092, pin_092)
+        old_label = "distillflow-personal-cloud@0.78.0"
+        need(old_receipt["status"] == "FILES_INSTALLED_NOT_EXECUTED"
+             and old_receipt["workspace_relative_path"] == old_label and old_receipt["sha256"] == pin_092,
+             "093 historical contrast installation receipt differs")
+        try:
+            tested_093 = run_python(TOOLS / "check_personal_cloud_draft_bound_verification_093.py",
+                                    (installed, old_workspace / old_label, root), cwd=cwd,
+                                    isolated=True, capture=True, timeout=230)
+        except subprocess.CalledProcessError:
+            raise RuntimeError("093 installed synthetic witness failed") from None
+        result_093 = json.loads(tested_093.stdout)
+        verification_sha = result_093.get("verification_sha256", "")
+        need(not tested_093.stderr and result_093["status"] == "INSTALLED_DRAFT_BOUND_VERIFICATION_093_PASS"
+             and result_093["platform"] == "linux" and result_093["formal_acceptance"] is False
+             and re.fullmatch(r"[a-f0-9]{64}", verification_sha)
+             and archive_092.read_bytes() == raw_092, "installed Linux 093 draft-bound verification failed")
+        print(json.dumps({key: result_093[key] for key in
+                          ("status", "platform", "formal_acceptance", "verification_sha256")}, sort_keys=True))
+        if "GITHUB_OUTPUT" in os.environ:
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as output:
+                output.write("verification_093_sha256=" + verification_sha + "\n")
     if os.getenv("DISTILLFLOW_LOCAL_REFERENCE_060") == "1":
         try:
             proof_060 = run_python(TOOLS / "check_personal_cloud_explicit_local_reference_060.py",

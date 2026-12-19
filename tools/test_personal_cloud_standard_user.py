@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ADMIN_SID = "S-1-5-32-544"
 USERS_SID = "S-1-5-32-545"
-EXPECTED_PACKAGE = "distillflow-personal-cloud@0.78.0"
+EXPECTED_PACKAGE = "distillflow-personal-cloud@0.79.0"
 
 
 def need(ok, code):
@@ -281,6 +281,41 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
              and archive.read_bytes() == original and archive_091.read_bytes() == raw_091,
              "BOUND_MISMATCH_092_PROOF")
         evidence["bound_mismatch_092"] = observed
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
+    witness_093 = inputs / "tools" / "check_personal_cloud_draft_bound_verification_093.py"
+    if not kit_args and witness_093.is_file():
+        evidence["phase"] = "install-exact-092-contrast"
+        archive_092 = inputs / "df-historical-draft-bound-092.zip"
+        pin_092 = "71fb483960e4934159517517833ab47f07745e90033981f8c61843f04ea150cc"
+        raw_092 = archive_092.read_bytes()
+        need(len(raw_092) == 1088141 and sha256(raw_092).hexdigest() == pin_092, "ARCHIVE_092_MISMATCH")
+        old_workspace = scratch / "workspace-092"
+        old_workspace.mkdir()
+        reply(python(install, "init-workspace", old_workspace, cwd=scratch),
+              "INSTALLER_INIT_092", "WORKSPACE_READY")
+        old_result = reply(python(install, "install", archive_092, "--sha256", pin_092,
+                                  "--workspace", old_workspace, cwd=scratch),
+                           "INSTALLER_INSTALL_092", "FILES_INSTALLED_NOT_EXECUTED")
+        old_label = "distillflow-personal-cloud@0.78.0"
+        need(old_result["workspace_relative_path"] == old_label
+             and old_result["sha256"] == pin_092, "INSTALLER_PROOF_092")
+        evidence["phase"] = "installed-draft-bound-verification-093"
+        continued = run([sys.executable, "-I", "-B", "-S", witness_093,
+                         installed, old_workspace / old_label, scratch], scratch, timeout=230)
+        if continued.returncode != 0:
+            category = re.search(r"(?m)^(?:AssertionError|RuntimeError): ([A-Z_0-9]{3,90})\r?$", continued.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", continued.stderr)
+            evidence["draft_bound_093_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        observed = reply(continued, "DRAFT_BOUND_093", "INSTALLED_DRAFT_BOUND_VERIFICATION_093_PASS")
+        need(not continued.stderr and observed["platform"] == "windows"
+             and observed["formal_acceptance"] is False
+             and re.fullmatch(r"[a-f0-9]{64}", observed.get("verification_sha256", ""))
+             and archive.read_bytes() == original and archive_092.read_bytes() == raw_092,
+             "DRAFT_BOUND_093_PROOF")
+        evidence["draft_bound_093"] = {key: observed[key] for key in
+                                       ("status", "platform", "formal_acceptance", "verification_sha256")}
         evidence["phase"] = "complete"
         evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
         return

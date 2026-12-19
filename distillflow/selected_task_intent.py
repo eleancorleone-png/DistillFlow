@@ -340,6 +340,10 @@ def _load_draft(wire):
     return raw, pin, prepared
 
 
+def _read_draft(value, expected, installed_root):
+    return _load_draft(_read_pinned(value, expected, installed_root, _MAX_DRAFT))
+
+
 def main(argv, *, installed_root):
     capsule = False
     reference_capsule = False
@@ -359,7 +363,7 @@ def main(argv, *, installed_root):
         elif receive_reference:
             result = _receive_reference_draft(*argv[1::2], installed_root)
         elif receive_draft:
-            _, _, result = _load_draft(_read_pinned(argv[1], argv[3], installed_root, _MAX_DRAFT))
+            _, _, result = _read_draft(argv[1], argv[3], installed_root)
         else:
             if len(args) != 4 or args[::2] != ["--file", "--sha256"]:
                 raise ValueError("select exactly one text file and digest")
