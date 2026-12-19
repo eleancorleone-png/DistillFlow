@@ -138,7 +138,16 @@ def identity(args):
              and ctypes.windll.shell32.IsUserAnAdmin() == 0, "WINDOWS_NOT_ORDINARY_TOKEN")
         kernel = ctypes.windll.kernel32
         adv = ctypes.windll.advapi32
+        # Explicit pointer-width signatures retain the Windows pseudo-handle on 64-bit Python.
+        kernel.GetCurrentProcess.argtypes = ()
         kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        kernel.CloseHandle.restype = wintypes.BOOL
+        adv.OpenProcessToken.argtypes = (wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE))
+        adv.OpenProcessToken.restype = wintypes.BOOL
+        adv.GetTokenInformation.argtypes = (wintypes.HANDLE, ctypes.c_int, wintypes.LPVOID,
+                                            wintypes.DWORD, ctypes.POINTER(wintypes.DWORD))
+        adv.GetTokenInformation.restype = wintypes.BOOL
         token = wintypes.HANDLE()
         need(adv.OpenProcessToken(kernel.GetCurrentProcess(), 8, ctypes.byref(token)), "WINDOWS_TOKEN_OPEN")
         try:
