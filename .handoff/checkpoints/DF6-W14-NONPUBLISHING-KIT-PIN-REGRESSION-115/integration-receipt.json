@@ -1,0 +1,47 @@
+{
+  "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
+  "status": "PASS_BOUNDED_NONPUBLISHING_KIT_PIN_REGRESSION",
+  "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "engineering_commit": "599eea52dba8a649d8d9c6e2b05c60f83b6f8ef4",
+  "engineering_branch": "work/w14-nonpublishing-kit-pin-regression-115",
+  "receipt": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md",
+  "public_projection_count": 0,
+  "native_model_count": 0,
+  "formal_acceptance_delta": 0,
+  "automatic_transition": false,
+  "scope_commit": "7664a85dd55a23499054c70e7d3b92f46e7aefca",
+  "fix_base": "7b78ce9841bf5952e92a3c9247943d00b066ca87",
+  "original_114_branch_unchanged": true,
+  "original_114_archive": "851e522a8cb24b0303769ff97d27e951b2655b96",
+  "engineering_tree": "90577914e69d8cd4e52a038f5e58dadaad670f7b",
+  "exact_files": {
+    "tools/check_fixed_offline_delivery_kit_112.py": "4a4e69f2fb42c4a8918d628ea52a6301b446d799",
+    "tools/check_nonpublishing_kit_pin_115.py": "6ae32e05b47d5aa8f20eebbfd7460290207bfaad",
+    ".github/workflows/nonpublishing-kit-pin-regression-115.yml": "0d95370b8feb10f60f341bc59d1364a16ba74820"
+  },
+  "run": {
+    "run": 50556341304,
+    "head": "599eea52dba8a649d8d9c6e2b05c60f83b6f8ef4",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      [
+        155996476423,
+        "proof",
+        "success"
+      ]
+    ],
+    "lines": [
+      "2026-12-19T23:55:15.0862862Z DF115_KIT_PIN_REGRESSION_PASS exact_distinct=1 legacy=2 negatives=10 publication=0"
+    ]
+  },
+  "tooling_sha": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+  "outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+  "independent_review": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/independent-review.json",
+  "limits": [
+    "Ubuntu actual fixed-kit unpack, with simulated Windows selector context; no Windows or installed product launched in this check.",
+    "No change or rerun of original 114; no approved payload logging, no model use, no released package, no original machine, no formal advancement.",
+    "Missing explicit pin is exercised by None; omission of the required Python keyword itself is not a separate runtime assertion."
+  ]
+}

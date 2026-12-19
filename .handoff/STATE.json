@@ -12,7 +12,8 @@
     "latest_checkpoint": "checkpoints/DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
-    "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-ONE-SYNTHETIC-MODEL-HANDOFF-114/README.md"
+    "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-ONE-SYNTHETIC-MODEL-HANDOFF-114/README.md",
+    "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
   "schema_version": 1,
   "artifact_type": "distillflow_current_project_state",
@@ -1237,16 +1238,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
-    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
-    "branch": "work/w14-nonpublishing-kit-pin-regression-115",
-    "product_base": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
-    "engineering_base": "7b78ce9841bf5952e92a3c9247943d00b066ca87",
-    "execution_prompt": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1267,16 +1259,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
-    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
-    "branch": "work/w14-nonpublishing-kit-pin-regression-115",
-    "product_base": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
-    "engineering_base": "7b78ce9841bf5952e92a3c9247943d00b066ca87",
-    "execution_prompt": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -3399,6 +3382,19 @@
     "checkpoint": "checkpoints/DF6-W09-ONE-SYNTHETIC-MODEL-HANDOFF-114/README.md",
     "observed_public_payloads": 0,
     "native_model_dispatches": 0,
+    "formal_acceptance_delta": 0,
+    "automatic_transition": false
+  },
+  "latest_kit_pin_regression": {
+    "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
+    "status": "PASS_BOUNDED_NONPUBLISHING_KIT_PIN_REGRESSION",
+    "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+    "engineering_commit": "599eea52dba8a649d8d9c6e2b05c60f83b6f8ef4",
+    "engineering_branch": "work/w14-nonpublishing-kit-pin-regression-115",
+    "receipt": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md",
+    "public_projection_count": 0,
+    "native_model_count": 0,
     "formal_acceptance_delta": 0,
     "automatic_transition": false
   }

@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_NONPUBLISHING_KIT_PIN_REGRESSION",
+  "disposition": "CONTINUE_NO_LIVE_RETRY",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "formal_acceptance_delta": 0,
+  "findings": [
+    "Exact fixed kit can unpack when properly pinned toolkit commit differs from actual witness HEAD.",
+    "Two legacy header-matching configurations accepted; 10 negative cases rejected without staging; no 114 log marker."
+  ],
+  "limits": [
+    "Ubuntu actual fixed-kit unpack, with simulated Windows selector context; no Windows or installed product launched in this check.",
+    "No change or rerun of original 114; no approved payload logging, no model use, no released package, no original machine, no formal advancement.",
+    "Missing explicit pin is exercised by None; omission of the required Python keyword itself is not a separate runtime assertion."
+  ]
+}
