@@ -536,6 +536,20 @@ task-intent-prepare --file TASK_ABS --sha256 TASK_SHA --mismatch-verdict VERDICT
 
 通过已验证安装目录中的 `preview/launch.py`，使用 `-I -B -S` 启动。输入两份独立预先留存的摘要。仅接受不超过 4096 字节、绑定本次任务原文及请求的 078 不匹配判定；精确判定字节放在惰性参考，原任务指令不变。该操作不重算、不应用改动、不写入或发送，不证明原判定的历史或授权。
 
+### Keep one task draft in a personal offline project (Windows)
+
+After external installation verification, use a Windows standard account and explicitly select an existing, empty dedicated directory that Windows can verify is privately controlled by you. Do not use the installed package directory, a managed project, shared storage or a protected project root.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft create --directory "$PrivateFolder" --confirm-create
+py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft save --directory "$PrivateFolder" --project-id "$ProjectId" --file "$TaskFile" --sha256 "$TaskSHA256" --confirm-save
+py -3 -I -B -S "$Bundle\preview\launch.py" personal-draft open --directory "$PrivateFolder" --project-id "$ProjectId"
+```
+
+Use the `project_id` printed by create. The two confirmations are separate. Save takes one currently selected structured task, uses its exact source pin, and never overwrites. After the original moves, open selects this same directory and project UUID without a digest. It returns the exact retained 058 capsule and current native `UNSENT` projection; it does not send, run or restore approvals. Keep output private. A HOLD does not authorize repair or retry; an uncertain write must be left alone.
+
+`LOCAL_CONSISTENCY_ONLY` is not independent provenance or a defense against compromise of your own Windows account. A locally stored checksum does not satisfy the separate independent full-wire pin required by the review entry below. The older protected project entries are unchanged.
+
 ### Review a retained task-only draft without sending it (Windows)
 
 From a verified installed package and as a Windows standard user, explicitly select the exact local capsule you retained. Use the independent SHA-256 of its full bytes, including its original line ending:

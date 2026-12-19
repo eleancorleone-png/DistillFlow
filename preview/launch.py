@@ -106,6 +106,9 @@ def verify_source():
                         "distillflow/pure_integer_data.py", task_result))
     if action == "synthetic-project-verdict-readback":
         modules.add("distillflow/synthetic_project_verdict_client.py")
+    if action == "personal-draft":
+        modules.update(("distillflow/personal_draft_workspace.py", "distillflow/selected_task_intent.py",
+                        "distillflow/task_result_handoff.py", "distillflow/state.py"))
     if action == "local-project":
         modules.update(("distillflow/local_project.py", "distillflow/_local_project_win.py",
                         "distillflow/protected_project_reopen.py", "distillflow/state.py"))
@@ -147,7 +150,7 @@ def verify_source():
     return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback", "local-project", "personal-draft") + fixture_actions:
         raise ValueError("unknown offline action")
     verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
@@ -196,6 +199,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "personal-draft":
+        print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
     elif action == "local-project":
         print("LOCAL_PROJECT_UNAVAILABLE", file=sys.stderr)
     elif action == "synthetic-project-verdict-readback":
@@ -286,6 +291,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "personal-draft":
+    from distillflow import personal_draft_workspace as selected
+    expected = "distillflow/personal_draft_workspace.py"
     args = sys.argv[3:]
 elif action == "local-project":
     from distillflow import local_project as selected
@@ -402,6 +411,19 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
+if action == "personal-draft":
+    try:
+        helper_spec = spec_from_file_location("_df_personal_draft_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        if not helper._ordinary_windows_token():
+            raise ValueError("ordinary Windows token required")
+    except (OSError, ValueError, TypeError, AttributeError):
+        print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
+        raise SystemExit(2)
+    raise SystemExit(selected.main(args, installed_root=root, guard=helper._first_directory))
 if action == "local-project":
     raise SystemExit(selected.main(args))
 if action == "synthetic-project-verdict-readback":
@@ -594,7 +616,7 @@ def _first_hold():
     return 2
 
 
-def _first_directory(raw, root, *, expected_entries=()):
+def _first_directory(raw, root, *, expected_entries=(), personal_draft=False):
     """Hold and fingerprint the explicit directory; never repair its security."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -637,7 +659,13 @@ def _first_directory(raw, root, *, expected_entries=()):
         for ancestor in (path, *path.parents):
             item = ancestor.lstat()
             need(stat.S_ISDIR(item.st_mode) and not item.st_file_attributes & 0x400)
-            for marker in (".git", ".distillflow"):
+            markers = (".git", ".distillflow")
+            if personal_draft:
+                markers += (".handoff", ".df-workspace-bundles-v1", "protected-head.json",
+                            "protected-transition.lock", "protected-writer.lock", "project.sqlite3")
+                if ancestor != path:
+                    markers += (".df-personal-offline-project.json", ".df-personal-offline-draft.json")
+            for marker in markers:
                 try:
                     (ancestor / marker).lstat()
                 except FileNotFoundError:
@@ -690,9 +718,22 @@ def _first_directory(raw, root, *, expected_entries=()):
         security = bind(adv, "GetSecurityInfo", [h, d, d, pp, pp, pp, pp, pp], d)
         valid_acl = bind(adv, "IsValidAcl", [p], w.BOOL)
         get_ace = bind(adv, "GetAce", [p, d, pp], w.BOOL)
-        handle = create(raw, 0x00020080, 3, None, 3, 0x02200000, None)
-        need(handle not in (None, h(-1).value))
+        # 106 additionally pins every ancestor against path replacement; the
+        # original 047 route keeps its existing exact open style.
+        ancestors = []
+        handle = None
         try:
+            if personal_draft:
+                for parent in reversed(path.parents):
+                    anchor = create(str(parent), 0x81, 3, None, 3, 0x02200000, None)
+                    need(anchor not in (None, h(-1).value))
+                    ancestors.append(anchor)
+                    facts = Info()
+                    need(info(anchor, c.byref(facts)) and facts.attrs & 16
+                         and not facts.attrs & 0x400)
+            handle = create(raw, 0x00020081 if personal_draft else 0x00020080,
+                            3, None, 3, 0x02200000, None)
+            need(handle not in (None, h(-1).value))
             before = Info()
             need(info(handle, c.byref(before)) and before.attrs & 16
                  and not before.attrs & 0x400 and before.volume and (before.index_hi or before.index_lo))
@@ -734,7 +775,10 @@ def _first_directory(raw, root, *, expected_entries=()):
                                      after.created.dwHighDateTime, after.created.dwLowDateTime,
                                      acl_hash], ensure_ascii=True).encode("ascii")).hexdigest()
         finally:
-            close(handle)
+            if handle not in (None, h(-1).value):
+                close(handle)
+            for anchor in reversed(ancestors):
+                close(anchor)
 
     return held()
 
@@ -1270,6 +1314,22 @@ def main(argv=None):
         return _task_bound_verdict_readback_launch(raw)
     if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
         return _synthetic_project_verdict_readback_launch(raw)
+    if raw[:1] == ["personal-draft"]:
+        try:
+            if (os.name != "nt" or sys.version_info < (3, 11)
+                    or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+                raise ValueError("isolated ordinary Windows process required")
+            root = Path(__file__).resolve().parent.parent
+            previous = sys.argv
+            try:
+                sys.argv = [str(root / "preview" / "launch.py"), str(root), *raw]
+                exec(compile(_BOOTSTRAP, "<installed personal draft source check>", "exec"), {})
+            finally:
+                sys.argv = previous
+        except (OSError, ValueError, KeyboardInterrupt):
+            print("PERSONAL_DRAFT_WORKSPACE_HOLD", file=sys.stderr)
+            return 2
+        return 2
     if raw[:1] == ["local-project"]:
         if raw == ["local-project", "--help"]:
             print("local-project {create,close,reopen}: use only with a trusted Windows coordinator")
@@ -1436,6 +1496,8 @@ def main(argv=None):
     associated.add_argument("--occurrence-id", required=True, type=_pin)
     associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
     associated.add_argument("--stdin", action="store_true", required=True)
+    verbs.add_parser("personal-draft", allow_abbrev=False,
+                     help="create, retain once and reopen one ordinary personal offline draft")
     verbs.add_parser("local-project", allow_abbrev=False,
                      help="metadata-only Windows project lifecycle via an approved local coordinator")
     verbs.add_parser("fixture-occurrence-review", allow_abbrev=False,
