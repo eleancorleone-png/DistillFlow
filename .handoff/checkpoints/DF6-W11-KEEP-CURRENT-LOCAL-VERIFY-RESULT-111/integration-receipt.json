@@ -1,0 +1,148 @@
+{
+  "task_id": "DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111",
+  "status": "PASS_INSTALLED_LOCAL_VERIFY_RESULT_BOUNDED",
+  "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "product_branch": "work/w11-keep-current-local-verify-result-111",
+  "source_base": "35c06c4c216275ee361b4afc36427e2625b220cb",
+  "cloud_packaged_candidate_version": "0.89.0",
+  "cloud_packaged_candidate_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+  "scope": "Ordinary source-free hosted Windows: one confirmed current offline verification result retained without replacement and re-opened exactly by a fresh process after original external inputs were removed, with no known evaluator call along that instrumented Python command. Linux verifies refusal only.",
+  "receipt": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "execution_prompt_commit": "97f68792fe6760c1d45ab47e74e031904afdbf0c",
+  "source_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+  "changed_paths": [
+    {
+      "filename": ".github/workflows/v1-cloud-integration.yml",
+      "sha": "de961a55024f5682dccdec354bc9c80b5efb083c",
+      "status": "modified"
+    },
+    {
+      "filename": "distillflow/current_offline_draft_verify.py",
+      "sha": "901f4400805ff7bf6cd85de80f637a6177a62a04",
+      "status": "modified"
+    },
+    {
+      "filename": "distillflow/local_verify_result.py",
+      "sha": "edb4002fe1d7d6e9c5871ca505eace0fd3381828",
+      "status": "added"
+    },
+    {
+      "filename": "preview/QUICKSTART.md",
+      "sha": "aadc077551592f14e1e84f3f2dc69e9392a0cb32",
+      "status": "modified"
+    },
+    {
+      "filename": "preview/launch.py",
+      "sha": "fdf4d2a9694f885531a899b045eaa4d8c60311b4",
+      "status": "modified"
+    },
+    {
+      "filename": "tools/build_personal_cloud_bundle.py",
+      "sha": "e09218fe67c4e95d95b597af8d4b1fbc6de1da1e",
+      "status": "modified"
+    },
+    {
+      "filename": "tools/check_installed_local_verify_result_111.ps1",
+      "sha": "8d943c02f81055dd809c5dd6657d6769155fca92",
+      "status": "added"
+    },
+    {
+      "filename": "tools/check_installed_local_verify_result_111.py",
+      "sha": "1e7690d7fdfd74273d6aa84e650bfdfe7f3f1603",
+      "status": "added"
+    }
+  ],
+  "run": {
+    "id": 50529312895,
+    "head_sha": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+    "conclusion": "success",
+    "event": "push",
+    "created_at": "2026-12-19T19:22:43Z",
+    "updated_at": "2026-12-19T19:24:03Z",
+    "run_attempt": 1,
+    "windows": {
+      "job_id": 155911969296,
+      "passed": 738,
+      "skipped": 0,
+      "receipt": {
+        "bundle_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "legacy_082_and_063_refused": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF111_INSTALLED_LOCAL_VERIFY_RESULT_PASS"
+      }
+    },
+    "linux": {
+      "job_id": 155911969091,
+      "passed": 577,
+      "skipped": 161,
+      "receipt": {
+        "bundle_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF111_LINUX_REFUSAL_PASS"
+      }
+    },
+    "workflow_job_status": [
+      {
+        "id": 155911969091,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155911969296,
+        "name": "regression (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 155911970782,
+        "name": "linux-package",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 155911970990,
+        "name": "windows-package",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 155911971226,
+        "name": "linux-result-read",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "implementation_failures_before_ci": [
+    "Static reserved-leaf exclusion incomplete in initial unattached review blobs; corrected prior to first hosted run."
+  ],
+  "failed_hosted_attempts": [],
+  "assurance_limits": [
+    "Windows positive is one current-revision synthetic MATCH. Alternate MISMATCH positive retention not exercised.",
+    "Reopen Python profiler/audit observed known evaluator, old input, process and transport paths only; not broad native telemetry.",
+    "Power-loss, sharing races, expiry, pending and unknown paths not dynamically demonstrated; no repair or replay authorized.",
+    "No production authority, real data or model, publishing, W07 closure, V1 completion, original machine, or stage 7 acceptance."
+  ],
+  "independent_review": "checkpoints/DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111/independent-review.json",
+  "released": false,
+  "owner_machine_used": false,
+  "actual_model_calls": 0,
+  "additional_spend": false
+}

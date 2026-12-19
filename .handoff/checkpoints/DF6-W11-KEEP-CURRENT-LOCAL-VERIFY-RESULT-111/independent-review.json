@@ -1,0 +1,34 @@
+{
+  "task_id": "DF6-W11-KEEP-CURRENT-LOCAL-VERIFY-RESULT-111",
+  "review_kind": "independent_cold_clause_A",
+  "status": "PASS_INSTALLED_LOCAL_VERIFY_RESULT_BOUNDED",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "candidate": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "reviewed_execution_prompt_commit": "97f68792fe6760c1d45ab47e74e031904afdbf0c",
+  "run_id": 50529312895,
+  "native_windows_job": 155911969296,
+  "native_linux_job": 155911969091,
+  "findings": [
+    "Early static review found missing 111-only reserved-result path admission. Final 901f440 and edb4002 apply it before reading and on post-consent rechecks; 110 defaults remain unchanged.",
+    "Verified no replacement; duplicate/declined, wrong/stale/unsafe, copied/corrupt results held; legacy 082/063 reject the local envelope while valid 063 control remains UNSENT.",
+    "No scoped archive blocker."
+  ],
+  "limitations": [
+    "Windows positive is one current-revision synthetic MATCH. Alternate MISMATCH positive retention not exercised.",
+    "Reopen Python profiler/audit observed known evaluator, old input, process and transport paths only; not broad native telemetry.",
+    "Power-loss, sharing races, expiry, pending and unknown paths not dynamically demonstrated; no repair or replay authorized.",
+    "No production authority, real data or model, publishing, W07 closure, V1 completion, original machine, or stage 7 acceptance."
+  ],
+  "formal_acceptance_delta": 0
+}
