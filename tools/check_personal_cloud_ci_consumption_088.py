@@ -19,12 +19,13 @@ STATE = ANCHOR / "consumption-088"
 GROUPS = {"race": "a", "interruption": "b"}
 prior = None
 phase = "launch"
+last_native_move_error = None
 
 
 class ChildHold(Exception):
     def __init__(self, row, scenario, mode, milestone):
         self.detail = dict(pid=row["pid"], reason=row["reason"], winerror=row.get("winerror"),
-                           phase=row.get("phase"), scenario=scenario, mode=mode,
+                           phase=row.get("phase"), move_error=row.get("move_error"), scenario=scenario, mode=mode,
                            expected_milestone=list(milestone))
 
 
@@ -36,19 +37,22 @@ def packed(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
-def open_ident(f, stack, path, directory):
-    h = stack.enter_context(prior.opened(f, path))
+def open_ident(f, stack, path, directory, *, share=1):
+    h = stack.enter_context(prior.opened(f, path, share=share))
     return prior.identity(f, path, h, directory=directory), h
 
 
-def context(f, stack):
+def context(f, stack, *, held_state=None):
     for path in (ANCHOR.parent, ANCHOR.parent / "scratch", ANCHOR / "tools",
                  ANCHOR / "admission-086"):
         open_ident(f, stack, path, True)
     for path in (OWN, OWN.with_name("check_personal_cloud_ci_admission_086.py")):
         open_ident(f, stack, path, False)
     anchor_id, _ = open_ident(f, stack, ANCHOR, True)
-    state_id, _ = open_ident(f, stack, STATE, True)
+    # Permit destination-directory write opens for rename, but never share delete.
+    state_id, state_handle = open_ident(f, stack, STATE, True, share=3)
+    if held_state is not None:
+        held_state.append(state_handle)
     plan, plan_sha = prior.document(f, stack, ANCHOR / "admission-086.json")
     launch, launch_sha = prior.document(f, stack, ANCHOR / "launch-086.json")
     observed = dict(token={"sid": launch["sid"]}, anchor_id=anchor_id, sets=[])
@@ -115,7 +119,10 @@ def security_hash(path):
 
 def exact(f, scenario, state, expected, pin):
     item = snapshot(f, scenario, state)
-    prior.need(item == (pin, expected), "STATE_ID_OR_CONTENT")
+    prior.need(item is not None, "EXPECTED_" + state + "_MISSING")
+    prior.need(item[0] == pin, "EXPECTED_" + state + "_WRONG_ID")
+    prior.need(item[1] == expected, "STATE_ID_OR_CONTENT" if state == "READY"
+               else "EXPECTED_SPENT_WRONG_CONTENT")
     prior.need(snapshot(f, scenario, "SPENT" if state == "READY" else "READY") is None,
                "AMBIGUOUS_STATE")
     return dict(identity=pin, sha256=hashlib.sha256(expected).hexdigest(),
@@ -135,10 +142,11 @@ def elevated_runner(f):
 
 
 def worker(f, scenario, mode, pin):
-    global phase
+    global phase, last_native_move_error
     phase = "worker-binding"
     with ExitStack() as stack:
-        binding = context(f, stack)
+        held_state = []
+        binding = context(f, stack, held_state=held_state)
         expected = record(binding, scenario)
         pid = os.getpid()
         if mode == "wrong":
@@ -165,6 +173,8 @@ def worker(f, scenario, mode, pin):
         phase = "worker-barrier"
         emit(status="STAGED", pid=pid, state=ready)
         prior.need(sys.stdin.readline() == "GO\n", "BARRIER_RELEASE")
+        prior.need(prior.identity(f, STATE, held_state[0], directory=True) ==
+                   binding["state_id"], "PRE_MOVE_STATE_DIRECTORY_CHANGED")
         move = prior.api(C.WinDLL("kernel32", use_last_error=True), "MoveFileExW",
                          W.BOOL, W.LPCWSTR, W.LPCWSTR, W.DWORD)
         phase = "worker-native-move"
@@ -172,7 +182,10 @@ def worker(f, scenario, mode, pin):
         C.set_last_error(0)
         moved = bool(move(str(leaf(scenario, "READY")), str(leaf(scenario, "SPENT")), 0))
         native_error = 0 if moved else C.get_last_error()
+        last_native_move_error = native_error
         phase = "worker-spent-readback"
+        prior.need(prior.identity(f, STATE, held_state[0], directory=True) ==
+                   binding["state_id"], "POST_MOVE_STATE_DIRECTORY_CHANGED")
         state = exact(f, scenario, "SPENT", expected, pin)
         if not moved:
             prior.need(native_error in (2, 80, 183) and mode == "race", "AMBIGUOUS_NATIVE_MOVE")
@@ -349,7 +362,7 @@ def main():
     except Exception as exc:
         cause = str(exc) if prior is not None and isinstance(exc, prior.Reject) else type(exc).__name__
         emit(status="HOLD", pid=os.getpid(), reason=cause, phase=phase,
-             winerror=getattr(exc, "winerror", None))
+             winerror=getattr(exc, "winerror", None), move_error=last_native_move_error)
         return 2
 
 
