@@ -1,0 +1,85 @@
+{
+  "task_id": "DF6-W11-CURRENT-OFFLINE-DRAFT-DATA-VERIFY-110",
+  "status": "PASS_INSTALLED_CURRENT_OFFLINE_DRAFT_DATA_VERIFY_BOUNDED",
+  "product_commit": "35c06c4c216275ee361b4afc36427e2625b220cb",
+  "product_branch": "work/w11-current-offline-draft-data-verify-110",
+  "source_base": "acfc996b9bee813a46faef6fc55ad96a735fd1fd",
+  "cloud_packaged_candidate_version": "0.88.0",
+  "cloud_packaged_candidate_sha256": "3d5cc12181a62fa03c59082251da5d3c039666947849bc9e8dfaa090dd2944a0",
+  "scope": "Hosted ordinary source-free installed Windows: current original or reviewed UNSENT workspace draft anchors previously supported bounded pure-data verification with initial current binding and three independently pinned parts; actual match and mismatch and old authority-path refusal. Linux Windows-only refusal.",
+  "receipt": "checkpoints/DF6-W11-CURRENT-OFFLINE-DRAFT-DATA-VERIFY-110/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W11-CURRENT-OFFLINE-DRAFT-DATA-VERIFY-110/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "source_tree": "446926bfe11b48a7c7ffbbc88cddfe42b2ad2a69",
+  "reviewed_C": {
+    "commit": "928768dba8d03794c9d083118dfb64ecac92d4c2",
+    "prompt": "checkpoints/DF6-W11-CURRENT-OFFLINE-DRAFT-DATA-VERIFY-110/execution-prompt.md"
+  },
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "1d4ddc40df7a62af612f9dbfb61f2c72acf6f1a9",
+    "distillflow/current_offline_draft_verify.py": "2fd0013ea424f38ec51e5f9c4e15eee3682a5f17",
+    "distillflow/one_local_reviewed_revision.py": "a54ea6005a03c4b5d3702970c4139b531dcf9abb",
+    "distillflow/selected_integer_review.py": "b164736e99e88883eafb7277ba7e2b5235fd068f",
+    "preview/QUICKSTART.md": "8284c43765e84848ddd38c89e022992488dea0f6",
+    "preview/launch.py": "6f13a28055ead87474703c9aadff837d916e84f6",
+    "tools/build_personal_cloud_bundle.py": "835b7e5bfe7162b6aab23bbc4ae3240f50ca858e",
+    "tools/check_installed_current_offline_draft_data_verify_110.ps1": "b1d5290675ccb38be74c436284389c9fc6b908ac",
+    "tools/check_installed_current_offline_draft_data_verify_110.py": "86b208b7863211fba40f120abb912916b2f0f6b9"
+  },
+  "ci": {
+    "run_id": 50520320703,
+    "windows": {
+      "job_id": 155884007300,
+      "passed": 738,
+      "platform_skips": 0,
+      "native": {
+        "bundle_sha256": "3d5cc12181a62fa03c59082251da5d3c039666947849bc9e8dfaa090dd2944a0",
+        "cross_project_stale_role_managed_denied": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "match_and_mismatch_match_093_cases": true,
+        "no_legacy_authority_scope": true,
+        "observed_eligible_writes_only": true,
+        "old_082_and_063_reject_local_result": true,
+        "ordinary": true,
+        "real_109_original_and_108_revision": true,
+        "source_free": true,
+        "status": "DF110_INSTALLED_CURRENT_OFFLINE_DRAFT_DATA_VERIFY_PASS"
+      }
+    },
+    "linux": {
+      "job_id": 155884006910,
+      "passed": 577,
+      "platform_skips": 161,
+      "native": {
+        "bundle_sha256": "3d5cc12181a62fa03c59082251da5d3c039666947849bc9e8dfaa090dd2944a0",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF110_LINUX_REFUSAL_PASS"
+      }
+    },
+    "unused_separate_jobs": [
+      "windows-package",
+      "linux-package",
+      "linux-result-read"
+    ],
+    "native_steps_in_regression_jobs": true
+  },
+  "earlier_ci_failures": [],
+  "limitations": [
+    "Actual comparison is only the existing bounded pure integer data lane, not arbitrary proposals, source execution, or complete FR-11/W11 coverage.",
+    "Legacy 093 oracle uses independently pinned authorized fixture inputs in the same installed package; not an older separately installed binary or independent production producer.",
+    "Cross-project/stale/role/managed refusals observed; ordering before content/path access is supported by static inspection, not native per-read or OS-wide instrumentation. Snapshot comparison excludes deliberate fixture construction.",
+    "No external authority or provenance, actual model, real data, protected projects, owner computer, spend, release or formal acceptance."
+  ]
+}

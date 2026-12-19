@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W11-CURRENT-OFFLINE-DRAFT-DATA-VERIFY-110",
+  "candidate_commit": "35c06c4c216275ee361b4afc36427e2625b220cb",
+  "disposition": "PASS_INSTALLED_CURRENT_OFFLINE_DRAFT_DATA_VERIFY_BOUNDED",
+  "decision": "CONTINUE",
+  "clause_B_triggered": false,
+  "clause_A_scores_in_governing_order": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "formal_W07_acceptance_delta": 0,
+  "formal_stage_7_acceptance_delta": 0,
+  "reviewed_run": 50520320703,
+  "notes": "Independent cold source review and terminal fixed raw hosted witness show native current original/reviewed cases and old 082/063 actual refusal. A valid external legacy input to 063 was a successful UNSENT control. No corrective CI rerun.",
+  "limits": [
+    "Actual comparison is only the existing bounded pure integer data lane, not arbitrary proposals, source execution, or complete FR-11/W11 coverage.",
+    "Legacy 093 oracle uses independently pinned authorized fixture inputs in the same installed package; not an older separately installed binary or independent production producer.",
+    "Cross-project/stale/role/managed refusals observed; ordering before content/path access is supported by static inspection, not native per-read or OS-wide instrumentation. Snapshot comparison excludes deliberate fixture construction.",
+    "No external authority or provenance, actual model, real data, protected projects, owner computer, spend, release or formal acceptance."
+  ]
+}
