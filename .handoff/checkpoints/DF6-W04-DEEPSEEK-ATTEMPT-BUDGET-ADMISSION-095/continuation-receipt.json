@@ -1,0 +1,17 @@
+{
+  "task_id": "DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095",
+  "status": "PASS_AFTER_INDEPENDENT_REVISION_PROCEED_LOCAL_ONLY",
+  "product_base": "1a109aea00d607fe49f98037220326a06335f579",
+  "parent_archive": "b30e3a645acd4f888eb52f1544bb3a8c7d4c0654",
+  "fact_content": "88c18dd599aa7cdd340c8c64f555e026fa1a12ac",
+  "product_branch": "work/w04-deepseek-attempt-budget-admission-095",
+  "independent_drafter_role": "094 terminal Clause A cold reviewer",
+  "independent_revision_role": "separate cold Clause C reviewer",
+  "authority_basis": "prompt-generation-policy.md §13, Owner continued local engineering, no new effect permission",
+  "changes": [
+    "Use current conservative reserve without new estimates.",
+    "Gate the real source sender before review output or credential/GET; atomic rechecks and compatible optional bound cap.",
+    "No new installed send surface, live path or R57 change."
+  ],
+  "formal_acceptance_delta": 0
+}
