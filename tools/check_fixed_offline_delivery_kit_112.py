@@ -461,7 +461,13 @@ def continuation_113(opened, identity, pin, caller):
             "continuation_wrong_binding_refused":True,
             "continuation_actual_model_consumption":False}
 
-def windows_flow(launcher,scratch,clean):
+GOAL_114 = "Check that a ticket tally preserves blue-label arrival order, not just count."
+REQ_114 = "Preserve the arrival order of blue labels and exclude red labels."
+BRANCH_114 = "refs/heads/work/w09-one-synthetic-model-handoff-114"
+CHANNEL_114 = "ONE_PUBLIC_SYNTHETIC_OUTPUT"
+
+
+def windows_flow(launcher,scratch,clean,candidate_version):
     global PHASE
     import base64
     area=scratch/"bounded-consumption"
@@ -476,6 +482,9 @@ def windows_flow(launcher,scratch,clean):
     selected_task = (b"Goal: Count public lighthouse lenses.\r\n"
                      b"Requirement: Keep amber lenses in arrival order.\r\n"
                      b"Inference: Treat a north dial as a clue.\r\n") if continuation else TASK
+    handoff = os.environ.get("GITHUB_REF") == BRANCH_114
+    if handoff:
+        selected_task=("Goal: "+GOAL_114+"\r\nRequirement: "+REQ_114+"\r\n").encode("ascii")
     source=put(material_dir/"selected-task.txt",selected_task)
     mode=options(private_root,source,sha(selected_task))
     PHASE="GUIDE_109_SEPARATE_CREATE_AND_SAVE"
@@ -487,7 +496,8 @@ def windows_flow(launcher,scratch,clean):
         need(set(shown)=={"status","w06"} and shown["status"]=="UNSENT_PREVIEW"
              and shown["w06"]["source_sha256"]==sha(selected_task)
              and [(item["role"],item["text"]) for item in shown["w06"]["records"]]==
-                 ([("goal","Count public lighthouse lenses."),
+                 ([("goal",GOAL_114),("confirmed",REQ_114)] if handoff else
+                  [("goal","Count public lighthouse lenses."),
                    ("confirmed","Keep amber lenses in arrival order."),
                    ("inferred","Treat a north dial as a clue.")] if continuation else
                   [("goal","Count public conservatory cards."),
@@ -568,6 +578,16 @@ def windows_flow(launcher,scratch,clean):
         verified.update(continuation_113(opened,identity,pin,caller))
         need(capture(area)==after and capture(clean)==WINDOWS_INSTALL_BEFORE and
              not list(caller.iterdir()),"CONTINUATION_NO_WRITE_OBSERVED")
+    if handoff:
+        PHASE="APPROVED_114_MINIMAL_PROJECTION"
+        records=row(base64.b64decode(draft["instruction_request"]["original_b64"],validate=True))["records"]
+        result=opened["result"]
+        need([(x["role"],x["text"]) for x in records]==[("goal",GOAL_114),("confirmed",REQ_114)]
+             and result["status"]=="LOCAL_CANDIDATE_MATCHED" and result["origin"]=="UNVERIFIED"
+             and result["binding_sha256"]==pin and candidate_version=="0.89.0",
+             "APPROVED_114_EXACT_SYNTHETIC_SCOPE")
+        verified["approved_handoff_114"]=dict(goal=records[0]["text"],constraints=[records[1]["text"]],
+            candidate_version=candidate_version,local_verdict=result["status"])
     return verified
 
 
@@ -581,8 +601,12 @@ def exercise(a):
          and os.environ.get("GITHUB_REPOSITORY")=="eleancorleone-png/DistillFlow"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and
          os.environ.get("GITHUB_REF") in ("refs/heads/work/w14-fixed-offline-delivery-kit-112",
-                                           "refs/heads/work/w09-model-first-local-continuation-witness-113")
+                                           "refs/heads/work/w09-model-first-local-continuation-witness-113",BRANCH_114)
          and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")),"HOST_SCOPE")
+    handoff=os.environ.get("GITHUB_REF")==BRANCH_114
+    channel=os.environ.get("DF114_APPROVED_CHANNEL","")
+    need((handoff and os.name=="nt" and channel==CHANNEL_114)
+         or (not handoff and not channel),"APPROVED_114_CHANNEL_SCOPE")
     need(a.kit.is_absolute() and a.scratch.is_absolute() and a.checkout_probe.is_absolute()
          and checkout_unavailable(a.checkout_probe),"SOURCE_REACHABLE")
     need(a.inner_sha256==INNER_PIN and a.installer_sha256==INSTALLER_PIN
@@ -601,10 +625,11 @@ def exercise(a):
     def flip(s):
         return ("1" if s[0]=="0" else "0")+s[1:]
     stage=a.scratch/"verified-stage"
-    for failure,outer,inner in (("EXTERNAL_OUTER_PIN",flip(a.outer_sha256),a.inner_sha256),
-                                ("EXTERNAL_INNER_PIN",a.outer_sha256,flip(a.inner_sha256))):
-        diagnostic_attempt(failure,lambda:unpack(a.kit,outer,inner,a.installer_sha256,stage))
-        need(not os.path.lexists(stage),"REFUSED_KIT_CREATED_NO_STAGING")
+    if not handoff:
+        for failure,outer,inner in (("EXTERNAL_OUTER_PIN",flip(a.outer_sha256),a.inner_sha256),
+                                    ("EXTERNAL_INNER_PIN",a.outer_sha256,flip(a.inner_sha256))):
+            diagnostic_attempt(failure,lambda:unpack(a.kit,outer,inner,a.installer_sha256,stage))
+            need(not os.path.lexists(stage),"REFUSED_KIT_CREATED_NO_STAGING")
     result=unpack(a.kit,a.outer_sha256,a.inner_sha256,a.installer_sha256,stage)
     installer=stage/"bundle_installer.py"
     bundle=stage/"distillflow-product.zip"
@@ -617,11 +642,12 @@ def exercise(a):
          proof["package"]["id"]+"@"+proof["package"]["version"]==PRODUCT_LABEL,"GUIDE_ACTUAL_VERIFY")
     clean,target=create_workspace(a.scratch,"install",ns)
     verify(ns,clean,success=equal)
-    bad_work,bad_target=create_workspace(a.scratch,"disposable-neg",ns)
-    old=(bad_target/INERT).read_bytes()
-    need(old.startswith(b"{"),"INERT_DAMAGE_FIXTURE")
-    (bad_target/INERT).write_bytes(b"["+old[1:])
-    verify(ns,bad_work,expected_reasons=("VERIFY_INSTALLED_CONTENT",))
+    if not handoff:
+        bad_work,bad_target=create_workspace(a.scratch,"disposable-neg",ns)
+        old=(bad_target/INERT).read_bytes()
+        need(old.startswith(b"{"),"INERT_DAMAGE_FIXTURE")
+        (bad_target/INERT).write_bytes(b"["+old[1:])
+        verify(ns,bad_work,expected_reasons=("VERIFY_INSTALLED_CONTENT",))
     before=capture(clean)
     launcher=target/"preview"/"launch.py"
 
@@ -630,7 +656,7 @@ def exercise(a):
     need(doc=={"status":"INSTALLED_SOURCE_CONSISTENT","scope":"INSTALLED_SOURCE_RECORD_ONLY"},"GUIDE_ACTUAL_DOCTOR")
     if os.name=="nt":
         WINDOWS_INSTALL_BEFORE=before
-        payload=windows_flow(launcher,a.scratch,clean)
+        payload=windows_flow(launcher,a.scratch,clean,proof["package"]["version"])
         status="DF112_FIXED_OFFLINE_KIT_WINDOWS_PASS"
     else:
         PHASE="LINUX_SAFE_WINDOWS_ONLY_REFUSAL"
@@ -645,7 +671,7 @@ def exercise(a):
          and sha(a.kit.read_bytes())==a.outer_sha256,"CONSUMER_FINAL_CHAIN")
     return {**result,**payload,"status":status,"scope":"HOSTED_SYNTHETIC_NOT_DISTRIBUTED",
             "source_free":True,"ordinary":True,"external_verify_before_run":True,
-            "wrong_outer_and_inner_pins_denied":True,"damaged_tree_denied_before_product_code":True,
+            "wrong_outer_and_inner_pins_denied":not handoff,"damaged_tree_denied_before_product_code":not handoff,
             "actual_guide_install_commands":True,"outer_sha256":a.outer_sha256,
             "inner_sha256":INNER_PIN,"installer_sha256":INSTALLER_PIN,
             "consumer_seconds":round(time.monotonic()-started,3),"formal_acceptance":False}

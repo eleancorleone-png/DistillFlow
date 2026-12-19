@@ -2,8 +2,12 @@ param([Parameter(Mandatory)][string]$PythonExe,[Parameter(Mandatory)][string]$Ki
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
-    $env:GITHUB_REF -cnotin @('refs/heads/work/w14-fixed-offline-delivery-kit-112', 'refs/heads/work/w09-model-first-local-continuation-witness-113') -or
+    $env:GITHUB_REF -cnotin @('refs/heads/work/w14-fixed-offline-delivery-kit-112', 'refs/heads/work/w09-model-first-local-continuation-witness-113','refs/heads/work/w09-one-synthetic-model-handoff-114') -or
     $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'DF112_HOST_GUARD' }
+$handoff114=$env:GITHUB_REF -ceq 'refs/heads/work/w09-one-synthetic-model-handoff-114'
+if (($handoff114 -and $env:DF114_APPROVED_CHANNEL -cne 'ONE_PUBLIC_SYNTHETIC_OUTPUT') -or
+    (!$handoff114 -and $env:DF114_APPROVED_CHANNEL)) { throw 'DF112_APPROVED_CHANNEL' }
+$approvedPayload=$null
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF112_SOURCE' }
 $driver = Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_fixed_offline_delivery_kit_112.py')
@@ -119,6 +123,7 @@ try {
     foreach ($name in @('SystemRoot','WINDIR','SystemDrive','GITHUB_ACTIONS','RUNNER_ENVIRONMENT','GITHUB_REPOSITORY','GITHUB_EVENT_NAME','GITHUB_REF','GITHUB_SHA')) {
         $start.Environment[$name]=[Environment]::GetEnvironmentVariable($name)
     }
+    if ($handoff114) { $start.Environment['DF114_APPROVED_CHANNEL']=$env:DF114_APPROVED_CHANNEL }
     $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
     foreach ($name in @('TEMP','TMP','APPDATA','LOCALAPPDATA','USERPROFILE')) { $start.Environment[$name]=$local }
     $launchArgs=@('-I','-B','-S',$candidateDriver,
@@ -158,6 +163,18 @@ try {
          $row.continuation_derived_unperformed_step -ne $true -or
          $row.continuation_wrong_binding_refused -ne $true -or
          $row.continuation_actual_model_consumption -ne $false)) { throw 'DF112_CONTINUATION_RECEIPT' }
+    if ($handoff114) {
+        $p=$row.approved_handoff_114
+        if ($p -isnot [System.Collections.IDictionary] -or $p.Count -ne 4 -or
+            @($p.Keys | Where-Object { $_ -cnotin @('goal','constraints','candidate_version','local_verdict') }).Count -ne 0 -or
+            $p.goal -isnot [string] -or $p.goal -cne 'Check that a ticket tally preserves blue-label arrival order, not just count.' -or
+            $p.constraints -isnot [array] -or $p.constraints.Count -ne 1 -or
+            $p.constraints[0] -isnot [string] -or $p.constraints[0] -cne 'Preserve the arrival order of blue labels and exclude red labels.' -or
+            $p.candidate_version -isnot [string] -or $p.candidate_version -cne '0.89.0' -or
+            $p.local_verdict -isnot [string] -or $p.local_verdict -cne 'LOCAL_CANDIDATE_MATCHED') { throw 'DF112_APPROVED_PAYLOAD' }
+        $approvedPayload=ConvertTo-Json -InputObject $p -Compress -Depth 3
+        $null=$row.Remove('approved_handoff_114')
+    } elseif ($row.Contains('approved_handoff_114')) { throw 'DF112_UNSCOPED_PAYLOAD' }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {
@@ -225,4 +242,9 @@ try {
 }
 if (!$cleanupOk) { throw 'DF112_CLEANUP_HOLD' }
 if (!$passed) { throw ('DF112_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
-Write-Output "DF112_NATIVE_WINDOWS $report"
+if ($handoff114) {
+    if (!$approvedPayload) { throw 'DF112_APPROVED_EMPTY' }
+    Write-Output ('DF114_APPROVED_HANDOFF ' + $approvedPayload)
+} else {
+    Write-Output "DF112_NATIVE_WINDOWS $report"
+}

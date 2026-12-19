@@ -1,0 +1,64 @@
+name: One approved synthetic model handoff observation
+on:
+  push:
+    branches: [work/w09-one-synthetic-model-handoff-114]
+permissions: {}
+jobs:
+  windows:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/work/w09-one-synthetic-model-handoff-114' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact witness and its fixed offline kit tooling ancestor
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor c8ec97fb3548548e64733e0c0ef78e18a1836ae1 HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Capture one approved native result projection
+        shell: pwsh
+        env:
+          DF114_APPROVED_CHANNEL: ONE_PUBLIC_SYNTHETIC_OUTPUT
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/work/w09-one-synthetic-model-handoff-114' -or
+              $env:DF114_APPROVED_CHANNEL -cne 'ONE_PUBLIC_SYNTHETIC_OUTPUT') { throw 'DF114_SCOPE' }
+          $py = (& python -I -B -S -c 'import sys; print(sys.executable)').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'DF114_PYTHON' }
+          $env:PYTHONPATH = $null
+          $env:PYTHONHOME = $null
+          $env:PYTHONSAFEPATH = $null
+          $product = '8d0f3a6eb33a83409773f3266664c0872d5a7e2d'
+          $kitTooling = 'c8ec97fb3548548e64733e0c0ef78e18a1836ae1'
+          $outer = 'dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75'
+          $inner = '37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455'
+          $installer = '6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba'
+          $stage = Join-Path $env:RUNNER_TEMP ('df114-produce-' + [Guid]::NewGuid().ToString('N'))
+          $null = New-Item -Path $stage -ItemType Directory
+          $kit = Join-Path $stage 'distillflow-offline-kit.zip'
+          try {
+            $built = & $py -B -S tools/build_personal_cloud_install_kit.py --output $kit --candidate-commit $product --kit-source-commit $kitTooling 2>$null
+            if ($LASTEXITCODE -ne 0) { throw 'DF114_BUILD' }
+            $proof = $built | ConvertFrom-Json
+            if ($proof.status -cne 'PACKED_OFFLINE_INSTALL_KIT' -or $proof.kit_source_commit -cne $kitTooling -or
+                $proof.candidate_commit -cne $product -or $proof.package_label -cne 'distillflow-personal-cloud@0.89.0' -or
+                $proof.inner_sha256 -cne $inner -or $proof.installer_sha256 -cne $installer -or
+                $proof.outer_sha256 -cne $outer -or $proof.bytes -ne (Get-Item -LiteralPath $kit).Length -or
+                (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() -cne $outer) { throw 'DF114_KIT_PIN' }
+            $one = @(./tools/check_fixed_offline_delivery_kit_112.ps1 -PythonExe $py -KitPath $kit -ExpectedOuterSha256 $outer -ExpectedInnerSha256 $inner -ExpectedInstallerSha256 $installer)
+            if ($one.Count -ne 1 -or $one[0] -isnot [string] -or $one[0].Length -gt 512 -or
+                !$one[0].StartsWith(('DF114_'+'APPROVED_HANDOFF '),[StringComparison]::Ordinal)) { throw 'DF114_PUBLICATION_BOUND' }
+          } finally {
+            Remove-Item -LiteralPath $stage -Recurse -Force
+          }
+          Write-Output $one[0]
