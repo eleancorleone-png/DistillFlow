@@ -512,18 +512,61 @@ try {
         if ($LASTEXITCODE -ne 0 -or $ci089OwnedId -cnotmatch '^\d+:\d+$') { throw 'HOLD: 089 anchor identity not pinned.' }
         $phase = 'ci089-provision-anchor-acl'
         Set-CI089Acl $ci089Root $true $account.SID $false
-        $phase = 'ci089-provision-offline-workspace'
+        $phase = 'ci089-provision-ordinary-stage'
         $install089 = Join-Path $ci089Root 'install'
-        $null = New-Item -Path $install089 -ItemType Directory
         $installer089 = Join-Path $inputTools 'bundle_installer.py'
-        & $python -I -B -S $installer089 init-workspace $install089 | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot initialize 089 installation.' }
-        $phase = 'ci089-provision-offline-install'
-        $iReceipt = & $python -I -B -S $installer089 install $pilotZip.FullName --sha256 $ExpectedPilotBundleSha256 --workspace $install089 |
-            ConvertFrom-Json -AsHashtable
-        if ($LASTEXITCODE -ne 0 -or $iReceipt['status'] -cne 'FILES_INSTALLED_NOT_EXECUTED' -or
+        $helper089 = Join-Path $PSScriptRoot 'stage_personal_cloud_ci_089.py'
+        $ordinaryHelper089 = Join-Path $inputTools 'stage_personal_cloud_ci_089.py'
+        $ordinaryZip089 = Join-Path $inputs 'pilot-089.zip'
+        $ordinaryStage089 = Join-Path $scratch 'stage-install-089'
+        Copy-Item -LiteralPath $helper089 -Destination $ordinaryHelper089
+        Copy-Item -LiteralPath $pilotZip.FullName -Destination $ordinaryZip089
+        $stage089 = [Diagnostics.ProcessStartInfo]::new()
+        $stage089.FileName = $python
+        $stage089.UseShellExecute = $false
+        $stage089.LoadUserProfile = $false
+        $stage089.UserName = $userName
+        $stage089.Domain = $env:COMPUTERNAME
+        $stage089.Password = $secret
+        $stage089.WorkingDirectory = $scratch
+        $stage089.RedirectStandardOutput = $true
+        $stage089.RedirectStandardError = $true
+        $stage089.Environment.Clear()
+        foreach ($name089 in @('SystemRoot', 'WINDIR', 'SystemDrive')) {
+            $stage089.Environment[$name089] = [Environment]::GetEnvironmentVariable($name089)
+        }
+        foreach ($name089 in @('TEMP', 'TMP')) { $stage089.Environment[$name089] = $scratch }
+        foreach ($name089 in @('USERPROFILE', 'LOCALAPPDATA')) { $stage089.Environment[$name089] = $testProfile }
+        foreach ($arg089 in @('-I', '-B', '-S', $ordinaryHelper089, 'stage', $installer089,
+                             $ordinaryZip089, $ExpectedPilotBundleSha256, $ordinaryStage089)) {
+            $stage089.ArgumentList.Add($arg089)
+        }
+        $stageProc089 = [Diagnostics.Process]::Start($stage089)
+        try {
+            $stageOut089 = $stageProc089.StandardOutput.ReadToEndAsync()
+            $stageErr089 = $stageProc089.StandardError.ReadToEndAsync()
+            if (!$stageProc089.WaitForExit(45000)) {
+                $stageProc089.Kill($true)
+                throw 'HOLD: ordinary 089 installation timed out.'
+            }
+            if ($stageProc089.ExitCode -ne 0) {
+                $stageFailure089 = $stageErr089.GetAwaiter().GetResult().Trim()
+                throw ('HOLD: ordinary 089 installation failed (exit {0}): {1}' -f
+                    $stageProc089.ExitCode, $stageFailure089.Substring(0, [Math]::Min(500, $stageFailure089.Length)))
+            }
+            $stageReceipt089 = $stageOut089.GetAwaiter().GetResult() | ConvertFrom-Json -AsHashtable
+        } finally { $stageProc089.Dispose() }
+
+        $phase = 'ci089-provision-seal-verified-stage'
+        $sealOutput089 = & $python -I -B -S $helper089 seal $installer089 $ordinaryZip089 $ExpectedPilotBundleSha256 $ordinaryStage089 $install089
+        if ($LASTEXITCODE -ne 0) { throw 'HOLD: cannot seal the verified ordinary 089 installation.' }
+        $iReceipt = $sealOutput089 | ConvertFrom-Json -AsHashtable
+        if ($iReceipt['status'] -cne 'FILES_INSTALLED_NOT_EXECUTED' -or
             $iReceipt['workspace_relative_path'] -cne 'distillflow-windows-ci-preflight-089@0.76.0' -or
-            $iReceipt['sha256'] -cne $ExpectedPilotBundleSha256) { throw 'HOLD: exact 089 offline installation not proven.' }
+            $iReceipt['sha256'] -cne $ExpectedPilotBundleSha256 -or
+            ($stageReceipt089 | ConvertTo-Json -Depth 8 -Compress) -cne ($iReceipt | ConvertTo-Json -Depth 8 -Compress)) {
+            throw 'HOLD: exact 089 ordinary offline installation receipt not proven.'
+        }
         $pilot089 = Join-Path $install089 $iReceipt['workspace_relative_path']
         $runtime089 = Join-Path $install089 'python'
         $phase = 'ci089-provision-runtime-source'
