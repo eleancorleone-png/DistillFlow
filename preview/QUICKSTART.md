@@ -560,6 +560,32 @@ py -3 -I -B -S "$Bundle\preview\launch.py" local-draft-revision-review --directo
 
 `LOCAL_DRAFT_INTENT_REVIEW` shows the existing W06 semantic comparison fields. The saved baseline is `LOCAL_CONSISTENCY_ONLY` and its independent origin is `UNVERIFIED`; the other pin only checks the selected revision bytes. This is not an independent review receipt or an input to `--use-reviewed-sha256`. `LOCAL_DRAFT_INTENT_CLARIFY` stops before any adoption. Nothing is saved, executed, sent or granted; the old original and external capsule are not needed.
 
+### Create and keep your first offline draft (Windows)
+
+Start from a verified installed package as a Windows standard user. Choose an
+existing empty dedicated private folder, one structured task file outside any
+managed or installed workspace, and the independently retained SHA-256 of the
+task file's exact bytes.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" guided-first-offline-draft --directory "$PrivateFolder" --task-source "$TaskFile" --task-source-sha256 "$TaskSHA256"
+```
+
+Read the `CONFIRM_CREATE` line and, only if you want to create the project,
+enter `CONFIRM CREATE <challenge>` using that current line's challenge. Read
+the complete `UNSENT_PREVIEW` (including the separate task roles); to keep
+exactly that draft, enter `CONFIRM SAVE <challenge>` using the new
+`CONFIRM_SAVE` challenge. Each prompt expires in 60 seconds. EOF or another
+line declines. No capsule or second digest is needed. Don't redirect the
+preview to a shared log; it contains the selected task's instructions.
+
+`CREATED_NOT_SAVED` means this session created the project but did not save
+a draft. It does not automatically delete it or retry. On write or receipt
+uncertainty, don't replay the operation. After successful save you can use
+`personal-draft open --directory "$PrivateFolder" --project-id "$ProjectId"`
+in a new process, even after the task moves. This established local layout
+proves only local consistency; nothing is sent, run, or reauthorized.
+
 ### Retain one reviewed offline revision, then reopen it (Windows)
 
 First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:
