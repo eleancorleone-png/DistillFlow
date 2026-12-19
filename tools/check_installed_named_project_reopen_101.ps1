@@ -37,6 +37,8 @@ $root = Join-Path ($env:SystemDrive + '\') ('dfci-' + $nonce)
 $account = $null
 $procs = [Collections.Generic.List[object]]::new()
 $reason = 'NONE'
+$diagnostic = 'DIAGNOSTIC_NOT_COLLECTED'
+$clientOutcome = 'CLIENT_UNKNOWN'
 $fixtureCreated = $false
 $expectedProfile = $null
 $cleanupOk = $true
@@ -146,6 +148,9 @@ function Product-Result($Handle,[bool]$Allow) {
     if (!$pending.Wait(35000) -or !$Handle.P.WaitForExit(35000) -or !$Handle.Err.Wait(10000)) { throw 'DF101_PRODUCT_TIMEOUT' }
     $stdout=$pending.GetAwaiter().GetResult()
     $stderr=$Handle.Err.GetAwaiter().GetResult()
+    if ($Handle.P.ExitCode -eq 2 -and $stdout -ceq '' -and $stderr.TrimEnd() -ceq 'LOCAL_PROJECT_UNAVAILABLE') {
+        $script:clientOutcome='CLIENT_GENERIC_HOLD'
+    } else { $script:clientOutcome='CLIENT_OTHER' }
     if ($stderr.TrimEnd() -cmatch '\ADF101_WITNESS_HOLD:[a-zA-Z0-9_]{1,90}\z') {
         $script:reason=$stderr.TrimEnd()
     }
@@ -161,6 +166,7 @@ function Product-Result($Handle,[bool]$Allow) {
         !$row.Contains('revision') -or ($row.revision -isnot [int] -and $row.revision -isnot [long])) {
         throw 'DF101_PRODUCT_METADATA_ONLY'
     }
+    $script:clientOutcome='CLIENT_METADATA'
     return $row
 }
 function Finish-Child($Handle, [bool]$Stop) {
@@ -198,11 +204,26 @@ function Probe($Handle,[string]$Identity) {
         $acl.db_read_denied -ne $true -or $acl.db_write_denied -ne $true -or
         $acl.head_read_denied -ne $true -or $acl.head_write_denied -ne $true) { throw 'DF101_PROTECTED_ACCESS' }
 }
+function Collect-Diagnostic($Handle,[string]$Identity) {
+    $script:diagnostic='DIAGNOSTIC_UNAVAILABLE'
+    if ($null -eq $Handle -or $Handle.P.HasExited) { return }
+    try {
+        $row=Observer $Handle @{kind='diagnose';project_id=$Identity}
+        $keys=@('root','project','guard','pending','head','sqlite')
+        if ($row.kind -cne 'diagnostic' -or $row.Count -ne 7) { return }
+        $bits=foreach ($key in $keys) {
+            if ($row[$key] -isnot [bool]) { return }
+            $key+'='+[int]$row[$key]
+        }
+        $script:diagnostic=($bits -join ',')
+    } catch { }
+}
 function Local-Case($PeerObserver,[int]$ObserverPid,[string]$Channel,[string]$Operation,[string]$Identity,[string]$Name,
                     [bool]$Allow,[string]$ObserverProject=$Identity,[string]$ObserverName=$Name) {
     $argv=@('local-project',$Operation,'--project-id',$Identity,'--channel',$Channel,
             '--broker-pid',[string]$ObserverPid,'--broker-sid',$runner.User.Value)
     if ($Operation -ceq 'create') { $argv+=@('--name',$Name) }
+    $script:clientOutcome='CLIENT_UNKNOWN'
     $client=Start-Child 'product' $argv
     if ($client.P.HasExited) { throw 'DF101_CLIENT_BEFORE_SCOPE' }
     if ($null -ne $PeerObserver) {
@@ -217,11 +238,19 @@ function Local-Case($PeerObserver,[int]$ObserverPid,[string]$Channel,[string]$Op
     if ($null -ne $PeerObserver) {
         $result=Read-Row $PeerObserver
         if ($result.kind -cne 'served' -or $result.ok -ne $Allow -or $PeerObserver.P.HasExited) {
-            if ($result.reason -cmatch '\A[A-Z_]{1,40}\z') { $script:reason=$result.reason }
+            if ($result.reason -cmatch '\A[A-Z0-9_]{1,48}\z') { $script:reason=$result.reason }
+            $savedReason=$script:reason
+            try { $null=Product-Result $client $Allow } catch { }
+            $script:reason=$savedReason
+            Collect-Diagnostic $PeerObserver $ObserverProject
             throw 'DF101_OBSERVER_CASE'
         }
     }
-    $row=Product-Result $client $Allow
+    try { $row=Product-Result $client $Allow }
+    catch {
+        Collect-Diagnostic $PeerObserver $ObserverProject
+        throw
+    }
     if ($Allow -and ($row.project_id -cne $Identity -or $row.name -cne $Name)) { throw 'DF101_PROJECT_SELECTION' }
     return @{row=$row;pid=$client.P.Id}
 }
@@ -420,5 +449,5 @@ try {
     $runner.Dispose()
 }
 if (!$cleanupOk) { throw 'DF101_CLEANUP_HOLD' }
-if (!$passed) { throw ('DF101_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
+if (!$passed) { throw ('DF101_HOLD:'+$phase+':'+$failureCode+':'+$reason+':'+$clientOutcome+':'+$diagnostic) }
 Write-Output "DF101_NATIVE_WINDOWS $report"

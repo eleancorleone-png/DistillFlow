@@ -4,6 +4,7 @@ The embedding trusted coordinator is responsible for getting a new explicit
 selection, provisioning/pinning its protected root and installation, and
 launching the ordinary process. A command line is not itself a grant.
 """
+from contextlib import contextmanager, ExitStack
 from hashlib import sha256
 import json
 import sys
@@ -29,6 +30,31 @@ _ROLE = "DF-LOCAL-PROJECT/1"
 _ACK = b"DF-LOCAL-PROJECT/1 ACK"
 _ERROR = b"DF-LOCAL-PROJECT/1 HOLD"
 _EXPECTED = (OSError, StateError, sqlite3.Error, ValueError)
+
+
+def _fixed_diagnostic(stage, exc):
+    # These message fragments cross the private observer/witness boundary.
+    # Never render exception messages, file locations, SIDs, or project data.
+    if type(exc) is LocalProjectError and re.fullmatch(r"[A-Z_]{1,28}",str(exc)):
+        detail = str(exc)
+    elif isinstance(exc, OSError):
+        code = getattr(exc, "winerror", None)
+        detail = f"WIN32_{code}" if type(code) is int and 0 <= code <= 65535 else "OS_ERROR"
+    elif isinstance(exc, sqlite3.Error):
+        code = getattr(exc, "sqlite_errorcode", None)
+        detail = f"SQLITE_{code}" if type(code) is int and 0 <= code <= 65535 else "SQLITE_ERROR"
+    elif isinstance(exc, StateError):
+        detail = "STATE_REFUSED"
+    else:
+        detail = "INVALID_STATE"
+    return stage + "_" + detail
+
+@contextmanager
+def _phase(stage):
+    try:
+        yield
+    except _EXPECTED as exc:
+        raise LocalProjectError(_fixed_diagnostic(stage,exc)) from exc
 
 def _scope(operation, project_id, name):
     require(type(operation) is str and operation in _OPERATIONS and
@@ -117,18 +143,26 @@ class LocalProjectCoordinator:
         guard = folder / "protected-transition.lock"
         binding = {"protocol":_ROLE, "project_id":project_id, "root_object":self._root_object,
                    "broker_sid":self._broker,"candidate_sid":self._candidate}
-        if operation == "create":
-            self._win.create_private_child(folder,self._broker)  # exclusive native create
-        with (self._win.protected(folder,self._broker) as obj,
-              self._win.transition_guard(guard,creating=operation == "create") as guard_obj):
+        # Acquire protected guards before checking project lifecycle state.
+        # Acquisition errors have a different private diagnostic than storage.
+        with ExitStack() as held:
+            with _phase("PROJECT_ACL"):
+                if operation == "create":
+                    self._win.create_private_child(folder,self._broker)
+                obj = held.enter_context(self._win.protected(folder,self._broker))
+                guard_obj = held.enter_context(self._win.transition_guard(
+                    guard,creating=operation == "create"))
             binding["project_object"] = obj
             binding["guard_object"] = guard_obj
             if operation == "create":
-                _write(pending,canonical({"phase":"PENDING","operation":operation}))
-                self._create(folder,project_id)
-                persisted = {**binding,"name":approved["name"],"phase":"OPEN",
-                             "seal":_storage_fields(folder),"closed_by":None}
-                require(persisted["seal"]["database"]["project"] == project_id, "STORE_MISMATCH")
+                with _phase("STORE_PREP"):
+                    _write(pending,canonical({"phase":"PENDING","operation":operation}))
+                with _phase("W02_CREATE"):
+                    self._create(folder,project_id)
+                with _phase("STORE_SEAL"):
+                    persisted = {**binding,"name":approved["name"],"phase":"OPEN",
+                                 "seal":_storage_fields(folder),"closed_by":None}
+                    require(persisted["seal"]["database"]["project"] == project_id,"STORE_MISMATCH")
             else:
                 require({p.name for p in folder.iterdir()} == {"project.sqlite3", head.name, guard.name},
                         "UNKNOWN")
@@ -155,12 +189,16 @@ class LocalProjectCoordinator:
             # Client acknowledges the still-pending receipt; then publish
             # terminal metadata and flush the authenticated final response.
             # Neither a lost early reply nor missing ACK may trigger replay.
-            respond(answer,b"PREP " + canonical(answer))
+            with _phase("PREP_ACK"):
+                respond(answer,b"PREP " + canonical(answer))
             if operation != "reopen":
-                _write(head,canonical(persisted),replace=operation == "close")
-            respond(answer,b"FINAL " + canonical(answer))
+                with _phase("STORE_COMMIT"):
+                    _write(head,canonical(persisted),replace=operation == "close")
+            with _phase("FINAL_ACK"):
+                respond(answer,b"FINAL " + canonical(answer))
             if operation != "reopen":
-                pending.unlink()
+                with _phase("STORE_COMMIT"):
+                    pending.unlink()
             try:
                 # Final wire delivery is not atomic with a durable commit.
                 # The marker has already been removed from a sealed effect
@@ -186,30 +224,36 @@ class LocalProjectCoordinator:
 
     def _serve(self,approved,address,expected_client_pid,expected_client_start):
         deadline = monotonic() + 15
-        try:
-            with self._win.protected(self._root,self._broker) as root_obj:
+        with ExitStack() as held:
+            with _phase("ROOT_ACL"):
+                root_obj = held.enter_context(self._win.protected(self._root,self._broker))
                 require(root_obj == self._root_object,"ROOT_REPLACED")
-                with self._win.handle(self._win.server(address,self._broker,self._candidate)) as pipe:
-                    self._win.connect_server(pipe,deadline)
-                    with self._win.peer(pipe,expected_client_pid,expected_client_start,
-                                        self._candidate) as process:
-                        try:
-                            require(self._win.read(pipe,deadline,_LIMIT) == canonical(approved)
-                                    and monotonic() < deadline
-                                    and self._win.api.WaitForSingleObject(process,0) == 258,
-                                    "SCOPE_DENIED")
-                            def respond(_answer, frame):
-                                self._win.send(pipe,frame,deadline)
-                                require(self._win.read(pipe,deadline,_LIMIT) == _ACK,"ACK_LOST")
-                            return self._operation(approved,respond,expected_client_pid,expected_client_start)
-                        except _EXPECTED:
-                            try:
-                                self._win.send(pipe,_ERROR,deadline)
-                            except _EXPECTED:
-                                pass
-                            raise
-        except _EXPECTED as exc:
-            raise LocalProjectError(str(exc) if type(exc) is LocalProjectError else "UNKNOWN") from exc
+            with _phase("LISTEN"):
+                pipe = held.enter_context(self._win.handle(
+                    self._win.server(address,self._broker,self._candidate)))
+            with _phase("CONNECT"):
+                self._win.connect_server(pipe,deadline)
+            with _phase("PEER"):
+                process = held.enter_context(self._win.peer(
+                    pipe,expected_client_pid,expected_client_start,self._candidate))
+            try:
+                with _phase("REQUEST"):
+                    require(self._win.read(pipe,deadline,_LIMIT) == canonical(approved)
+                            and monotonic() < deadline
+                            and self._win.api.WaitForSingleObject(process,0) == 258,
+                            "SCOPE_DENIED")
+                def respond(_answer, frame):
+                    self._win.send(pipe,frame,deadline)
+                    require(self._win.read(pipe,deadline,_LIMIT) == _ACK,"ACK_LOST")
+                return self._operation(approved,respond,expected_client_pid,expected_client_start)
+            except _EXPECTED as exc:
+                try:
+                    self._win.send(pipe,_ERROR,deadline)
+                except _EXPECTED:
+                    pass
+                if type(exc) is LocalProjectError:
+                    raise
+                raise LocalProjectError(_fixed_diagnostic("STORE",exc)) from exc
 
 def request(operation,project_id,name,*,channel,broker_pid,broker_sid):
     try:

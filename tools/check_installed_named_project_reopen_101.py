@@ -237,6 +237,15 @@ def installed_inputs(cfg):
 
 
 
+def protected_entry(path, *, directory=False):
+    try:
+        flags = path.lstat().st_file_attributes
+    except FileNotFoundError:
+        return False
+    # Never descend through, or count, a reparse object.
+    return not flags & 0x400 and bool(flags & 0x10) == directory
+
+
 def broker(cfg):
     need(token_sids("/user") == {cfg["broker_sid"]} and cfg["broker_sid"] != cfg["candidate_sid"]
          and elevated(), "BROKER_TOKEN")
@@ -255,9 +264,20 @@ def broker(cfg):
         if req == {"kind":"verify-install"}:
             send({"kind":"install-verified","unchanged":installed_inputs(cfg)==files})
             continue
-        need(type(req) is dict and req.get("kind") in {"serve","pins"}, "BROKER_REQUEST")
+        need(type(req) is dict and req.get("kind") in {"serve","pins","diagnose"}, "BROKER_REQUEST")
         identity = req.get("project_id")
         need(type(identity) is str and str(uuid.UUID(identity)) == identity, "BROKER_PROJECT")
+        if req["kind"] == "diagnose":
+            need(set(req) == {"kind","project_id"}, "DIAGNOSTIC_FIELDS")
+            directory = root / identity
+            root_ok = protected_entry(root, directory=True)
+            project_ok = root_ok and protected_entry(directory, directory=True)
+            leaves = {"guard":"protected-transition.lock","pending":"protected-pending.json",
+                      "head":"protected-head.json","sqlite":"project.sqlite3"}
+            send({"kind":"diagnostic","root":root_ok,"project":project_ok,
+                  **{label:project_ok and protected_entry(directory / filename)
+                     for label,filename in leaves.items()}})
+            continue
         if req["kind"] == "pins":
             need(set(req) == {"kind","project_id"}, "PIN_FIELDS")
             directory = root / identity
@@ -278,7 +298,7 @@ def broker(cfg):
                                             expected_client_start=req["expected_client_start"])
         except LocalProjectError as exc:
             reason = str(exc)
-            send({"kind":"served","ok":False,"reason":reason if re.fullmatch(r"[A-Z_]{1,40}", reason) else "BROKER_REFUSED"})
+            send({"kind":"served","ok":False,"reason":reason if re.fullmatch(r"[A-Z0-9_]{1,48}", reason) else "BROKER_REFUSED"})
         else:
             need(type(metadata) is dict and set(metadata) == {"project_id","name","revision"}
                  and metadata["project_id"] == identity, "AUTHORITY_RESULT")

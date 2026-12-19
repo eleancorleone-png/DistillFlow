@@ -57,7 +57,11 @@ class Windows:
 
     @contextmanager
     def handle(self, handle):
-        require(handle not in (None, 0, self.invalid), "HANDLE")
+        if handle in (None, 0, self.invalid):
+            code = c.get_last_error()
+            if code:
+                raise c.WinError(code)
+            raise LocalProjectError("HANDLE")
         try:
             yield handle
         finally:
@@ -178,7 +182,11 @@ class Windows:
 
     def create_private_child(self,path,sid):
         with self.security(f"O:{sid}D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;{sid})") as sa:
-            require(self.CreateDirectoryW(str(path),sa), "CREATE_NO_OVERWRITE")
+            if not self.CreateDirectoryW(str(path),sa):
+                code = c.get_last_error()
+                if code in (80,183):
+                    raise LocalProjectError("CREATE_NO_OVERWRITE")
+                raise c.WinError(code)
 
     def server(self,name,broker_sid,candidate_sid):
         # Exact SID ACE without FILE_CREATE_PIPE_INSTANCE; first local instance.
@@ -265,10 +273,16 @@ class Windows:
 
     def finish(self,job,deadline):
         wait = max(0, int((deadline - monotonic()) * 1000))
-        if self.api.WaitForSingleObject(job.event,wait) != 0:
-            job.cancel()
-            job.GetOverlappedResult(True)
-            raise LocalProjectError("PIPE_TIMEOUT")
+        waited = self.api.WaitForSingleObject(job.event,wait)
+        if waited != 0:
+            try:
+                job.cancel()
+                job.GetOverlappedResult(True)
+            except OSError:
+                # Cancellation commonly completes with Win32 995. Preserve
+                # the already observed wait failure, not the teardown error.
+                pass
+            raise LocalProjectError("PIPE_TIMEOUT" if waited == 258 else "PIPE_WAIT_FAILED")
         return job.GetOverlappedResult(False)
 
     def _read_exact(self,handle,deadline,size):
