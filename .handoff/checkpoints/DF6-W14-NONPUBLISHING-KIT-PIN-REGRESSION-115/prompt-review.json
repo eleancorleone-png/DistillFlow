@@ -1,0 +1,11 @@
+{
+  "task_id": "DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115",
+  "review_kind": "independent_cold_clause_C",
+  "status": "PASS_CONDITIONAL_ON_AFFIRMATIVE_SCOPE",
+  "conditions": [
+    "Separate tooling pin supplied independently and allowlisted, not trusted from manifest or confused with witness commit.",
+    "Existing default checks unchanged; focused actual unpack exact match, wrong and missing pin cases before staging.",
+    "Separate nonpublishing Actions branch, 114 ref untouched, no projection, model or actual execution."
+  ],
+  "formal_acceptance_delta": 0
+}
