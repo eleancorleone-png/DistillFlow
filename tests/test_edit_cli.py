@@ -81,6 +81,74 @@ class EditCLI(unittest.TestCase):
         self.key.assert_not_called()
         self.send = ["send", *self.account, "--approve-public-request", self.sha, "--out", str(self.out)]
 
+    def assert_cap_hold_without_side_effects(self, *args, parser_error=False):
+        original = self.ledger.read_bytes()
+        names = {item.name for item in self.root.iterdir()}
+        if parser_error:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                with self.assertRaises(SystemExit) as exc:
+                    main([*args, *self.common])
+            self.assertEqual(exc.exception.code, 2)
+        else:
+            self.assertEqual(self.invoke(*args, expected=2)["status"], "HOLD")
+        self.assertFalse(self.out.exists())
+        self.assertEqual(self.ledger.read_bytes(), original)
+        self.assertEqual({item.name for item in self.root.iterdir()}, names)
+        self.http.assert_not_called()
+        self.key.assert_not_called()
+
+    def test_attempt_cap_refuses_before_review_or_credentials(self):
+        self.plan()
+        for amount in ("0.02", "2.249999999"):
+            with self.subTest(amount=amount):
+                self.assert_cap_hold_without_side_effects(*self.send, "--attempt-cap-cny", amount)
+        with patch("distillflow.edit_cli.CodeEdit.check_budget_admission") as check:
+            changed = [("0" if self.sha[0] != "0" else "1") + self.sha[1:] if value == self.sha
+                       else value for value in self.send]
+            self.assert_cap_hold_without_side_effects(*changed, "--attempt-cap-cny", "2.25")
+            check.assert_not_called()
+
+    def test_attempt_cap_rejects_ambiguous_or_malformed_input(self):
+        self.plan()
+        for amount in ("", "0", "00.02", "+0.02", "-0.02", "2e-2", "0.0200000001", "100.01"):
+            with self.subTest(amount=amount):
+                self.assert_cap_hold_without_side_effects(*self.send, "--attempt-cap-cny=" + amount, parser_error=True)
+        self.assert_cap_hold_without_side_effects(
+            *self.send, "--attempt-cap-cny", "0.02", "--attempt-cap-cny", "2.25", parser_error=True)
+
+    def test_attempt_cap_boundary_and_completed_attempt_no_replay(self):
+        self.plan()
+        args = [*self.send, "--attempt-cap-cny", "2.25"]
+        self.assertEqual(self.invoke(*args)["status"], "PROPOSAL_READY")
+        self.assertEqual([call.args[0] for call in self.http.call_args_list],
+                         ["/user/balance", "/chat/completions"])
+        self.out.unlink()
+        self.key.reset_mock()
+        self.http.reset_mock()
+        before = self.ledger.read_bytes()
+        self.assertEqual(self.invoke(*args, expected=2)["status"], "HOLD")
+        self.assertEqual(self.ledger.read_bytes(), before)
+        self.http.assert_not_called()
+        self.key.assert_not_called()
+        self.out.unlink(missing_ok=True)
+        newer = ["job-36-new" if value == "job-36" else value for value in args]
+        with patch("distillflow.deepseek._LIMIT", 2_250_000_000):
+            self.assert_cap_hold_without_side_effects(*newer)
+
+    def test_attempt_cap_fresh_key_cannot_get_past_existing_unknown(self):
+        self.plan(uncertain=True)
+        args = [*self.send, "--attempt-cap-cny", "2.25"]
+        self.assertEqual(self.invoke(*args, expected=2)["status"], "HOLD")
+        self.assertEqual(self.budget.summary()["unresolved"], 1)
+        self.assertEqual([call.args[0] for call in self.http.call_args_list],
+                         ["/user/balance", "/chat/completions"])
+        self.out.unlink()
+        self.key.reset_mock()
+        self.http.reset_mock()
+        newer = ["job-36-new" if value == "job-36" else value for value in args]
+        self.assert_cap_hold_without_side_effects(*newer)
+
     def test_plan_subprocess(self):
         cmd = [sys.executable, "-B", "-S", "-m", "distillflow.edit_cli", "preview",
                *self.common, "--out", str(self.preview)]

@@ -12,7 +12,7 @@ import re
 from weakref import WeakKeyDictionary
 
 from ._ollama import InferenceError, digest, is_digest, require, _unique
-from .deepseek import DeepSeek, _chat_payload
+from .deepseek import DeepSeek, _chat_payload, _UNSET_ATTEMPT_CAP
 from .local_context import LocalContext, _COOKIE, _MAX_VERSION
 from .local_inference import InferenceApproval
 from .python_workflow import advise_python_context
@@ -192,15 +192,27 @@ class CodeEdit:
         require(settings is None or settings == facts["settings_sha256"], "SETTINGS_CHANGED")
         return Preview(facts["request_sha256"], facts["settings_sha256"], payload)
 
+    def check_budget_admission(self, plan, *, expected_request_sha256, attempt_cap_nano,
+                               model="deepseek-flash", max_tokens=1536, thinking=True):
+        """Read-only gate bound to the reviewed preview, before output or approval."""
+        preview = self.preview(plan, model=model, max_tokens=max_tokens, thinking=thinking)
+        require(self._provider is not None and is_digest(expected_request_sha256)
+                and preview.request_sha256 == expected_request_sha256, "EXPORT_NOT_CONFIRMED")
+        self._provider.check_budget_admission(model=model, attempt_cap_nano=attempt_cap_nano)
+
     def approve_new(self, plan, *, attempt_key, public_data, expected_request_sha256,
-                    model="deepseek-flash", max_tokens=1536, thinking=True):
+                    model="deepseek-flash", max_tokens=1536, thinking=True,
+                    attempt_cap_nano=_UNSET_ATTEMPT_CAP):
         preview = self.preview(plan, model=model, max_tokens=max_tokens, thinking=thinking)
         require(self._provider is not None and public_data is True and
                 is_digest(expected_request_sha256) and
                 preview.request_sha256 == expected_request_sha256, "EXPORT_NOT_CONFIRMED")
+        limits = ({} if attempt_cap_nano is _UNSET_ATTEMPT_CAP
+                  else {"attempt_cap_nano": attempt_cap_nano})
         approval = self._provider.approve_new(
             self._view, task=plan.task, selection=plan.selection, model=model, max_tokens=max_tokens,
-            thinking=thinking, json_output=True, attempt_key=attempt_key, public_data=public_data)
+            thinking=thinking, json_output=True, attempt_key=attempt_key, public_data=public_data,
+            **limits)
         require(approval.payload == preview.payload, "EXPORT_CHANGED")
         self._pending[approval] = plan
         return approval

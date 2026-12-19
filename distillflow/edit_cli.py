@@ -10,12 +10,13 @@ from gettext import gettext
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 from ._ollama import _invalid, _unique, digest, require
 from .code_edit import CodeEdit
 from .context_evidence import reconcile_context
-from .deepseek import Budget, DeepSeek
+from .deepseek import Budget, DeepSeek, _UNSET_ATTEMPT_CAP, _validate_attempt_cap
 from .edit_intent_preflight import (
     ClarificationRequired, EditIntentPinError, check_task, edit_intent_option_attempted,
     edit_intent_sha256, report_clarification, report_edit_intent_hold, valid_edit_intent_pin,
@@ -114,6 +115,8 @@ def _preview_record(manifest_pin, plan, preview):
 
 def _run(args):
     sending = args.action == "send"
+    cap = getattr(args, "attempt_cap_nano", _UNSET_ATTEMPT_CAP)
+    require(sending or cap is _UNSET_ATTEMPT_CAP, "ATTEMPT_CAP_SEND_ONLY")
     if sending:
         require(args.ledger and args.attempt_key and args.approve_public_request, "SEND_OPTIONS")
     elif args.action == "reconcile":
@@ -170,8 +173,13 @@ def _run(args):
                                   usage=usage, priced_cny=priced,
                                   authorized_dispatch=False)))
             return 2
+        limits = {}
         if sending:
             require(args.approve_public_request == preview.request_sha256, "REQUEST_CHANGED")
+            if cap is not _UNSET_ATTEMPT_CAP:
+                editor.check_budget_admission(plan, expected_request_sha256=preview.request_sha256,
+                                              attempt_cap_nano=cap)
+                limits["attempt_cap_nano"] = cap
         # Never start a paid operation on an occupied output path. A missing,
         # empty or damaged artifact is NOT authority to retry: reconcile the ledger.
         with out.open("xb") as file:
@@ -182,7 +190,8 @@ def _run(args):
                 _save(file, record)
                 approval = editor.approve_new(plan, attempt_key=args.attempt_key,
                                               public_data=True,
-                                              expected_request_sha256=args.approve_public_request)
+                                              expected_request_sha256=args.approve_public_request,
+                                              **limits)
                 print(json.dumps({"attempt_id": approval.attempt_id}), flush=True)
                 result = editor.generate(approval)
                 record.update(status=result.status, decision=result.reason, receipt=result.receipt,
@@ -200,6 +209,21 @@ class _TrackPreviewValue(argparse.Action):
         if getattr(namespace, self.dest, None) is not None:
             namespace._preview_input_repeated = True
         setattr(namespace, self.dest, values)
+
+
+class _SetAttemptCap(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        # No floats, rounding, alternate spellings or ambiguous repeats.
+        if hasattr(namespace, self.dest) or not re.fullmatch(
+                r"(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{0,8}[1-9])?", values):
+            raise argparse.ArgumentError(self, "expected one canonical CNY amount")
+        whole, _, fraction = values.partition(".")
+        nano = int(whole) * 1_000_000_000 + int(fraction.ljust(9, "0"))
+        try:
+            _validate_attempt_cap(nano)
+        except ValueError:
+            raise argparse.ArgumentError(self, "CNY amount out of range") from None
+        setattr(namespace, self.dest, nano)
 
 
 class _IntentArgParser(argparse.ArgumentParser):
@@ -233,6 +257,8 @@ def main(argv=None):
     parser.add_argument("--ledger", help="existing current R34 campaign .sqlite3")
     parser.add_argument("--attempt-key", help="stable operator key (NEW for send), never a secret")
     parser.add_argument("--approve-public-request", help="send only: exact reviewed public request SHA-256")
+    parser.add_argument("--attempt-cap-cny", dest="attempt_cap_nano", default=argparse.SUPPRESS,
+                        action=_SetAttemptCap, help="send only: maximum conservative per-attempt CNY")
     parser.add_argument("--expected-edit-intent-sha256", action=_TrackPreviewValue,
                         help="preview only: separately retained edit-intent SHA-256")
     if retained:

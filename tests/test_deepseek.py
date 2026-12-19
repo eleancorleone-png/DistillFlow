@@ -103,8 +103,8 @@ class Product(unittest.TestCase):
         self.sent = []
         self.answer = wire(reply())
         self.balance = "50.00"
-        self.enterContext(patch("distillflow.deepseek._request", side_effect=self.send))
-        self.enterContext(patch("distillflow.deepseek._key", return_value="no-live-credentials"))
+        self.requests = self.enterContext(patch("distillflow.deepseek._request", side_effect=self.send))
+        self.credential = self.enterContext(patch("distillflow.deepseek._key", return_value="no-live-credentials"))
 
     def send(self, path, body=None):
         if path == "/user/balance":
@@ -167,6 +167,77 @@ class Product(unittest.TestCase):
             with self.assertRaises(InferenceError):
                 self.approve(**change)
         self.assertFalse(self.sent)
+
+    def test_attempt_cap_rejects_invalid_and_inadequate_reserve_without_mutation(self):
+        before = self.path.read_bytes()
+        for cap in (None, True, False, 0, -1, 2.25, "2250000000", 100_000_000_001):
+            with self.subTest(cap=cap), self.assertRaisesRegex(InferenceError, "^ATTEMPT_CAP$"):
+                self.approve(attempt_cap_nano=cap)
+        for cap in (20_000_000, 2_249_999_999):
+            with self.subTest(cap=cap), self.assertRaisesRegex(InferenceError, "^ATTEMPT_CAP_HOLD$"):
+                self.approve(attempt_cap_nano=cap)
+        self.assertIsNone(self.sdk.check_budget_admission(model=MODEL, attempt_cap_nano=2_250_000_000))
+        self.assertIsNone(self.sdk.check_budget_admission(model=MODEL, attempt_cap_nano=2_250_000_001))
+        self.assertEqual(self.path.read_bytes(), before)
+        self.requests.assert_not_called()
+        self.credential.assert_not_called()
+
+    def test_attempt_cap_exact_boundary_persists_with_request_and_no_replay(self):
+        cap = 2_250_000_000
+        approved = self.approve(attempt_cap_nano=cap)
+        self.requests.assert_not_called()
+        self.credential.assert_not_called()
+        reopened = DeepSeek(installation=self.pin, budget=Budget.open(self.path))
+        self.assertEqual(reopened.reconcile(approved.attempt_id)["attempt_cap_nano"], cap)
+        self.assertEqual(reopened.reconcile(approved.attempt_id)["request_sha256"], digest(approved.payload))
+        result = self.sdk.generate(approved)["receipt"]
+        self.assertEqual((result["status"], result["attempt_cap_nano"]), ("COMPLETE", cap))
+        self.assertEqual(self.sent, [approved.payload])
+        self.assertEqual(reopened.reconcile(approved.attempt_id, receipt=result), result)
+        altered = dict(result, attempt_cap_nano=cap + 1)
+        with self.assertRaises(InferenceError):
+            reopened.reconcile(approved.attempt_id, receipt=altered)
+        self.requests.reset_mock()
+        self.credential.reset_mock()
+        with self.assertRaises(InferenceError):
+            self.sdk.generate(approved)
+        self.requests.assert_not_called()
+        self.credential.assert_not_called()
+
+    def test_attempt_cap_generate_rechecks_spend_without_credentials_or_balance(self):
+        cap = 2_250_000_000
+        scoped = DeepSeek(installation=self.pin, budget=Budget.open(self.path, peak_ceiling_nano=cap))
+        approved = scoped.approve_new(self.view, **{**self.args, "attempt_key": "capped",
+                                                  "attempt_cap_nano": cap})
+        self.sdk.generate(self.approve(task="Different task"))
+        self.requests.reset_mock()
+        self.credential.reset_mock()
+        before = self.path.read_bytes()
+        with self.assertRaisesRegex(InferenceError, "^BUDGET_HOLD$"):
+            scoped.generate(approved)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(scoped.reconcile(approved.attempt_id)["status"], "APPROVED")
+        self.requests.assert_not_called()
+        self.credential.assert_not_called()
+
+    def test_attempt_cap_generate_rechecks_at_reservation_after_balance(self):
+        cap = 2_250_000_000
+        scoped = DeepSeek(installation=self.pin, budget=Budget.open(self.path, peak_ceiling_nano=cap))
+        approved = scoped.approve_new(self.view, **{**self.args, "attempt_key": "capped",
+                                                  "attempt_cap_nano": cap})
+        other = self.approve(task="Budget changes while scoped checks the balance")
+
+        def change_budget_before_reserve():
+            self.assertEqual(self.sdk.generate(other)["receipt"]["status"], "COMPLETE")
+            return {"is_available": True, "total_balance": "50"}
+
+        with patch.object(scoped, "account_balance", side_effect=change_budget_before_reserve) as checked:
+            with self.assertRaisesRegex(InferenceError, "^BUDGET_HOLD$"):
+                scoped.generate(approved)
+            checked.assert_called_once_with()
+        self.assertEqual(self.sent, [other.payload])
+        self.assertEqual(scoped.reconcile(approved.attempt_id)["status"], "APPROVED")
+        self.assertEqual(self.budget.summary()["unresolved"], 0)
 
     def test_atomic_budget_guard(self):
         a = self.approve()

@@ -16,7 +16,7 @@ import re
 import sqlite3
 import ssl
 from time import perf_counter_ns
-from weakref import WeakSet
+from weakref import WeakKeyDictionary
 
 from ._ollama import InferenceError, count, digest, require, wire, _unique, _invalid
 from .file_personal import FileInstallation
@@ -31,6 +31,7 @@ _RATES = {"deepseek-flash": (40, 2000, 8000, 2_250_000_000),
           "deepseek-v4-pro": (300, 9000, 27000, 10_000_000_000)}
 _VERSION = "CNY-2026-12-16/text-1"
 _LIMIT = 100_000_000_000
+_UNSET_ATTEMPT_CAP = object()
 
 
 def _money(nano):
@@ -44,6 +45,19 @@ def _price(model, usage):
     n = usage["cached_input"] * hit + usage["uncached_input"] * miss + usage["output"] * out
     require(0 <= n <= bound, "RATE_LIMIT")
     return n
+
+
+def _validate_attempt_cap(value):
+    require(type(value) is int and 0 < value <= _LIMIT, "ATTEMPT_CAP")
+    return value
+
+
+def _match_attempt_cap(row, cap, model):
+    if cap is _UNSET_ATTEMPT_CAP:
+        require("attempt_cap_nano" not in row, "ATTEMPT_CAP_BINDING")
+    else:
+        require(type(row.get("attempt_cap_nano")) is int and row["attempt_cap_nano"] == cap
+                and row["model"] == model, "ATTEMPT_CAP_BINDING")
 
 
 def _key():
@@ -191,6 +205,8 @@ class Budget:
             require(row.get("attempt_id") == attempt and row["model"] in _RATES
                     and row["tariff"] == _VERSION and row["status"] in
                     ("APPROVED", "UNKNOWN", "COMPLETE"), "LEDGER")
+            if "attempt_cap_nano" in row:
+                _validate_attempt_cap(row["attempt_cap_nano"])
             if row["status"] == "COMPLETE":
                 require(row.get("usage") and row["generate_requests"] == 1, "LEDGER")
                 total += _price(row["model"], row["usage"])
@@ -234,7 +250,7 @@ class DeepSeek:
         self._budget = budget
         self._installation = installation
         self._scope = digest(wire(["DistillFlow/34", *astuple(installation)]))
-        self._pending = WeakSet()
+        self._pending = WeakKeyDictionary()
 
     @staticmethod
     def models():
@@ -262,8 +278,24 @@ class DeepSeek:
         # Reuse R33 ledger row format. Stable campaign key survives a changed project pin.
         return "r33-" + digest(wire(["DeepSeek/34", attempt_key]))[:32]
 
+    def _admit_capped(self, db, model, attempt_cap_nano):
+        cap = _validate_attempt_cap(attempt_cap_nano)
+        require(type(model) is str and model in _RATES, "OPTIONS")
+        reserve = _price(model, None)
+        require(reserve <= cap, "ATTEMPT_CAP_HOLD")
+        held, unresolved, _ = self._budget._total(db)
+        require(not unresolved and held + reserve <= self._budget._effective_ceiling(),
+                "BUDGET_HOLD")
+        return reserve
+
+    def check_budget_admission(self, *, model, attempt_cap_nano):
+        """Read-only current ledger gate; not model admission or dispatch permission."""
+        with self._budget._db() as db:
+            self._admit_capped(db, model, attempt_cap_nano)
+
     def approve_new(self, view, *, task, selection, model="deepseek-flash", max_tokens=1024,
-                    json_output=True, thinking=False, attempt_key, public_data, estimate=None):
+                    json_output=True, thinking=False, attempt_key, public_data, estimate=None,
+                    attempt_cap_nano=_UNSET_ATTEMPT_CAP):
         """Approve exactly these public bytes, a fresh stable campaign key and a tariff."""
         start = perf_counter_ns()
         require(public_data is True and type(view) is LocalContext
@@ -275,6 +307,8 @@ class DeepSeek:
             estimate = dict(input=count(estimate[0]), output=count(estimate[1]))
         payload, facts = _chat_payload(view, task, selection, model, max_tokens,
                                        json_output, thinking)
+        if attempt_cap_nano is not _UNSET_ATTEMPT_CAP:
+            self.check_budget_admission(model=model, attempt_cap_nano=attempt_cap_nano)
         approval = InferenceApproval(attempt, payload)
         row = dict(attempt_id=attempt, project_sha256=self._scope, status="APPROVED",
                    model=model, max_tokens=max_tokens, estimate=estimate, tariff=_VERSION,
@@ -282,32 +316,53 @@ class DeepSeek:
                    usage=None, response_sha256=None, result_sha256=None, finish=None,
                    priced_cny=None, timing=dict(prepare_ns=perf_counter_ns()-start,
                                                generate_ns=None), **facts)
+        if attempt_cap_nano is not _UNSET_ATTEMPT_CAP:
+            row["attempt_cap_nano"] = attempt_cap_nano
         with self._budget._db(write=True) as db:
+            if attempt_cap_nano is not _UNSET_ATTEMPT_CAP:
+                self._admit_capped(db, model, attempt_cap_nano)
             require(db.execute("SELECT 1 FROM attempts WHERE id=?", (attempt,)).fetchone()
                     is None, "ATTEMPT_EXISTS")
             _save(db, row, new=True)
-        self._pending.add(approval)
+        self._pending[approval] = attempt_cap_nano, model
         return approval
 
     def generate(self, approval):
         """Balance precheck only; durable maximum hold BEFORE a single possible POST."""
-        require(type(approval) is InferenceApproval and approval in self._pending, "APPROVAL")
+        require(type(approval) is InferenceApproval, "APPROVAL")
+        admitted = self._pending.get(approval)
+        require(admitted is not None, "APPROVAL")
         attempt, payload = approval.attempt_id, approval.payload
-        require(type(payload) is bytes and _key().encode() not in payload, "INVALID_EXPORT")
+        cap, model = admitted
+        require(type(payload) is bytes, "INVALID_EXPORT")
+        payload_sha256 = digest(payload)
+        if cap is not _UNSET_ATTEMPT_CAP:
+            with self._budget._db() as db:
+                row = _load(db, self._scope, attempt)
+                require(row["status"] == "APPROVED" and payload_sha256 == row["request_sha256"],
+                        "ALREADY_USED_OR_CHANGED")
+                _match_attempt_cap(row, cap, model)
+                self._admit_capped(db, model, cap)
+        require(_key().encode() not in payload, "INVALID_EXPORT")
         balance = self.account_balance()
         with self._budget._db(write=True) as db:
             row = _load(db, self._scope, attempt)
-            require(row["status"] == "APPROVED" and digest(payload) == row["request_sha256"],
+            require(row["status"] == "APPROVED" and payload_sha256 == row["request_sha256"],
                     "ALREADY_USED_OR_CHANGED")
-            held, unresolved, _ = self._budget._total(db)
-            reserve = _price(row["model"], None)
+            _match_attempt_cap(row, cap, model)
+            if cap is _UNSET_ATTEMPT_CAP:
+                held, unresolved, _ = self._budget._total(db)
+                reserve = _price(row["model"], None)
+            else:
+                reserve = self._admit_capped(db, model, cap)
             require(balance["is_available"] and Decimal(balance["total_balance"]) >=
                     Decimal(_money(reserve)), "INSUFFICIENT_BALANCE")
-            require(not unresolved and held + reserve <= self._budget._effective_ceiling(),
-                    "BUDGET_HOLD")
+            if cap is _UNSET_ATTEMPT_CAP:
+                require(not unresolved and held + reserve <= self._budget._effective_ceiling(),
+                        "BUDGET_HOLD")
             row.update(status="UNKNOWN", generate_requests=None)
             _save(db, row)
-        self._pending.discard(approval)
+        self._pending.pop(approval, None)
         answer = raw = None
         start = perf_counter_ns()
         try:
@@ -322,6 +377,7 @@ class DeepSeek:
             prior = _load(db, self._scope, attempt)
             require(prior["status"] == "UNKNOWN" and prior["request_sha256"] ==
                     row["request_sha256"], "LEDGER_HOLD")
+            _match_attempt_cap(prior, cap, model)
             _save(db, row)
         return dict(receipt=row, response=answer, raw=raw)
 
