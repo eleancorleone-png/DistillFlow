@@ -137,14 +137,22 @@ try {
     $start.Environment['PATH'] = Join-Path $env:SystemRoot 'System32'
     foreach ($key in @('TEMP', 'TMP', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE')) { $start.Environment[$key] = $local }
     $phase = 'credentialed-argv'
-    $bootstrap = 'import os, runpy, sys; p = sys.argv[1]; os.mkdir(p); os.chdir(p); sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name="__main__")'
-    foreach ($argument in @('-I', '-B', '-S', '-c', $bootstrap, $work, (Join-Path $inputs $driverName),
-                             '--kit', (Join-Path $inputs $kitName), '--python', $python.FullName, '--workdir', $work,
-                             '--outer-sha256', $env:DF_O_OUTER, '--guide-sha256', $env:DF_O_GUIDE, '--kit-source-commit', $env:DF_O_T,
-                             '--expected-windows-sid', $account.SID.Value,
-                             '--absent-anchor', $formerSource, '--absent-anchor', $formerBuild,
-                             '--absent-probe', (Join-Path $formerSource 'tools\bundle_installer.py'),
-                             '--absent-probe', (Join-Path $formerBuild $kitName))) {
+    # CreateProcessWithLogonW has a shorter command-line limit than CreateProcessW.
+    # Carry only fixed witness arguments in the fresh, cleared child environment;
+    # the bootstrap consumes and removes them before invoking any test or product.
+    $witnessArgs = @($work, (Join-Path $inputs $driverName),
+                     '--kit', (Join-Path $inputs $kitName), '--python', $python.FullName, '--workdir', $work,
+                     '--outer-sha256', $env:DF_O_OUTER, '--guide-sha256', $env:DF_O_GUIDE, '--kit-source-commit', $env:DF_O_T,
+                     '--expected-windows-sid', $account.SID.Value,
+                     '--absent-anchor', $formerSource, '--absent-anchor', $formerBuild,
+                     '--absent-probe', (Join-Path $formerSource 'tools\bundle_installer.py'),
+                     '--absent-probe', (Join-Path $formerBuild $kitName))
+    $launchRecord = ConvertTo-Json -InputObject $witnessArgs -Compress
+    if (!$launchRecord -or $launchRecord.Length -gt 8192) { throw 'W14_094_LAUNCH_RECORD_BOUND' }
+    $start.Environment['DF094_WITNESS_ARGV'] = $launchRecord
+    $bootstrap = 'import json, os, runpy, sys; a = json.loads(os.environ.pop("DF094_WITNESS_ARGV")); p = a[0]; os.mkdir(p); os.chdir(p); sys.argv = a[1:]; runpy.run_path(sys.argv[0], run_name="__main__")'
+    if (($python.FullName.Length + $bootstrap.Length + 32) -gt 900) { throw 'W14_094_LAUNCH_COMMAND_BOUND' }
+    foreach ($argument in @('-I', '-B', '-S', '-c', $bootstrap)) {
         $start.ArgumentList.Add($argument)
     }
     $phase = 'credentialed-start'
