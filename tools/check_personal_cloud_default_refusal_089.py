@@ -74,12 +74,17 @@ def main():
         preliminary = {p: p.read_bytes() for p in invoke_root.rglob("*") if p.is_file()}
         direct_089_refusal_processes = old081["denied_launch"](
             launch, caller, [*args, "--ci089-admission"], fixture[0])
+        direct_090_refusal_processes = None
+        if os.environ.get("GITHUB_REF") == "refs/heads/work/w12-ci090-process-bound-explicit-result-keep":
+            direct_090_refusal_processes = old081["denied_launch"](
+                launch, caller, [*args, "--ci090-admission"], fixture[0])
         installer.need(preliminary == {p: p.read_bytes() for p in invoke_root.rglob("*") if p.is_file()},
-                       "direct Linux 089 refusal changed synthetic fixture files")
+                       "direct Linux pilot refusal changed synthetic fixture files")
         print(json.dumps({"status": "INSTALLED_LINUX_DEFAULT_REFUSED_089",
                           "candidate_commit": candidate, "default_bundle_sha256": pin,
                           "pilot_origin_absent": True, "nonroot": True,
                           "direct_089_refusal_processes": direct_089_refusal_processes,
+                          "direct_090_refusal_processes": direct_090_refusal_processes,
                           "legacy_081": result, "formal_acceptance": False}, sort_keys=True))
 
 

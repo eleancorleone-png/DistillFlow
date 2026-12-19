@@ -1,4 +1,4 @@
-"""Windows cloud pilot 089: native, read-only admission. No writer or staging."""
+"""Windows cloud pilot 090: process-bound read-only admission. No writer or staging."""
 import ctypes as C
 from ctypes import wintypes as W
 from contextlib import ExitStack, contextmanager
@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-from time import time
+from time import monotonic, sleep, time
 import re
 import secrets
 import sys
@@ -60,6 +60,8 @@ def bind():
         (k, "GetFinalPathNameByHandleW", D, H, W.LPWSTR, D, D),
         (k, "ReadFile", B, H, P, D, C.POINTER(D), P),
         (k, "GetCurrentProcess", H),
+        (k, "GetCurrentProcessId", D),
+        (k, "GetProcessTimes", B, H, *([C.POINTER(W.FILETIME)] * 4)),
         (k, "LocalFree", H, H),
         (a, "OpenProcessToken", B, H, D, C.POINTER(H)),
         (a, "GetTokenInformation", B, H, D, P, D, C.POINTER(D)),
@@ -73,6 +75,15 @@ def bind():
 def wincheck(ok):
     if not ok:
         raise C.WinError(C.get_last_error())
+
+
+def current_process(f):
+    pid = f["GetCurrentProcessId"]()
+    times = [W.FILETIME() for _ in range(4)]
+    wincheck(f["GetProcessTimes"](f["GetCurrentProcess"](), *(C.byref(t) for t in times)))
+    created = (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
+    need(pid and created, "PROCESS_IDENTITY_UNAVAILABLE")
+    return pid, created
 
 
 def token(f):
@@ -209,13 +220,13 @@ def _json(raw):
     return value
 
 
-def _check_tree(f, path, sid, *, protected=False, directory=True, stack=None):
+def _check_tree(f, path, sid, *, protected=False, directory=True, stack=None, share=1):
     if stack is None:
         with opened(f, path) as h:
             identity(f, path, h, directory=directory)
             _security(f, h, sid, protected=protected)
         return
-    h = stack.enter_context(opened(f, path))
+    h = stack.enter_context(opened(f, path, share=share))
     identity(f, path, h, directory=directory)
     _security(f, h, sid, protected=protected)
     return h
@@ -251,7 +262,7 @@ class Admission:
              Path(sys.executable).is_relative_to(installed) and
              Path(sys.base_prefix).is_relative_to(installed) and
              Path(__file__) == root / "distillflow" / "_ci089_origin.py", "ORIGIN_PATH")
-        need(getattr(helper, "__name__", None) == "_df_workspace_token_verified" and
+        need(helper is sys.modules["__main__"] and
              Path(helper.__file__) == root / "preview" / "launch.py" and
              helper._first_directory.__globals__ is vars(helper) and
              helper._ordinary_windows_token(), "LAUNCHER_TOKEN")
@@ -263,18 +274,34 @@ class Admission:
             h = self.stack.enter_context(opened(f, ancestor, access=0x20080, share=3))
             identity(f, ancestor, h, directory=True)
             _security(f, h, self.sid, ancestor=True)
-        self.anchor = _check_tree(f, anchor, self.sid, protected=True, stack=self.stack)
+        # Permit trusted issuer publication beneath the held anchor; still no delete sharing.
+        self.anchor = _check_tree(f, anchor, self.sid, protected=True, stack=self.stack, share=3)
+        self.anchor_id = identity(f, anchor, self.anchor, directory=True)
         self.install = _check_tree(f, installed, self.sid, stack=self.stack)
-        self.manifest = _check_tree(f, anchor / "admission.json", self.sid,
-                                    protected=True, directory=False, stack=self.stack)
+        until = monotonic() + 10
+        while True:
+            try:
+                self.manifest = _check_tree(f, anchor / "admission-090.json", self.sid,
+                                            protected=True, directory=False, stack=self.stack)
+                break
+            except OSError as exc:
+                if exc.winerror != 2 or monotonic() >= until:
+                    raise
+                sleep(0.05)
         manifest = _json(read(f, self.manifest))
-        need(set(manifest) == {"schema", "candidate_commit", "sid", "expires_unix", "args",
-                              "parent", "child", "parent_identity", "child_identity"}
-             and manifest["schema"] == "DF.CI.089.ADMISSION/1"
-             and manifest["sid"] == self.sid and manifest["args"] == list(tokens)
-             and type(manifest["expires_unix"]) is int, "MANIFEST")
-        self.expires = manifest["expires_unix"]
-        need(time() < self.expires <= time() + 900, "EXPIRY")
+        need(set(manifest) == {"schema", "candidate_commit", "sid", "issued_unix", "expires_unix",
+                              "args", "parent", "child", "parent_identity", "child_identity",
+                              "process_id", "process_creation_filetime"}
+             and manifest["schema"] == "DF.CI.090.ADMISSION/1"
+             and manifest["args"] == list(tokens)
+             and all(type(manifest[k]) is int for k in ("issued_unix", "expires_unix",
+                                                        "process_id", "process_creation_filetime"))
+             and 0 < manifest["process_id"] < (1 << 32)
+             and 0 < manifest["process_creation_filetime"] < (1 << 64), "MANIFEST")
+        need(manifest["sid"] == self.sid, "CI090_MANIFEST_SID")
+        self.issued, self.expires = manifest["issued_unix"], manifest["expires_unix"]
+        need(self.issued <= time() < self.expires <= self.issued + 120, "CI090_MANIFEST_EXPIRY")
+        self.process = manifest["process_id"], manifest["process_creation_filetime"]
         # Validate every interpreter/source member before exposing an admission
         # UI. Disallow reparses, hardlinks, uncontrolled owners or grafts.
         pending = [installed]
@@ -307,13 +334,20 @@ class Admission:
         _private_check(helper, root, self.parent, self.child, self.expected, self.stack)
 
     def ready(self):
-        need(not self.consumed and time() < self.expires, "REVOKED_OR_EXPIRED")
+        need(not self.consumed, "REVOKED")
+        need(self.issued <= time() < self.expires, "CI090_MANIFEST_EXPIRY")
         need(token(self.native) == self.sid, "TOKEN_CHANGED")
+        need(identity(self.native, Path(ANCHOR), self.anchor, directory=True) == self.anchor_id,
+             "ANCHOR_CHANGED")
         _security(self.native, self.anchor, self.sid, protected=True)
         _security(self.native, self.install, self.sid)
         _security(self.native, self.manifest, self.sid, protected=True)
         with ExitStack() as recheck:
             _private_check(self.helper, self.root, self.parent, self.child, self.expected, recheck)
+        # Only give this reason after checking all other live admission
+        # predicates. The first call follows actual 078 evaluation.
+        need(hasattr(self, "verdict"), "VERDICT_NOT_CURRENT")
+        need(current_process(self.native) == self.process, "CI090_PROCESS_IDENTITY_MISMATCH")
 
     def bind_verdict(self, verdict, canonical):
         need(not self.consumed and not hasattr(self, "verdict") and type(verdict) is dict,

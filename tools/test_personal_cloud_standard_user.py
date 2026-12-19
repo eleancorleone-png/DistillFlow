@@ -202,6 +202,11 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    if not kit_args and (inputs / "tools" / "ci090-install-only").is_file():
+        need(archive.read_bytes() == original, "CI090_DEFAULT_ARCHIVE_DRIFT")
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
     witness_089 = inputs / "tools" / "check_personal_cloud_ci_admission_089.py"
     if not kit_args and witness_089.is_file():
         evidence["phase"] = "installed-ci-admission-089"

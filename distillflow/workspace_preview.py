@@ -723,7 +723,7 @@ def _integer_review_panel(argv, installed_root, deadline):
         admission = None
         try:
             selected = argv[1:]
-            if argv[-1:] == ["--ci089-admission"]:
+            if argv[-1:] == ["--ci090-admission"]:
                 from ._ci089_origin import Admission
 
                 selected = argv[1:-1]
@@ -740,6 +740,13 @@ def _integer_review_panel(argv, installed_root, deadline):
         except BaseException:
             if admission is not None:
                 admission.close()
+            if argv[-1:] == ["--ci090-admission"]:
+                # Only these exact bounded diagnostic reason codes may escape.
+                exc = sys.exception()
+                if type(exc).__module__ == "distillflow._ci089_origin" and str(exc) in {
+                    "CI090_MANIFEST_SID", "CI090_MANIFEST_EXPIRY", "CI090_PROCESS_IDENTITY_MISMATCH",
+                }:
+                    print(str(exc), file=sys.stderr)
             raise
 
     _arguments, review = compare._arguments, compare.review

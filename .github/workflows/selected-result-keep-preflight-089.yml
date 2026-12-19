@@ -1,7 +1,7 @@
-name: Installed 089 zero-effect preflight
+name: Installed protected result-retention preflight
 on:
   push:
-    branches: [work/w12-installed-selected-result-keep-089]
+    branches: [work/w12-installed-selected-result-keep-089, work/w12-ci090-process-bound-explicit-result-keep]
 permissions: {}
 jobs:
   windows-native-preflight:
@@ -52,8 +52,14 @@ jobs:
             Write-Output $pilotReport
             Write-Output $report
             $receipt = ($report -join "`n") | ConvertFrom-Json
-            if ($proofExit -ne 0 -or $receipt.status -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
-                $receipt.child_receipt.ci_admission_089.status -cne 'INSTALLED_CI_ADMISSION_PASS_089') {
+            if ($proofExit -ne 0 -or $receipt.status -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS') {
+              throw 'Protected native installed witness held'
+            }
+            if ($env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-process-bound-explicit-result-keep') {
+              if ($receipt.ci090_issuer.status -cne 'WINDOWS_NATIVE_PROCESS_ADMISSION_090_PASS') {
+                throw '090 process admission witness missing or held'
+              }
+            } elseif ($receipt.child_receipt.ci_admission_089.status -cne 'INSTALLED_CI_ADMISSION_PASS_089') {
               throw '089 native installed witness missing or held'
             }
           } finally {

@@ -150,11 +150,18 @@ try:
         elif not sys.platform.startswith("linux") or os.geteuid() == 0:
             raise ValueError("non-root Linux runtime required")
     if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-task-bound-integer-proposal"]):
-        helper_spec = spec_from_file_location("_df_workspace_token_verified", root / launcher)
-        if helper_spec is None or helper_spec.loader is None:
-            raise ValueError("launcher location")
-        helper = module_from_spec(helper_spec)
-        helper_spec.loader.exec_module(helper)
+        if sys.argv[-1:] == ["--ci090-admission"]:
+            helper = sys.modules["__main__"]
+            if (Path(getattr(helper, "__file__", "")).resolve() != root / launcher
+                    or helper._first_directory.__globals__ is not vars(helper)):
+                raise ValueError("final installed launcher required")
+            helper.helper = helper
+        else:
+            helper_spec = spec_from_file_location("_df_workspace_token_verified", root / launcher)
+            if helper_spec is None or helper_spec.loader is None:
+                raise ValueError("launcher location")
+            helper = module_from_spec(helper_spec)
+            helper_spec.loader.exec_module(helper)
         if not helper._ordinary_windows_token():
             raise ValueError("ordinary Windows token required")
 except (OSError, ValueError, TypeError, AttributeError):
@@ -1136,7 +1143,7 @@ _TASK_BOUND_INTEGER_WORKSPACE = "--review-task-bound-integer-proposal"
 
 
 def _integer_workspace_launch(raw):
-    admission = raw[-1:] == ["--ci089-admission"]
+    admission = raw[-1:] == ["--ci090-admission"]
     tokens = raw[2:-1] if admission else raw[2:]
     roles = ("baseline", "proposal", "policy")
     flags = {"--" + name for role in roles for name in (role, role + "-sha256")}
@@ -1163,6 +1170,22 @@ def _integer_workspace_launch(raw):
                         or re.fullmatch("[0-9a-f]{64}", options["--" + role + "-sha256"]) is None):
                     raise ValueError()
         root = Path(__file__).resolve().parent.parent
+        if admission:
+            # The exact protected pilot alone uses the final credentialed process.
+            # This runs only the existing static source-verifying bootstrap, not
+            # any caller code. Manifest/handle checks are still necessary.
+            if (__name__ != "__main__"
+                    or Path(__file__) != root / "preview" / "launch.py"
+                    or not root.is_relative_to(Path(r"C:\ProgramData\DistillFlowCI089\install"))
+                    or not (root / "distillflow" / "_ci089_origin.py").is_file()):
+                raise ValueError("protected installed pilot required")
+            original = sys.argv
+            try:
+                sys.argv = [original[0], str(root), *raw]
+                exec(_BOOTSTRAP, {"__name__": "__df_ci090_bootstrap__"})
+            finally:
+                sys.argv = original
+                globals().pop("helper", None)
         env = {k: v for k, v in os.environ.items() if k.upper() in _RUNTIME_ENV}
         return subprocess.run(
             [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],

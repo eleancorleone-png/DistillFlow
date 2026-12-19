@@ -37,7 +37,9 @@ $focused082 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$Intent
 $focused083 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w08-w09-synthetic-bound-receive-083'
 $focused084 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-explicit-task-pipe-084'
 $focused085 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-draft-revision-review-085'
-$focused089 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-selected-result-keep-089'
+$focusedCI089 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-installed-selected-result-keep-089'
+$focused090 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w12-ci090-process-bound-explicit-result-keep'
+$focused089 = $focusedCI089 -or $focused090
 if (($Bundle -cne '' -or $PilotBundle -cne '' -or $ExpectedPilotBundleSha256 -cne '') -and !$focused089) {
     throw 'HOLD: 089 proof arguments are isolated to the exact Windows witness branch.'
 }
@@ -88,6 +90,7 @@ if (!([Security.Principal.WindowsPrincipal]::new($runner)).IsInRole($admin)) {
 $ci089Root = 'C:\ProgramData\DistillFlowCI089'
 $ci089OwnedId = $null
 $ci089Receipt = $null
+$ci090Receipt = $null
 
 function Set-CI089Acl([string]$Target, [bool]$Directory,
                      [Security.Principal.SecurityIdentifier]$User, [bool]$Private) {
@@ -380,6 +383,7 @@ try {
                 'check_personal_cloud_selected_task_text_056.py')) {
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source089) -Destination $inputTools
             }
+            if ($focused090) { New-Item -Path (Join-Path $inputTools 'ci090-install-only') -ItemType File | Out-Null }
         }
         if ($focused087) {
             Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'df-historical-pipe-review-085.zip') -Destination $inputs
@@ -749,10 +753,14 @@ try {
             !$result['token']['sid_matches_ephemeral_account'] -or !$result['token']['builtin_users_sid_present'] -or
             $result['token']['builtin_administrators_sid_present'] -or $result['token']['is_user_an_admin'] -or
             $result['token']['token_elevation'] -ne 0 -or
-            $result['ci_admission_089']['status'] -cne 'INSTALLED_CI_ADMISSION_PASS_089' -or
+            (!$focused090 -and $result['ci_admission_089']['status'] -cne 'INSTALLED_CI_ADMISSION_PASS_089') -or
             !$ci089Receipt.destination_empty_after -or
             $ci089Receipt.admission_sha256_before -cne $ci089Receipt.admission_sha256_after) {
-            throw 'HOLD: 089 protected installed evidence incomplete.'
+            throw 'HOLD: 089/090 protected installed evidence incomplete.'
+        }
+        if ($focused090) {
+            . (Join-Path $PSScriptRoot 'check_personal_cloud_ci_process_090.ps1')
+            if ($ci090Receipt.status -cne 'WINDOWS_NATIVE_PROCESS_ADMISSION_090_PASS') { throw 'HOLD: 090 evidence missing.' }
         }
     } elseif ($focused082) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
@@ -1020,6 +1028,7 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     cleanup_failures = $cleanup.ToArray()
     workspace_windows_profile_cleanup = $profileCleanup
     ci089_issuer = $ci089Receipt
+    ci090_issuer = $ci090Receipt
     owner_machine_acceptance = 'not_run'
     formal_w07_acceptance = $false
 } | ConvertTo-Json -Depth 10 -Compress
