@@ -1,0 +1,98 @@
+{
+  "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+  "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+  "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
+  "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+  "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+  "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+  "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
+  "last_packaged_product_version": "0.79.0",
+  "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": "19b75d57866e74e1e1a6775caf483a16d7abe2fe",
+  "tree": "28998e0d7342c355d07e50345a45e50823075ca3",
+  "source_witness_blobs": {
+    "distillflow/protected_project_reopen.py": "9d1596e84f855c24cc7ee0cc2a5a357a5cb1e520",
+    "tools/check_protected_synthetic_project_098.ps1": "d0f861acc8add74af2305582e5299022ed49d09b",
+    "tools/check_protected_synthetic_project_098.py": "2170d0841cb490e4e9873f03d07fa0d159846f0a",
+    ".github/workflows/v1-cloud-integration.yml": "73fd8020eddb0d7084e84a73259d8054604d6d05"
+  },
+  "ci": {
+    "run": 50449226579,
+    "windows": {
+      "job": 155663311564,
+      "passed": 738,
+      "skipped": 0,
+      "native": {
+        "kind": "report",
+        "status": "PASS_SYNTHETIC_NATIVE",
+        "distinct_os_roles": true,
+        "fresh_candidate_processes": 8,
+        "direct_protected_access_denied": true,
+        "reopened_same_project": true,
+        "old_copy_denied": true,
+        "second_writer_denied": true,
+        "wrong_project_denied": true,
+        "wrong_path_denied": true,
+        "wrong_peer_denied": true,
+        "revoked_prior_approval_denied": true,
+        "stale_revision_denied": true,
+        "fault_sql_already_committed": true,
+        "fault_replay_no_effect": true,
+        "normal_cas": true,
+        "pending_unknown_denied": true,
+        "broker_restart_proved": false,
+        "formal_acceptance": false
+      }
+    },
+    "linux": {
+      "job": 155663311865,
+      "passed": 577,
+      "skipped": 161,
+      "native_windows_not_applicable": true
+    },
+    "package_and_relay_jobs_skipped": 3,
+    "no_paid_calls": true
+  },
+  "independent_A": {
+    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/independent-review.json",
+    "scores_ordered": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "clause_B_triggered": false
+  },
+  "details": {
+    "caller_boundary": "Actual non-elevated ordinary SID separate from elevated trusted harness; authenticated OS launch and trusted bound channels.",
+    "old_copy": "Real closed revision 0 bytes substituted into same protected-path object while protected head remained revision 1; native attempt rejected with both head and substituted bytes intact, controlled harness restored exact current bytes.",
+    "uncertain": "Actual SQLite revision 2 committed under injected failure before new SEALED protected head. PENDING retained prior sealed revision 1; replay and cold subsequent claims do not make progress.",
+    "internal_source_only": true,
+    "deploy_or_broker_restart": false
+  },
+  "limits": [
+    "One elevated host broker SID and eight fresh processes under the same ordinary non-elevated candidate SID; trusted harness stdio, not end-user UI/deployed transport.",
+    "No dynamic reparse, actual lost transport ACK/mark_unknown, process-kill/power loss, broker restart or rollback after deployed authority loss evidence.",
+    "Source prototype only, no formal qualification or real model custody."
+  ],
+  "preserved": {
+    "cash_spend_cny": 0,
+    "real_model_requests": 0,
+    "installed_effects": false,
+    "W07_W11_E03_E04_or_Stage7_formal": "UNCHANGED",
+    "round_041": "HOLD",
+    "round_053": "HOLD",
+    "round_090": "UNKNOWN_HOLD_NO_REPLAY",
+    "round_097": "NO_QUALIFIED_EXISTING_INDEPENDENT_DEPLOYMENT_IDENTIFIED"
+  }
+}

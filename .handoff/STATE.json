@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/integration-receipt.json",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/integration-receipt.json",
+    "latest_checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
@@ -95,17 +95,21 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
-    "status": "HOLD_SCOPE_NO_AUTHORIZED_CONSUMER",
-    "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
-    "product_unchanged": true,
-    "scope": "W13 observation preference only; no compatible existing authorized source/installed consumer for persisted choice.",
-    "receipt": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/README.md",
+    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+    "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+    "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
+    "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+    "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
+    "last_packaged_product_version": "0.79.0",
+    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -1063,16 +1067,16 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095",
-    "status": "SOURCE_ATTEMPT_BUDGET_ADMISSION_VERIFIED_MOCK_ONLY",
-    "scope": "Source-only opt-in DeepSeek attempt cap tied to reviewed request/model and same ledger; known denial before CLI output, key, balance and request; native mocks only.",
-    "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
-    "product_branch": "work/w04-deepseek-attempt-budget-admission-095",
-    "source_base": "1a109aea00d607fe49f98037220326a06335f579",
+    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+    "status": "PASS_SYNTHETIC_NATIVE_PROTECTED_PROJECT_REOPEN",
+    "scope": "Cloud-hosted Windows single synthetic W02 project; privileged broker and ordinary candidate roles, explicitly restart candidate process and reopen existing project while authority remains live; no installed changes.",
+    "product_commit": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+    "source_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
     "last_packaged_product_commit": "1a109aea00d607fe49f98037220326a06335f579",
     "last_packaged_product_version": "0.79.0",
-    "receipt": "checkpoints/DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W04-DEEPSEEK-ATTEMPT-BUDGET-ADMISSION-095/README.md",
+    "receipt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1224,16 +1228,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
-    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLOUD_PROTOTYPE",
-    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
-    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
-    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/execution-prompt.md",
-    "scope": "One synthetic Windows project; distinct OS authority and ordinary candidate, fixed local broker and protected head, explicit create/reopen and one CAS, adversarial old copy/rival/crash rejection; no real effect.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1254,16 +1249,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
-    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLOUD_PROTOTYPE",
-    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
-    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
-    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/execution-prompt.md",
-    "scope": "One synthetic Windows project; distinct OS authority and ordinary candidate, fixed local broker and protected head, explicit create/reopen and one CAS, adversarial old copy/rival/crash rejection; no real effect.",
-    "new_runtime_authority": false,
-    "automatic_transition": false
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -3105,6 +3091,19 @@
     "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
   },
   "latest_shadow_observation_version_scope": {
+    "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
+    "status": "HOLD_SCOPE_NO_AUTHORIZED_CONSUMER",
+    "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "product_unchanged": true,
+    "scope": "W13 observation preference only; no compatible existing authorized source/installed consumer for persisted choice.",
+    "receipt": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
+  },
+  "historical_current_before_protected_synthetic_project_reopen_098": {
     "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
     "status": "HOLD_SCOPE_NO_AUTHORIZED_CONSUMER",
     "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
