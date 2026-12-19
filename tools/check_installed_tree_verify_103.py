@@ -103,7 +103,7 @@ def checkout_unavailable(probe):
 def create_workspace(root, label, a):
     work = root / label
     work.mkdir(mode=0o700)
-    ready = launch(a.installer, "init-workspace", "--workspace", work, cwd=root)
+    ready = launch(a.installer, "init-workspace", work, cwd=root)
     need(ready.returncode == 0 and not ready.stderr and row(ready.stdout) ==
          {"status":"WORKSPACE_READY"}, "WORKSPACE_INIT")
     installed = launch(a.installer, "install", a.bundle, "--sha256", a.sha256,
@@ -123,19 +123,23 @@ def verify(a, work, *, pin=None, success=None, expected_reasons=()):
     r = launch(a.installer,"verify-installed",a.bundle,"--sha256",pin or a.sha256,
                "--workspace",work,cwd=a.scratch)
     need(capture(work) == before, "VERIFIER_CHANGED_WORKSPACE")
-    if r.returncode == 2 and not r.stdout and r.stderr:
+    current_reason = None
+    if r.returncode == 2 and r.stdout == b"" and r.stderr:
         try:
             refused = row(r.stderr)
             code = refused.get("reason")
             if set(refused) == {"status","reason"} and refused.get("status") == "HOLD" and \
                type(code) is str and re.fullmatch(r"VERIFY_INSTALLED_[A-Z0-9_]{1,40}",code):
-                FAULT = code
+                current_reason = code
         except (ValueError, Hold):
             pass
+    if current_reason is not None:
+        FAULT = current_reason  # diagnostic only; never consulted by an assertion
     if success is not None:
-        need(r.returncode == 0 and not r.stderr and row(r.stdout) == success, "MATCH_EXPECTED")
+        need(r.returncode == 0 and r.stderr == b"" and row(r.stdout) == success, "MATCH_EXPECTED")
     else:
-        need(r.returncode == 2 and not r.stdout and FAULT in expected_reasons, "HOLD_EXPECTED")
+        need(r.returncode == 2 and r.stdout == b"" and current_reason is not None
+             and current_reason in expected_reasons, "HOLD_EXPECTED")
 
 
 def old_doctor(a, work, target):
