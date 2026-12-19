@@ -192,8 +192,13 @@ class Windows:
         # Exact SID ACE without FILE_CREATE_PIPE_INSTANCE; first local instance.
         mask = "0x120083"
         with self.security(f"O:{broker_sid}D:P(A;;GA;;;{broker_sid})(A;;{mask};;;{candidate_sid})") as sa:
-            return self.CreateNamedPipeW(name, 3 | 0x80000000 | 0x80000,
-                                         8, 1, 2048, 2048, 0, sa)
+            # The CPython connector below explicitly uses overlapped I/O.
+            # WRITE_THROUGH has no effect on this local, byte-mode pipe.
+            pipe_reject_remote_clients = 0x00000008  # Win32 SDK; not exported by _winapi
+            open_mode = (self.api.PIPE_ACCESS_DUPLEX | self.api.FILE_FLAG_OVERLAPPED
+                         | self.api.FILE_FLAG_FIRST_PIPE_INSTANCE)
+            return self.CreateNamedPipeW(name, open_mode, pipe_reject_remote_clients,
+                                         1, 2048, 2048, 0, sa)
 
     def connect_server(self,handle,deadline):
         try:
