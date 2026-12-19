@@ -1,0 +1,43 @@
+{
+  "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
+  "status": "HOLD_SCOPE_NO_AUTHORIZED_CONSUMER",
+  "product_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
+  "product_unchanged": true,
+  "scope": "W13 observation preference only; no compatible existing authorized source/installed consumer for persisted choice.",
+  "receipt": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "reviewed_C": "9546f60adcfca8c9859632737e5c983a1057d05a",
+  "independent_review": "checkpoints/DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096/independent-review.json",
+  "compiled_scope": "No product code, permission, configuration, package, candidate branch or hosted run changed.",
+  "evidence": {
+    "source_commit": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "paths": [
+      {
+        "path": "distillflow/workspace_preview.py",
+        "lines": "325–343",
+        "finding": "Same-task authority, epoch and exactly revision 0."
+      },
+      {
+        "path": "distillflow/workspace_half.py",
+        "lines": "237–246, 484–514",
+        "finding": "Existing shadow compare gated before and after; existing shadow operations are not writing."
+      },
+      {
+        "path": "distillflow/state.py",
+        "lines": "379–447",
+        "finding": "Fresh W02 put_record necessarily increments that project revision; exact replay creates no transition."
+      }
+    ],
+    "existing_040": "Verified observation only; no persistent change.",
+    "consumer_search": "90 related fixed Python modules read; no second authoritative 040 consumer located."
+  },
+  "reopen_only_if": "Existing authorized typed seam found, or separately approved narrowly bounded display-only write and exact revision/provenance checks within 040.",
+  "no_global_blocker": true,
+  "previous_product_receipt_kept": true,
+  "held_041_053_090": "UNCHANGED",
+  "real_deepseek": "HOLD_UNCHANGED"
+}

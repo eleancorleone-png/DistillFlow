@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-W13-SHADOW-OBSERVATION-VERSION-ROLLBACK-096",
+  "disposition": "STOP_SCOPE_NO_AUTHORIZED_CONSUMER",
+  "decision": "CONTINUE_V1",
+  "scores_ordered": [
+    9,
+    9,
+    6,
+    9,
+    9,
+    "unverified",
+    10,
+    9
+  ],
+  "clause_B_triggered": false,
+  "reason": "Current 040 guard fixed revision 0; normal W02 new put_record increases same revision. Shared gate must not be weakened. Earlier detection should precede C; implementation dimension unverified, not zero.",
+  "scope": "Independent source/refs read and pinned evidence only; no source implementation or hosted native tests."
+}
