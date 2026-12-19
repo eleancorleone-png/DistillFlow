@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088",
+  "status": "INDEPENDENTLY_REVIEWED_FOR_BOUNDED_CI_SYNTHETIC_CONSUMPTION",
+  "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
+  "tool_branch": "work/w08-ci-protected-synthetic-one-time-consumption-088",
+  "execution_prompt": "checkpoints/DF6-W08-CI-PROTECTED-SYNTHETIC-ONE-TIME-CONSUMPTION-088/execution-prompt.md",
+  "scope": "Unshipped Windows hosted test-helper may change only the protected ephemeral synthetic grant records, no pilot/product write.",
+  "new_runtime_authority": false,
+  "automatic_transition": false,
+  "owner_scope": "Explicit limited approval 2026-12-19 09:23:29+08:00: hosted CI synthetic one-time consumption only.",
+  "clause_C": "PASS_AFTER_REVISION",
+  "source_086": "dda316341c90538b22ca1a8569be88359579495f",
+  "findings": [
+    "Separate privileged fixture consumer from native verified ordinary account",
+    "Exact READY/SPENT file identity and strict unknown I/O hold",
+    "Two-process race and actual kill after transition before success",
+    "Linux packaging excludes entire witness; current product fixed"
+  ]
+}
