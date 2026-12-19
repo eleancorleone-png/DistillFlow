@@ -569,14 +569,15 @@ try {
         }
         $pilot089 = Join-Path $install089 $iReceipt['workspace_relative_path']
         $runtime089 = Join-Path $install089 'python'
-        $phase = 'ci089-provision-runtime-source'
-        $basePython = & $python -I -B -S -c 'import sys; print(sys.base_prefix)'
-        if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath (Join-Path $basePython 'python.exe') -PathType Leaf) -or
-            @(Get-ChildItem -LiteralPath $basePython -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
-            throw 'HOLD: cannot seal a verified plain base Python runtime.'
+        $phase = 'ci089-provision-runtime-seal'
+        $runtimeSeal089 = Join-Path $PSScriptRoot 'seal_personal_cloud_ci_runtime_089.py'
+        $runtimeRaw089 = & $python -I -B -S $runtimeSeal089 $installer089 $runtime089
+        $runtimeExit089 = $LASTEXITCODE
+        $runtimeReceipt089 = $runtimeRaw089 | ConvertFrom-Json -AsHashtable
+        Write-Host ('DF-CI089-RUNTIME ' + ($runtimeReceipt089 | ConvertTo-Json -Compress))
+        if ($runtimeExit089 -ne 0 -or $runtimeReceipt089['status'] -cne 'SEALED_NATIVE_ISOLATED_RUNTIME') {
+            throw ('HOLD: 089 native runtime seal: ' + ($runtimeReceipt089 | ConvertTo-Json -Compress))
         }
-        $phase = 'ci089-provision-runtime-copy'
-        Copy-Item -LiteralPath $basePython -Destination $runtime089 -Recurse
         $sealedPython = Join-Path $runtime089 'python.exe'
         $phase = 'ci089-provision-target-create'
         $parent089 = Join-Path $scratch 'target-parent-089'
