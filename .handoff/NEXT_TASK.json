@@ -395,7 +395,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
+    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLEAN_SHUTDOWN_PROTOTYPE",
+    "product_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
+    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/execution-prompt.md",
+    "scope": "Cloud Windows single synthetic project, clean protected broker shutdown, independent protected checkpoint, new broker and fresh explicit approval. No production authority.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -409,7 +418,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099",
+    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLEAN_SHUTDOWN_PROTOTYPE",
+    "product_base": "6c8d6bef724265d8cb5969e1a83fcfb4e1407ace",
+    "product_branch": "work/w02-protected-clean-shutdown-reopen-099",
+    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-CLEAN-SHUTDOWN-REOPEN-099/execution-prompt.md",
+    "scope": "Cloud Windows single synthetic project, clean protected broker shutdown, independent protected checkpoint, new broker and fresh explicit approval. No production authority.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
