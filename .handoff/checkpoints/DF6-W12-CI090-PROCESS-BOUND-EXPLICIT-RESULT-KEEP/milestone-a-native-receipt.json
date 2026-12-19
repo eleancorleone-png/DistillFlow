@@ -1,0 +1,160 @@
+{
+  "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
+  "status": "INSTALLED_PROCESS_BINDING_VERIFIED_NO_RESULT_EFFECT",
+  "candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
+  "reviewed_scope": "82b210c77ace4343914f06b8372df7a051192edc",
+  "workflow": {
+    "id": 50429898944,
+    "attempt": 1,
+    "windows_job": 155600491278,
+    "linux_job": 155600491536,
+    "conclusion": "success"
+  },
+  "windows": {
+    "ordinary_token": {
+      "builtin_administrators_sid_present": false,
+      "builtin_users_sid_present": true,
+      "is_user_an_admin": false,
+      "sid_matches_ephemeral_account": true,
+      "token_elevation": 0
+    },
+    "issuer_observation": {
+      "installed_pin": "9c2b97adaa90efc89988a5ad41006cdabb3115302ddd7320ae80bf1c985037a0",
+      "fixed_anchor_id": "2695480082:1407374884232773",
+      "no_product_writer": true,
+      "admission_sha256_before": "4bab2c6d9d329270def7b68afd046ca056e3ccfb6dce47fede249a79c558e8ed",
+      "destination_empty_before": true,
+      "destination_empty_after": true,
+      "admission_sha256_after": "4bab2c6d9d329270def7b68afd046ca056e3ccfb6dce47fede249a79c558e8ed"
+    },
+    "process_proof": {
+      "status": "WINDOWS_NATIVE_PROCESS_ADMISSION_090_PASS",
+      "candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
+      "identity_source": "credentialed-final-process-native-handle",
+      "explicit_keep": "WOULD_KEEP",
+      "no_result_no_stage": true,
+      "same_session_nonce_replay_refused": true,
+      "normal_default_stop_only": true,
+      "retained_directory_ids": [
+        "2695480082:562949954102127",
+        "2695480082:562949954102128"
+      ],
+      "tests": {
+        "cross_process": {
+          "identity": {
+            "process_id": 2540,
+            "process_creation_filetime": "134421198794662002"
+          },
+          "reason": "CI090_PROCESS_IDENTITY_MISMATCH"
+        },
+        "keep": {
+          "identity": {
+            "process_id": 5496,
+            "process_creation_filetime": "134421198794004543"
+          },
+          "grant_sha256": "a574b113ad0e2c65662a07b0de48e62cdf37db603d707aa5bd68dc463933c041",
+          "exit": 0
+        },
+        "stop": {
+          "identity": {
+            "process_id": 5704,
+            "process_creation_filetime": "134421198832782941"
+          },
+          "grant_sha256": "47bd0b5db9dc44cf26121aab182f6e9fb52fa6779ba4b39f68dc7e13d264e2e2",
+          "exit": 0
+        },
+        "nonce": {
+          "identity": {
+            "process_id": 2236,
+            "process_creation_filetime": "134421198869193374"
+          },
+          "grant_sha256": "7ce94718cb53ce19ba4255c49a5d4425ed67f92ed12078d4fdf6d11b8de96207",
+          "exit": 2
+        },
+        "wrong_sid": {
+          "identity": {
+            "process_id": 7688,
+            "process_creation_filetime": "134421198905483743"
+          },
+          "grant_sha256": "584378843afad1f57482357db286f534c3df1085379b1a884a6f554df2e16e48",
+          "exit": 2
+        },
+        "expired": {
+          "identity": {
+            "process_id": 5040,
+            "process_creation_filetime": "134421198914217608"
+          },
+          "grant_sha256": "1826637aa7efcd21728c28e9b7a06d0323c09a9b52a7e125339bae53382e35f0",
+          "exit": 2
+        },
+        "malformed": {
+          "identity": {
+            "process_id": 1544,
+            "process_creation_filetime": "134421198923176576"
+          },
+          "grant_sha256": "7e3eb5fc8da3096692ed52e9ff2a99e4f5bcb43640259131f8ab783a7723862a",
+          "exit": 2
+        }
+      }
+    },
+    "cleanup": []
+  },
+  "linux": {
+    "candidate_commit": "d766993dd9fce4da448ae3c38dedea55e8164811",
+    "default_bundle_sha256": "d69e91a94b074d865a88323d14f96a8bf29555d6dbea70d1ab035ccdd4299b51",
+    "direct_089_refusal_processes": 1,
+    "direct_090_refusal_processes": 1,
+    "formal_acceptance": false,
+    "legacy_081": {
+      "exact_cli_type_and_order": true,
+      "formal_acceptance": false,
+      "independently_generated": true,
+      "new_mode_no_bind": true,
+      "no_os_wide_telemetry": true,
+      "old_078_projection_preserved": true,
+      "old_078_status": "INSTALLED_TASK_BOUND_INTEGER_VERDICT_PASS_078",
+      "ordered_verdict_sha256": [
+        "3d4d8d108381ac379ce949c01c2dfb7fe708742ff6f49c61c29b0a64fae7e8e4",
+        "bc6053d53453ef0675ca3d032b1a63cc5c27a16ef54f36ad8f9f2d149545cd86"
+      ],
+      "platform": "linux",
+      "refusal_boundary_processes": {
+        "match": 1,
+        "miss": 1
+      },
+      "status": "INSTALLED_TASK_BOUND_INTEGER_VIEW_PASS_081"
+    },
+    "nonroot": true,
+    "pilot_origin_absent": true,
+    "status": "INSTALLED_LINUX_DEFAULT_REFUSED_089"
+  },
+  "packages": [
+    {
+      "candidate_commit": "d766993dd9fce4da448ae3c38dedea55e8164811",
+      "candidate_tree": "c648e559ccef883add3fe83accb9649f5aa203d3",
+      "file_count": 88,
+      "package_id": "distillflow-personal-cloud",
+      "package_label": "distillflow-personal-cloud@0.76.0",
+      "sha256": "d69e91a94b074d865a88323d14f96a8bf29555d6dbea70d1ab035ccdd4299b51",
+      "size_bytes": 1086985,
+      "status": "PACKED_FILE_ONLY",
+      "version": "0.76.0"
+    },
+    {
+      "candidate_commit": "d766993dd9fce4da448ae3c38dedea55e8164811",
+      "candidate_tree": "c648e559ccef883add3fe83accb9649f5aa203d3",
+      "file_count": 89,
+      "package_id": "distillflow-windows-ci-preflight-089",
+      "package_label": "distillflow-windows-ci-preflight-089@0.76.0",
+      "sha256": "9c2b97adaa90efc89988a5ad41006cdabb3115302ddd7320ae80bf1c985037a0",
+      "size_bytes": 1103004,
+      "status": "PACKED_FILE_ONLY",
+      "version": "0.76.0"
+    }
+  ],
+  "precision_note": "FILETIME values copied as decimal strings from the original job line to avoid JSON JS number rounding.",
+  "actual_result_write": false,
+  "actual_staging_file": false,
+  "release": false,
+  "phase_B": "HOLD_PENDING_INDEPENDENT_C_AND_PRE_RUN_REVIEW"
+}

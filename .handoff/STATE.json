@@ -1223,14 +1223,17 @@
   },
   "active_cloud_product_engineering": {
     "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "INDEPENDENTLY_REVIEWED_NO_EFFECT_PROCESS_GATE_REAL_KEEP_HOLD",
+    "status": "NATIVE_PROCESS_GATE_VERIFIED_NO_EFFECT",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
     "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
     "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
     "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
     "new_runtime_authority": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
+    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
+    "first_effect": "HOLD_PENDING_INDEPENDENT_C_AND_PRE_RUN_REVIEW"
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1254,14 +1257,17 @@
   },
   "next_reviewed_action": {
     "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "INDEPENDENTLY_REVIEWED_NO_EFFECT_PROCESS_GATE_REAL_KEEP_HOLD",
+    "status": "NATIVE_PROCESS_GATE_VERIFIED_NO_EFFECT",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
     "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
     "execution_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/execution-prompt.md",
     "scope": "Actual installed 081/078 process-identity binding without any result or stage writes; once independently gated, exact same Owner scope result-only staged publication.",
     "new_runtime_authority": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
+    "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
+    "first_effect": "HOLD_PENDING_INDEPENDENT_C_AND_PRE_RUN_REVIEW"
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
