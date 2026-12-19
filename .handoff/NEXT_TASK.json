@@ -395,7 +395,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106",
+    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_LOCAL_WORKSPACE_TRIAL",
+    "product_base": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+    "product_branch": "work/v1-ordinary-local-draft-workspace-106",
+    "execution_prompt": "checkpoints/DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106/execution-prompt.md",
+    "scope": "Explicit ordinary Windows local offline project creation and one retained chosen structured UNSENT draft in a newly selected dedicated OS-verified owner-private root. Fresh same-workspace readback, no manual digest; local consistency only, separate from protected authority and evidence.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -409,7 +418,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106",
+    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_LOCAL_WORKSPACE_TRIAL",
+    "product_base": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+    "product_branch": "work/v1-ordinary-local-draft-workspace-106",
+    "execution_prompt": "checkpoints/DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106/execution-prompt.md",
+    "scope": "Explicit ordinary Windows local offline project creation and one retained chosen structured UNSENT draft in a newly selected dedicated OS-verified owner-private root. Fresh same-workspace readback, no manual digest; local consistency only, separate from protected authority and evidence.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",

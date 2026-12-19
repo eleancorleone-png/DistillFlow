@@ -1,0 +1,12 @@
+{
+  "task_id": "DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_OWNER_SCOPE_APPROVED",
+  "source_archive": "aa3a14720dc46fc00127a4d1adcf8d8531dbc2bc",
+  "facts": "2546a5f68b9ea0e9e9f68c78c11fa1222256b762",
+  "product_base": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+  "branch": "work/v1-ordinary-local-draft-workspace-106",
+  "scope": "Explicit ordinary Windows local offline project creation and one retained chosen structured UNSENT draft in a newly selected dedicated OS-verified owner-private root. Fresh same-workspace readback, no manual digest; local consistency only, separate from protected authority and evidence.",
+  "reviewer_role": "independent cold",
+  "formal_acceptance_delta": 0
+}
