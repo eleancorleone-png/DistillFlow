@@ -586,6 +586,26 @@ uncertainty, don't replay the operation. After successful save you can use
 in a new process, even after the task moves. This established local layout
 proves only local consistency; nothing is sent, run, or reauthorized.
 
+### Verify bounded integer data against the current offline draft (Windows)
+
+Choose your private project and independently retain the full SHA-256 of each
+selected baseline, proposal and policy file. From a verified install:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" current-offline-draft-verify --binding-preview --directory "$PrivateFolder" --project-id "$ProjectId" --baseline-sha256 "$BaselineSHA256" --proposal-sha256 "$ProposalSHA256" --policy-sha256 "$PolicySHA256"
+py -3 -I -B -S "$Bundle\preview\launch.py" current-offline-draft-verify --bound-evaluate --directory "$PrivateFolder" --project-id "$ProjectId" --expected-binding-sha256 "$BindingSHA256" --baseline "$BaselineFile" --baseline-sha256 "$BaselineSHA256" --proposal "$ProposalFile" --proposal-sha256 "$ProposalSHA256" --policy "$PolicyFile" --policy-sha256 "$PolicySHA256"
+```
+
+Use the preview's `binding_sha256` for the second command. The preview never
+takes the three filenames. If the current project version or a selected
+digest has changed, stop and inspect the current inputs before a new preview.
+Exit 0 means the candidate matched all policy cases; exit 3 reports a
+candidate mismatch, and exit 2 means the command withheld a result. The
+output records local consistency and case observations only. It is not an
+independent receipt and cannot be used for authorization or adoption.
+The evaluator does not execute your source code, apply the proposal, save
+results, or send anything.
+
 ### Retain one reviewed offline revision, then reopen it (Windows)
 
 First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:

@@ -57,7 +57,10 @@ def _lineage(project, original_pin, revised_pin, review_pin):
 
 
 def _current_revision(path, project, original_pin, baseline):
-    row = _document(path, _LIMIT)
+    return _decode_current_revision(_document(path, _LIMIT), project, original_pin, baseline)
+
+
+def _decode_current_revision(row, project, original_pin, baseline):
     revised_pin,review_pin = (row.get("revised_source_sha256"),row.get("review_sha256"))
     _need(all(type(pin) is str and _HEX.fullmatch(pin) for pin in (revised_pin, review_pin)))
     revised = _decode_envelope(row,_lineage(project,original_pin,revised_pin,review_pin))

@@ -131,14 +131,16 @@ def _expression_span(source, expr):
     return start, end
 
 
-def _pinned_proposal_inputs(arguments, installed_root):
+def _pinned_proposal_inputs(arguments, installed_root, *, select=None):
+    if select is None:
+        select = _selected_path
     limits = {"baseline": integer._MAX_SOURCE, "proposal": _MAX_PROPOSAL, "policy": _MAX_POLICY}
     files = {}
     for role in _PROPOSAL_ROLES:
         expected = arguments["--" + role + "-sha256"]
         if type(expected) is not str or not _HEX.fullmatch(expected):
             raise ValueError("explicit SHA-256 required")
-        path = _selected_path(arguments["--" + role], installed_root)
+        path = select(arguments["--" + role], installed_root)
         stat = path.lstat()
         if any(path == other or os.path.samestat(stat, identity)
                for other, identity, _ in files.values()):
@@ -154,7 +156,10 @@ def _pinned_proposal_inputs(arguments, installed_root):
 
 
 def _review_proposal(arguments, installed_root):
-    files = _pinned_proposal_inputs(arguments, installed_root)
+    return _evaluate_proposal(_pinned_proposal_inputs(arguments, installed_root))
+
+
+def _evaluate_proposal(files):
     target, signature, cases = _policy(files["policy"])
     baseline = files["baseline"]
     before, after = _proposal(files["proposal"])
