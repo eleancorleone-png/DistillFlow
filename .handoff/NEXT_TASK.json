@@ -29,7 +29,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "继续以 V1 首个实际交付断点为优先；替代只读项目授权如触及契约先取独立 Owner 决议，不阻塞其它合法工程。097 和 102 局部 HOLD 保留。",
+  "recommended_next": "104 未通过原生门，103 保持已证产品候选；仅在认证前置有独立依据后恢复 104，其它合法 V1 目标不等待。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -395,16 +395,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
-    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_ALTERNATE_AUTHORITY_TRIAL",
-    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/v1-independent-foreground-project-reopen-104",
-    "execution_prompt": "checkpoints/DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104/execution-prompt.md",
-    "scope": "Prospective alternative only: ordinary installed client initiates one project metadata reopen; prior authenticated protected role approves exact live connection and operation. No trusted launch provenance claim, deployment or new permissions.",
-    "automatic_transition": false,
-    "new_runtime_authority": false
-  },
+  "active_cloud_product_engineering": null,
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -418,16 +409,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
-    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_ALTERNATE_AUTHORITY_TRIAL",
-    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
-    "product_branch": "work/v1-independent-foreground-project-reopen-104",
-    "execution_prompt": "checkpoints/DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104/execution-prompt.md",
-    "scope": "Prospective alternative only: ordinary installed client initiates one project metadata reopen; prior authenticated protected role approves exact live connection and operation. No trusted launch provenance claim, deployment or new permissions.",
-    "automatic_transition": false,
-    "new_runtime_authority": false
-  },
+  "next_reviewed_action": null,
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
@@ -2344,13 +2326,13 @@
     "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD"
   },
   "latest_cloud_engineering_scope_decision": {
-    "task_id": "DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102",
-    "status": "HOLD_NO_VERIFIED_TRUSTED_LAUNCH_PATH",
-    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
-    "receipt": "checkpoints/DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102/integration-receipt.json",
-    "scope": "GitHub-hosted Windows synthetic only, read-only reopens using an already configured role/private root, per-occurrence confirmation, no low-level CLI arguments.",
-    "new_product_commit": null,
-    "ci_run": null,
+    "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
+    "status": "HOLD_NATIVE_AUTHENTICATION_AND_EXISTING_LAB",
+    "source_candidate": "319cde3490811d8c19e424e38066af1d8365d824",
+    "source_branch": "work/v1-independent-foreground-project-reopen-104",
+    "verified_product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "receipt": "checkpoints/DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104/integration-receipt.json",
+    "scope": "Owner approved distinct prospective Windows foreground metadata-only authority. Source and portable regression only; no native authentication proof, deployment or new permissions.",
     "formal_acceptance_delta": 0,
     "automatic_transition": false
   },
@@ -2370,5 +2352,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
+  },
+  "historical_engineering_scope_decision_before_104": {
+    "task_id": "DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102",
+    "status": "HOLD_NO_VERIFIED_TRUSTED_LAUNCH_PATH",
+    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102/integration-receipt.json",
+    "scope": "GitHub-hosted Windows synthetic only, read-only reopens using an already configured role/private root, per-occurrence confirmation, no low-level CLI arguments.",
+    "new_product_commit": null,
+    "ci_run": null,
+    "formal_acceptance_delta": 0,
+    "automatic_transition": false
   }
 }

@@ -1,0 +1,49 @@
+{
+  "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
+  "clause": "A",
+  "review": "independent cold",
+  "disposition": "HOLD_NATIVE_AUTHENTICATION_AND_EXISTING_LAB",
+  "decision": "CONTINUE",
+  "axes_ordered": [
+    "指令理解与执行准确性",
+    "历史上下文及归档继承能力",
+    "实质工程推进效率",
+    "独立解决问题的能力",
+    "子 Agent 调度与成果整合能力",
+    "源码实现及缺陷整改质量",
+    "证据真实性与幻觉控制",
+    "连续执行能力及无必要停工情况"
+  ],
+  "scores_ordered": [
+    9,
+    9,
+    7,
+    8,
+    9,
+    6,
+    10,
+    9
+  ],
+  "clause_B_triggered": false,
+  "formal_acceptance_delta": 0,
+  "source_candidate": "319cde3490811d8c19e424e38066af1d8365d824",
+  "ci": {
+    "run": 50468553109,
+    "windows": {
+      "job": 155724097015,
+      "passed": 747,
+      "skipped": 0
+    },
+    "linux": {
+      "job": 155724096770,
+      "passed": 586,
+      "skipped": 161
+    },
+    "nine_new_isolated_policy_cases": true,
+    "packaging_other_jobs_skipped": 3,
+    "native_foreground_witness": "NOT_RUN",
+    "package_built": false
+  },
+  "blocker": "Ordinary request opens the elevated separate broker account process/access token before UUID. Microsoft OpenProcessToken documentation requires privileges not approved for cross-account query. Preserve fail-closed, do not change rights or treat a PID as equivalent. Also no eligible preconfigured independent native roles and protected binding were verified.",
+  "resume": "First independently establish a documented already-permitted mutually authenticated native local session (both directions) with exact role, protected endpoint, live original connection, explicit decision and scope; if proof properties change, obtain prospective independent C and required Owner approval. Only then run a native witness with genuinely preconfigured eligible roles. No blind rerun or test fixture promotion."
+}
