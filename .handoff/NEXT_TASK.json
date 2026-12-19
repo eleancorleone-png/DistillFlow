@@ -29,7 +29,7 @@
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json"
   },
-  "recommended_next": "下一项优先审查正式安装能否由 Owner 显式、安全地配置一个可信的本地协调器和私有根，随后普通用户无需手填底层参数。这里只记录选题方向，不授权部署或权限扩张，不耦合 097。",
+  "recommended_next": "102 为局部 HOLD；只接续能独立推动 V1 的实际工程，或在已有合格可信启动前提确认后再重开 102。097 单独维持其门。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2324,5 +2324,16 @@
   "historical_top_level_navigation_before_101": {
     "task_id": "DF6-W11-CI-ONLY-ADMISSION-WITNESS-086",
     "status": "CI_ONLY_NONMUTATING_ADMISSION_WITNESS_VERIFIED_WRITE_HOLD"
+  },
+  "latest_cloud_engineering_scope_decision": {
+    "task_id": "DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102",
+    "status": "HOLD_NO_VERIFIED_TRUSTED_LAUNCH_PATH",
+    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102/integration-receipt.json",
+    "scope": "GitHub-hosted Windows synthetic only, read-only reopens using an already configured role/private root, per-occurrence confirmation, no low-level CLI arguments.",
+    "new_product_commit": null,
+    "ci_run": null,
+    "formal_acceptance_delta": 0,
+    "automatic_transition": false
   }
 }

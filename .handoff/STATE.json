@@ -3166,5 +3166,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
+  },
+  "latest_cloud_engineering_scope_decision": {
+    "task_id": "DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102",
+    "status": "HOLD_NO_VERIFIED_TRUSTED_LAUNCH_PATH",
+    "product_base": "380f296bc6dd7cbcc495808357a5cc2c982cd60e",
+    "receipt": "checkpoints/DF6-V1-INSTALLED-READONLY-PROJECT-ENTRY-102/integration-receipt.json",
+    "scope": "GitHub-hosted Windows synthetic only, read-only reopens using an already configured role/private root, per-occurrence confirmation, no low-level CLI arguments.",
+    "new_product_commit": null,
+    "ci_run": null,
+    "formal_acceptance_delta": 0,
+    "automatic_transition": false
   }
 }
