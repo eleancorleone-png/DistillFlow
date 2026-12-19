@@ -1,0 +1,83 @@
+{
+  "task_id": "DF6-W06-GUIDED-FIRST-OFFLINE-DRAFT-109",
+  "status": "PASS_INSTALLED_GUIDED_FIRST_OFFLINE_DRAFT_BOUNDED",
+  "product_commit": "acfc996b9bee813a46faef6fc55ad96a735fd1fd",
+  "product_branch": "work/w06-guided-first-offline-draft-109",
+  "source_base": "6ddd73f04e5b9b13f581f6dee83c0bf40d0fd955",
+  "cloud_packaged_candidate_version": "0.87.0",
+  "cloud_packaged_candidate_sha256": "b70401ffa001968bff8a8bb2daf783e61b117407525b9b23048f573fe8648994",
+  "scope": "Hosted source-free ordinary Windows guided first draft from independently pinned selected structured task, two distinct live and bound approvals, exact W06 preview and retained UNSENT, no intermediate capsule/pin, clean old 106 reopen without original; hosted Linux Windows-only refusal.",
+  "receipt": "checkpoints/DF6-W06-GUIDED-FIRST-OFFLINE-DRAFT-109/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-GUIDED-FIRST-OFFLINE-DRAFT-109/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "source_tree": "8d2ed527741f904575fffa13443093313a5e0c2b",
+  "reviewed_C": {
+    "commit": "5cfe8c6d8cb94f6840d6d9ca04be1a62b9bd99e9",
+    "prompt": "checkpoints/DF6-W06-GUIDED-FIRST-OFFLINE-DRAFT-109/execution-prompt.md"
+  },
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "484e7ea6d1ab1367f94d96636cdd1d4cf3d2bec9",
+    "distillflow/guided_first_offline_draft.py": "f50969eb596dba416ba3a77c1f5c7b2304014786",
+    "preview/QUICKSTART.md": "1ae701c10a23ee7db1de8ff5aba295bd7ea01142",
+    "preview/launch.py": "d85df0a5038bb0221a48728226aae9b98eff731c",
+    "tools/build_personal_cloud_bundle.py": "1181ba15e5d120a428576bbab0fc9b6db51f8785",
+    "tools/check_installed_guided_first_offline_draft_109.ps1": "9bd1e49428573bbac562a91320a55ba20d26f47b",
+    "tools/check_installed_guided_first_offline_draft_109.py": "9259f1c5fd0187899f17a369617b3b3ec20cf88d"
+  },
+  "ci": {
+    "run_id": 50509850567,
+    "windows": {
+      "job_id": 155851489132,
+      "passed": 738,
+      "platform_skips": 0,
+      "native": {
+        "bundle_sha256": "b70401ffa001968bff8a8bb2daf783e61b117407525b9b23048f573fe8648994",
+        "exact_native_w06_display": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "fresh_exact_106_open_after_source_move": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "no_intermediate_capsule_or_manual_capsule_pin": true,
+        "observed_eligible_writes_only": true,
+        "ordinary": true,
+        "refusals_zero_or_only_previous_confirmed_effect": true,
+        "separate_live_create_save": true,
+        "source_free": true,
+        "status": "DF109_INSTALLED_GUIDED_FIRST_OFFLINE_DRAFT_PASS"
+      }
+    },
+    "linux": {
+      "job_id": 155851488798,
+      "passed": 577,
+      "platform_skips": 161,
+      "native": {
+        "bundle_sha256": "b70401ffa001968bff8a8bb2daf783e61b117407525b9b23048f573fe8648994",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF109_LINUX_REFUSAL_PASS"
+      }
+    },
+    "unused_separate_jobs": [
+      "windows-package",
+      "linux-package",
+      "linux-result-read"
+    ],
+    "native_steps_in_regression_jobs": true
+  },
+  "earlier_ci_failures": [],
+  "limitations": [
+    "Real isolated installed process interaction by deterministic synthetic witness, not independent human intent/authentication.",
+    "Unknown-write handling inspected; no live unknown-write injection, OS-wide tracing, actual clock expiry or hostile same-account concurrency claim.",
+    "External 106 independently pinned capsule path and 108 revision authority unchanged. Original bytes still require their independent previously known SHA-256.",
+    "No model, protected project authority, external dispatch, actual data, owner machine, spend, release or formal acceptance."
+  ]
+}

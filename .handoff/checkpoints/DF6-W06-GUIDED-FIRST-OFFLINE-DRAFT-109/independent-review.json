@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W06-GUIDED-FIRST-OFFLINE-DRAFT-109",
+  "candidate_commit": "acfc996b9bee813a46faef6fc55ad96a735fd1fd",
+  "disposition": "PASS_INSTALLED_GUIDED_FIRST_OFFLINE_DRAFT_BOUNDED",
+  "decision": "CONTINUE",
+  "clause_B_triggered": false,
+  "clause_A_scores_in_governing_order": [
+    9,
+    10,
+    8,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "formal_W07_acceptance_delta": 0,
+  "formal_stage_7_acceptance_delta": 0,
+  "reviewed_run": 50509850567,
+  "notes": "Independent static source review and fixed raw Windows/Linux evidence confirmed. First fixed candidate CI passed; pre-CI lead time accounts for efficiency deduction. Known decline after successful create is a marker-only witness, distinct from unknown outcome policy.",
+  "limits": [
+    "Real isolated installed process interaction by deterministic synthetic witness, not independent human intent/authentication.",
+    "Unknown-write handling inspected; no live unknown-write injection, OS-wide tracing, actual clock expiry or hostile same-account concurrency claim.",
+    "External 106 independently pinned capsule path and 108 revision authority unchanged. Original bytes still require their independent previously known SHA-256.",
+    "No model, protected project authority, external dispatch, actual data, owner machine, spend, release or formal acceptance."
+  ]
+}
