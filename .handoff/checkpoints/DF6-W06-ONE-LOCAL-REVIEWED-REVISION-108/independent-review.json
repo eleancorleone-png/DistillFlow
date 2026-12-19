@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108",
+  "candidate_commit": "6ddd73f04e5b9b13f581f6dee83c0bf40d0fd955",
+  "disposition": "PASS_INSTALLED_ONE_LOCAL_REVIEWED_REVISION_BOUNDED",
+  "decision": "CONTINUE",
+  "clause_B_triggered": false,
+  "clause_A_scores_in_governing_order": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "formal_W07_acceptance_delta": 0,
+  "formal_stage_7_acceptance_delta": 0,
+  "reviewed_run": 50500678162,
+  "notes": "Independent cold review found a source path re-admission gap after live confirmation. Corrected in the same candidate before the first hosted run; corrected behavior verified only on final fresh synthetic fixture. Independent terminal readback confirmed exact product and witness, both native receipts, and bounded scope.",
+  "limits": [
+    "Hosted synthetic pilot, exact one append; not general version management, concurrency guarantee, original-machine install, deployment, release or formal acceptance.",
+    "Known pending fixture refused, not a live interrupted-write injection, actual clock expiry or OS-wide file-effect tracing.",
+    "Local consistency only; no independent provenance, protected-project authority/sends, restoration of approval, live model or 097 qualification.",
+    "The versioned entry recognizes the revised workspace; legacy entry may reject extra file as intended and is not changed to accept it."
+  ]
+}

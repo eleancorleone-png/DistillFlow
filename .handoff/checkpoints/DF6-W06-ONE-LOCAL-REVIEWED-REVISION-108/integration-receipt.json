@@ -1,0 +1,87 @@
+{
+  "task_id": "DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108",
+  "status": "PASS_INSTALLED_ONE_LOCAL_REVIEWED_REVISION_BOUNDED",
+  "product_commit": "6ddd73f04e5b9b13f581f6dee83c0bf40d0fd955",
+  "product_branch": "work/w06-one-local-reviewed-revision-108",
+  "source_base": "b0e8ac641c1a9df7c0377a3e2f8568cfd57f56b6",
+  "cloud_packaged_candidate_version": "0.86.0",
+  "cloud_packaged_candidate_sha256": "74abc9dedad42bf09f62f7a88c3e1b126dcf65fa9e77f6485ced7b3d7ef445e0",
+  "scope": "Hosted Windows ordinary-user source-free installed pilot: one explicit same-workspace immutable reviewed UNSENT revision, exact original retained, fresh active and original readback, project-bound confirmation and no-replace. Hosted Linux Windows-only refusal.",
+  "receipt": "checkpoints/DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "source_tree": "026e12c98c4c83b987f3fb827ca49c475c566621",
+  "reviewed_C": {
+    "commit": "dc550b4db85aaac9ff99dbb2a1b7d1bc19efb323",
+    "prompt": "checkpoints/DF6-W06-ONE-LOCAL-REVIEWED-REVISION-108/execution-prompt.md"
+  },
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "8e3a53aa242729dde80332ae8ba7a6ff3bf1c487",
+    "distillflow/local_draft_revision_review.py": "7fbd40bd67dea6ba57e0bf13bd0a7eb1f6002b12",
+    "distillflow/one_local_reviewed_revision.py": "40af23cb26f433a0aaccd7f934f6c6167c0ab0fa",
+    "distillflow/personal_draft_workspace.py": "8b8e8cc07e480ece6230c97d7409fa3896c5b5ca",
+    "preview/QUICKSTART.md": "f9b6fb683f757e09368b6314eb0ce7c183552d25",
+    "preview/launch.py": "5b72e884ad05be2adb677587bef0db0743941401",
+    "tools/build_personal_cloud_bundle.py": "227faa437582f4078ed6e429a5336e9615326a56",
+    "tools/check_installed_one_local_reviewed_revision_108.ps1": "83f5aae3f87e3dcad321d096da5cd60ed5a16fdf",
+    "tools/check_installed_one_local_reviewed_revision_108.py": "60417853685d8580710f16ed8bc3047e3c175659"
+  },
+  "ci": {
+    "run_id": 50500678162,
+    "windows": {
+      "job_id": 155823101224,
+      "passed": 738,
+      "platform_skips": 0,
+      "native": {
+        "bundle_sha256": "74abc9dedad42bf09f62f7a88c3e1b126dcf65fa9e77f6485ced7b3d7ef445e0",
+        "distinct_projects_equal_107_pin": true,
+        "external_verify_before_run": true,
+        "foreign_and_stale_challenge_denied": true,
+        "formal_acceptance": false,
+        "fresh_default_revision_and_explicit_original": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "late_managed_path_denied": true,
+        "local_consistency_only": true,
+        "observed_eligible_writes_only": true,
+        "occupied_corrupt_copied_pending_refused": true,
+        "one_current_confirmed_retain": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF108_INSTALLED_ONE_LOCAL_REVIEWED_REVISION_PASS"
+      }
+    },
+    "linux": {
+      "job_id": 155823101094,
+      "passed": 577,
+      "platform_skips": 161,
+      "native": {
+        "bundle_sha256": "74abc9dedad42bf09f62f7a88c3e1b126dcf65fa9e77f6485ced7b3d7ef445e0",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF108_LINUX_REFUSAL_PASS"
+      }
+    },
+    "unused_separate_jobs": [
+      "windows-package",
+      "linux-package",
+      "linux-result-read"
+    ],
+    "native_steps_in_regression_jobs": true
+  },
+  "earlier_ci_failures": [],
+  "limitations": [
+    "Hosted synthetic pilot, exact one append; not general version management, concurrency guarantee, original-machine install, deployment, release or formal acceptance.",
+    "Known pending fixture refused, not a live interrupted-write injection, actual clock expiry or OS-wide file-effect tracing.",
+    "Local consistency only; no independent provenance, protected-project authority/sends, restoration of approval, live model or 097 qualification.",
+    "The versioned entry recognizes the revised workspace; legacy entry may reject extra file as intended and is not changed to accept it."
+  ]
+}
