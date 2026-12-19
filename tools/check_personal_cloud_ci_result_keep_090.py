@@ -21,9 +21,9 @@ def verify(mode, url, pairing, manifest, expected_sha):
     doc = json.loads(Path(manifest).read_bytes())
     opts = doc["args"]
     pinned = [v for k, v in zip(opts[::2], opts[1::2], strict=True) if k.endswith("sha256")]
+    rows = re.findall(r'<tr id="integer-review-case-(\d+)">', paired)
     need(len(pinned) >= 5 and all(p in paired for p in pinned)
-         and re.search(r'<tr id="integer-review-case-1">', paired)
-         and re.search(r'<tr id="integer-review-case-2">', paired), "PAIRED_ACTUAL_078")
+         and rows == ["1", "2", "3"], "PAIRED_ACTUAL_078")
     forms = Forms(paired).forms
     need('id="ci090-result-keep">KEPT<' not in paired, "PAIR_NOT_KEEP")
     if mode == "default":

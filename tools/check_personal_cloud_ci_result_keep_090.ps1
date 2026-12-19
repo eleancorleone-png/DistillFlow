@@ -102,11 +102,17 @@ try {
         throw 'HOLD: B unexpected initial state.'
     }
     # The credentialed final process runs unchanged 078 before any B grant or keep.
+    $phase = 'ci090-b-independent-prior-078'
     [byte[]]$rawB = Read-DF090BWire (@('integer-data-review','--bound-evaluate') + $base090.args)
     $pinB = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rawB)).ToLowerInvariant()
     $verdictB = [Text.Encoding]::UTF8.GetString($rawB) | ConvertFrom-Json -AsHashtable
-    if ($verdictB.status -cne 'CANDIDATE_MATCHED' -or $verdictB.cases.Count -ne 2 -or
-        $verdictB.formal_acceptance -ne $false) { throw 'HOLD: B selected 078 control not matched.' }
+    # The pinned 062 match fixture re-used by 089/090 has three ordered rows.
+    $oracleB = @('10,7,10', '13,10,13', '8,5,8')
+    $observedRowsB = @($verdictB.cases | ForEach-Object { '{0},{1},{2}' -f $_.expected,$_.baseline.actual,$_.candidate.actual })
+    if ($verdictB.status -cne 'CANDIDATE_MATCHED' -or $observedRowsB.Count -ne $oracleB.Count -or
+        ($observedRowsB -join ';') -cne ($oracleB -join ';') -or $verdictB.formal_acceptance -ne $false) {
+        throw 'HOLD: B selected exact read-only 078 control not matched.'
+    }
     $pB = $null
     try {
         $pB = Start-DF090BProcess $sealedPython $normalEntryB $availableB
