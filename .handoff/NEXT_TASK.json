@@ -391,7 +391,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
+    "status": "INDEPENDENTLY_REVIEWED_BOUND_MISMATCH_REFERENCE_ONLY",
+    "product_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "tool_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
+    "execution_prompt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/execution-prompt.md",
+    "scope": "Explicit independently pinned same-task CANDIDATE_MISMATCH as exact existing 060 inert local reference in native UNSENT. No evaluation/routing/write/090 retry.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -405,7 +414,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092",
+    "status": "INDEPENDENTLY_REVIEWED_BOUND_MISMATCH_REFERENCE_ONLY",
+    "product_base": "b7508ddb5282f8c2709d38eac572ce3a18a5d794",
+    "tool_branch": "work/w11-w13-installed-bound-mismatch-continuation-092",
+    "execution_prompt": "checkpoints/DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092/execution-prompt.md",
+    "scope": "Explicit independently pinned same-task CANDIDATE_MISMATCH as exact existing 060 inert local reference in native UNSENT. No evaluation/routing/write/090 retry.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
