@@ -1,0 +1,179 @@
+name: W14 094 offline selected-verdict kit
+on:
+  push:
+    branches: [work/w14-current-kit-first-selected-verdict-094]
+permissions: {}
+jobs:
+  metadata:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event_name == 'push' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/work/w14-current-kit-first-selected-verdict-094'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      outer: ${{ steps.metadata.outputs.outer }}
+      outer_bytes: ${{ steps.metadata.outputs.outer_bytes }}
+      product: ${{ steps.metadata.outputs.product }}
+      tool: ${{ steps.metadata.outputs.tool }}
+      guide: ${{ steps.metadata.outputs.guide }}
+    steps:
+      - name: Fetch the exact detached 094 source for metadata production
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_REF" == 'refs/heads/work/w14-current-kit-first-selected-verdict-094' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          unset GH_TOKEN GITHUB_TOKEN GIT_DIR GIT_WORK_TREE
+          test -z "$(ls -A -- "$GITHUB_WORKSPACE")"
+          base="$RUNNER_TEMP/df094"
+          src="$base/source"
+          mkdir -- "$base"
+          mkdir -- "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$src" rev-parse --abbrev-ref HEAD)" = HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Produce fixed kit metadata only
+        id: metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          base="$RUNNER_TEMP/df094"
+          mkdir -- "$base/production"
+          trap 'rm -rf -- "$base"' EXIT
+          env -u PYTHONPATH -u PYTHONHOME python -E -B -S "$base/source/tools/check_personal_cloud_kit_094.py" --out "$base/production" > "$base/metadata.json"
+          python -I -B -S - "$base/metadata.json" <<'PY'
+          import json, os, re, sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              o = json.load(stream)
+          assert set(o) == {"outer_sha256", "outer_bytes", "candidate_commit", "kit_source_commit", "guide_sha256"}
+          assert o["kit_source_commit"] == os.environ["GITHUB_SHA"]
+          assert o["candidate_commit"] == "1a109aea00d607fe49f98037220326a06335f579"
+          assert all(re.fullmatch(r"[0-9a-f]{64}", o[k]) for k in ("outer_sha256", "guide_sha256"))
+          assert type(o["outer_bytes"]) is int and 0 < o["outer_bytes"] < 1572864
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              print("outer=" + o["outer_sha256"], "outer_bytes=" + str(o["outer_bytes"]),
+                    "product=" + o["candidate_commit"], "tool=" + o["kit_source_commit"],
+                    "guide=" + o["guide_sha256"], sep="\n", file=stream)
+          print(json.dumps(dict(o, status="W14_094_OUT_OF_BAND_METADATA_ONLY"), sort_keys=True))
+          PY
+
+  native:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event_name == 'push' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/work/w14-current-kit-first-selected-verdict-094'
+    needs: metadata
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 16
+    env:
+      DF_O_OUTER: ${{ needs.metadata.outputs.outer }}
+      DF_O_BYTES: ${{ needs.metadata.outputs.outer_bytes }}
+      DF_O_P: ${{ needs.metadata.outputs.product }}
+      DF_O_T: ${{ needs.metadata.outputs.tool }}
+      DF_O_GUIDE: ${{ needs.metadata.outputs.guide }}
+    steps:
+      - name: Fetch the exact detached 094 source independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_REPOSITORY" == 'eleancorleone-png/DistillFlow' && "$GITHUB_EVENT_NAME" == 'push' ]]
+          [[ "$GITHUB_REF" == 'refs/heads/work/w14-current-kit-first-selected-verdict-094' ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          unset GH_TOKEN GITHUB_TOKEN GIT_DIR GIT_WORK_TREE
+          test -z "$(ls -A -- "$GITHUB_WORKSPACE")"
+          base="$RUNNER_TEMP/df094"
+          src="$base/source"
+          mkdir -- "$base"
+          mkdir -- "$src"
+          git -C "$src" init --quiet
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" config remote.origin.promisor true
+          git -C "$src" config remote.origin.partialclonefilter blob:none
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          GIT_TERMINAL_PROMPT=0 git -C "$src" -c credential.helper= -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$src" rev-parse --abbrev-ref HEAD)" = HEAD
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Independently rebuild exact kit and isolate the staged inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DF_O_T" == "$GITHUB_SHA" && "$DF_O_P" == '1a109aea00d607fe49f98037220326a06335f579' ]]
+          [[ "$DF_O_OUTER" =~ ^[0-9a-f]{64}$ && "$DF_O_GUIDE" =~ ^[0-9a-f]{64}$ && "$DF_O_BYTES" =~ ^[1-9][0-9]{0,6}$ ]]
+          base="$RUNNER_TEMP/df094"
+          mkdir -- "$base/production" "$base/recipient"
+          env -u DF_O_OUTER -u DF_O_BYTES -u DF_O_P -u DF_O_T -u DF_O_GUIDE -u PYTHONPATH -u PYTHONHOME \
+            python -E -B -S "$base/source/tools/check_personal_cloud_kit_094.py" --out "$base/production" > "$base/local.json"
+          python -I -B -S - "$base/local.json" <<'PY'
+          import json, os, sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              result = json.load(stream)
+          env = os.environ
+          expected = {"outer_sha256": env["DF_O_OUTER"], "outer_bytes": int(env["DF_O_BYTES"]),
+                      "candidate_commit": env["DF_O_P"], "kit_source_commit": env["DF_O_T"],
+                      "guide_sha256": env["DF_O_GUIDE"]}
+          assert result == expected, "LOCAL_REBUILD_MISMATCHED_OUT_OF_BAND_O"
+          print(json.dumps(dict(expected, status="W14_094_LOCAL_REBUILD_MATCHED_O"), sort_keys=True))
+          PY
+          name=distillflow-0.79.0-kit.zip
+          [[ -f "$base/source/tools/bundle_installer.py" && -f "$base/production/$name" ]]
+          mv -- "$base/production/$name" "$base/recipient/$name"
+          cp -- "$base/source/tools/check_personal_cloud_current_kit_094.py" "$base/recipient/"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            cp -- "$base/source/tools/check_personal_cloud_current_kit_094.ps1" "$base/"
+          fi
+          rm -- "$base/local.json"
+          rmdir -- "$base/production"
+          rm -rf -- "$base/source"
+          [[ ! -e "$base/source" && ! -L "$base/source" && ! -e "$base/production" && ! -L "$base/production" ]]
+          test -z "$(ls -A -- "$GITHUB_WORKSPACE")"
+      - name: Windows ordinary-user source-free consumer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = Join-Path $env:RUNNER_TEMP 'df094'
+          $python = (& python -I -B -S -c 'import sys; print(sys.executable)').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_PATH' }
+          & (Join-Path $base 'check_personal_cloud_current_kit_094.ps1') -PythonExe $python
+      - name: Linux non-root source-free consumer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          base="$RUNNER_TEMP/df094"
+          recipient="$base/recipient"
+          staged="$recipient/distillflow-0.79.0-kit.zip"
+          scratch="$base/scratch"
+          trap 'rm -rf -- "$base"' EXIT
+          mkdir -m 700 -- "$scratch"
+          py=$(python -I -B -S -c 'import sys; print(sys.executable)')
+          native=$(sha256sum < "$staged")
+          [[ ${native%% *} == "$DF_O_OUTER" && "$(stat -c%s -- "$staged")" == "$DF_O_BYTES" ]]
+          cd "$scratch"
+          if ! report=$(env -i PATH=/usr/bin:/bin HOME="$scratch" TMPDIR="$scratch" "$py" -I -B -S \
+            "$recipient/check_personal_cloud_current_kit_094.py" --kit "$staged" --python "$py" --workdir "$scratch" \
+            --outer-sha256 "$DF_O_OUTER" --guide-sha256 "$DF_O_GUIDE" --kit-source-commit "$DF_O_T" \
+            --absent-anchor "$base/source" --absent-anchor "$base/production" \
+            --absent-probe "$base/source/tools/bundle_installer.py" --absent-probe "$base/production/distillflow-0.79.0-kit.zip" 2>&1); then
+            if [[ "$report" =~ ^W14_094_KIT_SELECTED_VERDICT_HOLD:[A-Z0-9_]{1,64}$ ]]; then printf '%s\n' "$report"; fi
+            echo 'W14_094_LINUX_CONSUMER_HOLD'
+            exit 2
+          fi
+          pattern='^W14_094_KIT_SELECTED_VERDICT_PASS \{[A-Za-z0-9_",:{}.-]+\}$'
+          [[ ${#report} -le 4096 && "$report" =~ $pattern ]]
+          printf '%s\n' "$report"
