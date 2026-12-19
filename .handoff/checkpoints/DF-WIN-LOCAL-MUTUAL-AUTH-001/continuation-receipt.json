@@ -1,0 +1,14 @@
+{
+  "task_id": "DF-WIN-LOCAL-MUTUAL-AUTH-001",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_OWNER_SCOPE_APPROVED",
+  "scope": "One Windows hosted identity-only proof with at most one temporary standard account. No product or actual project access.",
+  "max_ci_jobs": 1,
+  "max_ci_runs": 1,
+  "formal_acceptance_delta": 0,
+  "primary_docs": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcbindingsetauthinfoexw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/ns-rpcdce-rpc_security_qos_v3_w",
+    "https://learn.microsoft.com/en-us/windows/win32/api/rpcasync/nf-rpcasync-rpcgetauthorizationcontextforclient"
+  ]
+}

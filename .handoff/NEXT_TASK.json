@@ -395,7 +395,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
+    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "product_branch": "work/w12-installed-offline-draft-review-105",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/execution-prompt.md",
+    "scope": "Windows installed user-selected previously retained task-only draft with independent exact byte pin; existing pairing/offline visual W06 review only. No fake reference, writes, execution, sending, recovered authority or real data.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -409,7 +418,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
+    "status": "INDEPENDENTLY_REVIEWED_EXISTING_SCOPE_CLOUD_CANDIDATE",
+    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "product_branch": "work/w12-installed-offline-draft-review-105",
+    "execution_prompt": "checkpoints/DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105/execution-prompt.md",
+    "scope": "Windows installed user-selected previously retained task-only draft with independent exact byte pin; existing pairing/offline visual W06 review only. No fake reference, writes, execution, sending, recovered authority or real data.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "status": "V1_CLOUD_REUSE_W08_W09_W11_SCOPED_SYNTHETIC_VERIFIED",
