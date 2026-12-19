@@ -1,0 +1,108 @@
+{
+  "task_id": "DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106",
+  "status": "PASS_INSTALLED_PERSONAL_DRAFT_WORKSPACE_BOUNDED",
+  "product_commit": "b9e4a91ab3e69c4752c3de26b419f810738b4eef",
+  "product_branch": "work/v1-ordinary-local-draft-workspace-106",
+  "source_base": "79b74c964e3cedfca12cecbbcefd29b1ade5380f",
+  "cloud_packaged_candidate_version": "0.84.0",
+  "cloud_packaged_candidate_sha256": "da2bb9faec774afa60ff74877bc315c2f72d1eecb27e0208b00dd35d21fea52a",
+  "scope": "Hosted Windows ordinary-user source-free install: two explicitly chosen private offline workspaces, exact individually pinned pre-existing UNSENT capsules, no-replace save, and fresh local-only reopen without external pin after both sources and capsules moved. Hosted Linux Windows-only refusal.",
+  "receipt": "checkpoints/DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "reviewed_C": {
+    "commit": "55139becfc34dfc4d9aae60f1e3ff165487523ce",
+    "prompt": "checkpoints/DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106/execution-prompt.md"
+  },
+  "source_tree": "b4ff60692f1e8f3a18f386412cccd71826165bfa",
+  "external_installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "blobs": {
+    ".github/workflows/v1-cloud-integration.yml": "415fda49721e696fb1ba520acaf7a7cb24820925",
+    "distillflow/personal_draft_workspace.py": "083a7748864d20f13c3d79a335d3110984198d59",
+    "preview/QUICKSTART.md": "78d2498f97e04c373aaefc33ff06bcf38d185c41",
+    "preview/launch.py": "dbd261b00f1343e3a4f6a46efc8cf14b68c529bc",
+    "tools/build_personal_cloud_bundle.py": "c6969ff1ad2cbd36d03e61ce4eeb33f6e579c5a7",
+    "tools/check_installed_personal_draft_workspace_106.ps1": "edc2582270cb1a771e1dfcb01f4ac5278499a375",
+    "tools/check_installed_personal_draft_workspace_106.py": "3969d38ae7293d5ddf5692e37145a5f6c2bcbabc"
+  },
+  "ci": {
+    "run_id": 50479678521,
+    "windows": {
+      "job_id": 155758795268,
+      "passed": 738,
+      "platform_skips": 0,
+      "native": {
+        "authorized_save_no_overwrite": true,
+        "bundle_sha256": "da2bb9faec774afa60ff74877bc315c2f72d1eecb27e0208b00dd35d21fea52a",
+        "copied_and_corrupted_envelopes_denied": true,
+        "distinct_projects": 2,
+        "drafts_exact_058_and_091": 2,
+        "exact_wire_framings": [
+          "CRLF",
+          "LF"
+        ],
+        "external_capsule_paths_absent": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "fresh_no_pin_reopens": 2,
+        "full_capsule_pins": 2,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "local_consistency_only": true,
+        "no_read_on_decline_audited": true,
+        "observed_eligible_writes_only": true,
+        "ordinary": true,
+        "original_paths_absent": true,
+        "reserved_and_managed_capsules_denied_before_read": true,
+        "source_free": true,
+        "status": "DF106_INSTALLED_PERSONAL_DRAFT_WORKSPACE_PASS",
+        "unsafe_leaf_acl_denied_before_read": true,
+        "wrong_owner_and_unsafe_root_denied": true,
+        "wrong_project_before_read_audited": true
+      }
+    },
+    "linux": {
+      "job_id": 155758795556,
+      "passed": 577,
+      "platform_skips": 161,
+      "native": {
+        "bundle_sha256": "da2bb9faec774afa60ff74877bc315c2f72d1eecb27e0208b00dd35d21fea52a",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF106_LINUX_REFUSAL_PASS"
+      }
+    },
+    "unused_separate_jobs": [
+      "windows-package",
+      "linux-package",
+      "linux-result-read"
+    ],
+    "native_steps_in_regression_jobs": true
+  },
+  "history": [
+    {
+      "candidate": "e27fb68649d3c50df036d446312f2df699792ab3",
+      "run_id": 50479199576,
+      "result": "PASS_SUPERSEDED_GENERATED_SOURCE_NOT_EXACT_SELECTED_INGRESS"
+    },
+    {
+      "candidate": "42fcf8b759a6add8d40d52ac9328ea80142a4e1b",
+      "run_id": 50479468047,
+      "result": "WINDOWS_WITNESS_FAILED",
+      "failure": "TWO_SEPARATE_EXPLICIT_SAVES:DRAFT_PRODUCT_SUCCESS:EXIT_2:0",
+      "source_analysis": "Reserved fixture shared positive-selection parent, which makes the current product reject the selection. Failure log did not observe stage/draft state or exact effect.",
+      "retry": "No prior-workspace replay; fresh synthetic Runner; corrected fixture only, unchanged product."
+    }
+  ],
+  "limitations": [
+    "No hostile same-account ACL race or concurrent-write, crash, or disk-fault native guarantee.",
+    "No independent origin, protected authority, live model, production, product release, owner machine or formal acceptance claim."
+  ]
+}

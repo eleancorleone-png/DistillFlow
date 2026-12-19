@@ -1,0 +1,32 @@
+{
+  "task_id": "DF6-V1-ORDINARY-LOCAL-DRAFT-WORKSPACE-106",
+  "candidate_commit": "b9e4a91ab3e69c4752c3de26b419f810738b4eef",
+  "disposition": "PASS_INSTALLED_PERSONAL_DRAFT_WORKSPACE_BOUNDED",
+  "decision": "CONTINUE",
+  "clause_B_triggered": false,
+  "formal_W07_acceptance_delta": 0,
+  "formal_stage_7_acceptance_delta": 0,
+  "clause_A_scores_in_governing_order": [
+    9,
+    10,
+    7,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "independent_cold_review": {
+    "initial": "Found generated capsule substituted for exact pre-existing input, and root ACL alone could not prove child protection.",
+    "corrective": "Verified explicit independently pinned exact-byte ingress and separate native leaf protection; identified three missing installed witness claims and requested exact native controls.",
+    "terminal": "Independently re-read candidate delta and raw Windows/Linux job logs. Final change only fixed positive/negative fixture isolation. No source gaps requiring stop within bounded scope."
+  },
+  "reviewed_run": 50479678521,
+  "windows_job": 155758795268,
+  "linux_job": 155758795556,
+  "efficiency_note": "Two corrective loops: real source contract gap and avoidable misplaced negative fixture. Do not count older generated-source variant or failed witness as final proof.",
+  "limits": [
+    "No hostile same-account ACL race or concurrent-write, crash, or disk-fault native guarantee.",
+    "No independent origin, protected authority, live model, production, product release, owner machine or formal acceptance claim."
+  ]
+}
