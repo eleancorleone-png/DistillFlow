@@ -1223,7 +1223,7 @@
   },
   "active_cloud_product_engineering": {
     "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "NATIVE_PROCESS_GATE_VERIFIED_NO_EFFECT",
+    "status": "B_IMPLEMENTATION_ONLY_PRE_EFFECT_REVIEW_HOLD",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
     "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
@@ -1233,7 +1233,8 @@
     "automatic_transition": false,
     "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
     "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "HOLD_PENDING_INDEPENDENT_C_AND_PRE_RUN_REVIEW"
+    "first_effect": "HOLD_UNTIL_INDEPENDENT_EXACT_CANDIDATE_APPROVAL",
+    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md"
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1257,7 +1258,7 @@
   },
   "next_reviewed_action": {
     "task_id": "DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP",
-    "status": "NATIVE_PROCESS_GATE_VERIFIED_NO_EFFECT",
+    "status": "B_IMPLEMENTATION_ONLY_PRE_EFFECT_REVIEW_HOLD",
     "product_base": "e481016591d6f117c36dc9bff7c62b549315a2e2",
     "pilot_base": "8c16fe5ef7ba33f6c974ffe4cc911bd4d1cdcc9d",
     "tool_branch": "work/w12-ci090-process-bound-explicit-result-keep",
@@ -1267,7 +1268,8 @@
     "automatic_transition": false,
     "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
     "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "HOLD_PENDING_INDEPENDENT_C_AND_PRE_RUN_REVIEW"
+    "first_effect": "HOLD_UNTIL_INDEPENDENT_EXACT_CANDIDATE_APPROVAL",
+    "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md"
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
