@@ -1,0 +1,218 @@
+{
+  "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112",
+  "status": "PASS_FIXED_OFFLINE_DELIVERY_KIT_BOUNDED",
+  "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "product_branch": "work/w11-keep-current-local-verify-result-111",
+  "source_base": "35c06c4c216275ee361b4afc36427e2625b220cb",
+  "delivery_tooling_commit": "f8dcce52892c8b0f5e24c03154c6581b21170f19",
+  "delivery_tooling_branch": "work/w14-fixed-offline-delivery-kit-112",
+  "cloud_packaged_candidate_version": "0.89.0",
+  "cloud_packaged_candidate_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+  "offline_kit_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+  "offline_kit_distributed": false,
+  "scope": "Two hosted platforms independently reconstruct and consume byte-identical four-member outer kits. Ordinary Windows follows guide-mapped installed create, real local evaluate/keep, and exact fresh reopen; non-root Linux proves install/doctor and Windows feature refusal. No runtime change or distribution.",
+  "receipt": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "execution_prompt_commit": "4755c5f4f2aea07239cdb47d0e802860a4b13c64",
+  "source_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+  "delivery_tooling_tree": "a472431db58500abf7d70405338c1b6ea61e530d",
+  "delivery_tooling_changes": [
+    {
+      "filename": ".github/workflows/v1-cloud-integration.yml",
+      "sha": "d1aac0d4ac662e887c9e255d1e533a8f81d95b8d",
+      "status": "modified"
+    },
+    {
+      "filename": "tools/OFFLINE_INSTALL_KIT.md",
+      "sha": "77e77bd6413e2039ac750a334ec30ddc735b4489",
+      "status": "modified"
+    },
+    {
+      "filename": "tools/check_fixed_offline_delivery_kit_112.ps1",
+      "sha": "4dee5e58146a22cea11c1159575957411ab2822a",
+      "status": "added"
+    },
+    {
+      "filename": "tools/check_fixed_offline_delivery_kit_112.py",
+      "sha": "7ca34fcf6b6941f449beb6ffa8beb4c3a80050cc",
+      "status": "added"
+    }
+  ],
+  "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+  "outer_bytes": 1279300,
+  "kit_members": 4,
+  "identical_bytes": true,
+  "same_physical_copy": false,
+  "published": false,
+  "run": {
+    "id": 50539963778,
+    "head_sha": "f8dcce52892c8b0f5e24c03154c6581b21170f19",
+    "conclusion": "success",
+    "created_at": "2026-12-19T21:08:46Z",
+    "updated_at": "2026-12-19T21:09:52Z",
+    "run_attempt": 1,
+    "jobs": [
+      {
+        "id": 155945339755,
+        "name": "regression (ubuntu-24.04)",
+        "conclusion": "success",
+        "witness_steps": [
+          [
+            "Exact inherited and integrated Python regression (Linux)",
+            "success"
+          ],
+          [
+            "Exact inherited and integrated Python regression (Windows)",
+            "skipped"
+          ],
+          [
+            "Windows fixed offline delivery kit witness 112",
+            "skipped"
+          ],
+          [
+            "Linux fixed offline delivery kit witness 112",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 155945340089,
+        "name": "regression (windows-2022)",
+        "conclusion": "success",
+        "witness_steps": [
+          [
+            "Exact inherited and integrated Python regression (Linux)",
+            "skipped"
+          ],
+          [
+            "Exact inherited and integrated Python regression (Windows)",
+            "success"
+          ],
+          [
+            "Windows fixed offline delivery kit witness 112",
+            "success"
+          ],
+          [
+            "Linux fixed offline delivery kit witness 112",
+            "skipped"
+          ]
+        ]
+      },
+      {
+        "id": 155945340849,
+        "name": "linux-package",
+        "conclusion": "skipped",
+        "witness_steps": []
+      },
+      {
+        "id": 155945341915,
+        "name": "linux-result-read",
+        "conclusion": "skipped",
+        "witness_steps": []
+      },
+      {
+        "id": 155945342009,
+        "name": "windows-package",
+        "conclusion": "skipped",
+        "witness_steps": []
+      }
+    ],
+    "windows": {
+      "producer": {
+        "bytes": 1279300,
+        "candidate_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+        "candidate_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+        "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_source_commit": "f8dcce52892c8b0f5e24c03154c6581b21170f19",
+        "outer_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+        "package_label": "distillflow-personal-cloud@0.89.0",
+        "status": "PACKED_OFFLINE_INSTALL_KIT"
+      },
+      "producer_guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+      "producer_ms": 4959,
+      "consumer": {
+        "actual_evaluations_requested": 1,
+        "actual_guide_109_and_111": true,
+        "actual_guide_install_commands": true,
+        "consumer_seconds": 3.438,
+        "damaged_tree_denied_before_product_code": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "fresh_result_after_inputs_removed": true,
+        "guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+        "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "observed_exact_product_leaves": true,
+        "ordinary": true,
+        "outer_bytes": 1279300,
+        "outer_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+        "scope": "HOSTED_SYNTHETIC_NOT_DISTRIBUTED",
+        "source_free": true,
+        "status": "DF112_FIXED_OFFLINE_KIT_WINDOWS_PASS",
+        "wrong_outer_and_inner_pins_denied": true
+      },
+      "witness_duration_ms": 19925,
+      "job_id": 155945340089,
+      "regression_passed": 738,
+      "platform_skips": 0
+    },
+    "linux": {
+      "producer": {
+        "bytes": 1279300,
+        "candidate_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+        "candidate_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+        "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_source_commit": "f8dcce52892c8b0f5e24c03154c6581b21170f19",
+        "outer_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+        "package_label": "distillflow-personal-cloud@0.89.0",
+        "status": "PACKED_OFFLINE_INSTALL_KIT"
+      },
+      "producer_guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+      "producer_ms": 530,
+      "consumer": {
+        "actual_guide_install_commands": true,
+        "consumer_seconds": 0.64,
+        "damaged_tree_denied_before_product_code": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+        "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "ordinary": true,
+        "outer_bytes": 1279300,
+        "outer_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+        "scope": "HOSTED_SYNTHETIC_NOT_DISTRIBUTED",
+        "source_free": true,
+        "status": "DF112_FIXED_OFFLINE_KIT_LINUX_PASS",
+        "windows_flow_run": false,
+        "windows_guided_refusal": true,
+        "wrong_outer_and_inner_pins_denied": true
+      },
+      "witness_duration_ms": 693,
+      "job_id": 155945339755,
+      "regression_passed": 577,
+      "platform_skips": 161
+    }
+  },
+  "static_failures_resolved": [
+    "Initial draft used unsupported Literal: role and assumed old/native PowerShell quoting; replaced before first hosted run. Staging hashes and return checks strengthened."
+  ],
+  "failed_hosted_attempts": [],
+  "limitations": [
+    "Independent same-byte constructions, not same physical copy or external delivery/custody.",
+    "Automation ran mapped literal commands and synthetic confirmations; it did not run whole pasted shell blocks or observe a human using the guide.",
+    "Source-free claims bounded to inaccessible checkout on Windows and removed checkout on Linux in the fixture, not OS-wide isolation.",
+    "No qualified independent real sender or evidence custody, no upload, distribution, publish, real data, real model, original machine, or formal acceptance."
+  ],
+  "independent_review": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-112/independent-review.json"
+}
