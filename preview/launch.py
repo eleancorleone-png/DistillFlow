@@ -104,6 +104,8 @@ def verify_source():
     if action == "task-bound-verdict-readback":
         modules.update(("distillflow/selected_integer_review.py", "distillflow/selected_task_intent.py",
                         "distillflow/pure_integer_data.py", task_result))
+    if action == "synthetic-project-verdict-readback":
+        modules.add("distillflow/synthetic_project_verdict_client.py")
     if action == "fixture-occurrence-review":
         modules.add("distillflow/fixture_occurrence_review.py")
     if action == "workspace" and sys.argv[3:4] == ["--preview-task"]:
@@ -139,11 +141,12 @@ def verify_source():
         if git_hash.hexdigest() != pins[name]:
             raise ValueError("source content changed")
         remaining -= len(data)
+    return record["candidate_commit"]
 
 try:
-    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback") + fixture_actions:
+    if action not in ("preview", "prepare", "select-preview", "rt-review", "doctor", "handoff-review", "task-result-review", "proposal-scope-review", "proposal-review-copy", "proposal-review-copy-verify", "workspace", "first-task", "handoff-restore-preview", "handoff-restage", "task-reference-prepare", "handoff-continue-prepare", "task-intent-prepare", "task-intent-review", "integer-data-review", "fixture-occurrence-review", "task-bound-verdict-readback", "synthetic-project-verdict-readback") + fixture_actions:
         raise ValueError("unknown offline action")
-    verify_source()
+    verified_candidate_commit = verify_source()
     if bound_integer or mismatch_verdict or action == "task-bound-verdict-readback":
         import os
         if os.name == "nt":
@@ -156,6 +159,14 @@ try:
                 raise ValueError("ordinary Windows token required")
         elif not sys.platform.startswith("linux") or os.geteuid() == 0:
             raise ValueError("non-root Linux runtime required")
+    if action == "synthetic-project-verdict-readback":
+        helper_spec = spec_from_file_location("_df_synthetic_project_read_verified", root / launcher)
+        if helper_spec is None or helper_spec.loader is None:
+            raise ValueError("launcher location")
+        helper = module_from_spec(helper_spec)
+        helper_spec.loader.exec_module(helper)
+        if not helper._ordinary_windows_token():
+            raise ValueError("ordinary Windows token required")
     if action == "workspace" and sys.argv[3:4] in (["--preview-task"], ["--review-task-bound-integer-proposal"]):
         helper_spec = spec_from_file_location("_df_workspace_token_verified", root / launcher)
         if helper_spec is None or helper_spec.loader is None:
@@ -182,6 +193,8 @@ except (OSError, ValueError, TypeError, AttributeError):
         print('{"status":"HOLD","origin":"UNVERIFIED","pin_provenance":"NOT_VERIFIED",'
               '"physical_tokens":null,"authority_proven":false,"execution_authorized":false,'
               '"retry_authorized":false,"release_authorized":false,"formal_acceptance":false}', file=sys.stderr)
+    elif action == "synthetic-project-verdict-readback":
+        print("SYNTHETIC_PROJECT_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
     elif action == "task-bound-verdict-readback":
         print("TASK_BOUND_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
     elif action == "integer-data-review":
@@ -266,6 +279,10 @@ elif action == "task-intent-review":
 elif action in ("integer-data-review", "task-bound-verdict-readback"):
     from distillflow import selected_integer_review as selected
     expected = "distillflow/selected_integer_review.py"
+    args = sys.argv[3:]
+elif action == "synthetic-project-verdict-readback":
+    from distillflow import synthetic_project_verdict_client as selected
+    expected = "distillflow/synthetic_project_verdict_client.py"
     args = sys.argv[3:]
 elif action == "task-reference-prepare":
     from distillflow import workspace_research as selected
@@ -374,6 +391,8 @@ if action == "fixture-resume-recovery":
     raise SystemExit(selected.resume_main(args[1:], installed_root=root))
 if action == "task-bound-verdict-readback":
     raise SystemExit(selected.main_readback(args, installed_root=root))
+if action == "synthetic-project-verdict-readback":
+    raise SystemExit(selected.main(args, candidate_commit=verified_candidate_commit))
 if action == "proposal-review-copy-verify":
     raise SystemExit(selected.verify_main(args, installed_root=root))
 if action == "task-intent-prepare" and args == ["--stdin"]:
@@ -1033,6 +1052,25 @@ def _task_bound_verdict_readback_launch(raw):
         return 2
 
 
+def _synthetic_project_verdict_readback_launch(raw):
+    try:
+        if (len(raw) != 8 or raw[1::2] != ["--project-id", "--occurrence-id",
+                                           "--expected-envelope-sha256", "--stdin"]
+                or raw[2] != "synthetic-project"
+                or not all(re.fullmatch("[0-9a-f]{64}", v) for v in (raw[4], raw[6]))
+                or os.name != "nt" or sys.version_info < (3, 11)
+                or not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)):
+            raise ValueError("synthetic project controlled read arguments")
+        root = Path(__file__).resolve().parent.parent
+        env = {key: value for key, value in os.environ.items() if key.upper() in _RUNTIME_ENV}
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-S", "-c", _BOOTSTRAP, str(root), *raw],
+            cwd=root, stdin=None, stdout=None, env=env, check=False, timeout=30).returncode
+    except (OSError, ValueError, TypeError, subprocess.TimeoutExpired, KeyboardInterrupt):
+        print("SYNTHETIC_PROJECT_VERDICT_READBACK_UNAVAILABLE", file=sys.stderr)
+        return 2
+
+
 def _fixture_occurrence_launch(raw):
     try:
         if (len(raw) != 5 or set(raw[1::2]) != {"--bundle-dir", "--pins"}
@@ -1209,6 +1247,8 @@ def main(argv=None):
         return _task_intent_review_launch(raw)
     if raw[:1] == ["task-bound-verdict-readback"] and raw[1:] != ["--help"]:
         return _task_bound_verdict_readback_launch(raw)
+    if raw[:1] == ["synthetic-project-verdict-readback"] and raw[1:] != ["--help"]:
+        return _synthetic_project_verdict_readback_launch(raw)
     if raw[:1] == ["fixture-occurrence-review"]:
         return _fixture_occurrence_launch(raw)
     if raw[:1] == ["handoff-restage"]:
@@ -1345,6 +1385,12 @@ def main(argv=None):
                               help="read one independently pinned retained 078 verdict offline")
     verdict.add_argument("--file", required=True, type=_absolute_path)
     verdict.add_argument("--expected-sha256", required=True, type=_pin)
+    associated = verbs.add_parser("synthetic-project-verdict-readback", allow_abbrev=False,
+                                  help="read one pinned synthetic project association via controlled pipes")
+    associated.add_argument("--project-id", required=True, choices=("synthetic-project",))
+    associated.add_argument("--occurrence-id", required=True, type=_pin)
+    associated.add_argument("--expected-envelope-sha256", required=True, type=_pin)
+    associated.add_argument("--stdin", action="store_true", required=True)
     verbs.add_parser("fixture-occurrence-review", allow_abbrev=False,
                      help="review one specified public fixture occurrence bundle offline")
     continuation = verbs.add_parser("handoff-continue-prepare", allow_abbrev=False,

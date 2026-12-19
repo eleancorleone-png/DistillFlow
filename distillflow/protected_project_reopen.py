@@ -7,12 +7,14 @@ Neither a request body nor an on-disk project can authenticate a caller.
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
+import json
 import os
 from pathlib import Path
 import re
 import secrets
 import sqlite3
 import stat
+from subprocess import CompletedProcess
 import tempfile
 from threading import RLock
 from time import monotonic
@@ -312,6 +314,14 @@ class SyntheticProjectBroker:
         # 098 has no cold-rebind path.
         pass
 
+    def _cas_command(self, expected):
+        proposal = Command("1", f"synthetic-observation-{expected+1}",
+                           self._session.principal_id, self.project_id, str(expected),
+                           "put_record", {"category": "configuration",
+                           "id": f"observation-{expected+1}",
+                           "body": {"synthetic_revision": expected + 1}})
+        return proposal
+
     def _effect(self, op, *, expected=None, fault=False):
         # Persistent unresolved marker goes down BEFORE the first possible
         # writable SQLite action, including a PRAGMA during a normal W02 open.
@@ -329,12 +339,7 @@ class SyntheticProjectBroker:
                 if op == "create":
                     db.create_project(self._session)
                 elif op == "cas":
-                    proposal = Command("1", f"synthetic-observation-{expected+1}",
-                                       self._session.principal_id, self.project_id, str(expected),
-                                       "put_record", {"category": "configuration",
-                                       "id": f"observation-{expected+1}",
-                                       "body": {"synthetic_revision": expected + 1}})
-                    applied = db.submit(self._session, proposal)
+                    applied = db.submit(self._session, self._cas_command(expected))
                     _require(applied["revision"] == expected + 1, "UNKNOWN")
                 live_revision = db.revision(self._session)
                 current = dict(project=self.project_id, lineage=db.lineage,
@@ -609,3 +614,183 @@ class CleanShutdownProjectBroker(SyntheticProjectBroker):
                 self._blocked = True
                 return _hold("UNKNOWN")
             return {"status": "CLEAN_SHUTDOWN", "revision": self._sealed["revision"]}
+
+
+_PROJECT_VERDICT_SCHEMA = "SYNTHETIC-PROJECT-VERDICT/1"
+_PROJECT_VERDICT_RECORD = "installed-verdict-100"
+_SOURCE_COMMIT = re.compile(r"[0-9a-f]{40}")
+_VERDICT_EXIT = {"CANDIDATE_MATCHED": 0, "CANDIDATE_MISMATCH": 3}
+
+
+@dataclass(frozen=True)
+class _VerdictApproval:
+    peer: VerifiedPeer
+    lease: str
+    serial: int
+    acl_revision: int
+    binding: str
+    occurrence: str
+    expires: float
+
+
+class InstalledVerdictProjectBroker(CleanShutdownProjectBroker):
+    """Trusted coordinator only: one installed offline result per fixture project.
+
+    The callback is the trusted process observer configured on the protected
+    side. It must invoke the verified fixed installation for this occurrence
+    under the known ordinary SID, with independently pinned inputs. Never wire
+    it to a client-submitted result or treat this protocol as OS attestation.
+    """
+
+    def __init__(self, root, *, broker_sid, candidate_sid, source_commit,
+                 observe_installed=None, project_id=_PROJECT):
+        _require(_valid(_SOURCE_COMMIT, source_commit)
+                 and (observe_installed is None or callable(observe_installed)), "SCOPE_DENIED")
+        super().__init__(root, broker_sid=broker_sid,
+                         candidate_sid=candidate_sid, project_id=project_id)
+        self._source_commit = source_commit
+        self._observe_installed = observe_installed
+        self._verdict_approvals = {}
+        self._verdict_record = None
+
+    def handle(self, peer, request, *, fault_after_commit=False):
+        # Neither the generic fixture CAS nor a caller-supplied verification
+        # record is reachable on this opted-in installed-project trial.
+        if type(request) is dict and request.get("op") == "cas":
+            return _hold("INVALID_REQUEST")
+        return super().handle(peer, request, fault_after_commit=fault_after_commit)
+
+    def _verdict_access(self, peer, project_id, lease, *, write=False):
+        self._guard_writer()
+        problem = self._peer_reason(peer)
+        _require(not problem, problem)
+        _require(type(project_id) is str and project_id == self.project_id, "SCOPE_DENIED")
+        _require(not self._blocked and not self._awaiting_rebind, "UNKNOWN")
+        _require(_valid(_TOKEN, lease) and self._lease == (peer, lease), "LEASE_DENIED")
+        self._authority.require(self._session, "write" if write else "read")
+        self._current_head()
+        self._seal(known=self._sealed)
+        return self._sealed["revision"]
+
+    def approve_verdict(self, peer, *, project_id, lease, expected_binding_sha256):
+        """Explicit trusted approval; inputs are not read from candidate JSON."""
+        with self._lock:
+            revision = self._verdict_access(peer, project_id, lease, write=True)
+            _require(revision == 0 and self._observe_installed is not None
+                     and _valid(_TOKEN, expected_binding_sha256), "APPROVAL_DENIED")
+            now = monotonic()
+            self._verdict_approvals = {
+                key: value for key, value in self._verdict_approvals.items()
+                if value.expires > now and value.serial == self._serial
+            }
+            _require(not self._verdict_approvals, "APPROVAL_DENIED")
+            approval = secrets.token_hex(32)
+            self._verdict_approvals[approval] = _VerdictApproval(
+                peer, lease, self._serial, self._authority.acl_revision,
+                expected_binding_sha256, secrets.token_hex(32), now + 60)
+            return approval
+
+    def _cas_command(self, expected):
+        _require(expected == 0 and self._verdict_record is not None, "APPROVAL_DENIED")
+        return Command("1", _PROJECT_VERDICT_RECORD, self._session.principal_id,
+                       self.project_id, str(expected), "put_record", {
+                           "category": "history", "id": _PROJECT_VERDICT_RECORD,
+                           "body": self._verdict_record})
+
+    def associate_verdict(self, peer, *, project_id, lease, approval, fault_after_commit=False):
+        """Observe an authorized installed process; no caller supplies a result."""
+        with self._lock:
+            try:
+                revision = self._verdict_access(peer, project_id, lease, write=True)
+                _require(revision == 0 and type(fault_after_commit) is bool,
+                         "APPROVAL_DENIED")
+                grant = self._verdict_approvals.get(approval) if _valid(_TOKEN, approval) else None
+                _require(grant is not None and grant.peer == peer and grant.lease == lease
+                         and grant.serial == self._serial
+                         and grant.acl_revision == self._authority.acl_revision
+                         and grant.expires > monotonic(), "APPROVAL_DENIED")
+            except StateError as error:
+                return _hold(str(error))
+            except (OSError, sqlite3.Error):
+                return _hold("STORE_MISMATCH")
+            del self._verdict_approvals[approval]
+            try:
+                from .selected_integer_review import _MAX_RESULT, _validate_bound_verdict_bytes
+                observed = self._observe_installed(grant.occurrence, grant.binding)
+                _require(type(observed) is CompletedProcess and type(observed.stdout) is bytes
+                         and 0 < len(observed.stdout) <= _MAX_RESULT
+                         and type(observed.stderr) is bytes and observed.stderr == b""
+                         and type(observed.returncode) is int, "VERDICT_UNAVAILABLE")
+                row, verdict = _validate_bound_verdict_bytes(observed.stdout)
+                _require(row["binding_sha256"] == grant.binding
+                         and _VERDICT_EXIT[verdict] == observed.returncode,
+                         "VERDICT_UNAVAILABLE")
+            except Exception:
+                # Read-only process observation cannot supply a persistent
+                # effect. This consumed approval is never automatically replayed.
+                return _hold("VERDICT_UNAVAILABLE")
+            try:
+                _require(self._verdict_access(peer, project_id, lease, write=True) == 0
+                         and grant.serial == self._serial
+                         and grant.acl_revision == self._authority.acl_revision
+                         and grant.expires > monotonic(), "APPROVAL_DENIED")
+            except StateError as error:
+                return _hold(str(error))
+            except (OSError, sqlite3.Error):
+                return _hold("STORE_MISMATCH")
+            self._verdict_record = {
+                "schema": _PROJECT_VERDICT_SCHEMA, "project_id": self.project_id,
+                "occurrence": grant.occurrence, "source_commit": self._source_commit,
+                "binding_sha256": grant.binding, "verdict_sha256": digest(observed.stdout),
+                "verdict_status": verdict,
+            }
+            try:
+                if not self._effect("cas", expected=0, fault=fault_after_commit):
+                    return _hold("UNKNOWN")
+            finally:
+                self._verdict_record = None
+            return {"status": "VERDICT_RECORDED", "revision": self._sealed["revision"]}
+
+    def read_verdict(self, peer, *, project_id, lease):
+        """Read only the fixed association from the independently pinned store."""
+        with self._lock:
+            try:
+                revision = self._verdict_access(peer, project_id, lease)
+                _require(revision == 1, "VERDICT_UNAVAILABLE")
+                with _closing_db(self.database) as db:
+                    rows = db.execute("SELECT body FROM record WHERE project=? AND "
+                                      "category='history' AND id=?",
+                                      (self.project_id, _PROJECT_VERDICT_RECORD)).fetchall()
+                _require(len(rows) == 1 and type(rows[0][0]) is bytes
+                         and 0 < len(rows[0][0]) <= 1024, "STORE_MISMATCH")
+                raw = rows[0][0]
+                record = json.loads(raw.decode("utf-8", errors="strict"))
+                _require(type(record) is dict and set(record) == {
+                    "schema", "project_id", "occurrence", "source_commit",
+                    "binding_sha256", "verdict_sha256", "verdict_status",
+                } and canonical(record) == raw and record["schema"] == _PROJECT_VERDICT_SCHEMA
+                         and record["project_id"] == project_id
+                         and record["source_commit"] == self._source_commit
+                         and all(_valid(_TOKEN, record[key]) for key in
+                                 ("occurrence", "binding_sha256", "verdict_sha256"))
+                         and type(record["verdict_status"]) is str
+                         and record["verdict_status"] in _VERDICT_EXIT, "STORE_MISMATCH")
+                _require(self._verdict_access(peer, project_id, lease) == revision, "STORE_MISMATCH")
+                return {"status": "VERDICT_ASSOCIATED", "revision": revision,
+                        "association": record}
+            except StateError as error:
+                return _hold(str(error))
+            except (OSError, sqlite3.Error, ValueError, TypeError):
+                return _hold("STORE_MISMATCH")
+
+    def revoke(self):
+        with self._lock:
+            self._verdict_approvals.clear()
+            super().revoke()
+
+    def shutdown_clean(self):
+        with self._lock:
+            receipt = super().shutdown_clean()
+            if receipt["status"] == "CLEAN_SHUTDOWN":
+                self._verdict_approvals.clear()
+            return receipt
