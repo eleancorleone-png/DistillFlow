@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION_OWNER_SCOPE_APPROVED",
+  "source_archive": "bbadc30368743ec8e2d8c48ce6b71f9e86f19480",
+  "facts": "e3e07716bc8ab3fc4580390075feb70b7dbbe3ba",
+  "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+  "branch": "work/v1-independent-foreground-project-reopen-104",
+  "scope": "Prospective alternative only: ordinary installed client initiates one project metadata reopen; prior authenticated protected role approves exact live connection and operation. No trusted launch provenance claim, deployment or new permissions.",
+  "formal_acceptance_delta": 0,
+  "reviewer_role": "independent cold review",
+  "protected_properties": [
+    "Mutual endpoint authentication before UUID",
+    "Actual foreground independent scoped decision with no implicit grant",
+    "Only original authenticated live connection receives metadata; no read before approval or replay",
+    "Fixture UI drives product surface only; no natural human deployment claim"
+  ]
+}

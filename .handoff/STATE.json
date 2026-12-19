@@ -1228,7 +1228,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
+    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_ALTERNATE_AUTHORITY_TRIAL",
+    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "product_branch": "work/v1-independent-foreground-project-reopen-104",
+    "execution_prompt": "checkpoints/DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104/execution-prompt.md",
+    "scope": "Prospective alternative only: ordinary installed client initiates one project metadata reopen; prior authenticated protected role approves exact live connection and operation. No trusted launch provenance claim, deployment or new permissions.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1249,7 +1258,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": null,
+  "next_reviewed_action": {
+    "task_id": "DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104",
+    "status": "OWNER_APPROVED_AND_INDEPENDENTLY_REVIEWED_SYNTHETIC_ALTERNATE_AUTHORITY_TRIAL",
+    "product_base": "32a17000802b0b3e5802d16fc06375c79b371cf7",
+    "product_branch": "work/v1-independent-foreground-project-reopen-104",
+    "execution_prompt": "checkpoints/DF6-V1-INDEPENDENT-FOREGROUND-PROJECT-REOPEN-104/execution-prompt.md",
+    "scope": "Prospective alternative only: ordinary installed client initiates one project metadata reopen; prior authenticated protected role approves exact live connection and operation. No trusted launch provenance claim, deployment or new permissions.",
+    "automatic_transition": false,
+    "new_runtime_authority": false
+  },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
