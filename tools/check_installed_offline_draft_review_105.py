@@ -147,30 +147,78 @@ TASK = ("Goal: Reconcile harbor sample 105 / dusk.\r\n"
         "Requirement: Keep the west card and report 17 ms.\r\n"
         "Inference: Treat the <span id=\"draft-inert-105\">cyan</span> & amber tags as notes.\r\n").encode("utf-8")
 AUDIT = """
-import os,runpy,sys
+import ast,os,runpy,subprocess,sys
+from pathlib import Path
 class UnexpectedAction(BaseException): pass
-selected = os.path.normcase(os.path.abspath(sys.argv[2]))
-check_selected = sys.argv[2] != '-'
-assert sys.argv[1].endswith('launch.py')
+launcher=Path(sys.argv[1]).resolve(strict=True)
+root=launcher.parent.parent
+selected=os.path.normcase(os.path.abspath(sys.argv[2]))
+check_selected=sys.argv[2] != '-'
+expected=int(sys.argv[3])
+raw=sys.argv[4:]
+observed=0
+allowed={'SYSTEMROOT','WINDIR','SYSTEMDRIVE','TEMP','TMP','USERPROFILE','LOCALAPPDATA'}
+env={k:v for k,v in os.environ.items() if k.upper() in allowed}
+bootstrap=None
+if expected:
+    tree=ast.parse(launcher.read_bytes())
+    values=[node.value for node in tree.body if isinstance(node, ast.Assign)
+            and any(isinstance(t,ast.Name) and t.id=='_BOOTSTRAP' for t in node.targets)]
+    if len(values)!=1 or not isinstance(values[0],ast.Constant) or type(values[0].value) is not str:
+        raise UnexpectedAction('verified installed bootstrap shape')
+    bootstrap=values[0].value
 def guard(event,args):
     if event in ('socket.bind','socket.connect','subprocess.Popen','os.system','os.exec','os.posix_spawn'):
         raise UnexpectedAction('negative branch attempted transport or process')
-    if check_selected and event == 'open' and isinstance(args[0], (str, bytes)):
-        if os.path.normcase(os.path.abspath(os.fsdecode(args[0]))) == selected:
+    if check_selected and event=='open' and isinstance(args[0],(str,bytes)):
+        if os.path.normcase(os.path.abspath(os.fsdecode(args[0])))==selected:
             raise UnexpectedAction('Linux refusal read selected capsule')
+def verified_hop(argv,**kwargs):
+    global observed
+    if (expected!=1 or observed or bootstrap is None or argv !=
+        [sys.executable,'-I','-B','-S','-c',bootstrap,str(root),*raw]
+        or kwargs != {'stdin':subprocess.DEVNULL,'env':env,'check':False}):
+        raise UnexpectedAction('unexpected bootstrap invocation')
+    observed+=1
+    prior_argv,prior_path,prior_env=sys.argv,sys.path[:],dict(os.environ)
+    try:
+        sys.argv=['-c',str(root),*raw]
+        os.environ.clear()
+        os.environ.update(env)
+        try:
+            exec(compile(bootstrap,'<verified installed bootstrap>','exec'),
+                 {'__name__':'__main__','__package__':None,'__spec__':None})
+        except SystemExit as e:
+            if type(e.code) is not int:
+                raise UnexpectedAction('unexpected bootstrap exit') from None
+            return subprocess.CompletedProcess(argv,e.code)
+        return subprocess.CompletedProcess(argv,0)
+    finally:
+        sys.argv=prior_argv
+        sys.path[:]=prior_path
+        os.environ.clear()
+        os.environ.update(prior_env)
 sys.addaudithook(guard)
-sys.argv=[sys.argv[1],*sys.argv[3:]]
-runpy.run_path(sys.argv[0],run_name='__main__')
+subprocess.run=verified_hop
+sys.argv=[str(launcher),*raw]
+try:
+    runpy.run_path(str(launcher),run_name='__main__')
+except SystemExit:
+    if observed != expected:
+        raise UnexpectedAction('missing expected bootstrap hop') from None
+    raise
+if observed != expected:
+    raise UnexpectedAction('missing expected bootstrap hop')
 """
 
 
-def no_listener(launcher,cwd,args,*,no_open=None):
+def no_listener(launcher,cwd,args,*,no_open=None,nested=False):
     def refused(proc):
         return proc.returncode == 2 and proc.stdout == b"" and proc.stderr in (
             HOLD+b"\n",HOLD+b"\r\n")
     need(refused(launch(launcher,*args,cwd=cwd)),"NATIVE_REFUSAL")
     probe = subprocess.run([sys.executable,"-I","-B","-S","-c",AUDIT,str(launcher),
-                            str(no_open) if no_open else "-",*map(str,args)],
+                            str(no_open) if no_open else "-",str(int(nested)),*map(str,args)],
                            cwd=cwd,stdin=subprocess.DEVNULL,capture_output=True,timeout=30)
     need(refused(probe),"REFUSED_BEFORE_LISTENER_OR_SPAWN")
 
@@ -272,7 +320,13 @@ def browser_check(launcher,cwd,browser_root,opts,canaries,observed,source_pin,re
                 PHASE="CLEAN_PANEL_EXIT"
                 driver.click("stop","停止")
                 ui.closed(child,url,0)
-                need(child.stdout.read(4097) == b"" and child.stderr.read(4097) == b"","NO_CONSOLE_DISCLOSURE")
+                try:
+                    line()  # same queue as readiness; never race the reader thread
+                except ui.Held as exc:
+                    need(str(exc) == "START_ENDED","NO_EXTRA_CONSOLE_STDOUT")
+                else:
+                    raise Hold("NO_EXTRA_CONSOLE_STDOUT")
+                need(child.stderr.read(4097) == b"","NO_CONSOLE_STDERR")
             finally:
                 need(ui.stop_child(child),"WORKSPACE_TREE_CLEANUP")
     except ui.Held as exc:
@@ -381,8 +435,9 @@ def exercise(a):
     ordinary=["workspace","--review-draft"]
     fixtures=capture(case)
     for arguments in (draft_opts(capsule,"0"*64),draft_opts(bad,bad_pin),
-                      draft_opts(forged,sha(forged.read_bytes())),opts+["--preview-task"]):
-        no_listener(launcher,receiver,[*ordinary,*arguments])
+                      draft_opts(forged,sha(forged.read_bytes()))):
+        no_listener(launcher,receiver,[*ordinary,*arguments],nested=(os.name=="nt"))
+    no_listener(launcher,receiver,[*ordinary,*opts,"--preview-task"])
     if os.name == "nt":
         PHASE="FIREFOX_NATIVE"
         browser_root=a.scratch/"browser-profile-105"
