@@ -1233,10 +1233,10 @@
     "automatic_transition": false,
     "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
     "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_ONLY",
+    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
     "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "f687c508f5e103ff74d6bb4906524868abf0b242",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-review.json"
+    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
+    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
   },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
@@ -1270,10 +1270,10 @@
     "automatic_transition": false,
     "gate_receipt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-a-native-receipt.json",
     "gate_candidate": "d766993dd9fce4da448ae3c38dedea55e8164811",
-    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_ONLY",
+    "first_effect": "ONE_EXACT_HOSTED_SYNTHETIC_TRIAL_STILL_UNUSED",
     "milestone_b_prompt": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-reviewed-prompt.md",
-    "effect_candidate": "f687c508f5e103ff74d6bb4906524868abf0b242",
-    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-review.json"
+    "effect_candidate": "0d77025d5047a7974dedb52f8b2a4a6138304097",
+    "effect_review": "checkpoints/DF6-W12-CI090-PROCESS-BOUND-EXPLICIT-RESULT-KEEP/milestone-b-pre-effect-control-correction.json"
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
