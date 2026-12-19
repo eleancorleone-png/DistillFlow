@@ -1,5 +1,0 @@
-exact_compile_candidate_count=1
-read_only_session_inventory_exit=0
-existing_project_named_session_count=0
-project_slot_acquired=false
-etw_started=false

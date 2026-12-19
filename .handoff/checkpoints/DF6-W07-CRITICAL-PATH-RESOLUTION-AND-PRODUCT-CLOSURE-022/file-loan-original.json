@@ -1,1 +1,0 @@
-{"accepted": false, "fixture": "ORDINARY_SYNTHETIC", "passed": ["same_object", "actual_read_grant", "assembler_seam", "cursor_unchanged", "read_write_loan_refused", "inheritable_loan_refused", "payload_unchanged"], "protective_roles_qualified": false, "runtime": "WINDOWS", "status": "PASS"}

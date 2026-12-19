@@ -1,1 +1,0 @@
-{"accepted":false,"passed":["invalid_handle","token_type_confusion","other_primary","other_object","changed_descriptor","owner_can_still_write","writable_loan","cursor_and_contents_unchanged"],"policy_positive_observed":false,"production":false,"qualified":false,"status":"passed_synthetic_only"}

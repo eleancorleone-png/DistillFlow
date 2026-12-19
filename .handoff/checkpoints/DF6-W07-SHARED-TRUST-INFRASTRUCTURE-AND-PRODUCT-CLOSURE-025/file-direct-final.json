@@ -1,1 +1,0 @@
-{"accepted":false,"authority_fixture":true,"full_restore_proven":false,"local_writer_serialization":true,"nominal_reader_veto":"test_double","real_reader_veto":true,"real_role":false,"released":false,"scope":"synthetic_only","separate_processes":true,"signed_heads":true,"status":"PASS","tests":6}

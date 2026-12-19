@@ -1,7 +1,0 @@
-# 024 固定日志和失败历史
-
-- [最终四项](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49956133387)，固定候选 `7e8f278679165718953b57aaa481f201423a02fd`，双平台 0.20.0：`5a818dcbce96576927c237694f58022d4642c9a99cdf64ebf3feaee1b77807a4`，661565 B / 69 个载荷。Windows、Linux 定向回归各 33 项通过，无跳过；不是全量 0.19 回归重跑。
-- [Windows 普通账户实装 153979819354](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49956133387/job/153979819354)：非管理员、无提权、临时 SID 匹配；本次专用 Windows 配置已加载并严格清理，清理错误 0。Firefox 161.0.1 / GeckoDriver 0.37.1 确实配对并操作两次可见控件。初次打开页面未产生快照；批准后有实际 FILE 回执。请求正文在浏览器中与真实预览产物一致，A 请求 `26a3b84d9935287cfc922578b254b1b68e818b068f74d12f21ebce9c0806102a`；点击停止后不再监听。安装版 021 澄清和 022 意图绑定保护照旧通过。
-- B 使用新同装会话再经实际 FILE 审计准备，仅替换任务文字；拒绝、无 B 预览。另行同装直入口守卫记录 0 次指定晚调用，不是系统范围的 FILE 或网络遥测。未配对和重放测试是补做的独立拒绝探针，不把它们称作页面交互。
-- [Linux 153979650108](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49956133387/job/153979650108)：非 root 实装；Linux 浏览器明确未运行，工作台拒绝启动；对 Python 启动器的定向观察未见 socket bind 或子进程。另见 [Linux 定向 33/33](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49956133387/job/153979650506)、[Windows 定向 33/33](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49956133387/job/153979650659)。
-- [首轮 49954596025](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49954596025/job/153974680202) 已装 CLI 正常，但浏览器客户端先超时，尚未打开工作台；临时目录清理失败。第二轮修正等待和本次进程树清理，仍由 [ChromeDriver 在 60.2 s 报启动超时](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49955221693/job/153976780248)，无清理失败，仍未进入工作台。第三轮仅替换测试浏览器及其新建普通账户配置，不降低安全设置，真实 A/B 通过。两次旧失败保留。

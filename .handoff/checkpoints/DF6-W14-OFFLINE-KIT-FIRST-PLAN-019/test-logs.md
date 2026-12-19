@@ -1,7 +1,0 @@
-# DF6-W14-OFFLINE-KIT-FIRST-PLAN-019 · 离线安装实证
-
-最终 [run 49944087609](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49944087609) attempt 1 两项通过。外层 `0020e2aa9a7965596508c1b88869746884792d9b5db2ea0b488ad2fc28212aa7`（632864 B），内层 `0acc774b09cd91b844831d462e654c6291c39eb47e70de82170bd5f019ce2ec4`（609497 B），安装器 `68420946ac158e5dcdfd57722d19e49fb4d61e08fb89dd59e326d2de03627ba3`。保留原内包提交、单独外层工具提交；hash 一致不是独立签发或签名。
-
-- [Linux 非 root](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49944087609/job/153939266316)：套件单测 4/4、Linux 双构同字节、包外工具算摘要；只在外层比对后解包，错误内层和安装器 pin 的原生 gate 负例、安装、doctor 与不覆盖旧目录通过。Windows native 首计划在 Linux 明确跳过。
-- [Windows 普通用户](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49944087609/job/153939394316)：独立按已知摘要匹配外包，旧错外 pin 和改包在提取前拒绝、错内/安装器在随包代码前被拦，临时 SID 匹配，无 Admin 或提升。用同一安装路径跑 prepare、preview、fixture-plan，两个不同 FILE 回执、校验独立清单和两项审批摘要不同；缺依赖路径/批准、单快照冒充、错预览 pin、内容改动重摘要合计五项负控；原件未改、无观察到新交易，未执行应用、测试、恢复或发送。套件没有永久 ZIP 上传。原 018 内包回归见 [49942230076](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49942230076)，不冒充本轮重跑。
-- [第一轮 49943741843](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49943741843)：Linux manifest 字段误用 package_id，Windows skipped；[第二轮 49943850594](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49943850594)：Linux 通过，Windows 安装见证返回 OFFLINE_INSTALL_KIT_FAILED，固定源码可见脚本替换破损；该日志并未直报 PowerShell 解析错误。终版保持内包不变，仅收紧外层和独立证明。

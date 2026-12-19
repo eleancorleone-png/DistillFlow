@@ -1,3 +1,0 @@
-HEAD 507925e032519404e10cdd66edb0a8fc1b2f0752: exact Owner witness with fixed public raw bytes; simulated approvals only in memory.
-Before: negative controls passed; R2 original receipt and replay still cannot be reconciled (AssertionError).
-After: negative controls passed; positive control passed. Not an actual disposition or authorization.

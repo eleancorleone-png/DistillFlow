@@ -1,2 +1,0 @@
-windows_powershell_parse=pass
-{"mode":"PLAN_ONLY","capture":false,"effects":false,"positive_control":"one known writer, one new synthetic .bin file"}

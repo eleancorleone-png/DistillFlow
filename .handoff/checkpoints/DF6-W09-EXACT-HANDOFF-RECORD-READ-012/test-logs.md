@@ -1,3 +1,0 @@
-# 012 双平台工件和真实红绿
-
-固定 53ec7082 与同包摘要绑定。 [Linux 安装](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49934175229/job/153905240829) · [Linux 349 实际、144 跳过](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49934175229/job/153905241287) · [Windows 493](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49934175229/job/153905241406) · [Windows 普通用户实际安装](https://github.com/eleancorleone-png/DistillFlow/actions/runs/49934175229/job/153905444529)。两端报告 `INSTALLED_W09_PRECISE_HISTORY_PASS`，原对照 `artifact_corrupt`、新 `SUSPENDED`，全量审计前后 `artifact_corrupt`，真绑定源损坏拒绝、无结果 claim 不重派。见 JSON 的精确摘要和测试字段。Windows 无提升（outer token）及清理无失败，不推断 CPU/时序、系统级隔离或真实任务。

@@ -1,7 +1,0 @@
-PASS: native Windows amd64 PE32+
-PASS: owner UAC manifest embedded, UIAccess disabled
-PASS: expected native local-account and token API imports
-PASS: no imported shell/process, network, registry-write or service creation entry point
-PASS: source guards standard membership, existing objects, protected ACL and scoped probe
-PASS: no delete-accounts or arbitrary command path in source
-INFO: static artifact checks only; no Windows credentials, account, ACL or UAC execution tested

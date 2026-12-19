@@ -1,1 +1,0 @@
-{"runtime":"WINDOWS","fixture":"ORDINARY_SYNTHETIC","status":"PASS","cases":["writable_handle_refused","wrong_pin_no_port","missing_port_denied","pre_veto_no_read","native_sha_then_eof","single_instance_no_retry","post_veto_no_evidence"],"actual_roles":false,"accepted":false}

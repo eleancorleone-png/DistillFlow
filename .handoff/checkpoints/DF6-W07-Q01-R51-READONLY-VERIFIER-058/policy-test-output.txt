@@ -1,2 +1,0 @@
-PROFILE_R51=0: 9/9 portable policy checks pass
-PROFILE_R51=1: 9/9 portable policy checks pass

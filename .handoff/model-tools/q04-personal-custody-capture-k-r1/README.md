@@ -1,3 +1,0 @@
-# Q04 K capture core (inactive)
-
-Uses the pinned header in sibling `q04-fresh-compile-rnew-01` (Git blob `10e5fcee7f806ca171428560767b35f392cd0607`). For the isolated Linux synthetic replay, compile the candidate and test TU with strict C11, `-DDF_ONLY_SYNTHETIC -I linux_mock -I ../q04-fresh-compile-rnew-01`. Do not stage this shim in the Windows build. The only positive classification is a private memory sample. Three real ports are required, not supplied: current capture origin, durable once-only claim with a qualifying endpoint, and actual bounded raw EOF acquisition. No deployment or qualified source.

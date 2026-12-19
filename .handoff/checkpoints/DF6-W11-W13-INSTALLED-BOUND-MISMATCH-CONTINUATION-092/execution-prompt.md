@@ -1,7 +1,0 @@
-# DF6-W11-W13-INSTALLED-BOUND-MISMATCH-CONTINUATION-092
-
-基于 091 `b7508ddb5282f8c2709d38eac572ce3a18a5d794`、固定归档 `c6fa8b7e888d996bfd9d59e4485e18fd4022cbb3` 与现行 AEM `2ba7e87d018035efbb0d844251ffe21ff20c2426`。013-P2 限于 11.decision→13.observe 与 14.candidate，不扩正式权限。只补实际安装用户明确选择根据同一任务不匹配结果续做的断点：新增精确模式 `task-intent-prepare --file ABS --sha256 PIN --mismatch-verdict ABS --mismatch-verdict-sha256 PIN` 及帮助。在 launcher 与 bootstrap 中维持 082 普通 Windows/non-root Linux、隔离执行、固定源码核验（selected_task_intent/selected_integer_review/pure_integer_data/task_result_handoff/intent/state），旧模式不变。
-
-先用现有 056/060 生成、校验所选任务；非 UNSENT 时不得查找或打开该判定文件。再沿用 060 普通文件选择、不同原生文件身份和稳定有界读取（4096 字节）；独立验证选择的实际判定文件完整摘要。将 082 严格 UTF-8、canonical + LF、完整判定/配置/绑定校验抽成共享纯字节 helper，082 原 16 KiB 入口行为不变。要求 CANDIDATE_MISMATCH，且判定绑定原任务摘要和原生 W06 请求摘要均精确等于重新生成的 056 当前任务。复用 060 组装**完整确切的已验证原判定字节**作为既有惰性 `reference_only`（`manually_selected_local_file`、`UNVERIFIED`）。保留原 W06 指令与目标不变，不自动生成修复策略，不添加新 schema，不宣称历史执行、身份、时效、来源或授权，不读候选角色文件、不重新求值、不写入或发送；090 UNKNOWN 不重试。
-
-GitHub Actions Windows 普通用户与 Linux 非 root：真实合成 078 不匹配→082 精确回读→移走角色原件→新进程实际 092；与同平台直接 060 对照原样 stdout，跨平台只比较规范包体。对照 060 接受不透明错绑判定，而 092 对同 Goal/不同 Requirement 与交换有效摘要的不同任务结果拒绝；重新固定内部一致但分别错一个任务摘要的输入，独立证明两道门；拒绝匹配、超界但有效 082、坏摘要/非 canonical/配置或角色误绑、混参、路径/同文件别名；CLARIFY 零判定文件访问，完整性或身份拒绝应有实际证据或如实列为未验证。保留 056/060/082/091 行为，无真实数据/模型/费用、原机、项目或 090 写入。独立冷复审后固定归档、实际证据及失败/跳过并回读，不宣告阶段验收。若缺口或边界被反证即局部 HOLD，不兜底宽松路径。

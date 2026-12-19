@@ -1,2 +1,0 @@
-PASS: packed and installed all 6 fixed Role Kit v0.2 files in project staging, without executing them
-ROLE_BUNDLE_SHA256=fd7cbf3268c5c9a297072a53ec875b7a27fa18ad1b843614265d040d5bc5fd7b

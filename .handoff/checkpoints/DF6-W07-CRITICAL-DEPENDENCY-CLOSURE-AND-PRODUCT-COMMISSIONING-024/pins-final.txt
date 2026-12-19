@@ -1,8 +1,0 @@
-test_good (__main__.Pins.test_good) ... ok
-test_manifest_input (__main__.Pins.test_manifest_input) ... ok
-test_original_W06_typo_precedes_git (__main__.Pins.test_original_W06_typo_precedes_git) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.019s
-
-OK

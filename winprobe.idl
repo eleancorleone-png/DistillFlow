@@ -1,0 +1,8 @@
+[
+ uuid(77152eaf-be18-4c9b-8dc5-b456c23c5e71),
+ version(1.0),
+ pointer_default(unique)
+]
+interface winprobe {
+    unsigned long Empty([in] handle_t binding);
+}

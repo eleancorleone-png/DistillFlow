@@ -1,6 +1,0 @@
-# Slot migration R2 candidate
-The two high-effort cold reviews confirmed that deleting the old slot does not prevent direct StartTrace. The old dispatched attempt remains HELD and unaccepted. Keep its bytes and immutable cross-reference even if a future approved operational epoch takes over.
-
-The new offline-only native candidate removes all live ETW calls and rejects old live parameters. This property was tested in the original Windows image; it says nothing about older deployed executables, their copies, or Windows ETW authority. The evaluator is pure and does not authorize anything. Its model verifier is synthetic; a successful candidate assessment still says PREPARED_NO_DISPATCH. Never use it to replace a live transaction or authentication provider.
-
-Production acceptance for cutover must prove: a reviewed prospective rule; actual OS/runtime fencing against legacy program and direct API launch for each in-scope non-broker identity; exact old journal digest and batch binding; non-reuse of old attempts; one persistent broker with atomic generation switch and independent readback; enforceably parked or bound real Q02/FILE/RT; fail closure on aborted writes and rollback. Do not revoke OS rights, replace historical binaries, initialize a replacement live slot, or launch ETW based on this candidate alone.

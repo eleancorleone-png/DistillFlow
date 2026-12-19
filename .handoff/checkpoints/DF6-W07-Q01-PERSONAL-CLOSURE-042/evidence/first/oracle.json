@@ -1,1 +1,0 @@
-{"expected":{"difference":4},"source_sha256":"b6ae641081fba822e312b2d8bddbdaf75aee6d4ef9129dbdc58e3ce900d47005","task":"Using the Python function, evaluate shipping_fee(4)-shipping_fee(3). Return a JSON object with exactly the key \"difference\" and an integer value."}

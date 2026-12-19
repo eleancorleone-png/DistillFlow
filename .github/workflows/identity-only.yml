@@ -1,0 +1,19 @@
+name: DF-WIN-LOCAL-MUTUAL-AUTH-001
+on:
+  push:
+    branches:
+      - experiment/windows-local-mutual-auth-001
+permissions:
+  contents: read
+jobs:
+  identity-only:
+    if: github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Single disposable local account authentication witness
+        shell: pwsh
+        run: ./attempt.ps1

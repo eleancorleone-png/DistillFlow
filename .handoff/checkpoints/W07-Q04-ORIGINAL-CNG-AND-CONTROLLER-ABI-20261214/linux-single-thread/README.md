@@ -1,3 +1,0 @@
-# Q04 synthetic registration-read adapter check
-
-Place these two harness files alongside the three unchanged Q04 source directories from `be04d87a7c68d89a0587e43bbab24435b1fb1074:.handoff/model-tools`: `q04-nc05-native-registration-provider-r1`, `q04-nc05-held-registration-review-r1`, and `q04-nc05-native-fixed-entry-r1`. Use only the registration provider/test C translation units and their four included headers. Run `sh verify.sh` in a disposable Linux directory with the six exact original source/header files. The local Windows stand-in is forbidden in Windows builds. This tests single-threaded synthetic behavior only and does not provide a valid signature, protected original, or live lease.

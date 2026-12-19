@@ -1,1 +1,0 @@
-{"accepted": false, "etw_started": false, "fixture": "ORDINARY_SYNTHETIC", "formal_ports_deployed": false, "host": "ORIGINAL_WINDOWS", "passed": ["retained_FILE_identity_join", "different_original_denied", "cross_object_descriptor_pin_denied", "invalid_handle_denied", "borrowed_handle_remains_owned"], "status": "PASS"}

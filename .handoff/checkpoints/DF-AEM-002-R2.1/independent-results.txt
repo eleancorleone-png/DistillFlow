@@ -1,7 +1,0 @@
-pins PASS; verified 11 unique historical [slice,mode,base,head] and 111 exact booleans, actual pending=3
-negative probes PASS (11 binding + 9 replay mutations)
-R2 fixed raw report direct release: True
-unmodified real head plus fixed HEAD transport: all three obligations present
-real packet with in-memory paired registration: ['DF-AEM-002', 'DF-AEM-002-R1']
-direct release, merge, publication_preserves (plus missing/changed review and mirror withdrawal), prepare, publication-only and fresh update PASS; no W07 effects
-Cold verification of final receiver SHA-256 7bca4fbb855d3231b096647e91938a313fea89ffa07088b9e9fddaa6ba66dc34: 72/72 affected tests. Exact actual original AEM-002 and R1 reports are positive controls with isolated paired proofs. An unrelated future task with only before_after is rejected; a future task with an explicit verification.report and one well-formed passing trial works, and the same trial without passed is rejected.

@@ -1,2 +1,0 @@
-{"guard_object_only": "Linux x64 fixture headers", "same_project_symbols": true, "unchanged_undefined_protected": ["df_nc05_protected_acquire_slot_r1", "df_nc05_protected_nc05_only_at_use_r1", "df_nc05_protected_recheck_slot_r1", "df_nc05_protected_reject_slot_r1", "df_nc05_protected_retire_controller_r1"]}
-{"offline_comparisons":40,"controller_run":false,"qualified":false}

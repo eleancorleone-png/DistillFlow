@@ -1,1 +1,0 @@
-{"accepted": false, "fixture": "ORDINARY_SYNTHETIC", "host": "WINDOWS_RUNTIME", "independence_proved": false, "installed_role": false, "passed": ["actual_token_comparison", "modified_token_pin_refused", "actual_allow", "excess_write_refused", "directory_refused", "sharing_not_a_deny", "actual_file_write_and_append_denied", "payload_unchanged"], "status": "PASS"}

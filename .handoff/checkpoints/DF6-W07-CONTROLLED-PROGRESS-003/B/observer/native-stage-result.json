@@ -1,9 +1,0 @@
-{
-  "project_inputs": 4,
-  "byte_readback": 5,
-  "scope": "passive observer native compile inputs only",
-  "compiled_windows": false,
-  "linked": false,
-  "ran": false,
-  "sha256": "3be96c569c93b3561c2a90e64f90442e58830a7940b5c7d94b7124fef3849335"
-}

@@ -1,7 +1,0 @@
-audit_query_exit=0
-file_system_audit_mask=unverified
-security_log_metadata_readable=true
-security_log_enabled=True
-security_events_read=false
-capture_started=false
-audit_or_acl_changed=false

@@ -1,1 +1,0 @@
-r3_composition_shim_compile=pass real_provider=false native_etw=false

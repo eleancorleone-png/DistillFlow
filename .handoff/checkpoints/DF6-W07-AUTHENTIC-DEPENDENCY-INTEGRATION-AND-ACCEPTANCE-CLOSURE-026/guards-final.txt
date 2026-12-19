@@ -1,8 +1,0 @@
-test_exact_source_locks (__main__.Guards.test_exact_source_locks) ... ok
-test_false_on_every_present_flag (__main__.Guards.test_false_on_every_present_flag) ... ok
-test_temp_alias_fails_before_build (__main__.Guards.test_temp_alias_fails_before_build) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.004s
-
-OK

@@ -1,1 +1,0 @@
-{"accepted": false, "dual_restore": "HOLD_IF_WITNESS_SURVIVES", "host_restore": "UNPROVEN_REQUIRES_EXTERNAL_ANCHOR", "ok": true, "process_cut": "RESERVED_NO_RETRY", "qualified": false, "single_restore": "HOLD", "suite": "continuity-r26", "synthetic": true, "tests": 8}
