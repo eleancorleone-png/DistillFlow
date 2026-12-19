@@ -1,0 +1,156 @@
+{
+  "task_id": "DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113",
+  "status": "PASS_BOUNDED_HOSTED_DETERMINISTIC_DECISION",
+  "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "product_branch": "work/w11-keep-current-local-verify-result-111",
+  "engineering_evidence_commit": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+  "engineering_evidence_branch": "work/w09-model-first-local-continuation-witness-113",
+  "cloud_packaged_candidate_version": "0.89.0",
+  "cloud_packaged_candidate_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+  "validated_112_delivery_tooling_commit": "f8dcce52892c8b0f5e24c03154c6581b21170f19",
+  "validated_112_outer_sha256": "85535e95172916640459b77f5e716f2b4a5208226d4fa720156320b576cd60fe",
+  "witness_only_outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+  "scope": "Existing 0.89 source-free hosted Windows installed open exposes a bounded local result and current draft. Fresh deterministic process receiving only fixture-derived selected fields identified a new need for actual task evidence instead of claiming completion, executing or sending; rejected wrongly bound UUID at installed entry. Linux validated install/refusal only.",
+  "receipt": "checkpoints/DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "execution_prompt_commit": "c186c66b6cd47348e696c280368f93c76cb17503",
+  "engineering_evidence_tree": "f483281d5e2f748a76d8985931f87898343d7705",
+  "changed_files": [
+    [
+      ".github/workflows/v1-cloud-integration.yml",
+      "0479e53d03932094b0cdfe94932a1b5f62860f9e",
+      "modified"
+    ],
+    [
+      "tools/check_fixed_offline_delivery_kit_112.ps1",
+      "a9f484f9e76b2aad730085eb3d3d11dfee300e72",
+      "modified"
+    ],
+    [
+      "tools/check_fixed_offline_delivery_kit_112.py",
+      "563dbd5476ee6d46cdd03cd8afe470ba17d8032e",
+      "modified"
+    ]
+  ],
+  "run": {
+    "id": 50555109186,
+    "sha": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      [
+        155992665273,
+        "success"
+      ],
+      [
+        155992665532,
+        "success"
+      ],
+      [
+        155992666468,
+        "skipped"
+      ],
+      [
+        155992666807,
+        "skipped"
+      ],
+      [
+        155992667147,
+        "skipped"
+      ]
+    ]
+  },
+  "actual_model_consumer": false,
+  "projection_bytes_retained_for_replay": false,
+  "no_actual_provider_calls": true,
+  "published": false,
+  "test_windows": {
+    "regression_passed": 738,
+    "producer": {
+      "bytes": 1279300,
+      "candidate_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+      "candidate_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+      "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+      "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+      "kit_source_commit": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+      "outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+      "package_label": "distillflow-personal-cloud@0.89.0",
+      "status": "PACKED_OFFLINE_INSTALL_KIT"
+    },
+    "native": {
+      "actual_evaluations_requested": 1,
+      "actual_guide_109_and_111": true,
+      "actual_guide_install_commands": true,
+      "consumer_seconds": 4.266,
+      "continuation_actual_model_consumption": false,
+      "continuation_derived_unperformed_step": true,
+      "continuation_fresh_deterministic_consumer": true,
+      "continuation_projection_sha256": "7d53a867383fb6ad351bd0a0cbc4e3ac6b516830dc9cd9f49cee50fc60c1d56a",
+      "continuation_wrong_binding_refused": true,
+      "damaged_tree_denied_before_product_code": true,
+      "external_verify_before_run": true,
+      "formal_acceptance": false,
+      "fresh_result_after_inputs_removed": true,
+      "guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+      "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+      "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+      "kit_members": 4,
+      "observed_exact_product_leaves": true,
+      "ordinary": true,
+      "outer_bytes": 1279300,
+      "outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+      "scope": "HOSTED_SYNTHETIC_NOT_DISTRIBUTED",
+      "source_free": true,
+      "status": "DF112_FIXED_OFFLINE_KIT_WINDOWS_PASS",
+      "wrong_outer_and_inner_pins_denied": true
+    }
+  },
+  "test_linux": {
+    "regression_passed": 577,
+    "platform_skips": 161,
+    "producer": {
+      "bytes": 1279300,
+      "candidate_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+      "candidate_tree": "fc3a169388f73210875ed8853ef172ad751b865c",
+      "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+      "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+      "kit_source_commit": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+      "outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+      "package_label": "distillflow-personal-cloud@0.89.0",
+      "status": "PACKED_OFFLINE_INSTALL_KIT"
+    },
+    "native": {
+      "actual_guide_install_commands": true,
+      "consumer_seconds": 0.618,
+      "damaged_tree_denied_before_product_code": true,
+      "external_verify_before_run": true,
+      "formal_acceptance": false,
+      "guide_sha256": "a11b2c9e390b0e8383fb0ade286de255f510d4b496e7db31e7973dcb8816becb",
+      "inner_sha256": "37dcd5c043e1a1203ab12f0143ff02dfd42e9e5e387f665ecc1e2bb0ca0db455",
+      "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+      "kit_members": 4,
+      "ordinary": true,
+      "outer_bytes": 1279300,
+      "outer_sha256": "dab1697e9a6bc5b3f4bc1c24c44e370fdc4e8c47f8d90128c6be5e96da184f75",
+      "scope": "HOSTED_SYNTHETIC_NOT_DISTRIBUTED",
+      "source_free": true,
+      "status": "DF112_FIXED_OFFLINE_KIT_LINUX_PASS",
+      "windows_flow_run": false,
+      "windows_guided_refusal": true,
+      "wrong_outer_and_inner_pins_denied": true
+    }
+  },
+  "independent_review": "checkpoints/DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113/independent-review.json",
+  "limits": [
+    "A narrowly defined deterministic branch emitted an advisory request for actual task-result evidence. This is not execution or completion of a next task.",
+    "Child has separate input and fresh process under same OS account, not independently controlled filesystem/authorization.",
+    "Used local bounded integer evidence; not verified task completion or origin. Negative was actual same-root wrong UUID, not general mixed versions, projection tamper or protected cross-project access.",
+    "Public records have projection digest/status only, not exact replayable bytes. No fresh actual model, native single-window, formal, delivery or release."
+  ]
+}

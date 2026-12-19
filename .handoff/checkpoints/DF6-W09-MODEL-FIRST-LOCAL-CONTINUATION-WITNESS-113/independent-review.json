@@ -1,0 +1,28 @@
+{
+  "task_id": "DF6-W09-MODEL-FIRST-LOCAL-CONTINUATION-WITNESS-113",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_HOSTED_DETERMINISTIC_DECISION",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    8,
+    9,
+    9,
+    9,
+    10,
+    8
+  ],
+  "reviewed_source": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+  "run": 50555109186,
+  "windows_job": 155992665273,
+  "linux_job": 155992665532,
+  "limits": [
+    "A narrowly defined deterministic branch emitted an advisory request for actual task-result evidence. This is not execution or completion of a next task.",
+    "Child has separate input and fresh process under same OS account, not independently controlled filesystem/authorization.",
+    "Used local bounded integer evidence; not verified task completion or origin. Negative was actual same-root wrong UUID, not general mixed versions, projection tamper or protected cross-project access.",
+    "Public records have projection digest/status only, not exact replayable bytes. No fresh actual model, native single-window, formal, delivery or release."
+  ],
+  "formal_acceptance_delta": 0
+}
