@@ -1,0 +1,91 @@
+name: W08 protected synthetic consumption 088
+on:
+  push:
+    branches: [work/w08-ci-protected-synthetic-one-time-consumption-088]
+permissions:
+  contents: read
+jobs:
+  linux-package-boundary:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
+    steps:
+      - name: Fetch the exact public candidate without credentials or EOL conversion
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Verify exact 087 product ancestry, retained tooling bytes, and package boundary
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          baseline=e481016591d6f117c36dc9bff7c62b549315a2e2
+          git merge-base --is-ancestor "$baseline" HEAD
+          git diff --no-renames --name-only "$baseline" HEAD > "$RUNNER_TEMP/df-088-changed.txt"
+          while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/w08-ci-protected-consumption-088.yml|tools/test_personal_cloud_standard_user.ps1|tools/test_personal_cloud_standard_user.py|tools/check_personal_cloud_ci_admission_086.py|tools/check_personal_cloud_ci_consumption_088.py) ;;
+              *) printf 'Unexpected changed path: %s\n' "$path" >&2; exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/df-088-changed.txt"
+          test "$(git rev-parse HEAD:tools/check_personal_cloud_ci_admission_086.py)" = 7ce8d489a9c13f8212b51746635e853bc66f5400
+          archive="$RUNNER_TEMP/df-protected-consumption-088.zip"
+          python -B -S tools/build_personal_cloud_bundle.py --output "$archive"
+          python -I -B -S - "$archive" <<'PY'
+          import json, pathlib, sys, zipfile
+          forbidden = {"check_personal_cloud_ci_admission_086.py", "check_personal_cloud_ci_consumption_088.py"}
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              if forbidden & {pathlib.PurePosixPath(n).name for n in archive.namelist()}:
+                  raise SystemExit("CI witness packaged with product")
+              provenance = json.loads(archive.read("SOURCE-PROVENANCE.json"))
+          print(json.dumps({"status":"LINUX_CI_ONLY_BOUNDARY_PASS_088",
+                            "excluded_witnesses": sorted(forbidden), "source": provenance}))
+          PY
+          printf 'archive_sha256=%s\n' "$(sha256sum < "$archive" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+  windows-protected-consumption:
+    needs: linux-package-boundary
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the exact public candidate without credentials or EOL conversion
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c credential.helper= fetch --quiet --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Protected standard-user admission and trusted one-time consumption
+        shell: pwsh
+        env:
+          DISTILLFLOW_WINDOWS_STANDARD_USER_TEST: '1'
+          EXPECTED_088_ARCHIVE_SHA: ${{ needs.linux-package-boundary.outputs.archive_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Wrong Windows source commit.' }
+          $python = (Get-Command python.exe).Source
+          & tools/test_personal_cloud_standard_user.ps1 -PythonExe $python -ExpectedBundleSha256 $env:EXPECTED_088_ARCHIVE_SHA
+          exit $LASTEXITCODE

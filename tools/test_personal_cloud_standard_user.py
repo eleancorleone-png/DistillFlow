@@ -202,6 +202,36 @@ def main(evidence, sid, pin, inputs, scratch, commit, kit_args):
         for member in sorted(result["package"]["files"]):
             need((installed / member).read_bytes() == z.read(member), "INSTALLED_BODY_MISMATCH")
     evidence["installer_published"] = True
+    probe_086 = inputs / "tools" / "check_personal_cloud_ci_admission_086.py"
+    if not kit_args and probe_086.is_file():
+        evidence["phase"] = "ci-only-nonmutating-admission-witness-086"
+        ran = run([sys.executable, "-I", "-B", "-S", probe_086], scratch, timeout=120)
+        if ran.returncode != 0:
+            category = re.search(r"(?m)^RuntimeError: ([A-Z_0-9]{3,90})\\r?$", ran.stderr)
+            kind = re.search(r"(?m)^(FileNotFoundError|KeyError|RuntimeError|TypeError|ValueError|OSError|PermissionError|JSONDecodeError):", ran.stderr)
+            evidence["admission_086_failure"] = category[1] if category else kind[1] if kind else "UNKNOWN"
+        report = reply(ran, "CI_ADMISSION_086", "PASS")
+        need(not ran.stderr and report["marker"] == "DF_CI_ADMISSION_WITNESS_086"
+             and report["formal_acceptance"] is False and report["effectful_writer_invoked"] is False
+             and archive.read_bytes() == original, "CI_ADMISSION_086_PROOF")
+        spoof = run([sys.executable, "-I", "-B", "-S", probe_086, "--manifest",
+                     scratch / "caller-chosen.json"], scratch, timeout=25)
+        bad = json.loads(spoof.stdout)
+        need(spoof.returncode == 2 and not spoof.stderr and bad.get("status") == "HOLD"
+             and bad.get("reason") == "CALLER_ARGUMENTS",
+             "CI_ADMISSION_086_CALLER_ARGS_NOT_REJECTED")
+        evidence["admission_086"] = dict(report, actual_caller_manifest_argument_rejected=True)
+        probe_088 = inputs / "tools" / "check_personal_cloud_ci_consumption_088.py"
+        evidence["phase"] = "ci-only-ordinary-acl-088"
+        acl = run([sys.executable, "-I", "-B", "-S", probe_088, "--ordinary-acl"], scratch, timeout=25)
+        acl_report = reply(acl, "ORDINARY_ACL_088", "ACL_DENIED")
+        need(not acl.stderr and acl_report["marker"] == "DF_CI_CONSUMPTION_WITNESS_088"
+             and acl_report["token"] == report["observed"]["token"]
+             and acl_report["denials"], "ORDINARY_ACL_088_PROOF")
+        evidence["ordinary_acl_088"] = acl_report
+        evidence["phase"] = "complete"
+        evidence["status"] = "WINDOWS_STANDARD_USER_INSTALL_PASS"
+        return
     witness_082 = inputs / "tools" / "check_personal_cloud_task_bound_verdict_readback_082.py"
     if not kit_args and witness_082.is_file():
         evidence["phase"] = "installed-task-bound-verdict-readback-082"

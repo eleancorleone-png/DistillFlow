@@ -33,6 +33,7 @@ $focused082 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$Intent
 $focused083 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w08-w09-synthetic-bound-receive-083'
 $focused084 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-explicit-task-pipe-084'
 $focused085 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-draft-revision-review-085'
+$focused088 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and !$ExpectFirstPlan -and $env:GITHUB_REF -ceq 'refs/heads/work/w08-ci-protected-synthetic-one-time-consumption-088'
 $focused087 = !$WorkspacePreview -and !$prebuilt -and !$InstallKit -and !$IntentBindingBaseline -and $env:GITHUB_REF -ceq 'refs/heads/work/w06-installed-pipe-use-reviewed-draft-087'
 $profileNeeded = $WorkspacePreview -or $prebuilt -or $recoveryProfile
 $resultPanel = $prebuilt -or ($WorkspacePreview -and $env:GITHUB_REF -cin @('refs/heads/work/v1-installed-task-result-handoff-035', 'refs/heads/work/w06-installed-selected-file-first-preview-037', 'refs/heads/work/w06-installed-offline-proposal-scope-review-038', 'refs/heads/work/w06-isolated-selected-proposal-review-copy-039', 'refs/heads/work/w13-installed-verified-outcome-shadow-comparison-040', 'refs/heads/work/v1-installed-pinned-data-verification-043', 'refs/heads/work/w12-installed-retained-result-review-044', 'refs/heads/work/w06-installed-proposal-review-copy-verify-045', 'refs/heads/work/w06-pinned-workspace-interruption-resume-046', 'refs/heads/work/w14-installed-first-task-private-directory-047', 'refs/heads/work/w02-w09-installed-restricted-suspension-recovery-048', 'refs/heads/work/w05-installed-handoff-route-recheck-049', 'refs/heads/work/w02-w09-installed-paused-work-restage-050', 'refs/heads/work/w10-installed-machine-reference-prepare-051', 'refs/heads/work/w06-w10-installed-reference-request-dryrun-052', 'refs/heads/work/w06-w10-installed-two-turn-reference-continuity-054', 'refs/heads/work/w09-installed-paused-context-continuation-055', 'refs/heads/work/w06-installed-selected-task-text-056', 'refs/heads/work/w06-installed-task-intent-change-review-057', 'refs/heads/work/w09-installed-local-draft-handoff-058', 'refs/heads/work/w11-installed-selected-integer-data-review-059', 'refs/heads/work/w06-w14-installed-explicit-local-reference-input-060', 'refs/heads/work/w11-w14-installed-integer-proposal-review-061', 'refs/heads/work/w12-w14-installed-integer-proposal-workbench-062', 'refs/heads/work/w06-w09-installed-use-reviewed-draft-063', 'refs/heads/work/w13-w14-installed-pinned-result-keep-064', 'refs/heads/work/w11-w14-installed-fixture-occurrence-readback-065', 'refs/heads/work/w08-installed-published-context-delivery-binding-066', 'refs/heads/work/w09-installed-attempt-outcome-boundary-067', 'refs/heads/work/w10-installed-reference-delivery-expiry-068', 'refs/heads/work/w12-installed-pinned-result-view-069', 'refs/heads/work/w06-installed-review-goal-change-070', 'refs/heads/work/w10-w12-installed-research-unsent-preview-071', 'refs/heads/work/w11-installed-pinned-integer-pilot-074', 'refs/heads/work/w12-first-task-explicit-result-keep-072', 'refs/heads/work/w06-w12-installed-selected-task-preview-075'))
@@ -101,6 +102,42 @@ $nonce = [guid]::NewGuid().ToString('N')
 $userName = 'dfci-' + $nonce.Substring(0, 14)
 $root = Join-Path ($env:SystemDrive + '\') ('dfci-' + $nonce)
 $fixtureCreated = $false
+function Get-Admission086Identity([string]$Path) {
+    return ,([Admission086Identity]::Read($Path))
+}
+
+function Get-Admission086Snapshot([string[]]$Paths) {
+    return @(foreach ($path in $Paths) {
+        $leaf = Get-Item -LiteralPath $path -Force
+        $identity = Get-Admission086Identity $path
+        $entry = [ordered]@{ leaf = $leaf.Name; id = $identity; acl = (Get-Acl -LiteralPath $path).Sddl }
+        if ($leaf.PSIsContainer) {
+            $entry['children'] = @(Get-ChildItem -LiteralPath $path -Force -Name | Sort-Object -CaseSensitive)
+        } else {
+            $entry['bytes'] = $leaf.Length
+            $entry['sha256'] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        $entry
+    })
+}
+
+$admissionParent = $null
+$consumptionParent = $null
+$consumptionRoot = $null
+$consumptionRootId = $null
+
+function Get-Consumption088Tree([string]$Path) {
+    $item = Get-Item -LiteralPath $Path -Force
+    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw 'Unexpected reparse point in 088 snapshot.'
+    }
+    $item.FullName
+    if ($item.PSIsContainer) {
+        Get-ChildItem -LiteralPath $Path -Force | Sort-Object -Property Name -CaseSensitive |
+            ForEach-Object { Get-Consumption088Tree $_.FullName }
+    }
+}
+
 $account = $null
 $started = $false
 $process = $null
@@ -207,6 +244,130 @@ try {
                 throw 'Windows kit does not match approved pins.'
             }
         }
+    } elseif ($focused088) {
+        $phase = 'protected-admission-provision-086'
+        if ($env:GITHUB_RUN_ID -cnotmatch '\A[0-9]+\z' -or
+            $env:GITHUB_RUN_ATTEMPT -cnotmatch '\A[0-9]+\z' -or
+            $env:GITHUB_SHA -cnotmatch '\A[a-f0-9]{40}\z') {
+            throw 'HOLD: run coordinates missing.'
+        }
+        Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+
+public static class Admission086Identity {
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Info {
+        public uint Attributes, CreationLow, CreationHigh, AccessLow, AccessHigh,
+                    WriteLow, WriteHigh, Volume, SizeHigh, SizeLow, Links, IndexHigh, IndexLow;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr sec,
+        uint disposition, uint flags, IntPtr template);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetFileInformationByHandle(SafeFileHandle handle, out Info info);
+
+    public static ulong[] Read(string path) {
+        using (var handle = CreateFileW(path, 0x80, 7, IntPtr.Zero, 3, 0x02200000, IntPtr.Zero)) {
+            Info info;
+            if (handle.IsInvalid || !GetFileInformationByHandle(handle, out info))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            if ((info.Attributes & 0x400) != 0 || info.Volume == 0 ||
+                (info.IndexHigh == 0 && info.IndexLow == 0))
+                throw new InvalidOperationException("Unexpected reparse point or unusable native identity.");
+            return new ulong[] { info.Volume, ((ulong)info.IndexHigh << 32) | info.IndexLow };
+        }
+    }
+}
+'@
+        $probe = 'check_personal_cloud_ci_admission_086.py'
+        foreach ($source in @('bundle_installer.py', $probe, $tester)) {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
+        }
+        $consumer = 'check_personal_cloud_ci_consumption_088.py'
+        $consumerScript = Join-Path $inputTools $consumer
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $consumer) -Destination $consumerScript
+        $newRecordRoot = Join-Path $inputs 'consumption-088'
+        $null = New-Item -Path $newRecordRoot -ItemType Directory
+        Protect-FixtureDirectory $newRecordRoot $account.SID 'ReadAndExecute' $inherit
+        $consumptionRootId = Get-Admission086Identity $newRecordRoot
+        $consumptionRoot = $newRecordRoot
+        $recordAcl = (Get-Acl -LiteralPath $consumptionRoot).Sddl
+        $setsParent = Join-Path $inputs 'admission-086'
+        $null = New-Item -Path $setsParent -ItemType Directory
+        $utf8 = [Text.UTF8Encoding]::new($false)
+        $tracked = @($root, $inputs, $inputTools, $setsParent, (Join-Path $inputTools $probe),
+            (Join-Path $inputTools $tester), (Join-Path $inputTools 'bundle_installer.py'))
+        $sets = @(foreach ($name in @('a', 'b')) {
+            $setDir = Join-Path $setsParent $name
+            $target = Join-Path $scratch ('admit-086-' + $name)
+            $null = New-Item -Path $setDir, $target -ItemType Directory
+            $tracked += @($setDir, $target)
+            # Fresh CI-authored data only: independent occurrence IDs and distinct task bodies/layouts.
+            $marker = [guid]::NewGuid().ToString('N')
+            if ($name -ceq 'a') {
+                $fn = 'orchard_' + $marker.Substring(0, 12)
+                $task = "def ${fn}(n):`n    return n + 2"
+                $proposal = [ordered]@{ before = 'n + 2'; after = 'n + 3' }
+                $cases = [ordered]@{ schema = 'DF-INTEGER-REVIEW/1'; target = $fn; signature = @('n')
+                    cases = @([ordered]@{inputs = @(5); expected = 8},[ordered]@{inputs = @(-1);expected = 2}) }
+            } else {
+                $fn = 'tickets_' + $marker.Substring(0, 12)
+                $task = "def ${fn}(x, y):`n    return x - y"
+                $proposal = [ordered]@{ before = 'x - y'; after = 'y - x' }
+                $cases = [ordered]@{ schema = 'DF-INTEGER-REVIEW/1'; target = $fn; signature = @('x','y')
+                    cases = @([ordered]@{inputs = @(7,3);expected = -4},[ordered]@{inputs = @(3,7);expected = 4}) }
+            }
+            $data = @($task, ($proposal | ConvertTo-Json -Compress), ($cases | ConvertTo-Json -Depth 8 -Compress))
+            $i = 0
+            $orderedPins = @(foreach ($leaf in @('original.py', 'proposal.json', 'cases.json')) {
+                $path = Join-Path $setDir $leaf
+                [IO.File]::WriteAllText($path, $data[$i++] + [char]10, $utf8)
+                $tracked += $path
+                [ordered]@{ name = $leaf; id = (Get-Admission086Identity $path)
+                    sha256 = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+            })
+            [ordered]@{ name = $name; root_id = (Get-Admission086Identity $target); root_path = $target; inputs = $orderedPins }
+        })
+        $plan = [ordered]@{
+            schema = 'DF.CI.ADMISSION.086/1'; sid = $account.SID.Value
+            run_id = $env:GITHUB_RUN_ID; run_attempt = $env:GITHUB_RUN_ATTEMPT
+            commit = $env:GITHUB_SHA; nonce = $nonce; bundle_sha256 = $ExpectedBundleSha256
+            anchor_id = (Get-Admission086Identity $inputs); sets = $sets
+        }
+        $control = Join-Path $inputs 'admission-086.json'
+        [IO.File]::WriteAllText($control, ($plan | ConvertTo-Json -Depth 8 -Compress), $utf8)
+        $launchControl = Join-Path $inputs 'launch-086.json'
+        [IO.File]::WriteAllText($launchControl, ([ordered]@{
+            sid = $account.SID.Value; run_id = $env:GITHUB_RUN_ID; run_attempt = $env:GITHUB_RUN_ATTEMPT
+            commit = $env:GITHUB_SHA; nonce = $nonce; bundle_sha256 = $ExpectedBundleSha256
+        } | ConvertTo-Json -Compress), $utf8)
+        $unreadable = Join-Path $setsParent 'unreadable.txt'
+        [IO.File]::WriteAllText($unreadable, 'Protected synthetic refusal sentinel only.', $utf8)
+        $unreadableAcl = [Security.AccessControl.FileSecurity]::new()
+        $unreadableAcl.SetOwner($runner.User)
+        $unreadableAcl.SetAccessRuleProtection($true, $false)
+        foreach ($ownerSid in @($system, $admin, $runner.User)) {
+            $unreadableAcl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+                $ownerSid, 'FullControl', 'Allow'))
+        }
+        Set-Acl -LiteralPath $unreadable -AclObject $unreadableAcl
+        $tracked += @($control, $launchControl, $unreadable)
+        $bundle = Join-Path $inputs 'preview.zip'
+        $builder = Join-Path $PSScriptRoot 'build_personal_cloud_bundle.py'
+        & $python -B -S $builder --output $bundle | Out-Null
+        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256) {
+            throw 'Building the same pinned archive on Windows failed.'
+        }
+        $tracked += @($bundle, $consumerScript)
+        $admissionParent = [ordered]@{ expected_sid = $account.SID.Value
+            launcher_sid = $runner.User.Value; run_id = $env:GITHUB_RUN_ID; run_attempt = $env:GITHUB_RUN_ATTEMPT
+            nonce = $nonce; snapshot_before = @(Get-Admission086Snapshot $tracked)
+            snapshot_after = $null; unchanged = $false }
     } elseif ($IntentBindingBaseline) {
         foreach ($source in @('bundle_installer.py', 'check_personal_cloud_intent_binding_baseline.py', $tester)) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $source) -Destination (Join-Path $inputTools $source)
@@ -529,6 +690,12 @@ try {
     if (!$out.Wait(10000) -or !$err.Wait(10000)) { throw 'Credentialed process output did not close.' }
     $report = $out.GetAwaiter().GetResult()
     $null = $err.GetAwaiter().GetResult()
+    if ($focused088) {
+        $admissionParent['snapshot_after'] = @(Get-Admission086Snapshot $tracked)
+        $admissionParent['unchanged'] =
+            ($admissionParent['snapshot_before'] | ConvertTo-Json -Depth 8 -Compress) -ceq
+            ($admissionParent['snapshot_after'] | ConvertTo-Json -Depth 8 -Compress)
+    }
     $result = $report | ConvertFrom-Json -AsHashtable
     if ($resultPanel -and $result -and $result.Contains('workspace') -and
         $result['workspace'].Contains('_relay_b64')) {
@@ -538,7 +705,137 @@ try {
     if (!$result -or $result['sha256'] -cne $ExpectedBundleSha256) {
         throw 'Credentialed test returned no valid pinned result.'
     }
-    if ($InstallKit) {
+    if ($focused088) {
+        if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_PASS' -or
+            !$result['installer_init'] -or !$result['installer_published'] -or !$result['tamper_rejected_without_publish'] -or
+            !$result['token']['sid_matches_ephemeral_account'] -or !$result['token']['builtin_users_sid_present'] -or
+            $result['token']['builtin_administrators_sid_present'] -or $result['token']['is_user_an_admin'] -or $result['token']['token_elevation'] -ne 0 -or
+            $result['admission_086']['status'] -cne 'PASS' -or
+            $result['admission_086']['marker'] -cne 'DF_CI_ADMISSION_WITNESS_086' -or
+            $result['admission_086']['sid'] -cne $account.SID.Value -or
+            $result['admission_086']['run_id'] -cne $env:GITHUB_RUN_ID -or
+            $result['admission_086']['run_attempt'] -cne $env:GITHUB_RUN_ATTEMPT -or
+            $result['admission_086']['commit'] -cne $env:GITHUB_SHA -or
+            $result['admission_086']['nonce'] -cne $nonce -or
+            !$admissionParent['unchanged']) {
+            throw 'Credentialed nonmutating admission proof HOLD.'
+        }
+        $phase = 'protected-consumption-bind-088'
+        $proof = $result['admission_086']
+        $aclProof = $result['ordinary_acl_088']
+        if ($proof['formal_acceptance'] -ne $false -or $proof['effectful_writer_invoked'] -ne $false -or
+            !$proof['actual_caller_manifest_argument_rejected'] -or
+            !$proof['unreadable_leaf_access_denied'] -or $proof['protected_paths_access_denied'] -ne 15 -or
+            $proof['bundle_sha256'] -cne $ExpectedBundleSha256 -or
+            $proof['plan_sha256'] -cne (Get-FileHash -LiteralPath $control -Algorithm SHA256).Hash.ToLowerInvariant() -or
+            $proof['launch_sha256'] -cne (Get-FileHash -LiteralPath $launchControl -Algorithm SHA256).Hash.ToLowerInvariant() -or
+            ($proof['observed']['anchor_id'] | ConvertTo-Json -Compress -AsArray) -cne
+                ($plan['anchor_id'] | ConvertTo-Json -Compress -AsArray) -or
+            $proof['observed']['token']['sid'] -cne $account.SID.Value -or
+            $aclProof['marker'] -cne 'DF_CI_CONSUMPTION_WITNESS_088' -or
+            $aclProof['status'] -cne 'ACL_DENIED' -or !$aclProof['denials'] -or
+            $aclProof['token']['sid'] -cne $account.SID.Value -or
+            $aclProof['token']['elevation_type'] -ne 1 -or $aclProof['token']['elevated'] -ne 0 -or
+            @(Get-ChildItem -LiteralPath $consumptionRoot -Force).Count) {
+            throw 'Credentialed consumption prerequisites HOLD.'
+        }
+        $observedSets = @($proof['observed']['sets'])
+        if ($observedSets.Count -ne $sets.Count) { throw 'Unexpected admission set count.' }
+        for ($s = 0; $s -lt $sets.Count; $s++) {
+            $expected = $sets[$s]
+            $observed = $observedSets[$s]
+            if ($observed['name'] -cne $expected['name'] -or $observed['root_path'] -cne $expected['root_path'] -or
+                ($observed['root_id'] | ConvertTo-Json -Compress -AsArray) -cne
+                    ($expected['root_id'] | ConvertTo-Json -Compress -AsArray) -or
+                $observed['inputs'].Count -ne $expected['inputs'].Count) { throw 'Unexpected 086 target binding.' }
+            for ($j = 0; $j -lt $expected['inputs'].Count; $j++) {
+                $a = $observed['inputs'][$j]
+                $b = $expected['inputs'][$j]
+                if ($a['name'] -cne $b['name'] -or $a['sha256'] -cne $b['sha256'] -or
+                    ($a['id'] | ConvertTo-Json -Compress -AsArray) -cne
+                        ($b['id'] | ConvertTo-Json -Compress -AsArray)) { throw 'Unexpected 086 input binding or order.' }
+            }
+        }
+        $phase = 'trusted-consumption-088'
+        $runtimePaths = @($tracked) + @($scratch) + @(Get-Consumption088Tree (Join-Path $scratch 'workspace'))
+        $consumptionParent = [ordered]@{
+            launcher_sid = $runner.User.Value
+            ordinary_acl_scope = 'preseed_empty_directory'
+            snapshot_before = @(Get-Admission086Snapshot $runtimePaths)
+            snapshot_after = $null
+            unchanged = $false
+            result = $null
+            record_directory_removed = $false
+        }
+        $trustedLaunch = [Diagnostics.ProcessStartInfo]::new($python)
+        $trustedLaunch.UseShellExecute = $false
+        $trustedLaunch.RedirectStandardOutput = $true
+        $trustedLaunch.RedirectStandardError = $true
+        $trustedLaunch.WorkingDirectory = $inputs
+        foreach ($arg in @('-I', '-B', '-S', $consumerScript, '--orchestrate')) {
+            $trustedLaunch.ArgumentList.Add($arg)
+        }
+        $trustedProcess = [Diagnostics.Process]::new()
+        $trustedProcess.StartInfo = $trustedLaunch
+        try {
+            if (!$trustedProcess.Start()) { throw 'Trusted consumer did not start.' }
+            $trustedOut = $trustedProcess.StandardOutput.ReadToEndAsync()
+            $trustedErr = $trustedProcess.StandardError.ReadToEndAsync()
+            if (!$trustedProcess.WaitForExit(180000)) {
+                $trustedProcess.Kill($true)
+                if (!$trustedProcess.WaitForExit(10000)) { throw 'Trusted consumer did not terminate.' }
+                throw 'Trusted consumer timed out.'
+            }
+            if (!$trustedOut.Wait(10000) -or !$trustedErr.Wait(10000)) {
+                throw 'Trusted consumer output did not close.'
+            }
+            $consumeText = $trustedOut.GetAwaiter().GetResult()
+            $consumeErr = $trustedErr.GetAwaiter().GetResult()
+            $consumeCode = $trustedProcess.ExitCode
+        } finally { $trustedProcess.Dispose() }
+        $consumptionParent['snapshot_after'] = @(Get-Admission086Snapshot $runtimePaths)
+        $consumptionParent['unchanged'] =
+            ($consumptionParent['snapshot_before'] | ConvertTo-Json -Depth 8 -Compress) -ceq
+            ($consumptionParent['snapshot_after'] | ConvertTo-Json -Depth 8 -Compress)
+        $consumerResult = $consumeText | ConvertFrom-Json -AsHashtable
+        $consumptionParent['result'] = $consumerResult
+        $consumed = $consumerResult['admission']
+        $consumedLaunch = $consumed['launch']
+        if ($consumeCode -ne 0 -or $consumeErr -or $consumerResult['marker'] -cne 'DF_CI_CONSUMPTION_WITNESS_088' -or
+            $consumerResult['status'] -cne 'CONSUMPTION_PASS' -or
+            $consumerResult['race']['success_count'] -ne 1 -or
+            $consumerResult['race']['exact_spent_denial_count'] -ne 1 -or
+            $consumerResult['interruption']['success_published'] -ne $false -or
+            $consumerResult['wrong_binding']['status'] -cne 'DENY_BINDING' -or
+            $consumerResult['real_writer_invoked'] -ne $false -or $consumerResult['formal_acceptance'] -ne $false -or
+            $consumed['plan_sha256'] -cne $proof['plan_sha256'] -or $consumed['launch_sha256'] -cne $proof['launch_sha256'] -or
+            ($consumed['anchor_id'] | ConvertTo-Json -Compress -AsArray) -cne
+                ($plan['anchor_id'] | ConvertTo-Json -Compress -AsArray) -or
+            ($consumed['state_id'] | ConvertTo-Json -Compress -AsArray) -cne
+                ($consumptionRootId | ConvertTo-Json -Compress -AsArray) -or
+            !$consumptionParent['unchanged'] -or (Get-Acl -LiteralPath $consumptionRoot).Sddl -cne $recordAcl) {
+            throw 'Trusted synthetic consumption proof HOLD.'
+        }
+        foreach ($field in @('sid', 'run_id', 'run_attempt', 'commit', 'nonce', 'bundle_sha256')) {
+            if ($consumedLaunch[$field] -cne $plan[$field]) { throw 'Trusted launch binding drift.' }
+        }
+        if ($consumed['sets'].Count -ne $sets.Count) { throw 'Unexpected trusted set count.' }
+        for ($s = 0; $s -lt $sets.Count; $s++) {
+            $expected = $sets[$s]
+            $actual = $consumed['sets'][$s]
+            if ($actual['name'] -cne $expected['name'] -or
+                ($actual['root_id'] | ConvertTo-Json -Compress -AsArray) -cne
+                    ($expected['root_id'] | ConvertTo-Json -Compress -AsArray) -or
+                $actual['inputs'].Count -ne $expected['inputs'].Count) { throw 'Trusted target binding drift.' }
+            for ($j = 0; $j -lt $expected['inputs'].Count; $j++) {
+                $a = $actual['inputs'][$j]
+                $b = $expected['inputs'][$j]
+                if ($a['name'] -cne $b['name'] -or $a['sha256'] -cne $b['sha256'] -or
+                    ($a['id'] | ConvertTo-Json -Compress -AsArray) -cne
+                        ($b['id'] | ConvertTo-Json -Compress -AsArray)) { throw 'Trusted input binding or order drift.' }
+            }
+        }
+    } elseif ($InstallKit) {
         if ($process.ExitCode -ne 0 -or $result['status'] -cne 'WINDOWS_STANDARD_USER_INSTALL_KIT_PASS' -or
             !$result['token']['sid_matches_ephemeral_account'] -or
             !$result['token']['builtin_users_sid_present'] -or
@@ -765,6 +1062,16 @@ finally {
         try { Remove-LocalUser -SID $account.SID -ErrorAction Stop }
         catch { $cleanup.Add('temporary-account') }
     }
+    if ($null -ne $consumptionRoot) {
+        try {
+            if ((Get-Admission086Identity $consumptionRoot | ConvertTo-Json -Compress -AsArray) -cne
+                ($consumptionRootId | ConvertTo-Json -Compress -AsArray)) { throw 'Record directory identity drift.' }
+            $null = @(Get-Consumption088Tree $consumptionRoot)
+            [IO.Directory]::Delete($consumptionRoot, $true)
+            if (Test-Path -LiteralPath $consumptionRoot) { throw 'Record directory remained.' }
+            if ($null -ne $consumptionParent) { $consumptionParent['record_directory_removed'] = $true }
+        } catch { $cleanup.Add('temporary-consumption-088-directory') }
+    }
     if ($fixtureCreated) {
         try {
             # Let a terminated fixture-only browser tree release its handles.
@@ -826,6 +1133,8 @@ $status = if ($holding) { 'WINDOWS_STANDARD_USER_INSTALL_HOLD' }
     sha256 = $ExpectedBundleSha256
     kit_sha256 = $(if ($InstallKit) { $ExpectedKitSha256 } else { $null })
     child_exit_code = $childExitCode
+    admission_parent_086 = $admissionParent
+    consumption_parent_088 = $consumptionParent
     child_receipt = $result
     setup_problem = $problem
     cleanup_failures = $cleanup.ToArray()
