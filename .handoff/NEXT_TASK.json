@@ -391,7 +391,16 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": null,
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLOUD_PROTOTYPE",
+    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/execution-prompt.md",
+    "scope": "One synthetic Windows project; distinct OS authority and ordinary candidate, fixed local broker and protected head, explicit create/reopen and one CAS, adversarial old copy/rival/crash rejection; no real effect.",
+    "new_runtime_authority": false,
+    "automatic_transition": false
+  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -406,9 +415,12 @@
     "automatic_transition": false
   },
   "next_reviewed_action": {
-    "task_id": "DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097",
-    "status": "READ_ONLY_ADMISSION_SCOPE_WAITING_FOR_RESOURCE_IDENTIFICATION",
-    "execution_prompt": "checkpoints/DF6-V1-PROTECTED-FIRST-MODEL-ADMISSION-097/execution-prompt.md",
+    "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+    "status": "INDEPENDENTLY_REVIEWED_OWNER_AUTHORIZED_CLOUD_PROTOTYPE",
+    "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+    "product_branch": "work/w02-protected-synthetic-project-reopen-098",
+    "execution_prompt": "checkpoints/DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098/execution-prompt.md",
+    "scope": "One synthetic Windows project; distinct OS authority and ordinary candidate, fixed local broker and protected head, explicit create/reopen and one CAS, adversarial old copy/rival/crash rejection; no real effect.",
     "new_runtime_authority": false,
     "automatic_transition": false
   },

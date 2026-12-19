@@ -1,0 +1,17 @@
+{
+  "task_id": "DF6-W02-PROTECTED-SYNTHETIC-PROJECT-REOPEN-098",
+  "clause": "C",
+  "disposition": "PASS_AFTER_REVISION",
+  "source_archive": "8cb49758d1bc2419f328fe4de7015764de03f442",
+  "product_base": "f9ee177116597590a9cffe9a0f644154f55c9167",
+  "branch": "work/w02-protected-synthetic-project-reopen-098",
+  "owner_scope": "Explicit prior scope selected 2026-12-19T13:25:37+08:00; one cloud-hosted synthetic native prototype only.",
+  "drafter_role": "096 Clause A terminal reviewer",
+  "reviewer_role": "separate cold Clause C",
+  "revisions": [
+    "Protected broker may own DB; do not assert candidate-writable DB is a secure boundary.",
+    "Prove two real SIDs and fresh ordinary client under still-live authority.",
+    "Retain fenced HOLD when DB commit, sealing or acknowledgments become uncertain."
+  ],
+  "formal_acceptance_delta": 0
+}
