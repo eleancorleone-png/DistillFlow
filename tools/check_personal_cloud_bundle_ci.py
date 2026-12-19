@@ -72,6 +72,17 @@ def checked_bodies(raw, pin):
     need(required <= bodies.keys(), "candidate runtime modules are missing from bundle")
     source = json.loads(bodies["SOURCE-PROVENANCE.json"])
     need(source["candidate_commit"] == os.environ["GITHUB_SHA"], "archived source is not the candidate under test")
+    if os.getenv("GITHUB_REF") == "refs/heads/work/w11-ci-only-admission-witness-086":
+        declared = {name: oid for oid, name in (line.split("\t", 1) for line in
+                    subprocess.run(["git", "ls-tree", "-r", "--format=%(objectname)%x09%(path)",
+                                    "c2fe8129d2632e6d3bc51c67dd2e3b3ea0668187", "distillflow", "preview"],
+                                   cwd=REPO, check=True, capture_output=True, text=True, encoding="utf-8")
+                    .stdout.splitlines()) if name in source["blobs"]}
+        need(declared == source["blobs"] and not any("admission-086" in name or "admission_086" in name for name in bodies),
+             "CI-only witness must not be shipped or change product source")
+        print(json.dumps(dict(status="CI_ADMISSION_086_NOT_IN_PRODUCT_BUNDLE",
+                              product_blob_count=len(declared), platform=sys.platform,
+                              release=False, formal_acceptance=False), sort_keys=True))
     return bodies
 
 
