@@ -1,0 +1,20 @@
+{
+  "task_id": "DF-WIN-LOCAL-MUTUAL-AUTH-001",
+  "clause": "A",
+  "review": "independent cold",
+  "disposition": "HOLD_PRE_FIXTURE_BUILD_UNKNOWN",
+  "decision": "CONTINUE",
+  "scores_ordered": [
+    10,
+    9,
+    5,
+    7,
+    9,
+    5,
+    9,
+    9
+  ],
+  "clause_B_triggered": false,
+  "test_impl_native_qualified": false,
+  "notes": "Fixed logs and source prove BUILD remained pre-FIXTURE; precise failing operation is unavailable. Preserve one attempt/no replay and fix diagnostic design elsewhere only within separately authorized scope."
+}

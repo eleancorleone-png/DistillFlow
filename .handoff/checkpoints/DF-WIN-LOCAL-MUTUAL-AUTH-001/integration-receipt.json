@@ -1,0 +1,32 @@
+{
+  "task_id": "DF-WIN-LOCAL-MUTUAL-AUTH-001",
+  "status": "HOLD_PRE_FIXTURE_BUILD_UNKNOWN",
+  "source_commit": "c482d28db70a8cd19bcf31910afb374c4a1fa8d9",
+  "source_branch": "experiment/windows-local-mutual-auth-001",
+  "reviewed_C": "393adcbc174a099fa6efc781d65d7a014b850c15",
+  "host_image": "windows-2025",
+  "ci_run": 50469214265,
+  "job": 155726161869,
+  "attempts_authorized": 1,
+  "attempts_executed": 1,
+  "actual_fixed_log": "HOLD BUILD",
+  "phase": "BUILD_BEFORE_FIXTURE",
+  "precise_cause": "UNKNOWN",
+  "possible_stage_boundaries": [
+    "existing runner/local account precheck",
+    "protected build directory/ACL and staging",
+    "tool presence or compiler/IDL/link",
+    "expected binaries existence"
+  ],
+  "new_account_creation_attempts": 0,
+  "credential_generation_attempts": 0,
+  "rpc_calls": 0,
+  "empty_dispatches": 0,
+  "authentication_verdict": "NOT_TESTED",
+  "separate_prior_104_hold_unchanged": true,
+  "product_changed": false,
+  "formal_acceptance_delta": 0,
+  "retry_authorized": false,
+  "safety": "No native project/model/Owner machine, no test role provisioned; final cleanup returned no separate failure.",
+  "next": "Do not rerun. If separately authorized and justified, expose bounded pre-fixture phase names and compile-tool numeric result before any fixture or authentication."
+}
