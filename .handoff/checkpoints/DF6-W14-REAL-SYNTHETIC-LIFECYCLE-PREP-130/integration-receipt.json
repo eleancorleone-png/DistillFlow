@@ -1,0 +1,32 @@
+{
+  "task_id": "DF6-W14-REAL-SYNTHETIC-LIFECYCLE-PREP-130",
+  "status": "PREP_COMPLETE_FIXTURE_GENERATION_VERIFIED_OWNER_WINDOWS_NOT_RUN",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+  "stage_1_helper_archive": "8fd4578eca835902c9ea76be9aa1f51257445d7b",
+  "stage_2_generator_sha256": "850d066717190acd247db151f13cd71c513202c0cf45a0b1886d2327b61a1454",
+  "input_sha256": {
+    "task.txt": "5ce91a017ae9e910c0c6a29d7657e6c41eabf471868b10ead0f0340318b651b5",
+    "baseline.txt": "68b10f4584cd04091821f712ba768ee94453395ae82192054185a146a35aab14",
+    "proposal.json": "60c35e815fce20b19e1a4b94a4adc34edd36ea1e017ef62d36221d611c77bb77",
+    "policy.json": "2af29110fabe1210175615de2e6c19a19549f33dba79a98a3bb6c0d7091d6e27"
+  },
+  "expected": {
+    "baseline": [
+      10,
+      3
+    ],
+    "candidate": [
+      5,
+      -2
+    ],
+    "scope": "BOUNDED_LOCAL_INTEGER_CASES",
+    "wrong_binding_exit": 2,
+    "wrong_binding_stdout": "empty"
+  },
+  "validation": "Disposable cloud byte-generation/no-overwrite check completed; independent source comparison with exact 120 fixtures. Windows guard and operator lifecycle not executed now.",
+  "reuse": "120/121 qualified bounded fixture bytes and oracle, 127 first-stage exact external verify, no new product package",
+  "lesson": "Earlier unclear retained effects (090) cannot become PASS; stop if acknowledgement missing or write uncertain, preserve fresh challenge per step and wrong pin no-fallback. Reuse exact bytes to avoid newline/hash drift.",
+  "next": "131 technical asset review started for independent observation at actual local transport boundary. Owner real validation separately awaiting afternoon/evening readiness.",
+  "formal_acceptance_delta": 0
+}
