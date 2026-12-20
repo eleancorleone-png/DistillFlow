@@ -1,0 +1,87 @@
+name: Private v3 single synthetic Windows witness
+on:
+  push:
+    branches: [work/w09-private-v3-once]
+permissions: {}
+jobs:
+  witness:
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Verify the single reviewed child before executing its drivers
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo DF3_SOURCE_HOLD' ERR
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/work/w09-private-v3-once
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init -q .
+          git -c credential.helper= fetch --quiet --no-tags https://github.com/eleancorleone-png/DistillFlow "$GITHUB_SHA" 2>/dev/null
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD 2>/dev/null
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA 89c7d8d2ce2a03cf25cc7d99567d6a46cc37e532"
+          test "$(git rev-parse HEAD^{tree}:tools/v3-build.py)" = "$(git hash-object tools/v3-build.py)"
+          test "$(git rev-parse HEAD^1^{tree})" = b4e95ff644dfc9459a832bc2e2547da053bbed08
+          test "$(git rev-parse HEAD^^)" = 3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/private-v3-once.yml tools/v3-build.py tools/v3-ordinary.ps1 tools/v3-pins.json)"
+          echo '76af655b487675f851b3d9d2449ec12effeba7db0e909c139dedc706b7bed2cc  tools/v3-build.py' | sha256sum --check --status
+          echo 'c55f666dba7cef363c61ec88858153143c660836b758c15c6cd4d82de1d1a8ef  tools/v3-ordinary.ps1' | sha256sum --check --status
+          echo '64d610ff7749ffa498b2fd8245ab74f6fc881e9527bd4a82a13d45a6ab191643  tools/v3-pins.json' | sha256sum --check --status
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Rebuild, verify, run one ordinary-account fixture and clean up
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $phase='PREFLIGHT'
+          $owned=$false
+          $pass=$false
+          $clean=$false
+          try {
+            $env:PYTHONPATH=$null
+            $env:PYTHONHOME=$null
+            $env:PYTHONSAFEPATH=$null
+            $py=(Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+            if ((Get-FileHash tools/v3-build.py).Hash -ne '76af655b487675f851b3d9d2449ec12effeba7db0e909c139dedc706b7bed2cc') { throw 'driver' }
+            $temp=(Get-Item -LiteralPath $env:RUNNER_TEMP).FullName
+            $leaf='df3-'+[Guid]::NewGuid().ToString('N')
+            $stage=Join-Path $temp $leaf
+            $null=New-Item -ItemType Directory -Path $stage
+            $owned=$true
+            $phase='BUILD'
+            $lines=@(& $py -I -B -S tools/v3-build.py $stage 2>$null)
+            if ($LASTEXITCODE -ne 0 -or $lines.Count -ne 1 -or $lines[0] -cne 'DF3_BUILD_OK') {
+              if ($lines.Count -eq 1 -and $lines[0] -cmatch '\ADF3_HOLD_(TREE|PRODUCT|ROTATE|WHEELS|SCHEMA|ASSETS)\z') { $phase=$Matches[1] }
+              throw 'build'
+            }
+            Write-Output 'DF3_BUILD_OK'
+            $phase='ORDINARY'
+            if ((Get-FileHash tools/v3-ordinary.ps1).Hash -ne 'c55f666dba7cef363c61ec88858153143c660836b758c15c6cd4d82de1d1a8ef') { throw 'runner' }
+            $result=@(& ./tools/v3-ordinary.ps1 -PythonExe $py -Stage $stage)
+            if ($result.Count -ne 1 -or $result[0] -cne 'DF3_ORDINARY_CLEAN') { throw 'result' }
+            Write-Output 'DF3_ORDINARY_AND_READBACK_OK'
+            $pass=$true
+          } catch {
+            if ($_.Exception.Message -ceq 'DF3_CLEANUP') { $phase='ACCOUNT_CLEANUP' }
+          } finally {
+            if ($owned) {
+              try {
+                $item=Get-Item -LiteralPath $stage -Force
+                if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    $item.Parent.FullName -ine $temp -or $item.Name -cne $leaf) { throw 'scope' }
+                [IO.Directory]::Delete($item.FullName,$true)
+                $clean=!(Test-Path -LiteralPath $stage)
+              } catch { $clean=$false }
+            }
+          }
+          if ($owned -and !$clean) { Write-Output 'DF3_BUILD_CLEANUP_HOLD'; exit 1 }
+          if (!$pass) { Write-Output ('DF3_HOLD_'+$phase); exit 1 }
+          Write-Output 'DF3_SYNTHETIC_SDK_AND_CLEANUP_OK'
