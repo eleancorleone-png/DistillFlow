@@ -1,0 +1,131 @@
+name: 132 fixed-kit Windows Python comparison
+on:
+  push:
+    branches: [work/w14-132-portable-python-diagnostic]
+permissions: {}
+env:
+  DF_HELPER_PARENT: d42365c1e9c3520f295ac4efee983d79fe9101ac
+  DF_KIT_SOURCE: f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95
+  DF_OUTER: 9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e
+  DF_PRODUCT: f093d91864749e90d5b3dc18db8f66a81e12070f
+  DF_INNER: c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982
+  DF_INSTALLER: 6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba
+  DF_LABEL: distillflow-personal-cloud@0.91.0
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Read exact scoped candidate and parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w14-132-portable-python-diagnostic
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DF_HELPER_PARENT"
+          git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
+          git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf "$DF_PRODUCT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Compare ordinary Windows first check on fixed runtimes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          $stage=Join-Path $env:RUNNER_TEMP ('DF132-' + [Guid]::NewGuid().ToString('N'))
+          $null=New-Item -Path $stage -ItemType Directory
+          try {
+            $k=Join-Path $stage 'candidate-kit.zip'
+            $env:PYTHONPATH=$null; $env:PYTHONHOME=$null; $env:PYTHONSAFEPATH=$null
+            if((Get-FileHash -LiteralPath 'tools/df091_first_check.py').Hash -ine 'fc9bb5e023c1ac31bd3be75dd3bd1664762ca7214453ba09c0f65d1ff0d22d7e'){throw 'DF132_EXACT_HELPER_PIN'}
+            $raw=& $py -B -S tools/build_personal_cloud_install_kit.py --output $k --candidate-commit $env:DF_PRODUCT --kit-source-commit $env:DF_KIT_SOURCE
+            if($LASTEXITCODE -ne 0){throw 'DF132_BUILD'}
+            $p=$raw | ConvertFrom-Json -AsHashtable
+            $outer=(Get-FileHash -LiteralPath $k -Algorithm SHA256).Hash.ToLowerInvariant()
+            if($p.status -cne 'PACKED_OFFLINE_INSTALL_KIT' -or $p.candidate_commit -cne $env:DF_PRODUCT -or
+                $p.kit_source_commit -cne $env:DF_KIT_SOURCE -or $p.package_label -cne $env:DF_LABEL -or
+                $p.inner_sha256 -cne $env:DF_INNER -or $p.installer_sha256 -cne $env:DF_INSTALLER -or
+                $p.outer_sha256 -cne $outer -or $outer -cne $env:DF_OUTER -or (Get-Item -LiteralPath $k).Length -ne 1285095) {throw 'DF132_PINS'}
+            Write-Output "DF132_EXACT_KIT $outer"
+            $archive=Join-Path $stage 'embed.zip'
+            Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip' -OutFile $archive -TimeoutSec 60 -MaximumRedirection 0
+            if((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine '9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38'){throw 'DF132_EMBED_PIN'}
+            $runtime=Join-Path $stage 'embed'
+            Expand-Archive -LiteralPath $archive -DestinationPath $runtime
+            $portable=Join-Path $runtime 'python.exe'
+            $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+            $acl=Get-Acl -LiteralPath $stage
+            $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($users,'ReadAndExecute','ContainerInherit,ObjectInherit','None','Allow'))
+            Set-Acl -LiteralPath $stage -AclObject $acl
+            $observer=@'
+            import sys,json,re,runpy,subprocess
+            run=subprocess.run
+            def witness(args,*pos,**kw):
+                row=run(args,*pos,**kw)
+                if len(args)>5 and args[5]=="verify-installed":
+                    def field(body,key):
+                        try:
+                            val=json.loads(body).get(key)
+                            return val if type(val) is str and re.fullmatch("[A-Z0-9_]{1,65}",val) else "NONE"
+                        except (ValueError,TypeError,AttributeError):
+                            return "NONE"
+                    err=row.stderr.decode("utf-8","replace")
+                    warning=next((x.split("DeprecationWarning: ",1)[1] for x in err.splitlines() if "DeprecationWarning: " in x and "is_reserved" in x),"")
+                    print("DF132_DIAG "+json.dumps(dict(runtime=sys.version.split()[0],rc=row.returncode,stdout_status=field(row.stdout,"status"),stderr_reason=field(row.stderr,"reason"),stderr_bytes=len(row.stderr),warning_class="DeprecationWarning" if warning else "NONE",warning_message=warning if re.fullmatch(r"[a-zA-Z0-9_'(). :\-/]{0,180}",warning) else "REDACTED"),separators=(",",":")),file=sys.stderr,flush=True)
+                return row
+            subprocess.run=witness
+            sys.argv=sys.argv[1:]
+            runpy.run_path(sys.argv[0],run_name="__main__")
+            '@
+            $payload=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($observer))
+            $driver=(Get-Content -LiteralPath 'tools/check_df091_first_check_127.py' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic')
+            $driver=$driver.Replace('str(helper), str(kit)],','"-c", "exec(__import__(''base64'').b64decode(''DF_OBSERVER''))", str(helper), str(kit)],').Replace('DF_OBSERVER',$payload)
+            $insert=@'
+                for line in r.stderr.decode("utf-8", "replace").splitlines():
+                    if line.startswith("DF132_DIAG ") and len(line) <= 560:
+                        print(line, file=sys.stderr, flush=True)
+                observed_stderr = b"\n".join(line for line in r.stderr.splitlines() if not line.startswith(b"DF132_DIAG "))
+            '@
+            $anchor='    created = list(local.iterdir())'
+            $driver=$driver.Replace($anchor,$insert+[char]10+$anchor).Replace('require(not r.stderr and','require(not observed_stderr and')
+            if(!$driver.Contains('observed_stderr') -or !$driver.Contains($payload)){throw 'DF132_DRIVER_TRANSFORM'}
+            [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.py'),$driver)
+            $ps=(Get-Content -LiteralPath 'tools/check_installed_local_confirmed_intent_preview_120.ps1' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic').Replace('check_df091_first_check_127.py','check_df132_diagnostic.py')
+            $extract=@'
+                $errRaw=$pendingErr.GetAwaiter().GetResult().TrimEnd()
+                $lines=@($errRaw -split '\r?\n')
+                foreach ($line in $lines) {
+                    if ($line.StartsWith('DF132_DIAG ') -and $line.Length -le 560) { Write-Output $line }
+                }
+                $err=($lines | Where-Object {-not $_.StartsWith('DF132_DIAG ')}) -join [char]10
+            '@
+            $ps=$ps.Replace('$err=$pendingErr.GetAwaiter().GetResult().TrimEnd()',$extract)
+            if(!$ps.Contains('$errRaw=')){throw 'DF132_WITNESS_TRANSFORM'}
+            [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.ps1'),$ps)
+            foreach($item in @(@{Label='FULL_3119';Path=$py},@{Label='EMBED_31317';Path=$portable})){
+              $line=& $item.Path -I -B -S -c 'import struct,sys; assert struct.calcsize("P")==8; print(sys.version.split()[0])'
+              if($LASTEXITCODE -ne 0 -or $line -notin @('3.11.9','3.13.17')){throw 'DF132_RUNTIME'}
+              Write-Output "DF132_ARM $($item.Label) $line"
+              try {
+                & ./tools/check_df132_diagnostic.ps1 -FirstCheck -PythonExe $item.Path -KitPath $k -OuterSha256 $outer -ExpectedBundleSha256 $env:DF_INNER -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel $env:DF_LABEL
+                Write-Output "DF132_ARM_END $($item.Label) PASS"
+              } catch {
+                if ($_.Exception.Message -match '^DF120_(?:HOLD|CLEANUP_HOLD)[:A-Za-z0-9_=]+$') { Write-Output "DF132_ARM_END $($item.Label) $($_.Exception.Message)" }
+                else { Write-Output "DF132_ARM_END $($item.Label) HOLD_NONCANONICAL" }
+              }
+            }
+          } finally {
+            $resolved=(Resolve-Path -LiteralPath $stage).Path
+            if($resolved -ne $stage -or (Split-Path -Parent $resolved) -ne $env:RUNNER_TEMP -or (Split-Path -Leaf $resolved) -notmatch '^DF132-[0-9a-f]{32}$'){throw 'DF132_CLEANUP_SCOPE'}
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+          }
