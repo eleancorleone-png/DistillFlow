@@ -530,6 +530,70 @@ def desktop_session(request):
     return private_session(request, decide)
 
 
+def _selection_binding(row, nonce, project, current):
+    binding = row.get("binding_sha256")
+    need(type(binding) is str and HEX.fullmatch(binding)
+         and current in ("ORIGINAL", "REVISION")
+         and row == dict(status="LOCAL_SELECTION_V1", nonce=nonce, project_id=project,
+                         current=current, binding_sha256=binding))
+    return binding
+
+
+_desktop_select_once = Lock()
+
+
+def select_and_confirm_desktop(request):
+    """Trusted local controller entry, not a model or editor-callable entry.
+
+    The controller supplies only its locally selected project and version. The
+    installed product returns the exact verified binding over a private pipe.
+    The unchanged admission path independently rechecks it before consent.
+    """
+    from argparse import Namespace
+
+    if not _desktop_select_once.acquire(blocking=False):
+        return 73
+    try:
+        need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site
+             and sys.dont_write_bytecode and getattr(request, "expected_binding", None) is None)
+        selected = Namespace(**vars(request))
+        need(selected.action == "register-and-prepare")
+        with _Budget(20) as budget:
+            _, root, launcher, *_ = _inputs(selected)
+            fields = [str(selected.project_directory), selected.project_id]
+            # Same small Windows subprocess environment as the existing
+            # bounded private preview; never inherit model/client variables.
+            env = {name: os.environ[name] for name in
+                   ("SystemRoot", "WINDIR", "SystemDrive", "PATH", "TEMP", "TMP",
+                    "APPDATA", "LOCALAPPDATA", "USERPROFILE") if name in os.environ}
+            child = None
+            try:
+                with _request("select-v1", fields) as (handle, info, nonce):
+                    child = budget.child = subprocess.Popen(
+                        [sys.executable, "-I", "-B", "-S", str(launcher),
+                         "local-verify-result", "select-v1", handle],
+                        startupinfo=info, close_fds=True, stdin=subprocess.DEVNULL,
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                        cwd=root, env=env, shell=False)
+                row = _bounded_line(child)
+                need(child.wait(timeout=4) == 0 and child.stdout.read(1) == b""
+                     and child.stderr.read(1) == b"")
+                selected.expected_binding = _selection_binding(
+                    row, nonce, selected.project_id, selected.current)
+            finally:
+                if child is not None:
+                    try:
+                        if child.poll() is None:
+                            child.kill()
+                            child.wait(timeout=4)
+                    finally:
+                        child.stdout.close()
+                        child.stderr.close()
+        return desktop_session(selected)
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError, KeyboardInterrupt):
+        return 73
+
+
 def _registration(args, fs, root, launcher, guard, bodies, adapter, native, *, budget, operator=None):
     child = None
     confirmation_possible = False

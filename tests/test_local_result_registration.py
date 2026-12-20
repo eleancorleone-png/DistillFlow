@@ -43,8 +43,12 @@ class Registration(unittest.TestCase):
             self.assertEqual(installed_root, self.install)
             self.assertTrue(personal_draft)
             if Path(path) == self.original_root:
-                self.assertIn(self.live_entries, expected_entry_sets)
-                yield "workspace", self.live_entries
+                if expected_entry_sets is None:
+                    self.assertEqual(self.live_entries, expected_entries)
+                    yield "workspace"
+                else:
+                    self.assertIn(self.live_entries, expected_entry_sets)
+                    yield "workspace", self.live_entries
             else:
                 self.assertEqual(Path(path), self.stage)
                 self.dest_handle_depth += 1
@@ -157,6 +161,25 @@ class Registration(unittest.TestCase):
         self.assertEqual(json.loads(self.written[0])["binding"], "2" * 64)
         self.assertEqual(self.notes[-1]["status"], "REGISTERED_V1")
         self.assertNotIn("binding_sha256", self.notes[-1])
+
+    def test_private_readonly_selection_exposes_only_current_binding(self):
+        wire = []
+        with patch.object(module, "_line", wire.append):
+            self.assertEqual(module._open(self.argv[:4], self.install, self.guard,
+                                          selection_nonce="a" * 32), 0)
+        self.assertEqual(json.loads(wire[0]), dict(status="LOCAL_SELECTION_V1",
+                         nonce="a" * 32, project_id=self.id, current="ORIGINAL",
+                         binding_sha256="2" * 64))
+        self.assertEqual(self.written, [])
+
+    def test_private_readonly_selection_refuses_stale_data_and_no_stdout(self):
+        wire = []
+        self.active["status"] = "SENT"
+        with patch.object(module, "_line", wire.append):
+            with self.assertRaises(ValueError):
+                module._open(self.argv[:4], self.install, self.guard, selection_nonce="a" * 32)
+        self.assertEqual(wire, [])
+        self.assertEqual(self.written, [])
 
     def test_destination_rebind_refuses_before_publish(self):
         self.stage_bindings = ["before", "changed"]

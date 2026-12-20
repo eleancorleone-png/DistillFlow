@@ -64,6 +64,19 @@ class DesktopConsent(unittest.TestCase):
         with self.assertRaises(err):
             self.decide(6)
 
+    def test_controller_requires_exact_private_readback(self):
+        readback = self.entry["_selection_binding"]
+        project, nonce, binding = self.request.project_id, "a" * 32, "b" * 64
+        frame = dict(status="LOCAL_SELECTION_V1", nonce=nonce,
+                     project_id=project, current="REVISION", binding_sha256=binding)
+        self.assertEqual(readback(frame, nonce, project, "REVISION"), binding)
+        for changed in (dict(nonce="c" * 32), dict(current="ORIGINAL"),
+                        dict(project_id="other"), dict(draft="not allowed"),
+                        dict(binding_sha256="not a binding")):
+            with self.subTest(fields=changed):
+                with self.assertRaises(self.entry["Refused"]):
+                    readback({**frame, **changed}, nonce, project, "REVISION")
+
     def test_non_windows_desktop_entry_refuses(self):
         if __import__("os").name == "nt":
             self.skipTest("non-Windows refusal only")

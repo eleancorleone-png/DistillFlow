@@ -56,6 +56,14 @@ class Focus(unittest.TestCase):
                                          "ORIGINAL","b"*64))["binding_sha256"],"b"*64)
         self.assertEqual(json.loads(frame(prompt,"ORIGINAL",None)),prompt)
 
+    def test_private_selection_request_has_no_editor_binding_or_text(self):
+        decode=decoder(root/"distillflow/local_verify_result.py")
+        fields=["select-v1","a"*32,"directory","id"]
+        encode=lambda a:json.dumps(a,separators=(",",":")).encode()
+        self.assertEqual(decode(encode(fields),"select-v1")[1],fields[2:])
+        for extra in ("b"*64,"--original","arbitrary model text"):
+            self.assertRaises(ValueError,decode,encode([*fields,extra]),"select-v1")
+
     def test_second_consumption_rejected(self):
         import threading
         tree=ast.parse((root/"distillflow/local_verify_result.py").read_bytes())

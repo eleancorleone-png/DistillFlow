@@ -133,13 +133,14 @@ def _confirmed_intent(active):
     return selected
 
 
-def _open(argv, installed_root, guard):
+def _open(argv, installed_root, guard, *, selection_nonce=None):
     _need(argv[:4:2] == ["--directory", "--project-id"] and len(argv) >= 4)
     tail = argv[4:]
     preview = (len(tail) in (3, 4)
                and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
                and tail[3:] in ([], ["--include-confirmed-intent"]))
     _need(tail in ([], ["--original"]) or (preview and _HEX.fullmatch(tail[2])))
+    _need(selection_nonce is None or (not tail and re.fullmatch(r"[0-9a-f]{32}", selection_nonce)))
     directory, project_id = argv[1], _project_id(argv[3])
     root = Path(directory)
     with guard(directory, installed_root, personal_draft=True,
@@ -148,7 +149,14 @@ def _open(argv, installed_root, guard):
         snapshot, original, active = _read_current(root, seal, project_id, lineage)
         record = _open_record(root, snapshot)
         current = snapshot["current"]
-        if preview:
+        if selection_nonce is not None:
+            # Private controller readback returns only identity and binding;
+            # draft, project path and result body never leave the product here.
+            binding = record["result"]["binding_sha256"]
+            _need(active["status"] == "UNSENT" and _HEX.fullmatch(binding))
+            response = dict(status="LOCAL_SELECTION_V1", nonce=selection_nonce,
+                            project_id=project_id, current=current, binding_sha256=binding)
+        elif preview:
             verdict = record["result"]
             _need(active["status"] == "UNSENT" and compare_digest(tail[2], verdict["binding_sha256"]))
             response = dict(schema="DF-LOCAL-CONTINUATION-PREVIEW/1",
@@ -194,7 +202,7 @@ def _registration_build(installed_root):
 
 
 def _decode_private(raw, role):
-    sizes = {"register-v1": 6, "register-v2": 7, "open-v1": 5}
+    sizes = {"register-v1": 6, "register-v2": 7, "open-v1": 5, "select-v1": 4}
     _need(role in sizes and 0 < len(raw) <= 2048)
     row = json.loads(raw.decode("ascii"))
     _need(type(row) is list and len(row) == sizes[role]
@@ -363,6 +371,10 @@ def main(argv, *, installed_root, guard):
                               "--registration-directory", destination, "--current", version],
                              installed_root, guard, nonce=nonce,
                              expected_binding=fields[4] if argv[0] == "register-v2" else None)
+        if argv[:1] == ["select-v1"]:
+            nonce, (directory, project) = _private_request(argv)
+            return _open(["--directory", directory, "--project-id", project],
+                         installed_root, guard, selection_nonce=nonce)
         if argv[:1] == ["open-v1"]:
             _, (directory, project, binding) = _private_request(argv)
             return _open(["--directory", directory, "--project-id", project,
