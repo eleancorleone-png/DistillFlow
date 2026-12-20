@@ -1,8 +1,12 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel,[switch]$Registration140,[string]$RegistrationProduct,[string]$RegistrationLauncher,[string]$RegistrationAdapter)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel,[switch]$Registration140,[string]$RegistrationProduct,[string]$RegistrationLauncher,[string]$RegistrationAdapter,[switch]$Companion141,[string]$CompanionAssets,[string]$ExpectedCompanionAssetsSha256,[string]$ExpectedCompanionEntrySha256)
 $ErrorActionPreference = 'Stop'
 $kitMode = [bool]$KitPath
 $mcpMode = [bool]$SdkHome
 $hostMode = [bool]$HostSchema
+if ($Companion141 -and ($kitMode -or $mcpMode -or $hostMode -or $Registration140 -or $HostConfigWitness -or
+    !$CompanionAssets -or $ExpectedCompanionAssetsSha256 -cnotmatch '^[0-9a-f]{64}$' -or
+    $ExpectedCompanionEntrySha256 -cnotmatch '^[0-9a-f]{64}$' -or
+    $PackageLabel -cne 'distillflow-personal-cloud@0.92.0')) { throw 'DF120_COMPANION_INPUT' }
 if ($Registration140 -and (!$hostMode -or !$mcpMode -or $kitMode -or $HostConfigWitness -or
     $RegistrationProduct -cnotmatch '^[0-9a-f]{40}$' -or
     $RegistrationLauncher -cnotmatch '^[0-9a-f]{64}$' -or
@@ -11,7 +15,7 @@ if ($Registration140 -and (!$hostMode -or !$mcpMode -or $kitMode -or $HostConfig
 if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode -and !$Registration140) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$targetRef = if ($Companion141) { 'refs/heads/work/w09-packaged-private-read-companion-141' } elseif ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -21,7 +25,9 @@ if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT 
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
 $driver120 = Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_local_confirmed_intent_preview_120.py')
-$driver = if ($Registration140) {
+$driver = if ($Companion141) {
+    Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_private_read_companion_141.py')
+} elseif ($Registration140) {
     Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_local_result_registration_140.py')
 } else { $driver120 }
 if ($PythonExe -notmatch '^[A-Za-z]:\\' -or [IO.Path]::GetFileName($PythonExe) -ine 'python.exe') { throw 'DF120_PYTHON' }
@@ -46,6 +52,15 @@ if (!$kitMode) {
     if ($installer.PSIsContainer -or ($installer.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
         (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedInstallerSha256) {
         throw 'DF120_PACKAGE_PIN'
+    }
+}
+if ($Companion141) {
+    $companionEntry = Get-Item -LiteralPath (Join-Path $PSScriptRoot 'private_read_companion_141.py')
+    $companionArchive = Get-Item -LiteralPath $CompanionAssets
+    foreach ($pinned in @(@($companionEntry,$ExpectedCompanionEntrySha256),@($companionArchive,$ExpectedCompanionAssetsSha256))) {
+        $item = $pinned[0]
+        if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -le 0 -or $item.Length -gt 100663296 -or
+            (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pinned[1]) { throw 'DF120_COMPANION_PIN' }
     }
 }
 $checkoutAcl=$null
@@ -154,6 +169,15 @@ try {
             [IO.File]::Copy($record.FullName,(Join-Path $inputs $name),$false)
         }
     }
+    if ($Companion141) {
+        foreach ($name in @('check_installed_local_confirmed_intent_preview_120.py','check_installed_local_result_registration_140.py','freeze_local_registration_host_140.py')) {
+            $record = Get-Item -LiteralPath (Join-Path $PSScriptRoot $name)
+            if ($record.PSIsContainer -or ($record.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF120_INPUT' }
+            [IO.File]::Copy($record.FullName,(Join-Path $inputs $name),$false)
+        }
+        [IO.File]::Copy($companionEntry.FullName,(Join-Path $inputs 'private_read_companion_141.py'),$false)
+        [IO.File]::Copy($companionArchive.FullName,(Join-Path $inputs 'companion-assets.zip'),$false)
+    }
     $checkoutAcl=Get-Acl -LiteralPath $repository
     Set-PrivateDirectory $repository '' $inherit
 
@@ -198,6 +222,15 @@ try {
             '--candidate',$RegistrationProduct,'--archive-sha256',$ExpectedBundleSha256,
             '--launcher-sha256',$RegistrationLauncher,'--adapter-sha256',$RegistrationAdapter)
     }
+    if ($Companion141) {
+        $launchArgs=@('-I','-B','-S','..\inputs\witness.py',
+            '--installer','..\inputs\bundle_installer.py',
+            '--product-archive','..\inputs\candidate.zip',
+            '--assets','..\inputs\companion-assets.zip',
+            '--entry','..\inputs\private_read_companion_141.py','--scratch','.',
+            '--checkout-probe',(Join-Path $repository 'preview\launch.py'),
+            '--entry-sha256',$ExpectedCompanionEntrySha256,'--assets-sha256',$ExpectedCompanionAssetsSha256)
+    }
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
     if ((($launchArgs | ForEach-Object {$_.Length+3}) | Measure-Object -Sum).Sum + $python.FullName.Length -gt 950) {
         throw 'DF120_SHORT_COMMAND'
@@ -216,12 +249,19 @@ try {
     if ($Registration140 -and $err -cmatch '\ADF140_HOLD:(NONE|ORIGINAL|REVISION):(BOOT|INPUTS|HOST_ADMISSION|SOURCE_FREE|INSTALL_INIT|INSTALL|INSTALLED_PIN|EXTERNAL_VERIFY|FIXTURE|SEED_GUIDED|SEED_BINDING|SEED_REVIEW|SEED_REVISION|SEED_RETAIN|WRITER_DENIAL|WRITER_PROMPT|WRITER_CONFIRM|WRITER_DUPLICATE|ADAPTER_STAGE|ADAPTER_CONFIG|SDK_CALL|ADAPTER_DENIAL|FINAL_CHECK):(ACCESS|MISSING|TIMEOUT|FORMAT|INTERRUPTED|REJECTED|DF128_SERVER_(ENV|DESCRIPTOR|SDK|STDIO)|DF128_CLIENT_(SDK|SESSION|INIT|LIST)|DF128_CALL_(OTHER_BINDING|STALE_BINDING|OTHER_SELECTOR|CURRENT))\z') {
         $script:reason=$err
     }
-    if (!$Registration140 -and $err -cmatch '\ADF120_HOLD:[A-Z0-9_]{1,60}:[A-Za-z0-9_]{1,60}:[A-Z0-9_]{1,65}:[0-9]{1,10}\z') {
+    if ($Companion141 -and $err -cmatch '\ADF141_WITNESS_HOLD:(INPUTS|INSTALL|SEED|CONSENT_DENIED|ASSEMBLE|SDK_SETUP|SDK_EXACT|NO_MUTATION):(REJECTED|TIMEOUT|ACCESS|MISSING|INTERRUPTED)\z') {
+        $script:reason=$err
+    }
+    if (!$Registration140 -and !$Companion141 -and $err -cmatch '\ADF120_HOLD:[A-Z0-9_]{1,60}:[A-Za-z0-9_]{1,60}:[A-Z0-9_]{1,65}:[0-9]{1,10}\z') {
         $script:reason=$err
     }
     if ($proc.ExitCode -ne 0 -or $err -or !$out -or $out.Length -gt 4096) { throw 'DF120_ORDINARY_EXIT' }
     $row=ConvertFrom-Json -InputObject $out -AsHashtable
-    if ($Registration140) {
+    if ($Companion141) {
+        if ($row.Count -ne 5 -or $row.status -cne 'PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION' -or
+            $row.original -ne $true -or $row.revision -ne $true -or $row.sdk_runtime_without_checkout -ne $true -or
+            $row.model_or_formal_acceptance -ne $false) { throw 'DF120_COMPANION_RESULT' }
+    } elseif ($Registration140) {
         if ($row.Count -ne 5 -or $row.status -cne 'PASS_BOUNDED_140_WINDOWS_HOSTED_REGISTRATION' -or
             $row.original -ne $true -or $row.revision -ne $true -or $row.ordinary -ne $true -or
             $row.model_or_formal_acceptance -ne $false) { throw 'DF120_REGISTRATION_RESULT' }
@@ -303,7 +343,8 @@ try {
     $secret.Dispose()
     $runner.Dispose()
 }
+if ($Companion141) { Write-Output ('DF141_CLEANUP_OK=' + $cleanupOk); Write-Output ('DF141_PRIMARY_OK=' + $passed) }
 if ($Registration140) { Write-Output ('DF140_CLEANUP_OK=' + $cleanupOk); Write-Output ('DF140_PRIMARY_OK=' + $passed) }
 if (!$cleanupOk) { throw 'DF120_CLEANUP_HOLD' }
 if (!$passed) { throw ('DF120_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
-if ($Registration140) { Write-Output "DF140_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }
+if ($Companion141) { Write-Output "DF141_NATIVE_WINDOWS $report" } elseif ($Registration140) { Write-Output "DF140_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }
