@@ -1,0 +1,14 @@
+# CP314 clean editor delivery candidate — HOLD before trusted installation
+
+Recorded against [frozen product b20cee9](https://github.com/eleancorleone-png/DistillFlow/commit/b20cee936a83f0686f36b775f03f07a7654ec72e), [actual ordinary Windows product runtime](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50695176482/job/156431201803) and [separate exact SDK ABI-only evidence](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50695643137/job/156432666645). Prior Windows VS Code scripted-consent joint run was a different candidate/runtime and is not replayed or silently combined.
+
+Deterministic twice-built actual candidate files (not uploaded or distributed):
+- assets ZIP: 42,632,805 bytes, SHA-256 `82b220902522d695b64ff28b2734d4486991832a1f177d6f4a0ba11f5df6909f`, 1,179 leaves;
+- companion runtime ZIP: 98,666 bytes, SHA-256 `e8e1249ce4f8c1366c0bdabd383dae155c7341f68e61459c0cf0f7463132c4fb`, 11 leaves;
+- complete companion inventory SHA-256 `9b47e706e3cac7b8d8d83dac157ad1e8847a6f59ed6f5c222eac9331d1cefa46`.
+
+Reuses original guarded product open-v1, regulated local registration and actual native folder selection/explicit confirmation design. Includes all 1,177 exact CP314 SDK leaves from the independently reviewed ABI archive; no CI scripted consent or old environment-driven launcher. Source has two early guards for exact Windows CPython 3.14.11 x64 and isolated/no-site launch. Default direct entry stays HOLD 73. Independent cold review recomputed CRC, per-leaf sizes and hashes and SDK byte equality; verify packages did not claim direct user readiness.
+
+Minimum first trusted instruction: existing Windows-supplied hash verifier in an expressly approved admin staging flow, not downloaded Python verifying itself. GitHub release/tag/commit/manifest and whole assets must be independently pinned; the staged files plus Python, stdlib/DLL, SDK and companion stay in an already approved Windows-managed ordinary-user read-execute scope with protected parents. Editing existing Windows/VS Code trust configuration or bypassing host controls is not part of the pilot. At startup the dedicated ordinary VS Code stdio definition must pin exactly the allowed executable/launcher without project paths or grants; the standard native picker and challenge-bound consent remain the only grant. Trial project and descriptor paths remain separate from the managed immutable tree. A verified one-time protected staging receipt is not proof of launch-before-Python native handle lifetime or of trusted isolation from hostile programs executing under the same ordinary account. Do not infer successful client receipt from a local counted write.
+
+No product release, original machine, native user confirmation, provider-backed user run, or AWS access occurred. The exact managed-slot activation, published asset verification and the user's real acknowledgement remain separate from this package record.
