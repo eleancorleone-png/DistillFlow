@@ -1,0 +1,28 @@
+{
+  "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_ACTUAL_INSTALLED_LOCAL_MCP_STDIO_PREVIEW",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "tool_source_commit": "eb382e7e2d9bc9e3e32180f76bf34427d4a11d52",
+  "run": 50572475751,
+  "must_fix": [],
+  "limits": [
+    "Actual standard SDK stdio between isolated processes in synthetic CI, with trusted selected local workspace. This is not an ordinary Chat/model, new identity/authorization boundary, or independent receipt custody.",
+    "121 kit unchanged (f3bd250…). This MCP fixture is not in the runnable offline product kit or offered for distribution.",
+    "Dependency staging fetched locked wheels; no provider at runtime. No OS-wide network or per-denial external trace claim; stale trusted listener reaches installed operation by source plus suite verdict.",
+    "Linux positive installation and intended Windows-only refusal, no ordinary Linux MCP or model acceptance. No original machine, distribution or formal advancement."
+  ],
+  "formal_acceptance_delta": 0
+}

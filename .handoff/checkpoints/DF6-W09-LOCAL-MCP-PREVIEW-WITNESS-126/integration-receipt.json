@@ -1,0 +1,87 @@
+{
+  "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
+  "status": "PASS_BOUNDED_ACTUAL_INSTALLED_LOCAL_MCP_STDIO_PREVIEW",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "product_branch": "work/w09-local-mcp-preview-witness-126",
+  "tool_source_commit": "eb382e7e2d9bc9e3e32180f76bf34427d4a11d52",
+  "cloud_packaged_candidate_version": "0.91.0",
+  "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+  "scope": "Hosted Windows ordinary installed 121 kit supplies exact current synthetic typed intent through actual official SDK stdio, old/wrong denied; Linux installs/expected Windows-only refusal. No Chat, live model, new permission, custody, distribution, or formal acceptance.",
+  "receipt": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "scope_commit": "cc48c7fbeace64e50e437ee7cba7588dfb8b448c",
+  "kit_source_commit": "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95",
+  "sdk": {
+    "version": "1.30.0",
+    "wheel_sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0"
+  },
+  "exact_files": {
+    ".github/workflows/w09-local-mcp-preview-witness-126.yml": "729883375146020268d4d5483a042a9108008a84",
+    "tools/check_installed_local_confirmed_intent_preview_120.ps1": "dad3df49980d81529ca1f522441fcaf17b45ce68",
+    "tools/check_installed_local_confirmed_intent_preview_120.py": "71b1991cc2e2f3032c98d3dba25eb7962f73209a",
+    "tools/local_mcp_preview_126.py": "acb4e041814afa2cef976373f831f4a708dcfc59",
+    "tools/local_mcp_preview_126_windows.lock": "0f54dee5590e9c46d7b3109c3f346bd2b437ebbe"
+  },
+  "run": {
+    "id": 50572475751,
+    "attempt": 1,
+    "windows": {
+      "job": 156047356400,
+      "timestamp": "2026-12-20T02:52:13.9303048Z",
+      "witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "exact_minimal_current_preview": true,
+        "exact_opt_in_confirmed_intent": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "legacy_082_and_063_refused": true,
+        "local_mcp_stdio_witness": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "opt_in_path_and_wrong_binding_refused": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "preview_stale_mixed_binding_refused": true,
+        "source_free": true,
+        "status": "DF120_INSTALLED_LOCAL_VERIFY_RESULT_PASS",
+        "verified_kit_before_install": true
+      }
+    },
+    "linux": {
+      "job": 156047356211,
+      "timestamp": "2026-12-20T02:51:17.9002815Z",
+      "witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "external_verify_before_run": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "source_free": true,
+        "status": "DF120_LINUX_REFUSAL_PASS",
+        "verified_kit_before_install": true
+      }
+    }
+  },
+  "limits": [
+    "Actual standard SDK stdio between isolated processes in synthetic CI, with trusted selected local workspace. This is not an ordinary Chat/model, new identity/authorization boundary, or independent receipt custody.",
+    "121 kit unchanged (f3bd250…). This MCP fixture is not in the runnable offline product kit or offered for distribution.",
+    "Dependency staging fetched locked wheels; no provider at runtime. No OS-wide network or per-denial external trace claim; stale trusted listener reaches installed operation by source plus suite verdict.",
+    "Linux positive installation and intended Windows-only refusal, no ordinary Linux MCP or model acceptance. No original machine, distribution or formal advancement."
+  ]
+}
