@@ -1,0 +1,38 @@
+{
+  "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+  "status": "PASS_BOUNDED_SYNTHETIC_DACL_COMPARATOR",
+  "candidate_commit": "d893b2ee6264721cb3899d14cd8a1462639f83eb",
+  "candidate_branch": "work/w11-seal-dacl-ai-comparator-139",
+  "source": "d893b2ee6264721cb3899d14cd8a1462639f83eb",
+  "source_base": "445496d1c06cf27f493a8b67951013bcd417a180",
+  "run": 50608535471,
+  "job": 156159374075,
+  "phase": "synthetic_byte_comparison_only",
+  "formal_acceptance_delta": 0,
+  "scope": "Fixed independently supplied synthetic fixture pin, directional descriptor control AI 0→1 with every other byte identical, synthetic Windows and Linux tests plus Windows .NET independently decoding the synthetic fixture. No OS ACL read or write, account, credential, pipeline frame, product guard change, model, original machine or release.",
+  "actual": {
+    "windows": {
+      "job": 156159374075,
+      "unit_methods": 5,
+      "dotnet_synthetic_decode": "PASS"
+    },
+    "linux": {
+      "job": 156159373913,
+      "unit_methods": 5,
+      "dotnet_synthetic_decode": "SKIPPED_EXPECTED"
+    },
+    "initial_review_found_joint_substitution": true,
+    "amended_candidate_rejects_joint_substitution_against_fixed_pin": true
+  },
+  "unchanged": {
+    "original_137_run": 50600177141,
+    "native_138_run": 50605759798,
+    "role_acl_guard": "unchanged"
+  },
+  "unverified": [
+    "actual live fixture bytes, trusted collection and object identity provenance",
+    "production ACL behavior and independent persistent evidence",
+    "137 historical root cause",
+    "formal acceptance"
+  ]
+}

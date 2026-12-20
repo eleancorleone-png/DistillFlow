@@ -1,0 +1,37 @@
+{
+  "archive_base": "0ba77662682bbffc227464c26b07f29a6625148f",
+  "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+  "receipt": ".handoff/checkpoints/DF6-W11-SEAL-DACL-AI-COMPARATOR-139/integration-receipt.json",
+  "work_branch": "work/w11-seal-dacl-ai-comparator-139",
+  "work_head": "d893b2ee6264721cb3899d14cd8a1462639f83eb",
+  "history": [
+    "latest_cloud_product_integration",
+    "latest_cloud_observation_hold",
+    "latest_original_windows_offline_lifecycle",
+    "latest_cloud_observer_component",
+    "latest_host_isolation_probe",
+    "latest_distinct_reader_gate",
+    "latest_first_byte_custody_probe",
+    "latest_third_reader_probe"
+  ],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "df139-independent-reviewer",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": null,
+    "review": null,
+    "final": null,
+    "platform_evidence": null,
+    "disagreement": "Implementation quality self 8 and independent 9; comparator and hosted byte logs pass, actual native input provenance is unverified. No next authorized incremental same-fixture computation identified."
+  },
+  "candidates": []
+}
