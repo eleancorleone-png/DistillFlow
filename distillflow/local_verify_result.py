@@ -194,12 +194,15 @@ def _registration_build(installed_root):
 
 
 def _decode_private(raw, role):
-    _need(role in ("register-v1", "open-v1") and 0 < len(raw) <= 2048)
+    sizes = {"register-v1": 6, "register-v2": 7, "open-v1": 5}
+    _need(role in sizes and 0 < len(raw) <= 2048)
     row = json.loads(raw.decode("ascii"))
-    _need(type(row) is list and len(row) == (6 if role == "register-v1" else 5)
+    _need(type(row) is list and len(row) == sizes[role]
           and all(type(x) is str and x and "\x00" not in x for x in row)
           and row[0] == role and re.fullmatch("[0-9a-f]{32}", row[1])
           and raw == json.dumps(row, separators=(",", ":")).encode("ascii"))
+    if role == "register-v2":
+        _need(re.fullmatch(r"[0-9a-f]{64}", row[-1]))
     return row[1], row[2:]
 
 
@@ -229,7 +232,7 @@ def _private_request(argv):
         timer.cancel()
 
 
-def _register(argv, installed_root, guard, *, nonce=None):
+def _register(argv, installed_root, guard, *, nonce=None, expected_binding=None):
     _need(len(argv) == 8 and argv[::2] == [
         "--directory", "--project-id", "--registration-directory", "--current"])
     directory, project_id, destination, selected = argv[1::2]
@@ -255,6 +258,13 @@ def _register(argv, installed_root, guard, *, nonce=None):
         # an ambiguous or path-bearing intent must not become registerable.
         _confirmed_intent(active)
         bound = record["result"]["binding_sha256"]
+        # Desktop selection must name an exact retained result, not just its
+        # ORIGINAL/REVISION category. Do not accept a digest from the editor
+        # or model as permission: the local operator must still confirm.
+        if expected_binding is not None:
+            _need(nonce is not None and type(expected_binding) is str
+                  and re.fullmatch(r"[0-9a-f]{64}", expected_binding)
+                  and compare_digest(bound, expected_binding))
         descriptor = _registration_bytes(launcher, root, project_id, bound, candidate)
         _need(len(descriptor) <= _SELECTION_LIMIT)
         # Keep the no-delete directory handle and its ancestor handles alive
@@ -262,8 +272,12 @@ def _register(argv, installed_root, guard, *, nonce=None):
         with guard(destination, installed_root, personal_draft=True) as dest_seal:
             confirmation_id = token_hex(16)
             stop = monotonic() + 60
-            _emit(dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION", current=selected,
-                       confirmation_id=confirmation_id))
+            prompt = dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION", current=selected,
+                          confirmation_id=confirmation_id)
+            # This field is visible on the inherited private-child stream only.
+            if expected_binding is not None:
+                prompt["binding_sha256"] = bound
+            _emit(prompt)
             response = _read_line(stop - monotonic())
             _need(type(response) is bytes and compare_digest(
                 response, f"CONFIRM REGISTER {confirmation_id}".encode("ascii")) and monotonic() < stop)
@@ -342,11 +356,13 @@ def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_
 def main(argv, *, installed_root, guard):
     try:
         _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
-        if argv[:1] == ["register-v1"]:
-            nonce, (directory, project, destination, version) = _private_request(argv)
+        if argv and argv[0] in ("register-v1", "register-v2"):
+            nonce, fields = _private_request(argv)
+            directory, project, destination, version = fields[:4]
             return _register(["--directory", directory, "--project-id", project,
                               "--registration-directory", destination, "--current", version],
-                             installed_root, guard, nonce=nonce)
+                             installed_root, guard, nonce=nonce,
+                             expected_binding=fields[4] if argv[0] == "register-v2" else None)
         if argv[:1] == ["open-v1"]:
             _, (directory, project, binding) = _private_request(argv)
             return _open(["--directory", directory, "--project-id", project,
@@ -361,10 +377,10 @@ def main(argv, *, installed_root, guard):
                          keep=lambda *data: _keep(*data, installed_root, guard),
                          keep_reserved=_LEAF)
     except _WriteUnknown:
-        print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] in (["register"], ["register-v1"]) else _UNKNOWN,
+        print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] in (["register"], ["register-v1"], ["register-v2"]) else _UNKNOWN,
               file=sys.stderr)
         return 2
     except (Exception, KeyboardInterrupt):
-        print("LOCAL_RESULT_REGISTRATION_HOLD" if argv[:1] in (["register"], ["register-v1"]) else _HOLD,
+        print("LOCAL_RESULT_REGISTRATION_HOLD" if argv[:1] in (["register"], ["register-v1"], ["register-v2"]) else _HOLD,
               file=sys.stderr)
         return 2

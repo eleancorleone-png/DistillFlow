@@ -146,11 +146,14 @@ def _inputs(args):
     need(all(not path.is_relative_to(args.selection) and not args.selection.is_relative_to(path)
              for path in needs) and args.selection != Path(args.selection.anchor))
     need(HEX.fullmatch(args.assets_sha256))
+    expected_binding = getattr(args, "expected_binding", None)
     if args.action == "register-and-prepare":
+        need(expected_binding is None or (type(expected_binding) is str and HEX.fullmatch(expected_binding)))
         need(args.selection_sha256 is None and args.confirm_prepare and args.project_directory
              and args.project_directory.is_absolute() and args.project_id and
              args.current in ("ORIGINAL", "REVISION"))
     else:
+        need(expected_binding is None)
         need(args.selection_sha256 is not None and HEX.fullmatch(args.selection_sha256)
              and args.project_directory is None and args.project_id is None and args.current is None)
     installer = _pinned_module(args.installer, I, "_df141_installer")
@@ -429,10 +432,102 @@ def private_session(request, decide):
                 budget.at_timeout = 75
                 need(done.get(timeout=2))
             args = Namespace(**{**vars(args), "action":"serve", "confirm_prepare":False,
-                                "project_directory":None,"project_id":None,"current":None})
+                                "project_directory":None,"project_id":None,"current":None,
+                                "expected_binding":None})
             return 0 if _serve(args,*_inputs(args),private=True,budget=budget)==0 else 75
     except BaseException:
         return phase
+
+
+def _registration_fields(args):
+    fields = [str(args.project_directory), args.project_id, str(args.selection), args.current]
+    expected = getattr(args, "expected_binding", None)
+    if expected is None:
+        return "register-v1", fields
+    need(type(expected) is str and HEX.fullmatch(expected))
+    return "register-v2", [*fields, expected]
+
+
+def _confirm_frame(prompt, current, expected_binding):
+    token = prompt.get("confirmation_id")
+    need(type(token) is str and re.fullmatch(r"[0-9a-f]{32}", token))
+    expected = dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION",
+                    current=current, confirmation_id=token)
+    if expected_binding is not None:
+        expected["binding_sha256"] = expected_binding
+    need(prompt == expected)
+    return (json.dumps(prompt, separators=(",", ":"), sort_keys=True) + "\n").encode("ascii")
+
+
+def _desktop_message_box(body):
+    # No prompt through the MCP channel and no elevated helper. Call from a
+    # trusted local controller in an ordinary, interactive Windows session.
+    need(os.name == "nt")
+    import ctypes
+    from ctypes import wintypes
+    show = ctypes.WinDLL("user32", use_last_error=True).MessageBoxW
+    show.argtypes = (wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.UINT)
+    show.restype = ctypes.c_int
+    flags = 0x00000003 | 0x00000030 | 0x00000100 | 0x00002000  # Yes/No/Cancel, warning, default No, task modal
+    return show(None, body, "DistillFlow: Confirm local preview", flags)
+
+
+def _desktop_decider(request, show, clock):
+    from threading import Lock
+    from unicodedata import category
+
+    role, _ = _registration_fields(request)
+    need(role == "register-v2")
+    directory, project = str(request.project_directory), request.project_id
+    current, binding = request.current, request.expected_binding
+    need(request.action == "register-and-prepare" and request.project_directory.is_absolute()
+         and 0 < len(directory) <= 512 and not any(category(c).startswith("C")
+                                                     or c in "\u2028\u2029" for c in directory)
+         and type(project) is str
+         and re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", project)
+         and current in ("ORIGINAL", "REVISION"))
+    once = Lock()
+    label = "Original draft" if current == "ORIGINAL" else "Retained revision"
+    body = (f"Allow this local session to read one confirmed result?\n\n"
+            f"Workspace: {directory}\nProject ID: {project}\nVersion: {label}\n"
+            f"Exact result binding: {binding}\n\n"
+            "This creates a local session registration. It does not send anything to a model. "
+            "Choose No if you did not start this action.")
+
+    def decide(line):
+        denial = b"DECLINE REGISTER"
+        if not once.acquire(blocking=False):
+            return denial
+        try:
+            need(type(line) is bytes and 0 < len(line) <= 512)
+            row = json.loads(line)
+            need(type(row) is dict and _confirm_frame(row, current, binding) == line)
+            deadline = clock() + 45
+            choice = show(body)
+            if type(choice) is not int or choice != 6 or not clock() < deadline:
+                return denial
+            return f"CONFIRM REGISTER {row['confirmation_id']}".encode("ascii")
+        except (OSError, ValueError, TypeError, AttributeError, KeyboardInterrupt):
+            return denial
+
+    return decide
+
+
+def desktop_session(request):
+    """In-process desktop adapter; never use VS Code config or model args as authority.
+
+    The trusted controller supplies a previously selected exact result binding.
+    It is not an MCP command-line launcher; wiring the editor host is separate.
+    """
+    from time import monotonic
+    from argparse import Namespace
+    try:
+        need(os.name == "nt")
+        request = Namespace(**vars(request))
+        decide = _desktop_decider(request, _desktop_message_box, monotonic)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return 73
+    return private_session(request, decide)
 
 
 def _registration(args, fs, root, launcher, guard, bodies, adapter, native, *, budget, operator=None):
@@ -443,11 +538,12 @@ def _registration(args, fs, root, launcher, guard, bodies, adapter, native, *, b
         # only exact typed status is read from the real, pinned child.
         with guard(str(args.selection), root, personal_draft=True) as before:
             source, sink = operator
-            fields = [str(args.project_directory), args.project_id, str(args.selection), args.current]
+            role, fields = _registration_fields(args)
+            expected_binding = getattr(args, "expected_binding", None)
             confirmation_possible = True
-            with _request("register-v1", fields) as (handle, info, nonce):
+            with _request(role, fields) as (handle, info, nonce):
                 child = budget.child = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(launcher),
-                    "local-verify-result", "register-v1", handle], startupinfo=info,
+                    "local-verify-result", role, handle], startupinfo=info,
                     close_fds=True, stdin=source, stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE, cwd=root, shell=False)
                 confirmation_possible = True
@@ -455,13 +551,9 @@ def _registration(args, fs, root, launcher, guard, bodies, adapter, native, *, b
             # started, a missing receipt can never imply no registration.
             confirmation_possible = True
             prompt = _bounded_line(child)
-            token = prompt.get("confirmation_id")
-            need(type(token) is str and re.fullmatch(r"[0-9a-f]{32}", token)
-                 and prompt == dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION",
-                                    current=args.current, confirmation_id=token))
-            # The installed handshake is canonical ASCII LF even when a
-            # Windows caller redirects the pipe. Text stdout would emit CRLF.
-            wire = (json.dumps(prompt, separators=(",", ":"), sort_keys=True) + "\n").encode("ascii")
+            # The child stream is canonical ASCII LF. A legacy or mismatched
+            # challenge must never reach the desktop's independent prompt.
+            wire = _confirm_frame(prompt, args.current, expected_binding)
             need(sink.write(wire) == len(wire))
             sink.flush()
             receipt = _bounded_line(child)
@@ -474,7 +566,8 @@ def _registration(args, fs, root, launcher, guard, bodies, adapter, native, *, b
                 need(pinned(_stable_read(fs, args.selection / SELECTION, 16384), pin))
                 confirmed = adapter.selected(args.selection, pin)
                 need(confirmed.launcher == launcher and confirmed.project == args.project_id
-                     and str(confirmed.workspace) == str(args.project_directory))
+                     and str(confirmed.workspace) == str(args.project_directory)
+                     and (expected_binding is None or confirmed.binding == expected_binding))
                 args.selection_sha256 = pin
                 return _prepare(args, fs, root, launcher, guard, bodies, adapter, native,
                                 quiet=operator is not None)

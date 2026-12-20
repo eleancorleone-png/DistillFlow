@@ -125,6 +125,39 @@ class Registration(unittest.TestCase):
         self.assertFalse(self.notes)
         self.assertFalse(self.written)
 
+    def test_private_v2_requires_exact_binding_before_prompt(self):
+        with self.assertRaises(ValueError):
+            module._register(self.argv, self.install, self.guard, nonce="a" * 32,
+                             expected_binding="9" * 64)
+        self.assertEqual(self.notes, [])
+        self.assertEqual(self.written, [])
+
+    def test_private_v2_binds_prompt_then_still_requires_consent(self):
+        self.answer = None
+        with self.assertRaises(ValueError):
+            module._register(self.argv, self.install, self.guard, nonce="a" * 32,
+                             expected_binding="2" * 64)
+        self.assertEqual(self.notes[0]["binding_sha256"], "2" * 64)
+        self.assertEqual(self.notes[0]["current"], "ORIGINAL")
+        self.assertEqual(self.written, [])
+
+    def test_private_v2_same_kind_change_during_consent_refuses(self):
+        def changed():
+            self.record = {"result": {"binding_sha256": "8" * 64}}
+            return self.confirm()
+        self.answer = changed
+        with self.assertRaises(ValueError):
+            module._register(self.argv, self.install, self.guard, nonce="a" * 32,
+                             expected_binding="2" * 64)
+        self.assertEqual(self.written, [])
+
+    def test_private_v2_exact_match_produces_existing_receipt_contract(self):
+        self.assertEqual(module._register(self.argv, self.install, self.guard,
+                         nonce="a" * 32, expected_binding="2" * 64), 0)
+        self.assertEqual(json.loads(self.written[0])["binding"], "2" * 64)
+        self.assertEqual(self.notes[-1]["status"], "REGISTERED_V1")
+        self.assertNotIn("binding_sha256", self.notes[-1])
+
     def test_destination_rebind_refuses_before_publish(self):
         self.stage_bindings = ["before", "changed"]
         with self.assertRaises(ValueError):

@@ -31,6 +31,31 @@ class Focus(unittest.TestCase):
         self.assertRaises(entry["Refused"],entry["_receipt_pin"],receipt,"c"*32,"REVISION")
         self.assertRaises(entry["Refused"],entry["_receipt_pin"],receipt,"a"*32,"ORIGINAL")
 
+    def test_v2_frame_accepts_exact_binding_only(self):
+        decode=decoder(root/"distillflow/local_verify_result.py")
+        fields=["register-v2","a"*32,"directory","id","destination","REVISION","b"*64]
+        encode=lambda a:json.dumps(a,separators=(",",":")).encode()
+        self.assertEqual(decode(encode(fields),"register-v2")[1],fields[2:])
+        for bad in (fields[:-1], fields[:-1]+["A"*64], fields+["extra"]):
+            self.assertRaises(ValueError,decode,encode(bad),"register-v2")
+        self.assertRaises(ValueError,decode,encode(fields),"register-v1")
+
+    def test_desktop_expected_binding_cannot_fall_back_to_legacy_prompt(self):
+        entry=runpy.run_path(str(root/"tools/private_entry_v3.py"))
+        frame=entry["_confirm_frame"]
+        req=SimpleNamespace(project_directory="dir",project_id="project",
+                            selection="selection",current="ORIGINAL",expected_binding="b"*64)
+        role,fields=entry["_registration_fields"](req)
+        self.assertEqual((role,fields[-1]),("register-v2","b"*64))
+        prompt=dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION",
+                    current="ORIGINAL",confirmation_id="a"*32)
+        self.assertRaises(entry["Refused"],frame,prompt,"ORIGINAL","b"*64)
+        self.assertRaises(entry["Refused"],frame,{**prompt,"binding_sha256":"c"*64},
+                          "ORIGINAL","b"*64)
+        self.assertEqual(json.loads(frame({**prompt,"binding_sha256":"b"*64},
+                                         "ORIGINAL","b"*64))["binding_sha256"],"b"*64)
+        self.assertEqual(json.loads(frame(prompt,"ORIGINAL",None)),prompt)
+
     def test_second_consumption_rejected(self):
         import threading
         tree=ast.parse((root/"distillflow/local_verify_result.py").read_bytes())
