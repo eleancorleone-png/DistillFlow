@@ -1,0 +1,14 @@
+{
+  "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
+  "clause": "C",
+  "independent": true,
+  "status": "CONDITIONAL_GO_TEST_ONLY_REAL_BOUNDARY",
+  "requirements": [
+    "different verified effective native SIDs and provenance",
+    "two pipe directions actual capture without candidate-reported representation",
+    "observer-owned private root unchanged/inaccessible to candidate ordinary token",
+    "fresh exact scope-bound original readback; equal-body other occurrence refused; unknown no retry",
+    "no runtime SDK/product elevated, no policy weakening or actual protected effect"
+  ],
+  "formal_acceptance_delta": 0
+}
