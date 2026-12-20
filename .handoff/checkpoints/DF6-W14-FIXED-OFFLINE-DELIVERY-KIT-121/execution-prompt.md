@@ -1,0 +1,7 @@
+# DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121
+
+Deliver a reproducible four-file outer offline kit for unchanged 0.91.0 product source `f093d91864749e90d5b3dc18db8f66a81e12070f`, for evaluator handoff readiness only. No actual distribution or release. Use the exact 112 packaging tooling and exact 120 behavior witness; do not create a new projection, parser, connector or model experiment. If no new outer kit proof is needed, do not repeat the existing 120 tests as a standalone increment.
+
+In hosted Windows/Linux build and compare exact outer SHA and contained installer, inner ZIP, manifest plus expected guide/member names; source-disabled ordinary consumer uses verified kit alone for installation. Windows does the actual source-free retained synthetic lifecycle through 120 exact typed and wrong-binding checks; Linux installs and must refuse the Windows-only entry as before. Retain actual failures, skips, and exact raw evidence. No Drive/signed-in Chat roundtrip, real model/data, paid work, publication artifacts or transfer, original machine, protected/cross-project access, formal acceptance or governance change.
+
+Observed user friction: 120 proves the inner bundle and installer when staged, but the latest consumer-ready kit proof is still the earlier 0.89.0. The evaluator should not reconstruct the delivery set by fetching separate build inputs. 121 tests that exact missing handoff, not whether ordinary Chat invokes the product or V1 is qualified.

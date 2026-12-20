@@ -1,0 +1,17 @@
+{
+  "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121",
+  "clause": "C",
+  "status": "GO_ONLY_BOUNDED_OUTER_KIT_DELIVERY",
+  "independent": true,
+  "notes": [
+    "112 fixed the four-member kit for 0.89.0, not this product source.",
+    "120 already covered actual typed stdout, same-verdict wrong-binding rejection and Linux refusal; reuse it rather than redesign or add a second parser.",
+    "Only new evidence is reproducible 0.91.0 complete kit and clean installation from that kit. No publication or formal acceptance."
+  ],
+  "evidence": [
+    "9403e83be1f8aa26ae4ffad78f6b504a4a567974",
+    "1d162553ee6d9f1b7e59cd44bed19e0bc5c23024",
+    "f093d91864749e90d5b3dc18db8f66a81e12070f"
+  ],
+  "formal_acceptance_delta": 0
+}
