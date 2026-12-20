@@ -9,7 +9,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -916,7 +916,14 @@
     "v1": {
       "delivered": false,
       "closed_workflow_scope_does_not_imply_release": true,
-      "unknown_is_not_not_started": true
+      "unknown_is_not_not_started": true,
+      "original_windows_bounded_offline_lifecycle": {
+        "task_id": "DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132",
+        "status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SYNTHETIC_OFFLINE_LIFECYCLE",
+        "checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
+        "receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
+        "formal_acceptance_delta": 0
+      }
     },
     "as_of": "2026-12-16 UTC+08:00",
     "capability_progression": {
@@ -3523,6 +3530,13 @@
     "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
     "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
     "receipt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json",
+    "formal_acceptance_delta": 0
+  },
+  "latest_original_windows_offline_lifecycle": {
+    "task_id": "DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132",
+    "status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SYNTHETIC_OFFLINE_LIFECYCLE",
+    "checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
+    "receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }

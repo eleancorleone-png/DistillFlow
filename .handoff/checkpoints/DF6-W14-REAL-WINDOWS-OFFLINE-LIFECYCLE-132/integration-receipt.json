@@ -1,0 +1,61 @@
+{
+  "artifact": "distillflow_public_safe_engineering_receipt",
+  "task_id": "DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132",
+  "date_local": "2026-12-20",
+  "scope": "One bounded ordinary-account offline installation and synthetic lifecycle on original Windows; no real user/project input",
+  "source_product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "private_rehearsal_derivative": {
+    "inner_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+    "old_outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+    "new_outer_sha256": "08fe38837ebadceccf0ef0731e6e7d6e5e1d8a36a634681ef3f750833e8bb272",
+    "new_outer_bytes": 1286081,
+    "guide_base_commit": "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95",
+    "corrected_installer_commit": "fd0846bab88b5bdf3d7e1ba4fc403e51a578157d",
+    "corrected_installer_sha256": "b5b8efddde300f528ed2214149a32b1428786f743085ca52da05b93d9812a6f0",
+    "package_publication": false
+  },
+  "historical_original_attempt": {
+    "status": "HOLD",
+    "reason": "EXTERNAL_TREE_VERIFY_STOP",
+    "doctor": "NOT_RUN",
+    "retained": true
+  },
+  "cloud": {
+    "diagnostic_windows_runs": [
+      50596098236,
+      50596135216,
+      50596286683
+    ],
+    "diagnosis": "Windows Python 3.13 path-versus-descriptor st_ctime_ns semantics mismatch; reserved-name deprecation also observed",
+    "review": "PASS_INDEPENDENT_SOURCE_AFTER_POST_READ_CROSS_CHECK",
+    "fixed_windows_run": 50596760586,
+    "fixed_windows_jobs": {
+      "full_3_11_9": 156122454357,
+      "embed_3_13_17": 156122454379
+    },
+    "fixed_linux_run": 50596884057,
+    "fixed_linux_job": 156122826756
+  },
+  "original_corrected_attempt": {
+    "ordinary_account": true,
+    "offline_install": true,
+    "independent_installed_tree_verification": true,
+    "doctor": true,
+    "candidate_synthetic_correct_cases": 2,
+    "total_synthetic_cases": 2,
+    "baseline_correct_cases": 0,
+    "draft_saved": true,
+    "result_retained": true,
+    "readback_new_process": true,
+    "wrong_binding_returncode": 2,
+    "wrong_binding_stdout_bytes": 0,
+    "temporary_account_disabled": true
+  },
+  "execution_status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SYNTHETIC_OFFLINE_LIFECYCLE",
+  "owner_approved_scope": "Archive public-safe evidence and continue engineering within existing boundaries; no real dispatch or formal acceptance authorization conferred",
+  "model_calls": 0,
+  "independent_runtime_custody": "NOT_RUN",
+  "formal_W07_acceptance_delta": 0,
+  "formal_V1_complete": false,
+  "sanitization": "No raw originals, personal data, device details, paths, authentication material, or package binary reproduced"
+}

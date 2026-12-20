@@ -21,7 +21,7 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
@@ -30,7 +30,7 @@
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "127/130 private offline original Windows synthetic validation only once Owner confirms readiness; prepare with existing artifacts, keep 131 observer HOLD/no replay. Separate authorization and qualified independent venue needed for actual model/evidence work.",
+  "recommended_next": "Prepare one bounded real synthetic handoff with same-occurrence independent evidence using the fixed joint case; first verify existing supported host, protected authority and custody readback paths without sending anything. Do not rerun the verified local lifecycle or historic HOLDs.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2670,11 +2670,11 @@
     "formal_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "PREPARATION_IN_PROGRESS_NATIVE_NOT_STARTED",
-    "candidate_round": 132,
-    "next": "Reuse the fixed 127/130 material and documented transfer to reduce manual staging and collection on the eventual original Windows session.",
-    "observed": "Reviewed fixed 130 receipt and supported exact-version private delivery path; target computer execution and transfer not verified.",
-    "trigger": "Owner explicitly confirms the original Windows is ready before machine access; continue authorized preparation independently meanwhile.",
+    "status": "READ_ONLY_PREPARATION_IN_PROGRESS_NO_REAL_DISPATCH",
+    "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
+    "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
+    "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
+    "gate": "Known supported host and protected route; independently controlled custody and independent readback; exact single-trial owner authorization before any real model or fee",
     "formal_acceptance_delta": 0
   },
   "latest_cloud_observer_component": {
@@ -2695,6 +2695,21 @@
     "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
     "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
     "receipt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json",
+    "formal_acceptance_delta": 0
+  },
+  "latest_original_windows_offline_lifecycle": {
+    "task_id": "DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132",
+    "status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SYNTHETIC_OFFLINE_LIFECYCLE",
+    "checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
+    "receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
+    "formal_acceptance_delta": 0
+  },
+  "previous_continuation_before_original_windows_offline_result": {
+    "status": "PREPARATION_IN_PROGRESS_NATIVE_NOT_STARTED",
+    "candidate_round": 132,
+    "next": "Reuse the fixed 127/130 material and documented transfer to reduce manual staging and collection on the eventual original Windows session.",
+    "observed": "Reviewed fixed 130 receipt and supported exact-version private delivery path; target computer execution and transfer not verified.",
+    "trigger": "Owner explicitly confirms the original Windows is ready before machine access; continue authorized preparation independently meanwhile.",
     "formal_acceptance_delta": 0
   }
 }
