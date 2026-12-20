@@ -1,0 +1,33 @@
+name: W09 bound picker package measurement (build only)
+on:
+  push:
+    branches: [work/w09-picker-build-measure]
+    paths: [.github/workflows/w09-picker-build-measure.yml]
+permissions: {}
+jobs:
+  measure:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Pin the exact public candidate and unchanged builders
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch -q https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = b20cee936a83f0686f36b775f03f07a7654ec72e
+          git diff --quiet HEAD^ HEAD -- distillflow preview tools/private_entry_v3.py tools/private_protocol_v3.py tools/bundle_installer.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Measure temporary packages without installing them
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $py=(Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+          & $py -I -B -S tools/measure_w09_picker_assets.py
+          if ($LASTEXITCODE -ne 0) { throw 'DF_W09_MEASUREMENT_HOLD' }
