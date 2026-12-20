@@ -77,12 +77,14 @@ ORIGINAL = ("Goal: Count synthetic lighthouse cards.\r\n"
             "Inference: Leave this out.\r\n").encode()
 REVISION = ("Goal: Count synthetic lighthouse cards.\n"
             "Requirement: Keep the north stack last.\n"
-            "Requirement: Keep the west stack.\n"
+            "Requirement: Keep all of the west stack.\n"
             "Inference: Leave this out.\n").encode()
 ORIGINAL_INTENT = [dict(role="goal", text="Count synthetic lighthouse cards."),
                    dict(role="confirmed", text="Keep the west stack."),
                    dict(role="confirmed", text="Keep the north stack last.")]
-REVISION_INTENT = [ORIGINAL_INTENT[0], ORIGINAL_INTENT[2], ORIGINAL_INTENT[1]]
+REVISION_INTENT = [dict(role="goal", text="Count synthetic lighthouse cards."),
+                   dict(role="confirmed", text="Keep the north stack last."),
+                   dict(role="confirmed", text="Keep all of the west stack.")]
 
 
 def cli(workspace, project, stage, current):

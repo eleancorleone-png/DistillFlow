@@ -9,6 +9,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from distillflow.local_draft_revision_review import compare_captured
+from distillflow.local_verify_result import _confirmed_intent
+from distillflow.one_local_reviewed_revision import _review
 from distillflow.selected_task_intent import _draft_capsule, _prepare_raw
 from distillflow.state import canonical, digest
 
@@ -45,6 +48,35 @@ class RegistrationFixtureWire(unittest.TestCase):
         for frame, selected in ((base, witness.ORIGINAL_INTENT), (revised_base, witness.REVISION_INTENT)):
             self.assertEqual([{"role": r["role"], "text": r["text"]} for r in frame["records"]
                               if r["role"] in ("goal", "confirmed")], selected)
+
+    def test_revision_needs_semantic_change_and_keeps_exact_reordered_preview(self):
+        reorder_only = (b"Goal: Count synthetic lighthouse cards.\n"
+                        b"Requirement: Keep the north stack last.\n"
+                        b"Requirement: Keep the west stack.\n"
+                        b"Inference: Leave this out.\n")
+        old, old_pin = witness.ORIGINAL, digest(witness.ORIGINAL)
+        baseline = (old, old_pin, _prepare_raw(old, old_pin))
+        self.assertEqual(_confirmed_intent(baseline[2]), witness.ORIGINAL_INTENT)
+        negative, dry_packet, code = compare_captured(*baseline, reorder_only, digest(reorder_only))
+        self.assertEqual((code, negative["status"]), (0, "LOCAL_DRAFT_INTENT_REVIEW"))
+        self.assertTrue(negative["comparison"]["source_bytes_changed"])
+        self.assertFalse(negative["comparison"]["projected_content_changed"])
+        unchanged_projection = _confirmed_intent(dry_packet)
+        self.assertEqual(unchanged_projection,
+                         [witness.ORIGINAL_INTENT[0], witness.ORIGINAL_INTENT[2], witness.ORIGINAL_INTENT[1]])
+        with self.assertRaisesRegex(ValueError, "PERSONAL_DRAFT_WORKSPACE_HOLD"):
+            _review(baseline, reorder_only, digest(reorder_only))
+
+        revised, revised_pin = witness.REVISION, digest(witness.REVISION)
+        positive, projected, code = compare_captured(*baseline, revised, revised_pin)
+        self.assertEqual((code, positive["status"]), (0, "LOCAL_DRAFT_INTENT_REVIEW"))
+        self.assertTrue(positive["comparison"]["source_bytes_changed"])
+        self.assertTrue(positive["comparison"]["projected_content_changed"])
+        review_pin, retained = _review(baseline, revised, revised_pin)
+        self.assertEqual(review_pin, digest(canonical(positive) + b"\n"))
+        self.assertEqual(retained, projected)
+        self.assertEqual(_confirmed_intent(retained), witness.REVISION_INTENT)
+        self.assertNotEqual(_confirmed_intent(retained), witness.ORIGINAL_INTENT)
 
     def test_guided_expected_shape_is_decoded_ir_not_native_envelope(self):
         packet, frames = self.emitted(witness.ORIGINAL)
