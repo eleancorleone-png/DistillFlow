@@ -1,0 +1,130 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120",
+  "status": "PASS_BOUNDED_INSTALLED_LOCAL_CONFIRMED_INTENT_PREVIEW",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "product_branch": "work/w09-installed-local-confirmed-intent-preview-120",
+  "source_base": "2bda43cde5ab4de50b528317be56a8926c5c8e3a",
+  "cloud_packaged_candidate_version": "0.91.0",
+  "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+  "scope": "Ordinary installed Windows opt-in returns only exact native confirmed goal and requirements from one binding-matched current retained UNSENT draft. Default metadata and legacy full/original open unchanged. Linux source-free install and intended refusal; no presentation in Chat or model handoff.",
+  "receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "scope_commit": "2f0225e134f23d435bbf26cb3f2e9664a6fa673c",
+  "source_tree": "08e3a66e3a1a7cce36d188c7c7b4b336295e5017",
+  "exact_files": {
+    ".github/workflows/v1-cloud-integration.yml": "560aabc9d984b4c7b4f51a8b97585648ce18ba80",
+    "distillflow/local_verify_result.py": "2e277513278e639bd6f963f68c668db7c3c28687",
+    "preview/QUICKSTART.md": "b644ac7cf94fd3dff85c6ce8bfeb1bcd0a838780",
+    "tests/test_local_confirmed_intent_preview.py": "5a79c8609b5fd4dea188eaa0387505e6eded4d6d",
+    "tools/build_personal_cloud_bundle.py": "6a263ff3a3f1ff7c1aab8a7a8441dcb9200ead60",
+    "tools/check_installed_local_confirmed_intent_preview_120.ps1": "16ada0dd00aa718b005d25ff958b94d0161dc16f",
+    "tools/check_installed_local_confirmed_intent_preview_120.py": "8647b118396e6f9703592bea3d91f1f4b83d8cbc"
+  },
+  "run": {
+    "id": 50565257622,
+    "attempt": 1,
+    "jobs": [
+      [
+        156024684919,
+        "regression (windows-2022)",
+        "success",
+        [
+          [
+            "Windows source-free local confirmed intent preview witness 120",
+            "success"
+          ],
+          [
+            "Linux source-free local confirmed intent preview witness 120",
+            "skipped"
+          ]
+        ]
+      ],
+      [
+        156024685209,
+        "regression (ubuntu-24.04)",
+        "success",
+        [
+          [
+            "Windows source-free local confirmed intent preview witness 120",
+            "skipped"
+          ],
+          [
+            "Linux source-free local confirmed intent preview witness 120",
+            "success"
+          ]
+        ]
+      ],
+      [
+        156024686298,
+        "linux-package",
+        "skipped",
+        []
+      ],
+      [
+        156024686580,
+        "windows-package",
+        "skipped",
+        []
+      ],
+      [
+        156024687300,
+        "linux-result-read",
+        "skipped",
+        []
+      ]
+    ],
+    "windows": {
+      "job": 156024684919,
+      "passed": 741,
+      "evidence_timestamp": "2026-12-20T01:32:32.3489980Z",
+      "original_witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "exact_minimal_current_preview": true,
+        "exact_opt_in_confirmed_intent": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "legacy_082_and_063_refused": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "opt_in_path_and_wrong_binding_refused": true,
+        "ordinary": true,
+        "preview_stale_mixed_binding_refused": true,
+        "source_free": true,
+        "status": "DF120_INSTALLED_LOCAL_VERIFY_RESULT_PASS"
+      }
+    },
+    "linux": {
+      "job": 156024685209,
+      "passed": 580,
+      "platform_skips": 161,
+      "evidence_timestamp": "2026-12-20T01:31:04.6537681Z",
+      "original_witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF120_LINUX_REFUSAL_PASS"
+      }
+    }
+  },
+  "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "limits": [
+    "Explicit local read-only preview of selected records, not a permission or authority grant; product-to-Chat or model handoff was not executed.",
+    "Known W06 path span overlap fails closed. This is not a general secret or path sanitizer. Existing native validation still reads and reconstructs local stored drafts and opens the saved verdict internally.",
+    "No reevaluation and unchanged workspace apply to the audited scoped Python read path. Prior explicitly confirmed retention performed eligible writes. No OS-level telemetry or concurrent mutation guarantee.",
+    "Linux validates the candidate install and explicit Windows-only refusal, not positive feature support. No Drive, real model/API, real project, release, original machine, W07/Stage 7 qualification, or formal advancement."
+  ],
+  "independent_review": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120/independent-review.json"
+}

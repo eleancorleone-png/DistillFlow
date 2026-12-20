@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_INSTALLED_LOCAL_CONFIRMED_INTENT_PREVIEW",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "run": 50565257622,
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "scope_commit": "2f0225e134f23d435bbf26cb3f2e9664a6fa673c",
+  "windows_installed_pass": true,
+  "linux_installed_expected_refusal": true,
+  "must_fix": [],
+  "limits": [
+    "Explicit local read-only preview of selected records, not a permission or authority grant; product-to-Chat or model handoff was not executed.",
+    "Known W06 path span overlap fails closed. This is not a general secret or path sanitizer. Existing native validation still reads and reconstructs local stored drafts and opens the saved verdict internally.",
+    "No reevaluation and unchanged workspace apply to the audited scoped Python read path. Prior explicitly confirmed retention performed eligible writes. No OS-level telemetry or concurrent mutation guarantee.",
+    "Linux validates the candidate install and explicit Windows-only refusal, not positive feature support. No Drive, real model/API, real project, release, original machine, W07/Stage 7 qualification, or formal advancement."
+  ],
+  "formal_acceptance_delta": 0
+}
