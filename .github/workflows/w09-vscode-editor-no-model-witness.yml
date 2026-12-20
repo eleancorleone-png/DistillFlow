@@ -1,7 +1,7 @@
-name: W09 VS Code editor discovery witness (no model)
+name: W09 VS Code editor tool invocation witness (no model)
 on:
   push:
-    branches: [work/w09-vscode-provider-ready-witness]
+    branches: [work/w09-vscode-editor-call-v1]
     paths: [.github/workflows/w09-vscode-editor-no-model-witness.yml]
 permissions: {}
 jobs:
@@ -18,7 +18,7 @@ jobs:
           git fetch -q --depth=2 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = 9248c62823c974ae9fe86c8bb353c23c549496cd
+          test "$(git rev-parse HEAD^)" = 426a7e72fb27e275817147a54ba8c0683bcdc579
           git diff --quiet HEAD^ HEAD -- distillflow preview tools/private_protocol_v3.py tools/local_mcp_preview_126_windows.lock
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -56,7 +56,7 @@ jobs:
             $phaseFile = Join-Path $stage 'editor-phase'
             if (Test-Path -LiteralPath $phaseFile) {
               $phase = (Get-Content -LiteralPath $phaseFile -Raw).Trim()
-              if ($phase -cmatch '^(TEST_ENTERED|PROVIDER_READY|START_RETURNED|RECEIPT_VERIFIED)$') { Write-Output "DF_EDITOR_PHASE=$phase" }
+              if ($phase -cmatch '^(TEST_ENTERED|PROVIDER_READY|START_RETURNED|DISCOVERY_VERIFIED|TOOL_VISIBLE|CURRENT_RETURNED|RECEIPT_VERIFIED)$') { Write-Output "DF_EDITOR_PHASE=$phase" }
             }
             if (Test-Path -LiteralPath (Join-Path $stage 'server-entered')) { Write-Output 'DF_EDITOR_STDIO_CHILD_ENTERED' }
             if (!$exited) { throw 'DF_EDITOR_HOST_TIMEOUT' }
@@ -64,7 +64,9 @@ jobs:
             if (Test-Path -LiteralPath (Join-Path $stage 'unexpected')) { throw 'DF_EDITOR_UNEXPECTED_REQUEST' }
             $receipt = Get-Content -LiteralPath (Join-Path $stage 'observed.json') -Raw | ConvertFrom-Json -AsHashtable
             if ($receipt.Count -ne 4 -or !$receipt.initialize -or !$receipt.initialized -or !$receipt.list -or !$receipt.schema) { throw 'DF_EDITOR_INCOMPLETE_WIRE' }
-            Write-Output 'DF_EDITOR_PROTOCOL_WITNESS=PASS INIT=PASS LIST=PASS SCHEMA=PASS SCOPE=DISCOVERY_ONLY'
+            $calls = Get-Content -LiteralPath (Join-Path $stage 'call-observed.json') -Raw | ConvertFrom-Json -AsHashtable
+            if ($calls.Count -ne 3 -or !$calls.current -or !$calls.stale_refused -or !$calls.synthetic) { throw 'DF_EDITOR_CALL_WIRE' }
+            Write-Output 'DF_EDITOR_TOOL_CALL_WITNESS=PASS CURRENT=PASS STALE_REFUSED=PASS SCOPE=EDITOR_SYNTHETIC_FIXTURE_ONLY'
           } finally {
             if ($child -and !$child.HasExited) {
               & taskkill.exe /PID $child.Id /T /F 2>$null | Out-Null
