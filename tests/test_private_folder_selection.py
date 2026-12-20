@@ -105,3 +105,42 @@ class ControllerRead(unittest.TestCase):
             self.assertEqual(self.e["pick_local_result_metadata"](**args), (73, None))
         picked.assert_called_once_with()
         read.assert_not_called()
+
+
+class StartupComposition(unittest.TestCase):
+    def run_native_stub(self, path, status):
+        e = runpy.run_path(str(HERE / "tools/private_entry_v3.py"))
+        run = e["pick_and_confirm_desktop"]
+        choose = Mock(return_value=path)
+        read = Mock(return_value=dict(project_id=IDS, current="REVISION", binding_sha256="b" * 64))
+        confirm = Mock(return_value=status)
+        install = Mock(return_value=(None, None, Path("root"), Path("launcher"), None))
+        fake_sys = SimpleNamespace(flags=SimpleNamespace(isolated=1, no_site=1),
+                                   dont_write_bytecode=True)
+        args = dict(installer=Path("i"), product_archive=Path("p"), product_workspace=Path("w"),
+                    assets=Path("a"), assets_sha256="c" * 64, selection=Path("stage"))
+        with patch.dict(run.__globals__, dict(os=SimpleNamespace(name="nt"), sys=fake_sys,
+                        _choose_local_folder=choose, _pinned_installation=install,
+                        _read_selected_folder=read, desktop_session=confirm)):
+            result = run(**args)
+            self.assertEqual(run(**args), 73)
+            with self.assertRaises(TypeError):
+                run(**args, project_id="not accepted from caller")
+        return result, read, confirm
+
+    def test_the_folder_choice_does_not_approve_registration(self):
+        status, read, confirm = self.run_native_stub(None, 0)
+        self.assertEqual(status, 73)
+        read.assert_not_called()
+        confirm.assert_not_called()
+
+    def test_second_explicit_confirmation_uses_guarded_metadata_and_propagates_unknown(self):
+        path = r"C:\approved\fixture"
+        status, read, confirm = self.run_native_stub(path, 74)
+        self.assertEqual(status, 74)
+        read.assert_called_once_with(Path("root"), Path("launcher"), path)
+        request, = confirm.call_args.args
+        self.assertEqual(str(request.project_directory), path)
+        self.assertEqual((request.project_id, request.current, request.expected_binding),
+                         (IDS, "REVISION", "b" * 64))
+        self.assertIsNone(request.selection_sha256)

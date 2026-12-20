@@ -661,6 +661,41 @@ def pick_local_result_metadata(*, installer, product_archive, product_workspace)
         return 73, None
 
 
+def pick_and_confirm_desktop(*, installer, product_archive, product_workspace,
+                             assets, assets_sha256, selection):
+    """Trusted local startup composition; this is not a config or MCP route.
+
+    The chooser does not grant access. A separate native confirmation identifies
+    the project and exact result only after register-v2 has reopened and
+    guarded it. That handler holds the accepted root and rechecks the bound
+    result before registration. No startup is automatically retried.
+    """
+    from argparse import Namespace
+
+    if not _desktop_select_once.acquire(blocking=False):
+        return 73
+    try:
+        need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+        _, _, root, launcher, _ = _pinned_installation(installer, product_workspace, product_archive)
+        directory = _choose_local_folder()
+        if directory is None:
+            return 73
+        selected_folder = _selected_folder_text(directory)
+        metadata = _read_selected_folder(root, launcher, selected_folder)
+        request = Namespace(installer=installer, product_archive=product_archive,
+                            product_workspace=product_workspace, assets=assets,
+                            assets_sha256=assets_sha256, selection=selection,
+                            selection_sha256=None, action="register-and-prepare",
+                            confirm_prepare=True, project_directory=Path(selected_folder),
+                            project_id=metadata["project_id"], current=metadata["current"],
+                            expected_binding=metadata["binding_sha256"])
+    except (OSError, ValueError, TypeError, AttributeError, KeyError,
+            subprocess.SubprocessError, KeyboardInterrupt):
+        return 73
+    # Do not map unknown register/serve outcomes to a clean no-write result.
+    return desktop_session(request)
+
+
 def select_and_confirm_desktop(request):
     """Trusted local controller entry, not a model or editor-callable entry.
 
