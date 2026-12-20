@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/d66d732877559cc1bb2f3621803cfa7d04c3af7c/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "distillflow-local-preview-contract-witness",
+  "version": "0.1.0",
+  "description": "Engineering-only local preview contract witness, not a distributed add-on.",
+  "author": {
+    "name": "DistillFlow"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "server/launch.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "${__dirname}/server/launch.py"
+      ],
+      "env": {}
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.11.0 <4"
+    }
+  },
+  "tools": [
+    {
+      "name": "local_confirmed_intent_preview",
+      "description": "Read a locally preselected, exactly bound preview."
+    }
+  ]
+}
