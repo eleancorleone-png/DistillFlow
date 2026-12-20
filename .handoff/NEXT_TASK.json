@@ -30,7 +30,7 @@
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Execute only the independently reviewed 136 synthetic first-byte micro-probe in approved Windows CI. Maintain 135 HOLD and real-channel restrictions.",
+  "recommended_next": "Preserve the scoped first-byte result; review one minimal same-occurrence, post-custodian-exit read-only evidence check using the fresh ordinary role split. Do not replay 136 or authorize real model/custody claims.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2670,7 +2670,7 @@
     "formal_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "HOLD_NATIVE_PIPE_SETUP_NO_OCCURRENCE_NO_MODEL",
+    "status": "LOCAL_DIRECT_FIRST_BYTE_PASS_READER_AND_LIVE_GATES_OPEN",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
     "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
@@ -2678,9 +2678,9 @@
     "formal_acceptance_delta": 0,
     "next_engineering": {
       "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-      "status": "HOLD_WIN32_PIPE_SETUP_ERROR_87_NO_OCCURRENCE",
+      "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
       "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
-      "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/integration-receipt.json",
+      "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
       "formal_acceptance_delta": 0
     }
   },
@@ -2735,9 +2735,9 @@
   },
   "latest_first_byte_custody_probe": {
     "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-    "status": "HOLD_WIN32_PIPE_SETUP_ERROR_87_NO_OCCURRENCE",
+    "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
-    "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }

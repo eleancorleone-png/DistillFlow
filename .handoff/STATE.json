@@ -3555,9 +3555,9 @@
   },
   "latest_first_byte_custody_probe": {
     "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-    "status": "HOLD_WIN32_PIPE_SETUP_ERROR_87_NO_OCCURRENCE",
+    "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
-    "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/integration-receipt.json",
+    "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }
