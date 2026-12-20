@@ -193,7 +193,43 @@ def _registration_build(installed_root):
     return provenance, info, candidate
 
 
-def _register(argv, installed_root, guard):
+def _decode_private(raw, role):
+    _need(role in ("register-v1", "open-v1") and 0 < len(raw) <= 2048)
+    row = json.loads(raw.decode("ascii"))
+    _need(type(row) is list and len(row) == (6 if role == "register-v1" else 5)
+          and all(type(x) is str and x and "\x00" not in x for x in row)
+          and row[0] == role and re.fullmatch("[0-9a-f]{32}", row[1])
+          and raw == json.dumps(row, separators=(",", ":")).encode("ascii"))
+    return row[1], row[2:]
+
+
+# One installed launcher process consumes exactly one request. Never cache
+# a challenge across processes. A fresh registration still needs live consent.
+from threading import Lock as _RequestLock
+_request_once = _RequestLock()
+
+
+def _private_request(argv):
+    _need(_request_once.acquire(blocking=False))
+    import msvcrt
+    from threading import Timer
+    _need(len(argv) == 2 and re.fullmatch("[1-9][0-9]{0,19}", argv[1]))
+    import stat
+    _need(stat.S_ISFIFO(os.fstat(sys.stdout.fileno()).st_mode))
+    handle = int(argv[1])
+    os.set_handle_inheritable(handle, False)
+    timer = Timer(5, os._exit, args=(2,))
+    timer.daemon = True
+    timer.start()
+    try:
+        with os.fdopen(msvcrt.open_osfhandle(handle, os.O_BINARY | os.O_RDONLY), "rb") as stream:
+            _need(stat.S_ISFIFO(os.fstat(stream.fileno()).st_mode))
+            return _decode_private(stream.read(2049), argv[0])
+    finally:
+        timer.cancel()
+
+
+def _register(argv, installed_root, guard, *, nonce=None):
     _need(len(argv) == 8 and argv[::2] == [
         "--directory", "--project-id", "--registration-directory", "--current"])
     directory, project_id, destination, selected = argv[1::2]
@@ -258,7 +294,12 @@ def _register(argv, installed_root, guard):
             _publish(stage, _SELECTION, descriptor, _SELECTION_LIMIT, set(), check,
                      bind_staged_object=True)
     try:
-        _emit(dict(status="LOCAL_RESULT_REGISTERED", current=selected))
+        receipt = dict(status="LOCAL_RESULT_REGISTERED", current=selected)
+        if nonce is not None:
+            # Private child stdout only. Never expose this on the legacy command.
+            receipt.update(status="REGISTERED_V1", nonce=nonce,
+                           descriptor_sha256=digest(descriptor))
+        _emit(receipt)
     except (Exception, KeyboardInterrupt):
         print("LOCAL_RESULT_REGISTRATION_RECEIPT_UNKNOWN", file=sys.stderr)
         return 2
@@ -301,6 +342,16 @@ def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_
 def main(argv, *, installed_root, guard):
     try:
         _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+        if argv[:1] == ["register-v1"]:
+            nonce, (directory, project, destination, version) = _private_request(argv)
+            return _register(["--directory", directory, "--project-id", project,
+                              "--registration-directory", destination, "--current", version],
+                             installed_root, guard, nonce=nonce)
+        if argv[:1] == ["open-v1"]:
+            _, (directory, project, binding) = _private_request(argv)
+            return _open(["--directory", directory, "--project-id", project,
+                          "--continuation-preview", "--expected-binding-sha256", binding,
+                          "--include-confirmed-intent"], installed_root, guard)
         if argv[:1] == ["open"]:
             return _open(argv[1:], installed_root, guard)
         if argv[:1] == ["register"]:
@@ -310,10 +361,10 @@ def main(argv, *, installed_root, guard):
                          keep=lambda *data: _keep(*data, installed_root, guard),
                          keep_reserved=_LEAF)
     except _WriteUnknown:
-        print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] == ["register"] else _UNKNOWN,
+        print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] in (["register"], ["register-v1"]) else _UNKNOWN,
               file=sys.stderr)
         return 2
     except (Exception, KeyboardInterrupt):
-        print("LOCAL_RESULT_REGISTRATION_HOLD" if argv[:1] == ["register"] else _HOLD,
+        print("LOCAL_RESULT_REGISTRATION_HOLD" if argv[:1] in (["register"], ["register-v1"]) else _HOLD,
               file=sys.stderr)
         return 2
