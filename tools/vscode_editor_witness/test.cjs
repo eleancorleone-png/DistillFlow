@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vscode = require('vscode');
 exports.run = async function() {
+  const phase = value => fs.writeFileSync(path.join(process.env.DF_EDITOR_FIXTURE, 'editor-phase'), value);
+  phase('TEST_ENTERED');
   assert.equal(vscode.version, '1.151.1');
   assert.equal(vscode.workspace.isTrusted, true);
   assert.equal(vscode.workspace.workspaceFolders?.length || 0, 0);
@@ -12,10 +14,12 @@ exports.run = async function() {
   const {ready} = await extension.activate();
   await ready;
   await vscode.commands.getCommands();
+  phase('PROVIDER_READY');
   const id = 'distillflow-ci.w09-witness/df-w09-smoke';
   try {
     await vscode.commands.executeCommand('workbench.mcp.startServer',
       id, {waitForLiveTools:true, errorOnUserInteraction:true});
+    phase('START_RETURNED');
     const marker = path.join(process.env.DF_EDITOR_FIXTURE, 'observed.json');
     const deadline = Date.now() + 5000;
     while (!fs.existsSync(marker) && Date.now() < deadline) {
@@ -27,5 +31,6 @@ exports.run = async function() {
   } finally {
     await vscode.commands.executeCommand('workbench.mcp.stopServer', id);
   }
+  phase('RECEIPT_VERIFIED');
   fs.writeFileSync(path.join(process.env.DF_EDITOR_FIXTURE, 'editor-finished'), 'PASS\n', {flag:'wx'});
 };

@@ -15,6 +15,7 @@ def main():
     root = Path(sys.argv[1])
     if root != Path(os.environ["DF_EDITOR_FIXTURE"]) or not root.is_absolute():
         return 73
+    (root / "server-entered").touch(exist_ok=False)
     repo_tools = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(repo_tools))
     import private_protocol_v3 as core
