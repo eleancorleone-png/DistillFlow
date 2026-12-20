@@ -1,0 +1,5 @@
+# DF6-W14-REAL-FIRST-CHECK-WITNESS-127
+
+**PASS_BOUNDED_HOSTED_WINDOWS_FIRST_STAGE_HELPER.** This optional operator tool runs only the first part of the earlier offline guide on unchanged 121 kit: independent outer and contents integrity, fresh ordinary user private directory, offline install, external verify-installed before execution, and diagnosis. No task creation; no repeated feature validation. Hosted runner had no access to the checkout from its ordinary user. [Cloud run](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50573074496) and independent terminal review passed. It was not run on Owner's PC and is not a V1 release.
+
+Host prerequisite: existing Python 3.11+ in normal non-admin Windows. The helper can be invoked on a local fixed-disk approved ZIP via `py -3 -I -B -S` without multi-line PowerShell quoting. Only the status and failure reason should be shared; no local directory or raw text. The helper source pin and digest are in the receipt, separate from the unchanged ZIP. No model calls, old user files or settings changes.

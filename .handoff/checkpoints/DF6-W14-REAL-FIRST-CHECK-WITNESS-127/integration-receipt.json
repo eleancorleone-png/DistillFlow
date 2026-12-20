@@ -1,0 +1,19 @@
+{
+  "status": "PASS_BOUNDED_HOSTED_WINDOWS_FIRST_STAGE_HELPER",
+  "source_commit": "d42365c1e9c3520f295ac4efee983d79fe9101ac",
+  "run": 50573074496,
+  "attempt": 1,
+  "job": 156049259083,
+  "raw_witness": "2026-12-20T02:58:53.7512050Z DF127_NATIVE_WINDOWS {\"checkout_inaccessible\":true,\"exact_new_fixture_removed\":true,\"outer_sha256\":\"9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e\",\"redacted\":true,\"status\":\"DF127_FIRST_CHECK_PASS\"}",
+  "helper_path": "tools/df091_first_check.py",
+  "helper_git_blob": "0fc9d4ce7e2ce9b841a3a22ea0dd78ad8400b5ac",
+  "helper_sha256": "fc9bb5e023c1ac31bd3be75dd3bd1664762ca7214453ba09c0f65d1ff0d22d7e",
+  "unchanged_kit_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+  "independent_review": "PASS_SCOPED_NO_MUST_FIX",
+  "proved": "Ordinary hosted Windows verified unchanged kit and actual external installed tree and doctor using helper; new ACL-protected directory, no access to checkout, redacted hosted evidence.",
+  "not_proved": [
+    "Owner Windows, real project lifecycle, complete V1, protected model or Chat access",
+    "Whole CI is offline: setup may fetch pinned CPython; helper uses standard library and no external API"
+  ],
+  "formal_acceptance_delta": 0
+}
