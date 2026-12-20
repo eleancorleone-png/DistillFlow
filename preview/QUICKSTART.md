@@ -741,3 +741,16 @@ pending effect blocks all access to that project. If the trusted coordinator
 committed a clean close but its final receipt was not confirmed, the ordinary
 client still reports HOLD. The only confirmation path is a newly authorized,
 read-only reopen of the proven closed project; it does not replay the close.
+
+
+### 140 合成候选：登记当前已留存的本地核验结果
+
+仅适用标记为 `distillflow-personal-cloud@0.92.0` 的 140 候选和经独立整树核验的专用合成工作区。不用于实际数据、联网模型或正式验收。0.91.0 不支持此命令。保留现有 Windows 固定磁盘、普通账户和项目的私有目录检查。
+
+选择已经有留存结果的项目目录和当前版本（`ORIGINAL` 或 `REVISION`）。另行选择自己已有的空私有登记目录，不要使用项目、安装或系统目录，也不要更改权限。若项目为 `<根目录>\<项目组>\<项目>`，登记目录应为 `<根目录>\<登记目录>`，不能与项目组同名。登记命令不会创建目录、重写旧登记或迁移项目。
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result register --directory "$PrivateFolder" --project-id "$ProjectId" --registration-directory "$PrivateRegistrationFolder" --current ORIGINAL
+```
+
+收到 `CONFIRM_LOCAL_RESULT_REGISTRATION` 时核对所选当前版本。在本次命令的 60 秒内输入 `CONFIRM REGISTER <confirmation_id>`，使用这次提示中的临时确认编号，或者取消。这个编号不授予项目或读取权限，不能沿用上一次的编号。正常成功只显示 `LOCAL_RESULT_REGISTERED` 和版本类别。登记文件保留在你选的目录内，不要把它或它的定位值粘贴进对话、日志或公开回执。60 秒只限制本次登记确认；在版本仍为当前且原有读取守卫核验通过时，可重复读取登记。重复写入仍拒绝。结果不明时停止并保留现场，不要重试或覆盖。

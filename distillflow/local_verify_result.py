@@ -16,7 +16,7 @@ from .current_offline_draft_verify import (
 )
 from .handoff_review_cli import _read_line
 from .one_local_reviewed_revision import _BASE, _EXTENDED
-from .personal_draft_workspace import _SCOPE, _WriteUnknown, _document, _need, _project_id, _publish
+from .personal_draft_workspace import _SCOPE, _WriteUnknown, _document, _need, _project_id, _publish, _read_file
 from .pure_integer_data import _MAX_VALUE
 from .selected_integer_review import _MAX_CASES, _PROPOSAL_ROLES
 from .selected_task_intent import _HEX, _MAX_PACKET
@@ -27,6 +27,11 @@ _ENVELOPE = "DF-LOCAL-OFFLINE-VERIFY-KEEP/1"
 _HOLD = "LOCAL_VERIFY_RESULT_HOLD"
 _UNKNOWN = "LOCAL_VERIFY_RESULT_WRITE_UNKNOWN"
 _LIMIT = _MAX_RESULT + 4096
+_SELECTION = "selection.json"
+_SELECTION_SCHEMA = "DF-LOCAL-PREVIEW-SELECTION/1"
+_SELECTION_LAUNCH_PIN = "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e"
+_SELECTION_LIMIT = 16384
+_SELECTION_LABEL = "distillflow-personal-cloud@0.92.0"
 
 
 def _line(wire):
@@ -168,6 +173,97 @@ def _open(argv, installed_root, guard):
     return 0
 
 
+def _registration_bytes(launcher, root, project, binding, candidate):
+    return json.dumps(dict(schema=_SELECTION_SCHEMA, product_commit=candidate,
+                           launcher=str(launcher), workspace=str(root), project=project,
+                           selector=token_hex(16), binding=binding),
+                      sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+
+
+def _registration_build(installed_root):
+    # The immutable installed bootstrap has already verified provenance and
+    # the complete package. Bind this later read to the exact object and bytes,
+    # and never place a legacy build ID in a new installed descriptor.
+    provenance, info = _read_file(installed_root / "SOURCE-PROVENANCE.json", 262144)
+    record = json.loads(provenance)
+    candidate = record["candidate_commit"]
+    _need(type(candidate) is str and re.fullmatch(r"[0-9a-f]{40}", candidate) and
+          record["schema"] == "DF-PERSONAL-CLOUD-SOURCE/2")
+    return provenance, info, candidate
+
+
+def _register(argv, installed_root, guard):
+    _need(len(argv) == 8 and argv[::2] == [
+        "--directory", "--project-id", "--registration-directory", "--current"])
+    directory, project_id, destination, selected = argv[1::2]
+    project_id = _project_id(project_id)
+    root, stage = Path(directory), Path(destination)
+    launcher = installed_root / "preview" / "launch.py"
+    _need(selected in ("ORIGINAL", "REVISION") and installed_root.name == _SELECTION_LABEL
+          and stage.is_absolute() and root.is_absolute() and root.parent.parent == stage.parent
+          and root.parent != stage and not stage.is_relative_to(root)
+          and not root.is_relative_to(stage))
+    # On the installed launcher path the existing bootstrap validates the
+    # complete source tree; also enforce the unchanged reader pin used by 129.
+    launch_bytes, launch_info = _read_file(launcher, 262144)
+    _need(digest(launch_bytes) == _SELECTION_LAUNCH_PIN)
+    build_bytes, build_info, candidate = _registration_build(installed_root)
+    with guard(directory, installed_root, personal_draft=True,
+               expected_entry_sets=(_BASE | {_LEAF}, _EXTENDED | {_LEAF})) as (seal, entries):
+        lineage = entries - {_LEAF}
+        snapshot, _, active = _read_current(root, seal, project_id, lineage)
+        record = _open_record(root, snapshot)
+        _need(snapshot["current"] == selected and active["status"] == "UNSENT")
+        # Exercise the same projector before any registration can be offered:
+        # an ambiguous or path-bearing intent must not become registerable.
+        _confirmed_intent(active)
+        bound = record["result"]["binding_sha256"]
+        descriptor = _registration_bytes(launcher, root, project_id, bound, candidate)
+        _need(len(descriptor) <= _SELECTION_LIMIT)
+        # Keep the no-delete directory handle and its ancestor handles alive
+        # across the interactive decision and every path-based publish step.
+        with guard(destination, installed_root, personal_draft=True) as dest_seal:
+            confirmation_id = token_hex(16)
+            stop = monotonic() + 60
+            _emit(dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION", current=selected,
+                       confirmation_id=confirmation_id))
+            response = _read_line(stop - monotonic())
+            _need(type(response) is bytes and compare_digest(
+                response, f"CONFIRM REGISTER {confirmation_id}".encode("ascii")) and monotonic() < stop)
+
+            def check(layout):
+                _need(monotonic() < stop)
+                live_bytes, live_info = _read_file(launcher, 262144)
+                now_build, now_info, now_candidate = _registration_build(installed_root)
+                _need(os.path.samestat(launch_info, live_info) and live_bytes == launch_bytes
+                      and os.path.samestat(build_info, now_info) and now_build == build_bytes
+                      and now_candidate == candidate)
+                with guard(directory, installed_root, personal_draft=True,
+                           expected_entry_sets=(_BASE | {_LEAF}, _EXTENDED | {_LEAF})) as live_project:
+                    observed_seal, observed_entries = live_project
+                    _need(observed_seal == seal and observed_entries == entries)
+                    observed_lineage = observed_entries - {_LEAF}
+                    _need(_current_snapshot(root, observed_seal, project_id, observed_lineage) == snapshot
+                          and _open_record(root, snapshot) == record)
+                with guard(destination, installed_root, personal_draft=True,
+                           expected_entries=layout) as observed:
+                    _need(observed == dest_seal)
+                    # Obtain the object identity while its private leaf ACL
+                    # guard holds it. Do not keep a leaf lock across the rename.
+                    if len(layout) == 1 and _SELECTION not in layout:
+                        return (stage / next(iter(layout))).lstat()
+                return None
+
+            _publish(stage, _SELECTION, descriptor, _SELECTION_LIMIT, set(), check,
+                     bind_staged_object=True)
+    try:
+        _emit(dict(status="LOCAL_RESULT_REGISTERED", current=selected))
+    except (Exception, KeyboardInterrupt):
+        print("LOCAL_RESULT_REGISTRATION_RECEIPT_UNKNOWN", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_root, guard):
     project = snapshot["project"]
     project_id, seal = project["project_id"], project["root_binding"]
@@ -206,13 +302,17 @@ def main(argv, *, installed_root, guard):
         _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
         if argv[:1] == ["open"]:
             return _open(argv[1:], installed_root, guard)
+        if argv[:1] == ["register"]:
+            return _register(argv[1:], installed_root, guard)
         _need(argv[:1] == ["retain"])
         return _evaluate([_VERIFY] + argv[1:], installed_root, guard,
                          keep=lambda *data: _keep(*data, installed_root, guard),
                          keep_reserved=_LEAF)
     except _WriteUnknown:
-        print(_UNKNOWN, file=sys.stderr)
+        print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] == ["register"] else _UNKNOWN,
+              file=sys.stderr)
         return 2
     except (Exception, KeyboardInterrupt):
-        print(_HOLD, file=sys.stderr)
+        print("LOCAL_RESULT_REGISTRATION_HOLD" if argv[:1] == ["register"] else _HOLD,
+              file=sys.stderr)
         return 2

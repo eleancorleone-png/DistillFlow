@@ -67,7 +67,7 @@ def _document(path, limit):
     return doc
 
 
-def _publish(root, name, raw, limit, entries, recheck):
+def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=False):
     """045-style create-new, flush, rebind, native no-replace, and read back."""
     target = root / name
     stage = root / (_PENDING + token_hex(16))
@@ -80,10 +80,13 @@ def _publish(root, name, raw, limit, entries, recheck):
         with stream:
             initial = os.fstat(stream.fileno())
             _need(_plain_file(initial) and initial.st_size == 0)
-        recheck(entries | {stage.name})
+        vetted = recheck(entries | {stage.name})
+        if bind_staged_object:
+            _need(_plain_file(vetted) and os.path.samestat(vetted, initial) and vetted.st_size == 0)
         with stage.open("r+b") as writable:
             staged = os.fstat(writable.fileno())
-            _need(_plain_file(staged) and os.path.samestat(staged, initial) and staged.st_size == 0)
+            _need(_plain_file(staged) and os.path.samestat(staged, initial) and staged.st_size == 0
+                  and (not bind_staged_object or os.path.samestat(staged, vetted)))
             _need(writable.write(raw) == len(raw))
             writable.flush()
             os.fsync(writable.fileno())

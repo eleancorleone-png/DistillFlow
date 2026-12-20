@@ -18,6 +18,7 @@ PRODUCT_BASE = "532b6ab9e35512279f25d807ca8c55cce16fa4cf"
 PRODUCT_TREE = "76749a99cdbf737b6cc240a6dc216041a94146e5"
 PACKAGE_ID = "distillflow-personal-cloud"
 VERSION = "0.91.0"
+REGISTRATION_CANDIDATE_VERSION = "0.92.0"
 PREVIEW = ("preview/launch.py", "preview/QUICKSTART.md")
 REQUIRED_MODULES = frozenset({
     "distillflow/local_verify_result.py",
@@ -92,7 +93,8 @@ def read_blob(repo, oid, remaining):
     return data
 
 
-def build(repo, output, candidate_commit=None):
+def build(repo, output, candidate_commit=None, *, registration_candidate=False):
+    version = REGISTRATION_CANDIDATE_VERSION if registration_candidate else VERSION
     output = Path(os.path.abspath(output))
     bundle.plain_path(output.parent, directory=True)
     bundle.need(not os.path.lexists(output), "output already exists")
@@ -141,11 +143,11 @@ def build(repo, output, candidate_commit=None):
             remaining -= len(data)
         (source / PROVENANCE).write_bytes(provenance)
         verified = root / "verified.zip"
-        packed = bundle.pack(source, verified, PACKAGE_ID, VERSION)
+        packed = bundle.pack(source, verified, PACKAGE_ID, version)
         raw = bundle.small_file(verified, bundle.MAX_ARCHIVE)
         pin = packed["sha256"]
         manifest, members = bundle.verify(raw, pin)
-        bundle.need(manifest["id"] == PACKAGE_ID and manifest["version"] == VERSION
+        bundle.need(manifest["id"] == PACKAGE_ID and manifest["version"] == version
                     and set(members) == set(files) | {PROVENANCE}
                     and members[PROVENANCE] == provenance,
                     "verified archive provenance or package label mismatch")
@@ -155,8 +157,8 @@ def build(repo, output, candidate_commit=None):
     return {
         "status": packed["status"],
         "package_id": PACKAGE_ID,
-        "version": VERSION,
-        "package_label": f"{PACKAGE_ID}@{VERSION}",
+        "version": version,
+        "package_label": f"{PACKAGE_ID}@{version}",
         "size_bytes": len(raw),
         "sha256": pin,
         "file_count": packed["file_count"],
@@ -171,13 +173,16 @@ def main(argv=None):
                         help="new archive path; relative paths use the caller's directory")
     parser.add_argument("--candidate-commit",
                         help="full Git commit ID; otherwise use GITHUB_SHA in Actions or snapshot local HEAD")
+    parser.add_argument("--registration-candidate", action="store_true",
+                        help="build the unqualified 0.92.0 local-registration candidate")
     args = parser.parse_args(argv)
     try:
         candidate_commit = args.candidate_commit
         if candidate_commit is None and os.environ.get("GITHUB_ACTIONS") == "true":
             candidate_commit = os.environ.get("GITHUB_SHA", "")
             bundle.need(OID.fullmatch(candidate_commit), "Actions requires a full candidate commit ID")
-        result = build(Path(__file__).resolve().parents[1], args.output, candidate_commit)
+        result = build(Path(__file__).resolve().parents[1], args.output, candidate_commit,
+                       registration_candidate=args.registration_candidate)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
         print(json.dumps({"status": "HOLD", "reason": str(exc)}, sort_keys=True),
               file=sys.stderr)
