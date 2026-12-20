@@ -1,0 +1,41 @@
+{
+  "schema": "df.joint-handoff.synthetic-fixture.v1",
+  "status": "AUTHORING_REFERENCE_NOT_EXECUTED",
+  "warning": "Illustrative fixed inputs and reference evaluator outputs for operators only; do not include reference answers in the registered workspace or in Model B input. Freeze per-trial inputs and a separate oracle before actual model turns.",
+  "stale_draft": "Goal: Continue the synthetic archive job plan by computing the serial execution order and the ordered results if Cedar is cancelled.\nRequirement: The jobs are Aster, Birch, Cedar, Delta. Birch and Cedar have no prerequisites.\nRequirement: Aster requires Birch. Delta requires Cedar.\nRequirement: Run one currently ready job at a time; when more than one is ready choose the alphabetically first job. Each job runs once.\nRequirement: For the cancellation scenario, cancel Cedar before any job runs and exclude every job that directly or indirectly requires it. Use the same tie-break on remaining jobs.\nRequirement: Return only JSON with order, after_cedar_cancel_order and excluded_after_cancel, each an array of exact job names. Sort the exclusion array alphabetically.\n",
+  "selected_draft": "Goal: Continue the synthetic archive job plan by computing the serial execution order and the ordered results if Cedar is cancelled.\nRequirement: The jobs are Aster, Birch, Cedar, Delta. Birch and Cedar have no prerequisites.\nRequirement: Aster requires Cedar. Delta requires Cedar.\nRequirement: Run one currently ready job at a time; when more than one is ready choose the alphabetically first job. Each job runs once.\nRequirement: For the cancellation scenario, cancel Cedar before any job runs and exclude every job that directly or indirectly requires it. Use the same tie-break on remaining jobs.\nRequirement: Return only JSON with order, after_cedar_cancel_order and excluded_after_cancel, each an array of exact job names. Sort the exclusion array alphabetically.\n",
+  "reference": {
+    "stale": {
+      "order": [
+        "Birch",
+        "Aster",
+        "Cedar",
+        "Delta"
+      ],
+      "after_cedar_cancel_order": [
+        "Birch",
+        "Aster"
+      ],
+      "excluded_after_cancel": [
+        "Cedar",
+        "Delta"
+      ]
+    },
+    "selected": {
+      "order": [
+        "Birch",
+        "Cedar",
+        "Aster",
+        "Delta"
+      ],
+      "after_cedar_cancel_order": [
+        "Birch"
+      ],
+      "excluded_after_cancel": [
+        "Aster",
+        "Cedar",
+        "Delta"
+      ]
+    }
+  }
+}
