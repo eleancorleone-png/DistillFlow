@@ -22,7 +22,7 @@ NATIVE_LAUNCH_SHA = "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f
 MCPB_SCHEMA_SHA = "068557824c651d6d49b86ad132adeafe62ca788d918b3e1e2b224bf0f91320fd"
 TOOL = "local_confirmed_intent_preview"
 REF = "refs/heads/work/w09-host-selection-config-witness-129"
-OBSERVE_REF = "refs/heads/work/w11-local-occurrence-observation-witness-131"
+OBSERVE_REF = "refs/heads/work/w11-streaming-occurrence-capture-witness-133"
 SELECTOR = re.compile("[0-9a-f]{32}")
 PIN = re.compile("[0-9a-f]{64}")
 

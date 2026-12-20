@@ -6,8 +6,8 @@ $hostMode = [bool]$HostSchema
 if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode) { throw 'DF126_KIT_REQUIRED' }
-if ($ObserveLocalOccurrence -and !$HostConfigWitness) { throw 'DF131_HOST_REQUIRED' }
-$targetRef = if ($ObserveLocalOccurrence) { 'refs/heads/work/w11-local-occurrence-observation-witness-131' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+if ($ObserveLocalOccurrence -and ($env:GITHUB_RUN_ATTEMPT -cne '1' -or !$HostConfigWitness)) { throw 'DF131_HOST_REQUIRED' }
+$targetRef = if ($ObserveLocalOccurrence) { 'refs/heads/work/w11-streaming-occurrence-capture-witness-133' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -230,7 +230,7 @@ try {
     $passed=$true
 } catch {
     $failure=$_.Exception
-    if ($script:reason -ceq 'NONE' -and $failure.Message -cmatch '\ADF(?:120|131)_[A-Z0-9_]{1,90}\z') {
+    if ($script:reason -ceq 'NONE' -and $failure.Message -cmatch '\ADF(?:120|131|133)_[A-Z0-9_]{1,90}\z') {
         $script:reason=$failure.Message
     }
     $known=@('Win32Exception','ArgumentException','InvalidOperationException','UnauthorizedAccessException',
@@ -293,4 +293,4 @@ try {
 }
 if (!$cleanupOk) { throw 'DF120_CLEANUP_HOLD' }
 if (!$passed) { throw ('DF120_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
-if ($ObserveLocalOccurrence) { Write-Output "DF131_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }
+if ($ObserveLocalOccurrence) { Write-Output "DF133_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }
