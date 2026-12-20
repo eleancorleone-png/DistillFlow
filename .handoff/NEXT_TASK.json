@@ -2675,7 +2675,15 @@
     "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Known supported host and protected route; independently controlled custody and independent readback; exact single-trial owner authorization before any real model or fee",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "next_engineering": {
+      "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
+      "status": "REVIEWED_PREPARATION_NOT_STARTED",
+      "execution_prompt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/next-execution-prompt.md",
+      "scope": "One cloud-only synthetic distinct-principal post-custodian-exit readback; real lane not started",
+      "no_new_authority": true,
+      "formal_acceptance_delta": 0
+    }
   },
   "latest_cloud_observer_component": {
     "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
