@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
     $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
-    $env:GITHUB_REF -cne 'refs/heads/work/w11-sealed-third-reader-137') { throw 'DF137_HOST_GUARD' }
+    $env:GITHUB_REF -cne 'refs/heads/work/w11-sealed-third-reader-137-fixture-recheck') { throw 'DF137_HOST_GUARD' }
 $repo=(Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repo rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF137_PINNED_HEAD' }
 $anchor=Split-Path -Qualifier $env:SystemRoot
@@ -114,6 +114,8 @@ function Inspect-DF137Dacl($Expected,$Actual,$FixturePath) {
 }
 
 try {
+    $description='DF137 disabled ACL fixture'
+    if ($description.Length -gt 48 -or $description -cnotmatch '^[A-Z0-9a-z ]{1,48}$') { throw 'DF137_LOCAL_DESCRIPTION_SCOPE' }
     $allSids=@()
     foreach ($role in @('server','candidate','wrong')) {
         $name='d137'+$role.Substring(0,1)+$guid.Substring(0,12)
@@ -121,7 +123,7 @@ try {
         $record=[pscustomobject]@{Role=$role;Name=$name;Secret=$null;Account=$null;Process=$null;Errors=$null;Local=$null;Profile=$null}
         $roles[$role]=$record
         if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'DF137_ACCOUNT_OCCUPIED' }
-        $account=New-LocalUser -Name $name -NoPassword -Disabled -Description 'Disabled disposable ACL descriptor principal DF137' -AccountExpires (Get-Date).AddHours(1)
+        $account=New-LocalUser -Name $name -NoPassword -Disabled -Description $description -AccountExpires (Get-Date).AddHours(1)
         $record.Account=$account
         if (!(Get-LocalGroupMember -SID $users | Where-Object {$_.SID.Value -eq $account.SID.Value})) {
             Add-LocalGroupMember -SID $users -Member $account

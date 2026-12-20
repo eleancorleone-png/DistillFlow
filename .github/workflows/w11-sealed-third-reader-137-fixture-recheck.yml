@@ -1,0 +1,43 @@
+name: Fixture-only ACL shape recheck for 137
+on:
+  push:
+    branches: [work/w11-sealed-third-reader-137-fixture-recheck]
+    paths: [.github/workflows/w11-sealed-third-reader-137-fixture-recheck.yml]
+permissions: {}
+jobs:
+  native_acl_shape_only:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact isolated witness and pin 133 reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/work/w11-sealed-third-reader-137-fixture-recheck
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84"
+          git merge-base --is-ancestor f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD
+          git diff --exit-code f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD -- tools/local_observation_131.py
+          git diff --exit-code "2a8c7c48c6d56f99f139e507ba81d17ff5da34a3" HEAD -- tools/df136_first_byte.py tools/df136_first_byte.ps1
+          git diff --exit-code f63eaccd1d74cffbbd780ef00f337cb0bdb53a84 HEAD -- tools/df137_sealed_reader.py tools/df137_sealed_reader.ps1 .github/workflows/w11-sealed-third-reader-137.yml
+          test "$(git diff --name-only HEAD^ HEAD | LC_ALL=C sort | paste -sd ';' -)" = ".github/workflows/w11-sealed-third-reader-137-fixture-recheck.yml;tools/df137_acl_shape.ps1"
+          git diff --check HEAD^ HEAD
+      - name: Parse fixture-only script, then exercise descriptor application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $tokens=$null; $errs=$null
+          $file=Join-Path (Get-Location) 'tools/df137_acl_shape.ps1'
+          $null=[System.Management.Automation.Language.Parser]::ParseFile($file,[ref]$tokens,[ref]$errs)
+          if($errs.Count -ne 0){throw 'DF137_ACL_DIAG_PS_PRECONDITION'}
+          $global:LASTEXITCODE=0
+          & $file
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
