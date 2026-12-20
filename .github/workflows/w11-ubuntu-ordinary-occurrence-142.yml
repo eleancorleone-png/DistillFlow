@@ -1,0 +1,44 @@
+name: Ubuntu ordinary synthetic occurrence (142)
+on:
+  push:
+    branches: [work/w11-ubuntu-ordinary-occurrence-142]
+    paths: [.github/workflows/w11-ubuntu-ordinary-occurrence-142.yml]
+permissions: {}
+jobs:
+  occurrence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      SOURCE: e8d0871f66b9df8cd7942965b0253b10679c2cee
+      ANCESTRY: 05a2c0e0eaf5bc6424e3bc042753f5e41a6de414
+      ORACLE: f8eb9afc690530ff8a97847e8b024edc3b63a791
+      ORACLE_BLOB: 1830d1307fa3cc37afe4f95e3184b0bd8aec6bf5
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Verify exact branch, experiment source and fixed public verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w11-ubuntu-ordinary-occurrence-142
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c credential.helper= fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse HEAD^^)" = "$ANCESTRY"
+          git diff --quiet "$SOURCE" "$GITHUB_SHA" -- tools/experiments/ubuntu-occurrence-142
+          if ! git cat-file -e "$ORACLE^{commit}" 2>/dev/null; then
+            git -c credential.helper= fetch -q --no-tags origin "$ORACLE"
+          fi
+          test "$(git rev-parse "$ORACLE:tools/local_observation_131.py")" = "$ORACLE_BLOB"
+      - name: Test one complete synthetic record and ordinary readback after both processes exit
+        shell: bash
+        run: |
+          set -euo pipefail
+          unit="$(mktemp -d)"
+          trap 'rm -rf -- "$unit"' EXIT
+          git show "$ORACLE:tools/local_observation_131.py" > "$unit/pinned_133.py"
+          bash tools/experiments/ubuntu-occurrence-142/launch.sh "$unit/pinned_133.py"
