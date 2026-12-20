@@ -28,7 +28,8 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_HELPER_PARENT"
+          test "$(git rev-parse HEAD^)" = "27c7855228f6ba1edb4ba4c39c9a03c61b3705fd"
+          git merge-base --is-ancestor "$DF_HELPER_PARENT" HEAD
           git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
           git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
           test "$(git rev-parse --is-shallow-repository)" = false
@@ -67,51 +68,51 @@ jobs:
             $acl=Get-Acl -LiteralPath $stage
             $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($users,'ReadAndExecute','ContainerInherit,ObjectInherit','None','Allow'))
             Set-Acl -LiteralPath $stage -AclObject $acl
-            $observer=@'
-            import sys,json,re,runpy,subprocess
-            run=subprocess.run
-            def witness(args,*pos,**kw):
-                row=run(args,*pos,**kw)
-                if len(args)>5 and args[5]=="verify-installed":
-                    def field(body,key):
-                        try:
-                            val=json.loads(body).get(key)
-                            return val if type(val) is str and re.fullmatch("[A-Z0-9_]{1,65}",val) else "NONE"
-                        except (ValueError,TypeError,AttributeError):
-                            return "NONE"
-                    err=row.stderr.decode("utf-8","replace")
-                    warning=next((x.split("DeprecationWarning: ",1)[1] for x in err.splitlines() if "DeprecationWarning: " in x and "is_reserved" in x),"")
-                    print("DF132_DIAG "+json.dumps(dict(runtime=sys.version.split()[0],rc=row.returncode,stdout_status=field(row.stdout,"status"),stderr_reason=field(row.stderr,"reason"),stderr_bytes=len(row.stderr),warning_class="DeprecationWarning" if warning else "NONE",warning_message=warning if re.fullmatch(r"[a-zA-Z0-9_'(). :\-/]{0,180}",warning) else "REDACTED"),separators=(",",":")),file=sys.stderr,flush=True)
-                return row
-            subprocess.run=witness
-            sys.argv=sys.argv[1:]
-            runpy.run_path(sys.argv[0],run_name="__main__")
-            '@
-            $payload=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($observer))
-            $driver=(Get-Content -LiteralPath 'tools/check_df091_first_check_127.py' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic')
-            $driver=$driver.Replace('str(helper), str(kit)],','"-c", "exec(__import__(''base64'').b64decode(''DF_OBSERVER''))", str(helper), str(kit)],').Replace('DF_OBSERVER',$payload)
-            $insert=@'
-                for line in r.stderr.decode("utf-8", "replace").splitlines():
-                    if line.startswith("DF132_DIAG ") and len(line) <= 560:
-                        print(line, file=sys.stderr, flush=True)
-                observed_stderr = b"\n".join(line for line in r.stderr.splitlines() if not line.startswith(b"DF132_DIAG "))
-            '@
-            $anchor='    created = list(local.iterdir())'
-            $driver=$driver.Replace($anchor,$insert+[char]10+$anchor).Replace('require(not r.stderr and','require(not observed_stderr and')
-            if(!$driver.Contains('observed_stderr') -or !$driver.Contains($payload)){throw 'DF132_DRIVER_TRANSFORM'}
-            [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.py'),$driver)
-            $ps=(Get-Content -LiteralPath 'tools/check_installed_local_confirmed_intent_preview_120.ps1' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic').Replace('check_df091_first_check_127.py','check_df132_diagnostic.py')
-            $extract=@'
-                $errRaw=$pendingErr.GetAwaiter().GetResult().TrimEnd()
-                $lines=@($errRaw -split '\r?\n')
-                foreach ($line in $lines) {
-                    if ($line.StartsWith('DF132_DIAG ') -and $line.Length -le 560) { Write-Output $line }
-                }
-                $err=($lines | Where-Object {-not $_.StartsWith('DF132_DIAG ')}) -join [char]10
-            '@
-            $ps=$ps.Replace('$err=$pendingErr.GetAwaiter().GetResult().TrimEnd()',$extract)
-            if(!$ps.Contains('$errRaw=')){throw 'DF132_WITNESS_TRANSFORM'}
-            [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.ps1'),$ps)
+          $observer=@'
+          import sys,json,re,runpy,subprocess
+          run=subprocess.run
+          def witness(args,*pos,**kw):
+              row=run(args,*pos,**kw)
+              if len(args)>5 and args[5]=="verify-installed":
+                  def field(body,key):
+                      try:
+                          val=json.loads(body).get(key)
+                          return val if type(val) is str and re.fullmatch("[A-Z0-9_]{1,65}",val) else "NONE"
+                      except (ValueError,TypeError,AttributeError):
+                          return "NONE"
+                  err=row.stderr.decode("utf-8","replace")
+                  warning=next((x.split("DeprecationWarning: ",1)[1] for x in err.splitlines() if "DeprecationWarning: " in x and "is_reserved" in x),"")
+                  print("DF132_DIAG "+json.dumps(dict(runtime=sys.version.split()[0],rc=row.returncode,stdout_status=field(row.stdout,"status"),stderr_reason=field(row.stderr,"reason"),stderr_bytes=len(row.stderr),warning_class="DeprecationWarning" if warning else "NONE",warning_message=warning if re.fullmatch(r"[a-zA-Z0-9_'(). :\-/]{0,180}",warning) else "REDACTED"),separators=(",",":")),file=sys.stderr,flush=True)
+              return row
+          subprocess.run=witness
+          sys.argv=sys.argv[1:]
+          runpy.run_path(sys.argv[0],run_name="__main__")
+          '@
+          $payload=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($observer))
+          $driver=(Get-Content -LiteralPath 'tools/check_df091_first_check_127.py' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic')
+          $driver=$driver.Replace('str(helper), str(kit)],','"-c", "exec(__import__(''base64'').b64decode(''DF_OBSERVER''))", str(helper), str(kit)],').Replace('DF_OBSERVER',$payload)
+          $insert=@'
+              for line in r.stderr.decode("utf-8", "replace").splitlines():
+                  if line.startswith("DF132_DIAG ") and len(line) <= 560:
+                      print(line, file=sys.stderr, flush=True)
+              observed_stderr = b"\n".join(line for line in r.stderr.splitlines() if not line.startswith(b"DF132_DIAG "))
+          '@
+          $anchor='    created = list(local.iterdir())'
+          $driver=$driver.Replace($anchor,$insert+[char]10+$anchor).Replace('require(not r.stderr and','require(not observed_stderr and')
+          if(!$driver.Contains('observed_stderr') -or !$driver.Contains($payload)){throw 'DF132_DRIVER_TRANSFORM'}
+          [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.py'),$driver)
+          $ps=(Get-Content -LiteralPath 'tools/check_installed_local_confirmed_intent_preview_120.ps1' -Raw).Replace('refs/heads/work/w14-real-first-check-witness-127','refs/heads/work/w14-132-portable-python-diagnostic').Replace('check_df091_first_check_127.py','check_df132_diagnostic.py')
+          $extract=@'
+              $errRaw=$pendingErr.GetAwaiter().GetResult().TrimEnd()
+              $lines=@($errRaw -split '\r?\n')
+              foreach ($line in $lines) {
+                  if ($line.StartsWith('DF132_DIAG ') -and $line.Length -le 560) { Write-Output $line }
+              }
+              $err=($lines | Where-Object {-not $_.StartsWith('DF132_DIAG ')}) -join [char]10
+          '@
+          $ps=$ps.Replace('$err=$pendingErr.GetAwaiter().GetResult().TrimEnd()',$extract)
+          if(!$ps.Contains('$errRaw=')){throw 'DF132_WITNESS_TRANSFORM'}
+          [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_diagnostic.ps1'),$ps)
             foreach($item in @(@{Label='FULL_3119';Path=$py},@{Label='EMBED_31317';Path=$portable})){
               $line=& $item.Path -I -B -S -c 'import struct,sys; assert struct.calcsize("P")==8; print(sys.version.split()[0])'
               if($LASTEXITCODE -ne 0 -or $line -notin @('3.11.9','3.13.17')){throw 'DF132_RUNTIME'}
