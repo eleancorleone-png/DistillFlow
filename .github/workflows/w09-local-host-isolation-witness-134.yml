@@ -15,21 +15,70 @@ jobs:
           set -euo pipefail
           test "$RUNNER_ENVIRONMENT" = github-hosted
           test "$GITHUB_REF" = refs/heads/work/w09-local-host-isolation-witness-134
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(python -c 'import json,os; print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["before"])')" = 0000000000000000000000000000000000000000
           git init -q .
           git remote add origin https://github.com/eleancorleone-png/DistillFlow
           git -c credential.helper= fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Compile fixed local synthetic sources and run no-network model-free control
+      - name: Run the fixed synthetic probe through a disposable ordinary identity
         shell: powershell
         run: |
           $ErrorActionPreference='Stop'
-          $source = Join-Path $env:GITHUB_WORKSPACE 'tools'
-          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if ($env:GITHUB_RUN_ATTEMPT -cne '1') { throw 'HOLD_NO_REPLAY' }
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class Df134Profile {
+            [DllImport("userenv.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+            public static extern bool DeleteProfileW(string sid,string path,string computer);
+          }
+          '@
+          function New-Df134PrivateDirectory($path,$adminOwner,$ordinary,$rights) {
+            if (Test-Path -LiteralPath $path) { throw 'HOLD_STAGE_EXISTS' }
+            $dacl=[Security.AccessControl.DirectorySecurity]::new()
+            $dacl.SetOwner($adminOwner)
+            $dacl.SetAccessRuleProtection($true,$false)
+            $inh=[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+            foreach($sid in @($adminOwner,[Security.Principal.SecurityIdentifier]::new('S-1-5-18'))) {
+              $dacl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl',$inh,'None','Allow'))
+            }
+            $dacl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($ordinary,$rights,$inh,'None','Allow'))
+            [IO.Directory]::CreateDirectory($path,$dacl) | Out-Null
+          }
+          $source=Join-Path $env:GITHUB_WORKSPACE 'tools'
+          $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
           if (!(Test-Path -LiteralPath $csc -PathType Leaf)) { throw 'HOLD_COMPILER_MISSING' }
-          $stage=Join-Path $env:RUNNER_TEMP ('df134-' + [Guid]::NewGuid().ToString('N'))
-          New-Item -ItemType Directory -Path $stage | Out-Null
+          $name='DF134'+[Guid]::NewGuid().ToString('N').Substring(0,12)
+          $stage=Join-Path $env:RUNNER_TEMP ($name+'-stage')
+          $scratch=Join-Path $stage 'private-temp'
+          $secret=[Security.SecureString]::new()
+          $random=[Security.Cryptography.RandomNumberGenerator]::Create()
+          $bytes=[byte[]]::new(48)
+          $alphabet='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'
+          $account=$null;$proc=$null;$stageOwned=$false;$profileCreated=$false
+          $cleanupOk=$true
           try {
+            if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) { throw 'HOLD_ACCOUNT_NAME_COLLISION' }
+            $random.GetBytes($bytes)
+            foreach($char in ('aA3!').ToCharArray()) {$secret.AppendChar($char)}
+            foreach($b in $bytes) {$secret.AppendChar($alphabet[$b -band 63])}
+            $secret.MakeReadOnly()
+            [Array]::Clear($bytes,0,$bytes.Length)
+            $account=New-LocalUser -Name $name -Password $secret -Description 'Disposable synthetic witness 134' -AccountExpires (Get-Date).AddMinutes(15)
+            $sid=$account.SID
+            if ($sid.Value -cnotmatch '^S-1-5-21(?:-\d+){4}$') { throw 'HOLD_ACCOUNT_SID' }
+            $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+            $admins=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+            if (-not (Get-LocalGroupMember -SID $users | Where-Object SID -eq $sid)) { Add-LocalGroupMember -SID $users -Member $account }
+            if (!(Get-LocalGroupMember -SID $users | Where-Object SID -eq $sid) -or (Get-LocalGroupMember -SID $admins | Where-Object SID -eq $sid)) { throw 'HOLD_ACCOUNT_GROUPS' }
+            $profileKey='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\'+$sid.Value
+            if (Test-Path -LiteralPath $profileKey) { throw 'HOLD_PROFILE_EXISTS' }
+            $adminOwner=[Security.Principal.WindowsIdentity]::GetCurrent().User
+            New-Df134PrivateDirectory $stage $adminOwner $sid 'ReadAndExecute'
+            $stageOwned=$true
+            New-Df134PrivateDirectory $scratch $adminOwner $sid 'Modify'
             $payload=Join-Path $stage 'payload134.exe'
             $controller=Join-Path $stage 'controller134.exe'
             & $csc /nologo /target:exe /platform:x64 "/out:$payload" (Join-Path $source 'windows_loopback_isolation_payload_134.cs')
@@ -38,12 +87,75 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'HOLD_CONTROLLER_BUILD' }
             $p=(Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant()
             $c=(Get-FileHash -LiteralPath $controller -Algorithm SHA256).Hash.ToLowerInvariant()
-            $r=@(& $controller)
-            $code=$LASTEXITCODE
-            if ($r.Count -ne 1 -or $r[0] -cnotmatch '^(HOLD_[A-Z0-9_]+|PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL)$') { throw 'HOLD_OUTPUT_SHAPE' }
-            Write-Output (@{status=$r[0];payload_sha256=$p;controller_sha256=$c;commit=$env:GITHUB_SHA;native_model_calls=0;source='runner_same_host_ipv4_only'}|ConvertTo-Json -Compress)
-            if ($code -ne 0 -or $r[0] -cne 'PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL') { throw 'HOLD_BOUNDED_WITNESS' }
+            $psi=[Diagnostics.ProcessStartInfo]::new()
+            $psi.FileName=$controller
+            $psi.WorkingDirectory=$stage
+            $psi.UserName=$name
+            $psi.Domain=$env:COMPUTERNAME
+            $psi.Password=$secret
+            $psi.LoadUserProfile=$true
+            $psi.UseShellExecute=$false
+            $psi.CreateNoWindow=$true
+            $psi.RedirectStandardInput=$true
+            $psi.RedirectStandardOutput=$true
+            $psi.RedirectStandardError=$true
+            $psi.EnvironmentVariables.Clear()
+            foreach($k in @('SystemRoot','WINDIR','GITHUB_ACTIONS','RUNNER_ENVIRONMENT','GITHUB_REPOSITORY','GITHUB_REF','GITHUB_RUN_ATTEMPT')) {
+              $psi.EnvironmentVariables[$k]=[Environment]::GetEnvironmentVariable($k)
+            }
+            $psi.EnvironmentVariables['TEMP']=$scratch
+            $psi.EnvironmentVariables['TMP']=$scratch
+            $psi.EnvironmentVariables['DF134_FIXED_PAYLOAD_SHA']=$p
+            $proc=[Diagnostics.Process]::Start($psi)
+            $profileCreated=$true
+            if ($null -eq $proc) { throw 'HOLD_ORDINARY_LAUNCH' }
+            $proc.StandardInput.Close()
+            $pendingOut=$proc.StandardOutput.ReadToEndAsync()
+            $pendingErr=$proc.StandardError.ReadToEndAsync()
+            if (!$proc.WaitForExit(30000)) { throw 'HOLD_ORDINARY_TIMEOUT' }
+            if (!$pendingOut.Wait(2000) -or !$pendingErr.Wait(2000) -or $pendingErr.Result -cne '') { throw 'HOLD_ORDINARY_STREAM' }
+            $r=$pendingOut.Result.TrimEnd([char]13,[char]10)
+            if ($r -cnotmatch '^(HOLD_[A-Z0-9_]+|PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL)$') { throw 'HOLD_OUTPUT_SHAPE' }
+            $code=$proc.ExitCode
           } finally {
-            Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop
-            if (Test-Path -LiteralPath $stage) { throw 'HOLD_BUILD_STAGE_CLEANUP' }
+            if ($null -ne $proc) {
+              try { if (!$proc.HasExited) {$proc.Kill(); if (!$proc.WaitForExit(3000)) {$cleanupOk=$false}} } catch {$cleanupOk=$false}
+              $proc.Dispose()
+            }
+            if ($null -ne $account) {
+              try {
+                if (Test-Path -LiteralPath $profileKey) {
+                  $entry=Get-ItemProperty -LiteralPath $profileKey -Name ProfileImagePath
+                  $actual=[IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($entry.ProfileImagePath))
+                  $profiles=[Environment]::ExpandEnvironmentVariables((Get-ItemProperty -LiteralPath (Split-Path $profileKey) -Name ProfilesDirectory).ProfilesDirectory)
+                  $expected=[IO.Path]::GetFullPath((Join-Path $profiles $name))
+                  if ($actual -ine $expected -or !(Test-Path -LiteralPath $actual -PathType Container) -or
+                      ((Get-Item -LiteralPath $actual -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {$cleanupOk=$false}
+                  elseif (![Df134Profile]::DeleteProfileW($account.SID.Value,$actual,$null) -or
+                          (Test-Path -LiteralPath $profileKey) -or (Test-Path -LiteralPath $actual)) {$cleanupOk=$false}
+                } elseif ($profileCreated) {$cleanupOk=$false}
+              } catch {$cleanupOk=$false}
+              try { Remove-LocalUser -SID $account.SID; if (Get-LocalUser -SID $account.SID -ErrorAction SilentlyContinue) {$cleanupOk=$false} } catch {$cleanupOk=$false}
+            }
+            if ($stageOwned) {
+              try {
+                $stack=[Collections.Generic.Stack[string]]::new()
+                $stack.Push($stage)
+                while ($stack.Count -gt 0) {
+                  $dir=Get-Item -LiteralPath ($stack.Pop()) -Force
+                  if ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'HOLD_REPARSE_CLEANUP'}
+                  foreach($entry in @(Get-ChildItem -LiteralPath $dir.FullName -Force)) {
+                    if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'HOLD_REPARSE_CLEANUP'}
+                    if ($entry.PSIsContainer) {$stack.Push($entry.FullName)}
+                  }
+                }
+                Remove-Item -LiteralPath $stage -Recurse -Force
+                if (Test-Path -LiteralPath $stage) {$cleanupOk=$false}
+              } catch {$cleanupOk=$false}
+            }
+            [Array]::Clear($bytes,0,$bytes.Length)
+            $secret.Dispose();$random.Dispose()
+            if (!$cleanupOk) { throw 'HOLD_ORDINARY_ROLLBACK' }
           }
+          Write-Output (@{status=$r;payload_sha256=$p;controller_sha256=$c;commit=$env:GITHUB_SHA;native_model_calls=0;source='runner_same_host_ipv4_only';ordinary_account_deleted=$true}|ConvertTo-Json -Compress)
+          if ($code -ne 0 -or $r -cne 'PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL') { throw 'HOLD_BOUNDED_WITNESS' }

@@ -1,6 +1,6 @@
 # 134 native Windows isolation: launch gate and bounded probe design
 
-Status: HOLD_NO_VERIFIED_WORKER_BASELINE. No executable entry point, runner change, or runtime result. The 80f7169 Codex host entry point remains on HOLD. This review does not reopen 131 or 133 and does not affect 132.
+Candidate includes a guarded executable controller and a scoped first-run workflow, but remains HOLD_NO_VERIFIED_WORKER_BASELINE. No ref change, runner change, compilation, or runtime result. The 80f7169 Codex host entry point remains on HOLD. This review does not reopen 131 or 133 and does not affect 132.
 
 ## Reuse and non-reuse
 
@@ -32,3 +32,5 @@ Only after all above observed: PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL. Reacha
 - https://learn.microsoft.com/en-us/windows/desktop/ProcThread/creating-processes
 - https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects
 - https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject
+
+GitHub's hosted Windows runner is administrative; the workflow starts the controller as a temporary ordinary local identity in a dedicated ACL'd staging directory. The account and profile must be deleted with the exact SID/path and no WMI. Independent launch approval is separate; branch pin and attempt one are necessary. Refusing any unknown/dirty state is intended.

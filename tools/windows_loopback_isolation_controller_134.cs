@@ -145,12 +145,12 @@ internal static class LoopbackIsolationController134 {
             using(var accepted=listener.AcceptSocket()) {}
         }
     }
-    static void SetPrivate(string folder,SecurityIdentifier owner,SecurityIdentifier capsule) {
+    static DirectorySecurity PrivateAcl(SecurityIdentifier owner,SecurityIdentifier capsule) {
         var acl=new DirectorySecurity();acl.SetOwner(owner);acl.SetAccessRuleProtection(true,false);
         var flags=InheritanceFlags.ContainerInherit|InheritanceFlags.ObjectInherit;
         acl.AddAccessRule(new FileSystemAccessRule(owner,FileSystemRights.FullControl,flags,PropagationFlags.None,AccessControlType.Allow));
         acl.AddAccessRule(new FileSystemAccessRule(capsule,FileSystemRights.ReadAndExecute,flags,PropagationFlags.None,AccessControlType.Allow));
-        Directory.SetAccessControl(folder,acl);
+        return acl;
     }
     static Stream StreamOf(ref IntPtr p,FileAccess mode) {
         var h=new SafeFileHandle(p,true);p=IntPtr.Zero;
@@ -170,7 +170,7 @@ internal static class LoopbackIsolationController134 {
             created=true; var capsule=new SecurityIdentifier(sid);
             CheckNoExemption(capsule.Value);
             Need(!Directory.Exists(root)&&!File.Exists(root),"TEMP_ALREADY_EXISTS");
-            Directory.CreateDirectory(root); rootOwned=true;SetPrivate(root,owner,capsule);
+            Directory.CreateDirectory(root,PrivateAcl(owner,capsule)); rootOwned=true;
             string exe=Path.Combine(root,"probe.exe"); File.Copy(payload,exe,false);
             listener=new TcpListener(IPAddress.Loopback,0);listener.Start(4);
             int port=((IPEndPoint)listener.LocalEndpoint).Port;Need(port>=49152,"CONTROL_PORT_RANGE");
@@ -229,7 +229,10 @@ internal static class LoopbackIsolationController134 {
             var accounting=Account(job);Need(accounting.Active==0 && accounting.Total==2,"JOB_TERMINAL_DIRECT");
             Need(!listener.Pending(),"RESTRICTED_CONNECTION_OBSERVED");Control(listener,port);
             status="PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL";clean=true;
-        } catch(InvalidOperationException x) {status="HOLD_"+x.Message;}
+        } catch(InvalidOperationException x) {
+            bool trusted=x.Message.Length<=60 && System.Text.RegularExpressions.Regex.IsMatch(x.Message,@"\A[A-Z0-9_]+\z");
+            status=trusted?"HOLD_"+x.Message:"HOLD_NATIVE_STATE_FAILURE";
+        }
           catch(Exception) {status="HOLD_NATIVE_OR_IO_FAILURE";}
         finally {
             if(!clean && p.Process!=IntPtr.Zero) {
@@ -253,11 +256,19 @@ internal static class LoopbackIsolationController134 {
         if(args.Length!=0 || Environment.GetEnvironmentVariable("GITHUB_ACTIONS")!="true"
             ||Environment.GetEnvironmentVariable("RUNNER_ENVIRONMENT")!="github-hosted"
             ||Environment.GetEnvironmentVariable("GITHUB_REPOSITORY")!="eleancorleone-png/DistillFlow"
+            ||Environment.GetEnvironmentVariable("GITHUB_RUN_ATTEMPT")!="1"
             ||Environment.GetEnvironmentVariable("GITHUB_REF")!="refs/heads/work/w09-local-host-isolation-witness-134") {
             Console.WriteLine("HOLD_HOST_SCOPE");return 2;
         }
         string payload=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"payload134.exe");
         if(!File.Exists(payload)) {Console.WriteLine("HOLD_PAYLOAD_NOT_STAGED");return 2;}
+        string expected=Environment.GetEnvironmentVariable("DF134_FIXED_PAYLOAD_SHA");
+        try {
+            using(var src=File.OpenRead(payload))using(var sha=System.Security.Cryptography.SHA256.Create()) {
+                string actual=BitConverter.ToString(sha.ComputeHash(src)).Replace("-","").ToLowerInvariant();
+                if(actual!=expected) { Console.WriteLine("HOLD_PAYLOAD_PIN");return 2; }
+            }
+        } catch { Console.WriteLine("HOLD_PAYLOAD_READ");return 2; }
         string result=Execute(payload);Console.WriteLine(result);
         return result=="PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL"?0:2;
     }
