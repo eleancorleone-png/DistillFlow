@@ -83,14 +83,16 @@ def evaluate(data):
         bid = route["id"]
         blocked = blockers(route["required"],route["scope"])
         reasons = {row["reason"] for row in blocked}
-        scope_bad = any(facts[k]["scope"] != route["scope"] for k in route["produced"])
+        scope_bad = (not route["historical"] and not route["produced"]) or any(
+            facts[k]["scope"] != route["scope"] or
+            goals[route["goal"]]["scopes"].get(k) != route["scope"] for k in route["produced"])
         state = ("HISTORICAL" if route["historical"] else "CONTRADICTED" if "FAIL" in reasons
                  else "HOLD" if blocked or scope_bad else "PASS_TO_REVIEW")
         candidates[bid] = {"state":state,"blockers":blocked,"output_scope_mismatch":scope_bad}
         if state == "PASS_TO_REVIEW":
             review_queue.append((route["risk"],route["cost"],bid))
         if not route["historical"] and not scope_bad and not reasons-{"UNKNOWN"}:
-            options.append((set(route["produced"]),{row["fact"] for row in blocked}))
+            options.append((route["scope"],set(route["produced"]),{row["fact"] for row in blocked}))
     goals_out = {}
     for name, goal in sorted(goals.items()):
         bad = blockers(goal["required"],goal["scopes"])
@@ -99,7 +101,9 @@ def evaluate(data):
         observed = "FAIL" if failed else "UNKNOWN" if unknown else "PASS"
         sets = {frozenset()} if observed == "PASS" else set()
         if observed == "UNKNOWN":
-            paths = [(out & unknown, gates) for out,gates in options if out & unknown]
+            paths = [({k for k in out & unknown if goal["scopes"][k] == scope},gates)
+                     for scope,out,gates in options]
+            paths = [(out,gates) for out,gates in paths if out]
             for count in range(1,len(paths)+1):
                 for group in itertools.combinations(paths,count):
                     if set.union(*(covered for covered,_ in group)) == unknown:

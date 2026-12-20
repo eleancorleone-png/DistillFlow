@@ -40,6 +40,20 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual(a["goals"]["conversation"]["state"],"UNKNOWN")
         self.assertEqual(a["goals"]["conversation"]["blockers"][0]["reason"],"SCOPE_MISMATCH")
 
+    def test_wrong_scope_route_cannot_cover_a_goal_even_with_matching_facts(self):
+        c=case()
+        scope="ordinary_local_141"
+        route=next(x for x in c["candidates"] if x["id"] == HOST)
+        route["scope"]=scope
+        for key in route["required"] + route["produced"]:
+            c["facts"][key]["scope"]=scope
+        assumed(c,*HOST_GATES)
+        a=evaluate(c)
+        self.assertEqual(a["candidates"][HOST]["state"],"HOLD")
+        self.assertTrue(a["candidates"][HOST]["output_scope_mismatch"])
+        self.assertEqual(a["goals"]["conversation"]["minimal_missing_evidence_sets"],[])
+        self.assertEqual(a["goals"]["joint_v1_evidence"]["minimal_missing_evidence_sets"],[])
+
     def test_host_readiness_is_local_not_outcome(self):
         c=case()
         before=evaluate(c)
