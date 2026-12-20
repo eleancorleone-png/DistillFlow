@@ -1,0 +1,44 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "status": "PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION",
+  "candidate_commit": "824f4aa0478530bc45c357c10a99bc547cbc046d",
+  "candidate_branch": "work/w09-packaged-private-read-companion-141",
+  "source": "824f4aa0478530bc45c357c10a99bc547cbc046d",
+  "workflow_commit": "3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf",
+  "run": 50614206288,
+  "job": 156177163365,
+  "phase": "ordinary_windows_hosted_synthetic_packaged_private_companion",
+  "formal_acceptance_delta": 0,
+  "scope": "GitHub-hosted ordinary Windows, synthetic original and revised retained result, pinned installed 0.92.0, packaged stage plus separate new offline SDK stdio. No real host/model, custody, release, original PC or formal acceptance.",
+  "package": {
+    "installed_core": "d549d2bb3d8a127354f7f4245aa5fa39c01bdd08",
+    "version": "0.92.0",
+    "sha256": "bc058bee9a8aecb4d7af6aa9be480f98b7e4126fa904e620b9e4cbd9ade20dad",
+    "bytes": 1254222,
+    "companion_entry_sha256": "be928dd033637f1d00b9bd1604ca55af842d88cf85f0ffae0dc334c3a64b003a",
+    "companion_assets_sha256": "05aac8a3b440816a73378e142b6b5269aca0238be40a036dc2a46a62601fd84d",
+    "companion_assets_bytes": 42590793,
+    "public_package": false
+  },
+  "actual": {
+    "primary": "PASS",
+    "cleanup": "PASS",
+    "original": true,
+    "revision": true,
+    "sdk_runtime_without_checkout": true,
+    "portable_targeted_pass": 4,
+    "live_decline": true,
+    "wrong_or_foreign_pin_refused": true,
+    "stale_or_cross_selected_read_refused": true,
+    "model_or_formal_acceptance": false
+  },
+  "prior_result_changed": false,
+  "custody_lane": "HOLD_NO_NEW_CANDIDATE",
+  "unverified": [
+    "detached private pin/locator delivery",
+    "ordinary Chat/Codex actual host containment",
+    "real provider and independent custody",
+    "formal qualification",
+    "complete cross-platform regression"
+  ]
+}

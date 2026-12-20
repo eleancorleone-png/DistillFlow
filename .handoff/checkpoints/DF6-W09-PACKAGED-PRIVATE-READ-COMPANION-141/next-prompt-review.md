@@ -1,0 +1,3 @@
+# Cold review of next disposition
+
+The draft scope is correct. Refine to explicitly mark local (not global) holds and distinguish an already verified prerequisite to start (effective network boundary on any proposed 134 native route) from required cleanup evidence after the action. Missing actual host or keeper is a reason not to schedule new same-kind attempts, not proof that no solution exists. The prior 134 0.91 witness is old scope and 137/139 do not establish an occurrence or custody. Independent evidence of both arms is required for eventual linked qualification. No repository mutation, experimental execution or new permissions by this reviewer.

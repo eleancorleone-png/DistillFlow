@@ -1,0 +1,79 @@
+{
+  "archive_base": "915d091992dc853f8630eeb7aaac7fc65a2eecc1",
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "receipt": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/integration-receipt.json",
+  "work_branch": "work/w09-packaged-private-read-companion-141",
+  "work_head": "3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf",
+  "history": [
+    "latest_cloud_product_integration",
+    "latest_cloud_observation_hold",
+    "latest_original_windows_offline_lifecycle",
+    "latest_cloud_observer_component",
+    "latest_host_isolation_probe",
+    "latest_distinct_reader_gate",
+    "latest_first_byte_custody_probe",
+    "latest_third_reader_probe"
+  ],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "closure-live-141-evaluator",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "closure-live-141-evaluator",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance-design-141-cold",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance-design-141-cold",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both evaluate the exact bounded native PASS and separately retain real host and independent custody as unqualified. No reviewed eligible next candidate; no present authority inferred."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-PINNED-ACTUAL-HOST-REENTRY",
+      "owner_required": null,
+      "blockers": [
+        "HOLD_HOST_BINDING"
+      ],
+      "dependencies": [
+        "current_task",
+        "latest_host_isolation_probe"
+      ],
+      "goal": "Real host can consume exact privately selected cohort via authorized, supported binding",
+      "value": "Close actual dialog-to-local read seam",
+      "cost": "No expense authorized",
+      "validation": "Independent exact host, effective fence before any 134 native launch and cleanup after",
+      "resume": "Named supported authorized host and programmatic private pin/locator required."
+    },
+    {
+      "task_id": "DF6-W11-SAME-OCCURRENCE-CUSTODY-REENTRY",
+      "owner_required": null,
+      "blockers": [
+        "HOLD_INDEPENDENT_CUSTODY"
+      ],
+      "dependencies": [
+        "latest_third_reader_probe",
+        "latest_first_byte_custody_probe"
+      ],
+      "goal": "Independent custody and reader for the same original occurrence",
+      "value": "Close source provenance/custody not comparator",
+      "cost": "No expense authorized",
+      "validation": "Candidate cannot change independently held originals; independent reader after writer exit",
+      "resume": "Named qualified keeper/location and scoped independent reader required."
+    }
+  ]
+}

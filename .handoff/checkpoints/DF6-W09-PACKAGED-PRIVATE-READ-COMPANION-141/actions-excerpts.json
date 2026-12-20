@@ -1,0 +1,10 @@
+{
+  "run": 50614206288,
+  "job": 156177163365,
+  "source": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50614206288/job/156177163365",
+  "lines": [
+    "2026-12-20T10:37:52.8130647Z DF141_CLEANUP_OK=True",
+    "2026-12-20T10:37:52.8133963Z DF141_PRIMARY_OK=True",
+    "2026-12-20T10:37:52.8144868Z DF141_NATIVE_WINDOWS {\"model_or_formal_acceptance\":false,\"original\":true,\"revision\":true,\"sdk_runtime_without_checkout\":true,\"status\":\"PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION\"}"
+  ]
+}
