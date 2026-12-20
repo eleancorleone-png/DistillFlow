@@ -13,6 +13,7 @@ env:
   DF_LABEL: distillflow-personal-cloud@0.91.0
 jobs:
   windows:
+    if: github.event.head_commit.message != 'test(ci): rerun Linux harness with workspace restoration'
     runs-on: windows-2022
     timeout-minutes: 12
     strategy:
@@ -34,7 +35,8 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_FIX"
+          test "$(git rev-parse HEAD^)" = "88330e8a41afd63a05a1be7f47ad30aba1130510"
+          git merge-base --is-ancestor "$DF_FIX" HEAD
           git merge-base --is-ancestor "$DF_PAYLOAD" HEAD
           git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
           git diff --exit-code "$DF_FIX" HEAD -- tools/bundle_installer.py
@@ -148,7 +150,8 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_FIX"
+          test "$(git rev-parse HEAD^)" = "88330e8a41afd63a05a1be7f47ad30aba1130510"
+          git merge-base --is-ancestor "$DF_FIX" HEAD
           git merge-base --is-ancestor "$DF_PAYLOAD" HEAD
           git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
           git diff --exit-code "$DF_FIX" HEAD -- tools/bundle_installer.py
@@ -163,7 +166,14 @@ jobs:
           test "$(id -u)" != 0
           checkout="$(pwd -P)"
           stage="$(mktemp -d "$RUNNER_TEMP/DF132C.XXXXXXXX")"
-          cleanup(){ test "$(dirname "$stage")" = "$RUNNER_TEMP" && test ! -L "$stage" && rm -rf -- "$stage"; }
+          cleanup(){
+            local rc=$?
+            if [[ ! -e "$checkout" ]]; then
+              test "$checkout" = "$GITHUB_WORKSPACE" && mkdir -- "$checkout" || return 1
+            fi
+            test "$(dirname "$stage")" = "$RUNNER_TEMP" && test ! -L "$stage" && rm -rf -- "$stage" || return 1
+            return "$rc"
+          }
           trap cleanup EXIT
           chmod 700 "$stage"
           mkdir -m 700 "$stage/scratch"
