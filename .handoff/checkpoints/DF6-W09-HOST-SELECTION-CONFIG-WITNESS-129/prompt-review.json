@@ -1,0 +1,14 @@
+{
+  "task_id": "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
+  "clause": "C",
+  "independent": true,
+  "disposition": "GO_TEST_ONLY_ONE_OFFICIAL_CONFIG_EDGE",
+  "spec": "https://github.com/modelcontextprotocol/mcpb/blob/d66d732877559cc1bb2f3621803cfa7d04c3af7c/MANIFEST.md",
+  "limits": [
+    "fixed descriptor digest not identity or access grant",
+    "no ambient fallback",
+    "authorized fixed synthetic product only",
+    "real host/model/custody not established"
+  ],
+  "formal_acceptance_delta": 0
+}
