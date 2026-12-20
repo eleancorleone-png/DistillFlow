@@ -41,7 +41,7 @@
     {
       "boundary": "含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。",
       "branch": "dev-handoff",
-      "commit": "e35bcb7e77ebd4736676fed9434618f4c92d6428",
+      "commit": "0ba77662682bbffc227464c26b07f29a6625148f",
       "curated_paths": [
         {
           "expected_curated_blob": "98904def4bc755061973f816e01df171677f9d96",
@@ -65,17 +65,17 @@
           "observed_object": "75c095677226bb338f05e12c8bd1a35aa39e085b",
           "path": ".handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json",
           "status": "matches_curated_git_blob",
-          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/e35bcb7e77ebd4736676fed9434618f4c92d6428/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json"
+          "url": "https://github.com/eleancorleone-png/DistillFlow/blob/0ba77662682bbffc227464c26b07f29a6625148f/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json"
         }
       ],
       "object_counts": {
-        "directories": 487,
-        "regular_files": 2863,
+        "directories": 526,
+        "regular_files": 3023,
         "submodules": 0,
         "symlinks": 0
       },
       "title": "工程交接与 AEM",
-      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/e35bcb7e77ebd4736676fed9434618f4c92d6428"
+      "tree_url": "https://github.com/eleancorleone-png/DistillFlow/tree/0ba77662682bbffc227464c26b07f29a6625148f"
     },
     {
       "boundary": "云端 Windows 受控实验与原机复现包；不代替原机实测或验收。",
@@ -380,27 +380,27 @@
         "label": "当前状态 STATE",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/STATE.json",
         "path": ".handoff/STATE.json",
-        "snapshot_blob": "16b6bfd338cb0745f4f4a4b14f5c2e4248e4d784",
+        "snapshot_blob": "1053f056c299d8d23262e7414983e04f1a9bb402",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/e35bcb7e77ebd4736676fed9434618f4c92d6428/.handoff/STATE.json"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/0ba77662682bbffc227464c26b07f29a6625148f/.handoff/STATE.json"
       },
       {
         "id": "next_task",
         "label": "接续 NEXT_TASK",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/NEXT_TASK.json",
         "path": ".handoff/NEXT_TASK.json",
-        "snapshot_blob": "60c0f0537ace3b51f3c81e0f7200c7ce0b916688",
+        "snapshot_blob": "75ca09c545a2b9e74b38ff543e5117e1e39d3f21",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/e35bcb7e77ebd4736676fed9434618f4c92d6428/.handoff/NEXT_TASK.json"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/0ba77662682bbffc227464c26b07f29a6625148f/.handoff/NEXT_TASK.json"
       },
       {
         "id": "governance",
         "label": "治理 AGENTS",
         "live_url": "https://github.com/eleancorleone-png/DistillFlow/blob/dev-handoff/.handoff/AGENTS.md",
         "path": ".handoff/AGENTS.md",
-        "snapshot_blob": "a81894e340d1a9cf1248c699c09c048766a73c81",
+        "snapshot_blob": "1fbdd8fef14bf13058e4f70635aef24a9d75c36b",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/e35bcb7e77ebd4736676fed9434618f4c92d6428/.handoff/AGENTS.md"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/0ba77662682bbffc227464c26b07f29a6625148f/.handoff/AGENTS.md"
       },
       {
         "id": "history_census",
@@ -409,10 +409,10 @@
         "path": ".handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md",
         "snapshot_blob": "fbdc6f11e48e000be15366d7a3f9aa7814000bdc",
         "snapshot_status": "observed_regular_blob",
-        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/e35bcb7e77ebd4736676fed9434618f4c92d6428/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md"
+        "snapshot_url": "https://github.com/eleancorleone-png/DistillFlow/blob/0ba77662682bbffc227464c26b07f29a6625148f/.handoff/checkpoints/DF-AEM-REPOSITORY-RETRIEVAL-001/README.md"
       }
     ],
-    "snapshot_commit": "e35bcb7e77ebd4736676fed9434618f4c92d6428"
+    "snapshot_commit": "0ba77662682bbffc227464c26b07f29a6625148f"
   },
   "payload_bytes_read": false,
   "repository": "eleancorleone-png/DistillFlow",
