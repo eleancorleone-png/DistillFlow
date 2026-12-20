@@ -819,6 +819,58 @@ def windows_exercise(a,launcher,work):
             "bundle_sha256":a.sha256,"installer_sha256":a.installer_sha256}
 
 
+_KIT_PRODUCT = "f093d91864749e90d5b3dc18db8f66a81e12070f"
+_KIT_INNER = "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982"
+_KIT_INSTALLER = "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
+_KIT_REF = "refs/heads/work/w14-fixed-offline-delivery-kit-121"
+
+
+def kit_inputs(a):
+    # Round 112 fixed-member consumer, reused without generic ZIP extraction.
+    from io import BytesIO
+    limits = {"INSTALL.md": 65536, "bundle_installer.py": 262144,
+              "distillflow-product.zip": BOUND, "kit-manifest.json": 16384}
+    need(a.kit.is_absolute() and re.fullmatch(r"[0-9a-f]{64}", a.outer_sha256 or "")
+         and a.sha256 == _KIT_INNER and a.installer_sha256 == _KIT_INSTALLER
+         and a.candidate_commit == _KIT_PRODUCT and a.installer is None and a.bundle is None,
+         "KIT_EXACT_INPUTS")
+    need(0 < plain(a.kit).st_size <= 34 * 1024 * 1024,"KIT_BOUND")
+    raw = a.kit.read_bytes()
+    need(0 < len(raw) <= 34 * 1024 * 1024 and sha(raw) == a.outer_sha256,"KIT_OUTER_PIN")
+    with zipfile.ZipFile(BytesIO(raw)) as z:
+        infos = z.infolist()
+        need(len(infos) == 4 and {info.filename for info in infos} == limits.keys(),"KIT_MEMBER_SET")
+        need(all(not i.is_dir() and i.create_system == 3 and stat.S_ISREG(i.external_attr >> 16)
+                 and i.compress_type == zipfile.ZIP_STORED and 0 < i.file_size <= limits[i.filename]
+                 and not i.flag_bits & 1 for i in infos),"KIT_MEMBER_TYPES")
+        data = {i.filename: z.read(i) for i in infos}
+        need(all(len(data[i.filename]) == i.file_size for i in infos),"KIT_MEMBER_LENGTH")
+    need(sha(data["distillflow-product.zip"]) == _KIT_INNER
+         and sha(data["bundle_installer.py"]) == _KIT_INSTALLER,"KIT_CONSTITUENT_PINS")
+    manifest = row(data["kit-manifest.json"])
+    stock = {name: {"bytes": len(body), "sha256": sha(body)} for name, body in data.items()
+             if name != "kit-manifest.json"}
+    need(manifest.keys() == {"schema","candidate_commit","candidate_tree","package_label","inner_sha256",
+                            "kit_source_commit","members"}
+         and manifest["schema"] == "DF-PERSONAL-CLOUD-INSTALL-KIT/1"
+         and manifest["candidate_commit"] == _KIT_PRODUCT
+         and manifest["kit_source_commit"] == os.environ["GITHUB_SHA"]
+         and manifest["package_label"] == a.package_label and manifest["inner_sha256"] == _KIT_INNER
+         and manifest["members"] == stock,"KIT_MANIFEST")
+    guide = data["INSTALL.md"].decode("utf-8")
+    need(_KIT_PRODUCT in guide and "--include-confirmed-intent" in guide,"KIT_GUIDE")
+    with zipfile.ZipFile(BytesIO(data["distillflow-product.zip"])) as z:
+        provenance = row(z.read(INERT))
+    need(provenance["candidate_commit"] == _KIT_PRODUCT
+         and provenance["candidate_tree"] == manifest["candidate_tree"],"KIT_TREE")
+    staged = a.scratch / "kit"
+    staged.mkdir(mode=0o700)
+    a.bundle = put(staged / "distillflow-product.zip", data["distillflow-product.zip"])
+    a.installer = put(staged / "bundle_installer.py", data["bundle_installer.py"])
+    return {"outer_sha256": a.outer_sha256,"outer_bytes": len(raw),"kit_members": len(infos),
+            "guide_sha256": stock["INSTALL.md"]["sha256"],"verified_kit_before_install": True}
+ 
+ 
 def exercise(a):
     global PHASE
     PHASE = "HOST_SCOPE"
@@ -826,8 +878,11 @@ def exercise(a):
          os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
          os.environ.get("GITHUB_EVENT_NAME") == "push" and
-         os.environ.get("GITHUB_REF") == "refs/heads/work/w09-installed-local-confirmed-intent-preview-120" and
-         os.environ.get("GITHUB_SHA") == a.candidate_commit, "HOST_SCOPE")
+         ((a.kit is None and a.outer_sha256 is None
+           and os.environ.get("GITHUB_REF") == "refs/heads/work/w09-installed-local-confirmed-intent-preview-120"
+           and os.environ.get("GITHUB_SHA") == a.candidate_commit)
+          or (a.kit is not None and os.environ.get("GITHUB_REF") == _KIT_REF
+              and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")))), "HOST_SCOPE")
     need(all(re.fullmatch(r"[0-9a-f]{64}", x) for x in (a.sha256,a.installer_sha256)) and
          re.fullmatch(r"[0-9a-f]{40}", a.candidate_commit) and
          a.package_label == "distillflow-personal-cloud@0.91.0", "FIXED_INPUT")
@@ -835,13 +890,16 @@ def exercise(a):
         need(ctypes.windll.shell32.IsUserAnAdmin() == 0,"ORDINARY_REQUIRED")
     else:
         need(sys.platform.startswith("linux") and os.geteuid() != 0,"ORDINARY_REQUIRED")
-    need(all(path.is_absolute() for path in
-         (a.installer,a.bundle,a.scratch,a.checkout_probe)) and checkout_unavailable(a.checkout_probe),
+    need(all(path.is_absolute() for path in (a.scratch,a.checkout_probe))
+         and checkout_unavailable(a.checkout_probe),
          "CHECKOUT_REACHABLE")
     plain(a.scratch,directory=True)
     if os.name != "nt":
         st = a.scratch.stat()
         need(st.st_uid == os.geteuid() and stat.S_IMODE(st.st_mode) == 0o700,"SCRATCH_PRIVATE")
+    package = kit_inputs(a) if a.kit is not None else {}
+    need(a.installer is not None and a.bundle is not None and a.installer.is_absolute() and a.bundle.is_absolute(),
+         "STAGED_PATHS")
     need(0 < plain(a.installer).st_size <= 262144 and sha(a.installer.read_bytes()) == a.installer_sha256
          and 0 < plain(a.bundle).st_size <= BOUND and sha(a.bundle.read_bytes()) == a.sha256,
          "STAGED_PINS")
@@ -866,7 +924,7 @@ def exercise(a):
     verify(a,work,success=match)
     launcher=target/"preview"/"launch.py"
     if os.name=="nt":
-        return windows_exercise(a,launcher,work)
+        return {**windows_exercise(a,launcher,work), **package}
     PHASE="LINUX_REFUSES_LOCAL_KEEP_ENTRY"
     root=a.scratch/"private"
     root.mkdir(mode=0o700)
@@ -884,12 +942,16 @@ def exercise(a):
     need(capture(a.scratch)==before,"LINUX_SCOPE_UNCHANGED")
     return {"status":"DF120_LINUX_REFUSAL_PASS","ordinary":True,"source_free":True,
             "external_verify_before_run":True,"not_supported":"WINDOWS_ONLY",
-            "observed_workspace_unchanged":True,"bundle_sha256":a.sha256,"installer_sha256":a.installer_sha256}
+            "observed_workspace_unchanged":True,"bundle_sha256":a.sha256,"installer_sha256":a.installer_sha256,
+            **package}
 
 
 def main():
     p=argparse.ArgumentParser(allow_abbrev=False)
-    for name in ("installer","bundle","scratch","checkout-probe"):
+    for name in ("installer","bundle","kit"):
+        p.add_argument("--"+name,type=Path)
+    p.add_argument("--outer-sha256")
+    for name in ("scratch","checkout-probe"):
         p.add_argument("--"+name,type=Path,required=True)
     for name in ("sha256","installer-sha256","package-label","candidate-commit"):
         p.add_argument("--"+name,required=True)

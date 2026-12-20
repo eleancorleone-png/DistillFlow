@@ -1,8 +1,12 @@
-param([Parameter(Mandatory)][string]$PythonExe,[Parameter(Mandatory)][string]$BundlePath,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
 $ErrorActionPreference = 'Stop'
+$kitMode = [bool]$KitPath
+$targetRef = if ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
+    (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
-    $env:GITHUB_REF -cne 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' -or
+    $env:GITHUB_REF -cne $targetRef -or
     $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'DF120_HOST_GUARD' }
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
@@ -12,11 +16,14 @@ $python = Get-Item -LiteralPath $PythonExe
 foreach ($item in @($driver,$python)) {
     if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF120_INPUT' }
 }
-$bundle = Get-Item -LiteralPath $BundlePath
+$bundle = if ($kitMode) { Get-Item -LiteralPath $KitPath } else { Get-Item -LiteralPath $BundlePath }
+$filePin = if ($kitMode) { $OuterSha256 } else { $ExpectedBundleSha256 }
+$maxBytes = if ($kitMode) { 35651584 } else { 33554432 }
+$product = if ($kitMode) { 'f093d91864749e90d5b3dc18db8f66a81e12070f' } else { $env:GITHUB_SHA }
 $installer = Get-Item -LiteralPath (Join-Path $repository 'tools\bundle_installer.py')
 if ($ExpectedBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $bundle.PSIsContainer -or
-    ($bundle.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $bundle.Length -gt 33554432 -or
-    (Get-FileHash -LiteralPath $bundle.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedBundleSha256 -or
+    ($bundle.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $bundle.Length -gt $maxBytes -or
+    (Get-FileHash -LiteralPath $bundle.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $filePin -or
     $ExpectedInstallerSha256 -cnotmatch '^[0-9a-f]{64}$' -or
     ($installer.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
     (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedInstallerSha256) {
@@ -101,8 +108,12 @@ try {
     Set-PrivateDirectory $local 'Modify' $inherit
     $candidateDriver=Join-Path $inputs 'witness.py'
     [IO.File]::Copy($driver.FullName,$candidateDriver,$false)
-    [IO.File]::Copy($bundle.FullName,(Join-Path $inputs 'candidate.zip'),$false)
-    [IO.File]::Copy($installer.FullName,(Join-Path $inputs 'bundle_installer.py'),$false)
+    if ($kitMode) {
+        [IO.File]::Copy($bundle.FullName,(Join-Path $inputs 'kit.zip'),$false)
+    } else {
+        [IO.File]::Copy($bundle.FullName,(Join-Path $inputs 'candidate.zip'),$false)
+        [IO.File]::Copy($installer.FullName,(Join-Path $inputs 'bundle_installer.py'),$false)
+    }
     $checkoutAcl=Get-Acl -LiteralPath $repository
     Set-PrivateDirectory $repository '' $inherit
 
@@ -124,13 +135,16 @@ try {
     }
     $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
     foreach ($name in @('TEMP','TMP','APPDATA','LOCALAPPDATA','USERPROFILE')) { $start.Environment[$name]=$local }
-    $launchArgs=@('-I','-B','-S',$candidateDriver,
-                  '--installer',(Join-Path $inputs 'bundle_installer.py'),
-                  '--bundle',(Join-Path $inputs 'candidate.zip'),
+    $modeArgs = if ($kitMode) {
+        @('--kit',(Join-Path $inputs 'kit.zip'),'--outer-sha256',$OuterSha256)
+    } else {
+        @('--installer',(Join-Path $inputs 'bundle_installer.py'),'--bundle',(Join-Path $inputs 'candidate.zip'))
+    }
+    $launchArgs=@('-I','-B','-S',$candidateDriver) + $modeArgs + @(
                   '--sha256',$ExpectedBundleSha256,
                   '--installer-sha256',$ExpectedInstallerSha256,
                   '--package-label',$PackageLabel,
-                  '--candidate-commit',$env:GITHUB_SHA,
+                  '--candidate-commit',$product,
                   '--scratch',$scratch,
                   '--checkout-probe',(Join-Path $repository 'preview\launch.py'))
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
@@ -158,6 +172,8 @@ try {
         $row.ordinary -ne $true -or $row.external_verify_before_run -ne $true -or
         $row.observed_eligible_writes_only -ne $true -or $row.bundle_sha256 -cne $ExpectedBundleSha256 -or
         $row.installer_sha256 -cne $ExpectedInstallerSha256) { throw 'DF120_ORDINARY_RESULT' }
+    if ($kitMode -and ($row.verified_kit_before_install -ne $true -or $row.kit_members -ne 4 -or
+        $row.outer_sha256 -cne $OuterSha256)) { throw 'DF121_KIT_CONSUMER_RESULT' }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {
