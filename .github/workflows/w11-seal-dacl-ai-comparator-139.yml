@@ -1,0 +1,54 @@
+name: Bounded synthetic DACL comparator 139
+on:
+  push:
+    branches: [work/w11-seal-dacl-ai-comparator-139]
+    paths: [.github/workflows/w11-seal-dacl-ai-comparator-139.yml]
+permissions: {}
+jobs:
+  synthetic_bytes_only:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 8
+    steps:
+      - name: Verify fixed isolated source and run byte-only controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/work/w11-seal-dacl-ai-comparator-139
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "445496d1c06cf27f493a8b67951013bcd417a180"
+          test "$(git diff --name-only HEAD^ HEAD | LC_ALL=C sort | paste -sd ';' -)" = ".github/workflows/w11-seal-dacl-ai-comparator-139.yml;tools/df139_acl_comparator.py;tools/test_df139_acl_comparator.py"
+          git diff --check HEAD^ HEAD
+          cd tools
+          python -B -m unittest -v test_df139_acl_comparator
+          echo "DF139_SYNTHETIC_BYTE_CHECKS_ONLY"
+      - name: Cross-check synthetic descriptor decoding with Windows .NET
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: tools
+        run: |
+          $ErrorActionPreference='Stop'
+          $rows=@(python -B -c "import base64,test_df139_acl_comparator as t; print(base64.b64encode(t.descriptor()).decode()); print(base64.b64encode(t.descriptor(0x9404)).decode())")
+          if ($LASTEXITCODE -ne 0 -or $rows.Count -ne 2) { throw 'DF139_SYNTHETIC_DECODE_INPUT' }
+          $expected=[Security.AccessControl.RawSecurityDescriptor]::new([Convert]::FromBase64String($rows[0]),0)
+          $observed=[Security.AccessControl.RawSecurityDescriptor]::new([Convert]::FromBase64String($rows[1]),0)
+          if ([int]$expected.ControlFlags -ne 0x9004 -or [int]$observed.ControlFlags -ne 0x9404 -or
+              $observed.Owner.Value -cne 'S-1-5-10' -or $observed.Group.Value -cne 'S-1-5-20' -or
+              $observed.DiscretionaryAcl.Revision -ne 2 -or $observed.DiscretionaryAcl.Count -ne 7) { throw 'DF139_SYNTHETIC_DESCRIPTOR_MISMATCH' }
+          $exactFlags=@(3,3,3,0,9,0,9)
+          for ($i=0; $i -lt 7; $i++) {
+            if ([int]$observed.DiscretionaryAcl[$i].AceFlags -ne $exactFlags[$i] -or
+                $observed.DiscretionaryAcl[$i].AceType -ne [Security.AccessControl.AceType]::AccessAllowed) { throw 'DF139_SYNTHETIC_ACE_MISMATCH' }
+          }
+          Write-Output 'DF139_DOTNET_SYNTHETIC_DECODE_PASS'
