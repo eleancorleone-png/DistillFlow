@@ -1,0 +1,28 @@
+{
+  "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_HOSTED_WINDOWS_MCPB_SHAPED_LAUNCH",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "run": 50573856106,
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "tool_source_commit": "cbd32c18d4a880c3e03361e496eb3eb744b7c227",
+  "must_fix": [],
+  "limits": [
+    "Actual standard stdio client through a bounded test resolver, not actual Claude Desktop/ChatGPT/Codex and not a deployable extension. Supported stock desktop trusted descriptor injection not tested.",
+    "The synthetic one selected workspace and matching digest are provided by the fixture, not new identity/authorization or independent provider evidence.",
+    "Original 120 whole-tree audit preserved; separate staging/setup downloads permitted. No OS-wide network trace.",
+    "121 0.91.0 kit and 127 helper unchanged; no distributed runtime change, original PC or formal advancement. Linux only before-run verify, install and expected refusal."
+  ],
+  "formal_acceptance_delta": 0
+}

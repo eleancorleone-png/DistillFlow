@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
-    "status": "PASS_BOUNDED_ACTUAL_INSTALLED_LOCAL_MCP_STDIO_PREVIEW",
+    "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
+    "status": "PASS_BOUNDED_HOSTED_WINDOWS_MCPB_SHAPED_LAUNCH",
     "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "product_branch": "work/w09-local-mcp-preview-witness-126",
-    "tool_source_commit": "eb382e7e2d9bc9e3e32180f76bf34427d4a11d52",
+    "product_branch": "work/w09-local-host-launch-contract-128",
+    "tool_source_commit": "cbd32c18d4a880c3e03361e496eb3eb744b7c227",
     "cloud_packaged_candidate_version": "0.91.0",
     "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
-    "scope": "Hosted Windows ordinary installed 121 kit supplies exact current synthetic typed intent through actual official SDK stdio, old/wrong denied; Linux installs/expected Windows-only refusal. No Chat, live model, new permission, custody, distribution, or formal acceptance.",
-    "receipt": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+    "scope": "Official v0.4 schema pinned, bounded resolver using real SDK starts Docker-free local stdio into actual ordinary installed Windows 121-kit 0.91 preview. Synthetic only; Linux existing expected refusal. No actual Chat/Desktop client, real model, role isolation/custody or formal acceptance.",
+    "receipt": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1068,16 +1068,16 @@
     "automatic_transition": false
   },
   "latest_cloud_product_integration": {
-    "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
-    "status": "PASS_BOUNDED_ACTUAL_INSTALLED_LOCAL_MCP_STDIO_PREVIEW",
+    "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
+    "status": "PASS_BOUNDED_HOSTED_WINDOWS_MCPB_SHAPED_LAUNCH",
     "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "product_branch": "work/w09-local-mcp-preview-witness-126",
-    "tool_source_commit": "eb382e7e2d9bc9e3e32180f76bf34427d4a11d52",
+    "product_branch": "work/w09-local-host-launch-contract-128",
+    "tool_source_commit": "cbd32c18d4a880c3e03361e496eb3eb744b7c227",
     "cloud_packaged_candidate_version": "0.91.0",
     "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
-    "scope": "Hosted Windows ordinary installed 121 kit supplies exact current synthetic typed intent through actual official SDK stdio, old/wrong denied; Linux installs/expected Windows-only refusal. No Chat, live model, new permission, custody, distribution, or formal acceptance.",
-    "receipt": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+    "scope": "Official v0.4 schema pinned, bounded resolver using real SDK starts Docker-free local stdio into actual ordinary installed Windows 121-kit 0.91 preview. Synthetic only; Linux existing expected refusal. No actual Chat/Desktop client, real model, role isolation/custody or formal acceptance.",
+    "receipt": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/README.md",
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
@@ -1228,15 +1228,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
-    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
-    "branch": "work/w09-local-host-launch-contract-128",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
+  "active_cloud_product_engineering": null,
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1257,15 +1249,7 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "next_reviewed_action": {
-    "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
-    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
-    "branch": "work/w09-local-host-launch-contract-128",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
+  "next_reviewed_action": null,
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
     "receipt": "checkpoints/DF6-V1-CROSS-GENERATION-REUSE-007/integration-receipt.json",
@@ -3489,5 +3473,21 @@
     "whole_V1_delivered": false,
     "automatic_transition": false,
     "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0"
+  },
+  "historical_current_before_host_launch_contract_128": {
+    "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
+    "status": "PASS_BOUNDED_ACTUAL_INSTALLED_LOCAL_MCP_STDIO_PREVIEW",
+    "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+    "product_branch": "work/w09-local-mcp-preview-witness-126",
+    "tool_source_commit": "eb382e7e2d9bc9e3e32180f76bf34427d4a11d52",
+    "cloud_packaged_candidate_version": "0.91.0",
+    "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+    "scope": "Hosted Windows ordinary installed 121 kit supplies exact current synthetic typed intent through actual official SDK stdio, old/wrong denied; Linux installs/expected Windows-only refusal. No Chat, live model, new permission, custody, distribution, or formal acceptance.",
+    "receipt": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126/README.md",
+    "formal_W07_acceptance_delta": 0,
+    "whole_W07_closed": false,
+    "whole_V1_delivered": false,
+    "automatic_transition": false
   }
 }
