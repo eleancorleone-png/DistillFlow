@@ -1,0 +1,11 @@
+{
+  "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
+  "disposition": "INDEPENDENT_A_HOLD_NO_SCORED_PASS",
+  "checked_runs": [
+    50575434764,
+    50575994192
+  ],
+  "observed": "Both exact native runs failed before sealed original/readback. Second log identifies aggregate wire wait only.",
+  "hypothesis": "SDK stdio ownership and both-EOF shutdown dependency may stall; not proven by logs.",
+  "next": "No replay. Pause route; prioritize already-prepared bounded real-host validation. An isolated fresh transport-only witness needs explicit EOF ownership before any renewed custody trial."
+}

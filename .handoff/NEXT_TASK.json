@@ -21,7 +21,7 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
@@ -30,7 +30,7 @@
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Prepare fixed real-machine synthetic stage-2 guided lifecycle as a distinct applied-reuse candidate while waiting Owner's afternoon/evening; keep unchanged 121 and 127. Next actually authorized host/identity/independent receipt decision must not be substituted by more config-only rounds.",
+  "recommended_next": "127/130 private offline original Windows synthetic validation only once Owner confirms readiness; prepare with existing artifacts, keep 131 observer HOLD/no replay. Separate authorization and qualified independent venue needed for actual model/evidence work.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -395,16 +395,6 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
-    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
-    "branch": "work/w11-local-occurrence-observation-witness-131",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "tooling_base": "30a7490d1cff80ad758406eef42660296f196754",
-    "execution_prompt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
   "historical_current_before_cross_generation_007": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "status": "INSTALLED_W08_SYNTHETIC_RESTART_CONTINUITY_VERIFIED",
@@ -417,16 +407,6 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
-  },
-  "next_reviewed_action": {
-    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
-    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
-    "branch": "work/w11-local-occurrence-observation-witness-131",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "tooling_base": "30a7490d1cff80ad758406eef42660296f196754",
-    "execution_prompt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/prompt-review.json",
-    "formal_acceptance_delta": 0
   },
   "historical_current_before_local_asset_reuse_008": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -2681,5 +2661,12 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
+  },
+  "latest_cloud_observation_hold": {
+    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
+    "status": "HOLD_OBSERVER_WIRE_UNKNOWN_NO_REPLAY",
+    "checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
+    "receipt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/integration-receipt.json",
+    "formal_acceptance_delta": 0
   }
 }

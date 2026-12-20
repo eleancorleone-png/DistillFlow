@@ -9,7 +9,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -1228,16 +1228,6 @@
     "whole_V1_delivered": false,
     "automatic_transition": false
   },
-  "active_cloud_product_engineering": {
-    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
-    "status": "ACTIVE_C_REVIEWED_CLOUD_ENGINEERING",
-    "branch": "work/w11-local-occurrence-observation-witness-131",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "tooling_base": "30a7490d1cff80ad758406eef42660296f196754",
-    "execution_prompt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
   "latest_w08_synthetic_restart": {
     "task_id": "DF6-W08-SYNTHETIC-REVOCATION-RESTART-006",
     "product_commit": "609c6d6406e43bc214b04f6821d941156b1e3477",
@@ -1257,16 +1247,6 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
-  },
-  "next_reviewed_action": {
-    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
-    "status": "C_REVIEWED_IN_SCOPE_HOSTED_ENGINEERING_NOT_FORMAL_ACCEPTANCE",
-    "branch": "work/w11-local-occurrence-observation-witness-131",
-    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "tooling_base": "30a7490d1cff80ad758406eef42660296f196754",
-    "execution_prompt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/prompt-review.json",
-    "formal_acceptance_delta": 0
   },
   "latest_cross_generation_reuse": {
     "task_id": "DF6-V1-CROSS-GENERATION-REUSE-007",
@@ -3523,5 +3503,12 @@
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
     "automatic_transition": false
+  },
+  "latest_cloud_observation_hold": {
+    "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
+    "status": "HOLD_OBSERVER_WIRE_UNKNOWN_NO_REPLAY",
+    "checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
+    "receipt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/integration-receipt.json",
+    "formal_acceptance_delta": 0
   }
 }

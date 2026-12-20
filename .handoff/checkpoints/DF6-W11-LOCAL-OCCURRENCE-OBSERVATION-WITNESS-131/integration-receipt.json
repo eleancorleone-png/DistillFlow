@@ -1,0 +1,38 @@
+{
+  "task_id": "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131",
+  "status": "HOLD_OBSERVER_WIRE_UNKNOWN_NO_REPLAY",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "candidate_branch": "work/w11-local-occurrence-observation-witness-131",
+  "verified_product_increment": false,
+  "previous_verified_hosted_baseline": "30a7490d1cff80ad758406eef42660296f196754",
+  "attempts": [
+    {
+      "commit": "fd9b1967a59660feacc6f50580fd841efee56253",
+      "run_id": 50575434764,
+      "job_id": 156056655127,
+      "utc": "2026-12-20T03:27:14.4661823Z",
+      "failure": "DF131_WIRE_UNKNOWN_NO_REPLAY",
+      "occurrence": "UNKNOWN"
+    },
+    {
+      "commit": "87ab2ca8d6c4b807e4e859bf10bdbf2b3d8a9943",
+      "run_id": 50575994192,
+      "job_id": 156058405188,
+      "utc": "2026-12-20T03:33:20.6835974Z",
+      "failure": "DF131_WIRE_WAIT_UNKNOWN_NO_REPLAY",
+      "occurrence": "UNKNOWN",
+      "distinct_fresh_disposable_synthetic": true
+    }
+  ],
+  "observations": {
+    "complete_response": "UNKNOWN",
+    "original_sealed": false,
+    "readback_verified": false,
+    "independent_qualified_custody": false
+  },
+  "formal_acceptance_delta": 0,
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false
+}
