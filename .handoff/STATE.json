@@ -491,8 +491,8 @@
         "concurrent_preserved_E15": "ab4e397abec96264133ae95fa394a814278a68ee",
         "unified_entry": ".handoff/AGENTS.md#统一治理入口--af-与-df-philosophy-001",
         "current_clause_C": {
-          "version": "2.5",
-          "ref": "d7a1c729b582d1f49bc8ff8c32f13021a1a8382b",
+          "version": "2.6",
+          "ref": "5f4bb34ee68f677a010913b60c29aa7546556420",
           "path": ".handoff/governance/prompt-generation-policy.md"
         },
         "current_clause_F": {
