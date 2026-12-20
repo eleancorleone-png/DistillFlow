@@ -1,0 +1,29 @@
+name: V1 bounded semantic counterexamples
+on:
+  push:
+    branches: [work/v1-semantic-counterexamples]
+    paths: [.github/workflows/v1-semantic-counterexamples.yml]
+permissions: {}
+jobs:
+  finite-traces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      EXACT_SOURCE: 923e67316241753628d24757659eb988a9ccbeca
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Enumerate only the fixed synthetic requirement traces
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/v1-semantic-counterexamples
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c credential.helper= fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$EXACT_SOURCE"
+          git diff --quiet "$EXACT_SOURCE" "$GITHUB_SHA" -- tools/experiments/v1-semantic-counterexamples
+          python3 -I -B -S tools/experiments/v1-semantic-counterexamples/trace_compare.py
