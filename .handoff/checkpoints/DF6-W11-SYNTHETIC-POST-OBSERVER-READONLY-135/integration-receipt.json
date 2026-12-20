@@ -1,0 +1,13 @@
+{
+  "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
+  "execution_status": "HOLD_NO_VERIFIED_ORDINARY_CUSTODIAN_STREAM_HANDOFF",
+  "scope": "Read-only launch boundary diagnosis; no CI dispatch, no new occurrence, no product file change",
+  "pinned_prompt": "0935b6bad5b0332ee1a1fdf2ebf3428623a44178",
+  "pinned_discovery_source": "f8eb9afc690530ff8a97847e8b024edc3b63a791",
+  "reused_candidate": "existing 133 bounded stream copy and pure verify_occurrence",
+  "blocker": "Existing elevated setup broker also copies the actual bytes and owns the reservation/ACL; old verify is bound to that observer. No native first-byte handoff to a distinct ordinary custodian was verified.",
+  "minimal_resume": "Provide a reviewed bounded local stream or exact handle transfer to an ordinary custodian before the first byte, with elevated broker limited to setup/cleanup and independent read-only role; or a different already-supported equivalent host plus custody route. After changing paths, run one new synthetic occurrence, not old attempts.",
+  "real_dispatch": "NOT_RUN",
+  "original_pc_accessed": false,
+  "formal_acceptance_delta": 0
+}

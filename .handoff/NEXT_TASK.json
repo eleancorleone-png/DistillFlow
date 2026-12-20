@@ -21,7 +21,7 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
@@ -30,7 +30,7 @@
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Prepare one bounded real synthetic handoff with same-occurrence independent evidence using the fixed joint case; first verify existing supported host, protected authority and custody readback paths without sending anything. Do not rerun the verified local lifecycle or historic HOLDs.",
+  "recommended_next": "Resolve the ordinary custodian first-byte source boundary or identify an already-supported alternative host plus independent custody/readback. Do not repeat a same-runner copy or relabel same-SID data. Keep live calls and fees separately authorized.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2670,19 +2670,20 @@
     "formal_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "READ_ONLY_PREPARATION_IN_PROGRESS_NO_REAL_DISPATCH",
+    "status": "HOLD_DIRECT_HOST_AND_CUSTODY_NO_REAL_DISPATCH",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
     "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
-    "gate": "Known supported host and protected route; independently controlled custody and independent readback; exact single-trial owner authorization before any real model or fee",
+    "gate": "Provide a reviewed bounded local stream or exact handle transfer to an ordinary custodian before the first byte, with elevated broker limited to setup/cleanup and independent read-only role; or a different already-supported equivalent host plus custody route. After changing paths, run one new synthetic occurrence, not old attempts.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
       "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
-      "status": "REVIEWED_PREPARATION_NOT_STARTED",
-      "execution_prompt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/next-execution-prompt.md",
-      "scope": "One cloud-only synthetic distinct-principal post-custodian-exit readback; real lane not started",
-      "no_new_authority": true,
-      "formal_acceptance_delta": 0
+      "status": "HOLD_NO_VERIFIED_ORDINARY_CUSTODIAN_STREAM_HANDOFF",
+      "checkpoint": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/README.md",
+      "receipt": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/integration-receipt.json",
+      "formal_acceptance_delta": 0,
+      "scope": "135 retained as scoped HOLD; no CI occurrence was dispatched",
+      "execution_prompt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/next-execution-prompt.md"
     }
   },
   "latest_cloud_observer_component": {
@@ -2718,6 +2719,13 @@
     "next": "Reuse the fixed 127/130 material and documented transfer to reduce manual staging and collection on the eventual original Windows session.",
     "observed": "Reviewed fixed 130 receipt and supported exact-version private delivery path; target computer execution and transfer not verified.",
     "trigger": "Owner explicitly confirms the original Windows is ready before machine access; continue authorized preparation independently meanwhile.",
+    "formal_acceptance_delta": 0
+  },
+  "latest_distinct_reader_gate": {
+    "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
+    "status": "HOLD_NO_VERIFIED_ORDINARY_CUSTODIAN_STREAM_HANDOFF",
+    "checkpoint": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/README.md",
+    "receipt": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }
