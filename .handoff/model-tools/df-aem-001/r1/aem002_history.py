@@ -272,6 +272,23 @@ def collect_history(head, state, task, bodies, reads, mode):
         for field,ref,branch,pins in _declared_candidates(current_doc):
             add_candidate(field,ref,branch,pins,current,receipt=True)
 
+    # Expose flat run candidates only from receipts already matched against
+    # the paired historical index, never from a README or a nested host.
+    for key, node in _obj(state).items():
+        if not key.startswith("latest_") or not _obj(node).get("receipt_sha256"):
+            continue
+        path = _receipt_path(node.get("receipt"))
+        doc = _obj(bodies.get(path))
+        pin = delta.scalar_candidate(doc)
+        if not pin or not path or path == current:
+            continue
+        bound = delta.receipt_record(path, head, doc, expected=node.get("task_id"), scoped=[node])
+        if not any(r["field"] == "candidate" and r["binding"] == "matches_index"
+                   for r in bound.get("candidate_records", ())):
+            conflicts.append("historical_candidate_mismatch:" + path)
+            continue
+        add_candidate(*pin, [], path, receipt=True)
+
     same_lane = []
     for name,(path,entry) in registry.items():
         if path == current:

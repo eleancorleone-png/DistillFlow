@@ -119,7 +119,7 @@ def choose(options, history, prior=()):
 
 
 def project(ref, decision):
-    require(delta.sha(ref) and re.fullmatch(
+    require(delta.sha(ref) and delta.repo_path(decision) and re.fullmatch(
         r"\.handoff/checkpoints/[\w.-]+/decision\.json", decision), "fixed decision required")
     s, n = [delta.strict_json(blob(ref, p)) for p in PAIR]
     require(s["current_task"] == n["current_w07_personal"] and
@@ -155,18 +155,48 @@ def project(ref, decision):
                 and any(line.endswith("_CLEANUP " + follow["cleanup"]) for line in lines),
                 "follow-up evidence mismatch")
     missing = reviews(d["reviews"], read)
+    if not missing:
+        # Structure and binding are necessary, never proof of an isolated seat.
+        roles = d["reviews"]
+        proof = delta.strict_json(read(roles["platform_evidence"]))
+        require(proof["task_id"] == current["task_id"] and
+                proof["receipt_sha256"] == current["receipt_sha256"], "stale platform record")
+        sessions = set()
+        for name in ("self", "cold", "review"):
+            event = proof[name]
+            require(event["seat"] == roles[name]["seat"] and event["session"] and
+                    event["session"] not in sessions and event["source_locator"] and
+                    event["sha256"] == digest(read(roles[name]["file"])), "seat or output mismatch")
+            sessions.add(event["session"])
+            if name != "self":
+                require(event["direct_originals"] is True and event["fresh_context"] is True,
+                        "independent access unknown")
+        require(proof["cold"]["saw_self_evaluation"] is False and
+                proof["cold"]["draft_sha256"] == digest(read(roles["draft"]["file"])) and
+                proof["review"]["final_sha256"] == digest(read(roles["final"]["file"])),
+                "unbound draft, revision or cold context")
     previous = s.get("round_source", {}).get("reviews", {})
     past = {r["seat"].strip().casefold() for r in previous.values()
             if isinstance(r, dict) and r.get("seat")}
     for role in ("cold", "review"):
         if seat := d["reviews"].get(role):
             require(seat["seat"].strip().casefold() not in past, "seat rotation missing")
-    known = git("ls-tree", "-d", "--name-only", ref + ":.handoff/checkpoints").decode().splitlines()
+    # A reserved prompt-only directory is not an experiment result. Check
+    # actual receipts for proposed IDs, including ones outside the short index.
+    known = set()
+    proposed = {item["task_id"] for item in d["candidates"]}
+    for path in git("ls-tree", "-r", "--name-only", ref, "--", ".handoff/checkpoints").decode().splitlines():
+        match = delta.RECEIPT.fullmatch(path)
+        if match and match[1] in proposed:
+            record = delta.receipt_record(path, ref, delta.strict_json(blob(ref, path)), match[1])
+            require(record.get("task") == match[1] and record.get("status"), "unresolved proposed task")
+            known.add(match[1])
     choice = choose(d["candidates"], history, known)
     task = dict(task_id=current["task_id"], goal="HOLD", owner_required=None,
                 resume="Reassess documented blockers and current authority", dependencies=[])
     if choice:
-        task.update(choice)
+        task.update({k: choice[k] for k in ("task_id", "goal", "owner_required", "resume",
+                     "dependencies", "value", "cost", "validation", "blockers", "scope") if k in choice})
     final = d["reviews"].get("final")
     if final and choice:
         prompt = read(final["file"]).decode("utf8")
