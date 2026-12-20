@@ -1,0 +1,12 @@
+{
+  "task_id": "DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116",
+  "review_kind": "independent_cold_clause_C",
+  "status": "PASS_CONDITIONAL_ON_EXACT_SINGLE_ATTEMPT",
+  "limits": [
+    "Exact 116 branch only; fixed c8ec97f kit provenance and separate exact witness/runtime commit. 114 unchanged.",
+    "Only one runtime marker and four exact approved fields from native output, verified in raw success log.",
+    "One no-history native subagent receives exact data and no oracle; stop ambiguous/no replay.",
+    "Research; no formal acceptance or production/provider authorization."
+  ],
+  "formal_acceptance_delta": 0
+}
