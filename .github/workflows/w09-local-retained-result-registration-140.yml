@@ -35,8 +35,9 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = 7b3372bd931fa56d0f47c7bbf7838107dfefb97f
-          test "$(git rev-parse HEAD^^)" = "$DF_SOURCE"
+          test "$(git rev-parse HEAD^)" = 6e8d5100b20ac668d68af80de065fe732068a9c0
+          test "$(git rev-parse HEAD^^)" = 7b3372bd931fa56d0f47c7bbf7838107dfefb97f
+          test "$(git rev-parse HEAD^^^)" = "$DF_SOURCE"
           test "$(git rev-parse --is-shallow-repository)" = false
           git merge-base --is-ancestor 30a7490d1cff80ad758406eef42660296f196754 "$DF_SOURCE"
           git merge-base --is-ancestor "$DF_SOURCE" "$GITHUB_SHA"

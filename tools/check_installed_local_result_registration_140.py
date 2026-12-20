@@ -97,8 +97,10 @@ def hold(result, code="LOCAL_RESULT_REGISTRATION_HOLD"):
 
 def seed(launcher, caller, workspace, old, new, roles, role_pins):
     mark("SEED_GUIDED", "ORIGINAL" if new is None else "REVISION")
-    _, packet = byte_oracle(launcher, caller, old, ORIGINAL)
+    _, packet = byte_oracle(launcher, caller, old, ORIGINAL,
+                            expected_roles=("goal", "confirmed", "confirmed", "inferred"))
     import base64
+    # The guided product emits the decoded W06 projection, not its wrapping native packet.
     expected = json.loads(base64.b64decode(packet["instruction_request"]["original_b64"], validate=True))
     project = staged_guided(launcher, caller, workspace, old, expected)
 
