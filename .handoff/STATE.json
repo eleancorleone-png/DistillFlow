@@ -922,7 +922,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-20T17:12:29+08:00",
+    "as_of": "2026-12-20T17:26:23+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -939,9 +939,9 @@
       "receipt": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/integration-receipt.json",
       "result": "FIXTURE_SEMANTIC_MATCH_LITERAL_DIFFERS",
       "next_task": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
-      "next_status": "HOLD",
+      "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "45d4c418a34d36920f3af475c0986631e4411da3"
+      "source": "857c0d3eba28ab0e49ad38a19f59bcdf0a6e429a"
     }
   },
   "previous_current_task_r38": {
@@ -3570,7 +3570,7 @@
     "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
     "goal": "Implement and independently test a narrowly bounded Windows ACL comparison for the observed AI-only descriptor difference, retaining the original fail-closed production guard until actual compatibility and safety are proved.",
     "owner_required": false,
-    "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff.",
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "latest_third_reader_probe",
       "current_task"
@@ -3581,10 +3581,10 @@
     "blockers": [],
     "scope": "bounded_readonly_comparator",
     "prompt": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-prompt.md",
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
-    ],
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
@@ -3626,11 +3626,11 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "45d4c418a34d36920f3af475c0986631e4411da3",
+    "ref": "857c0d3eba28ab0e49ad38a19f59bcdf0a6e429a",
     "decision": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/decision.json",
-    "updated_at": "2026-12-20T17:12:29+08:00",
+    "updated_at": "2026-12-20T17:26:23+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/decision.json": "2d1fb12172d219bcb422c9a130d1c36f928477e57280a3a388d423471fe8736b",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/decision.json": "d4c5d5bb2d9dbf17b6dcb048fcaea9a87d3bea81863a1de8e94dbfeb0666b04f",
       ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/actions-excerpts.json": "3527eb867d5edc3d5f4c7e40e0a62e40e6c3d9984bdacc9d4e0ed8299e258959",
       ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/self-evaluation.md": "6a0f462d91060f96ee31f312fe1d3e03f856b737ec9002ea68c14eade79b8494",
       ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/independent-work-evaluation.md": "2d0e92247019225dc8997d7121624b0e355409681ac5b231fd3216179b5e06da",
@@ -3671,7 +3671,7 @@
     "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
     "goal": "Implement and independently test a narrowly bounded Windows ACL comparison for the observed AI-only descriptor difference, retaining the original fail-closed production guard until actual compatibility and safety are proved.",
     "owner_required": false,
-    "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff.",
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "latest_third_reader_probe",
       "current_task"
@@ -3682,10 +3682,10 @@
     "blockers": [],
     "scope": "bounded_readonly_comparator",
     "prompt": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-prompt.md",
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
-    ],
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
