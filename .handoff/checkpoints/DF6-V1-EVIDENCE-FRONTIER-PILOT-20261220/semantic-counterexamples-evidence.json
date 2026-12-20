@@ -1,0 +1,100 @@
+{
+  "source": "923e67316241753628d24757659eb988a9ccbeca",
+  "witness": "0711021d5e4e2fecdd88c18c76c9d7f35e114fc3",
+  "job": 156198612637,
+  "run": 50621067262,
+  "data": {
+    "custody_rows": 192,
+    "differences": {
+      "first_byte_as_complete_response": {
+        "false_accept_count": 2,
+        "false_accept_example": {
+          "authorized_distinct_read_after_producer_exit": true,
+          "independent_custody_control": true,
+          "original_request_complete": true,
+          "original_response_complete": false,
+          "response_first_byte_observed": true,
+          "same_occurrence": true,
+          "sender_write_excluded": true,
+          "windows": false
+        },
+        "false_reject_count": 0,
+        "false_reject_example": null
+      },
+      "omit_same_occurrence": {
+        "false_accept_count": 2,
+        "false_accept_example": {
+          "authorized_distinct_read_after_producer_exit": true,
+          "independent_custody_control": true,
+          "original_request_complete": true,
+          "original_response_complete": true,
+          "response_first_byte_observed": true,
+          "same_occurrence": false,
+          "sender_write_excluded": true,
+          "windows": false
+        },
+        "false_reject_count": 0,
+        "false_reject_example": null
+      },
+      "reject_all_grant_changes_even_if_fresh_grant_matches": {
+        "false_accept_count": 0,
+        "false_accept_example": null,
+        "false_reject_count": 2,
+        "false_reject_example": {
+          "direct_exact_current_read": true,
+          "grant_changed_since_selection": true,
+          "live_grant_for_actor_action_target_at_read": true,
+          "ordinary_chatgpt": false,
+          "selected_and_confirmed": true,
+          "stale_rejected_without_payload": true
+        }
+      },
+      "require_one_host_brand_for_host_agnostic_probe": {
+        "false_accept_count": 0,
+        "false_accept_example": null,
+        "false_reject_count": 2,
+        "false_reject_example": {
+          "direct_exact_current_read": true,
+          "grant_changed_since_selection": false,
+          "live_grant_for_actor_action_target_at_read": true,
+          "ordinary_chatgpt": false,
+          "selected_and_confirmed": true,
+          "stale_rejected_without_payload": true
+        }
+      },
+      "require_windows_for_method_neutral_custody": {
+        "false_accept_count": 0,
+        "false_accept_example": null,
+        "false_reject_count": 1,
+        "false_reject_example": {
+          "authorized_distinct_read_after_producer_exit": true,
+          "independent_custody_control": true,
+          "original_request_complete": true,
+          "original_response_complete": true,
+          "response_first_byte_observed": true,
+          "same_occurrence": true,
+          "sender_write_excluded": true,
+          "windows": false
+        }
+      },
+      "selection_grant_substituted_for_live_grant": {
+        "false_accept_count": 4,
+        "false_accept_example": {
+          "direct_exact_current_read": true,
+          "grant_changed_since_selection": false,
+          "live_grant_for_actor_action_target_at_read": false,
+          "ordinary_chatgpt": false,
+          "selected_and_confirmed": true,
+          "stale_rejected_without_payload": true
+        },
+        "false_reject_count": 0,
+        "false_reject_example": null
+      }
+    },
+    "host_rows": 64,
+    "kind": "FINITE_SEMANTIC_COUNTEREXAMPLES",
+    "requirements_equivalence_proven_in_reality": false,
+    "runtime_execution_authorized": false
+  },
+  "marker": "2026-12-20T11:47:46.9411554Z FGAO_SEMANTIC_CONTROLS_PASS_MUTANTS=6"
+}
