@@ -1,0 +1,82 @@
+{
+  "task_id": "DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116",
+  "status": "PASS_BOUNDED_ONE_SHOT_NATIVE_MODEL_RESEARCH",
+  "product_commit": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "engineering_commit": "7882a655cb7e98f85bb83e0a0bcc6479a37b8c94",
+  "branch": "work/w09-one-synthetic-model-handoff-116",
+  "receipt": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
+  "run": 50556843912,
+  "public_projection_count": 1,
+  "native_model_count": 1,
+  "formal_acceptance_delta": 0,
+  "automatic_transition": false,
+  "scope_commit": "b56d342781b49412f90d76181c02524fc1cbe922",
+  "engineering_tree": "5201dd69a4a494f28872b2bd5c03a5f9587d8fa0",
+  "exact_files": {
+    ".github/workflows/model-first-continuation-handoff-116.yml": "7f48c803b970ece730fc7846c4f923d5a4a8cfb6",
+    "tools/check_fixed_offline_delivery_kit_112.ps1": "499da7ce0d7e313d8071225eda0c1481931190d5",
+    "tools/check_fixed_offline_delivery_kit_112.py": "ec778c23e96644685d72cb5675c52c3d0ecc4924",
+    "tools/check_nonpublishing_kit_pin_115.py": "08119212e8c8901b3f33bfcdf5ad206e3d2bd962"
+  },
+  "prior_repair_commit": "599eea52dba8a649d8d9c6e2b05c60f83b6f8ef4",
+  "kit_tooling_pin": "c8ec97fb3548548e64733e0c0ef78e18a1836ae1",
+  "run_attempt": 1,
+  "windows_job": 155998071209,
+  "marker_at_utc": "2026-12-20T00:01:27.6872562Z",
+  "windows_steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Fetch exact witness and its fixed offline kit tooling ancestor",
+      "success"
+    ],
+    [
+      "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+      "success"
+    ],
+    [
+      "Capture one approved native result projection",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "one_fresh_native_model": {
+    "dispatches": 1,
+    "public_output_original_retained_in_git_archive": false,
+    "exact_host_model_revision_independently_attested": false
+  },
+  "facts": {
+    "corrected_windows_success": true,
+    "ordinary_install_handoff_state_native": true,
+    "public_runtime_marker_count": 1,
+    "parent_relayed_exact_log_payload": true,
+    "inherited_parent_history": false,
+    "native_fresh_agent_completed": true,
+    "predeclared_deterministic_oracle_pass": true,
+    "three_new_arrivals": true,
+    "red_excluded": true,
+    "stable_versus_alphabetic_orders_distinct": true,
+    "both_counts": 2,
+    "local_verdict_treated_as_order_proof": false,
+    "original_business_outcome_claimed": false,
+    "external_send_claimed": false
+  },
+  "limits": [
+    "One native subagent and one synthetic case; no hidden history of the parent was inherited, which does not prove complete platform isolation or a provider-side caller identity.",
+    "Explicit Dot relay; not an automated product-to-model link, a release, cross-vendor interoperability, or a production external protected send.",
+    "Synthetic counterexample is a new bounded work product, not the actual ticket tally running or completing.",
+    "Only the already approved four fields appeared in the public job log. Public archive retains derived proof and no raw agent answer or label values.",
+    "114 remains failed and untouched; 0.89.0 runtime, formal state and original machine unchanged."
+  ],
+  "independent_review": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/independent-review.json"
+}

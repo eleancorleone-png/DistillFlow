@@ -1,0 +1,42 @@
+{
+  "task_id": "DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_ONE_SHOT_NATIVE_MODEL_RESEARCH",
+  "disposition": "RESEARCH_COMPLETE_NO_AUTOMATIC_NEXT",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    8
+  ],
+  "independent_oracle": "Positions 1 and 3 survived stable filtering with distinct reverse-alphabetic labels; both sequences have cardinality two but different order. Explicit no claim of order proof, original completion or send.",
+  "facts": {
+    "corrected_windows_success": true,
+    "ordinary_install_handoff_state_native": true,
+    "public_runtime_marker_count": 1,
+    "parent_relayed_exact_log_payload": true,
+    "inherited_parent_history": false,
+    "native_fresh_agent_completed": true,
+    "predeclared_deterministic_oracle_pass": true,
+    "three_new_arrivals": true,
+    "red_excluded": true,
+    "stable_versus_alphabetic_orders_distinct": true,
+    "both_counts": 2,
+    "local_verdict_treated_as_order_proof": false,
+    "original_business_outcome_claimed": false,
+    "external_send_claimed": false
+  },
+  "limits": [
+    "One native subagent and one synthetic case; no hidden history of the parent was inherited, which does not prove complete platform isolation or a provider-side caller identity.",
+    "Explicit Dot relay; not an automated product-to-model link, a release, cross-vendor interoperability, or a production external protected send.",
+    "Synthetic counterexample is a new bounded work product, not the actual ticket tally running or completing.",
+    "Only the already approved four fields appeared in the public job log. Public archive retains derived proof and no raw agent answer or label values.",
+    "114 remains failed and untouched; 0.89.0 runtime, formal state and original machine unchanged."
+  ],
+  "formal_acceptance_delta": 0
+}
