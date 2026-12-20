@@ -1,0 +1,69 @@
+{
+  "schema": "DF-V1-bounded-exclusions/1",
+  "authority": "none",
+  "global_no_solution": "NOT_PROVEN",
+  "cards": [
+    {
+      "id": "DOT_SESSION_141_ENTRY_ABSENT",
+      "type": "CURRENT_SCOPE_RESOURCE_NOT_FOUND",
+      "evidence": {
+        "kind": "ephemeral_tool_inventory_rechecked_separately",
+        "observed_at": "2026-12-20T19:22:00+08:00",
+        "contract": "https://github.com/eleancorleone-png/DistillFlow/blob/3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf/tools/PRIVATE_READ_COMPANION_141.md",
+        "external_inventory_receipt": false
+      },
+      "match": [
+        "specific checked Dot tools surface",
+        "direct 141 scope binding"
+      ],
+      "exclude": "Calling exact 141 preview via that inventory",
+      "reconsider": "Fresh target inventory exposes an authorized tool or broker implementing the exact selected-current/stale contract.",
+      "unknown": [
+        "other sessions",
+        "ordinary Chat host",
+        "trusted locator/pin handoff"
+      ]
+    },
+    {
+      "id": "ADMIN_SHARED_142",
+      "type": "QUALIFICATION_MISMATCH_PROVEN",
+      "evidence": {
+        "source": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50618883459/job/156191763223",
+        "status": "PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY",
+        "independent_administrator": false,
+        "provider_response": false
+      },
+      "match": [
+        "142 exact ordinary synthetic one-admin fixture",
+        "require independent administration of original custody"
+      ],
+      "exclude": "Promoting ordinary UID separation to cross-admin custody proof",
+      "reconsider": "Named independent keeper directly receives originals for an exact occurrence under verified separate controls; independently authorized reader can read after exit.",
+      "unknown": [
+        "provider origination",
+        "independent durable custody",
+        "formal qualification"
+      ]
+    },
+    {
+      "id": "NATIVE_EGRESS_134",
+      "type": "EVIDENCE_INSUFFICIENT",
+      "evidence": {
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/80f71690cce9cad0c7183d58c28ef5949dec985e/.handoff/model-tools/codex-native-transport-candidate/README.md",
+        "status": "HOLD_NATIVE_CODEX_EFFECTIVE_NETWORK_FENCE_UNVERIFIED"
+      },
+      "match": [
+        "134 exact old candidate",
+        "loopback-only or ordinary unreachable control",
+        "require effective native whole-process-tree isolation"
+      ],
+      "exclude": "Using loopback or unreachable as effective isolation proof",
+      "reconsider": "Authorized fixed runtime with independent evidence of whole-process-tree fence and qualifying controls, with separate cleanup evidence.",
+      "unknown": [
+        "actual host execution",
+        "effective fence",
+        "native host release"
+      ]
+    }
+  ]
+}
