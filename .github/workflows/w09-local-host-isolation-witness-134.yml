@@ -1,0 +1,49 @@
+name: Windows bounded local isolation witness 134
+on:
+  push:
+    branches: [work/w09-local-host-isolation-witness-134]
+permissions: {}
+jobs:
+  loopback-only:
+    if: github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - name: Fetch scoped read-only source without connector credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REF" = refs/heads/work/w09-local-host-isolation-witness-134
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git -c credential.helper= fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Compile fixed local synthetic sources and run no-network model-free control
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $source = Join-Path $env:GITHUB_WORKSPACE 'tools'
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (!(Test-Path -LiteralPath $csc -PathType Leaf)) { throw 'HOLD_COMPILER_MISSING' }
+          $stage=Join-Path $env:RUNNER_TEMP ('df134-' + [Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          try {
+            $payload=Join-Path $stage 'payload134.exe'
+            $controller=Join-Path $stage 'controller134.exe'
+            & $csc /nologo /target:exe /platform:x64 "/out:$payload" (Join-Path $source 'windows_loopback_isolation_payload_134.cs')
+            if ($LASTEXITCODE -ne 0) { throw 'HOLD_PAYLOAD_BUILD' }
+            & $csc /nologo /target:exe /platform:x64 "/out:$controller" (Join-Path $source 'windows_loopback_isolation_controller_134.cs')
+            if ($LASTEXITCODE -ne 0) { throw 'HOLD_CONTROLLER_BUILD' }
+            $p=(Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant()
+            $c=(Get-FileHash -LiteralPath $controller -Algorithm SHA256).Hash.ToLowerInvariant()
+            $r=@(& $controller)
+            $code=$LASTEXITCODE
+            if ($r.Count -ne 1 -or $r[0] -cnotmatch '^(HOLD_[A-Z0-9_]+|PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL)$') { throw 'HOLD_OUTPUT_SHAPE' }
+            Write-Output (@{status=$r[0];payload_sha256=$p;controller_sha256=$c;commit=$env:GITHUB_SHA;native_model_calls=0;source='runner_same_host_ipv4_only'}|ConvertTo-Json -Compress)
+            if ($code -ne 0 -or $r[0] -cne 'PASS_BOUNDED_PARENT_CHILD_LOOPBACK_DENIAL') { throw 'HOLD_BOUNDED_WITNESS' }
+          } finally {
+            Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop
+            if (Test-Path -LiteralPath $stage) { throw 'HOLD_BUILD_STAGE_CLEANUP' }
+          }
