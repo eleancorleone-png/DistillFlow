@@ -1,0 +1,12 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119",
+  "review_kind": "independent_cold_clause_C",
+  "status": "PASS_SCOPED_CONDITIONAL",
+  "conditions": [
+    "Reuse guard before and after, exact binding rather than matching verdict alone.",
+    "Fixed status-only projection, no paths, text, raw task or result cases, no write/send/authority or new transport.",
+    "Prove installed positive, same verdict with different binding and wrong-pin fixed refusal; old paths unchanged.",
+    "Local engineering only; no ordinary Chat Drive or experiments."
+  ],
+  "formal_acceptance_delta": 0
+}
