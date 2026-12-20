@@ -1,0 +1,322 @@
+{
+  "candidates": [
+    {
+      "cost": 1,
+      "goal": "conversation",
+      "historical": true,
+      "id": "known_local_sdk_141",
+      "produced": [],
+      "required": [
+        "local_packaged_binding"
+      ],
+      "risk": 0,
+      "scope": "ordinary_local_141"
+    },
+    {
+      "cost": 1,
+      "goal": "custody",
+      "historical": true,
+      "id": "known_linux_142",
+      "produced": [],
+      "required": [
+        "local_three_ordinary_roles"
+      ],
+      "risk": 0,
+      "scope": "synthetic_single_admin"
+    },
+    {
+      "cost": 1,
+      "goal": "conversation",
+      "historical": false,
+      "id": "do_not_copy_abstract_sdk_to_host",
+      "produced": [
+        "actual_host_exact_current"
+      ],
+      "required": [
+        "local_packaged_binding"
+      ],
+      "risk": 0,
+      "scope": "conversation_141"
+    },
+    {
+      "cost": 2,
+      "goal": "conversation",
+      "historical": false,
+      "id": "fit_existing_host_and_current_stale_probe",
+      "produced": [
+        "actual_host_exact_current",
+        "actual_host_explicit_stale_rejection"
+      ],
+      "required": [
+        "eligible_named_host",
+        "host_trial_authorized",
+        "programmatic_private_binding",
+        "live_host_read_grant_at_retrieval"
+      ],
+      "risk": 0,
+      "scope": "conversation_141"
+    },
+    {
+      "cost": 1,
+      "goal": "conversation",
+      "historical": true,
+      "id": "old_loopback_is_not_fence",
+      "produced": [
+        "actual_host_exact_current"
+      ],
+      "required": [
+        "local_loopback_implies_native_fence"
+      ],
+      "risk": 0,
+      "scope": "conversation_141"
+    },
+    {
+      "cost": 3,
+      "goal": "provider",
+      "historical": false,
+      "id": "one_real_provider_trial",
+      "produced": [
+        "actual_provider_response"
+      ],
+      "required": [
+        "protected_send_authorized",
+        "budget_admitted"
+      ],
+      "risk": 2,
+      "scope": "protected_provider"
+    },
+    {
+      "cost": 2,
+      "goal": "custody",
+      "historical": false,
+      "id": "one_existing_independent_keeper_probe",
+      "produced": [
+        "direct_originals_from_occurrence",
+        "producer_cannot_mutate_keeper",
+        "independent_exact_read_after_exit"
+      ],
+      "required": [
+        "named_independent_keeper",
+        "scoped_observer_reader_grant"
+      ],
+      "risk": 1,
+      "scope": "custody_cross_admin"
+    },
+    {
+      "cost": 4,
+      "goal": "joint_v1_evidence",
+      "historical": false,
+      "id": "joint_occurrence",
+      "produced": [
+        "actual_same_occurrence_link"
+      ],
+      "required": [
+        "joint_probe_authorized",
+        "scope_and_components_reviewed_for_joint_probe"
+      ],
+      "risk": 2,
+      "scope": "join_same_occurrence"
+    }
+  ],
+  "facts": {
+    "actual_host_exact_current": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "actual_host_explicit_stale_rejection": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "actual_provider_response": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "protected_provider",
+      "state": "UNKNOWN"
+    },
+    "actual_same_occurrence_link": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "join_same_occurrence",
+      "state": "UNKNOWN"
+    },
+    "budget_admitted": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "protected_provider",
+      "state": "UNKNOWN"
+    },
+    "direct_originals_from_occurrence": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "custody_cross_admin",
+      "state": "UNKNOWN"
+    },
+    "eligible_named_host": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "host_trial_authorized": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "independent_exact_read_after_exit": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "custody_cross_admin",
+      "state": "UNKNOWN"
+    },
+    "joint_probe_authorized": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "join_same_occurrence",
+      "state": "UNKNOWN"
+    },
+    "live_host_read_grant_at_retrieval": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "local_loopback_implies_native_fence": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/80f71690cce9cad0c7183d58c28ef5949dec985e/.handoff/model-tools/codex-native-transport-candidate/README.md"
+      ],
+      "scope": "conversation_141",
+      "state": "FAIL"
+    },
+    "local_packaged_binding": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50614206288/job/156177163365"
+      ],
+      "scope": "ordinary_local_141",
+      "state": "PASS"
+    },
+    "local_same_admin_is_independent_admin": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50618883459/job/156191763223"
+      ],
+      "scope": "synthetic_single_admin",
+      "state": "FAIL"
+    },
+    "local_three_ordinary_roles": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50618883459/job/156191763223"
+      ],
+      "scope": "synthetic_single_admin",
+      "state": "PASS"
+    },
+    "named_independent_keeper": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "custody_cross_admin",
+      "state": "UNKNOWN"
+    },
+    "producer_cannot_mutate_keeper": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "custody_cross_admin",
+      "state": "UNKNOWN"
+    },
+    "programmatic_private_binding": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/c08615dbc2784748afa9f39b3137630bb1e56c16/.handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md"
+      ],
+      "scope": "conversation_141",
+      "state": "UNKNOWN"
+    },
+    "protected_send_authorized": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "protected_provider",
+      "state": "UNKNOWN"
+    },
+    "scope_and_components_reviewed_for_joint_probe": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "join_same_occurrence",
+      "state": "UNKNOWN"
+    },
+    "scoped_observer_reader_grant": {
+      "evidence": [
+        "https://github.com/eleancorleone-png/DistillFlow/blob/08f381556d44814ef4cf972cbb45946a1db505ec/.handoff/checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/v1-provisional-two-lane-validation-20261220.md"
+      ],
+      "scope": "custody_cross_admin",
+      "state": "UNKNOWN"
+    }
+  },
+  "goals": {
+    "conversation": {
+      "required": [
+        "actual_host_exact_current",
+        "actual_host_explicit_stale_rejection"
+      ],
+      "scopes": {
+        "actual_host_exact_current": "conversation_141",
+        "actual_host_explicit_stale_rejection": "conversation_141"
+      }
+    },
+    "custody": {
+      "required": [
+        "direct_originals_from_occurrence",
+        "producer_cannot_mutate_keeper",
+        "independent_exact_read_after_exit"
+      ],
+      "scopes": {
+        "direct_originals_from_occurrence": "custody_cross_admin",
+        "independent_exact_read_after_exit": "custody_cross_admin",
+        "producer_cannot_mutate_keeper": "custody_cross_admin"
+      }
+    },
+    "joint_v1_evidence": {
+      "required": [
+        "actual_host_exact_current",
+        "actual_host_explicit_stale_rejection",
+        "actual_provider_response",
+        "direct_originals_from_occurrence",
+        "producer_cannot_mutate_keeper",
+        "independent_exact_read_after_exit",
+        "actual_same_occurrence_link"
+      ],
+      "scopes": {
+        "actual_host_exact_current": "conversation_141",
+        "actual_host_explicit_stale_rejection": "conversation_141",
+        "actual_provider_response": "protected_provider",
+        "actual_same_occurrence_link": "join_same_occurrence",
+        "direct_originals_from_occurrence": "custody_cross_admin",
+        "independent_exact_read_after_exit": "custody_cross_admin",
+        "producer_cannot_mutate_keeper": "custody_cross_admin"
+      }
+    },
+    "provider": {
+      "required": [
+        "actual_provider_response"
+      ],
+      "scopes": {
+        "actual_provider_response": "protected_provider"
+      }
+    }
+  }
+}
