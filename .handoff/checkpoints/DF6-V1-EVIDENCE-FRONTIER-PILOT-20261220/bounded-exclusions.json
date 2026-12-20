@@ -64,6 +64,29 @@
         "effective fence",
         "native host release"
       ]
+    },
+    {
+      "id": "DEEPSEEK_095_ID_READBACK",
+      "type": "CLIENT_PATH_EXCLUDED_PUBLIC_PROVIDER_SUPPORT_UNVERIFIED",
+      "evidence": {
+        "source": "https://github.com/eleancorleone-png/DistillFlow/blob/f9ee177116597590a9cffe9a0f644154f55c9167/distillflow/deepseek.py#L69-L91",
+        "reconciliation": "https://github.com/eleancorleone-png/DistillFlow/blob/f9ee177116597590a9cffe9a0f644154f55c9167/distillflow/deepseek.py#L363-L388",
+        "public_api": "https://api-docs.deepseek.com/api/get-user-balance/",
+        "runtime_calls": 0
+      },
+      "match": [
+        "fixed source 095",
+        "post-event retrieval using provider completion ID only",
+        "require original request and original response"
+      ],
+      "exclude": "Existing client and public-docs evidence are insufficient to use a post-event completion ID in lieu of direct original custody; client endpoint does not exist in this fixed revision.",
+      "reconsider": "Documented supported authorized reader endpoint for both same-occurrence originals and independently controlled access, with a fresh distinguishing test.",
+      "unknown": [
+        "private provider APIs",
+        "retention",
+        "same-occurrence independently stored raw originals",
+        "formal acceptance"
+      ]
     }
   ]
 }
