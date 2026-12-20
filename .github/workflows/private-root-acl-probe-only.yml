@@ -5,7 +5,7 @@ on:
 permissions: {}
 jobs:
   probe:
-    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    if: github.event.before == 'b2221cb5a89da9d2a567a5abfa26f55f2c909b0c' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
