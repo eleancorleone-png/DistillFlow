@@ -3540,13 +3540,11 @@
     "formal_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
-    "status": "HOLD_NO_VERIFIED_ORDINARY_CUSTODIAN_STREAM_HANDOFF",
-    "checkpoint": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/README.md",
-    "receipt": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/integration-receipt.json",
-    "formal_acceptance_delta": 0,
-    "scope": "135 retained as scoped HOLD; no CI occurrence was dispatched",
-    "execution_prompt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/next-execution-prompt.md"
+    "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
+    "status": "REVIEWED_DRAFT_NOT_STARTED",
+    "prompt": ".handoff/checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/next-execution-prompt.md",
+    "scope": "One bounded local-only Windows synthetic role-bound frame; live model/custody qualification not authorized",
+    "formal_acceptance_delta": 0
   },
   "latest_distinct_reader_gate": {
     "task_id": "DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135",
