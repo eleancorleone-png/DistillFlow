@@ -420,7 +420,10 @@ class _ReadOnlyTree:
             final = self._stat(path,parent)
             _check_installed(len(raw) == before.st_size and _plain_installed(final,False)
                              and _file_signature(before) == _file_signature(final)
-                             and _file_signature(opened) == _file_signature(after), "VERIFY_INSTALLED_OBJECT")
+                             and _file_signature(opened) == _file_signature(after)
+                             and _file_signature(after, windows_cross_source=self.windows)
+                             == _file_signature(final, windows_cross_source=self.windows),
+                             "VERIFY_INSTALLED_OBJECT")
         return raw,_file_signature(before)
 
     def names(self, parent, expected):
