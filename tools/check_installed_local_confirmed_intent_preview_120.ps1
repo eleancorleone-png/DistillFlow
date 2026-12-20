@@ -1,7 +1,9 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
 $ErrorActionPreference = 'Stop'
 $kitMode = [bool]$KitPath
-$targetRef = if ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$mcpMode = [bool]$SdkHome
+if ($mcpMode -and !$kitMode) { throw 'DF126_KIT_REQUIRED' }
+$targetRef = if ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -120,6 +122,12 @@ try {
         [IO.File]::Copy($bundle.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer.FullName,(Join-Path $inputs 'bundle_installer.py'),$false)
     }
+    if ($mcpMode) {
+        $sdk = Get-Item -LiteralPath $SdkHome
+        if (!$sdk.PSIsContainer -or ($sdk.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF126_SDK_PATH' }
+        Copy-Item -LiteralPath $sdk.FullName -Destination (Join-Path $inputs 'sdk') -Recurse
+        [IO.File]::Copy((Join-Path $PSScriptRoot 'local_mcp_preview_126.py'),(Join-Path $inputs 'local_mcp_preview_126.py'),$false)
+    }
     $checkoutAcl=Get-Acl -LiteralPath $repository
     Set-PrivateDirectory $repository '' $inherit
 
@@ -153,6 +161,7 @@ try {
                   '--candidate-commit',$product,
                   '--scratch',$scratch,
                   '--checkout-probe',(Join-Path $repository 'preview\launch.py'))
+    if ($mcpMode) { $launchArgs += @('--sdk-home',(Join-Path $inputs 'sdk')) }
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
     if ((($launchArgs | ForEach-Object {$_.Length+3}) | Measure-Object -Sum).Sum + $python.FullName.Length -gt 950) {
         throw 'DF120_SHORT_COMMAND'
@@ -180,6 +189,7 @@ try {
         $row.installer_sha256 -cne $ExpectedInstallerSha256) { throw 'DF120_ORDINARY_RESULT' }
     if ($kitMode -and ($row.verified_kit_before_install -ne $true -or $row.kit_members -ne 4 -or
         $row.outer_sha256 -cne $OuterSha256)) { throw 'DF121_KIT_CONSUMER_RESULT' }
+    if ($mcpMode -and $row.local_mcp_stdio_witness -ne $true) { throw 'DF126_WITNESS_PAYLOAD' }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {

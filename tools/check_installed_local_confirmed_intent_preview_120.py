@@ -678,6 +678,8 @@ def windows_exercise(a,launcher,work):
     binding=pv["binding_sha256"]
     need(pv["current"]=="REVISION" and binding!=prior,"STALE_BINDING_CONTROL")
     second_id=staged_guided(launcher,cwd,second,old,display)
+    second_prior=exact_proc(launch(launcher,*new_args("--binding-preview",second,second_id),
+                                  *role_args(material,pins),cwd=cwd),0)["binding_sha256"]
     second_bytes=("Goal: Refile café envelopes in shelf 108.\n"
                   "Requirement: Retain folder 15.\n"
                   "Inference: OMIT_119_SYNTHETIC_DECOY.\n"
@@ -689,7 +691,8 @@ def windows_exercise(a,launcher,work):
     need(second_saved["status"]=="LOCAL_DRAFT_REVISION_RETAINED","SECOND_ACTUAL_REVISION")
     second_preview=[*new_args("--binding-preview",second,second_id),*role_args(material,pins)]
     second_binding=exact_proc(launch(launcher,*second_preview,cwd=cwd),0)["binding_sha256"]
-    need(second_binding!=binding and second_id!=identity,"SECOND_PROJECT_DISTINCT_BINDING")
+    need(second_binding!=binding and second_binding!=second_prior and second_id!=identity,
+         "SECOND_PROJECT_DISTINCT_BINDING")
     second_keep=keep_options(second,second_id,second_binding,material,pins)
     second_result,_=keep_once(launcher,cwd,second_keep,second_id,second_binding,True,lambda:None)
     args=keep_options(personal,identity,binding,material,pins)
@@ -780,7 +783,19 @@ def windows_exercise(a,launcher,work):
     need(exact_proc(typed,0)==want and typed.stdout==canonical(want)+b"\n"
          and b"OMIT_119_SYNTHETIC_DECOY." not in typed.stdout,"EXACT_CONFIRMED_ONLY_CURRENT_UTF8")
     read_only_open(launcher,cwd,typed_args,typed.stdout,gone)
-    for denied in ([*preview_args(personal,identity,binding),*opt],
+    if a.sdk_home is not None:
+        PHASE="LOCAL_MCP_STDIO_INSTALLED_WITNESS"
+        import importlib.util
+        bridge_file = a.sdk_home.parent / "local_mcp_preview_126.py"
+        spec = importlib.util.spec_from_file_location("_df_mcp126",bridge_file)
+        bridge = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bridge)
+        try:
+            bridge.exercise(a.sdk_home,launcher,second,second_id,cwd,typed.stdout,second_prior,binding)
+        except Exception:
+            raise Hold("MCP_STDIO_WITNESS_FAILED") from None
+    for denied in ([*preview_args(second,second_id,second_prior),*opt],
+                   [*preview_args(personal,identity,binding),*opt],
                    [*preview_args(personal,identity,prior),*opt],
                    [*preview_args(second,second_id,binding),*opt],
                    [*preview_args(second,second_id,second_binding),*opt,*opt],
@@ -813,6 +828,7 @@ def windows_exercise(a,launcher,work):
             "external_verify_before_run":True,"observed_eligible_writes_only":True,
             "one_local_result_kept_after_live_confirmation":True,"full_result_and_drafts_read_after_inputs_gone":True,
             "exact_minimal_current_preview":True,"preview_stale_mixed_binding_refused":True,
+            "local_mcp_stdio_witness":a.sdk_home is not None,
             "exact_opt_in_confirmed_intent":True,"opt_in_path_and_wrong_binding_refused":True,
             "no_reevaluation_python_paths_audited":True,"legacy_082_and_063_refused":True,
             "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied":True,"formal_acceptance":False,
@@ -823,6 +839,9 @@ _KIT_PRODUCT = "f093d91864749e90d5b3dc18db8f66a81e12070f"
 _KIT_INNER = "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982"
 _KIT_INSTALLER = "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
 _KIT_REF = "refs/heads/work/w14-fixed-offline-delivery-kit-121"
+_126_REF = "refs/heads/work/w09-local-mcp-preview-witness-126"
+_126_KIT_SOURCE = "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95"
+_126_OUTER = "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e"
 
 
 def kit_inputs(a):
@@ -835,6 +854,8 @@ def kit_inputs(a):
          and a.candidate_commit == _KIT_PRODUCT and a.installer is None and a.bundle is None,
          "KIT_EXACT_INPUTS")
     need(0 < plain(a.kit).st_size <= 34 * 1024 * 1024,"KIT_BOUND")
+    regression126 = os.environ.get("GITHUB_REF") == _126_REF
+    need(not regression126 or a.outer_sha256 == _126_OUTER,"MCP_FIXED_121_KIT")
     raw = a.kit.read_bytes()
     need(0 < len(raw) <= 34 * 1024 * 1024 and sha(raw) == a.outer_sha256,"KIT_OUTER_PIN")
     with zipfile.ZipFile(BytesIO(raw)) as z:
@@ -854,7 +875,7 @@ def kit_inputs(a):
                             "kit_source_commit","members"}
          and manifest["schema"] == "DF-PERSONAL-CLOUD-INSTALL-KIT/1"
          and manifest["candidate_commit"] == _KIT_PRODUCT
-         and manifest["kit_source_commit"] == os.environ["GITHUB_SHA"]
+         and manifest["kit_source_commit"] == (_126_KIT_SOURCE if regression126 else os.environ["GITHUB_SHA"])
          and manifest["package_label"] == a.package_label and manifest["inner_sha256"] == _KIT_INNER
          and manifest["members"] == stock,"KIT_MANIFEST")
     guide = data["INSTALL.md"].decode("utf-8")
@@ -874,6 +895,8 @@ def kit_inputs(a):
 def exercise(a):
     global PHASE
     PHASE = "HOST_SCOPE"
+    regression126 = os.environ.get("GITHUB_REF") == _126_REF
+    need((a.sdk_home is not None) == (regression126 and os.name == "nt"),"MCP_TEST_SCOPE")
     need(os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
@@ -881,7 +904,7 @@ def exercise(a):
          ((a.kit is None and a.outer_sha256 is None
            and os.environ.get("GITHUB_REF") == "refs/heads/work/w09-installed-local-confirmed-intent-preview-120"
            and os.environ.get("GITHUB_SHA") == a.candidate_commit)
-          or (a.kit is not None and os.environ.get("GITHUB_REF") == _KIT_REF
+          or (a.kit is not None and os.environ.get("GITHUB_REF") in (_KIT_REF,_126_REF)
               and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")))), "HOST_SCOPE")
     need(all(re.fullmatch(r"[0-9a-f]{64}", x) for x in (a.sha256,a.installer_sha256)) and
          re.fullmatch(r"[0-9a-f]{40}", a.candidate_commit) and
@@ -951,6 +974,7 @@ def main():
     for name in ("installer","bundle","kit"):
         p.add_argument("--"+name,type=Path)
     p.add_argument("--outer-sha256")
+    p.add_argument("--sdk-home",type=Path)
     for name in ("scratch","checkout-probe"):
         p.add_argument("--"+name,type=Path,required=True)
     for name in ("sha256","installer-sha256","package-label","candidate-commit"):
