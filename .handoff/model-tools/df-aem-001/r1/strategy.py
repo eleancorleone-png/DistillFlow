@@ -95,6 +95,16 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
     authority=safe_map(baseline,"governance","baseline.governance")
     if s.get("current_task") != n.get("current_w07_personal") or s.get("strategy_navigation") != n.get("strategy_navigation"):
         warnings.append("STATE/NEXT_TASK")
+    handoff = delta.obj(n.get("next_engineering"))
+    if "round_source" in s or "next_engineering" in n:
+        if (not handoff or not s.get("round_source") or s["round_source"] != n.get("round_source")
+                or s.get("next_engineering") != handoff
+                or any(n.get(k) != handoff.get(k) or not n.get(k) for k in ("task_id", "status"))
+                or n.get("recommended_next") != handoff.get("goal")
+                or delta.obj(n.get("continuation_disposition")).get("next_engineering") != handoff
+                or n.get("latest_next_engineering_preparation") != handoff
+                or s.get("latest_next_engineering_preparation") != handoff):
+            warnings.append("round_handoff_drift")
     view["completed_record"] = {k: task.get(k) for k in (
         "task_id", "status", "receipt", "formal_W07_acceptance_delta", "whole_W07_closed",
         "product_commit", "reconciliation_candidate", "observer_custody_candidate",
@@ -122,6 +132,21 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
         if p and list(delta.claims(node)):
             receipt_index.setdefault(p, []).append(node)
 
+    # A paired, immutable historical pin constrains a receipt without making
+    # it current or discharging its outstanding reconciliation obligation.
+    paired = {}
+    for key in {k for d in (s, n) for k, v in d.items()
+                if k.startswith("latest_") and "receipt_sha256" in delta.obj(v)}:
+        node = delta.obj(s.get(key))
+        path = delta.checkpoint_path(node.get("receipt"))
+        m = path and delta.RECEIPT.fullmatch(path)
+        if (not m or m[1] != node.get("task_id") or node != n.get(key)
+                or path in paired or not re.fullmatch("[0-9a-f]{64}", str(node.get("receipt_sha256")))):
+            warnings.append("historical_index_conflict:" + key)
+            continue
+        paired[path] = node
+        receipt_index.setdefault(path, []).append(node)
+
     def exists(commit):
         if commit == head:
             return True
@@ -137,6 +162,12 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
     def add_receipt(path, expected=None, indexed=False, current_record=None):
         actual = json.loads(source(path) or "{}")
         scopes = receipt_index.get(path, [])
+        if path in paired:
+            node = paired[path]
+            if (hashlib.sha256(data[head, path].encode()).hexdigest() != node["receipt_sha256"]
+                    or node.get("status") != delta.obj(actual).get("status", delta.obj(actual).get("execution_status"))
+                    or (delta.scalar_candidate(delta.obj(actual)) and not list(delta.claims(node)))):
+                warnings.append("historical_index_conflict:" + path)
         row = delta.receipt_record(path, head, actual, expected, indexed, current_record, exists, scopes)
         row["role"] = "current" if path == current else "parallel" if indexed else "discovered"
         if scopes:
@@ -158,6 +189,11 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
     view["receipt_candidate"] = None
     if current and isinstance(task.get("task_id"), str):
         main_receipt = add_receipt(current, task["task_id"], True, task)
+        if "round_source" in s and (not task.get("receipt_sha256")
+                or task.get("receipt_sha256") != hashlib.sha256(data[head, current].encode()).hexdigest()
+                or task.get("status") != main_receipt.get("status")
+                or task.get("checkpoint") != task.get("receipt").rsplit("/", 1)[0] + "/README.md"):
+            warnings.append("current_receipt_drift")
         bound = main_receipt.get("candidate_records", [])
         if bound:
             view["receipt_candidate"] = bound[0]["commit"]
@@ -241,7 +277,7 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
             gaps.append("delta")
     # The publication cut advances delta discovery, not unreviewed receipts.
     seen_receipts = {r["path"] for r in receipt_records}
-    for path in pending_paths:
+    for path in sorted(set(pending_paths) | set(paired)):
         if path not in seen_receipts and delta.RECEIPT.fullmatch(path):
             carried = add_receipt(path)
             carried["role"] = "carried"

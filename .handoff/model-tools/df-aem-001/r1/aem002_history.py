@@ -2,6 +2,7 @@
 from collections import deque
 import re
 import strategy
+import aem002_delta as delta
 
 _SHA = re.compile(r"[0-9a-f]{40}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -117,6 +118,8 @@ def _file_map(node):
 
 
 def _declared_candidates(doc):
+    if pin := delta.scalar_candidate(doc):
+        yield (*pin, list(_file_map(doc)))
     commit = doc.get("product_commit") or doc.get("product")
     if _valid_sha(commit):
         yield ("product",commit,doc.get("product_branch") or doc.get("branch"),list(_file_map(doc)))
@@ -329,6 +332,9 @@ def collect_history(head, state, task, bodies, reads, mode):
             if not bound or any(t != path.split("/")[-2] for t in bound):
                 reads.manifest[(ref,path)].update(status="task_mismatch",content_binding="task_mismatch")
                 conflicts.append("linked_archive_task_mismatch:"+path)
+                continue
+            if "candidate" in doc and not isinstance(doc["candidate"], dict) and not delta.scalar_candidate(doc):
+                conflicts.append("linked_archive_invalid_candidate:" + path)
                 continue
             docs.append(dict(ref=ref,path=path,relation=relation,body=doc))
             evidence_lanes[path] = _lanes(doc.get("task",doc.get("task_id"))) | _lanes(doc.get("status"))

@@ -252,7 +252,7 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             bodies[path]=doc
         datum=reads.manifest[(head,path)]
         if assessment in ("task_mismatch_or_missing","candidate_pin_missing_or_invalid"):
-            datum["status"]="task_mismatch"
+            datum["status"]="task_mismatch" if assessment=="task_mismatch_or_missing" else "invalid_content"
             issues.append("invalid_receipt:"+path)
         elif not doc and datum["status"]=="fetched":
             datum["status"]="invalid_content"

@@ -33,7 +33,7 @@ def role_for(path, declared=None):
     if declared:
         return declared
     if len(bits)>=4 and bits[:2]==(".handoff","checkpoints"):
-        if name in ("receipt.json","integration-receipt.json","deployment-status.json","engineering-receipt.json"):
+        if name in ("receipt.json","integration-receipt.json","corrected-integration-receipt.json","deployment-status.json","engineering-receipt.json"):
             return "receipt"
         if name in ("owner-run-authorization.json","owner-scope-decision.json","owner-decision.json"):
             return "owner_decision"

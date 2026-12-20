@@ -7,7 +7,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 TASK = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}")
 RECEIPT = re.compile(
     r"^\.handoff/checkpoints/([A-Za-z0-9][A-Za-z0-9_.:-]{0,159})/"
-    r"(receipt\.json|integration-receipt\.json|deployment-status\.json)$"
+    r"(receipt\.json|(?:corrected-)?integration-receipt\.json|deployment-status\.json)$"
 )
 CHANGE = frozenset(("added", "modified", "removed", "renamed", "copied", "changed", "unchanged"))
 
@@ -96,12 +96,28 @@ def _identity(path, value, expected):
     return task
 
 
+def scalar_candidate(record):
+    """Legacy run SHA, distinct from the base product, nested host or draft."""
+    commit = record.get("candidate")
+    branches = [record[k] for k in ("work_branch", "branch", "candidate_branch") if k in record]
+    if (not sha(commit) or record.get("candidate_commit", commit) != commit
+            or not branches or not all(isinstance(b, str) and b == branches[0]
+                and re.fullmatch(r"work/[A-Za-z0-9][A-Za-z0-9._/-]*", b)
+                and ".." not in b and all(part and not part.startswith(".")
+                    and not part.endswith((".", ".lock")) for part in b.split("/"))
+                for b in branches)):
+        return None
+    return "candidate", commit, branches[0]
+
+
 def claims(record):
     """Enumerate typed pointer locations without specific round/field-name rules."""
     record = obj(record)
     if sha(record.get("product_commit")):
         yield "product_commit", record["product_commit"], record.get("product_branch")
-    if sha(record.get("candidate_commit")):
+    if legacy := scalar_candidate(record):
+        yield legacy
+    elif sha(record.get("candidate_commit")):
         yield "candidate_commit", record["candidate_commit"], record.get("candidate_branch")
     for label, value in record.items():
         node = obj(value)
@@ -125,7 +141,7 @@ def receipt_record(path, ref, value, expected=None, indexed=False, current=None,
     if task is None:
         result["assessment"] = "task_mismatch_or_missing"
         return result
-    result.update(task=task, status=value.get("status", value.get("verdict")),
+    result.update(task=task, status=value.get("status", value.get("execution_status", value.get("verdict"))),
                   assessment="identity_bound_only")
     proof_sections = sorted(k for k in (
         "work", "verification", "validation", "formal", "acceptance", "authorization", "deployment",
@@ -134,7 +150,9 @@ def receipt_record(path, ref, value, expected=None, indexed=False, current=None,
     result["sections_present"] = proof_sections
     advertised = list(claims(value))
     looked_like_candidate = any(k in value for k in ("candidate", "candidate_commit", "product_commit"))
-    if not advertised and looked_like_candidate:
+    scalar = "candidate" in value and not isinstance(value["candidate"], Mapping)
+    if ((not advertised and looked_like_candidate) or (scalar and not scalar_candidate(value))
+            or ("receipt" in value and checkpoint_path(value["receipt"]) != path)):
         result["assessment"] = "candidate_pin_missing_or_invalid"
         return result
     if proof_sections or advertised:
@@ -148,7 +166,10 @@ def receipt_record(path, ref, value, expected=None, indexed=False, current=None,
         if not groups:
             binding = "not_indexed"
         else:
-            compatible = all(any(pin[1] == commit and (not branch or not pin[2] or pin[2] == branch)
+            compatible = all(any(pin[1] == commit and (
+                                 pin[0] in ("candidate", "candidate_commit") and pin[2] == branch
+                                 if scalar and label == "candidate"
+                                 else not branch or not pin[2] or pin[2] == branch)
                                  for pin in pins if not isinstance(role, str) or pin[0] == role)
                              for pins in groups)
             binding = "matches_index" if compatible else "mismatch"
