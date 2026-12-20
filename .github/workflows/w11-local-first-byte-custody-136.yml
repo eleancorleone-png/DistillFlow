@@ -1,0 +1,51 @@
+name: Bounded native first-byte custody witness 136
+on:
+  push:
+    branches: [work/w11-local-first-byte-custody-136]
+permissions: {}
+jobs:
+  local_first_byte:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact isolated witness and pin 133 reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/work/w11-local-first-byte-custody-136
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "e65e46302b0cebf5d913a4ab9eb406bab5153b7d"
+          git merge-base --is-ancestor f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD
+          git diff --exit-code f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD -- tools/local_observation_131.py
+          git diff --exit-code "e65e46302b0cebf5d913a4ab9eb406bab5153b7d" HEAD -- tools/df136_first_byte.py tools/df136_first_byte.ps1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Parse both witnesses before creating accounts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          $code='import ast,hashlib,struct,sys; from pathlib import Path; assert sys.version_info[:3] == (3, 11, 9) and struct.calcsize("P")==8; assert hashlib.sha256(bytes(range(32))).hexdigest()=="630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"; ast.parse(Path("tools/df136_first_byte.py").read_bytes()); ast.parse(Path("tools/local_observation_131.py").read_bytes()); print("DF136_AST_PRECONDITION")'
+          & $py -I -B -S -c $code
+          if($LASTEXITCODE -ne 0){throw 'DF136_AST_PRECONDITION'}
+          $tokens=$null; $errs=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path (Get-Location) 'tools/df136_first_byte.ps1'),[ref]$tokens,[ref]$errs)
+          if($errs.Count -ne 0){throw 'DF136_PS_PRECONDITION'}
+          Write-Output 'DF136_SYNTAX_AND_PIN_PRECONDITION_PASSED_NO_ACCOUNTS_OR_OCCURRENCE'
+      - name: One native local-only occurrence attempt
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          & ./tools/df136_first_byte.ps1 -PythonExe $py
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
