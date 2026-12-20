@@ -89,7 +89,8 @@ def selected(package, trusted_pin):
     workspace = safe_path(d["workspace"],file=False)
     require(launcher.name == "launch.py" and launcher.parent.name == "preview"
             and launcher.parent.parent.name == "distillflow-personal-cloud@0.91.0"
-            and workspace.parent == package.parent)
+            and workspace.parent.parent == package.parent
+            and workspace.parent != package)
     with launcher.open("rb") as file:
         digest = hashlib.sha256(file.read(262145)).hexdigest()
     require(digest == NATIVE_LAUNCH_SHA)
@@ -183,7 +184,9 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
         logging.disable(logging.CRITICAL)
     with stage("DF128_SCHEMA_PIN"):
         schema = document(files/"mcpb-manifest-v0.4.schema.json",MCPB_SCHEMA_SHA)
-    package = workspace.parent/"host-contract"
+    # Stage operator launcher/descriptor/SDK beside, never inside, the measured
+    # project scope. Even deleting a transient child changes its parent mtime.
+    package = workspace.parent.parent/"host-contract"
     with stage("DF128_PRIVATE_STAGE"):
         make_private(package)
     try:

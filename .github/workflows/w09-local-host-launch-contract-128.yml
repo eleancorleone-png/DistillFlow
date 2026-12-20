@@ -4,6 +4,7 @@ on:
     branches: [work/w09-local-host-launch-contract-128]
 permissions: {}
 env:
+  DF_SECOND_128: e36d74ea3f9338a3ee9a79f09daa95159454a3e0
   DF_FIRST_128: 7a0da615182abce23d5aea2d429d1ea9da94c7cc
   DF_PREVIOUS: eb382e7e2d9bc9e3e32180f76bf34427d4a11d52
   DF_KIT_SOURCE: f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95
@@ -29,9 +30,10 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_FIRST_128"
-          test "$(git rev-parse HEAD^^)" = "$DF_PREVIOUS"
-          test "$(git rev-parse HEAD^^^)" = "$DF_KIT_SOURCE"
+          test "$(git rev-parse HEAD^)" = "$DF_SECOND_128"
+          test "$(git rev-parse HEAD^^)" = "$DF_FIRST_128"
+          test "$(git rev-parse HEAD^^^)" = "$DF_PREVIOUS"
+          test "$(git rev-parse HEAD^^^^)" = "$DF_KIT_SOURCE"
           git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
           test "$(git rev-parse --is-shallow-repository)" = false
           git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf "$DF_PRODUCT"
@@ -91,9 +93,10 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_FIRST_128"
-          test "$(git rev-parse HEAD^^)" = "$DF_PREVIOUS"
-          test "$(git rev-parse HEAD^^^)" = "$DF_KIT_SOURCE"
+          test "$(git rev-parse HEAD^)" = "$DF_SECOND_128"
+          test "$(git rev-parse HEAD^^)" = "$DF_FIRST_128"
+          test "$(git rev-parse HEAD^^^)" = "$DF_PREVIOUS"
+          test "$(git rev-parse HEAD^^^^)" = "$DF_KIT_SOURCE"
           git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
           test "$(git rev-parse --is-shallow-repository)" = false
           git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf "$DF_PRODUCT"
