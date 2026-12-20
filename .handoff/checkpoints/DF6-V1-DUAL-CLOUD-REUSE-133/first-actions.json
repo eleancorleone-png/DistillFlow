@@ -1,0 +1,15 @@
+{
+  "scope": "code candidates only, no run or native result yet",
+  "host": {
+    "candidate": "80f71690cce9cad0c7183d58c28ef5949dec985e",
+    "status": "HOLD_EFFECTIVE_DISEGRESS_UNVERIFIED",
+    "entry_fail_closed": true
+  },
+  "observer": {
+    "candidate": "6b22d0b54c2d697b5f6f634686c983b66b32c169",
+    "status": "REVISION_IN_PROGRESS_PRELAUNCH",
+    "first_action": "implemented fresh bounded in-flight raw retention and separate terminal classification",
+    "no_replay_of_131": true
+  },
+  "formal_acceptance_delta": 0
+}

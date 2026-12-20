@@ -2679,12 +2679,13 @@
   },
   "active_cloud_product_engineering": {
     "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
-    "status": "C_REVIEWED_CANDIDATES_IN_PREPARATION_NO_RUN_YET",
+    "status": "IMPLEMENTATION_CANDIDATES_IN_REVIEW_NO_CI_YET",
     "execution_prompt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/execution-prompt.md",
     "scope_review": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/prompt-review.json",
     "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
     "unchanged_parallel_132": true,
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "first_actions": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/first-actions.json"
   },
   "next_reviewed_action": {
     "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
