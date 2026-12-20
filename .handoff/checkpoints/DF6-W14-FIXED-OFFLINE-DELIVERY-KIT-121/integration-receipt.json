@@ -1,0 +1,140 @@
+{
+  "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121",
+  "status": "PASS_BOUNDED_FIXED_OFFLINE_DELIVERY_KIT",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "product_branch": "work/w14-fixed-offline-delivery-kit-121",
+  "source_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "cloud_packaged_candidate_version": "0.91.0",
+  "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+  "scope": "Unchanged 0.91.0 product, fixed four-member outer kit: identical Windows/Linux outer digest and size, source-free hosted installation, Windows ordinary native synthetic lifecycle, Linux intended refusal for Windows-only entry. No distributed kit or formal acceptance.",
+  "receipt": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "scope_commit": "9124b091badb8c341b18e46c879c2f8f02ffed60",
+  "kit_source_commit": "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95",
+  "initial_kit_source_commit": "c277ee93a1d341d0a5d7764f9708bb641bf7e60a",
+  "first_correction_commit": "37dac31a57c852a754cf58394a224b11cdac75f4",
+  "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+  "outer_bytes": 1285095,
+  "inner_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+  "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+  "members": [
+    "INSTALL.md",
+    "bundle_installer.py",
+    "distillflow-product.zip",
+    "kit-manifest.json"
+  ],
+  "original_runs": [
+    {
+      "id": 50569574988,
+      "head": "c277ee93a1d341d0a5d7764f9708bb641bf7e60a",
+      "windows": {
+        "id": 156038115900,
+        "stop": "PowerShell joined paths of two installed Python versions before building"
+      },
+      "linux": {
+        "id": 156038115704,
+        "stop": "Builder could not resolve pinned ancestry after shallow fetch"
+      },
+      "parity": "skipped"
+    },
+    {
+      "id": 50569658943,
+      "head": "37dac31a57c852a754cf58394a224b11cdac75f4",
+      "windows": {
+        "id": 156038390337,
+        "stop": "DF120_PACKAGE_PIN after builder and before ordinary child; redundant checkout-installed script check was in kit-mode gate; exact failed subcondition not observed"
+      },
+      "linux": {
+        "id": 156038390594,
+        "status": "Native kit install and intended refusal passed"
+      },
+      "parity": "skipped"
+    }
+  ],
+  "run": {
+    "id": 50569743555,
+    "attempt": 1,
+    "jobs": [
+      [
+        156038668157,
+        "linux",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        156038668423,
+        "windows",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        156039066444,
+        "identical-kit",
+        "completed",
+        "success",
+        []
+      ]
+    ],
+    "linux": {
+      "timestamp": "2026-12-20T02:20:13.5221699Z",
+      "original_witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "external_verify_before_run": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "source_free": true,
+        "status": "DF120_LINUX_REFUSAL_PASS",
+        "verified_kit_before_install": true
+      }
+    },
+    "windows": {
+      "timestamp": "2026-12-20T02:21:14.0639302Z",
+      "original_witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "exact_minimal_current_preview": true,
+        "exact_opt_in_confirmed_intent": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "legacy_082_and_063_refused": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "opt_in_path_and_wrong_binding_refused": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "preview_stale_mixed_binding_refused": true,
+        "source_free": true,
+        "status": "DF120_INSTALLED_LOCAL_VERIFY_RESULT_PASS",
+        "verified_kit_before_install": true
+      }
+    },
+    "parity": "2026-12-20T02:21:21.3910936Z DF121_CROSS_OS_MATCH 9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e 1285095"
+  },
+  "limits": [
+    "Hosted reproducibility from pinned commits and run, not a public/shared/fetched deliverable: runners deleted the ephemeral kits; only guide source, hashes and logs persist.",
+    "Windows validation used an ordinary synthetic project and an independent staged automated harness consuming only the kit; it is not literal execution of every guide instruction by Owner or OS-level offline isolation.",
+    "Linux verified installation and explicit Windows-only feature refusal, not positive Windows-only functionality.",
+    "No original machine, real model/API, ordinary Chat integration, release, live project or formal qualification."
+  ],
+  "independent_review": "checkpoints/DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121/independent-review.json"
+}

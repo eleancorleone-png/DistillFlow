@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W14-FIXED-OFFLINE-DELIVERY-KIT-121",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_FIXED_OFFLINE_DELIVERY_KIT",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "run": 50569743555,
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "kit_source_commit": "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95",
+  "scope_commit": "9124b091badb8c341b18e46c879c2f8f02ffed60",
+  "must_fix": [],
+  "limits": [
+    "Hosted reproducibility from pinned commits and run, not a public/shared/fetched deliverable: runners deleted the ephemeral kits; only guide source, hashes and logs persist.",
+    "Windows validation used an ordinary synthetic project and an independent staged automated harness consuming only the kit; it is not literal execution of every guide instruction by Owner or OS-level offline isolation.",
+    "Linux verified installation and explicit Windows-only feature refusal, not positive Windows-only functionality.",
+    "No original machine, real model/API, ordinary Chat integration, release, live project or formal qualification.",
+    "Whole-suite regression is inherited from unchanged product 120, not newly run in 121."
+  ],
+  "formal_acceptance_delta": 0
+}
