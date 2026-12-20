@@ -13,7 +13,6 @@ import sys
 REF = "refs/heads/work/w11-local-first-byte-custody-136"
 PIN = "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
 QUERY = 0x8
-READ_CONTROL = 0x20000
 DATA_RIGHTS = 0x100083  # SYNCHRONIZE + READ_DATA + WRITE_DATA + READ_ATTRIBUTES; no CREATE_PIPE_INSTANCE.
 INVALID = c.c_void_p(-1).value
 K = c.WinDLL("kernel32", use_last_error=True)
@@ -136,8 +135,8 @@ def create_server(path,custodian,candidate):
     need(sddl_in(expected,1,c.byref(sd),None),"NATIVE_DACL_CREATE")
     try:
         sa=SA(c.sizeof(SA),sd,False)
-        # DUPLEX | FIRST_PIPE_INSTANCE | READ_CONTROL; byte/block | REJECT_REMOTE_CLIENTS.
-        h=create(path,0x80003|READ_CONTROL,8,1,512,512,0,c.byref(sa))
+        # DUPLEX already permits DACL readback; FIRST_PIPE_INSTANCE, byte/block, local only.
+        h=create(path,0x80003,8,1,512,512,0,c.byref(sa))
         need(h not in (None,INVALID),"LOCAL_FIRST_INSTANCE")
     finally:
         local_free(sd)
