@@ -628,6 +628,25 @@ bound to the current verified lineage. No overwrite or second result is
 supported. Older exact-layout commands can refuse this extended layout.
 If any write or receipt is uncertain, do not replay the retain command.
 
+### Preview only local continuation metadata (Windows)
+
+For the already retained current result, use the same binding SHA-256 you
+recorded from the earlier read-only binding preview and matched to that
+result before selecting Keep. If you did not retain it, do not calculate a
+replacement pin from the record you now intend to verify.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open --directory "$PrivateFolder" --project-id "$ProjectId" --continuation-preview --expected-binding-sha256 "$BindingSHA256"
+```
+
+Returns only a local preview for the current bound result; this flag cannot be
+combined with `--original`. It omits project ID, paths, case values and task
+text. `UNSENT` is the draft status, `UNVERIFIED` is origin, and
+`UNKNOWN` means the retained local comparison does not establish task
+completion. The digest is a binding check, not access authority or approval
+to share. A missing or mismatched pin is a local HOLD with no stdout payload.
+No verification rerun, sending, or new file is part of preview.
+
 ### Retain one reviewed offline revision, then reopen it (Windows)
 
 First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:

@@ -87,8 +87,10 @@ def _open_record(root, snapshot):
 
 
 def _open(argv, installed_root, guard):
-    _need(len(argv) in (4, 5) and argv[:4:2] == ["--directory", "--project-id"]
-          and argv[4:] in ([], ["--original"]))
+    _need(argv[:4:2] == ["--directory", "--project-id"] and len(argv) >= 4)
+    tail = argv[4:]
+    preview = len(tail) == 3 and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
+    _need(tail in ([], ["--original"]) or (preview and _HEX.fullmatch(tail[2])))
     directory, project_id = argv[1], _project_id(argv[3])
     root = Path(directory)
     with guard(directory, installed_root, personal_draft=True,
@@ -97,10 +99,20 @@ def _open(argv, installed_root, guard):
         snapshot, original, active = _read_current(root, seal, project_id, lineage)
         record = _open_record(root, snapshot)
         current = snapshot["current"]
-        selected = "ORIGINAL" if argv[4:] else current
-        response = dict(status="LOCAL_VERIFY_RESULT_OPENED", project_id=project_id, current=current,
-                        selected=selected, draft=original if selected == "ORIGINAL" else active,
-                        result=record["result"])
+        if preview:
+            verdict = record["result"]
+            _need(active["status"] == "UNSENT" and compare_digest(tail[2], verdict["binding_sha256"]))
+            response = dict(schema="DF-LOCAL-CONTINUATION-PREVIEW/1",
+                            status="LOCAL_PREVIEW_ONLY", current=current,
+                            binding_sha256=verdict["binding_sha256"], draft_status="UNSENT",
+                            local_verdict=verdict["status"], origin="UNVERIFIED",
+                            verification_scope="BOUNDED_LOCAL_INTEGER_CASES",
+                            task_completion="UNKNOWN")
+        else:
+            selected = "ORIGINAL" if tail else current
+            response = dict(status="LOCAL_VERIFY_RESULT_OPENED", project_id=project_id, current=current,
+                            selected=selected, draft=original if selected == "ORIGINAL" else active,
+                            result=record["result"])
         wire = canonical(response) + b"\n"
         _need(len(wire) <= _MAX_PACKET + _MAX_RESULT + 512)
         with guard(directory, installed_root, personal_draft=True, expected_entries=entries) as observed:
