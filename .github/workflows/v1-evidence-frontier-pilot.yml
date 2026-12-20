@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      EXACT_SOURCE: 7309d4e6c13b4bd114d9765fe103573fb9a5a02d
+      EXACT_SOURCE: 22a945c89c0f42502d6210502c4ba9120639df7b
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - name: Compare fixed public snapshot and synthetic decision controls
