@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      TOOL: 6f597877308498224ffb74e97264086f1e2ec2f5
+      TOOL: 60d5c387da94f12a32ec2b14734bedcc31c779a5
+      HANDOFF_BLOB: 7fdea32eea08e6321b956c106992725a163b783c
       TOOL_BLOB: 4e14f0e220f7ae42cb6095bb755df686396b3238
       GIT_TERMINAL_PROMPT: '0'
       GIT_CONFIG_GLOBAL: /dev/null
@@ -52,7 +53,12 @@ jobs:
           prefix=.handoff/model-tools/df-aem-001/r1
           test "$(git -C "$stage/mirror" rev-parse "$TOOL:$prefix/aem002_refresh.py")" = "$TOOL_BLOB"
           mkdir "$stage/exact"
-          git -C "$stage/mirror" archive "$TOOL" "$prefix" | tar -x -C "$stage/exact"
+          guard=.handoff/governance/prompt-workflow/handoff.py
+          test "$(git -C "$stage/mirror" rev-parse "$TOOL:$guard")" = "$HANDOFF_BLOB"
+          git -C "$stage/mirror" archive "$TOOL" "$prefix" "$guard" | tar -x -C "$stage/exact"
+          # Recompute the receipt-based handoff before exporting a publication plan.
+          DF_ARCHIVE_MIRROR="$stage/mirror" python3 -B -S "$stage/exact/$guard" check "$SOURCE" > "$stage/handoff.json"
+          echo "AEM_HANDOFF_READBACK $SOURCE"
           exact="$stage/exact/$prefix"
           rc=0
           python3 -B -S "$stage/driver.py" "$exact" freshness --git-dir "$stage/mirror" > "$stage/fresh.json" || rc=$?

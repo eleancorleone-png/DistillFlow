@@ -1,0 +1,175 @@
+2026-12-20T08:47:04.168220+00:00
+Windows-10-10.0.22631-SP0
+3.11.9
+Git tool commit 60d5c387da94f12a32ec2b14734bedcc31c779a5
+Local tests. No CI run/job IDs.
+$ git --version
+git version 2.56.1.windows.1
+exit 0
+$ python -B -m unittest discover -s .handoff\model-tools\df-aem-001\r1 -p test_aem002*.py -v
+test_advice_hidden_even_when_raw_state_was_read (test_aem002.TestAem002.test_advice_hidden_even_when_raw_state_was_read) ... ok
+test_coherent_input_positive_and_de_dupe (test_aem002.TestAem002.test_coherent_input_positive_and_de_dupe) ... ok
+test_git_commit_root_tree_matches_rest_schema (test_aem002.TestAem002.test_git_commit_root_tree_matches_rest_schema) ... ok
+test_live_head_movement_is_never_cached (test_aem002.TestAem002.test_live_head_movement_is_never_cached) ... ok
+test_malformed_nested_core_shape_is_reported_not_raised (test_aem002.TestAem002.test_malformed_nested_core_shape_is_reported_not_raised) ... ok
+test_mismatch_cannot_supply_facts (test_aem002.TestAem002.test_mismatch_cannot_supply_facts) ... ok
+test_private_never_embedded_even_on_valid_hash (test_aem002.TestAem002.test_private_never_embedded_even_on_valid_hash) ... ok
+test_scope_and_historical_limit_remain_explicit (test_aem002.TestAem002.test_scope_and_historical_limit_remain_explicit) ... ok
+test_issue_and_scope_are_not_the_same_event (test_aem002_authority.Authority.test_issue_and_scope_are_not_the_same_event) ... ok
+test_later_admission_dispatch_and_retained_issuance (test_aem002_authority.Authority.test_later_admission_dispatch_and_retained_issuance) ... ok
+test_later_revocation_is_not_a_dispatch_or_new_grant (test_aem002_authority.Authority.test_later_revocation_is_not_a_dispatch_or_new_grant) ... ok
+test_no_unbound_retroactive_or_cross_scope_changes (test_aem002_authority.Authority.test_no_unbound_retroactive_or_cross_scope_changes) ... ok
+test_same_id_same_original_contradictions (test_aem002_authority.Authority.test_same_id_same_original_contradictions) ... ok
+test_scope_specific_independent_candidate_fact (test_aem002_authority.Authority.test_scope_specific_independent_candidate_fact) ... ok
+test_flat_and_nested_roles (test_aem002_binding.Binding.test_flat_and_nested_roles) ... ok
+test_no_fallback_to_other_valid_pin (test_aem002_binding.Binding.test_no_fallback_to_other_valid_pin) ... ok
+test_preparation_distinguishes_pending_from_damage (test_aem002_binding.Binding.test_preparation_distinguishes_pending_from_damage) ... ok
+test_strict_index_and_object (test_aem002_binding.Binding.test_strict_index_and_object) ... ok
+test_authority_conflict_blocks_even_unambiguous_mirror_changes (test_aem002_governance.GovernanceTests.test_authority_conflict_blocks_even_unambiguous_mirror_changes) ... ok
+test_conflicting_table_label_or_ref_rejected (test_aem002_governance.GovernanceTests.test_conflicting_table_label_or_ref_rejected) ... ok
+test_consistent_snapshot_and_cache_and_no_authorization (test_aem002_governance.GovernanceTests.test_consistent_snapshot_and_cache_and_no_authorization) ... ok
+test_head_moved_before_or_after_plan (test_aem002_governance.GovernanceTests.test_head_moved_before_or_after_plan) ... ok
+test_legal_upgrade_syncs_only_existing_mirror_not_history (test_aem002_governance.GovernanceTests.test_legal_upgrade_syncs_only_existing_mirror_not_history) ... ok
+test_lost_required_authority_is_not_confused_with_known_good (test_aem002_governance.GovernanceTests.test_lost_required_authority_is_not_confused_with_known_good) ... ok
+test_no_change_still_rechecks_live_head (test_aem002_governance.GovernanceTests.test_no_change_still_rechecks_live_head) ... ok
+test_rejects_duplicate_json_on_required_surface (test_aem002_governance.GovernanceTests.test_rejects_duplicate_json_on_required_surface) ... ok
+test_stale_mirror_does_not_make_confirmed_authority_ambiguous (test_aem002_governance.GovernanceTests.test_stale_mirror_does_not_make_confirmed_authority_ambiguous) ... ok
+test_unavailable_head_is_distinct_from_drift (test_aem002_governance.GovernanceTests.test_unavailable_head_is_distinct_from_drift) ... ok
+test_workflow_and_next_task_malformed_or_conflicting (test_aem002_governance.GovernanceTests.test_workflow_and_next_task_malformed_or_conflicting) ... ok
+test_workflow_missing_in_replay_detects_mirror_drift_but_no_apply (test_aem002_governance.GovernanceTests.test_workflow_missing_in_replay_detects_mirror_drift_but_no_apply) ... ok
+test_bounded_candidate_commit_fallback (test_aem002_history.History.test_bounded_candidate_commit_fallback) ... ok
+test_explicit_brief_expand_keeps_digest_pins (test_aem002_history.History.test_explicit_brief_expand_keeps_digest_pins) ... ok
+test_legacy_aliases_and_typed_scope (test_aem002_history.History.test_legacy_aliases_and_typed_scope) ... ok
+test_mismatched_role_and_future_path_stay_unusable (test_aem002_history.History.test_mismatched_role_and_future_path_stay_unusable) ... ok
+test_missing_candidate_source_keeps_other_claims (test_aem002_history.History.test_missing_candidate_source_keeps_other_claims) ... ok
+test_other_lane_receipt_does_not_dump_its_product_sources (test_aem002_history.History.test_other_lane_receipt_does_not_dump_its_product_sources) ... ok
+test_receipt_cycle_and_unrelated_advice_not_followed (test_aem002_history.History.test_receipt_cycle_and_unrelated_advice_not_followed) ... ok
+test_state_navigation_does_not_promote_inherited_candidate_source (test_aem002_history.History.test_state_navigation_does_not_promote_inherited_candidate_source) ... ok
+test_aliases_and_nested_work_facts_are_retained (test_aem002_objective.EvaluationFacts.test_aliases_and_nested_work_facts_are_retained) ... ok
+test_bound_negative_and_unknown_facts_survive_into_both_outputs (test_aem002_objective.EvaluationFacts.test_bound_negative_and_unknown_facts_survive_into_both_outputs) ... ok
+test_exact_prior_rounds_no_gaps_backfill_or_unrelated_history (test_aem002_objective.EvaluationFacts.test_exact_prior_rounds_no_gaps_backfill_or_unrelated_history) ... ok
+test_explicit_mixed_receipt_never_exposes_hidden_fields_until_compare (test_aem002_objective.EvaluationFacts.test_explicit_mixed_receipt_never_exposes_hidden_fields_until_compare) ... ok
+test_owner_disposition_and_scope_reference_kept_but_mixed_advice_is_excerpt (test_aem002_objective.EvaluationFacts.test_owner_disposition_and_scope_reference_kept_but_mixed_advice_is_excerpt) ... ok
+test_size_bound_discloses_deferral_without_partial_negative_text (test_aem002_objective.EvaluationFacts.test_size_bound_discloses_deferral_without_partial_negative_text) ... ok
+test_actual_index_plus_current_task_match_resolves_only_discovery (test_aem002_pending.Carry.test_actual_index_plus_current_task_match_resolves_only_discovery) ... ok
+test_dropped_manifest_cannot_bootstrap_over_managed_packet (test_aem002_pending.Carry.test_dropped_manifest_cannot_bootstrap_over_managed_packet) ... ok
+test_explicit_narrow_baseline_does_not_skip_pending (test_aem002_pending.Carry.test_explicit_narrow_baseline_does_not_skip_pending) ... ok
+test_fork_stale_metadata_and_unresolved_workflow_omission (test_aem002_pending.Carry.test_fork_stale_metadata_and_unresolved_workflow_omission) ... ok
+test_new_format_needs_explicit_consistent_trial_results (test_aem002_pending.Carry.test_new_format_needs_explicit_consistent_trial_results) ... ok
+test_original_visible_on_change_move_or_loss (test_aem002_pending.Carry.test_original_visible_on_change_move_or_loss) ... ok
+test_pinned_r2_review_resolves_only_its_discovery (test_aem002_pending.Carry.test_pinned_r2_review_resolves_only_its_discovery) ... ok
+test_r2_rejects_other_bindings_or_modified_results_even_if_repinned (test_aem002_pending.Carry.test_r2_rejects_other_bindings_or_modified_results_even_if_repinned) ... ok
+test_real_collection_and_repeated_empty_updates (test_aem002_pending.Carry.test_real_collection_and_repeated_empty_updates) ... ok
+test_rejected_or_unbound_nonproduct_review_remains_pending (test_aem002_pending.Carry.test_rejected_or_unbound_nonproduct_review_remains_pending) ... ok
+test_reviewed_infrastructure_never_promotes_w07 (test_aem002_pending.Carry.test_reviewed_infrastructure_never_promotes_w07) ... ok
+test_wrong_digest_and_value_only_cannot_release (test_aem002_pending.Carry.test_wrong_digest_and_value_only_cannot_release) ... ok
+test_brief_expansion_preserves_indexed_expected_digest (test_aem002_r1.Evidence.test_brief_expansion_preserves_indexed_expected_digest) ... ok
+test_dedup_preserves_fixed_identity_and_scope (test_aem002_r1.Evidence.test_dedup_preserves_fixed_identity_and_scope) ... ok
+test_expected_digest_and_malformed_json (test_aem002_r1.Evidence.test_expected_digest_and_malformed_json) ... ok
+test_governance_uses_typed_role_not_filename_fragments (test_aem002_r1.Evidence.test_governance_uses_typed_role_not_filename_fragments) ... ok
+test_scoped_missing_classes_are_not_all_global_holds (test_aem002_r1.Evidence.test_scoped_missing_classes_are_not_all_global_holds) ... ok
+test_actual_missing_decision_and_log_affect_claims_and_governance_drift_visible (test_aem002_r1.Packet.test_actual_missing_decision_and_log_affect_claims_and_governance_drift_visible) ... ok
+test_complete_and_explicit_authority_without_old_prompt (test_aem002_r1.Packet.test_complete_and_explicit_authority_without_old_prompt) ... ok
+test_legal_available_decision_and_log_clear_missing (test_aem002_r1.Packet.test_legal_available_decision_and_log_clear_missing) ... ok
+test_clear_mirror_sync_can_be_staged_but_not_misrepresented (test_aem002_refresh.Tests.test_clear_mirror_sync_can_be_staged_but_not_misrepresented) ... ok
+test_compare_or_private_fields_never_publish (test_aem002_refresh.Tests.test_compare_or_private_fields_never_publish) ... ok
+test_concurrent_head_change_abandons_plan (test_aem002_refresh.Tests.test_concurrent_head_change_abandons_plan) ... ok
+test_generated_only_is_idempotent (test_aem002_refresh.Tests.test_generated_only_is_idempotent) ... ok
+test_incomplete_or_forked_comparison_holds (test_aem002_refresh.Tests.test_incomplete_or_forked_comparison_holds) ... ok
+test_infra_input_refreshes_without_asserting_new_product_outcome (test_aem002_refresh.Tests.test_infra_input_refreshes_without_asserting_new_product_outcome) ... ok
+test_previous_unreadable_and_payload_tamper_both_hold (test_aem002_refresh.Tests.test_previous_unreadable_and_payload_tamper_both_hold) ... ok
+test_real_input_ready_and_fixed_readback (test_aem002_refresh.Tests.test_real_input_ready_and_fixed_readback) ... ok
+test_rename_source_is_material_even_if_the_destination_is_generated (test_aem002_refresh.Tests.test_rename_source_is_material_even_if_the_destination_is_generated) ... ok
+test_required_vs_advisory (test_aem002_refresh.Tests.test_required_vs_advisory) ... ok
+test_requires_explicit_bootstrap_base (test_aem002_refresh.Tests.test_requires_explicit_bootstrap_base) ... ok
+test_staleness_detects_engineering_change (test_aem002_refresh.Tests.test_staleness_detects_engineering_change) ... ok
+
+----------------------------------------------------------------------
+Ran 76 tests in 0.267s
+
+OK
+exit 0
+$ python -B -m unittest discover -s .handoff\governance\prompt-workflow -v
+test_alternative_candidate_fields_and_commit_lookup (test_delta_002.Capture.test_alternative_candidate_fields_and_commit_lookup) ... ok
+test_both_receipt_suffixes_are_read_and_identity_checked (test_delta_002.Capture.test_both_receipt_suffixes_are_read_and_identity_checked) ... ok
+test_fake_completed_plus_duplicate_identity_stays_unusable (test_delta_002.Capture.test_fake_completed_plus_duplicate_identity_stays_unusable) ... ok
+test_large_delta_keeps_inventory_but_does_not_claim_all_bodies_read (test_delta_002.Capture.test_large_delta_keeps_inventory_but_does_not_claim_all_bodies_read) ... ok
+test_malformed_compare_and_truncated_commit_list (test_delta_002.Capture.test_malformed_compare_and_truncated_commit_list) ... ok
+test_nonfinite_and_blank_paths (test_delta_002.Capture.test_nonfinite_and_blank_paths) ... ok
+test_old_candidate_is_not_current_just_because_pointer_is_retained (test_delta_002.Capture.test_old_candidate_is_not_current_just_because_pointer_is_retained) ... ok
+test_prompt_records_only_join_bound_receipt (test_delta_002.Capture.test_prompt_records_only_join_bound_receipt) ... ok
+test_receipt_renamed_removed_and_fork (test_delta_002.Capture.test_receipt_renamed_removed_and_fork) ... ok
+test_unavailable_git_object_is_gap_not_promotion (test_delta_002.Capture.test_unavailable_git_object_is_gap_not_promotion) ... ok
+test_open_hold_and_receipt_omission (test_delta_002.IntegrationChecks.test_open_hold_and_receipt_omission) ... ok
+test_q04_limited_acceptance_conflicts_with_explicit_negative (test_delta_002.IntegrationChecks.test_q04_limited_acceptance_conflicts_with_explicit_negative) ... ok
+test_current_pair_and_archive_drift (test_handoff.Round.test_current_pair_and_archive_drift) ... ok
+test_missing_independence_and_retrospective (test_handoff.Round.test_missing_independence_and_retrospective) ... ok
+test_priority_is_evaluator_order_with_vetoes (test_handoff.Round.test_priority_is_evaluator_order_with_vetoes) ... ok
+test_self_review_reuse_and_unreviewed_final (test_handoff.Round.test_self_review_reuse_and_unreviewed_final) ... ok
+test_alias_cannot_turn_admin_bootstrap_into_run (test_r1_workflow.Binding.test_alias_cannot_turn_admin_bootstrap_into_run) ... ok
+test_alias_does_not_evade_explicit_negative_or_freeze (test_r1_workflow.Binding.test_alias_does_not_evade_explicit_negative_or_freeze) ... ok
+test_current_task_match_and_unrelated_id_rejects (test_r1_workflow.Binding.test_current_task_match_and_unrelated_id_rejects) ... ok
+test_dispatch_alias_from_packet_is_scoped (test_r1_workflow.Binding.test_dispatch_alias_from_packet_is_scoped) ... ok
+test_distinct_real_positive_scope_does_not_reject_everything (test_r1_workflow.Binding.test_distinct_real_positive_scope_does_not_reject_everything) ... ok
+test_effect_specific_missing_source_does_not_block_other_lane (test_r1_workflow.Binding.test_effect_specific_missing_source_does_not_block_other_lane) ... ok
+test_governance_mirror_drift_does_not_contaminate_other_fields (test_r1_workflow.Binding.test_governance_mirror_drift_does_not_contaminate_other_fields) ... ok
+test_historical_score_has_own_receipt (test_r1_workflow.Binding.test_historical_score_has_own_receipt) ... ok
+test_no_id_collapse_for_valid_next_round (test_r1_workflow.Binding.test_no_id_collapse_for_valid_next_round) ... ok
+test_valid_independent_future_does_not_promote_existing_task (test_r1_workflow.Binding.test_valid_independent_future_does_not_promote_existing_task) ... ok
+test_W08_effect_cannot_hide_under_same_Q04_identity (test_r1_workflow.SameIdBoundary.test_W08_effect_cannot_hide_under_same_Q04_identity) ... ok
+test_active_and_frozen (test_strategy.Output.test_active_and_frozen) ... ok
+test_authority (test_strategy.Output.test_authority) ... ok
+test_global_acceptance_contradicts_state (test_strategy.Output.test_global_acceptance_contradicts_state) ... ok
+test_invented_acceptance (test_strategy.Output.test_invented_acceptance) ... ok
+test_permitted_wait (test_strategy.Output.test_permitted_wait) ... ok
+test_same_seat (test_strategy.Output.test_same_seat) ... ok
+test_trial (test_strategy.Output.test_trial) ... ok
+test_unsubstantiated (test_strategy.Output.test_unsubstantiated) ... ok
+test_wait_omits_new_work (test_strategy.Output.test_wait_omits_new_work) ... ok
+test_wrong_evidence (test_strategy.Output.test_wrong_evidence) ... ok
+test_delta_and_first_pass (test_strategy.Strategy.test_delta_and_first_pass) ... ok
+test_drift (test_strategy.Strategy.test_drift) ... ok
+test_failed_live_recheck_keeps_facts (test_strategy.Strategy.test_failed_live_recheck_keeps_facts) ... ok
+test_head_move (test_strategy.Strategy.test_head_move) ... ok
+test_history_fork_or_truncation (test_strategy.Strategy.test_history_fork_or_truncation) ... ok
+test_indexed_prompt_survives_unchanged_head (test_strategy.Strategy.test_indexed_prompt_survives_unchanged_head) ... ok
+test_missing_state_still_collects_delta (test_strategy.Strategy.test_missing_state_still_collects_delta) ... ok
+test_new_unlinked_receipt (test_strategy.Strategy.test_new_unlinked_receipt) ... ok
+test_no_private_input (test_strategy.Strategy.test_no_private_input) ... ok
+test_no_scope_expansion (test_strategy.Strategy.test_no_scope_expansion) ... ok
+test_partial (test_strategy.Strategy.test_partial) ... ok
+test_wrong_candidate (test_strategy.Strategy.test_wrong_candidate) ... ok
+test_wrong_version_same_pin (test_strategy.Strategy.test_wrong_version_same_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.065s
+
+OK
+exit 0
+$ python -B -S .handoff\checkpoints\DF-WORKFLOW-CLOSURE-001\verify.py 60d5c387da94f12a32ec2b14734bedcc31c779a5
+paired projection, original checksums, retrospective-only HOLD DF6-W11-LOCAL-SEALED-THIRD-READER-137
+bound, original, pending DF6-V1-DUAL-CLOUD-REUSE-133 f8eb9afc690530ff8a97847e8b024edc3b63a791 work/w11-streaming-occurrence-capture-witness-133 d6f1323cec8aa19bf46c9198c67ae2a9400e7a4c81e59ea081c56a3a8557abbc HOLD_NATIVE_COMPONENT_INCREMENT_ONLY
+bound, original, pending DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134 2b184d2f07346095675067e74f9dac3612c8bd95 work/w09-local-host-isolation-witness-134 ce5768b172e8faa1de0b460914d05049c1fbec4727287c8601cc4892c7072475 HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN
+pending total 19 conflicts [] gaps []
+unchanged prior obligations 13
+rejected in memory wrong_branch ['candidate_binding', 'historical_candidate_mismatch:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json'] []
+rejected in memory wrong_task ['evidence_identity_mismatch:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json', 'historical_index_conflict:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json'] []
+rejected in memory missing_object [] ['candidate_commit:f8eb9afc690530ff8a97847e8b024edc3b63a791', 'candidate_commit_unverified:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json']
+rejected in memory stale_next ['round_handoff_drift'] []
+rejected in memory mutated_pending ['pending_receipt_changed_or_unverified:.handoff/checkpoints/DF-AEM-002-R1/integration-receipt.json'] []
+exit 0
+$ python -B -S .handoff\governance\prompt-workflow\handoff.py brief 3e097d813c55f562711b863b431b38e93a796027 .handoff/checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json
+bytes.sha256 65034909849110bfba48e810271a67c78fb031663ecaba03147fe0fec8c3a49f
+exit 0
+brief includes pinned task and existing template
+$ git rev-parse 60d5c387da94f12a32ec2b14734bedcc31c779a5:.handoff/governance/prompt-workflow/handoff.py
+7fdea32eea08e6321b956c106992725a163b783c
+exit 0
+$ git rev-parse 60d5c387da94f12a32ec2b14734bedcc31c779a5:.handoff/model-tools/df-aem-001/r1/aem002_refresh.py
+4e14f0e220f7ae42cb6095bb755df686396b3238
+exit 0
+PyYAML BaseLoader + bash --noprofile --norc -n (stdin from workflow step): OK; no job dispatched
+DF_ARCHIVE_MIRROR=.git
+$ python -B -S .handoff\governance\prompt-workflow\handoff.py check 60d5c387da94f12a32ec2b14734bedcc31c779a5
+{"task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137", "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。", "owner_required": false, "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。", "dependencies": ["latest_first_byte_custody_probe", "latest_third_reader_probe"], "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。", "cost": "零付费，仅纯逻辑合成", "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败", "blockers": [], "scope": "new_offline_diagnosis", "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md", "status": "HOLD", "missing": ["self", "cold", "platform_evidence"], "launch_verified": false, "execution_authorized": false, "platform_independence": "UNVERIFIED", "archive_status": "VERIFY_AT_CONSUMPTION"}
+exit 0
