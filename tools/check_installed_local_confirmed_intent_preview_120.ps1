@@ -1,9 +1,10 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[switch]$FirstCheck,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
 $ErrorActionPreference = 'Stop'
 $kitMode = [bool]$KitPath
 $mcpMode = [bool]$SdkHome
+if ($FirstCheck -and (!$kitMode -or $mcpMode)) { throw 'DF127_SCOPE' }
 if ($mcpMode -and !$kitMode) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$targetRef = if ($FirstCheck) { 'refs/heads/work/w14-real-first-check-witness-127' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -12,7 +13,8 @@ if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT 
     $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'DF120_HOST_GUARD' }
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
-$driver = Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_local_confirmed_intent_preview_120.py')
+$driverName = if ($FirstCheck) { 'check_df091_first_check_127.py' } else { 'check_installed_local_confirmed_intent_preview_120.py' }
+$driver = Get-Item -LiteralPath (Join-Path $PSScriptRoot $driverName)
 if ($PythonExe -notmatch '^[A-Za-z]:\\' -or [IO.Path]::GetFileName($PythonExe) -ine 'python.exe') { throw 'DF120_PYTHON' }
 $python = Get-Item -LiteralPath $PythonExe
 foreach ($item in @($driver,$python)) {
@@ -122,6 +124,9 @@ try {
         [IO.File]::Copy($bundle.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer.FullName,(Join-Path $inputs 'bundle_installer.py'),$false)
     }
+    if ($FirstCheck) {
+        [IO.File]::Copy((Join-Path $PSScriptRoot 'df091_first_check.py'),(Join-Path $inputs 'df091_first_check.py'),$false)
+    }
     if ($mcpMode) {
         $sdk = Get-Item -LiteralPath $SdkHome
         if (!$sdk.PSIsContainer -or ($sdk.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF126_SDK_PATH' }
@@ -162,6 +167,10 @@ try {
                   '--scratch',$scratch,
                   '--checkout-probe',(Join-Path $repository 'preview\launch.py'))
     if ($mcpMode) { $launchArgs += @('--sdk-home',(Join-Path $inputs 'sdk')) }
+    if ($FirstCheck) {
+        $launchArgs = @('-I','-B','-S',$candidateDriver,(Join-Path $inputs 'kit.zip'),
+                       (Join-Path $repository 'preview\launch.py'))
+    }
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
     if ((($launchArgs | ForEach-Object {$_.Length+3}) | Measure-Object -Sum).Sum + $python.FullName.Length -gt 950) {
         throw 'DF120_SHORT_COMMAND'
@@ -181,6 +190,12 @@ try {
     }
     if ($proc.ExitCode -ne 0 -or $err -or !$out -or $out.Length -gt 4096) { throw 'DF120_ORDINARY_EXIT' }
     $row=ConvertFrom-Json -InputObject $out -AsHashtable
+    if ($FirstCheck) {
+        if ($row.status -cne 'DF127_FIRST_CHECK_PASS' -or $row.outer_sha256 -cne $OuterSha256 -or
+            $row.redacted -ne $true -or $row.checkout_inaccessible -ne $true -or $row.exact_new_fixture_removed -ne $true) {
+            throw 'DF127_WITNESS_PAYLOAD'
+        }
+    } else {
     if ($row.status -cne 'DF120_INSTALLED_LOCAL_VERIFY_RESULT_PASS' -or $row.source_free -ne $true -or
         $row.exact_opt_in_confirmed_intent -ne $true -or $row.opt_in_path_and_wrong_binding_refused -ne $true -or
         $row.exact_minimal_current_preview -ne $true -or $row.preview_stale_mixed_binding_refused -ne $true -or
@@ -190,6 +205,7 @@ try {
     if ($kitMode -and ($row.verified_kit_before_install -ne $true -or $row.kit_members -ne 4 -or
         $row.outer_sha256 -cne $OuterSha256)) { throw 'DF121_KIT_CONSUMER_RESULT' }
     if ($mcpMode -and $row.local_mcp_stdio_witness -ne $true) { throw 'DF126_WITNESS_PAYLOAD' }
+    }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {
@@ -257,4 +273,4 @@ try {
 }
 if (!$cleanupOk) { throw 'DF120_CLEANUP_HOLD' }
 if (!$passed) { throw ('DF120_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
-Write-Output "DF120_NATIVE_WINDOWS $report"
+if ($FirstCheck) { Write-Output "DF127_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }

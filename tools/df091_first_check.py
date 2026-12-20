@@ -43,6 +43,13 @@ def sha(data):
 
 
 def unpack(kit):
+    need(kit.is_absolute() and re.fullmatch("[A-Za-z]:", kit.drive)
+         and ctypes.windll.kernel32.GetDriveTypeW(str(kit.anchor)) == 3,
+         "ZIP_NOT_ON_A_FIXED_LOCAL_DRIVE")
+    for node in reversed(kit.parents):
+        seen = node.lstat()
+        need(stat.S_ISDIR(seen.st_mode) and not getattr(seen, "st_file_attributes", 0) & REPARSE,
+             "ZIP_ANCESTRY_NOT_ORDINARY")
     st = kit.lstat()
     need(stat.S_ISREG(st.st_mode) and not getattr(st, "st_file_attributes", 0) & REPARSE,
          "ZIP_NOT_A_REGULAR_LOCAL_FILE")

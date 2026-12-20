@@ -1,0 +1,69 @@
+name: Ordinary Windows first-check helper (127)
+on:
+  push:
+    branches: [work/w14-real-first-check-witness-127]
+permissions: {}
+env:
+  DF_HELPER_PARENT: aa167404f54311b88e20ef6d412aa6d1584ddab0
+  DF_KIT_SOURCE: f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95
+  DF_OUTER: 9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e
+  DF_PRODUCT: f093d91864749e90d5b3dc18db8f66a81e12070f
+  DF_INNER: c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982
+  DF_INSTALLER: 6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba
+  DF_LABEL: distillflow-personal-cloud@0.91.0
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Read exact scoped candidate and parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w14-real-first-check-witness-127
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DF_HELPER_PARENT"
+          git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
+          git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git merge-base --is-ancestor 532b6ab9e35512279f25d807ca8c55cce16fa4cf "$DF_PRODUCT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Run fixed-kit stage-one helper as an ordinary Windows user
+        id: kit
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP ('DF121-' + [Guid]::NewGuid().ToString('N'))
+          $null = New-Item -Path $stage -ItemType Directory
+          try {
+            $kit = Join-Path $stage 'candidate-kit.zip'
+            $env:PYTHONPATH = $null
+            $env:PYTHONHOME = $null
+            $env:PYTHONSAFEPATH = $null
+            if (!$env:pythonLocation) { throw 'DF121_SETUP_PYTHON' }
+            $py = (Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+            $probe = & $py -I -B -S -c 'import struct,sys; assert sys.version_info[:3] == (3, 11, 9) and struct.calcsize("P") == 8; print(sys.executable)'
+            if ($LASTEXITCODE -ne 0 -or @($probe).Count -ne 1 -or $probe -ine $py) { throw 'DF121_SETUP_PYTHON' }
+            $raw = & $py -B -S tools/build_personal_cloud_install_kit.py --output $kit --candidate-commit $env:DF_PRODUCT --kit-source-commit $env:DF_KIT_SOURCE
+            if ($LASTEXITCODE -ne 0) { throw 'DF121_BUILD' }
+            $p = $raw | ConvertFrom-Json -AsHashtable
+            $outer = (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($p.status -cne 'PACKED_OFFLINE_INSTALL_KIT' -or $p.candidate_commit -cne $env:DF_PRODUCT -or
+                $p.kit_source_commit -cne $env:DF_KIT_SOURCE -or $p.package_label -cne $env:DF_LABEL -or
+                $p.inner_sha256 -cne $env:DF_INNER -or $p.installer_sha256 -cne $env:DF_INSTALLER -or
+                $p.outer_sha256 -cne $outer -or $outer -cne $env:DF_OUTER -or $p.bytes -ne (Get-Item -LiteralPath $kit).Length) { throw 'DF121_PINS' }
+            ./tools/check_installed_local_confirmed_intent_preview_120.ps1 -FirstCheck -PythonExe $py -KitPath $kit -OuterSha256 $outer -ExpectedBundleSha256 $env:DF_INNER -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel $env:DF_LABEL
+
+
+          } finally {
+            Remove-Item -LiteralPath $stage -Recurse -Force
+          }
