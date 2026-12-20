@@ -2676,5 +2676,23 @@
     "observed": "Reviewed fixed 130 receipt and supported exact-version private delivery path; target computer execution and transfer not verified.",
     "trigger": "Owner explicitly confirms the original Windows is ready before machine access; continue authorized preparation independently meanwhile.",
     "formal_acceptance_delta": 0
+  },
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+    "status": "C_REVIEWED_CANDIDATES_IN_PREPARATION_NO_RUN_YET",
+    "execution_prompt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/prompt-review.json",
+    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+    "unchanged_parallel_132": true,
+    "formal_acceptance_delta": 0
+  },
+  "next_reviewed_action": {
+    "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+    "status": "C_REVIEWED_CANDIDATES_IN_PREPARATION_NO_RUN_YET",
+    "execution_prompt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/prompt-review.json",
+    "product_base": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+    "unchanged_parallel_132": true,
+    "formal_acceptance_delta": 0
   }
 }

@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+  "status": "C_INDEPENDENT_REVISION_UNDER_EXISTING_SCOPE",
+  "basis": "af423e52af347fefb8c5f7e1c0caf1e9685c7b88",
+  "source_tasks": [
+    "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
+    "DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131"
+  ],
+  "changes": [
+    "Pinned actual released host protocol and split outer/inner package identity; required preflight enforcement against no-auth background egress.",
+    "Require evidence persisted before candidate exit and separate application result, complete original and terminal state. Do not promote component transport to independent production custody."
+  ],
+  "unverified": [
+    "Candidates not run.",
+    "Exact host under effective outbound denial and separate Windows observer identity not yet observed in new trial."
+  ],
+  "formal_acceptance_delta": 0
+}
