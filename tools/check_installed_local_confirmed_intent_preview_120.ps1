@@ -1,11 +1,12 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
 $ErrorActionPreference = 'Stop'
 $kitMode = [bool]$KitPath
 $mcpMode = [bool]$SdkHome
 $hostMode = [bool]$HostSchema
+if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$targetRef = if ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -201,6 +202,7 @@ try {
         $row.outer_sha256 -cne $OuterSha256)) { throw 'DF121_KIT_CONSUMER_RESULT' }
     if ($mcpMode -and $row.local_mcp_stdio_witness -ne $true) { throw 'DF126_WITNESS_PAYLOAD' }
     if ($hostMode -and $row.mcpb_host_launch_contract -ne $true) { throw 'DF128_HOST_CONTRACT' }
+    if ($HostConfigWitness -and $row.mcpb_operator_config_witness -ne $true) { throw 'DF129_HOST_CONFIG' }
     $report=ConvertTo-Json -InputObject $row -Compress
     $passed=$true
 } catch {

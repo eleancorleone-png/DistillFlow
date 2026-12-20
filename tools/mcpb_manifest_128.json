@@ -18,7 +18,9 @@
         "-S",
         "${__dirname}/server/launch.py"
       ],
-      "env": {}
+      "env": {
+        "DF_LOCAL_SELECTION_SHA256": "${user_config.selection_sha256}"
+      }
     }
   },
   "compatibility": {
@@ -34,5 +36,13 @@
       "name": "local_confirmed_intent_preview",
       "description": "Read a locally preselected, exactly bound preview."
     }
-  ]
+  ],
+  "user_config": {
+    "selection_sha256": {
+      "type": "string",
+      "title": "Operator-approved selection SHA-256",
+      "description": "Use the exact locally approved descriptor digest. It does not grant project access.",
+      "required": true
+    }
+  }
 }

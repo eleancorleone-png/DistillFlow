@@ -787,12 +787,12 @@ def windows_exercise(a,launcher,work):
         PHASE="LOCAL_MCP_STDIO_INSTALLED_WITNESS"
         import importlib.util
         bridge_file = a.sdk_home.parent / ("local_mcpb_host_preview_128.py"
-                        if os.environ.get("GITHUB_REF") == _128_REF else "local_mcp_preview_126.py")
+                        if os.environ.get("GITHUB_REF") in (_128_REF,_129_REF) else "local_mcp_preview_126.py")
         spec = importlib.util.spec_from_file_location("_df_mcp126",bridge_file)
         bridge = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(bridge)
         try:
-            if os.environ.get("GITHUB_REF") == _128_REF:
+            if os.environ.get("GITHUB_REF") in (_128_REF,_129_REF):
                 bridge.exercise(a.sdk_home,launcher,second,second_id,cwd,typed.stdout,second_prior,binding,
                                 make_private=lambda p: private(p,sid))
             else:
@@ -803,7 +803,8 @@ def windows_exercise(a,launcher,work):
                        "DF128_CLIENT_SDK","DF128_CLIENT_SESSION","DF128_CLIENT_INIT","DF128_CLIENT_LIST",
                        "DF128_CALL_OTHER_BINDING","DF128_CALL_STALE_BINDING","DF128_CALL_OTHER_SELECTOR",
                        "DF128_CALL_CURRENT","DF128_CI_ENV","DF128_SCHEMA_PIN","DF128_PRIVATE_STAGE",
-                       "DF128_MANIFEST_RESOLVE","DF128_MANIFEST_NEGATIVES","DF128_DESCRIPTOR","DF128_CLEANUP")
+                       "DF128_MANIFEST_RESOLVE","DF128_MANIFEST_NEGATIVES","DF128_DESCRIPTOR","DF128_CLEANUP",
+                       "DF129_CONFIG_NEGATIVES","DF129_WRONG_PIN_HOST","DF129_CONFIG_RESOLUTION")
             raise Hold(code if code in allowed else "MCP_STDIO_WITNESS_FAILED") from None
     for denied in ([*preview_args(second,second_id,second_prior),*opt],
                    [*preview_args(personal,identity,binding),*opt],
@@ -840,7 +841,8 @@ def windows_exercise(a,launcher,work):
             "one_local_result_kept_after_live_confirmation":True,"full_result_and_drafts_read_after_inputs_gone":True,
             "exact_minimal_current_preview":True,"preview_stale_mixed_binding_refused":True,
             "local_mcp_stdio_witness":a.sdk_home is not None,
-            "mcpb_host_launch_contract":a.sdk_home is not None and os.environ.get("GITHUB_REF") == _128_REF,
+            "mcpb_operator_config_witness":a.sdk_home is not None and os.environ.get("GITHUB_REF") == _129_REF,
+            "mcpb_host_launch_contract":a.sdk_home is not None and os.environ.get("GITHUB_REF") in (_128_REF,_129_REF),
             "exact_opt_in_confirmed_intent":True,"opt_in_path_and_wrong_binding_refused":True,
             "no_reevaluation_python_paths_audited":True,"legacy_082_and_063_refused":True,
             "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied":True,"formal_acceptance":False,
@@ -851,6 +853,7 @@ _KIT_PRODUCT = "f093d91864749e90d5b3dc18db8f66a81e12070f"
 _KIT_INNER = "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982"
 _KIT_INSTALLER = "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
 _KIT_REF = "refs/heads/work/w14-fixed-offline-delivery-kit-121"
+_129_REF = "refs/heads/work/w09-host-selection-config-witness-129"
 _128_REF = "refs/heads/work/w09-local-host-launch-contract-128"
 _126_REF = "refs/heads/work/w09-local-mcp-preview-witness-126"
 _126_KIT_SOURCE = "f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95"
@@ -867,7 +870,7 @@ def kit_inputs(a):
          and a.candidate_commit == _KIT_PRODUCT and a.installer is None and a.bundle is None,
          "KIT_EXACT_INPUTS")
     need(0 < plain(a.kit).st_size <= 34 * 1024 * 1024,"KIT_BOUND")
-    regression126 = os.environ.get("GITHUB_REF") in (_126_REF,_128_REF)
+    regression126 = os.environ.get("GITHUB_REF") in (_126_REF,_128_REF,_129_REF)
     need(not regression126 or a.outer_sha256 == _126_OUTER,"MCP_FIXED_121_KIT")
     raw = a.kit.read_bytes()
     need(0 < len(raw) <= 34 * 1024 * 1024 and sha(raw) == a.outer_sha256,"KIT_OUTER_PIN")
@@ -908,7 +911,7 @@ def kit_inputs(a):
 def exercise(a):
     global PHASE
     PHASE = "HOST_SCOPE"
-    regression126 = os.environ.get("GITHUB_REF") in (_126_REF,_128_REF)
+    regression126 = os.environ.get("GITHUB_REF") in (_126_REF,_128_REF,_129_REF)
     need((a.sdk_home is not None) == (regression126 and os.name == "nt"),"MCP_TEST_SCOPE")
     need(os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
@@ -917,7 +920,7 @@ def exercise(a):
          ((a.kit is None and a.outer_sha256 is None
            and os.environ.get("GITHUB_REF") == "refs/heads/work/w09-installed-local-confirmed-intent-preview-120"
            and os.environ.get("GITHUB_SHA") == a.candidate_commit)
-          or (a.kit is not None and os.environ.get("GITHUB_REF") in (_KIT_REF,_126_REF,_128_REF)
+          or (a.kit is not None and os.environ.get("GITHUB_REF") in (_KIT_REF,_126_REF,_128_REF,_129_REF)
               and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")))), "HOST_SCOPE")
     need(all(re.fullmatch(r"[0-9a-f]{64}", x) for x in (a.sha256,a.installer_sha256)) and
          re.fullmatch(r"[0-9a-f]{40}", a.candidate_commit) and

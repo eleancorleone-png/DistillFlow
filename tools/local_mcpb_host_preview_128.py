@@ -12,6 +12,7 @@ import re
 from secrets import token_hex
 import shutil
 import stat
+import subprocess
 import tempfile
 import sys
 import uuid
@@ -20,7 +21,7 @@ PRODUCT = "f093d91864749e90d5b3dc18db8f66a81e12070f"
 NATIVE_LAUNCH_SHA = "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e"
 MCPB_SCHEMA_SHA = "068557824c651d6d49b86ad132adeafe62ca788d918b3e1e2b224bf0f91320fd"
 TOOL = "local_confirmed_intent_preview"
-REF = "refs/heads/work/w09-local-host-launch-contract-128"
+REF = "refs/heads/work/w09-host-selection-config-witness-129"
 SELECTOR = re.compile("[0-9a-f]{32}")
 PIN = re.compile("[0-9a-f]{64}")
 
@@ -114,7 +115,7 @@ def launch():
         asyncio.run(component.serve(selection))
 
 
-def resolve_manifest(package, manifest, schema, platform):
+def resolve_manifest(package, manifest, schema, platform, operator_config):
     # This resolver supports only the exact tested MCPB subset, not arbitrary
     # host configuration, expansion, commands or user-controlled executable.
     import jsonschema
@@ -125,22 +126,31 @@ def resolve_manifest(package, manifest, schema, platform):
     require(platform == "win32" and manifest.get("manifest_version") == "0.4"
             and manifest.get("compatibility",{}).get("platforms") == ["win32"]
             and manifest.get("compatibility",{}).get("runtimes") == {"python":">=3.11.0 <4"}
-            and not manifest.get("user_config") and manifest["tools"][0]["name"] == TOOL
+            and manifest.get("user_config") == {"selection_sha256":{"type":"string",
+                "title":"Operator-approved selection SHA-256","description":"Use the exact locally approved descriptor digest. It does not grant project access.","required":True}}
+            and manifest["tools"][0]["name"] == TOOL
             and len(manifest["tools"]) == 1)
     server = manifest["server"]
     require(server == {"type":"python","entry_point":"server/launch.py",
                        "mcp_config":{"command":"python",
-                                     "args":["-I","-B","-S","${__dirname}/server/launch.py"],"env":{}}})
+                                     "args":["-I","-B","-S","${__dirname}/server/launch.py"],
+                                     "env":{"DF_LOCAL_SELECTION_SHA256":"${user_config.selection_sha256}"}}})
+    require(type(operator_config) is dict and operator_config.keys() == {"selection_sha256"}
+            and type(operator_config["selection_sha256"]) is str
+            and PIN.fullmatch(operator_config["selection_sha256"]))
+    # Exact placeholder is the sole user-config substitution in this supported subset.
+    environment = {key: operator_config["selection_sha256"]
+                   for key in server["mcp_config"]["env"]}
     entry = safe_path(package / server["entry_point"],file=True)
-    return str(safe_path(sys.executable,file=True)),["-I","-B","-S",str(entry)]
+    return str(safe_path(sys.executable,file=True)),["-I","-B","-S",str(entry)],environment
 
 
-async def transport(command, argv, pin, selector, active, expected, stale, wrong_binding, cwd):
+async def transport(command, argv, environment, selector, active, expected, stale, wrong_binding, cwd):
     with stage("DF128_CLIENT_SDK"):
         from mcp import ClientSession, StdioServerParameters, types
         from mcp.client.stdio import stdio_client
         params = StdioServerParameters(command=command,args=argv,cwd=cwd,
-            env={"DF_LOCAL_SELECTION_SHA256":pin},encoding="utf-8")
+            env=environment,encoding="utf-8")
     other = ("0" if selector[0] != "0" else "1") + selector[1:]
     cases = [("DF128_CALL_OTHER_BINDING",selector,wrong_binding,None),
              ("DF128_CALL_STALE_BINDING",selector,stale,None),
@@ -199,22 +209,6 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
             (package/"manifest.json").write_bytes((files/"mcpb_manifest_128.json").read_bytes())
         with stage("DF128_MANIFEST_RESOLVE"):
             manifest = json.loads((package/"manifest.json").read_bytes())
-            command, argv = resolve_manifest(package,manifest,schema,sys.platform)
-        with stage("DF128_MANIFEST_NEGATIVES"):
-            import copy
-            wrong = copy.deepcopy(manifest)
-            wrong["server"]["mcp_config"]["args"][-1] = "${user_config.unqualified}/launch.py"
-            traversal = copy.deepcopy(manifest)
-            traversal["server"]["mcp_config"]["args"][-1] = "${__dirname}/../launch.py"
-            bad_schema = copy.deepcopy(manifest)
-            bad_schema["server"]["mcp_config"]["args"] = 1
-            for arg,pf in ((wrong,"win32"),(traversal,"win32"),(bad_schema,"win32"),(manifest,"linux")):
-                try:
-                    resolve_manifest(package,arg,schema,pf)
-                except ValueError:
-                    pass
-                else:
-                    raise ValueError("UNQUALIFIED_HOST_CONFIG")
         with stage("DF128_DESCRIPTOR"):
             active = json.loads(expected)["binding_sha256"]
             require(len({active,stale,foreign})==3)
@@ -233,7 +227,57 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
             else:
                 raise ValueError("UNPINNED_SELECTION")
             selected(package,pin)
-        asyncio.run(transport(command,argv,pin,selector,active,expected,stale,foreign,cwd))
+        prior = os.environ.get("DF_LOCAL_SELECTION_SHA256")
+        os.environ["DF_LOCAL_SELECTION_SHA256"] = pin
+        try:
+            with stage("DF129_CONFIG_NEGATIVES"):
+                # A known valid ambient value cannot repair any absent or malformed setting.
+                import copy
+                wrong = copy.deepcopy(manifest)
+                wrong["server"]["mcp_config"]["args"][-1] = "${user_config.unqualified}/launch.py"
+                traversal = copy.deepcopy(manifest)
+                traversal["server"]["mcp_config"]["args"][-1] = "${__dirname}/../launch.py"
+                bad_schema = copy.deepcopy(manifest)
+                bad_schema["server"]["mcp_config"]["args"] = 1
+                extra_env = copy.deepcopy(manifest)
+                extra_env["server"]["mcp_config"]["env"]["OTHER"] = "${user_config.selection_sha256}"
+                negatives = [(manifest,"win32",config) for config in ({},{"selection_sha256":7},
+                    {"selection_sha256":"X"*64},{"selection_sha256":pin,"project_path":"not allowed"})]
+                negatives += [(bad,pf,{"selection_sha256":pin}) for bad,pf in
+                              ((wrong,"win32"),(traversal,"win32"),(bad_schema,"win32"),
+                               (extra_env,"win32"),(manifest,"linux"))]
+                for illegitimate,pf,config in negatives:
+                    try:
+                        resolve_manifest(package,illegitimate,schema,pf,config)
+                    except ValueError:
+                        pass
+                    else:
+                        raise ValueError("UNQUALIFIED_HOST_CONFIG")
+            with stage("DF129_WRONG_PIN_HOST"):
+                wrong_pin = ("0" if pin[0]!="0" else "1")+pin[1:]
+                wrong_command,wrong_args,wrong_environment = resolve_manifest(
+                    package,manifest,schema,sys.platform,{"selection_sha256":wrong_pin})
+                os_env = {k: os.environ[k] for k in ("SystemRoot","WINDIR","SystemDrive","USERPROFILE",
+                    "LOCALAPPDATA","APPDATA","TEMP","TMP") if k in os.environ}
+                refused = subprocess.run([wrong_command,*wrong_args],shell=False,cwd=cwd,
+                    env={**os_env,**wrong_environment},stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
+                require(refused.returncode==2 and not refused.stdout
+                        and refused.stderr.strip()==b"DF128_SERVER_DESCRIPTOR"
+                        and wrong_environment=={"DF_LOCAL_SELECTION_SHA256":wrong_pin})
+            # Keep an intentionally wrong ambient value even during the successful SDK session.
+            # Only the resolver's explicit setting may supply the approved value.
+            os.environ["DF_LOCAL_SELECTION_SHA256"] = wrong_pin
+            with stage("DF129_CONFIG_RESOLUTION"):
+                command,argv,environment = resolve_manifest(
+                    package,manifest,schema,sys.platform,{"selection_sha256":pin})
+                require(environment=={"DF_LOCAL_SELECTION_SHA256":pin})
+            asyncio.run(transport(command,argv,environment,selector,active,expected,stale,foreign,cwd))
+        finally:
+            if prior is None:
+                os.environ.pop("DF_LOCAL_SELECTION_SHA256",None)
+            else:
+                os.environ["DF_LOCAL_SELECTION_SHA256"] = prior
     finally:
         with stage("DF128_CLEANUP"):
             shutil.rmtree(package)
