@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
-    "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
-    "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
-    "receipt_sha256": "3cf3d18bee261890ce0db2baedc4438c9e3f7be3fe832f4c8a7504f790be8cd0",
-    "checkpoint_sha256": "3b84fae061c33605bc98fd30cef172ebf0dba6afa0186597bb6d6371b0db412f",
+    "task_id": "DF6-W11-ACL-DESCRIPTOR-FIXTURE-138",
+    "status": "FIXTURE_SEMANTIC_MATCH_LITERAL_DIFFERS",
+    "receipt": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/README.md",
+    "receipt_sha256": "d8276349bfcccfab90d6bc96c6d87bbb01cdb98b22cc87277b43efd631d5ddc6",
+    "checkpoint_sha256": "a22beda3ba8617eccb2d1a8983295b1a9c915450e50fc19aef4f998913e58163",
     "formal_acceptance_delta": 0,
-    "run": 50600177141,
-    "job": 156133102986,
-    "source": "8b84167881e0c66048d531e869f5adac6a3c1eff",
+    "run": 50605759798,
+    "job": 156150589929,
+    "source": "445496d1c06cf27f493a8b67951013bcd417a180",
     "phase": "fixture_provision"
   },
   "authority_record": {
@@ -922,7 +922,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-20T16:38:20+08:00",
+    "as_of": "2026-12-20T17:12:29+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -936,12 +936,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
-      "result": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
-      "next_task": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+      "receipt": "checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/integration-receipt.json",
+      "result": "FIXTURE_SEMANTIC_MATCH_LITERAL_DIFFERS",
+      "next_task": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
       "next_status": "HOLD",
       "formal_acceptance": "UNCHANGED",
-      "source": "3e097d813c55f562711b863b431b38e93a796027"
+      "source": "45d4c418a34d36920f3af475c0986631e4411da3"
     }
   },
   "previous_current_task_r38": {
@@ -3567,24 +3567,22 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
-    "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+    "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+    "goal": "Implement and independently test a narrowly bounded Windows ACL comparison for the observed AI-only descriptor difference, retaining the original fail-closed production guard until actual compatibility and safety are proved.",
     "owner_required": false,
-    "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
+    "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff.",
     "dependencies": [
-      "latest_first_byte_custody_probe",
-      "latest_third_reader_probe"
+      "latest_third_reader_probe",
+      "current_task"
     ],
-    "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
-    "cost": "零付费，仅纯逻辑合成",
-    "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+    "value": "Removes the proven fixture-level false difference without letting a role acquire unearned access.",
+    "cost": "No paid calls; pure deterministic tests and existing scoped Windows CI if needed",
+    "validation": "Exact positive; AI only 0 to 1 with all pinned observations; explicit negatives; no role actions or current gate replacement",
     "blockers": [],
-    "scope": "new_offline_diagnosis",
-    "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md",
+    "scope": "bounded_readonly_comparator",
+    "prompt": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-prompt.md",
     "status": "HOLD",
     "missing": [
-      "self",
-      "cold",
       "platform_evidence"
     ],
     "launch_verified": false,
@@ -3628,71 +3626,64 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "3e097d813c55f562711b863b431b38e93a796027",
-    "decision": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/decision.json",
-    "updated_at": "2026-12-20T16:38:20+08:00",
+    "ref": "45d4c418a34d36920f3af475c0986631e4411da3",
+    "decision": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/decision.json",
+    "updated_at": "2026-12-20T17:12:29+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/decision.json": "0aaca2f6720ef70bd3c00667c7cc065f3bfcdd75e888e635f22c7245e0bf06f6",
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/actions-excerpts.json": "3124ba8475de67351973deb518959dcb83bbacb321f30d596bf77ab994b508d8",
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/retrospective.md": "ee7a411b3febc46e7fbb1242b647604d0a8cc00fa4ebf83df22637d74066f1a1",
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/draft.md": "229ec84456408b3ae469466f82ebdfadd0381456c2a9211f7ef43a42ae7bdc8e",
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/prompt-review.md": "726b27b1b0721ccda69a9f530e551ce1d7f4552fe1a7f0b9fd7bcebed7e610e7",
-      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md": "b2cd6c275a2b407ec866e2cb83f0b055018164533fd14f1c32203cc64656a3d0"
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/decision.json": "2d1fb12172d219bcb422c9a130d1c36f928477e57280a3a388d423471fe8736b",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/actions-excerpts.json": "3527eb867d5edc3d5f4c7e40e0a62e40e6c3d9984bdacc9d4e0ed8299e258959",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/self-evaluation.md": "6a0f462d91060f96ee31f312fe1d3e03f856b737ec9002ea68c14eade79b8494",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/independent-work-evaluation.md": "2d0e92247019225dc8997d7121624b0e355409681ac5b231fd3216179b5e06da",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-draft.md": "458fe4af2282537d9cc9b039fe9c6e68c6d770f8971cedd2824db2981766b987",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/prompt-review.md": "af7b9c50d96355674f5d14e6a88f72b7fff79d533cfe75ecff11fad2106d3b0f",
+      ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-prompt.md": "930ca37cd1c0275778285ceffeea454c4e9aea2f74f5999dbe767348677482fa"
     },
-    "work_branch": "work/w11-sealed-third-reader-137",
-    "work_head": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
-    "follow_up": {
-      "source": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
-      "run": 50600630735,
-      "job": 156134515719,
-      "status": "DF137_NATIVE_OR_PROVISION_HOLD",
-      "phase": "role_provision",
-      "acl_shape": "NOT_OBSERVED",
-      "cleanup": "PASS"
-    },
+    "work_branch": "work/w11-sealed-third-reader-137-fixture-recheck",
+    "work_head": "445496d1c06cf27f493a8b67951013bcd417a180",
+    "follow_up": null,
     "reviews": {
-      "executor": "Dot",
-      "self": null,
-      "cold": null,
-      "retrospective": {
-        "seat": "retrospective",
-        "file": "retrospective.md"
+      "executor": "dot",
+      "self": {
+        "seat": "dot",
+        "file": "self-evaluation.md"
+      },
+      "cold": {
+        "seat": "closure-live-evidence-evaluator",
+        "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "retrospective",
-        "file": "draft.md"
+        "seat": "closure-live-evidence-evaluator",
+        "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "prompt_review",
+        "seat": "closure-next-prompt-reviewer",
         "file": "prompt-review.md"
       },
       "final": {
-        "seat": "prompt_review",
+        "seat": "closure-next-prompt-reviewer",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "UNKNOWN — 当轮两份原评不可比，回顾与原回执的范围一致。"
+      "disagreement": "A dimensions numbered against original criteria. Self grades integration 8 from coordination evidence; reviewer marks it UNVERIFIED from scoped evidence. Self grade 8 for efficiency and 8 for implementation quality; reviewer gave 9 on both. Keep separate."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
-    "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+    "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+    "goal": "Implement and independently test a narrowly bounded Windows ACL comparison for the observed AI-only descriptor difference, retaining the original fail-closed production guard until actual compatibility and safety are proved.",
     "owner_required": false,
-    "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
+    "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff.",
     "dependencies": [
-      "latest_first_byte_custody_probe",
-      "latest_third_reader_probe"
+      "latest_third_reader_probe",
+      "current_task"
     ],
-    "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
-    "cost": "零付费，仅纯逻辑合成",
-    "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+    "value": "Removes the proven fixture-level false difference without letting a role acquire unearned access.",
+    "cost": "No paid calls; pure deterministic tests and existing scoped Windows CI if needed",
+    "validation": "Exact positive; AI only 0 to 1 with all pinned observations; explicit negatives; no role actions or current gate replacement",
     "blockers": [],
-    "scope": "new_offline_diagnosis",
-    "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md",
+    "scope": "bounded_readonly_comparator",
+    "prompt": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/next-execution-prompt.md",
     "status": "HOLD",
     "missing": [
-      "self",
-      "cold",
       "platform_evidence"
     ],
     "launch_verified": false,
