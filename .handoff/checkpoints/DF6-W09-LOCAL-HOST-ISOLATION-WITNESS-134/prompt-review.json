@@ -1,0 +1,14 @@
+{
+  "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+  "status": "C_INDEPENDENT_REVISED_PROBE_ONLY",
+  "base": "0258061a86f518cc362062f2959e055c9dafd7a0",
+  "claims": [
+    "Only a synthetic isolation probe; host application cannot launch in this stage.",
+    "Job notifications and loopback denial cannot substitute for whole tree/broker evidence; explicit private profile directories in future real-host diagnostic."
+  ],
+  "unverified": [
+    "No existing qualified worker established.",
+    "AppContainer capabilities and supported runner access not verified yet."
+  ],
+  "formal_acceptance_delta": 0
+}

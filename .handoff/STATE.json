@@ -3517,5 +3517,19 @@
     "checkpoint": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/README.md",
     "receipt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json",
     "formal_acceptance_delta": 0
+  },
+  "active_cloud_product_engineering": {
+    "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+    "status": "C_REVIEWED_PREPARATION_NO_RUN",
+    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
+    "formal_acceptance_delta": 0
+  },
+  "next_reviewed_action": {
+    "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+    "status": "C_REVIEWED_PREPARATION_NO_RUN",
+    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
+    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
+    "formal_acceptance_delta": 0
   }
 }
