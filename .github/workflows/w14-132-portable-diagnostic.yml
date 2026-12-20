@@ -28,7 +28,7 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "239f148b12733370f55a3c7d33349a5740ed68e6"
+          test "$(git rev-parse HEAD^)" = "731de45244f1ef928308f5165479fec7464b3a92"
           git merge-base --is-ancestor "$DF_HELPER_PARENT" HEAD
           git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
           git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
@@ -84,7 +84,7 @@ jobs:
                   warning=next((x.split("DeprecationWarning: ",1)[1] for x in err.splitlines() if "DeprecationWarning: " in x and "is_reserved" in x),"")
                   print("DF132_DIAG "+json.dumps(dict(runtime=sys.version.split()[0],rc=row.returncode,stdout_status=field(row.stdout,"status"),stderr_reason=next((v for v in (field(x,"reason") for x in row.stderr.splitlines()) if v!="NONE"),"NONE"),stderr_bytes=len(row.stderr),warning_class="DeprecationWarning" if warning else "NONE",warning_message=warning if re.fullmatch(r"[a-zA-Z0-9_'(). :\-/]{0,180}",warning) else "REDACTED"),separators=(",",":")),file=sys.stderr,flush=True)
                   if row.returncode == 2:
-                      tracer="import sys,json,runpy,os\ndef observe(frame,event,arg):\n    if event==\"call\" and frame.f_code.co_name==\"_check_installed\" and not frame.f_locals.get(\"ok\"):\n        prev=frame.f_back\n        print(\"DF132_TRACE \"+json.dumps(dict(fn=prev.f_code.co_name,line=prev.f_lineno,reason=frame.f_locals.get(\"reason\")),separators=(\",\",\":\")),file=sys.stderr,flush=True)\n    if event==\"exception\" and frame.f_code.co_name in (\"directory\",\"read\",\"absolute_parent\") and isinstance(arg[1],OSError):\n        val=arg[1]\n        print(\"DF132_TRACE \"+json.dumps(dict(fn=frame.f_code.co_name,line=frame.f_lineno,error=type(val).__name__,winerror=getattr(val,\"winerror\",None),errno=val.errno),separators=(\",\",\":\")),file=sys.stderr,flush=True)\n    return observe\nsys.argv=sys.argv[1:]\nsys.settrace(observe)\nrunpy.run_path(sys.argv[0],run_name=\"__main__\")"
+                      tracer="import sys,json,runpy,os\ndef observe(frame,event,arg):\n    if event==\"call\" and frame.f_code.co_name==\"_check_installed\" and not frame.f_locals.get(\"ok\"):\n        prev=frame.f_back\n        print(\"DF132_TRACE \"+json.dumps(dict(fn=prev.f_code.co_name,line=prev.f_lineno,reason=frame.f_locals.get(\"reason\"),different=[field for field in (\"st_dev\",\"st_ino\",\"st_mode\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\",\"st_birthtime_ns\",\"st_file_attributes\") if \"before\" in prev.f_locals and \"opened\" in prev.f_locals and getattr(prev.f_locals[\"before\"],field,None)!=getattr(prev.f_locals[\"opened\"],field,None)]),separators=(\",\",\":\")),file=sys.stderr,flush=True)\n    if event==\"exception\" and frame.f_code.co_name in (\"directory\",\"read\",\"absolute_parent\") and isinstance(arg[1],OSError):\n        val=arg[1]\n        print(\"DF132_TRACE \"+json.dumps(dict(fn=frame.f_code.co_name,line=frame.f_lineno,error=type(val).__name__,winerror=getattr(val,\"winerror\",None),errno=val.errno),separators=(\",\",\":\")),file=sys.stderr,flush=True)\n    return observe\nsys.argv=sys.argv[1:]\nsys.settrace(observe)\nrunpy.run_path(sys.argv[0],run_name=\"__main__\")"
                       shadow=run(list(args[:4])+["-c",tracer]+list(args[4:]),*pos,**kw)
                       for line in shadow.stderr.decode("utf-8","replace").splitlines():
                           if line.startswith("DF132_TRACE ") and len(line)<=260:
@@ -128,16 +128,7 @@ jobs:
                 & ./tools/check_df132_diagnostic.ps1 -FirstCheck -PythonExe $item.Path -KitPath $k -OuterSha256 $outer -ExpectedBundleSha256 $env:DF_INNER -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel $env:DF_LABEL
                 Write-Output "DF132_ARM_END $($item.Label) PASS"
               } catch {
-                if ($_.Exception.Message -match '^DF120_(?:HOLD[:A-Za-z0-9_=]+|CLEANUP_HOLD)) { Write-Output "DF132_ARM_END $($item.Label) $($_.Exception.Message)" }
-                else { Write-Output "DF132_ARM_END $($item.Label) HOLD_NONCANONICAL" }
-              }
-            }
-          } finally {
-            $resolved=(Resolve-Path -LiteralPath $stage).Path
-            if($resolved -ne $stage -or (Split-Path -Parent $resolved) -ne $env:RUNNER_TEMP -or (Split-Path -Leaf $resolved) -notmatch '^DF132-[0-9a-f]{32}$'){throw 'DF132_CLEANUP_SCOPE'}
-            Remove-Item -LiteralPath $resolved -Recurse -Force
-          }
-) { Write-Output "DF132_ARM_END $($item.Label) $($_.Exception.Message)" }
+                if ($_.Exception.Message -match '^DF120_(?:HOLD|CLEANUP_HOLD)[:A-Za-z0-9_=]+$') { Write-Output "DF132_ARM_END $($item.Label) $($_.Exception.Message)" }
                 else { Write-Output "DF132_ARM_END $($item.Label) HOLD_NONCANONICAL" }
               }
             }
