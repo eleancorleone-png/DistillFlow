@@ -15,12 +15,56 @@ import sys
 if __name__ == "__main__" and sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_installed_local_confirmed_intent_preview_120 import (
-    Guided, MATERIAL_SOURCE, ROLES, V2, accepted_review, byte_oracle, canonical,
-    capture, checkout_unavailable, current_windows_sid, exact_proc, keep_options, launch, need, new_args,
-    private, put, retain_with_decision, revise_args, role_args, staged_guided,
-)
-from freeze_local_registration_host_140 import BASE_CANDIDATE, BASE_LABEL, BASE_LAUNCH, LABEL, freeze
+# No exception text or arbitrary result values may cross the witness boundary.
+_PHASE = "BOOT"
+_LINEAGE = "NONE"
+_PHASES = frozenset("""BOOT INPUTS HOST_ADMISSION SOURCE_FREE INSTALL_INIT INSTALL
+INSTALLED_PIN EXTERNAL_VERIFY FIXTURE SEED_GUIDED SEED_BINDING SEED_REVIEW
+SEED_REVISION SEED_RETAIN WRITER_DENIAL WRITER_PROMPT WRITER_CONFIRM WRITER_DUPLICATE
+ADAPTER_STAGE ADAPTER_CONFIG SDK_CALL ADAPTER_DENIAL FINAL_CHECK""".split())
+_TRANSPORT = frozenset("""DF128_SERVER_ENV DF128_SERVER_DESCRIPTOR DF128_SERVER_SDK DF128_SERVER_STDIO
+DF128_CLIENT_SDK DF128_CLIENT_SESSION DF128_CLIENT_INIT DF128_CLIENT_LIST
+DF128_CALL_OTHER_BINDING DF128_CALL_STALE_BINDING DF128_CALL_OTHER_SELECTOR DF128_CALL_CURRENT""".split())
+
+
+def mark(phase, lineage=None):
+    global _PHASE, _LINEAGE
+    if phase not in _PHASES or (lineage is not None and lineage not in ("NONE", "ORIGINAL", "REVISION")):
+        raise ValueError("diagnostic invariant")
+    _PHASE = phase
+    if lineage is not None:
+        _LINEAGE = lineage
+
+
+def fail(error):
+    code = getattr(error, "code", None)
+    if type(code) is str and code in _TRANSPORT:
+        reason = code
+    elif isinstance(error, PermissionError):
+        reason = "ACCESS"
+    elif isinstance(error, FileNotFoundError):
+        reason = "MISSING"
+    elif isinstance(error, (TimeoutError, asyncio.TimeoutError)):
+        reason = "TIMEOUT"
+    elif isinstance(error, (TypeError, ValueError, KeyError)):
+        reason = "FORMAT"
+    elif isinstance(error, KeyboardInterrupt):
+        reason = "INTERRUPTED"
+    else:
+        reason = "REJECTED"
+    print(f"DF140_HOLD:{_LINEAGE}:{_PHASE}:{reason}", file=sys.stderr)
+    return 2
+
+
+try:
+    from check_installed_local_confirmed_intent_preview_120 import (
+        Guided, MATERIAL_SOURCE, ROLES, V2, accepted_review, byte_oracle, canonical,
+        capture, checkout_unavailable, current_windows_sid, exact_proc, keep_options, launch, need, new_args,
+        private, put, retain_with_decision, revise_args, role_args, staged_guided,
+    )
+    from freeze_local_registration_host_140 import BASE_CANDIDATE, BASE_LABEL, BASE_LAUNCH, LABEL, freeze
+except (Exception, KeyboardInterrupt) as error:
+    raise SystemExit(fail(error))
 
 
 def sha(raw):
@@ -52,6 +96,7 @@ def hold(result, code="LOCAL_RESULT_REGISTRATION_HOLD"):
 
 
 def seed(launcher, caller, workspace, old, new, roles, role_pins):
+    mark("SEED_GUIDED", "ORIGINAL" if new is None else "REVISION")
     _, packet = byte_oracle(launcher, caller, old, ORIGINAL)
     import base64
     expected = json.loads(base64.b64decode(packet["instruction_request"]["original_b64"], validate=True))
@@ -60,14 +105,19 @@ def seed(launcher, caller, workspace, old, new, roles, role_pins):
     def current():
         return exact_proc(launch(launcher, *new_args("--binding-preview", workspace, project),
                                  *role_args(roles, role_pins), cwd=caller), 0)["binding_sha256"]
+    mark("SEED_BINDING")
     stale = current()
     if new is not None:
+        mark("SEED_REVIEW")
         review, _ = accepted_review(launcher, caller, workspace, project, new, sha(REVISION))
+        mark("SEED_REVISION")
         _, saved = retain_with_decision(launcher, caller,
                                         revise_args(V2, workspace, project, new, sha(REVISION), sha(review)),
                                         project, sha(REVISION), sha(review), lambda token: token, accepted_save=True)
         need(saved["status"] == "LOCAL_DRAFT_REVISION_RETAINED", "REAL_REVISION")
+    mark("SEED_BINDING")
     selected = current()
+    mark("SEED_RETAIN")
     with Guided(launcher, caller, keep_options(workspace, project, selected, roles, role_pins)) as flow:
         verdict = flow.read()
         need(verdict["status"] == "LOCAL_CANDIDATE_MATCHED" and verdict["binding_sha256"] == selected
@@ -81,6 +131,7 @@ def seed(launcher, caller, workspace, old, new, roles, role_pins):
 
 
 def registration(launcher, caller, workspace, project, destination, current, accept, bound):
+    mark("WRITER_PROMPT", current)
     args = cli(workspace, project, destination, current)
     with Guided(launcher, caller, args) as live:
         prompt = live.read()
@@ -89,6 +140,7 @@ def registration(launcher, caller, workspace, project, destination, current, acc
              and prompt == dict(status="CONFIRM_LOCAL_RESULT_REGISTRATION", current=current,
                                 confirmation_id=confirmation_id)
              and not any(destination.iterdir()) and capture(workspace) == bound, "LIVE_BEFORE_WRITE")
+        mark("WRITER_CONFIRM")
         if accept:
             live.send("CONFIRM REGISTER " + confirmation_id)
         result = live.finish()
@@ -101,6 +153,7 @@ def registration(launcher, caller, workspace, project, destination, current, acc
          and result.stdout == canonical(dict(status="LOCAL_RESULT_REGISTERED", current=current)) + b"\n"
          and {p.name for p in destination.iterdir()} == {"selection.json"}
          and capture(workspace) == bound, "PRIVATE_EXACT_REGISTRATION")
+    mark("WRITER_DUPLICATE")
     captured = capture(destination)
     hold(launch(launcher, *args, cwd=caller))
     need(captured == capture(destination), "NO_OVERWRITE")
@@ -108,6 +161,7 @@ def registration(launcher, caller, workspace, project, destination, current, acc
 
 
 def consume(a, launcher, cwd, stage, workspace, project, raw, binding, stale, foreign, intent, current):
+    mark("ADAPTER_STAGE", current)
     settings = json.loads(raw)
     need(settings == dict(schema="DF-LOCAL-PREVIEW-SELECTION/1", product_commit=a.candidate,
                           launcher=str(launcher), workspace=str(workspace), project=project,
@@ -125,6 +179,7 @@ def consume(a, launcher, cwd, stage, workspace, project, raw, binding, stale, fo
     spec = spec_from_file_location("_df_registration_host_140", path)
     host = module_from_spec(spec)
     spec.loader.exec_module(host)
+    mark("ADAPTER_CONFIG")
     manifest = json.loads((a.tooling / "mcpb_manifest_128.json").read_bytes())
     pin = sha(raw)
     host.core(server / "local_preview_mcp_protocol.py").install_sdk_import_path(a.sdk.resolve())
@@ -138,7 +193,10 @@ def consume(a, launcher, cwd, stage, workspace, project, raw, binding, stale, fo
                               verification_scope="BOUNDED_LOCAL_INTEGER_CASES", task_completion="UNKNOWN",
                               intent=intent)) + b"\n"
     need((stage / "selection.json").read_bytes() == raw, "ORIGINAL_REGISTRATION_BEFORE_READ")
+    mark("SDK_CALL")
     asyncio.run(host.transport(command, argv, env, settings["selector"], binding, expected, stale, foreign, str(cwd)))
+
+    mark("ADAPTER_DENIAL")
 
     def refuse(expected_pin):
         try:
@@ -169,25 +227,32 @@ def consume(a, launcher, cwd, stage, workspace, project, raw, binding, stale, fo
 
 
 def run(a):
+    mark("HOST_ADMISSION", "NONE")
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
          and os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow"
          and os.environ.get("GITHUB_ACTIONS") == "true", "ORDINARY_HOSTED_ONLY")
+    mark("SOURCE_FREE")
     need(checkout_unavailable(a.checkout_probe), "SOURCE_FREE_WITNESS")
     launcher = a.installed / "preview" / "launch.py"
     need(not a.installed.exists() and a.installed.parent == a.scratch / "install", "EMPTY_WITNESS_INSTALL")
+    mark("INSTALL_INIT")
     a.installed.parent.mkdir()
     initialized = launch(a.installer, "init-workspace", a.installed.parent, cwd=a.scratch)
     need(exact_proc(initialized, 0)["status"] == "WORKSPACE_READY", "ORDINARY_INSTALL_INIT")
+    mark("INSTALL")
     installed = launch(a.installer, "install", a.archive, "--sha256", a.archive_sha256,
                        "--workspace", a.installed.parent, cwd=a.scratch)
     need(exact_proc(installed, 0)["status"] == "FILES_INSTALLED_NOT_EXECUTED", "ORDINARY_INSTALLED")
+    mark("INSTALLED_PIN")
     need(a.installed.name == LABEL and sha(launcher.read_bytes()) == BASE_LAUNCH
          and a.launcher_sha256 == BASE_LAUNCH and sha(a.archive.read_bytes()) == a.archive_sha256, "FIXED_BUILD")
     provenance = json.loads((a.installed / "SOURCE-PROVENANCE.json").read_bytes())
     need(provenance["candidate_commit"] == a.candidate, "INSTALLED_CANDIDATE")
+    mark("EXTERNAL_VERIFY")
     verified = launch(a.installer, "verify-installed", a.archive, "--sha256", a.archive_sha256,
                       "--workspace", a.installed.parent, cwd=a.scratch)
     need(exact_proc(verified, 0)["status"] == "INSTALLED_TREE_MATCH", "EXTERNAL_TREE_VERIFIED")
+    mark("FIXTURE")
     sid = current_windows_sid(a.scratch)
     root = a.scratch / "registration140"
     root.mkdir()
@@ -207,6 +272,7 @@ def run(a):
         private(folder, sid)
     a_id, a_current, _ = seed(launcher, caller, originals, old, None, role_files, role_pins)
     b_id, b_current, b_stale = seed(launcher, caller, revised, old, revision, role_files, role_pins)
+    mark("WRITER_DENIAL", "NONE")
     need(len({a_current, b_current, b_stale}) == 3 and a_id != b_id, "DISTINCT_LINEAGES")
     a_dest, b_dest, bad_dest = (root / name for name in ("original-host", "revision-host", "bad-host"))
     for path in (a_dest, b_dest, bad_dest):
@@ -224,6 +290,7 @@ def run(a):
         registration(launcher, caller, workspace, project, stage, current, False, bound)
         raw = registration(launcher, caller, workspace, project, stage, current, True, bound)
         consume(a, launcher, caller, stage, workspace, project, raw, binding, stale, foreign, intent, current)
+        mark("FINAL_CHECK", current)
         need(capture(workspace) == bound, "NO_PROJECT_CHANGES")
     return {"status": "PASS_BOUNDED_140_WINDOWS_HOSTED_REGISTRATION",
             "original": True, "revision": True, "ordinary": True,
@@ -240,16 +307,15 @@ def main():
     p.add_argument("--adapter-sha256", required=True)
     a = p.parse_args()
     try:
+        mark("INPUTS")
         # Fixed CI staging paths; shorten credentialed process args, then
         # resolve only those provided paths before installed subprocess calls.
         for field in ("installed", "installer", "archive", "tooling", "sdk", "scratch"):
             setattr(a, field, getattr(a, field).resolve(strict=field != "installed"))
         print(json.dumps(run(a), sort_keys=True))
         return 0
-    except (Exception, KeyboardInterrupt):
-        # No private contents, selector, path, digest or exception text.
-        print('{"status":"HOLD_140_NATIVE_WITNESS"}', file=sys.stderr)
-        return 2
+    except (Exception, KeyboardInterrupt) as error:
+        return fail(error)
 
 
 if __name__ == "__main__":

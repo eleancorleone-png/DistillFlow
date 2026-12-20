@@ -212,7 +212,11 @@ try {
     if (!$proc.WaitForExit(200000) -or !$pendingOut.Wait(10000) -or !$pendingErr.Wait(10000)) { throw 'DF120_EXEC_TIMEOUT' }
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult().TrimEnd()
-    if ($err -cmatch '\ADF120_HOLD:[A-Z0-9_]{1,60}:[A-Za-z0-9_]{1,60}:[A-Z0-9_]{1,65}:[0-9]{1,10}\z') {
+    # 140's sterile allowlist is intentionally separate from all raw stdout/stderr.
+    if ($Registration140 -and $err -cmatch '\ADF140_HOLD:(NONE|ORIGINAL|REVISION):(BOOT|INPUTS|HOST_ADMISSION|SOURCE_FREE|INSTALL_INIT|INSTALL|INSTALLED_PIN|EXTERNAL_VERIFY|FIXTURE|SEED_GUIDED|SEED_BINDING|SEED_REVIEW|SEED_REVISION|SEED_RETAIN|WRITER_DENIAL|WRITER_PROMPT|WRITER_CONFIRM|WRITER_DUPLICATE|ADAPTER_STAGE|ADAPTER_CONFIG|SDK_CALL|ADAPTER_DENIAL|FINAL_CHECK):(ACCESS|MISSING|TIMEOUT|FORMAT|INTERRUPTED|REJECTED|DF128_SERVER_(ENV|DESCRIPTOR|SDK|STDIO)|DF128_CLIENT_(SDK|SESSION|INIT|LIST)|DF128_CALL_(OTHER_BINDING|STALE_BINDING|OTHER_SELECTOR|CURRENT))\z') {
+        $script:reason=$err
+    }
+    if (!$Registration140 -and $err -cmatch '\ADF120_HOLD:[A-Z0-9_]{1,60}:[A-Za-z0-9_]{1,60}:[A-Z0-9_]{1,65}:[0-9]{1,10}\z') {
         $script:reason=$err
     }
     if ($proc.ExitCode -ne 0 -or $err -or !$out -or $out.Length -gt 4096) { throw 'DF120_ORDINARY_EXIT' }
