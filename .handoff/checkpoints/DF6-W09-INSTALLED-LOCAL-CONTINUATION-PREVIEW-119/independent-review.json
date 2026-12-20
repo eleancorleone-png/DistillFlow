@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_INSTALLED_LOCAL_CONTINUATION_PREVIEW",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "run": 50563724898,
+  "product_commit": "2bda43cde5ab4de50b528317be56a8926c5c8e3a",
+  "limits": [
+    "Only restricts emitted stdout. Existing validator still reads local original/current draft and saved result internally.",
+    "Audited no reevaluation and final unchanged workspace apply to scoped Python reopening paths, not OS-wide telemetry or guarantees for all concurrent states. Initial optional explicit retention uses actual writes.",
+    "Metadata only; no goals, raw paths/draft/cases/project identifiers; binding pin checks equality and grants nothing.",
+    "Linux tested installation and explicit refusal, not positive preview. No ordinary Chat/Drive, product-to-model lane, disclosure, release, original PC, paid request or formal advancement."
+  ],
+  "formal_acceptance_delta": 0
+}

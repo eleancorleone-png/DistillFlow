@@ -1,0 +1,107 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119",
+  "status": "PASS_BOUNDED_INSTALLED_LOCAL_CONTINUATION_PREVIEW",
+  "product_commit": "2bda43cde5ab4de50b528317be56a8926c5c8e3a",
+  "product_branch": "work/w09-installed-local-continuation-preview-119",
+  "source_base": "8d0f3a6eb33a83409773f3266664c0872d5a7e2d",
+  "cloud_packaged_candidate_version": "0.90.0",
+  "cloud_packaged_candidate_sha256": "47079a64716ad352f79a11fbf8680e0fe00b6e7c06d81a93f00152c2518e8c15",
+  "scope": "Ordinary hosted Windows candidate returns guarded metadata-only preview on exact current saved result and supplied previous binding, without emitting draft bodies. Two synthetic current lineages with same verdict and distinct bindings; wrong/stale refusal; Linux install and native Windows-only refusal.",
+  "receipt": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "retained_090_result_hold": "3a1229ef7554299acc63d959309cf340fb7f24c0",
+  "scope_commit": "e902eb9e4dec058a6d775d3ea3812bd3a4ed74f7",
+  "source_tree": "06cd1f60f7cd07256f81bb6ed64bfe3c9dfd13d8",
+  "exact_files": {
+    ".github/workflows/v1-cloud-integration.yml": "a189356dc96d4e734eda8a97d818851293893c6e",
+    "distillflow/local_verify_result.py": "025f7b40a9142e494e53dc0665bf36bd4236e72e",
+    "preview/QUICKSTART.md": "551305137cf7a74955b027372537183dbae8923a",
+    "tools/build_personal_cloud_bundle.py": "ce9d4918a0f4f3c8356a2d5ade9e482efe19ebdf",
+    "tools/check_installed_local_continuation_preview_119.ps1": "ab1fb56271109f0840494435b6f0d341bb8d8392",
+    "tools/check_installed_local_continuation_preview_119.py": "013fbe03290ae6fcf556ded01cde8c8efeaba52e"
+  },
+  "run": {
+    "id": 50563724898,
+    "attempt": 1,
+    "jobs": [
+      [
+        156019873150,
+        "regression (ubuntu-24.04)",
+        "completed",
+        "success"
+      ],
+      [
+        156019873432,
+        "regression (windows-2022)",
+        "completed",
+        "success"
+      ],
+      [
+        156019874472,
+        "linux-package",
+        "completed",
+        "skipped"
+      ],
+      [
+        156019874798,
+        "windows-package",
+        "completed",
+        "skipped"
+      ],
+      [
+        156019875495,
+        "linux-result-read",
+        "completed",
+        "skipped"
+      ]
+    ],
+    "windows": {
+      "job": 156019873432,
+      "passed": 738,
+      "original_witness": {
+        "bundle_sha256": "47079a64716ad352f79a11fbf8680e0fe00b6e7c06d81a93f00152c2518e8c15",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "exact_minimal_current_preview": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "legacy_082_and_063_refused": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "ordinary": true,
+        "preview_stale_mixed_binding_refused": true,
+        "source_free": true,
+        "status": "DF119_INSTALLED_LOCAL_VERIFY_RESULT_PASS"
+      }
+    },
+    "linux": {
+      "job": 156019873150,
+      "passed": 577,
+      "platform_skips": 161,
+      "original_witness": {
+        "bundle_sha256": "47079a64716ad352f79a11fbf8680e0fe00b6e7c06d81a93f00152c2518e8c15",
+        "external_verify_before_run": true,
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "source_free": true,
+        "status": "DF119_LINUX_REFUSAL_PASS"
+      }
+    }
+  },
+  "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+  "limits": [
+    "Only restricts emitted stdout. Existing validator still reads local original/current draft and saved result internally.",
+    "Audited no reevaluation and final unchanged workspace apply to scoped Python reopening paths, not OS-wide telemetry or guarantees for all concurrent states. Initial optional explicit retention uses actual writes.",
+    "Metadata only; no goals, raw paths/draft/cases/project identifiers; binding pin checks equality and grants nothing.",
+    "Linux tested installation and explicit refusal, not positive preview. No ordinary Chat/Drive, product-to-model lane, disclosure, release, original PC, paid request or formal advancement."
+  ],
+  "independent_review": "checkpoints/DF6-W09-INSTALLED-LOCAL-CONTINUATION-PREVIEW-119/independent-review.json"
+}
