@@ -56,7 +56,16 @@
       "owner_required": false,
       "blockers": [],
       "scope": "bounded_readonly_comparator",
-      "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff."
+      "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "closure-next-prompt-reviewer",
+        "prompt_sha256": "930ca37cd1c0275778285ceffeea454c4e9aea2f74f5999dbe767348677482fa",
+        "review_sha256": "af7b9c50d96355674f5d14e6a88f72b7fff79d533cfe75ecff11fad2106d3b0f"
+      }
     }
   ]
 }

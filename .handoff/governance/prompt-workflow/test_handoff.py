@@ -47,6 +47,44 @@ class Round(unittest.TestCase):
         self.assertIsNone(h.choose(blocked, history))
         self.assertEqual(h.choose(blocked+[option, dict(option, task_id="999")], history), option)
 
+    def test_ordinary_gate_is_not_platform_attestation(self):
+        missing = ["platform_evidence"]
+        admission = dict(profile="ordinary_synthetic_development", task_id="T",
+                         data="synthetic_only", effects="isolated_ci_or_local_synthetic_tests_only",
+                         reviewer="B", prompt_sha256=h.digest(b"final.md"),
+                         review_sha256=h.digest(b"review.md"))
+        ordinary = dict(review_admission=admission, task_id="T",
+                        scope="bounded_readonly_comparator", owner_required=False, blockers=[])
+        self.assertEqual(h.review_admission(missing, ordinary, self.roles, str.encode),
+                         ([], "ordinary_synthetic_development"))
+        self.assertEqual(h.review_admission(["cold", "platform_evidence"], ordinary, self.roles, str.encode)[0], ["cold"])
+        self.assertEqual(h.review_admission(missing, {}), (missing, None))
+        for override in (dict(scope="protected_runtime"), dict(scope="formal_acceptance"),
+                         dict(owner_required=True), dict(blockers=["unknown"]),
+                         dict(review_admission="other")):
+            with self.assertRaises(ValueError):
+                h.review_admission(missing, dict(ordinary, **override), self.roles, str.encode)
+        for override in (dict(data="unknown"), dict(effects="protected_write"),
+                         dict(prompt_sha256="forged"), dict(reviewer="Dot"),
+                         dict(task_id="old"), dict(review_sha256="unbound")):
+            with self.assertRaises(ValueError):
+                h.review_admission(missing, dict(ordinary, review_admission=dict(admission, **override)),
+                                   self.roles, str.encode)
+
+    def test_review_migration_only_active_unlaunched(self):
+        a, b = dict(task_id="active"), dict(task_id="unselected")
+        active = dict(task_id="active", status="HOLD", missing=["platform_evidence"],
+                      launch_verified=False, execution_authorized=False)
+        before = dict(candidates=[a, b])
+        after = dict(candidates=[dict(a, review_admission={"profile":"test"}), b])
+        self.assertTrue(h.admission_only_change(before, after, active))
+        for changed in (dict(active, launch_verified=True), dict(active, task_id="unselected"),
+                        dict(active, missing=["cold", "platform_evidence"])):
+            self.assertFalse(h.admission_only_change(before, after, changed))
+        self.assertFalse(h.admission_only_change(before,
+            dict(candidates=[after["candidates"][0], dict(b, review_admission={"profile":"test"})]),
+            active))
+
     def test_current_pair_and_archive_drift(self):
         head = "a"*40
         base = "b"*40

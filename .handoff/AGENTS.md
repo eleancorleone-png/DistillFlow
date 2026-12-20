@@ -99,4 +99,4 @@ Generated for the intentionally empty replacement repository on 2026-12-04 from 
 
 ### C §13 执行入口
 
-按 [现有提示词流程](governance/prompt-workflow/README.md#round-sync) 执行 brief、分席评价与改稿、sync、AEM 准备与固定回读。当前回执取 STATE.current_task 与 NEXT_TASK.current_w07_personal，NEXT_TASK 顶层取 next_engineering。旧推荐、准备记录和工作流成功不能覆盖实际回执。round_source 的时间与范围只覆盖所列证据。后续变动先对账。未证实原始访问、评价者轮换、上下文隔离或独立改稿时保持 HOLD，不能用文件名、席位名或归档结果替代验证。
+按 [现有提示词流程](governance/prompt-workflow/README.md#round-sync) 执行 brief、分席评价与改稿、sync、AEM 准备与固定回读。当前回执取 STATE.current_task 与 NEXT_TASK.current_w07_personal，NEXT_TASK 顶层取 next_engineering。旧推荐、准备记录和工作流成功不能覆盖实际回执。round_source 的时间与范围只覆盖所列证据。后续变动先对账。未证实原始访问、评价者轮换或独立改稿时保持 HOLD，不能以文件名、席位名或归档状态替代。普通合成研发的上下文隔离可如实标 UNVERIFIED，不单独阻塞开工；涉及真实权限、独立证据与正式验收仍按现行要求核验。

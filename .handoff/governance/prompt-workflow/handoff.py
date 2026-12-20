@@ -18,6 +18,29 @@ import aem002_delta as delta
 
 PAIR = (".handoff/STATE.json", ".handoff/NEXT_TASK.json")
 TEMPLATE = ".handoff/governance/prompt-workflow/prompt-template.md"
+ORDINARY_SCOPES = frozenset(("bounded_readonly_comparator", "synthetic_readonly_diagnostic",
+                             "synthetic_offline_product_development"))
+
+
+def review_admission(missing, choice, roles=None, read=None):
+    """Opt-in for bounded development only; never a grant or attestation."""
+    if not choice or choice.get("review_admission") is None:
+        return missing, None
+    admission = choice["review_admission"]
+    require(isinstance(admission, dict) and set(admission) ==
+            {"profile", "task_id", "data", "effects", "reviewer", "prompt_sha256", "review_sha256"}
+            and admission["profile"] == "ordinary_synthetic_development"
+            and admission["task_id"] == choice["task_id"]
+            and admission["data"] == "synthetic_only"
+            and admission["effects"] == "isolated_ci_or_local_synthetic_tests_only"
+            and roles is not None and read is not None and roles.get("review") and roles.get("final")
+            and admission["reviewer"] == roles["review"]["seat"]
+            and admission["prompt_sha256"] == digest(read(roles["final"]["file"]))
+            and admission["review_sha256"] == digest(read(roles["review"]["file"]))
+            and choice.get("scope") in ORDINARY_SCOPES
+            and choice.get("owner_required") is False and choice.get("blockers") == [],
+            "ordinary development classification conflict")
+    return [key for key in missing if key != "platform_evidence"], admission["profile"]
 
 
 def require(ok, reason):
@@ -118,6 +141,21 @@ def choose(options, history, prior=()):
     return None
 
 
+def admission_only_change(old, new, active):
+    before, after = old["candidates"], new["candidates"]
+    if (len(before) != len(after)
+            or {k: v for k, v in old.items() if k != "candidates"} !=
+               {k: v for k, v in new.items() if k != "candidates"}
+            or active.get("status") != "HOLD" or active.get("missing") != ["platform_evidence"]
+            or active.get("launch_verified") is not False or active.get("execution_authorized") is not False):
+        return False
+    changes = [(a, b) for a, b in zip(before, after) if a != b]
+    return (len(changes) == 1
+            and changes[0][0]["task_id"] == active["task_id"]
+            and "review_admission" not in changes[0][0] and bool(changes[0][1].get("review_admission"))
+            and changes[0][0] == {k: v for k, v in changes[0][1].items() if k != "review_admission"})
+
+
 def project(ref, decision):
     require(delta.sha(ref) and delta.repo_path(decision) and re.fullmatch(
         r"\.handoff/checkpoints/[\w.-]+/decision\.json", decision), "fixed decision required")
@@ -175,12 +213,22 @@ def project(ref, decision):
                 proof["cold"]["draft_sha256"] == digest(read(roles["draft"]["file"])) and
                 proof["review"]["final_sha256"] == digest(read(roles["final"]["file"])),
                 "unbound draft, revision or cold context")
-    previous = s.get("round_source", {}).get("reviews", {})
+    prior_source = s.get("round_source", {})
+    previous = prior_source.get("reviews", {})
+    same_review_migration = (
+        prior_source.get("decision") == decision and previous == d["reviews"]
+        and s["current_task"] == current and prior_source.get("work_head") == d["work_head"]
+        and admission_only_change(delta.strict_json(blob(prior_source["ref"], decision)),
+                                  d, s["next_engineering"])
+        and all(prior_source["sha256"].get(path) == value for path, value in pins.items()
+                if path != decision)
+    )
     past = {r["seat"].strip().casefold() for r in previous.values()
             if isinstance(r, dict) and r.get("seat")}
     for role in ("cold", "review"):
         if seat := d["reviews"].get(role):
-            require(seat["seat"].strip().casefold() not in past, "seat rotation missing")
+            require(same_review_migration or seat["seat"].strip().casefold() not in past,
+                    "seat rotation missing")
     # A reserved prompt-only directory is not an experiment result. Check
     # actual receipts for proposed IDs, including ones outside the short index.
     known = set()
@@ -202,6 +250,13 @@ def project(ref, decision):
         prompt = read(final["file"]).decode("utf8")
         require(task["task_id"] in prompt.splitlines()[0].split(), "prompt task mismatch")
         task["prompt"] = decision.rsplit("/", 1)[0] + "/" + final["file"]
+    missing, admission = review_admission(missing, choice, d["reviews"], read)
+    if admission:
+        task.update(review_admission=admission,
+                    platform_evidence_status=("PRESENT_NOT_AUTHENTICATED"
+                                              if d["reviews"].get("platform_evidence") else "ABSENT"),
+                    resume=("Verify actual separate reviewers, direct originals, exact scope, live refs "
+                            "and existing authority. Platform isolation is informational for this task."))
     task.update(status="HOLD" if missing or not choice else "PREPARATION_PENDING_READBACK",
                 missing=missing, launch_verified=False, execution_authorized=False,
                 platform_independence="UNVERIFIED", archive_status="VERIFY_AT_CONSUMPTION")
@@ -324,7 +379,9 @@ def main():
             require(actual.split()[0].decode() == src["work_head"], "work moved; retire old proposal")
             require(task["status"] == "PREPARATION_PENDING_READBACK", "missing review or dependencies")
             require(strategy.remote_head(transport) == ref, "archive moved")
-            print("C §13: verify actual separate seats, authority, prerequisites and no in-flight work.")
+            print("C §13: verify actual separate seats, direct originals, authority, prerequisites and no in-flight work.")
+            if task.get("review_admission") == "ordinary_synthetic_development":
+                print("Bounded synthetic development only. No platform independence claim or real protected authority.")
             print(blob(ref, task["prompt"]).decode())
         else:
             print(json.dumps(task, ensure_ascii=False))
