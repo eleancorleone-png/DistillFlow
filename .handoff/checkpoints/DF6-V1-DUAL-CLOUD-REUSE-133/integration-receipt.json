@@ -1,0 +1,65 @@
+{
+  "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+  "status": "HOLD_NATIVE_COMPONENT_INCREMENT_ONLY",
+  "candidate": "f8eb9afc690530ff8a97847e8b024edc3b63a791",
+  "work_branch": "work/w11-streaming-occurrence-capture-witness-133",
+  "previous_fixed_product": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "run_id": 50580548870,
+  "job_id": 156072518428,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "observations": [
+    {
+      "stable_capture": true,
+      "comparison": "MATCH_SYNTHETIC_OBSERVED_OCCURRENCE",
+      "observation_scope": "SEPARATE_FROM_CANDIDATE_SAME_HOST_OBSERVER",
+      "occurrence": "1d2f262a93e54b1c9c2a5644a2818053",
+      "original_read_while_peers_live": true,
+      "response": {
+        "bytes": 1258,
+        "sha256": "e359b70100b47fb14d4d6c8e74098e0dcc52e2b1d5b3b0d4901ce216bf510c9d"
+      },
+      "request": {
+        "bytes": 490,
+        "sha256": "fcb6980adcbf58e70356a799e40d592e08f5b48426db0a6ed885c018611897a2"
+      },
+      "terminal": "CLEAN",
+      "retention_scope": "EPHEMERAL_OBSERVER_ORIGINAL_THIS_JOB_ONLY"
+    },
+    {
+      "stable_capture": true,
+      "comparison": "RETAINED_COMPLETE_TERMINAL_UNKNOWN",
+      "observation_scope": "SEPARATE_FROM_CANDIDATE_SAME_HOST_OBSERVER",
+      "occurrence": "d0fbeff4cd02452599d8b6dc3089e53c",
+      "original_read_while_peers_live": true,
+      "response": {
+        "bytes": 1258,
+        "sha256": "e359b70100b47fb14d4d6c8e74098e0dcc52e2b1d5b3b0d4901ce216bf510c9d"
+      },
+      "request": {
+        "bytes": 490,
+        "sha256": "fcb6980adcbf58e70356a799e40d592e08f5b48426db0a6ed885c018611897a2"
+      },
+      "terminal": "UNKNOWN",
+      "retention_scope": "EPHEMERAL_OBSERVER_ORIGINAL_THIS_JOB_ONLY"
+    }
+  ],
+  "failure": "DF133_REAL_TERMINAL_UNKNOWN_COMPLETE_NO_REPLAY",
+  "failure_root_cause": "UNKNOWN_COMPOSITE_FIXTURE_GATE",
+  "skipped_after_failure": [
+    "wrong_occurrence",
+    "missing_derivative",
+    "partial_derivative"
+  ],
+  "host": {
+    "candidate": "80f71690cce9cad0c7183d58c28ef5949dec985e",
+    "status": "HOLD_EFFECTIVE_PROCESS_TREE_EGRESS_UNVERIFIED",
+    "launched": false
+  },
+  "retention_scope": "same-host observer separate from candidate, independent process readback under observer role; raw original job-only and cleaned up; no external custody",
+  "formal_acceptance_delta": 0,
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false
+}

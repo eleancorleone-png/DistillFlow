@@ -1,0 +1,9 @@
+{
+  "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+  "status": "INDEPENDENT_A_HOLD_WITH_VERIFIED_COMPONENT_INCREMENT",
+  "formal_acceptance_delta": 0,
+  "verified": "Exact log has two distinct occurrence IDs, original on-disk readback while both peers live; first same-attempt result clean/matched; second matching exact bytes retained but terminal UNKNOWN. Job failed safely.",
+  "unverified": "Which composite fixture predicate failed; observed timing does not prove EOF root cause. Later wrong-occurrence, missing and partial branches not reached. No out-of-job raw retention or third-party audit principal.",
+  "root_cause_hypothesis_not_finding": "Native request-side EOF may be delayed until the stalled process or inheriting handle closes. Source/log timing alone cannot distinguish enough.",
+  "sensible_takeaway": "Reuse the clean positive fact; only a fresh and meaningfully narrower validation or independent derivative fixture, never rerun the same historical attempts or claim their missing proofs."
+}
