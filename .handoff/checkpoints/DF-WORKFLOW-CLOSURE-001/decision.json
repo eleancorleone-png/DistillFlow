@@ -1,0 +1,90 @@
+{
+  "archive_base": "22110d5b78bf1bc638db7d46772b5098c9e6483d",
+  "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+  "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
+  "work_branch": "work/w11-sealed-third-reader-137",
+  "work_head": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
+  "follow_up": {
+    "source": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
+    "run": 50600630735,
+    "job": 156134515719,
+    "status": "DF137_NATIVE_OR_PROVISION_HOLD",
+    "phase": "role_provision",
+    "acl_shape": "NOT_OBSERVED",
+    "cleanup": "PASS"
+  },
+  "history": [
+    "latest_cloud_product_integration",
+    "latest_cloud_observation_hold",
+    "latest_original_windows_offline_lifecycle",
+    "latest_cloud_observer_component",
+    "latest_host_isolation_probe",
+    "latest_distinct_reader_gate",
+    "latest_first_byte_custody_probe",
+    "latest_third_reader_probe"
+  ],
+  "reviews": {
+    "executor": "Dot",
+    "self": null,
+    "cold": null,
+    "retrospective": {
+      "seat": "retrospective",
+      "file": "retrospective.md"
+    },
+    "draft": {
+      "seat": "retrospective",
+      "file": "draft.md"
+    },
+    "review": {
+      "seat": "prompt_review",
+      "file": "prompt-review.md"
+    },
+    "final": {
+      "seat": "prompt_review",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "UNKNOWN — 当轮两份原评不可比，回顾与原回执的范围一致。"
+  },
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "candidates": [
+    {
+      "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+      "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+      "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
+      "dependencies": [
+        "latest_first_byte_custody_probe",
+        "latest_third_reader_probe"
+      ],
+      "cost": "零付费，仅纯逻辑合成",
+      "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+      "owner_required": false,
+      "blockers": [],
+      "scope": "new_offline_diagnosis",
+      "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。"
+    },
+    {
+      "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+      "goal": "真实宿主隔离",
+      "blockers": [
+        "回滚详情未知，缺有效全树隔离证明，旧探针不得重放。"
+      ]
+    },
+    {
+      "task_id": "DF6-V1-DUAL-CLOUD-REUSE-133",
+      "goal": "重放终态未知的旧发生",
+      "blockers": [
+        "第二次终态 UNKNOWN，不得重发。"
+      ]
+    },
+    {
+      "task_id": "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
+      "goal": "重复现有选取映射",
+      "blockers": [
+        "已在有界范围通过，重复验证无新价值。"
+      ]
+    }
+  ]
+}

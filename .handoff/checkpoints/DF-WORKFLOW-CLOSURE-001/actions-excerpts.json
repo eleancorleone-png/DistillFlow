@@ -1,0 +1,27 @@
+{
+  "156072518428": [
+    "2026-12-20T04:25:55.3002668Z DF133_OCCURRENCE_SAFE {\"stable_capture\":true,\"comparison\":\"MATCH_SYNTHETIC_OBSERVED_OCCURRENCE\",\"observation_scope\":\"SEPARATE_FROM_CANDIDATE_SAME_HOST_OBSERVER\",\"occurrence\":\"1d2f262a93e54b1c9c2a5644a2818053\",\"original_read_while_peers_live\":true,\"response\":{\"bytes\":1258,\"sha256\":\"e359b70100b47fb14d4d6c8e74098e0dcc52e2b1d5b3b0d4901ce216bf510c9d\"},\"request\":{\"bytes\":490,\"sha256\":\"fcb6980adcbf58e70356a799e40d592e08f5b48426db0a6ed885c018611897a2\"},\"terminal\":\"CLEAN\",\"retention_scope\":\"EPHEMERAL_OBSERVER_ORIGINAL_THIS_JOB_ONLY\"}",
+    "2026-12-20T04:26:14.3205992Z DF133_OCCURRENCE_SAFE {\"stable_capture\":true,\"comparison\":\"RETAINED_COMPLETE_TERMINAL_UNKNOWN\",\"observation_scope\":\"SEPARATE_FROM_CANDIDATE_SAME_HOST_OBSERVER\",\"occurrence\":\"d0fbeff4cd02452599d8b6dc3089e53c\",\"original_read_while_peers_live\":true,\"response\":{\"bytes\":1258,\"sha256\":\"e359b70100b47fb14d4d6c8e74098e0dcc52e2b1d5b3b0d4901ce216bf510c9d\"},\"request\":{\"bytes\":490,\"sha256\":\"fcb6980adcbf58e70356a799e40d592e08f5b48426db0a6ed885c018611897a2\"},\"terminal\":\"UNKNOWN\",\"retention_scope\":\"EPHEMERAL_OBSERVER_ORIGINAL_THIS_JOB_ONLY\"}",
+    "2026-12-20T04:26:15.6207562Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mDF120_HOLD:observer-wire:RuntimeException:0x80131501:DF133_REAL_TERMINAL_UNKNOWN_COMPLETE_NO_REPLAY\u001b[0m"
+  ],
+  "156076609422": [
+    "2026-12-20T04:40:10.7019576Z HOLD_ORDINARY_ROLLBACK"
+  ],
+  "156133102986": [
+    "2026-12-20T08:09:41.5549860Z DF137_SYNTAX_AND_PIN_PRECONDITION_PASSED_NO_ACCOUNTS_OR_OCCURRENCE",
+    "2026-12-20T08:09:42.2597767Z DF137_PRIMARY {\"status\":\"DF137_SEAL_ACL_BINDING\",\"custodian_exit_verified\":false,\"phase\":\"fixture_provision\",\"complete_framing\":false,\"server_native_acl_and_local_only_ready\":false,\"formal_acceptance\":false,\"control_release_sent_or_uncertain\":false,\"candidate_server_instance_bound\":false,\"eof_observed\":false,\"wrong_occurrence_refused_before_payload_open\":false,\"sealed_create_new_flushed\":false,\"first_business_observed\":false,\"native_rights_matrix\":false,\"synthetic_sha256\":null,\"wrong_ordinary_denied_while_server_live\":false,\"post_exit_readback\":false}",
+    "2026-12-20T08:09:42.3007658Z DF137_CLEANUP PASS"
+  ],
+  "156134515719": [
+    "2026-12-20T08:14:30.3254359Z DF137_PRIMARY {\"wrong_occurrence_refused_before_payload_open\":false,\"custodian_exit_verified\":false,\"formal_acceptance\":false,\"server_native_acl_and_local_only_ready\":false,\"phase\":\"role_provision\",\"eof_observed\":false,\"status\":\"DF137_NATIVE_OR_PROVISION_HOLD\",\"control_release_sent_or_uncertain\":false,\"post_exit_readback\":false,\"synthetic_sha256\":null,\"role_process_start_count\":0,\"native_rights_matrix\":false,\"sealed_create_new_flushed\":false,\"candidate_server_instance_bound\":false,\"wrong_ordinary_denied_while_server_live\":false,\"first_business_observed\":false,\"complete_framing\":false}",
+    "2026-12-20T08:14:30.3302110Z DF137_CLEANUP PASS"
+  ],
+  "156133467861": [
+    "2026-12-20T08:11:00.9159341Z AEM_DIAGNOSTIC conflicts {\"safe_gap\": \"evidence_identity_mismatch:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json\"}",
+    "2026-12-20T08:11:00.9160622Z AEM_DIAGNOSTIC conflicts {\"safe_gap\": \"evidence_identity_mismatch:.handoff/checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json\"}",
+    "2026-12-20T08:11:00.9161584Z AEM_DIAGNOSTIC conflicts {\"safe_gap\": \"invalid_candidate_pin\"}",
+    "2026-12-20T08:11:00.9162382Z AEM_DIAGNOSTIC conflicts {\"safe_gap\": \"invalid_receipt:.handoff/checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json\"}",
+    "2026-12-20T08:11:00.9163962Z AEM_DIAGNOSTIC conflicts {\"safe_gap\": \"invalid_receipt:.handoff/checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json\"}",
+    "2026-12-20T08:11:00.9432102Z AEM_STATUS 22110d5b78bf1bc638db7d46772b5098c9e6483d 6f597877308498224ffb74e97264086f1e2ec2f5 PACKET_BLOCKED"
+  ]
+}
