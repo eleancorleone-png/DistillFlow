@@ -1,0 +1,7 @@
+{
+  "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+  "status": "INDEPENDENT_A_HOLD_UNSCORED",
+  "fact": "Exact workflow source step passed; probe step failed. Log solely identifies aggregate rollback HOLD. No native structured witness or artifact.",
+  "scope": "The wrapper throws the cleanup HOLD before outputting the primary bounded result, potentially masking primary failure. No supported inference of build, token, child, network denial, which cleanup failed, or any account persistence.",
+  "direction": "Do not rerun or relax cleanup. Existing pre-qualified native no-network worker or another reviewed already-authorized architecture needed for material host proof. If reopened, preserve primary typed observation independently of cleanup and require both for any pass."
+}

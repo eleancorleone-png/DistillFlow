@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
+  "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
+  "candidate": "2b184d2f07346095675067e74f9dac3612c8bd95",
+  "branch": "work/w09-local-host-isolation-witness-134",
+  "run_id": 50581869402,
+  "job_id": 156076609422,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "observed": {
+    "fixed_checkout": "PASS",
+    "workflow_log": "HOLD_ORDINARY_ROLLBACK",
+    "public_probe_receipt": "NOT_OBSERVED",
+    "probe_native_runtime": "UNKNOWN",
+    "containment": "UNKNOWN",
+    "cleanup_detail": "UNKNOWN",
+    "host_started": false,
+    "model_called": false
+  },
+  "stop": {
+    "same_branch_recreation": false,
+    "automatic_retry": false,
+    "minimum_reopen": "already-authorized verified native Windows network isolation or a separately justified capable route with independent primary/cleanup receipts; loopback-only success cannot clear real host boundary"
+  },
+  "formal_acceptance_delta": 0,
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false
+}

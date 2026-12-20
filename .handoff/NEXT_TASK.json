@@ -21,7 +21,7 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
@@ -2685,23 +2685,16 @@
     "formal_acceptance_delta": 0
   },
   "other_lane_gate": {
-    "status": "CODEX_NATIVE_CANDIDATE_NOT_LAUNCHED",
+    "status": "CODEX_NATIVE_CANDIDATE_NOT_LAUNCHED_134_HOLD",
     "code_candidate": "80f71690cce9cad0c7183d58c28ef5949dec985e",
-    "gate": "verified isolated exact native process-tree no outbound, then separately scoped actual hosted no-model RPC",
+    "gate": "already-authorized verified native Windows network isolation or a separately justified capable route with independent primary/cleanup receipts; loopback-only success cannot clear real host boundary",
     "formal_acceptance_delta": 0
   },
-  "active_cloud_product_engineering": {
+  "latest_host_isolation_probe": {
     "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
-    "status": "C_REVIEWED_PREPARATION_NO_RUN",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
-  "next_reviewed_action": {
-    "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
-    "status": "C_REVIEWED_PREPARATION_NO_RUN",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
+    "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
+    "receipt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }

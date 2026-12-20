@@ -9,7 +9,7 @@
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -3518,18 +3518,11 @@
     "receipt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json",
     "formal_acceptance_delta": 0
   },
-  "active_cloud_product_engineering": {
+  "latest_host_isolation_probe": {
     "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
-    "status": "C_REVIEWED_PREPARATION_NO_RUN",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
-    "formal_acceptance_delta": 0
-  },
-  "next_reviewed_action": {
-    "task_id": "DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134",
-    "status": "C_REVIEWED_PREPARATION_NO_RUN",
-    "execution_prompt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/execution-prompt.md",
-    "scope_review": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/prompt-review.json",
+    "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
+    "receipt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }
