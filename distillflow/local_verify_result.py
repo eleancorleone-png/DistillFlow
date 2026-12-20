@@ -1,5 +1,6 @@
 """Explicitly keep and reopen one real 110 locally bound verdict."""
 
+from base64 import b64decode
 from hmac import compare_digest
 import json
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 from secrets import token_hex
 import sys
 from time import monotonic
+from unicodedata import category
 
 from .current_offline_draft_verify import (
     _MAX_RESULT, _RESULT, _SAFETY, _VERIFY, _binding_sha256, _current_snapshot, _evaluate,
@@ -86,10 +88,51 @@ def _open_record(root, snapshot):
     return saved
 
 
+def _confirmed_intent(active):
+    # The guarded _read_current already bound this canonical W06 frame to the
+    # saved source and active lineage. This is a projection, not a new parser
+    # for user text, a path detector, or permission to transfer it.
+    frame = json.loads(b64decode(active["instruction_request"]["original_b64"], validate=True))
+    _need(type(frame) is dict
+          and frame.keys() == {"schema_version", "task_id", "source_sha256", "records",
+                               "protected_spans", "ambiguities"}
+          and frame["schema_version"] == "1" and frame["ambiguities"] == []
+          and type(frame["records"]) is list and type(frame["protected_spans"]) is list)
+    paths = []
+    for span in frame["protected_spans"]:
+        _need(type(span) is dict and span.keys() == {"kind", "start", "end", "sha256", "bytes_b64"})
+        if span["kind"] == "path":
+            paths.append((span["start"], span["end"]))
+    selected, seen, total = [], set(), 0
+    for row in frame["records"]:
+        _need(type(row) is dict and row.keys() == {"role", "text", "ranges"})
+        role, value, ranges = row["role"], row["text"], row["ranges"]
+        if role in ("inferred", "suggested"):
+            continue
+        _need(role == ("goal" if not selected else "confirmed")
+              and type(value) is str and value.strip() and value not in seen
+              and type(ranges) is list and len(ranges) == 1
+              and type(ranges[0]) is list and len(ranges[0]) == 2)
+        start, end = ranges[0]
+        size = len(value.encode("utf-8"))
+        _need(type(start) is int and type(end) is int and 0 <= start < end
+              and size == end - start and 0 < size <= 1024
+              and len(selected) < 8 and total + size <= 4096
+              and not any(category(ch) in ("Cc", "Cf", "Zl", "Zp") for ch in value)
+              and not any(lo < end and start < hi for lo, hi in paths))
+        selected.append(dict(role=role, text=value))
+        seen.add(value)
+        total += size
+    _need(len(selected) >= 2)
+    return selected
+
+
 def _open(argv, installed_root, guard):
     _need(argv[:4:2] == ["--directory", "--project-id"] and len(argv) >= 4)
     tail = argv[4:]
-    preview = len(tail) == 3 and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
+    preview = (len(tail) in (3, 4)
+               and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
+               and tail[3:] in ([], ["--include-confirmed-intent"]))
     _need(tail in ([], ["--original"]) or (preview and _HEX.fullmatch(tail[2])))
     directory, project_id = argv[1], _project_id(argv[3])
     root = Path(directory)
@@ -108,6 +151,9 @@ def _open(argv, installed_root, guard):
                             local_verdict=verdict["status"], origin="UNVERIFIED",
                             verification_scope="BOUNDED_LOCAL_INTEGER_CASES",
                             task_completion="UNKNOWN")
+            if len(tail) == 4:
+                response["schema"] = "DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1"
+                response["intent"] = _confirmed_intent(active)
         else:
             selected = "ORIGINAL" if tail else current
             response = dict(status="LOCAL_VERIFY_RESULT_OPENED", project_id=project_id, current=current,

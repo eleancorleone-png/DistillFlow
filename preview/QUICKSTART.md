@@ -647,6 +647,16 @@ completion. The digest is a binding check, not access authority or approval
 to share. A missing or mismatched pin is a local HOLD with no stdout payload.
 No verification rerun, sending, or new file is part of preview.
 
+Append `--include-confirmed-intent` only when you explicitly want local text
+in addition to the same status. The separate intent-preview schema returns
+the structured W06 Goal and explicit Requirements, in saved order, not the
+whole task, inferences or suggestions. These remain user-provided data, not
+verified claims, a complete task replay, or an approval to share. If selected
+text contains a W06-recognized path or fails the structural or size checks,
+the request returns HOLD without text. This is not a sanitizer; a passing
+result can still contain private data. Omit the flag for the original
+metadata-only view.
+
 ### Retain one reviewed offline revision, then reopen it (Windows)
 
 First read the current 107 review and separately keep the SHA-256 of its complete stdout, including its LF. After inspecting that review, select the original private project and the same independently pinned revised source. The new entry rechecks both pins and asks for the fresh confirmation line in the same process:
