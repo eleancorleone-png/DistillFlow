@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
   "status": "HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
-    "status": "PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION",
-    "receipt": "checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/README.md",
-    "receipt_sha256": "dc983d8c17eebf5a9530fd0058f0d57530751759d6b4092e20772db6894bfba7",
-    "checkpoint_sha256": "252e2439a6e7363e0077c0e9db2ae20c0927a16e5480ef92206fe5f868c5f94e",
+    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
+    "status": "PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY",
+    "receipt": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
+    "receipt_sha256": "84961c866a82e4d733c29bfdfb22fc4aa4e7f917535203b11d81c95249c6e53f",
+    "checkpoint_sha256": "87429c4ec2e9bd1e1c55b780cdf140873596e1da9d235fabdf576d6c9bbd2490",
     "formal_acceptance_delta": 0,
-    "run": 50614206288,
-    "job": 156177163365,
-    "source": "824f4aa0478530bc45c357c10a99bc547cbc046d",
-    "workflow_commit": "3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf",
-    "phase": "ordinary_windows_hosted_synthetic_packaged_private_companion"
+    "run": 50618883459,
+    "job": 156191763223,
+    "source": "e8d0871f66b9df8cd7942965b0253b10679c2cee",
+    "workflow_commit": "7849ac8826cf9a35cfe93110840838b7799bc695",
+    "phase": "hosted_ubuntu_synthetic_same_admin_direct_capture"
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
@@ -2675,12 +2675,12 @@
   "continuation_disposition": {
     "status": "HOLD",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/integration-receipt.json",
+    "source": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Reassess documented blockers and current authority",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+      "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
       "goal": "HOLD",
       "owner_required": null,
       "resume": "Reassess documented blockers and current authority",
@@ -2757,7 +2757,7 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
     "goal": "HOLD",
     "owner_required": null,
     "resume": "Reassess documented blockers and current authority",
@@ -2798,20 +2798,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "0c1349430a31afd6860febb3279e554ef2036a5e",
-    "decision": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/decision.json",
-    "updated_at": "2026-12-20T18:48:44+08:00",
+    "ref": "c01098b54feae777a6172cb146fb624520225613",
+    "decision": ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/decision.json",
+    "updated_at": "2026-12-20T19:34:41+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/decision.json": "562d927f564dbec00a366eda436ec31531aa8362ebe499166df24425579eec69",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/actions-excerpts.json": "e46a9c43e4cfdee352449654418bacf37f6c4f96aac7f93b0d4d67bd7ce758e5",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/self-evaluation.md": "392bd8495ab667999f96c8d243885ea8400b15c5b7d4bd5938fc7c1b2281b47a",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/independent-work-evaluation.md": "1ae3a617cae9364650f05a058f5bbd19b7ef9feb060c6d4549456df4783a6b36",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-draft.md": "bb4ae50b6b165b8e6781912afccf6cf000c42df7c87ef5888abdf4e5a5c72010",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-prompt-review.md": "2aac2065f876c83a1c19967e8009b9356741e6389a5aec9037b3ba9028c932a7",
-      ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/next-execution-prompt.md": "3e894138042e13a2594d7a7760799854889bbce2b4886443d24404ab9c991f12"
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/decision.json": "e1b6a200d09ed3bfd536bbf22d691cb85b886a811511fb417e9a34a5378b0ee7",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/actions-excerpts.json": "0cd4dfc2702f69f64963a6df6eddce2b8d85fb3f46157f3b1419ef06b8db91ab",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/self-evaluation.md": "93997c634668c0e56e5d48f688ea78dd319580dd5e7fdfac8ad3f2d8525ab22b",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/independent-work-evaluation.md": "64c79389353fa86a592dc381e85fc6b644c78cae7b0a3206fa192103f45ef290",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-execution-draft.md": "c5d98b71f6193ba8af4511c3658355b5c9362463844a661583ddf2a2ea2857ee",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-prompt-review.md": "652cafe15d2378dce5ee11ba8ec542e9d65a1551e4c8c6e605b20fca662fc8ef",
+      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-execution-prompt.md": "969f4c31cdea6900b0d0276f5fb9d7473bb8c687d4fa2cbe66f513cfbbf01d11"
     },
-    "work_branch": "work/w09-packaged-private-read-companion-141",
-    "work_head": "3cdf05001fdbd6b26d055c5a9a152ad10fc55fcf",
+    "work_branch": "work/w11-ubuntu-ordinary-occurrence-142",
+    "work_head": "7849ac8826cf9a35cfe93110840838b7799bc695",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2820,27 +2820,27 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "closure-live-141-evaluator",
+        "seat": "closure-live-142-evaluator",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "closure-live-141-evaluator",
+        "seat": "closure-live-142-evaluator",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance-design-141-cold",
+        "seat": "df139-142-host-cold",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance-design-141-cold",
+        "seat": "df139-142-host-cold",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both evaluate the exact bounded native PASS and separately retain real host and independent custody as unqualified. No reviewed eligible next candidate; no present authority inferred."
+      "disagreement": "Both agree the actual fixture passes within one admin domain. No independent custody, actual host or promotion. Independent reviews of fixture and future limitations are distinct from platform attestation."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
     "goal": "HOLD",
     "owner_required": null,
     "resume": "Reassess documented blockers and current authority",
