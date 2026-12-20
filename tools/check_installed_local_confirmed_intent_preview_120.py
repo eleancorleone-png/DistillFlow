@@ -797,8 +797,14 @@ def windows_exercise(a,launcher,work):
                                 make_private=lambda p: private(p,sid))
             else:
                 bridge.exercise(a.sdk_home,launcher,second,second_id,cwd,typed.stdout,second_prior,binding)
-        except Exception:
-            raise Hold("MCP_STDIO_WITNESS_FAILED") from None
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            allowed = ("DF128_SERVER_ENV","DF128_SERVER_DESCRIPTOR","DF128_SERVER_SDK","DF128_SERVER_STDIO",
+                       "DF128_CLIENT_SDK","DF128_CLIENT_SESSION","DF128_CLIENT_INIT","DF128_CLIENT_LIST",
+                       "DF128_CALL_OTHER_BINDING","DF128_CALL_STALE_BINDING","DF128_CALL_OTHER_SELECTOR",
+                       "DF128_CALL_CURRENT","DF128_CI_ENV","DF128_SCHEMA_PIN","DF128_PRIVATE_STAGE",
+                       "DF128_MANIFEST_RESOLVE","DF128_MANIFEST_NEGATIVES","DF128_DESCRIPTOR","DF128_CLEANUP")
+            raise Hold(code if code in allowed else "MCP_STDIO_WITNESS_FAILED") from None
     for denied in ([*preview_args(second,second_id,second_prior),*opt],
                    [*preview_args(personal,identity,binding),*opt],
                    [*preview_args(personal,identity,prior),*opt],

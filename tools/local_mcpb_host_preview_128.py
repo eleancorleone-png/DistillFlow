@@ -1,5 +1,6 @@
 """128 fixture-neutral host-shaped launcher plus independently invoked CI witness."""
 import argparse
+from contextlib import contextmanager
 import asyncio
 import hashlib
 from importlib.util import spec_from_file_location, module_from_spec
@@ -11,6 +12,7 @@ import re
 from secrets import token_hex
 import shutil
 import stat
+import tempfile
 import sys
 import uuid
 
@@ -23,9 +25,25 @@ SELECTOR = re.compile("[0-9a-f]{32}")
 PIN = re.compile("[0-9a-f]{64}")
 
 
+class WitnessStop(Exception):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+
 def require(value):
     if not value:
         raise ValueError("HOST_LAUNCH_SCOPE")
+
+
+@contextmanager
+def stage(code):
+    try:
+        yield
+    except WitnessStop:
+        raise
+    except Exception:
+        raise WitnessStop(code) from None
 
 
 def safe_path(path, *, file):
@@ -60,8 +78,8 @@ def core(path):
     return module
 
 
-def selected(package):
-    d = document(package / "selection.json",os.environ.get("DF_LOCAL_SELECTION_SHA256"))
+def selected(package, trusted_pin):
+    d = document(package / "selection.json",trusted_pin)
     require(d.keys() == {"schema","product_commit","launcher","workspace","project","selector","binding"}
             and d["schema"] == "DF-LOCAL-PREVIEW-SELECTION/1" and d["product_commit"] == PRODUCT
             and type(d["selector"]) is str and SELECTOR.fullmatch(d["selector"])
@@ -80,22 +98,29 @@ def selected(package):
 
 
 def launch():
-    # No host-dependent fixture properties, output or side effects before admission.
-    require(os.name == "nt" and sys.version_info >= (3,11) and sys.flags.isolated
-            and sys.flags.no_site and sys.dont_write_bytecode and len(sys.argv) == 1)
-    package = safe_path(Path(__file__).resolve().parents[1],file=False)
-    selection = selected(package)
-    component = core(package / "server" / "local_preview_mcp_protocol.py")
-    component.install_sdk_import_path(safe_path(package / "sdk",file=False))
-    logging.disable(logging.CRITICAL)
-    asyncio.run(component.serve(selection))
+    # No host-dependent fixture properties or side effects before admission.
+    with stage("DF128_SERVER_ENV"):
+        require(os.name == "nt" and sys.version_info >= (3,11) and sys.flags.isolated
+                and sys.flags.no_site and sys.dont_write_bytecode and len(sys.argv) == 1)
+        package = safe_path(Path(__file__).resolve().parents[1],file=False)
+    with stage("DF128_SERVER_DESCRIPTOR"):
+        selection = selected(package,os.environ.get("DF_LOCAL_SELECTION_SHA256"))
+    with stage("DF128_SERVER_SDK"):
+        component = core(package / "server" / "local_preview_mcp_protocol.py")
+        component.install_sdk_import_path(safe_path(package / "sdk",file=False))
+        logging.disable(logging.CRITICAL)
+    with stage("DF128_SERVER_STDIO"):
+        asyncio.run(component.serve(selection))
 
 
 def resolve_manifest(package, manifest, schema, platform):
     # This resolver supports only the exact tested MCPB subset, not arbitrary
     # host configuration, expansion, commands or user-controlled executable.
     import jsonschema
-    jsonschema.Draft07Validator(schema).validate(manifest)
+    try:
+        jsonschema.Draft7Validator(schema).validate(manifest)
+    except jsonschema.ValidationError:
+        raise ValueError("HOST_MANIFEST_SCHEMA") from None
     require(platform == "win32" and manifest.get("manifest_version") == "0.4"
             and manifest.get("compatibility",{}).get("platforms") == ["win32"]
             and manifest.get("compatibility",{}).get("runtimes") == {"python":">=3.11.0 <4"}
@@ -110,91 +135,113 @@ def resolve_manifest(package, manifest, schema, platform):
 
 
 async def transport(command, argv, pin, selector, active, expected, stale, wrong_binding, cwd):
-    from mcp import ClientSession, StdioServerParameters, types
-    from mcp.client.stdio import stdio_client
-
-    async def session(trust_pin, cases):
+    with stage("DF128_CLIENT_SDK"):
+        from mcp import ClientSession, StdioServerParameters, types
+        from mcp.client.stdio import stdio_client
         params = StdioServerParameters(command=command,args=argv,cwd=cwd,
-            env={"DF_LOCAL_SELECTION_SHA256":trust_pin},encoding="utf-8")
-        with open(os.devnull,"w",encoding="utf-8") as mute:
-            async with asyncio.timeout(25):
-                async with stdio_client(params,errlog=mute) as (read,write):
-                    async with ClientSession(read,write) as client:
-                        await client.initialize()
-                        m = (await client.list_tools()).tools
-                        require(len(m) == 1 and m[0].name == TOOL)
-                        for tag,binding,answer in cases:
-                            resp = await client.call_tool(TOOL,arguments={"selector":tag,"binding":binding})
-                            require(resp.isError == (answer is None) and resp.structuredContent is None
-                                    and len(resp.content) == 1 and isinstance(resp.content[0],types.TextContent)
-                                    and resp.content[0].text == ("LOCAL_PREVIEW_HOLD" if answer is None else answer))
+            env={"DF_LOCAL_SELECTION_SHA256":pin},encoding="utf-8")
     other = ("0" if selector[0] != "0" else "1") + selector[1:]
-    await session(pin,[(selector,wrong_binding,None),(selector,stale,None),(other,active,None),
-                       (selector,active,expected.decode("utf-8"))])
+    cases = [("DF128_CALL_OTHER_BINDING",selector,wrong_binding,None),
+             ("DF128_CALL_STALE_BINDING",selector,stale,None),
+             ("DF128_CALL_OTHER_SELECTOR",other,active,None),
+             ("DF128_CALL_CURRENT",selector,active,expected.decode("utf-8"))]
+    with tempfile.TemporaryFile(mode="w+b") as mute:
+        try:
+            with stage("DF128_CLIENT_SESSION"):
+                async with asyncio.timeout(25):
+                    async with stdio_client(params,errlog=mute) as (read,write):
+                        async with ClientSession(read,write) as client:
+                            with stage("DF128_CLIENT_INIT"):
+                                await client.initialize()
+                            with stage("DF128_CLIENT_LIST"):
+                                tools = (await client.list_tools()).tools
+                                require(len(tools) == 1 and tools[0].name == TOOL)
+                            for code, tag, binding, answer in cases:
+                                with stage(code):
+                                    resp = await client.call_tool(TOOL,arguments={"selector":tag,"binding":binding})
+                                    require(resp.isError == (answer is None) and resp.structuredContent is None
+                                            and len(resp.content) == 1 and isinstance(resp.content[0],types.TextContent)
+                                            and resp.content[0].text == ("LOCAL_PREVIEW_HOLD" if answer is None else answer))
+        except WitnessStop:
+            mute.seek(0)
+            code = mute.read(96).strip()
+            if code in (b"DF128_SERVER_ENV",b"DF128_SERVER_DESCRIPTOR",b"DF128_SERVER_SDK",b"DF128_SERVER_STDIO"):
+                raise WitnessStop(code.decode("ascii")) from None
+            raise
 
 
 def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_private):
-    require(os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true"
-            and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
-            and os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow"
-            and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == REF)
+    with stage("DF128_CI_ENV"):
+        require(os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true"
+                and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
+                and os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow"
+                and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == REF)
     files = sdk.parent
-    c = core(files/"local_preview_mcp_protocol.py")
-    c.install_sdk_import_path(sdk)
-    logging.disable(logging.CRITICAL)
-    schema = document(files/"mcpb-manifest-v0.4.schema.json",MCPB_SCHEMA_SHA)
+    with stage("DF128_CLIENT_SDK"):
+        c = core(files/"local_preview_mcp_protocol.py")
+        c.install_sdk_import_path(sdk)
+        logging.disable(logging.CRITICAL)
+    with stage("DF128_SCHEMA_PIN"):
+        schema = document(files/"mcpb-manifest-v0.4.schema.json",MCPB_SCHEMA_SHA)
     package = workspace.parent/"host-contract"
-    make_private(package)
+    with stage("DF128_PRIVATE_STAGE"):
+        make_private(package)
     try:
-        serv = package/"server"
-        serv.mkdir()
-        shutil.copyfile(__file__,serv/"launch.py")
-        shutil.copyfile(files/"local_preview_mcp_protocol.py",serv/"local_preview_mcp_protocol.py")
-        shutil.copytree(sdk,package/"sdk")
-        (package/"manifest.json").write_bytes((files/"mcpb_manifest_128.json").read_bytes())
-        manifest = json.loads((package/"manifest.json").read_bytes())
-        command, argv = resolve_manifest(package,manifest,schema,sys.platform)
-        import copy
-        wrong = copy.deepcopy(manifest)
-        wrong["server"]["mcp_config"]["args"][-1] = "${user_config.unqualified}/launch.py"
-        traversal = copy.deepcopy(manifest)
-        traversal["server"]["mcp_config"]["args"][-1] = "${__dirname}/../launch.py"
-        for arg,pf in ((wrong,"win32"),(traversal,"win32"),(manifest,"linux")):
+        with stage("DF128_PRIVATE_STAGE"):
+            serv = package/"server"
+            serv.mkdir()
+            shutil.copyfile(__file__,serv/"launch.py")
+            shutil.copyfile(files/"local_preview_mcp_protocol.py",serv/"local_preview_mcp_protocol.py")
+            shutil.copytree(sdk,package/"sdk")
+            (package/"manifest.json").write_bytes((files/"mcpb_manifest_128.json").read_bytes())
+        with stage("DF128_MANIFEST_RESOLVE"):
+            manifest = json.loads((package/"manifest.json").read_bytes())
+            command, argv = resolve_manifest(package,manifest,schema,sys.platform)
+        with stage("DF128_MANIFEST_NEGATIVES"):
+            import copy
+            wrong = copy.deepcopy(manifest)
+            wrong["server"]["mcp_config"]["args"][-1] = "${user_config.unqualified}/launch.py"
+            traversal = copy.deepcopy(manifest)
+            traversal["server"]["mcp_config"]["args"][-1] = "${__dirname}/../launch.py"
+            bad_schema = copy.deepcopy(manifest)
+            bad_schema["server"]["mcp_config"]["args"] = 1
+            for arg,pf in ((wrong,"win32"),(traversal,"win32"),(bad_schema,"win32"),(manifest,"linux")):
+                try:
+                    resolve_manifest(package,arg,schema,pf)
+                except ValueError:
+                    pass
+                else:
+                    raise ValueError("UNQUALIFIED_HOST_CONFIG")
+        with stage("DF128_DESCRIPTOR"):
+            active = json.loads(expected)["binding_sha256"]
+            require(len({active,stale,foreign})==3)
+            selector = token_hex(16)
+            record = dict(schema="DF-LOCAL-PREVIEW-SELECTION/1",product_commit=PRODUCT,
+                          launcher=str(launcher),workspace=str(workspace),project=project,
+                          selector=selector,binding=active)
+            raw = json.dumps(record,sort_keys=True,separators=(",",":")).encode("ascii")
+            with (package/"selection.json").open("xb") as output:
+                output.write(raw)
+            pin = hashlib.sha256(raw).hexdigest()
             try:
-                resolve_manifest(package,arg,schema,pf)
-            except ValueError:
-                pass
-            else:
-                raise ValueError("UNQUALIFIED_HOST_CONFIG")
-        active = json.loads(expected)["binding_sha256"]
-        require(len({active,stale,foreign})==3)
-        selector = token_hex(16)
-        record = dict(schema="DF-LOCAL-PREVIEW-SELECTION/1",product_commit=PRODUCT,
-                      launcher=str(launcher),workspace=str(workspace),project=project,
-                      selector=selector,binding=active)
-        raw = json.dumps(record,sort_keys=True,separators=(",",":")).encode("ascii")
-        with (package/"selection.json").open("xb") as output:
-            output.write(raw)
-        pin = hashlib.sha256(raw).hexdigest()
-        # Reject bad trusted descriptor before serving any endpoint.
-        prior = os.environ.pop("DF_LOCAL_SELECTION_SHA256",None)
-        try:
-            try:
-                selected(package)
+                selected(package,None)
             except ValueError:
                 pass
             else:
                 raise ValueError("UNPINNED_SELECTION")
-        finally:
-            if prior is not None:
-                os.environ["DF_LOCAL_SELECTION_SHA256"] = prior
+            selected(package,pin)
         asyncio.run(transport(command,argv,pin,selector,active,expected,stale,foreign,cwd))
     finally:
-        shutil.rmtree(package)
+        with stage("DF128_CLEANUP"):
+            shutil.rmtree(package)
 
 
 if __name__ == "__main__":
     try:
         launch()
+    except WitnessStop as exc:
+        if exc.code in ("DF128_SERVER_ENV","DF128_SERVER_DESCRIPTOR","DF128_SERVER_SDK","DF128_SERVER_STDIO"):
+            print(exc.code,file=sys.stderr)
+        raise SystemExit(2)
     except Exception:
         raise SystemExit(2)
