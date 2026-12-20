@@ -1,0 +1,13 @@
+{
+  "task_id": "DF6-W09-LOCAL-MCP-PREVIEW-WITNESS-126",
+  "clause": "C",
+  "independent": true,
+  "disposition": "CONDITIONAL_GO_TEST_ONLY",
+  "conditions": [
+    "Exact installed 0.91 and trusted one-workspace selection",
+    "No paths or sensitive text in tool inputs/error/logs; no shell/network/writes",
+    "Actual Windows positive and post-change stale refusal; Linux feature refusal",
+    "Official pinned client/dependencies; external host/model/custody not asserted"
+  ],
+  "formal_acceptance_delta": 0
+}
