@@ -1,0 +1,8 @@
+{
+  "name": "w09-witness",
+  "publisher": "distillflow-ci",
+  "version": "0.0.1",
+  "engines": {"vscode": "^1.151.1"},
+  "main": "./extension.cjs",
+  "contributes": {"mcpServerDefinitionProviders": [{"id": "w09-witness", "label": "DF W09 fixture"}]}
+}
