@@ -111,9 +111,14 @@ public static class DF131Pipe {
         $serverErr=[DF131Pipe]::DrainError($server.StandardError.BaseStream)
         $clientErr=[DF131Pipe]::DrainError($client.StandardError.BaseStream)
         $pair=[Threading.Tasks.Task[]]@($req,$res,$serverErr,$clientErr)
-        if (![Threading.Tasks.Task]::WaitAll($pair,45000) -or !$client.WaitForExit(5000) -or
-            !$server.WaitForExit(5000) -or $client.ExitCode -ne 0 -or $server.ExitCode -ne 0 -or
-            $clientErr.Result -or $serverErr.Result) { throw 'DF131_WIRE_UNKNOWN_NO_REPLAY' }
+        try { $closed=[Threading.Tasks.Task]::WaitAll($pair,45000) }
+        catch { throw 'DF131_WIRE_PIPE_UNKNOWN_NO_REPLAY' }
+        if (!$closed) { throw 'DF131_WIRE_WAIT_UNKNOWN_NO_REPLAY' }
+        if (!$client.WaitForExit(5000)) { throw 'DF131_CLIENT_EOF_UNKNOWN_NO_REPLAY' }
+        if (!$server.WaitForExit(5000)) { throw 'DF131_SERVER_EOF_UNKNOWN_NO_REPLAY' }
+        if ($clientErr.Result -or $serverErr.Result) { throw 'DF131_WIRE_STDERR_UNKNOWN_NO_REPLAY' }
+        if ($client.ExitCode -ne 0) { throw 'DF131_CLIENT_EXIT_UNKNOWN_NO_REPLAY' }
+        if ($server.ExitCode -ne 0) { throw 'DF131_SERVER_EXIT_UNKNOWN_NO_REPLAY' }
         $request=Join-Path $dir 'request.bin'
         $response=Join-Path $dir 'response.bin'
         Save-DF131Fresh $request $req.Result

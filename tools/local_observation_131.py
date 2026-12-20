@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import ctypes
+import errno
 from ctypes import wintypes
 import hashlib
 import importlib.util
@@ -129,6 +130,22 @@ async def sdk_client(sdk, selector, binding, expected):
                 got=await session.call_tool(TOOL, arguments={"selector":selector,"binding":binding})
                 need(not got.isError and len(got.content)==1 and isinstance(got.content[0],types.TextContent)
                      and digest(got.content[0].text.encode("utf-8"))==expected)
+            # The official adapter intentionally keeps the OS stdio handles
+            # open and joins its reader/writer tasks. The terminal reply above
+            # proves our last request was flushed. End the outgoing memory
+            # stream and signal EOF out of band while its reader remains live.
+            fd = sys.stdout.fileno()
+            await write.aclose()
+            sys.stdout.flush()
+            sys.stdout.close()
+            # CPython wraps inherited stdio with closefd=False. Close the CRT
+            # descriptor itself, not just the Python wrapper, to give the
+            # independent observer real pipe EOF on Windows.
+            try:
+                os.close(fd)
+            except OSError as exc:
+                if exc.errno != errno.EBADF:
+                    raise
 
 
 def expected_fixture_digest(binding):

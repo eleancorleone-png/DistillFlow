@@ -4,6 +4,7 @@ on:
     branches: [work/w11-local-occurrence-observation-witness-131]
 permissions: {}
 env:
+  DF_FIRST_131: fd9b1967a59660feacc6f50580fd841efee56253
   DF_PASSED_129: 30a7490d1cff80ad758406eef42660296f196754
   DF_PASSED_128: cbd32c18d4a880c3e03361e496eb3eb744b7c227
   DF_SECOND_128: e36d74ea3f9338a3ee9a79f09daa95159454a3e0
@@ -32,8 +33,9 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$DF_PASSED_129"
-          test "$(git rev-parse HEAD^^)" = "$DF_PASSED_128"
+          test "$(git rev-parse HEAD^)" = "$DF_FIRST_131"
+          test "$(git rev-parse HEAD^^)" = "$DF_PASSED_129"
+          test "$(git rev-parse HEAD^^^)" = "$DF_PASSED_128"
           git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
           git merge-base --is-ancestor "$DF_PRODUCT" "$DF_KIT_SOURCE"
           test "$(git rev-parse --is-shallow-repository)" = false
