@@ -1,0 +1,144 @@
+name: DF141 private root ACL probe only
+on:
+  push:
+    branches: [work/w09-private-root-acl-probe-once]
+permissions: {}
+jobs:
+  probe:
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - name: Probe two empty private directories and clean up
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          $failure='NONE'
+          $phase='HOST'
+          $made = [Collections.Generic.List[string]]::new()
+          $before=$null
+          $cleanup='NOT_CREATED'
+          $workspace='UNKNOWN'
+          $binaryEqual='UNKNOWN'
+          $nativeCode=0
+          $nativeState='NOT_REACHED'
+          $sddlDiffSeen=$false
+          function ExactDirectory([string]$path) {
+              $dir=Get-Item -LiteralPath $path -Force -ErrorAction Stop
+              if (!$dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                  $dir.FullName -ine $path) { throw 'PATH_SCOPE' }
+              return $dir
+          }
+          function WorkspaceSnapshot {
+              $d=ExactDirectory $env:GITHUB_WORKSPACE
+              if (@(Get-ChildItem -LiteralPath $d.FullName -Force -ErrorAction Stop).Count) { throw 'WORKSPACE_NOT_EMPTY' }
+              $acl=Get-Acl -LiteralPath $d.FullName -ErrorAction Stop
+              return $acl.GetSecurityDescriptorSddlForm([Security.AccessControl.AccessControlSections]'Owner, Group, Access')
+          }
+          function AceSet([Security.AccessControl.RawAcl]$acl) {
+              if ($null -eq $acl -or $acl.Count -ne 2) { throw 'ACE_COUNT' }
+              $result = foreach ($e in $acl) {
+                  if ($e -isnot [Security.AccessControl.CommonAce] -or
+                      $e.AceType -ne [Security.AccessControl.AceType]::AccessAllowed -or
+                      $e.AceFlags -ne [Security.AccessControl.AceFlags]'ContainerInherit, ObjectInherit') {
+                      throw 'ACE_SHAPE'
+                  }
+                  '{0}:{1}:{2}:{3}' -f $e.SecurityIdentifier.Value,[int]$e.AccessMask,[int]$e.AceType,[int]$e.AceFlags
+              }
+              return (@($result | Sort-Object) -join ';')
+          }
+          try {
+              if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+                  $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
+                  $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
+                  $env:GITHUB_REF -cne 'refs/heads/work/w09-private-root-acl-probe-once') { throw 'HOST_GUARD' }
+              if (!([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'HOST_ROLE' }
+              $phase='BASELINE'
+              $before=WorkspaceSnapshot
+              if ([string]::IsNullOrWhiteSpace($before)) { throw 'WORKSPACE_BASELINE' }
+              $temp=(ExactDirectory $env:RUNNER_TEMP).FullName
+              $phase='NATIVE_SETUP'
+              Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class DfProbeCreate {
+              [StructLayout(LayoutKind.Sequential)]
+              struct SA { public int size; public IntPtr sd; public int inherit; }
+              [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+              static extern bool CreateDirectoryW(string name, ref SA attr);
+              public static int Invoke(string name, byte[] descriptor) {
+                  var pin=GCHandle.Alloc(descriptor,GCHandleType.Pinned);
+                  try {
+                      var attr=new SA{size=Marshal.SizeOf(typeof(SA)),sd=pin.AddrOfPinnedObject()};
+                      if (CreateDirectoryW(name,ref attr)) return 0;
+                      int code=Marshal.GetLastWin32Error();
+                      return code==0 ? -1 : code;
+                  } finally { pin.Free(); }
+              }
+          }
+          '@
+              $sddl='D:P(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)'
+              $desired=[Security.AccessControl.DirectorySecurity]::new()
+              $desired.SetSecurityDescriptorSddlForm($sddl)
+              $expected=[Security.AccessControl.RawSecurityDescriptor]::new($sddl)
+              $expectAces=AceSet $expected.DiscretionaryAcl
+              $self=[Security.Principal.WindowsIdentity]::GetCurrent().User
+              $id=[guid]::NewGuid().ToString('N')
+              foreach ($tag in 'A','B') {
+                  $phase='CREATE_'+$tag
+                  $path=Join-Path $temp ('df3-probe-'+$tag.ToLowerInvariant()+'-'+$id)
+                  $nativeCode=[DfProbeCreate]::Invoke($path,$desired.GetSecurityDescriptorBinaryForm())
+                  if ($nativeCode -ne 0) {
+                      $nativeState=if ($nativeCode -gt 0) { [string]$nativeCode } else { 'UNREPORTED' }
+                      throw 'NATIVE_REJECTED'
+                  }
+                  $nativeState='NONE'
+                  $made.Add($path)
+                  $phase='READBACK_'+$tag
+                  $d=ExactDirectory $path
+                  if ($d.Parent.FullName -ine $temp) { throw 'PATH_SCOPE' }
+                  $acl=Get-Acl -LiteralPath $path -ErrorAction Stop
+                  $actual=[Security.AccessControl.RawSecurityDescriptor]::new($acl.GetSecurityDescriptorBinaryForm(),0)
+                  if (!$acl.AreAccessRulesProtected -or
+                      !($actual.ControlFlags -band [Security.AccessControl.ControlFlags]::DiscretionaryAclProtected)) { throw 'NOT_PROTECTED' }
+                  if ($null -eq $actual.Owner -or
+                      (!$actual.Owner.Equals($self) -and
+                       !$actual.Owner.IsWellKnown([Security.Principal.WellKnownSidType]::BuiltinAdministratorsSid))) { throw 'OWNER_SCOPE' }
+                  if ((AceSet $actual.DiscretionaryAcl) -cne $expectAces) { throw 'ACE_MISMATCH' }
+                  if ($acl.GetSecurityDescriptorSddlForm('Access') -cne $expected.GetSddlForm('Access')) {
+                      $sddlDiffSeen=$true
+                  }
+              }
+              $binaryEqual=if ($sddlDiffSeen) {'SDDL_DIFF'} else {'MATCH'}
+              $phase='RESERVATION'
+          } catch {
+              $reason=$_.Exception.Message
+              $failure=if ($reason -cin @('PATH_SCOPE','HOST_GUARD','HOST_ROLE','WORKSPACE_NOT_EMPTY','WORKSPACE_BASELINE',
+                  'ACE_COUNT','ACE_SHAPE','NATIVE_REJECTED','NOT_PROTECTED','OWNER_SCOPE','ACE_MISMATCH')) {
+                  $reason
+              } else { 'OTHER' }
+          } finally {
+              if ($made.Count) {
+                  $cleanup='PASS'
+                  foreach ($path in $made) {
+                      try {
+                          $d=ExactDirectory $path
+                          if ($d.Parent.FullName -ine $temp -or $d.Name -cnotmatch '\Adf3-probe-[ab]-[0-9a-f]{32}\z') { throw 'scope' }
+                          [IO.Directory]::Delete($d.FullName,$false)
+                          $remaining=@(Get-ChildItem -LiteralPath $temp -Force -ErrorAction Stop |
+                              Where-Object { $_.Name -ieq $d.Name })
+                          if ($remaining.Count) { throw 'present' }
+                      } catch { $cleanup='UNKNOWN' }
+                  }
+              }
+              if ($before) {
+                  try {
+                      $workspace=if ((WorkspaceSnapshot) -ceq $before) {'PASS'} else {'MISMATCH'}
+                  } catch { $workspace='UNKNOWN' }
+              }
+          }
+          Write-Output ('DF3_ROOT_PROBE PHASE='+$phase+' REASON='+$failure+' WIN32='+$nativeState+' TEXT='+$binaryEqual)
+          Write-Output ('DF3_ROOT_PROBE_CLEANUP='+$cleanup+' WORKSPACE='+$workspace)
+          if ($failure -cne 'NONE' -or $made.Count -ne 2 -or $cleanup -cne 'PASS' -or $workspace -cne 'PASS') { exit 1 }
+          Write-Output 'DF3_ROOT_PROBE_NATIVE_RESERVATION_ONLY_PASS'
