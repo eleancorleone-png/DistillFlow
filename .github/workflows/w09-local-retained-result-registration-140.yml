@@ -1,0 +1,79 @@
+name: Hosted installed retained-result registration (140)
+on:
+  push:
+    branches: [work/w09-local-retained-result-registration-140]
+    paths: [.github/workflows/w09-local-retained-result-registration-140.yml]
+permissions: {}
+env:
+  # Exact independently rebuilt product, bundle, installed launcher and host adapter.
+  DF_SOURCE: 4fad9d309eb60bde6f768a900f4d589b7b5e7dbe
+  DF_ARCHIVE: 2a7c5e022aa1a41e185554b6970a482fb809e7b64f580e33e3f397f3b097a0da
+  DF_LAUNCHER: 6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e
+  DF_ADAPTER: a64688a12cd4c44dae0b94c34e0165149955c80eb0112471fa5643f9aebb5bef
+  DF_INSTALLER: 6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba
+  DF_LABEL: distillflow-personal-cloud@0.92.0
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Check fixed public source and isolated witness branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w09-local-retained-result-registration-140
+          [[ "$DF_SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DF_ARCHIVE" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$DF_LAUNCHER" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$DF_ADAPTER" =~ ^[0-9a-f]{64}$ ]]
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DF_SOURCE"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git merge-base --is-ancestor 30a7490d1cff80ad758406eef42660296f196754 "$DF_SOURCE"
+          git merge-base --is-ancestor "$DF_SOURCE" "$GITHUB_SHA"
+          git diff --quiet "$DF_SOURCE" "$GITHUB_SHA" -- distillflow preview tools/build_personal_cloud_bundle.py tools/bundle_installer.py
+          git diff --quiet 30a7490d1cff80ad758406eef42660296f196754 "$GITHUB_SHA" -- tools/local_preview_mcp_protocol.py tools/local_mcpb_host_preview_128.py tools/local_mcp_preview_126_windows.lock tools/mcpb_manifest_128.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Verify installed registration and guarded stdio as ordinary user
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $stage = Join-Path $env:RUNNER_TEMP ('DF140-' + [Guid]::NewGuid().ToString('N'))
+          $null = New-Item -Path $stage -ItemType Directory
+          try {
+            $env:PYTHONPATH = $null
+            $env:PYTHONHOME = $null
+            $env:PYTHONSAFEPATH = $null
+            if (!$env:pythonLocation) { throw 'DF140_SETUP_PYTHON' }
+            $py = (Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+            $probe = & $py -I -B -S -c 'import struct,sys; assert sys.version_info[:3] == (3, 11, 9) and struct.calcsize("P") == 8; print(sys.executable)'
+            if ($LASTEXITCODE -ne 0 -or @($probe).Count -ne 1 -or $probe -ine $py) { throw 'DF140_SETUP_PYTHON' }
+            if ((Get-FileHash -LiteralPath 'preview/launch.py' -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:DF_LAUNCHER) { throw 'DF140_LAUNCHER_PIN' }
+            $archive = Join-Path $stage 'candidate.zip'
+            $raw = & $py -B -S tools/build_personal_cloud_bundle.py --registration-candidate --candidate-commit $env:DF_SOURCE --output $archive
+            if ($LASTEXITCODE -ne 0) { throw 'DF140_BUILD' }
+            $p = $raw | ConvertFrom-Json -AsHashtable
+            if ($p.status -cne 'PACKED_FILE_ONLY' -or $p.candidate_commit -cne $env:DF_SOURCE -or
+                $p.package_label -cne $env:DF_LABEL -or $p.sha256 -cne $env:DF_ARCHIVE -or
+                (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:DF_ARCHIVE) { throw 'DF140_PACKAGE_PIN' }
+            $sdk = Join-Path $stage 'sdk'
+            & $py -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-compile --no-cache-dir --target $sdk -r tools/local_mcp_preview_126_windows.lock
+            if ($LASTEXITCODE -ne 0) { throw 'DF140_PINNED_SDK_SETUP' }
+            $schema = Join-Path $stage 'mcpb-manifest-v0.4.schema.json'
+            & curl.exe --fail --silent --show-error --max-time 30 --max-filesize 65536 --output $schema 'https://raw.githubusercontent.com/modelcontextprotocol/mcpb/d66d732877559cc1bb2f3621803cfa7d04c3af7c/schemas/mcpb-manifest-v0.4.schema.json'
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $schema -Algorithm SHA256).Hash.ToLowerInvariant() -cne '068557824c651d6d49b86ad132adeafe62ca788d918b3e1e2b224bf0f91320fd') { throw 'DF140_SCHEMA_PIN' }
+            ./tools/check_installed_local_confirmed_intent_preview_120.ps1 -Registration140 -RegistrationProduct $env:DF_SOURCE -RegistrationLauncher $env:DF_LAUNCHER -RegistrationAdapter $env:DF_ADAPTER -HostSchema $schema -SdkHome $sdk -PythonExe $py -BundlePath $archive -ExpectedBundleSha256 $env:DF_ARCHIVE -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel $env:DF_LABEL
+          } finally {
+            Remove-Item -LiteralPath $stage -Recurse -Force
+          }
