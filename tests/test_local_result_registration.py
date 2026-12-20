@@ -170,6 +170,35 @@ class GuardedPublish(unittest.TestCase):
             self.assertEqual(pending[0].read_bytes(), b"")
 
 
+class InstalledRegistrationProvenance(unittest.TestCase):
+    def test_real_installed_provenance_read_and_rejection(self):
+        # Intentionally do not mock provenance, regex, filesystem or file identity.
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "SOURCE-PROVENANCE.json"
+            provenance = {"schema": "DF-PERSONAL-CLOUD-SOURCE/2",
+                          "product_base": "1" * 40, "product_base_tree": "2" * 40,
+                          "candidate_commit": "3" * 40, "candidate_tree": "4" * 40,
+                          "blobs": {"preview/launch.py": "5" * 40}}
+
+            def write(document):
+                raw = (json.dumps(document, indent=2, sort_keys=True) + "\n").encode("ascii")
+                path.write_bytes(raw)
+                return raw
+
+            expected = write(provenance)
+            observed, info, candidate = module._registration_build(root)
+            self.assertEqual((observed, candidate), (expected, "3" * 40))
+            self.assertTrue(os.path.samestat(info, path.lstat()))
+            for wrong in ({"schema": "DF-PERSONAL-CLOUD-SOURCE/3"},
+                          {"candidate_commit": "f" * 39}, {"candidate_commit": "A" * 40},
+                          {"candidate_commit": "z" * 40}):
+                with self.subTest(wrong=wrong):
+                    write(provenance | wrong)
+                    with self.assertRaises(ValueError):
+                        module._registration_build(root)
+
+
 class FrozenHost(unittest.TestCase):
     def test_exact_pin_rotation_changes_no_predicate(self):
         from tools import freeze_local_registration_host_140 as f

@@ -5,6 +5,7 @@ from hmac import compare_digest
 import json
 import os
 from pathlib import Path
+import re
 from secrets import token_hex
 import sys
 from time import monotonic
