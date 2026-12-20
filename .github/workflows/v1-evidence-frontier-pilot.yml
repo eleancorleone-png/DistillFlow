@@ -1,0 +1,41 @@
+name: V1 bounded evidence frontier pilot
+on:
+  push:
+    branches: [work/v1-evidence-frontier-pilot]
+    paths: [.github/workflows/v1-evidence-frontier-pilot.yml]
+permissions: {}
+jobs:
+  offline-synthetic-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      EXACT_SOURCE: 7309d4e6c13b4bd114d9765fe103573fb9a5a02d
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Compare fixed public snapshot and synthetic decision controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/v1-evidence-frontier-pilot
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c credential.helper= fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD^)" = "$EXACT_SOURCE"
+          path=tools/experiments/v1-evidence-frontier
+          git diff --quiet "$EXACT_SOURCE" "$GITHUB_SHA" -- "$path"
+          python3 -B -m unittest discover -s "$path" -v
+          file="$(mktemp)"
+          trap 'rm -f -- "$file"' EXIT
+          python3 -B "$path/evaluate.py" < "$path/current-public.json" > "$file"
+          python3 -B -I -S - "$file" <<'PY'
+          import json, sys
+          from pathlib import Path
+          d = json.loads(Path(sys.argv[1]).read_text())
+          assert d['execution_authorized'] is False and d['review_queue'] == []
+          assert set(d['goals']) == {'conversation','custody','provider','joint_v1_evidence'}
+          assert all(v['state'] == 'UNKNOWN' for v in d['goals'].values())
+          print('FGAO_FRONTIER_PILOT_CONTROLS_PASS_NO_EXECUTION_AUTHORITY')
+          PY
