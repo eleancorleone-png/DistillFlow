@@ -1,0 +1,91 @@
+{
+  "task_id": "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
+  "status": "PASS_BOUNDED_HOSTED_MCPB_OPERATOR_SELECTION_CONFIGURATION",
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "product_branch": "work/w09-host-selection-config-witness-129",
+  "tool_source_commit": "30a7490d1cff80ad758406eef42660296f196754",
+  "cloud_packaged_candidate_version": "0.91.0",
+  "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+  "scope": "Official v0.4 manifest maps one exact operator-selected and locally bound digest to actual stdio executable; native correct vs wrong/ambient cases verified on ordinary hosted Windows. Same fixed kit; Linux intended refusal. No real model/client, deployment, authority, custody or formal qualification.",
+  "receipt": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/integration-receipt.json",
+  "checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
+  "formal_W07_acceptance_delta": 0,
+  "whole_W07_closed": false,
+  "whole_V1_delivered": false,
+  "automatic_transition": false,
+  "scope_commit": "849b5d8186704eeefc7e30f466d711cacc3da19c",
+  "tooling_base": "cbd32c18d4a880c3e03361e496eb3eb744b7c227",
+  "exact_files": {
+    ".github/workflows/w09-host-selection-config-witness-129.yml": "f0a6e791b3954bc77627e1c90e1ac7575fbf113b",
+    "tools/check_installed_local_confirmed_intent_preview_120.ps1": "dce5171796fd0eb6510d4568574da669220170e5",
+    "tools/check_installed_local_confirmed_intent_preview_120.py": "7faab267a45494fb0f28f597c082f6490c9a0de5",
+    "tools/local_mcpb_host_preview_128.py": "146535dca1fcb08b079ea1894ecae6b808fb08b7",
+    "tools/mcpb_manifest_128.json": "d780a93b527bd21c7b6bb78a5b3f8fb3d8394082"
+  },
+  "run": {
+    "id": 50574458306,
+    "attempt": 1,
+    "windows": {
+      "job": 156053589153,
+      "timestamp": "2026-12-20T03:15:49.9526650Z",
+      "witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "decline_duplicate_wrong_stale_unsafe_copied_corrupt_denied": true,
+        "exact_minimal_current_preview": true,
+        "exact_opt_in_confirmed_intent": true,
+        "external_verify_before_run": true,
+        "formal_acceptance": false,
+        "full_result_and_drafts_read_after_inputs_gone": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "legacy_082_and_063_refused": true,
+        "local_mcp_stdio_witness": true,
+        "mcpb_host_launch_contract": true,
+        "mcpb_operator_config_witness": true,
+        "no_reevaluation_python_paths_audited": true,
+        "observed_eligible_writes_only": true,
+        "one_local_result_kept_after_live_confirmation": true,
+        "opt_in_path_and_wrong_binding_refused": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "preview_stale_mixed_binding_refused": true,
+        "source_free": true,
+        "status": "DF120_INSTALLED_LOCAL_VERIFY_RESULT_PASS",
+        "verified_kit_before_install": true
+      }
+    },
+    "linux": {
+      "job": 156053588817,
+      "timestamp": "2026-12-20T03:14:06.4140424Z",
+      "witness": {
+        "bundle_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+        "external_verify_before_run": true,
+        "guide_sha256": "bda4529e7ee452fd33cc0633292a014d79e80dd1c7a0a5032e6a1b3670f34fb9",
+        "installer_sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+        "kit_members": 4,
+        "not_supported": "WINDOWS_ONLY",
+        "observed_workspace_unchanged": true,
+        "ordinary": true,
+        "outer_bytes": 1285095,
+        "outer_sha256": "9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e",
+        "source_free": true,
+        "status": "DF120_LINUX_REFUSAL_PASS",
+        "verified_kit_before_install": true
+      }
+    }
+  },
+  "limits": [
+    "Official schema and bounded resolver + real SDK stdio installed CLI under synthetic fixture; no stock desktop UI, OAuth, real model trace, independent actor or product release.",
+    "Operator supplied digest binds descriptor only; not permission or credential. Code path and suite Boolean prove synthetic controls, not a per-negative independent event.",
+    "No changes to 121 actual product kit. Stage setup downloads pinned tooling, no model/provider, no actual user PC/credentials/production changes.",
+    "Linux installs and intentionally refuses Windows-only functionality."
+  ],
+  "independent_review": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/independent-review.json",
+  "reuse_and_continuity": {
+    "reused": "128's resolver, installed 120 exact preview and unchanged 121 kit",
+    "learned": "test-only env injection cannot be trusted as standard-host delivery; real wrong configured pin with valid ambient and positive with wrong ambient now tested",
+    "next": "130 case material preparation started from installed witness; original execution not yet authorized by connection/readiness and not performed"
+  }
+}

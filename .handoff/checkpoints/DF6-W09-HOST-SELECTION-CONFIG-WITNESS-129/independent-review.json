@@ -1,0 +1,28 @@
+{
+  "task_id": "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
+  "kind": "independent_clause_A",
+  "status": "PASS_BOUNDED_HOSTED_MCPB_OPERATOR_SELECTION_CONFIGURATION",
+  "disposition": "CONTINUE",
+  "clause_B_triggered": false,
+  "ordered_scores": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+  ],
+  "run": 50574458306,
+  "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+  "tool_source_commit": "30a7490d1cff80ad758406eef42660296f196754",
+  "must_fix": [],
+  "limits": [
+    "Official schema and bounded resolver + real SDK stdio installed CLI under synthetic fixture; no stock desktop UI, OAuth, real model trace, independent actor or product release.",
+    "Operator supplied digest binds descriptor only; not permission or credential. Code path and suite Boolean prove synthetic controls, not a per-negative independent event.",
+    "No changes to 121 actual product kit. Stage setup downloads pinned tooling, no model/provider, no actual user PC/credentials/production changes.",
+    "Linux installs and intentionally refuses Windows-only functionality."
+  ],
+  "formal_acceptance_delta": 0
+}
