@@ -270,9 +270,22 @@ def _plain_installed(st, directory):
                  stat.S_ISREG(st.st_mode) and st.st_nlink == 1))
 
 
-def _file_signature(st):
+def _file_signature(st, *, windows_cross_source=False):
+    # On modern Windows CPython, stat/lstat report birth time as ctime,
+    # while fstat uses the native change time. Compare birth time when
+    # crossing APIs; preserve full ctime comparison within each API.
+    if windows_cross_source and sys.version_info >= (3, 12):
+        ctime = getattr(st, "st_birthtime_ns", None)
+        _check_installed(type(ctime) is int, "VERIFY_INSTALLED_OBJECT")
+    else:
+        ctime = st.st_ctime_ns
     return (st.st_dev, st.st_ino, st.st_mode, st.st_nlink, st.st_size,
-            st.st_mtime_ns, st.st_ctime_ns, getattr(st, "st_file_attributes", 0))
+            st.st_mtime_ns, ctime, getattr(st, "st_file_attributes", 0))
+
+
+def _windows_reserved_part(part):
+    reserved = getattr(os.path, "isreserved", None)
+    return reserved(part) if reserved is not None else Path(part).is_reserved()
 
 
 class _ReadOnlyTree:
@@ -372,7 +385,7 @@ class _ReadOnlyTree:
             _check_installed(re.fullmatch(r"[A-Za-z]:\\",path.anchor)
                              and self.drive(path.anchor) == 3
                              and all(":" not in part and not part.endswith((" ", "."))
-                                     and not Path(part).is_reserved() for part in path.parts[1:]),
+                                     and not _windows_reserved_part(part) for part in path.parts[1:]),
                              "VERIFY_INSTALLED_OBJECT")
         with ExitStack() as held:
             parent = None
@@ -399,14 +412,15 @@ class _ReadOnlyTree:
         with os.fdopen(fd,"rb") as stream:
             opened = os.fstat(stream.fileno())
             _check_installed(_plain_installed(opened,False)
-                             and _file_signature(opened) == _file_signature(before),
+                             and _file_signature(opened, windows_cross_source=self.windows)
+                             == _file_signature(before, windows_cross_source=self.windows),
                              "VERIFY_INSTALLED_OBJECT")
             raw = stream.read(limit + 1)
             after = os.fstat(stream.fileno())
             final = self._stat(path,parent)
             _check_installed(len(raw) == before.st_size and _plain_installed(final,False)
-                             and _file_signature(before) == _file_signature(after)
-                             == _file_signature(final),"VERIFY_INSTALLED_OBJECT")
+                             and _file_signature(before) == _file_signature(final)
+                             and _file_signature(opened) == _file_signature(after), "VERIFY_INSTALLED_OBJECT")
         return raw,_file_signature(before)
 
     def names(self, parent, expected):
