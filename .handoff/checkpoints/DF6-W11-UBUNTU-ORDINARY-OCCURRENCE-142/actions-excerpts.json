@@ -1,0 +1,8 @@
+{
+  "run": 50618883459,
+  "job": 156191763223,
+  "lines": [
+    "2026-12-20T11:25:04.6638087Z DF142_CLEANUP=PASS",
+    "2026-12-20T11:25:04.6640163Z DF142_PRIMARY {\"status\":\"PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY\",\"raw_ingress\":true,\"ordinary_role_count\":3,\"producer_write_handle_denied\":true,\"reader_after_process_exit\":true,\"provider_response\":false,\"independent_administrator\":false,\"formal_acceptance\":false}"
+  ]
+}

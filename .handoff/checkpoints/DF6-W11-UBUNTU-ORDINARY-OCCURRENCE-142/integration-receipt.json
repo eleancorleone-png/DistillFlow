@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
+  "status": "PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY",
+  "phase": "hosted_ubuntu_synthetic_same_admin_direct_capture",
+  "candidate_commit": "e8d0871f66b9df8cd7942965b0253b10679c2cee",
+  "candidate_branch": "work/w11-ubuntu-ordinary-occurrence-142",
+  "source": "e8d0871f66b9df8cd7942965b0253b10679c2cee",
+  "workflow_commit": "7849ac8826cf9a35cfe93110840838b7799bc695",
+  "run": 50618883459,
+  "job": 156191763223,
+  "formal_acceptance_delta": 0,
+  "actual": {
+    "status": "PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY",
+    "raw_ingress": true,
+    "ordinary_role_count": 3,
+    "producer_write_handle_denied": true,
+    "reader_after_process_exit": true,
+    "provider_response": false,
+    "independent_administrator": false,
+    "formal_acceptance": false,
+    "cleanup": "PASS"
+  },
+  "oracle_source": "f8eb9afc690530ff8a97847e8b024edc3b63a791",
+  "host_lane": "HOLD_141_READER_NOT_EXPOSED_IN_CURRENT_SESSION",
+  "scope": "Synthetic one Ubuntu VM and one admin domain, three distinct ordinary roles. No actual host, provider, protected operation, independent administrator, real data, spending, original PC or formal acceptance."
+}

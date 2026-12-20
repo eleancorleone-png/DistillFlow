@@ -1,0 +1,12 @@
+{
+  "run":50619682520,
+  "job":156194246984,
+  "source":"22a945c89c0f42502d6210502c4ba9120639df7b",
+  "witness":"ed2d1555e5f6f64d390881f856140d5517771b00",
+  "lines":[
+    "2026-12-20T11:33:24.8979994Z Ran 10 tests in 0.003s",
+    "2026-12-20T11:33:24.8980824Z OK",
+    "2026-12-20T11:33:24.9343137Z FGAO_FRONTIER_PILOT_CONTROLS_PASS_NO_EXECUTION_AUTHORITY"
+  ],
+  "field_qualification":false,"net_benefit_measured":false
+}
