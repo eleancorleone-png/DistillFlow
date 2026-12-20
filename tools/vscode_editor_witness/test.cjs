@@ -15,6 +15,9 @@ exports.run = async function() {
   await ready;
   await vscode.commands.getCommands();
   phase('PROVIDER_READY');
+  // The fixed editor materializes upserted definitions on a 500ms throttle.
+  // One startup grace, not a retry. A return without wire evidence still fails.
+  await new Promise(resolve => setTimeout(resolve, 2000));
   const id = 'distillflow-ci.w09-witness/df-w09-smoke';
   try {
     await vscode.commands.executeCommand('workbench.mcp.startServer',
