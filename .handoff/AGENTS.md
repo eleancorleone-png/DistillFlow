@@ -68,6 +68,7 @@ Generated for the intentionally empty replacement repository on 2026-12-04 from 
 - Keep project evidence and machine-readable receipts in GitHub.
 - Do not generate routine human-facing reports. Report only blockers and material deviations when owner action is required.
 - Every next-task handoff must identify model, reasoning, mode, workspace, required inputs, executable instruction, constraints, and stop condition. For completed Dot engineering rounds, follow C §13: after reporting and verified GitHub archival, assign a new independent work evaluator every round. Have that round’s evaluator draft the next-round prompt, and a different new independent sub-agent revise it. Archive and verify the independently revised prompt in the same checkpoint. If the start conditions in C §13 hold, begin the next in-scope engineering round without routine reconfirmation; do not treat it as a phase transition or as new authority.
+- **接续核对（使用现有 NEXT_TASK，不另增复审层）：** 每次工程收尾，无论 PASS 或 HOLD，分别记录本轮结果和下一项状态。`IN_PROGRESS` 必须有可回读的首个工程动作（提交、实际运行或可核验产出）；选题草稿、归档及定时补查单独都不算开工。尚未开工时，如还有符合 C §13 的工作，明确写为准备中并启动可做的下一步；如果确实无可做工作，写清最小真实阻塞、它只影响哪条路线以及恢复触发条件。等待外部条件时，若现有唤醒不覆盖该触发条件，安排有限补查；若另一路可做则继续，不等 Owner 催。不得为填状态而新造轮次、重放 UNKNOWN、扩大权限或改变验收要求。
 - Never claim a task, test, archive, or phase transition succeeded before actual verification.
 
 ## Standing archive authorization and task completion gate (Owner approved 2026-12-06)

@@ -2668,5 +2668,13 @@
     "checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
     "receipt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/integration-receipt.json",
     "formal_acceptance_delta": 0
+  },
+  "continuation_disposition": {
+    "status": "PREPARATION_IN_PROGRESS_NATIVE_NOT_STARTED",
+    "candidate_round": 132,
+    "next": "Reuse the fixed 127/130 material and documented transfer to reduce manual staging and collection on the eventual original Windows session.",
+    "observed": "Reviewed fixed 130 receipt and supported exact-version private delivery path; target computer execution and transfer not verified.",
+    "trigger": "Owner explicitly confirms the original Windows is ready before machine access; continue authorized preparation independently meanwhile.",
+    "formal_acceptance_delta": 0
   }
 }
