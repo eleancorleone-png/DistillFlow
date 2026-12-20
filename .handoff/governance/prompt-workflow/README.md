@@ -10,15 +10,15 @@
 
 **本次已核对的固定截面**　[增量 a40cbfc6 → b878288e](https://github.com/eleancorleone-png/DistillFlow/compare/a40cbfc6c8b647933930c2a75371140d1f3c7b09...b878288ebcf920b644884db5efb340ebb9c30196)。R52 回执中的对账候选为 3faa67ff，R50 观察候选为 5089b8ff。R53 有[独立修订的提示词](https://github.com/eleancorleone-png/DistillFlow/blob/b878288ebcf920b644884db5efb340ebb9c30196/.handoff/checkpoints/DF6-W07-Q04-PERSONAL-PROTECTED-RECEIPT-INTEGRATION-053/execution-prompt.md)，执行与验收不能从该文件推断。Q01、R51 和历史 UNKNOWN 的边界保留。这个截面仅用于校准，后续仍取实时增量。
 
-## 云端开发、成品原机验收
+## 云端优先、原机辅助
 
-Owner 指定在原仓以云端 Windows/Linux 完成整套 V1 的开发、集成、验证与打包；原机仅在可安装的最终 V1 候选固定后作落地测试，不得把原机不可用写成开发卡点或提示词前置。照[执行模板 V1.2](prompt-template.md)写明验证范围和不替代的原机证据；旧契约的原机地点限定由[云端等效环境修订](../DF6-CLOUD-FIRST-ENVIRONMENT-001.md)约束：只有证明同一性质才能承认证据。功能与安全判据、当前许可和工作包依赖不变，不采用 P01 草案。
+按 Owner 2026-12-20 17:54（UTC+08）的[现行环境决议](../DF6-CLOUD-FIRST-ENVIRONMENT-001.md)选环境：云端 Windows/Linux 负责主要研发和常规回归；原机在线、动作已获准且无需 Owner 操作时，可以辅助中间验证、真实环境测试和工程诊断。原机不可用不挡普通研发。照[执行模板 V1.2](prompt-template.md)报告实际环境与证据边界；云端等效须证明同一性质，原机辅助不是正式验收。既有功能、安全、授权和工作包依赖不变。
 
-06:21 后，R51 在内的现行研发与中间验证全部接续至 GitHub Actions Windows/Linux；撤销此前的工程暂缓，不恢复原机部署。详见[云端全线接续范围记录](../../checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md)。
+历史定位：2026-12-17 06:21 的[云端全线接续](../../checkpoints/DF6-W07-V1-CLOUD-INTEGRATION-002/owner-cloud-scope.md)仍用于解释当时工程范围和回执，不把历史地点限定用于阻挡已授权的后续原机辅助验证，也不恢复 R51 原机部署。
 
 ## 阶段六工作包与能力放行
 
-先读 [条款 G](../stage-six-capability-progression-and-deadlock-policy.md) 和 [013-P2 版本化增量](../../checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.md)。真实授权和正式证据没有自动改变。此前工作包正式关闭不能自动阻止仅需要已满足接口的开发；具体任务以实时同提交 STATE/NEXT_TASK 和计划中的四类放行为准。
+先读 [条款 G](../stage-six-capability-progression-and-deadlock-policy.md) 和 [013-P2 版本化增量](../../checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.md)。013-P2 保留固定历史原文；地点选择取 [现行环境决议](../DF6-CLOUD-FIRST-ENVIRONMENT-001.md)，机器定位入口为 workflow.json 的 `live.environment_policy`。真实授权和正式证据没有自动改变。此前工作包正式关闭不能自动阻止仅需要已满足接口的开发；具体任务以实时同提交 STATE/NEXT_TASK 和计划中的四类放行为准。
 
 ## AEM 只读扩展
 

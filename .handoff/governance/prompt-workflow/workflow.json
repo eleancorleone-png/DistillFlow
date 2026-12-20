@@ -16,7 +16,8 @@
       ".handoff/STATE.json",
       ".handoff/NEXT_TASK.json"
     ],
-    "capability_overlay": ".handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.json"
+    "capability_overlay": ".handoff/checkpoints/DF6-V1-CLOUD-PRODUCT-UNBLOCK-005/013-P2.json",
+    "environment_policy": ".handoff/governance/DF6-CLOUD-FIRST-ENVIRONMENT-001.md"
   },
   "inputs": {
     "caller_role": [
