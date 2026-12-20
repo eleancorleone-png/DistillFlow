@@ -79,3 +79,14 @@ python .handoff/model-tools/df-aem-001/r1/aem002_refresh.py freshness --git-dir 
 - `authority_checks` 区分 Owner 原始决定、后续证据与当前投影。与同截点的适用范围、登记和回执矛盾时相应投影为 HOLD，刷新保留上一有效包。授权档案一致不等于得到新授权、部署或验收。
 - `receipt_continuity.pending` 继承未对账回执的任务、固定来源、路径和 SHA-256。覆盖推进、纯发布提交、重命名、删除或改写均不是解除依据。历史对象保留其原截止语义；实时重采会保留发布时已确认的未对账关系。配对、固定且内容相符的登记可以解除发现层待对账，不会自动关闭产品验收。具体路径与证据见同轮工程回执。
 - 精简包只补当轮客观工作事实。完整包附适用的前两轮归档事实、SHA-256 及必要原件。机器包与 Markdown 均区分归档自述和独立复验；不把缺失写成零。混合客观事实与建议的原件在独立阶段可呈现带固定摘要的事实节选；原样展开与旧评分、建议只用 `--mode compare --expand REF:PATH`，不能把节选当全文。档案不代替模型按条款 A 独立评分。
+
+<a id="round-sync"></a>
+## 轮末交接
+
+仓库根目录、Python 3.11+、可信隔离的完整 Git 工作树。下文 handoff.py 代表 .handoff/governance/prompt-workflow/handoff.py。REF、SOURCE、HEAD 用完整提交号，路径从仓库根开始。由 Dot 按 C §13 组织，复用本目录模板、工作流及 check.py 的策略核查。
+
+1. 固定工程结果，按真实分支、作业独立回读。新席在隔离上下文接收 python handoff.py brief REF RECEIPT 输出，先直读原件，再读回执、历史及旧建议。缺证、已见执行者结论或身份及轮换无法验证时明记影响。Dot 自评单存，不送作冷审输入。按 A 记录八维与依据、分歧与处置。
+2. 冷评席比较实际产品增量、依赖、成本、已有失败、可验证性和反证，按价值排列候选，给出整稿或等待条件。另一新席重新读原件、核对权限与停机条件，独立修订完整定稿，首行独立列出 task_id。缺复审时保留草稿，不填定稿。平台分席与独立读取证据仅归档安全定位，不提交私人会话。
+3. 同一 checkpoint 保存轮末决定，字段参照 [137 回顾样例](../../checkpoints/DF-WORKFLOW-CLOSURE-001/decision.json)。history 指定成对索引，current_task 自动读取本轮回执。dependencies 为回读依据键，未满足的依赖写 blockers。已出现的实验不重选，例外仅限另有增量的 new_offline_diagnosis，严禁重放。使用平台唯一席位标识，缺席用 null。评价、原始材料、两稿、改稿说明与决定固定为 SOURCE。缺证仍归档真实 HOLD。
+4. 运行 python handoff.py sync SOURCE DECISION。只写干净的本地双文件，重复相同输入无变化。异常先比对 Git 与 .pending，未确认不得重试。双文件一起提交，执行 python handoff.py check HEAD。按 AEM prepare 针对固定快照生成三个派生文件，核验后在授权目标以原远端为期望父提交、非强推一次发布整条链。读回分支、父链、文件哈希及 freshness。失败保留本地证据并标 archive_pending，不覆盖旧包。
+5. Dot 执行 python handoff.py resume HEAD。脚本检查正式 dev-handoff、覆盖和工作分支，再提供接续稿。须另核验真实平台分席、独立访问、现行授权、成本及在途工作。脚本不认证平台身份或触发作业。条件满足时 Dot 在已有会话按定稿直接执行。平台不能开新会话则保留定稿和缺项。仅有首个可回读工程动作才登记开工。当前实现只投影轮末状态。

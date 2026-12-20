@@ -66,6 +66,12 @@
     "prompt_review_pending"
   ],
   "output_schema": "output.schema.json",
+  "round_handoff": {
+    "entry": ".handoff/governance/prompt-workflow/handoff.py",
+    "commands": ["brief", "sync", "check", "resume"],
+    "dispatch": false,
+    "independence_proven_by_files": false
+  },
   "execution": "no new authority; no independent runtime",
   "strategy": {
     "entry": ".handoff/model-tools/df-aem-001/r1/aem002.py",

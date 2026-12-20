@@ -1,36 +1,33 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W12-INSTALLED-OFFLINE-DRAFT-REVIEW-105",
-  "status": "PASS_INSTALLED_OFFLINE_DRAFT_REVIEW",
+  "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+  "status": "HOLD",
   "current_w07_personal": {
-    "task_id": "DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129",
-    "status": "PASS_BOUNDED_HOSTED_MCPB_OPERATOR_SELECTION_CONFIGURATION",
-    "product_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
-    "product_branch": "work/w09-host-selection-config-witness-129",
-    "tool_source_commit": "30a7490d1cff80ad758406eef42660296f196754",
-    "cloud_packaged_candidate_version": "0.91.0",
-    "cloud_packaged_candidate_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
-    "scope": "Official v0.4 manifest maps one exact operator-selected and locally bound digest to actual stdio executable; native correct vs wrong/ambient cases verified on ordinary hosted Windows. Same fixed kit; Linux intended refusal. No real model/client, deployment, authority, custody or formal qualification.",
-    "receipt": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
-    "formal_W07_acceptance_delta": 0,
-    "whole_W07_closed": false,
-    "whole_V1_delivered": false,
-    "automatic_transition": false
+    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+    "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
+    "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
+    "receipt_sha256": "3cf3d18bee261890ce0db2baedc4438c9e3f7be3fe832f4c8a7504f790be8cd0",
+    "checkpoint_sha256": "3b84fae061c33605bc98fd30cef172ebf0dba6afa0186597bb6d6371b0db412f",
+    "formal_acceptance_delta": 0,
+    "run": 50600177141,
+    "job": 156133102986,
+    "source": "8b84167881e0c66048d531e869f5adac6a3c1eff",
+    "phase": "fixture_provision"
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
     "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Run the independently reviewed 137 existing Windows CI synthetic scope; keep durable independent custody and actual live model authorization open.",
+  "recommended_next": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -194,7 +191,9 @@
     "formal_W07_acceptance_delta": 0,
     "whole_W07_closed": false,
     "whole_V1_delivered": false,
-    "automatic_transition": false
+    "automatic_transition": false,
+    "receipt_sha256": "56aa93c872503aa4cc35ac017c7b723755f9a63d9a6334e88ae862702210a618",
+    "checkpoint_sha256": "b2653c14a7346f37224bf150471f00f17e69333c643735c2c0c73906bd0e0335"
   },
   "latest_installed_synthetic_edit_transaction": {
     "task_id": "DF6-V1-CLOUD-EDIT-TRANSACTION-003",
@@ -2667,21 +2666,43 @@
     "status": "HOLD_OBSERVER_WIRE_UNKNOWN_NO_REPLAY",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/README.md",
     "receipt": "checkpoints/DF6-W11-LOCAL-OCCURRENCE-OBSERVATION-WITNESS-131/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "a58bf6416ff5c6df62eef6a766f180f10cf49cab7eb19cca5829318c58a7183a",
+    "checkpoint_sha256": "23478474592adc129943170a5bb7c0227e6689b21e71fba4a5fe8d4b69a87678",
+    "formal_W07_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "HOLD_SEAL_ACL_PREFLIGHT_NO_OCCURRENCE",
+    "status": "HOLD",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
+    "source": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
-    "gate": "Provide a reviewed bounded local stream or exact handle transfer to an ordinary custodian before the first byte, with elevated broker limited to setup/cleanup and independent read-only role; or a different already-supported equivalent host plus custody route. After changing paths, run one new synthetic occurrence, not old attempts.",
+    "gate": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
     "formal_acceptance_delta": 0,
     "next_engineering": {
       "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
-      "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
-      "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
-      "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
-      "formal_acceptance_delta": 0
+      "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+      "owner_required": false,
+      "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
+      "dependencies": [
+        "latest_first_byte_custody_probe",
+        "latest_third_reader_probe"
+      ],
+      "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
+      "cost": "零付费，仅纯逻辑合成",
+      "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+      "blockers": [],
+      "scope": "new_offline_diagnosis",
+      "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md",
+      "status": "HOLD",
+      "missing": [
+        "self",
+        "cold",
+        "platform_evidence"
+      ],
+      "launch_verified": false,
+      "execution_authorized": false,
+      "platform_independence": "UNVERIFIED",
+      "archive_status": "VERIFY_AT_CONSUMPTION"
     }
   },
   "latest_cloud_observer_component": {
@@ -2689,7 +2710,14 @@
     "status": "HOLD_NATIVE_COMPONENT_INCREMENT_ONLY",
     "checkpoint": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/README.md",
     "receipt": "checkpoints/DF6-V1-DUAL-CLOUD-REUSE-133/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "d6f1323cec8aa19bf46c9198c67ae2a9400e7a4c81e59ea081c56a3a8557abbc",
+    "checkpoint_sha256": "d9c7d6694d6c2df7bcede07fce80b4999f14ece317c938c505f98c2362d746c4",
+    "candidate_commit": "f8eb9afc690530ff8a97847e8b024edc3b63a791",
+    "candidate_branch": "work/w11-streaming-occurrence-capture-witness-133",
+    "formal_W07_acceptance_delta": 0,
+    "run_id": 50580548870,
+    "job_id": 156072518428
   },
   "other_lane_gate": {
     "status": "CODEX_NATIVE_CANDIDATE_NOT_LAUNCHED_134_HOLD",
@@ -2702,14 +2730,24 @@
     "status": "HOLD_ORDINARY_ROLLBACK_RUNTIME_CONTAINMENT_UNKNOWN",
     "checkpoint": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/README.md",
     "receipt": "checkpoints/DF6-W09-LOCAL-HOST-ISOLATION-WITNESS-134/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "ce5768b172e8faa1de0b460914d05049c1fbec4727287c8601cc4892c7072475",
+    "checkpoint_sha256": "802068d84fbf3fc800cad98e003a656dbce79d5a6c6eb523709be8f32d56a8e1",
+    "candidate_commit": "2b184d2f07346095675067e74f9dac3612c8bd95",
+    "candidate_branch": "work/w09-local-host-isolation-witness-134",
+    "formal_W07_acceptance_delta": 0,
+    "run_id": 50581869402,
+    "job_id": 156076609422
   },
   "latest_original_windows_offline_lifecycle": {
     "task_id": "DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132",
     "status": "PASS_ORIGINAL_WINDOWS_BOUNDED_SYNTHETIC_OFFLINE_LIFECYCLE",
     "checkpoint": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/README.md",
     "receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "9ebee2eed756fdfffd765d84689d8a7eb58f67e69242d0a73acd8fb1b2f65c8a",
+    "checkpoint_sha256": "58987d611882015d0aae88e8efd9bdbbe06b94ce2487a8dcaed18e515a85c6bb",
+    "formal_W07_acceptance_delta": 0
   },
   "previous_continuation_before_original_windows_offline_result": {
     "status": "PREPARATION_IN_PROGRESS_NATIVE_NOT_STARTED",
@@ -2724,27 +2762,133 @@
     "status": "HOLD_NO_VERIFIED_ORDINARY_CUSTODIAN_STREAM_HANDOFF",
     "checkpoint": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/README.md",
     "receipt": "checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "5938bac067f38170ac6afa0f9d27d2da56405413f234b2593052b1d645ff5089",
+    "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
     "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
-    "status": "REVIEWED_PREPARATION_NOT_STARTED",
-    "prompt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/next-execution-prompt.md",
-    "scope": "One synthetic intra-job exact post-exit custody readback",
-    "formal_acceptance_delta": 0
+    "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+    "owner_required": false,
+    "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
+    "dependencies": [
+      "latest_first_byte_custody_probe",
+      "latest_third_reader_probe"
+    ],
+    "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
+    "cost": "零付费，仅纯逻辑合成",
+    "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+    "blockers": [],
+    "scope": "new_offline_diagnosis",
+    "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md",
+    "status": "HOLD",
+    "missing": [
+      "self",
+      "cold",
+      "platform_evidence"
+    ],
+    "launch_verified": false,
+    "execution_authorized": false,
+    "platform_independence": "UNVERIFIED",
+    "archive_status": "VERIFY_AT_CONSUMPTION"
   },
   "latest_first_byte_custody_probe": {
     "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
     "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
     "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "7dcbea10f6afd26d97aaaf6d163ddc2be3e808c5d3940421cf578fc998276df4",
+    "checkpoint_sha256": "d39b7a2f2af670659f3c728b7ed33b5075071a8b7f503ed8300ced241da93736",
+    "run": 50599611429,
+    "job": 156131302056,
+    "source_commit": "2a8c7c48c6d56f99f139e507ba81d17ff5da34a3",
+    "workflow_commit": "4ce7cc5ea2b3c0a86c3ace655a31beb1ef1835e4"
   },
   "latest_third_reader_probe": {
     "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
     "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
     "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
-    "formal_acceptance_delta": 0
+    "formal_acceptance_delta": 0,
+    "receipt_sha256": "3cf3d18bee261890ce0db2baedc4438c9e3f7be3fe832f4c8a7504f790be8cd0",
+    "checkpoint_sha256": "3b84fae061c33605bc98fd30cef172ebf0dba6afa0186597bb6d6371b0db412f",
+    "run": 50600177141,
+    "job": 156133102986,
+    "source": "8b84167881e0c66048d531e869f5adac6a3c1eff",
+    "phase": "fixture_provision"
+  },
+  "round_source": {
+    "ref": "3e097d813c55f562711b863b431b38e93a796027",
+    "decision": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/decision.json",
+    "updated_at": "2026-12-20T16:38:20+08:00",
+    "sha256": {
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/decision.json": "0aaca2f6720ef70bd3c00667c7cc065f3bfcdd75e888e635f22c7245e0bf06f6",
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/actions-excerpts.json": "3124ba8475de67351973deb518959dcb83bbacb321f30d596bf77ab994b508d8",
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/retrospective.md": "ee7a411b3febc46e7fbb1242b647604d0a8cc00fa4ebf83df22637d74066f1a1",
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/draft.md": "229ec84456408b3ae469466f82ebdfadd0381456c2a9211f7ef43a42ae7bdc8e",
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/prompt-review.md": "726b27b1b0721ccda69a9f530e551ce1d7f4552fe1a7f0b9fd7bcebed7e610e7",
+      ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md": "b2cd6c275a2b407ec866e2cb83f0b055018164533fd14f1c32203cc64656a3d0"
+    },
+    "work_branch": "work/w11-sealed-third-reader-137",
+    "work_head": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
+    "follow_up": {
+      "source": "f63eaccd1d74cffbbd780ef00f337cb0bdb53a84",
+      "run": 50600630735,
+      "job": 156134515719,
+      "status": "DF137_NATIVE_OR_PROVISION_HOLD",
+      "phase": "role_provision",
+      "acl_shape": "NOT_OBSERVED",
+      "cleanup": "PASS"
+    },
+    "reviews": {
+      "executor": "Dot",
+      "self": null,
+      "cold": null,
+      "retrospective": {
+        "seat": "retrospective",
+        "file": "retrospective.md"
+      },
+      "draft": {
+        "seat": "retrospective",
+        "file": "draft.md"
+      },
+      "review": {
+        "seat": "prompt_review",
+        "file": "prompt-review.md"
+      },
+      "final": {
+        "seat": "prompt_review",
+        "file": "next-execution-prompt.md"
+      },
+      "platform_evidence": null,
+      "disagreement": "UNKNOWN — 当轮两份原评不可比，回顾与原回执的范围一致。"
+    }
+  },
+  "next_engineering": {
+    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+    "goal": "仅在同线尚未推进时，离线分解 137 两次准备失败的诊断归因，保持原判定并覆盖短路与清理。",
+    "owner_required": false,
+    "resume": "核对远端和 Dot 在途工作，若已有同线增量则废止候选。仅在真实分席、回读及 C §13 条件满足后按定稿接续，不重跑。",
+    "dependencies": [
+      "latest_first_byte_custody_probe",
+      "latest_third_reader_probe"
+    ],
+    "value": "137 是退出后封存回读的缺口。136 只证明首帧。第二次失败更早，两个失败都无法定位子项。",
+    "cost": "零付费，仅纯逻辑合成",
+    "validation": "逐项拒绝、早停未执行、字面不同仍拒绝、清理独立失败",
+    "blockers": [],
+    "scope": "new_offline_diagnosis",
+    "prompt": ".handoff/checkpoints/DF-WORKFLOW-CLOSURE-001/next-execution-prompt.md",
+    "status": "HOLD",
+    "missing": [
+      "self",
+      "cold",
+      "platform_evidence"
+    ],
+    "launch_verified": false,
+    "execution_authorized": false,
+    "platform_independence": "UNVERIFIED",
+    "archive_status": "VERIFY_AT_CONSUMPTION"
   }
 }

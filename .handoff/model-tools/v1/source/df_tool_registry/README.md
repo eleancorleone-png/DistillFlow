@@ -48,3 +48,7 @@ Keep catalog under trusted project custody; a package hash matches the descripto
 - **W07 原机角色准备 v0.6**：[入口、源码及验证](../../../windows-role-kit/v0.6-w07-bootstrap/)。一次本机 UAC 和明确确认准备 Q01 授权、Q01 观察保管与 Q04 观察三个独立标准身份，使用固定隔离目录；Q04 观察不得写管理员持有的 Authority。独立审查后修正确认与 Q04 Authority 边界；官方固定工具链交叉构建、8 项静态检查通过。未签名，尚无原机执行结果；只准备，不派发，不能代替候选令牌和真实证据的准入检查。不触碰 Dev、R51、OD02、NC05 或历史操作。
 
 - **Q01/R51 原生只读复核器（候选）**：[源码、两份 EXE 和回执](../../../../checkpoints/DF6-W07-Q01-R51-READONLY-VERIFIER-058/)。共用 Win32 x64 无提权核心，两种固定配置；使用独立钉扎清单和最小本机只读身份核对指定原件完整字节。只在原机保存原件，不扫描、不联网、不改权限。Windows 交叉构建、两个 PE 静态核验及 18 项 C 策略测试通过。未签名，未执行原机测试，未取得独立准入；不得绕过 Windows 安全拦截。OD02/R55 未动。
+
+### DF-PROMPT-WORKFLOW-001 · handoff.py v1
+
+见[现有流程与参数](../../../../governance/prompt-workflow/README.md#round-sync)。定位版本采用 aem-archive-prepare.yml 固定 TOOL 提交。Python 3.11+、可信完整 Git 镜像、公开安全回执与分席材料。brief/check 只读，sync 写本地双文件，resume 只读检查远端。无模型调用、运行派发、付费或授权扩展。Windows 本地验证范围见 DF-WORKFLOW-CLOSURE-001，实际 Dot 运行与平台独立性另验。
