@@ -22,6 +22,7 @@ NATIVE_LAUNCH_SHA = "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f
 MCPB_SCHEMA_SHA = "068557824c651d6d49b86ad132adeafe62ca788d918b3e1e2b224bf0f91320fd"
 TOOL = "local_confirmed_intent_preview"
 REF = "refs/heads/work/w09-host-selection-config-witness-129"
+OBSERVE_REF = "refs/heads/work/w11-local-occurrence-observation-witness-131"
 SELECTOR = re.compile("[0-9a-f]{32}")
 PIN = re.compile("[0-9a-f]{64}")
 
@@ -105,6 +106,8 @@ def launch():
         require(os.name == "nt" and sys.version_info >= (3,11) and sys.flags.isolated
                 and sys.flags.no_site and sys.dont_write_bytecode and len(sys.argv) == 1)
         package = safe_path(Path(__file__).resolve().parents[1],file=False)
+        if os.environ.get("GITHUB_REF") == OBSERVE_REF:
+            core(package/"server"/"local_observation_131.py").verify_effective_sid()
     with stage("DF128_SERVER_DESCRIPTOR"):
         selection = selected(package,os.environ.get("DF_LOCAL_SELECTION_SHA256"))
     with stage("DF128_SERVER_SDK"):
@@ -181,12 +184,13 @@ async def transport(command, argv, environment, selector, active, expected, stal
             raise
 
 
-def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_private):
+def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_private,observer_prepare=False):
     with stage("DF128_CI_ENV"):
         require(os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true"
                 and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
                 and os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow"
-                and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == REF)
+                and os.environ.get("GITHUB_EVENT_NAME") == "push"
+                and os.environ.get("GITHUB_REF") == (OBSERVE_REF if observer_prepare else REF))
     files = sdk.parent
     with stage("DF128_CLIENT_SDK"):
         c = core(files/"local_preview_mcp_protocol.py")
@@ -205,6 +209,8 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
             serv.mkdir()
             shutil.copyfile(__file__,serv/"launch.py")
             shutil.copyfile(files/"local_preview_mcp_protocol.py",serv/"local_preview_mcp_protocol.py")
+            if observer_prepare:
+                shutil.copyfile(files/"local_observation_131.py",serv/"local_observation_131.py")
             shutil.copytree(sdk,package/"sdk")
             (package/"manifest.json").write_bytes((files/"mcpb_manifest_128.json").read_bytes())
         with stage("DF128_MANIFEST_RESOLVE"):
@@ -227,6 +233,13 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
             else:
                 raise ValueError("UNPINNED_SELECTION")
             selected(package,pin)
+        if observer_prepare:
+            with stage("DF129_CONFIG_RESOLUTION"):
+                command,argv,environment = resolve_manifest(
+                    package,manifest,schema,sys.platform,{"selection_sha256":pin})
+            return {"command":command,"argv":argv,"environment":environment,
+                    "selector":selector,"binding":active,"expected_body_sha256":hashlib.sha256(expected).hexdigest(),
+                    "sdk":str(sdk)}
         prior = os.environ.get("DF_LOCAL_SELECTION_SHA256")
         os.environ["DF_LOCAL_SELECTION_SHA256"] = pin
         try:
@@ -279,8 +292,9 @@ def exercise(sdk,launcher,workspace,project,cwd,expected,stale,foreign,*,make_pr
             else:
                 os.environ["DF_LOCAL_SELECTION_SHA256"] = prior
     finally:
-        with stage("DF128_CLEANUP"):
-            shutil.rmtree(package)
+        if not observer_prepare:
+            with stage("DF128_CLEANUP"):
+                shutil.rmtree(package)
 
 
 if __name__ == "__main__":

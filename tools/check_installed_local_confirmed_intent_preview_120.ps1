@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[switch]$ObserveLocalOccurrence,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel)
 $ErrorActionPreference = 'Stop'
 $kitMode = [bool]$KitPath
 $mcpMode = [bool]$SdkHome
@@ -6,7 +6,8 @@ $hostMode = [bool]$HostSchema
 if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+if ($ObserveLocalOccurrence -and !$HostConfigWitness) { throw 'DF131_HOST_REQUIRED' }
+$targetRef = if ($ObserveLocalOccurrence) { 'refs/heads/work/w11-local-occurrence-observation-witness-131' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -114,6 +115,18 @@ try {
     Set-PrivateDirectory $root 'ReadAndExecute' 'None'
     $null=New-Item -Path @($inputs,$scratch,$local) -ItemType Directory
     $inherit=[Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
+    if ($ObserveLocalOccurrence) {
+        $evidence=Join-Path $root 'observer-evidence'
+        $null=New-Item -Path $evidence -ItemType Directory
+        $evidenceAcl=[Security.AccessControl.DirectorySecurity]::new()
+        $evidenceAcl.SetOwner($runner.User)
+        $evidenceAcl.SetAccessRuleProtection($true,$false)
+        foreach ($observerSid in @($runner.User,$system)) {
+            $evidenceAcl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($observerSid,'FullControl',$inherit,'None','Allow'))
+        }
+        Set-Acl -LiteralPath $evidence -AclObject $evidenceAcl
+        [IO.File]::WriteAllBytes((Join-Path $evidence 'probe.bin'),[byte[]]@(49))
+    }
     Set-PrivateDirectory $inputs 'ReadAndExecute' $inherit
     Set-PrivateDirectory $scratch 'Modify' $inherit
     Set-PrivateDirectory $local 'Modify' $inherit
@@ -131,7 +144,9 @@ try {
         Copy-Item -LiteralPath $sdk.FullName -Destination (Join-Path $inputs 'sdk') -Recurse
         [IO.File]::Copy((Join-Path $PSScriptRoot 'local_preview_mcp_protocol.py'),(Join-Path $inputs 'local_preview_mcp_protocol.py'),$false)
         if ($hostMode) {
-            foreach ($name in @('local_mcpb_host_preview_128.py','mcpb_manifest_128.json')) {
+            $hostFiles=@('local_mcpb_host_preview_128.py','mcpb_manifest_128.json')
+            if ($ObserveLocalOccurrence) { $hostFiles += 'local_observation_131.py' }
+            foreach ($name in $hostFiles) {
                 [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
             }
             [IO.File]::Copy($HostSchema,(Join-Path $inputs 'mcpb-manifest-v0.4.schema.json'),$false)
@@ -173,6 +188,7 @@ try {
                   '--scratch',$scratch,
                   '--checkout-probe',(Join-Path $repository 'preview\launch.py'))
     if ($mcpMode) { $launchArgs += @('--sdk-home',(Join-Path $inputs 'sdk')) }
+    if ($ObserveLocalOccurrence) { $launchArgs += @('--observer-dir',$evidence) }
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
     if ((($launchArgs | ForEach-Object {$_.Length+3}) | Measure-Object -Sum).Sum + $python.FullName.Length -gt 950) {
         throw 'DF120_SHORT_COMMAND'
@@ -200,14 +216,21 @@ try {
         $row.installer_sha256 -cne $ExpectedInstallerSha256) { throw 'DF120_ORDINARY_RESULT' }
     if ($kitMode -and ($row.verified_kit_before_install -ne $true -or $row.kit_members -ne 4 -or
         $row.outer_sha256 -cne $OuterSha256)) { throw 'DF121_KIT_CONSUMER_RESULT' }
-    if ($mcpMode -and $row.local_mcp_stdio_witness -ne $true) { throw 'DF126_WITNESS_PAYLOAD' }
+    if ($mcpMode -and !$ObserveLocalOccurrence -and $row.local_mcp_stdio_witness -ne $true) { throw 'DF126_WITNESS_PAYLOAD' }
     if ($hostMode -and $row.mcpb_host_launch_contract -ne $true) { throw 'DF128_HOST_CONTRACT' }
-    if ($HostConfigWitness -and $row.mcpb_operator_config_witness -ne $true) { throw 'DF129_HOST_CONFIG' }
-    $report=ConvertTo-Json -InputObject $row -Compress
+    if ($HostConfigWitness -and !$ObserveLocalOccurrence -and $row.mcpb_operator_config_witness -ne $true) { throw 'DF129_HOST_CONFIG' }
+    if ($ObserveLocalOccurrence) {
+        $phase='observer-wire'
+        . (Join-Path $PSScriptRoot 'local_observation_proxy_131.ps1')
+        $obs=Invoke-DF131Observation $row.observation_fixture $scratch $start $evidence $python.FullName (Join-Path $PSScriptRoot 'local_observation_131.py') $account $runner.User.Value $procs
+        $report=ConvertTo-Json -InputObject $obs -Compress
+    } else {
+        $report=ConvertTo-Json -InputObject $row -Compress
+    }
     $passed=$true
 } catch {
     $failure=$_.Exception
-    if ($script:reason -ceq 'NONE' -and $failure.Message -cmatch '\ADF120_[A-Z0-9_]{1,90}\z') {
+    if ($script:reason -ceq 'NONE' -and $failure.Message -cmatch '\ADF(?:120|131)_[A-Z0-9_]{1,90}\z') {
         $script:reason=$failure.Message
     }
     $known=@('Win32Exception','ArgumentException','InvalidOperationException','UnauthorizedAccessException',
@@ -270,4 +293,4 @@ try {
 }
 if (!$cleanupOk) { throw 'DF120_CLEANUP_HOLD' }
 if (!$passed) { throw ('DF120_HOLD:'+$phase+':'+$failureCode+':'+$reason) }
-Write-Output "DF120_NATIVE_WINDOWS $report"
+if ($ObserveLocalOccurrence) { Write-Output "DF131_NATIVE_WINDOWS $report" } else { Write-Output "DF120_NATIVE_WINDOWS $report" }
