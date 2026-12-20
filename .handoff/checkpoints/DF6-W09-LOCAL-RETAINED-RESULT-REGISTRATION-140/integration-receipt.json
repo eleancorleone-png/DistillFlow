@@ -1,0 +1,76 @@
+{
+  "task_id": "DF6-W09-LOCAL-RETAINED-RESULT-REGISTRATION-140",
+  "status": "PASS_BOUNDED_140_WINDOWS_HOSTED_REGISTRATION",
+  "candidate_commit": "d549d2bb3d8a127354f7f4245aa5fa39c01bdd08",
+  "candidate_branch": "work/w09-local-retained-result-registration-140",
+  "source": "d549d2bb3d8a127354f7f4245aa5fa39c01bdd08",
+  "workflow_commit": "006ea9bd55a42a7efa76acd827154d51375b27b4",
+  "run": 50612754127,
+  "job": 156172581821,
+  "phase": "ordinary_windows_hosted_synthetic_register_and_consume",
+  "formal_acceptance_delta": 0,
+  "scope": "Actual installed ordinary hosted Windows 0.92.0 CLI creates private no-overwrite original/revised retained-result registration after single-use live confirmation; existing exact rotated 129 SDK tool consumes unmodified product output. No native model, actual Codex/Chat host, independent evidence custody, release, original PC or formal acceptance.",
+  "package": {
+    "version": "0.92.0",
+    "sha256": "bc058bee9a8aecb4d7af6aa9be480f98b7e4126fa904e620b9e4cbd9ade20dad",
+    "bytes": 1254222,
+    "launcher_sha256": "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e",
+    "adapter_sha256": "d0d8522b9b53af85d9eeb5d8dc78a555d023b9d1b1055128439ee4110e9c2394",
+    "public_package": false
+  },
+  "actual": {
+    "ordinary": true,
+    "original": true,
+    "revision": true,
+    "model_or_formal_acceptance": false,
+    "primary": "PASS",
+    "cleanup": "PASS",
+    "portable_targeted_pass": 9
+  },
+  "history": [
+    {
+      "run": 50611228857,
+      "job": 156167816971,
+      "head": "7b3372bd931fa56d0f47c7bbf7838107dfefb97f",
+      "status": "HOLD_ORDINARY_EXIT_UNCLASSIFIED",
+      "cleanup": true
+    },
+    {
+      "run": 50611598878,
+      "job": 156168982408,
+      "head": "6e8d5100b20ac668d68af80de065fe732068a9c0",
+      "status": "HOLD_ORIGINAL_SEED_GUIDED",
+      "cleanup": true
+    },
+    {
+      "run": 50611965328,
+      "job": 156170116299,
+      "head": "3aed7b24dbf565f4b57149263a5fb2cf4e09262a",
+      "status": "HOLD_REVISION_SEED_REVISION",
+      "cleanup": true
+    },
+    {
+      "run": 50612286193,
+      "job": 156171135085,
+      "head": "974a96d87123bd98dd666e6922b7b71272ffd869",
+      "status": "HOLD_ORIGINAL_WRITER_PROMPT",
+      "cleanup": true
+    },
+    {
+      "run": 50612754127,
+      "job": 156172581821,
+      "head": "006ea9bd55a42a7efa76acd827154d51375b27b4",
+      "status": "PASS_BOUNDED_140_WINDOWS_HOSTED_REGISTRATION",
+      "cleanup": true
+    }
+  ],
+  "prior_result_changed": false,
+  "custody_lane": "HOLD_NO_NEW_CANDIDATE",
+  "unverified": [
+    "ordinary Chat or Codex host registration and read",
+    "host containment",
+    "real model/provider chronology and independent custody",
+    "production or formal clearance",
+    "same-account administrator isolation"
+  ]
+}
