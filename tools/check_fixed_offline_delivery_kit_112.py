@@ -463,11 +463,11 @@ def continuation_113(opened, identity, pin, caller):
             "continuation_wrong_binding_refused":True,
             "continuation_actual_model_consumption":False}
 
-GOAL_114 = "Check that a ticket tally preserves blue-label arrival order, not just count."
-REQ_114 = "Preserve the arrival order of blue labels and exclude red labels."
-BRANCH_114 = "refs/heads/work/w09-one-synthetic-model-handoff-114"
-CHANNEL_114 = "ONE_PUBLIC_SYNTHETIC_OUTPUT"
-KIT_TOOLING_114 = "c8ec97fb3548548e64733e0c0ef78e18a1836ae1"
+GOAL_116 = "Check that a ticket tally preserves blue-label arrival order, not just count."
+REQ_116 = "Preserve the arrival order of blue labels and exclude red labels."
+BRANCH_116 = "refs/heads/work/w09-one-synthetic-model-handoff-116"
+CHANNEL_116 = "ONE_PUBLIC_SYNTHETIC_OUTPUT"
+KIT_TOOLING_116 = "c8ec97fb3548548e64733e0c0ef78e18a1836ae1"
 LEGACY_WITNESS_BRANCHES = (
     "refs/heads/work/w14-fixed-offline-delivery-kit-112",
     "refs/heads/work/w09-model-first-local-continuation-witness-113",
@@ -478,12 +478,12 @@ def expected_kit_source(environment, *, windows):
     """Resolve the exact transport provenance, separately from witness HEAD."""
     execution = environment.get("GITHUB_SHA","")
     branch = environment.get("GITHUB_REF","")
-    channel = environment.get("DF114_APPROVED_CHANNEL","")
+    channel = environment.get("DF116_APPROVED_CHANNEL","")
     need(type(execution) is str and re.fullmatch(r"[0-9a-f]{40}",execution),"HOST_SOURCE_SHA")
-    if branch == BRANCH_114:
-        need(windows and channel==CHANNEL_114,"APPROVED_114_CHANNEL_SCOPE")
-        return KIT_TOOLING_114
-    need(branch in LEGACY_WITNESS_BRANCHES and not channel,"APPROVED_114_CHANNEL_SCOPE")
+    if branch == BRANCH_116:
+        need(windows and channel==CHANNEL_116,"APPROVED_116_CHANNEL_SCOPE")
+        return KIT_TOOLING_116
+    need(branch in LEGACY_WITNESS_BRANCHES and not channel,"APPROVED_116_CHANNEL_SCOPE")
     return execution
 
 
@@ -502,9 +502,9 @@ def windows_flow(launcher,scratch,clean,candidate_version):
     selected_task = (b"Goal: Count public lighthouse lenses.\r\n"
                      b"Requirement: Keep amber lenses in arrival order.\r\n"
                      b"Inference: Treat a north dial as a clue.\r\n") if continuation else TASK
-    handoff = os.environ.get("GITHUB_REF") == BRANCH_114
+    handoff = os.environ.get("GITHUB_REF") == BRANCH_116
     if handoff:
-        selected_task=("Goal: "+GOAL_114+"\r\nRequirement: "+REQ_114+"\r\n").encode("ascii")
+        selected_task=("Goal: "+GOAL_116+"\r\nRequirement: "+REQ_116+"\r\n").encode("ascii")
     source=put(material_dir/"selected-task.txt",selected_task)
     mode=options(private_root,source,sha(selected_task))
     PHASE="GUIDE_109_SEPARATE_CREATE_AND_SAVE"
@@ -516,7 +516,7 @@ def windows_flow(launcher,scratch,clean,candidate_version):
         need(set(shown)=={"status","w06"} and shown["status"]=="UNSENT_PREVIEW"
              and shown["w06"]["source_sha256"]==sha(selected_task)
              and [(item["role"],item["text"]) for item in shown["w06"]["records"]]==
-                 ([("goal",GOAL_114),("confirmed",REQ_114)] if handoff else
+                 ([("goal",GOAL_116),("confirmed",REQ_116)] if handoff else
                   [("goal","Count public lighthouse lenses."),
                    ("confirmed","Keep amber lenses in arrival order."),
                    ("inferred","Treat a north dial as a clue.")] if continuation else
@@ -599,14 +599,14 @@ def windows_flow(launcher,scratch,clean,candidate_version):
         need(capture(area)==after and capture(clean)==WINDOWS_INSTALL_BEFORE and
              not list(caller.iterdir()),"CONTINUATION_NO_WRITE_OBSERVED")
     if handoff:
-        PHASE="APPROVED_114_MINIMAL_PROJECTION"
+        PHASE="APPROVED_116_MINIMAL_PROJECTION"
         records=row(base64.b64decode(draft["instruction_request"]["original_b64"],validate=True))["records"]
         result=opened["result"]
-        need([(x["role"],x["text"]) for x in records]==[("goal",GOAL_114),("confirmed",REQ_114)]
+        need([(x["role"],x["text"]) for x in records]==[("goal",GOAL_116),("confirmed",REQ_116)]
              and result["status"]=="LOCAL_CANDIDATE_MATCHED" and result["origin"]=="UNVERIFIED"
              and result["binding_sha256"]==pin and candidate_version=="0.89.0",
-             "APPROVED_114_EXACT_SYNTHETIC_SCOPE")
-        verified["approved_handoff_114"]=dict(goal=records[0]["text"],constraints=[records[1]["text"]],
+             "APPROVED_116_EXACT_SYNTHETIC_SCOPE")
+        verified["approved_handoff_116"]=dict(goal=records[0]["text"],constraints=[records[1]["text"]],
             candidate_version=candidate_version,local_verdict=result["status"])
     return verified
 
@@ -621,9 +621,9 @@ def exercise(a):
          and os.environ.get("GITHUB_REPOSITORY")=="eleancorleone-png/DistillFlow"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and
          os.environ.get("GITHUB_REF") in ("refs/heads/work/w14-fixed-offline-delivery-kit-112",
-                                           "refs/heads/work/w09-model-first-local-continuation-witness-113",BRANCH_114)
+                                           "refs/heads/work/w09-model-first-local-continuation-witness-113",BRANCH_116)
          and re.fullmatch(r"[0-9a-f]{40}",os.environ.get("GITHUB_SHA","")),"HOST_SCOPE")
-    handoff=os.environ.get("GITHUB_REF")==BRANCH_114
+    handoff=os.environ.get("GITHUB_REF")==BRANCH_116
     expected_source=expected_kit_source(os.environ,windows=os.name=="nt")
     need(a.kit.is_absolute() and a.scratch.is_absolute() and a.checkout_probe.is_absolute()
          and checkout_unavailable(a.checkout_probe),"SOURCE_REACHABLE")
