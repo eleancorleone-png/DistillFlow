@@ -20,14 +20,20 @@ $bundle = if ($kitMode) { Get-Item -LiteralPath $KitPath } else { Get-Item -Lite
 $filePin = if ($kitMode) { $OuterSha256 } else { $ExpectedBundleSha256 }
 $maxBytes = if ($kitMode) { 35651584 } else { 33554432 }
 $product = if ($kitMode) { 'f093d91864749e90d5b3dc18db8f66a81e12070f' } else { $env:GITHUB_SHA }
-$installer = Get-Item -LiteralPath (Join-Path $repository 'tools\bundle_installer.py')
-if ($ExpectedBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $bundle.PSIsContainer -or
-    ($bundle.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $bundle.Length -gt $maxBytes -or
-    (Get-FileHash -LiteralPath $bundle.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $filePin -or
-    $ExpectedInstallerSha256 -cnotmatch '^[0-9a-f]{64}$' -or
-    ($installer.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
-    (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedInstallerSha256) {
-    throw 'DF120_PACKAGE_PIN'
+if ($ExpectedBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $ExpectedInstallerSha256 -cnotmatch '^[0-9a-f]{64}$') {
+    throw 'DF121_PIN_FORMAT'
+}
+if ($bundle.PSIsContainer -or ($bundle.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+    $bundle.Length -le 0 -or $bundle.Length -gt $maxBytes) { throw 'DF121_STAGED_ARCHIVE_TYPE' }
+if ((Get-FileHash -LiteralPath $bundle.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $filePin) {
+    throw 'DF121_STAGED_ARCHIVE_PIN'
+}
+if (!$kitMode) {
+    $installer = Get-Item -LiteralPath (Join-Path $repository 'tools\bundle_installer.py')
+    if ($installer.PSIsContainer -or ($installer.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedInstallerSha256) {
+        throw 'DF120_PACKAGE_PIN'
+    }
 }
 $checkoutAcl=$null
 # Native disposable-account and isolated-profile primitives derived from the fixed 094 witness.
