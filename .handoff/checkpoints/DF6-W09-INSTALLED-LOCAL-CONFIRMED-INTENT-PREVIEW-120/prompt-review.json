@@ -1,0 +1,11 @@
+{
+  "task_id": "DF6-W09-INSTALLED-LOCAL-CONFIRMED-INTENT-PREVIEW-120",
+  "review_kind": "independent_cold_clause_C",
+  "status": "PASS_SCOPED_CONDITIONAL",
+  "conditions": [
+    "Use exact native roles and selected framed text only under distinct explicit local mode and same exact binding plus final guard.",
+    "Partial, no authorization/sanitization/replay; explicit size/shape/path/ambiguity refusal before output, unchanged default/legacy.",
+    "Use real installed ordinary Windows hosted and Linux safe refusal. No Drive, real data, transit, model, cost, original machine or formal changes."
+  ],
+  "formal_acceptance_delta": 0
+}
