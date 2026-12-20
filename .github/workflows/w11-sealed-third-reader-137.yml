@@ -1,11 +1,11 @@
-name: Bounded sealed native third-reader witness 137
+name: Fixture-only ACL shape diagnosis for 137
 on:
   push:
     branches: [work/w11-sealed-third-reader-137]
-    paths: [.github/workflows/w11-sealed-third-reader-137.yml, tools/df137_sealed_reader.py, tools/df137_sealed_reader.ps1]
+    paths: [.github/workflows/w11-sealed-third-reader-137.yml, tools/df137_acl_shape.ps1]
 permissions: {}
 jobs:
-  native_sealed_third_reader:
+  native_acl_shape_only:
     runs-on: windows-2022
     timeout-minutes: 8
     steps:
@@ -23,30 +23,19 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "2a8c7c48c6d56f99f139e507ba81d17ff5da34a3"
+          test "$(git rev-parse HEAD^)" = "8b84167881e0c66048d531e869f5adac6a3c1eff"
           git merge-base --is-ancestor f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD
           git diff --exit-code f8eb9afc690530ff8a97847e8b024edc3b63a791 HEAD -- tools/local_observation_131.py
           git diff --exit-code "2a8c7c48c6d56f99f139e507ba81d17ff5da34a3" HEAD -- tools/df136_first_byte.py tools/df136_first_byte.ps1
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.11.9'
-          architecture: x64
-      - name: Parse both witnesses before creating accounts
+          git diff --exit-code 8b84167881e0c66048d531e869f5adac6a3c1eff HEAD -- tools/df137_sealed_reader.py tools/df137_sealed_reader.ps1
+      - name: Parse fixture-only script, then exercise descriptor application
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $py=Join-Path $env:pythonLocation 'python.exe'
-          $code='import ast,hashlib,struct,sys; from pathlib import Path; assert sys.version_info[:3] == (3, 11, 9) and struct.calcsize("P")==8; assert hashlib.sha256(bytes(range(32))).hexdigest()=="630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"; ast.parse(Path("tools/df137_sealed_reader.py").read_bytes()); ast.parse(Path("tools/local_observation_131.py").read_bytes()); print("DF137_AST_PRECONDITION")'
-          & $py -I -B -S -c $code
-          if($LASTEXITCODE -ne 0){throw 'DF137_AST_PRECONDITION'}
           $tokens=$null; $errs=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path (Get-Location) 'tools/df137_sealed_reader.ps1'),[ref]$tokens,[ref]$errs)
-          if($errs.Count -ne 0){throw 'DF137_PS_PRECONDITION'}
-          Write-Output 'DF137_SYNTAX_AND_PIN_PRECONDITION_PASSED_NO_ACCOUNTS_OR_OCCURRENCE'
-      - name: One bounded sealed-frame occurrence with an ordinary distinct reader
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $py=Join-Path $env:pythonLocation 'python.exe'
-          & ./tools/df137_sealed_reader.ps1 -PythonExe $py
+          $file=Join-Path (Get-Location) 'tools/df137_acl_shape.ps1'
+          $null=[System.Management.Automation.Language.Parser]::ParseFile($file,[ref]$tokens,[ref]$errs)
+          if($errs.Count -ne 0){throw 'DF137_ACL_DIAG_PS_PRECONDITION'}
+          $global:LASTEXITCODE=0
+          & $file
           if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
