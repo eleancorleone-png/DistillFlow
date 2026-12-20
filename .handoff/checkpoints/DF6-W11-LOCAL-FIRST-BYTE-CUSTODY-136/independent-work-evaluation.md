@@ -1,0 +1,5 @@
+# 136 · Independent completed-work evaluation (Clause A)
+
+Decision: CONTINUE. Scores in Clause A order: **9 / 9 / 8 / 9 / 9 / 8 / 9 / 9**. This is the independent work evaluation, not the next-card review or self-evaluation.
+
+The evaluator independently read native Windows job 156131302056 (scoped PASS and separate cleanup PASS), first job 156130715256 (WIN87 before any occurrence), the source-only guard run 50599601061 (no native role/occurrence), and the pinned one-parameter correction. Exact evidence shows a live local endpoint refused the wrong ordinary principal, the candidate bound the actual server instance, exactly one complete synthetic frame was directly received by the separate ordinary custodian, EOF and custodian exit were observed. No ACL gate was removed. Efficiency/source scores reflect a documented invalid flag that was avoidable and an extra guard-only execution. Compared with 134/135 this advances direct reception, not durable custody; comparable multi-round trend unverified. This evaluator made no original-PC access and does not infer independent third-reader retrieval, durability, model dispatch or formal qualification.

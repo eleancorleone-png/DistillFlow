@@ -30,7 +30,7 @@
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Preserve the scoped first-byte result; review one minimal same-occurrence, post-custodian-exit read-only evidence check using the fresh ordinary role split. Do not replay 136 or authorize real model/custody claims.",
+  "recommended_next": "Run the independently reviewed 137 existing Windows CI synthetic scope; keep durable independent custody and actual live model authorization open.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2727,10 +2727,10 @@
     "formal_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-    "status": "REVIEWED_DRAFT_NOT_STARTED",
-    "prompt": ".handoff/checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/next-execution-prompt.md",
-    "scope": "One bounded local-only Windows synthetic role-bound frame; live model/custody qualification not authorized",
+    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+    "status": "REVIEWED_PREPARATION_NOT_STARTED",
+    "prompt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/next-execution-prompt.md",
+    "scope": "One synthetic intra-job exact post-exit custody readback",
     "formal_acceptance_delta": 0
   },
   "latest_first_byte_custody_probe": {

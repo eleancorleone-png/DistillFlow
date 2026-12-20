@@ -3540,10 +3540,10 @@
     "formal_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-    "status": "REVIEWED_DRAFT_NOT_STARTED",
-    "prompt": ".handoff/checkpoints/DF6-W11-SYNTHETIC-POST-OBSERVER-READONLY-135/next-execution-prompt.md",
-    "scope": "One bounded local-only Windows synthetic role-bound frame; live model/custody qualification not authorized",
+    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+    "status": "REVIEWED_PREPARATION_NOT_STARTED",
+    "prompt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/next-execution-prompt.md",
+    "scope": "One synthetic intra-job exact post-exit custody readback",
     "formal_acceptance_delta": 0
   },
   "latest_distinct_reader_gate": {
