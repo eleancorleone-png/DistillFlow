@@ -1,0 +1,3 @@
+# Independent cold work evaluation · new fixture run only
+
+Separate evaluator did not implement or write the fixture and directly read exact candidate and raw public Actions job 156150589929; task context inherited parent evidence, not blinded from all context and no platform-private credential attestation. CONTINUE; A order: **9 / 10 / 9 / 9 / UNVERIFIED / 9 / 10 / 9**. Actual owner/protection/canonicality/explicit ACE multiset/path checks true; literal string false and measured AI changes 0→1, AR unchanged. No business roles/frames/reader/mutation checks; cleanup separate. Cannot infer historical 137 cause or formal success. Diagnostic classifier does not gate AI/AR; do not reuse it as a safety boundary. No comparable prior two-round trend verified.

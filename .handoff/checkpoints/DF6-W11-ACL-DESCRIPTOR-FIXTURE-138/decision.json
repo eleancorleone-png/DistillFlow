@@ -1,0 +1,62 @@
+{
+  "archive_base": "22110d5b78bf1bc638db7d46772b5098c9e6483d",
+  "task_id": "DF6-W11-ACL-DESCRIPTOR-FIXTURE-138",
+  "receipt": ".handoff/checkpoints/DF6-W11-ACL-DESCRIPTOR-FIXTURE-138/integration-receipt.json",
+  "work_branch": "work/w11-sealed-third-reader-137-fixture-recheck",
+  "work_head": "445496d1c06cf27f493a8b67951013bcd417a180",
+  "history": [
+    "latest_cloud_product_integration",
+    "latest_cloud_observation_hold",
+    "latest_original_windows_offline_lifecycle",
+    "latest_cloud_observer_component",
+    "latest_host_isolation_probe",
+    "latest_distinct_reader_gate",
+    "latest_first_byte_custody_probe",
+    "latest_third_reader_probe"
+  ],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "closure-live-evidence-evaluator",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "closure-live-evidence-evaluator",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "closure-next-prompt-reviewer",
+      "file": "prompt-review.md"
+    },
+    "final": {
+      "seat": "closure-next-prompt-reviewer",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "A dimensions numbered against original criteria. Self grades integration 8 from coordination evidence; reviewer marks it UNVERIFIED from scoped evidence. Self grade 8 for efficiency and 8 for implementation quality; reviewer gave 9 on both. Keep separate."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W11-SEAL-DACL-AI-COMPARATOR-139",
+      "goal": "Implement and independently test a narrowly bounded Windows ACL comparison for the observed AI-only descriptor difference, retaining the original fail-closed production guard until actual compatibility and safety are proved.",
+      "value": "Removes the proven fixture-level false difference without letting a role acquire unearned access.",
+      "dependencies": [
+        "latest_third_reader_probe",
+        "current_task"
+      ],
+      "cost": "No paid calls; pure deterministic tests and existing scoped Windows CI if needed",
+      "validation": "Exact positive; AI only 0 to 1 with all pinned observations; explicit negatives; no role actions or current gate replacement",
+      "owner_required": false,
+      "blockers": [],
+      "scope": "bounded_readonly_comparator",
+      "resume": "Independent role/workflow verification, live refs, and exact test scope before execution; platform evidence missing prevents automatic formal handoff."
+    }
+  ]
+}

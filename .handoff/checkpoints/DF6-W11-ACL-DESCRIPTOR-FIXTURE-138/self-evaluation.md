@@ -1,0 +1,3 @@
+# Dot self-evaluation · new fixture run only
+
+A dimensions in official order: 9 / 10 / 8 / 9 / 8 / 8 / 10 / 9. Exact source/readback and fresh Actions evidence were separated from historical HOLDs. Reused first-byte evidence and Codex workflow. Efficiency and code score reduced because the original overlong description could have been linted and the direct prior historical exception is still not recoverable. Delegated actual execution and evidence review to different seats; I can confirm the task assignment, not platform-private independence attributes. No product business-role success claimed.

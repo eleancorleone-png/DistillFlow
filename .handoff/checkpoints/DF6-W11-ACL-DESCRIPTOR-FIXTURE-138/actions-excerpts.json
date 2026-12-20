@@ -1,0 +1,7 @@
+{
+  "156150589929": [
+    "2026-12-20T09:09:14.7434945Z DF137_ACL_SHAPE {\"owner_match\":true,\"dacl_present\":true,\"dacl_nonnull_nonempty\":true,\"dacl_protected\":true,\"dacl_canonical\":true,\"plain_explicit_allow_aces_only\":true,\"raw_ace_counted_multiset_match\":true,\"literal_sddl_match\":false,\"desired_ai\":false,\"actual_ai\":true,\"desired_ar\":false,\"actual_ar\":false,\"fixed_directory_path\":true,\"no_reparse\":true}\r",
+    "2026-12-20T09:09:14.7562336Z DF137_PRIMARY {\"formal_acceptance\":false,\"wrong_ordinary_denied_while_server_live\":false,\"status\":\"FIXTURE_SEMANTIC_MATCH_LITERAL_DIFFERS\",\"first_business_observed\":false,\"wrong_occurrence_refused_before_payload_open\":false,\"custodian_exit_verified\":false,\"eof_observed\":false,\"post_exit_readback\":false,\"phase\":\"fixture_provision\",\"control_release_sent_or_uncertain\":false,\"server_native_acl_and_local_only_ready\":false,\"complete_framing\":false,\"sealed_create_new_flushed\":false,\"synthetic_sha256\":null,\"candidate_server_instance_bound\":false,\"role_process_start_count\":0,\"native_rights_matrix\":false}\r",
+    "2026-12-20T09:09:14.8304600Z DF137_CLEANUP PASS\r"
+  ]
+}

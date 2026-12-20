@@ -1,0 +1,3 @@
+# Independent prompt review · DF6-W11-SEAL-DACL-AI-COMPARATOR-139
+
+Separate review seat confirmed AI is propagation-related metadata, not globally harmless. Require exact ordered raw explicit ACEs and counts instead of the fixture's multiset-only rule, exact owner/group when actually observed and matching supported descriptor controls, no extra or inherited ACEs, reject AR and unknown bits. Keep explicit pinned inheritance/propagation flags only if identical; if they cannot be justified, remain diagnostic-only/HOLD, never alter actual permissions. Any not-read fields including SACL are UNVERIFIED. Verify adversarial cases before integrating; no old re-run or clinical/production/formal evidence. Reference Microsoft security descriptor control and ACE order documentation.

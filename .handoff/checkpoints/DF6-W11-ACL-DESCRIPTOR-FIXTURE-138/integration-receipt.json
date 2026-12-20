@@ -1,0 +1,41 @@
+{
+  "task_id": "DF6-W11-ACL-DESCRIPTOR-FIXTURE-138",
+  "status": "FIXTURE_SEMANTIC_MATCH_LITERAL_DIFFERS",
+  "scope": "Fresh Windows CI descriptor-only diagnostic with disabled synthetic placeholders. Zero business role processes; no pipe/payload/sealed originals/post-exit reader/rights exercise. No formal acceptance.",
+  "candidate_commit": "445496d1c06cf27f493a8b67951013bcd417a180",
+  "candidate_branch": "work/w11-sealed-third-reader-137-fixture-recheck",
+  "source": "445496d1c06cf27f493a8b67951013bcd417a180",
+  "run": 50605759798,
+  "job": 156150589929,
+  "phase": "fixture_provision",
+  "formal_acceptance_delta": 0,
+  "history_preserved": {
+    "original_137_run": 50600177141,
+    "original_fixture_run": 50600630735,
+    "neither_replayed": true
+  },
+  "actual": {
+    "owner_match": true,
+    "dacl_present": true,
+    "dacl_nonnull_nonempty": true,
+    "dacl_protected": true,
+    "dacl_canonical": true,
+    "plain_explicit_allow_aces_only": true,
+    "raw_ace_counted_multiset_match": true,
+    "fixed_directory_path": true,
+    "no_reparse": true,
+    "literal_sddl_match": false,
+    "desired_ai": false,
+    "actual_ai": true,
+    "desired_ar": false,
+    "actual_ar": false,
+    "role_process_start_count": 0,
+    "cleanup": "PASS"
+  },
+  "unverified": [
+    "137 historical root cause",
+    "full binary descriptor equality outside measured projection",
+    "live model and independent persistent evidence",
+    "formal acceptance and cross-job durability"
+  ]
+}
