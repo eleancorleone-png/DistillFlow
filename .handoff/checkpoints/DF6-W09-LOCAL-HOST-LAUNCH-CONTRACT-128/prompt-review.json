@@ -1,0 +1,13 @@
+{
+  "task_id": "DF6-W09-LOCAL-HOST-LAUNCH-CONTRACT-128",
+  "clause": "C",
+  "independent": true,
+  "disposition": "CONDITIONAL_GO_HOST_CONTRACT_ONLY",
+  "condition": "Actual manifest-based launch and refusal, not schema-only. Current trust remains synthetic and host-provided, not standalone qualified deployment.",
+  "scope_limits": [
+    "No packaged runtime/real-host entitlement claims",
+    "No actual model or existing PC use",
+    "No product ZIP changes"
+  ],
+  "formal_acceptance_delta": 0
+}
