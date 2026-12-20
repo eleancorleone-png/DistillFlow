@@ -1,0 +1,186 @@
+name: 132 verifier compatibility and cold regressions
+on:
+  push:
+    branches: [work/w14-132-native-verifier-compat-fix]
+permissions: {}
+env:
+  DF_FIX: fd0846bab88b5bdf3d7e1ba4fc403e51a578157d
+  DF_KIT_SOURCE: f3bd250f1f440b1e274ad7f7c9fc42ce90a7bf95
+  DF_OUTER: 9ff31dee7aebfc323ec675e5ac62184e49f168d2896b6da0f35417333449864e
+  DF_PAYLOAD: f093d91864749e90d5b3dc18db8f66a81e12070f
+  DF_INNER: c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982
+  DF_INSTALLER: b5b8efddde300f528ed2214149a32b1428786f743085ca52da05b93d9812a6f0
+  DF_LABEL: distillflow-personal-cloud@0.91.0
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [full-3119, embedded-31317]
+    env:
+      DF_RUNTIME: ${{ matrix.runtime }}
+    steps:
+      - name: Read branch-pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w14-132-native-verifier-compat-fix
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DF_FIX"
+          git merge-base --is-ancestor "$DF_PAYLOAD" HEAD
+          git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
+          git diff --exit-code "$DF_FIX" HEAD -- tools/bundle_installer.py
+          git diff --exit-code d42365c1e9c3520f295ac4efee983d79fe9101ac HEAD -- tools/check_installed_tree_verify_103.py tools/check_installed_tree_verify_103.ps1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Run 103 ordinary-user cold tests with fixed payload and patched verifier
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $stage=Join-Path $env:RUNNER_TEMP ("DF132C-"+[guid]::NewGuid().ToString('N'))
+          $null=New-Item -ItemType Directory -Path $stage
+          try {
+            $py=Join-Path $env:pythonLocation 'python.exe'
+            $env:PYTHONPATH=$null; $env:PYTHONHOME=$null; $env:PYTHONSAFEPATH=$null
+            $kit=Join-Path $stage 'known-kit.zip'
+            & $py -B -S tools/build_personal_cloud_install_kit.py --output $kit --candidate-commit $env:DF_PAYLOAD --kit-source-commit $env:DF_KIT_SOURCE
+            if($LASTEXITCODE -ne 0){throw 'DF132C_BUILD'}
+            $payload=Join-Path $stage 'payload.zip'
+            & $py -I -B -S -c 'import hashlib,os,sys,zipfile; from pathlib import Path; p=Path(sys.argv[1]); assert hashlib.sha256(p.read_bytes()).hexdigest()==os.environ["DF_OUTER"]; z=zipfile.ZipFile(p); item=z.read("distillflow-product.zip"); assert hashlib.sha256(item).hexdigest()==os.environ["DF_INNER"]; Path(sys.argv[2]).open("xb").write(item)' $kit $payload
+            if($LASTEXITCODE -ne 0){throw 'DF132C_PAYLOAD_PIN'}
+            if((Get-FileHash -LiteralPath tools/bundle_installer.py -Algorithm SHA256).Hash -ine $env:DF_INSTALLER){throw 'DF132C_NEW_INSTALLER_PIN'}
+            if($env:DF_RUNTIME -eq 'embedded-31317'){
+              $embedzip=Join-Path $stage 'python.zip'
+              Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip' -OutFile $embedzip -TimeoutSec 60 -MaximumRedirection 0
+              if((Get-FileHash -LiteralPath $embedzip).Hash -ine '9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38'){throw 'DF132C_PY_PIN'}
+              $runtime=Join-Path $stage 'embed'
+              Expand-Archive -LiteralPath $embedzip -DestinationPath $runtime
+              $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+              $acl=Get-Acl -LiteralPath $stage
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($users,'ReadAndExecute','ContainerInherit,ObjectInherit','None','Allow'))
+              Set-Acl -LiteralPath $stage -AclObject $acl
+              $py=Join-Path $runtime 'python.exe'; $expect='3.13.17'
+            }elseif($env:DF_RUNTIME -eq 'full-3119'){$expect='3.11.9'}else{throw 'DF132C_RUNTIME'}
+            $actual=& $py -I -B -S -c 'import struct,sys; assert struct.calcsize("P")==8; print(sys.version.split()[0])'
+            if($LASTEXITCODE -ne 0 -or $actual -ne $expect){throw 'DF132C_RUNTIME'}
+          $negative=@'
+              if os.name == "nt":
+                  from types import SimpleNamespace
+                  from runpy import run_path
+                  mod = run_path(str(a.installer))
+                  fs = mod["_ReadOnlyTree"]()
+                  probe = a.scratch / "df132-source-time-negative.txt"
+                  probe.write_bytes(b"fixed timing witness")
+                  fields = ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns",
+                            "st_ctime_ns","st_birthtime_ns","st_file_attributes")
+                  original_fstat = os.fstat
+                  cases = ["ctime"]
+                  if sys.version_info >= (3, 12):
+                      cases += ["birthtime_changed","birthtime_missing"]
+                  with fs.absolute_parent(probe) as (path, parent):
+                      need(fs.read(path,parent,64)[0] == b"fixed timing witness","DF132_READ_CONTROL")
+                      for case in cases:
+                          seen = []
+                          def fstat_at_second_read(fd):
+                              raw = original_fstat(fd)
+                              seen.append(raw)
+                              if len(seen) != 2:
+                                  return raw
+                              data = {name:getattr(raw,name) for name in fields if hasattr(raw,name)}
+                              if case == "birthtime_changed":
+                                  data["st_birthtime_ns"] += 1
+                              elif case == "birthtime_missing":
+                                  del data["st_birthtime_ns"]
+                              else:
+                                  data["st_ctime_ns"] += 1
+                              return SimpleNamespace(**data)
+                          os.fstat = fstat_at_second_read
+                          try:
+                              try:
+                                  fs.read(path,parent,64)
+                              except mod["_VerifyInstalledHold"] as exc:
+                                  need(str(exc)=="VERIFY_INSTALLED_OBJECT" and len(seen)==2,
+                                       "DF132_EXPECTED_METADATA_HOLD")
+                              else:
+                                  raise Hold("DF132_METADATA_NEGATIVE_ACCEPTED")
+                          finally:
+                              os.fstat = original_fstat
+          '@
+            $driver=(Get-Content -LiteralPath 'tools/check_installed_tree_verify_103.py' -Raw).Replace('refs/heads/work/v1-independent-installed-tree-verify-103','refs/heads/work/w14-132-native-verifier-compat-fix').Replace('distillflow-personal-cloud@0.82.0','distillflow-personal-cloud@0.91.0').Replace('os.environ.get("GITHUB_SHA") == a.candidate_commit',('os.environ.get("GITHUB_SHA") == "'+$env:GITHUB_SHA+'"'))
+            $anchor='    PHASE = "FIRST_AUTHORIZED_TARGET_DOCTOR"'
+            if(!$driver.Contains($anchor)){throw 'DF132C_WITNESS_ANCHOR'}
+            $driver=$driver.Replace($anchor,$negative+[char]10+$anchor)
+            $driver=$driver.Replace('"workspace_observed_unchanged":True,','"workspace_observed_unchanged":True,"metadata_negatives":"CTIME_AND_BIRTHTIME" if sys.version_info >= (3, 12) else "CTIME",')
+            [IO.File]::WriteAllText((Join-Path (Get-Location) 'tools/check_df132_compat.py'),$driver)
+            $hostScript=(Get-Content -LiteralPath 'tools/check_installed_tree_verify_103.ps1' -Raw).Replace('refs/heads/work/v1-independent-installed-tree-verify-103','refs/heads/work/w14-132-native-verifier-compat-fix').Replace('check_installed_tree_verify_103.py','check_df132_compat.py').Replace("'--candidate-commit',"+'$env:GITHUB_SHA',"'--candidate-commit','"+$env:DF_PAYLOAD+"'")
+            $loc=Join-Path (Get-Location) 'tools/check_df132_compat.ps1'
+            [IO.File]::WriteAllText($loc,$hostScript)
+            Write-Output "DF132C_RUNTIME $actual"
+            & $loc -PythonExe $py -BundlePath $payload -ExpectedBundleSha256 $env:DF_INNER -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel $env:DF_LABEL
+          } finally {
+            $resolved=(Resolve-Path -LiteralPath $stage).Path
+            if($resolved -ne $stage -or (Split-Path -Parent $resolved) -ne $env:RUNNER_TEMP -or (Split-Path -Leaf $resolved) -notmatch '^DF132C-[0-9a-f]{32}$'){throw 'DF132C_CLEANUP_SCOPE'}
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+          }
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Read branch-pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/work/w14-132-native-verifier-compat-fix
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DF_FIX"
+          git merge-base --is-ancestor "$DF_PAYLOAD" HEAD
+          git merge-base --is-ancestor "$DF_KIT_SOURCE" HEAD
+          git diff --exit-code "$DF_FIX" HEAD -- tools/bundle_installer.py
+          git diff --exit-code d42365c1e9c3520f295ac4efee983d79fe9101ac HEAD -- tools/check_installed_tree_verify_103.py tools/check_installed_tree_verify_103.ps1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Run 103 cold regressions as Linux non-root without checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          checkout="$(pwd -P)"
+          stage="$(mktemp -d "$RUNNER_TEMP/DF132C.XXXXXXXX")"
+          cleanup(){ test "$(dirname "$stage")" = "$RUNNER_TEMP" && test ! -L "$stage" && rm -rf -- "$stage"; }
+          trap cleanup EXIT
+          chmod 700 "$stage"
+          mkdir -m 700 "$stage/scratch"
+          unset PYTHONPATH PYTHONHOME PYTHONSAFEPATH
+          py="$(command -v python)"
+          "$py" -B -S tools/build_personal_cloud_install_kit.py --output "$stage/kit.zip" --candidate-commit "$DF_PAYLOAD" --kit-source-commit "$DF_KIT_SOURCE"
+          "$py" -I -B -S -c 'import hashlib,os,sys,zipfile; from pathlib import Path; p=Path(sys.argv[1]); assert hashlib.sha256(p.read_bytes()).hexdigest()==os.environ["DF_OUTER"]; z=zipfile.ZipFile(p); item=z.read("distillflow-product.zip"); assert hashlib.sha256(item).hexdigest()==os.environ["DF_INNER"]; Path(sys.argv[2]).open("xb").write(item)' "$stage/kit.zip" "$stage/payload.zip"
+          test "$(sha256sum tools/bundle_installer.py | cut -d' ' -f1)" = "$DF_INSTALLER"
+          cp -- tools/bundle_installer.py "$stage/installer.py"
+          sed -e 's|refs/heads/work/v1-independent-installed-tree-verify-103|refs/heads/work/w14-132-native-verifier-compat-fix|g' \
+              -e 's/distillflow-personal-cloud@0.82.0/distillflow-personal-cloud@0.91.0/' \
+              -e "s/os.environ.get(\"GITHUB_SHA\") == a.candidate_commit/os.environ.get(\"GITHUB_SHA\") == \"$GITHUB_SHA\"/" \
+              tools/check_installed_tree_verify_103.py > "$stage/driver.py"
+          cd "$stage"
+          test "$checkout" = "$GITHUB_WORKSPACE" && test -d "$checkout/.git" && test ! -L "$checkout"
+          rm -rf -- "$checkout"
+          test ! -e "$checkout/preview/launch.py"
+          "$py" -I -B -S "$stage/driver.py" --installer "$stage/installer.py" --bundle "$stage/payload.zip" \
+              --scratch "$stage/scratch" --checkout-probe "$checkout/preview/launch.py" --sha256 "$DF_INNER" \
+              --installer-sha256 "$DF_INSTALLER" --package-label "$DF_LABEL" --candidate-commit "$DF_PAYLOAD"
