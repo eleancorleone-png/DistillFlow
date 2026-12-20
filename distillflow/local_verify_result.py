@@ -17,7 +17,10 @@ from .current_offline_draft_verify import (
 )
 from .handoff_review_cli import _read_line
 from .one_local_reviewed_revision import _BASE, _EXTENDED
-from .personal_draft_workspace import _SCOPE, _WriteUnknown, _document, _need, _project_id, _publish, _read_file
+from .personal_draft_workspace import (
+    _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
+    _need, _project_id, _publish, _read_file,
+)
 from .pure_integer_data import _MAX_VALUE
 from .selected_integer_review import _MAX_CASES, _PROPOSAL_ROLES
 from .selected_task_intent import _HEX, _MAX_PACKET
@@ -133,19 +136,28 @@ def _confirmed_intent(active):
     return selected
 
 
-def _open(argv, installed_root, guard, *, selection_nonce=None):
-    _need(argv[:4:2] == ["--directory", "--project-id"] and len(argv) >= 4)
-    tail = argv[4:]
+def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=False):
+    if from_folder:
+        _need(selection_nonce is not None and len(argv) == 2 and argv[0] == "--directory")
+        directory, project_id, tail = argv[1], None, []
+    else:
+        _need(argv[:4:2] == ["--directory", "--project-id"] and len(argv) >= 4)
+        directory, project_id, tail = argv[1], _project_id(argv[3]), argv[4:]
     preview = (len(tail) in (3, 4)
                and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
                and tail[3:] in ([], ["--include-confirmed-intent"]))
     _need(tail in ([], ["--original"]) or (preview and _HEX.fullmatch(tail[2])))
     _need(selection_nonce is None or (not tail and re.fullmatch(r"[0-9a-f]{32}", selection_nonce)))
-    directory, project_id = argv[1], _project_id(argv[3])
     root = Path(directory)
     with guard(directory, installed_root, personal_draft=True,
                expected_entry_sets=(_BASE | {_LEAF}, _EXTENDED | {_LEAF})) as (seal, entries):
         lineage = entries - {_LEAF}
+        if from_folder:
+            # Derive the identity only from the named control file AFTER the
+            # exact private root and all its permitted leaves are held.
+            project = _document(root / _PROJECT, _MAX_PROJECT)
+            project_id = _project_id(project.get("project_id"))
+            _need(project == dict(schema=_PROJECT_SCHEMA, project_id=project_id, root_binding=seal))
         snapshot, original, active = _read_current(root, seal, project_id, lineage)
         record = _open_record(root, snapshot)
         current = snapshot["current"]
@@ -154,7 +166,8 @@ def _open(argv, installed_root, guard, *, selection_nonce=None):
             # draft, project path and result body never leave the product here.
             binding = record["result"]["binding_sha256"]
             _need(active["status"] == "UNSENT" and _HEX.fullmatch(binding))
-            response = dict(status="LOCAL_SELECTION_V1", nonce=selection_nonce,
+            response = dict(status="LOCAL_FOLDER_SELECTION_V1" if from_folder else "LOCAL_SELECTION_V1",
+                            nonce=selection_nonce,
                             project_id=project_id, current=current, binding_sha256=binding)
         elif preview:
             verdict = record["result"]
@@ -202,7 +215,7 @@ def _registration_build(installed_root):
 
 
 def _decode_private(raw, role):
-    sizes = {"register-v1": 6, "register-v2": 7, "open-v1": 5, "select-v1": 4}
+    sizes = {"register-v1": 6, "register-v2": 7, "open-v1": 5, "select-v1": 4, "select-folder-v1": 3}
     _need(role in sizes and 0 < len(raw) <= 2048)
     row = json.loads(raw.decode("ascii"))
     _need(type(row) is list and len(row) == sizes[role]
@@ -375,6 +388,10 @@ def main(argv, *, installed_root, guard):
             nonce, (directory, project) = _private_request(argv)
             return _open(["--directory", directory, "--project-id", project],
                          installed_root, guard, selection_nonce=nonce)
+        if argv[:1] == ["select-folder-v1"]:
+            nonce, (directory,) = _private_request(argv)
+            return _open(["--directory", directory], installed_root, guard,
+                         selection_nonce=nonce, from_folder=True)
         if argv[:1] == ["open-v1"]:
             _, (directory, project, binding) = _private_request(argv)
             return _open(["--directory", directory, "--project-id", project,

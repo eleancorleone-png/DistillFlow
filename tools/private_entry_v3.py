@@ -139,6 +139,23 @@ def _stable_read(fs, path, size):
         return fs.read(source, parent, size)[0]
 
 
+def _pinned_installation(installer_path, workspace, archive):
+    for path in (installer_path, workspace, archive):
+        need(path.is_absolute() and path.resolve(strict=True) == path)
+    installer = _pinned_module(installer_path, I, "_df141_installer")
+    result = installer.verify_installed(workspace, archive, P)
+    need(result["status"] == "INSTALLED_TREE_MATCH" and result["sha256"] == P
+         and result["workspace_relative_path"] == LABEL)
+    root = workspace / LABEL
+    launcher = root / "preview" / "launch.py"
+    fs = installer._ReadOnlyTree()
+    launch_bytes = _stable_read(fs, launcher, 262144)
+    need(pinned(launch_bytes, L))
+    guard = _module("_df141_installed_launcher", launch_bytes, launcher)
+    need(guard._ordinary_windows_token())
+    return installer, fs, root, launcher, guard
+
+
 def _inputs(args):
     for path in (args.installer, args.product_archive, args.product_workspace, args.assets, args.selection):
         need(path.is_absolute() and path.resolve(strict=True) == path)
@@ -156,17 +173,8 @@ def _inputs(args):
         need(expected_binding is None)
         need(args.selection_sha256 is not None and HEX.fullmatch(args.selection_sha256)
              and args.project_directory is None and args.project_id is None and args.current is None)
-    installer = _pinned_module(args.installer, I, "_df141_installer")
-    result = installer.verify_installed(args.product_workspace, args.product_archive, P)
-    need(result["status"] == "INSTALLED_TREE_MATCH" and result["sha256"] == P
-         and result["workspace_relative_path"] == LABEL)
-    root = args.product_workspace / LABEL
-    launcher = root / "preview" / "launch.py"
-    fs = installer._ReadOnlyTree()
-    launch_bytes = _stable_read(fs, launcher, 262144)
-    need(pinned(launch_bytes, L))
-    guard = _module("_df141_installed_launcher", launch_bytes, launcher)
-    need(guard._ordinary_windows_token())
+    installer, fs, root, launcher, guard = _pinned_installation(
+        args.installer, args.product_workspace, args.product_archive)
     # Reuse the existing native bindings from the independently verified
     # product archive; no separately supplied or environment SDK is loaded.
     product = _stable_read(fs, args.product_archive, installer.MAX_ARCHIVE)
@@ -540,6 +548,117 @@ def _selection_binding(row, nonce, project, current):
 
 
 _desktop_select_once = Lock()
+
+
+def _selected_folder_text(value):
+    from unicodedata import category
+
+    need(type(value) is str and 3 < len(value) < 260
+         and re.fullmatch(r'[A-Za-z]:\\[^<>:"|?*\\]+(?:\\[^<>:"|?*\\]+)*', value)
+         and not any(category(c).startswith("C") or c in "\u2028\u2029" for c in value))
+    return value
+
+
+def _choose_local_folder():
+    """Native existing-folder picker, with no New Folder action or default path."""
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    class BrowseInfo(c.Structure):
+        _fields_ = [("owner", w.HWND), ("root", c.c_void_p), ("display", w.LPWSTR),
+                    ("title", w.LPCWSTR), ("flags", w.UINT), ("callback", c.c_void_p),
+                    ("data", w.LPARAM), ("image", c.c_int)]
+
+    shell = c.WinDLL("shell32", winmode=0x800)
+    ole = c.WinDLL("ole32", winmode=0x800)
+    initialize, uninitialize = ole.CoInitializeEx, ole.CoUninitialize
+    initialize.argtypes, initialize.restype = (c.c_void_p, w.DWORD), w.LONG
+    uninitialize.argtypes, uninitialize.restype = (), None
+    free = ole.CoTaskMemFree
+    free.argtypes, free.restype = (c.c_void_p,), None
+    browse, path = shell.SHBrowseForFolderW, shell.SHGetPathFromIDListW
+    browse.argtypes, browse.restype = (c.POINTER(BrowseInfo),), c.c_void_p
+    path.argtypes, path.restype = (c.c_void_p, w.LPWSTR), w.BOOL
+    need(initialize(None, 2) in (0, 1))  # COINIT_APARTMENTTHREADED, S_OK/S_FALSE
+    try:
+        display, selected = c.create_unicode_buffer(260), c.create_unicode_buffer(260)
+        # FSDIRS | NEWDIALOGSTYLE | NONEWFOLDERBUTTON | NOTRANSLATETARGETS
+        request = BrowseInfo(None, None, c.cast(display, w.LPWSTR),
+                             "Select one DistillFlow project to inspect its local result",
+                             0x0001 | 0x0040 | 0x0200 | 0x0400, None, 0, 0)
+        item = browse(c.byref(request))
+        if not item:
+            return None
+        try:
+            need(path(item, selected))
+            return _selected_folder_text(selected.value)
+        finally:
+            free(item)
+    finally:
+        uninitialize()
+
+
+def _folder_selection_metadata(row, nonce):
+    from uuid import UUID
+
+    project, current, binding = (row.get(key) for key in ("project_id", "current", "binding_sha256"))
+    need(type(project) is str and len(project) == 36)
+    uid = UUID(project)
+    need(str(uid) == project and uid.version == 4 and current in ("ORIGINAL", "REVISION")
+         and type(binding) is str and HEX.fullmatch(binding)
+         and row == dict(status="LOCAL_FOLDER_SELECTION_V1", nonce=nonce, project_id=project,
+                         current=current, binding_sha256=binding))
+    return dict(project_id=project, current=current, binding_sha256=binding)
+
+
+def _read_selected_folder(root, launcher, directory):
+    role = "select-folder-v1"
+    env = {name: os.environ[name] for name in
+           ("SystemRoot", "WINDIR", "SystemDrive", "TEMP", "TMP", "APPDATA",
+            "LOCALAPPDATA", "USERPROFILE") if name in os.environ}
+    child = None
+    with _Budget(20) as budget:
+        budget.at_timeout = 73  # This branch cannot write a registration.
+        try:
+            with _request(role, [_selected_folder_text(directory)]) as (handle, info, nonce):
+                child = budget.child = subprocess.Popen(
+                    [sys.executable, "-I", "-B", "-S", str(launcher),
+                     "local-verify-result", role, handle],
+                    startupinfo=info, close_fds=True, stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=root, env=env, shell=False)
+            row = _bounded_line(child)
+            need(child.wait(timeout=4) == 0 and child.stdout.read(1) == b""
+                 and child.stderr.read(1) == b"")
+            return _folder_selection_metadata(row, nonce)
+        finally:
+            if child is not None:
+                try:
+                    if child.poll() is None:
+                        child.kill()
+                        child.wait(timeout=4)
+                finally:
+                    child.stdout.close()
+                    child.stderr.close()
+
+
+def pick_local_result_metadata(*, installer, product_archive, product_workspace):
+    """Dedicated trusted local process only. Return (0, metadata) or (73, None).
+
+    Package locations are installation inputs, not project authority. Only a
+    native user choice supplies a folder. There is deliberately no CLI, editor
+    or protocol route to this function, and no registration or serving here.
+    """
+    if not _desktop_select_once.acquire(blocking=False):
+        return 73, None
+    try:
+        need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+        _, _, root, launcher, _ = _pinned_installation(installer, product_workspace, product_archive)
+        directory = _choose_local_folder()
+        if directory is None:
+            return 73, None
+        return 0, _read_selected_folder(root, launcher, directory)
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError, KeyboardInterrupt):
+        return 73, None
 
 
 def select_and_confirm_desktop(request):
