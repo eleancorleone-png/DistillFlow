@@ -1,0 +1,5 @@
+# 137 · Original Windows cloud attempt HOLD before any occurrence
+
+[Fixed job](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50600177141/job/156133102986) checked exact source and native PowerShell syntax/Python AST. It stopped before server readiness in `fixture_provision` with `DF137_SEAL_ACL_BINDING`. No frame, seal, reader, mutation check or wrong-occurrence proof occurred. Cleanup passed separately. Source `8b84167881e0c66048d531e869f5adac6a3c1eff`.
+
+The guard groups DACL protection, whole SDDL serialization equality and non-reparse status. The recorded reason cannot identify the failing conjunct. A documented possibility is Windows normalizing descriptor control flags or ACE formatting; no claim that permissions actually matched. Proposed narrow diagnosis: distinguish real owner/ACE/protection/type mismatches from representational variance without allowing any broader rights. Do not treat this as a custody failure after observation, nor silently repeat the old run. Prior 136 first-byte proof remains valid; no real/model/original-machine/formal action here.

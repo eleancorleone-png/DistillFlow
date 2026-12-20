@@ -21,7 +21,7 @@
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "current_w07_personal_checkpoint": "checkpoints/DF6-W09-HOST-SELECTION-CONFIG-WITNESS-129/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
@@ -2670,17 +2670,17 @@
     "formal_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "LOCAL_DIRECT_FIRST_BYTE_PASS_READER_AND_LIVE_GATES_OPEN",
+    "status": "HOLD_SEAL_ACL_PREFLIGHT_NO_OCCURRENCE",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
     "source": "checkpoints/DF6-W09-JOINT-HANDOFF-CASE-PREP/README.md",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Provide a reviewed bounded local stream or exact handle transfer to an ordinary custodian before the first byte, with elevated broker limited to setup/cleanup and independent read-only role; or a different already-supported equivalent host plus custody route. After changing paths, run one new synthetic occurrence, not old attempts.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
-      "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
-      "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
-      "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
+      "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+      "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
+      "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
+      "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
       "formal_acceptance_delta": 0
     }
   },
@@ -2738,6 +2738,13 @@
     "status": "PASS_BOUNDED_LOCAL_NATIVE_FIRST_BYTE",
     "checkpoint": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/README.md",
     "receipt": "checkpoints/DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136/corrected-integration-receipt.json",
+    "formal_acceptance_delta": 0
+  },
+  "latest_third_reader_probe": {
+    "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+    "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
+    "checkpoint": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/README.md",
+    "receipt": "checkpoints/DF6-W11-LOCAL-SEALED-THIRD-READER-137/integration-receipt.json",
     "formal_acceptance_delta": 0
   }
 }

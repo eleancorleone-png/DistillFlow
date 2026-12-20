@@ -1,0 +1,16 @@
+{
+  "task_id": "DF6-W11-LOCAL-SEALED-THIRD-READER-137",
+  "status": "HOLD_SEAL_ACL_BINDING_BEFORE_OCCURRENCE",
+  "source": "8b84167881e0c66048d531e869f5adac6a3c1eff",
+  "run": 50600177141,
+  "job": 156133102986,
+  "phase": "fixture_provision",
+  "detail": "DF137_SEAL_ACL_BINDING",
+  "semantic_conjunct_unknown": true,
+  "precondition_syntax_pass": true,
+  "first_frame": "NOT_RUN",
+  "sealed_original": "NOT_RUN",
+  "third_reader": "NOT_RUN",
+  "cleanup": "PASS",
+  "formal_acceptance_delta": 0
+}
