@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W11-LOCAL-FIRST-BYTE-CUSTODY-136",
+  "status": "HOLD_WIN32_PIPE_SETUP_ERROR_87_NO_OCCURRENCE",
+  "candidate_commit": "461216ae6c121853f73dc8f75e47c38a51efc5d4",
+  "run": 50599423725,
+  "job": 156130715256,
+  "phase": "server_role",
+  "precondition": "PASS",
+  "native_error": 87,
+  "bind_ready": false,
+  "wrong_principal_probe": "NOT_RUN",
+  "control_released": false,
+  "first_application_frame": "NOT_RUN",
+  "cleanup": "PASS",
+  "formal_acceptance_delta": 0,
+  "real_model": "NOT_RUN",
+  "original_pc_access": false,
+  "next": "Documented candidate: omit explicit READ_CONTROL from dwOpenMode but require identical DACL readback. Not validated by execution."
+}
