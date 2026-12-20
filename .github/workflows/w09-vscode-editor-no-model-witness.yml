@@ -1,7 +1,7 @@
 name: W09 VS Code editor discovery witness (no model)
 on:
   push:
-    branches: [work/w09-vscode-editor-no-model-witness]
+    branches: [work/w09-vscode-editor-package-length-fix]
     paths: [.github/workflows/w09-vscode-editor-no-model-witness.yml]
 permissions: {}
 jobs:
@@ -18,7 +18,7 @@ jobs:
           git fetch -q --depth=2 https://github.com/eleancorleone-png/DistillFlow.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = a8e3c616ddbae2186cddeb030b1af82cdce1bfca
+          test "$(git rev-parse HEAD^)" = 5a2b75158705be78ddb9a8083d710b17f2a6e571
           git diff --quiet HEAD^ HEAD -- distillflow preview tools/private_protocol_v3.py tools/local_mcp_preview_126_windows.lock
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -38,8 +38,8 @@ jobs:
             & $py -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-compile --no-cache-dir --target (Join-Path $stage 'sdk') -r tools/local_mcp_preview_126_windows.lock
             if ($LASTEXITCODE -ne 0) { throw 'DF_EDITOR_SETUP_SDK' }
             $zip = Join-Path $stage 'editor.zip'
-            & curl.exe --fail --silent --show-error --max-time 120 --max-filesize 300000000 --output $zip 'https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCode-win32-x64-1.151.1.zip'
-            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a') { throw 'DF_EDITOR_PACKAGE' }
+            & curl.exe --fail --silent --show-error --max-time 120 --max-filesize 364487471 --output $zip 'https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCode-win32-x64-1.151.1.zip'
+            if ($LASTEXITCODE -ne 0 -or ((Get-Item -LiteralPath $zip).Length -ne 364487471) -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a') { throw 'DF_EDITOR_PACKAGE' }
             $editor = Join-Path $stage 'editor'
             Expand-Archive -LiteralPath $zip -DestinationPath $editor
             $identity = Get-Content -LiteralPath (Join-Path $editor 'resources/app/product.json') -Raw | ConvertFrom-Json
