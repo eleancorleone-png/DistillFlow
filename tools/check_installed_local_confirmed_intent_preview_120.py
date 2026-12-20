@@ -255,7 +255,7 @@ def created(launcher,cwd,root):
     return identity
 
 
-def byte_oracle(launcher,cwd,source,original):
+def byte_oracle(launcher,cwd,source,original,*,expected_roles=("goal","confirmed","inferred")):
     import base64
     args=["--file",str(source),"--sha256",sha(original)]
     direct=launch(launcher,"task-intent-prepare",*args,cwd=cwd)
@@ -272,7 +272,7 @@ def byte_oracle(launcher,cwd,source,original):
          and all(native.get(key) is False for key in SAFETY)
          and "reference_only" not in native and native["selected_sha256"] == sha(original)
          and req["sha256"] == sha(raw) and req["source_sha256"] == sha(original)
-         and [r["role"] for r in native_rows] == ["goal","confirmed","inferred"],"NATIVE_ROLES_AND_PINS")
+         and tuple(r["role"] for r in native_rows) == expected_roles,"NATIVE_ROLES_AND_PINS")
     return retained.stdout,native
 
 
