@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+  "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
-    "status": "PASS_EXACT_OUTER_ORDINARY_INSTALLED_DOCTOR",
-    "receipt": "checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/README.md",
-    "receipt_sha256": "8fb4591a4657e7f9d5656588ee3b4014459233f40267cb3ce44ddbd58c756d83",
-    "checkpoint_sha256": "e32f033b77cbee8d30951070e5e74d8741043a8b3ffe1e9e4deb379b0f80242d",
-    "candidate_commit": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
-    "candidate_branch": "work/w14-final-outer-kit-ordinary-install-183",
+    "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+    "status": "PASS_SYNTHETIC_EXACT_DUAL_WIRE_ONLY",
+    "receipt": "checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/README.md",
+    "receipt_sha256": "576dbf3c2837ed40ffd4f89ec6dae09f73d548f6a068a5a4d6d89ea35245454e",
+    "checkpoint_sha256": "69f6170248dea92ecdc8c68e81413f7482c85b5a2b79b2b291f9f6d8fcf2b932",
+    "candidate_commit": "78e44bba69f8ee89a29c10e2910d280c212e0030",
+    "candidate_branch": "work/w11-dual-wire-custody-185",
     "formal_acceptance_delta": 0,
-    "run_id": 50915622767
+    "run_id": 50917453765
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Make the existing custody seal/readback recognize one explicit exact dual projection without widening legacy.",
+  "recommended_next": "Use the existing dual retained project guards to privately verify one exact independently supplied sealed version between two congruent project observations.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/integration-receipt.json",
+    "source": "checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
-      "goal": "Make the existing custody seal/readback recognize one explicit exact dual projection without widening legacy.",
+      "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+      "goal": "Use the existing dual retained project guards to privately verify one exact independently supplied sealed version between two congruent project observations.",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Removes an independently confirmed 177-vs-current-W11 incompatibility, not an S3 replay.",
-      "cost": "Existing Windows/Linux hosted CI only; no upload, API or real provider.",
-      "validation": "New positive exact retained proof; cross-profile or wrong terminal, ID, digest or version UNKNOWN; old bytes unchanged; legacy live callbacks cannot qualify dual.",
+      "value": "Closes the real product-side dual layout integration gap without weakening legacy guard admission.",
+      "cost": "Existing hosted Windows/Linux unit obligations only; no upload, real data, host or paid APIs.",
+      "validation": "Legacy unchanged; new explicit private dual route, applied full frozen checks before and after one exact callback, actual selected projection bound, no bytes emitted; negative cases no reads or fail closed.",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2763,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
-    "goal": "Make the existing custody seal/readback recognize one explicit exact dual projection without widening legacy.",
+    "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+    "goal": "Use the existing dual retained project guards to privately verify one exact independently supplied sealed version between two congruent project observations.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes an independently confirmed 177-vs-current-W11 incompatibility, not an S3 replay.",
-    "cost": "Existing Windows/Linux hosted CI only; no upload, API or real provider.",
-    "validation": "New positive exact retained proof; cross-profile or wrong terminal, ID, digest or version UNKNOWN; old bytes unchanged; legacy live callbacks cannot qualify dual.",
+    "value": "Closes the real product-side dual layout integration gap without weakening legacy guard admission.",
+    "cost": "Existing hosted Windows/Linux unit obligations only; no upload, real data, host or paid APIs.",
+    "validation": "Legacy unchanged; new explicit private dual route, applied full frozen checks before and after one exact callback, actual selected projection bound, no bytes emitted; negative cases no reads or fail closed.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2812,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "09f4cb9a7397e65023661c6adcb0473aeb76312f",
-    "decision": ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/decision.json",
-    "updated_at": "2026-12-22T06:42:12+08:00",
+    "ref": "4e317d53767fd775cd77f6fee2c2cf28a0e0cbb4",
+    "decision": ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/decision.json",
+    "updated_at": "2026-12-22T06:45:44+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/decision.json": "743c2c0bbac27e7eb4d2af24b2255d04d37d9e4f9ee4d264f34fa8b872c3a204",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/actions-excerpts.json": "642b22ccf182a59daccc37530fd7cb9b288531b8ef34ec27ac3cd2e337ebfc38",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/self-evaluation.md": "324ff0c503dd4b03f06224c45dfb2eaff487340bcea24bf34fcd5cfb927a1c2a",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/independent-work-evaluation.md": "0e963f160a9441f71fa2dd9c10c70d805223d624aac86c7beda9b40fdfbbee9d",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-execution-draft.md": "4877acfb8ba5fb52e1bf0561a8af2fd26a9e6e7c05e89174b8204bb4b0fc9eac",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-prompt-review.md": "29ad8d3138639766a178479169650f20e80f7d0f58c8596d871c568d69f9c1a5",
-      ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-execution-prompt.md": "a355cc12544c7052befde5c6a50af2b74ec39c00c36e4823e43183f92545f25d"
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/decision.json": "2f58669fec5384f2b5de496e948de1b11bd1e7bc18bd7ff98535cc902c85585f",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/actions-excerpts.json": "632089f07375096c33c5e2784403a9b70800536e70be3a77ee995fef2429b8f3",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/self-evaluation.md": "5b924fe1ed8cd5d8d644c46b237fb8f96d3f4fdc09c32eadf8a33b823a123aef",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/independent-work-evaluation.md": "deb5019f418817d1d555d146d425cbbcce3e8bb37545cce9c8b36d9ea186b324",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-execution-draft.md": "e2b56464ac921d4cc6343fa3ea4724c68d44ccea16122ca1aa21084a0534a6d8",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-prompt-review.md": "29c03726add1a141a3c021edcda0809c900def5662b121144b56785a71b3bb99",
+      ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-execution-prompt.md": "cd40ced2483cc1b05f791242d048b8027a05a488fbfef6d9a44272ce8504e1f6"
     },
-    "work_branch": "work/w14-final-outer-kit-ordinary-install-183",
-    "work_head": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
+    "work_branch": "work/w11-dual-wire-custody-185",
+    "work_head": "78e44bba69f8ee89a29c10e2910d280c212e0030",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2834,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "appcontainer_revision",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "appcontainer_revision",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "183 is unchanged; 184 remains blocked. Distinct W11 source defect admits synthetic work."
+      "disagreement": "None; progress at the wire interface alone does not qualify installed dual reopening or independent custody. Prior real 184 remains parked."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
-    "goal": "Make the existing custody seal/readback recognize one explicit exact dual projection without widening legacy.",
+    "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+    "goal": "Use the existing dual retained project guards to privately verify one exact independently supplied sealed version between two congruent project observations.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes an independently confirmed 177-vs-current-W11 incompatibility, not an S3 replay.",
-    "cost": "Existing Windows/Linux hosted CI only; no upload, API or real provider.",
-    "validation": "New positive exact retained proof; cross-profile or wrong terminal, ID, digest or version UNKNOWN; old bytes unchanged; legacy live callbacks cannot qualify dual.",
+    "value": "Closes the real product-side dual layout integration gap without weakening legacy guard admission.",
+    "cost": "Existing hosted Windows/Linux unit obligations only; no upload, real data, host or paid APIs.",
+    "validation": "Legacy unchanged; new explicit private dual route, applied full frozen checks before and after one exact callback, actual selected projection bound, no bytes emitted; negative cases no reads or fail closed.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W11-POST-183-CONTINUATION/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
