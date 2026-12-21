@@ -3,12 +3,15 @@ param(
     [Parameter(Mandatory)][string]$PythonExe,
     [Parameter(Mandatory)][string]$PackagePin,
     [Parameter(Mandatory)][string]$InstallerPin,
-    [string]$FixedKit156
+    [string]$FixedKit156,
+    [string]$ResumeBundle158
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $kitMode=[bool]$FixedKit156
-$targetRef=if ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$resumeMode=[bool]$ResumeBundle158
+if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
+$targetRef=if ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -18,7 +21,22 @@ $python=Get-Item -LiteralPath $PythonExe
 $repository=(Get-Item -LiteralPath (Split-Path -Parent $PSScriptRoot)).FullName
 $installer=Join-Path $PSScriptRoot 'bundle_installer.py'
 $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
-if ($kitMode) {
+if ($resumeMode) {
+    $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
+    $resumeArchive=Get-Item -LiteralPath $ResumeBundle158
+    $source=Get-Item -LiteralPath $repository
+    if ($source.Parent.FullName -ine $env:GITHUB_WORKSPACE -or
+        $source.Name -cne "df158-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" -or
+        ($source.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        !$source.PSIsContainer -or !(Get-Acl -LiteralPath $repository).AreAccessRulesProtected -or
+        $resumeArchive.PSIsContainer -or ($resumeArchive.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        $PackagePin -cne '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505' -or
+        $InstallerPin -cne '792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32' -or
+        (Get-FileHash -LiteralPath $resumeArchive.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $PackagePin -or
+        (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant() -cne $InstallerPin) {
+        throw 'DF158_PROTECTED_CHECKOUT_OR_ARCHIVE'
+    }
+} elseif ($kitMode) {
     $driver=Join-Path $PSScriptRoot 'check_windows_fixed_offline_kit_156.py'
     $kit=Get-Item -LiteralPath $FixedKit156
     if ($kit.PSIsContainer -or ($kit.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
@@ -121,7 +139,14 @@ try {
     Set-PrivateDirectory $scratch 'Modify' $inherit
     Set-PrivateDirectory $local 'Modify' $inherit
 
-    if ($kitMode) {
+    if ($resumeMode) {
+        [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
+        [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
+        foreach ($name in @('bundle_installer.py','private_job.py','check_installed_local_confirmed_intent_preview_120.py',
+                            'check_installed_local_result_registration_140.py','freeze_local_registration_host_140.py')) {
+            [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
+        }
+    } elseif ($kitMode) {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy((Join-Path $PSScriptRoot 'private_job.py'),(Join-Path $inputs 'private_job.py'),$false)
         [IO.File]::Copy($kit.FullName,(Join-Path $inputs 'kit.zip'),$false)
@@ -140,8 +165,10 @@ try {
     }
     $checkoutAcl=Get-Acl -LiteralPath $repository
     $checkoutSddl=$checkoutAcl.GetSecurityDescriptorSddlForm($aclSections)
-    $aclAttempted=$true
-    Set-PrivateDirectory $repository '' $inherit
+    if (!$resumeMode) {
+        $aclAttempted=$true
+        Set-PrivateDirectory $repository '' $inherit
+    }
 
     $phase='ordinary-verify'
     $start=[Diagnostics.ProcessStartInfo]::new()
@@ -162,7 +189,10 @@ try {
     $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
     foreach ($name in @('TEMP','TMP','APPDATA','LOCALAPPDATA','USERPROFILE')) { $start.Environment[$name]=$local }
 
-    if ($kitMode) {
+    if ($resumeMode) {
+        $launchArgs=@('-I','-B','-S','..\inputs\witness.py','--scratch',$scratch,'--pin',$PackagePin,
+            '--sid',$account.SID.Value,'--checkout-probe',(Join-Path $repository 'distillflow\local_verify_result.py'))
+    } elseif ($kitMode) {
         $launchArgs=@('-I','-B','-S','..\inputs\witness.py','--scratch',$scratch,
             '--sid',$account.SID.Value,'--checkout-probe',(Join-Path $repository 'tools\bundle_installer.py'))
     } else {
@@ -185,7 +215,21 @@ try {
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult().TrimEnd()
 
-    if ($kitMode) {
+    if ($resumeMode) {
+        if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
+            $out.Trim() -cnotmatch '\ADF158_CASES \{[^\r\n]+\}\z') {
+            if ($err -cmatch '\ADF158_HOLD:[A-Z0-9_]{1,60}\z') { throw $err }
+            throw 'DF158_HOLD:UNKNOWN'
+        }
+        $cases=$out.Trim().Substring('DF158_CASES '.Length) | ConvertFrom-Json -AsHashtable
+        if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS' -or
+            $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
+            $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
+            $cases['wrong_pin_exit'] -ne 2 -or $cases['two_reads_workspace_unchanged'] -ne $true -or
+            $cases['package_sha256'] -cne $PackagePin) { throw 'DF158_RESULT' }
+        $report=$out.Trim()
+        $passed=$true
+    } elseif ($kitMode) {
         if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
             $out.Trim() -cnotmatch '\ADF156_CASES \{[^\r\n]+\}\z') {
             $last=($err -split '\r?\n' | Select-Object -Last 1)
@@ -247,7 +291,13 @@ try {
         return 'DISPOSE_COMPLETED'
     }
     Invoke-DF153CleanupCheck $cleanup checkout_acl {
-        if (!$aclAttempted) { return 'NOT_CREATED' }
+        if (!$aclAttempted) {
+            if (!$resumeMode) { return 'NOT_CREATED' }
+            if ($null -eq $checkoutSddl) { return 'UNKNOWN' }
+            $current=Get-Acl -LiteralPath $repository
+            if ($current.GetSecurityDescriptorSddlForm($aclSections) -cne $checkoutSddl) { return 'RESTORE_MISMATCH' }
+            return 'VERIFIED'
+        }
         if ($null -eq $checkoutAcl -or $null -eq $checkoutSddl) { return 'UNKNOWN' }
         Set-Acl -LiteralPath $repository -AclObject $checkoutAcl
         $liveAcl=Get-Acl -LiteralPath $repository
@@ -292,7 +342,7 @@ try {
     Invoke-DF153CleanupCheck $cleanup fixture_root {
         if (!$fixtureAttempted) { return 'NOT_CREATED' }
         if (!$fixtureCreated) { return 'UNKNOWN' }
-        $relativeGuard=if ($kitMode) { 'scratch\workspace' } else {
+        $relativeGuard=if ($resumeMode) { 'scratch\selected-private-project' } elseif ($kitMode) { 'scratch\workspace' } else {
             'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
         }
         $junction = Join-Path $root $relativeGuard
@@ -322,7 +372,7 @@ try {
     }
     $cleanupReceipt=Get-DF153CleanupReceipt $cleanup
     Write-Output ('DF153_CLEANUP ' + ($cleanupReceipt | ConvertTo-Json -Depth 5 -Compress))
-    $cleanupLabel=if ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
+    $cleanupLabel=if ($resumeMode) { 'DF158_CLEANUP_OK=' } elseif ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
     Write-Output ($cleanupLabel + ($cleanupReceipt.overall -ceq 'VERIFIED'))
 }
 if ($null -ne $report) { Write-Output $report }
