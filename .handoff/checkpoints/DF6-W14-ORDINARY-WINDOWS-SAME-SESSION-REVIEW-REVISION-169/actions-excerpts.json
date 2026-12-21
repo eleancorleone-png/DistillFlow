@@ -17,5 +17,15 @@
   "verified_cleanup_count": 9,
   "transport": "ABSENT",
   "owned_source": "ABSENT",
-  "shared_acl": "UNCHANGED"
+  "shared_acl": "UNCHANGED",
+  "archive_only_correction": {
+    "parent": "f41f68389d76fe9126bc94a4dd8763752c780bce",
+    "aem_run": 50902930441,
+    "job_id": 157127789813,
+    "status": "PACKET_BLOCKED",
+    "conflict": "candidate_binding",
+    "previous_field": "verification.product_commit",
+    "verified_role": "verification.installed_source_commit",
+    "installed_source_commit": "04008fceceb33de64f394b2a133148b0378d8b20"
+  }
 }

@@ -10,9 +10,9 @@
     "run_id": 50902293153,
     "job_id": 157125574205,
     "run_attempt": 1,
-    "product_commit": "04008fceceb33de64f394b2a133148b0378d8b20",
     "package_sha256": "3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc",
     "display_sha256": "bbbb9284333c95cdd84d653124a0c799c465faf3531e3cd259216482ec43fd00",
-    "synthetic_confirmation": true
+    "synthetic_confirmation": true,
+    "installed_source_commit": "04008fceceb33de64f394b2a133148b0378d8b20"
   }
 }

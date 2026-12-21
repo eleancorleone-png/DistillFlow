@@ -1,3 +1,3 @@
-# Independent work evaluation
+# Independent corrective archive evaluation
 
-round150_independent_work: PASS on exact first-run 169 original job. Display SHA bbbb9284333c95cdd84d653124a0c799c465faf3531e3cd259216482ec43fd00. Wrong pin exit 2 no prompt/write; one revision consent and one original seed KEEP, old identity and bytes unchanged; exact fresh status with result NOT_RETAINED, cleanup complete. No real human or model.
+round151_independent_work directly checked the original hosted witness checkout, independently captured installed source, package, exit and unchanged ACL evidence; AEM's original PACKET_BLOCKED was correct for the ambiguous field. Deconflict by correcting the role label only with identical full pins. Preserve raw 169 pass and old archive. Existing 170 two separate consents and exact newly saved object handoff remain appropriate.
