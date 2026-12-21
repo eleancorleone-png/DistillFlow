@@ -1,0 +1,25 @@
+{
+  "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+  "status": "PASS_ORDINARY_VSCODE_DUAL_SYNTHETIC_READ",
+  "candidate": "94301bc740a10aed2dacdb7379e102ca3e1664b1",
+  "work_branch": "work/w09-one-shot-typed-vscode-dual-read-177",
+  "run_id": 50909352493,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "94301bc740a10aed2dacdb7379e102ca3e1664b1",
+    "run_id": 50909352493,
+    "job_id": 157149738939,
+    "installed_source_commit": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "package_sha256": "ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80",
+    "response_sha256": "1960d3c101838859f845ba59ecce2bece29da94ac7ff3a169789e729f8f64834",
+    "response_bytes": 384,
+    "body_attempts": 1,
+    "wrong_pin": "INSTALLED_CLI_EMPTY_BEFORE_HOST",
+    "native_host": "VS Code 1.151.1",
+    "cleanup": "VERIFIED",
+    "model_invoked": false,
+    "independent_custody": "NOT_RUN",
+    "formal_acceptance": false,
+    "no_replay": true
+  }
+}

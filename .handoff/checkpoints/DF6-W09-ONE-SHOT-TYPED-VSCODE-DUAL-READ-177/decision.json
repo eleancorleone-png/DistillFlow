@@ -1,0 +1,61 @@
+{
+  "archive_base": "faae6087e5ced7b9fa24fce773422ab24ccb5436",
+  "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+  "receipt": ".handoff/checkpoints/DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177/integration-receipt.json",
+  "work_branch": "work/w09-one-shot-typed-vscode-dual-read-177",
+  "work_head": "94301bc740a10aed2dacdb7379e102ca3e1664b1",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "None on observed transport; do not infer any root cause for 174 or model initiation from 177."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Make the existing exact-version local continuation usable without guesswork and keep the bounded host witness separate.",
+      "value": "Closes an actual delivery instruction gap without re-running the acquired host result.",
+      "cost": "No external cost or original machine. Read source and, if useful, run offline parser contract checks.",
+      "validation": "Check exact pinned parser/options and documented trust boundary; no build, distribution or genuine host replay.",
+      "resume": "Implement a concise candidate-bound companion guide, or preserve an existing exact equivalent. Do not change runtime, old guides or delivery status.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "296fc4b54e2cbed51e53f6cc2698ace59e75543a18340c2a36937c6a4dfc08dd",
+        "review_sha256": "b3fca802014c9911a6d9640ba4de4db6b5a9ea9e2135f211f39b520a1c2fb071"
+      }
+    }
+  ]
+}
