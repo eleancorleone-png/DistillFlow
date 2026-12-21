@@ -1,0 +1,3 @@
+# Independent prompt scope review
+
+Read fixed source c3e1b16d07d7045f9eef81bae0bc1d045bc17020 and raw Windows and Ubuntu job logs. 150 established reproducible exact bytes, not an installed package or admission. The ZIP was temporary and must be rebuilt if needed. Support narrowly testing exact origin with an independently supplied archive and approved path/object pin; hold complete-tree verification through the observation and reject same-byte alternatives. No known-source shortcut or post-check/authorization inference. Windows ordinary is the target; any initial implementation/other-platform witness must report scope and leave Windows unverified where not exercised.

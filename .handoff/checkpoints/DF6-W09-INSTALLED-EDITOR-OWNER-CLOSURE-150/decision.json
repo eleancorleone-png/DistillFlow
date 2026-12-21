@@ -1,0 +1,61 @@
+{
+  "archive_base": "b238e2f7ac288fc7dc6111237b6f265a5e5af8c8",
+  "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+  "receipt": ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/integration-receipt.json",
+  "work_branch": "work/w09-installed-editor-runtime-closure-150",
+  "work_head": "c3e1b16d07d7045f9eef81bae0bc1d045bc17020",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both reviewers limit 150 to byte integrity; 151 may start with a scoped component test and must not claim Windows provenance if untested."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Bind companion validation to an explicitly approved installation object instead of matching bytes alone",
+      "value": "Prevents same-byte substitute paths from being described as approved installations",
+      "cost": "Small read-only installer validation plus synthetic regression",
+      "validation": "Actual non-root installation proof and negative controls; no import or authority",
+      "resume": "Start the origin wrapper and independently reviewed hosted regression",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "78ad7081743e633aabc37ca8869109b058a2e4930ac8d65fe5770a3ec39164e6",
+        "review_sha256": "76d383d67cbf768a4ae3073f135a00bc2f92211a78a5cef4bbd5ef4bb2839f8d"
+      }
+    }
+  ]
+}

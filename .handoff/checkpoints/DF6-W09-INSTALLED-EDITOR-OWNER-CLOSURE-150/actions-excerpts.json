@@ -1,0 +1,13 @@
+{
+  "run_id": 50888603157,
+  "job_ids": [
+    157078682325,
+    157078682804
+  ],
+  "commit": "c3e1b16d07d7045f9eef81bae0bc1d045bc17020",
+  "marker": "DF150_PACKAGED_RUNTIME_BYTES_ONLY efb80845e585e613c5b82585f73884f65e3aed57afd20944c785ea7d9a2f0722",
+  "tests_each": 3,
+  "temporary_not_retained": true,
+  "ordinary_install_origin": "NOT_VERIFIED",
+  "launch": "NOT_AUTHORIZED"
+}
