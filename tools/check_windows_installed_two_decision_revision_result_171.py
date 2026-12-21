@@ -1,0 +1,165 @@
+"""Hosted synthetic witness of two distinct decisions in one installed process."""
+import os
+from pathlib import Path
+import re
+from types import SimpleNamespace
+
+from check_windows_installed_retained_revision_164 import REVISION, OPEN_STATUS
+
+BASE = "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f"
+LEAF = ".df-personal-offline-revision-1-verify-result.json"
+DISPLAY = "bbbb9284333c95cdd84d653124a0c799c465faf3531e3cd259216482ec43fd00"
+REVIEW = "09a1b3cebd294b1af5de50bcb481e0db8206aaa32d251c1252fe3bba2a6969d1"
+DUAL_STATUS = dict(schema="DF-LOCAL-RETAINED-REVISION-STATUS/1",
+                   status="LOCAL_RETAINED_REVISION_STATUS_ONLY", current="REVISION",
+                   draft_status="UNSENT", original_result_scope="ORIGINAL",
+                   revised_result_binding="MATCH", task_completion="UNKNOWN")
+
+
+def file_id(path):
+    f = path.lstat()
+    return (f.st_dev, f.st_ino, f.st_size, f.st_mtime_ns, f.st_ctime_ns)
+
+
+def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, moved, project,
+               identity, original_binding, result_path, original_result):
+    need = known.need
+    phase("REVIEW_RETAINED_ORIGINAL")
+    original = project / known.DRAFT_FILE
+    old_draft, old_id = original.read_bytes(), (file_id(original), file_id(result_path))
+    revision_path = project / ".df-personal-offline-revision-1.json"
+    result_new = project / LEAF
+    staged = known.put(inputs / "explicit-synthetic-revision.txt", REVISION)
+    revised = staged.resolve(strict=True)
+    need(revised.samefile(staged) and revised.parent == inputs.resolve(strict=True), "CANONICAL_REVISED_INPUT")
+    pin = known.sha(REVISION)
+    files = {
+        "baseline": b"def tally(n):\r\n    return n + 9\r\n",
+        "proposal": known.canonical({"before":"n + 9","after":"n + 4"}) + b"\n",
+        "policy": known.canonical({"schema":"DF-INTEGER-REVIEW/1","target":"tally","signature":["n"],
+                                   "cases":[{"inputs":[3],"expected":7},{"inputs":[-4],"expected":0}]}) + b"\n",
+    }
+    mats = {}
+    for role in known.ROLES:
+        staged = known.put(inputs / ("synthetic-revision-eval-"+role+".txt"), files[role])
+        final = staged.resolve(strict=True)
+        need(final.samefile(staged) and final.parent == revised.parent, "CANONICAL_EVAL_INPUT")
+        mats[role] = final
+    pins = {r: known.sha(files[r]) for r in known.ROLES}
+    common = ["--directory",str(project),"--project-id",identity,
+              "--expected-original-binding-sha256",original_binding]
+    args = ["local-verify-result","review-revise-and-keep-result",*common,
+            "--revised-source",str(revised),"--revised-source-sha256",pin,*known.role_args(mats,pins,True)]
+
+    before = known.capture(a.scratch)
+    project_rel = project.relative_to(a.scratch).as_posix()
+    revision_rel = revision_path.relative_to(a.scratch).as_posix()
+    result_rel = result_new.relative_to(a.scratch).as_posix()
+
+    def unchanged(base, observed, extra):
+        return set(observed) == set(base) | extra and all(
+            observed[k] == v for k,v in base.items() if k != project_rel)
+
+    phase("ONE_EXPLICIT_REVISION_CONSENT")
+    with known.Guided(launcher,caller,args) as flow:
+        shown = flow.read()
+        need(known.sha(known.canonical(shown)+b"\n") == DISPLAY and shown["review_sha256"] == REVIEW,
+             "EXACT_DISPLAY")
+        prompt = flow.read()
+        first = prompt.get("challenge")
+        need(type(first) is str and re.fullmatch(r"CONFIRM REVISION [0-9a-f]{64}",first) and
+             prompt == dict(status="CONFIRM_SAME_SESSION_LOCAL_DRAFT_REVISION",project_id=identity,
+                            scope=known.SCOPE,revised_source_sha256=pin,review_sha256=REVIEW,
+                            reviewed_display_sha256=DISPLAY,challenge=first,timeout_seconds=60) and
+             known.capture(a.scratch)==before and not os.path.lexists(revision_path)
+             and not os.path.lexists(result_new), "NO_WRITE_BEFORE_REVISION_CONSENT")
+        flow.send(first)
+        ack = flow.read()
+        revision_bytes = revision_path.read_bytes()
+        revision_id = file_id(revision_path)
+        revision_row = known.row(revision_bytes)
+        need(ack == dict(status="LOCAL_DRAFT_REVISION_RETAINED",project_id=identity,scope=known.SCOPE,
+                         draft_sha256=revision_row["wire_sha256"],revised_source_sha256=pin,
+                         review_sha256=REVIEW,retained_original_preserved=True) and
+             revision_row["review_sha256"] == REVIEW and revision_row["revised_source_sha256"] == pin,
+             "EXACT_REVISION_ACK")
+        phase("SECOND_RESULT_DECISION")
+        verdict = flow.read()
+        binding = verdict.get("binding_sha256")
+        need(type(binding) is str and re.fullmatch(r"[0-9a-f]{64}",binding) and
+             binding not in {"0"*64,original_binding}, "SEPARATE_REVISED_BINDING")
+        expected = dict(status="LOCAL_CANDIDATE_MATCHED",schema="DF-LOCAL-OFFLINE-DRAFT-DATA-RESULT/1",
+                        scope=known.SCOPE,origin="UNVERIFIED",binding_sha256=binding,
+                        project_id=identity,current="REVISION",**dict.fromkeys(known.SAFETY,False),
+                        comparison=dict(cases=[
+                            dict(number=1,expected=7,baseline=dict(actual=12,status="mismatch"),
+                                 candidate=dict(actual=7,status="matched")),
+                            dict(number=2,expected=0,baseline=dict(actual=5,status="mismatch"),
+                                 candidate=dict(actual=0,status="matched"))],
+                            baseline_totals=dict(matched=0,mismatch=2),candidate_totals=dict(matched=2,mismatch=0)))
+        need(verdict==expected, "EXACT_REVISED_VERDICT")
+        keep_prompt = flow.read()
+        second = keep_prompt.get("challenge")
+        middle = known.capture(a.scratch)
+        need(type(second) is str and re.fullmatch(r"[0-9a-f]{64}",second) and second != first.split()[-1] and
+             keep_prompt == dict(status="CONFIRM_KEEP_LOCAL_REVIEWED_REVISION_RESULT",project_id=identity,challenge=second)
+             and unchanged(before,middle,{revision_rel}) and not os.path.lexists(result_new),
+             "SEPARATE_KEEP_PROMPT_NO_EFFECT")
+        flow.send("CONFIRM KEEP "+second if accept_result else "DECLINE")
+        outcome = flow.finish()
+    after = known.capture(a.scratch)
+    if accept_result:
+        need(outcome.returncode==0 and outcome.stderr==b"" and outcome.stdout==
+             known.canonical(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT",project_id=identity))+b"\n",
+             "FINAL_KEEP_ACK")
+        raw = result_new.read_bytes()
+        row = known.row(raw)
+        roles = [[r,pins[r]] for r in known.ROLES]
+        need(row["original_record_sha256"] == known.sha(original_result) and
+             row["original_binding_sha256"] == original_binding and row["review_sha256"]==REVIEW and
+             row["result"]==verdict and row["roles"]==roles and
+             row["workspace"]["revision_envelope_sha256"]==known.sha(revision_bytes) and
+             known.sha(known.canonical(dict(domain="DF-LOCAL-OFFLINE-DRAFT-DATA-BINDING/1",
+                                            workspace=row["workspace"],verification_roles=roles)))==binding
+             and unchanged(middle,after,{result_rel}), "EXACT_NEW_RESULT_SAME_REVISION")
+        open_command = ("open-reviewed-revision-result", *common, "--expected-review-sha256", REVIEW,
+                        "--expected-revised-binding-sha256", binding)
+        status = DUAL_STATUS
+    else:
+        need(outcome.returncode==2 and outcome.stdout==b"" and outcome.stderr.rstrip(b"\r\n")==
+             b"LOCAL_REVISION_KEPT_RESULT_NOT_RETAINED" and before != after and after==middle and
+             not os.path.lexists(result_new), "EXACT_DECLINE_RETAINS_ONLY_REVISION")
+        open_command = ("open-revised-after-retained", *common)
+        status = OPEN_STATUS
+
+    need(old_id==(file_id(original),file_id(result_path)) and original.read_bytes()==old_draft and
+         result_path.read_bytes()==original_result and file_id(revision_path)==revision_id and
+         revision_path.read_bytes()==revision_bytes,"ORIGINALS_AND_COMMITTED_REVISION_UNCHANGED")
+
+    phase("FRESH_REVISED_METADATA")
+    for role,p in {"selected-revision":revised,**mats}.items():
+        p.rename(moved/role)
+        need(not os.path.lexists(p),"EXTERNAL_TEST_MATERIAL_ABSENT")
+    read_before=known.capture(a.scratch)
+    opened=known.launch(launcher,"local-verify-result",*open_command,cwd=caller)
+    need(opened.returncode==0 and opened.stderr==b"" and opened.stdout==known.canonical(status)+b"\n" and
+         known.capture(a.scratch)==read_before and known.checkout_unavailable(a.checkout_probe),"EXACT_FRESH_READ")
+    return dict(first_confirmations=1, second_confirmations=int(accept_result), exit=outcome.returncode,
+                new_revision_count=1, new_revised_result_count=int(accept_result), originals_unchanged=True,
+                distinct_prompts_no_early_write=True, metadata=status)
+
+
+def worker(a, here, phase):
+    from check_windows_installed_guided_keep_161 import worker as prerequisites
+    import check_installed_local_confirmed_intent_preview_120 as known
+    cases={}
+    for accept, name in ((False,"declined"), (True,"accepted")):
+        scratch=a.scratch / name
+        known.private(scratch,a.sid)
+        actual=SimpleNamespace(scratch=Path(scratch).resolve(strict=True),sid=a.sid,pin=a.pin,
+                               checkout_probe=a.checkout_probe)
+        cases[name]=prerequisites(actual,here,phase,candidate=BASE,
+                                 after_keep=lambda **kw: after_keep(accept_result=accept,**kw))
+    return dict(product_commit=BASE,package_sha256=a.pin,ordinary_sid=True,externally_verified=True,
+                protected_checkout_denied=True,original_keep_confirmations=2,**cases)
+

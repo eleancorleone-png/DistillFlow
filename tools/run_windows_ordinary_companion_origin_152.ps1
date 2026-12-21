@@ -8,7 +8,8 @@ param(
     [string]$PinnedInstaller160,
     [switch]$GuidedKeep161,
     [switch]$RetainedRevision164,
-    [switch]$SameSession169
+    [switch]$SameSession169,
+    [switch]$TwoDecisions171
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -16,12 +17,13 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
+if ($TwoDecisions171 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169)) { throw 'DF171_MODE' }
 if ($SameSession169 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164)) { throw 'DF169_MODE' }
 if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_MODE' }
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
-$resumeTag=if ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
+$resumeTag=if ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -34,9 +36,9 @@ $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
 if ($native160) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $installer=$PinnedInstaller160
-    $prefix=if ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
-    $archiveLength=if ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
-    $approvedPackage=if ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
+    $prefix=if ($TwoDecisions171) { 'df171' } elseif ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
+    $archiveLength=if ($TwoDecisions171) { 1309437 } elseif ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
+    $approvedPackage=if ($TwoDecisions171) { '6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e' } elseif ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
         '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'
     }
     $expectedName="$prefix-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -205,16 +207,20 @@ try {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
-        if ($GuidedKeep161 -or $RetainedRevision164 -or $SameSession169) {
+        if ($GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171) {
             $name='check_windows_installed_guided_keep_161.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
-        if ($RetainedRevision164) {
+        if ($RetainedRevision164 -or $TwoDecisions171) {
             $name='check_windows_installed_retained_revision_164.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
         if ($SameSession169) {
             $name='check_windows_installed_same_session_review_revision_169.py'
+            [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
+        }
+        if ($TwoDecisions171) {
+            $name='check_windows_installed_two_decision_revision_result_171.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
         foreach ($name in @('private_job.py','check_installed_local_confirmed_intent_preview_120.py',
@@ -298,7 +304,27 @@ try {
         }
         $resultPrefix=$resumeTag + '_CASES '
         $cases=$out.Trim().Substring($resultPrefix.Length) | ConvertFrom-Json -AsHashtable
-        if ($SameSession169) {
+        if ($TwoDecisions171) {
+            $ok=$cases['accepted']; $no=$cases['declined']
+            if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT' -or
+                $cases['product_commit'] -cne '1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f' -or
+                $cases['ordinary_sid'] -ne $true -or $cases['protected_checkout_denied'] -ne $true -or
+                $cases['externally_verified'] -ne $true -or $cases['natural_active_zero'] -ne $true -or
+                $cases['worker_exit'] -ne 0 -or $cases['package_sha256'] -cne $PackagePin -or
+                $cases['original_keep_confirmations'] -ne 2 -or
+                $ok['first_confirmations'] -ne 1 -or $no['first_confirmations'] -ne 1 -or
+                $ok['second_confirmations'] -ne 1 -or $no['second_confirmations'] -ne 0 -or
+                $ok['exit'] -ne 0 -or $no['exit'] -ne 2 -or
+                $ok['new_revision_count'] -ne 1 -or $no['new_revision_count'] -ne 1 -or
+                $ok['new_revised_result_count'] -ne 1 -or $no['new_revised_result_count'] -ne 0 -or
+                $ok['originals_unchanged'] -ne $true -or $no['originals_unchanged'] -ne $true -or
+                $ok['distinct_prompts_no_early_write'] -ne $true -or
+                $no['distinct_prompts_no_early_write'] -ne $true -or
+                $ok['metadata']['revised_result_binding'] -cne 'MATCH' -or
+                $no['metadata']['revision_result_status'] -cne 'NOT_RETAINED' -or
+                $ok['metadata']['task_completion'] -cne 'UNKNOWN' -or
+                $no['metadata']['task_completion'] -cne 'UNKNOWN') { throw 'DF171_RESULT' }
+        } elseif ($SameSession169) {
             if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_SAME_SESSION_REVIEW_REVISION' -or
                 $cases['product_commit'] -cne '04008fceceb33de64f394b2a133148b0378d8b20' -or
                 $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
@@ -461,16 +487,38 @@ try {
     Invoke-DF153CleanupCheck $cleanup fixture_root {
         if (!$fixtureAttempted) { return 'NOT_CREATED' }
         if (!$fixtureCreated) { return 'UNKNOWN' }
-        $relativeGuard=if ($resumeMode) { 'scratch\selected-private-project' } elseif ($kitMode) { 'scratch\workspace' } else {
-            'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
-        }
-        $junction = Join-Path $root $relativeGuard
-        $node = $null
-        try { $node = Get-Item -LiteralPath $junction -Force -ErrorAction Stop }
-        catch [System.Management.Automation.ItemNotFoundException] {}
+        if (!$TwoDecisions171) {
+            $relativeGuard=if ($resumeMode) { 'scratch\selected-private-project' } elseif ($kitMode) { 'scratch\workspace' } else {
+                'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
+            }
+            $junction = Join-Path $root $relativeGuard
+            $node = $null
+            try { $node = Get-Item -LiteralPath $junction -Force -ErrorAction Stop }
+            catch [System.Management.Automation.ItemNotFoundException] {}
 
-        if ($null -ne $node -and ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            return 'UNSAFE_OBJECT'
+            if ($null -ne $node -and ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                return 'UNSAFE_OBJECT'
+            }
+        }
+        if ($TwoDecisions171) {
+            # Validate this run-owned tree without descending through indirect objects.
+            $rootObject = Get-Item -LiteralPath $root -Force -ErrorAction Stop
+            if (!$rootObject.PSIsContainer -or ($rootObject.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                return 'UNSAFE_OBJECT'
+            }
+            $dirs = [System.Collections.Generic.Stack[string]]::new()
+            $dirs.Push($rootObject.FullName)
+            $count = 0
+            while ($dirs.Count -gt 0) {
+                $path = $dirs.Pop()
+                foreach ($entry in @(Get-ChildItem -LiteralPath $path -Force -ErrorAction Stop)) {
+                    $count += 1
+                    if ($count -gt 30000 -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                        return 'UNSAFE_OBJECT'
+                    }
+                    if ($entry.PSIsContainer) { $dirs.Push($entry.FullName) }
+                }
+            }
         }
         [IO.Directory]::Delete($root, $true)
         if (Test-Path -LiteralPath $root) { return 'STILL_PRESENT' }

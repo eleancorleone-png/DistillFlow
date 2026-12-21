@@ -19,8 +19,9 @@ REF160 = "refs/heads/work/w14-fixed-installer-native-resume-proof-160"
 REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
 REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164"
 REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
+REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -111,14 +112,17 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF169:
+            if REF == REF171:
+                from check_windows_installed_two_decision_revision_result_171 import worker as two_decision
+                row = two_decision(a, here, set_phase)
+            elif REF == REF169:
                 from check_windows_installed_same_session_review_revision_169 import worker as same_session
                 row = same_session(a, here, set_phase)
             elif REF == REF164:
@@ -147,9 +151,19 @@ def main():
         PHASE = phase if phase in ("SOURCE_ISOLATION","PINNED_INSTALLED_PACKAGE",
                                    "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
                                    "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK","REVIEW_RETAINED_ORIGINAL",
-                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","FRESH_REVISED_METADATA") else "WORKER_EXIT"
+                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    if REF == REF169:
+    if REF == REF171:
+        good, declined = row["accepted"], row["declined"]
+        need(active == 0 and total >= 16 and row.get("original_keep_confirmations") == 2
+             and all(x["new_revision_count"] == 1 and x["first_confirmations"] == 1
+                     and x["originals_unchanged"] and x["distinct_prompts_no_early_write"]
+                     for x in (good, declined))
+             and (good["exit"], good["second_confirmations"], good["new_revised_result_count"]) == (0,1,1)
+             and (declined["exit"], declined["second_confirmations"], declined["new_revised_result_count"]) == (2,0,0),
+             "JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT"
+    elif REF == REF169:
         need(active == 0 and total >= 8 and row.get("new_revision_count") == 1
              and row.get("same_session_display_exact") is True
              and row.get("external_review_digest_input") is False
