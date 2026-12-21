@@ -120,6 +120,7 @@ def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=Fal
     except (Exception, KeyboardInterrupt) as error:
         # Never remove/overwrite a possibly authoritative object or retry.
         raise _WriteUnknown from error
+    return final
 
 
 def _open_envelope(path, expected):

@@ -93,7 +93,10 @@ def _eligible_revision(value, installed_root, workspace):
 
 
 def _identity(path):
-    facts = path.lstat()
+    return _file_facts(path.lstat())
+
+
+def _file_facts(facts):
     _need(_plain_file(facts))
     return (facts.st_dev,facts.st_ino,facts.st_size,facts.st_mtime_ns,facts.st_ctime_ns)
 
@@ -159,7 +162,7 @@ def _isolated_windows_entry():
     return os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
 
 
-def operate(argv, installed_root, *, guard, retained_original=None):
+def operate(argv, installed_root, *, guard, retained_original=None, capture_commit=False):
     _need(_isolated_windows_entry()
           and len(argv) >= 5 and argv[1:4:2] == ["--directory","--project-id"])
     action, raw, project_id = argv[0], argv[2], _project_id(argv[4])
@@ -183,6 +186,7 @@ def operate(argv, installed_root, *, guard, retained_original=None):
 
     reviewing = action == "review-retained-original"
     combined = action == "review-and-revise-retained-original"
+    _need(not capture_commit or combined)
     _need(((reviewing or combined) and retained_original is not None and len(argv) == 9
            and argv[5::2] == ["--revised-source","--revised-source-sha256"]) or
           (action == "retain" and len(argv) == 11 and argv[5::2] ==
@@ -299,10 +303,16 @@ def operate(argv, installed_root, *, guard, retained_original=None):
         else:
             def still_live():
                 _need(monotonic() < stop)
-            _publish(path,_REVISION,result,_LIMIT,layout,recheck,before_effect=still_live)
+            final = _publish(path,_REVISION,result,_LIMIT,layout,recheck,before_effect=still_live)
         published = True
-        return {"status":"LOCAL_DRAFT_REVISION_RETAINED",**scope,"draft_sha256":capsule_pin,
-                "revised_source_sha256":revised_pin,"review_sha256":review_pin}
+        receipt = {"status":"LOCAL_DRAFT_REVISION_RETAINED",**scope,"draft_sha256":capsule_pin,
+                   "revised_source_sha256":revised_pin,"review_sha256":review_pin}
+        if not capture_commit:
+            return receipt
+        proof = (project_id, seal, digest(result), _file_facts(final), review_pin,
+                 digest(kept[0]), kept[1], workspace_facts)
+        _need(_identity(path/_REVISION) == proof[3])
+        return receipt, proof
 
 
 def main(argv, *, installed_root, guard):

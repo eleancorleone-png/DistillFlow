@@ -24,8 +24,8 @@ class RetainedResumeStatusTests(unittest.TestCase):
     def setUp(self):
         scratch = TemporaryDirectory(prefix="df157-")
         self.addCleanup(scratch.cleanup)
-        self.root = Path(scratch.name) / "private-fixture-project"
-        self.installed = Path(scratch.name) / "synthetic-installed-root"
+        self.root = Path(scratch.name).resolve(strict=True) / "private-fixture-project"
+        self.installed = self.root.parent / "synthetic-installed-root"
         self.root.mkdir()
         project = dict(schema=ws._PROJECT_SCHEMA, root_binding=SEAL, project_id=PROJECT)
         pin = digest(TASK)

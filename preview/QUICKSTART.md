@@ -880,3 +880,20 @@ a replacement. A successful operation adds only the first local, unsent
 revision. It cannot override an existing revision, retain a new verification
 result, or send anything. If the status is `WRITE_UNKNOWN`, do not repeat the
 operation; inspect the project using its read-only status entry.
+
+### Then verify and optionally keep that exact revision's result
+
+For the same explicitly selected Windows offline workspace, use
+`review-revise-and-keep-result` in place of `review-and-revise-retained-original`.
+Supply the same required arguments above and the three independently pinned
+`--baseline` / `--baseline-sha256`, `--proposal` / `--proposal-sha256`, and
+`--policy` / `--policy-sha256` argument pairs. This mode does not accept an
+external review digest or transfer original result content to a controller.
+
+The first confirmation saves the revision. The program then presents the
+existing verification result for that exact revision. Only a separate
+`CONFIRM KEEP ` followed by its new challenge keeps that result. Declining the
+second step does not undo the already saved revision. If the result step says
+`LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN`, do not rerun it; use read-only
+status to check what is present. A retained mismatch still has exit code 3
+and a successful result-retention receipt. Neither decision sends anything.

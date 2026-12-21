@@ -12,16 +12,17 @@ from time import monotonic
 from unicodedata import category
 
 from .current_offline_draft_verify import (
-    _MAX_RESULT, _RESULT, _SAFETY, _VERIFY, _binding_sha256, _current_snapshot, _evaluate,
+    _MAX_RESULT, _RESULT, _SAFETY, _VERIFY, _arguments as _verify_arguments, _binding_sha256,
+    _current_snapshot, _evaluate,
     _read_current, _RETAINED_ORIGINAL_LEAF, _REVISED_RESULT_LEAF,
 )
 from .handoff_review_cli import _read_line
 from .one_local_reviewed_revision import (
     _BASE, _EXTENDED, _REVISION, _LIMIT as _REVISION_LIMIT, operate as _revision_operate,
-    _emit_exact as _emit_exact_revision_receipt,
+    _emit_exact as _emit_exact_revision_receipt, _identity as _revision_input_identity,
 )
 from .personal_draft_workspace import (
-    _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
+    _DRAFT, _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
     _need, _project_id, _publish, _read_file,
 )
 from .pure_integer_data import _MAX_VALUE
@@ -506,7 +507,7 @@ def _read_revised_record(root, snapshot, original_binding, original_raw, review_
 
 
 def _keep_reviewed_revision(root, snapshot, entries, roles, wire, code, recheck_inputs, original,
-                            installed_root, guard, original_binding, review_pin, observe):
+                            installed_root, guard, original_binding, review_pin, observe, *, defer_receipt=None):
     project = snapshot["project"]
     project_id, seal = project["project_id"], project["root_binding"]
     row = json.loads(wire)
@@ -541,6 +542,9 @@ def _keep_reviewed_revision(root, snapshot, entries, roles, wire, code, recheck_
 
     _publish(root, _REVISED_RESULT_LEAF, envelope, _REVISED_RESULT_LIMIT, entries, check,
              before_effect=still_live)
+    if defer_receipt is not None:
+        defer_receipt()
+        return code
     try:
         _emit(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=project_id))
     except (Exception, KeyboardInterrupt) as error:
@@ -548,7 +552,7 @@ def _keep_reviewed_revision(root, snapshot, entries, roles, wire, code, recheck_
     return code
 
 
-def _retain_reviewed_revision(argv, installed_root, guard):
+def _retain_reviewed_revision(argv, installed_root, guard, *, commit_proof=None, defer_receipt=None):
     _need(len(argv) >= 8 and argv[:8:2] ==
           ["--directory", "--project-id", "--expected-original-binding-sha256", "--expected-review-sha256"])
     original_binding, review_pin = argv[5], argv[7]
@@ -556,13 +560,63 @@ def _retain_reviewed_revision(argv, installed_root, guard):
 
     def observe(root, seal, project_id, snapshot):
         _need(compare_digest(_review_sha_for_snapshot(root, snapshot), review_pin))
-        return _bound_retained_original(root, seal, project_id, original_binding)
+        old = _bound_retained_original(root, seal, project_id, original_binding)
+        if commit_proof is not None:
+            raw, info = _read_file(root / _REVISION, _REVISION_LIMIT)
+            envelope_pin = digest(raw)
+            _need(envelope_pin == snapshot["revision_envelope_sha256"]
+                  and (project_id, seal, envelope_pin, _record_object(info), review_pin,
+                       digest(old[0]), old[1],
+                       tuple(_revision_input_identity(root / leaf) for leaf in (_PROJECT, _DRAFT)))
+                      == commit_proof)
+        return old
 
     return _evaluate([_VERIFY, *argv[:4], *argv[8:]], installed_root, guard,
                      keep=lambda *data: _keep_reviewed_revision(
-                         *data, installed_root, guard, original_binding, review_pin, observe),
+                         *data, installed_root, guard, original_binding, review_pin, observe,
+                         defer_receipt=defer_receipt),
                      keep_reserved=_REVISED_RESULT_LEAF, bind_current_for_keep=True,
                      observe_reviewed_original=observe)
+
+
+def _review_revise_keep(argv, installed_root, guard):
+    prefix = ["--directory", "--project-id", "--expected-original-binding-sha256",
+              "--revised-source", "--revised-source-sha256"]
+    _need(len(argv) == 22 and argv[:10:2] == prefix)
+    verification = argv[10:]
+    _, material_args = _verify_arguments([_VERIFY, *argv[:4], *verification],
+                                         bind_current_for_keep=True)
+    _need(all(_HEX.fullmatch(material_args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES))
+    binding = argv[5]
+    _need(_HEX.fullmatch(binding))
+    action = "review-and-revise-retained-original"
+    revision_argv = [action, *argv[:4], *argv[6:10]]
+    receipt, proof = _revision_operate(revision_argv, installed_root, guard=guard,
+                                       retained_original=(_LEAF, binding, _bound_retained_original),
+                                       capture_commit=True)
+    try:
+        _emit_exact_revision_receipt(canonical(dict(receipt, retained_original_preserved=True))+b"\n")
+    except (Exception, KeyboardInterrupt) as error:
+        raise _WriteUnknown from error
+    result_published = False
+
+    def effect_seen():
+        nonlocal result_published
+        result_published = True
+
+    try:
+        result_code = _retain_reviewed_revision(
+            [*argv[:6], "--expected-review-sha256", receipt["review_sha256"], *verification],
+            installed_root, guard, commit_proof=proof, defer_receipt=effect_seen)
+        _need(result_published)
+        _emit(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=receipt["project_id"]))
+        return result_code
+    except _WriteUnknown:
+        print("LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN", file=sys.stderr)
+    except (Exception, KeyboardInterrupt):
+        print("LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN" if result_published else
+              "LOCAL_REVISION_KEPT_RESULT_NOT_RETAINED", file=sys.stderr)
+    return 2
 
 
 def _open_retained_revision_status(argv, installed_root, guard):
@@ -612,6 +666,8 @@ def main(argv, *, installed_root, guard):
             return _open(["--directory", directory, "--project-id", project,
                           "--continuation-preview", "--expected-binding-sha256", binding,
                           "--include-confirmed-intent"], installed_root, guard)
+        if argv[:1] == ["review-revise-and-keep-result"]:
+            return _review_revise_keep(argv[1:], installed_root, guard)
         if argv[:1] == ["retain-reviewed-revision"]:
             return _retain_reviewed_revision(argv[1:], installed_root, guard)
         if argv[:1] == ["open-reviewed-revision-result"]:
