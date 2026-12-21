@@ -1,33 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+  "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
-    "status": "PASS_PACKAGED_HOSTED_SYNTHETIC_SAME_OCCURRENCE",
-    "receipt": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
-    "receipt_sha256": "04cf282e7a56d7214831e52ac1309f9070561ec622d221d11a66a3acdd4e5480",
-    "checkpoint_sha256": "85bb7d9be1375155abc7ac597dd0597f5a7a4a428589e35ba7c7a736b8f33c5a",
-    "candidate_commit": "d593e218ec8836d32682c7004eefa92789f760b3",
-    "candidate_branch": "work/w09-editor-packaged-custody-once",
+    "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+    "status": "PASS_PACKAGED_RUNTIME_BYTES_ONLY",
+    "receipt": "checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/README.md",
+    "receipt_sha256": "71c861598becae58f373f7f391cafc26f90b1aafef90baac8e2c26242cedfc79",
+    "checkpoint_sha256": "aaafe5500926645c47f03e9b1e505ae015d3769c8183a3e4e98948b255501213",
+    "candidate_commit": "c3e1b16d07d7045f9eef81bae0bc1d045bc17020",
+    "candidate_branch": "work/w09-installed-editor-runtime-closure-150",
     "formal_acceptance_delta": 0,
-    "run_id": 50887735895,
-    "job_id": 157075661510
+    "run_id": 50888603157
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
+  "recommended_next": "Bind companion validation to an explicitly approved installation object instead of matching bytes alone",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2674,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
-      "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
+      "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+      "goal": "Bind companion validation to an explicitly approved installation object instead of matching bytes alone",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
-      "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
-      "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
+      "value": "Prevents same-byte substitute paths from being described as approved installations",
+      "cost": "Small read-only installer validation plus synthetic regression",
+      "validation": "Actual non-root installation proof and negative controls; no import or authority",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2764,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
-    "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
+    "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+    "goal": "Bind companion validation to an explicitly approved installation object instead of matching bytes alone",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
-    "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
-    "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
+    "value": "Prevents same-byte substitute paths from being described as approved installations",
+    "cost": "Small read-only installer validation plus synthetic regression",
+    "validation": "Actual non-root installation proof and negative controls; no import or authority",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2813,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "2d662aca47f0eafe5aa34a0ebe9a5da93550e274",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/decision.json",
-    "updated_at": "2026-12-22T04:09:15+08:00",
+    "ref": "65194956ad8b075d3d45877bd3e81148acea4565",
+    "decision": ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/decision.json",
+    "updated_at": "2026-12-22T04:13:33+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/decision.json": "4e8666c3867572f50189fbf63565d8ac7eec52d1e2fb205ca034cb489dd3ba1f",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/actions-excerpts.json": "8d26bd47685c725528a4b2e4ec30156967b5b6f8858c6e06dedbdb31f289fb4d",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/self-evaluation.md": "0d38e49efd05556f680fa5ea822b6417c006134ed83f96e36d5a84dc1328e102",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/independent-work-evaluation.md": "242fc173722a120bc75882617eefb7ed15f64d039ed3b7c717c23bba6b7a9cdc",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-draft.md": "2826a043b880a13ecf9e4a8ac879d504a84824003cc76b59820aae9cc0ec53c2",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-prompt-review.md": "250f791bf96eb1119d42d2ae8505b29aafc8ef1ad4bce953850f0a0ff9a53936",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md": "462405c644c62ea2ab7afc46c41b7cc1599ac9b83f8b4914becf168888925a8a"
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/decision.json": "dd23ac80e5b1bf95512e59e2ec5d72f9af36426e9430d42c6262a8a34ea2812b",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/actions-excerpts.json": "811da990f6823d97ea1956159efc1006a2dc462c63ab5d2691fa577dc827066d",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/self-evaluation.md": "d376d01585dbc8967b62d5209d02950ba9db7c5af375146ef62ab2d40e085625",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/independent-work-evaluation.md": "5551cdff17458e0bfe98794ff4d1efac6796497b112679ca0ed88acbb09aec80",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-execution-draft.md": "9df7bbe599925349705af4da337107b81c73cb3704b44b7415ed834e1acd609a",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-prompt-review.md": "76d383d67cbf768a4ae3073f135a00bc2f92211a78a5cef4bbd5ef4bb2839f8d",
+      ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-execution-prompt.md": "78ad7081743e633aabc37ca8869109b058a2e4930ac8d65fe5770a3ec39164e6"
     },
-    "work_branch": "work/w09-editor-packaged-custody-once",
-    "work_head": "d593e218ec8836d32682c7004eefa92789f760b3",
+    "work_branch": "work/w09-installed-editor-runtime-closure-150",
+    "work_head": "c3e1b16d07d7045f9eef81bae0bc1d045bc17020",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2835,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round149_independent_work",
+        "seat": "round150_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round149_independent_work",
+        "seat": "round150_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "w09_147_candidate_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "w09_147_candidate_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Cold and prompt reviewer both target owner-runtime staging rather than rerunning 149; the approved prompt explicitly preserves native consent and excludes test helpers."
+      "disagreement": "Both reviewers limit 150 to byte integrity; 151 may start with a scoped component test and must not claim Windows provenance if untested."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
-    "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
+    "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+    "goal": "Bind companion validation to an explicitly approved installation object instead of matching bytes alone",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
-    "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
-    "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
+    "value": "Prevents same-byte substitute paths from being described as approved installations",
+    "cost": "Small read-only installer validation plus synthetic regression",
+    "validation": "Actual non-root installation proof and negative controls; no import or authority",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
