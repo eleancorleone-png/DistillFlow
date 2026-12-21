@@ -1,0 +1,3 @@
+# DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145
+
+[Windows/Linux original run](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50884956081) passed 18 tests each at `8af1e61184c192417a3771361bca59c8855c52f0`. Introduces a pure reusable exact-version validator and demonstrates a fresh consumer after a synthetic producer exit. The tester supplies both expected pins and bytes; no actual protected project opening, independent custody, or installed-package claim. Live folder gates preserved separately. Launched from the repaired 144 selection, not a backfilled older trial. No product release or formal acceptance.

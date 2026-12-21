@@ -1,0 +1,19 @@
+{
+  "workflow_run": 50884956081,
+  "source": "8af1e61184c192417a3771361bca59c8855c52f0",
+  "jobs": [
+    {
+      "name": "Ubuntu 24.04",
+      "job": 157066028833,
+      "tests": 18,
+      "status": "PASS"
+    },
+    {
+      "name": "Windows 2022",
+      "job": 157066029600,
+      "tests": 18,
+      "status": "PASS"
+    }
+  ],
+  "scoped_result": "A synthetic producer exits before a fresh Python process verifies a pinned, caller-provided retained version, with five bounded negative controls. No durable custody claim."
+}

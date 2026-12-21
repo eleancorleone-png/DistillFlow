@@ -1,0 +1,5 @@
+# DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146
+
+After canonical archive/AEM and current authority readback, run exact 84546b409bb62dfeacf6783c691311d07be33762 once in the existing hosted Windows/Linux custody matrix. Build from fixed Git objects and verify SHA-256, commit/tree provenance and member manifest. On Linux non-root install with the existing installer and verify before and after. On Windows only load from the verified ZIP; retain normal install permission checks. Start the isolated child outside the checkout and require the module origin to be the prescribed package or installed tree. Exact supplied version passes; a wrong version and same-length mutation yield UNKNOWN. No source fallback.
+
+Record original first-attempt job IDs and per-platform markers. HOLD if any required observation is missing; do not retry it by default. This is synthetic package provenance for a read component, not distribution, Windows install, independent custody or formal acceptance. No real data, model, S3, paid services or original PC.

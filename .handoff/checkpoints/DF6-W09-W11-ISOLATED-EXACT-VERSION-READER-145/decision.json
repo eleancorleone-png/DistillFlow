@@ -1,0 +1,61 @@
+{
+  "archive_base": "b5305ec84157fd0cdbd75e2929d9ced84a0f20f4",
+  "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/integration-receipt.json",
+  "work_branch": "work/w09-w11-observed-terminal-seal",
+  "work_head": "8af1e61184c192417a3771361bca59c8855c52f0",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round145_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round145_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "standard_round_recovery",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "standard_round_recovery",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold evaluator and reviewer agree on package gap; reviewer limits Windows to verified ZIP loading rather than claiming an ordinary install."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify the exact reader loads from a fixed sealed product candidate without source fallback",
+      "value": "Moves 145 beyond checkout to the real personal distribution packaging boundary",
+      "cost": "Existing hosted Windows/Linux CI, fixed synthetic package; no release",
+      "validation": "Verified ZIP reader on Windows, non-root installed-tree load on Linux, exact and refusal behavior",
+      "resume": "Read fixed source 84546b409bb62dfeacf6783c691311d07be33762 and current hosted branch; one matrix only",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "standard_round_recovery",
+        "prompt_sha256": "b135d9819f1e3c5297468db1a8e5849b75a355a5193df45ca8640cae28f3e9b6",
+        "review_sha256": "7e67f6866159c794b4d035acd5366005645d26cac7f7158e97102ecf54bd062d"
+      }
+    }
+  ]
+}
