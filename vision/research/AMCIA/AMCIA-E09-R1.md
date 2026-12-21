@@ -1,0 +1,12 @@
+# AMCIA-E09-R1 — Structural transfer and its limits
+2026-12-22. Owner inspiration mathematics as common expression of truth; philosophical claim not established. Re-read vault 032,035,047. Transfer E08 Newton basis from monomial sums to arbitrary integer polynomial sums. Given degree bound d and f(0)..f(d), c_k=Delta^k f(0), f(n)=sum c_k binom(n,k) by polynomial interpolation. Pascal identity telescopes: sum_{i=1}^n f(i)=sum c_k binom(n+1,k+1)-c_0. This is standard mathematics. 300 seeded polynomials degree bound 1..8, coefficients -10..10, exact BigInt, held-out n>d through 100 compared direct sum. Actual {"tests":28630,"bad":0,"rejected":300,"ambiguous":300}. Adversarial h=f+binom(n,d+1) matches all training points, differs at d+1; rejection here is extra sample detection, not universal class certification. Known degree bound supplied, not inferred. No actual cross-domain semantic mapping, model evaluation, runtime comparison or independent review. Cognitive catalyst candidate: reusable method generator with applicability proof and counterexample, not measured self-improvement. Structural transfer requires preserving relevant operations, constraints and objective; mathematical proof does not certify physical model assumptions. No product change or spend.
+Reproduce Node:
+```js
+let seed=91222;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function C(n,k){let v=1n;for(let i=1;i<=k;i++)v=v*(n-BigInt(i-1))/BigInt(i);return v}
+function coeff(f,d){let a=Array.from({length:d+1},(_,i)=>f(BigInt(i))),c=[];while(a.length){c.push(a[0]);a=a.slice(1).map((v,i)=>v-a[i])}return c}
+function evalF(c,n){return c.reduce((s,v,k)=>s+v*C(n,k),0n)}
+let tests=0,bad=0,rejected=0,ambiguous=0;
+for(let t=0;t<300;t++){let d=1+Math.floor(rnd()*8),a=Array.from({length:d+1},()=>BigInt(Math.floor(rnd()*21)-10));let f=n=>a.reduceRight((s,v)=>s*n+v,0n);let c=coeff(f,d);let g=n=>c.reduce((s,v,k)=>s+v*C(n+1n,k+1),0n)-c[0];let s=0n;for(let n=1;n<=100;n++){s+=f(BigInt(n));if(n>d){tests++;if(g(BigInt(n))!==s)bad++}}let h=n=>f(n)+C(n,d+1);let same=Array.from({length:d+1},(_,i)=>h(BigInt(i))===f(BigInt(i))).every(Boolean);ambiguous+=Number(same);rejected+=Number(h(BigInt(d+1))!==f(BigInt(d+1)))}
+console.log({tests,bad,rejected,ambiguous});
+```
