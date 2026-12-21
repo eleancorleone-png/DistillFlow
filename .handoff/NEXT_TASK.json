@@ -2861,12 +2861,12 @@
     "source": "0bb82bf41ae7f321cf1dafd4c77fdd528ba907d4",
     "run": 50699066133,
     "next": {
-      "status": "HOLD_PRIVATE_WINDOWS_TRANSPORT_AND_TRUSTED_ADMISSION",
-      "resume": "Reuse this primitive result. Require an approved private Windows execution scope with private read-only supply of the exact companion pair and inventory pinned by 798e3bb9cd631eef00ba151a61dbbdffaa92ed0e or a permitted deterministic reconstruction with identical digests. Under independently managed ancestors use the full held_snapshot and direct-refusal path. Keep HOLD 73; no replay of portable inventory, slot preflight or fixture. Genuine admitted bootstrap and actual editor evidence remain separate.",
+      "status": "HOLD_NO_ELIGIBLE_STANDARD_USER_MANAGED_SLOT",
+      "resume": "Resume the single unconsumed trial only when an already authorized isolated standard-user session has writable disposable scratch and an independently provisioned protected control root, verifier, PowerShell 7, proof and slot matching the private tool contract. Preserve private custody and disposable-lab requirements. Verify independent hashes before any execution. No administrator substitution, relocation or repeated public checks.",
       "missing": [
-        "authorized private Windows execution and exact private input path",
-        "full managed tree and ordinary CP314 process lifetime",
-        "admitted bootstrap and actual editor receipt for identical bytes"
+        "writable disposable workspace under ordinary token",
+        "approved protected control layout and private input custody",
+        "same-package held direct refusal and natural Job zero"
       ],
       "successor_checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-private-companion-held-copy-20261221.json",
       "successor_sha256": "5649732c7673c2fdfe7089931bb5a4bd59314ca16241740e2c04f950e4a92528",
@@ -2878,6 +2878,12 @@
         "status": "PASS_WINDOWS_STANDARD_USER_NATIVE_HOLD_LIFETIME_SYNTHETIC_ONLY",
         "source": "86225e43b7514f3653e295af0bf09286da18bc4a",
         "run": 50700582541
+      },
+      "local_start": {
+        "checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-ordinary-local-start-not-run.json",
+        "sha256": "e59a9319b7cc6e5437f9292539a0fc9bf3c30e88cdb238e2a1e87f6fe4562926",
+        "status": "NOT_STARTED_HOLD",
+        "attempts_consumed": 0
       }
     },
     "formal_acceptance_delta": 0

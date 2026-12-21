@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "basis": "125500b77f37c0cb8703c8aa497be59d02a75806",
+  "source": "86225e43b7514f3653e295af0bf09286da18bc4a",
+  "scope": "Same-package synthetic controlled Windows launch and expected refusal only. Environment eligibility checked before input transfer.",
+  "execution_status": "NOT_STARTED_HOLD",
+  "attempts_consumed": 0,
+  "observations": {
+    "sandbox_ordinary_group_filter": "PASS_ONLY",
+    "empty_directory_create": "PERMISSION_DENIED",
+    "fixed_control_root_bootstrap_proof_and_slot_visible": false,
+    "fixed_powershell7_visible": false,
+    "external_ordinary_group_filter": "REFUSED_BEFORE_WRITE"
+  },
+  "limits": "Group and visibility checks only. No inference of machine-wide installation state. No candidate transfer, package admission, execution, exit 73 observation, Job accounting or editor trial. No directory created. No changes to accounts or security controls.",
+  "next": {
+    "status": "HOLD_NO_ELIGIBLE_STANDARD_USER_MANAGED_SLOT",
+    "resume": "Resume the single unconsumed trial only when an already authorized isolated standard-user session has writable disposable scratch and an independently provisioned protected control root, verifier, PowerShell 7, proof and slot matching the private tool contract. Preserve private custody and disposable-lab requirements. Verify independent hashes before any execution. No administrator substitution, relocation or repeated public checks.",
+    "missing": [
+      "writable disposable workspace under ordinary token",
+      "approved protected control layout and private input custody",
+      "same-package held direct refusal and natural Job zero"
+    ]
+  },
+  "formal_acceptance_delta": 0
+}
