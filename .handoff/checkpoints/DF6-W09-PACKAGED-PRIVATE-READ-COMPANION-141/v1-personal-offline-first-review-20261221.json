@@ -1,0 +1,52 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "basis": "31c72a289301e9ac32fa7933a6a9574a73638497",
+  "source": "f78ba2e9cfbf13cd9f14a36d3e9b87915e2e7b9d",
+  "run": 50703989182,
+  "job": 156459125070,
+  "attempt": 1,
+  "execution_status": "PASS_UNRELEASED_PERSONAL_WINDOWS_OFFLINE_STATIC_REVIEW_ONLY",
+  "initial": {
+    "source": "50dfe7c83179fef95eead2eaff96fee157ef8c0b",
+    "run": 50703760963,
+    "job": 156458407573,
+    "attempt": 1
+  },
+  "product": {
+    "source": "b20cee936a83f0686f36b775f03f07a7654ec72e",
+    "version": "0.92.0",
+    "sha256": "ecb7bd9898ba27b9a2ee5d3b5e83a5caf9f201266d59e4a2f1341ffea144ae11",
+    "bytes": 1259554
+  },
+  "outer": {
+    "bytes": 1298046,
+    "sha256": "260b68da20f3da85c48591f35f8b3e11d89c09ac26f6ce484c9f95fa11a38336",
+    "entry_sha256": "cded60fbee8185a469546054a18e1902f375835e64d43df6c638c542e0749426",
+    "status": "UNRELEASED_REBUILT_FROM_FIXED_PUBLIC_INPUTS_NO_ARTIFACT_UPLOAD"
+  },
+  "personal": "Windows 2022 disposable ordinary account, isolated Python 3.11.9 x64. Independently compare exact outer bytes before extraction. Explicit install into a fresh private empty workspace. Check the installed tree against fixed product before and during launch and after return. Only the built-in synthetic proposal-scope-review reached STATIC_SCOPE_MATCH with NOT_RUN and no dispatch. No project execution. No hostile same-account protection or platform trust attestation.",
+  "review": "Independent source review identified inherited SYSTEMROOT. Revised entry calls GetSystemWindowsDirectoryW and regression tests the helper without the variable. Follow-up inspection confirmed unchanged protected gate. Generic exit 73 alone cannot identify the cause.",
+  "observed": [
+    "DF3_PRIVATE_ACL_SEMANTIC_OK",
+    "DF_PERSONAL_FIXED_PUBLIC_PACKAGE_OK",
+    "DF_PERSONAL_ORDINARY_JOB",
+    "DF_PERSONAL_OUTER_AND_INNER_PINS_SYSTEM_API_OK",
+    "DF_PERSONAL_INSTALL_AND_NO_OVERWRITE",
+    "DF_PERSONAL_INSTALLED_STATIC_REVIEW",
+    "DF_PERSONAL_VERIFY_START_HOLD_73",
+    "DF_PERSONAL_ALTERED_INSTALL_DENIED",
+    "DF_PERSONAL_NATURAL_JOB_ZERO",
+    "DF_PERSONAL_MANAGER_READBACK_OK",
+    "DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE PERSONAL_OFFLINE=PASS FIXED_SOURCE_RECHECK=PASS",
+    "DF3_CLEANUP=PASS TREE=PASS PROCESS=PASS SOURCE_PRIVATE=PASS ACL_OWNER=PASS ACL_GROUP=PASS ACL_DACL=PASS ACL_EXACT=PASS PROFILE_ACTION=PASS ACCOUNT_ACTION=PASS ACCOUNT_SID=PASS PROFILE_RECORD=PASS PROFILE_PATH=PASS FIXTURE=PASS DISPOSE=PASS",
+    "DF3_ORDINARY_AND_READBACK_OK",
+    "DF3_BUILD_DIR=PASS",
+    "DF3_SOURCE_DIR=PASS",
+    "DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+    "DF_PERSONAL_OFFLINE_AND_CLEANUP_OK"
+  ],
+  "protected": "Original release_integrity.py verify-start still refused. _WINDOWS_START_WITNESSED remains false. No companion admission, editor, model, user consent, new release or formal acceptance. Existing private trial untouched.",
+  "next": {
+    "personal_delivery_next": "HOLD_FIRST_DOWNLOAD_AND_EXTERNAL_ORIGIN: no public Releases visible at inspection. Only after separate release authority and trustworthy independent digest delivery can the exact fixed official asset, Windows policy and first download be witnessed. No trial rerun or release authorized by this record."
+  }
+}

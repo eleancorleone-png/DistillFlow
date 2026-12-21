@@ -2890,6 +2890,14 @@
         "sha256": "0f84824857850f85e248d7203f1dd03e478c750d402a59c0d7c378c303d7932b",
         "status": "PRIVATE_INPUT_TRANSPORT_VERIFIED_ONLY",
         "source": "86225e43b7514f3653e295af0bf09286da18bc4a"
+      },
+      "personal_delivery_next": "HOLD_FIRST_DOWNLOAD_AND_EXTERNAL_ORIGIN: no public Releases visible at inspection. Only after separate release authority and trustworthy independent digest delivery can the exact fixed official asset, Windows policy and first download be witnessed. No trial rerun or release authorized by this record.",
+      "personal_offline": {
+        "checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-personal-offline-first-review-20261221.json",
+        "sha256": "21f6079144f1702457a3035fcaa26d8ea5cab1de1fd4ccacf5a6adb35770ad27",
+        "status": "PASS_UNRELEASED_PERSONAL_WINDOWS_OFFLINE_STATIC_REVIEW_ONLY",
+        "source": "f78ba2e9cfbf13cd9f14a36d3e9b87915e2e7b9d",
+        "run": 50703989182
       }
     },
     "formal_acceptance_delta": 0
