@@ -1,0 +1,3 @@
+# Independent prompt review
+
+GO after the mandatory scope edits in the final prompt. 151 does not test native Windows. Bind to a held native directory object verified by the installer; do not derive authorization from the claim under test. Keep the old directory alive during the same-name replacement and verify different native IDs and identical bytes. Prove the negative setup and restore or isolate each case. Treat unavailable native reparse support as NOT_RUN and record the actual error, without changing privileges. Require separate proofs of ordinary SID and cleanup. Do not claim general ACL isolation from this result. No prerequisite product code repair was indicated by static review.

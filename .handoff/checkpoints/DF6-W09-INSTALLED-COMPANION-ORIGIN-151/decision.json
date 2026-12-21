@@ -1,0 +1,61 @@
+{
+  "archive_base": "5ecabbdd4e0be078d4acbeda950a990f5b56f3d7",
+  "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+  "receipt": ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/integration-receipt.json",
+  "work_branch": "work/w09-installed-companion-origin-151",
+  "work_head": "cde1288d5cc5c123eee2735e0e0ddc09009c41c1",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "PASS is limited to non-root POSIX native and Windows portable refusal; the next prompt additionally requires test setup proof, preserved identity and explicit NOT_RUN."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove the production companion-origin guard under native Windows as an ordinary user",
+      "value": "Validates the missing target OS behavior without involving the user or running a helper",
+      "cost": "One disposable Windows job with a reused installer harness",
+      "validation": "Exact installed object positive and independent negative controls; explicit skipped cases and cleanup",
+      "resume": "Build and dispatch the installer-origin regression after review",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "f80918c750ef8edb872dd30f39b082f27d8be406366ee3a42067aa9bff730da7",
+        "review_sha256": "9fb08114d05fc1c1462210fdd0858c7d6ee3eb6805fcc3467ed830e655df04cc"
+      }
+    }
+  ]
+}

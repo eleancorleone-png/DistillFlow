@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
+  "status": "PASS_INSTALLED_COMPANION_ORIGIN_POSIX_ONLY",
+  "candidate": "cde1288d5cc5c123eee2735e0e0ddc09009c41c1",
+  "work_branch": "work/w09-installed-companion-origin-151",
+  "run_id": 50889461750,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run_id": 50889461750,
+    "attempt": 1,
+    "commit": "cde1288d5cc5c123eee2735e0e0ddc09009c41c1",
+    "linux": {
+      "job_id": 157081627507,
+      "passed": 6,
+      "skipped": 0,
+      "scope": "native non-root installation + portable"
+    },
+    "windows": {
+      "job_id": 157081627993,
+      "passed": 1,
+      "skipped": 5,
+      "scope": "portable wrong-label refusal only"
+    },
+    "qualified_release": false
+  }
+}
