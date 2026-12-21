@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167",
-    "status": "PASS_FOUR_FILE_DUAL_RESULTS_CANDIDATE_ARCHIVE_ONLY",
-    "receipt": "checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/README.md",
-    "receipt_sha256": "348b885f1f75e71dd99c61d8b1d8360a9bb6cdba7bd189bbc291747d80215088",
-    "checkpoint_sha256": "74468db7f6ffa1e3bf86dbfea2a3547587c6fa4dcd4905ae3443667235323af9",
-    "candidate_commit": "892ea7d73eb2f37f602e8889f30582f636acd4f3",
-    "candidate_branch": "work/w14-dual-results-offline-delivery-candidate-167",
+    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+    "status": "HOLD_WINDOWS_PORTABLE_FIXTURE_SETUP_LINUX_PORTABLE_PASS",
+    "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
+    "receipt_sha256": "76266507465f4d9c46b83e8febcb9e64dcb95f582143bac0f5b4c35e4f6e0af5",
+    "checkpoint_sha256": "526a215c60262954b18fd67f7a823e0234c725f23b1707fc1445b6c51be5e5f8",
+    "candidate_commit": "04008fceceb33de64f394b2a133148b0378d8b20",
+    "candidate_branch": "work/w14-same-session-review-revise-offline-168",
     "formal_acceptance_delta": 0,
-    "run_id": 50900596422
+    "run_id": 50901562493
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T05:16:10+08:00",
+    "as_of": "2026-12-22T05:20:24+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/integration-receipt.json",
-      "result": "PASS_FOUR_FILE_DUAL_RESULTS_CANDIDATE_ARCHIVE_ONLY",
-      "next_task": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+      "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/integration-receipt.json",
+      "result": "HOLD_WINDOWS_PORTABLE_FIXTURE_SETUP_LINUX_PORTABLE_PASS",
+      "next_task": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "3c8e94d78852ee7f605bb33243a9c425950b3e3f"
+      "source": "973f3a9c1ad5ccac651dd4476cc0935b73f35362"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
-    "goal": "Remove one manual digest transfer from reviewing and confirming an offline draft revision.",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+    "goal": "Prove the same-session review and single explicit confirmation from the actual installed ordinary Windows user process.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One product session without transcription, with no change to independently supplied pins or explicit consent.",
-    "cost": "Small local/hosted synthetic change; no fees.",
-    "validation": "Hosted regression for guarded positive, negative, cancellation and uncertain outcomes; no formal qualification.",
+    "value": "One less copy/paste with native Windows file boundaries and a read-only recovery path.",
+    "cost": "One bounded existing Windows hosted job; no fee or original machine.",
+    "validation": "Exact pinned product+installer, review oracle and digest, one positive revision, retained original and metadata reopen, natural zero and typed cleanup.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "3c8e94d78852ee7f605bb33243a9c425950b3e3f",
-    "decision": ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/decision.json",
-    "updated_at": "2026-12-22T05:16:10+08:00",
+    "ref": "973f3a9c1ad5ccac651dd4476cc0935b73f35362",
+    "decision": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/decision.json",
+    "updated_at": "2026-12-22T05:20:24+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/decision.json": "e290538bf6cd6ef9a4be409a33ea03f7801bb543cb6e6066729a8fb17671b148",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/actions-excerpts.json": "a5bf7778457aad5136d2045b8f30bee09906c77f28fb084089fd9dd65e3667a0",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/self-evaluation.md": "f2ee9c047cad91b220dc59f9bc269121742be1184a8925a171679fefdab7289d",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/independent-work-evaluation.md": "8fd0950a6c086fd052395f13eb1878ade7f36f87c455abcb6e703fcfa12efd25",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/next-execution-draft.md": "8790ecfc5d6808b0f6fe98b6a0e5bdee7cf3d616c563cb2361c7e0cb542b3dd2",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/next-prompt-review.md": "2c19026610259050026a1b32a543bcd5afaeff833d0795e8cc262f5a360f98ff",
-      ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/next-execution-prompt.md": "33fa90097f43ebf38cda704316c260f5db1f199165720acfe972d16a754652ec"
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/decision.json": "845950669489b7a63026b0b463d9dd0a779bb665af34219a58a6dd9a2fb68d38",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/actions-excerpts.json": "b60aa6fc5fc44b52651c41488918570f432b1160f10a202fd8156a51083458b9",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/self-evaluation.md": "e883034e9c9821b80573a0e269b964efce3d6eb897efc56e58f6d2c9e19161b4",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/independent-work-evaluation.md": "389f57f78c70bee1bb2b57bf89abf260109575ca843a89f673914bd79749e68a",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-draft.md": "3c67fc25abd3b15f7969399a266e7192959983610e679a48d214dd3cf0683725",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-prompt-review.md": "231cf65c40ce203cb6d51846f9038736658578d40e0471c19020cdf659da23ae",
+      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md": "7b83bba17af5a9e45f4d645629b9aef2c0c0c661edf927b6b09309f5eb1862d4"
     },
-    "work_branch": "work/w14-dual-results-offline-delivery-candidate-167",
-    "work_head": "892ea7d73eb2f37f602e8889f30582f636acd4f3",
+    "work_branch": "work/w14-same-session-review-revise-offline-168",
+    "work_head": "04008fceceb33de64f394b2a133148b0378d8b20",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "appcontainer_revision",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "appcontainer_revision",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Cold pass. Final reviewer requires decision-bearing diff before confirmation and one retained observation rather than simply chaining two CLI processes."
+      "disagreement": "Both agree Windows setup HOLD not product failure. Final reviewer requires original display wire and exact consent binding, no product reviewer oracle."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
-    "goal": "Remove one manual digest transfer from reviewing and confirming an offline draft revision.",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+    "goal": "Prove the same-session review and single explicit confirmation from the actual installed ordinary Windows user process.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One product session without transcription, with no change to independently supplied pins or explicit consent.",
-    "cost": "Small local/hosted synthetic change; no fees.",
-    "validation": "Hosted regression for guarded positive, negative, cancellation and uncertain outcomes; no formal qualification.",
+    "value": "One less copy/paste with native Windows file boundaries and a read-only recovery path.",
+    "cost": "One bounded existing Windows hosted job; no fee or original machine.",
+    "validation": "Exact pinned product+installer, review oracle and digest, one positive revision, retained original and metadata reopen, natural zero and typed cleanup.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
