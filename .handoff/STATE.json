@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,17 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
-    "status": "PASS_VERIFIED_WINDOWS_ZIP_AND_LINUX_INSTALLED_READER",
-    "receipt": "checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/README.md",
-    "receipt_sha256": "998260cddc8309b4849934abaa8887666904045a413cd7888066afd95dc7f54c",
-    "checkpoint_sha256": "efb25d129ac13a5c2ce2eb38301723e4f512e2d8c6534f017d2040d87e4a7cab",
-    "candidate_commit": "843df70893b871b1a638af572f4aba7c02113371",
-    "candidate_branch": "work/w09-w11-observed-terminal-seal",
+    "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+    "status": "HOLD_WINDOWS_WITNESS_FINAL_CHECK_FORMAT",
+    "receipt": "checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/README.md",
+    "receipt_sha256": "4aa4c3ae2cb850e953dea8ff68ceeaf781f2930571fdad2f1d3bb4e9b7d9db38",
+    "checkpoint_sha256": "cba3f811e446d65d700fda37cc61fbf3980f73299f0d9f95c4eb83c2ae27c794",
+    "candidate_commit": "3249b4695ac2cb1ef9d5ebdac70365126ac57bc0",
+    "candidate_branch": "work/w09-w11-windows-ordinary-installed-reader-147",
     "formal_acceptance_delta": 0,
-    "run_id": 50885755095
+    "run_id": 50886311369,
+    "job_id": 157070778602
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +922,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T03:56:48+08:00",
+    "as_of": "2026-12-22T04:01:06+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +936,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/integration-receipt.json",
-      "result": "PASS_VERIFIED_WINDOWS_ZIP_AND_LINUX_INSTALLED_READER",
-      "next_task": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+      "receipt": "checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/integration-receipt.json",
+      "result": "HOLD_WINDOWS_WITNESS_FINAL_CHECK_FORMAT",
+      "next_task": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "6240345f74288556fcca01639a095d6bf9068827"
+      "source": "f2780189cecec0027ba062cbf0d7d6a16fc635a1"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3567,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
-    "goal": "Actually install exact 146 package under ordinary Windows account and exercise isolated installed reader",
+    "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+    "goal": "Repair the exact ordinary Windows witness diagnostic mismatch and verify one fresh attempt",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Covers Windows installed path not proved by ZIP import; no re-running editor or Linux",
-    "cost": "One temporary hosted Windows fixture, no permanent resource or paid API",
-    "validation": "Pinned package, private installation, exact and rejection checks and cleanup",
+    "value": "Recover proof of Windows installed read without replaying the prior HOLD",
+    "cost": "One isolated hosted Windows trial using the same product",
+    "validation": "Pre-launch source phase contract, exact positive/no source fallback/refusal and cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3625,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "6240345f74288556fcca01639a095d6bf9068827",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/decision.json",
-    "updated_at": "2026-12-22T03:56:48+08:00",
+    "ref": "f2780189cecec0027ba062cbf0d7d6a16fc635a1",
+    "decision": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/decision.json",
+    "updated_at": "2026-12-22T04:01:06+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/decision.json": "336aa6e1786207a2cff490067e96de858fd79bfb4fe5c3b4d0f110bd3d268272",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/actions-excerpts.json": "4aa15aab02cf7aa9a7ae5d9cbbbd755a59ed80ecd083cfd54b6c44df2558959c",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/self-evaluation.md": "543d76f3d9622f92ccd5e652730ca0f894c80db54d1dd7af4afe588d2cab9717",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/independent-work-evaluation.md": "559b011f7a26053ba5acf63cbdb766cb8a381b1f55c0db1cd77edbb1deb04a3e",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/next-execution-draft.md": "ce563f401f714e7df1d2a299dfd824e13a65d37b9fcae8415c6732902d9f3a46",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/next-prompt-review.md": "cc9c3ed9a9f378108a311a5bb1ade8e6c2d90beff65f4c4f9b9c216597742758",
-      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/next-execution-prompt.md": "ea071959b1517f1f6eb76d3e3d98e3fb896cfde5cc5e584cb9805dfb2ec8243e"
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/decision.json": "fa34aec36dc800865348f20bd3e389d99b0c3c80ecc8743dbb4bfc5f5e920620",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/actions-excerpts.json": "a61a7a4f167420b51b59a22d57d85f7810007bad61a4f79d516838fc84ec6af9",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/self-evaluation.md": "18ec1b0fa0e47831cbc7ed5e9d4876da8ecca8c0bdfb8b812f99c8dd6fd6a9b1",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/independent-work-evaluation.md": "c4e196a4890c731e4aafe9324e76e5ebb03890575d942685b263a6124fe8e56d",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/next-execution-draft.md": "b55dc8c6a7e9199bae9fc50ae7152b9e556ec5bd46a43eb25fad0c319606dca3",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/next-prompt-review.md": "b2dd127aa6c5101c8f34356ceb58bb786decc83ca35cb75207ec23a60fe64029",
+      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/next-execution-prompt.md": "9c5e4ce08e60fec74e9fb0f5201027ce28d3e4920f53f7bc56d8c102aa7d72be"
     },
-    "work_branch": "work/w09-w11-observed-terminal-seal",
-    "work_head": "843df70893b871b1a638af572f4aba7c02113371",
+    "work_branch": "work/w09-w11-windows-ordinary-installed-reader-147",
+    "work_head": "3249b4695ac2cb1ef9d5ebdac70365126ac57bc0",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3647,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round146_work_evaluation",
+        "seat": "round147_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round146_work_evaluation",
+        "seat": "round147_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "w09_147_candidate_design",
+        "seat": "custody_resume_review",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "w09_147_candidate_design",
+        "seat": "custody_resume_review",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "No technical disagreement. Prompt review freezes the exact product, bundle and private first-attempt Windows witness, and preserves the prior negative outcomes."
+      "disagreement": "No disagreement. Registry mismatch is certain on code path, but not claimed to be the only historic cause of the FORMAT result."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
-    "goal": "Actually install exact 146 package under ordinary Windows account and exercise isolated installed reader",
+    "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+    "goal": "Repair the exact ordinary Windows witness diagnostic mismatch and verify one fresh attempt",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Covers Windows installed path not proved by ZIP import; no re-running editor or Linux",
-    "cost": "One temporary hosted Windows fixture, no permanent resource or paid API",
-    "validation": "Pinned package, private installation, exact and rejection checks and cleanup",
+    "value": "Recover proof of Windows installed read without replaying the prior HOLD",
+    "cost": "One isolated hosted Windows trial using the same product",
+    "validation": "Pre-launch source phase contract, exact positive/no source fallback/refusal and cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
