@@ -15,6 +15,7 @@ _CAUGHT = (ValueError, TypeError, KeyError, OverflowError, RecursionError, OSErr
 _PIN_FIELDS = {"key", "version", "version_sha256", "size", "sha256",
                "occurrence", "binding", "project_id", "current"}
 _RESERVE_FIELDS = {"occurrence", "binding", "project_id", "current", "expected_body_sha256"}
+_DUAL_UNSENT_PROFILE = "DF-W09-DUAL-UNSENT/1"
 
 
 def _need(value):
@@ -47,7 +48,18 @@ def _text(value, cap):
     )
 
 
+def _wire_profile(reserve):
+    _need(type(reserve) is dict)
+    if reserve.keys() == _RESERVE_FIELDS:
+        return None
+    _need(reserve.keys() == _RESERVE_FIELDS | {"wire_profile"}
+          and type(reserve["wire_profile"]) is str and reserve["wire_profile"] == _DUAL_UNSENT_PROFILE
+          and type(reserve["current"]) is str and reserve["current"] == "REVISION")
+    return _DUAL_UNSENT_PROFILE
+
+
 def _pair(request, response, reserve):
+    profile = _wire_profile(reserve)
     _need(0 < len(request) <= 16385 and 0 < len(response) <= 16384
           and all(frame.endswith(b"\n") and frame.count(b"\n") == 1
                   for frame in (request, response)))
@@ -77,9 +89,14 @@ def _pair(request, response, reserve):
           and content[0].keys() == {"type", "text"} and content[0]["type"] == "text"
           and type(content[0]["text"]) is str)
     body = _json(content[0]["text"])
-    _need(type(body) is dict and body.keys() == {"status","current","intent"}
+    fields = {"status", "current", "intent"}
+    if profile == _DUAL_UNSENT_PROFILE:
+        fields.add("draft_status")
+    _need(type(body) is dict and body.keys() == fields
           and body["status"] == "LOCAL_PREVIEW_ONLY" and body["current"] == reserve["current"]
           and type(body["intent"]) is list and 2 <= len(body["intent"]) <= 8)
+    if profile == _DUAL_UNSENT_PROFILE:
+        _need(body["draft_status"] == "UNSENT")
     seen, total = set(), 0
     for index, row in enumerate(body["intent"]):
         _need(type(row) is dict and row.keys() == {"role", "text"}
@@ -106,9 +123,14 @@ def _verify(raw, reserve, expected):
 
 
 def _validated_pins(pin, reserve):
-    _need(type(pin) is dict and pin.keys() == _PIN_FIELDS
-          and type(reserve) is dict and reserve.keys() == _RESERVE_FIELDS)
+    _need(type(pin) is dict and type(reserve) is dict)
     pin, reserve = dict(pin), dict(reserve)
+    profile = _wire_profile(reserve)
+    if profile is None:
+        _need(pin.keys() == _PIN_FIELDS)
+    else:
+        _need(pin.keys() == _PIN_FIELDS | {"wire_profile"}
+              and type(pin["wire_profile"]) is str and pin["wire_profile"] == profile)
     _need(_hex(pin["version"], _VERSION) and _text(pin["key"], 1024)
           and pin["version"] != "null" and type(pin["size"]) is int and 0 < pin["size"] <= _MAX
           and all(_hex(pin[x]) for x in ("version_sha256", "sha256", "binding"))
@@ -150,6 +172,9 @@ def verify_reopened_evidence(*, pin, reserve, open_current, get_exact_version):
     """
     try:
         pin, reserve = _validated_pins(pin, reserve)
+        # The existing guarded selection callback predates the dual layout.
+        # Do not let its legacy proof stand in for dual installed admission.
+        _need(_wire_profile(reserve) is None)
         def current_matches(row):
             return (type(row) is dict
                     and row.keys() == {"status", "project_id", "current", "binding_sha256", "nonce"}

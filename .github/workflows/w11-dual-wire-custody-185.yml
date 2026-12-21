@@ -1,0 +1,44 @@
+name: W11 explicit dual UNSENT custody wire
+on:
+  push:
+    branches: [work/w11-dual-wire-custody-185]
+    paths:
+      - .github/workflows/w11-dual-wire-custody-185.yml
+      - distillflow/local_custody_reopen.py
+      - distillflow/local_custody_seal.py
+      - tests/test_local_custody_dual_wire_185.py
+permissions:
+  contents: read
+jobs:
+  portable:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'f6351277ddf4ecf84cae634e133d237a1de50cf2' && !github.event.created && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Verify exact synthetic wire only, preserving legacy rejection and UNKNOWN
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'DF185_HOST' }
+          if ($IsLinux -and (id -u) -eq "0") { throw 'DF185_ROOT' }
+          $parent = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parent -cne 'f6351277ddf4ecf84cae634e133d237a1de50cf2') { throw 'DF185_PARENT' }
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF185_CHECKOUT' }
+          python -B -m unittest discover -s tests -p 'test_local_custody_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'DF185_CUSTODY' }
+          Write-Output 'DF185_SCOPE SYNTHETIC_EXACT_WIRE_ONLY'
+          Write-Output 'DF185_REAL_DUAL_REOPEN_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN'

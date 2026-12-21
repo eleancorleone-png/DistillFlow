@@ -4,7 +4,7 @@ The caller must be an admitted observer of already-authorized traffic. The
 codec does not open a pipe, start a process, retry, talk to storage, or attest
 the observation source. The caller retains raw evidence separately on UNKNOWN.
 """
-from .local_custody_reopen import _CAUGHT, _MAX, _OCCURRENCE, _RESERVE_FIELDS, _encode, _hex, _need, _pair
+from .local_custody_reopen import _CAUGHT, _MAX, _OCCURRENCE, _encode, _hex, _need, _pair, _wire_profile
 from .personal_draft_workspace import _project_id
 from .state import digest
 
@@ -17,8 +17,10 @@ def seal_observed_exchange(*, reserve, request, response, observed_terminal):
     Do not use output as a second write permit or as independent evidence.
     """
     try:
-        _need(type(reserve) is dict and reserve.keys() == _RESERVE_FIELDS
-              and reserve["current"] in ("ORIGINAL", "REVISION")
+        _need(type(reserve) is dict)
+        reserve = dict(reserve)
+        _wire_profile(reserve)
+        _need(reserve["current"] in ("ORIGINAL", "REVISION")
               and _hex(reserve["occurrence"], _OCCURRENCE)
               and _hex(reserve["binding"]) and _hex(reserve["expected_body_sha256"]))
         _project_id(reserve["project_id"])
