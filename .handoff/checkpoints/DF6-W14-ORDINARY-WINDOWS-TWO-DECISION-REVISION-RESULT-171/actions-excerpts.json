@@ -1,0 +1,22 @@
+{
+  "accepted": {
+    "one_revision": true,
+    "one_result": true,
+    "exit": 0,
+    "fresh_binding": "MATCH"
+  },
+  "declined": {
+    "one_revision": true,
+    "no_result": true,
+    "exit": 2,
+    "fresh_revision_result": "NOT_RETAINED"
+  },
+  "preserved_original": true,
+  "scope": "ordinary_native_installed_synthetic",
+  "natural_job_processes": 34,
+  "natural_zero": true,
+  "cleanup": 9,
+  "transport": "ABSENT",
+  "source": "ABSENT",
+  "shared_acl": "UNCHANGED"
+}

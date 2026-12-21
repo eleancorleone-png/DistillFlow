@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+  "status": "PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT",
+  "candidate": "4cee3b18d2e8063cffaf557549bb2ef9a9864b8c",
+  "work_branch": "work/w14-ordinary-windows-two-decision-revision-result-171",
+  "run_id": 50904378003,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "4cee3b18d2e8063cffaf557549bb2ef9a9864b8c",
+    "run_id": 50904378003,
+    "job_id": 157132712062,
+    "run_attempt": 1,
+    "installed_source_commit": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
+    "package_sha256": "6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e",
+    "bytes": 1309437,
+    "synthetic_confirmation": true
+  }
+}

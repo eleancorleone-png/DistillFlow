@@ -1,0 +1,61 @@
+{
+  "archive_base": "03b336dd4189a634d693aa12d0dde335827c986a",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-two-decision-revision-result-171",
+  "work_head": "4cee3b18d2e8063cffaf557549bb2ef9a9864b8c",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "appcontainer_revision",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold proposed genuine model experiment once specifically approved. Latest exact code confirms a distinct local handoff seam. Final limits 172 to authorized product preview and preserves no external authority."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Join the verified current dual-result workspace to the existing minimal local continuation format without opening general registration or model access.",
+      "value": "Reader can use current explicitly confirmed intent from the exact revised result, not stale original, without full private storage exports.",
+      "cost": "Bounded synthetic hosted tests only; no new service or fees.",
+      "validation": "Same existing three independent pins; exact minimal current intent, legacy boundary, no output on swapped objects or closing guard faults.",
+      "resume": "Use actual existing dual guarded validator and existing minimizer, not a new schema or broad inspection.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "appcontainer_revision",
+        "prompt_sha256": "bca1b28805be4e684f2be7eb04bc032f10b170d1ad214283319432620ded9919",
+        "review_sha256": "325e70f11416743fc29e1953ad03c2f12ca64a90dc4966ee04e21cc8261c9ff1"
+      }
+    }
+  ]
+}
