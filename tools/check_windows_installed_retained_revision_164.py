@@ -12,7 +12,7 @@ OPEN_STATUS = dict(schema="DF-LOCAL-REVISED-AFTER-RETAINED-ORIGINAL/1",
 
 
 def after_keep(*, a, known, phase, launcher, caller, inputs, moved, project, identity,
-               original_binding, result_path, original_result):
+               original_binding, result_path, original_result, after_revision=None):
     need = known.need
     original = project / known.DRAFT_FILE
     original_draft = original.read_bytes()
@@ -56,11 +56,12 @@ def after_keep(*, a, known, phase, launcher, caller, inputs, moved, project, ide
          not os.path.lexists(revision) and known.capture(a.scratch) == before, "EXACT_REVIEW_NO_WRITE")
     retain_args = (*source_args, "--review-sha256", report_pin)
 
-    phase("WRONG_ORIGINAL_BINDING")
-    need(original_binding != "0"*64, "DISTINCT_WRONG_BINDING")
-    wrong = known.launch(launcher, *args("revise-retained-original", "0"*64, *retain_args), cwd=caller)
-    known.keep_hold(wrong)
-    need(not os.path.lexists(revision) and known.capture(a.scratch) == before, "WRONG_BINDING_NO_PROMPT_NO_WRITE")
+    if after_revision is None:
+        phase("WRONG_ORIGINAL_BINDING")
+        need(original_binding != "0"*64, "DISTINCT_WRONG_BINDING")
+        wrong = known.launch(launcher, *args("revise-retained-original", "0"*64, *retain_args), cwd=caller)
+        known.keep_hold(wrong)
+        need(not os.path.lexists(revision) and known.capture(a.scratch) == before, "WRONG_BINDING_NO_PROMPT_NO_WRITE")
 
     phase("ONE_EXPLICIT_REVISION_CONSENT")
     with known.Guided(launcher, caller, args("revise-retained-original", original_binding, *retain_args)) as flow:
@@ -87,6 +88,13 @@ def after_keep(*, a, known, phase, launcher, caller, inputs, moved, project, ide
          if k != project_rel) and original.read_bytes() == original_draft and
          result_path.read_bytes() == original_result, "ONE_NEW_REVISION_OLD_BYTES_UNCHANGED")
 
+    if after_revision is not None:
+        return after_revision(a=a, known=known, phase=phase, launcher=launcher, caller=caller,
+                              inputs=inputs, moved=moved, project=project, identity=identity,
+                              original_binding=original_binding, original_result=original_result,
+                              result_path=result_path, revision_path=revision, revision_bytes=revision_bytes,
+                              review_pin=report_pin)
+
     phase("FRESH_REVISED_METADATA")
     revised.rename(moved / "saved-revision-source")
     need(not os.path.lexists(revised), "REVISED_INPUT_ABSENT")
@@ -103,6 +111,7 @@ def after_keep(*, a, known, phase, launcher, caller, inputs, moved, project, ide
                 original_draft_unchanged=True, revised_source_absent=True, metadata=OPEN_STATUS)
 
 
-def worker(a, here, phase):
+def worker(a, here, phase, *, candidate=BASE, after_revision=None):
     from check_windows_installed_guided_keep_161 import worker as prerequisites
-    return prerequisites(a, here, phase, candidate=BASE, after_keep=after_keep)
+    return prerequisites(a, here, phase, candidate=candidate,
+                         after_keep=lambda **context: after_keep(**context, after_revision=after_revision))

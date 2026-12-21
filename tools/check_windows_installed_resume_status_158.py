@@ -18,8 +18,9 @@ REF158 = "refs/heads/work/w14-ordinary-windows-installed-resume-status-158"
 REF160 = "refs/heads/work/w14-fixed-installer-native-resume-proof-160"
 REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
 REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164"
+REF166 = "refs/heads/work/w14-ordinary-windows-dual-retained-results-166"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF166: "DF166"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -110,14 +111,17 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF166)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF164:
+            if REF == REF166:
+                from check_windows_installed_dual_retained_results_166 import worker as dual_worker
+                row = dual_worker(a, here, set_phase)
+            elif REF == REF164:
                 from check_windows_installed_retained_revision_164 import worker as revision_worker
                 row = revision_worker(a, here, set_phase)
             elif REF == REF161:
@@ -143,9 +147,16 @@ def main():
         PHASE = phase if phase in ("SOURCE_ISOLATION","PINNED_INSTALLED_PACKAGE",
                                    "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
                                    "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK","REVIEW_RETAINED_ORIGINAL",
-                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","FRESH_REVISED_METADATA") else "WORKER_EXIT"
+                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","FRESH_REVISED_METADATA",
+                                   "DISTINCT_REVISED_MATERIALS","ONE_REVISED_KEEP_CONSENT",
+                                   "OCCUPIED_REVISED_RESULT_REFUSAL","FRESH_DUAL_METADATA") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    if REF == REF164:
+    if REF == REF166:
+        need(active == 0 and total >= 8 and row.get("revised_leaf_added") == 1
+             and row.get("original_draft_and_revision_and_original_result_unchanged") is True
+             and row.get("metadata_reads_no_write") is True, "JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_DUAL_RETAINED_RESULTS_WITNESS"
+    elif REF == REF164:
         need(active == 0 and total >= 8 and row.get("new_revision_count") == 1
              and row.get("original_result_unchanged") is True
              and row.get("wrong_original_binding_no_prompt_no_write") is True, "JOB")

@@ -7,7 +7,8 @@ param(
     [string]$ResumeBundle158,
     [string]$PinnedInstaller160,
     [switch]$GuidedKeep161,
-    [switch]$RetainedRevision164
+    [switch]$RetainedRevision164,
+    [switch]$DualRetained166
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -15,11 +16,12 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
+if ($DualRetained166 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164)) { throw 'DF166_MODE' }
 if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_MODE' }
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
-$resumeTag=if ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
+$resumeTag=if ($DualRetained166) { 'DF166' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($DualRetained166) { 'refs/heads/work/w14-ordinary-windows-dual-retained-results-166' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -32,9 +34,9 @@ $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
 if ($native160) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $installer=$PinnedInstaller160
-    $prefix=if ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
-    $archiveLength=if ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
-    $approvedPackage=if ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
+    $prefix=if ($DualRetained166) { 'df166' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
+    $archiveLength=if ($DualRetained166) { 1299659 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
+    $approvedPackage=if ($DualRetained166) { '5ed603d1c411f0a894ca34ce0e97e9979c1fbacafedb9d528f1bbd2f9840e5b7' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
         '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'
     }
     $expectedName="$prefix-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -203,12 +205,16 @@ try {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
-        if ($GuidedKeep161 -or $RetainedRevision164) {
+        if ($GuidedKeep161 -or $RetainedRevision164 -or $DualRetained166) {
             $name='check_windows_installed_guided_keep_161.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
-        if ($RetainedRevision164) {
+        if ($RetainedRevision164 -or $DualRetained166) {
             $name='check_windows_installed_retained_revision_164.py'
+            [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
+        }
+        if ($DualRetained166) {
+            $name='check_windows_installed_dual_retained_results_166.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
         foreach ($name in @('private_job.py','check_installed_local_confirmed_intent_preview_120.py',
@@ -292,7 +298,23 @@ try {
         }
         $resultPrefix=$resumeTag + '_CASES '
         $cases=$out.Trim().Substring($resultPrefix.Length) | ConvertFrom-Json -AsHashtable
-        if ($RetainedRevision164) {
+        if ($DualRetained166) {
+            if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_DUAL_RETAINED_RESULTS_WITNESS' -or
+                $cases['product_commit'] -cne '18fbd014da03462ac90aff3066825eeb1208245f' -or
+                $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
+                $cases['externally_verified'] -ne $true -or $cases['natural_active_zero'] -ne $true -or
+                $cases['worker_exit'] -ne 0 -or $cases['package_sha256'] -cne $PackagePin -or
+                $cases['original_keep_confirmations'] -ne 1 -or $cases['revision_confirmations'] -ne 1 -or
+                $cases['revised_keep_confirmations'] -ne 1 -or $cases['no_write_before_revised_confirmation'] -ne $true -or
+                $cases['revised_leaf_added'] -ne 1 -or $cases['original_draft_and_revision_and_original_result_unchanged'] -ne $true -or
+                $cases['distinct_logical_result'] -ne $true -or $cases['exact_reviewed_lineage'] -ne $true -or
+                $cases['occupied_exit'] -ne 2 -or $cases['occupied_no_overwrite'] -ne $true -or
+                $cases['moved_evaluation_inputs'] -ne 3 -or $cases['wrong_pin_exit'] -ne 2 -or $cases['legacy_dual_exit'] -ne 2 -or
+                $cases['metadata_reads_no_write'] -ne $true -or
+                $cases['metadata']['status'] -cne 'LOCAL_RETAINED_REVISION_STATUS_ONLY' -or
+                $cases['metadata']['original_result_scope'] -cne 'ORIGINAL' -or
+                $cases['metadata']['revised_result_binding'] -cne 'MATCH') { throw 'DF166_RESULT' }
+        } elseif ($RetainedRevision164) {
             if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_RETAINED_REVISION_WITNESS' -or
                 $cases['product_commit'] -cne 'fac16f03d3553d30b58fc203c8d190234794c581' -or
                 $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
