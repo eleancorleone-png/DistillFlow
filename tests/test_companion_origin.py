@@ -9,6 +9,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bundle_installer as installer
 
 
+class CompanionOriginAdmissionTests(unittest.TestCase):
+    def test_wrong_claim_never_calls_install_verifier(self):
+        from unittest.mock import patch
+        workspace=Path(tempfile.gettempdir()).resolve()/"approved-but-not-present"
+        with patch.object(installer, "verify_installed", side_effect=AssertionError("must not read")):
+            self.assertEqual(installer.verify_installed_companion_origin(
+                approved_workspace=workspace,approved_label="companion@0.1.0",
+                approved_identity=(1,2),claimed_root=workspace/"unapproved",
+                archive="unused",package_sha256="0"*64),"HOLD")
+
+
 class CompanionOriginTests(unittest.TestCase):
     def setUp(self):
         if os.name!="posix" or os.geteuid()==0:
