@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$PackagePin,
     [Parameter(Mandatory)][string]$InstallerPin,
     [string]$FixedKit156,
+    [switch]$OuterKit183,
     [string]$ResumeBundle158,
     [string]$PinnedInstaller160,
     [switch]$GuidedKeep161,
@@ -14,6 +15,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $kitMode=[bool]$FixedKit156
+if ($OuterKit183 -and !$kitMode) { throw 'DF183_MODE' }
+$kitTag=if ($OuterKit183) { 'DF183' } else { 'DF156' }
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
@@ -23,7 +26,7 @@ if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_M
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
 $resumeTag=if ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($OuterKit183) { 'refs/heads/work/w14-final-outer-kit-ordinary-install-183' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -103,13 +106,31 @@ if ($native160) {
 } elseif ($kitMode) {
     $driver=Join-Path $PSScriptRoot 'check_windows_fixed_offline_kit_156.py'
     $kit=Get-Item -LiteralPath $FixedKit156
+    $outerLength=if ($OuterKit183) { 1353852 } else { 1290367 }
+    $outerPin=if ($OuterKit183) { 'a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d' } else {
+        '04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2'
+    }
+    $innerPin=if ($OuterKit183) { 'b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7' } else {
+        'c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982'
+    }
+    if ($OuterKit183) {
+        $source = Get-Item -LiteralPath $repository
+        if ($source.Parent.FullName -ine $env:GITHUB_WORKSPACE -or
+            $source.Name -cne "df183-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" -or
+            !$source.PSIsContainer -or ($source.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            !(Get-Acl -LiteralPath $repository).AreAccessRulesProtected -or
+            (Test-Path -LiteralPath (Join-Path $repository 'distillflow')) -or
+            (Test-Path -LiteralPath (Join-Path $repository 'preview')) -or
+            !(Test-Path -LiteralPath (Join-Path $repository 'tools\bundle_installer.py') -PathType Leaf)) {
+            throw 'DF183_SOURCE_ADMISSION'
+        }
+    }
     if ($kit.PSIsContainer -or ($kit.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
-        $kit.Length -ne 1290367 -or
-        (Get-FileHash -LiteralPath $kit.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne
-            '04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2' -or
-        $PackagePin -cne 'c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982' -or
+        $kit.Length -ne $outerLength -or
+        (Get-FileHash -LiteralPath $kit.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $outerPin -or
+        $PackagePin -cne $innerPin -or
         $InstallerPin -cne '792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32') {
-        throw 'DF156_FIXED_PINS'
+        throw ($kitTag + '_FIXED_PINS')
     }
 } elseif ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant() -cne $InstallerPin) {
     throw 'DF152_INSTALLER_PIN'
@@ -246,7 +267,7 @@ try {
     }
     $checkoutAcl=Get-Acl -LiteralPath $repository
     $checkoutSddl=$checkoutAcl.GetSecurityDescriptorSddlForm($aclSections)
-    if (!$resumeMode) {
+    if (!$resumeMode -and !$OuterKit183) {
         $aclAttempted=$true
         Set-PrivateDirectory $repository '' $inherit
     }
@@ -375,16 +396,26 @@ try {
         $report=$out.Trim()
         $passed=$true
     } elseif ($kitMode) {
+        $kitPrefix=$kitTag + '_CASES '
         if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
-            $out.Trim() -cnotmatch '\ADF156_CASES \{[^\r\n]+\}\z') {
+            $out.Trim() -cnotmatch ("\A" + $kitPrefix + '\{[^\r\n]+\}\z')) {
             $last=($err -split '\r?\n' | Select-Object -Last 1)
-            $reason=if ($last -cmatch '\ADF156_HOLD:[A-Z0-9_]{1,60}\z') { $last } else { 'DF156_HOLD:UNKNOWN' }
+            $reason=if ($last -cmatch ("\A" + $kitTag + '_HOLD:[A-Z0-9_]{1,60}\z')) { $last } else { $kitTag + '_HOLD:UNKNOWN' }
             throw $reason
         }
-        $cases=$out.Trim().Substring('DF156_CASES '.Length) | ConvertFrom-Json -AsHashtable
-        if ($cases['status'] -cne 'PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED' -or $cases['ordinary_sid'] -ne $true -or
-            $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
-            $cases['native_job_total'] -lt 5 -or $cases['wrong_pin_exit'] -ne 2 -or $cases['wrong_pin_no_write'] -ne $true) {
+        $cases=$out.Trim().Substring($kitPrefix.Length) | ConvertFrom-Json -AsHashtable
+        if ($cases['ordinary_sid'] -ne $true -or $cases['natural_active_zero'] -ne $true -or
+            $cases['worker_exit'] -ne 0 -or $cases['native_job_total'] -lt 5) { throw ($kitTag + '_RESULT') }
+        if ($OuterKit183) {
+            if ($cases['status'] -cne 'PASS_EXACT_OUTER_ORDINARY_INSTALLED_DOCTOR' -or
+                $cases['installed_doctor'] -cne 'INSTALLED_SOURCE_CONSISTENT' -or
+                $cases['installed_doctor_no_write'] -ne $true -or $cases['members'] -ne 4 -or
+                $cases['protected_tool_probe_denied'] -ne $true -or
+                $cases['outer_sha256'] -cne $outerPin -or $cases['inner_sha256'] -cne $innerPin -or
+                $cases['installer_sha256'] -cne $InstallerPin -or
+                $cases['verify_status'] -cne 'INSTALLED_TREE_MATCH') { throw 'DF183_RESULT' }
+        } elseif ($cases['status'] -cne 'PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED' -or
+                  $cases['wrong_pin_exit'] -ne 2 -or $cases['wrong_pin_no_write'] -ne $true) {
             throw 'DF156_RESULT'
         }
         $report=$out.Trim()
@@ -437,7 +468,7 @@ try {
     }
     Invoke-DF153CleanupCheck $cleanup checkout_acl {
         if (!$aclAttempted) {
-            if (!$resumeMode) { return 'NOT_CREATED' }
+            if (!$resumeMode -and !$OuterKit183) { return 'NOT_CREATED' }
             if ($null -eq $checkoutSddl) { return 'UNKNOWN' }
             $current=Get-Acl -LiteralPath $repository
             if ($current.GetSecurityDescriptorSddlForm($aclSections) -cne $checkoutSddl) { return 'RESTORE_MISMATCH' }
@@ -500,10 +531,10 @@ try {
                 return 'UNSAFE_OBJECT'
             }
         }
-        if ($TwoDecisions171) {
+        if ($TwoDecisions171 -or $OuterKit183) {
             # Validate this run-owned tree without descending through indirect objects.
             $rootObject = Get-Item -LiteralPath $root -Force -ErrorAction Stop
-            if (!$rootObject.PSIsContainer -or ($rootObject.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            if ($rootObject.FullName -ine $root -or !$rootObject.PSIsContainer -or ($rootObject.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 return 'UNSAFE_OBJECT'
             }
             $dirs = [System.Collections.Generic.Stack[string]]::new()
@@ -539,7 +570,7 @@ try {
     }
     $cleanupReceipt=Get-DF153CleanupReceipt $cleanup
     Write-Output ('DF153_CLEANUP ' + ($cleanupReceipt | ConvertTo-Json -Depth 5 -Compress))
-    $cleanupLabel=if ($resumeMode) { $resumeTag + '_CLEANUP_OK=' } elseif ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
+    $cleanupLabel=if ($resumeMode) { $resumeTag + '_CLEANUP_OK=' } elseif ($kitMode) { $kitTag + '_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
     Write-Output ($cleanupLabel + ($cleanupReceipt.overall -ceq 'VERIFIED'))
 }
 if ($null -ne $report) { Write-Output $report }

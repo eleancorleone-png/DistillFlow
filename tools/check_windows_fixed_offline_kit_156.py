@@ -64,10 +64,15 @@ def local_snapshot(root):
     return records
 
 
-def kit_witness(kit, scratch):
+def kit_witness(kit, scratch, *, exact183=False):
+    size, outer, inner_pin, source, product = (
+        (1353852, "a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+         "b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7",
+         "69ca43fe87f10f2d996e6646040c741177116f1d", "f6351277ddf4ecf84cae634e133d237a1de50cf2")
+        if exact183 else (SIZE, OUTER, INNER, SOURCE, PRODUCT))
     with kit.open("rb") as stream:
-        raw = stream.read(SIZE + 1)
-    need(len(raw) == SIZE and sha(raw) == OUTER, "OUTER")
+        raw = stream.read(size + 1)
+    need(len(raw) == size and sha(raw) == outer, "OUTER")
     with ZipFile(BytesIO(raw)) as archive:
         entries = archive.infolist()
         need(len(entries) == 4 and {e.filename for e in entries} == LIMITS.keys(), "MEMBERS")
@@ -77,11 +82,11 @@ def kit_witness(kit, scratch):
                  0 < entry.file_size <= LIMITS[entry.filename] and entry.create_system == 3 and
                  entry.external_attr == (0o100644 << 16) and entry.compress_type == ZIP_STORED, "MEMBER_TYPE")
             files[entry.filename] = archive.read(entry)
-    need(sha(files["distillflow-product.zip"]) == INNER and
+    need(sha(files["distillflow-product.zip"]) == inner_pin and
          sha(files["bundle_installer.py"]) == INSTALLER, "MEMBER_PINS")
     manifest = json.loads(files["kit-manifest.json"])
-    need(manifest["candidate_commit"] == PRODUCT and manifest["kit_source_commit"] == SOURCE and
-         manifest["inner_sha256"] == INNER and manifest["package_label"] == LABEL, "KIT_PROVENANCE")
+    need(manifest["candidate_commit"] == product and manifest["kit_source_commit"] == source and
+         manifest["inner_sha256"] == inner_pin and manifest["package_label"] == LABEL, "KIT_PROVENANCE")
 
     staging = scratch / "staged"
     workspace = scratch / "workspace"
@@ -91,25 +96,38 @@ def kit_witness(kit, scratch):
         with (staging / name).open("xb") as stream:
             need(stream.write(data) == len(data), "EXTRACT_WRITE")
     tool, inner = staging / "bundle_installer.py", staging / "distillflow-product.zip"
-    need(sha(tool.read_bytes()) == INSTALLER and sha(inner.read_bytes()) == INNER, "STAGED_PINS")
+    need(sha(tool.read_bytes()) == INSTALLER and sha(inner.read_bytes()) == inner_pin, "STAGED_PINS")
+    if exact183:
+        archive_verified = expect_ok(run(tool, "verify", inner, "--sha256", inner_pin), "VERIFY_ARCHIVE")
+        need(archive_verified["status"] == "VERIFIED_NOT_INSTALLED", "VERIFY_ARCHIVE")
     initialized = expect_ok(run(tool, "init-workspace", workspace), "INIT")
     need(initialized == {"status": "WORKSPACE_READY"}, "INIT_RECEIPT")
-    args = (inner, "--sha256", INNER, "--workspace", workspace)
+    args = (inner, "--sha256", inner_pin, "--workspace", workspace)
     installed = expect_ok(run(tool, "install", *args), "INSTALL")
     need(installed["status"] == "FILES_INSTALLED_NOT_EXECUTED" and
-         installed["workspace_relative_path"] == LABEL and installed["sha256"] == INNER, "INSTALL_RECEIPT")
+         installed["workspace_relative_path"] == LABEL and installed["sha256"] == inner_pin, "INSTALL_RECEIPT")
     verified = expect_ok(run(tool, "verify-installed", *args), "VERIFY")
     need(verified["status"] == "INSTALLED_TREE_MATCH" and verified["scope"] == "PINNED_PACKAGE_TREE_AT_CHECK_TIME"
-         and verified["sha256"] == INNER and verified["workspace_relative_path"] == LABEL and
+         and verified["sha256"] == inner_pin and verified["workspace_relative_path"] == LABEL and
          "next_action" not in verified, "VERIFY_RECEIPT")
     before = local_snapshot(workspace)
+    if exact183:
+        launch = workspace / LABEL / "preview" / "launch.py"
+        diagnosis = expect_ok(run(launch, "doctor"), "DOCTOR")
+        need(diagnosis == {"status":"INSTALLED_SOURCE_CONSISTENT","scope":"INSTALLED_SOURCE_RECORD_ONLY"}
+             and before == local_snapshot(workspace) and sha(inner.read_bytes()) == inner_pin
+             and sha(tool.read_bytes()) == INSTALLER, "DOCTOR_NO_WRITE")
+        return dict(outer_sha256=outer, inner_sha256=inner_pin, installer_sha256=INSTALLER, members=4,
+                    install_status=installed["status"], verify_status=verified["status"],
+                    verify_scope=verified["scope"], installed_doctor=diagnosis["status"],
+                    installed_doctor_no_write=True)
     result = run(tool, "verify-installed", inner, "--sha256", "0" * 64, "--workspace", workspace)
     expected = {"status": "HOLD", "reason": "VERIFY_INSTALLED_ARCHIVE",
                 "next_action": "CHECK_ARCHIVE_AND_INDEPENDENT_PIN"}
     need(result.returncode == 2 and result.stdout == "" and len(result.stderr.splitlines()) == 1
          and json.loads(result.stderr) == expected and before == local_snapshot(workspace)
-         and sha(inner.read_bytes()) == INNER and sha(tool.read_bytes()) == INSTALLER, "WRONG_PIN")
-    return dict(outer_sha256=OUTER, inner_sha256=INNER, installer_sha256=INSTALLER, members=4,
+         and sha(inner.read_bytes()) == inner_pin and sha(tool.read_bytes()) == INSTALLER, "WRONG_PIN")
+    return dict(outer_sha256=outer, inner_sha256=inner_pin, installer_sha256=INSTALLER, members=4,
                 init_status=initialized["status"], install_status=installed["status"],
                 verify_status=verified["status"], verify_scope=verified["scope"],
                 wrong_pin_exit=result.returncode, wrong_pin=expected, wrong_pin_no_write=True)
@@ -122,24 +140,35 @@ def main():
     parser.add_argument("--checkout-probe", type=Path, required=True)
     parser.add_argument("--worker", action="store_true")
     a = parser.parse_args()
+    ref = os.environ.get("GITHUB_REF")
+    exact183 = ref == "refs/heads/work/w14-final-outer-kit-ordinary-install-183"
+    tag = "DF183" if exact183 else "DF156"
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") == "refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156", "HOST")
-    need(a.scratch.is_absolute() and not os.path.lexists(a.checkout_probe), "SOURCE_ISOLATION")
+         (exact183 or ref == "refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156"), "HOST")
+    need(a.scratch.is_absolute(), "SOURCE_ISOLATION")
+    if exact183:
+        try:
+            with a.checkout_probe.open("rb"):
+                raise RuntimeError("SOURCE_UNEXPECTED_ACCESS")
+        except PermissionError:
+            pass
+    else:
+        need(not os.path.lexists(a.checkout_probe), "SOURCE_ISOLATION")
     here = Path(__file__).resolve().parent
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         confirm_sid(a.sid)
         try:
-            row = kit_witness(here / "kit.zip", a.scratch)
+            row = kit_witness(here / "kit.zip", a.scratch, exact183=exact183)
         except Exception as error:
             # Preserve the failing phase independently of child console inheritance.
             why = str(error)
             known = {"OUTER", "MEMBERS", "MEMBER_TYPE", "MEMBER_PINS", "KIT_PROVENANCE",
                      "EXTRACT_WRITE", "STAGED_PINS", "INIT", "INIT_RECEIPT", "INSTALL",
                      "INSTALL_RECEIPT", "VERIFY", "VERIFY_RECEIPT", "SNAPSHOT_REPARSE",
-                     "SNAPSHOT_FILE", "WRONG_PIN"}
+                     "SNAPSHOT_FILE", "WRONG_PIN", "VERIFY_ARCHIVE", "DOCTOR", "DOCTOR_NO_WRITE"}
             with receipt.open("x", encoding="ascii") as stream:
                 json.dump({"hold": why if why in known else "WORKER_UNKNOWN"}, stream)
             return 74
@@ -157,11 +186,15 @@ def main():
     if code != 0:
         need("hold" not in row, row.get("hold", "WORKER_EXIT"))
         raise RuntimeError("WORKER_EXIT")
-    need(total >= 6 and active == 0 and row.get("wrong_pin_no_write") is True, "JOB")
-    row.update(status="PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED",
+    positive = "installed_doctor_no_write" if exact183 else "wrong_pin_no_write"
+    need(total >= 6 and active == 0 and row.get(positive) is True, "JOB")
+    row.update(status=("PASS_EXACT_OUTER_ORDINARY_INSTALLED_DOCTOR" if exact183 else
+                       "PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED"),
                ordinary_sid=True, worker_exit=code, native_job_total=total,
                natural_active_zero=True, active_after_cleanup=active)
-    print("DF156_CASES " + json.dumps(row, sort_keys=True))
+    if exact183:
+        row["protected_tool_probe_denied"] = True
+    print(tag + "_CASES " + json.dumps(row, sort_keys=True))
     return 0
 
 
@@ -171,6 +204,8 @@ if __name__ == "__main__":
     except Exception as error:
         import re
         tag = str(error)
-        print("DF156_HOLD:" + (tag if re.fullmatch("[A-Z0-9_]{1,60}", tag) else "UNKNOWN"),
+        prefix = ("DF183" if os.environ.get("GITHUB_REF") == "refs/heads/work/w14-final-outer-kit-ordinary-install-183"
+                  else "DF156")
+        print(prefix + "_HOLD:" + (tag if re.fullmatch("[A-Z0-9_]{1,60}", tag) else "UNKNOWN"),
               file=sys.stderr)
         sys.exit(74)
