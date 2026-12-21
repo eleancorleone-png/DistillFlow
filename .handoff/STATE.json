@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
-    "status": "PASS_SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN",
-    "receipt": "checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/README.md",
-    "receipt_sha256": "91586f658e19ce18f15cea34f35b84869dba41adc60978f6aea47f99d833ceba",
-    "checkpoint_sha256": "4b0b1098d08c4cf87e18da02c93558182f83e60a29717d44a20782a6bfd65dc2",
-    "candidate_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
-    "candidate_branch": "work/w11-private-guarded-dual-custody-reopen-186",
+    "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
+    "status": "PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY",
+    "receipt": "checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/README.md",
+    "receipt_sha256": "c6fff08d1381a5035ca26f352595e48e6cb52fc9e1f259d2f8d489e0a57fe735",
+    "checkpoint_sha256": "1d4cba05a4576ba4c037098729c67875417d6c249b75945a2d4fcc0e6184335a",
+    "candidate_commit": "2e77db852e036ea3a58b5348e796b59d49296b4f",
+    "candidate_branch": "work/w11-ordinary-installed-private-dual-reopen-187",
     "formal_acceptance_delta": 0,
-    "run_id": 50918166087
+    "run_id": 50919013319
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T06:49:21+08:00",
+    "as_of": "2026-12-22T06:54:59+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/integration-receipt.json",
-      "result": "PASS_SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN",
+      "receipt": "checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/integration-receipt.json",
+      "result": "PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY",
       "next_task": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
-      "next_status": "PREPARATION_PENDING_READBACK",
+      "next_status": "HOLD",
       "formal_acceptance": "UNCHANGED",
-      "source": "3775f3285d4ddb451066aa80c72bf0b1a27d885b"
+      "source": "1af789a21872e51fa01caf588017afb80fbf4bb1"
     }
   },
   "previous_current_task_r38": {
@@ -3567,22 +3567,14 @@
   },
   "latest_next_engineering_preparation": {
     "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
-    "goal": "Verify the exact 186 installed private hook with the actual Windows ordinary native guard and only a local synthetic one-version adapter.",
-    "owner_required": false,
-    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
-    "dependencies": [
-      "current_task"
+    "goal": "HOLD",
+    "owner_required": null,
+    "resume": "Reassess documented blockers and current authority",
+    "dependencies": [],
+    "status": "HOLD",
+    "missing": [
+      "platform_evidence"
     ],
-    "value": "Closes the remaining native guard/installed-layout uncertainty for the local side of W11.",
-    "cost": "Existing GitHub Actions Windows and package pin job only, no external storage or model.",
-    "validation": "Fresh exact installed candidate; actual launcher's `_first_directory`; positive once exact fake read and both sets of closing checks; wrong held binding with no adapter call; native ordinary token, no project writes, natural zero and typed cleanup.",
-    "blockers": [],
-    "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/next-execution-prompt.md",
-    "review_admission": "ordinary_synthetic_development",
-    "platform_evidence_status": "ABSENT",
-    "status": "PREPARATION_PENDING_READBACK",
-    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
@@ -3624,20 +3616,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "3775f3285d4ddb451066aa80c72bf0b1a27d885b",
-    "decision": ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/decision.json",
-    "updated_at": "2026-12-22T06:49:21+08:00",
+    "ref": "1af789a21872e51fa01caf588017afb80fbf4bb1",
+    "decision": ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/decision.json",
+    "updated_at": "2026-12-22T06:54:59+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/decision.json": "486adecfe2c73db84457b57a888bff5630cc7e8bde9f8064fa7cd9fb21048ca2",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/actions-excerpts.json": "c34b42be9ec3957966362045da200323f2cad949b82327de28799628759ed006",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/self-evaluation.md": "d61fc9f8b20f023ebc291480184dfbcbb4fbdb425ff955cdbffcb0152ce86ccf",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/independent-work-evaluation.md": "cd9a97cffc77329795a079ecb94bca7117df41aa234beb25227461434b60fafc",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/next-execution-draft.md": "66fb46ee309b7c9f071efd32e04ae76430fedb81a7f64d5ff4fea842a96a790f",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/next-prompt-review.md": "a51b8d18751ab073461714ff60614cebe3ee01aad4216a0ab08015cae0d41d34",
-      ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/next-execution-prompt.md": "5389e61fc58745cf05998b13163e6e75f2c835373bc7f13321ba06334b5b61de"
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/decision.json": "d9b6ed3a9198d12f7587c521006fe31f2f45823bd71f4b6400a100825de99352",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/actions-excerpts.json": "7d682e0daa4fea79304eb733af8835a444d630bce2d1fee457c787e5518c1200",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/self-evaluation.md": "2cf8fb8b551c6d8b8189af89b575165539b3900c4a8af65ae3696c95d34f90a3",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/independent-work-evaluation.md": "fde7a89361b2ddc553d138d3b0a9ace1cbb039977528603944e5867c2734215f",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/next-execution-draft.md": "eade33a366df2aadf36a6c1464f5d674c42bab49b17e65731d8e3dd825a66cca",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/next-prompt-review.md": "4c60e2b3ec79added06522f68e583fcf60a926d48d6fc1f05451ac90c00d7aff",
+      ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/next-execution-prompt.md": "9e1db543a11af9b696ff635fe70969d2c99f6320d78db42a708f5fc655a60a74"
     },
-    "work_branch": "work/w11-private-guarded-dual-custody-reopen-186",
-    "work_head": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "work_branch": "work/w11-ordinary-installed-private-dual-reopen-187",
+    "work_head": "2e77db852e036ea3a58b5348e796b59d49296b4f",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,43 +3638,35 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "No disagreement. Portable guarded fixture is not installed native ordinary-user authority or provider evidence."
+      "disagreement": "Both seats agree local native reopen passed and this does not prove independent actual custody. External independence, custody venue and live readiness remain unverified."
     }
   },
   "next_engineering": {
     "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
-    "goal": "Verify the exact 186 installed private hook with the actual Windows ordinary native guard and only a local synthetic one-version adapter.",
-    "owner_required": false,
-    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
-    "dependencies": [
-      "current_task"
+    "goal": "HOLD",
+    "owner_required": null,
+    "resume": "Reassess documented blockers and current authority",
+    "dependencies": [],
+    "status": "HOLD",
+    "missing": [
+      "platform_evidence"
     ],
-    "value": "Closes the remaining native guard/installed-layout uncertainty for the local side of W11.",
-    "cost": "Existing GitHub Actions Windows and package pin job only, no external storage or model.",
-    "validation": "Fresh exact installed candidate; actual launcher's `_first_directory`; positive once exact fake read and both sets of closing checks; wrong held binding with no adapter call; native ordinary token, no project writes, natural zero and typed cleanup.",
-    "blockers": [],
-    "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/next-execution-prompt.md",
-    "review_admission": "ordinary_synthetic_development",
-    "platform_evidence_status": "ABSENT",
-    "status": "PREPARATION_PENDING_READBACK",
-    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
