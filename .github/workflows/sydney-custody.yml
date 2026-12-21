@@ -1,0 +1,65 @@
+name: Sydney synthetic custody
+on:
+  push:
+    branches: [experiment/aws-custody-probe]
+    paths: [".github/workflows/sydney-custody.yml"]
+permissions: {}
+jobs:
+  writer:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event.before == '761e94511082a34fda2d1501cd2a4b7b9243ebd5' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: aws-custody-writer
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      version: ${{ steps.probe.outputs.version }}
+      content: ${{ steps.probe.outputs.content }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: custody
+      - name: Prepare locked SDK
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sdk"
+          "$RUNNER_TEMP/sdk/bin/python" -m pip install --only-binary=:all: --require-hashes -r custody/requirements.txt
+      - name: Capture and conditionally create once
+        id: probe
+        env:
+          TARGET: ${{ secrets.DF_SYDNEY_761E945 }}
+        run: '"$RUNNER_TEMP/sdk/bin/python" -E -s -B custody/probe.py Writer'
+  reader:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event.before == '761e94511082a34fda2d1501cd2a4b7b9243ebd5' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: aws-custody-reader
+    permissions:
+      contents: read
+      id-token: write
+    needs: writer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: custody
+      - name: Prepare locked SDK
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sdk"
+          "$RUNNER_TEMP/sdk/bin/python" -m pip install --only-binary=:all: --require-hashes -r custody/requirements.txt
+      - name: Verify exact version and sealed occurrence
+        id: probe
+        env:
+          TARGET: ${{ secrets.DF_SYDNEY_761E945 }}
+          VERSION_HASH: ${{ needs.writer.outputs.version }}
+          CONTENT_HASH: ${{ needs.writer.outputs.content }}
+        run: '"$RUNNER_TEMP/sdk/bin/python" -E -s -B custody/probe.py Reader'
