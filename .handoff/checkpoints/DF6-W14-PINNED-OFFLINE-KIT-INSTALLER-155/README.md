@@ -1,0 +1,3 @@
+# DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155
+
+[Original Windows and Linux jobs](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50892213905) at 2362e66fe5c25f3588e8526fc28c45a7cdd37c5e rebuilt the same 1,290,367-byte four-member kit, outer SHA-256 04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2. Fixed 0.91.0 inner bytes stayed unchanged; explicit opted-in same-tree installer/guide keeps approved new installer. Default legacy installer pin was confirmed. Windows job assembled only; Linux non-root used the extracted standalone installer for a real install/read-only match and safe wrong-pin HOLD without changing the workspace. No release, artifact upload, original-PC work or formal gate. 152 not replayed.

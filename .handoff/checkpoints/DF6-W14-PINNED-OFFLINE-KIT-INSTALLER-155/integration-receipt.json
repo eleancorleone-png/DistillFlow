@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155",
+  "status": "PASS_IDENTICAL_OFFLINE_KIT_AND_LINUX_ORDINARY_INSTALL",
+  "candidate": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+  "work_branch": "work/w14-pinned-offline-kit-installer-155",
+  "run_id": 50892213905,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "run_id": 50892213905,
+    "attempt": 1,
+    "windows_job": 157091129142,
+    "linux_job": 157091359977,
+    "package": {
+      "bytes": 1290367,
+      "outer_sha256": "04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2",
+      "inner_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+      "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+      "inner_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f"
+    },
+    "windows_ordinary_install": "NOT_RUN",
+    "ubuntu_ordinary_install": "PASS",
+    "artifact_upload": false,
+    "native_152_retry": false
+  }
+}

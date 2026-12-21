@@ -1,0 +1,28 @@
+{
+  "157091129142": {
+    "bytes": 1290367,
+    "candidate_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+    "candidate_tree": "08e3a66e3a1a7cce36d188c7c7b4b336295e5017",
+    "inner_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+    "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "installer_source_commit": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "kit_source_commit": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "linux_ordinary_smoke": false,
+    "outer_sha256": "04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2",
+    "package_label": "distillflow-personal-cloud@0.91.0",
+    "status": "PACKED_OFFLINE_INSTALL_KIT"
+  },
+  "157091359977": {
+    "bytes": 1290367,
+    "candidate_commit": "f093d91864749e90d5b3dc18db8f66a81e12070f",
+    "candidate_tree": "08e3a66e3a1a7cce36d188c7c7b4b336295e5017",
+    "inner_sha256": "c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982",
+    "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "installer_source_commit": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "kit_source_commit": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "linux_ordinary_smoke": true,
+    "outer_sha256": "04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2",
+    "package_label": "distillflow-personal-cloud@0.91.0",
+    "status": "PACKED_OFFLINE_INSTALL_KIT"
+  }
+}

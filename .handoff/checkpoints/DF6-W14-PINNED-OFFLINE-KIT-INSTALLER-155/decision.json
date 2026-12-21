@@ -1,0 +1,61 @@
+{
+  "archive_base": "f6cc258ecd81511ffe6b1c403a489a158f67a485",
+  "task_id": "DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155",
+  "receipt": ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/integration-receipt.json",
+  "work_branch": "work/w14-pinned-offline-kit-installer-155",
+  "work_head": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Identical kit construction on both systems and actual Ubuntu install are verified; Windows did not consume the artifact. 156 targets this missing platform use, not replay of 152."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Use the actual 155 four-file kit from a Windows ordinary account",
+      "value": "Close the gap between Windows build success and using the shipped installer on the Windows target",
+      "cost": "One bounded hosted Windows consumer with existing account and cleanup harness",
+      "validation": "Exact three pins, fresh installed MATCH, wrong pin HOLD/no write, native ordinary and cleanup evidence",
+      "resume": "Rebuild exact 155 privately and dispatch only reviewed first-attempt Windows user evidence",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "5550316a67330dd566c4e26bb598e3711191bf974f4221d30cbb72bd7027a40f",
+        "review_sha256": "b77fd0d9a30b43b7189bcca866bff16e8d1d93719c0ad3fac94c4fd528ec8cf1"
+      }
+    }
+  ]
+}
