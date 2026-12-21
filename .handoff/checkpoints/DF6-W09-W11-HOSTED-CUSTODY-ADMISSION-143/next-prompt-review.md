@@ -1,0 +1,3 @@
+# Independent prompt review: 143 to 144
+
+Independently checked GitHub run 50883569068, job 157061205621, attempt 1 and dispatch 404a90de795aceb62b3d7623eb631578863ad598. The direct output records successful terminal receipt, current read, wrong-binding refusal, ordinary readback and cleanup. Accept the bounded synthetic objective, but revise to read only the existing run, not send another attempt. It was admitted before navigation repair and cannot demonstrate a post-repair resume. Before accepting a claim, tie summary markers to fixed guard code; preserve unknown subclaims, no external scope.

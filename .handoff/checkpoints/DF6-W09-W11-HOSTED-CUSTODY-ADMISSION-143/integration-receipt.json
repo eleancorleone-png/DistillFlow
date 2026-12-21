@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143",
+  "status": "HOLD_HOSTED_WORKER_BEFORE_POSTEXIT_VERIFICATION",
+  "candidate": "92a64a5d97ac222bf5806e33634df019fc13080c",
+  "work_branch": "work/w09-editor-custody-reopen-framing-once",
+  "run_id": 50883063569,
+  "job_id": 157059444382,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "original_job": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50883063569/job/157059444382",
+    "ordinary_install": "PASS",
+    "worker_checkpoints": 2,
+    "seal": "NOT_REACHED",
+    "full_joint_outcome": "UNKNOWN",
+    "cleanup_aggregate": "UNKNOWN",
+    "replayed": false
+  }
+}

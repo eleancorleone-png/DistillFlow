@@ -1,0 +1,61 @@
+{
+  "archive_base": "262c2acaca9282eabf13077990447fa96e327878",
+  "task_id": "DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/integration-receipt.json",
+  "work_branch": "work/w09-editor-custody-reopen-framing-once",
+  "work_head": "92a64a5d97ac222bf5806e33634df019fc13080c",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round143_work_evaluation",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round143_work_evaluation",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "standard_round_recovery",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "standard_round_recovery",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement on UNKNOWN or scope. Reviewer revised execution to verify the already-run successor only, not repeat dispatch or claim repaired automatic start."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_readonly_diagnostic",
+      "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+      "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
+      "cost": "Read fixed existing run; no additional dispatch or infrastructure",
+      "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+      "resume": "Verify 404a90d / 50883569068 without replay",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "standard_round_recovery",
+        "prompt_sha256": "c32ae575cb58a4989b64f495667ebfcb2315c994598b29f77eb62ea7de3eebaa",
+        "review_sha256": "5b2da7020f36b9f9ac938a9cb6d910c4ee7eeaed7a8c291cfe59ca3d1da9f1b4"
+      }
+    }
+  ]
+}

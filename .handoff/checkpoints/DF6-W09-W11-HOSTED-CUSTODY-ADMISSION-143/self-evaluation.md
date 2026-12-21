@@ -1,0 +1,3 @@
+# Dot self evaluation for DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143
+
+Value: isolated an actual failing hosted witness instead of reclassifying historical UNKNOWN. Shortcoming: the admission rotation originally missed two nested branch checks; our own and first cold checks were insufficient at full transitive scope. The run stopped before the post-exit stage, so no custody claim. Cleanup granular checks can be reported individually, not promoted to complete. Add all branch predicates to the readback before preparing any fresh occurrence, and continue only after an exact new fixed scope. No platform or formal acceptance claim.
