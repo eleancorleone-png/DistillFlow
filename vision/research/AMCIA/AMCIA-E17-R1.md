@@ -1,0 +1,9 @@
+# AMCIA-E17-R1 — Discriminating examples for grammar induction
+2026-12-22. S02 follow-up. Six supplied permutation hypotheses, 600 seeded grammar draws (only six distinct worlds). Same available paired-example oracle and max 3 queries. Fixed order examples all equal, two equal, all distinct vs researcher-designed discriminating all-distinct first. Exact held-out triple decode, adversarial grammar shift. Actual {"worlds":600,"queries":[1800,600],"correct":[600,600],"unknown":[0,0],"wrong":[0,0],"shiftWrong":[600,600],"checks":[8400,3600]}. Counts are queries and hypothesis checks, not total runtime; selection rule supplied, not autonomous grammar discovery beyond finite library. Baseline deliberately weak; distinct example trivially identifies permutation; no real language, model or independent review. Shift demonstrates applicability failure; cannot detect shift without new evidence. No extra spend/product change. Reproduce:
+```js
+let seed=171222;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],eq=(a,b)=>a.join()==b.join(),enc=(s,p)=>p.map(i=>s[i]),dec=(w,p)=>{let a=[];p.forEach((j,k)=>a[j]=w[k]);return a};
+let results={worlds:600,queries:[0,0],correct:[0,0],unknown:[0,0],wrong:[0,0],shiftWrong:[0,0],checks:[0,0]};
+for(let i=0;i<600;i++){let p=P[Math.floor(rnd()*6)],examples=[[0,0,0],[1,1,2],[3,4,5]],test=[6,7,8];for(let m=0;m<2;m++){let h=P.slice();for(let j=0;j<3&&h.length>1;j++){let s=m===0?examples[j]:examples[2];let w=enc(s,p);results.queries[m]++;h=h.filter(q=>{results.checks[m]++;return eq(enc(s,q),w)})}let w=enc(test,p),answers=[...new Set(h.map(q=>dec(w,q).join()))];if(answers.length!==1)results.unknown[m]++;else if(answers[0]===test.join())results.correct[m]++;else results.wrong[m]++;let shift=P[(P.indexOf(p)+1)%6];if(h.length===1&&!eq(dec(enc(test,shift),h[0]),test))results.shiftWrong[m]++}}
+console.log(results)
+```
