@@ -22,12 +22,18 @@ _PREVIEW = "--binding-preview"
 _VERIFY = "--bound-evaluate"
 
 
-def _arguments(argv):
-    _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+def _isolated_windows_entry():
+    return os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+
+
+def _arguments(argv, *, bind_current_for_keep=False):
+    _need(_isolated_windows_entry())
     mode, *tokens = argv
     options = {"--directory", "--project-id"} | {"--" + role + "-sha256" for role in _PROPOSAL_ROLES}
     if mode == _VERIFY:
-        options |= {"--expected-binding-sha256"} | {"--" + role for role in _PROPOSAL_ROLES}
+        options |= {"--" + role for role in _PROPOSAL_ROLES}
+        if not bind_current_for_keep:
+            options.add("--expected-binding-sha256")
     _need(mode in (_PREVIEW, _VERIFY) and len(tokens) == 2 * len(options) and set(tokens[::2]) == options)
     return mode, dict(zip(tokens[::2], tokens[1::2]))
 
@@ -55,8 +61,11 @@ def _binding_sha256(snapshot, roles):
     return digest(canonical(dict(domain=_BINDING, workspace=snapshot, verification_roles=roles)))
 
 
-def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None):
-    mode, args = _arguments(argv)
+def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None, bind_current_for_keep=False):
+    # Internal opt-in only for the existing local retention callback; never a
+    # standalone evaluator option or a user-supplied expected pin substitute.
+    _need(not bind_current_for_keep or (callable(keep) and keep_reserved is not None))
+    mode, args = _arguments(argv, bind_current_for_keep=bind_current_for_keep)
     _need(keep is None or mode == _VERIFY)
     project_id, directory = _project_id(args["--project-id"]), args["--directory"]
     roles = [(role, args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES]
@@ -72,8 +81,9 @@ def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None):
             output = dict(scope, schema=_BINDING, status="LOCAL_BINDING_PREVIEW")
             code = 0
         else:
-            retained = args["--expected-binding-sha256"]
-            _need(_HEX.fullmatch(retained) and compare_digest(retained, binding_sha256))
+            if not bind_current_for_keep:
+                retained = args["--expected-binding-sha256"]
+                _need(_HEX.fullmatch(retained) and compare_digest(retained, binding_sha256))
 
             observed_inputs = []
 

@@ -617,6 +617,23 @@ line. To keep that exact verdict enter `CONFIRM KEEP <challenge>` within 60
 seconds. EOF or any other line declines without leaving a result. This is not
 another runtime authorization or an independent evidence record.
 
+To choose the **current** draft in one local command without copying a
+binding from the preview, opt in with `retain-current` instead. Still
+explicitly select the same private project and the three separate files with
+their independently held digests:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result retain-current --directory "$PrivateFolder" --project-id "$ProjectId" --baseline "$BaselineFile" --baseline-sha256 "$BaselineSHA256" --proposal "$ProposalFile" --proposal-sha256 "$ProposalSHA256" --policy "$PolicyFile" --policy-sha256 "$PolicySHA256"
+```
+
+This mode holds and binds one current draft, displays one verdict, then
+requires the same independent, live `CONFIRM KEEP <challenge>` decision.
+It does not accept `--expected-binding-sha256`; use `retain` for a specific
+previously previewed binding. Missing or wrong file digests, material or
+draft changes, expiry, decline, or any existing result stop retention. The
+command does not silently switch to new inputs, overwrite a result, send
+anything, or grant further authority.
+
 ```powershell
 py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open --directory "$PrivateFolder" --project-id "$ProjectId"
 ```

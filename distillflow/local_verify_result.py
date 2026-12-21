@@ -439,10 +439,10 @@ def main(argv, *, installed_root, guard):
             return _open(argv[1:], installed_root, guard)
         if argv[:1] == ["register"]:
             return _register(argv[1:], installed_root, guard)
-        _need(argv[:1] == ["retain"])
+        _need(argv[:1] in (["retain"], ["retain-current"]))
         return _evaluate([_VERIFY] + argv[1:], installed_root, guard,
                          keep=lambda *data: _keep(*data, installed_root, guard),
-                         keep_reserved=_LEAF)
+                         keep_reserved=_LEAF, bind_current_for_keep=argv[0] == "retain-current")
     except _WriteUnknown:
         print("LOCAL_RESULT_REGISTRATION_WRITE_UNKNOWN" if argv[:1] in (["register"], ["register-v1"], ["register-v2"]) else _UNKNOWN,
               file=sys.stderr)
