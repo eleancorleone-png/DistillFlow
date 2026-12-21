@@ -1,0 +1,680 @@
+{
+  "experiment": "AMCIA-E20-CAL-R2",
+  "status": "CALIBRATION_ONLY",
+  "sources": {
+    "A": "Drive rev3",
+    "B": "Drive rev3",
+    "C3": "Owner relayed original JSON; HOLD not written"
+  },
+  "failures": [
+    "C 0/6 after one call",
+    "C2 0/6 after two calls",
+    "C3 6/6 after inline compact input, two calls, no write"
+  ],
+  "limitations": [
+    "C3 changed format and transport; not matched causal comparison",
+    "No verified token counts or model settings",
+    "Six allocation cases only; no general difficulty claim"
+  ],
+  "scores": {
+    "A": [
+      {
+        "id": "R0",
+        "answer": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        },
+        "actualCost": 43,
+        "actualValue": 150,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        }
+      },
+      {
+        "id": "R1",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        },
+        "actualCost": 48,
+        "actualValue": 160,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        }
+      },
+      {
+        "id": "R2",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        },
+        "actualCost": 54,
+        "actualValue": 178,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        }
+      },
+      {
+        "id": "R3",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        },
+        "actualCost": 62,
+        "actualValue": 200,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        }
+      },
+      {
+        "id": "R4",
+        "answer": {
+          "items": [
+            "00",
+            "02",
+            "04",
+            "05",
+            "06",
+            "10",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 214
+        },
+        "actualCost": 76,
+        "actualValue": 214,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "02",
+            "04",
+            "05",
+            "06",
+            "10",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 214
+        }
+      },
+      {
+        "id": "R5",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        },
+        "actualCost": 70,
+        "actualValue": 257,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        }
+      }
+    ],
+    "B": [
+      {
+        "id": "R0",
+        "answer": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        },
+        "actualCost": 43,
+        "actualValue": 150,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        }
+      },
+      {
+        "id": "R1",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        },
+        "actualCost": 48,
+        "actualValue": 160,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        }
+      },
+      {
+        "id": "R2",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        },
+        "actualCost": 54,
+        "actualValue": 178,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        }
+      },
+      {
+        "id": "R3",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        },
+        "actualCost": 62,
+        "actualValue": 200,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        }
+      },
+      {
+        "id": "R4",
+        "answer": {
+          "items": [
+            "00",
+            "04",
+            "06",
+            "08",
+            "12",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 211
+        },
+        "actualCost": 76,
+        "actualValue": 211,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": false,
+        "oracle": {
+          "items": [
+            "00",
+            "02",
+            "04",
+            "05",
+            "06",
+            "10",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 214
+        }
+      },
+      {
+        "id": "R5",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        },
+        "actualCost": 70,
+        "actualValue": 257,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        }
+      }
+    ],
+    "C3": [
+      {
+        "id": "R0",
+        "answer": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        },
+        "actualCost": 43,
+        "actualValue": 150,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "03",
+            "05",
+            "07",
+            "08",
+            "11"
+          ],
+          "cost": 43,
+          "value": 150
+        }
+      },
+      {
+        "id": "R1",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        },
+        "actualCost": 48,
+        "actualValue": 160,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "05",
+            "07",
+            "13"
+          ],
+          "cost": 48,
+          "value": 160
+        }
+      },
+      {
+        "id": "R2",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        },
+        "actualCost": 54,
+        "actualValue": 178,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "06",
+            "10",
+            "13"
+          ],
+          "cost": 54,
+          "value": 178
+        }
+      },
+      {
+        "id": "R3",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        },
+        "actualCost": 62,
+        "actualValue": 200,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "03",
+            "05",
+            "06",
+            "09",
+            "11",
+            "12",
+            "16"
+          ],
+          "cost": 62,
+          "value": 200
+        }
+      },
+      {
+        "id": "R4",
+        "answer": {
+          "items": [
+            "00",
+            "02",
+            "04",
+            "05",
+            "06",
+            "10",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 214
+        },
+        "actualCost": 76,
+        "actualValue": 214,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "02",
+            "04",
+            "05",
+            "06",
+            "10",
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "cost": 76,
+          "value": 214
+        }
+      },
+      {
+        "id": "R5",
+        "answer": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        },
+        "actualCost": 70,
+        "actualValue": 257,
+        "feasible": true,
+        "arithmetic": true,
+        "exact": true,
+        "oracle": {
+          "items": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "10",
+            "12",
+            "13",
+            "16"
+          ],
+          "cost": 70,
+          "value": 257
+        }
+      }
+    ]
+  }
+}
