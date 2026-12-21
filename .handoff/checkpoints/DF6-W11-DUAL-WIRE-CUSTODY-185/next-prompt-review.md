@@ -1,0 +1,3 @@
+# Independent final review · architecture
+
+A separate privately named controller is required; do not widen legacy `verify_reopened_evidence`. Before any get require explicit dual profile plus project/current/revised exact pins and expected body derived from locally guarded approved intent. Between completed closings match full immutable root, revision, files and records observations. At most one exact callback, no default/CLI, no raw output or transfer. No equivalent claim to continuous protection, external source custody or model. Focus tests on no-read prereq faults, wrong returned version, post-close fault and same-byte replacement.

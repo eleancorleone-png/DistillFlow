@@ -1,0 +1,61 @@
+{
+  "archive_base": "cac33bb96f4db6d89d9a0d056cec6ebe117fd4b2",
+  "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+  "receipt": ".handoff/checkpoints/DF6-W11-DUAL-WIRE-CUSTODY-185/integration-receipt.json",
+  "work_branch": "work/w11-dual-wire-custody-185",
+  "work_head": "78e44bba69f8ee89a29c10e2910d280c212e0030",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "None; progress at the wire interface alone does not qualify installed dual reopening or independent custody. Prior real 184 remains parked."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Use the existing dual retained project guards to privately verify one exact independently supplied sealed version between two congruent project observations.",
+      "value": "Closes the real product-side dual layout integration gap without weakening legacy guard admission.",
+      "cost": "Existing hosted Windows/Linux unit obligations only; no upload, real data, host or paid APIs.",
+      "validation": "Legacy unchanged; new explicit private dual route, applied full frozen checks before and after one exact callback, actual selected projection bound, no bytes emitted; negative cases no reads or fail closed.",
+      "resume": "Use exact 185 plus 180 dual guards, preserve 184 live HOLD, no new authority.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "cd40ced2483cc1b05f791242d048b8027a05a488fbfef6d9a44272ce8504e1f6",
+        "review_sha256": "29c03726add1a141a3c021edcda0809c900def5662b121144b56785a71b3bb99"
+      }
+    }
+  ]
+}

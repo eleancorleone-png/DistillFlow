@@ -1,0 +1,22 @@
+{
+  "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+  "status": "PASS_SYNTHETIC_EXACT_DUAL_WIRE_ONLY",
+  "candidate": "78e44bba69f8ee89a29c10e2910d280c212e0030",
+  "work_branch": "work/w11-dual-wire-custody-185",
+  "run_id": 50917453765,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "78e44bba69f8ee89a29c10e2910d280c212e0030",
+    "run_id": 50917453765,
+    "linux_job": 157177409537,
+    "windows_job": 157177410135,
+    "linux_pass": 25,
+    "windows_pass": 25,
+    "scope": "SYNTHETIC_EXACT_WIRE_ONLY",
+    "native_dual_reopen": "NOT_RUN",
+    "aws": "NOT_RUN",
+    "model": "NOT_RUN",
+    "external_custody": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}

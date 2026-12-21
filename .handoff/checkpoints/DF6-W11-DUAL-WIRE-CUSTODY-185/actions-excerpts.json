@@ -1,0 +1,19 @@
+{
+  "originals": [
+    [
+      "2026-12-21T22:44:18.3678758Z test_dual_requires_exact_unsent_revision_no_extra_fields (test_local_custody_dual_wire_185.DualWireTests.test_dual_requires_exact_unsent_revision_no_extra_fields) ... ok",
+      "2026-12-21T22:44:19.2566638Z test_complete_stdout_with_actual_nonzero_process_stays_unknown (test_local_custody_seal.CaptureTests.test_complete_stdout_with_actual_nonzero_process_stays_unknown) ... ok",
+      "2026-12-21T22:44:19.2584556Z Ran 25 tests in 0.892s",
+      "2026-12-21T22:44:20.6112129Z DF185_SCOPE SYNTHETIC_EXACT_WIRE_ONLY",
+      "2026-12-21T22:44:20.6115484Z DF185_REAL_DUAL_REOPEN_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN"
+    ],
+    [
+      "2026-12-21T22:44:13.9179774Z test_dual_requires_exact_unsent_revision_no_extra_fields (test_local_custody_dual_wire_185.DualWireTests.test_dual_requires_exact_unsent_revision_no_extra_fields) ... ok",
+      "2026-12-21T22:44:14.9328161Z test_complete_stdout_with_actual_nonzero_process_stays_unknown (test_local_custody_seal.CaptureTests.test_complete_stdout_with_actual_nonzero_process_stays_unknown) ... ok",
+      "2026-12-21T22:44:14.9345666Z Ran 25 tests in 1.025s",
+      "2026-12-21T22:44:15.0148610Z DF185_SCOPE SYNTHETIC_EXACT_WIRE_ONLY",
+      "2026-12-21T22:44:15.0152529Z DF185_REAL_DUAL_REOPEN_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN"
+    ]
+  ],
+  "prior_host_constraint": "177 was not replayed, no original frames imported; historical UNKNOWN unchanged."
+}
