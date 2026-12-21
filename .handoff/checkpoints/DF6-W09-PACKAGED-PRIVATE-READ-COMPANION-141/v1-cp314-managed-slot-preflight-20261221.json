@@ -1,0 +1,63 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "scope": "Offline preflight only, unpublished 0.92.0 candidate. No product activation, editor trial or release.",
+  "basis": "798e3bb9cd631eef00ba151a61dbbdffaa92ed0e",
+  "branch": "work/v1-cp314-managed-slot-preflight-once",
+  "source": "0bb82bf41ae7f321cf1dafd4c77fdd528ba907d4",
+  "tree": "3c63267adc5e267aa2f084db276524e1f7fd33f1",
+  "parent": "648503028c4771a10bf71fb520ead66ae5a0346f",
+  "abi_source": "d7b6961da475f211ad269168eeca416e8c210ef1",
+  "sha256": {
+    ".github/workflows/managed-slot-once.yml": "e09465adbb9a9d3fb52041cc96b2a5f1e1948224c0c1fe9cbb169a95b3ea7507",
+    "tools/check_managed_slot.ps1": "ca5b53a1e2326e0e87f88b53b9a4d20efd8b1111f0759f7b68c7e641718d9941",
+    "tools/managed_slot.ps1": "c233b4de5e8c616d28a4f82964ee1fce7eda753ef787e8be1f0915b3ebc7efec",
+    "tools/sdk-runtime.inventory.json": "0aadb4d8ef51843682d54ff46ac7cc949626b6329d4790209b932c0743421c1c",
+    "tools/windows-cp314-wheels.lock": "3bae1c0c4cc44c00bc2d3fe94e5c2ac3eeff3e703827683f616d1aff0d6ae92d",
+    "tools/sdk_fetch_builder.py": "7108f007bde026347f721285b3179a484f5255fcb0338be4fe5cbf0d21ca51f4"
+  },
+  "earlier": {
+    "run": 50698942160,
+    "job": 156443105085,
+    "result": "FAIL",
+    "evidence": [
+      "2026-12-21T00:09:41.1517367Z DF_SLOT_RUNTIME_37_OK",
+      "2026-12-21T00:09:43.2798245Z DF_SLOT_SDK_1177_OK",
+      "2026-12-21T00:09:44.1290574Z DF_SLOT_MISSING_COMPANION_HOLD_73",
+      "2026-12-21T00:09:44.6478333Z DF_SLOT_CHANGED_EXTRA_AND_ACL_REFUSED",
+      "2026-12-21T00:09:45.3791350Z DF_SLOT_DIRECT_HOLD_73",
+      "2026-12-21T00:09:45.4911693Z DF_SLOT_CLEANUP_OK",
+      "2026-12-21T00:09:45.4912434Z DF_SLOT_OFFLINE_PREFLIGHT_ONLY_OK",
+      "2026-12-21T00:09:45.5213742Z ##[error]Process completed with exit code 1."
+    ],
+    "change": "Expected child refusal is now collected with Process.ExitCode and exact stdout/stderr checks. Workflow requires the ordered marker vector and parent success. Gate unchanged. Original exit cause not independently isolated."
+  },
+  "run": 50699066133,
+  "job": 156443493688,
+  "attempt": 1,
+  "execution_status": "PASS_SYNTHETIC_WINDOWS_OFFLINE_PREFLIGHT_ONLY",
+  "evidence": [
+    "2026-12-21T00:10:53.4237024Z DF_SLOT_RUNTIME_37_OK",
+    "2026-12-21T00:10:53.4237570Z DF_SLOT_SDK_1177_OK",
+    "2026-12-21T00:10:53.4237896Z DF_SLOT_MISSING_COMPANION_HOLD_73",
+    "2026-12-21T00:10:53.4238279Z DF_SLOT_CHANGED_EXTRA_AND_ACL_REFUSED",
+    "2026-12-21T00:10:53.4238834Z DF_SLOT_DIRECT_HOLD_73",
+    "2026-12-21T00:10:53.4239193Z DF_SLOT_CLEANUP_OK",
+    "2026-12-21T00:10:53.4241125Z DF_SLOT_OFFLINE_PREFLIGHT_ONLY_OK",
+    "2026-12-21T00:10:53.4265705Z DF_SLOT_PARENT_VERIFIED_OK"
+  ],
+  "coverage": [
+    "External fixed pins for CPython embed and separate SDK archive before extraction. 37 and 1177 leaves compared with held ZIP snapshots. Protected root and inherited owner/access policy read back in disposable admin fixture.",
+    "Mutated python.exe, extra .pth and protected leaf ACL refused. Missing assets and invalid runtime both returned exact direct preflight refusal 73. No staged CP314 runtime executed. The existing pinned CP311 build helper rebuilt the standalone SDK."
+  ],
+  "limits": [
+    "Admin-side snapshot only. No ordinary-account ACL effectiveness, protected ancestors, hardlink/stream audit or held launch lifetime proven. The SDK standalone tree is not the new companion.",
+    "No authentic candidate ZIP pair available in this checkout or these runs. Whole companion acceptance, installer/installed tree binding, first trusted verifier delivery, VS Code selection, client receipt, native owner consent and Stop remain unverified for the combined candidate."
+  ],
+  "next": {
+    "status": "HOLD_MISSING_EXACT_INPUTS",
+    "source": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-clean-editor-delivery-hold-20261221.md",
+    "resume": "Use exact unpublished assets 82b22090... and companion e8e1249c... plus complete inventory 9b47e706... from independent custody. Verify actual inventory and map SDK leaves. Exercise complete snapshot under ordinary account with trusted ancestors and protected launcher. No automatic activation. Do not rerun standalone passes."
+  },
+  "independent_review": "UNVERIFIED",
+  "formal_acceptance_delta": 0
+}

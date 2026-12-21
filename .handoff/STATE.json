@@ -3673,5 +3673,18 @@
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
     "archive_status": "VERIFY_AT_CONSUMPTION"
+  },
+  "latest_w09_managed_slot_preflight": {
+    "checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-managed-slot-preflight-20261221.json",
+    "sha256": "b323160ff2e394aeae874093bce8836a43d4783d1f0812c4c4418c9474467cdc",
+    "execution_status": "PASS_SYNTHETIC_WINDOWS_OFFLINE_PREFLIGHT_ONLY",
+    "source": "0bb82bf41ae7f321cf1dafd4c77fdd528ba907d4",
+    "run": 50699066133,
+    "next": {
+      "status": "HOLD_MISSING_EXACT_INPUTS",
+      "source": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-clean-editor-delivery-hold-20261221.md",
+      "resume": "Use exact unpublished assets 82b22090... and companion e8e1249c... plus complete inventory 9b47e706... from independent custody. Verify actual inventory and map SDK leaves. Exercise complete snapshot under ordinary account with trusted ancestors and protected launcher. No automatic activation. Do not rerun standalone passes."
+    },
+    "formal_acceptance_delta": 0
   }
 }
