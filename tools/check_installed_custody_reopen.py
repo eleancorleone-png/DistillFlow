@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_installed_local_result_registration_140 as reg
@@ -32,8 +33,9 @@ def run(a):
                                        "--workspace",install,cwd=a.scratch),0)
     reg.need(checked["status"] == "INSTALLED_TREE_MATCH", "PACKAGE")
     target = (install / a.package_label).resolve()
-    reg.need(json.loads((target / "SOURCE-PROVENANCE.json").read_bytes())["candidate_commit"]
-             == a.candidate_commit, "SOURCE")
+    provenance = json.loads((target / "SOURCE-PROVENANCE.json").read_bytes())
+    reg.need(provenance["candidate_commit"] == a.candidate_commit
+             and provenance["candidate_tree"] == "9a5aba5a5c67e57b2ba47685e4b7cd0ccdd1fd0d", "SOURCE")
     launcher = target / "preview" / "launch.py"
     reg.mark("FIXTURE")
     sid = reg.current_windows_sid(a.scratch)
@@ -97,9 +99,36 @@ def run(a):
     reg.need(check(record(0),change={"binding":stale}) == ("UNKNOWN",0), "STALE_BINDING")
     reg.need(check(record(0),returned_version="wrong") == ("UNKNOWN",1), "WRONG_VERSION")
     reg.need(check(record(23)) == ("UNKNOWN",1), "NONZERO_TERMINAL")
+    reg.mark("PACKAGED_FRESH_READER", "REVISION")
+    raw = record(0)
+    external_pin = {key: value for key, value in reserve.items() if key != "expected_body_sha256"}
+    external_pin.update(key="synthetic/ci-example", version=version, version_sha256=reg.sha(version.encode()),
+                        size=len(raw), sha256=reg.sha(raw))
+    child_code = """import json,sys
+from pathlib import Path
+root=Path(sys.argv[1]).resolve(strict=True)
+sys.path.insert(0,str(root))
+import distillflow.local_custody_reopen as app
+if not Path(app.__file__).resolve(strict=True).is_relative_to(root):
+    raise RuntimeError("INSTALLED_READER_ONLY")
+x=json.loads(sys.stdin.buffer.read(65536))
+x['raw']=bytes.fromhex(x['raw'])
+print(app.verify_retained_version(**x))
+"""
+    fixed = dict(pin=external_pin, reserve=reserve, version=version, raw=raw.hex())
+    for case, expected in ((fixed,b"LOCAL_RETAINED_VERSION_MATCH"),
+                           (fixed|{"version":"unrelated-version"},b"UNKNOWN"),
+                           (fixed|{"raw":(b"?"+raw[1:]).hex()},b"UNKNOWN")):
+        seen=subprocess.run([sys.executable,"-I","-B","-S","-c",child_code,str(target)],cwd=a.scratch,
+                            input=encoded(case),capture_output=True,timeout=12)
+        reg.need(seen.returncode==0 and not seen.stderr and seen.stdout.strip()==expected,
+                 "FRESH_READER_RESULT")
+    final = reg.exact_proc(reg.launch(a.installer,"verify-installed",a.bundle,"--sha256",a.sha256,
+                                 "--workspace",install,cwd=a.scratch),0)
+    reg.need(final["status"]=="INSTALLED_TREE_MATCH","TREE_AFTER")
     reg.need(reg.capture(project_dir) == before, "NO_PROJECT_WRITE")
-    return dict(status="PASS_NATIVE_CUSTODY_REOPEN_FIXTURE_ONLY",ordinary=True,
-                installed_guard=True, actual_editor_capture=False, live_s3=False,
+    return dict(status="PASS_WINDOWS_ORDINARY_INSTALLED_FRESH_READER_SYNTHETIC",ordinary=True,
+                installed_guard=True, fresh_installed_reader=True, actual_editor_capture=False, live_s3=False,
                 formal_acceptance=False)
 
 

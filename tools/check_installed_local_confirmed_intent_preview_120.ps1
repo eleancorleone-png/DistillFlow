@@ -18,7 +18,7 @@ if ($Registration140 -and (!$hostMode -or !$mcpMode -or $kitMode -or $HostConfig
 if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode -and !$Registration140) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($CustodyReopen) { 'refs/heads/work/w09-w11-private-custody-reopen' } elseif ($Companion141) { 'refs/heads/work/w09-packaged-private-read-companion-141' } elseif ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$targetRef = if ($CustodyReopen) { 'refs/heads/work/w09-w11-windows-ordinary-installed-reader-147' } elseif ($Companion141) { 'refs/heads/work/w09-packaged-private-read-companion-141' } elseif ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -271,8 +271,8 @@ try {
     if ($proc.ExitCode -ne 0 -or $err -or !$out -or $out.Length -gt 4096) { throw 'DF120_ORDINARY_EXIT' }
     $row=ConvertFrom-Json -InputObject $out -AsHashtable
     if ($CustodyReopen) {
-        if ($row.Count -ne 6 -or $row.status -cne 'PASS_NATIVE_CUSTODY_REOPEN_FIXTURE_ONLY' -or
-            $row.ordinary -ne $true -or $row.installed_guard -ne $true -or $row.actual_editor_capture -ne $false -or
+        if ($row.Count -ne 7 -or $row.status -cne 'PASS_WINDOWS_ORDINARY_INSTALLED_FRESH_READER_SYNTHETIC' -or
+            $row.ordinary -ne $true -or $row.installed_guard -ne $true -or $row.fresh_installed_reader -ne $true -or $row.actual_editor_capture -ne $false -or
             $row.live_s3 -ne $false -or $row.formal_acceptance -ne $false) { throw 'DF120_CUSTODY_RESULT' }
     } elseif ($Companion141) {
         if ($row.Count -ne 5 -or $row.status -cne 'PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION' -or
