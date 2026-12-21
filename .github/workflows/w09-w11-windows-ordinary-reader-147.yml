@@ -1,8 +1,8 @@
-name: W09 W11 Windows ordinary installed fresh reader
+name: W09 W11 Windows installed reader receipt fix
 on:
   push:
-    branches: [work/w09-w11-windows-ordinary-installed-reader-147]
-    paths: [.github/workflows/w09-w11-windows-ordinary-reader-147.yml, tools/check_installed_custody_reopen.py, tools/check_installed_local_confirmed_intent_preview_120.ps1]
+    branches: [work/w09-w11-windows-ordinary-installed-reader-receipt-148]
+    paths: [.github/workflows/w09-w11-windows-ordinary-reader-147.yml, tools/check_installed_custody_reopen.py, tools/check_installed_local_confirmed_intent_preview_120.ps1, tools/check_installed_local_result_registration_140.py]
 permissions:
   contents: read
 jobs:
@@ -38,6 +38,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'UNEXPECTED_PRODUCT_CHANGE' }
           $archive = Join-Path $env:RUNNER_TEMP ('custody-reopen-' + [Guid]::NewGuid().ToString('N') + '.zip')
           $py = (Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+          @'
+          import ast
+          from pathlib import Path
+          root=Path("tools")
+          registry=ast.parse((root/"check_installed_local_result_registration_140.py").read_text(encoding="utf-8"))
+          decl=next(x.value for x in registry.body if isinstance(x,ast.Assign)
+                    and any(isinstance(t,ast.Name) and t.id=="_PHASES" for t in x.targets))
+          phases=set(decl.args[0].func.value.value.split())
+          witness=ast.parse((root/"check_installed_custody_reopen.py").read_text(encoding="utf-8"))
+          calls=[x for x in ast.walk(witness) if isinstance(x,ast.Call)
+                 and isinstance(x.func,ast.Attribute) and isinstance(x.func.value,ast.Name)
+                 and x.func.value.id=="reg" and x.func.attr=="mark"]
+          if not calls or any(not x.args or not isinstance(x.args[0],ast.Constant)
+                              or not isinstance(x.args[0].value,str) for x in calls):
+              raise RuntimeError("DF148_PHASE_LABEL_NOT_LITERAL")
+          labels={x.args[0].value for x in calls}
+          if "PACKAGED_FRESH_READER" not in labels or not labels <= phases:
+              raise RuntimeError("DF148_PHASE_CONTRACT")
+          print("DF148_STATIC_PHASE_CONTRACT_OK")
+          '@ | & $py -I -B -S -
+          if ($LASTEXITCODE -ne 0) { throw 'DF148_PHASE_CONTRACT' }
           try {
             & $py -B -S tools/build_personal_cloud_bundle.py --registration-candidate --candidate-commit $env:DF_SOURCE --output $archive
             if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:DF_ARCHIVE) { throw 'CANDIDATE_PIN' }
