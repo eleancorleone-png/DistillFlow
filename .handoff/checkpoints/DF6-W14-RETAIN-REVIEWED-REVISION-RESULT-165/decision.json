@@ -1,0 +1,61 @@
+{
+  "archive_base": "739f7cd4c6464ed57ff697b33f9c8b95d309c8bd",
+  "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+  "receipt": ".handoff/checkpoints/DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165/integration-receipt.json",
+  "work_branch": "work/w14-retain-reviewed-revision-result-165",
+  "work_head": "18fbd014da03462ac90aff3066825eeb1208245f",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "165 proves exact separate retained revision logic only with substituted native boundaries; 166 uses actual installed Windows product and exact dual layout with no legacy broadening or actual user claims."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-DUAL-RETAINED-RESULTS-166",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify actual ordinary Windows installed ability to retain independent original and reviewed-revision results in the same synthetic project",
+      "value": "Prove an entire no-overwrite personal offline review/revise/keep/reopen chain on its real target",
+      "cost": "One fixed hosted native run using current already proven isolated launcher and ordinary account",
+      "validation": "One new explicit confirmed revision-result leaf with old bytes preserved and metadata after input move, negative and cleanup evidence",
+      "resume": "Build and consume the exact 165 native installation with reviewed dual-result fixture",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-DUAL-RETAINED-RESULTS-166",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "e0404ae6e55c852c856cb4b5d3e8477d36d246b30d0e08dbe742948b3952be29",
+        "review_sha256": "74fd3781b7a00ca972ef8fd4723ed3e2b2afb3295ccc7c340aeb824aca060063"
+      }
+    }
+  ]
+}

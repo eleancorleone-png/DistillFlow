@@ -1,0 +1,21 @@
+{
+  "candidate": "18fbd014da03462ac90aff3066825eeb1208245f",
+  "run_id": 50899244263,
+  "attempt": 1,
+  "job_id": 157115140717,
+  "new_tests": 8,
+  "related": 44,
+  "total": 52,
+  "scope": "PORTABLE_REAL_REVISED_RESULT_PROTOCOL_WITH_NATIVE_BOUNDARIES_SUBSTITUTED",
+  "native_installed_windows": "NOT_RUN",
+  "release": false,
+  "markers": [
+    "2026-12-21T21:07:24.0625104Z Ran 8 tests in 0.292s",
+    "2026-12-21T21:07:24.3812372Z Ran 9 tests in 0.100s",
+    "2026-12-21T21:07:24.6586892Z Ran 7 tests in 0.063s",
+    "2026-12-21T21:07:24.9019804Z Ran 7 tests in 0.026s",
+    "2026-12-21T21:07:25.1628213Z Ran 21 tests in 0.043s",
+    "2026-12-21T21:07:25.1780517Z DF165_SCOPE=PORTABLE_REAL_REVISED_RESULT_PROTOCOL_WITH_NATIVE_BOUNDARIES_SUBSTITUTED",
+    "2026-12-21T21:07:25.1781087Z DF165_NATIVE_INSTALLED_WINDOWS=NOT_RUN"
+  ]
+}
