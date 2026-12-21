@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,15 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
-    "status": "HOLD_NO_VERIFIED_ELIGIBLE_CODEX_HOST",
-    "receipt": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
-    "receipt_sha256": "213d0bc1a05e527664834e8c10b70a60414acd163df90cd1ebcb578d669f0362",
-    "checkpoint_sha256": "3b93ed216e0a4904d711e3ab2d0f6774090f4b54c12a7c5637aab394403c52f0",
-    "candidate_commit": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
-    "candidate_branch": "work/w09-model-origin-host-admission-179",
-    "formal_acceptance_delta": 0
+    "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+    "status": "PASS_PORTABLE_LOCAL_ACK_ONLY",
+    "receipt": "checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/README.md",
+    "receipt_sha256": "7ab700361b111d5ad019356bfda601a468f0b32e8db54fcaca9777f018a6a80d",
+    "checkpoint_sha256": "15c423f4e3d611488c5a53f21b0029e033361746b0828fd2779fac0418117eea",
+    "candidate_commit": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "candidate_branch": "work/w14-opt-in-post-keep-reopen-bindings-180",
+    "formal_acceptance_delta": 0,
+    "run_id": 50913008374
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -920,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T06:17:13+08:00",
+    "as_of": "2026-12-22T06:22:25+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -934,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/integration-receipt.json",
-      "result": "HOLD_NO_VERIFIED_ELIGIBLE_CODEX_HOST",
-      "next_task": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+      "receipt": "checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/integration-receipt.json",
+      "result": "PASS_PORTABLE_LOCAL_ACK_ONLY",
+      "next_task": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "b5f9d9be11145746733e6def6c2b392319691610"
+      "source": "6795197e827b17b656f33b84e7f211e1e77af079"
     }
   },
   "previous_current_task_r38": {
@@ -3565,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
-    "goal": "Eliminate three separate pin transcriptions by optionally grouping existing pins in the terminal guarded successful result acknowledgment.",
+    "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+    "goal": "Verify through an installed ordinary Windows candidate that the one receipt supplies a fresh-process read-only reopen.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reduces actual reopen friction found in 178 without weakening selection, privacy or the 172 read path.",
-    "cost": "Existing GitHub hosted Windows/Linux synthetic CI; no editor, model, API or original PC.",
-    "validation": "Both human confirmations unchanged; verify combined ack, existing reopen, generic stale/wrong-pins refusal, mismatch and unknown behavior; default output unchanged.",
+    "value": "Turns portable evidence into one product-side native occurrence for the offline user.",
+    "cost": "Existing hosted Windows/Linux runners only, no new resources.",
+    "validation": "Exact 180 source and verified package; independently pinned installer; ordinary Windows, both existing consents, grouped three pins feed fresh real installed read, same originals, read-only, native cleanup; no editor/model or cloud custody.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3623,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "b5f9d9be11145746733e6def6c2b392319691610",
-    "decision": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/decision.json",
-    "updated_at": "2026-12-22T06:17:13+08:00",
+    "ref": "6795197e827b17b656f33b84e7f211e1e77af079",
+    "decision": ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/decision.json",
+    "updated_at": "2026-12-22T06:22:25+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/decision.json": "8cc76a4b9b4d2d655ef501e923bd1fae3c166d6672abefdfaf76d2d2a8f6c918",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/actions-excerpts.json": "974e5ef3b206e971c9e0c964f825cc44e70e8d229aee7c4030fabc09d38cea75",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/self-evaluation.md": "f4793ff07f1cd6a2553b52afb2ac678d44918c59cd9196ad8ba4e44034158f54",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/independent-work-evaluation.md": "5b4dcecfde20602653653b6b3a26e9299b8155285dd4d0e9280c3e5004ead64a",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-draft.md": "a8c8ab5ebb82b9d6e7e41b1a87bbbbad89a7e4f3f9fbddbd45f243a09d19a870",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-prompt-review.md": "95a782dc935deab16a3cc08c334fe390f760344a7d124506e5901879bf0fa4d5",
-      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md": "b5eac668e88d5989009a39eaab405044c038bb0f384d2586e72c70b07412ce45"
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/decision.json": "cdf6eb32809c74f450a1f860f4fc940e6c283718ba047143baa765fa8bbe1d38",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/actions-excerpts.json": "51a48e8edacdc0bc08f549f51c8fbe18365df6a87e0c22350bb7ee1102ff2ce6",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/self-evaluation.md": "f68f466a054777ef38453deedec1d2bde4d71b17ed76e1d51ca1cb228f522c91",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/independent-work-evaluation.md": "48e69eab3b78b15f061cb65469c59fdf93b071e21abde0c592ef86f00b064f01",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/next-execution-draft.md": "3a62ea803ac2c508e697bda17bfe86107c1b8ff992d6c7272163bafcf10913fc",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/next-prompt-review.md": "b3876a63091fa2fc1f43a3ee68d41cef7a363be2113e67a48295748bfeec2855",
+      ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/next-execution-prompt.md": "9671091f84dbd06b36baf5479e853269babb25661bafc4a47d0c9b419f892bf4"
     },
-    "work_branch": "work/w09-model-origin-host-admission-179",
-    "work_head": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
+    "work_branch": "work/w14-opt-in-post-keep-reopen-bindings-180",
+    "work_head": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3645,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "architecture",
+        "seat": "round151_independent_work",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "architecture",
+        "seat": "round151_independent_work",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Cold proposed only useful bounded local receipt; final chose write-time loss-free grouping, not duplicate read receipt or receipt-based authority."
+      "disagreement": "Package-only comparison does not establish actual installed re-open; use one ordinary hosted Windows native flow, no model or separate historical host probes."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
-    "goal": "Eliminate three separate pin transcriptions by optionally grouping existing pins in the terminal guarded successful result acknowledgment.",
+    "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+    "goal": "Verify through an installed ordinary Windows candidate that the one receipt supplies a fresh-process read-only reopen.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reduces actual reopen friction found in 178 without weakening selection, privacy or the 172 read path.",
-    "cost": "Existing GitHub hosted Windows/Linux synthetic CI; no editor, model, API or original PC.",
-    "validation": "Both human confirmations unchanged; verify combined ack, existing reopen, generic stale/wrong-pins refusal, mismatch and unknown behavior; default output unchanged.",
+    "value": "Turns portable evidence into one product-side native occurrence for the offline user.",
+    "cost": "Existing hosted Windows/Linux runners only, no new resources.",
+    "validation": "Exact 180 source and verified package; independently pinned installer; ordinary Windows, both existing consents, grouped three pins feed fresh real installed read, same originals, read-only, native cleanup; no editor/model or cloud custody.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
