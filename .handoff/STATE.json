@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,14 +97,14 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
-    "status": "PASS_DOCUMENTATION_ONLY_SCOPED",
-    "receipt": "checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/README.md",
-    "receipt_sha256": "76559ad3c646b9e88b3d0e597fa593c5881a2358f1f07c704734f02a7e23c015",
-    "checkpoint_sha256": "aec3b48be2029d73d52117f4cad5cdd3ff63b19ed936446f2b47f3ca92373509",
-    "candidate_commit": "6d0484bd9d7dfe7849fce1256c3d64c34dff85bd",
-    "candidate_branch": "work/w14-fixed-candidate-offline-continuation-guide-178",
+    "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
+    "status": "HOLD_NO_VERIFIED_ELIGIBLE_CODEX_HOST",
+    "receipt": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/README.md",
+    "receipt_sha256": "213d0bc1a05e527664834e8c10b70a60414acd163df90cd1ebcb578d669f0362",
+    "checkpoint_sha256": "3b93ed216e0a4904d711e3ab2d0f6774090f4b54c12a7c5637aab394403c52f0",
+    "candidate_commit": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
+    "candidate_branch": "work/w09-model-origin-host-admission-179",
     "formal_acceptance_delta": 0
   },
   "authority_record": {
@@ -920,7 +920,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T06:06:31+08:00",
+    "as_of": "2026-12-22T06:17:13+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -934,12 +934,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/integration-receipt.json",
-      "result": "PASS_DOCUMENTATION_ONLY_SCOPED",
-      "next_task": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
-      "next_status": "HOLD",
+      "receipt": "checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/integration-receipt.json",
+      "result": "HOLD_NO_VERIFIED_ELIGIBLE_CODEX_HOST",
+      "next_task": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+      "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "1bbed7825eb251094dc1d5ad3316a1b0bf247500"
+      "source": "b5f9d9be11145746733e6def6c2b392319691610"
     }
   },
   "previous_current_task_r38": {
@@ -3565,15 +3565,23 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
-    "goal": "HOLD",
-    "owner_required": null,
-    "resume": "Reassess documented blockers and current authority",
-    "dependencies": [],
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
+    "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+    "goal": "Eliminate three separate pin transcriptions by optionally grouping existing pins in the terminal guarded successful result acknowledgment.",
+    "owner_required": false,
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
+    "dependencies": [
+      "current_task"
     ],
+    "value": "Reduces actual reopen friction found in 178 without weakening selection, privacy or the 172 read path.",
+    "cost": "Existing GitHub hosted Windows/Linux synthetic CI; no editor, model, API or original PC.",
+    "validation": "Both human confirmations unchanged; verify combined ack, existing reopen, generic stale/wrong-pins refusal, mismatch and unknown behavior; default output unchanged.",
+    "blockers": [],
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md",
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
@@ -3615,20 +3623,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "1bbed7825eb251094dc1d5ad3316a1b0bf247500",
-    "decision": ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/decision.json",
-    "updated_at": "2026-12-22T06:06:31+08:00",
+    "ref": "b5f9d9be11145746733e6def6c2b392319691610",
+    "decision": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/decision.json",
+    "updated_at": "2026-12-22T06:17:13+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/decision.json": "1db705f05691d1c6dbbcb97283c848f6399c4de9b847659b8b80119494122c3e",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/actions-excerpts.json": "a83787db6e1fce01cde37f064c28ee33ce91b68777cc0c955370ccf06d2707f7",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/self-evaluation.md": "0d6958dba452a94fc7a5986af80a2b11fe05ceb4126b00f2d088e0938ee55a3c",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/independent-work-evaluation.md": "626ffbb230f0b2a5a1ccd3b823dcb084485b41c0907080b0f760f111b4b80951",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/next-execution-draft.md": "b8976999e8dbc654ef8484c7aba42d65c41e56f345174927fd68d52ae2718e77",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/next-prompt-review.md": "9ab00134bd1a16d11aa8c3d059fe1225ce6768337835eff056df7a95127ac678",
-      ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/next-execution-prompt.md": "cc1536722a33fffeb0c9a91b3fbcaae79b514e5fec40978edd501c3e30e3b487"
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/decision.json": "8cc76a4b9b4d2d655ef501e923bd1fae3c166d6672abefdfaf76d2d2a8f6c918",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/actions-excerpts.json": "974e5ef3b206e971c9e0c964f825cc44e70e8d229aee7c4030fabc09d38cea75",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/self-evaluation.md": "f4793ff07f1cd6a2553b52afb2ac678d44918c59cd9196ad8ba4e44034158f54",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/independent-work-evaluation.md": "5b4dcecfde20602653653b6b3a26e9299b8155285dd4d0e9280c3e5004ead64a",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-draft.md": "a8c8ab5ebb82b9d6e7e41b1a87bbbbad89a7e4f3f9fbddbd45f243a09d19a870",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-prompt-review.md": "95a782dc935deab16a3cc08c334fe390f760344a7d124506e5901879bf0fa4d5",
+      ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md": "b5eac668e88d5989009a39eaab405044c038bb0f384d2586e72c70b07412ce45"
     },
-    "work_branch": "work/w14-fixed-candidate-offline-continuation-guide-178",
-    "work_head": "6d0484bd9d7dfe7849fce1256c3d64c34dff85bd",
+    "work_branch": "work/w09-model-origin-host-admission-179",
+    "work_head": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3637,35 +3645,43 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round151_independent_work",
+        "seat": "round150_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round151_independent_work",
+        "seat": "round150_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "No disagreement on documentation. A new local probe is not a substitute for model initiation or custody."
+      "disagreement": "Cold proposed only useful bounded local receipt; final chose write-time loss-free grouping, not duplicate read receipt or receipt-based authority."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
-    "goal": "HOLD",
-    "owner_required": null,
-    "resume": "Reassess documented blockers and current authority",
-    "dependencies": [],
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
+    "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+    "goal": "Eliminate three separate pin transcriptions by optionally grouping existing pins in the terminal guarded successful result acknowledgment.",
+    "owner_required": false,
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
+    "dependencies": [
+      "current_task"
     ],
+    "value": "Reduces actual reopen friction found in 178 without weakening selection, privacy or the 172 read path.",
+    "cost": "Existing GitHub hosted Windows/Linux synthetic CI; no editor, model, API or original PC.",
+    "validation": "Both human confirmations unchanged; verify combined ack, existing reopen, generic stale/wrong-pins refusal, mismatch and unknown behavior; default output unchanged.",
+    "blockers": [],
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/next-execution-prompt.md",
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
