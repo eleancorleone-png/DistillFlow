@@ -1,0 +1,3 @@
+# DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153
+
+[Original first attempt](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50891001599/job/157086942320) at 9106f646a6271e2504240ffbb72fa2f7357985b7 passed on Ubuntu PowerShell 7.6.10 with `DF153_PORTABLE_RECEIPT_AND_SUPERVISOR_INTEGRATION_OK`. Real shared per-resource code and supervisor-script blocks (portable doubles) distinguish verified, not applicable and HOLD; invalid/unknown/duplicate reports stay HOLD, throwing or unconfirmed handles do not skip later cleanup, and failure text is not retained. Original opaque 152 cleanup result remains HOLD. No native Windows retry, real resource removal, release or formal acceptance.

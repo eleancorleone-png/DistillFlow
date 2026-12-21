@@ -1,0 +1,7 @@
+# DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154
+
+Starting at 9106f646a6271e2504240ffbb72fa2f7357985b7, confirm the actual offline installer delivery entry and use tools/bundle_installer.py verify-installed SOURCE --sha256 DIGEST --workspace WORKSPACE. If fixed distribution evidence is missing, describe only the observed installer entrance, not a released product.
+
+Change the CLI adapter only. On HOLD add one fixed machine-readable next_action to existing one-line stderr JSON, keeping status, reason and exit 2; unknown cases get conservative fixed guidance. Preserve success stdout/exit 0, older reasons, other verbs, independent approved archive pin and actual security checks. Do not derive approval from the untrusted package, interpolate private paths or underlying errors, or recommend blindly reinstalling, initializing, deleting or overwriting anything. Keep all checks read-only.
+
+On a hosted Ubuntu ordinary non-root synthetic run, use the actual fresh source-isolated installer CLI to verify a positive fixed installation, wrong digest, modified installed member and missing workspace marker; ensure paths and raw exception strings do not leak and tests expect original observed reasons, not new classifications. Confirm no writes. A reusable previously proven Windows ordinary setup may add coverage if it requires no native 152 replay. Keep Linux evidence distinct; archive first-attempt raw outcomes. No original computer, real projects/model, charged APIs, publishing or formal qualification.

@@ -1,0 +1,61 @@
+{
+  "archive_base": "287210a131413e0e8bbd0f3ab087dfc523c39ca8",
+  "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+  "receipt": ".handoff/checkpoints/DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153/integration-receipt.json",
+  "work_branch": "work/w09-windows-cleanup-receipt-153",
+  "work_head": "9106f646a6271e2504240ffbb72fa2f7357985b7",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "acceptance_design",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "acceptance_design",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "153 verifies why cleanup can be diagnosed in future, not what failed in 152. Next work goes to the offline user CLI, not native retesting."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Make failed installed-product verification actionable without changing trust",
+      "value": "Users and agents can distinguish safe recovery actions without repeated install or raw paths",
+      "cost": "One small CLI response adapter using existing reason codes and packaged synthetic CLI test",
+      "validation": "Actual offline installer positive and bounded failures from a hosted ordinary non-root account",
+      "resume": "Build and run the reviewed offline installer CLI guidance test",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "1fe7ab93a78d2473b4aa2ffb6860015504a00d9a25552873eabde4b152845411",
+        "review_sha256": "eee379721661a5069cd2ff0f052a7067eb427701470a32a73c4924062422b33b"
+      }
+    }
+  ]
+}

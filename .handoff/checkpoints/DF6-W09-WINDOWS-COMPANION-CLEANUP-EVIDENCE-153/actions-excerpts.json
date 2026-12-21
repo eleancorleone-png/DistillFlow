@@ -1,0 +1,16 @@
+{
+  "run_id": 50891001599,
+  "attempt": 1,
+  "job_id": 157086942320,
+  "candidate": "9106f646a6271e2504240ffbb72fa2f7357985b7",
+  "runner": "ubuntu-24.04",
+  "pwsh": "7.6.10",
+  "marker": "DF153_PORTABLE_RECEIPT_AND_SUPERVISOR_INTEGRATION_OK",
+  "native_windows_cleanup": "NOT_RUN",
+  "prior_152_cleanup": "HOLD_UNCHANGED",
+  "data": "synthetic_only",
+  "lines": [
+    "DF153_PWSH_VERSION=7.6.10",
+    "DF153_PORTABLE_RECEIPT_AND_SUPERVISOR_INTEGRATION_OK"
+  ]
+}
