@@ -1,0 +1,5 @@
+# DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145
+
+Extract existing retained-envelope checks into a pure no-I/O verify_retained_version helper. Validate already-supplied version and bytes against an externally supplied fixed pin and reserve; reuse it in the existing Windows guarded reopen while preserving both current observations, one exact retrieval, and fail-closed no replay. No new CLI or authorization route.
+
+In hosted Windows and Linux, complete a synthetic producer, wait for exit, and invoke a fresh reader. Give it the fixed pin/reserve independently of the candidate version/bytes. Require exact success; missing or wrong version, amended/truncated bytes and wrong occurrence must remain UNKNOWN without regenerating the expected pin. Keep the live-folder guard negatives. Archive exact commits, runs and scope. No VS Code replay, S3, models, charges, real data, original PC, publishing or formal acceptance. A pass is component-level validation, not live binding, writer identity or independent custody.

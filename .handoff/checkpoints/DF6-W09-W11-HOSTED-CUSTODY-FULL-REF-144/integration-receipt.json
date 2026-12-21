@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+  "status": "PASS_HOSTED_WINDOWS_SYNTHETIC_LOCAL_EXACT_REOPEN",
+  "candidate": "404a90de795aceb62b3d7623eb631578863ad598",
+  "work_branch": "work/w09-editor-custody-full-ref-once",
+  "run_id": 50883569068,
+  "job_id": 157061205621,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "raw_job": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50883569068/job/157061205621",
+    "actual_host": "VS Code 1.151.1",
+    "natural_job_zero": true,
+    "exact_local_version_reopen": true,
+    "wrong_binding_refused": true,
+    "cleanup": "PASS",
+    "independent_custody": "UNPROVEN",
+    "navigation_repair_launch_proof": false
+  }
+}

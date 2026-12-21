@@ -1,0 +1,61 @@
+{
+  "archive_base": "e96987e642112300df901945519d699da5bd1c40",
+  "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/integration-receipt.json",
+  "work_branch": "work/w09-editor-custody-full-ref-once",
+  "work_head": "404a90de795aceb62b3d7623eb631578863ad598",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round144_work_evaluation",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round144_work_evaluation",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "custody_resume_review",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "custody_resume_review",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both accept bounded hosted local success. Prompt is narrowed to a pure verifier and actual fresh-process consumer, no new file path/CLI or custodial claim."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
+      "value": "Reusable after producer exit without widening authority or repeating editor",
+      "cost": "Small source change and existing dual-platform synthetic CI",
+      "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
+      "resume": "Continue fixed source 8af1e61184c192417a3771361bca59c8855c52f0 using existing Windows/Linux custody Actions profile",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "custody_resume_review",
+        "prompt_sha256": "b1a3c7b3563008ab56197e7a7ce7e15f903172b7bbb44b3a157ae9c1cb220a63",
+        "review_sha256": "ea3507de87500538550c692946c6b57083a56f9e84bbee419fe17847865c2586"
+      }
+    }
+  ]
+}
