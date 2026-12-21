@@ -24,8 +24,24 @@ function Set-FixtureOwner([string]$path) {
     Set-Acl -LiteralPath $path -AclObject $a
 }
 function Check-Entry {
-    $out=@(& (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -File $gate -Slot $root 2>$null)
-    Require-Slot ($LASTEXITCODE -eq 73 -and $out.Count -eq 1 -and $out[0] -ceq 'DF_SLOT_INCOMPLETE_OR_UNTRUSTED')
+    # The gate must fail closed. Keep its expected 73 local to this child.
+    $start=[Diagnostics.ProcessStartInfo]::new()
+    $start.FileName=Join-Path $PSHOME 'pwsh.exe'
+    $start.UseShellExecute=$false
+    $start.RedirectStandardOutput=$true
+    $start.RedirectStandardError=$true
+    foreach ($arg in @('-NoProfile','-NonInteractive','-File',$gate,'-Slot',$root)) {
+        $start.ArgumentList.Add($arg)
+    }
+    $proc=[Diagnostics.Process]::Start($start)
+    try {
+        $stdout=$proc.StandardOutput.ReadToEndAsync()
+        $stderr=$proc.StandardError.ReadToEndAsync()
+        if (!$proc.WaitForExit(30000)) { $proc.Kill($true); throw 'gate timeout' }
+        Require-Slot ($stdout.Wait(5000) -and $stderr.Wait(5000) -and
+            $proc.ExitCode -eq 73 -and $stderr.Result.Length -eq 0 -and
+            $stdout.Result -cmatch '\ADF_SLOT_INCOMPLETE_OR_UNTRUSTED\r?\n\z')
+    } finally { $proc.Dispose() }
 }
 try {
     . $gate -Slot $root

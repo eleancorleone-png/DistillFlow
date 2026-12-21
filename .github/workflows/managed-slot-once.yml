@@ -5,7 +5,7 @@ on:
 permissions: {}
 jobs:
   snapshot:
-    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.before == 'd7b6961da475f211ad269168eeca416e8c210ef1' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.before == '648503028c4771a10bf71fb520ead66ae5a0346f' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
@@ -19,9 +19,9 @@ jobs:
           git init -q .
           git -c credential.helper= fetch --quiet --no-tags https://github.com/eleancorleone-png/DistillFlow "$GITHUB_SHA" 2>/dev/null
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD 2>/dev/null
-          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA d7b6961da475f211ad269168eeca416e8c210ef1"
-          test "$(git rev-parse HEAD^1^{tree})" = d62cc30acf04cfe05197c4709afaadcad1b3e0c5
-          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/managed-slot-once.yml tools/check_managed_slot.ps1 tools/managed_slot.ps1)"
+          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA 648503028c4771a10bf71fb520ead66ae5a0346f"
+          test "$(git rev-parse HEAD^1^{tree})" = 7fbfdb93b8505e12864b10ead6da334a81b1f929
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/managed-slot-once.yml tools/check_managed_slot.ps1)"
           for f in tools/{check_managed_slot.ps1,managed_slot.ps1,sdk_fetch_builder.py,windows-cp314-wheels.lock,sdk-runtime.inventory.json}; do
             test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
           done
@@ -32,4 +32,11 @@ jobs:
       - name: Check isolated runtime and SDK snapshots and direct refusal
         shell: pwsh
         run: |
-          & ./tools/check_managed_slot.ps1
+          $markers=@(& ./tools/check_managed_slot.ps1)
+          $expected=@('DF_SLOT_RUNTIME_37_OK','DF_SLOT_SDK_1177_OK','DF_SLOT_MISSING_COMPANION_HOLD_73',
+                      'DF_SLOT_CHANGED_EXTRA_AND_ACL_REFUSED','DF_SLOT_DIRECT_HOLD_73','DF_SLOT_CLEANUP_OK',
+                      'DF_SLOT_OFFLINE_PREFLIGHT_ONLY_OK')
+          foreach ($line in $markers) { if ($line -cmatch '\ADF_SLOT_[A-Z0-9_]+\z') { Write-Output $line } }
+          if ($LASTEXITCODE -ne 0 -or $markers.Count -ne $expected.Count -or
+              ($markers -join '|') -cne ($expected -join '|')) { throw 'DF_SLOT_PARENT_HOLD' }
+          Write-Output 'DF_SLOT_PARENT_VERIFIED_OK'
