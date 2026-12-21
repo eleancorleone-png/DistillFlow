@@ -1,0 +1,13 @@
+# AMCIA-E13-R1 — Invariant-guided selective search
+2026-12-22. E12 follow-up, CLCM/EAA/PCS inspiration. Fixed seeded 300 affine targets generated from five primitive operations before constructing expanded library of all length-two compositions. Exact BigInt coefficient equality certifies affine function equality. BFS deduplicates states; same 500 attempted compositions and depth 5 per task, three arms primitive, expanded, expanded with divisibility pruning. For nonzero integer slopes, future slope is current slope times integer, so target slope must be divisible by current slope; safe necessary condition, not sufficient. Actual {"library":23,"results":[{"ok":243,"checks":56275,"expanded":11312},{"ok":155,"checks":98283,"expanded":4311},{"ok":186,"checks":83105,"expanded":3643}]}. Counts include rejected candidates, not modulo overhead or library construction; depth counts macro as one, not matched primitive execution cost. Target generator uses same primitives, not independent real workload. Search checks target when dequeued, budget exhaustion may miss already queued target, same rule all arms. No learned addressing index, actual AEM integration, independent reviewer or model comparison. No product changes or extra spend. Reproduce Node:
+```js
+let seed=131222;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const ops=[[1n,1n],[2n,0n],[3n,0n],[1n,-1n],[-1n,0n]];
+function compose(p,q){return [q[0]*p[0],q[0]*p[1]+q[1]]}
+function key(p){return p.join(",")}
+let targets=[];for(let t=0;t<300;t++){let p=[1n,0n];for(let j=0;j<1+ t%5;j++)p=compose(p,ops[Math.floor(rnd()*5)]);targets.push(p)}
+let lib=ops.slice();for(let a of ops)for(let b of ops)lib.push(compose(a,b));lib=[...new Map(lib.map(p=>[key(p),p])).values()];
+function run(target,lib,prune){let q=[[1n,0n]],seen=new Set(["1,0"]),checks=0,expanded=0;for(let d=0;d<=5;d++){let next=[];for(let p of q){if(key(p)===key(target))return {ok:1,checks,expanded};if(d===5)continue;expanded++;for(let a of lib){if(checks===500)return {ok:0,checks,expanded};checks++;let z=compose(p,a);if(prune&&target[0]%z[0]!==0n)continue;let k=key(z);if(!seen.has(k)){seen.add(k);next.push(z)}}}q=next}return {ok:0,checks,expanded}}
+let results=[ [ops,false],[lib,false],[lib,true] ].map(([l,p])=>targets.reduce((s,t)=>{let r=run(t,l,p);for(let k in r)s[k]+=r[k];return s},{ok:0,checks:0,expanded:0}));
+console.log({library:lib.length,results})
+```
