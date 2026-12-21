@@ -420,7 +420,8 @@ class _ReadOnlyTree:
         return seen
 
 
-def verify_installed(workspace, archive, pin):
+def verify_installed(workspace, archive, pin, *, expected_install_identity=None,
+                     expected_install_label=None):
     fs = _ReadOnlyTree()
     try:
         _check_installed(type(pin) is str and HASH.fullmatch(pin),"VERIFY_INSTALLED_ARCHIVE")
@@ -435,6 +436,12 @@ def verify_installed(workspace, archive, pin):
         require_standard_user()
         record = _installed_receipt(data,pin)
         label = record["workspace_relative_path"]
+        if expected_install_identity is not None or expected_install_label is not None:
+            _check_installed(type(expected_install_identity) is tuple
+                             and len(expected_install_identity) == 2
+                             and all(type(x) is int and x >= 0 for x in expected_install_identity)
+                             and expected_install_identity[1] != 0
+                             and expected_install_label == label, "VERIFY_INSTALLED_ORIGIN")
         bodies[MANIFEST] = json.dumps(record,sort_keys=True).encode("utf-8")
         expected = {}
         directory_count = 0
@@ -450,6 +457,9 @@ def verify_installed(workspace, archive, pin):
 
         def scan(path, parent, plan, previous=None):
             with fs.directory(path,parent) as (view,facts):
+                if expected_install_identity is not None and path == package_root:
+                    _check_installed((facts.st_dev, facts.st_ino) == expected_install_identity,
+                                     "VERIFY_INSTALLED_ORIGIN")
                 out = {"":_file_signature(facts)}
                 _check_installed(previous is None or out[""] == previous[""],
                                  "VERIFY_INSTALLED_OBJECT")
@@ -481,8 +491,9 @@ def verify_installed(workspace, archive, pin):
                 marker = root / MARKER
                 first, pin_marker = fs.read(marker,view,len(MARK_BYTES))
                 _check_installed(first == MARK_BYTES,"VERIFY_INSTALLED_WORKSPACE")
-                inventory = scan(root / label,view,expected)
-                scan(root / label,view,expected,inventory)
+                package_root = root / label
+                inventory = scan(package_root,view,expected)
+                scan(package_root,view,expected,inventory)
                 _check_installed(fs.read(marker,view,len(MARK_BYTES)) == (first,pin_marker),
                                  "VERIFY_INSTALLED_WORKSPACE")
     except _VerifyInstalledHold:
@@ -492,6 +503,44 @@ def verify_installed(workspace, archive, pin):
     return {"status": "INSTALLED_TREE_MATCH", "scope": "PINNED_PACKAGE_TREE_AT_CHECK_TIME",
             "sha256": pin, "workspace_relative_path": label, "file_count": len(bodies),
             "directory_count": directory_count}
+
+def verify_installed_companion_origin(*, approved_workspace, approved_label,
+                                      approved_identity, claimed_root,
+                                      archive, package_sha256):
+    """Point-in-time origin check for a caller with an independently pinned install.
+
+    The approval and filesystem identity come from the trusted caller, never
+    from the claimed root or the package. No CLI, grant, or module is loaded.
+    This is not authorization or an assurance about subsequent use.
+    """
+    try:
+        _check_installed(type(approved_identity) is tuple and len(approved_identity) == 2
+                         and all(type(x) is int and x >= 0 for x in approved_identity)
+                         and approved_identity[1] != 0, "ORIGIN_PIN")
+        workspace, claim = Path(approved_workspace), Path(claimed_root)
+        _check_installed(type(approved_label) is str and 0 < len(approved_label) <= 150
+                         and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._@-]*", approved_label)
+                         and workspace.is_absolute() and claim == workspace / approved_label,
+                         "ORIGIN_PATH")
+        fs = _ReadOnlyTree()
+        with fs.absolute_parent(workspace) as (root, parent):
+            with fs.directory(root, parent) as (view, _):
+                with fs.directory(root / approved_label, view) as (_, facts):
+                    _check_installed((facts.st_dev, facts.st_ino) == approved_identity, "ORIGIN_ID")
+                    checked = verify_installed(root, archive, package_sha256,
+                                               expected_install_identity=approved_identity,
+                                               expected_install_label=approved_label)
+                    _check_installed(checked["status"] == "INSTALLED_TREE_MATCH"
+                                     and checked["workspace_relative_path"] == approved_label,
+                                     "ORIGIN_BUNDLE")
+                    after = fs._stat(root / approved_label, view)
+                    _check_installed(_plain_installed(after, True)
+                                     and _file_signature(after) == _file_signature(facts),
+                                     "ORIGIN_CHANGED")
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+        return "HOLD"
+    return "PINNED_COMPANION_ORIGIN_MATCH"
+
 
 def install(workspace, raw, pin):
     root = consent_workspace(workspace)
