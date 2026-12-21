@@ -2,18 +2,34 @@
 param(
     [Parameter(Mandatory)][string]$PythonExe,
     [Parameter(Mandatory)][string]$PackagePin,
-    [Parameter(Mandatory)][string]$InstallerPin
+    [Parameter(Mandatory)][string]$InstallerPin,
+    [string]$FixedKit156
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
+$kitMode=[bool]$FixedKit156
+$targetRef=if ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+    'refs/heads/work/w09-windows-ordinary-companion-origin-152'
+}
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
     $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
-    $env:GITHUB_REF -cne 'refs/heads/work/w09-windows-ordinary-companion-origin-152') { throw 'DF152_HOST' }
+    $env:GITHUB_REF -cne $targetRef) { throw 'DF152_HOST' }
 $python=Get-Item -LiteralPath $PythonExe
 $repository=(Get-Item -LiteralPath (Split-Path -Parent $PSScriptRoot)).FullName
 $installer=Join-Path $PSScriptRoot 'bundle_installer.py'
 $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
-if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant() -cne $InstallerPin) {
+if ($kitMode) {
+    $driver=Join-Path $PSScriptRoot 'check_windows_fixed_offline_kit_156.py'
+    $kit=Get-Item -LiteralPath $FixedKit156
+    if ($kit.PSIsContainer -or ($kit.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        $kit.Length -ne 1290367 -or
+        (Get-FileHash -LiteralPath $kit.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne
+            '04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2' -or
+        $PackagePin -cne 'c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982' -or
+        $InstallerPin -cne '792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32') {
+        throw 'DF156_FIXED_PINS'
+    }
+} elseif ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant() -cne $InstallerPin) {
     throw 'DF152_INSTALLER_PIN'
 }
 $checkoutAcl=$null
@@ -105,17 +121,23 @@ try {
     Set-PrivateDirectory $scratch 'Modify' $inherit
     Set-PrivateDirectory $local 'Modify' $inherit
 
-    $build=Join-Path $root 'trusted-build'
-    $null=New-Item -Path $build -ItemType Directory
-    Set-PrivateDirectory $build '' $inherit
-    $archive=Join-Path $build 'candidate.zip'
-    & $python.FullName -I -B -S $driver --build $archive
-    if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $PackagePin) {
-        throw 'DF152_PACKAGE_PIN'
+    if ($kitMode) {
+        [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
+        [IO.File]::Copy((Join-Path $PSScriptRoot 'private_job.py'),(Join-Path $inputs 'private_job.py'),$false)
+        [IO.File]::Copy($kit.FullName,(Join-Path $inputs 'kit.zip'),$false)
+    } else {
+        $build=Join-Path $root 'trusted-build'
+        $null=New-Item -Path $build -ItemType Directory
+        Set-PrivateDirectory $build '' $inherit
+        $archive=Join-Path $build 'candidate.zip'
+        & $python.FullName -I -B -S $driver --build $archive
+        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $PackagePin) {
+            throw 'DF152_PACKAGE_PIN'
+        }
+        [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
+        [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
+        [IO.File]::Copy($archive,(Join-Path $inputs 'candidate.zip'),$false)
     }
-    [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
-    [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
-    [IO.File]::Copy($archive,(Join-Path $inputs 'candidate.zip'),$false)
     $checkoutAcl=Get-Acl -LiteralPath $repository
     $checkoutSddl=$checkoutAcl.GetSecurityDescriptorSddlForm($aclSections)
     $aclAttempted=$true
@@ -140,8 +162,13 @@ try {
     $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
     foreach ($name in @('TEMP','TMP','APPDATA','LOCALAPPDATA','USERPROFILE')) { $start.Environment[$name]=$local }
 
-    $launchArgs=@('-I','-B','-S','..\inputs\witness.py','--archive','..\inputs\candidate.zip',
-        '--pin',$PackagePin,'--sid',$account.SID.Value,'--checkout-probe',(Join-Path $repository 'tools\bundle_installer.py'))
+    if ($kitMode) {
+        $launchArgs=@('-I','-B','-S','..\inputs\witness.py','--scratch',$scratch,
+            '--sid',$account.SID.Value,'--checkout-probe',(Join-Path $repository 'tools\bundle_installer.py'))
+    } else {
+        $launchArgs=@('-I','-B','-S','..\inputs\witness.py','--archive','..\inputs\candidate.zip',
+            '--pin',$PackagePin,'--sid',$account.SID.Value,'--checkout-probe',(Join-Path $repository 'tools\bundle_installer.py'))
+    }
     foreach ($arg in $launchArgs) { $start.ArgumentList.Add($arg) }
     if ((($launchArgs | ForEach-Object {$_.Length+3}) | Measure-Object -Sum).Sum + $python.FullName.Length -gt 950) {
         throw 'DF120_SHORT_COMMAND'
@@ -158,21 +185,38 @@ try {
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult().TrimEnd()
 
-    if ($proc.ExitCode -notin @(0,75) -or $err.Length -ne 0 -or $out.Trim() -cnotmatch '\ADF152_CASES \{[^\r\n]+\}\z') {
-        # The child emits only fixed phase tags on intentional failures. Do not dump stderr.
-        $last=($err -split '\r?\n' | Select-Object -Last 1)
-        if ($last -cmatch '\ARuntimeError: ([A-Z_]{1,40})\z') { $reason=$Matches[1] }
-        throw ('DF152_WITNESS_HOLD:' + $reason)
-    }
-    $report=$out.Trim()
-    $cases=$report.Substring('DF152_CASES '.Length) | ConvertFrom-Json -AsHashtable
-    if ($proc.ExitCode -eq 75) {
-        if ($cases['overall'] -cne 'HOLD' -or $cases['native_junction'] -cne 'NOT_RUN' -or
-            !$cases.ContainsKey('native_junction_error')) { throw 'DF152_HOLD_SCHEMA' }
-        $structuredHold=$true
-    } else {
-        if ($cases['overall'] -cne 'PASS' -or $cases['native_junction'] -cne 'HOLD') { throw 'DF152_PASS_SCHEMA' }
+    if ($kitMode) {
+        if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
+            $out.Trim() -cnotmatch '\ADF156_CASES \{[^\r\n]+\}\z') {
+            $last=($err -split '\r?\n' | Select-Object -Last 1)
+            $reason=if ($last -cmatch '\ADF156_HOLD:[A-Z0-9_]{1,60}\z') { $last } else { 'DF156_HOLD:UNKNOWN' }
+            throw $reason
+        }
+        $cases=$out.Trim().Substring('DF156_CASES '.Length) | ConvertFrom-Json -AsHashtable
+        if ($cases['status'] -cne 'PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED' -or $cases['ordinary_sid'] -ne $true -or
+            $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
+            $cases['native_job_total'] -lt 5 -or $cases['wrong_pin_exit'] -ne 2 -or $cases['wrong_pin_no_write'] -ne $true) {
+            throw 'DF156_RESULT'
+        }
+        $report=$out.Trim()
         $passed=$true
+    } else {
+        if ($proc.ExitCode -notin @(0,75) -or $err.Length -ne 0 -or $out.Trim() -cnotmatch '\ADF152_CASES \{[^\r\n]+\}\z') {
+            # The child emits only fixed phase tags on intentional failures. Do not dump stderr.
+            $last=($err -split '\r?\n' | Select-Object -Last 1)
+            if ($last -cmatch '\ARuntimeError: ([A-Z_]{1,40})\z') { $reason=$Matches[1] }
+            throw ('DF152_WITNESS_HOLD:' + $reason)
+        }
+        $report=$out.Trim()
+        $cases=$report.Substring('DF152_CASES '.Length) | ConvertFrom-Json -AsHashtable
+        if ($proc.ExitCode -eq 75) {
+            if ($cases['overall'] -cne 'HOLD' -or $cases['native_junction'] -cne 'NOT_RUN' -or
+                !$cases.ContainsKey('native_junction_error')) { throw 'DF152_HOLD_SCHEMA' }
+            $structuredHold=$true
+        } else {
+            if ($cases['overall'] -cne 'PASS' -or $cases['native_junction'] -cne 'HOLD') { throw 'DF152_PASS_SCHEMA' }
+            $passed=$true
+        }
     }
 } finally {
     Invoke-DF153CleanupCheck $cleanup direct_process {
@@ -248,7 +292,10 @@ try {
     Invoke-DF153CleanupCheck $cleanup fixture_root {
         if (!$fixtureAttempted) { return 'NOT_CREATED' }
         if (!$fixtureCreated) { return 'UNKNOWN' }
-        $junction = Join-Path $root 'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
+        $relativeGuard=if ($kitMode) { 'scratch\workspace' } else {
+            'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
+        }
+        $junction = Join-Path $root $relativeGuard
         $node = $null
         try { $node = Get-Item -LiteralPath $junction -Force -ErrorAction Stop }
         catch [System.Management.Automation.ItemNotFoundException] {}
@@ -275,7 +322,8 @@ try {
     }
     $cleanupReceipt=Get-DF153CleanupReceipt $cleanup
     Write-Output ('DF153_CLEANUP ' + ($cleanupReceipt | ConvertTo-Json -Depth 5 -Compress))
-    Write-Output ('DF152_CLEANUP_OK=' + ($cleanupReceipt.overall -ceq 'VERIFIED'))
+    $cleanupLabel=if ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
+    Write-Output ($cleanupLabel + ($cleanupReceipt.overall -ceq 'VERIFIED'))
 }
 if ($null -ne $report) { Write-Output $report }
 if ($cleanupReceipt.overall -cne 'VERIFIED') { throw 'DF152_CLEANUP_HOLD' }

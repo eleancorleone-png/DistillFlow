@@ -37,7 +37,7 @@ def require(ok):
     if not ok:
         raise RuntimeError("SUPERVISION_HOLD")
 
-def supervise(script, public_args, seconds, env):
+def supervise(script, public_args, seconds, env, *, require_natural_zero=False):
     # Only the trusted test runner supplies the fixed script and public switches.
     require(c.sizeof(Extended)==144 and 0 < seconds <= 900 and script.is_absolute())
     deadline = time.monotonic() + seconds
@@ -62,6 +62,21 @@ def supervise(script, public_args, seconds, env):
         require(status in (0,258))
         if status == 0:
             result = win.GetExitCodeProcess(proc)
+        if require_natural_zero:
+            if status != 0:
+                raise RuntimeError("NATURAL_JOB_EXIT_UNKNOWN")
+            # Observe natural drain separately; existing bounded forced
+            # cleanup below still runs on every exit or interrupted wait.
+            natural = Accounting()
+            natural_end = min(deadline, time.monotonic() + 3)
+            while True:
+                if not query(job, 1, c.byref(natural), c.sizeof(natural), None):
+                    raise RuntimeError("NATURAL_JOB_EXIT_UNKNOWN")
+                if natural.active == 0 and natural.total > 0:
+                    break
+                if time.monotonic() >= natural_end:
+                    raise RuntimeError("NATURAL_JOB_EXIT_UNKNOWN")
+                time.sleep(.01)
     finally:
         try:
             if proc is not None:
