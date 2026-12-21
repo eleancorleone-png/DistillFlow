@@ -1,0 +1,21 @@
+{
+  "originals": [
+    [
+      "2026-12-21T22:48:17.8387972Z test_exact_same_bytes_new_object_during_read_refuses (test_local_custody_dual_guard_186.DualGuardTests.test_exact_same_bytes_new_object_during_read_refuses) ... ok",
+      "2026-12-21T22:48:17.9210616Z test_exact_version_once_and_both_observations_close (test_local_custody_dual_guard_186.DualGuardTests.test_exact_version_once_and_both_observations_close) ... ok",
+      "2026-12-21T22:48:19.3032229Z Ran 33 tests in 1.534s",
+      "2026-12-21T22:48:19.8590519Z Ran 4 tests in 0.268s",
+      "2026-12-21T22:48:21.4155842Z DF186_SCOPE SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN",
+      "2026-12-21T22:48:21.4159289Z DF186_NATIVE_HOST_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN"
+    ],
+    [
+      "2026-12-21T22:48:13.4518324Z test_exact_same_bytes_new_object_during_read_refuses (test_local_custody_dual_guard_186.DualGuardTests.test_exact_same_bytes_new_object_during_read_refuses) ... ok",
+      "2026-12-21T22:48:13.6583882Z test_exact_version_once_and_both_observations_close (test_local_custody_dual_guard_186.DualGuardTests.test_exact_version_once_and_both_observations_close) ... ok",
+      "2026-12-21T22:48:16.1211904Z Ran 33 tests in 2.925s",
+      "2026-12-21T22:48:17.3016786Z Ran 4 tests in 0.846s",
+      "2026-12-21T22:48:17.3993817Z DF186_SCOPE SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN",
+      "2026-12-21T22:48:17.3997660Z DF186_NATIVE_HOST_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN"
+    ]
+  ],
+  "scope": "fixture guards, fresh synthetic bytes and exact callback; no S3, model or host"
+}

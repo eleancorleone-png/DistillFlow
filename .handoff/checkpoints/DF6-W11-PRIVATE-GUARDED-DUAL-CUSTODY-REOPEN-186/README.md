@@ -1,0 +1,3 @@
+# 186 · Private dual guard around exact custody read
+
+Original Windows and Ubuntu both passed 33 custody tests and 4 public dual preview regressions. Successful checked fixture observes same local revision and files twice with both guard closures, only one exact supplied version read. Incorrect pins/format/projection or pre-close fault reads zero; same-byte object substitution, post-close fault, returned different version or transport uncertainty never qualifies. Legacy live behavior unchanged, no public route or claims of continuous safety. No installed native host test, S3, model, external custodian or formal claim.

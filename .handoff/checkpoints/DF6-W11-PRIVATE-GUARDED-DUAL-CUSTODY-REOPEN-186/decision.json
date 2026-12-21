@@ -1,0 +1,61 @@
+{
+  "archive_base": "2ee1a4c1ea5e51bdee4615e287d5bb23ff86fc1c",
+  "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+  "receipt": ".handoff/checkpoints/DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186/integration-receipt.json",
+  "work_branch": "work/w11-private-guarded-dual-custody-reopen-186",
+  "work_head": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement. Portable guarded fixture is not installed native ordinary-user authority or provider evidence."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify the exact 186 installed private hook with the actual Windows ordinary native guard and only a local synthetic one-version adapter.",
+      "value": "Closes the remaining native guard/installed-layout uncertainty for the local side of W11.",
+      "cost": "Existing GitHub Actions Windows and package pin job only, no external storage or model.",
+      "validation": "Fresh exact installed candidate; actual launcher's `_first_directory`; positive once exact fake read and both sets of closing checks; wrong held binding with no adapter call; native ordinary token, no project writes, natural zero and typed cleanup.",
+      "resume": "Reuse actual 181 seed and older installed custody witness approach, no live host or historical replay.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "5389e61fc58745cf05998b13163e6e75f2c835373bc7f13321ba06334b5b61de",
+        "review_sha256": "a51b8d18751ab073461714ff60614cebe3ee01aad4216a0ab08015cae0d41d34"
+      }
+    }
+  ]
+}

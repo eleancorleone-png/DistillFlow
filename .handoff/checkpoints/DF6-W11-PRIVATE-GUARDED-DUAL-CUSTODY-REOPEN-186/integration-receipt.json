@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W11-PRIVATE-GUARDED-DUAL-CUSTODY-REOPEN-186",
+  "status": "PASS_SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN",
+  "candidate": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+  "work_branch": "work/w11-private-guarded-dual-custody-reopen-186",
+  "run_id": 50918166087,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "run_id": 50918166087,
+    "linux_job": 157179833787,
+    "windows_job": 157179834366,
+    "linux_pass": 37,
+    "windows_pass": 37,
+    "actual_native_installed_guard": "NOT_RUN",
+    "aws": "NOT_RUN",
+    "model": "NOT_RUN",
+    "external_custody": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}
