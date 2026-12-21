@@ -1,0 +1,174 @@
+name: W09 one-shot typed synthetic VS Code dual revision read
+on:
+  push:
+    branches: [work/w09-one-shot-typed-vscode-dual-read-177]
+    paths:
+      - .github/workflows/w09-one-shot-typed-vscode-dual-read-177.yml
+      - tools/run_windows_ordinary_companion_origin_152.ps1
+      - tools/check_windows_installed_resume_status_158.py
+      - tools/check_windows_installed_guided_keep_161.py
+      - tools/check_windows_installed_two_decision_revision_result_171.py
+      - tools/check_installed_synthetic_vscode_dual_177.py
+      - tools/stage_host177.py
+      - tools/host177_bridge.py
+      - tools/host177-editor/**
+permissions:
+  contents: read
+jobs:
+  ordinary-installed-resume:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'e2e9d719e92bf0e36b1e785f715392b80bd5b07c' &&
+      !github.event.created && !github.event.deleted
+    runs-on: windows-2022
+    timeout-minutes: 14
+    steps:
+      - name: Provision new private checkout before creating any source files
+        id: private-source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'DF177_HOST' }
+          $workspace=Get-Item -LiteralPath $env:GITHUB_WORKSPACE
+          if (!$workspace.PSIsContainer -or ($workspace.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF177_SHARED_ROOT' }
+          $sections=[Security.AccessControl.AccessControlSections]'Access,Owner,Group'
+          $initial=(Get-Acl -LiteralPath $workspace.FullName).GetSecurityDescriptorSddlForm($sections)
+          $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($initial)))
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "workspace_acl_sha=$sha"
+          $leaf="df177-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $owned=Join-Path $workspace.FullName $leaf
+          if (Test-Path -LiteralPath $owned) { throw 'DF177_PREEXISTING_SOURCE' }
+          $null=New-Item -Path $owned -ItemType Directory
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "name=$leaf"
+          $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+          try {
+            $acl=[Security.AccessControl.DirectorySecurity]::new()
+            $acl.SetOwner($identity.User)
+            $acl.SetAccessRuleProtection($true,$false)
+            $admins=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+            $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+            foreach ($sid in @($identity.User,$admins,$system)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','ContainerInherit, ObjectInherit','None','Allow'))
+            }
+            Set-Acl -LiteralPath $owned -AclObject $acl
+            $current=Get-Acl -LiteralPath $owned
+            if (!$current.AreAccessRulesProtected -or $current.GetOwner([Security.Principal.SecurityIdentifier]).Value -cne $identity.User.Value) {
+              throw 'DF177_PRIVATE_SOURCE_UNVERIFIED'
+            }
+          } finally { $identity.Dispose() }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: ${{ steps.private-source.outputs.name }}
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          set-safe-directory: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: One authorized synthetic ordinary-account VS Code read, without model
+        working-directory: ${{ steps.private-source.outputs.name }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='1fad667d04c37c18898d849a3f14e9a310440db6'
+          $parents=git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parents -cne 'e2e9d719e92bf0e36b1e785f715392b80bd5b07c') { throw 'DF177_PARENT' }
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF177_CHECKOUT' }
+          $pin='ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80'
+          $installer='792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          $archive=Join-Path $env:RUNNER_TEMP ('df177-' + [Guid]::NewGuid().ToString('N') + '.zip')
+          $immutableInstaller=Join-Path $env:RUNNER_TEMP ('df177-' + [Guid]::NewGuid().ToString('N') + '.py')
+          $tempRoot=(Get-Item -LiteralPath $env:RUNNER_TEMP -Force).FullName
+          $hostAssets=Join-Path $tempRoot ('df177-host-' + [Guid]::NewGuid().ToString('N'))
+          $editorZip=Join-Path $tempRoot ('df177-editor-' + [Guid]::NewGuid().ToString('N') + '.zip')
+          try {
+            if ((Test-Path -LiteralPath $editorZip) -or (Test-Path -LiteralPath $hostAssets)) { throw 'DF177_TRANSPORT_PREEXISTS' }
+            & curl.exe -q --fail --silent --show-error --max-time 180 --max-filesize 364487471 --output $editorZip 'https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCode-win32-x64-1.151.1.zip'
+            if ($LASTEXITCODE -ne 0) { throw 'DF177_FIXED_HOST_DOWNLOAD' }
+            # Native exits are interpreted below; do not let pwsh collapse their typed receipt.
+            $PSNativeCommandUseErrorActionPreference=$false
+            $observedStage=@(& $py -I -B -S tools/stage_host177.py $hostAssets $editorZip 2>&1)
+            $stageExit=$LASTEXITCODE
+            if ($stageExit -ne 0) {
+              $typed=@($observedStage | ForEach-Object { $_.ToString().Trim() } | Where-Object {
+                $_ -cmatch '\ADF176_HOST_ASSET_(INPUT|ARCHIVE_OBJECT|ARCHIVE_SHA|ARCHIVE_LAYOUT|HOST_EXE_SHA|WITNESS_BLOB|SDK_LOCK_BLOB|STAGING|SDK_INSTALL)_HOLD\z'
+              })
+              if ($typed.Count -eq 1) { Write-Output $typed[0] }
+              else { Write-Output 'DF177_HOST_STAGE_OUTPUT_UNRECOGNIZED' }
+              throw 'DF177_FIXED_HOST_STAGE'
+            }
+            if ($observedStage.Count -ne 1 -or $observedStage[0] -cne 'DF177_FIXED_HOST_149_ASSETS') {
+              Write-Output 'DF177_HOST_STAGE_OUTPUT_UNRECOGNIZED'
+              throw 'DF177_FIXED_HOST_STAGE'
+            }
+            Write-Output 'DF177_FIXED_HOST_149_ASSETS'
+            & $py -I -B -S tools/extract_fixed_resume_installer_160.py $immutableInstaller
+            if ($LASTEXITCODE -ne 0) { throw 'DF177_INSTALLER_BLOB_HOLD' }
+            $line=& $py -B -S tools/build_personal_cloud_bundle.py --candidate-commit $base --output $archive
+            if ($LASTEXITCODE -ne 0) { throw 'DF177_BUILD' }
+            $row=$line | ConvertFrom-Json -AsHashtable
+            if ($row['candidate_commit'] -cne $base -or $row['candidate_tree'] -cne 'aac8539e01d23b2190c6bd535f76e87f6f1db6c6' -or $row['sha256'] -cne $pin -or
+                $row['package_label'] -cne 'distillflow-personal-cloud@0.91.0' -or
+                $row['size_bytes'] -ne 1311238 -or $row['file_count'] -ne 102) { throw 'DF177_FIXED_BUILD' }
+            Write-Output "DF177_EXACT_PACKAGE $pin"
+            ./tools/run_windows_ordinary_companion_origin_152.ps1 -PythonExe $py -PackagePin $pin -InstallerPin $installer -ResumeBundle158 $archive -PinnedInstaller160 $immutableInstaller -CloudRead177 -HostedAssets174 $hostAssets
+          } finally {
+            $clean=$true
+            foreach ($file in @($archive,$immutableInstaller,$editorZip)) {
+              try {
+                if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+                if (Test-Path -LiteralPath $file) { $clean=$false }
+              } catch { $clean=$false }
+            }
+            try {
+              if (Test-Path -LiteralPath $hostAssets) {
+                $h=Get-Item -LiteralPath $hostAssets -Force
+                if (!$h.PSIsContainer -or ($h.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    $h.Parent.FullName -ine $tempRoot -or $h.Name -cnotmatch '\Adf177-host-[a-f0-9]{32}\z') {
+                  throw 'DF177_OWNED_HOST_SCOPE'
+                }
+                $dirs=[System.Collections.Generic.Stack[string]]::new()
+                $dirs.Push($h.FullName)
+                $count=0
+                while ($dirs.Count -gt 0) {
+                  foreach ($node in @(Get-ChildItem -LiteralPath ($dirs.Pop()) -Force)) {
+                    $count += 1
+                    if ($count -gt 28000 -or ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                      throw 'DF177_UNSAFE_TRANSPORT'
+                    }
+                    if ($node.PSIsContainer) { $dirs.Push($node.FullName) }
+                  }
+                }
+                [IO.Directory]::Delete($h.FullName,$true)
+              }
+              if (Test-Path -LiteralPath $hostAssets) { $clean=$false }
+            } catch { $clean=$false }
+            if (!$clean) { throw 'DF177_TRANSPORT_CLEANUP_HOLD' }
+            Write-Output 'DF177_TRANSPORT_ABSENT'
+          }
+      - name: Confirm owned checkout and untouched shared ACL cleanup
+        if: always() && steps.private-source.outputs.name != ''
+        shell: pwsh
+        env:
+          OWNED_NAME: ${{ steps.private-source.outputs.name }}
+          ORIGINAL_SHARED_ACL: ${{ steps.private-source.outputs.workspace_acl_sha }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $leaf="df177-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if ($env:OWNED_NAME -cne $leaf) { throw 'DF177_SOURCE_CLEANUP_SCOPE' }
+          $root=Join-Path $env:GITHUB_WORKSPACE $leaf
+          $owned=Get-Item -LiteralPath $root -Force
+          if (!$owned.PSIsContainer -or ($owned.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+              @(Get-ChildItem -LiteralPath $root -Force -Recurse | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
+            throw 'DF177_SOURCE_CLEANUP_UNSAFE_OBJECT'
+          }
+          Remove-Item -LiteralPath $root -Force -Recurse
+          if (Test-Path -LiteralPath $root) { throw 'DF177_SOURCE_CLEANUP_HOLD' }
+          $sections=[Security.AccessControl.AccessControlSections]'Access,Owner,Group'
+          $final=(Get-Acl -LiteralPath $env:GITHUB_WORKSPACE).GetSecurityDescriptorSddlForm($sections)
+          $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($final)))
+          if ($sha -cne $env:ORIGINAL_SHARED_ACL) { throw 'DF177_SHARED_ACL_DIFFERENT' }
+          Write-Output 'DF177_SOURCE_CLEANUP source=ABSENT shared_acl=UNCHANGED'

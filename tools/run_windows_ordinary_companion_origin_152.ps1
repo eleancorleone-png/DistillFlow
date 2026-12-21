@@ -11,6 +11,7 @@ param(
     [switch]$SameSession169,
     [switch]$TwoDecisions171,
     [switch]$CloudRead174,
+    [switch]$CloudRead177,
     [switch]$NativePreview175,
     [string]$HostedAssets174
 )
@@ -20,18 +21,20 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
-if ($NativePreview175 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171 -or $CloudRead174)) { throw 'DF175_MODE' }
-if (([bool]$CloudRead174 -ne [bool]$HostedAssets174) -or
-    ($CloudRead174 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171))) {
+$cloudRead = ([bool]$CloudRead174 -or [bool]$CloudRead177)
+if ($CloudRead174 -and $CloudRead177) { throw 'DF177_CONFLICT' }
+if ($NativePreview175 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171 -or $cloudRead)) { throw 'DF175_MODE' }
+if (($cloudRead -ne [bool]$HostedAssets174) -or
+    ($cloudRead -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171))) {
     throw 'DF174_MODE'
 }
 if ($TwoDecisions171 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169)) { throw 'DF171_MODE' }
 if ($SameSession169 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164)) { throw 'DF169_MODE' }
 if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_MODE' }
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
-$resumeTag=if ($NativePreview175) { 'DF175' } elseif ($CloudRead174) { 'DF174' } elseif ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
+$resumeTag=if ($CloudRead177) { 'DF177' } elseif ($NativePreview175) { 'DF175' } elseif ($CloudRead174) { 'DF174' } elseif ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($NativePreview175) { 'refs/heads/work/w09-ordinary-installed-dual-intent-read-175' } elseif ($CloudRead174) { 'refs/heads/work/w09-one-shot-synthetic-vscode-dual-read-174' } elseif ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($CloudRead177) { 'refs/heads/work/w09-one-shot-typed-vscode-dual-read-177' } elseif ($NativePreview175) { 'refs/heads/work/w09-ordinary-installed-dual-intent-read-175' } elseif ($CloudRead174) { 'refs/heads/work/w09-one-shot-synthetic-vscode-dual-read-174' } elseif ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -44,9 +47,9 @@ $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
 if ($native160) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $installer=$PinnedInstaller160
-    $prefix=if ($NativePreview175) { 'df175' } elseif ($CloudRead174) { 'df174' } elseif ($TwoDecisions171) { 'df171' } elseif ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
-    $archiveLength=if ($NativePreview175) { 1311238 } elseif ($CloudRead174) { 1311238 } elseif ($TwoDecisions171) { 1309437 } elseif ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
-    $approvedPackage=if ($NativePreview175) { 'ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80' } elseif ($CloudRead174) { 'ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80' } elseif ($TwoDecisions171) { '6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e' } elseif ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
+    $prefix=if ($CloudRead177) { 'df177' } elseif ($NativePreview175) { 'df175' } elseif ($CloudRead174) { 'df174' } elseif ($TwoDecisions171) { 'df171' } elseif ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
+    $archiveLength=if ($NativePreview175) { 1311238 } elseif ($cloudRead) { 1311238 } elseif ($TwoDecisions171) { 1309437 } elseif ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
+    $approvedPackage=if ($NativePreview175) { 'ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80' } elseif ($cloudRead) { 'ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80' } elseif ($TwoDecisions171) { '6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e' } elseif ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
         '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'
     }
     $expectedName="$prefix-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -215,11 +218,11 @@ try {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
-        if ($GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171 -or $CloudRead174 -or $NativePreview175) {
+        if ($GuidedKeep161 -or $RetainedRevision164 -or $SameSession169 -or $TwoDecisions171 -or $cloudRead -or $NativePreview175) {
             $name='check_windows_installed_guided_keep_161.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
-        if ($RetainedRevision164 -or $TwoDecisions171 -or $CloudRead174 -or $NativePreview175) {
+        if ($RetainedRevision164 -or $TwoDecisions171 -or $cloudRead -or $NativePreview175) {
             $name='check_windows_installed_retained_revision_164.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
@@ -227,7 +230,7 @@ try {
             $name='check_windows_installed_same_session_review_revision_169.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
-        if ($TwoDecisions171 -or $CloudRead174 -or $NativePreview175) {
+        if ($TwoDecisions171 -or $cloudRead -or $NativePreview175) {
             $name='check_windows_installed_two_decision_revision_result_171.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
@@ -235,11 +238,12 @@ try {
             $name='check_native_dual_intent_175.py'
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
-        if ($CloudRead174) {
+        if ($cloudRead) {
             $assetRoot=Get-Item -LiteralPath $HostedAssets174 -Force
             $tempRoot=Get-Item -LiteralPath $env:RUNNER_TEMP -Force
+            $assetPattern = if ($CloudRead177) { '\Adf177-host-[a-f0-9]{32}\z' } else { '\Adf174-host-[a-f0-9]{32}\z' }
             if (!$assetRoot.PSIsContainer -or ($assetRoot.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
-                $assetRoot.Parent.FullName -ine $tempRoot.FullName -or $assetRoot.Name -cnotmatch '\Adf174-host-[a-f0-9]{32}\z') {
+                $assetRoot.Parent.FullName -ine $tempRoot.FullName -or $assetRoot.Name -cnotmatch $assetPattern) {
                 throw 'DF174_ASSET_LOCATION'
             }
             $wanted=@('editor','editor-extension','sdk','production_owned_stdio.py','production_read_session.py',
@@ -264,7 +268,10 @@ try {
             foreach ($name in $wanted) {
                 Copy-Item -LiteralPath (Join-Path $assetRoot.FullName $name) -Destination $inputs -Recurse -ErrorAction Stop
             }
-            foreach ($name in @('host174_bridge.py','check_installed_synthetic_vscode_dual_174.py')) {
+            $bridgeFiles=if ($CloudRead177) {
+                @('host177_bridge.py','check_installed_synthetic_vscode_dual_177.py')
+            } else { @('host174_bridge.py','check_installed_synthetic_vscode_dual_174.py') }
+            foreach ($name in $bridgeFiles) {
                 [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
             }
         }
@@ -312,7 +319,7 @@ try {
     foreach ($name in @('SystemRoot','WINDIR','SystemDrive','GITHUB_ACTIONS','RUNNER_ENVIRONMENT','GITHUB_REPOSITORY','GITHUB_EVENT_NAME','GITHUB_REF','GITHUB_SHA')) {
         $start.Environment[$name]=[Environment]::GetEnvironmentVariable($name)
     }
-    if ($CloudRead174) { $start.Environment['GITHUB_RUN_ATTEMPT']=$env:GITHUB_RUN_ATTEMPT }
+    if ($cloudRead) { $start.Environment['GITHUB_RUN_ATTEMPT']=$env:GITHUB_RUN_ATTEMPT }
     $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
     foreach ($name in @('TEMP','TMP','APPDATA','LOCALAPPDATA','USERPROFILE')) { $start.Environment[$name]=$local }
 
@@ -361,7 +368,7 @@ try {
                 $cases['objects_unchanged'] -ne $true -or $cases['editor_invoked'] -ne $false -or
                 $cases['model_invoked'] -ne $false -or $cases['worker_exit'] -ne 0 -or
                 $cases['natural_active_zero'] -ne $true) { throw 'DF175_RESULT' }
-        } elseif ($CloudRead174) {
+        } elseif ($cloudRead) {
             if ($cases['status'] -cne 'PASS_ORDINARY_VSCODE_DUAL_SYNTHETIC_READ' -or
                 $cases['product_commit'] -cne '1fad667d04c37c18898d849a3f14e9a310440db6' -or
                 $cases['package_sha256'] -cne $PackagePin -or $cases['worker_exit'] -ne 0 -or
@@ -374,7 +381,7 @@ try {
                 $cases['request_bound'] -ne $true -or $cases['wrong_pin_empty'] -ne $true -or
                 $cases['read_completed'] -ne $true -or $cases['readonly_project_unchanged'] -ne $true -or
                 $cases['native_eof'] -ne $true -or $cases['direct_owner_exit'] -ne $true -or
-                $cases['natural_active_zero'] -ne $true) { throw 'DF174_RESULT' }
+                $cases['natural_active_zero'] -ne $true) { throw ($resumeTag+'_RESULT') }
         } elseif ($TwoDecisions171) {
             $ok=$cases['accepted']; $no=$cases['declined']
             if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT' -or
@@ -558,7 +565,7 @@ try {
     Invoke-DF153CleanupCheck $cleanup fixture_root {
         if (!$fixtureAttempted) { return 'NOT_CREATED' }
         if (!$fixtureCreated) { return 'UNKNOWN' }
-        if (!$TwoDecisions171 -and !$CloudRead174 -and !$NativePreview175) {
+        if (!$TwoDecisions171 -and !$cloudRead -and !$NativePreview175) {
             $relativeGuard=if ($resumeMode) { 'scratch\selected-private-project' } elseif ($kitMode) { 'scratch\workspace' } else {
                 'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
             }
@@ -571,7 +578,7 @@ try {
                 return 'UNSAFE_OBJECT'
             }
         }
-        if ($TwoDecisions171 -or $CloudRead174 -or $NativePreview175) {
+        if ($TwoDecisions171 -or $cloudRead -or $NativePreview175) {
             # Validate this run-owned tree without descending through indirect objects.
             $rootObject = Get-Item -LiteralPath $root -Force -ErrorAction Stop
             if (!$rootObject.PSIsContainer -or ($rootObject.Attributes -band [IO.FileAttributes]::ReparsePoint)) {

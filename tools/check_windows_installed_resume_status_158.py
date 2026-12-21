@@ -22,8 +22,9 @@ REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
 REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
 REF174 = "refs/heads/work/w09-one-shot-synthetic-vscode-dual-read-174"
 REF175 = "refs/heads/work/w09-ordinary-installed-dual-intent-read-175"
+REF177 = "refs/heads/work/w09-one-shot-typed-vscode-dual-read-177"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF174: "DF174", REF175: "DF175"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF174: "DF174", REF175: "DF175", REF177: "DF177"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -114,14 +115,17 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF174, REF175)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF174, REF175, REF177)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF175:
+            if REF == REF177:
+                from check_installed_synthetic_vscode_dual_177 import worker as typed_host
+                row = typed_host(a, here, set_phase)
+            elif REF == REF175:
                 from check_native_dual_intent_175 import worker as native_preview
                 row = native_preview(a, here, set_phase)
             elif REF == REF174:
@@ -150,7 +154,7 @@ def main():
         return code
     from private_job import supervise
     PHASE = "JOB"
-    code, total, active = supervise(Path(__file__).resolve(), [*sys.argv[1:], "--worker"], 180 if REF == REF174 else 165,
+    code, total, active = supervise(Path(__file__).resolve(), [*sys.argv[1:], "--worker"], 180 if REF in (REF174,REF177) else 165,
                                     dict(os.environ), require_natural_zero=True)
     need(receipt.is_file() and receipt.stat().st_size <= 4096, "WORKER_RECEIPT")
     row = json.loads(receipt.read_text(encoding="ascii"))
@@ -167,7 +171,7 @@ def main():
              and row.get("objects_unchanged") is True and row.get("wrong_empty_stdout") is True
              and row.get("revised_confirmed_only") is True, "JOB")
         outcome = "PASS_ORDINARY_INSTALLED_DUAL_INTENT_READ"
-    elif REF == REF174:
+    elif REF in (REF174,REF177):
         need(active == 0 and total >= 15 and row.get("host_fixture_grant") is True
              and row.get("native_eof") is True and row.get("request_bound") is True
              and row.get("wrong_pin_empty") is True and row.get("body_attempts")==1
