@@ -898,6 +898,15 @@ second step does not undo the already saved revision. If the result step says
 status to check what is present. A retained mismatch still has exit code 3
 and a successful result-retention receipt. Neither decision sends anything.
 
+If you want to record the three existing reopen bindings together, append
+`--include-reopen-bindings` to `review-revise-and-keep-result`. Only its
+successful final local receipt adds `reopen_bindings` with the original result
+binding, review SHA-256 and revised result binding. Record those values
+separately from the project you will check. The receipt is not authorization,
+an independent witness, or proof that a retained mismatch passed. Without the
+option the acknowledgement is unchanged. Do not repeat a write if its receipt
+is missing or unknown.
+
 To read the confirmed goal and requirements of the current revision after both
 results are retained, append `--continuation-intent-preview` to
 `local-verify-result open-reviewed-revision-result` with its three independently

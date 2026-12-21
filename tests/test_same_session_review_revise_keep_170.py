@@ -125,7 +125,7 @@ class SameSessionReviewKeep(unittest.TestCase):
     def test_positive_two_confirmations_one_each_and_readback(self):
         code, rows, err = self.invoke()
         self.assertEqual((code,err),(0,""))
-        self.assertEqual(rows[-1]["status"], RESULT_KEPT)
+        self.assertEqual(rows[-1], dict(status=RESULT_KEPT, project_id=rows[2]["project_id"]))
         self.assert_originals()
         self.assertEqual(set(self.snapshot()) - set(self.before), {self.revised.name,self.kept.name})
         review_pin = rows[2]["review_sha256"]
@@ -136,6 +136,66 @@ class SameSessionReviewKeep(unittest.TestCase):
                                     ["--expected-review-sha256",review_pin,"--expected-revised-binding-sha256",binding])
         self.assertEqual((c,err),(0,""))
         self.assertEqual((read[0]["revised_result_binding"],read[0]["task_completion"]),("MATCH","UNKNOWN"))
+
+    def test_opt_in_reopen_bindings_group_exact_existing_values(self):
+        code, rows, err = self.invoke(argv=self.args + ["--include-reopen-bindings"])
+        self.assertEqual((code, err), (0, ""))
+        bundle = dict(original_binding_sha256=self.previous.base[5],
+                      review_sha256=rows[2]["review_sha256"],
+                      revised_binding_sha256=rows[3]["binding_sha256"])
+        self.assertEqual(rows[-1], dict(status=RESULT_KEPT, project_id=rows[2]["project_id"],
+                                       reopen_bindings=bundle))
+        self.assertTrue(all("reopen_bindings" not in row for row in rows[:-1]))
+        self.assert_originals()
+        after = self.snapshot()
+        args = self.previous.base + ["--expected-review-sha256", bundle["review_sha256"],
+                                      "--expected-revised-binding-sha256", bundle["revised_binding_sha256"]]
+        code, rows, err = self.invoke("open-reviewed-revision-result", args)
+        self.assertEqual((code, rows[0]["revised_result_binding"], err), (0, "MATCH", ""))
+        args[-1] = "0" * 64
+        self.assertEqual(self.invoke("open-reviewed-revision-result", args),
+                         (2, [], "LOCAL_VERIFY_RESULT_HOLD\n"))
+        self.assertEqual(self.snapshot(), after)
+
+    def test_opt_in_requires_single_trailing_flag_before_any_effect(self):
+        flag = "--include-reopen-bindings"
+        for args in ([flag] + self.args, self.args + [flag, flag]):
+            self.assertEqual(self.invoke(argv=args), (2, [], "LOCAL_VERIFY_RESULT_HOLD\n"))
+        self.assertEqual(self.snapshot(), self.before)
+
+    def test_opt_in_decline_does_not_issue_reopen_bindings(self):
+        code, rows, err = self.invoke(argv=self.args + ["--include-reopen-bindings"],
+                                      keep=lambda _:None)
+        self.assertEqual((code, err), (2, RESULT_PENDING))
+        self.assertTrue(all("reopen_bindings" not in row for row in rows))
+        self.assertFalse(self.kept.exists())
+
+    def test_opt_in_lost_ack_is_unknown_and_never_replayed(self):
+        args = self.args + ["--include-reopen-bindings"]
+        code, rows, err = self.invoke(argv=args, fail_emit="second")
+        self.assertEqual((code, err), (2, RESULT_UNKNOWN))
+        self.assertTrue(all("reopen_bindings" not in row for row in rows))
+        self.assertTrue(self.kept.exists())
+        after = self.snapshot()
+        self.assertEqual(self.invoke(argv=args), (2, [], "LOCAL_VERIFY_RESULT_HOLD\n"))
+        self.assertEqual(self.snapshot(), after)
+
+    def test_interrupt_after_guarded_publish_before_opt_in_ack_is_unknown(self):
+        args = self.args + ["--include-reopen-bindings"]
+        publish = command._publish
+
+        def interrupt(root, leaf, *a, **kw):
+            result = publish(root, leaf, *a, **kw)
+            if leaf == command._REVISED_RESULT_LEAF:
+                raise KeyboardInterrupt
+            return result
+
+        with patch.object(command, "_publish", side_effect=interrupt):
+            code, rows, err = self.invoke(argv=args)
+        self.assertEqual((code, err), (2, RESULT_UNKNOWN))
+        self.assertTrue(all("reopen_bindings" not in row for row in rows))
+        self.assertTrue(self.kept.exists())
+        self.assert_originals()
 
     def test_first_refusal_and_malformed_material_flags_no_effect(self):
         bad = self.args.copy()
@@ -212,9 +272,11 @@ class SameSessionReviewKeep(unittest.TestCase):
         p.write_bytes(raw)
         args = self.args.copy()
         args[17] = digest(raw)
-        code, rows, err = self.invoke(argv=args)
+        code, rows, err = self.invoke(argv=args + ["--include-reopen-bindings"])
         self.assertEqual((code,err),(3,""))
-        self.assertEqual(rows[-1]["status"],RESULT_KEPT)
+        self.assertEqual(rows[3]["status"], "LOCAL_CANDIDATE_MISMATCH")
+        self.assertEqual(rows[-1]["status"], RESULT_KEPT)
+        self.assertEqual(rows[-1]["reopen_bindings"]["revised_binding_sha256"], rows[3]["binding_sha256"])
         self.assertTrue(self.kept.exists())
 
 

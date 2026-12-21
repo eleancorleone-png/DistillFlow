@@ -540,11 +540,25 @@ def _keep_reviewed_revision(root, snapshot, entries, roles, wire, code, recheck_
             still_live()
         still_live()
 
-    _publish(root, _REVISED_RESULT_LEAF, envelope, _REVISED_RESULT_LIMIT, entries, check,
-             before_effect=still_live)
-    if defer_receipt is not None:
-        defer_receipt()
-        return code
+    effect_attempted = False
+
+    def before_effect():
+        nonlocal effect_attempted
+        still_live()
+        effect_attempted = True
+
+    try:
+        _publish(root, _REVISED_RESULT_LEAF, envelope, _REVISED_RESULT_LIMIT, entries, check,
+                 before_effect=before_effect)
+        if defer_receipt is not None:
+            defer_receipt(row["binding_sha256"])
+            return code
+    except _WriteUnknown:
+        raise
+    except (Exception, KeyboardInterrupt) as error:
+        if effect_attempted:
+            raise _WriteUnknown from error
+        raise
     try:
         _emit(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=project_id))
     except (Exception, KeyboardInterrupt) as error:
@@ -582,15 +596,17 @@ def _retain_reviewed_revision(argv, installed_root, guard, *, commit_proof=None,
 def _review_revise_keep(argv, installed_root, guard):
     prefix = ["--directory", "--project-id", "--expected-original-binding-sha256",
               "--revised-source", "--revised-source-sha256"]
-    _need(len(argv) == 22 and argv[:10:2] == prefix)
-    verification = argv[10:]
-    _, material_args = _verify_arguments([_VERIFY, *argv[:4], *verification],
+    include_bindings = len(argv) == 23 and argv[-1] == "--include-reopen-bindings"
+    args = argv[:-1] if include_bindings else argv
+    _need(len(args) == 22 and args[:10:2] == prefix)
+    verification = args[10:]
+    _, material_args = _verify_arguments([_VERIFY, *args[:4], *verification],
                                          bind_current_for_keep=True)
     _need(all(_HEX.fullmatch(material_args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES))
-    binding = argv[5]
+    binding = args[5]
     _need(_HEX.fullmatch(binding))
     action = "review-and-revise-retained-original"
-    revision_argv = [action, *argv[:4], *argv[6:10]]
+    revision_argv = [action, *args[:4], *args[6:10]]
     receipt, proof = _revision_operate(revision_argv, installed_root, guard=guard,
                                        retained_original=(_LEAF, binding, _bound_retained_original),
                                        capture_commit=True)
@@ -598,23 +614,28 @@ def _review_revise_keep(argv, installed_root, guard):
         _emit_exact_revision_receipt(canonical(dict(receipt, retained_original_preserved=True))+b"\n")
     except (Exception, KeyboardInterrupt) as error:
         raise _WriteUnknown from error
-    result_published = False
+    published_binding = None
 
-    def effect_seen():
-        nonlocal result_published
-        result_published = True
+    def effect_seen(revised_binding):
+        nonlocal published_binding
+        published_binding = revised_binding
 
     try:
         result_code = _retain_reviewed_revision(
-            [*argv[:6], "--expected-review-sha256", receipt["review_sha256"], *verification],
+            [*args[:6], "--expected-review-sha256", receipt["review_sha256"], *verification],
             installed_root, guard, commit_proof=proof, defer_receipt=effect_seen)
-        _need(result_published)
-        _emit(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=receipt["project_id"]))
+        _need(published_binding is not None)
+        kept = dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=receipt["project_id"])
+        if include_bindings:
+            kept["reopen_bindings"] = dict(original_binding_sha256=binding,
+                                           review_sha256=receipt["review_sha256"],
+                                           revised_binding_sha256=published_binding)
+        _emit(kept)
         return result_code
     except _WriteUnknown:
         print("LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN", file=sys.stderr)
     except (Exception, KeyboardInterrupt):
-        print("LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN" if result_published else
+        print("LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN" if published_binding is not None else
               "LOCAL_REVISION_KEPT_RESULT_NOT_RETAINED", file=sys.stderr)
     return 2
 
