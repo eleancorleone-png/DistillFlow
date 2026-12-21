@@ -1,0 +1,23 @@
+{
+  "run_id": 50891619701,
+  "attempt": 1,
+  "job_id": 157089059149,
+  "candidate": "7319df5b4c7e1b748871d5172de7f6ba4e1ac025",
+  "runner": "ubuntu-24.04",
+  "passed": 6,
+  "actual_source_isolated_cli_cases": 5,
+  "adapter_only_cases": 1,
+  "windows_native": "NOT_RUN",
+  "reproducible_production_four_file_kit": "NOT_RUN",
+  "release": false,
+  "lines": [
+    "2026-12-21T20:27:11.0266445Z test_intact_packaged_installer_keeps_exact_stdout (__main__.OfflineInstallRepairGuidanceTests.test_intact_packaged_installer_keeps_exact_stdout) ... ok",
+    "2026-12-21T20:27:11.2753779Z test_missing_marker_keeps_original_reason (__main__.OfflineInstallRepairGuidanceTests.test_missing_marker_keeps_original_reason) ... ok",
+    "2026-12-21T20:27:11.5286809Z test_modified_installed_member (__main__.OfflineInstallRepairGuidanceTests.test_modified_installed_member) ... ok",
+    "2026-12-21T20:27:11.7750323Z test_other_verb_error_keeps_old_schema (__main__.OfflineInstallRepairGuidanceTests.test_other_verb_error_keeps_old_schema) ... ok",
+    "2026-12-21T20:27:12.0222004Z test_wrong_independent_pin (__main__.OfflineInstallRepairGuidanceTests.test_wrong_independent_pin) ... ok",
+    "2026-12-21T20:27:12.0223350Z test_unknown_legacy_failure_has_fixed_fallback (__main__.RepairGuidanceAdapterTests.test_unknown_legacy_failure_has_fixed_fallback) ... ok",
+    "2026-12-21T20:27:12.0224432Z Ran 6 tests in 1.246s",
+    "2026-12-21T20:27:12.0224654Z OK"
+  ]
+}

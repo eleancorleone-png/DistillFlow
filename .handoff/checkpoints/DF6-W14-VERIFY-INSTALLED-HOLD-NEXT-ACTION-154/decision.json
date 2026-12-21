@@ -1,0 +1,61 @@
+{
+  "archive_base": "8a89edb2279238cda913f18aa62ad979f2587b0c",
+  "task_id": "DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154",
+  "receipt": ".handoff/checkpoints/DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154/integration-receipt.json",
+  "work_branch": "work/w14-offline-install-repair-guidance-154",
+  "work_head": "7319df5b4c7e1b748871d5172de7f6ba4e1ac025",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "154 passes exact source-isolated synthetic installer checks. The production offline builder still chooses the older inner-tree installer absent explicit opt-in, so this is not the release or production kit verification."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Get the newer independently pinned installer into the real four-file offline kit",
+      "value": "Prevent inconsistent new instructions and old installer while keeping stable inner product bytes",
+      "cost": "One backwards-compatible builder option plus scoped hosted reproduction and consumption",
+      "validation": "Fixed inner/installer sources, exact output and SHA cross-platform, actual unpacked instalIer positive and one HOLD",
+      "resume": "Build and exercise the exact pinned offline kit with 154 installer bytes",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "5459c954adc63dbfb77e2b2b374617496c177929d19c54f5c37dda5ee3c8cc48",
+        "review_sha256": "d0859fc3d30a25f65a43b5ff741a920c090836c40eefba37124b83fde704b984"
+      }
+    }
+  ]
+}

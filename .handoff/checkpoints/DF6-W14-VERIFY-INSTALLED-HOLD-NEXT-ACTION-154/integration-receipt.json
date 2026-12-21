@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154",
+  "status": "PASS_OFFLINE_INSTALLER_GUIDANCE_LINUX_SYNTHETIC",
+  "candidate": "7319df5b4c7e1b748871d5172de7f6ba4e1ac025",
+  "work_branch": "work/w14-offline-install-repair-guidance-154",
+  "run_id": 50891619701,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run_id": 50891619701,
+    "attempt": 1,
+    "job_id": 157089059149,
+    "candidate": "7319df5b4c7e1b748871d5172de7f6ba4e1ac025",
+    "runner": "ubuntu-24.04",
+    "passed": 6,
+    "actual_source_isolated_cli_cases": 5,
+    "adapter_only_cases": 1,
+    "windows_native": "NOT_RUN",
+    "reproducible_production_four_file_kit": "NOT_RUN",
+    "release": false
+  }
+}

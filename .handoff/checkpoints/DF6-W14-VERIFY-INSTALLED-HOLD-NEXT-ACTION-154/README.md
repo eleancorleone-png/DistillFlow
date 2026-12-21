@@ -1,0 +1,3 @@
+# DF6-W14-VERIFY-INSTALLED-HOLD-NEXT-ACTION-154
+
+[Original first-attempt Ubuntu job](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50891619701/job/157089059149) on exact 7319df5b4c7e1b748871d5172de7f6ba4e1ac025 passed six tests. Five used the actual isolated synthetic kit installer CLI: intact success bytes, wrong independent pin, missing marker and altered installed file refusal, and unchanged other-verb error. The sixth was adapter-only unknown fallback. `next_action` reports fixed read-only guidance without changing validation, existing reasons or exit codes. No actual final product four-file kit, Windows native validation or publication. The old inner product remains fixed.
