@@ -1,0 +1,26 @@
+{
+  "witness": {
+    "check_installed_local_confirmed_intent_preview_120.py": {
+      "bytes": 49318,
+      "sha256": "85b216e69273122aed302594a1ca2cec3e99771d1bcfffd19a171b269b231b9c"
+    },
+    "private_job.py": {
+      "bytes": 3537,
+      "sha256": "e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d"
+    },
+    "release_integrity.py": {
+      "bytes": 7733,
+      "sha256": "b5dc02ce6d1df77b672dd47f6aa523929f61693ed36a04334f8f5eb800a9472f"
+    },
+    "ordinary_native_hold.py": {
+      "bytes": 12441,
+      "sha256": "88739349375fe0bfa47887f1214fc812b6224e16ff727ec174d1c31c3545aff1"
+    }
+  },
+  "source_files": {
+    "tools/bundle_installer.py": {
+      "bytes": 24820,
+      "sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
+    }
+  }
+}
