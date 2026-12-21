@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
-    "status": "HOLD_CHECKOUT_ACL_WITH_WINDOWS_ORDINARY_KIT_CASES_VERIFIED",
-    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
-    "receipt_sha256": "c6ff1ed5009a02ffa33264793afb420bcc5be6ba0ab243de8a59c927df49ce79",
-    "checkpoint_sha256": "bdd878acb17c9b1db98c439f61e4881d140fe3818eed4ba54a6d11cbec29da88",
-    "candidate_commit": "b87727d9a832859e130a7c1701dcc7ded5d5b67f",
-    "candidate_branch": "work/w14-ordinary-windows-fixed-offline-kit-156",
+    "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+    "status": "PASS_PORTABLE_PRODUCTION_VALIDATORS_WINDOWS_NATIVE_NOT_RUN",
+    "receipt": "checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/README.md",
+    "receipt_sha256": "b223701824ba2156d718bffabfe7c21e1599cfa87d2f9361e8864ea91904285e",
+    "checkpoint_sha256": "fb123b59f58e454d24daffdd1d3e91f0d8c7ce9bfe40954e5aef3a840930ada7",
+    "candidate_commit": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
+    "candidate_branch": "work/w14-offline-resume-status-157",
     "formal_acceptance_delta": 0,
-    "run_id": 50892886374
+    "run_id": 50893554389
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T04:35:26+08:00",
+    "as_of": "2026-12-22T04:38:16+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/integration-receipt.json",
-      "result": "HOLD_CHECKOUT_ACL_WITH_WINDOWS_ORDINARY_KIT_CASES_VERIFIED",
-      "next_task": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+      "receipt": "checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/integration-receipt.json",
+      "result": "PASS_PORTABLE_PRODUCTION_VALIDATORS_WINDOWS_NATIVE_NOT_RUN",
+      "next_task": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "be1df852e262ce7b73923ac148cf8331d5da97f9"
+      "source": "db9311d18f8425fb036da1ed803a578918aef457"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
-    "goal": "Let a consenting local user determine if the selected offline result is the exact current retained result without exposing content",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
+    "goal": "Verify the new exact-current metadata-only status through the actual installed Windows product using isolated runner-owned inputs",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Useful before reopening or resuming from a known binding, without making an existence or stale-history oracle",
-    "cost": "Narrow opt-in reuse of existing verified retained result and fixture",
-    "validation": "Current same project binding yields one fixed status, wrong/missing/stale-shaped cases share HOLD and disk remains unchanged",
+    "value": "Makes the 157 product change usable evidence, avoids the observed shared ACL restoration dependency without lowering isolation requirements",
+    "cost": "One hosted Windows synthetic ordinary test, reusing clean install and authorized retained fixture",
+    "validation": "Exact 157 package, genuine native guard, ordinary SID and independent binding from own retained workflow validated; correct vs wrong with no writes and cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "be1df852e262ce7b73923ac148cf8331d5da97f9",
-    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/decision.json",
-    "updated_at": "2026-12-22T04:35:26+08:00",
+    "ref": "db9311d18f8425fb036da1ed803a578918aef457",
+    "decision": ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/decision.json",
+    "updated_at": "2026-12-22T04:38:16+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/decision.json": "bc7aa22acf42b59957ab69ded825e03a981a55e080d473f636904448d433a2fe",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/actions-excerpts.json": "ab7e8651f3e9fd178a6c86fd4137db794ddbe633e8b551ba78fab7b73b8e7edd",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/self-evaluation.md": "7ce35674628b4b9cc0f048bd6a0db68a2250a6e998c92c87cf53de88a4476fd0",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/independent-work-evaluation.md": "6a6a5ea358bca9264c2d1d71175dae95a7dea876849ff437362849fb4162b375",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-draft.md": "9cd5b6f68d9009512fb0729bf58f85bdab467ed9757f347666ab5191428c2c34",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-prompt-review.md": "24a97b9db5cd984cc8f50b989d80974125ac27fb65f68e20bdf9cbb7a216b735",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md": "edf2660ace1a544edc966fec3da60e85214ad4189a7b8630eef8abba017185ee"
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/decision.json": "3dabe1dc779016ab9e689d3bc4ca34668754e854e6e3a22a9e7e0c6b3968828b",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/actions-excerpts.json": "5c6f88d0c27450e0f45719a67b0a55438da4acf787a86e9b83a6a5755cb582c7",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/self-evaluation.md": "cdc414f7eb2e70e50bf7396e32926a0d11b05ac48662e3b60cfb47e3bad6a287",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/independent-work-evaluation.md": "8bb359d852c14b299143165a587aaffc2132f03110a552e05a3ae85ae216f7a6",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/next-execution-draft.md": "27feace4bcaeda3cc53289e870179a451af36b7c95264d36666e227ead476c4c",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/next-prompt-review.md": "bc28645839cd3d8a0559472a5f06cee8e3bc8e3487b77ce5804039ed84b78d20",
+      ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/next-execution-prompt.md": "315c9a0088b86899dec12f646821e83824c2110eb3bc3ad42789c885d8024ab6"
     },
-    "work_branch": "work/w14-ordinary-windows-fixed-offline-kit-156",
-    "work_head": "b87727d9a832859e130a7c1701dcc7ded5d5b67f",
+    "work_branch": "work/w14-offline-resume-status-157",
+    "work_head": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "architecture",
+        "seat": "acceptance_design",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "architecture",
+        "seat": "acceptance_design",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "156 proves actual ordinary installed CLI and natural scoped Job zero, not full cleanup. 157 draft proposed stale lineage, but independent source review proved no supported transition that establishes it. Final scope only confirms same current result or generic HOLD."
+      "disagreement": "157 real serialized fixtures/production validators pass under substituted native boundaries. Next verifies actual installed Windows without changing parent ACL, contingent on isolated run-owned setup. No historical cleanup status promoted."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
-    "goal": "Let a consenting local user determine if the selected offline result is the exact current retained result without exposing content",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
+    "goal": "Verify the new exact-current metadata-only status through the actual installed Windows product using isolated runner-owned inputs",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Useful before reopening or resuming from a known binding, without making an existence or stale-history oracle",
-    "cost": "Narrow opt-in reuse of existing verified retained result and fixture",
-    "validation": "Current same project binding yields one fixed status, wrong/missing/stale-shaped cases share HOLD and disk remains unchanged",
+    "value": "Makes the 157 product change usable evidence, avoids the observed shared ACL restoration dependency without lowering isolation requirements",
+    "cost": "One hosted Windows synthetic ordinary test, reusing clean install and authorized retained fixture",
+    "validation": "Exact 157 package, genuine native guard, ordinary SID and independent binding from own retained workflow validated; correct vs wrong with no writes and cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
