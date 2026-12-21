@@ -16,7 +16,14 @@ EXPECTED = {"schema":"DF-LOCAL-RESUME-STATUS/1", "status":"LOCAL_RESUME_STATUS_O
 PHASE = "HOST"
 REF158 = "refs/heads/work/w14-ordinary-windows-installed-resume-status-158"
 REF160 = "refs/heads/work/w14-fixed-installer-native-resume-proof-160"
-TAG = "DF160" if os.environ.get("GITHUB_REF") == REF160 else "DF158"
+REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
+REF = os.environ.get("GITHUB_REF")
+TAG = {REF160: "DF160", REF161: "DF161"}.get(REF, "DF158")
+
+
+def set_phase(label):
+    global PHASE
+    PHASE = label
 
 
 def need(ok, tag):
@@ -102,14 +109,18 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            row = worker(a, here)
+            if REF == REF161:
+                from check_windows_installed_guided_keep_161 import worker as keep_worker
+                row = keep_worker(a, here, set_phase)
+            else:
+                row = worker(a, here)
             code = 0
         except (Exception, KeyboardInterrupt):
             row = {"hold_phase": PHASE}
@@ -126,10 +137,18 @@ def main():
     if code != 0:
         phase = row.get("hold_phase")
         PHASE = phase if phase in ("SOURCE_ISOLATION","PINNED_INSTALLED_PACKAGE",
-                                   "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS") else "WORKER_EXIT"
+                                   "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
+                                   "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    need(active == 0 and total >= 8 and row.get("two_reads_workspace_unchanged") is True, "JOB")
-    row.update(status="PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS", worker_exit=code,
+    if REF == REF161:
+        need(active == 0 and total >= 8 and row.get("fresh_original_readback") is True
+             and row.get("retained_leaf_count") == 1 and row.get("occupied_no_overwrite") is True
+             and row.get("fresh_resume_status") is True, "JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_GUIDED_KEEP_WITNESS"
+    else:
+        need(active == 0 and total >= 8 and row.get("two_reads_workspace_unchanged") is True, "JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS"
+    row.update(status=outcome, worker_exit=code,
                natural_active_zero=True, active_after_cleanup=active, native_job_total=total)
     print(TAG + "_CASES " + json.dumps(row, sort_keys=True))
     return 0

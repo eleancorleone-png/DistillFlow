@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$InstallerPin,
     [string]$FixedKit156,
     [string]$ResumeBundle158,
-    [string]$PinnedInstaller160
+    [string]$PinnedInstaller160,
+    [switch]$GuidedKeep161
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -13,9 +14,10 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
-$resumeTag=if ($native160) { 'DF160' } else { 'DF158' }
+if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
+$resumeTag=if ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -28,7 +30,12 @@ $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
 if ($native160) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $installer=$PinnedInstaller160
-    $expectedName="df160-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+    $prefix=if ($GuidedKeep161) { 'df161' } else { 'df160' }
+    $archiveLength=if ($GuidedKeep161) { 1280201 } else { 1278533 }
+    $approvedPackage=if ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
+        '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'
+    }
+    $expectedName="$prefix-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
     $checks=[ordered]@{
         CHECKOUT_PARENT={ (Get-Item -LiteralPath $repository).Parent.FullName -ieq
                           (Get-Item -LiteralPath $env:GITHUB_WORKSPACE).FullName }
@@ -42,8 +49,8 @@ if ($native160) {
             $a=Get-Item -LiteralPath $ResumeBundle158
             !$a.PSIsContainer -and -not ($a.Attributes -band [IO.FileAttributes]::ReparsePoint)
         }
-        ARCHIVE_LENGTH={(Get-Item -LiteralPath $ResumeBundle158).Length -eq 1278533}
-        PACKAGE_PIN={$PackagePin -ceq '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'}
+        ARCHIVE_LENGTH={(Get-Item -LiteralPath $ResumeBundle158).Length -eq $archiveLength}
+        PACKAGE_PIN={$PackagePin -ceq $approvedPackage}
         INSTALLER_PIN={$InstallerPin -ceq '792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32'}
         ARCHIVE_BYTES={(Get-FileHash -LiteralPath $ResumeBundle158 -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $PackagePin}
         INSTALLER_OBJECT={
@@ -69,8 +76,8 @@ if ($native160) {
             $admission[$stage]=if ($observed.Count -eq 1 -and $observed[0] -is [bool] -and $observed[0]) { 'PASS' } else { 'HOLD' }
         } catch { $admission[$stage]='UNKNOWN' }
     }
-    Write-Output ('DF160_ADMISSION ' + ($admission | ConvertTo-Json -Compress))
-    if (@($admission.Values | Where-Object { $_ -cne 'PASS' }).Count) { throw 'DF160_PRE_ADMISSION_HOLD' }
+    Write-Output ($resumeTag + '_ADMISSION ' + ($admission | ConvertTo-Json -Compress))
+    if (@($admission.Values | Where-Object { $_ -cne 'PASS' }).Count) { throw ($resumeTag + '_PRE_ADMISSION_HOLD') }
     $resumeArchive=Get-Item -LiteralPath $ResumeBundle158
 } elseif ($resumeMode) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
@@ -194,6 +201,10 @@ try {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
         [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
+        if ($GuidedKeep161) {
+            $name='check_windows_installed_guided_keep_161.py'
+            [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
+        }
         foreach ($name in @('private_job.py','check_installed_local_confirmed_intent_preview_120.py',
                             'check_installed_local_result_registration_140.py','freeze_local_registration_host_140.py')) {
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
@@ -275,7 +286,18 @@ try {
         }
         $resultPrefix=$resumeTag + '_CASES '
         $cases=$out.Trim().Substring($resultPrefix.Length) | ConvertFrom-Json -AsHashtable
-        if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS' -or
+        if ($GuidedKeep161) {
+            if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_GUIDED_KEEP_WITNESS' -or
+                $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
+                $cases['externally_verified'] -ne $true -or $cases['natural_active_zero'] -ne $true -or
+                $cases['worker_exit'] -ne 0 -or $cases['package_sha256'] -cne $PackagePin -or
+                $cases['exact_verdict_first'] -ne $true -or $cases['fresh_prompt'] -ne $true -or
+                $cases['no_write_before_confirmation'] -ne $true -or $cases['synthetic_confirmations'] -ne 1 -or
+                $cases['retained_leaf_count'] -ne 1 -or $cases['prior_binding_preview'] -ne $false -or
+                $cases['occupied_exit'] -ne 2 -or $cases['occupied_no_overwrite'] -ne $true -or
+                $cases['fresh_original_readback'] -ne $true -or $cases['fresh_resume_status'] -ne $true -or
+                $cases['old_material_paths_absent'] -ne $true) { throw 'DF161_RESULT' }
+        } elseif ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS' -or
             $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
             $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
             $cases['wrong_pin_exit'] -ne 2 -or $cases['two_reads_workspace_unchanged'] -ne $true -or
