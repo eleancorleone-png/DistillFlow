@@ -1,0 +1,61 @@
+{
+  "archive_base": "453508b110a3846d6adf6d7b010c3849b6f238ac",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
+  "work_head": "2c574288c889a5a985f546547ee4f0a045272100",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Final reviewer agreed with reuse but requires same freshly published file identity and raw digest, not just review SHA. Final receipt cannot claim both operations atomic."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Reuse the exact freshly revised draft in the existing verification retention step without a second manual digest transfer.",
+      "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+      "cost": "Bounded synthetic tests, no spend or new service.",
+      "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
+      "resume": "Check published revision identity proof against existing guard; no changes to protected authorities.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "634bed43ebe842e214856dc7b918908dcb611e1f31bd2a8fd0cc090b886bbc25",
+        "review_sha256": "01dbe49ccd8fdb8de70d4e39534fa5e6ef8372dcca148a24c8313687406858b4"
+      }
+    }
+  ]
+}

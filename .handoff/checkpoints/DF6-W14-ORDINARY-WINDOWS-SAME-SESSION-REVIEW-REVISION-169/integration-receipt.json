@@ -1,0 +1,18 @@
+{
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+  "status": "PASS_ORDINARY_INSTALLED_SAME_SESSION_REVIEW_REVISION",
+  "candidate": "2c574288c889a5a985f546547ee4f0a045272100",
+  "work_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
+  "run_id": 50902293153,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "2c574288c889a5a985f546547ee4f0a045272100",
+    "run_id": 50902293153,
+    "job_id": 157125574205,
+    "run_attempt": 1,
+    "product_commit": "04008fceceb33de64f394b2a133148b0378d8b20",
+    "package_sha256": "3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc",
+    "display_sha256": "bbbb9284333c95cdd84d653124a0c799c465faf3531e3cd259216482ec43fd00",
+    "synthetic_confirmation": true
+  }
+}

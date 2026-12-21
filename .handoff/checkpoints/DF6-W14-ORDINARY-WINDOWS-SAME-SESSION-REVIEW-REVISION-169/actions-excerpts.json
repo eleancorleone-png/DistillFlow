@@ -1,0 +1,21 @@
+{
+  "ordinary_sid": true,
+  "externally_verified": true,
+  "wrong_binding_exit": 2,
+  "prompt_on_wrong_binding": false,
+  "manual_review_pin": false,
+  "one_revision": true,
+  "original_objects_unchanged": true,
+  "fresh_metadata": {
+    "retained_result_scope": "ORIGINAL",
+    "revised_result_status": "NOT_RETAINED",
+    "draft_status": "UNSENT",
+    "task_completion": "UNKNOWN"
+  },
+  "native_job_total": 17,
+  "natural_active_zero": true,
+  "verified_cleanup_count": 9,
+  "transport": "ABSENT",
+  "owned_source": "ABSENT",
+  "shared_acl": "UNCHANGED"
+}
