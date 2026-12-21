@@ -1,0 +1,45 @@
+name: W11 privately guarded dual custody reopen
+on:
+  push:
+    branches: [work/w11-private-guarded-dual-custody-reopen-186]
+    paths:
+      - .github/workflows/w11-private-guarded-dual-custody-reopen-186.yml
+      - distillflow/local_verify_result.py
+      - tests/test_local_custody_dual_guard_186.py
+permissions:
+  contents: read
+jobs:
+  portable:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == '78e44bba69f8ee89a29c10e2910d280c212e0030' && !github.event.created && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Verify private dual observer with single fake exact-version read
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'DF186_HOST' }
+          if ($IsLinux -and (id -u) -eq "0") { throw 'DF186_ROOT' }
+          $parent = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parent -cne '78e44bba69f8ee89a29c10e2910d280c212e0030') { throw 'DF186_PARENT' }
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF186_CHECKOUT' }
+          python -B -m unittest discover -s tests -p 'test_local_custody_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'DF186_CUSTODY' }
+          python -B -m unittest discover -s tests -p 'test_dual_pinned_continuation_preview_172.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'DF186_COMPAT' }
+          Write-Output 'DF186_SCOPE SYNTHETIC_PRIVATE_GUARDED_DUAL_REOPEN'
+          Write-Output 'DF186_NATIVE_HOST_AWS_MODEL_EXTERNAL_CUSTODY_NOT_RUN'

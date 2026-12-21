@@ -640,6 +640,69 @@ def _review_revise_keep(argv, installed_root, guard):
     return 2
 
 
+def _observe_retained_dual(directory, installed_root, guard, project_id,
+                           original_binding, review_pin, revised_binding, *, projection):
+    """Read one exact dual state. Return only after both native guards close."""
+    project_id = _project_id(project_id)
+    _need(all(_HEX.fullmatch(pin) for pin in (original_binding, review_pin, revised_binding)))
+    root = Path(directory)
+    layout = _EXTENDED | {_LEAF, _REVISED_RESULT_LEAF}
+    with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as seal:
+        controls = tuple(root / leaf for leaf in (_PROJECT, _DRAFT, _REVISION))
+        objects = tuple(_revision_input_identity(path) for path in controls) if projection else None
+        original = _bound_retained_original(root, seal, project_id, original_binding)
+        snapshot, _, active = _read_current(root, seal, project_id, _EXTENDED)
+        _need(snapshot["current"] == "REVISION" and active["status"] == "UNSENT")
+        revised = _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding)
+        if projection:
+            body = dict(status="LOCAL_PREVIEW_ONLY", current="REVISION", draft_status="UNSENT",
+                        intent=_confirmed_intent(active))
+            local_verdict = json.loads(revised[0])["result"]["status"]
+            facts = (seal, canonical(snapshot), (digest(original[0]), original[1]),
+                     (digest(revised[0]), revised[1]), objects)
+        with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as observed:
+            _need(observed == seal and _current_snapshot(root, seal, project_id, _EXTENDED) == snapshot
+                  and _bound_retained_original(root, seal, project_id, original_binding) == original
+                  and _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding) == revised)
+            if projection:
+                _need(tuple(_revision_input_identity(path) for path in controls) == objects)
+    return (body, local_verdict, facts) if projection else None
+
+
+def verify_private_dual_custody_on_reopen(directory, *, installed_root, guard, project_id,
+                                          original_binding, review_sha256, revised_binding,
+                                          pin, reserve, get_exact_version):
+    """Private W11 check; a pair of local observations, not attestation or a grant."""
+    if not _isolated_windows_entry():
+        return "UNKNOWN"
+    from .local_custody_reopen import (
+        _CAUGHT, _DUAL_UNSENT_PROFILE, _encode, _retained_version, _validated_pins, _wire_profile,
+    )
+    try:
+        pin, reserve = _validated_pins(pin, reserve)
+        _need(_wire_profile(reserve) == _DUAL_UNSENT_PROFILE
+              and _project_id(project_id) == pin["project_id"]
+              and type(revised_binding) is str and revised_binding == pin["binding"])
+
+        def observe():
+            body, _, facts = _observe_retained_dual(directory, installed_root, guard, project_id,
+                                                    original_binding, review_sha256, revised_binding,
+                                                    projection=True)
+            body_pin = digest(_encode(body))
+            _need(body_pin == reserve["expected_body_sha256"])
+            return facts, body_pin
+
+        before = observe()
+        # No open guard is held across the one read of the supplied opaque version.
+        item = get_exact_version(pin["key"], pin["version"])
+        _need(type(item) is tuple and len(item) == 2)
+        _retained_version(pin, reserve, *item)
+        _need(observe() == before)
+    except _CAUGHT + (RuntimeError, KeyboardInterrupt):
+        return "UNKNOWN"
+    return "LOCAL_EXACT_VERSION_MATCH"
+
+
 def _open_retained_revision_status(argv, installed_root, guard):
     preview = len(argv) == 11 and argv[-1] == "--continuation-intent-preview"
     pins = argv[:-1] if preview else argv
@@ -647,36 +710,16 @@ def _open_retained_revision_status(argv, installed_root, guard):
           ["--directory", "--project-id", "--expected-original-binding-sha256",
            "--expected-review-sha256", "--expected-revised-binding-sha256"])
     directory, project_id, original_binding, review_pin, revised_binding = pins[1::2]
-    project_id = _project_id(project_id)
-    _need(all(_HEX.fullmatch(pin) for pin in (original_binding, review_pin, revised_binding)))
-    root = Path(directory)
-    layout = _EXTENDED | {_LEAF, _REVISED_RESULT_LEAF}
-    with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as seal:
-        controls = tuple(root / leaf for leaf in (_PROJECT, _DRAFT, _REVISION))
-        objects = tuple(_revision_input_identity(path) for path in controls) if preview else None
-        original = _bound_retained_original(root, seal, project_id, original_binding)
-        snapshot, _, active = _read_current(root, seal, project_id, _EXTENDED)
-        _need(snapshot["current"] == "REVISION" and active["status"] == "UNSENT")
-        revised = _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding)
-        if preview:
-            verdict = json.loads(revised[0])["result"]["status"]
-            response = dict(schema="DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1",
-                            status="LOCAL_PREVIEW_ONLY", current="REVISION",
-                            binding_sha256=revised_binding, draft_status="UNSENT",
-                            local_verdict=verdict, origin="UNVERIFIED",
-                            verification_scope="BOUNDED_LOCAL_INTEGER_CASES",
-                            task_completion="UNKNOWN", intent=_confirmed_intent(active))
-            wire = canonical(response) + b"\n"
-            _need(len(wire) <= 16_384)
-        with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as observed:
-            _need(observed == seal and _current_snapshot(root, seal, project_id, _EXTENDED) == snapshot
-                  and _bound_retained_original(root, seal, project_id, original_binding) == original
-                  and _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding) == revised)
-            if preview:
-                _need(tuple(_revision_input_identity(path) for path in controls) == objects)
+    observation = _observe_retained_dual(directory, installed_root, guard, project_id,
+                                         original_binding, review_pin, revised_binding, projection=preview)
     if preview:
-        # CLI-local projection, not a registration, an MCP capability, or a
-        # grant to transfer caller-authored text. No output before either close.
+        # CLI-local projection, not registration, an MCP grant, or any transport.
+        body, local_verdict, _ = observation
+        response = dict(schema="DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1",
+                        binding_sha256=revised_binding, local_verdict=local_verdict, origin="UNVERIFIED",
+                        verification_scope="BOUNDED_LOCAL_INTEGER_CASES", task_completion="UNKNOWN", **body)
+        wire = canonical(response) + b"\n"
+        _need(len(wire) <= 16_384)
         _line(wire)
     else:
         _emit(dict(schema="DF-LOCAL-RETAINED-REVISION-STATUS/1", status="LOCAL_RETAINED_REVISION_STATUS_ONLY",
