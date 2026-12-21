@@ -20,8 +20,9 @@ REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
 REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164"
 REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
 REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
+REF174 = "refs/heads/work/w09-one-shot-synthetic-vscode-dual-read-174"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF174: "DF174"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -112,14 +113,17 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF174)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF171:
+            if REF == REF174:
+                from check_installed_synthetic_vscode_dual_174 import worker as synthetic_host
+                row = synthetic_host(a, here, set_phase)
+            elif REF == REF171:
                 from check_windows_installed_two_decision_revision_result_171 import worker as two_decision
                 row = two_decision(a, here, set_phase)
             elif REF == REF169:
@@ -142,7 +146,7 @@ def main():
         return code
     from private_job import supervise
     PHASE = "JOB"
-    code, total, active = supervise(Path(__file__).resolve(), [*sys.argv[1:], "--worker"], 165,
+    code, total, active = supervise(Path(__file__).resolve(), [*sys.argv[1:], "--worker"], 180 if REF == REF174 else 165,
                                     dict(os.environ), require_natural_zero=True)
     need(receipt.is_file() and receipt.stat().st_size <= 4096, "WORKER_RECEIPT")
     row = json.loads(receipt.read_text(encoding="ascii"))
@@ -151,9 +155,16 @@ def main():
         PHASE = phase if phase in ("SOURCE_ISOLATION","PINNED_INSTALLED_PACKAGE",
                                    "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
                                    "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK","REVIEW_RETAINED_ORIGINAL",
-                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA") else "WORKER_EXIT"
+                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA",
+                                   "HOST_STAGE","HOST_RUN_AND_RECEIPT") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    if REF == REF171:
+    if REF == REF174:
+        need(active == 0 and total >= 15 and row.get("host_fixture_grant") is True
+             and row.get("native_eof") is True and row.get("request_bound") is True
+             and row.get("wrong_pin_empty") is True and row.get("body_attempts")==1
+             and row.get("readonly_project_unchanged") is True and row.get("direct_owner_exit") is True, "HOST")
+        outcome = "PASS_ORDINARY_VSCODE_DUAL_SYNTHETIC_READ"
+    elif REF == REF171:
         good, declined = row["accepted"], row["declined"]
         need(active == 0 and total >= 16 and row.get("original_keep_confirmations") == 2
              and all(x["new_revision_count"] == 1 and x["first_confirmations"] == 1

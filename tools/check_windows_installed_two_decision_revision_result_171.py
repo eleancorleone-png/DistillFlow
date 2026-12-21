@@ -22,7 +22,7 @@ def file_id(path):
 
 
 def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, moved, project,
-               identity, original_binding, result_path, original_result):
+               identity, original_binding, result_path, original_result, on_dual=None):
     need = known.need
     phase("REVIEW_RETAINED_ORIGINAL")
     original = project / known.DRAFT_FILE
@@ -141,6 +141,11 @@ def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, move
         p.rename(moved/role)
         need(not os.path.lexists(p),"EXTERNAL_TEST_MATERIAL_ABSENT")
     read_before=known.capture(a.scratch)
+    if on_dual is not None:
+        need(accept_result, "REAL_DUAL_RESULT_FOR_HOST_CASE")
+        return on_dual(a=a,known=known,phase=phase,launcher=launcher,project=project,common=common,
+                        binding=binding,original_mat=result_path,revision_record=revision_path,
+                        original_draft=original,result_new=result_new,seal_snapshot=known.capture(project))
     opened=known.launch(launcher,"local-verify-result",*open_command,cwd=caller)
     need(opened.returncode==0 and opened.stderr==b"" and opened.stdout==known.canonical(status)+b"\n" and
          known.capture(a.scratch)==read_before and known.checkout_unavailable(a.checkout_probe),"EXACT_FRESH_READ")
