@@ -1,0 +1,3 @@
+# DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162
+
+[Original Windows and Linux jobs](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50896794464) on 3d429ca537ad219f773cd41cad1f41822b629623 independently reproduced identical exact four-file guided keep candidate, 1319309 bytes and outer SHA-256 dbfcd163f1b2579f1cba86a6f3ea2825c6ffc36281778f964991ec6c09ee0d73. Exact 159 inner, independent installer and new guide pins match; both actual extracted CLI reported VERIFIED_NOT_INSTALLED. Owned temporary output absent; no uploaded archive, distribution, repeat of 161's install, or formal qualification. Old exact kit and default builder behavior are unchanged.

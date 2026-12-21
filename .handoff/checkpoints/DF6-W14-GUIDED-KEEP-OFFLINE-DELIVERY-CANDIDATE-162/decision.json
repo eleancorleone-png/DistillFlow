@@ -1,0 +1,61 @@
+{
+  "archive_base": "e5c3ca249410b6762ec7bbf2273f07108ace997d",
+  "task_id": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
+  "receipt": ".handoff/checkpoints/DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162/integration-receipt.json",
+  "work_branch": "work/w14-guided-keep-offline-delivery-candidate-162",
+  "work_head": "3d429ca537ad219f773cd41cad1f41822b629623",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Exact new candidate packaging and guide match across OS, not repeat native install or distribution. Cold draft proposed second result retention; reviewed source shows first review/save after original keep is itself missing, so 163 is a safe first product slice only."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Allow a user-selected same private project to move from a retained original to its first explicitly reviewed revision while preserving old original result",
+      "value": "Lets continuing work happen without forcing a deletion or reinterpreting historical result as current",
+      "cost": "Reuse actual approved revision/guard/keep infrastructure with one evaluated opt-in lifecycle",
+      "validation": "Exact old binding guard, freshly confirmed one revised save and same new draft reopen, intact old bytes and deterministic rejection",
+      "resume": "Implement safe exact project revision after original retention and prove distinct lifecycle",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "0378384a10b1ddded6b9bb67fa7b1d056df1a38b83e3483f0a1e80205215859f",
+        "review_sha256": "fbbdf0e92522df9b33d8a8038d7f54c895784cd274f3e803134a349c807bd036"
+      }
+    }
+  ]
+}

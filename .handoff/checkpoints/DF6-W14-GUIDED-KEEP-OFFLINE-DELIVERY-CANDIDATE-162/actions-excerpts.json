@@ -1,0 +1,38 @@
+{
+  "157106770325": {
+    "archive_cli": "VERIFIED_NOT_INSTALLED",
+    "bytes": 1319309,
+    "candidate_commit": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+    "candidate_tree": "dacb274798b3ec4056aad138918d3b955487abb0",
+    "entries": 4,
+    "guide_sha256": "79143170f1dc91caa267ec29cb6109d0960e371b019849bd7434938528e169f8",
+    "guide_variant": "GUIDED_KEEP_159_CANDIDATE",
+    "inner_sha256": "2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309",
+    "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "installer_source_commit": "3d429ca537ad219f773cd41cad1f41822b629623",
+    "kit_source_commit": "3d429ca537ad219f773cd41cad1f41822b629623",
+    "native_install_replayed": false,
+    "outer_sha256": "dbfcd163f1b2579f1cba86a6f3ea2825c6ffc36281778f964991ec6c09ee0d73",
+    "package_label": "distillflow-personal-cloud@0.91.0",
+    "status": "PACKED_OFFLINE_INSTALL_KIT",
+    "temp_absent": true
+  },
+  "157107026213": {
+    "archive_cli": "VERIFIED_NOT_INSTALLED",
+    "bytes": 1319309,
+    "candidate_commit": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+    "candidate_tree": "dacb274798b3ec4056aad138918d3b955487abb0",
+    "entries": 4,
+    "guide_sha256": "79143170f1dc91caa267ec29cb6109d0960e371b019849bd7434938528e169f8",
+    "guide_variant": "GUIDED_KEEP_159_CANDIDATE",
+    "inner_sha256": "2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309",
+    "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "installer_source_commit": "3d429ca537ad219f773cd41cad1f41822b629623",
+    "kit_source_commit": "3d429ca537ad219f773cd41cad1f41822b629623",
+    "native_install_replayed": false,
+    "outer_sha256": "dbfcd163f1b2579f1cba86a6f3ea2825c6ffc36281778f964991ec6c09ee0d73",
+    "package_label": "distillflow-personal-cloud@0.91.0",
+    "status": "PACKED_OFFLINE_INSTALL_KIT",
+    "temp_absent": true
+  }
+}
