@@ -1,0 +1,25 @@
+{
+  "source": "49490720192223dbff581796bac3cb0c57d44052",
+  "run": 50710993767,
+  "job": 156481236150,
+  "status": "HOLD_EVIDENCE_UNKNOWN",
+  "build": "PASS",
+  "first_failing_boundary": "RECEIPT / EXIT",
+  "original_pair_validation_previous_run": 50710754719,
+  "actual_seal": "UNKNOWN",
+  "actual_exact_version_reopen": "UNKNOWN",
+  "cleanup": {
+    "overall": "UNKNOWN",
+    "tree": "UNKNOWN",
+    "process": "PASS",
+    "source_private": "PASS",
+    "workspace_acl": "PASS",
+    "profile_action": "PASS",
+    "account_action": "PASS",
+    "fixture": "PASS"
+  },
+  "replayed": false,
+  "live_s3": false,
+  "formal_acceptance_delta": 0,
+  "next": "Locate the failure in the combined post-job chain by read-only code analysis and synthetic metadata-only structural diagnostics. Do not rerun the same occurrence or weaken the reviewed wire/guard conditions."
+}
