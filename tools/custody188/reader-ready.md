@@ -1,0 +1,3 @@
+# 188 protected Reader preparation
+
+This reusable job has no push, dispatch or schedule trigger, no OIDC, and no AWS access. Only the pinned experiment branch/head can call it. A future reviewed live caller must additionally bind the exact parent, run attempt and unconsumed trial; the public recipient must be committed to that exact head and the matching one-use identity placed privately in the existing Reader environment. Native capture/terminal evidence and role-specific client gates are not established by this job. Runner secrets never go to the installed Windows host. Do not dispatch a live Writer from this preparation.

@@ -1,0 +1,46 @@
+name: DF188 protected Reader readiness only
+on:
+  workflow_call:
+    inputs:
+      expected_head:
+        required: true
+        type: string
+    outputs:
+      reader_ready:
+        description: Run, commit, scope and recipient bound readiness digest
+        value: ${{ jobs.check.outputs.reader_ready }}
+permissions: {}
+jobs:
+  check:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.sha == inputs.expected_head &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    environment: aws-custody-reader
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    outputs:
+      reader_ready: ${{ steps.challenge.outputs.reader_ready }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: tools/custody188
+      - name: Prepare pinned age
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B tools/custody188/setup_age.py "$RUNNER_TEMP/df188-age"
+      - name: Require actual Reader identity before any custody write
+        id: challenge
+        shell: bash
+        env:
+          DF188_READER_IDENTITY: ${{ secrets.DF188_READER_IDENTITY }}
+        run: |
+          set -euo pipefail
+          python3 -B tools/custody188/reader_ready.py             "$RUNNER_TEMP/df188-age/age" "$RUNNER_TEMP/df188-age/age-keygen"             tools/custody188/reader-recipient.txt
