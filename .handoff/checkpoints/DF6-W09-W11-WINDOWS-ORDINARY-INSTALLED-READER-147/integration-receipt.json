@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+  "status": "HOLD_WINDOWS_WITNESS_FINAL_CHECK_FORMAT",
+  "candidate": "3249b4695ac2cb1ef9d5ebdac70365126ac57bc0",
+  "work_branch": "work/w09-w11-windows-ordinary-installed-reader-147",
+  "run_id": 50886311369,
+  "job_id": 157070778602,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run": 50886311369,
+    "job": 157070778602,
+    "dispatch": "3249b4695ac2cb1ef9d5ebdac70365126ac57bc0",
+    "product": "84546b409bb62dfeacf6783c691311d07be33762",
+    "scope": "hosted synthetic only",
+    "terminal": "HOLD",
+    "markers": [
+      "2026-12-21T19:59:24.5648315Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mDF120_HOLD:ordinary-verify:RuntimeException:0x80131501:DF140_HOLD:REVISION:FINAL_CHECK:FORMAT\u001b[0m",
+      "2026-12-21T19:59:24.5871590Z ##[error]Process completed with exit code 1."
+    ],
+    "confirmed_defect": "On reaching the new phase label, it is absent from the shared allowlist and the call raises before output stage is updated. This is consistent with the original FORMAT receipt but does not isolate all antecedent paths.",
+    "fresh_reader_result": "UNKNOWN",
+    "reported_cleanup_error": false
+  }
+}

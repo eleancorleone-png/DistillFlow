@@ -1,0 +1,4 @@
+# Independent prompt review 147→148
+
+Confirms missing marker fails before state updates and maps to FORMAT, not proof for the sole historical cause. Approves narrow static validation of complete literal labels and one legal registry addition for the new phase, without weakening allowlist/integrity/installer/account constraints or repeating the old attempt. Only a fresh new branch is allowed. Remain within hosted synthetic scope.
+Independent exact candidate review: 9ca2f11668f8c69e327025aeec02e3ed3b680806 alters only three witness files, retaining the product commit/tree, archive, installer, hosted attempt gate and ordinary account scope. AST guard checks all eight literal mark calls including PACKAGED_FRESH_READER before any build or ordinary-account PowerShell witness. Old job remains UNKNOWN/HOLD.

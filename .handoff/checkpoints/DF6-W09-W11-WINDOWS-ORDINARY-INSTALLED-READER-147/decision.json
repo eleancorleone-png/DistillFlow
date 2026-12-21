@@ -1,0 +1,61 @@
+{
+  "archive_base": "fab7bf4fb934ded4eb86b6b3bb76a14c2dfb7a13",
+  "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147/integration-receipt.json",
+  "work_branch": "work/w09-w11-windows-ordinary-installed-reader-147",
+  "work_head": "3249b4695ac2cb1ef9d5ebdac70365126ac57bc0",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round147_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round147_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "custody_resume_review",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "custody_resume_review",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement. Registry mismatch is certain on code path, but not claimed to be the only historic cause of the FORMAT result."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Repair the exact ordinary Windows witness diagnostic mismatch and verify one fresh attempt",
+      "value": "Recover proof of Windows installed read without replaying the prior HOLD",
+      "cost": "One isolated hosted Windows trial using the same product",
+      "validation": "Pre-launch source phase contract, exact positive/no source fallback/refusal and cleanup",
+      "resume": "Use reviewed witness 9ca2f11668f8c69e327025aeec02e3ed3b680806 once only",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "custody_resume_review",
+        "prompt_sha256": "9c5e4ce08e60fec74e9fb0f5201027ce28d3e4920f53f7bc56d8c102aa7d72be",
+        "review_sha256": "b2dd127aa6c5101c8f34356ceb58bb786decc83ca35cb75207ec23a60fe64029"
+      }
+    }
+  ]
+}

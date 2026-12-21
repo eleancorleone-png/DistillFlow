@@ -1,0 +1,3 @@
+# Independent cold evaluation for DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147
+
+Raw job 157070778602 at 3249b4695ac2cb1ef9d5ebdac70365126ac57bc0, attempt 1: product pin build reached the ordinary fixture; final diagnostic DF140_HOLD:REVISION:FINAL_CHECK:FORMAT and no exact success. Existing helper validates phase before mutating marker and maps ValueError to FORMAT; its registry lacks PACKAGED_FRESH_READER. Other earlier format errors could emit the same terminal string, so no proof of any late read or cleanup aggregate. Score scope 9, safety 9, execution 4, evidence 6, reproducibility 8, closure 5. Direct originals read; preserve actual HOLD.
