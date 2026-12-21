@@ -1,0 +1,61 @@
+{
+  "archive_base": "853afd0a16fbe6fcbc2d7768a141e0ec0b58ea8a",
+  "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
+  "receipt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/integration-receipt.json",
+  "work_branch": "work/w14-fixed-installer-native-resume-proof-160",
+  "work_head": "e58939892f9e503c19c1cfeb2e9d799b194cc79d",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "160 provides actual installed 157 read-only proof, neither root-cause conclusion of 158 nor native witness of 159. Next verifies genuine 159 current-only retention with its own explicit synthetic consent."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
+      "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
+      "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
+      "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
+      "resume": "Prepare exact 159 candidate and test existing guided entry inside proven 160 host setup",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "d54fafa3867eb3b457031a82e4607047c2243f272bc0635cc608f441619b1ce9",
+        "review_sha256": "ddd37d9ba6f37834b02ece85f6f08a8dde96e2677452813ad7a282ff415e8ec7"
+      }
+    }
+  ]
+}
