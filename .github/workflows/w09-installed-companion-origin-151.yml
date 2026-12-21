@@ -1,0 +1,30 @@
+name: W09 companion approved origin observation
+on:
+  push:
+    branches: [work/w09-installed-companion-origin-151]
+    paths: [.github/workflows/w09-installed-companion-origin-151.yml, tools/bundle_installer.py, tests/test_companion_origin.py]
+permissions:
+  contents: read
+jobs:
+  origin:
+    if: github.run_attempt == 1 && github.event.created == false && github.repository == 'eleancorleone-png/DistillFlow'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Verify native non-root installation and refusal before read
+        shell: pwsh
+        run: |
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'HOSTED_ONLY' }
+          python -B -m unittest discover -s tests -p 'test_companion_origin.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'COMPANION_ORIGIN_HOLD' }

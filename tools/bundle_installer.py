@@ -493,6 +493,42 @@ def verify_installed(workspace, archive, pin):
             "sha256": pin, "workspace_relative_path": label, "file_count": len(bodies),
             "directory_count": directory_count}
 
+def verify_installed_companion_origin(*, approved_workspace, approved_label,
+                                      approved_identity, claimed_root,
+                                      archive, package_sha256):
+    """Point-in-time origin check for a caller with an independently pinned install.
+
+    The approval and filesystem identity come from the trusted caller, never
+    from the claimed root or the package. No CLI, grant, or module is loaded.
+    This is not authorization or an assurance about subsequent use.
+    """
+    try:
+        _check_installed(type(approved_identity) is tuple and len(approved_identity) == 2
+                         and all(type(x) is int and x >= 0 for x in approved_identity)
+                         and approved_identity[1] != 0, "ORIGIN_PIN")
+        workspace, claim = Path(approved_workspace), Path(claimed_root)
+        _check_installed(type(approved_label) is str and 0 < len(approved_label) <= 150
+                         and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._@-]*", approved_label)
+                         and workspace.is_absolute() and claim == workspace / approved_label,
+                         "ORIGIN_PATH")
+        fs = _ReadOnlyTree()
+        with fs.absolute_parent(workspace) as (root, parent):
+            with fs.directory(root, parent) as (view, _):
+                with fs.directory(root / approved_label, view) as (_, facts):
+                    _check_installed((facts.st_dev, facts.st_ino) == approved_identity, "ORIGIN_ID")
+                    checked = verify_installed(root, archive, package_sha256)
+                    _check_installed(checked["status"] == "INSTALLED_TREE_MATCH"
+                                     and checked["workspace_relative_path"] == approved_label,
+                                     "ORIGIN_BUNDLE")
+                    after = fs._stat(root / approved_label, view)
+                    _check_installed(_plain_installed(after, True)
+                                     and _file_signature(after) == _file_signature(facts),
+                                     "ORIGIN_CHANGED")
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+        return "HOLD"
+    return "PINNED_COMPANION_ORIGIN_MATCH"
+
+
 def install(workspace, raw, pin):
     root = consent_workspace(workspace)
     data, bodies = verify(raw, pin)
