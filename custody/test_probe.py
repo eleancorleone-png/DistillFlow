@@ -7,6 +7,19 @@ import probe as p
 
 
 class TestEnvelope(unittest.TestCase):
+    def test_subject(self):
+        env = "aws-custody-writer"
+        def check(sub):
+            body = p.encode(dict(sub=sub, aud="sts.amazonaws.com",
+                                 iss="https://token.actions.githubusercontent.com", run_id="123",
+                                 sha="a"*40, ref="refs/heads/experiment/aws-custody-probe"))
+            p.check_context("test." + p.base64.urlsafe_b64encode(body).decode() + ".test",
+                            env, "123", "a"*40)
+        check("repo:eleancorleone-png@348854985/DistillFlow@1483442645:environment:aws-custody-writer")
+        for other in (p.expected_subject("aws-custody-reader"), f"repo:{p.REPO}:environment:{env}"):
+            with self.assertRaises(ValueError):
+                check(other)
+
     def test_binding(self):
         r = p.reservation("101", "a"*40)
         data = p.capture(r)

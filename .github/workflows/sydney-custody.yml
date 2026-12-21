@@ -9,7 +9,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       github.ref == 'refs/heads/experiment/aws-custody-probe' &&
-      github.event.before == '761e94511082a34fda2d1501cd2a4b7b9243ebd5' &&
+      github.event.before == 'd3891d0874c7a7c343398ee02895b07c03e18624' &&
       github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -38,7 +38,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       github.ref == 'refs/heads/experiment/aws-custody-probe' &&
-      github.event.before == '761e94511082a34fda2d1501cd2a4b7b9243ebd5' &&
+      github.event.before == 'd3891d0874c7a7c343398ee02895b07c03e18624' &&
       github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
