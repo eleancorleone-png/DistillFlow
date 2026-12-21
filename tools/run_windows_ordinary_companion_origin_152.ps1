@@ -9,7 +9,8 @@ param(
     [switch]$GuidedKeep161,
     [switch]$RetainedRevision164,
     [switch]$SameSession169,
-    [switch]$TwoDecisions171
+    [switch]$TwoDecisions171,
+    [switch]$PrivateCustody187
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -17,13 +18,14 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
+if ($PrivateCustody187 -and !$TwoDecisions171) { throw 'DF187_MODE' }
 if ($TwoDecisions171 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169)) { throw 'DF171_MODE' }
 if ($SameSession169 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164)) { throw 'DF169_MODE' }
 if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_MODE' }
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
-$resumeTag=if ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
+$resumeTag=if ($PrivateCustody187) { 'DF187' } elseif ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($PrivateCustody187) { 'refs/heads/work/w11-ordinary-installed-private-dual-reopen-187' } elseif ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -36,9 +38,9 @@ $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
 if ($native160) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $installer=$PinnedInstaller160
-    $prefix=if ($TwoDecisions171) { 'df171' } elseif ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
-    $archiveLength=if ($TwoDecisions171) { 1309437 } elseif ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
-    $approvedPackage=if ($TwoDecisions171) { '6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e' } elseif ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
+    $prefix=if ($PrivateCustody187) { 'df187' } elseif ($TwoDecisions171) { 'df171' } elseif ($SameSession169) { 'df169' } elseif ($RetainedRevision164) { 'df164' } elseif ($GuidedKeep161) { 'df161' } else { 'df160' }
+    $archiveLength=if ($PrivateCustody187) { 1316012 } elseif ($TwoDecisions171) { 1309437 } elseif ($SameSession169) { 1305092 } elseif ($RetainedRevision164) { 1289122 } elseif ($GuidedKeep161) { 1280201 } else { 1278533 }
+    $approvedPackage=if ($PrivateCustody187) { '69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c' } elseif ($TwoDecisions171) { '6588820228c81be005ae366d8896bad7c73d809403c841dd5eec857294cf859e' } elseif ($SameSession169) { '3c9d844384f5daec8e805a720deeacb71651c8768aa5c66302cae2c43fe959bc' } elseif ($RetainedRevision164) { '0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e' } elseif ($GuidedKeep161) { '2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309' } else {
         '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'
     }
     $expectedName="$prefix-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -304,7 +306,19 @@ try {
         }
         $resultPrefix=$resumeTag + '_CASES '
         $cases=$out.Trim().Substring($resultPrefix.Length) | ConvertFrom-Json -AsHashtable
-        if ($TwoDecisions171) {
+        if ($PrivateCustody187) {
+            if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY' -or
+                $cases['product_commit'] -cne '98b5e23a2026cab0dd3030f5fcfd6554865e98d8' -or
+                $cases['package_sha256'] -cne $PackagePin -or $cases['worker_exit'] -ne 0 -or
+                $cases['natural_active_zero'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
+                $cases['externally_verified'] -ne $true -or $cases['protected_checkout_denied'] -ne $true -or
+                $cases['actual_installed_native_guard'] -ne $true -or $cases['fake_exact_version_calls'] -ne 1 -or
+                $cases['four_completed_native_guard_closes'] -ne $true -or $cases['wrong_review_zero_read'] -ne $true -or
+                $cases['private_no_output'] -ne $true -or $cases['no_provider'] -ne $true -or
+                $cases['same_originals'] -ne $true -or
+                $cases['first_confirmations'] -ne 1 -or $cases['second_confirmations'] -ne 1 -or
+                $cases['original_keep_confirmations'] -ne 1) { throw 'DF187_RESULT' }
+        } elseif ($TwoDecisions171) {
             $ok=$cases['accepted']; $no=$cases['declined']
             if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT' -or
                 $cases['product_commit'] -cne '1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f' -or
