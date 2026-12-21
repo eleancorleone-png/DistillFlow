@@ -1,0 +1,3 @@
+# 181 · Actual installed grouped acknowledgment to reopen
+
+The independent Linux package job verified fixed inner and the separate historical installer (no install or upload). Original Windows job used hosted ordinary user with protected checkout denied, independently checked installer/package, and both scoped decisions once. All three input bindings came from the final installed acknowledgment with no fallback, and a new actual process reopened metadata read-only after material relocation. Original objects unchanged; native Job natural zero, worker exit 0 and all nine cleanup items verified. No original PC, editor, model, real data, outside custody, publication or formal gate.

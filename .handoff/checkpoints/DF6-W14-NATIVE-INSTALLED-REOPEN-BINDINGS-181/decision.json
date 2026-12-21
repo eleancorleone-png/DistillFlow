@@ -1,0 +1,61 @@
+{
+  "archive_base": "7ad7fca1673d135a914fc75885d32eebaef559f7",
+  "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+  "receipt": ".handoff/checkpoints/DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181/integration-receipt.json",
+  "work_branch": "work/w14-native-installed-reopen-bindings-181",
+  "work_head": "d4c5a8f9fb9573ed9709cdad00417624cfd12abe",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "architecture",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "architecture",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement: native local proof complete; exact grouped candidate is not yet a four-file offline delivery kit."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-UNPUBLISHED-GROUPED-REOPEN-OFFLINE-KIT-182",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Assemble the already-native-proven 180 binary candidate and concise current local instructions in one reproducible four-file offline kit.",
+      "value": "Closes delivery composition gap identified after 181 rather than rerunning native or historical W07 witnesses.",
+      "cost": "Existing hosted Linux and Windows; no upload/release, no original PC.",
+      "validation": "Exact sources/pinned inner/installer, four members with hashes, byte-identical outer on two hosted OS, wrong pair leaves no output, verified cleanup, no install or runtime claim.",
+      "resume": "Reuse existing kit builder and 167 pattern. Preserve legacy options. Do not rerun already observed 181 native event.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-UNPUBLISHED-GROUPED-REOPEN-OFFLINE-KIT-182",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "b3e5c496b820c4d481074b2b54b6f21dda5db66615ab23d883d2ff193e879642",
+        "review_sha256": "285aa30e656b205a6137b717c416122f7ebeeb4f905e4a63ece2b2b004b89a9c"
+      }
+    }
+  ]
+}
