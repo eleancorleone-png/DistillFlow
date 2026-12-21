@@ -573,6 +573,21 @@ def install(workspace, raw, pin):
         lock.unlink()
 
 
+# Verify-only advice: fixed, machine-readable labels, not executable actions.
+_VERIFY_INSTALLED_NEXT_ACTION = {
+    "VERIFY_INSTALLED_ARCHIVE": "CHECK_ARCHIVE_AND_INDEPENDENT_PIN",
+    "VERIFY_INSTALLED_WORKSPACE": "CHECK_SELECTED_WORKSPACE",
+    "VERIFY_INSTALLED_OBJECT": "CHECK_SELECTED_WORKSPACE",
+    "VERIFY_INSTALLED_TREE": "KEEP_INSTALL_UNCHANGED",
+    "VERIFY_INSTALLED_RECEIPT": "KEEP_INSTALL_UNCHANGED",
+    "VERIFY_INSTALLED_CONTENT": "KEEP_INSTALL_UNCHANGED",
+}
+
+
+def _verify_installed_next_action(reason):
+    return _VERIFY_INSTALLED_NEXT_ACTION.get(reason, "KEEP_INSTALL_UNCHANGED")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="verb", required=True)
@@ -606,8 +621,12 @@ def main(argv=None):
             else:
                 result = install(a.workspace, raw, a.sha256)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
-        print(json.dumps({"status": "HOLD", "reason": (str(exc) if a.verb != "verify-installed" or
-                          isinstance(exc,_VerifyInstalledHold) else "VERIFY_INSTALLED_OBJECT")}), file=sys.stderr)
+        reason = (str(exc) if a.verb != "verify-installed" or isinstance(exc, _VerifyInstalledHold)
+                  else "VERIFY_INSTALLED_OBJECT")
+        hold = {"status": "HOLD", "reason": reason}
+        if a.verb == "verify-installed":
+            hold["next_action"] = _verify_installed_next_action(reason)
+        print(json.dumps(hold), file=sys.stderr)
         return 2
     print(json.dumps(result, sort_keys=True))
     return 0

@@ -124,6 +124,17 @@ check "$Doctor" status=INSTALLED_SOURCE_CONSISTENT scope=INSTALLED_SOURCE_RECORD
 
 安装预期为 `FILES_INSTALLED_NOT_EXECUTED`，SHA-256 为 `InnerPin`，相对目录为 `distillflow-personal-cloud@0.91.0`。外部 `verify-installed` 检查精确安装树，只说明核验当时相符；`doctor` 应返回 `INSTALLED_SOURCE_CONSISTENT` 和 `INSTALLED_SOURCE_RECORD_ONLY`，不能替代外置检查。Linux 到此结束；下节入口拒绝 Linux。
 
+
+### 外部核验返回 HOLD 时
+
+`verify-installed` 失败时仍退出 2，不输出成功结果。在标准错误的 JSON 中，`reason` 保持原义；当前安装器另给固定的 `next_action`，仅供判断下一步：
+
+- `CHECK_ARCHIVE_AND_INDEPENDENT_PIN`：核对归档是否为预期文件，并与另行从可信记录取得的该版本 SHA-256 对照。不要改用下载包自报的摘要。
+- `CHECK_SELECTED_WORKSPACE`：核对选中的是原先明确选择并初始化的本地专用工作区，并检查文件是否仍可读。此提示不判定具体是目录、标记、文件属性还是读取条件不符；不要为了通过核验重建标记、改权限或者跟随链接。
+- `KEEP_INSTALL_UNCHANGED`：保留现有安装，不启动、不覆盖，也不要手改回执或文件来使检查通过。先确认选中的版本及独立保留的归档，核验不符并不自动要求重装。
+
+未知原因也只建议 `KEEP_INSTALL_UNCHANGED`。旧版安装器可能没有 `next_action`，仍应按 HOLD 处理。这些提示不会执行修复、改变信任依据或批准启动。
+
 ## 3. Windows 普通用户：保存首稿、核验、明确留存、只读重开
 
 从核验通过且未改动的安装启动。选择已存在的空的 Windows 本地专用私有目录 `PrivateFolder` 和目录外自己有权处理的结构化任务原文 `TaskFile`，另行保留完整原文摘要 `TaskSHA256`。合格任务可有单独的 `Goal: …`、`Requirement: …`、`Inference: …` 行（所需字面内容放在角色正文内）；不能用冲突或含混任务生成请求。
