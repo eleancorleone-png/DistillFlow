@@ -1,0 +1,43 @@
+name: DF188 encrypted receipt relay interoperability (no AWS)
+on:
+  push:
+    branches: [work/w11-ciphertext-relay-188]
+    paths: [".github/workflows/w11-ciphertext-relay-188.yml"]
+permissions: {}
+jobs:
+  relay:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/work/w11-ciphertext-relay-188' &&
+      github.event.before == '9a98e61b612c21b7b3df1bba06fffe113dc2cac4' &&
+      github.run_attempt == '1'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            executable: age
+            keygen: age-keygen
+          - runner: windows-2022
+            executable: age.exe
+            keygen: age-keygen.exe
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          case "$RUNNER_OS" in
+            Windows) py=python ;;
+            Linux) py=python3 ;;
+            *) exit 65 ;;
+          esac
+          "$py" -B tools/custody188/setup_age.py "$RUNNER_TEMP/df188-age"
+          "$py" -B tools/custody188/test_relay.py "$RUNNER_TEMP/df188-age/${{ matrix.executable }}" "$RUNNER_TEMP/df188-age/${{ matrix.keygen }}"
+          echo 'DF188_RELAY_INTEROP_PASS SYNTHETIC_KEYS NO_AWS NO_OIDC NO_PRODUCT'
