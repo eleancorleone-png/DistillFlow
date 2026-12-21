@@ -1,0 +1,63 @@
+{
+  "archive_base": "a5110adc59b3c3c59101e78f4e5538e18199aad0",
+  "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
+  "receipt": ".handoff/checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/integration-receipt.json",
+  "work_branch": "work/w14-final-outer-kit-ordinary-install-183",
+  "work_head": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement on bounded offline install. No additional local fixture proof will establish real model initiation."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-REAL-MODEL-ORIGIN-HOST-RECOVERY-184",
+      "owner_required": true,
+      "blockers": [
+        "No evidenced single eligible Windows runtime with authenticated model host and disposable writable scratch; new scoped authority required before live send"
+      ],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Identify a single actually eligible, ordinary, approved session before any one-shot synthetic real-model continuation.",
+      "value": "Deals directly with the remaining model-origin gap rather than adding another offline repetition.",
+      "cost": "No fee, transfer or model call now. Separate approval for any live execution or paid route.",
+      "validation": "Same session must jointly prove disposable permissions and actual supported/authenticated host, then receive a separate one-use authorization; no credential export.",
+      "resume": "HOLD the actual run until the same supported Windows session or equivalent satisfying fixed entry shows eligible auth, isolated writable scratch and a scoped grant. Original PC parked per user. Reopen independent custody separately.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-REAL-MODEL-ORIGIN-HOST-RECOVERY-184",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "b9d353a880ac06760177504b570bb752273341d99b2cd670a54a71e82ff0c087",
+        "review_sha256": "65174185162c8ad00e8d9a3bb3237ace99ec5b721b2ebd9c451ccaa2f4d936d5"
+      }
+    }
+  ]
+}

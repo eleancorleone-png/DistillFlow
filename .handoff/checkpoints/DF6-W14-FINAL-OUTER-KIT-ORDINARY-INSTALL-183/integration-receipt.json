@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
+  "status": "PASS_EXACT_OUTER_ORDINARY_INSTALLED_DOCTOR",
+  "candidate": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
+  "work_branch": "work/w14-final-outer-kit-ordinary-install-183",
+  "run_id": 50915622767,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
+    "run_id": 50915622767,
+    "job_id": 157171187666,
+    "kit_source_commit": "69ca43fe87f10f2d996e6646040c741177116f1d",
+    "installed_source_commit": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "outer_sha256": "a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+    "outer_bytes": 1353852,
+    "members": 4,
+    "ordinary_sid": true,
+    "source_worktree_dirs_absent": true,
+    "protected_tool_open_denied": true,
+    "verify": "INSTALLED_TREE_MATCH",
+    "doctor": "INSTALLED_SOURCE_CONSISTENT",
+    "doctor_write": false,
+    "native_job_total": 9,
+    "cleanup": "VERIFIED",
+    "model": "NOT_RUN",
+    "custody": "NOT_RUN",
+    "publication": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}

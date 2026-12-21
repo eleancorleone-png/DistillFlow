@@ -1,0 +1,3 @@
+# 183 · Exact outer kit, ordinary Windows install and doctor
+
+First original Windows job 157171187666 rebuilds exact 182 outer; product source directories absent from worker checkout before start, existing protected tooling denied actual ordinary access (not a claim about Git database removal). Ordinary account obtains four files, installer and inner verified against fixed evidence, installs to new workspace; separate installed-tree verification reports point-in-time match. A distinct installed `doctor` reports installed source consistency and makes no workspace writes. Job natural zero, worker exit 0, nine typed cleanups verified, transport absent and shared ACL unchanged. CI hosted synthetic; no service/model, private data, user machine, formal acceptance or release.

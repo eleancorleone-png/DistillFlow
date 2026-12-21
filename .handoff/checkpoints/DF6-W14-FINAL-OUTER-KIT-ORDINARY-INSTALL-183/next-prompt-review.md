@@ -1,0 +1,3 @@
+# Independent final review · architecture
+
+184 HOLD defensible and local. Authenticated Linux CLI cannot prove eligibility of the fixed Windows entry; 179 had ordinary Windows token but remote read-only and login unconfirmed. Require one named same runtime, verified disposable isolation, eligible approved model-host access without printing/exporting credentials, exact package/project binding and explicitly limited one-shot execution/cost/destination. No old connection retries, no further local doctor and no API-key request merely to resolve missing Windows ability. Real independent custody, release and formal acceptance remain separate.
