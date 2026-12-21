@@ -1,0 +1,39 @@
+name: W14 offline resume status portable contract
+on:
+  push:
+    branches: [work/w14-offline-resume-status-157]
+    paths:
+      - .github/workflows/w14-offline-resume-status-157.yml
+      - distillflow/local_verify_result.py
+      - preview/QUICKSTART.md
+      - tests/test_local_resume_status_157.py
+permissions:
+  contents: read
+jobs:
+  portable-retained-result:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'b87727d9a832859e130a7c1701dcc7ded5d5b67f' &&
+      !github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Read serialized retained fixture using production validators with portable boundary substitution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(id -u)" -ne 0
+          test "$(git show -s --format=%P HEAD)" = b87727d9a832859e130a7c1701dcc7ded5d5b67f
+          python -B -m unittest discover -s tests -p 'test_local_resume_status_157.py' -v
+          python -B -m unittest discover -s tests -p 'test_private_folder_selection.py' -v
+          printf '%s\n' 'DF157_SCOPE=PORTABLE_PRODUCTION_VALIDATORS_WITH_WINDOWS_BOUNDARY_SUBSTITUTION'
+          printf '%s\n' 'DF157_NATIVE_INSTALLED_WINDOWS=NOT_RUN'

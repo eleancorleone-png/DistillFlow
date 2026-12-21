@@ -147,7 +147,9 @@ def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=Fals
     preview = (len(tail) in (3, 4)
                and tail[:2] == ["--continuation-preview", "--expected-binding-sha256"]
                and tail[3:] in ([], ["--include-confirmed-intent"]))
-    _need(tail in ([], ["--original"]) or (preview and _HEX.fullmatch(tail[2])))
+    resume_status = (len(tail) == 3
+                     and tail[:2] == ["--resume-status", "--expected-binding-sha256"])
+    _need(tail in ([], ["--original"]) or ((preview or resume_status) and _HEX.fullmatch(tail[2])))
     _need(selection_nonce is None or (not tail and re.fullmatch(r"[0-9a-f]{32}", selection_nonce)))
     root = Path(directory)
     with guard(directory, installed_root, personal_draft=True,
@@ -170,6 +172,12 @@ def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=Fals
             response = dict(status="LOCAL_FOLDER_SELECTION_V1" if from_folder else "LOCAL_SELECTION_V1",
                             nonce=selection_nonce,
                             project_id=project_id, current=current, binding_sha256=binding)
+        elif resume_status:
+            _need(active["status"] == "UNSENT"
+                  and compare_digest(tail[2], record["result"]["binding_sha256"]))
+            response = dict(schema="DF-LOCAL-RESUME-STATUS/1", status="LOCAL_RESUME_STATUS_ONLY",
+                            retained_result_binding="MATCH", draft_status="UNSENT",
+                            task_completion="UNKNOWN")
         elif preview:
             verdict = record["result"]
             _need(active["status"] == "UNSENT" and compare_digest(tail[2], verdict["binding_sha256"]))
@@ -192,10 +200,14 @@ def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=Fals
         with guard(directory, installed_root, personal_draft=True, expected_entries=entries) as observed:
             _need(observed == seal and _current_snapshot(root, seal, project_id, lineage) == snapshot
                   and _open_record(root, snapshot) == record)
-        if private_sink is None:
-            _line(wire)
-        else:
-            private_sink(response)
+        if not resume_status:
+            if private_sink is None:
+                _line(wire)
+            else:
+                private_sink(response)
+    if resume_status:
+        # Emit only after both guards and their closing checks succeeded.
+        _line(wire)
     return 0
 
 

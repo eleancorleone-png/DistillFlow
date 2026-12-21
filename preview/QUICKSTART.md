@@ -628,6 +628,24 @@ bound to the current verified lineage. No overwrite or second result is
 supported. Older exact-layout commands can refuse this extended layout.
 If any write or receipt is uncertain, do not replay the retain command.
 
+### Check resume status without opening private text (Windows)
+
+For a result already retained, use the exact binding SHA-256 independently
+recorded for that retained current result. Do not rebuild it from the result
+you are now checking.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open --directory "$PrivateFolder" --project-id "$ProjectId" --resume-status --expected-binding-sha256 "$BindingSHA256"
+```
+
+This read-only check emits a fixed `LOCAL_RESUME_STATUS_ONLY` record: the
+retained binding matched, the draft remains `UNSENT`, and task completion is
+`UNKNOWN`. It emits no project ID, paths, digests, draft, or result details.
+Missing, mismatched, changed, or ineligible state returns
+`LOCAL_VERIFY_RESULT_HOLD` with no stdout. Do not combine it with
+`--original`, `--continuation-preview`, or `--include-confirmed-intent`.
+No evaluation is rerun, no files are written, and no authority is granted.
+
 ### Preview only local continuation metadata (Windows)
 
 For the already retained current result, use the same binding SHA-256 you
