@@ -1,31 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+  "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
-    "status": "HOLD_NO_ELIGIBLE_DUAL_VSCODE_ADMISSION",
-    "receipt": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
-    "receipt_sha256": "6ec5a00565b0c6d9c34922d7cc72401260546b9748c074a8ddbe533376508e3b",
-    "checkpoint_sha256": "74700a6370ab79d62a0e38a1212dcc168bdc485e67bdd2c9b2c8068ef39b13e9",
-    "candidate_commit": "227250856733191fc8810f556b65942475e262bc",
-    "candidate_branch": "work/w09-vscode-dual-revision-read-witness-173",
-    "formal_acceptance_delta": 0
+    "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+    "status": "HOLD_FIXED_HOST_STAGE_BEFORE_PRODUCT_BUILD",
+    "receipt": "checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/README.md",
+    "receipt_sha256": "8b60da9343ab04da159983ce45356bf5e386e974322226f878a58b7f04d43424",
+    "checkpoint_sha256": "4d09b77a066b8f1ef6a3c9f46fa75e9b45119a1c260c6523607fcf716c85e5df",
+    "candidate_commit": "c961ce3b3da881de1df17ce423feed750229e42d",
+    "candidate_branch": "work/w09-one-shot-synthetic-vscode-dual-read-174",
+    "formal_acceptance_delta": 0,
+    "run_id": 50907045581
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
+  "recommended_next": "Verify the exact currently guarded three-pin continuation preview in an actual native ordinary Windows install, unblocked by VS Code setup.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2672,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
-      "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
+      "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+      "goal": "Verify the exact currently guarded three-pin continuation preview in an actual native ordinary Windows install, unblocked by VS Code setup.",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
-      "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
-      "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
+      "value": "Separate native local product readiness from optional real host integration and stop using failed host setup as evidence against product behavior.",
+      "cost": "One synthetic hosted Windows job, no editor/SDK download, no fee.",
+      "validation": "One accepted dual synthetic fixture, exact correct current allowlist, wrong pin empty, old objects unchanged, native Job and scoped cleanup.",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2762,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
-    "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
+    "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+    "goal": "Verify the exact currently guarded three-pin continuation preview in an actual native ordinary Windows install, unblocked by VS Code setup.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
-    "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
-    "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
+    "value": "Separate native local product readiness from optional real host integration and stop using failed host setup as evidence against product behavior.",
+    "cost": "One synthetic hosted Windows job, no editor/SDK download, no fee.",
+    "validation": "One accepted dual synthetic fixture, exact correct current allowlist, wrong pin empty, old objects unchanged, native Job and scoped cleanup.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2811,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "687857e8db2fdc529db03a469354b8be6313b7a3",
-    "decision": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/decision.json",
-    "updated_at": "2026-12-22T05:44:02+08:00",
+    "ref": "1a0f588f1def36707f2258f853358df439269d79",
+    "decision": ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/decision.json",
+    "updated_at": "2026-12-22T05:49:44+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/decision.json": "7bd03af0d1f265a815bd8b90c9b8a6097b26340959749eecde8be37e0b2ff6e3",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/actions-excerpts.json": "2d520953b55b10a0d7baf4a0f87dcd577c6c55ff33ec46897e1768e694befef2",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/self-evaluation.md": "a40b4ac94d8bb96a6b786ab846bf7543f65abf62d5e9902bcc99cdd8dbc4213b",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/independent-work-evaluation.md": "ad0fc6f259e85bd4dca758137a370d1472fea6e44548f850bd61a5037e186177",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-draft.md": "aee0ca0368133c0ac36492cf74f00b2b339b48ee5c999dd4f435fb35857c73e0",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-prompt-review.md": "f8c293b7e91cdc6f0335f154cef12b83f61d807825389582493b98cb42da5a12",
-      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md": "98cdf8fb9fce4559617c91f28e998d320419704b8ec24eb17a8041418149644c"
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/decision.json": "15d5eef6f52b8f442767ff76054b99549ef771ac3af8fd072c376ef096fe0501",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/actions-excerpts.json": "e8480f95bc2a66864a53a45619bcb210489a933ccf47cafc4477439cdcb45fff",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/self-evaluation.md": "4a1a6bd902346f68da1058fd04b59dcfd9a0e0c5e91843eec11f94f379354ed9",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/independent-work-evaluation.md": "38eeb5629b0338e4dd42bd23be3404554731d82dc2d2fb645fa875cbe11624d5",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-execution-draft.md": "fcf191eaeedf3845e678fa831856bb052cd0cc743feb91c5893f59aec73d3f52",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-prompt-review.md": "17e4ab5004dfd5ca508ec5424751568e7b25bbb42b164713bf81e066badc79f8",
+      ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-execution-prompt.md": "b9e96b1a8ecf7600624f9914259f297590be1e9b7b03f1153bd5f000e1fdc221"
     },
-    "work_branch": "work/w09-vscode-dual-revision-read-witness-173",
-    "work_head": "227250856733191fc8810f556b65942475e262bc",
+    "work_branch": "work/w09-one-shot-synthetic-vscode-dual-read-174",
+    "work_head": "c961ce3b3da881de1df17ce423feed750229e42d",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2833,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "architecture",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "architecture",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "173 conditional existing production reuse stops before grant. Owner subsequently approved a separately scoped one-time synthetic trial, reviewed here and opened as 174, not a reopened attempt or durable authority."
+      "disagreement": "Cold recommended specific host asset provenance audit; final prioritizes distinct native installed product read proof (not asset replay) in existing scope, preserves the unconfirmed line-ending hypothesis as a future diagnostic."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
-    "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
+    "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+    "goal": "Verify the exact currently guarded three-pin continuation preview in an actual native ordinary Windows install, unblocked by VS Code setup.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
-    "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
-    "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
+    "value": "Separate native local product readiness from optional real host integration and stop using failed host setup as evidence against product behavior.",
+    "cost": "One synthetic hosted Windows job, no editor/SDK download, no fee.",
+    "validation": "One accepted dual synthetic fixture, exact correct current allowlist, wrong pin empty, old objects unchanged, native Job and scoped cleanup.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
