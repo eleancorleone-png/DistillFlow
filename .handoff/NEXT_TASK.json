@@ -1,32 +1,31 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+  "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
-    "status": "PASS_PORTABLE_DUAL_PINNED_LOCAL_CONTINUATION",
-    "receipt": "checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/README.md",
-    "receipt_sha256": "300ede5d0526916cb687c979f3cfc81b4dedfae9292e487a6c1ada10cb217ddb",
-    "checkpoint_sha256": "5ba61ec91ddf1c89b88cbaa5d3f00d8c480cbe417ccf3d69acad3e7a831b2e77",
-    "candidate_commit": "1fad667d04c37c18898d849a3f14e9a310440db6",
-    "candidate_branch": "work/w09-dual-pinned-continuation-preview-172",
-    "formal_acceptance_delta": 0,
-    "run_id": 50905294561
+    "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+    "status": "HOLD_NO_ELIGIBLE_DUAL_VSCODE_ADMISSION",
+    "receipt": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
+    "receipt_sha256": "6ec5a00565b0c6d9c34922d7cc72401260546b9748c074a8ddbe533376508e3b",
+    "checkpoint_sha256": "74700a6370ab79d62a0e38a1212dcc168bdc485e67bdd2c9b2c8068ef39b13e9",
+    "candidate_commit": "227250856733191fc8810f556b65942475e262bc",
+    "candidate_branch": "work/w09-vscode-dual-revision-read-witness-173",
+    "formal_acceptance_delta": 0
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Prove a verified current dual draft from actual installed product can reach a real existing local editor transport without an older result or a model.",
+  "recommended_next": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,24 +2672,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
-      "goal": "Prove a verified current dual draft from actual installed product can reach a real existing local editor transport without an older result or a model.",
+      "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+      "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "One full new host-facing local link after 172, not an installation/packaging repetition; useful for later separately authorized model handoff.",
-      "cost": "A bounded Windows hosted synthetic validation, existing tool stack, no fee.",
-      "validation": "Pin product and host controls; one real host accepted exact current projection, one wrong pin safe refusal, sole counted writer, natural zero and typed cleanup.",
+      "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
+      "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
+      "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2763,19 +2762,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
-    "goal": "Prove a verified current dual draft from actual installed product can reach a real existing local editor transport without an older result or a model.",
+    "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+    "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One full new host-facing local link after 172, not an installation/packaging repetition; useful for later separately authorized model handoff.",
-    "cost": "A bounded Windows hosted synthetic validation, existing tool stack, no fee.",
-    "validation": "Pin product and host controls; one real host accepted exact current projection, one wrong pin safe refusal, sole counted writer, natural zero and typed cleanup.",
+    "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
+    "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
+    "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2812,20 +2811,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "9017e24766f0d728e161811e79683ea037f5e35b",
-    "decision": ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/decision.json",
-    "updated_at": "2026-12-22T05:40:19+08:00",
+    "ref": "687857e8db2fdc529db03a469354b8be6313b7a3",
+    "decision": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/decision.json",
+    "updated_at": "2026-12-22T05:44:02+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/decision.json": "cb20b023b2707dbafccf17ec63597d5fa4c5e79fbcadc5d0c9bf24034789eb93",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/actions-excerpts.json": "f457a25f5f46690d51f2289cdd955c9c1a32018f4156c5dc3da361d1059f14a4",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/self-evaluation.md": "e00a3ef9746071cac5267015be8722948fc99b5de05ee2ae1982235aebf6acd6",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/independent-work-evaluation.md": "c57b227d7c7a9b0ae130e589e4f9f205f9b4ef57a8e0dbab76ffb20cd0545f1e",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-execution-draft.md": "7f0f8d0c73922420a93707df993e499311c7ce197288be1fb0d8fea4fce9db4e",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-prompt-review.md": "4e9b96624c75c3bb23df3fbc8705368cbac55eeb26bd811c80a9946240243474",
-      ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-execution-prompt.md": "225f171ee9ef44b43a123a8fcaf41753cd0fb1880e67a4d3ff4142883de70ee6"
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/decision.json": "7bd03af0d1f265a815bd8b90c9b8a6097b26340959749eecde8be37e0b2ff6e3",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/actions-excerpts.json": "2d520953b55b10a0d7baf4a0f87dcd577c6c55ff33ec46897e1768e694befef2",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/self-evaluation.md": "a40b4ac94d8bb96a6b786ab846bf7543f65abf62d5e9902bcc99cdd8dbc4213b",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/independent-work-evaluation.md": "ad0fc6f259e85bd4dca758137a370d1472fea6e44548f850bd61a5037e186177",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-draft.md": "aee0ca0368133c0ac36492cf74f00b2b339b48ee5c999dd4f435fb35857c73e0",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-prompt-review.md": "f8c293b7e91cdc6f0335f154cef12b83f61d807825389582493b98cb42da5a12",
+      ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md": "98cdf8fb9fce4559617c91f28e998d320419704b8ec24eb17a8041418149644c"
     },
-    "work_branch": "work/w09-dual-pinned-continuation-preview-172",
-    "work_head": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "work_branch": "work/w09-vscode-dual-revision-read-witness-173",
+    "work_head": "227250856733191fc8810f556b65942475e262bc",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2834,39 +2833,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both recommend one distinct real hosted editor boundary, final conditional on exact existing official host/transport reuse without widened authority."
+      "disagreement": "173 conditional existing production reuse stops before grant. Owner subsequently approved a separately scoped one-time synthetic trial, reviewed here and opened as 174, not a reopened attempt or durable authority."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
-    "goal": "Prove a verified current dual draft from actual installed product can reach a real existing local editor transport without an older result or a model.",
+    "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+    "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One full new host-facing local link after 172, not an installation/packaging repetition; useful for later separately authorized model handoff.",
-    "cost": "A bounded Windows hosted synthetic validation, existing tool stack, no fee.",
-    "validation": "Pin product and host controls; one real host accepted exact current projection, one wrong pin safe refusal, sole counted writer, natural zero and typed cleanup.",
+    "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
+    "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
+    "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
