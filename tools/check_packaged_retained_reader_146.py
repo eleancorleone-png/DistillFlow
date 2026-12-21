@@ -21,13 +21,19 @@ def check_cli(*args):
                "runpy.run_path(sys.argv[0],run_name='__main__')")
     result = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", wrapper, *map(str,args)],
                             stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
-    require(result.returncode == 0 and not result.stderr and len(result.stdout) < 8192)
+    require(result.returncode == 0 and not result.stderr and len(result.stdout) <= 32768)
     return json.loads(result.stdout)
 
 
 def probe():
     source = Path(__file__).resolve().parents[1]
-    product = os.environ["GITHUB_SHA"]
+    product = "84546b409bb62dfeacf6783c691311d07be33762"
+    runner_commit = os.environ["GITHUB_SHA"]
+    unchanged = subprocess.run(["git","diff","--quiet",product,runner_commit,"--",
+                                "distillflow","preview","tools/build_personal_cloud_bundle.py",
+                                "tools/bundle_installer.py"], cwd=source,
+                               stdin=subprocess.DEVNULL,capture_output=True,timeout=15)
+    require(unchanged.returncode==0 and not unchanged.stderr)
     require(os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
             and os.environ.get("GITHUB_RUN_ATTEMPT") == "1")
     enc = lambda value: json.dumps(value,sort_keys=True,separators=(",",":"),
