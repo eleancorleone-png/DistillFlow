@@ -9,7 +9,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       github.ref == 'refs/heads/work/w11-ciphertext-relay-188' &&
-      github.event.before == '9a98e61b612c21b7b3df1bba06fffe113dc2cac4' &&
+      github.event.before == '120b25a42f7f2529bc1f5025e8e31eb41a7e0fa3' &&
       github.run_attempt == '1'
     permissions:
       contents: read

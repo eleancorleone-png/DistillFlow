@@ -12,7 +12,7 @@ sys.argv[1:3] = []
 
 
 def identity():
-    p = subprocess.run([str(KEYGEN)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    p = subprocess.run([str(KEYGEN), "-pq=true"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        timeout=10, check=True)
     key, = [line for line in p.stdout.decode("ascii").splitlines()
             if line.startswith("AGE-SECRET-KEY-")]

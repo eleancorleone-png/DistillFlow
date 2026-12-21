@@ -75,7 +75,7 @@ def invoke(tool, args, payload, limit):
 
 def wrap(tool, recipient, record, **expected):
     validate(record, **expected)
-    require(fmt("age1[0-9a-z]{58}", recipient))
+    require(fmt("age1pq1[0-9a-z]{1952}", recipient))
     raw = canonical(record)
     require(len(raw) <= MAX_CLEAR)
     ciphertext = invoke(tool, ["-r", recipient], raw, MAX_CIPHER)
@@ -83,7 +83,7 @@ def wrap(tool, recipient, record, **expected):
 
 
 def unwrap(tool, identity, wire, **expected):
-    require(fmt("AGE-SECRET-KEY-1[0-9A-Z]{58}", identity))
+    require(fmt("AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}", identity))
     require(fmt("[A-Za-z0-9_=-]{1,10924}", wire))
     try:
         ciphertext = base64.b64decode(wire, altchars=b"-_", validate=True)
