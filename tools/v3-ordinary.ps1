@@ -299,6 +299,10 @@ try {
         if ($out -cmatch '\ADF_W09_EDITOR_WORKER_CHECKPOINTS=([0-3])\r?\n\z') {
             [Console]::Out.WriteLine('DF_W09_EDITOR_WORKER_CHECKPOINTS='+$Matches[1])
         }
+        if ($proc.ExitCode -eq 74 -and $err.Length -eq 0 -and
+            $out -cmatch '\ADF_W09_POST_EXIT_HOLD=(INSTALL_BINDING|WITNESS_LOAD|CAPTURE_RECEIPTS|SEAL|RETAIN|REOPEN)\r?\n\z') {
+            [Console]::Out.WriteLine('DF_W09_POST_EXIT_HOLD='+$Matches[1])
+        }
         $detail=if ($proc.ExitCode -ne 0) {'EXIT'} elseif ($err.Length -ne 0) {'STDERR'} else {'OUTPUT'}
         throw 'DF120_ORDINARY_EXIT'
     }

@@ -27,7 +27,7 @@ PINS = {
     "installed_read_launcher.py": (19503, "d359d2e84eed4b3c6bcd3fc834241ccd1b6eb4a25c47f54a0d3af89d2a655889"),
 }
 WITNESS_PINS = {
-    "local_custody_reopen.py": "d8727cec8f479f5314103f4d001663ec2fb33c2881f1359011051d1c2283ee84",
+    "local_custody_reopen.py": "fd47aef95c144462084b4d10c144b87e9a924cf498bfc76b741e2f1b9e30e16e",
     "local_custody_seal.py": "6c3eb223780a5d280fa89441f45d4b19df1d4ef2a2f41be487eaf0225fab3225",
     "private_job.py": "e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d",
     "check_installed_local_confirmed_intent_preview_120.py":
@@ -269,9 +269,10 @@ def worker(a):
     return 0
 
 
-def verify_same_occurrence_after_job(a, active):
+def verify_same_occurrence_after_job(a, active, set_phase):
     # Called after the actual editor/writer-owned process Job reached zero
     # naturally; never infer an exit from the contents of the JSON-RPC response.
+    set_phase("INSTALL_BINDING")
     from ordinary_editor import file_, canonical, write_new
     stage=a.stage
     caller, install = stage/"caller", stage/"install"
@@ -286,6 +287,7 @@ def verify_same_occurrence_after_job(a, active):
     _,_,root,launcher,_=entry._pinned_installation(installer,install,product)
     # These two exact W11 leaves are read-only staged witness code, not an
     # assertion that the older 0.92.0 installed tree shipped the new hook.
+    set_phase("WITNESS_LOAD")
     init=root/"distillflow"/"__init__.py"
     spec=spec_from_file_location("distillflow",init,submodule_search_locations=[str(init.parent)])
     original=module_from_spec(spec)
@@ -299,6 +301,7 @@ def verify_same_occurrence_after_job(a, active):
         sys.modules[module.__name__]=module
         exec(compile(file_bytes(p,WITNESS_PINS[leaf]),str(p),"exec"),module.__dict__)
         modules[p.stem]=module
+    set_phase("CAPTURE_RECEIPTS")
     pair=json.loads(file_(caller/"private-counted-pair.json",66000))
     req,res=bytes.fromhex(pair["request"]),bytes.fromhex(pair["response"])
     reserve=json.loads(file_(caller/"private-reserve.json",768))
@@ -307,6 +310,7 @@ def verify_same_occurrence_after_job(a, active):
     need(owned==dict(source="DIRECT_CHILD_HANDLE",exit_code=0,forced_cleanup=False) and
          end.get("native_eof") in ("HANDLE_EOF","BROKEN_PIPE","PIPE_NOT_CONNECTED") and
          end.get("attempts")==1 and end.get("second_attempts")==0 and end.get("replay") is False)
+    set_phase("SEAL")
     status,blob=modules["local_custody_seal"].seal_observed_exchange(
       reserve=reserve,request=req,response=res,observed_terminal=dict(occurrence=reserve["occurrence"],
         count=pair["native_bytes"],drained_to_eof=True,natural_exit=True,job_active_after_exit=active,
@@ -316,6 +320,7 @@ def verify_same_occurrence_after_job(a, active):
     key="synthetic/same-occurrence"
     version="fixture-"+reserve["occurrence"]
     path=caller/"private-retained-fixture-version"
+    set_phase("RETAIN")
     write_new(path,blob)
     pin={k:v for k,v in reserve.items() if k!="expected_body_sha256"}
     pin.update(key=key,version=version,version_sha256=hashlib.sha256(version.encode()).hexdigest(),
@@ -342,6 +347,7 @@ def verify_same_occurrence_after_job(a, active):
         need(len(rows)==1 and result=={k:rows[0][k] for k in
                                         ("project_id","current","binding_sha256")})
         return rows[0]
+    set_phase("REOPEN")
     reread=modules["local_custody_reopen"].verify_reopened_evidence(
         pin=pin,reserve=reserve,open_current=guarded_reopen,get_exact_version=get_version)
     need(reread=="LOCAL_EXACT_VERSION_MATCH" and len(calls)==1)
@@ -392,7 +398,16 @@ def main(argv=None):
     if code != 0 or prior != [0] or after != 0 or observed != list(WORKER_STAGES):
         print(f"DF_W09_EDITOR_WORKER_CHECKPOINTS={len(observed)}", flush=True)
         return 74
-    verify_same_occurrence_after_job(a,prior[0])
+    phase = "INSTALL_BINDING"
+    def set_phase(label):
+        nonlocal phase
+        phase = label
+    try:
+        verify_same_occurrence_after_job(a, prior[0], set_phase)
+    except (Exception, KeyboardInterrupt):
+        # An exit and Job boundary were observed; no raw exception or data goes to CI.
+        print(f"DF_W09_POST_EXIT_HOLD={phase}", flush=True)
+        return 74
     for label in observed:
         print(label, flush=True)
     print("DF_W09_EDITOR_PRIVATE_COUNTED_PAIR_OK", flush=True)
@@ -410,4 +425,3 @@ if __name__ == "__main__":
             print("DF_W09_ORDINARY_HARNESS_HOLD", file=sys.stderr, flush=True)
         result = 74
     sys.exit(result)
-

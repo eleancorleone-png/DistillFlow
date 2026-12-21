@@ -186,8 +186,8 @@
       "sha256": "d359d2e84eed4b3c6bcd3fc834241ccd1b6eb4a25c47f54a0d3af89d2a655889"
     },
     "local_custody_reopen.py": {
-      "bytes": 6628,
-      "sha256": "d8727cec8f479f5314103f4d001663ec2fb33c2881f1359011051d1c2283ee84"
+      "bytes": 7128,
+      "sha256": "fd47aef95c144462084b4d10c144b87e9a924cf498bfc76b741e2f1b9e30e16e"
     },
     "local_custody_seal.py": {
       "bytes": 2708,
@@ -206,8 +206,8 @@
       "sha256": "d35ceef63e94f124b82101164b5836a59276ddf5e996d86df3f45df746b04a07"
     },
     "ordinary_installed_editor_harness.py": {
-      "bytes": 19681,
-      "sha256": "2245a023fb968980c7d582eb5d4b1462108705ccc8db733105eac45d47d34480"
+      "bytes": 20192,
+      "sha256": "8646375f6a2c4a628b9c6c1b860aa0f9158076b6b4d10b1a8e240b72cc9f4bb3"
     },
     "private_job.py": {
       "bytes": 3537,
