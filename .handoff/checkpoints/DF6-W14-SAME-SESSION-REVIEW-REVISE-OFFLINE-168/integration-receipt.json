@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+  "status": "HOLD_WINDOWS_PORTABLE_FIXTURE_SETUP_LINUX_PORTABLE_PASS",
+  "candidate": "04008fceceb33de64f394b2a133148b0378d8b20",
+  "work_branch": "work/w14-same-session-review-revise-offline-168",
+  "run_id": 50901562493,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "04008fceceb33de64f394b2a133148b0378d8b20",
+    "run_id": 50901562493,
+    "run_attempt": 1,
+    "windows_job": 157123087284,
+    "linux_job": 157123090620,
+    "windows_protocol": "NOT_REACHED",
+    "native_windows_installed": "NOT_RUN",
+    "linux_cases": {
+      "combined_and_inherited": 17,
+      "retention_regression": 8
+    }
+  }
+}

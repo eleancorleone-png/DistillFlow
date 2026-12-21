@@ -1,0 +1,3 @@
+# DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168
+
+First [hosted run](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50901562493) Ubuntu portable 17+8 pass; Windows all 17 abort in a shared base fixture before product admission. The final strict resolve equality is proven; actual spelling/alias is not. Windows native installed not run. Prior product and exact 168 source remain intact.

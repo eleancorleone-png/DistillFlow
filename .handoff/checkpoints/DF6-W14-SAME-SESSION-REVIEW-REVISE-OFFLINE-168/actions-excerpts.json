@@ -1,0 +1,16 @@
+{
+  "linux": {
+    "job": 157123090620,
+    "count_pass": 25,
+    "scope": "portable real flow, native guards replaced"
+  },
+  "windows": {
+    "job": 157123087284,
+    "setup_errors": 17,
+    "message": "noncanonical staging path",
+    "predicate": "path.resolve(strict=True) != path",
+    "observed_alias": "UNKNOWN",
+    "native_or_product_action": "NOT_REACHED"
+  },
+  "replay": false
+}

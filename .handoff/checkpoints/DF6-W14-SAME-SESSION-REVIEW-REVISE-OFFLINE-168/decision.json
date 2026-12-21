@@ -1,0 +1,61 @@
+{
+  "archive_base": "98dad8cb0f27d40c3f85e279d12bd1e42d62a2a2",
+  "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+  "receipt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/integration-receipt.json",
+  "work_branch": "work/w14-same-session-review-revise-offline-168",
+  "work_head": "04008fceceb33de64f394b2a133148b0378d8b20",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "appcontainer_revision",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both agree Windows setup HOLD not product failure. Final reviewer requires original display wire and exact consent binding, no product reviewer oracle."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove the same-session review and single explicit confirmation from the actual installed ordinary Windows user process.",
+      "value": "One less copy/paste with native Windows file boundaries and a read-only recovery path.",
+      "cost": "One bounded existing Windows hosted job; no fee or original machine.",
+      "validation": "Exact pinned product+installer, review oracle and digest, one positive revision, retained original and metadata reopen, natural zero and typed cleanup.",
+      "resume": "Reuse 164/161 and adopt only canonical owned scratch; no rerun of prior failed job or expanded authority.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "appcontainer_revision",
+        "prompt_sha256": "7b83bba17af5a9e45f4d645629b9aef2c0c0c661edf927b6b09309f5eb1862d4",
+        "review_sha256": "231cf65c40ce203cb6d51846f9038736658578d40e0471c19020cdf659da23ae"
+      }
+    }
+  ]
+}
