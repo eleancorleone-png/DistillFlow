@@ -1,0 +1,61 @@
+{
+  "archive_base": "3c809fa62b91afb433d7184d7dd0ea1841dbcaa7",
+  "task_id": "DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163",
+  "receipt": ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/integration-receipt.json",
+  "work_branch": "work/w14-revise-after-retained-original-163",
+  "work_head": "fac16f03d3553d30b58fc203c8d190234794c581",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "9 new and 35 related green in real protocol tests with platform substitution; no genuine installed Windows or second result. 164 verifies exact tested product on ordinary native Windows first, not a new trust policy."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove the new non-destructive original-to-first-revision flow through actual installed ordinary Windows",
+      "value": "Finish new product proof before extending verified revision retention",
+      "cost": "One fixed narrow native fixture run on proven private checkout/SID/cleanup",
+      "validation": "Externally pinned original result, wrong binding pre-confirm HOLD, one actual revision retain and fresh metadata-only reopen/no overwrite/clean custody",
+      "resume": "Build exact immutable 163 and exercise new ordinary local reviewed transition on Windows",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "3eda45259e360f59f43065776684c3085349f7041ca8277f1328fea3775834cb",
+        "review_sha256": "ba5bdce7a539a5b81da0bc3eb036291c03f1533d2b59dd4084397011178a25d3"
+      }
+    }
+  ]
+}

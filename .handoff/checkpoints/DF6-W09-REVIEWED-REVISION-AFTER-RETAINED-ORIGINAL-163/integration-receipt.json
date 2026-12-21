@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163",
+  "status": "PASS_PORTABLE_REVIEWED_REVISION_ORIGINAL_PRESERVED",
+  "candidate": "fac16f03d3553d30b58fc203c8d190234794c581",
+  "work_branch": "work/w14-revise-after-retained-original-163",
+  "run_id": 50897674849,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "fac16f03d3553d30b58fc203c8d190234794c581",
+    "run_id": 50897674849,
+    "job_id": 157109818962,
+    "attempt": 1,
+    "new_tests": 9,
+    "regressions": 35,
+    "scope": "PORTABLE_REAL_REVISION_PROTOCOL_WITH_NATIVE_BOUNDARIES_SUBSTITUTED",
+    "windows_native": "NOT_RUN",
+    "release": false
+  }
+}

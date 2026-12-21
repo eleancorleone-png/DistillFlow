@@ -1,0 +1,3 @@
+# DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163
+
+[Original hosted first attempt](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50897674849/job/157109818962) on exact fac16f03d3553d30b58fc203c8d190234794c581 passed nine new and 35 adjacent regressions. Dedicated guarded original→reviewed first revision preserves original result; fixed metadata-only reopen distinguishes ORIGINAL result from unretained revision. After-review expiry evaluated after guarded re-reads and before effects; staged uncertainty remains UNKNOWN and no retry. Real production logic tested with platform guard/no-replace substitutes, native installed Windows NOT_RUN and no second result or formal gate.
