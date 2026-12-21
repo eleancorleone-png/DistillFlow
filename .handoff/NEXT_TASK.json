@@ -2861,9 +2861,17 @@
     "source": "0bb82bf41ae7f321cf1dafd4c77fdd528ba907d4",
     "run": 50699066133,
     "next": {
-      "status": "HOLD_MISSING_EXACT_INPUTS",
-      "source": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-clean-editor-delivery-hold-20261221.md",
-      "resume": "Use exact unpublished assets 82b22090... and companion e8e1249c... plus complete inventory 9b47e706... from independent custody. Verify actual inventory and map SDK leaves. Exercise complete snapshot under ordinary account with trusted ancestors and protected launcher. No automatic activation. Do not rerun standalone passes."
+      "status": "HOLD_PRIVATE_WINDOWS_TRANSPORT_AND_TRUSTED_ADMISSION",
+      "resume": "Use the same private files via an authorized private Windows runner input or independently reproduce all three digests without posting candidate contents. Protected manager-owned ancestors, fixed trusted verifier and Job-supervised standard user required. First verify the held Windows path. Activation still requires an independently reviewed bootstrap and actual VS Code client evidence. Preserve default 73. No repeat of standalone preflight.",
+      "missing": [
+        "private Windows execution boundary",
+        "Windows controlled-account lifetime evidence",
+        "admitted bootstrap and editor receipt for identical bytes"
+      ],
+      "successor_checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-private-companion-held-copy-20261221.json",
+      "successor_sha256": "5649732c7673c2fdfe7089931bb5a4bd59314ca16241740e2c04f950e4a92528",
+      "successor_execution_status": "PASS_PRIVATE_EXACT_COPY_AND_DEFAULT_REFUSAL_ONLY",
+      "successor_source": "87ea420d24bdbc50bf741b4c8cec821704152889"
     },
     "formal_acceptance_delta": 0
   }
