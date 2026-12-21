@@ -199,9 +199,15 @@ def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=Fals
     return 0
 
 
+def _isolated_windows_entry():
+    return os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode
+
+
 def verify_private_custody_on_reopen(directory, *, installed_root, guard, pin, reserve,
                                      get_exact_version):
     """Private controller hook only; not a CLI, MCP method, or source of grants."""
+    if not _isolated_windows_entry():
+        return "UNKNOWN"
     from .local_custody_reopen import verify_reopened_evidence
 
     def open_current():
@@ -396,7 +402,7 @@ def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_
 
 def main(argv, *, installed_root, guard):
     try:
-        _need(os.name == "nt" and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
+        _need(_isolated_windows_entry())
         if argv and argv[0] in ("register-v1", "register-v2"):
             nonce, fields = _private_request(argv)
             directory, project, destination, version = fields[:4]

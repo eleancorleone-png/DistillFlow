@@ -1,0 +1,9 @@
+# Private W09/W11 exact-version reopen (engineering only)
+
+Source base: b20cee936a83f0686f36b775f03f07a7654ec72e. Installed editor wire reference: e9e317392bf8a2755a9c661a9b170b18deef6e03. Reuses the canonical four-part UTF-8 envelope shape and exact-version semantics of the synthetic S3 custody trial, 278803aef4be77a221f6a80d2f6b910bf84d498f / run 50703194272. The older experiment's semantic oracle and private wire fields are not carried into the no-argument W09 tool.
+
+Changes are controller-only. The existing guarded reopen is used before and after the one exact-version callback; no fallback, writes, sending, latest-version discovery, project file changes, public CLI change or MCP grant changes. A local exact match only describes the two guarded observations and consistency with the supplied pin and sealed record. It is not a claim about continuous immutability, provider provenance, real observed exit, custody independence or acceptance. A bad or unknown terminal, version, request identity, matching response or current state produces UNKNOWN.
+
+Cold review of 54ba3a881474e587f9fbd837d82cfad18eec95c6 identified the inherited Windows isolated interpreter gate and the asymmetric 16,384-byte response cap (including newline). Both were corrected; focused tests after correction: 9 reopen, 15 existing local registration, 3 existing confirmed-intent preview, all passing on Linux, with mocked native guard for the adapter test. Earlier full portable check showed the same two failures and one error as the unmodified base, 163 skips on both. No AWS activity, release or original-machine execution.
+
+Next: run the same controller hook through the existing native Windows ordinary-account installed fixture, with captured actual W09 wire and natural exit under a trusted watcher. Only then attach a separately authorized live exact-version reader; shared administration and formal qualification remain out of scope. No phase or acceptance delta.

@@ -59,7 +59,7 @@ class CustodyReopenTests(unittest.TestCase):
         return verify_reopened_evidence(**args)
 
     def test_exact_once_and_rechecks_current(self):
-        self.assertEqual(self.verify(), "VERIFIED_EXACT_VERSION")
+        self.assertEqual(self.verify(), "LOCAL_EXACT_VERSION_MATCH")
         self.assertEqual(self.calls, [("synthetic/test", "example-version")])
         self.assertEqual(self.open_calls, 2)
 
@@ -105,6 +105,24 @@ class CustodyReopenTests(unittest.TestCase):
         self.assertEqual(self.verify(get_exact_version=changes), "UNKNOWN")
         self.assertEqual(len(self.calls), 1)
 
+    def test_no_native_admission_never_opens_or_fetches(self):
+        with (patch.object(installed, "_isolated_windows_entry", return_value=False),
+              patch.object(installed, "_open") as op):
+            self.assertEqual(installed.verify_private_custody_on_reopen(
+                "demo", installed_root="installed", guard=None, pin=self.pin,
+                reserve=self.reserve, get_exact_version=self.get), "UNKNOWN")
+            op.assert_not_called()
+        self.assertEqual(self.calls, [])
+
+    def test_response_limit_includes_newline(self):
+        original = self.response
+        self.response = b" " * (16384 - len(original)) + original
+        self.pack()
+        self.assertEqual(self.verify(), "LOCAL_EXACT_VERSION_MATCH")
+        self.response = b" " + self.response
+        self.pack()
+        self.assertEqual(self.verify(), "UNKNOWN")
+
     def test_actual_reopen_code_uses_private_side_only_and_guard(self):
         guard_events = []
         @contextmanager
@@ -114,14 +132,15 @@ class CustodyReopenTests(unittest.TestCase):
         state = {"current":"REVISION"}
         record = {"result":{"binding_sha256":self.bind}}
         project = dict(schema=installed._PROJECT_SCHEMA, project_id=self.project, root_binding="root")
-        with (patch.object(installed, "_document", return_value=project),
+        with (patch.object(installed, "_isolated_windows_entry", return_value=True),
+              patch.object(installed, "_document", return_value=project),
               patch.object(installed, "_read_current", return_value=(state, {}, {"status":"UNSENT"})),
               patch.object(installed, "_current_snapshot", return_value=state),
               patch.object(installed, "_open_record", return_value=record),
               patch.object(installed, "_line") as public):
             self.assertEqual(installed.verify_private_custody_on_reopen(
                 "demo", installed_root="installed", guard=guard, pin=self.pin, reserve=self.reserve,
-                get_exact_version=self.get), "VERIFIED_EXACT_VERSION")
+                get_exact_version=self.get), "LOCAL_EXACT_VERSION_MATCH")
             public.assert_not_called()
         self.assertEqual(len(guard_events), 4)
         self.assertEqual(len(self.calls), 1)

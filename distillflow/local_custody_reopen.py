@@ -1,6 +1,7 @@
 """Controller-only exact-version evidence check; no I/O provider or write API."""
 import json
 import re
+from unicodedata import category
 
 from .personal_draft_workspace import _project_id
 from .state import canonical, digest
@@ -46,8 +47,9 @@ def _text(value, cap):
 
 
 def _pair(request, response, reserve):
-    _need(all(0 < len(frame) <= 16385 and frame.endswith(b"\n") and
-              frame.count(b"\n") == 1 for frame in (request, response)))
+    _need(0 < len(request) <= 16385 and 0 < len(response) <= 16384
+          and all(frame.endswith(b"\n") and frame.count(b"\n") == 1
+                  for frame in (request, response)))
     call, reply = _json(request.decode("utf-8")), _json(response.decode("utf-8"))
     _need(type(call) is dict and call.keys() == {"jsonrpc", "id", "method", "params"}
           and call["jsonrpc"] == "2.0" and call["method"] == "tools/call")
@@ -69,9 +71,15 @@ def _pair(request, response, reserve):
     _need(type(body) is dict and body.keys() == {"status","current","intent"}
           and body["status"] == "LOCAL_PREVIEW_ONLY" and body["current"] == reserve["current"]
           and type(body["intent"]) is list and 2 <= len(body["intent"]) <= 8)
+    seen, total = set(), 0
     for index, row in enumerate(body["intent"]):
         _need(type(row) is dict and row.keys() == {"role", "text"}
               and row["role"] == ("confirmed" if index else "goal") and _text(row["text"], 1024))
+        value = row["text"]
+        total += len(value.encode("utf-8"))
+        _need(value.strip() and value not in seen and total <= 4096
+              and not any(category(char) in ("Cc", "Cf", "Zl", "Zp") for char in value))
+        seen.add(value)
     _need(digest(_encode(body)) == reserve["expected_body_sha256"])
 
 
@@ -126,4 +134,6 @@ def verify_reopened_evidence(*, pin, reserve, open_current, get_exact_version):
         _need(current_matches(open_current()))
     except _CAUGHT:
         return "UNKNOWN"
-    return "VERIFIED_EXACT_VERSION"  # Neither independent custody qualification nor authorization.
+    # Only a local consistency match at two observations, not attestation of source,
+    # process exit or continuous project immutability.
+    return "LOCAL_EXACT_VERSION_MATCH"
