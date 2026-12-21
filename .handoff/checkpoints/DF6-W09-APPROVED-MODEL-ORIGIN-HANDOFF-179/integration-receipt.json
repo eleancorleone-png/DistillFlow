@@ -1,0 +1,19 @@
+{
+  "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
+  "status": "HOLD_NO_VERIFIED_ELIGIBLE_CODEX_HOST",
+  "candidate": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
+  "work_branch": "work/w09-model-origin-host-admission-179",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
+    "preflight": "READ_ONLY_NO_EXECUTION",
+    "validated_local_source": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "cloud_codex": "CHATGPT_LOGIN_STATUS_ON_LINUX",
+    "windows_process": "MEDIUM_NO_ADMIN_GROUP",
+    "windows_cli": "0.174.0",
+    "windows_auth": "UNKNOWN_EXIT_1",
+    "model_calls": 0,
+    "original_pc_changes": 0,
+    "earnest_workflow_resume": true
+  }
+}

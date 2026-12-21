@@ -1,0 +1,5 @@
+# 179 · Model-origin feasibility, preflight only
+
+The existing signed-in cloud CLI reports ChatGPT authentication, but operates on Linux; fixed 172 local continuation explicitly requires Windows. The separately approved original-machine check observed Windows, medium integrity with no Administrators group in the checked token, constrained shell, read-only remote connector, and a responding Codex CLI (0.174.0). Its login status exited 1 without a recognized authentication result. This is UNKNOWN, not proof of a signed-out account, or a Windows product error.
+
+No workspace created, no credential transfers, no model invocation, no fee, no real data, no retried 177, no original-PC changes, no release and no formal acceptance. Retain the prior one-use permission scope as recorded, without continuing the original-PC route after the user redirected. Independent custody remains separate. Future actual model validation needs a single eligible signed-in Windows host with isolated writable scratch and a separate exact-version scoped grant. Resume other eligible development.

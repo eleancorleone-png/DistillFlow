@@ -1,0 +1,61 @@
+{
+  "archive_base": "840ad3e122a224d7dd169c427e590df94d007542",
+  "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
+  "receipt": ".handoff/checkpoints/DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179/integration-receipt.json",
+  "work_branch": "work/w09-model-origin-host-admission-179",
+  "work_head": "50f2ba2475b3300d31bfa7dc1de76b7f6e38cdc6",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold proposed only useful bounded local receipt; final chose write-time loss-free grouping, not duplicate read receipt or receipt-based authority."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Eliminate three separate pin transcriptions by optionally grouping existing pins in the terminal guarded successful result acknowledgment.",
+      "value": "Reduces actual reopen friction found in 178 without weakening selection, privacy or the 172 read path.",
+      "cost": "Existing GitHub hosted Windows/Linux synthetic CI; no editor, model, API or original PC.",
+      "validation": "Both human confirmations unchanged; verify combined ack, existing reopen, generic stale/wrong-pins refusal, mismatch and unknown behavior; default output unchanged.",
+      "resume": "Fixed 172 source; write once using existing guard and no-overwrite publication, no new file/network authority.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "b5eac668e88d5989009a39eaab405044c038bb0f384d2586e72c70b07412ce45",
+        "review_sha256": "95a782dc935deab16a3cc08c334fe390f760344a7d124506e5901879bf0fa4d5"
+      }
+    }
+  ]
+}
