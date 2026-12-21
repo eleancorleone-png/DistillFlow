@@ -58,12 +58,19 @@ def _assemble(inner, receipt, installer, guide, kit_source_commit):
     return output.getvalue()
 
 
-def build(repo, output, candidate_commit, *, kit_source_commit=None):
+def build(repo, output, candidate_commit, *, kit_source_commit=None,
+          kit_source_installer_sha256=None):
     target = Path(os.path.abspath(output))
     bundle.plain_path(target.parent, directory=True)
     bundle.need(not os.path.lexists(target), "output already exists")
     bundle.need(type(candidate_commit) is str and product.OID.fullmatch(candidate_commit),
                 "inner product must be a full immutable Git commit")
+    source_override = kit_source_installer_sha256 is not None
+    if source_override:
+        bundle.need(type(kit_source_commit) is str and product.OID.fullmatch(kit_source_commit)
+                    and type(kit_source_installer_sha256) is str
+                    and bundle.HASH.fullmatch(kit_source_installer_sha256),
+                    "kit-source installer requires an explicit full source commit and independent SHA-256")
     if kit_source_commit is None:
         kit_source_commit = product.object_id(repo, "HEAD^{commit}")
     bundle.need(type(kit_source_commit) is str and product.OID.fullmatch(kit_source_commit)
@@ -71,25 +78,35 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None):
                 "kit source must be a full immutable Git commit")
     guide_tree = product.object_id(repo, f"{kit_source_commit}^{{tree}}")
 
+    installer = None
+    if source_override:
+        sources = product.tree_files(repo, guide_tree, (INSTALLER_SOURCE,))
+        bundle.need(sources.keys() == {INSTALLER_SOURCE}, "fixed commit lacks the standalone installer")
+        installer = product.read_blob(repo, sources[INSTALLER_SOURCE], _INSTALLER_LIMIT)
+        bundle.need(bundle.digest(installer) == kit_source_installer_sha256,
+                    "kit-source installer does not match independent SHA-256")
+
     with tempfile.TemporaryDirectory(prefix="df-offline-kit-") as scratch:
         inner = Path(scratch) / PRODUCT_NAME
         receipt = product.build(repo, inner, candidate_commit)
         inner_raw = bundle.small_file(inner, bundle.MAX_ARCHIVE)
 
-        # Unchanged installer comes from the approved product. New static
-        # instructions come from the separately pinned tooling commit, so
-        # either can be reconstructed even when the inner product is older.
-        product_sources = product.tree_files(repo, receipt["candidate_tree"], (INSTALLER_SOURCE,))
+        # Preserve the historical byte-for-byte path unless a distinct,
+        # caller-pinned installer was explicitly selected above.
+        if not source_override:
+            product_sources = product.tree_files(repo, receipt["candidate_tree"], (INSTALLER_SOURCE,))
+            bundle.need(product_sources.keys() == {INSTALLER_SOURCE},
+                        "fixed commit lacks the standalone installer or offline guide")
+            installer = product.read_blob(repo, product_sources[INSTALLER_SOURCE], _INSTALLER_LIMIT)
         kit_sources = product.tree_files(repo, guide_tree, (GUIDE_SOURCE,))
-        bundle.need(product_sources.keys() == {INSTALLER_SOURCE} and kit_sources.keys() == {GUIDE_SOURCE},
+        bundle.need(kit_sources.keys() == {GUIDE_SOURCE},
                     "fixed commit lacks the standalone installer or offline guide")
-        installer = product.read_blob(repo, product_sources[INSTALLER_SOURCE], _INSTALLER_LIMIT)
         guide = product.read_blob(repo, kit_sources[GUIDE_SOURCE], _GUIDE_LIMIT)
         kit = _assemble(inner_raw, receipt, installer, guide, kit_source_commit)
 
     with target.open("xb") as stream:
         stream.write(kit)
-    return {
+    report = {
         "status": "PACKED_OFFLINE_INSTALL_KIT",
         "candidate_commit": receipt["candidate_commit"],
         "candidate_tree": receipt["candidate_tree"],
@@ -100,6 +117,9 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None):
         "installer_sha256": bundle.digest(installer),
         "bytes": len(kit),
     }
+    if source_override:
+        report["installer_source_commit"] = kit_source_commit
+    return report
 
 
 def main(argv=None):
@@ -107,14 +127,18 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True, help="new kit ZIP path")
     parser.add_argument("--candidate-commit", required=True, help="full approved inner product Git commit")
     parser.add_argument("--kit-source-commit", help="full instructions/tooling commit; defaults to Actions SHA or HEAD")
+    parser.add_argument("--kit-source-installer-sha256",
+                        help="independent installer digest; requires an explicit full --kit-source-commit")
     args = parser.parse_args(argv)
     try:
         ref = args.kit_source_commit
+        if args.kit_source_installer_sha256 is not None:
+            bundle.need(ref is not None, "kit-source installer requires explicit --kit-source-commit")
         if ref is None and os.environ.get("GITHUB_ACTIONS") == "true":
             ref = os.environ.get("GITHUB_SHA", "")
             bundle.need(product.OID.fullmatch(ref), "Actions requires a full kit source commit ID")
         result = build(Path(__file__).resolve().parents[1], args.output, args.candidate_commit,
-                       kit_source_commit=ref)
+                       kit_source_commit=ref, kit_source_installer_sha256=args.kit_source_installer_sha256)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
         print(json.dumps({"status": "HOLD", "reason": str(exc)}, sort_keys=True), file=sys.stderr)
         return 2
