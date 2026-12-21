@@ -1,0 +1,61 @@
+{
+  "archive_base": "189cecc25179fe5e579681b587437f9296f00fc5",
+  "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146/integration-receipt.json",
+  "work_branch": "work/w09-w11-observed-terminal-seal",
+  "work_head": "843df70893b871b1a638af572f4aba7c02113371",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round146_work_evaluation",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round146_work_evaluation",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "w09_147_candidate_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "w09_147_candidate_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No technical disagreement. Prompt review freezes the exact product, bundle and private first-attempt Windows witness, and preserves the prior negative outcomes."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Actually install exact 146 package under ordinary Windows account and exercise isolated installed reader",
+      "value": "Covers Windows installed path not proved by ZIP import; no re-running editor or Linux",
+      "cost": "One temporary hosted Windows fixture, no permanent resource or paid API",
+      "validation": "Pinned package, private installation, exact and rejection checks and cleanup",
+      "resume": "Use approved source 3249b4695ac2cb1ef9d5ebdac70365126ac57bc0 once only",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "w09_147_candidate_design",
+        "prompt_sha256": "ea071959b1517f1f6eb76d3e3d98e3fb896cfde5cc5e584cb9805dfb2ec8243e",
+        "review_sha256": "cc9c3ed9a9f378108a311a5bb1ade8e6c2d90beff65f4c4f9b9c216597742758"
+      }
+    }
+  ]
+}

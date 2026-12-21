@@ -1,0 +1,3 @@
+# Independent prompt review for 146→147
+
+Exact witness 3249b4695ac2cb1ef9d5ebdac70365126ac57bc0; only workflow, strict ordinary harness and Python probe changes. Existing temporary Windows standard-account lifecycle, branch, read-only checkout denial, source pins, compound stdout schema and cleanup remain. Installed fresh reader must originate under the externally verified installed tree and same pinned 146 package. The branch intentionally isolates the new witness profile from the historical ordinary witness; do not merge this test-only change as general policy. Review does not attest the new run or independent custody.

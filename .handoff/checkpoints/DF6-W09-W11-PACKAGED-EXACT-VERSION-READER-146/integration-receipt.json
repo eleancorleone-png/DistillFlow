@@ -1,0 +1,27 @@
+{
+  "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+  "status": "PASS_VERIFIED_WINDOWS_ZIP_AND_LINUX_INSTALLED_READER",
+  "candidate": "843df70893b871b1a638af572f4aba7c02113371",
+  "work_branch": "work/w09-w11-observed-terminal-seal",
+  "run_id": 50885755095,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run_id": 50885755095,
+    "dispatch": "843df70893b871b1a638af572f4aba7c02113371",
+    "product": "84546b409bb62dfeacf6783c691311d07be33762",
+    "wrapper_amendment": "44fc424f69d2b8f0262c823c41ce5e55b66b2caf",
+    "logs": {
+      "157068801447": [
+        "2026-12-21T19:55:50.1581205Z Ran 18 tests in 0.835s",
+        "2026-12-21T19:55:52.0536861Z DF146_VERIFIED_LINUX_INSTALLED_READER"
+      ],
+      "157068802110": [
+        "2026-12-21T19:55:48.7077597Z Ran 18 tests in 1.202s",
+        "2026-12-21T19:55:55.8917630Z DF146_VERIFIED_WINDOWS_ZIP_READER"
+      ]
+    },
+    "windows": "verified ZIP reader only",
+    "linux": "non-root installed reader plus post-check",
+    "local_pin": "8d918277e92713ed77c72b86476e5cdd1b3bc2d4909c6dd14ee0472988bfbb45"
+  }
+}

@@ -1,0 +1,5 @@
+# DF6-W09-W11-WINDOWS-ORDINARY-INSTALLED-READER-147
+
+After standard archive/AEM readback, verify one first-attempt GitHub-hosted Windows 2022 run of 3249b4695ac2cb1ef9d5ebdac70365126ac57bc0 on work/w09-w11-windows-ordinary-installed-reader-147. Product is 84546b409bb62dfeacf6783c691311d07be33762, exact ZIP SHA-256 8d918277e92713ed77c72b86476e5cdd1b3bc2d4909c6dd14ee0472988bfbb45. Preserve the old runs; if this exact run already exists, read it instead of duplicating it.
+
+Use the existing disposable ordinary-account path. Install and independently verify the pinned distribution, deny checkout access, seed one explicitly selected synthetic revision, and start a separate isolated reader that can load only from the verified installed directory. Exact version succeeds; wrong version and altered bytes are rejected. Require unchanged project, unchanged installed tree and successful temporary account/environment cleanup. Archive verified primary and negative evidence. No editor replay, true private data, original PC, real model/S3, release or formal evidence claims; HOLD and no replay on missing verification.
